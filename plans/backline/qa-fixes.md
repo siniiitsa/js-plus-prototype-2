@@ -1,0 +1,151 @@
+# Backline QA, round 2: JP-174 … JP-192
+
+## Context
+
+QA tested `f54c65e` against the Backline frames. Most tickets are not bugs in the code. Backline's call 1 A (2026-11-24) left out
+every frame text that had no editable field. **The user has now reopened it for all of these (2026-11-27).**
+
+**User calls**
+- **Stub texts:** editable fields, like the LP ticket: seeded with the frame's words, uncased, not drawn when emptied.
+- **JP-176:** the polaroid **and** the act type and town beside it.
+- **JP-189:** column headings and a Social column.
+- **JP-190:** a guest-list signup that opens the visitor's mail app.
+- **JP-184:** a per-gig *Sold out* setting, and seeded `Doors HH:MM` times.
+- **JP-180 / 186:** match both (track 02 cued, SOLO lit, every seeded package tagged Solo).
+- **JP-192:** all the frame's texts **except the role**, which stays `DJ · Live Act`. The frame's hero says *Live Act* and its form says *Live Band*, and one field feeds both.
+
+**JP-174 is already fixed** in `dc4d5b5` (`origin/backline-lp-ticket`, not in `main`). It needs a merge only.
+
+**Branch:** `backline-qa-round-2`, off `backline-lp-ticket`. One commit or more per session. Push and PR only when asked.
+**Figma:** file `ORILFywSzuadscu6RzskCW`; masters `1:5541` / `1:17363` / `1:18697`; per-section node ids are in `plans/backline/layout-1.md`, *The sections*.
+**Code:** `source/src/builder/` (`EncoreSection.jsx`, `EncoreBuilder.jsx`, `data.js`, `backlineArt.jsx`, `photos.js`).
+
+Each session ends with a commit and a paste-ready prompt for the next one, then stops. Session 1 first copies this plan to
+`plans/backline/qa-fixes.md` and records the baseline digest.
+
+## Rules for every session
+
+- A new field takes `in: { Backline: [0], '*': [] }`. Follow `dc4d5b5`: `FIELDS`, `cv()` in `sectionVm`, markup, `reach.mjs` probe, measured cap, notes.
+- A changed shared seed becomes a Backline resolver used by **both** `sectionVm` and `fieldSeed` / `repeaterRows` (the `tiersSeed` shape). Shared constants don't move.
+- **Frame defaults act only on seeded content.** An artist's own list must never open on track 2, hide packages or show a gig as sold out.
+- **Words are fields; values that change are computed.**
+- Text inside an SVG ring (bio, map, testimonials) is out of reach of text-matched inline editing. Give it an `INLINE_OFF` row with a reason, and check that the panel's focus box lands on the disc (`fieldRect`).
+- Themes 0–7 must digest to zero rows. `EncoreSection` stays effect-free, with inline styles only.
+
+## Session 1: rendering bugs (measure first, no guessed constants)
+
+- **JP-181, gallery dashed rows** (`BacklineGallery`). Reading the code shows no cause. Reproduce on the published tab at 1440, then switch off the `blNotchMask` mask and then the row rotation to isolate it. If the mask is the cause, draw the dashed outline as an SVG path that follows the notches. Check 768 and 390.
+- **JP-191, flat strip above each tear.** Start from `stash@{0}` (*strip-grain trial*; it applies cleanly). It was never approved, and has two recorded faults to fix before keeping it:
+  - The grain stretches in windows wider than 1440, because the SVG uses `preserveAspectRatio="none"`. Try the grain as a CSS layer masked to the tear's shape, with the tile at `u(192)`. This also keeps the olive invert working in WebKit.
+  - At 0.55 it reads strong. Tune each ground toward the frame's strips (sd: paper 3.3, olive 3.8–4.2, moss 3.7–3.8, mustard 3.4).
+  - Check all ten seams at 390, 768, 1440 and 1900, and show the user before and after crops. Re-run `limits.mjs`, since the new layer may count as a box.
+
+## Session 2: shared seeds and defaults
+
+**JP-192** (all Backline only)
+
+| Item | New seed |
+|---|---|
+| Bio lead | `DJ and selector from Manchester. Five years of reading rooms — chosen by the room, never the algorithm.` The underline still lands on `reading rooms`. |
+| Bio About | `House, disco, soul and 80s. Weddings, clubs, private parties and the odd festival main stage.` |
+| Form hints | `DD / MM / YYYY`, `Approx.` (themed `FORM_FIELDS` resolver, also used by the panel) |
+| Pricing note | `Prices may vary by date, location and length of set.` |
+| Review quotes | Curly quotes. Compare the wording with the frame. |
+
+Re-check the 390 Bio height against the frame.
+
+**JP-180, media**
+- `cur` starts as `null` (untouched) and resolves to `vm.mediaCue`: 1 only when `tracks` is absent, else 0. A stored initial value would go stale while the artist edits.
+- The player's cover is the cued track's art, so move `BACKLINE_COVER` to track 2. Restore row 1's picture with `git show 1132f96^:source/src/builder/photos/backline-track-1.jpg`. Row 2's thumbnail then shows the cover.
+
+**JP-186, pricing**
+- `TIERS_BACKLINE` through `tiersSeed`: Festival's tags become `Solo, Trio, Band`; the other two already include Solo.
+- `active` starts as `null` and resolves to `vm.tierRest`: 0 only when **every** package carries the first chip's tag, else -1. A lit tab therefore never hides anything at rest. This amends JP-089 for Backline.
+
+## Session 3: header (JP-175, JP-176, JP-177)
+
+- **JP-175:** new `nextStop`, seeded `Next stop · Gorilla, Manchester · 30.08`, with an SVG pin, at frame y 108 at all widths.
+- **JP-176:** a keylined, tilted polaroid (`<Photo>` on the `avatar` slot; `backline-avatar.jpg` is already imported) with `kicker` and `location` beside it.
+  - It takes the row that the ticket's `gap: 114 / 125` reserves, in the same bottom-anchored column (ticket, row, name, chips).
+  - Add design 0 to the `avatar`, `kicker` and `location` `in` rows, and delete the two `Backline.0.header` kicker and location rows in `INLINE_OFF`.
+  - Measure caps for kicker and location. Re-measure the title cap with the taller stack, especially at 390, where a long name must not push the ticket into `nextStop` or the bar.
+  - Amend CLAUDE.md's header rule ("layouts 1 and 4 print no act type or location") with this exception.
+- **JP-177:** the build's constants match the frame's boxes within about 1 px (name box 628–794, chips 18 below). The frame's ink top is about 0.11 em below the box top at all three widths (1440: 650.9; 768: 662.9; 390: 670.9).
+  - Measure the build's glyph bounds at 1440 and 768.
+  - If only desktop is off, look at `fitSz` or the published zoom. If both are, look at the face's vertical metrics.
+
+## Session 4: bio (JP-178) and media (JP-179)
+
+- **Bio:** `stampLead` `Manchester`, `stampTail` `DJ · Selector`, `stampNote` `est. 21`. These are separate fields: the header's role doesn't hold these words. Extend `BacklineStamp` to two arcs plus a centre, and re-measure the arc caps (about 11 today; `DJ · Selector` is 13, so adjust tracking or size to the frame). Settle what the existing badge-text and ring-name path becomes, and `badgeOptsFor`.
+- **Media fields:** `nowLabel` `Now playing`, `sideLabel` `Side A` (followed by a computed `· 02`, the cued track's number), `trackLabel` `Track`, `ticketNo` `No. 000227`.
+- **Progress line:** the fill already exists (56% on canvas, real progress when live) and is empty at rest when published. Add a faint full-length rail so a line is always visible. **Don't fake progress**; say so in the QA reply.
+
+## Session 5: repertoire (JP-182) and pricing (JP-185)
+
+- **Repertoire** (into the seats already kept as padding):
+  - `setlistHead`, seeded as `Setlist — {artist name} — Gorilla, MCR`. Compose the name in `sectionVm` and `fieldSeed`, as `copyrightOf` does.
+  - `sideStamp` `Side A / Side B`.
+  - `encore` `encore: whatever they shout loudest`.
+- **Pricing:** `admitLabel` `Admit one` (printed `Admit one · {name}`) and `noLabel` `No.`, followed by `001…` computed from the package's place in the whole list (`t.n`), so filtering doesn't renumber. Keep package names inline-editable (add an `INLINE_LINES` form for the composed line).
+
+## Session 6: map (JP-183, JP-184)
+
+- `stampTail` `On the road` replaces the repeated radius on the second arc. When emptied, draw one arc. `dotLabel` `mcr` sits beside the dot on the rings.
+- **Sold out:**
+  - A gig row gets a boolean `soldOut`. **Keep it out of `GIG_KEYS`**, so a flag alone doesn't make a row non-blank.
+  - `GigsField` shows a checkbox only for Backline layout 1. The flag survives theme and layout switches.
+  - The stamp (words in `soldLabel`, `Sold out`) replaces the Tickets button, even when the row has a link.
+- `gigsSeed(theme, design)`: at Backline layout 1, times become `Doors HH:MM` and the first gig is sold out. Use it in `sectionVm` and in `repeaterRows` (`case 'gigs'`), and grep for other readers of `GIGS`.
+
+## Session 7: calendar (JP-187) and testimonials (JP-188)
+
+- **Calendar fields:** `requestLabel` `Booking request · Admit 120`, `gigLabel` `Gig`, `kindLabel` `Private party` (printed before the town the ticket already shows), `pencilLabel` `Pencilled in`, `noLabel` `No.`
+- **Ticket number:** computed from the picked day as month then day (`0612` for 12 June), in `sectionVm`; all date maths stays there.
+- **No day picked** (how the published page opens): all labels, the stamp and the barcode are drawn, the date stays a blank dashed rule, and the number is not drawn.
+- **Testimonials:** `ringLead` `Five stars`, `ringTail` `Hosts agree`, drawn round the score rings. The rating stays in the centre. Keep `data-underprint` behaviour correct for `limits.mjs`.
+
+## Session 8: footer (JP-189, JP-190)
+
+- **Columns:**
+  - `exploreLabel` and `moreLabel` over the two derived columns (`vm.footerCols`).
+  - `socialLabel` and a new `socials` repeater (label + URL): Instagram, Soundcloud, TikTok, YouTube, **with empty URLs**. Use `UrlInput` and `extLink`; with no address, draw plain text.
+  - Desktop has three columns of about 166.8 across `linksW`. At 768 and 390, Social wraps below.
+- **Guest list:** `guestLabel` `Join the guest list`, `guestPlaceholder` `you@email.com`, `guestCta` `Sign up`.
+  - **No `<form>`.** A real `<input>` only when `s.live`; a picture on the canvas. `useState` goes inside `BacklineFooter`.
+  - SIGN UP is an `<a href="mailto:">` built by a `vm.footMailto(value)` closure (reuse `enquiryMailto`'s encoding and the form's email check). Enter activates it. An invalid address shows an error and doesn't navigate.
+  - The recipient is `pageEmail(sections)`. Check that every `sectionVm` caller passes it to the footer.
+  - With no form section or email, or an emptied `guestCta`, **fall back to the Book Now pill**. So the `cta` field stays listed for this layout.
+- Update CLAUDE.md: a third function-valued vm key, and one more `s.live` reader.
+
+## Session 9: sweep
+
+**Docs**
+- Mark call 1 A reopened in `plans/backline/layout-1.md` and strike the superseded *For the user* items.
+- Update CLAUDE.md's Backline paragraph and `notes/{templates,bio,media,repertoire,map,pricing,calendar,form,footer,testimonials,photography}.md`.
+
+**Build:** `npm run build:standalone`, copy to the root `index.html` (and `published.html` if it changed), and record the byte size in CLAUDE.md.
+
+## Verification
+
+Each session runs the items for the sections it touched, from `source/`; the sweep runs them all.
+- `digest.mjs` / `build-digest.mjs` against the baseline (two-server recipe): **themes 0–7 show zero rows**; theme 8 changes only as intended.
+- `limits.mjs <cat> --themes=8 --designs=0`, with each section's recorded `--upright` / `--extra-lines` flags, then `--check` (0 failing) and `--seeds` (0 over).
+- `reach.mjs 8`, with a probe for each new key.
+- `inline-probe.mjs --theme Backline --layout 1 --width 1440,768 --check`: PASS.
+- `focus-probe.mjs --prime --check`: 0 failing.
+- `photo-probe.mjs` with `--check`, `--blank` and `--drop` for header and media.
+- Published tab at 1440, 768 and 390, beside the Figma renders, one pass per ticket. Walk each state: tabs, cue and arrows, sold out with and without a link, calendar before and after a pick, guest list (empty, invalid, valid, no email), all new fields emptied, all at their caps.
+
+## QA reply (filled in at the sweep)
+
+| Ticket | Expected reply |
+|---|---|
+| JP-174 | Fixed in `dc4d5b5`; retest after merge. |
+| JP-175–178, 181–185, 187–189, 191 | Fixed. The new texts are editable in the panel (stamp-ring text in the panel only). |
+| JP-179 | Fixed. The published line fills only during real playback. The title is the cued track's; the frame's "Night Rain" doesn't match its own lit row. |
+| JP-180, 186 | Fixed for default content. A tab rests lit only when it hides nothing. |
+| JP-190 | Built. SIGN UP opens the mail app; nothing is collected or stored. |
+| JP-192 | Fixed, except the role: the frame contradicts itself, and one field feeds the hero and the form. |
+
+**Differences QA didn't file, left as they are:** the header's wordmark and inline links; the numbered section eyebrows (`01 ┈┈ …`);
+the 12th seeded song (*Valerie* again, where the frame has *Le Freak*) and the song count; footer links using the page's section names.
