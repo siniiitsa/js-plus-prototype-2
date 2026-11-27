@@ -695,8 +695,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   the header, media, video, repertoire, calendar and footer stand on 2, the map on 3, the testimonials on 4 and the rest on the
   theme's own 1. **On a Scheme 1 section `s.text1` is ink**; cream type on a nested dark card there reads `s.onScheme[1].box1`.
   **The page's own ground is paper** (`pageGround`, equal to `palette[0]`). **Photography** is a ninth shoot of JPEGs
-  (`backline-*.jpg`, 16 files, 541,247 bytes raw, beside the grain tile's 27,632), `BACKLINE_PHOTOS` / `BACKLINE_COVER` /
-  `BACKLINE_TRACK_ART` / `BACKLINE_VIEWER` / `BACKLINE_ART` and `SEEDS.Backline` in `photos.js`; the cover is track one's art,
+  (`backline-*.jpg`, 16 files, 542,077 bytes raw, beside the grain tile's 27,632), `BACKLINE_PHOTOS` / `BACKLINE_COVER` /
+  `BACKLINE_TRACK_ART` / `BACKLINE_VIEWER` / `BACKLINE_ART` and `SEEDS.Backline` in `photos.js`; the cover is track two's art,
   the gallery's slot two the viewer's picture, and **the footer draws no photograph**. Its **caps are measured at layout 1**
   (`limits.mjs --themes=8 --designs=0`); a spec that names neither Backline nor `'*'` is read as **Pop's** (`specAt`), and
   **22 specs still reach that fallback**, one of them on a field layout 1 draws (`pricing.tiers.price`'s numeral cap, Pop's 7,

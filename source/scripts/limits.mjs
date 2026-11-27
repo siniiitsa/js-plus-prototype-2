@@ -215,13 +215,13 @@ function seedRows(cat, f, themeName, design) {
     case 'songs': return D.SONGS
     case 'gigs': return D.GIGS
     case 'tiers': return D.tiersSeed(themeName, design)
-    case 'quotes': return D.QUOTES
+    case 'quotes': return D.quotesSeed(themeName, design)
     case 'links': return D.FOOTER_LINKS
     case 'slots': return D.CAL_SLOTS
     case 'stats': return D.MAP_STATS_4
     case 'steps': return D.FORM_STEPS
     case 'videos': return D.VIDEO_SEED
-    case 'formFields': return design === 3 ? D.FORM_FIELDS_4 : design === 1 || design === 2 ? D.FORM_FIELDS_CARD : D.FORM_FIELDS
+    case 'formFields': return D.formFieldsSeed(themeName, design)
     case 'sets': return D.repSetsOf({})
     case 'tracks': return D.TRACKS.map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
     default: return null
@@ -820,7 +820,7 @@ if (flag('seed-list')) {
     for (let d = 0; d < 4; d++) add(D.tiersSeed(t.name, d))
   }
   add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
-    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.repSetsOf({}), D.TRACKS, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS])
+    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.repSetsOf({}), D.TRACKS, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS])
   console.log(JSON.stringify([...set]))
   process.exit(0)
 }

@@ -52,6 +52,16 @@ The text below is the brief as approved.
 
 ## Session 2: shared seeds and defaults
 
+**Done 2026-11-27.** All three are Backline's layout 1 alone.
+
+- **JP-180's cue rule changed (user call, 2026-11-27).** The rule below, *1 only when `tracks` is absent*, was built and failed its own gate. The first rename or photo stores the whole list, so typing in the card's title swapped the card to track 1 under the caret (`inline-probe`: 1 WRONG, 1 NOT-RESTORED, 1 MISSING; the NOT-RESTORED was only the order of style properties). A photo put through the sleeve vanished from it after Apply and showed only on row 2's thumbnail. `photo-probe` passed through that: it reads which keys Apply wrote, not what the sleeve then draws. **The cue is now track 2 while any sample title is still in its own row** (`sampleList`, `sectionVm`); a list with every title replaced rests on track 1. Known: an artist who replaces only some songs still rests on track 2, and replacing the last sample title moves the card to track 1.
+- **JP-192:** `defSeed`, `formFieldsSeed` and `quotesSeed` are the resolvers. Only the two quotes that had straight marks (rows 1 and 5) changed; no marks were added to the others. **JP-186:** `TIERS_BACKLINE` and `vm.tierRest` as below.
+- **Art:** `backline-track-1.jpg` is restored and `backline-track-2.jpg` removed (the cover is track 2's art). The placeholder layouts 2 to 4 cue track 1, so their sleeve is now its soft 110 px crop.
+- **Heights.** At 390 the bio, media, pricing, form and testimonials are within 1 px of the frames (bio 1255 against 1256). At 768 the bio is 1153 against 1066: the master clips its button, which is a departure `notes/templates.md` already records. At desktop the seeded card title wraps to two lines, so the card's photo is 26 px shorter.
+- **Checks.** Digest against a worktree at `e839047`, the whole canvas set and a live set over the five sections: themes 0 to 7 have no differing render; theme 8 differs only in the five sections touched (both digests predate the new cue rule, which changes only a stored track list, and they render none). `limits.mjs` bio, media, pricing, form, testimonials `--check` 0 failing, `--seeds` 0 over (media `--check` re-run after the cue change, 0 failing). No new field, so no new `reach.mjs` probe (it was not re-run). `inline-probe` whole page at 1440 and 768: PASS (150 slots a width). `focus-probe --prime`: 0 failing. `photo-probe` `--check`, `--blank`, `--drop`, header and media: PASS (the header's ran before the cue change, which does not reach it). Published tab at 1440, 768 and 390: rest states, every pricing tab, the media row, Play, Prev and Next, a renamed card title, a card photo, a list with every title replaced, and own package lists (no package hidden at rest).
+
+The text below is the brief as approved.
+
 **JP-192** (all Backline only)
 
 | Item | New seed |

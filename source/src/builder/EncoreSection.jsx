@@ -8190,12 +8190,14 @@ function Media({ s }) {
   // set by the click handlers, so a rejected autoplay or a pause from the OS
   // media keys cannot leave the button lying.
   //
-  // `cur` starts at -1, meaning nothing has been chosen yet. The card still
-  // shows track one either way — it is the track the player is cued to — but
+  // `cur` starts at null, meaning nothing has been chosen yet. The player rests on
+  // `vm.mediaCue` until then — track one, or track two on Backline's sample list
+  // (JP-180) — derived each render and never stored.
+  // The card shows that track either way — it is the one the player is cued to — but
   // nothing is *marked as playing* until the visitor picks, and the clock does
-  // not start until then.
+  // not start until then. Test `cur !== null`: `null >= 0` is true.
   const el = useRef(null)
-  const [cur, setCur] = useState(-1)
+  const [cur, setCur] = useState(null)
   const [playing, setPlaying] = useState(false)
   const [pos, setPos] = useState(0)
   const [len, setLen] = useState(0)
@@ -8212,12 +8214,13 @@ function Media({ s }) {
   const count = list.length
   // Clamped the way Repertoire clamps its chip: the list is the artist's, and
   // a track deleted under the player would otherwise strand it past the end.
-  const at = s.live && count ? Math.min(Math.max(cur, 0), count - 1) : 0
+  // The canvas pins the resting track.
+  const at = count ? Math.min(Math.max((s.live ? cur : null) ?? s.mediaCue, 0), count - 1) : 0
   const track = list[at]
   // Has the visitor chosen anything yet? Only the cards' own marks hang off
   // this — the now-playing block shows track one from the start — and it is
   // false on the canvas by construction.
-  const chosen = s.live && cur >= 0 && !!track
+  const chosen = s.live && cur !== null && !!track
 
   // Load track `j` and play it, wrapping at both ends so Next off the last
   // track returns to the first. The source is assigned to the element rather
@@ -12704,8 +12707,12 @@ function Pricing({ s }) {
   // cards and select the section. Above the layout branch, because hooks are.
   // -1 is "no chip lit, every package on show", the row's rest (JP-089): the
   // row carries no All, so a press on the lit chip puts it back. Layout 2,
-  // which picks one package rather than filtering, floors it at 0.
-  const [chip, setChip] = useState(-1)
+  // which picks one package rather than filtering, floors it at 0. Until the
+  // first press the chip is `vm.tierRest`: -1, or 0 where Backline's layout 1
+  // rests on a lit tab that hides nothing (JP-186). It is resolved here, once, so
+  // no reader below meets the untouched null (`Math.min(null, n)` is 0).
+  const [pressed, setChip] = useState(null)
+  const chip = pressed ?? s.tierRest
   const pressChip = (i, active) => setChip(i === active ? -1 : i)
 
   if (s.v0) {
@@ -12729,11 +12736,12 @@ function Pricing({ s }) {
     const tab = isTablet(s)
     // The chip index, clamped: the row is derived from the artist's tags, so a
     // tag they delete can leave `chip` past the end of it. -1 lights nothing
-    // and filters nothing, and the canvas pins it: every package on show, the
-    // frames' three cards (their lit Club Night is not drawn, JP-089). So does
-    // a row too short to draw, or a republish down to one tag would leave a
+    // and filters nothing. The canvas pins the rest, `vm.tierRest`: every package
+    // on show, the frames' three cards (their lit Club Night is not drawn,
+    // JP-089; Backline's lit Solo is, since every package carries it, JP-186).
+    // A row too short to draw is -1, or a republish down to one tag would leave a
     // filter on that nothing on the page can clear.
-    const active = s.live && s.tierChips.length > 1 ? Math.min(chip, s.tierChips.length - 1) : -1
+    const active = s.tierChips.length > 1 ? Math.min(s.live ? chip : s.tierRest, s.tierChips.length - 1) : -1
     const eq = (a, b) => a.toLowerCase() === b.toLowerCase()
     const shown = s.live
       ? s.tiers.filter((t) => active < 0 || t.tags.some((g) => eq(g, s.tierChips[active].tag)))

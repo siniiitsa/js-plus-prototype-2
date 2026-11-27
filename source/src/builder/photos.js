@@ -120,7 +120,7 @@ import backlineAvatar from './photos/backline-avatar.jpg'
 import backlineFormAvatar from './photos/backline-form-avatar.jpg'
 import backlineBio from './photos/backline-bio.jpg'
 import backlineCover from './photos/backline-cover.jpg'
-import backlineTrack2 from './photos/backline-track-2.jpg'
+import backlineTrack1 from './photos/backline-track-1.jpg'
 import backlineTrack3 from './photos/backline-track-3.jpg'
 import backlineTrack4 from './photos/backline-track-4.jpg'
 import backlineTrack5 from './photos/backline-track-5.jpg'
@@ -395,8 +395,8 @@ export const HEADLINER_VIEWER = headlinerViewer
 // hero (1440 wide in the frame, a sepia monochrome that the frame stands under an olive COLOR-blend layer at 55 %,
 // `blend-color`: the picture is imported whole and the wash is markup, so the crop editor edits the picture), the
 // header's avatar (the polaroid's, 146 x 168), the bio's portrait (403 x 577), the media player's large cover
-// (`backlineCover`, the frame's `Night Rain` picture), the media list's five row covers (`backlineTrack1`..`5`, 110
-// px, none of the gallery's), the gallery's seven thumbnails (`backlineShot1`..`7`, 174 px, in the frame's order)
+// (`backlineCover`, the frame's `Night Rain` picture), the media list's row covers (`backlineTrack1` and `3`..`5`, 110
+// px, none of the gallery's; row two's is the cover), the gallery's seven thumbnails (`backlineShot1`..`7`, 174 px, in the frame's order)
 // and the gallery viewer's own (`backlineViewer`, `The band in the control room`, none of the seven), and the form's
 // own avatar (102 x 114, another crop of the band). The frames' `blend-overlay` layers (OVERLAY at 16 %, a texture
 // over every photograph) are not imported: they are grain, art not photography. Re-encoded with `sips`: the hero
@@ -415,10 +415,11 @@ export const BACKLINE_PHOTOS = {
   pricing: REVIEWERS,
 }
 export const BACKLINE_COVER = backlineCover
-// Track one's art is the cover itself (the player shows the cued track's art and has no cover field of its own, and the 110 px row crop would
-// draw a soft 253 px sleeve): row 1's 60 px thumbnail is the cover's centre crop where the frame's is another frame of the session
-// (plans/backline/layout-1.md, section 3; Headliner's call, section 3).
-export const BACKLINE_TRACK_ART = [BACKLINE_COVER, backlineTrack2, backlineTrack3, backlineTrack4, backlineTrack5]
+// Track two's art is the cover itself: Backline's layout 1 cues track two (`vm.mediaCue`, JP-180), the player shows the cued track's art and
+// has no cover field of its own, and the 110 px row crop would draw a soft 253 px sleeve. So row 2's 60 px thumbnail is the cover's centre
+// crop where the frame's is another frame of the session, and rows 1 and 3-5 have their own. Backline's layouts 2-4, the placeholders,
+// cue track one and so draw its 110 px crop (plans/backline/qa-fixes.md, session 2; the cover was track one's until then).
+export const BACKLINE_TRACK_ART = [backlineTrack1, BACKLINE_COVER, backlineTrack3, backlineTrack4, backlineTrack5]
 export const BACKLINE_VIEWER = backlineViewer
 // Backline's one raster of art: the paper grain's 192 px tile (a high-passed crop of the frames' band fill,
 // grey 128 +- 10 x deviation, lossless WebP, 27.6 KB), laid over a band with `overlay` (backlineArt.jsx,

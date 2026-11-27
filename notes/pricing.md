@@ -17,7 +17,13 @@ another `notes/` file.
   visitor must make). A press lights a chip and filters to its packages, and a press on the lit
   chip clears it, the gallery tile's *second click resets*. The canvas pins -1. The frames' lit
   chip (*Club Night* at layout 1, *Duo* at layout 3) over every card is the one named diff left:
-  a lit chip that filters nothing would mislead on the published page. **Layout 3 seeds its own tags** (JP-070, user call,
+  a lit chip that filters nothing would mislead on the published page. **Backline's layout 1 is the amendment** (JP-186, user
+  call, 2026-11-27): it rests on its first tab, lit on the canvas and in the published tab, **only while every package carries
+  that tag** (`vm.tierRest`: 0, else -1, and -1 on every other template and layout), so a lit tab never hides anything. Its
+  seed makes that true: `TIERS_BACKLINE` through `tiersSeed` tags the Festival Set `Solo, Trio, Band`. An artist's own list
+  rests lit only if every package carries the first tab's tag. The state is `null` until the first press and resolves to
+  `vm.tierRest` where it is declared (`Math.min(null, n)` is 0, which would light a tab on every template). A press on the
+  lit tab clears it (-1, which stays cleared), as everywhere. **Layout 3 seeds its own tags** (JP-070, user call,
   2026-09-29, reversing the "one tag list for every layout" reply): its frames' capsule reads Duo /
   Trio / Band where Retro's layout 1 reads Solo / Trio / Band, so with `tiers` absent, `sectionVm`
   and `tiersVal` both read `TIERS_3` at `d === 2`. That is `TIERS` with *Solo* → *Duo* and nothing
@@ -390,7 +396,7 @@ seam's. The stage pattern: `BACKLINE_PRICING`, an `inline-size` container, the f
   words olive** (the media's rule: three or more words). It is fitted by `vm.titleWordEms` (`ttEms`). The seed is the frame's, with its
   full stop (`PRICING_HEADING_BACKLINE`, in `sectionVm` and `fieldSeed`).
 - **The tabs** are 44-tall 1 px ink boxes (padding 19.75, overlapping by 1.5), at the head's foot-right at 1440 and 768 and under the head
-  at 390. **At rest none is lit** (JP-089), though the frame lights Solo. A lit one is ink with cream type. **The list wraps, and where it
+  at 390. **At rest Solo is lit, as the frame lights it, while every package carries it** (JP-186, above; until 2026-11-27 none was, JP-089). A lit one is ink with cream type. **The list wraps, and where it
   cannot stand beside the head it drops under it whole.** The first build was one `nowrap` line like the frame's: with six tags it squeezed
   the head to 13 px (36 lines) at 768 and clipped tabs off the 390 page, and even the three occasions other templates seed gave the 768
   head a fourth line. Every box is pulled 1.5 up and left inside a 1.5 pad, so wrapped rows share a hairline as neighbours do. Walked at three
@@ -414,6 +420,7 @@ seam's. The stage pattern: `BACKLINE_PRICING`, an `inline-size` container, the f
   (`BacklinePriceBars`, 23 bars; ornament).
 - **The price unit is not drawn at layout 1.** No master prints one, and its only seat would be `NO. 00N`'s. `FIELDS.pricing.unit` gained
   `in: { Backline: [1, 2, 3], '*': [0, 1, 2, 3] }`; layouts 2-4, the placeholders, still print it.
+- **The seeded small print is the frame's** (JP-192, 2026-11-27): `Prices may vary by date, location and length of set.`, no serial comma, through `defSeed('pricingSub', …)` at Backline's layout 1 alone. The head, the button and (since JP-186) the tags are Backline's own too.
 - **The small print** is `sub`, with the frame's `* ` in an `aria-hidden` span of its own, so the slot's node prints exactly the field. It
   drops with the field.
 - **Caps** (`limits.mjs pricing --themes=8 --designs=0 --upright`; `--check` 0 failing, `--seeds` 0 over): `heading` 45, `tiers.name` 43,

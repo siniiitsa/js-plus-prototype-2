@@ -48,13 +48,13 @@ import {
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
-  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, PRICE_UNIT, QUOTES,
+  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, PRICE_UNIT, quotesSeed, defSeed,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
   GIGS, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL,
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
-  FORM_PROMISES, FORM_STEPS, STEP_KEYS, FORM_FIELDS, FORM_FIELDS_CARD, FORM_FIELDS_4, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
+  FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   FOOTER_LINKS, FOOTER_TARGETS, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, RELEASE_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
@@ -1247,7 +1247,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
 
   // bio
-  vm.bioP1 = cv('para1', DEFS.bioP1)
+  vm.bioP1 = cv('para1', defSeed('bioP1', T.name, d))
   // JP-037 — layout 2's foot row. The frame sets the line two-tone, its first
   // three words in the accent; split here, since EncoreSection composes
   // nothing. A line of three words or fewer is all lead. The pill is uncased.
@@ -1256,7 +1256,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.bioCta = cv('cta', d === 0 && (T.name === 'Paperback' || T.name === 'Backline') ? BIO_CTA_PAPERBACK : BIO_CTA)
   // JP-059 — layout 2's pill over the paragraph; `labelStyle` cases it.
   vm.bioTag = cv('tag', BIO_TAG)
-  vm.bioP2 = cv('para2', DEFS.bioP2)
+  vm.bioP2 = cv('para2', defSeed('bioP2', T.name, d))
   // Backline's layout-1 lead carries a hand-drawn underline (the frame's, under `reading rooms`, the two words before its dash): it is the last two
   // words ahead of the lead's first spaced dash, so it follows the artist's copy. {pre, mark, post} split the string without changing it; null
   // when the lead has no spaced dash with two or more words before it, or the two words run past 21 characters.
@@ -1359,6 +1359,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     }))
   }
   vm.tracks3 = vm.tracks.slice(0, 3)
+  // The track the player rests on: the second on Backline's layout 1, as its frame
+  // lights row 02 (JP-180), while the list is still the sample one — absent, or stored
+  // with at least one sample title still in its own row (user call, 2026-11-27). Not
+  // "absent" alone: the first rename or photo stores the whole list, and the card would
+  // jump to track one under the artist's hands. A list with every title replaced rests
+  // on track one. `Media` reads it while the visitor has chosen nothing.
+  const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === TRACKS[i]?.[0])
+  vm.mediaCue = cat === 'media' && T.name === 'Backline' && d === 0 && sampleList ? 1 : 0
 
   // video — the artist's YouTube links, which layouts 2 and 4 both play
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
@@ -1412,7 +1420,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // rule again: an absent key means TIERS, an emptied array means no packages,
   // and there is no null sentinel. Everything the card prints comes off the row
   // now, where only the name and the price used to (t1n/t1p/…, gone).
-  vm.pricingSub = cv('sub', DEFS.pricingSub)
+  vm.pricingSub = cv('sub', defSeed('pricingSub', T.name, d))
   // §10.2 sets the small print in a warm grey well above `muted`'s 64%.
   vm.pricingSubFg = rgba(tx, 0.46)
   vm.tierUnit = cv('unit', PRICE_UNIT)
@@ -1487,7 +1495,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // chips, and layout 3's FEATURED seat, with nothing ticked, lands on the last
   // real package. An absent key is tiersSeed()'s: TIERS, at layout 3 TIERS_3,
   // the frames' Duo / Trio / Band chips (JP-070), and at Lime's, Grunge's,
-  // Editorial's and Pop's layout 1 TIERS_1, their frames' three occasions (JP-089) —
+  // Editorial's and Pop's layout 1 TIERS_1, their frames' three occasions (JP-089),
+  // and at Backline's TIERS_BACKLINE (JP-186) —
   // FORM_FIELDS_4's gate; tiersVal calls the same function.
   const tierList = (Array.isArray(c.tiers) ? c.tiers : tiersSeed(T.name, d)).filter((t) => !blankRow(t, TIER_KEYS))
   vm.tiers = tierList.map((t, i) => {
@@ -1574,6 +1583,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // and every package on show, and a second press on the lit chip clears it.
   // The repertoire's row keeps its All, which its frames draw.
   vm.tierChips = repChips(tierList).slice(1).map((ch) => ({ ...ch, label: cased(ch.label) }))
+  // The chip lit at rest, -1 for none (JP-089). Backline's layout 1 rests on the first
+  // chip, as its frame does, but only while every package carries that tag, so a lit
+  // tab never hides one (JP-186, user call, 2026-11-27, amending JP-089 for Backline).
+  const restTag = vm.tierChips[0]?.tag.toLowerCase()
+  vm.tierRest = cat === 'pricing' && T.name === 'Backline' && d === 0 && vm.tierChips.length > 1
+    && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
   // `images`, not `image`: an emptied array is already distinguishable from an
@@ -2337,13 +2352,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapCta = cv('cta', 'See all gigs')
 
   // testimonials — the songs rule, the gigs' and the packages': an absent key
-  // means the seeded QUOTES, an emptied array means no reviews at all, and
+  // means the seeded reviews (quotesSeed()), an emptied array means no reviews at all, and
   // there is no null sentinel. It was three flat keys over a fixed three rows,
   // which reached one review and could not add a fourth.
   // A review with nothing in it is dropped first (`blankRow()`, the JP-051
   // sweep): it would page to an empty card, add a numbered tile to layout 2's
   // rail and an empty cell — counted in the stat — to layout 3's wall.
-  const quoteList = (Array.isArray(c.quotes) ? c.quotes : QUOTES).filter((r) => !blankRow(r, QUOTE_KEYS))
+  const quoteList = (Array.isArray(c.quotes) ? c.quotes : quotesSeed(T.name, d)).filter((r) => !blankRow(r, QUOTE_KEYS))
   vm.quotes = quoteList.map((r, i) => {
     const who = String(r?.who ?? '').trim()
     const role = String(r?.role ?? '').trim()
@@ -2476,9 +2491,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // over the same raw list — never drops, and an emptied label reads Email.
   // Layout 4 seeds the frame's own five boxes (JP-054), and layouts 2 and 3
   // their card's three (JP-070), FORM_BTN_4's rule: the gate is on the absent
-  // key alone, and EditPanel's formFieldsVal mirrors it.
-  const formList = Array.isArray(c.fields) ? c.fields
-    : d === 3 ? FORM_FIELDS_4 : d === 1 || d === 2 ? FORM_FIELDS_CARD : FORM_FIELDS
+  // key alone, and EditPanel's formFieldsVal calls the same formFieldsSeed().
+  const formList = Array.isArray(c.fields) ? c.fields : formFieldsSeed(T.name, d)
   const formEmails = formList.filter((f) => f?.kind === 'email').length
   const formGuarded = (f) => f?.kind === 'email' && formEmails === 1
   vm.formFields = formList.filter((f) => formGuarded(f) || !blankRow(f, FORM_FIELD_KEYS)).map((f) => ({
@@ -5605,17 +5619,19 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
   // its tags as the comma string and its features as the newline one, which is
   // exactly what TiersField edits and what sectionVm splits — tiersSeed(), the
   // function sectionVm calls (TIERS_3 at layout 3, JP-070; TIERS_1 at Lime's,
-  // Grunge's, Editorial's and Pop's layout 1, JP-089), so the two resolve one list.
+  // Grunge's, Editorial's and Pop's layout 1, JP-089; TIERS_BACKLINE at Backline's,
+  // JP-186), so the two resolve one list.
   const tiersVal = (k) => repeaterRows(sec, k, themeName)
   // And for the enquiry form's boxes, whose seed needs no dressing either:
   // FORM_FIELDS is written as the { label, placeholder, kind } row that
-  // FormFieldsField edits and sectionVm reads — FORM_FIELDS_4 at layout 4
-  // (JP-054) and FORM_FIELDS_CARD at layouts 2 and 3 (JP-070), sectionVm's own
-  // gates, so the two resolve one list.
+  // FormFieldsField edits and sectionVm reads — formFieldsSeed(), the function
+  // sectionVm calls (FORM_FIELDS_4 at layout 4, JP-054; FORM_FIELDS_CARD at layouts
+  // 2 and 3, JP-070; Backline's own at its layout 1, JP-192), so the two resolve one list.
   const formFieldsVal = (k) => repeaterRows(sec, k, themeName)
   // And for the testimonials' reviews: QUOTES is written as the
   // { quote, who, role, when } row QuotesField edits, so this is the gigs' and
-  // the packages' one-liner rather than the tracks' dressing.
+  // the packages' one-liner rather than the tracks' dressing; quotesSeed() picks the
+  // list, as sectionVm does.
   const quotesVal = (k) => repeaterRows(sec, k, themeName)
   // And for the footer's sitemap: FOOTER_LINKS is written as the
   // { label, to } row LinksField edits — a `url` only appears on a row the
@@ -6949,9 +6965,9 @@ function repeaterRows(sec, k, themeName) {
     case 'gigs': return GIGS
     // tiersSeed() is what sectionVm calls too (TIERS_3 at layout 3, TIERS_1 at Lime's...).
     case 'tiers': return tiersSeed(themeName, design)
-    // FORM_FIELDS_4 at layout 4 and FORM_FIELDS_CARD at layouts 2 and 3: sectionVm's own gates.
-    case 'fields': return design === 3 ? FORM_FIELDS_4 : design === 1 || design === 2 ? FORM_FIELDS_CARD : FORM_FIELDS
-    case 'quotes': return QUOTES
+    // formFieldsSeed() and quotesSeed() are what sectionVm calls too.
+    case 'fields': return formFieldsSeed(themeName, design)
+    case 'quotes': return quotesSeed(themeName, design)
     case 'links': return FOOTER_LINKS
     // CAL_SLOTS carries `after` (a day offset), which a rewrite keeps (JP-123).
     case 'slots': return CAL_SLOTS

@@ -2439,12 +2439,19 @@ export const TIERS_1 = TIERS.map((t, i) => ({ ...t, tags: ['Private Event', 'Clu
 // (plans/lattice/layout-1.md, session 0), and its chips read Solo / Trio / Band.
 export const limeTreeTheme = (themeName) =>
   themeName === 'Lime' || themeName === 'Grunge' || themeName === 'Editorial' || themeName === 'Pop'
+// Backline's layout 1 (JP-186, user call, 2026-11-27): its frame lights SOLO over all
+// three cards, so the Festival Set takes Solo too and the lit tab hides nothing at
+// rest (`vm.tierRest`). The tags alone move, as TIERS_1's and TIERS_3's do.
+export const TIERS_BACKLINE = TIERS.map((t, i) => (i === 2 ? { ...t, tags: 'Solo, Trio, Band' } : t))
 // The packages an absent `tiers` key stands for, by template and design (`d`,
 // `arch % designCount`): layout 3's frames' Duo on every template (JP-070),
 // layout 1's frames' three occasions under Lime, Grunge, Editorial and Pop
-// (JP-089; Pop's frame's row 964:58630), and TIERS everywhere else.
+// (JP-089; Pop's frame's row 964:58630), TIERS_BACKLINE at Backline's layout 1
+// (JP-186), and TIERS everywhere else.
 export const tiersSeed = (themeName, d) =>
-  d === 2 ? TIERS_3 : d === 0 && limeTreeTheme(themeName) ? TIERS_1 : TIERS
+  d === 2 ? TIERS_3
+    : d === 0 && limeTreeTheme(themeName) ? TIERS_1
+      : d === 0 && themeName === 'Backline' ? TIERS_BACKLINE : TIERS
 
 // Every key a package row carries — what `blankRow()` asks of it. A row is
 // blank only when all five are, whichever of them a layout prints. The
@@ -2475,6 +2482,12 @@ export const QUOTES = [
   { quote: '"Booking again next year, no question."',
     who: 'Olivia B.', role: 'Wedding planner', when: 'Reviewed 3 months ago' },
 ]
+// Backline's layout 1 sets its frame's curly marks (JP-192, 1:6810), on the rows that
+// carry straight ones; a row with no marks gains none.
+export const QUOTES_BACKLINE = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"/, '“').replace(/"$/, '”') }))
+// The reviews an absent `quotes` key stands for, `tiersSeed`'s shape: sectionVm and
+// the panel's seed both call it.
+export const quotesSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ? QUOTES_BACKLINE : QUOTES)
 // What `blankRow()` asks of a QuotesField row (the JP-051 sweep).
 export const QUOTE_KEYS = ['quote', 'who', 'role', 'when']
 
@@ -2744,6 +2757,17 @@ export const FORM_FIELDS_CARD = [
   { label: 'Event type', placeholder: 'Wedding, party…', kind: 'text' },
   { label: 'Your email', placeholder: 'you@email.com',   kind: 'email' },
 ]
+// Backline's layout 1 types the date and guests hints as its frame does (JP-192, 1:6725).
+export const FORM_FIELDS_BACKLINE = FORM_FIELDS.map((f) => (
+  f.kind === 'date' ? { ...f, placeholder: 'DD / MM / YYYY' }
+    : f.kind === 'number' ? { ...f, placeholder: 'Approx.' } : f))
+// The boxes an absent `fields` key stands for, by template and design: layout 4's five
+// (JP-054), layouts 2 and 3's card (JP-070), Backline's own at its layout 1, and
+// FORM_FIELDS everywhere else. sectionVm and the panel's seed both call it.
+export const formFieldsSeed = (themeName, d) =>
+  d === 3 ? FORM_FIELDS_4
+    : d === 1 || d === 2 ? FORM_FIELDS_CARD
+      : themeName === 'Backline' ? FORM_FIELDS_BACKLINE : FORM_FIELDS
 // What `blankRow()` asks of a box (JP-051): the two strings it can print. Not
 // `kind`, which is a select that always holds a value, so asking it too would
 // make no row blank. A box with only a placeholder is still a box; in layouts
@@ -2854,6 +2878,20 @@ export const DEFS = {
   testiSub:   'Real words from couples, planners and venues across the North West.',
   formPara:   'Tell me about the night — date, venue, crowd. Replies within 24 hours.',
 }
+
+// Backline's layout 1 prints its frames' own words (JP-192, user call, 2026-11-27):
+// 1:5665 (the lead, About) and 1:6322 (the small print). All the frames' copy but the
+// role, which stays `DJ · Live Act`: the frames' hero and form disagree on it, and one
+// field feeds both. The lead keeps `reading rooms` ahead of its first dash, where
+// `vm.bioMark` draws the underline.
+const DEFS_BACKLINE = {
+  bioP1:      'DJ and selector from Manchester. Five years of reading rooms — chosen by the room, never the algorithm.',
+  bioP2:      'House, disco, soul and 80s. Weddings, clubs, private parties and the odd festival main stage.',
+  pricingSub: 'Prices may vary by date, location and length of set.',
+}
+// A DEFS seed by template and design: sectionVm and fieldSeed both call it.
+export const defSeed = (key, themeName, d) =>
+  (themeName === 'Backline' && d === 0 ? DEFS_BACKLINE[key] : undefined) ?? DEFS[key]
 
 // §10.2 scheduler — the date the calendar is cued to, and the time its enquiry
 // line prints. One date does both jobs: CAL_OPEN names the month the grid opens
@@ -4587,6 +4625,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'statement' && cat === 'footer' && themeName === 'Backline' ? FOOTER_STATEMENT_BACKLINE
     : f.k === 'rowCta' && cat === 'pricing' && design === 2 ? PRICING_ROW_CTA_3
     : f.k === 'rowCta' && cat === 'pricing' && design === 3 ? PRICING_ROW_CTA
+    : f.def ? defSeed(f.def, themeName, design)
     : fieldDefault(f)
 }
 
