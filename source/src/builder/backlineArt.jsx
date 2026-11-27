@@ -138,7 +138,11 @@ export const GRAIN_OPACITY = { paper: 0.75, olive: 0.175, moss: 0.18, mustard: 0
 // header's flipped foot, which lies over the photograph, the ink its olive wash reads as there (`#232310` on the master; a fixed colour, so an
 // uploaded photograph keeps the seeded one's .18).
 //
-// A tear strip. `colour` is the neighbour band's ground.
+// A tear strip. `colour` is the neighbour band's ground, and `grain` / `tile` are the band's own tile and its `u(192)` (JP-191): the strip
+// carries the same `BacklineGrain` tile as the band above it, at `STRIP_GRAIN`'s opacity for its ground, or the flat body read as a stripe of
+// another shade over every seam. The fibre fringe is drawn above the layer, in a second svg, and stays flat. The layer is an HTML box cut to
+// the torn body (`clip-path`, the body again in the box's own unit square), not an SVG pattern inside the strip: the svg stretches to a window wider than 1440 (`preserveAspectRatio="none"`) and would stretch a pattern with it, where this tile stays
+// square, and WebKit applies no CSS filter (the olive's invert) to a shape inside an svg.
 // `id` makes the shadow's filter unique (the caller passes a `useId()`), `flip` turns it to the foot of a band
 // (the contour mirrored in y, the strip standing under the section it tears into).
 // each ground's fringe: the stroke's width and the frames' own fibre colour, read off the tear rasters (every one at alpha .82)
@@ -146,18 +150,19 @@ const TEAR_FRINGE = {
   paper: { w: 10, c: '#F7F8EF' }, mustard: { w: 11, c: '#F2F0D2' }, moss: { w: 12, c: '#EBE9CE' }, olive: { w: 13, c: '#797B5A' },
 }
 const TEAR_FIBRE_ALPHA = 0.82
+// The strip's grain opacity per ground, quieter than its band's (`GRAIN_OPACITY`): the strip always shows the tile's top 88 px, one of its stronger
+// zones, where the band's opacity read sd 5.3 on paper, 4.5 on olive and 5.5 on moss and mustard. Each lands on the frames' own strips: paper 3.3,
+// olive 3.8 to 4.2, moss 3.7 to 3.8, mustard 3.4.
+const STRIP_GRAIN = { paper: 0.47, olive: 0.157, moss: 0.123, mustard: 0.172 }
 // `a` over `b` at `t`, both `#RRGGBB`
 const mixHex = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(t * parseInt(a.slice(i, i + 2), 16) + (1 - t) * parseInt(b.slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('')
-export function BacklineTear({ tear = 'head', colour, ground = 'olive', below = '#EAECD7', height = 88, shadow = true, flip = false, id = 'bl-tear', style, ...rest }) {
+export function BacklineTear({ tear = 'head', colour, ground = 'olive', below = '#EAECD7', grain, tile, height = 88, shadow = true, flip = false, id = 'bl-tear', style, ...rest }) {
   const edge = BACKLINE_TEARS[tear] ?? BACKLINE_TEARS.head
   const body = edge + 'L1440 0L0 0Z'
   const fringe = TEAR_FRINGE[ground]
-  return (
-    <svg
-      viewBox="0 0 1440 88" preserveAspectRatio="none" aria-hidden="true"
-      style={{ display: 'block', width: '100%', height, overflow: 'visible', pointerEvents: 'none', transform: flip ? 'scaleY(-1)' : undefined, ...style }}
-      {...rest}
-    >
+  const box = { viewBox: '0 0 1440 88', preserveAspectRatio: 'none' }
+  const under = (
+    <svg {...box} style={{ display: 'block', width: '100%', height: '100%', overflow: 'visible' }}>
       {shadow && (
         <>
           <defs>
@@ -167,9 +172,25 @@ export function BacklineTear({ tear = 'head', colour, ground = 'olive', below = 
         </>
       )}
       <path d={body} fill={colour} />
+      <clipPath id={id + '-g'} clipPathUnits="objectBoundingBox"><path d={body} transform={`scale(${1 / 1440} ${1 / 88})`} /></clipPath>
+    </svg>
+  )
+  const over = (
+    <svg {...box} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
       <clipPath id={id + '-c'}><path d={body} /></clipPath>
       <path d={edge} fill="none" stroke={mixHex(fringe.c, below, TEAR_FIBRE_ALPHA)} strokeWidth={fringe.w} strokeLinejoin="round" clipPath={`url(#${id}-c)`} />
     </svg>
+  )
+  return (
+    <div
+      aria-hidden="true"
+      style={{ position: 'relative', width: '100%', height, pointerEvents: 'none', transform: flip ? 'scaleY(-1)' : undefined, ...style }}
+      {...rest}
+    >
+      {under}
+      {grain && <BacklineGrain src={grain} size={tile} tone={ground} opacity={STRIP_GRAIN[ground]} style={{ clipPath: `url(#${id}-g)` }} />}
+      {over}
+    </div>
   )
 }
 

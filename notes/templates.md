@@ -811,14 +811,18 @@ The frames bind no variables (each section's only fill is a grain raster), so ev
   band above), an 88 px strip in the neighbour's colour with a pale fibre fringe and a soft shadow, both stroked with round joins. The fringe
   is set by the strip's own `ground`: 10 units wide on paper, 11 on mustard, 12 on moss and 13 on olive (the clip shows half), in the frames'
   fibre colour (`#F7F8EF`, `#F2F0D2`, `#EBE9CE`, `#797B5A`) painted opaque as .82 of it over `below`, the band under the tear (each section
-  passes `s.bg`; the header's flipped foot, over the photograph, passes ink `#23240F`). The strip's paper side is one flat colour. The bio
-  draws no tear of its own.
+  passes `s.bg`; the header's flipped foot, over the photograph, passes ink `#23240F`). **The strip carries the band's grain** (JP-191,
+  2026-11-27): `BacklineTear` takes `grain` and `tile` (the band's `u(192)`) and lays a `BacklineGrain` of its ground over its body, cut to
+  the contour by a `clip-path` in the box's unit square, at `STRIP_GRAIN` (paper .47, olive .157, moss .123, mustard .172: quieter than the
+  band's `GRAIN_OPACITY`, tuned to the frames' strips, sd 3.3 to 4.2). The fibre fringe is a second svg above the layer and stays flat. It is an HTML layer, not an SVG pattern, so the tile stays square where the svg
+  stretches to a window wider than 1440, and the olive's CSS invert works in WebKit. **A new tear passes both props**, or it draws flat.
+  The bio draws no tear of its own.
 - **Grain on every band but the hero**, one tile under `overlay`, drawn at 192 **frame** px (every call passes `size={u(192)}`; the tile is
   one raster px to a frame px) and **inverted on the olive tone**, whose flecks are light in the frames (`GRAIN_OPACITY`: paper .75, olive
   .175, moss .18, mustard .28). It is calibrated to the frames' standard deviation, and carries none of their soft mottle. **The tile's
   strength varies across its own 192 px**, so measure it over many blocks, never over one narrow gutter.
 - **Known gaps against the frames** (the plan's *The tear and grain fixes*): the frames' fibres are streaked and fade softly on their inner
-  side, where ours are an even band; **the strip above each tear has no grain** (a trial is waiting on the user's word); the gallery's film
+  side, where ours are an even band; the strip's tile restarts at the strip's top, so its phase does not meet the band above; the gallery's film
   strip, nearly flat in the frame (sd 0.6), still carries grain (sd 1.7); and the small hand-set card grains (.5 on paper cards, .29 on the
   two dark cards) were not retuned for the frame-size tile. **The tear contours themselves are within 0.75 px** of the frames' own rasters
   (nine seams at 1440; the calendar, form and footer at 768 and 390 too).

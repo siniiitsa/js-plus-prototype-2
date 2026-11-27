@@ -34,6 +34,16 @@ Each session ends with a commit and a paste-ready prompt for the next one, then 
 
 ## Session 1: rendering bugs (measure first, no guessed constants)
 
+**Done 2026-11-27.** The baseline for every session's digest is **`dc4d5b5`** (serve it from a git worktree on a free port).
+
+- **JP-181:** the cause was the ticket mask. Its 10 px corner bites cut the corners off the CSS border. The bites are now the open row's alone, and the closed rows draw the frame's inset outline (`blRowDash`, `bb54049`). An SVG path following the notches, as proposed below, was not needed: the frame's outline has no notches.
+- **JP-191:** the strip now carries the band's grain tile as an HTML layer clipped to the torn body, with the fibre fringe drawn flat above it (`notes/templates.md`, *Backline*). Its opacity per ground is its own (`STRIP_GRAIN`: paper .47, olive .157, moss .123, mustard .172), tuned to the frames' strips. At 1440 the sd reads 3.3 on paper (frame 3.3), 4.0 on olive (3.8 to 4.2), 3.8 on moss (3.7 to 3.8) and 3.5 on mustard (3.4); 390 and 768 are within 0.2, and 1900 within 0.2 (no stretch). At the band's own opacity the strip read 4.5 to 5.5, stronger than the frames. The strip trial was never approved. The user asked for this version to be committed (2026-11-27) and has not commented on its look. `stash@{0}` is superseded and has not been dropped. Left: the tile's phase restarts at the strip's top, and the strip is a little quieter than its band, as in the frames.
+
+- **Checks.** Digest, all nine themes, `bb54049` against JP-191's first version: themes 0 to 7 have no differing render. Theme 8 re-digested on the final version: 39 of 144 renders differ, all layout 1 of the sections with a tear, and the only changed rows are the tear's own elements. JP-181 is outside that comparison; its diff from `dc4d5b5` is inside `BacklineGallery` and its own helper `blRowDash`. `limits.mjs --themes=8 --designs=0 --check`, the 11 sections with a tear, each with its recorded flags: 0 failing; `--seeds` 0 over. `inline-probe`, `focus-probe --prime` and `photo-probe` over the whole page at 1440 and 768: PASS (`photo-probe --blank` and `--drop` on the header: PASS). Olive and paper strips snapshotted in the system WebKit (before the fringe moved above the grain, plus the olive gallery seam after).
+
+The text below is the brief as approved.
+
+
 - **JP-181, gallery dashed rows** (`BacklineGallery`). Reading the code shows no cause. Reproduce on the published tab at 1440, then switch off the `blNotchMask` mask and then the row rotation to isolate it. If the mask is the cause, draw the dashed outline as an SVG path that follows the notches. Check 768 and 390.
 - **JP-191, flat strip above each tear.** Start from `stash@{0}` (*strip-grain trial*; it applies cleanly). It was never approved, and has two recorded faults to fix before keeping it:
   - The grain stretches in windows wider than 1440, because the SVG uses `preserveAspectRatio="none"`. Try the grain as a CSS layer masked to the tear's shape, with the tile at `u(192)`. This also keeps the olive invert working in WebKit.

@@ -2676,7 +2676,7 @@ function BacklineHero({ s, menu }) {
             frames are the same contour cropped from the left at 1:1, not squeezed (backlineArt.jsx), so a narrow tear is 1440 frame px wide */}
         <div style={{ position: 'absolute', left: `calc(-1 * ${s.surplus})`, right: `calc(-1 * ${s.surplus})`, bottom: u(-1), height: u(BL_TEAR), pointerEvents: 'none' }}>
           <BacklineTear
-            tear="head" ground="paper" colour={paper.bg} below="#23240F" flip id={tearId.replace(/:/g, '')} height={u(BL_TEAR)}
+            tear="head" ground="paper" grain={s.backlineGrain} tile={u(192)} colour={paper.bg} below="#23240F" flip id={tearId.replace(/:/g, '')} height={u(BL_TEAR)}
             style={dev === 'desktop' ? undefined : { width: u(1440), maxWidth: 'none' }}
           />
         </div>
@@ -8176,7 +8176,7 @@ function BacklineMedia({ s, m }) {
       {/* the torn head: the bio's paper, the media's own contour, 1 px above the band as the frame stands it; a narrow frame is the same contour cropped from the left at 1:1 */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="media" ground="paper" colour={paper.bg} below={s.bg} id={tearId} height={u(88)}
+          tear="media" ground="paper" grain={s.backlineGrain} tile={u(192)} colour={paper.bg} below={s.bg} id={tearId} height={u(88)}
           style={desk ? undefined : { width: u(1440), maxWidth: 'none' }}
         />
       </div>
@@ -12689,7 +12689,7 @@ function BacklinePricing({ s, g }) {
       {/* the torn head: the map's moss, the pricing's own contour, 1 px above the band as the frame stands it. The moss fibres are nearly as pale as the paper they lie over (the tear raster's `#EBE9CE`, about 230 against the body's 151). */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="pricing" ground="moss" colour={O[3].bg} below={s.bg} id={tearId} height={u(88)}
+          tear="pricing" ground="moss" grain={s.backlineGrain} tile={u(192)} colour={O[3].bg} below={s.bg} id={tearId} height={u(88)}
           style={s.narrow ? { width: u(1440), maxWidth: 'none' } : undefined}
         />
       </div>
@@ -19114,7 +19114,7 @@ function BacklineGallery({ s, g }) {
       {/* the torn head: the media's olive, the gallery's own contour, 1 px above the band as the frame stands it; a narrow frame is the same contour cropped from the left at 1:1 */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="gallery" ground="olive" colour={s.onScheme[2].bg} below={s.bg} id={tearId} height={u(88)}
+          tear="gallery" ground="olive" grain={s.backlineGrain} tile={u(192)} colour={s.onScheme[2].bg} below={s.bg} id={tearId} height={u(88)}
           style={desk ? undefined : { width: u(1440), maxWidth: 'none' }}
         />
       </div>
@@ -19329,7 +19329,7 @@ function BacklineRepertoire({ s, g }) {
       {/* the torn head: the gallery's paper, the repertoire's own contour, 1 px above the band as the frame stands it; a narrow frame is the same contour cropped from the left at 1:1 */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="repertoire" ground="paper" colour={paper.bg} below={s.bg} id={tearId} height={u(88)}
+          tear="repertoire" ground="paper" grain={s.backlineGrain} tile={u(192)} colour={paper.bg} below={s.bg} id={tearId} height={u(88)}
           style={s.narrow ? { width: u(1440), maxWidth: 'none' } : undefined}
         />
       </div>
@@ -22376,7 +22376,7 @@ function BacklineCalendar({ s, g }) {
       {/* the torn head: the paper above, the repertoire's contour rotated (`BACKLINE_TEARS.calendar`), 1 px above the band as the frame stands it; a narrow frame is the same contour cropped from the left at 1:1 */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="calendar" ground="paper" colour={paper.bg} below={s.bg} id={tearId} height={u(88)}
+          tear="calendar" ground="paper" grain={s.backlineGrain} tile={u(192)} colour={paper.bg} below={s.bg} id={tearId} height={u(88)}
           style={s.narrow ? { width: u(1440), maxWidth: 'none' } : undefined}
         />
       </div>
@@ -25865,7 +25865,7 @@ function BacklineMap({ s, g }) {
       {/* the torn head: the repertoire's olive, the map's own contour (the form's window, shifted, and a traced tail), 1 px above the band as the frame stands it */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="map" ground="olive" colour={s.onScheme[2].bg} below={s.bg} id={tearId} height={u(88)}
+          tear="map" ground="olive" grain={s.backlineGrain} tile={u(192)} colour={s.onScheme[2].bg} below={s.bg} id={tearId} height={u(88)}
           style={s.narrow ? { width: u(1440), maxWidth: 'none' } : undefined}
         />
       </div>
@@ -30313,7 +30313,7 @@ function BacklineTestimonials({ s, g }) {
       {/* the torn head: the paper above, the repertoire's contour rotated (`BACKLINE_TEARS.testimonials`), 1 px above the band as the frame stands it; a narrow frame is the same contour cropped from the left at 1:1 */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="testimonials" ground="paper" colour={paper.bg} below={s.bg} id={tearId} height={u(88)}
+          tear="testimonials" ground="paper" grain={s.backlineGrain} tile={u(192)} colour={paper.bg} below={s.bg} id={tearId} height={u(88)}
           style={s.narrow ? { width: u(1440), maxWidth: 'none' } : undefined}
         />
       </div>
@@ -33603,7 +33603,7 @@ function BacklineForm({ s, g }) {
       {/* the torn head: the calendar's olive above, the `form` contour (r 0.996 against this master's own raster at no shift); a narrow frame is the same contour cropped from the left at 1:1 */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="form" ground="olive" colour={olive.bg} below={s.bg} id={tearId} height={u(88)}
+          tear="form" ground="olive" grain={s.backlineGrain} tile={u(192)} colour={olive.bg} below={s.bg} id={tearId} height={u(88)}
           style={s.narrow ? { width: u(1440), maxWidth: 'none' } : undefined}
         />
       </div>
@@ -37058,7 +37058,7 @@ function BacklineFooter({ s }) {
       {/* the torn head: the testimonials' mustard, the footer's own contour (`BACKLINE_TEARS.footer`), 1 px above the band as the frame stands it and painted over the copy as the frame paints it; a narrow frame is the same contour cropped from the left at 1:1. `data-seam` tells `limits.mjs` its box is no collision for the name under it */}
       <div data-seam="" style={{ position: 'absolute', left: 0, right: 0, top: u(-1), height: u(88), pointerEvents: 'none' }}>
         <BacklineTear
-          tear="footer" ground="mustard" colour={s.onScheme[4].bg} below={s.bg} id={tearId} height={u(88)}
+          tear="footer" ground="mustard" grain={s.backlineGrain} tile={u(192)} colour={s.onScheme[4].bg} below={s.bg} id={tearId} height={u(88)}
           style={s.narrow ? { width: u(1440), maxWidth: 'none' } : undefined}
         />
       </div>
