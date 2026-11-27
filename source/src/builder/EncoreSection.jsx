@@ -18944,6 +18944,18 @@ const BACKLINE_GALLERY = {
   mobile: { fw: 390, top: 67, side: 24, gap: 28, h2: 40, rowH: 57, rowT: 29, figH: 246, boxH: 245.516, stripH: 77, tile: 41, backL: 11, backR: 11, backGap: 19 },
 }
 const BL_ROW_TURN = [-1, 0.6, -0.4, 0.8]   // the rows' CSS turns, top to bottom (Figma's rotation, negated)
+// A closed source row's dashed outline (JP-181), measured off the frame's own raster (1:5960): 5.5 in from the row's box, each edge
+// stopping 5 short of the corners, dashes 3 on and 2 off. Four background layers, so it follows a row that grows.
+const blRowDash = (ink, u) => {
+  const edge = (a) => `repeating-linear-gradient(${a}, ${ink} 0 ${u(3)}, transparent ${u(3)} ${u(5)})`
+  const run = `calc(100% - ${u(10)})`
+  return {
+    position: 'absolute', inset: u(5.5), pointerEvents: 'none', backgroundRepeat: 'no-repeat',
+    backgroundImage: [edge('90deg'), edge('90deg'), edge('180deg'), edge('180deg')].join(', '),
+    backgroundPosition: `${u(5)} 0, ${u(5)} 100%, 0 ${u(5)}, 100% ${u(5)}`,
+    backgroundSize: `${run} 1px, ${run} 1px, 1px ${run}, 1px ${run}`,
+  }
+}
 function BacklineGallery({ s, g }) {
   const { at, marked, strip, go, srcRows, srcAct, video, player } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
@@ -18985,7 +18997,8 @@ function BacklineGallery({ s, g }) {
   )
   const notch = blNotchMask(u(10))
 
-  // The rows: an open ink bar and three dashed outlines, each a ticket with its corners bitten out by a 10 px quarter circle.
+  // The rows: an open ink bar, a ticket with its corners bitten out by a 10 px quarter circle, and three closed rows, each an inset dashed
+  // outline (`blRowDash`). The bite is the filled bar's alone: masked over an outline it cut every corner away and left four loose strokes.
   const rows = (
     <div style={col(u(10))}>
       {srcRows.map(({ g: r, i }, n) => {
@@ -18993,10 +19006,11 @@ function BacklineGallery({ s, g }) {
         const Tag = link?.href ? 'a' : 'div'
         return (
           <Tag key={i} {...link} style={{
-            ...row(u(16)), boxSizing: 'border-box', minHeight: u(P.rowH), padding: `0 ${u(22)}`, textDecoration: 'none', transform: `rotate(${BL_ROW_TURN[n % 4]}deg)`,
-            background: r.on ? ink : 'transparent', border: r.on ? 'none' : `1px dashed ${ink}`, color: r.on ? cream : ink, cursor: link ? 'pointer' : undefined,
-            maskImage: notch, maskComposite: 'intersect', WebkitMaskImage: notch, WebkitMaskComposite: 'source-in',
+            ...row(u(16)), position: 'relative', boxSizing: 'border-box', minHeight: u(P.rowH), padding: `0 ${u(22)}`, textDecoration: 'none',
+            transform: `rotate(${BL_ROW_TURN[n % 4]}deg)`, background: r.on ? ink : 'transparent', color: r.on ? cream : ink, cursor: link ? 'pointer' : undefined,
+            ...(r.on ? { maskImage: notch, maskComposite: 'intersect', WebkitMaskImage: notch, WebkitMaskComposite: 'source-in' } : null),
           }}>
+            {!r.on && <span aria-hidden style={blRowDash(ink, u)} />}
             <span data-inline={i === 0 ? 'sourceLabel' : undefined} style={{
               flex: 1, ...wrap, fontFamily: s.display, fontWeight: 400, fontSize: u(P.rowT), lineHeight: 1, letterSpacing: '-0.045em', textTransform: 'lowercase',
             }}>{r.label}</span>
