@@ -37,6 +37,9 @@ const PROBES = [
   { name: 'header.align=centre', cats: ['header'], param: 'cj', value: { align: 'centre' } },
   { name: 'header.tags', cats: ['header'], param: 'cj', value: { tags: Z } },
   { name: 'header.showTags=hide', cats: ['header'], param: 'cj', value: { showTags: 'hide' } },
+  // Backline's layout-1 next-stop line (JP-175), and the artist photo, which its polaroid draws (JP-176).
+  { name: 'header.nextStop', cats: ['header'], param: 'cj', value: { nextStop: Z } },
+  { name: 'header.avatar', cats: ['header'], param: 'cj', value: { avatar: 'https://example.test/zz.jpg' } },
   // Backline's layout-1 release ticket (2026-11-27).
   { name: 'header.showRelease=hide', cats: ['header'], param: 'cj', value: { showRelease: 'hide' } },
   ...['releaseKicker', 'releaseTitle', 'releaseEdition', 'releaseFoot', 'releaseFormat', 'releaseNo']

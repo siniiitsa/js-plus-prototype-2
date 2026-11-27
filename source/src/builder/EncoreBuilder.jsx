@@ -57,7 +57,7 @@ import {
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   FOOTER_LINKS, FOOTER_TARGETS, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
-  TESTI_HEADING_2, CARD_LINE_3, RELEASE_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
+  TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
@@ -981,6 +981,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // JP-061 — the layout-3 portrait card's line under the name, the kicker's
   // seat in Retro's polaroid. Uncased, as the four above.
   vm.cardLine = cv('cardLine', CARD_LINE_3)
+  // Backline's layout-1 next-stop line (JP-175), the header's own: uncased, '' (not drawn, pin and all) when emptied.
+  vm.nextStop = cat === 'header' ? String(cv('nextStop', NEXT_STOP_BACKLINE)).trim() : ''
   // Backline's layout-1 release ticket, the header's own: uncased (the frame's casing is CSS), each line dropped
   // when emptied, and `null` when it is hidden or every line is empty.
   vm.release = null

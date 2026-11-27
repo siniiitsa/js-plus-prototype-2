@@ -296,6 +296,17 @@ export function BacklineBarcode({ ink, size, dot = false, dotR = 3.4, style, ...
   )
 }
 
+// The map pin before the hero's next-stop line (1:5570, 11 x 14): the drop in the line's own colour, its eye in the frame's
+// near-black. `size` is the 11 px width (a CSS length): the height follows the 11 : 14 box.
+export function BacklinePin({ ink, eye = '#0E0D0C', size, style, ...rest }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 11 14" fill="none" style={{ display: 'block', width: size, height: `calc(${size} * 14 / 11)`, pointerEvents: 'none', ...style }} {...rest}>
+      <path d="M5.5 0C6.959 0 8.358 0.579 9.389 1.611C10.421 2.642 11 4.041 11 5.5C11 9.6 5.5 14 5.5 14C5.5 14 0 9.6 0 5.5C0 4.041 0.579 2.642 1.611 1.611C2.642 0.579 4.041 0 5.5 0Z" fill={ink} />
+      <circle cx="5.5" cy="5.5" r="2" fill={eye} />
+    </svg>
+  )
+}
+
 // The hand-drawn strike (the media's lit row, 1:5783: two brush strokes in the mustard, 266.27 x 6.59 over a 17-letter title). The frame
 // sizes it in ems of the title (8.876 em for 17 letters = 0.502 em a letter + 0.342 em, standing 0.17 em left of the first letter), so a
 // caller gives `width` as a CSS length computed from the title's length; the height follows the 266.27 : 6.59 box.

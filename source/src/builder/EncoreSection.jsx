@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
+import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Star, Plus, X, Search, User,
@@ -2551,18 +2551,24 @@ function HeadlinerHero({ s, menu }) {
 // width (desktop is the frame x 0.82 on the 1180 canvas by that alone). The photograph, wash, scrim and tear hang off the root, not the
 // stage, so a published window wider than the frame carries them to its edges.
 //
-// Not drawn (call 1 A, 2026-11-24): the wordmark and six inline links, `NEXT STOP · …`, the polaroid avatar, the act type and location
-// beside it. `foot` is the chip row's foot above the hero's foot (136 / 109 / 82, read off the three frames: the name's box ends 18 above
-// the chips and the stack is anchored at the foot, so a longer name grows upward). The release ticket (call 2, reopened 2026-11-27) leads
-// that stack, `ticket.gap` over the name (the room the frames give the polaroid's row), so at the seed it stands on the frame's own spot
-// and a longer name or more chips push it up rather than run under it. The two dot colours are the frames' own: the 1440 master sets it
-// `sem/tag/7/bg` (the olive of the wash), the 768 and 390 masters the mustard.
+// Not drawn (call 1 A, 2026-11-24): the wordmark and six inline links. The rest of that call's header list is drawn since 2026-11-27:
+// the release ticket (call 2), and the next-stop line, the polaroid avatar and the act type and location beside it (JP-175, JP-176).
+// `foot` is the chip row's foot above the hero's foot (136 / 109 / 82, read off the three frames: the name's box ends 18 above the chips and
+// the stack is anchored at the foot, so a longer name grows upward). The ticket and the polaroid's row lead that stack, so at the seed both
+// stand on the frames' own spots and a longer name or more chips push them up rather than run under them. The ticket's foot is
+// `ticket.gap` over the name's box: the 96 row, the 18 under it, and what is left between ticket and row (0, 0 and 11). The next-stop line
+// is not in the stack: it hangs at y 108, under the bar, at all three widths.
+// `lift` (JP-177) raises the name alone, in its own ems: the 768 and 390 frames set the name's text node 7.94 and 3.87 px above its
+// heading box (0.0635 em of 125 and of 61), and the box, which the chips and the row are laid against, is where the build already stood.
+// The two dot colours are the frames' own: the 1440 master sets it `sem/tag/7/bg` (the olive of the wash), the 768 and 390 masters the
+// mustard.
 const BACKLINE_HERO = {
-  desktop: { fw: 1440, h: 975.297, gut: 48.96, foot: 136, name: 201.6, ticket: { w: 460, gap: 114, title: 38, eyebrow: 13, tape: 174.8, side: 'flex-end' } },
-  tablet: { fw: 768, h: 914.4375, gut: 26.11, foot: 109, name: 125, ticket: { w: 460, gap: 114, title: 34, eyebrow: 13, tape: 174.8, side: 'flex-start' } },
-  mobile: { fw: 390, h: 880, gut: 24, foot: 82, name: 61, ticket: { w: 342, gap: 125, title: 31, eyebrow: 12, tape: 130, side: 'flex-start' } },
+  desktop: { fw: 1440, h: 975.297, gut: 48.96, foot: 136, name: 201.6, lift: 0, ticket: { w: 460, gap: 114, title: 38, eyebrow: 13, tape: 174.8, side: 'flex-end' } },
+  tablet: { fw: 768, h: 914.4375, gut: 26.11, foot: 109, name: 125, lift: 0.0635, ticket: { w: 460, gap: 114, title: 34, eyebrow: 13, tape: 174.8, side: 'flex-start' } },
+  mobile: { fw: 390, h: 880, gut: 24, foot: 82, name: 61, lift: 0.0635, ticket: { w: 342, gap: 125, title: 31, eyebrow: 12, tape: 130, side: 'flex-start' } },
 }
-const BL_STACK_GAP = 18   // the name's box over the chips, and the least the ticket can stand over the name
+const BL_STACK_GAP = 18   // the name's box over the chips, and the polaroid's row over the name's
+const BL_FACE_H = 96      // the polaroid, and so the least its row stands
 const BL_STUB = 112       // the ticket's stub, its right-hand 112
 const BL_BAR = 80       // the in-frame bar
 const BL_TEAR = 88      // the torn foot's strip
@@ -2598,7 +2604,7 @@ function BacklineTicket({ s, T, u }) {
     fontFamily: s.label, fontWeight: 700, fontSize: u(size), letterSpacing: '0.06em', textTransform: 'uppercase', overflowWrap: 'anywhere', ...extra,
   })
   return (
-    <div style={{ position: 'relative', flex: 'none', alignSelf: T.side, width: u(T.w), marginBottom: u(T.gap - BL_STACK_GAP) }}>
+    <div style={{ position: 'relative', flex: 'none', alignSelf: T.side, width: u(T.w) }}>
       <div style={{
         position: 'relative', transform: 'rotate(4deg)',
         filter: `drop-shadow(0 ${u(10)} ${u(14)} rgba(35, 36, 15, 0.22)) drop-shadow(0 ${u(1)} ${u(1)} rgba(35, 36, 15, 0.2))`,
@@ -2639,6 +2645,34 @@ function BacklineTicket({ s, T, u }) {
   )
 }
 
+// The polaroid over the name (1:5625 · 1:17436 · 1:18768): the artist's photograph in a 6 px keyline, turned 4 degrees against the
+// ticket, with the frames' two shadows, and the act type over the town beside it, 16 off. The card's paper is the bio polaroid's
+// (`BL_CARD`, which the frame's keyline samples at to the level); the frame's 16 % overlay on the photograph is not carried. The two
+// lines are the header's `kicker` and `location`, a node each so each is edited by its own text, and each is dropped when emptied.
+// An emptied photograph keeps the card, with the initials in it, so the slot can still be filled. `Photo`'s own placeholder tints
+// are the dark ground's and vanish on this card, so the slot states the card's ink and a faint ground of it.
+function BacklineFace({ s, u }) {
+  return (
+    <div style={{ ...row(u(16)), flex: 'none', alignSelf: 'flex-start', maxWidth: '100%', minHeight: u(BL_FACE_H) }}>
+      <div style={{
+        position: 'relative', flex: 'none', width: u(84), height: u(BL_FACE_H), boxSizing: 'border-box', padding: u(6), background: BL_CARD,
+        transform: 'rotate(-4deg)', boxShadow: `0 ${u(14)} ${u(26)} ${u(-16)} rgba(${BL_INK}, 0.55), 0 ${u(1)} ${u(1)} 0 rgba(${BL_INK}, 0.18)`,
+      }}>
+        <Photo s={s} avatar initialsSize={22} ink={`rgb(${BL_INK})`} style={{ background: `rgba(${BL_INK}, 0.1)` }} />
+      </div>
+      {(s.kicker || s.location) && (
+        <div style={{
+          minWidth: 0, fontFamily: s.label, fontWeight: 700, fontSize: u(14), lineHeight: u(17.5), letterSpacing: '0.06em',
+          textTransform: 'uppercase', overflowWrap: 'anywhere',
+        }}>
+          {s.kicker && <div>{s.kicker}</div>}
+          {s.location && <div>{s.location}</div>}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function BacklineHero({ s, menu }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = BACKLINE_HERO[dev]
@@ -2656,6 +2690,8 @@ function BacklineHero({ s, menu }) {
     margin: 0, fontFamily: s.display, fontWeight: 400, color: cream, textTransform: 'lowercase',
     fontSize: fitSz(s, u(P.name), s.dispXl), lineHeight: BL_NAME_LH, letterSpacing: BL_TRACK,
     overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
+    // JP-177: drawn over its box, not moved with it, so nothing else in the stack shifts.
+    position: P.lift ? 'relative' : undefined, top: P.lift ? `-${P.lift}em` : undefined,
   }
   return (
     <div style={{
@@ -2688,9 +2724,22 @@ function BacklineHero({ s, menu }) {
           <HeadlinerBurger color={cream} menu={menu} u={u} />
           <BacklinePill s={s} to={s.bookTo} u={u} />
         </div>
-        {/* the name and the chips, anchored at the foot so a longer name grows upward */}
+        {/* the next stop (JP-175), as wide as its words, so the photograph beside it still takes a click */}
+        {s.nextStop && (
+          <div style={{ position: 'absolute', left: u(P.gut), top: u(108), width: 'max-content', maxWidth: u(P.fw - 2 * P.gut), display: 'flex', alignItems: 'flex-start', gap: u(8) }}>
+            <BacklinePin ink={cream} size={u(11)} style={{ flex: 'none', marginTop: u(0.47) }} />
+            <span style={{
+              minWidth: 0, fontFamily: s.label, fontWeight: 700, fontSize: u(13), lineHeight: u(14.95), letterSpacing: '0.06em',
+              textTransform: 'uppercase', overflowWrap: 'anywhere',
+            }}>{s.nextStop}</span>
+          </div>
+        )}
+        {/* the ticket, the polaroid's row, the name and the chips, anchored at the foot so a longer name grows upward */}
         <div style={{ position: 'absolute', left: u(P.gut), right: u(P.gut), bottom: u(P.foot), ...col(u(BL_STACK_GAP)) }}>
-          {s.release && <BacklineTicket s={s} T={P.ticket} u={u} />}
+          <div style={col(u(P.ticket.gap - BL_FACE_H - BL_STACK_GAP))}>
+            {s.release && <BacklineTicket s={s} T={P.ticket} u={u} />}
+            <BacklineFace s={s} u={u} />
+          </div>
           <h1 style={nameStyle}>
             {title.slice(0, cut)}
             <span style={{ whiteSpace: 'nowrap' }}>

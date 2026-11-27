@@ -2999,6 +2999,9 @@ export const TESTI_HEADING_3 = 'Experiences.'
 // Retro's polaroid prints the kicker in that seat. The line is the artist's
 // copy, not the bio's `since`.
 export const CARD_LINE_3 = 'Performing since 2021'
+// Backline's layout-1 next-stop line under the bar (JP-175, call 1 A reopened, 2026-11-27): the frame's words, a field of
+// its own, since it claims a date and a venue. It is not read off the events map: the artist types it.
+export const NEXT_STOP_BACKLINE = 'Next stop · Gorilla, Manchester · 30.08'
 // Backline's layout-1 release ticket (plans/backline/layout-1.md, call 2 reopened, 2026-11-27): the frame's own
 // words, each a field of its own, since every one is a claim about the artist's release. The barcode is art. The
 // title's two runs are two fields: the frame sets the second in the olive on a line of its own.
@@ -3298,9 +3301,8 @@ export const FIELDS = {
   header: [
     { k: 'image',     l: 'Background photo', type: 'image', aspect: [16, 9],
       hint: 'Fills the header behind the type.' },
-    // Backline's layout 1 draws no portrait (the polaroid was removed, call 2): measured 2026-11-24, the avatar
-    // moves layouts 2-4 only (a template this `in` does not name reads it everywhere, as before).
-    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1], in: { Backline: [1, 2, 3] },
+    // No `in`: every layout reads it. Backline's layout 1 draws it as the polaroid over the name (JP-176, 2026-11-27).
+    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1],
       hint: 'The portrait card and the small round avatar.' },
     // Kicker and Location are the artist's role and home town, so they also
     // reach the bio, the booking calendar, the enquiry form and the events map
@@ -3324,8 +3326,9 @@ export const FIELDS = {
       // rows of the designs that stopped have no cap either: `identityCap` reads
       // this entry without asking `in`, and a cap here would still tighten the
       // bio's hosted box.
-      in: { Retro: [2, 5], '*': [] },
-      chars: { Retro: [null, null, 17, null, null, 39] },
+      // Backline's layout 1 is the exception (JP-176, 2026-11-27): it prints both beside the polaroid.
+      in: { Retro: [2, 5], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, 17, null, null, 39], Backline: [31] },
       hint: 'Your role.' },
     // The layout-3 portrait card's line under the name (JP-061): the card's
     // own copy, so the kicker is not seeded apart there and the bio's Current
@@ -3372,8 +3375,8 @@ export const FIELDS = {
     { k: 'location',  l: 'Location',         d: 'Manchester, UK', shared: true,
       // Header-nav ticket (2026-11-11): no header layout but Retro's 6 prints it
       // any more (layouts 1–4 lost the line, layout 2 its place card and rail).
-      in: { Retro: [5], '*': [] },
-      chars: { Retro: [null, null, null, null, null, 42] },
+      in: { Retro: [5], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, null, null, null, 42], Backline: [31] },
       hint: 'Where you are based.' },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
@@ -3417,6 +3420,11 @@ export const FIELDS = {
     { k: 'showTags',  l: 'Tags',        type: 'select', d: 'show', opts: SHOW_HIDE_TAGS, shared: true,
       in: { Retro: [0, 2, 3, 4, 5], Lime: [0, 2, 3], Grunge: [0, 2, 3], Editorial: [0, 2, 3], Pop: [0, 2, 3], Lattice: [0, 2, 3], Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3] },
       hint: 'Show or hide the tag chips wherever they are printed.' },
+    // Backline's layout-1 next-stop line (NEXT_STOP_BACKLINE). Emptied, neither it nor its pin is drawn. Its cap, and the kicker's
+    // and location's 31 beside the polaroid: `limits.mjs header --themes=8 --designs=0 --upright --extra-lines=releaseTitle`
+    // (2026-11-27; 390 binds all three, each held to the frame's one line).
+    { k: 'nextStop',       l: 'Next stop', d: NEXT_STOP_BACKLINE, in: { Backline: [0], '*': [] }, chars: 45,
+      hint: 'The line under the menu button, such as your next gig. It does not follow the events map. Left empty, it is not drawn.' },
     // Backline's layout-1 release ticket (RELEASE_BACKLINE). Emptied, a line is not drawn; hidden, or with all
     // six emptied, there is no ticket. Caps: `limits.mjs header --themes=8 --designs=0 --upright
     // --extra-lines=releaseTitle` (2026-11-27; 390 binds all but the number; the title may take one more line,
@@ -4838,8 +4846,6 @@ export const INLINE_OFF = {
   'Headliner.0.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Headliner.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   'Backline.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
-  'Backline.0.header.kicker': 'not drawn: the layout-1 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
-  'Backline.0.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
