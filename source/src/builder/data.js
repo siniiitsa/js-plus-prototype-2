@@ -3022,6 +3022,13 @@ export const STAMP_KEYS = Object.keys(STAMP_BACKLINE)
 // Backline's layout-1 player ticket (JP-179): the frame's labels. The track's number after the side label is not one of
 // them: it is the cued track's place, which BacklineMedia computes.
 export const PLAYER_BACKLINE = { nowLabel: 'Now playing', sideLabel: 'Side A', trackLabel: 'Track', ticketNo: 'No. 000227' }
+// Backline's layout-1 setlist card (JP-182): the boxed stamp and the line under the songs. The card's head names the artist,
+// so it is composed, copyrightOf()'s shape: sectionVm resolves a typed one ahead of it, and fieldSeed mirrors both.
+export const SETLIST_BACKLINE = { sideStamp: 'Side A / Side B', encore: 'encore: whatever they shout loudest' }
+export const setlistHeadOf = (name) => `Setlist — ${name} — Gorilla, MCR`
+// Backline's layout-1 pricing ticket (JP-185): the words of each card's top row. The package's name follows the first, and its
+// number, its place in the whole list, follows the second: BacklinePricing prints both, so neither is part of a field.
+export const TICKET_BACKLINE = { admitLabel: 'Admit one', noLabel: 'No.' }
 // Layout 4's heads, each its composed page's own wrapper head over the section
 // (QA, 2026-09-15): the Book Us panel (964:72839), the gallery's column
 // (964:72784), the map band (964:72827) and the testimonials sheet — and the
@@ -3728,8 +3735,8 @@ export const FIELDS = {
           Paperback: [29, 16, 26, 18],
           // Headliner layout 1 measured 32 (desktop 41, tablet 32, mobile 32: a second line of the name); layouts 2-4 Grunge's.
           Headliner: [32, 34, 51, 25],
-          // Backline layout 1 measured 43 (desktop 58, tablet 44, mobile 43: the name's label line wraps at the card's content box); the rest Pop's.
-          Backline: [43, 16, 30, 18] },
+          // Backline layout 1 measured 25 (desktop 39, tablet 25, mobile 25: one line after `Admit one · ` and beside `No. 001`, JP-185; 43 while the name stood alone); the rest Pop's.
+          Backline: [25, 16, 30, 18] },
         // `num` is the first number run, the big numeral: a price of digits alone
         // sets whole in it, so it is measured apart from the total (`chars`, the
         // price with its small tail). User call, 2026-11-06. The numeral's cap is
@@ -3795,6 +3802,14 @@ export const FIELDS = {
         Headliner: [16, 41, 33, 98] },
       hint: 'Printed after the price in layouts 1, 2 and 3. Layout 4 stands it above the price '
           + 'instead, as the kind of booking being priced, and drops a leading slash.' },
+    // Backline's layout-1 ticket (JP-185, TICKET_BACKLINE): the words before each package's name and before its number,
+    // uncased (the capitals are CSS), each not drawn when emptied.
+    // Caps (limits.mjs pricing --themes=8 --designs=0 --upright, 2026-11-28): the three texts share one line. Beside the seeds the words read 19 and
+    // the number label 15; they are held to 14 and 8 so that both with a name at its 25 stay on two lines.
+    { k: 'admitLabel', l: 'Ticket words', d: TICKET_BACKLINE.admitLabel, in: { Backline: [0], '*': [] }, chars: 14,
+      hint: 'Printed at the top of every package, before its name. Left empty, only the name is printed.' },
+    { k: 'noLabel', l: 'Ticket number label', d: TICKET_BACKLINE.noLabel, in: { Backline: [0], '*': [] }, chars: 8,
+      hint: 'Printed before each package’s number, which counts its place in your list. Left empty, neither is printed.' },
     { k: 'intro',   l: 'Intro line', type: 'area', d: PRICING_INTRO_3, in: [2],
       chars: [null, null, 240],
       hint: 'A line under the heading. Layout 3 only.' },
@@ -3922,6 +3937,21 @@ export const FIELDS = {
       hint: 'Tags become the filter chips above the list. Layout 4 draws no chips: it indexes the whole list A–Z instead. '
           + 'Layout 3 groups the songs into one set per tag and shows each song’s length in place of its artist; '
           + 'the other layouts show the artist and not the length.' },
+    // Backline's layout-1 setlist card (JP-182, SETLIST_BACKLINE): its head, the boxed stamp beside it and the line under
+    // the songs, uncased (the capitals of the first two are CSS), each not drawn when emptied; the card keeps their seats.
+    // No `d` on the head: it names the artist (setlistHeadOf, in sectionVm and fieldSeed).
+    // Caps (limits.mjs repertoire --themes=8 --designs=0, 2026-11-28, 390 binding). The head reads 42 on the frame's two lines and 65 with a third
+    // (--extra-lines=setlistHead); it is held to 60 on three, the name's own extra line, because its seed is 25 characters and the name (26 beside
+    // the media's artist line, 30 beside the footer's: 51 and 55), and the panel would call a longer seed shortened, which the page never does to a
+    // seed. The section has no IDENTITY_CHARS row for the name it prints, on purpose: the head wraps a long name, since a name clamped in the middle
+    // of the line is no stem of the seed and the canvas would not open the head. The stamp reads 20 beside the seeded head; it is held to 16,
+    // since it narrows the head as it grows (both at their caps in prose take the head to four lines at 390, nothing overlapping). The encore reads 48.
+    { k: 'setlistHead', l: 'Setlist heading', in: { Backline: [0], '*': [] }, chars: 60,
+      hint: 'The line at the top of the setlist card. It starts with your name and follows it until you type your own. Left empty, it is not drawn.' },
+    { k: 'sideStamp', l: 'Setlist stamp', d: SETLIST_BACKLINE.sideStamp, in: { Backline: [0], '*': [] }, chars: 16,
+      hint: 'The boxed words at the top right of the setlist card. Left empty, the box is not drawn.' },
+    { k: 'encore', l: 'Encore line', d: SETLIST_BACKLINE.encore, in: { Backline: [0], '*': [] }, chars: 48,
+      hint: 'The line under the songs. Left empty, it is not drawn.' },
     // The mood and length share one clipped line (`repSetLine()`), so they split
     // its budget, measured together: the length takes up to 10 ("90 minutes"),
     // the mood the rest, never under its seed's 14 (session 5).
@@ -4637,6 +4667,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Headliner' && design === 0) return initialsOf(artistName)
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
+    : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
     : f.k === 'email' && cat === 'calendar' ? email
     : f.k === 'heading' && cat === 'form' && design === 2 ? formHeading3(artistName)
     : f.k === 'heading' && design === 2 && HEADING_3[cat] ? HEADING_3[cat]

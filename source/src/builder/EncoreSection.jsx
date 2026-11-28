@@ -12615,8 +12615,8 @@ function HeadlinerPricing({ s, g }) {
 // 16 characters at every width: 77.76 / 48 / 38, the last two words olive), the Solo / Trio / Band tab list at its foot-right (under it at 390), then the cards on a 44 gap and the small print. The eyebrow
 // `06 ┈┈ PRICING` is not drawn (call 1 A) and its 30.94 stays as padding. A card is 560 tall at every width (a minimum: a longer blurb grows it) and **a ticket**: its paper cut by four 14 px bites
 // (`blNotchMask`), turned by the package's place in the whole list (`t.n % 3`: -1.2, +0.8, -0.6 degrees, as the fills, so a filter that hides one card leaves the others their seats), a drop shadow on the
-// turned wrapper so it follows the bites, grain on a ground of its own (dark olive, mustard, moss), a tape on the middle seat. Inside: the package's name (`ADMIT ONE ·` and `NO. 00N` are not drawn, call 1 A;
-// the price unit, which no master prints, is not drawn), the price in TT2020 at 96 / 60 / 38, the blurb, the features each led by a drawn cross (TT2020 has none) on dashed rules, the list the card's flex remainder, and the
+// turned wrapper so it follows the bites, grain on a ground of its own (dark olive, mustard, moss), a tape on the middle seat. Inside: the top row, `ADMIT ONE · <the package's name>` and, flush right at .7, `NO. 001`
+// (JP-185, call 1 A reopened, 2026-11-28; `vm.admit`'s two words, the number `t.no`, the package's place in the whole list; the price unit, which no master prints, is not drawn), the price in TT2020 at 96 / 60 / 38, the blurb, the features each led by a drawn cross (TT2020 has none) on dashed rules, the list the card's flex remainder, and the
 // foot: the Book pill on its seat's ground and the 23-bar barcode. The deck is three columns on a 24 gap at 1440, two at 768 with the odd last card spanning both, one at 390.
 const BACKLINE_PRICING = {
   desktop: { fw: 1440, top: 112, foot: 112, side: 48.96, h2: 77.76, h2Top: 30.94, free: 1100, price: 96, priceLh: 86.4, blurbT: 22, blurbLh: 24.2, blurbB: 21.6, blurb: 22, pb: 21, cols: 3 },
@@ -12686,6 +12686,7 @@ function BacklinePricing({ s, g }) {
       <path d="M0.8 0.8L8.2 8.2M8.2 0.8L0.8 8.2" stroke={c} strokeWidth="1" />
     </svg>
   )
+  const admit = s.admit ?? {}
   const cards = shown.map((t, i) => {
     const seat = t.n % 3
     const S = SEATS[seat]
@@ -12698,8 +12699,19 @@ function BacklinePricing({ s, g }) {
             maskImage: mask, maskComposite: 'intersect', WebkitMaskImage: mask, WebkitMaskComposite: 'source-in', ...WRAP_LONG,
           }}>
             <BacklineGrain src={s.backlineGrain} size={u(192)} tone={S.tone} opacity={S.grain} />
-            {/* The frame's top row is `ADMIT ONE · <NAME>` over `NO. 00N`; the name is the package's own and stands alone (the words and the number are not drawn, call 1 A), and the row keeps its 14 as padding. The unit has no seat in the frame and is not drawn. */}
-            <div style={{ position: 'relative', minHeight: u(14), ...label(u(12), { lineHeight: u(13.8), color: S.fg }) }}>{t.name}</div>
+            {/* The frame's top row (JP-185): `ADMIT ONE · <NAME>` and, flush right, `NO. 001` at .7. Each word is a span of its own, so the canvas edits each where it is printed; the dot and the number are markup. An emptied `admit` leaves the name alone, an emptied number label takes the number with it. The row keeps its 14 with everything emptied. The unit has no seat in the frame and is not drawn. */}
+            <div style={row(u(12), { position: 'relative', alignItems: 'flex-start', minHeight: u(14), ...label(u(12), { lineHeight: u(13.8), color: S.fg }) })}>
+              <div style={{ flex: '1 1 0', minWidth: 0 }}>
+                {!!admit.admitLabel && <span>{admit.admitLabel}</span>}
+                {!!admit.admitLabel && !!t.name && ' · '}
+                {!!t.name && <span>{t.name}</span>}
+              </div>
+              {!!admit.noLabel && (
+                <div style={{ flex: 'none', maxWidth: '45%', textAlign: 'right', opacity: 0.7 }}>
+                  <span>{admit.noLabel}</span>{' '}<span style={{ display: 'inline-block' }}>{t.no}</span>
+                </div>
+              )}
+            </div>
             {/* The price is one run in the display face, as the frame sets `£450`: the lead, the numeral and a range's second half are spans of one size; a price with no digit (prose) sets a size smaller and wraps anywhere. */}
             {(!!t.lead || !!t.amount || !!t.tail) && (
               <div style={{
@@ -19212,15 +19224,18 @@ function BacklineGallery({ s, g }) {
 // then a pager of 44 squares (two arrows and `1 2 3 … 20`, the current one a filled cream). `Repertoire`'s seam (search, chips, pager) is handed over in `g`,
 // as Lattice's, Paperback's and Headliner's are. The bio's stage pattern: frame px verbatim at all three widths in cqw, vertical insets in a child, `vm.pad`
 // the surplus alone; the content is centred in a 1067 box, as the frames' two wide ones are (padding 112 / 90 / 67, the gallery's).
-// Not drawn (the standing removals, call 1 A): `04 ┈┈ REPERTOIRE` (no field; its 30.94 stays as padding), `SETLIST — KAI MERCER — GORILLA, MCR`, the boxed
-// `SIDE A / SIDE B` and `encore: whatever they shout loudest` (no field is their seat; their 88 / 64 / 78 stay as the card's padding, so it is the frame's height).
+// Not drawn (the standing removals, call 1 A): `04 ┈┈ REPERTOIRE` (no field; its 30.94 stays as padding).
+// The card's own words are drawn (JP-182, call 1 A reopened, 2026-11-28; `vm.setlist`): the head (`SETLIST — KAI MERCER — GORILLA, MCR`, the artist's name composed
+// into its seed) and the boxed `SIDE A / SIDE B` in a 32 row 44 down and 12 over the list, and the `encore:` line in TT2020 16 under it. Both seats are minimums
+// (`footH` 32 / 32 / 46, the card's own 32 under it: the frame's 88 above and 64 / 64 / 78 below), so a card with a text emptied is the same height, a longer one grows it.
+// The encore's last line hangs a little into the card's foot, as the frames' does (`footH` is 2 / 2 / 4 under 16 and the frame's one / one / two lines).
 // A title is as typed (the frame's rows are mixed case), and sits beside its artist like the frame's flex row: a phrase wraps in what the artist leaves it and a
 // single word that would outrun it steps down a size (the 768 frame's *Superstition* and *September* at 22 against 25), both read off `t.ems` / `t.aems`
 // (TT2020's one advance, `sectionVm`). With one page there is no pager and no seat for it (every template's rule).
 const BACKLINE_REP = {
-  desktop: { fw: 1440, top: 112, minH: 1067, side: 48.96, inset: 44, foot: 64, colW: 599, colGap: 56, rowGap: 0, titleL: 52, rowT: 28, rowTs: 22, padT: 11, padB: 11, numDy: 2, gap: 12, h2: 123.84, lh: 0.9, hPad: 30.94, fitW: 938, search: 380, tapes: [153.94, 1161.23] },
-  tablet: { fw: 768, top: 90, minH: 1067, side: 26.11, inset: 33, foot: 64, colW: 297, colGap: 56, rowGap: 0, titleL: 52, rowT: 25, rowTs: 22, padT: 9.41, padB: 12.59, numDy: 3, gap: 12, h2: 77, lh: 0.955, hPad: 22.44, fitW: 349, search: 380, tapes: [110.1, 591.56] },
-  mobile: { fw: 390, top: 67, minH: 1532.94, side: 24, inset: 22, foot: 78, colW: 298, colGap: 0, rowGap: 28, titleL: 35, rowT: 23, rowTs: 20, padT: 9.4, padB: 12.6, numDy: 3, gap: 24, h2: 50, lh: 0.9, hPad: 30.94, hDy: -2.5, fitW: 342, tapes: [83.94, 251.2] },
+  desktop: { fw: 1440, top: 112, minH: 1067, side: 48.96, inset: 44, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 599, colGap: 56, rowGap: 0, titleL: 52, rowT: 28, rowTs: 22, padT: 11, padB: 11, numDy: 2, gap: 12, h2: 123.84, lh: 0.9, hPad: 30.94, fitW: 938, search: 380, tapes: [153.94, 1161.23] },
+  tablet: { fw: 768, top: 90, minH: 1067, side: 26.11, inset: 33, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 297, colGap: 56, rowGap: 0, titleL: 52, rowT: 25, rowTs: 22, padT: 9.41, padB: 12.59, numDy: 3, gap: 12, h2: 77, lh: 0.955, hPad: 22.44, fitW: 349, search: 380, tapes: [110.1, 591.56] },
+  mobile: { fw: 390, top: 67, minH: 1532.94, side: 24, inset: 22, footH: 46, enc: 20, encLh: 17, encN: 2, colW: 298, colGap: 0, rowGap: 28, titleL: 35, rowT: 23, rowTs: 20, padT: 9.4, padB: 12.6, numDy: 3, gap: 24, h2: 50, lh: 0.9, hPad: 30.94, hDy: -2.5, fitW: 342, tapes: [83.94, 251.2] },
 }
 function BacklineRepertoire({ s, g }) {
   const { title, q, onQuery, active, onChip, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
@@ -19355,16 +19370,47 @@ function BacklineRepertoire({ s, g }) {
     </div>
   ) : sheet(columns)
 
+  // The card's head row (JP-182): the heading takes what the stamp leaves, wrapping; the stamp is the frame's 3 px olive box, turned 2 degrees (Figma -2) in the card
+  // (3.01: Chrome floors a border's width, and 3 in cqw computes to 2.9998).
+  // An emptied text is not drawn; the row keeps its 32.
+  // (The 8 between the two is ours: the 390 frame's flex row has none, and a long name ran into the box.)
+  const words182 = s.setlist ?? {}
+  const cardHead = (
+    <div style={row(u(8), { position: 'relative', alignItems: 'center', minHeight: u(32), marginBottom: u(12) })}>
+      {!!words182.setlistHead && (
+        <div style={{ ...label(u(13), { lineHeight: u(14.95) }), flex: '1 1 0', minWidth: 0, color: paper.text1, overflowWrap: 'anywhere' }}>{words182.setlistHead}</div>
+      )}
+      {!!words182.sideStamp && (
+        <div style={{
+          ...label(u(13), { lineHeight: u(14) }), flex: 'none', maxWidth: '60%', boxSizing: 'border-box', marginLeft: 'auto', padding: `${u(6)} ${u(12)}`,
+          border: `${u(3.01)} solid ${paper.text3}`, color: paper.text3, textAlign: 'center', overflowWrap: 'anywhere', transform: 'rotate(2deg)',
+        }}>{words182.sideStamp}</div>
+      )}
+    </div>
+  )
+  // The line under the songs, as typed. Its block is the frame's paragraph: 16 above, `footH` at least; the negative foot is what the frame's own lines overrun it by.
+  const cardFoot = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.footH), ...(words182.encore ? { paddingTop: u(16) } : null) }}>
+      {!!words182.encore && (
+        <div style={{
+          position: 'relative', top: u(-1.5), marginBottom: u(P.footH - 16 - P.encN * P.encLh), color: paper.text3, fontFamily: s.display, fontWeight: 400, fontSize: u(P.enc), lineHeight: u(P.encLh), overflowWrap: 'anywhere',
+        }}>{words182.encore}</div>
+      )}
+    </div>
+  )
+
   // The card: Scheme 1's paper (`BL_TICKET`, the frame's mottled raster's mean, the media ticket's) turned -0.5 degrees with the frames' two shadows, a half-strength
   // grain, and two tapes in the card's own coordinates (the frames' centres: 4 down, turned CSS -5 and +4).
   const paperShadow = `0 ${u(1)} ${u(1)} 0 rgba(35, 36, 15, 0.18), 0 ${u(14)} ${u(26)} ${u(-16)} rgba(35, 36, 15, 0.55)`
   const card = (
     <div style={{
       position: 'relative', boxSizing: 'border-box', transform: 'rotate(-0.5deg)', background: BL_TICKET, boxShadow: paperShadow,
-      padding: `${u(88)} ${u(P.inset)} ${u(P.foot)}`,
+      padding: `${u(44)} ${u(P.inset)} ${u(32)}`,
     }}>
       <BacklineGrain src={s.backlineGrain} size={u(192)} tone="paper" opacity={0.5} />
+      {cardHead}
       <div style={{ position: 'relative' }}>{list}</div>
+      {cardFoot}
       <BacklineTape colour={paper.box3} width={u(120)} style={{ position: 'absolute', left: u(P.tapes[0] - 60), top: u(4 - 16), transform: 'rotate(-5deg)' }} />
       <BacklineTape colour={paper.box3} width={u(120)} style={{ position: 'absolute', left: u(P.tapes[1] - 60), top: u(4 - 16), transform: 'rotate(4deg)' }} />
     </div>

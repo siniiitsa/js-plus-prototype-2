@@ -412,18 +412,24 @@ seam's. The stage pattern: `BACKLINE_PRICING`, an `inline-size` container, the f
 - **Grain**: mustard and moss take the kit's own `GRAIN_OPACITY`, the dark card .29. **Compare crops, not the sd.** Raising the opacities
   until the sd matched the frame's 4.6 drew separate dark speckles the frame does not have, because the kit's tile is spottier than the
   frame's fine mottle.
-- **Inside**: the package's name alone in the 14 px top row (the frame's `ADMIT ONE ·` and `NO. 00N` are not drawn, call 1 A; the row is
-  kept when the name is empty). Then the price as one run in TT2020 at 96 / 60 / 38 (lead, numeral and tail; a price with no digit sets at
+- **The top row** (JP-185, call 1 A reopened, 2026-11-28): `ADMIT ONE · <NAME>` and, flush right at .7 opacity, `NO. 001`, in the label face at 12, capitals by CSS. Two fields, `admitLabel` (`Admit one`) and `noLabel` (`No.`)
+  (`TICKET_BACKLINE`, `vm.admit`, read at this layout alone, uncased). The number is `vm.tiers[].no`: **the package's place in the whole list** (blank rows dropped), from `001`, so a filter renumbers nothing. **Each word is a
+  span of its own**; the ` · ` and the number are markup. So the canvas opens each where it is printed with no `INLINE_LINES` row (the plan asked for one, but `{cell}` reads a row's own cells, and the ticket words are the
+  section's), and a package name stays an exact-text node. Emptied: with no ticket words the name stands alone; with no number label the number goes too (the media's side label's rule); the row keeps its 14 with all three empty.
+  The row wraps, the name's side flexing and the number's held to 45 %.
+- **Inside**, under it: the price as one run in TT2020 at 96 / 60 / 38 (lead, numeral and tail; a price with no digit sets at
   .6), the blurb, and the features each led by a **drawn cross** (11 px, the text at 19; TT2020 has none) between dashed rules. The list takes the card's spare
   height and closes with its own rule. The foot holds the Book pill (166 × 46; `Book this set`, Paperback's and Headliner's seed; the
   button's ground is cream on the dark card and ink on the others), the frame's 1.3 px centre dot and the 90 × 30 barcode
   (`BacklinePriceBars`, 23 bars; ornament).
-- **The price unit is not drawn at layout 1.** No master prints one, and its only seat would be `NO. 00N`'s. `FIELDS.pricing.unit` gained
+- **The price unit is not drawn at layout 1.** No master prints one, and its only seat is the ticket number's. `FIELDS.pricing.unit` gained
   `in: { Backline: [1, 2, 3], '*': [0, 1, 2, 3] }`; layouts 2-4, the placeholders, still print it.
 - **The seeded small print is the frame's** (JP-192, 2026-11-27): `Prices may vary by date, location and length of set.`, no serial comma, through `defSeed('pricingSub', …)` at Backline's layout 1 alone. The head, the button and (since JP-186) the tags are Backline's own too.
 - **The small print** is `sub`, with the frame's `* ` in an `aria-hidden` span of its own, so the slot's node prints exactly the field. It
   drops with the field.
-- **Caps** (`limits.mjs pricing --themes=8 --designs=0 --upright`; `--check` 0 failing, `--seeds` 0 over): `heading` 45, `tiers.name` 43,
+- **The top row's caps** (JP-185, 2026-11-28): `tiers.name` **25**, down from 43, since it now follows the ticket words and shares the line with the number (39 / 25 / 25 on one line beside the seeds). `admitLabel` reads 19 and `noLabel`
+  15 beside the seeds; they are held to **14** and **8**, so that all three at their caps stay on two lines (wide letters take three; nothing overlaps).
+- **Caps** (`limits.mjs pricing --themes=8 --designs=0 --upright`; `--check` 0 failing, `--seeds` 0 over): `heading` 45, `tiers.name` 25 (above),
   `price` 7 (`num` 7), `feats` 34, `rowCta` 40, `sub` 81, three tags a package (`count` needed a Backline row, or `'*'`'s 4 wins over the
   Pop fallback). The blurb (160) and the feature count (15) hold. Layouts 2-4 are Pop's numbers.
 - **Data**: `reach.mjs 8` over pricing (the scratch copy, `ONLY=pricing`, 2,160 renders) held `rowCta` (layouts 1, 3, 4) and moved no

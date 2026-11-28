@@ -59,6 +59,9 @@ const PROBES = [
   // Backline's layout-1 stamp (JP-178) and player labels (JP-179).
   ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['nowLabel', 'sideLabel', 'trackLabel', 'ticketNo'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Backline's layout-1 setlist card (JP-182) and pricing ticket (JP-185).
+  ...['setlistHead', 'sideStamp', 'encore'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['admitLabel', 'noLabel'].map((k) => ({ name: `pricing.${k}`, cats: ['pricing'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'map.status', cats: ['map'], param: 'cj', value: { status: Z } },
   { name: 'map.updated', cats: ['map'], param: 'cj', value: { updated: Z } },
   { name: 'map.expand', cats: ['map'], param: 'cj', value: { expand: Z } },
