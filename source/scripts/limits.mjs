@@ -38,7 +38,10 @@
 //            seal's own probes read a ring (header `badgeText`, `who.seal`):
 //            the page clamps the ring's copy of the name apart (sealCap), so
 //            every other probe leaves ring seats alone, and the seal's probes
-//            leave every other seat alone.
+//            leave every other seat alone;
+//   fit    — a stamp's text (a field marked `stamp`: Backline's layout-1 bio) is wider, unsqueezed, than the room its svg
+//            node states in `data-fit` (its arc's length, or the stamp's middle). It is the one test such a field takes:
+//            `textLength` squeezes a long word onto its arc without leaving the path, which the ring test cannot see.
 // The name (`title`, `who.title`) is allowed EXTRA_LINES past the frame's.
 // Block fields (`type: 'area'` but a heading or the footer's statement, the quote and blurb columns) skip `lines`.
 // The cap is the largest passing N under all three samples, the minimum over
@@ -493,8 +496,22 @@ function measure(needles, drops = []) {
     }
     return { P, spans, marks }
   }
+  // A stamp's text set straight and unsqueezed, in its artwork's units, beside the room `data-fit` states.
+  const fitOf = (el) => {
+    const at = el.closest('[data-fit]')
+    if (!at) return null
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+    const cs = getComputedStyle(at)
+    for (const k of ['fontFamily', 'fontWeight', 'fontSize', 'letterSpacing']) t.style[k] = cs[k]
+    t.textContent = at.textContent
+    at.closest('svg').appendChild(t)
+    const wide = +t.getComputedTextLength().toFixed(1)
+    t.remove()
+    return { room: +at.getAttribute('data-fit'), wide }
+  }
   const res = seats.map((el) => {
     const ink = inkOf(el)
+    const stamped = fitOf(el)
     // Lines are counted with every turned ancestor set upright: a transform
     // never moves a line break, but a leant card (Retro's and Pop's decks, Pop's
     // plan card) drifts one line's rects apart in `top` (session 4).
@@ -554,7 +571,7 @@ function measure(needles, drops = []) {
       && o.rs.some((r) => ink.some((k) => hit(r, k) && (!o.loose || paints(o.el, r, k))))).map((o) => pathOf(o.el))
     const w = Math.round(el.getBoundingClientRect().width)
     return { pastWhy, inH1: !!el.closest('h1'), path: pathOf(el), lines: tops.length, fs: parseFloat(getComputedStyle(el).fontSize), w, boxes, overlaps,
-      svg: !!el.closest('svg'), ring: ringOf(el) }
+      svg: !!el.closest('svg'), ring: ringOf(el), stamped }
   })
   return { seats: res, page: root.scrollWidth > Math.ceil(R.width) + 1 }
 }
@@ -614,7 +631,13 @@ function verdict(m, ref, allowed, p, floor = FLOOR[p.key] ?? 1) {
   if (m.page && !ref.page) return 'page'
   const ringProbe = p.ring || p.key === 'badgeText'
   if (ringProbe && !m.seats.some((s) => s.ring)) return 'unseen'
+  if (p.f?.stamp && !m.seats.some((s) => s.stamped)) return 'unseen'
   for (const [i, s] of m.seats.entries()) {
+    // A stamp's text takes the `fit` test alone, on its own seat: a section's copy may print the same word.
+    if (p.f?.stamp) {
+      if (s.stamped && s.stamped.wide > s.stamped.room + 0.5) return `fit ${s.stamped.wide}>${s.stamped.room}`
+      continue
+    }
     // A seat is compared with the reference's seat at its own path first: a
     // literal printing the seed seats the reference and not the value (calendar
     // layout 2's head link, "● Availability", ahead of the h2), and by index

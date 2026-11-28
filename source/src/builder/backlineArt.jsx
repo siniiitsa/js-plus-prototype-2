@@ -234,14 +234,20 @@ export function BacklineTape({ colour, opacity = 0.8, width, style, ...rest }) {
   )
 }
 
-// The round stamp (the bio's badge: 1:5674, a 160 box turned 14 degrees; two rings, 4.37 and 1.90 thick, in the olive, the name set on a circle
-// between them, and a star after each copy). The frames' ring reads MANCHESTER ★ DJ · SELECTOR ★ and `est. 21` inside; the standing removals keep
-// the ring's text to the artist's name (`text`, twice, a copy to an arc) and leave the middle bare. The letters are Archivo Bold 14 on a baseline
-// 57.7 out (off the frames' glyph boxes: the letter centres stand 62.5 from the middle and the box is 15 tall), set evenly along each arc
-// (`textLength`), the first arc from -85 to 21 degrees from the top and the second from 51 to 157, with the stars at 36 and 180 (the frame's
-// letters run -80 to 180 with a 100 degree bare span at the lower left). `id` makes the arc paths unique (the caller passes a `useId()`).
-// `size` is the 160 box (a CSS length): the artwork is a 160 viewBox that overflows it by nothing, the turn being inside.
+// The round stamp (the bio's badge: 1:5674, a 160 box turned 14 degrees; two rings, 4.37 and 1.90 thick, in the olive, two words set on a circle
+// between them, a star after each, and a third word in the middle). The frame's words are fields (JP-178, call 1 A reopened, 2026-11-27):
+// `lead` (MANCHESTER) and `tail` (DJ · SELECTOR) on the ring in upper case, `note` (est. 21) in the middle as typed. An emptied word is not drawn;
+// the rings and the stars are art and stay. The ring's letters are Archivo Bold 14 on a baseline 57.7 out (off the frames' glyph boxes: the
+// letter centres stand 62.5 from the middle and the box is 15 tall), set evenly along each arc (`textLength`). The arcs are the frame's
+// letter angles from the top (1:5680-1:5702): the lead from -85 to 21 degrees, the tail from 49 to 166, with the stars at 36 and 180 (the
+// letters run -80 to 180 with a 100 degree bare span at the lower left). The middle is Inter 12, its baseline 87.6 (1:5703's box, 76 to 91).
+// `data-fit` is the room a word has, in the artwork's units (the arc's length; 72 inside the inner ring's 82): `textLength` squeezes a long
+// word onto its arc without leaving the path, so `scripts/limits.mjs` (its only reader) tests the width the word would take unsqueezed.
+// `id` makes the arc paths unique (the caller passes a `useId()`). `size` is the 160 box (a CSS length): the artwork is a 160 viewBox
+// that overflows it by nothing, the turn being inside.
 const STAMP_R = 57.7
+const STAMP_ARCS = [[-85, 21], [49, 166]]
+const STAMP_NOTE_ROOM = 72
 const stampPt = (r, deg) => [(80 + r * Math.sin((deg * Math.PI) / 180)).toFixed(3), (80 - r * Math.cos((deg * Math.PI) / 180)).toFixed(3)]
 const stampArc = (a, b) => `M${stampPt(STAMP_R, a).join(' ')}A${STAMP_R} ${STAMP_R} 0 0 1 ${stampPt(STAMP_R, b).join(' ')}`
 const stampStar = (deg) => {
@@ -254,25 +260,31 @@ const stampStar = (deg) => {
   }
   return pts.join(' ')
 }
-export function BacklineStamp({ text, ink, font, size, id = 'bl-stamp', style, ...rest }) {
-  const word = String(text ?? '').toUpperCase()
-  const arcs = [[-85, 21], [51, 157]]
-  const arcLen = (STAMP_R * 106 * Math.PI) / 180
-  // A name that would not fill its arc is set at its natural width (Archivo Bold 14 caps average 9.66 px an advance, stretched by at most 35 %) and
-  // centred on it, so a short name is not spread across the whole ring; one that fills it takes the arc by `textLength`.
-  const len = Math.min(arcLen, [...word].length * 9.66 * 1.35)
-  const start = (arcLen - len) / 2
+export function BacklineStamp({ lead, tail, note, ink, font, noteFont, size, id = 'bl-stamp', style, ...rest }) {
+  const words = [lead, tail].map((w) => String(w ?? '').trim().toUpperCase())
+  const middle = String(note ?? '').trim()
   return (
     <svg aria-hidden="true" viewBox="0 0 160 160" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
-      <defs>{arcs.map(([a, b], i) => <path key={i} id={`${id}-${i}`} d={stampArc(a, b)} />)}</defs>
+      <defs>{STAMP_ARCS.map(([a, b], i) => <path key={i} id={`${id}-${i}`} d={stampArc(a, b)} />)}</defs>
       <g transform="rotate(-14 80 80)">
         <circle cx="80" cy="80" r="76.47" stroke={ink} strokeWidth="4.37" />
         <circle cx="80" cy="80" r="41.835" stroke={ink} strokeWidth="1.9" />
-        {word && arcs.map((_, i) => (
-          <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 14 }}>
-            <textPath href={`#${id}-${i}`} startOffset={start.toFixed(2)} textLength={len.toFixed(2)} lengthAdjust="spacing">{word}</textPath>
-          </text>
-        ))}
+        {words.map((word, i) => {
+          if (!word) return null
+          const [a, b] = STAMP_ARCS[i]
+          const arcLen = (STAMP_R * (b - a) * Math.PI) / 180
+          // A word that would not fill its arc is set at its natural width (Archivo Bold 14 caps average 9.66 px an advance, stretched by at
+          // most 35 %) and centred on it, so a short word is not spread across the whole arc; one that fills it takes the arc by `textLength`.
+          const len = Math.min(arcLen, [...word].length * 9.66 * 1.35)
+          return (
+            <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 14 }}>
+              <textPath href={`#${id}-${i}`} startOffset={((arcLen - len) / 2).toFixed(2)} textLength={len.toFixed(2)} lengthAdjust="spacing" data-fit={arcLen.toFixed(2)}>{word}</textPath>
+            </text>
+          )
+        })}
+        {middle && (
+          <text x="80" y="87.6" textAnchor="middle" fill={ink} data-fit={STAMP_NOTE_ROOM} style={{ fontFamily: noteFont, fontWeight: 400, fontSize: 12 }}>{middle}</text>
+        )}
         <polygon points={stampStar(36)} fill={ink} />
         <polygon points={stampStar(180)} fill={ink} />
       </g>

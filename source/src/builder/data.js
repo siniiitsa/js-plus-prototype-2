@@ -3013,6 +3013,15 @@ export const RELEASE_BACKLINE = {
   releaseFormat: 'LP',
   releaseNo: 'No. 000412',
 }
+// Backline's layout-1 bio stamp (JP-178, call 1 A reopened, 2026-11-27): the frame's three texts, two on its ring and one in
+// its middle. They are the stamp's own: the header's role doesn't hold these words. Printed by BacklineStamp, off no other key.
+export const STAMP_BACKLINE = { stampLead: 'Manchester', stampTail: 'DJ · Selector', stampNote: 'est. 21' }
+// The keys a seal or a stamp prints inside an svg. The panel's focus box looks for them there alone (EncoreBuilder's
+// findFieldNode), since the same word may stand in the section's own copy (`Manchester`, in the bio's lead).
+export const STAMP_KEYS = Object.keys(STAMP_BACKLINE)
+// Backline's layout-1 player ticket (JP-179): the frame's labels. The track's number after the side label is not one of
+// them: it is the cued track's place, which BacklineMedia computes.
+export const PLAYER_BACKLINE = { nowLabel: 'Now playing', sideLabel: 'Side A', trackLabel: 'Track', ticketNo: 'No. 000227' }
 // Layout 4's heads, each its composed page's own wrapper head over the section
 // (QA, 2026-09-15): the Book Us panel (964:72839), the gallery's column
 // (964:72784), the map band (964:72827) and the testimonials sheet — and the
@@ -3536,6 +3545,16 @@ export const FIELDS = {
     // `badgeSpin`; an absent key is today's rotating seal.
     { k: 'badgeMode', l: 'Badge', type: 'select', d: 'rotating', opts: BADGE_MODES, in: { Editorial: [0], Headliner: [2], '*': [0, 2] },
       hint: 'Show the circular badge turning, show it still, or hide it. Hidden leaves no gap.' },
+    // Backline's layout-1 stamp (JP-178, STAMP_BACKLINE): the words on its ring and in its middle. Emptied, a text is not drawn; the
+    // stamp's rings and stars stay (Badge hides it). `stamp` marks a text that must fit an arc or a ring: scripts/limits.mjs tests it by
+    // the width it would take unsqueezed (`data-fit`). Caps (limits.mjs bio --themes=8 --designs=0, 2026-11-28): the arcs hold 11 and 13
+    // (the lower one is its seed's own length; a fourteenth letter is 120 on its 118), the middle 12.
+    { k: 'stampLead', l: 'Stamp, upper arc', d: STAMP_BACKLINE.stampLead, in: { Backline: [0], '*': [] }, stamp: true, chars: 11,
+      hint: 'The first words round the stamp, in capitals: your town, or whatever you like. Left empty, that arc stays bare.' },
+    { k: 'stampTail', l: 'Stamp, lower arc', d: STAMP_BACKLINE.stampTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 13,
+      hint: 'The second words round the stamp, in capitals. Left empty, that arc stays bare.' },
+    { k: 'stampNote', l: 'Stamp, middle', d: STAMP_BACKLINE.stampNote, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
+      hint: 'The short line in the middle of the stamp. Left empty, the middle stays bare.' },
     // Layout 4's "Listen ↗" (JP-082, user call, 2026-09-29): the key the bio
     // already read, `vm.cta2` off its own content, which no field reached
     // (JP-059's census named it a control). Uncased; the ↗ is the markup's.
@@ -3587,6 +3606,18 @@ export const FIELDS = {
     { k: 'soundcloud', l: 'SoundCloud link', type: 'url', d: '', in: [0],
       hint: 'Where the Soundcloud button goes on the published page. In Lime and Grunge the button '
           + 'appears once this is filled; in the other templates an empty one stays a picture.' },
+    // Backline's layout-1 player ticket (JP-179, PLAYER_BACKLINE): its labels, uncased (the frame's capitals are CSS), each not
+    // drawn when emptied. Caps (limits.mjs media --themes=8 --designs=0, 2026-11-28, 390 binding): the heading and the side label share one
+    // row and measured 17 and 11, each beside the other's seed; they are held to 12 and 10 so that both at their caps still fit it.
+    // The stub's two measured 12 and 15.
+    { k: 'nowLabel', l: 'Player heading', d: PLAYER_BACKLINE.nowLabel, in: { Backline: [0], '*': [] }, chars: 12,
+      hint: 'The label at the top of the player ticket. Left empty, it is not drawn.' },
+    { k: 'sideLabel', l: 'Player side label', d: PLAYER_BACKLINE.sideLabel, in: { Backline: [0], '*': [] }, chars: 10,
+      hint: 'The label beside the heading. The number of the track on the player follows it, after a dot. Left empty, neither is drawn.' },
+    { k: 'trackLabel', l: 'Player stub label', d: PLAYER_BACKLINE.trackLabel, in: { Backline: [0], '*': [] }, chars: 12,
+      hint: 'The word on the ticket stub, over the barcode. Left empty, it is not drawn.' },
+    { k: 'ticketNo', l: 'Player ticket number', d: PLAYER_BACKLINE.ticketNo, in: { Backline: [0], '*': [] }, chars: 15,
+      hint: 'The number at the foot of the ticket stub. Left empty, it is not drawn.' },
     // Lime's and Grunge's layout 1 alone: their frames' Book Now pill, on the
     // page's booking target. `'*': []` and not an absent row — an uncovered
     // template is read everywhere by fieldReach, and no other template reads
@@ -4846,6 +4877,10 @@ export const INLINE_OFF = {
   'Headliner.0.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Headliner.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   'Backline.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
+  // The bio's stamp (JP-178): its three texts are the stamp's svg art, which takes no click and holds no caret.
+  'Backline.0.bio.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.bio.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.bio.stampNote': 'text inside the stamp’s svg: the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
@@ -4999,9 +5034,8 @@ export const IDENTITY_CHARS = {
       count: { Retro: [null, 7, null, 7], '*': [null, 6, 8, 8] } },
     seal: { Retro: [19, null, 19], Lime: [13, null, 22], Grunge: [14, null, 14], Editorial: [16],
       Pop: [null, null, 12], Paperback: [null, null, 12],
-      // Backline layout 1 measured 2026-11-24 (limits.mjs bio --themes=8 --designs=0, `who.seal`: 11 at every width; the stamp sets the name twice,
-      // one copy to a 106 degree arc, and a twelfth letter meets its neighbour). Layouts 3 and 4 are Pop's, written out.
-      Backline: [11, null, 12] },
+      // Backline's layout-1 stamp prints three fields of its own, not the name (JP-178; FIELDS.bio `stampLead`); layouts 3 and 4 are Pop's, written out.
+      Backline: [null, null, 12] },
   },
   // No video row: layout 4's top bar printed the artist's name until 2026-10-28 and
   // prints the playing video's title since (`videos.title`), and layout 2 none.

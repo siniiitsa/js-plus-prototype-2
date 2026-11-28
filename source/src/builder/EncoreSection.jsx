@@ -5321,9 +5321,9 @@ function HeadlinerBio({ s }) {
 // an `About` block under a dashed rule ending in the ink `Full bio` button.
 //
 // Draws what the standing rules leave (call 1 A): no `01 ┈┈ KM BIO` eyebrow and no `001` / `STRUCTURE · BIO_01` pair (their seats stay as
-// padding, so the polaroid keeps the frame's relation to the band's edge), and the stamp's ring is the artist's name, its middle bare (`est. 21`
-// is a claim). It draws no tear: the band's torn head is the hero's foot (BacklineHero), and the next band's head is that band's own. The 768
-// master clips the `Full bio` button at its 1066-tall section (the container runs to 1345); it is drawn at 768 as at 1440 and 390, so the
+// padding, so the polaroid keeps the frame's relation to the band's edge). The stamp's two ring texts and its middle are the artist's
+// fields, seeded with the frame's words (JP-178, `vm.stamp`). It draws no tear: the band's torn head is the hero's foot (BacklineHero), and
+// the next band's head is that band's own. The 768 master clips the `Full bio` button at its 1066-tall section (the container runs to 1345); it is drawn at 768 as at 1440 and 390, so the
 // tablet section is taller than the frame's (the foot below the button is the 390 master's 70.8).
 const BACKLINE_BIO = {
   desktop: { fw: 1440, top: 112, foot: 112, side: 48.96, colW: 426.016, h2: 124, x0: -113.13, y0: 0, lead: 38, ul: 1.73, leadTop: 8, stamp: [0, 213.47] },
@@ -5353,7 +5353,8 @@ function BacklineBio({ s }) {
   )
   const stamp = s.showBadge === 'show' && (
     <BacklineStamp
-      text={s.badgeText} ink={s.text3} font={s.ui} id={stampId} size={u(160)}
+      lead={s.stamp.stampLead} tail={s.stamp.stampTail} note={s.stamp.stampNote}
+      ink={s.text3} font={s.ui} noteFont={s.body} id={stampId} size={u(160)}
       style={{ position: 'absolute', left: u(P.stamp[0]), top: u(P.stamp[1]) }}
     />
   )
@@ -8008,7 +8009,8 @@ function HeadlinerMedia({ s, m }) {
 // Desktop is not x 0.82: the stage's width does the scaling. The frame centres its 700.594 of content in a 1057 box (178.2 above and below),
 // so the desktop child holds `minHeight` and centres, as Headliner's does.
 // Not drawn (the standing removals, call 1 A): `02 ┈┈ TOP TRACKS` (its 30.94 seat stays as padding, and so does the `5 / 5 FEATURED` label's,
-// which sets the head's measure: the head wraps in the room it leaves), `NOW PLAYING`, `SIDE A · 02`, `TRACK` and `NO. 000227`.
+// which sets the head's measure: the head wraps in the room it leaves). The ticket's `NOW PLAYING`, `SIDE A`, `TRACK` and `NO. 000227` are
+// the artist's fields, seeded with the frame's words (JP-179, `vm.player`); the number after the side label is the cued track's place.
 // Named departures: the marked row is the player's track (`at`), not the frame's row 02, and the player names the cued track, not the frame's
 // *Night Rain* (Lattice's rule); the row number is the place, in two digits; the running time is drawn only while it differs from the
 // subtitle (a stored list's `sub` is the whole line).
@@ -8022,6 +8024,9 @@ const BACKLINE_MEDIA = {
 }
 const BL_RULE = 'rgba(237, 239, 218, 0.24)'    // the dashed rules (the frame's literal)
 const BL_TICKET = '#E0DFC2'                      // the ticket's paper, the mean of the frame's mottled raster (1:5859's Fill, 421 x 446, sampled)
+// The player's progress rail, the whole length of the track, under the olive fill: the published player rests at 0, and no fill
+// is faked, so the rail is what shows a progress line there (JP-179; the frames draw none). The bio's dashed-rule ink.
+const BL_PLAY_RAIL = 'rgba(35, 36, 15, 0.22)'
 const BL_ROW_TILT = [-3, 2, -2, 3, -1]           // the covers' CSS turns, row by row (Figma's rotation, negated)
 const blNotchMask = (r) => ['0 0', '100% 0', '0 100%', '100% 100%'].map((p) => `radial-gradient(circle at ${p}, transparent ${r}, #000 calc(${r} + 0.5px))`).join(', ')
 function BacklineMedia({ s, m }) {
@@ -8132,8 +8137,16 @@ function BacklineMedia({ s, m }) {
 
   // The ticket. A 421 x 446 (342 wide at 390) paper card turned CSS +1.5deg, its four corners bitten out by a 12 px quarter circle (a mask, so the
   // two drop shadows on the turned wrapper follow the notches), the grain over it. The photograph is the flex remainder, so a title that wraps
-  // costs the photograph and the card stays 446. The `NOW PLAYING` row's seat (14) stays as padding.
+  // costs the photograph and the card stays 446. The heading row is 14 tall and as wide as the photograph, drawn or not.
   const pct = s.live ? now.pct : s.tracks.length ? 56 : 0
+  const { nowLabel, sideLabel, trackLabel, ticketNo } = s.player
+  const side = s.tracks.length ? String(at + 1).padStart(2, '0') : ''   // the cued track's place; none with no tracks
+  // One line, cut with an ellipsis if it ever outruns its room; the padding keeps an accented capital clear of the clip.
+  const oneLine = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, lineHeight: u(14), padding: `${u(3)} 0`, margin: `${u(-3)} 0` }
+  // The stub is the card's right 100: its two lines are centred in it, over and under the barcode.
+  const stubLine = (text, top, size) => text && (
+    <span style={label(u(size), { ...oneLine, position: 'absolute', left: u(P.stub[0] + 6), top: u(top), width: u(88), textAlign: 'center', color: ink })}>{text}</span>
+  )
   const sq = (fill, onClick, children, key) => (
     <span key={key} onClick={onClick} style={{
       ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(37), height: u(37), boxSizing: 'border-box', cursor: onClick ? 'pointer' : undefined,
@@ -8167,10 +8180,20 @@ function BacklineMedia({ s, m }) {
         }}>
           <BacklineGrain src={s.backlineGrain} size={u(192)} tone="paper" opacity={0.5} />
           <div style={{ ...col(u(16)), position: 'absolute', left: u(P.photoX), top: u(22), right: u(P.card - P.stub[0] + 26), bottom: u(P.bottom) }}>
-            <div style={{ height: u(14), flex: 'none' }} />
+            {/* above the photograph's tape, whose raised end reaches the row's foot, under the capitals. The frame layers the tape on top; the row is
+                lifted so that no tail of a typed letter goes under it */}
+            <div style={row(u(8), { position: 'relative', zIndex: 1, flex: 'none', height: u(14), justifyContent: 'space-between', alignItems: 'flex-start' })}>
+              <span style={label(u(13), { ...oneLine, color: olive, letterSpacing: '0.055em' })}>{nowLabel}</span>
+              {sideLabel && (
+                <span style={row('0px', { minWidth: 0, alignItems: 'flex-start' })}>
+                  <span style={label(u(12), { ...oneLine, color: ink })}>{sideLabel}</span>
+                  {side && <span style={label(u(12), { ...oneLine, flex: 'none', whiteSpace: 'pre', color: ink })}>{` · ${side}`}</span>}
+                </span>
+              )}
+            </div>
             <div style={{ position: 'relative', flex: '1 1 0', minHeight: 0 }}>
               {polaroid(8, -2, <Photo s={s} slot={sleeveSlot} initialsSize={44} src={sleeve} ink={ink} />, { width: '100%', height: '100%' })}
-              <BacklineTape colour={paper.box3} width={u(120)} style={{ position: 'absolute', left: u(P.tape), top: u(P.tapeY), transform: 'rotate(3deg)' }} />
+              <BacklineTape data-underprint="" colour={paper.box3} width={u(120)} style={{ position: 'absolute', left: u(P.tape), top: u(P.tapeY), transform: 'rotate(3deg)' }} />
             </div>
             <div style={{ position: 'relative', flex: 'none', ...(P.stack ? col(u(12)) : null) }}>
               {trackName}
@@ -8178,15 +8201,17 @@ function BacklineMedia({ s, m }) {
             </div>
             <div style={row(u(11.7), { flex: 'none', height: u(14) })}>
               <span style={label(u(12), { flex: 'none', width: u(30), color: ink, letterSpacing: '0.06em' })}>{now.at}</span>
-              <span aria-hidden style={{ flex: 1, minWidth: 0, height: u(2), position: 'relative' }}>
+              <span aria-hidden style={{ flex: 1, minWidth: 0, height: u(2), position: 'relative', background: BL_PLAY_RAIL }}>
                 <span style={{ position: 'absolute', left: 0, top: u(-1), height: u(4), width: `${pct}%`, background: olive }} />
               </span>
               <span style={label(u(12), { flex: 'none', width: u(30), color: ink, textAlign: 'right' })}>{now.of}</span>
             </div>
           </div>
+          {stubLine(trackLabel, 16, 12)}
           <div style={{ position: 'absolute', left: u(P.stub[0] + P.stub[1]), top: u(P.stub[2]) }}>
             <BacklineBarcode ink={ink} size={u(26)} dot />
           </div>
+          {stubLine(ticketNo, 417, 10)}
         </div>
       </div>
       {audio}

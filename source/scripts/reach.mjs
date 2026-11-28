@@ -56,6 +56,9 @@ const PROBES = [
   { name: 'bio.tag', cats: ['bio'], param: 'cj', value: { tag: Z } },
   // JP-082: layout 4's Listen link, on the key the bio already read.
   { name: 'bio.cta2', cats: ['bio'], param: 'cj', value: { cta2: Z } },
+  // Backline's layout-1 stamp (JP-178) and player labels (JP-179).
+  ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['nowLabel', 'sideLabel', 'trackLabel', 'ticketNo'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'map.status', cats: ['map'], param: 'cj', value: { status: Z } },
   { name: 'map.updated', cats: ['map'], param: 'cj', value: { updated: Z } },
   { name: 'map.expand', cats: ['map'], param: 'cj', value: { expand: Z } },
