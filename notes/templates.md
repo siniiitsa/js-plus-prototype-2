@@ -909,7 +909,7 @@ The frames bind no variables (each section's only fill is a grain raster), so ev
 
 **The map** (`BacklineMap`, `EncoreSection.jsx`; own tree, dispatched in `EventsMap`'s `if (s.limeTree)` after the seam, ahead of Headliner's line; notes/map.md *Backline · layout 1* holds the record; 2026-11-24): a moss band (Scheme 3) under a torn
 dark-olive head, the town in TT2020 (`manchester.`, ink), the round `120 mile radius` stamp (`BacklineRadiusStamp`), a taped paper square holding the rings art (`BacklineRings`, no real map) with its foot, `UPCOMING GIGS`, five notched
-turned tickets by the gig's place in the whole list and a square pager. The tear is `composeTear(BACKLINE_TEARS.form, 249, TEAR_MAP_TAIL)`: the form's contour shifted 249 plus a traced 1.5 KB tail.
+turned tickets by the gig's place in the whole list and a square pager. The stamp's second arc, the `mcr` label by the dot and a sold-out gig's turned stamp are fields (JP-183, JP-184, 2026-11-29; call 1 A reopened). The tear is `composeTear(BACKLINE_TEARS.form, 249, TEAR_MAP_TAIL)`: the form's contour shifted 249 plus a traced 1.5 KB tail.
 
 **The pricing** (`BacklinePricing`, `EncoreSection.jsx`; own tree, dispatched in `Pricing()` after the seam, ahead of Headliner's line; notes/pricing.md *Backline · layout 1* holds the record; 2026-11-25): a paper band under a torn moss head, a three-line TT2020 head with its last
 two words olive, hairline Solo / Trio / Band boxes, and three notched, turned ticket cards (dark olive, mustard, moss by the package's place in the whole list; the middle one taped), each with its `Admit one · <name>` and `No. 001` top row (JP-185, 2026-11-28), price, blurb, cross-led feature rows, Book pill and barcode

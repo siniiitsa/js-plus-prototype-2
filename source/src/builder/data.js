@@ -2605,6 +2605,17 @@ export const GIGS = [
 // What `blankRow()` asks of a GigsField row (the JP-051 sweep). `year` is in
 // it, so a row holding only a year is still a row.
 export const GIG_KEYS = ['venue', 'city', 'time', 'month', 'day', 'year', 'link']
+// Backline's layout-1 gigs (JP-184, user call, 2026-11-27): the frame prints the doors time. The shared GIGS stand elsewhere.
+export const GIGS_BACKLINE = GIGS.map((g) => ({ ...g, time: `Doors ${g.time}` }))
+// The list an absent `gigs` key stands for, `tiersSeed`'s shape: sectionVm and `repeaterRows` call it.
+export const gigsSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ? GIGS_BACKLINE : GIGS)
+// Whether the gig at place `i` of the list **as stored** (blank rows counted) is sold out. `soldOut` is the artist's tick,
+// and a stored one always wins; it is not in GIG_KEYS, so a tick alone does not make a row. With none stored, only the
+// frame's own sold-out gig is: the first sample, while it is still in its own row (JP-180's rule). A seed flag would be
+// stored with the first edit of any gig, and an artist typing their gig over the first sample would publish it sold out.
+// Only Backline's layout 1 draws it.
+export const gigSoldOut = (g, i) => (typeof g?.soldOut === 'boolean' ? g.soldOut
+  : i === 0 && String(g?.venue ?? '').trim() === GIGS[0].venue)
 // The events map's real place and reach (user call, 2026-11-09). `c.place` is
 // `{ name, region, country, lat, lon }`, picked from the panel's lookup and
 // stored whole; `c.miles` is the radius in miles. Both are seeded here, and
@@ -3016,9 +3027,17 @@ export const RELEASE_BACKLINE = {
 // Backline's layout-1 bio stamp (JP-178, call 1 A reopened, 2026-11-27): the frame's three texts, two on its ring and one in
 // its middle. They are the stamp's own: the header's role doesn't hold these words. Printed by BacklineStamp, off no other key.
 export const STAMP_BACKLINE = { stampLead: 'Manchester', stampTail: 'DJ · Selector', stampNote: 'est. 21' }
-// The keys a seal or a stamp prints inside an svg. The panel's focus box looks for them there alone (EncoreBuilder's
-// findFieldNode), since the same word may stand in the section's own copy (`Manchester`, in the bio's lead).
-export const STAMP_KEYS = Object.keys(STAMP_BACKLINE)
+// Backline's layout-1 map words (JP-183, JP-184): the radius stamp's second arc, the town's short form beside the rings' dot,
+// and the stamp on a sold-out gig. The stamp's first arc and its middle are the section's radius text, computed.
+export const MAP_BACKLINE = { stampTail: 'On the road', dotLabel: 'mcr', soldLabel: 'Sold out' }
+// `mcr` is Manchester's short form, so it is seeded for the seeded town alone: no rule yields another town's.
+export const mapDotSeed = (c) => {
+  const p = mapPlaceOf(c)
+  return p.name === MAP_PLACE.name && p.cc === MAP_PLACE.cc ? MAP_BACKLINE.dotLabel : ''
+}
+// The keys a seal, a stamp or the map's rings print inside an svg. The panel's focus box looks for them there alone
+// (EncoreBuilder's findFieldNode), since the same word may stand in the section's own copy (`Manchester`, in the bio's lead).
+export const STAMP_KEYS = [...Object.keys(STAMP_BACKLINE), 'dotLabel']
 // Backline's layout-1 player ticket (JP-179): the frame's labels. The track's number after the side label is not one of
 // them: it is the cued track's place, which BacklineMedia computes.
 export const PLAYER_BACKLINE = { nowLabel: 'Now playing', sideLabel: 'Side A', trackLabel: 'Track', ticketNo: 'No. 000227' }
@@ -3284,6 +3303,15 @@ export const badgeOptsFor = (themeName, design, cat = 'header') =>
 const PRICING_CARD = [1]
 // Its credit row under the quote, which Lime's layout 2 draws as well.
 const PRICING_CREDIT = [1]
+
+const GIGS_HINT = 'Each row is one show. A row with a tickets link becomes '
+  + 'a real link on the published page; the list pages five at a time in '
+  + "layouts 1–3 (layout 3 shows one at a time on a phone) and one at a time in "
+  + "layout 4's ticker. "
+  + 'Layout 3 also turns the cities into its filter chips, and works out the weekday '
+  + 'its date disc prints from the month, the day and the year (four digits). On the '
+  + 'published page it also marks each show Upcoming or Past from that date, against '
+  + 'the day the page is visited.'
 
 export const FIELDS = {
   // Every element appearing in any header layout is exposed. A layout that
@@ -4145,13 +4173,17 @@ export const FIELDS = {
           // first row wraps), city, time, month and day each alone (the city · time line shares one Inter Tight line that wraps, and the row grows);
           // layouts 2-4 are Grunge's rows, written out, as the earlier Headliner sections' were.
           Headliner: [24, 20, 41, 40],
-          // Backline layout 1 measured 2026-11-24 (limits.mjs map --themes=8 --designs=0, then --extra-lines for the three that wrap): the venue 23 on one line (the 24th wraps at 390;
-          // the title sets in TT2020 at 18 px there and the row grows by a line past it, which the frame's own first row does too); layouts 2-4 are Pop's rows, written out.
-          Backline: [23, 18, 28, 40] },
+          // Backline layout 1 measured 2026-11-29 beside the Sold out stamp (JP-184; limits.mjs map --themes=8 --designs=0, which ticks row 0): at 390 the stamp
+          // leaves the venue about 100 px, where it takes two lines (the frame's own first row) and a 20th letter takes a third. Layouts 2-4 are Pop's rows, written out.
+          Backline: [19, 18, 28, 40] },
         city: { Retro: [22, 14, 20, 13], Editorial: [29, 13, 23, 13], Pop: [13, 13, 20, 13], Paperback: [28, 13, 20, 13], Headliner: [72, 13, 20, 13],
-          // Backline layout 1: the city and the time share one label line that wraps at 390 (the frame's does), so each is capped alone at the shared rows' 20 and 13 (the probe reads 58 and 22 one line, 65 and 53 with a wrapped one).
-          Backline: [20, 13, 20, 13], '*': [20, 13, 20, 13] },
-        time: { Retro: [13, 5, 13, 10], Pop: [8, 5, 13, 13], Lattice: [15, 5, 13, 13], Paperback: [23, 5, 13, 13], Headliner: [27, 5, 13, 13], Backline: [13, 5, 13, 13], '*': [13, 5, 13, 13] },
+          // Backline layout 1: the city and the time share one label line that wraps at 390 (the frame's does), so each is capped alone. Beside the Sold out stamp the probe reads 18 for the city
+          // (a 19th takes a third line) and 16 for the time, held at the shared rows' 13 (2026-11-29).
+          Backline: [18, 13, 20, 13], '*': [20, 13, 20, 13] },
+        // No time cap is under 11, `Doors 22:00` (JP-184): Backline's layout-1 seed is stored with the first gig edit and follows the list to every template and layout,
+        // where a shorter cap drew `Door…` and lost the hour. Layout 2's was 5, its seed's length; limits.mjs reads 11 or more there on all nine (2026-11-29), and 11 at Pop's
+        // layout 1 and 25 at Retro's layout 4, which were 8 and 10.
+        time: { Retro: [13, 11, 13, 11], Pop: [11, 11, 13, 13], Lattice: [15, 11, 13, 13], Paperback: [23, 11, 13, 13], Headliner: [27, 11, 13, 13], Backline: [13, 11, 13, 13], '*': [13, 11, 13, 13] },
         month: { Retro: [7, 4, 11, 9], Lime: [5, 3, 12, 9], Pop: [9, 5, 12, 9], Lattice: [8, 5, 12, 9], Paperback: [8, 5, 12, 9], Headliner: [11, 5, 12, 9], Backline: [4, 5, 12, 9], '*': [5, 5, 12, 9] },
         day: { Retro: [5, 5, 5, 5], Lattice: [3, 3, 5, 5], Paperback: [4, 3, 5, 5], Headliner: [5, 3, 5, 5], Backline: [2, 3, 5, 5], '*': [6, 3, 5, 5] },
       },
@@ -4161,14 +4193,20 @@ export const FIELDS = {
       // chips (vm.gigChips) the way the songs' tags derive the repertoire's —
       // so a row's city is a control there as well as a fact. Layout 4 no
       // longer counts them: its stat wall is `stats` (JP-077).
-      hint: 'Each row is one show. A row with a tickets link becomes '
-          + 'a real link on the published page; the list pages five at a time in '
-          + "layouts 1–3 (layout 3 shows one at a time on a phone) and one at a time in "
-          + "layout 4's ticker. "
-          + 'Layout 3 also turns the cities into its filter chips, and works out the weekday '
-          + 'its date disc prints from the month, the day and the year (four digits). On the '
-          + 'published page it also marks each show Upcoming or Past from that date, against '
-          + 'the day the page is visited.' },
+      hint: {
+        '*': GIGS_HINT,
+        Backline: `${GIGS_HINT} In layout 1, a show ticked Sold out is stamped in place of its Tickets button.`,
+      } },
+    // Backline's layout-1 map (JP-183, JP-184, MAP_BACKLINE): uncased, each not drawn when emptied. `stamp` marks the two
+    // that are set in an svg and must fit it (limits.mjs judges them by `data-fit`).
+    // Caps (limits.mjs map --themes=8 --designs=0, 2026-11-29): the arc holds 11 (its seed's length) and the dot's label 5 inside the inner ring; the sold-out
+    // stamp keeps the frame's 98 px, and so the venue's room, for a label of ordinary letters up to 10; a wider one grows it, and by 14 letters (or 10 `W`s) the seeded venue's word breaks at 390 (one-offs: the probe sees the stamp alone).
+    { k: 'stampTail', l: 'Stamp, second arc', d: MAP_BACKLINE.stampTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 11,
+      hint: 'The words after the radius round the stamp, in capitals. Left empty, the radius is the only arc.' },
+    { k: 'dotLabel', l: 'Label by the map dot', d: MAP_BACKLINE.dotLabel, in: { Backline: [0], '*': [] }, stamp: true, chars: 5,
+      hint: 'A short name for your town beside the dot on the rings. It starts as “mcr” while the town is Manchester. Left empty, it is not drawn.' },
+    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], '*': [] }, chars: 10,
+      hint: 'Stamped on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.' },
     // JP-071: layout 3's eyebrow, JP-090: layout 1's, JP-095 (b): layout 2's
     // "Travel radius". Layouts 1 and 3 stopped drawing it 2026-11-12, so the
     // field is layout 2's alone and its seed is its `d`.
@@ -4683,6 +4721,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
           : f.k === 'heading' && cat === 'map' && design < 2 ? mapHeadingSeed(c, themeName, design)
     : f.k === 'base' && cat === 'map' ? mapBaseSeed(c, themeName, design)
     : f.k === 'terms' && cat === 'map' ? mapTermsSeed(c)
+    : f.k === 'dotLabel' && cat === 'map' ? mapDotSeed(c)
     : f.k === 'cta' && cat === 'calendar' && design === 3 ? CAL_SEND_4
     : f.k === 'cta' && cat === 'bio' && design === 0 && (themeName === 'Paperback' || themeName === 'Backline') ? BIO_CTA_PAPERBACK
     : f.k === 'cta' && cat === 'calendar' && design === 0 && (themeName === 'Lattice' || themeName === 'Paperback' || themeName === 'Headliner' || themeName === 'Backline') ? CAL_CTA_LATTICE
@@ -4912,6 +4951,8 @@ export const INLINE_OFF = {
   'Backline.0.bio.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampNote': 'text inside the stamp’s svg: the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.map.stampTail': 'text on the radius stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.map.dotLabel': 'text inside the coverage rings’ svg, which takes no click; the panel edits it, and its focus box lands on the label',
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',

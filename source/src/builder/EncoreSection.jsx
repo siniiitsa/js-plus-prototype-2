@@ -25792,7 +25792,7 @@ function HeadlinerMap({ s, g }) {
 // / 692 x 530 / 318 x 340) and a foot of the base line (TT2020, lower-case) beside the terms (Archivo, olive, upper-case), a flex row that shrinks both at 390 as the frame's does.
 // Right, `UPCOMING GIGS` / `05 OF 12`, then the gigs as paper tickets: 100 / 92 / content-driven tall, four bites of 12, turned by the gig's place in the whole list (-0.8, 0.6, -0.4, 0.7,
 // -0.6 degrees, so a page turn does not move them), on an 8 gap, a date block (month, day) on a dashed rule, the venue over `City · time`, and the ink `Tickets` square **only on a row with an
-// address** (JP-045; the frame's turned `Sold out` stamp has no field and is not drawn). The pager draws only past one page (every template's rule): an outlined prev square,
+// address** (JP-045), or the frame's turned `Sold out` stamp in its place on a gig ticked sold out (JP-184). The pager draws only past one page (every template's rule): an outlined prev square,
 // the window's squares (the current one ink) and an ink next square, space-between, at every width.
 const BACKLINE_MAP = {
   desktop: {
@@ -25824,11 +25824,11 @@ function BacklineMap({ s, g }) {
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '0.06em', textTransform: 'uppercase', lineHeight: 'normal', ...extra })
   const display = (size, extra) => ({ fontFamily: s.display, fontWeight: 400, fontSize: size, letterSpacing: '-0.045em', ...extra })
 
-  // The stamp: `120 mile radius` is the section's radius text, its last word the inner ring's and the rest the arcs' (a copy to an arc).
+  // The stamp: `120 mile radius` is the section's radius text, its last word the inner ring's and the rest the first arc's; the second arc is the artist's.
   const rw = String(s.mapRadius || '').trim().split(/\s+/).filter(Boolean)
   const stamp = rw.length ? (
     <BacklineRadiusStamp
-      lead={rw.length > 1 ? rw.slice(0, -1).join(' ') : rw[0]} inner={rw.length > 1 ? rw[rw.length - 1] : ''} ink={ink} font={s.ui} innerFont={s.body} id={stampId} size={u(130)}
+      lead={rw.length > 1 ? rw.slice(0, -1).join(' ') : rw[0]} tail={s.mapWords.stampTail} inner={rw.length > 1 ? rw[rw.length - 1] : ''} ink={ink} font={s.ui} innerFont={s.body} id={stampId} size={u(130)}
       style={{ position: 'absolute', ...(P.stamp ? { left: u(P.stamp[0]), top: u(P.stamp[1]) } : { right: 0, top: u(P.stampTop) }) }}
     />
   ) : null
@@ -25854,7 +25854,7 @@ function BacklineMap({ s, g }) {
       <div style={{ position: 'absolute', inset: 0, transform: 'rotate(-1deg)', background: BL_CARD, boxShadow: paperShadow }}>
         <BacklineGrain src={s.backlineGrain} size={u(192)} tone="paper" opacity={0.5} />
         <BacklineRings
-          w={P.box[0]} h={P.box[1]} ink={ink} dot={olive} font={s.body}
+          w={P.box[0]} h={P.box[1]} ink={ink} dot={olive} font={s.body} label={s.mapWords.dotLabel}
           style={{ position: 'absolute', left: u(12), top: u(12), width: `calc(100% - ${u(24)})`, height: u(P.box[1]) }}
         />
         {foot && (
@@ -25906,7 +25906,14 @@ function BacklineMap({ s, g }) {
               <div style={display(u(P.titleT), { lineHeight: 1, color: ink, overflowWrap: 'anywhere' })}>{gig.venue}</div>
               {!!gig.line && <div style={label(u(11), { lineHeight: u(12.65), color: ink, overflowWrap: 'anywhere' })}>{gig.line}</div>}
             </div>
-            {!!gig.url && (
+            {/* A sold-out gig's stamp takes the Tickets button's place, a linked row's too (JP-184; the row stays its link). It is the frames' box:
+                34 tall, a 3 px olive rule asked at 3.01 (Chrome floors 2.9998 to 2), turned 8 degrees, 98 wide at the seed. The 6 px side padding keeps a label of ordinary letters at its cap inside the 98, so the venue's room holds. Emptied, neither is drawn. */}
+            {gig.soldOut ? !!s.mapWords.soldLabel && (
+              <span style={{
+                ...label(u(14), { lineHeight: u(15), letterSpacing: '0.064em' }), flex: 'none', boxSizing: 'border-box', height: u(34), minWidth: u(98), padding: `0 ${u(6)}`, marginLeft: u(P.pillGap),
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', border: `${u(3.01)} solid ${olive}`, color: olive, transform: 'rotate(-8deg)', whiteSpace: 'nowrap',
+              }}>{s.mapWords.soldLabel}</span>
+            ) : !!gig.url && (
               <span style={{
                 ...label(u(14)), flex: 'none', boxSizing: 'border-box', width: u(97), height: u(47), marginLeft: u(P.pillGap), display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 border: `1px solid ${s.activeBg}`, background: s.activeBg, color: cream, whiteSpace: 'nowrap',

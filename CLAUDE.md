@@ -218,7 +218,8 @@ mutated through a single `patch()` helper.
   boxed through `fieldRect`, which takes the outermost svg's `getScreenCTM()` and viewBox to
   the disc's centre and diameter, because the ring's own box is one `<textPath>` arc that swings
   with `seal-spin` and the tilted svg's is 1.38x the disc. All four `SealBadge` arms draw the
-  same viewBox-is-the-disc svg, so one rule covers them.
+  same viewBox-is-the-disc svg, so one rule covers them. **An svg whose viewBox is not square is no disc** (Backline's coverage
+  rings, JP-183): the node itself is boxed.
 - **Picking a section in the sidebar scrolls the canvas to it** (`openEdit(id, { reveal: true })` from the list row and its
   *Edit content* item; `scrollToSection`): its top goes 16px under the band's top, the header to scrollTop 0, and the composed
   row's sticky cell is measured by its grid row. A click on the canvas and the canvas toolbar's pencil do not scroll, so the

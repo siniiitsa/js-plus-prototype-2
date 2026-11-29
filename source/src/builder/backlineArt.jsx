@@ -337,7 +337,8 @@ export function BacklineStrike({ colour, width, style, ...rest }) {
 // a dot about the box's centre, every size a fraction of the box's WIDTH (read off all three masters: the diameters are .18333 / .36667 / .55 / .73333 of it, the
 // two solid strokes .004167 and .002 of it, the dashes .002 of it, the dot's diameter .03 of it, `mcr` .02), so one svg fits the three widths. The dashed two are
 // 68 and 140 dashes of .4 of the pitch, one centred on three o'clock. `w` and `h` are the box in frame px (the viewBox: the svg scales to the box it is given).
-// `mcr` is the town's short form, set to the dot's upper right (left .5267 w, top h/2 - .0333 w); `label` is its text, `font` its face, `labelInk` its colour.
+// `mcr` is the town's short form, set to the dot's upper right (left .5267 w, top h/2 - .0333 w); `label` is its text (the `dotLabel` field, JP-183) and `font` its face, in the rings' ink.
+// `data-fit` is its room in the artwork's units, from its left edge to the inner ring's inside edge at the height of its tallest letters (.058 w): `scripts/limits.mjs` (its only reader) tests the word's width against it.
 export function BacklineRings({ w, h, ink, dot, label, font, style, ...rest }) {
   const cx = w / 2
   const cy = h / 2
@@ -358,18 +359,20 @@ export function BacklineRings({ w, h, ink, dot, label, font, style, ...rest }) {
       <circle cx={cx} cy={cy} r={d(3) / 2} stroke={ink} strokeWidth={w * 0.002} />
       {dashed(4, 140)}
       <circle cx={cx} cy={cy} r={w * 0.015} fill={dot} />
-      {label && <text x={w * 0.5267} y={cy - w * 0.0333 + w * 0.02 * 0.969} fill={ink} style={{ fontFamily: font, fontSize: w * 0.02 }}>{label}</text>}
+      {label && <text x={w * 0.5267} y={cy - w * 0.0333 + w * 0.02 * 0.969} fill={ink} data-fit={(w * 0.058).toFixed(2)} style={{ fontFamily: font, fontSize: w * 0.02 }}>{label}</text>}
     </svg>
   )
 }
 
 // The map's round stamp (1:6149 · 1:17940 · 1:19406, a 130 box turned 10 degrees: an outer ring 4 thick at radius 55 and an inner ring 2 thick at radius 29 about
 // (65, 65), the frame's `120 MILE ★ ON THE ROAD ★` set on the band between them in Archivo Bold 11 (letter centres 46 out, so the baseline 42.26: the cap
-// height's half is .34 em, the bio stamp's own measure) with `radius` in Inter 12 inside, a little below the middle). The words of the arcs are the radius's own:
-// `lead` ("120 mile", the first words of the `120 mile radius` the section prints) is set on both arcs, a copy to an arc as the bio's stamp sets the name (the
-// frame's second arc, `ON THE ROAD`, has no field), and `inner` ("radius") is the last word. The first arc runs -86.4 to -10.6 degrees from the top before the
-// turn (the frame's `120 MILE`: letter centres -81.6 to -15.4), the second 19.7 to 133.5 (`ON THE ROAD`), with a star at 2.7 and one at 146.4 degrees. A copy
-// shorter than its arc is set at its natural width (6.97 px a letter, the frame's `120 MILE` over its arc, stretched at most 10 %) and centred on it; a longer one fills the arc by `textLength`.
+// height's half is .34 em, the bio stamp's own measure) with `radius` in Inter 12 inside, a little below the middle). The first arc and the middle are the
+// radius's own: `lead` ("120 mile", the first words of the `120 mile radius` the section prints) and `inner` ("radius", its last word). `tail` is the second
+// arc, the artist's (the `stampTail` field, `On the road`, JP-183), in upper case; emptied, the stamp has one arc, and its rings and both stars stay (art).
+// The first arc runs -86.4 to -10.6 degrees from the top before the turn (the frame's `120 MILE`: letter centres -81.6 to -15.4), the second 19.7 to 133.5
+// (`ON THE ROAD`), with a star at 2.7 and one at 146.4 degrees. A copy shorter than its arc is set at its natural width (6.97 px a letter, the frame's
+// `120 MILE` over its arc, stretched at most 10 %) and centred on it; a longer one fills the arc by `textLength`. `data-fit` on the tail is its arc's length:
+// `textLength` squeezes a long word onto the arc without leaving the path, so `scripts/limits.mjs` (its only reader) tests the width it would take unsqueezed.
 // `id` makes the arc paths unique (the caller passes a `useId()`); `size` is the 130 box (a CSS length).
 const RS_R = 42.26
 const rsPt = (r, deg) => [(65 + r * Math.sin((deg * Math.PI) / 180)).toFixed(3), (65 - r * Math.cos((deg * Math.PI) / 180)).toFixed(3)]
@@ -384,8 +387,9 @@ const rsStar = (deg) => {
   }
   return pts.join(' ')
 }
-export function BacklineRadiusStamp({ lead, inner, ink, font, innerFont, size, id = 'bl-rstamp', style, ...rest }) {
+export function BacklineRadiusStamp({ lead, tail, inner, ink, font, innerFont, size, id = 'bl-rstamp', style, ...rest }) {
   const word = String(lead ?? '').toUpperCase()
+  const words = [word, String(tail ?? '').trim().toUpperCase()]
   const arcs = [[-86.4, -10.6], [19.7, 133.5]]
   return (
     <svg aria-hidden="true" viewBox="0 0 130 130" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
@@ -394,11 +398,12 @@ export function BacklineRadiusStamp({ lead, inner, ink, font, innerFont, size, i
         <circle cx="65" cy="65" r="55" stroke={ink} strokeWidth="4" />
         <circle cx="65" cy="65" r="29" stroke={ink} strokeWidth="2" />
         {word && arcs.map(([a, b], i) => {
+          if (!words[i]) return null
           const arcLen = (RS_R * (b - a) * Math.PI) / 180
-          const len = Math.min(arcLen, [...word].length * 6.97 * 1.1)
+          const len = Math.min(arcLen, [...words[i]].length * 6.97 * 1.1)
           return (
             <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 11 }}>
-              <textPath href={`#${id}-${i}`} startOffset={((arcLen - len) / 2).toFixed(2)} textLength={len.toFixed(2)} lengthAdjust="spacing">{word}</textPath>
+              <textPath href={`#${id}-${i}`} startOffset={((arcLen - len) / 2).toFixed(2)} textLength={len.toFixed(2)} lengthAdjust="spacing" data-fit={i === 1 ? arcLen.toFixed(2) : undefined}>{words[i]}</textPath>
             </text>
           )
         })}
