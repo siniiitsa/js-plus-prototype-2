@@ -37120,18 +37120,26 @@ function HeadlinerFooter({ s }) {
   )
 }
 
-// Backline's layout-1 footer (Batch 2 file, 1:6867 · 1:18639 · 1:19969: 337.44 / 546.72 / 712.02 tall; plans/backline/layout-1.md, section 11). A grained dark olive band (Scheme 2,
-// the section's own ground) under a torn mustard head: the artist's name in TT2020 (48 / 38 / 32, lower-case, -0.045em) with the template's mustard dot, the tagline (TT2020 17 / 25.5, -0.02em)
-// in the statement's seat, the two derived link columns, the Book pill, and a 2-on-1-off dashed rule over the copyright and the credit in Archivo Backline 11. Not drawn (call 1 A): the
-// frame's third link group, the three column headings (no field, so their 25.8 seat stays as padding over the first link), and the newsletter. The Book pill takes the newsletter button's own
-// box (`Sign up`: cream under ink, 46 tall, the arrow), level with the first link at 1440 and 768 and under the links at 390. No seal: the frames draw none. The 1440 master paints the
-// dot olive on olive (1:6871), where 768 and 390 paint it mustard: mustard at every width. The newsletter's column set the frame's content height, so the section is shorter than the frame.
-// The stage is BacklineTestimonials': every length is the FRAME's px through `u`, in cqw of a container as wide as the page content, and the root bleeds through the published tab's surplus
-// so the grain and the tear reach the window's edges. The seam is Lime's restated: `extLink` / `navHref` per link row, the pill on `bookTo` (no self-exclusion filter) and dropped with its label.
+// Backline's layout-1 footer (Batch 2 file, 1:6867 · 1:18639 · 1:19969: 337.44 / 546.72 / 712.02 tall; plans/backline/layout-1.md, section 11, and
+// plans/backline/qa-fixes.md, session 8). A grained dark olive band (Scheme 2, the section's own ground) under a torn mustard head: the artist's
+// name in TT2020 (48 / 38 / 32, lower-case, -0.045em) with the template's mustard dot, the tagline (TT2020 17 / 25.5, -0.02em) in the statement's
+// seat, the link columns, the guest list, and a 2-on-1-off dashed rule over the copyright and the credit in Archivo Backline 11.
+// The columns (JP-189) are the two derived ones (`vm.footerCols`) and Social (`vm.footerSocials`), each under a mustard head: three of
+// 166.84 across the links' 540.52 at 1440, two of 160.9 on narrow frames, where Social wraps below. A column with no rows is not drawn,
+// head and all; an emptied head leaves its 25.8 seat blank. A Social name with no address is plain words.
+// The guest list (JP-190) takes the third grid column at 1440, the second at 768, and stands under the links at 390: a mustard head, the
+// visitor's email box on one cream underline and the cream Sign up button. **There is no <form>** (notes/form.md): the box is an <input>
+// only when `s.live` and a picture on the canvas, and the button is an <a href="mailto:"> composed by `vm.footMailto` from what is in the
+// box. A refused address leaves the <a> with no href, a role of button, and prints the enquiry form's email line. Nothing is stored or sent.
+// With no list (`vm.footerGuest` null: no enquiry address, or the button emptied) the Book pill takes its seat, level with the first link.
+// No seal: the frames draw none. The 1440 master paints the name's dot olive on olive (1:6871), where 768 and 390 paint it mustard:
+// mustard at every width. The stage is BacklineTestimonials': every length is the FRAME's px through `u`, in cqw of a container as wide as
+// the page content, and the root bleeds through the published tab's surplus so the grain and the tear reach the window's edges. The seam is
+// Lime's restated: `extLink` / `navHref` per link row, the pill on `bookTo` (no self-exclusion filter) and dropped with its label.
 const BACKLINE_FOOTER = {
-  desktop: { fw: 1440, gut: 48.96, top: 80, name: 48, nameRise: 0, textRise: 0, leftW: 426.016, linksW: 540.516, colW: 166.844 },
-  tablet: { fw: 768, gut: 26.11, top: 64, name: 38, nameRise: 2.41, textRise: 1.08, linksW: 341.891, colW: 160.938 },
-  mobile: { fw: 390, gut: 24, top: 48, name: 32, nameRise: 2.03, textRise: 1.08, colW: 161 },
+  desktop: { fw: 1440, gut: 48.96, top: 80, name: 48, nameRise: 0, textRise: 0, leftW: 426.016, linksW: 540.516, cols: 3 },
+  tablet: { fw: 768, gut: 26.11, top: 64, name: 38, nameRise: 2.41, textRise: 1.08, linksW: 341.891, cols: 2 },
+  mobile: { fw: 390, gut: 24, top: 48, name: 32, nameRise: 2.03, textRise: 1.08, cols: 2 },
 }
 function BacklineFooter({ s }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
@@ -37143,8 +37151,18 @@ function BacklineFooter({ s }) {
   const mustard = s.ac                  // sem/active/bg: the dot
   const paper = s.onScheme[1]
   const tearId = useId().replace(/:/g, '')
+  // The guest list's two pieces of state, a published page's alone: what the visitor has typed, and the line a refused address gets.
+  const [from, setFrom] = useState('')
+  const [refusal, setRefusal] = useState('')
+  const boxRef = useRef(null)
+  const sendRef = useRef(null)
+  const errId = useId()
   const type = (extra) => ({ fontFamily: s.display, fontWeight: 400, fontSize: u(17), letterSpacing: '-0.02em', color: cream, ...extra })
-  const seat = 25.8                     // the frame's heading (13.8) and the 12 under it
+  const head = (extra) => ({
+    fontFamily: s.label, fontWeight: 700, fontSize: u(13), lineHeight: u(13.8), letterSpacing: '0.055em', textTransform: 'uppercase', color: mustard, overflowWrap: 'anywhere',
+    position: 'relative', top: u(0.8), ...extra,   // the frames' ink sits that far under a centred Archivo line
+  })
+  const seat = 25.8                     // a column's head (13.8) and the 12 under it
 
   // The name is the header's, lower-cased, between words; its widest word fits the column (`footerWordEms`: TT2020 is monospaced). The dot stays with the last word.
   const title = String(s.brand || '').trim()
@@ -37164,41 +37182,107 @@ function BacklineFooter({ s }) {
     <div style={col(u(20), { minWidth: 0 })}>{name}{tagline}</div>
   )
 
-  // The two derived columns, where the frame has three; they grow into the third's seat. A link is a 24-tall box on the frame's 24 pitch (18 of line and 3 over and under), so a
-  // label that wraps sets its lines closer than two links stand. An address the artist typed leaves the page in a new tab, a section id scrolls, and the canvas carries no href.
-  const links = s.footerLinks.length > 0 && (
-    <div style={{ display: 'flex', alignItems: 'flex-start', gap: u(20), minWidth: 0, paddingTop: u(seat - 5) }}>
-      {s.footerCols.map((cl, ci) => (
-        <div key={ci} style={col('0px', { flex: '0 1 auto', minWidth: `min(${u(P.colW)}, 100%)` })}>
-          {cl.map((l, i) => {
-            const ext = extLink(s, l.url)
-            return (
-              <a key={i} {...(ext || { href: navHref(s, l.to) })} style={type({
-                display: 'block', boxSizing: 'border-box', padding: `${u(3)} 0`, lineHeight: u(18), cursor: 'pointer', textDecoration: 'none', overflowWrap: 'anywhere',
-              })}>{l.label}</a>
-            )
-          })}
-        </div>
-      ))}
+  // The columns. A link is a 24-tall box on the frame's 24 pitch (18 of line and 3 over and under), so a label that wraps sets its lines
+  // closer than two links stand. The first box starts 5 over the frame's text box, and the last ends 7 under the frame's column, which the
+  // column takes back so Social and the stacked blocks stand where the frames put them. An address the artist typed leaves the page in a
+  // new tab, a section id scrolls, and the canvas carries no href.
+  const linkType = type({ display: 'block', boxSizing: 'border-box', padding: `${u(3)} 0`, lineHeight: u(18), textDecoration: 'none', overflowWrap: 'anywhere' })
+  const column = (key, title, rows) => (
+    <div key={key} style={col('0px', { minWidth: 0, marginBottom: u(-7) })}>
+      <div style={{ minHeight: u(seat - 5) }}>{!!title && <div style={head()}>{title}</div>}</div>
+      {rows}
     </div>
   )
-  // The Book pill grows with a long label (BacklinePill is otherwise one line at 46).
+  const groups = [
+    ...s.footerCols.map((cl, ci) => cl.length > 0 && column(
+      ci, ci === 0 ? s.footerHeads.exploreLabel : s.footerHeads.moreLabel,
+      cl.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return <a key={i} {...(ext || { href: navHref(s, l.to) })} style={{ ...linkType, cursor: 'pointer' }}>{l.label}</a>
+      }),
+    )),
+    s.footerSocials.length > 0 && column(
+      'social', s.footerHeads.socialLabel,
+      s.footerSocials.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return ext
+          ? <a key={i} {...ext} style={{ ...linkType, cursor: 'pointer' }}>{l.label}</a>
+          : <span key={i} style={linkType}>{l.label}</span>
+      }),
+    ),
+  ].filter(Boolean)
+  const links = groups.length > 0 && (
+    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${P.cols}, minmax(0, 1fr))`, columnGap: u(19.99), rowGap: u(20), alignItems: 'start', minWidth: 0 }}>
+      {groups}
+    </div>
+  )
+
+  // The cream button, the Book pill's and Sign up's: BacklinePill is otherwise one line at 46, so this caller lets it grow with a long label.
+  const button = (text, props) => (
+    <BacklinePill
+      s={s} u={u} bg={paper.box1} ink={paper.text1} {...props}
+      style={{ gap: u(24), flex: '0 1 auto', minWidth: 0, maxWidth: '100%', height: 'auto', minHeight: u(46), whiteSpace: 'normal', padding: `${u(6)} ${u(14.68)} ${u(6)} ${u(12.68)}`, ...props.style }}
+      label={(
+        <>
+          <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{text}</span>
+          <svg aria-hidden width={u(15.9844)} height={u(12)} viewBox="0 0 15.9844 12" fill="none" style={{ display: 'block', flex: 'none' }}>
+            <path d="M0 6H13.9864M8.99123 10.9951L13.9864 6L8.99123 1.00488" stroke={paper.text1} strokeWidth="1.99805" />
+          </svg>
+        </>
+      )}
+    />
+  )
+
+  const guest = s.footerGuest
+  // Composed on every render, as the enquiry form's is: the href always carries what is in the box, and the click only decides whether to
+  // let it through. Enter in the box clicks the same <a>, so there is one path. A mailto takes no target (extLink's rule).
+  const sign = guest && s.live ? s.footMailto(from) : null
+  const refuse = (e) => {
+    e.preventDefault()
+    setRefusal(sign.error)
+    boxRef.current?.focus()
+  }
+  const signProps = !sign ? null : sign.href
+    ? { ref: sendRef, href: sign.href, onClick: () => setRefusal('') }
+    : { ref: sendRef, role: 'button', tabIndex: 0, onClick: refuse, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') refuse(e) } }
+  // No box but its underline, 1 px of cream; a refused one is mustard, with a 1 px inset making 2, so the 46 holds (BacklineForm's mark).
+  // The bottom padding stands the text where the frames set the hint: above the box's middle, a little further on the narrow frames.
+  const emailBox = (extra) => type({
+    boxSizing: 'border-box', width: '100%', minWidth: 0, height: u(46), margin: 0, padding: `0 ${u(2)} ${u(6 + 2 * P.textRise)}`, outline: 'none', borderRadius: 0, border: 'none',
+    borderBottom: `1px solid ${refusal ? mustard : cream}`, boxShadow: refusal ? `inset 0 -1px 0 ${mustard}` : undefined, background: 'transparent', ...extra,
+  })
+  const guestList = !!guest && (
+    <div style={col('0px', { minWidth: 0 })}>
+      <div style={{ minHeight: u(seat) }}>{!!guest.guestLabel && <div style={head()}>{guest.guestLabel}</div>}</div>
+      {s.live ? (
+        <input
+          ref={boxRef} type="email" name="email" autoComplete="email" value={from} placeholder={guest.guestPlaceholder}
+          aria-label={guest.guestLabel || guest.guestPlaceholder || 'Email'} aria-invalid={refusal ? true : undefined} aria-describedby={refusal ? errId : undefined}
+          onChange={(e) => { setFrom(e.target.value); setRefusal('') }}
+          // With no <form> Enter submits nothing by itself.
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); sendRef.current?.click() } }}
+          style={emailBox()}
+        />
+      ) : (
+        // the canvas draws the hint at `::placeholder`'s .45 (index.css), which is what the live box draws
+        <span style={emailBox({ display: 'flex', alignItems: 'center' })}>
+          <span style={{ opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden' }}>{guest.guestPlaceholder}</span>
+        </span>
+      )}
+      <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0, marginTop: u(12) }}>
+        {button(guest.guestCta, { as: signProps ? 'a' : 'span', tagProps: signProps })}
+      </div>
+      {!!refusal && (
+        <span id={errId} role="alert" style={type({ marginTop: u(12), fontSize: u(15), lineHeight: u(18) })}>{refusal}</span>
+      )}
+    </div>
+  )
   const pill = !!s.footerCta && (
     <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0, paddingTop: mob || (!desk && !links) ? 0 : u(seat) }}>
-      <BacklinePill
-        s={s} to={s.bookTo} u={u} bg={paper.box1} ink={paper.text1}
-        style={{ gap: u(24), flex: '0 1 auto', minWidth: 0, maxWidth: '100%', height: 'auto', minHeight: u(46), whiteSpace: 'normal', padding: `${u(6)} ${u(14.68)} ${u(6)} ${u(12.68)}` }}
-        label={(
-          <>
-            <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.footerCta}</span>
-            <svg aria-hidden width={u(15.9844)} height={u(12)} viewBox="0 0 15.9844 12" fill="none" style={{ display: 'block', flex: 'none' }}>
-              <path d="M0 6H13.9864M8.99123 10.9951L13.9864 6L8.99123 1.00488" stroke={paper.text1} strokeWidth="1.99805" />
-            </svg>
-          </>
-        )}
-      />
+      {button(s.footerCta, { to: s.bookTo })}
     </div>
   )
+  const aside = guestList || pill
 
   const small = (
     <div style={{
@@ -37217,19 +37301,19 @@ function BacklineFooter({ s }) {
       <BacklineGrain src={s.backlineGrain} size={u(192)} tone="olive" />
       <div style={{ position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.gut)} ${u(48)}` }}>
         {desk ? (
-          // 48.96 | 426.016 | 31.98 | 540.516 | 32 | 311.516 | 48.96; the pill keeps the newsletter's column whatever stands in the other two
+          // 48.96 | 426.016 | 31.98 | 540.516 | 32 | 311.516 | 48.96; the guest list (or the pill) keeps its column whatever stands in the other two
           <div style={{ display: 'grid', gridTemplateColumns: `${u(P.leftW)} ${u(P.linksW)} minmax(0, 1fr)`, columnGap: u(31.99), alignItems: 'start' }}>
-            {left}<div style={{ minWidth: 0 }}>{links}</div>{pill || <div />}
+            {left}<div style={{ minWidth: 0 }}>{links}</div>{aside || <div />}
           </div>
         ) : (
           <div style={col(u(32), { minWidth: 0 })}>
             {left}
             {mob || !links ? (
-              <>{links}{pill}</>
+              <>{links}{aside}</>
             ) : (
-              // with no links the pill drops to the margin, under the tagline, rather than stand alone in the second column
+              // with no columns the guest list (or the pill) drops to the margin, under the tagline, rather than stand alone in the second one
               <div style={{ display: 'grid', gridTemplateColumns: `${u(P.linksW)} minmax(0, 1fr)`, columnGap: u(32), alignItems: 'start' }}>
-                <div style={{ minWidth: 0 }}>{links}</div>{pill || <div />}
+                <div style={{ minWidth: 0 }}>{links}</div>{aside || <div />}
               </div>
             )}
           </div>
@@ -37377,7 +37461,7 @@ function PaperbackFooter({ s }) {
 function Footer({ s }) {
   // Lattice's layout-1 footer is a block of its own (LatticeFooter). `Footer` owns no hook, so the block can
   // stand at the head of the function, ahead of Lime's; the seam is restated in it.
-  // Backline's layout-1 footer is a block of its own (BacklineFooter), ahead of Headliner's; its `useId` is the block's own hook, not `Footer`'s.
+  // Backline's layout-1 footer is a block of its own (BacklineFooter), ahead of Headliner's; its hooks (the tear's id, the guest list's state) are the block's own, not `Footer`'s.
   // Headliner's layout-1 footer is a block of its own (HeadlinerFooter), ahead of Paperback's: no hook here either.
   if (s.limeTree && s.backline) return <BacklineFooter s={s} />
   if (s.limeTree && s.headliner) return <HeadlinerFooter s={s} />

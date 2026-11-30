@@ -205,6 +205,7 @@ const COLS = {
   formFields: { label: {}, placeholder: {} },
   quotes: { who: {}, quote: { block: true }, role: {}, when: {} },
   links: { label: {} },
+  socials: { label: {} },
 }
 const LISTS = { tags: ',', types: ',', rings: ',', promises: '\n' }
 const SKIP = new Set(['image', 'images', 'url', 'email', 'date', 'select', 'booked'])
@@ -225,6 +226,7 @@ function seedRows(cat, f, themeName, design) {
     case 'tiers': return D.tiersSeed(themeName, design)
     case 'quotes': return D.quotesSeed(themeName, design)
     case 'links': return D.FOOTER_LINKS
+    case 'socials': return D.FOOTER_SOCIALS
     case 'slots': return D.CAL_SLOTS
     case 'stats': return D.MAP_STATS_4
     case 'steps': return D.FORM_STEPS
@@ -316,13 +318,16 @@ function queryOf(p, themeName, design, v) {
 // second column's last row stands beside Pop's sun (session 11).
 const rowsAt = (p, design) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
+  : p.f?.type === 'socials' ? D.FOOTER_SOCIALS.map((_, i) => i)
   : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? [0, 1] : [0])
 // Content a key needs on the page before it prints at all: the calendar's
 // prompt shows only while no day is cued, so the cued day (`open`) is booked,
 // reach.mjs's staging (session 7). A slot's kind is read in its row alone: the
 // foot's composed line ("Thursday evening selected") wraps or ellipsizes by
 // design, so the cued day is booked and the foot prints the prompt instead.
-const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.kind': { booked: [D.CAL_OPEN] } }
+// The footer's Book pill stands in the guest list's seat on Backline's layout 1 (JP-190), so it is probed with the sign-up button
+// emptied; no other template reads that key.
+const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.kind': { booked: [D.CAL_OPEN] }, 'footer.cta': { guestCta: '' } }
 // A sibling field whose seed prints the same string (media layout 2's counter
 // and fan chip are both "Featured") would be a seat of the probe's reference
 // as well, so it is renamed for the probe: the reference seats this field alone.
@@ -849,7 +854,7 @@ if (flag('seed-list')) {
     }
     for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d)])
   }
-  add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
+  add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
     D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.repSetsOf({}), D.TRACKS, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS])
   console.log(JSON.stringify([...set]))
   process.exit(0)

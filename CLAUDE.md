@@ -76,14 +76,14 @@ frame states 50% (JP-119's retest, user call, 2026-10-12: 3.07:1 where 50% is 2.
 layout-1 form sets `--ph: 0.565` on its boxes, the frame's ink at that tint on white (`PAPER_FORM_PH`;
 its label sits above the box, so the placeholder is a hint). Every
 other placeholder is a hint at .45, so a box joins by a call, not by the rule alone: **Headliner's layout-1 repertoire search and form boxes
-draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms.
+draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. Backline's footer guest-list box (JP-190) draws at .45 as well, where its frame states `#757575` on the olive.
 
 Every section is projected through **`sectionVm()`** into a flat, fully-resolved view-model
 before rendering, so `EncoreSection` does zero colour maths. `sectionVm` takes `themeIdx` as an
 argument rather than reading state, so previews can render a theme that is not the active one.
-The **enquiry form and the calendar's layout-4 wizard are the exceptions to "fully-resolved"**:
-the form's `vm.formMailto` and `vm.formCheck`, and the wizard's `vm.calWizard.dateOf` (JP-052),
-`vm.calMailto` and `vm.calCheck` (JP-053), are *closures*, not values, because their inputs are
+The **enquiry form, the calendar's layout-4 wizard and Backline's footer guest list are the exceptions to "fully-resolved"**:
+the form's `vm.formMailto` and `vm.formCheck`, the wizard's `vm.calWizard.dateOf` (JP-052),
+`vm.calMailto` and `vm.calCheck` (JP-053), and the footer's `vm.footMailto` (JP-190), are *closures*, not values, because their inputs are
 the visitor's keystrokes and `sectionVm` never sees those. Everything else about them — the
 address, the labels, the casing, the date parse and the booked and past tests — is still bound in
 `sectionVm`, so `EncoreSection` hands over indexes and raw strings and composes nothing. They are
@@ -667,8 +667,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   carries `backline: T.name === 'Backline'`, with `designed` and `limeTree` widened to it (so `limeTree` now names eight
   templates), and each section is a `Backline*` function (`BacklineHero`, `BacklineBio`, `BacklineMedia`, `BacklineGallery`,
   `BacklineRepertoire`, `BacklineMap`, `BacklinePricing`, `BacklineCalendar`, `BacklineForm`, `BacklineTestimonials`,
-  `BacklineFooter`) standing on `s.backline` *after* the section's hooks and seam, except the hookless hero, bio and footer, which stand
-  at the head; so a section's published controls are the shared seam's and only its picture is Backline's.
+  `BacklineFooter`) standing on `s.backline` *after* the section's hooks and seam, except the hero, bio and footer, which stand
+  at the head because `Hero`, `Bio` and `Footer` own no hook (`BacklineFooter` itself holds the guest list's state since JP-190); so a section's published controls are the shared seam's and only its picture is Backline's.
   **The stage pattern** is Paperback's: a `BACKLINE_<CAT>` table of the frame's numbers, a `containerType: inline-size` root,
   `u(v)` turning a frame px into `cqw`, the frame's own numbers at all three widths, `vm.pad = '0px <surplus>'` (one line in
   `EncoreBuilder.jsx` names the ten sections that share it). **The look is a torn-paper scrapbook in paper, olive, moss and
@@ -679,8 +679,9 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   192 **frame** px (`size={u(192)}`), inverted on olive (`BacklineGrain`, `GRAIN_OPACITY` per ground, `vm.backlineGrain`; a seam's fringe
   takes its `ground` and the colour `below` it), and cards are turned, taped, ticket-notched
   (`blNotchMask` on a turned box, `backlineNotch` on a chip) with stamps, barcodes and hand marks. **The art carries no words
-  the artist did not type** (session 0, call 1 A: every ticket-stub line with no field is **not drawn**, as are the footer's third
-  link column and newsletter; **the call is being reopened ticket by ticket**, `plans/backline/qa-fixes.md`). **The hero's LP release
+  the artist did not type** (session 0, call 1 A: every ticket-stub line with no field is **not drawn**; **the call is being reopened
+  ticket by ticket**, `plans/backline/qa-fixes.md`). **The footer's column heads, Social column and guest list are drawn** (JP-189,
+  JP-190: seven fields; the guest list needs the Enquiry Form's address, and the Book pill takes its seat without one). **The hero's LP release
   ticket is drawn** (call 2 reopened after QA, user calls 2026-11-27): six header fields read at Backline's layout 1 alone
   (`RELEASE_BACKLINE`, `LP` and the number included) and a Show / Hide, `vm.release`. **So are its next-stop line and its polaroid
   with the act type and town beside it** (JP-175, JP-176, user calls 2026-11-27: `nextStop`, the `avatar` slot, `kicker`,
@@ -787,7 +788,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   only width past 1440 goes into the gutters (`padX`, as before). Tablet and mobile never zoom,
   and nothing in `EncoreSection` knows; it has no vw / vh unit for the zoom to disagree with.
 - **`s.live` is false everywhere except the published tab.** It is the seam for making a control
-  real, and **seventeen things read it**: `Repertoire` — its search field, its filter chips and
+  real, and **eighteen things read it**: `Repertoire` — its search field, its filter chips and
   its pager, and in layout 3 the set cards' *View full set* reveal, which is the one control
   in the file that is a **reveal rather than a toggle**: the frame draws four song rows and a
   link, so the link is what reaches the fifth song and there is no way back, and in layout 4
@@ -818,13 +819,15 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   initial tiles instead, layout 4 pages it from a pair of arrow discs in its head, and layout 3
   reads it **not at all**: it is a wall of every review, so there is nothing to page),
   the **footer's link columns and its Book pill** (below),
+  **Backline's footer guest list** (JP-190, layout 1: a real email box and a Sign up `<a href="mailto:">` to the page's enquiry address,
+  with no `<form>`; a picture on the canvas; `notes/footer.md`),
   **Lime's media-player Book pill** (layout 1: `vm.mediaCta` on `vm.bookTo`, below),
   **the video's players** (every template): layout 2's stage and rows, and layout 4's picture and its two skip discs, which step
   through the same list, so a click mounts a YouTube embed, or links out to YouTube where the tab has no http(s) origin (`notes/video.md`,
   *YouTube links* and *Layout 4 plays the list*; its panel's title lookup is the builder's first network request, the events map's Photon town lookup its second),
   and the four sets of outbound links — the **media player's
   Soundcloud button**, the **gallery's YouTube / Instagram / TikTok rows**, the
-  **events map's per-gig tickets link** and the **footer's web-address rows**
+  **events map's per-gig tickets link** and the **footer's web-address rows** (Backline's Social names among them, JP-189)
   (`extLink()` in `EncoreSection`, `extUrl()` in
   `data.js`: they open in a new tab, and a schemeless address is given `https://`, or
   `<base href>` would resolve it against the builder; anything `urlProblem()` refuses — a scheme
@@ -906,7 +909,7 @@ file is loaded into every session and holds only what is cross-cutting.
 | [`notes/form.md`](./notes/form.md) | The enquiry form: the mailto submit, `formRows`, errors, every layout's card and seeds |
 | [`notes/testimonials.md`](./notes/testimonials.md) | Testimonials: `cur`, the tile rail, the bento wall, the paging wall |
 | [`notes/footer.md`](./notes/footer.md) | The footer: `LinksField`, the two derived columns, the Book pill |
-| [`notes/list-editors.md`](./notes/list-editors.md) | The ten repeaters, `BookedField`, `SetsField`, `blankRow`, the seed resolvers |
+| [`notes/list-editors.md`](./notes/list-editors.md) | The twelve repeaters, `BookedField`, `SetsField`, `blankRow`, the seed resolvers |
 | [`notes/photography.md`](./notes/photography.md) | Seeded photography: `SEEDS`, `null` vs absent, the two-slot categories, `FOCUS` (a seed's own crop) |
 | [`notes/templates.md`](./notes/templates.md) | Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner and Backline: the `s.lime` / `s.limeTree` / `s.pop` / `s.lattice` / `s.paperback` / `s.headliner` / `s.backline` blocks, faces, decoration, header families |
 

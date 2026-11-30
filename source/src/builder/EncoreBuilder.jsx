@@ -55,7 +55,7 @@ import {
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  FOOTER_LINKS, FOOTER_TARGETS, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
+  FOOTER_LINKS, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -2548,9 +2548,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.formSentTitle = cased('Check your mail app')
   vm.formSentBody = 'Your enquiry should be open in it, ready to send. If nothing happened, write to:'
   vm.formAgain = 'Write another'
-  // Two of the view-model's five function-valued keys — the calendar's
-  // layout-4 wizard carries the other three (`calWizard.dateOf`, `calMailto`,
-  // `calCheck`) — and they are here for the reason enquiryLine() is not: their inputs are the visitor's
+  // Two of the view-model's six function-valued keys — the calendar's
+  // layout-4 wizard carries three (`calWizard.dateOf`, `calMailto`,
+  // `calCheck`) and Backline's footer one (`footMailto`) — and they are here for the reason enquiryLine() is not: their inputs are the visitor's
   // keystrokes, which sectionVm never sees, so neither can be resolved to a
   // string ahead of time. EncoreSection hands over indexes and raw strings and
   // gets an href and a verdict back — every label, address and case decision
@@ -2661,6 +2661,32 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // only meant to hand the artist a field for a default they already had.
   vm.footerCta = cv('cta', 'Book Now')
   vm.footerCredit = FOOTER_CREDIT
+  // Backline's layout-1 footer (JP-189, JP-190): the column heads, the Social column and the guest list, which are uncased and the
+  // block's alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
+  if (T.name === 'Backline' && cat === 'footer') {
+    vm.footerHeads = frameWords(FOOTER_HEADS_BACKLINE)
+    vm.footerSocials = (Array.isArray(c.socials) ? c.socials : FOOTER_SOCIALS)
+      .filter((r) => !blankRow(r, SOCIAL_KEYS))
+      .map((r) => ({ label: String(r.label).trim(), url: extUrl(r.url) }))
+    // The list is mailed to the page's one enquiry address (`email`: pageEmail(), already through emailAddr()). With none, or with
+    // the button emptied, there is no list and the Book pill takes its seat.
+    const guest = frameWords(GUEST_BACKLINE)
+    const to = emailAddr(email)
+    vm.footerGuest = to && guest.guestCta ? guest : null
+    // The sixth function-valued key, formMailto's rule: its input is the visitor's address. It is judged by the enquiry form's own
+    // email rule, and goes in the body alone: the recipient is the artist's. `href` is '' for a refused one, with the line to print.
+    vm.footMailto = (value) => {
+      const check = enquiryErrors([{ kind: 'email' }], [value])
+      if (check.any) return { href: '', error: check.m[0] }
+      return {
+        href: enquiryMailto(to, {
+          subject: guest.guestLabel || GUEST_BACKLINE.guestLabel,
+          fields: [{ label: FORM_EMAIL_LABEL, value: emailAddr(value) }],
+        }),
+        error: '',
+      }
+    }
+  }
 
   vm[FLAG[cat]] = true
   return vm
@@ -5610,6 +5636,84 @@ function LinksField({ caps, value, max, navSections = [], onChange }) {
   )
 }
 
+/* ------------------------------------------------------------------- *
+ * SocialsField — the footer's Social column (JP-189; Backline's layout 1).
+ *
+ * The twelfth repeater. Row shape is { label, url }: LinksField's row
+ * without its target, since a social link only ever leaves the page. The
+ * name is what prints; the address is optional, and the seed carries none.
+ * ------------------------------------------------------------------- */
+const BLANK_SOCIAL_HINT = 'Rows without a name aren’t shown.'
+
+function SocialsField({ caps, value, max, onChange }) {
+  const list = Array.isArray(value) ? value : []
+
+  const setAt = (i, k, v) => onChange(list.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
+  const removeAt = (i) => onChange(list.filter((_, j) => j !== i))
+  const add = () => onChange([...list, { label: '', url: '' }])
+
+  const row = (i, r) => (
+    <div key={i} style={{
+      border: '1px solid #E9E7E0', borderRadius: '10px', padding: '8px',
+      display: 'flex', flexDirection: 'column', gap: '6px', background: '#FCFBF8',
+    }}>
+      <div style={{ ...ROW_HEAD }}>
+        <span style={{
+          width: '18px', flex: 'none', fontSize: '10px', fontWeight: 700, height: ROW_BOX_H, lineHeight: ROW_BOX_H,
+          color: '#98958A', textAlign: 'center',
+        }}>{i + 1}</span>
+        <CappedText cap={caps?.label}
+          value={r.label ?? ''} placeholder="Name — Instagram" onClick={stopE}
+          onChange={(e) => setAt(i, 'label', e.target.value)}
+          className="h-auto" style={{ ...SONG_ROW_INPUT, fontWeight: 600 }}
+        />
+        <button
+          type="button" aria-label={`Remove social link ${i + 1}`}
+          onClick={(e) => { stopE(e); removeAt(i) }}
+          className="hover:bg-destructive/10"
+          style={{
+            width: '22px', height: '22px', flex: 'none', borderRadius: '999px', marginTop: ROW_X_TOP,
+            border: '1px solid #E2DFD7', background: '#FFFFFF', color: '#B3261E',
+            cursor: 'pointer', display: 'inline-flex', alignItems: 'center',
+            justifyContent: 'center', padding: 0,
+          }}
+        ><X size={11} /></button>
+      </div>
+      <div style={{ paddingLeft: '25px', paddingRight: '29px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <UrlInput
+          value={r.url ?? ''} placeholder="instagram.com/kaimercer"
+          onChange={(v) => setAt(i, 'url', v)}
+          className="h-auto" style={SONG_ROW_INPUT}
+        />
+        {blankRow(r, SOCIAL_KEYS) && (
+          <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{BLANK_SOCIAL_HINT}</p>
+        )}
+      </div>
+    </div>
+  )
+
+  return (
+    <div onClick={stopE} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      {list.map((r, i) => row(i, r || {}))}
+      {list.length < max && (
+        <button
+          type="button" onClick={(e) => { stopE(e); add() }}
+          className="hover:border-foreground"
+          style={{
+            border: '1.5px dashed #C9C6BB', borderRadius: '10px', padding: '9px',
+            background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center',
+            justifyContent: 'center', gap: '5px', fontFamily: 'inherit',
+          }}
+        >
+          <Plus size={13} style={{ color: '#B9B6AA' }} />
+          <span style={{ fontSize: '12px', fontWeight: 600, color: '#5B5850' }}>Add social link</span>
+        </button>
+      )}
+      <p style={{ margin: 0, fontSize: '10px', color: '#98958A' }}>{list.length} of {max}</p>
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------------ *
  * §8.5 EditPanel — shared by the sidebar and the mobile edit sheet
  * ------------------------------------------------------------------ */
@@ -5672,6 +5776,8 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
   // { label, to } row LinksField edits — a `url` only appears on a row the
   // artist points at a web address — so this is the gigs' one-liner again.
   const linksVal = (k) => repeaterRows(sec, k, themeName)
+  // And the footer's Social column (JP-189): FOOTER_SOCIALS is the { label, url } row SocialsField edits.
+  const socialsVal = (k) => repeaterRows(sec, k, themeName)
   // The booking calendar's two. `bookedVal` is the songs' rule with an empty
   // seed; `openVal` has to run sectionVm's whole expression rather than just
   // its default, because clearing a date input stores '' — which the canvas
@@ -5807,6 +5913,8 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                         <QuotesField caps={caps} value={quotesVal(f.k)} max={f.max} onChange={(v) => set(v)} />
                       ) : f.type === 'links' ? (
                         <LinksField caps={caps} value={linksVal(f.k)} max={f.max} navSections={navSections} onChange={(v) => set(v)} />
+                      ) : f.type === 'socials' ? (
+                        <SocialsField caps={caps} value={socialsVal(f.k)} max={f.max} onChange={(v) => set(v)} />
                       ) : f.type === 'slots' ? (
                         <SlotsField caps={caps} value={slotsVal(f.k)} max={f.max} open={openVal('open')} onChange={(v) => set(v)} />
                       ) : f.type === 'stats' ? (
@@ -6951,7 +7059,7 @@ const INLINE_ROWS = {
   map: { gigs: ['venue', 'city', 'time', 'month', 'day'], stats: ['label', 'value', 'sub'] },
   testimonials: { quotes: ['quote', 'who', 'role', 'when'] },
   form: { fields: ['label', 'placeholder'], steps: ['title', 'sub'] },
-  footer: { links: ['label'] },
+  footer: { links: ['label'], socials: ['label'] },
   video: { videos: ['title', 'desc'] },
 }
 // Two cells the page prints as one line, `Manchester · 22:00`, `Mellow · 45 min`.
@@ -7010,6 +7118,7 @@ function repeaterRows(sec, k, themeName) {
     case 'fields': return formFieldsSeed(themeName, design)
     case 'quotes': return quotesSeed(themeName, design)
     case 'links': return FOOTER_LINKS
+    case 'socials': return FOOTER_SOCIALS
     // CAL_SLOTS carries `after` (a day offset), which a rewrite keeps (JP-123).
     case 'slots': return CAL_SLOTS
     case 'stats': return sec.cat === 'map' ? mapStatsSeed(sec.c) : MAP_STATS_4

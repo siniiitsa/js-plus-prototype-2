@@ -165,6 +165,11 @@ const PROBES = [
   // Backline's layout-1 calendar ticket (JP-187) and review stamp (JP-188).
   ...['requestLabel', 'gigLabel', 'kindLabel', 'pencilLabel', 'noLabel'].map((k) => ({ name: `calendar.${k}`, cats: ['calendar'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['ringLead', 'ringTail'].map((k) => ({ name: `testimonials.${k}`, cats: ['testimonials'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Backline's layout-1 footer: the column heads and Social column (JP-189) and the guest list (JP-190). The Book pill stands in the
+  // list's seat, so `footer.cta` is probed with the sign-up button emptied.
+  ...['exploreLabel', 'moreLabel', 'socialLabel', 'guestLabel', 'guestPlaceholder', 'guestCta'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'footer.socials', cats: ['footer'], param: 'cj', value: { socials: [{ label: 'ZZ', url: '' }] } },
+  { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '' }, value: { guestCta: '', cta: 'ZZ' } },
   { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },
     value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: true }] } },

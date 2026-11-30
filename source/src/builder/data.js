@@ -2827,6 +2827,15 @@ export const FORM_MSG_LABEL = 'Message'
 // draw these eight, and a ninth would unbalance the two columns of four.
 export const FOOTER_LINKS = ['bio', 'media', 'gallery', 'repertoire', 'map', 'pricing', 'form', 'testimonials']
   .map((to) => ({ label: navLabel(to), to }))
+// Backline's layout-1 footer (JP-189, JP-190, call 1 A reopened, 2026-11-27): the frame's three column heads, its Social column
+// and its guest list. The first two heads stand over the two derived columns (`vm.footerCols`). Uncased (the frame's capitals are CSS).
+export const FOOTER_HEADS_BACKLINE = { exploreLabel: 'Explore', moreLabel: 'More', socialLabel: 'Social' }
+// The Social column, in the { label, url } row SocialsField edits and the frame's order. No address is seeded: a name without one
+// prints as plain words.
+export const FOOTER_SOCIALS = ['Instagram', 'Soundcloud', 'TikTok', 'YouTube'].map((label) => ({ label, url: '' }))
+// What `blankRow()` asks of a SocialsField row: its name alone, since an address with no name prints nothing to click.
+export const SOCIAL_KEYS = ['label']
+export const GUEST_BACKLINE = { guestLabel: 'Join the guest list', guestPlaceholder: 'you@email.com', guestCta: 'Sign up' }
 // What `blankRow()` asks of a LinksField row (the JP-051 sweep): the two strings
 // it can print or follow. Not `to`, a select that always holds a value — 'none'
 // on a new row — which is FORM_FIELD_KEYS' reason for leaving out `kind`. A row
@@ -4573,6 +4582,26 @@ export const FIELDS = {
         // Paperback's frames set them as a row of pills that wraps (plans/paperback/layout-1.md, section 11).
         Paperback: 'The links are pills in a row that wraps, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
       } },
+    // Backline's layout-1 footer (JP-189, FOOTER_HEADS_BACKLINE): a head over each of the two derived columns and over the Social
+    // column. A head stands only over a column with rows, and an emptied one leaves its seat blank.
+    // Measured 2026-11-30 (limits.mjs footer --themes=8 --designs=0), all one-line seats: the heads 22 (narrow binds), a Social name 17
+    // (narrow, the links' own), the list's heading 44 (1440), its box hint 34 (1440) and its button 31 (1440).
+    { k: 'exploreLabel', l: 'First column heading', d: FOOTER_HEADS_BACKLINE.exploreLabel, in: { Backline: [0], '*': [] }, chars: 22,
+      hint: 'Over the first half of the footer links.' },
+    { k: 'moreLabel',    l: 'Second column heading', d: FOOTER_HEADS_BACKLINE.moreLabel, in: { Backline: [0], '*': [] }, chars: 22,
+      hint: 'Over the second half of the footer links.' },
+    { k: 'socialLabel',  l: 'Social heading', d: FOOTER_HEADS_BACKLINE.socialLabel, in: { Backline: [0], '*': [] }, chars: 22 },
+    // The twelfth repeater, the `songs` rule: an absent key means the seeded FOOTER_SOCIALS, an emptied array no Social column.
+    { k: 'socials', l: 'Social links', type: 'socials', max: 6, in: { Backline: [0], '*': [] },
+      cols: { label: 17 },
+      hint: 'A name with a web address opens it in a new tab. Without one it prints as plain words.' },
+    // …and its guest list (JP-190, GUEST_BACKLINE). It mails the Enquiry Form's address; with none, or with the button emptied,
+    // the Book pill takes its place.
+    { k: 'guestLabel',       l: 'Guest list heading', d: GUEST_BACKLINE.guestLabel, in: { Backline: [0], '*': [] }, chars: 44,
+      hint: 'Also the subject of the email a sign-up writes.' },
+    { k: 'guestPlaceholder', l: 'Guest list box hint', d: GUEST_BACKLINE.guestPlaceholder, in: { Backline: [0], '*': [] }, chars: 34 },
+    { k: 'guestCta',         l: 'Sign-up button', d: GUEST_BACKLINE.guestCta, in: { Backline: [0], '*': [] }, chars: 31,
+      hint: 'Opens the visitor’s mail app with an email to the Enquiry Form’s address; nothing is collected. With no address there, or with this empty, the footer shows the Button below instead.' },
     // Dead until the pill was given a target — the calendar's `cta`, which was
     // a field that edited nothing until it labelled that section's foot pill.
     // Its cap is a joint split with the link labels, which share its column
@@ -4581,7 +4610,10 @@ export const FIELDS = {
     // 49 at 1440, 82 at 768).
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36], Headliner: [41], Backline: [31], '*': [16] },
-      hint: 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.' },
+      hint: {
+        '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
+        Backline: 'Shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
+      } },
     // The same key the header's seal takes: `vm.showBadge` already reads this
     // section's own content, so the footer's seal was hidable by nothing only
     // because no field here named it.
@@ -4984,6 +5016,7 @@ export const INLINE_OFF = {
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
+  'Backline.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-190); the panel edits it',
   'Backline.0.testimonials.ringLead': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.testimonials.ringTail': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
@@ -5634,7 +5667,7 @@ export function directionsUrl(...parts) {
 // passed through untouched. An empty address returns '', and the pill goes
 // back to being the span it always was: the Soundcloud button's rule. The
 // address arrives through emailAddr(), so one it refuses is empty here too.
-export function enquiryMailto(email, { type, fields, message, msgLabel }) {
+export function enquiryMailto(email, { type, fields, message, msgLabel, subject: own }) {
   const to = String(email ?? '').trim()
   if (!to) return ''
   const body = [
@@ -5646,7 +5679,8 @@ export function enquiryMailto(email, { type, fields, message, msgLabel }) {
   // No type row on a layout that draws no chips, and none on a page whose
   // artist deleted them: the clause is dropped rather than left dangling, the
   // calendar's trailing-" at " rule.
-  const subject = type ? `${type} enquiry` : 'Enquiry'
+  // A caller with a subject of its own (Backline's guest list) takes the place of the whole line.
+  const subject = own || (type ? `${type} enquiry` : 'Enquiry')
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
