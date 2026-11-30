@@ -1454,7 +1454,9 @@ export function backlineNavFit({ dev, name, links, cta }) {
   const room = Math.max(0, F.W - pill - B.markClear - (inline ? 0 : B.burger + B.burgerGap))
   const bar = { inline, links: false, centre: false, gap: 0, pillGap: B.burgerGap }
   if (cells * cell * F.floor <= room) return { ...bar, mark: whole(Math.min(F.mark, room / (cells * cell))) }
-  const keep = Math.max(B.stem, Math.floor(room / (cell * F.floor) + 1e-9) - 1)
+  let keep = Math.max(B.stem, Math.floor(room / (cell * F.floor) + 1e-9) - 1)
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < B.stem) keep += 1
   // a name no longer than the stem is never cut: it takes the size that fits it
   if (keep >= chars.length) return { ...bar, mark: whole(room / (cells * cell)) }
   const text = `${chars.slice(0, keep).join('').trimEnd()}…`

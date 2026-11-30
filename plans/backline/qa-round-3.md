@@ -46,6 +46,9 @@ values that change are computed; each new field gets `FIELDS`, `cv()`, markup, a
 - The wordmark is **30 / 27 / 25** frame px, not "48, tracked −2.16": the three text nodes are 165.67, 149.09 and 138.06 wide,
   each 11 cells of 0.502 em. So it is 138 wide at 390, not 135.
 - Its dot is olive at 1440 and mustard at 768 and 390, as the `h1`'s is.
+- The frame's links are **not centred on the page**: `1:5549` centres them between the wordmark and Book Now (277.8 each side),
+  27 frame px right of the page's centre. The build follows the brief's rule (centre on the page when there's room). For the
+  user to change if the frame's placing is wanted.
 
 **Gates**
 - (a) The nine seeded links fit inline **at the frame's own spacing**, centred: published at 1180, 1440 and 1900, and on the
@@ -58,7 +61,7 @@ values that change are computed; each new field gets `FIELDS`, `cv()`, markup, a
 - Nine links stay inline for a name of up to about 42 characters; a longer one gets the menu button at desktop. At the
   67 cap, 768 shows about 63 characters and 390 about 17, then `…` with no dot. **The Title cap is still 67.**
 - **A very wide button label:** the name yields, never the pill. It keeps at least four characters, set under the floor if it
-  must. Only a pathological label gets there (sixteen `W`s at 390: `Kai…` at 13); *Book a Free Call* leaves the seeded name
+  must. Only a pathological label gets there (sixteen `W`s at 390: `Kai M…` at 10.9); *Book a Free Call* leaves the seeded name
   whole at 18.6.
 - The open menu at layout 1 has Book Now and the X on the right and **no wordmark** (the brief asked only for the X's side).
 - No nav section on the page: no button at desktop; 768 and 390 keep it, as before.
@@ -76,7 +79,10 @@ values that change are computed; each new field gets `FIELDS`, `cv()`, markup, a
 - `inline-probe --cat header` 1440 and 768: PASS (a click on the wordmark opens Title). `focus-probe --prime` both widths:
   PASS (Title's box is the `h1`). `photo-probe --cat header` `--check`, `--blank`, `--drop`: PASS; the photo's open sample
   points fall from 111 to 103 of 143 at 1440 and 105 to 102 of 142 at 768, under the new words.
-- Not run here: the root `index.html` build (the sweep's).
+- A cut name (67 characters, Tablet canvas, real mouse): a click on the wordmark opens Title with the whole name, typing across
+  the cut saves and the page cuts it again, Escape restores it, and the panel's Title box still takes the `h1`.
+- Preview, seeded: desktop's nine inline links and the 768 menu's nine all scroll to their sections.
+- Not run here: the root `index.html` build (the sweep's); `reach.mjs` (no field was added).
 
 Read `notes/nav.md`, `notes/templates.md` (*Backline*, *The header*), `../header-nav.md` and `../header-fit.md`. Frames:
 `1:5543` / `1:17365` / `1:18699`. Gate everything on Backline **and** design 0. `HeaderV1`–`V3` keep `NavBar`.
