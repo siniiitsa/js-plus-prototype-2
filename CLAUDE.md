@@ -278,9 +278,11 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   rows from the same tags and `inlineSlots` puts the others in the ledger (`off`, *live-only copy*), which also keeps the exact-copy pairing honest
   (plans/retro/inline-layout-3.md). The box is re-placed on the canvas's
   scroll, so it keeps to a sticky card; vertical type anywhere in a node leaves it to the panel.
-  `EncoreSection` carries **two inert `data-inline` marks and no other text mark** (photos carry `data-photo`, below; the gallery's credit line and source
-  label, `railLabel` and `sourceLabel`, which text cannot tell from each other or from Retro's vertical wordmark; set
-  in the gallery's two layout-1 blocks, Retro's and the Lime tree's); do not add more where text can decide. Nothing in
+  `EncoreSection` carries **three inert text marks** (photos carry `data-photo`, below): two `data-inline`, on the gallery's credit line and source
+  label (`railLabel` and `sourceLabel`, which text cannot tell from each other or from Retro's vertical wordmark; set
+  in the gallery's two layout-1 blocks, Retro's and the Lime tree's), and `data-markup`, on Backline's eyebrow number (JP-196), which
+  is markup and can print what a field prints (the map's `05`, a gig's day), so the click, the peer count and the focus box skip it;
+  do not add more where text can decide. Nothing in
   the published tab, the preview or the thumbnails mounts the editor. Enter inserts a line break only where the
   node's `white-space` keeps one (`pre-*`).
 - **Clicking a photo on the canvas opens the image editor on it** (user call, 2026-10-23; `plans/photo-edit.md`; desktop and
@@ -689,8 +691,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   the artist did not type** (session 0, call 1 A: a line with no field is **not drawn**). **QA round 2 reopened the call**
   (JP-174…JP-192, `plans/backline/qa-fixes.md`): the frames' ticket, stamp, setlist and footer lines are now fields, read at
   layout 1; **QA round 3 reopens more** (`plans/backline/qa-round-3.md`; the header's wordmark and inline links, and the numbered
-  section eyebrows of the **bio, media and gallery**, are drawn since 2026-11-30), and **still not drawn** are the other four
-  sections' eyebrows, the labels beside the eyebrows (the bio's reference chip, the media's counter) and pricing's price unit. **The footer's column heads, Social column and guest list are drawn** (JP-189,
+  section eyebrows of the bio, media, gallery, repertoire, map, pricing and calendar, are drawn since 2026-11-30), and **still not
+  drawn** are the labels beside the eyebrows (the bio's reference chip, the media's counter) and pricing's price unit. **The footer's column heads, Social column and guest list are drawn** (JP-189,
   JP-190: seven fields; the guest list needs the Enquiry Form's address, and the Book pill takes its seat without one). **The hero's LP release
   ticket is drawn** (call 2 reopened after QA, user calls 2026-11-27): six header fields read at Backline's layout 1 alone
   (`RELEASE_BACKLINE`, `LP` and the number included) and a Show / Hide, `vm.release`. **So are its next-stop line and its polaroid

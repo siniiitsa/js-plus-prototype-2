@@ -5392,18 +5392,21 @@ function HeadlinerBio({ s }) {
 // Backline · layout 1 · the numbered section eyebrow, `NN ┈┈ WORDS` (JP-196; `vm.secEyebrow`, `null` when the words are emptied,
 // and then nothing is drawn). The frames' own numbers at all three widths: 13 type, a 28 rule dashed 2 on 1 off, 12 between the
 // three, a 14.94 line. The number is markup (`eyebrowNo` counts it off the page) and the words are the field's, a span apiece, so a
-// canvas click edits the words alone. Long words wrap beside the rule, the number and the rule staying on the first line. `ink`
-// is the band's (`s.text3` on paper and on the dark olive alike). Most of the frames' text nodes read 13 (the map's numbers
-// read 12), and at 4x the gallery's 390 digits ink 12.25 x 9.25, which is 13. The frames' number box stops short of 13's trailing tracking
-// (12.88 for `03`, where ours is 13.81), hence the -0.93; and their ink sits 0.5 (number) and 1 (words) lower in the line than
-// Blink's, hence the two `top`s.
-function BacklineEyebrow({ s, u, ink = s.text3 }) {
+// canvas click edits the words alone. The number is `data-markup`: the map's `05` is also what a gig on the 5th prints, and unmarked
+// it opened that gig's day, and with two such gigs their day cells opened nothing. Long words wrap beside the rule, the number and
+// the rule staying on the first line. `ink` is the band's (`s.text3` on paper and on the dark olive alike; the map's is ink). `num`
+// is the number's size: 13 in the frames, but 12 on the map at all three widths and on pricing at 390 (at 4x their digits ink
+// 11.25 x 8.5, against 13's 12.25 x 9.25). The frames' number box is about 12.88 at either size, so at 13 it stops short of the
+// trailing tracking (ours is 13.81), hence the -0.93; and their ink sits 0.5 (number) and 1 (words) lower in the line than Blink's,
+// hence the two `top`s.
+function BacklineEyebrow({ s, u, ink = s.text3, num = 13 }) {
   const e = s.secEyebrow
   if (!e) return null
   const type = { fontFamily: s.label, fontWeight: 700, fontSize: u(13), textTransform: 'uppercase' }
+  const small = num === 12
   return (
     <div style={row(u(12), { alignItems: 'flex-start', color: ink })}>
-      <span style={{ ...type, flex: 'none', position: 'relative', top: u(0.5), marginTop: u(0.57), marginRight: u(-0.93), lineHeight: u(13.8), letterSpacing: '0.055em' }}>{e.no}</span>
+      <span data-markup="" style={{ ...type, fontSize: u(num), flex: 'none', position: 'relative', top: u(0.5), marginTop: u(0.57), marginRight: u(small ? 0 : -0.93), lineHeight: u(13.8), letterSpacing: small ? '0.06em' : '0.055em' }}>{e.no}</span>
       <span aria-hidden style={{
         flex: 'none', width: u(28), height: 1, marginTop: u(6.97),
         background: `repeating-linear-gradient(90deg, ${ink} 0 ${u(2)}, transparent ${u(2)} ${u(3)})`,
@@ -12719,7 +12722,7 @@ function HeadlinerPricing({ s, g }) {
 // stage pattern: `u(v)` turns the frame's px into `cqw` of an `inline-size` stage, the frame's numbers verbatim at all three widths. A paper band (Scheme 1, the root's own ground and grain) under a moss
 // torn head (the pricing's own contour: `BACKLINE_TEARS.pricing`, the seventh), with the frame's insets 112 / 90 / 67 above and below. The head is three lines of TT2020 at an 8.2 em measure (the frame's
 // 16 characters at every width: 77.76 / 48 / 38, the last two words olive), the Solo / Trio / Band tab list at its foot-right (under it at 390), then the cards on a 44 gap and the small print. The eyebrow
-// `06 ┈┈ PRICING` is not drawn (call 1 A) and its 30.94 stays as padding. A card is 560 tall at every width (a minimum: a longer blurb grows it) and **a ticket**: its paper cut by four 14 px bites
+// `06 ┈┈ PRICING` (JP-196, `BacklineEyebrow`) stands in the head's 30.94. A card is 560 tall at every width (a minimum: a longer blurb grows it) and **a ticket**: its paper cut by four 14 px bites
 // (`blNotchMask`), turned by the package's place in the whole list (`t.n % 3`: -1.2, +0.8, -0.6 degrees, as the fills, so a filter that hides one card leaves the others their seats), a drop shadow on the
 // turned wrapper so it follows the bites, grain on a ground of its own (dark olive, mustard, moss), a tape on the middle seat. Inside: the top row, `ADMIT ONE · <the package's name>` and, flush right at .7, `NO. 001`
 // (JP-185, call 1 A reopened, 2026-11-28; `vm.admit`'s two words, the number `t.no`, the package's place in the whole list; the price unit, which no master prints, is not drawn), the price in TT2020 at 96 / 60 / 38, the blurb, the features each led by a drawn cross (TT2020 has none) on dashed rules, the list the card's flex remainder, and the
@@ -12778,7 +12781,11 @@ function BacklinePricing({ s, g }) {
   ) : null
   const head = (
     <div style={s.mob ? col(u(24), { alignItems: 'flex-start' }) : row(u(24), { flexWrap: 'wrap', alignItems: 'flex-end' })}>
-      <div style={{ minWidth: 0, paddingTop: u(P.h2Top) }}>{h2}</div>
+      <div style={{ minWidth: 0 }}>
+        {/* the eyebrow's seat is the old head padding, a minimum; it stops at the head's measure */}
+        <div style={{ minHeight: u(P.h2Top), maxWidth: u(P.h2 * 8.205) }}><BacklineEyebrow s={s} u={u} num={s.mob ? 12 : 13} /></div>
+        {h2}
+      </div>
       {tabs}
     </div>
   )
@@ -19324,7 +19331,7 @@ function BacklineGallery({ s, g }) {
 // then a pager of 44 squares (two arrows and `1 2 3 … 20`, the current one a filled cream). `Repertoire`'s seam (search, chips, pager) is handed over in `g`,
 // as Lattice's, Paperback's and Headliner's are. The bio's stage pattern: frame px verbatim at all three widths in cqw, vertical insets in a child, `vm.pad`
 // the surplus alone; the content is centred in a 1067 box, as the frames' two wide ones are (padding 112 / 90 / 67, the gallery's).
-// Not drawn (the standing removals, call 1 A): `04 ┈┈ REPERTOIRE` (no field; its 30.94 stays as padding).
+// The eyebrow over the head is `04 ┈┈ REPERTOIRE` (JP-196, `BacklineEyebrow`), in the head's old padding (30.94, 22.44 at 768), which stays when it is emptied.
 // The card's own words are drawn (JP-182, call 1 A reopened, 2026-11-28; `vm.setlist`): the head (`SETLIST — KAI MERCER — GORILLA, MCR`, the artist's name composed
 // into its seed) and the boxed `SIDE A / SIDE B` in a 32 row 44 down and 12 over the list, and the `encore:` line in TT2020 16 under it. Both seats are minimums
 // (`footH` 32 / 32 / 46, the card's own 32 under it: the frame's 88 above and 64 / 64 / 78 below), so a card with a text emptied is the same height, a longer one grows it.
@@ -19385,7 +19392,14 @@ function BacklineRepertoire({ s, g }) {
       </div>
     </div>
   )
-  const left = <div style={{ flex: '0 1 auto', minWidth: 0, paddingTop: u(P.hPad) }}>{h2}</div>
+  // The eyebrow's seat is the old head padding, so emptying it moves nothing. It stops where the head's room does. Its height is fixed, not a
+  // minimum: at 768 the padding is 22.44, and the second line wide letters at the cap take hangs 7.4 into the gap over the count's ink.
+  const left = (
+    <div style={{ flex: '0 1 auto', minWidth: 0 }}>
+      <div style={{ height: u(P.hPad), maxWidth: u(P.fitW) }}><BacklineEyebrow s={s} u={u} /></div>
+      {h2}
+    </div>
+  )
   const head = s.mob
     ? <div style={col(u(24))}><div style={{ alignSelf: 'flex-start', minWidth: 0 }}>{left}</div>{search}</div>
     : <div style={row(u(24), { alignItems: 'flex-end' })}>{left}{search}</div>
@@ -22519,7 +22533,7 @@ function BacklineCalendar({ s, g }) {
     </div>
   )
 
-  // The head: the frame's `07 ┈┈ BOOKING` line is not drawn (call 1 A) and keeps its seat. The run after the first comma is mustard; the 1440 master
+  // The head, under the `07 ┈┈ BOOKING` eyebrow (JP-196), which at 768 and 390 stands below the month card with it. The run after the first comma is mustard; the 1440 master
   // paints it in the band's own colour, which would hide the artist's words, so all three widths take the 768 / 390 masters' mustard.
   const title = String(s.title ?? '')
   const comma = title.indexOf(',')
@@ -22603,7 +22617,8 @@ function BacklineCalendar({ s, g }) {
 
   const right = (
     <div style={{ minWidth: 0, alignSelf: 'start' }}>
-      <div aria-hidden style={{ height: u(14.94 + 30) }} />
+      {/* the eyebrow's seat, 14.94 and the 30 under it, a minimum: emptied, the head stays where it is */}
+      <div style={{ minHeight: u(14.94 + 30) }}><BacklineEyebrow s={s} u={u} /></div>
       {h2}
       {ticket}
     </div>
@@ -25928,7 +25943,7 @@ function HeadlinerMap({ s, g }) {
 // frame's numbers verbatim at all three widths. A moss band (Scheme 3, the root's own ground, no card) under a dark-olive tear (the map's own contour: `BACKLINE_TEARS.map`),
 // with the frame's insets 112 / 90 / 67 above and below. The head is the town in TT2020 (144 / 89 / 58, lower-case, one line) and the round `120 mile ★` stamp, in the
 // head's right corner at 1440 and 768 and over the paper square's top-right corner at 390 (the frame's own, clipped by the section there). The eyebrow `05 ┈┈ SHOWS /
-// COVERAGE` is not drawn (call 1 A) and its 30.94 stays as padding. The body is two 651.05 columns on a 40 gap at 1440 and a stack on a 40 gap narrow. Left, the paper
+// COVERAGE` (JP-196, `BacklineEyebrow`, in ink, its number 12) stands 30.94 over the head's box. The body is two 651.05 columns on a 40 gap at 1440 and a stack on a 40 gap narrow. Left, the paper
 // square: a turned (-1 degree) card of the band's paper `BL_CARD` with the frames' two shadows, a half-strength grain, a tape at the top, the rings in a box 12 in (627 x 559
 // / 692 x 530 / 318 x 340) and a foot of the base line (TT2020, lower-case) beside the terms (Archivo, olive, upper-case), a flex row that shrinks both at 390 as the frame's does.
 // Right, `UPCOMING GIGS` / `05 OF 12`, then the gigs as paper tickets: 100 / 92 / content-driven tall, four bites of 12, turned by the gig's place in the whole list (-0.8, 0.6, -0.4, 0.7,
@@ -25980,8 +25995,11 @@ function BacklineMap({ s, g }) {
       ...display(s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.free)} / ${s.titleWordEms}))` : u(P.h2)),
     }}>{s.title}</h2>
   ) : null
+  // The eyebrow's seat is the old head padding, a minimum: the eyebrow stands 30.94 over the head's box, which is the section's top inset at
+  // 1440 and 390 and 18.98 under it at 768, where the frame centres the head beside the stamp. Its ink is the head's (the frames'), not `text3`.
   const head = (
-    <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.headH), paddingTop: u(P.h2Top) }}>
+    <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.headH) }}>
+      <div style={{ boxSizing: 'border-box', minHeight: u(P.h2Top), paddingTop: u(P.h2Top - 30.94), maxWidth: u(P.free) }}><BacklineEyebrow s={s} u={u} ink={ink} num={12} /></div>
       {h2}
       {!s.mob && stamp}
     </div>

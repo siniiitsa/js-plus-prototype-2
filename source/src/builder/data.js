@@ -2475,11 +2475,15 @@ export const GALLERY_BACK_LABEL = 'Back to beginning'
 // DRAWS one: `k` the field its words come from, `no` the frame's own number (for a caller with no page: the add composer's
 // thumbnails, the harness) and `seed` the frame's words, the bio's composed from the artist's name. The gallery's words are its
 // `kicker`, seeded here for Backline's layout 1 alone (GALLERY_KICKER stays empty for every other reader, layout 4 included).
-// A category joins the count by joining this table, so the page's numbers never skip.
+// The count takes the categories in this table alone, so a section that joins or leaves the eyebrows joins or leaves it here.
 export const EYEBROWS = {
   bio: { k: 'eyebrow', no: 1, seed: (name) => `${initialsOf(name)} bio` },
   media: { k: 'eyebrow', no: 2, seed: () => 'Top tracks' },
   gallery: { k: 'kicker', no: 3, seed: () => 'Media' },
+  repertoire: { k: 'eyebrow', no: 4, seed: () => 'Repertoire' },
+  map: { k: 'eyebrow', no: 5, seed: () => 'Shows / coverage' },
+  pricing: { k: 'eyebrow', no: 6, seed: () => 'Pricing' },
+  calendar: { k: 'eyebrow', no: 7, seed: () => 'Booking' },
 }
 export const eyebrowOf = (cat, themeName, design) => (themeName === 'Backline' && design === 0 ? EYEBROWS[cat] : undefined)
 // Whether a page section draws its eyebrow: one of the table's, on design 0, its words not emptied (an absent key is the seed).
@@ -3867,6 +3871,10 @@ export const FIELDS = {
   // sentinel. The tags are layout 1's filter row, the repertoire's rule; layout 2
   // names the packages themselves in its chip row and reads no tags at all.
   pricing: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 34: one line at 390.
+    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], '*': [] }, chars: 34,
+      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     { k: 'heading', l: 'Heading', d: "Choose the set that's right for your night", in: [0, 1, 2],
       chars: { Retro: [42, 42, 44], Lime: [50, 42, 37], Grunge: [55, 44, 41], Editorial: [42, 42, 25],
         Pop: [48, 42, 28],
@@ -4043,6 +4051,10 @@ export const FIELDS = {
   // { [case-folded tag]: { mood, length } }, maintained by SetsField, which
   // lists the sets the songs' tags make (REP_SETS, repSetsOf()).
   repertoire: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 36: one line at 768 too, in the head's left column (390 holds 39).
+    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], '*': [] }, chars: 36,
+      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     // No `d`: the heading falls back to the song count, in sectionVm and in
     // the panel alike, so it cannot claim 240 songs over a list of twelve.
     // Layouts 3 and 4 start from their frames' "Curated sets" (JP-070) and
@@ -4185,6 +4197,10 @@ export const FIELDS = {
   // (JP-052), and `email` the address layout 4's Send Enquiry mails (JP-076).
   // `in` records each key's reach.
   calendar: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390.
+    { k: 'eyebrow', l: 'Section label', d: 'Booking', in: { Backline: [0], '*': [] }, chars: 39,
+      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     // Lattice's layout 1 draws a dotted torus (art, not a photograph) in that seat, so only layout 4's disc reads it.
     { k: 'image',   l: 'Photo', type: 'image', aspect: [1, 1], in: { Lattice: [3], Paperback: [3], Headliner: [3], Backline: [3], '*': [0, 3] },
       hint: 'Fills the polaroid stack beside the month in layout 1, and the small disc on '
@@ -4297,6 +4313,10 @@ export const FIELDS = {
   // tracks' — one key, one shape — so an absent key means the seeded GIGS, an
   // emptied array means no gigs, and there is no null sentinel.
   map: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390.
+    { k: 'eyebrow', l: 'Section label', d: 'Shows / coverage', in: { Backline: [0], '*': [] }, chars: 39,
+      hint: 'The words beside the section number over the town. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     // The real map (user call, 2026-11-09): a town picked from a lookup of real
     // places and a radius in miles. Neither is text the page prints as typed:
     // the heading, "Based in", the coverage strings and the ring labels derive

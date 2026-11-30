@@ -6961,6 +6961,7 @@ function dressPublishedWindow(win, artistName, pageBg) {
 // A tag row takes only the chip that is the row, or none. Any other
 // key takes the first in document order, which is what a field with one
 // match always got.
+const isMarkup = (el) => !!el.hasAttribute?.('data-markup')
 const squash = (v) => String(v).replace(/\s+/g, '').toLowerCase()
 const FIELD_PREFIX_MIN = 8
 const FIELD_STEM_MIN = 4
@@ -6987,7 +6988,8 @@ function findFieldNode(root, text, key) {
     if (!hits.length) return null
     // The minimal matches: those with no matching element inside them. Hits
     // are in document order, so a descendant of one is the very next hit.
-    const min = hits.filter((h, i) => !(hits[i + 1] && h.el.contains(hits[i + 1].el)))
+    const min = hits.filter((h, i) => !(hits[i + 1] && h.el.contains(hits[i + 1].el))).filter((h) => !isMarkup(h.el))
+    if (!min.length) return null
     if (min.length > 1) {
       let pick
       if (key === 'title') {
@@ -7621,9 +7623,11 @@ function caretAt(node, words, text, pt) {
 
 // Every element that prints `sq` (a squashed copy) and has none inside it that
 // does, in document order: the nodes a repeated copy stands on.
+// A `data-markup` node (Backline's eyebrow number, which can print the very digits of a gig's day) is markup and no
+// field's copy. It is dropped after the minimal test, so the row round it never stands in as a peer.
 function minimalPeers(root, test) {
   const hits = [...root.querySelectorAll('*')].filter((e) => !e.closest('svg') && test(e) && e.getBoundingClientRect().width)
-  return hits.filter((h) => !hits.some((o) => o !== h && h.contains(o)))
+  return hits.filter((h) => !isMarkup(h) && !hits.some((o) => o !== h && h.contains(o)))
 }
 
 // The slot of `col` (a column's slots in row order) that the drawn node `a` is, when
@@ -7683,6 +7687,7 @@ function inlineFieldAt(sec, wrap, target, pt, themeName, artistName) {
   }
 
   const from = (start) => {
+    if (isMarkup(start)) return null
     // The header's seal: the ring's text is the name twice over, and it turns, so
     // the whole disc is the target and the field floats beside it.
     const svg = sec.cat === 'header' ? start.closest?.('svg') : null

@@ -148,6 +148,10 @@ const PROBES = [
   // JP-196: Backline's layout-1 section eyebrows (the gallery's is `gallery.kicker` above).
   { name: 'bio.eyebrow', cats: ['bio'], param: 'cj', value: { eyebrow: Z } },
   { name: 'media.eyebrow', cats: ['media'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'repertoire.eyebrow', cats: ['repertoire'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'map.eyebrow', cats: ['map'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'pricing.eyebrow', cats: ['pricing'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'calendar.eyebrow', cats: ['calendar'], param: 'cj', value: { eyebrow: Z } },
   { name: 'gallery.sourceLabel', cats: ['gallery'], param: 'cj', value: { sourceLabel: Z } },
   // JP-066: a song's length and layout 3's set details. The length is a column
   // of `songs`, so both sides carry the same one-song list and only the length

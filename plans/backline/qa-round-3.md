@@ -221,6 +221,64 @@ whether 390 draws them.
 **Check:** the seed against the 21 frame crops; reorder, delete and re-add a section; one section switched to layout 2; an
 eyebrow emptied; each on canvas, Preview and the published tab. Probes and digest as above.
 
+### Session 2b: repertoire, map, pricing, calendar
+
+**Done 2026-11-30.** The gate passed: at all twelve section and width pairs the root height equals `c6c61e1`'s, both seeded and
+with the eyebrow emptied (frame px, repertoire 1067 / 1067 / 1532.94, map 1041.48 / 1494.16 / 1234.53, pricing
+1135.3 / 1595 / 2196.41, calendar 835.11 / 1108.19 / 1103.41). No question went back to the user. The full record is
+`notes/templates.md`, *Backline*, *The section eyebrows*.
+
+**Settled**
+- Four `EYEBROWS` rows (4–7), each with an `eyebrow` field (*Section label*). All seven have joined.
+- **Positions** match 2a's table: x, rule and words within 0.07 px of the frames. y is exact on the map and pricing and within
+  0.25 on the calendar. The repertoire's box is centred, so at the seed's twelve songs its head, eyebrow included, stands
+  36–37 lower than in the frames' 240-song picture (the old, recorded offset).
+- **The number is 12 on the map (all widths) and on pricing at 390**, 13 elsewhere. Confirmed on 4x exports (12: ink
+  11.25–11.5 x 8.5; 13: 12.25 x 9.25). *A call the user may want to change:* it follows the frames' own inconsistency.
+- **The seats are the old head paddings**, in flow and width-capped, so a short or emptied head cannot leave an eyebrow under
+  the repertoire's search box or pricing's tabs. The repertoire's is a **fixed** height: as a minimum, its second line at 768
+  pushed the card's content down.
+- **The number is now `data-markup`** (a third inert text mark; `CLAUDE.md`). Found in the real app: the map's `05` is also
+  what a gig on the 5th prints. Clicking the number opened that gig's day, and **with two such gigs neither day cell opened**.
+  It needs no unusual data: a seeded gig falls on the `02`nd, so moving the map into second place sets up the same clash. The
+  proof was a scratch click script, not a committed probe. Only Backline emits the attribute, so it is inert for themes 0–7.
+  The click, the peer list and the focus box now skip it. Checked with 0, 1 and 2 gigs on `05` at 1440 and 768.
+
+**Caps:** `repertoire.eyebrow` **36** (768 binds; 390 holds 39), `map.eyebrow` **39**, `pricing.eyebrow` **34**,
+`calendar.eyebrow` **39** (390 binds the last three). At their caps no root height moves. In wide capitals some wrap to a
+second line inside their seats.
+
+**Checks** (baseline `c6c61e1`)
+- Digest, themes 0–8, all categories, canvas and then live (1296 renders each): 30 files differ in each. They are theme 8's
+  layout 1 of the header (and its `arch` 4), bio, media, gallery, repertoire, map, pricing and calendar (and its `arch` 2,
+  which folds onto layout 1 and renders the same), at three widths. Themes 0–7 and Backline's layouts 2–4: no difference.
+  In the four new sections, canvas and live, **all 24 root heights are `c6c61e1`'s and the only differing rows are the added
+  eyebrow nodes** (5 a render, 4 on the calendar); no existing node moved.
+  Bio, media and gallery against `ae0019b`, canvas and live: 0 of 36 differ.
+- `limits.mjs --themes=8 --designs=0 --check` and `--seeds` on repertoire, map, pricing, calendar, bio, gallery, header and
+  media, with each section's flags: 0 failing, 0 over.
+- `reach.mjs 8` (7944 renders, four new probes): each moves layout 1 alone (the calendar also its folded `arch` 2).
+- `inline-probe` whole page, 1440 and 768: PASS (184 slots, was 180; the same one dead click). `focus-probe --prime`, whole
+  page at 1440 and at 768: PASS, 290 controls each, and each *Section label* boxes its own words. Its priming report names the node it
+  *measured*: on the map the canvas moved before the click, which hit the town (`map.heading` opened, rightly).
+  `photo-probe` was not run: none of the four draws a photo at layout 1.
+- Real app: canvas, Preview and published tab at 1440 / 768 / 390, all as the rule predicts in eight states: seeded `01`–`07`;
+  pricing moved above the bio with the sidebar's arrows (it takes `01`); the repertoire deleted and re-added through the
+  composer; the map on layout 2; media and map emptied; all seven emptied (nothing drawn, every root at its seeded height);
+  all seven at their caps in wide capitals (nothing cut, covered or off the page). No page or console error.
+- Not run here: the root `index.html` build (the sweep's).
+
+**For Session 3**
+- **Open, for the user: two of 2a's caps let the page grow at 390.** `media.eyebrow` (26) and `gallery.kicker` (39) can take a
+  second line there, and the section grows by 15 px (14.94 in frame px; nothing is cut or covered). Wide letters do it,
+  ordinary words included: *MIDNIGHT WAREHOUSE SESSION* is 26. A mixed prose sample at each cap stays on one line, and
+  `limits --check` passes. At 1440 and 768 nothing grows. 2b's four wrap inside their seats. It was left alone, since 2b was
+  not to move those sections. The choice: lower the two caps, or give the two seats room for a second line.
+- The bio chip is bottom-left only at 1440; at 768 and 390 it is top right in the eyebrow's row (above, 2a's record).
+- A counter or chip that prints digits can collide with a field's copy as the eyebrow number did. If it is markup, mark it
+  `data-markup`, and test a click on a field that prints the same text, with one such field and with two. The media counter
+  is derived, but it holds the editable word, so it needs its `INLINE_PART` row and the same two-field test.
+
 ## Session 3: bio chip, media counter, sweep (JP-197, JP-198)
 
 - **Bio chip** (`001` in a notched ink chip, then a dashed box with `Structure · Bio_01`), bottom-left. QA reports 1440 and

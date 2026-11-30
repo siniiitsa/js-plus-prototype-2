@@ -392,6 +392,7 @@ seam's. The stage pattern: `BACKLINE_PRICING`, an `inline-size` container, the f
 - **The band** is Scheme 1's paper (the pricing has no `SCHEMES_OF.Backline` row) with paper grain, under a **moss torn head** (the map's
   ground) drawn 1 above the band. It takes `ground="moss"`: the moss fibres are nearly as pale as the paper they lie over (about 230
   against the body's 151; every fringe is the frames' own fibre colour at .82 over the band below, `backlineArt.jsx`). The narrow widths draw the 1440 contour cropped from the left.
+- **The section eyebrow** `06 ┈┈ PRICING` (JP-196, 2026-11-30, reopening call 1 A; `notes/templates.md`, *Backline*, *The section eyebrows*): field `eyebrow` (`in: { Backline: [0] }`), seeded *Pricing*, uncased, `#6F630A`. Its number is 13 at 1440 and 768 and **12 at 390**, as the frames have it. It stands in the 30.94 over the head, a minimum no wider than the head's measure, so it never reaches the tabs and emptied moves nothing. **Cap 34** (390 binds).
 - **The head** is TT2020 at 77.76 / 48 / 38 on an `8.205em` measure, which reproduces all three masters' breaks, with the **last two
   words olive** (the media's rule: three or more words). It is fitted by `vm.titleWordEms` (`ttEms`). The seed is the frame's, with its
   full stop (`PRICING_HEADING_BACKLINE`, in `sectionVm` and `fieldSeed`).
