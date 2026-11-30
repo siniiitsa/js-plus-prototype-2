@@ -1,0 +1,149 @@
+# Backline QA, round 3: JP-193 … JP-198
+
+## Context
+
+QA's crops are from `f54c65e`, which predates round 2 (`main` is `c6c61e1`).
+
+- **JP-195 is already fixed** (JP-176, `9ff164d`, [`qa-fixes.md`](./qa-fixes.md) session 3). The line is in the committed
+  `index.html`. No work: reply only. (Checked in the code, the build's strings and session 3's record; not re-screenshotted
+  when this plan was written. Session 3 below re-checks it.)
+- **The other five were deliberate.** Round 2 listed them under *Differences QA didn't file, left as they are*. They came
+  from the header-nav ticket (2026-11-11, [`../header-nav.md`](../header-nav.md), every template), the removals of
+  2026-11-11 and 11-12 (`notes/bio.md`, `media.md`, `map.md`) and Backline's call 1 A.
+
+**User calls (2026-11-30). All are Backline's layout 1 alone; no other template or layout changes.**
+
+- **Header (JP-193, JP-194):** match the frames. A name wordmark; inline links at desktop; the menu button on the right at
+  768 and 390. This is an exception to the header-nav rule, as JP-176 was.
+- **390:** **keep Book Now.** It is the hero's only booking control. This departs from the frame, which draws the wordmark and the
+  menu button alone (`1:18699`, checked 2026-11-30; `layout-1.md`'s "`BOOK NOW` at every width" is wrong about 390).
+- **Labels (JP-196, 197, 198):** restore them as fields. This reopens the 11-11 / 11-12 removals for Backline, and gives the
+  gallery's eyebrow a seed, reversing its seeded-empty call for Backline.
+- **Numbering:** by page order.
+
+**Branch:** `backline-qa-round-3`, off `main`. One commit or more per session. Push and PR only when asked. Session 1's first
+commit holds this plan and its row in `plans/README.md`.
+**Digest baseline:** `c6c61e1`.
+**Figma:** file `ORILFywSzuadscu6RzskCW`; masters `1:5541` / `1:17363` / `1:18697`; per-section node ids are in
+[`layout-1.md`](./layout-1.md), *The sections*.
+**Code:** `source/src/builder/` (`EncoreSection.jsx`, `EncoreBuilder.jsx`, `data.js`, `backlineArt.jsx`), `source/src/preview.jsx`.
+
+Each session ends with a commit and a paste-ready prompt for the next one, then stops.
+
+## Rules and verification
+
+[`qa-fixes.md`](./qa-fixes.md), *Rules for every session* and *Verification*, apply as they stand, against this plan's
+baseline. In short: a new field takes `in: { Backline: [0], '*': [] }`; words are fields, uncased, not drawn when emptied;
+values that change are computed; each new field gets `FIELDS`, `cv()`, markup, a `reach.mjs` probe, a measured cap and notes;
+**themes 0–7 digest to zero rows**, and Backline's layouts 2–4 do too.
+
+## Session 1: header (JP-193, JP-194)
+
+Read `notes/nav.md`, `notes/templates.md` (*Backline*, *The header*), `../header-nav.md` and `../header-fit.md`. Frames:
+`1:5543` / `1:17365` / `1:18699`. Gate everything on Backline **and** design 0. `HeaderV1`–`V3` keep `NavBar`.
+
+**The bar** (`BacklineHero`):
+
+| Width | Left | Middle | Right |
+|---|---|---|---|
+| 1440 | wordmark | inline links | Book Now |
+| 768 | wordmark | | Book Now, menu button |
+| 390 | wordmark | | Book Now, menu button (Book Now is our departure) |
+
+- **390 gate:** the wordmark (about 135 wide in the frame), Book Now and the button share a 342 row. If the seeded wordmark
+  can't stand at the frame's size beside the other two, stop and ask the user.
+- **Wordmark:** `s.brand`, lower-case TT2020 (the frame: 48 at 1440, tracked −2.16, smaller when narrow), with the drawn dot in
+  the frame's colour. It is the header's Title, not a new field, so a canvas click must open it. Check that the panel's focus
+  box for Title still lands on the `h1` (largest type).
+- **Long names:** TT2020 is monospaced (`ttEms`), so the fit is arithmetic. Shrink to a floor, then end with `…`. Test at the
+  Title cap (67). **The cap must not go down.**
+- **Links:** `s.navLinks` through `navHref()` (no `href` on the canvas), Archivo Backline 14, upper-case, in both nav modes.
+  The seeded page gives **nine** links where the frame draws six, and says *Shows/Coverage* where the frame says *Shows*.
+  Keep every link and the builder's labels (JP-033: no section may be unreachable from the nav).
+- **Fit rule** (no effect, so no DOM measuring): compute it in `sectionVm` and hand the component resolved keys, as the retired
+  `vm.navFits` did (`vm.navEms` / `vm.navNameEms` are what is left of it; read them first). Estimate widths from advance tables (`ttEms`; `scripts/ems-table.mjs` for
+  Archivo Backline). In order: the frame's spacing; then tighter gaps; then a smaller wordmark; then, if they still don't fit,
+  **no inline links and a menu button right of Book Now**. Links never wrap or overlap.
+  - **Gate:** the seeded nine-link page shows its links inline at 1440 published and on the 1180 canvas. If it can't, stop
+    and ask the user.
+  - Centre the links on the page when there is room, else in the free space.
+- **Open menu** (`MenuPanel`, shared by all four layouts): for Backline's design 0 the X stands on the right, where the button
+  was. The other layouts and templates stay as they are.
+
+**Check:** published at 1440, 768 and 390, and at 1180 and 1900. Cases: seeded (nine links, the most there can be, since
+video has none); Minimal; a page with two nav sections; a 2-letter name; the 67-character name; the menu open and closed;
+the fallback at desktop. In each: no overlap, no sideways scroll, every link scrolls to its section. Run `limits.mjs header` (`--check`, `--seeds`), `inline-probe`,
+`focus-probe --prime` and `photo-probe` on the header (the new row must not block the photo's click more than its own boxes).
+
+**Docs:** CLAUDE.md (*The header bar is a hamburger and Book Now* gains this exception, and Backline's paragraph loses
+"still not drawn" for the wordmark and links), `notes/nav.md`, `notes/templates.md`, a dated note in `../header-nav.md`.
+
+## Sessions 2a and 2b: the section eyebrows (JP-196)
+
+- **2a:** the number helper, the new input at every caller and `BacklineEyebrow`; then bio, media and gallery. Pilot on the
+  gallery, which already draws the dashed rule.
+- **2b:** repertoire, map, pricing and calendar.
+
+`NN ┈┈ LABEL`, in seven sections. Take colour, size, rule length and seat from each section's three frames, and check
+whether 390 draws them.
+
+| Section | Seeded words | Field |
+|---|---|---|
+| bio | `{initials} bio` (`KM bio`) | new `eyebrow`. The seed is composed from the name (`initialsOf`) in `sectionVm` **and** `fieldSeed`, as `setlistHead` is |
+| media | `Top tracks` | new `eyebrow` |
+| gallery | `Media` | the existing `kicker`, with a Backline design-0 seed (a resolver in both places; the shared `GALLERY_KICKER` stays empty) |
+| repertoire | `Repertoire` | new `eyebrow` |
+| map | `Shows / coverage` | new `eyebrow` (not `kicker`, which is layout 2's *Travel radius*) |
+| pricing | `Pricing` | new `eyebrow` |
+| calendar | `Booking` | new `eyebrow` |
+
+- **The vm key must not be `eyebrow`:** `s.eyebrow` is already a type-ramp size. Use something like `vm.secEyebrow = { no, text }`.
+- **One component** (`BacklineEyebrow`) for all seven. The gallery's drawn eyebrow (28 dashed rule, label 13) is the start.
+- **The number is computed:** a pure helper in `data.js` over the page's sections. Count, top to bottom, the sections that
+  **draw** an eyebrow: one of the seven, on design 0, its words not emptied. Pad to two digits. So the numbers never gap or
+  go out of order. Emptied, the whole row goes (number and rule too), and the later numbers move up.
+- **Every `sectionVm` caller** passes it: `grep -n "sectionVm(" source/src/builder/EncoreBuilder.jsx source/src/preview.jsx`
+  (five calls in the builder, one in the harness). Canvas, published tab and Preview must agree. A caller with no page falls
+  back to the frame's own number for the category (01 bio … 07 calendar); the harness may take a parameter for it.
+  The default page order is the frame's, so the seeded page reads 01–07.
+- The number is markup, not copy: the canvas edits the words only, so check the part-slot rules (`INLINE_PART` / `INLINE_LINES`).
+- **Seats:** most were left as padding (`notes/map.md`, `repertoire.md`, `gallery.md`, `bio.md`; media moved its head into the
+  seat in other templates, so measure Backline's). **Gate: no root height moves at the seed** at any width, unless a frame
+  shows that our height was wrong.
+- A long label wraps or is capped; it must not push anything at its cap.
+
+**Check:** the seed against the 21 frame crops; reorder, delete and re-add a section; one section switched to layout 2; an
+eyebrow emptied; each on canvas, Preview and the published tab. Probes and digest as above.
+
+## Session 3: bio chip, media counter, sweep (JP-197, JP-198)
+
+- **Bio chip** (`001` in a notched ink chip, then a dashed box with `Structure · Bio_01`), bottom-left. QA reports 1440 and
+  768; **read the 390 frame** and follow it. Two bio fields, `refNo` (`001`) and `refNote` (`Structure · Bio_01`), each drawn
+  only when not emptied. They are decorative reference text, so they are **not** renumbered with the page. The notch is
+  `backlineNotch`; on a turned box use `blNotchMask`.
+- **Media counter:** `countLabel`, seeded `Featured`, printed `{n} / {n} Featured`, `n` being the number of tracks drawn
+  (the rule the counter had before its removal, `19e81b8`; the list holds up to 8, so it can read `8 / 8`). At the head's
+  foot-right; at 768 the frame breaks it in two lines. Read the 390 frame. Emptied, or with no tracks, nothing is drawn. It
+  needs an `INLINE_PART` row, as the old one had.
+- **Gate:** no root height moves at the seed. Both stand clear of the art at every cap.
+
+**Sweep**
+- **JP-195:** screenshot the published header at 1440, 768 and 390 with the polaroid's two lines.
+- All of *Verification* in `qa-fixes.md`, over the whole page, against `c6c61e1`.
+- Docs: CLAUDE.md (Backline's paragraph and header rule), `notes/{templates,nav,bio,media,gallery,repertoire,map,pricing,calendar}.md`,
+  `layout-1.md` (call 1: these are now reopened too; and the 390 bar's record).
+- `npm run build:standalone`, copy to the root `index.html` (and `published.html` if it changed), and record the size in CLAUDE.md.
+- Fill in the QA reply below.
+
+## QA reply (draft; confirm at the sweep)
+
+| Ticket | Reply |
+|---|---|
+| JP-193 | Fixed: the wordmark and inline links. Tablet and phone have no inline links, as in the frames. There are nine links, one per section on the page, where the frame draws six, and the labels are the builder's (*Shows/Coverage*). If a very long name leaves no room for them, desktop shows the menu button. |
+| JP-194 | Fixed: the menu button is on the right. By design: the phone keeps Book Now, the hero's only booking button. |
+| JP-195 | Already fixed in the last round (JP-176). The crops are from `f54c65e`, which is older than the fix. |
+| JP-196 | Fixed. The words are editable. The numbers follow the section order on the page. |
+| JP-197 | Fixed; both texts are editable. |
+| JP-198 | Fixed. The count follows the track list; the word is editable. |
+
+All of these are Backline layout 1 only. Other templates keep the earlier header and label removals.
