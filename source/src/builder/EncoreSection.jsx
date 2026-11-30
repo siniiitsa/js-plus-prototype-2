@@ -37187,9 +37187,11 @@ function BacklineFooter({ s }) {
   // column takes back so Social and the stacked blocks stand where the frames put them. An address the artist typed leaves the page in a
   // new tab, a section id scrolls, and the canvas carries no href.
   const linkType = type({ display: 'block', boxSizing: 'border-box', padding: `${u(3)} 0`, lineHeight: u(18), textDecoration: 'none', overflowWrap: 'anywhere' })
+  // The space under a head is the box's padding, so a head on two lines keeps it; the minimum is an emptied head's seat.
+  const headBox = (under) => ({ boxSizing: 'border-box', minHeight: u(13.8 + under), paddingBottom: u(under) })
   const column = (key, title, rows) => (
     <div key={key} style={col('0px', { minWidth: 0, marginBottom: u(-7) })}>
-      <div style={{ minHeight: u(seat - 5) }}>{!!title && <div style={head()}>{title}</div>}</div>
+      <div style={headBox(7)}>{!!title && <div style={head()}>{title}</div>}</div>
       {rows}
     </div>
   )
@@ -37253,7 +37255,7 @@ function BacklineFooter({ s }) {
   })
   const guestList = !!guest && (
     <div style={col('0px', { minWidth: 0 })}>
-      <div style={{ minHeight: u(seat) }}>{!!guest.guestLabel && <div style={head()}>{guest.guestLabel}</div>}</div>
+      <div style={headBox(seat - 13.8)}>{!!guest.guestLabel && <div style={head()}>{guest.guestLabel}</div>}</div>
       {s.live ? (
         <input
           ref={boxRef} type="email" name="email" autoComplete="email" value={from} placeholder={guest.guestPlaceholder}
