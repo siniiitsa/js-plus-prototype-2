@@ -64,7 +64,9 @@ const sq = (v) => String(v ?? '').replace(/\s+/g, '').toLowerCase()
 // Two fields the page prints in one line, so a box on the line is each one's and reads as "the
 // previous box": a row is a call, not a way to quiet the probe. One row per section and label.
 const LEDGER = [
+  { cat: 'testimonials', label: /^Stamp, (first|second) phrase$/, why: "Backline's two phrases print round one review stamp, and each boxes the whole disc (a seal is boxed as its disc, JP-148)" },
   { cat: 'media', label: /^Counter (count|total) label$/, why: "layout 3's counter prints `5 Featured / 5 Max` as one line (notes/media.md)" },
+  { cat: 'bio', label: /^Stamp, (upper arc|lower arc|middle)$/, why: "Backline's three stamp fields print in one stamp, and each boxes the whole disc (a seal is boxed as its disc, JP-148)" },
   { cat: 'bio', label: /^(Small heading|Kicker|Location)$/, why: 'the role line `DJ · Live Act · Manchester, UK` prints both (the identity fields, CLAUDE.md)' },
 ]
 // A field the page does not draw, whose copy opens with the words of a sibling's, so the box falls on the sibling: a WRONG-NODE the page cannot avoid

@@ -2439,12 +2439,19 @@ export const TIERS_1 = TIERS.map((t, i) => ({ ...t, tags: ['Private Event', 'Clu
 // (plans/lattice/layout-1.md, session 0), and its chips read Solo / Trio / Band.
 export const limeTreeTheme = (themeName) =>
   themeName === 'Lime' || themeName === 'Grunge' || themeName === 'Editorial' || themeName === 'Pop'
+// Backline's layout 1 (JP-186, user call, 2026-11-27): its frame lights SOLO over all
+// three cards, so the Festival Set takes Solo too and the lit tab hides nothing at
+// rest (`vm.tierRest`). The tags alone move, as TIERS_1's and TIERS_3's do.
+export const TIERS_BACKLINE = TIERS.map((t, i) => (i === 2 ? { ...t, tags: 'Solo, Trio, Band' } : t))
 // The packages an absent `tiers` key stands for, by template and design (`d`,
 // `arch % designCount`): layout 3's frames' Duo on every template (JP-070),
 // layout 1's frames' three occasions under Lime, Grunge, Editorial and Pop
-// (JP-089; Pop's frame's row 964:58630), and TIERS everywhere else.
+// (JP-089; Pop's frame's row 964:58630), TIERS_BACKLINE at Backline's layout 1
+// (JP-186), and TIERS everywhere else.
 export const tiersSeed = (themeName, d) =>
-  d === 2 ? TIERS_3 : d === 0 && limeTreeTheme(themeName) ? TIERS_1 : TIERS
+  d === 2 ? TIERS_3
+    : d === 0 && limeTreeTheme(themeName) ? TIERS_1
+      : d === 0 && themeName === 'Backline' ? TIERS_BACKLINE : TIERS
 
 // Every key a package row carries — what `blankRow()` asks of it. A row is
 // blank only when all five are, whichever of them a layout prints. The
@@ -2475,6 +2482,12 @@ export const QUOTES = [
   { quote: '"Booking again next year, no question."',
     who: 'Olivia B.', role: 'Wedding planner', when: 'Reviewed 3 months ago' },
 ]
+// Backline's layout 1 sets its frame's curly marks (JP-192, 1:6810), on the rows that
+// carry straight ones; a row with no marks gains none.
+export const QUOTES_BACKLINE = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"/, '“').replace(/"$/, '”') }))
+// The reviews an absent `quotes` key stands for, `tiersSeed`'s shape: sectionVm and
+// the panel's seed both call it.
+export const quotesSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ? QUOTES_BACKLINE : QUOTES)
 // What `blankRow()` asks of a QuotesField row (the JP-051 sweep).
 export const QUOTE_KEYS = ['quote', 'who', 'role', 'when']
 
@@ -2592,6 +2605,17 @@ export const GIGS = [
 // What `blankRow()` asks of a GigsField row (the JP-051 sweep). `year` is in
 // it, so a row holding only a year is still a row.
 export const GIG_KEYS = ['venue', 'city', 'time', 'month', 'day', 'year', 'link']
+// Backline's layout-1 gigs (JP-184, user call, 2026-11-27): the frame prints the doors time. The shared GIGS stand elsewhere.
+export const GIGS_BACKLINE = GIGS.map((g) => ({ ...g, time: `Doors ${g.time}` }))
+// The list an absent `gigs` key stands for, `tiersSeed`'s shape: sectionVm and `repeaterRows` call it.
+export const gigsSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ? GIGS_BACKLINE : GIGS)
+// Whether the gig at place `i` of the list **as stored** (blank rows counted) is sold out. `soldOut` is the artist's tick,
+// and a stored one always wins; it is not in GIG_KEYS, so a tick alone does not make a row. With none stored, only the
+// frame's own sold-out gig is: the first sample, while it is still in its own row (JP-180's rule). A seed flag would be
+// stored with the first edit of any gig, and an artist typing their gig over the first sample would publish it sold out.
+// Only Backline's layout 1 draws it.
+export const gigSoldOut = (g, i) => (typeof g?.soldOut === 'boolean' ? g.soldOut
+  : i === 0 && String(g?.venue ?? '').trim() === GIGS[0].venue)
 // The events map's real place and reach (user call, 2026-11-09). `c.place` is
 // `{ name, region, country, lat, lon }`, picked from the panel's lookup and
 // stored whole; `c.miles` is the radius in miles. Both are seeded here, and
@@ -2744,6 +2768,17 @@ export const FORM_FIELDS_CARD = [
   { label: 'Event type', placeholder: 'Wedding, party…', kind: 'text' },
   { label: 'Your email', placeholder: 'you@email.com',   kind: 'email' },
 ]
+// Backline's layout 1 types the date and guests hints as its frame does (JP-192, 1:6725).
+export const FORM_FIELDS_BACKLINE = FORM_FIELDS.map((f) => (
+  f.kind === 'date' ? { ...f, placeholder: 'DD / MM / YYYY' }
+    : f.kind === 'number' ? { ...f, placeholder: 'Approx.' } : f))
+// The boxes an absent `fields` key stands for, by template and design: layout 4's five
+// (JP-054), layouts 2 and 3's card (JP-070), Backline's own at its layout 1, and
+// FORM_FIELDS everywhere else. sectionVm and the panel's seed both call it.
+export const formFieldsSeed = (themeName, d) =>
+  d === 3 ? FORM_FIELDS_4
+    : d === 1 || d === 2 ? FORM_FIELDS_CARD
+      : themeName === 'Backline' ? FORM_FIELDS_BACKLINE : FORM_FIELDS
 // What `blankRow()` asks of a box (JP-051): the two strings it can print. Not
 // `kind`, which is a select that always holds a value, so asking it too would
 // make no row blank. A box with only a placeholder is still a box; in layouts
@@ -2792,6 +2827,15 @@ export const FORM_MSG_LABEL = 'Message'
 // draw these eight, and a ninth would unbalance the two columns of four.
 export const FOOTER_LINKS = ['bio', 'media', 'gallery', 'repertoire', 'map', 'pricing', 'form', 'testimonials']
   .map((to) => ({ label: navLabel(to), to }))
+// Backline's layout-1 footer (JP-189, JP-190, call 1 A reopened, 2026-11-27): the frame's three column heads, its Social column
+// and its guest list. The first two heads stand over the two derived columns (`vm.footerCols`). Uncased (the frame's capitals are CSS).
+export const FOOTER_HEADS_BACKLINE = { exploreLabel: 'Explore', moreLabel: 'More', socialLabel: 'Social' }
+// The Social column, in the { label, url } row SocialsField edits and the frame's order. No address is seeded: a name without one
+// prints as plain words.
+export const FOOTER_SOCIALS = ['Instagram', 'Soundcloud', 'TikTok', 'YouTube'].map((label) => ({ label, url: '' }))
+// What `blankRow()` asks of a SocialsField row: its name alone, since an address with no name prints nothing to click.
+export const SOCIAL_KEYS = ['label']
+export const GUEST_BACKLINE = { guestLabel: 'Join the guest list', guestPlaceholder: 'you@email.com', guestCta: 'Sign up' }
 // What `blankRow()` asks of a LinksField row (the JP-051 sweep): the two strings
 // it can print or follow. Not `to`, a select that always holds a value — 'none'
 // on a new row — which is FORM_FIELD_KEYS' reason for leaving out `kind`. A row
@@ -2854,6 +2898,20 @@ export const DEFS = {
   testiSub:   'Real words from couples, planners and venues across the North West.',
   formPara:   'Tell me about the night — date, venue, crowd. Replies within 24 hours.',
 }
+
+// Backline's layout 1 prints its frames' own words (JP-192, user call, 2026-11-27):
+// 1:5665 (the lead, About) and 1:6322 (the small print). All the frames' copy but the
+// role, which stays `DJ · Live Act`: the frames' hero and form disagree on it, and one
+// field feeds both. The lead keeps `reading rooms` ahead of its first dash, where
+// `vm.bioMark` draws the underline.
+const DEFS_BACKLINE = {
+  bioP1:      'DJ and selector from Manchester. Five years of reading rooms — chosen by the room, never the algorithm.',
+  bioP2:      'House, disco, soul and 80s. Weddings, clubs, private parties and the odd festival main stage.',
+  pricingSub: 'Prices may vary by date, location and length of set.',
+}
+// A DEFS seed by template and design: sectionVm and fieldSeed both call it.
+export const defSeed = (key, themeName, d) =>
+  (themeName === 'Backline' && d === 0 ? DEFS_BACKLINE[key] : undefined) ?? DEFS[key]
 
 // §10.2 scheduler — the date the calendar is cued to, and the time its enquiry
 // line prints. One date does both jobs: CAL_OPEN names the month the grid opens
@@ -2961,6 +3019,9 @@ export const TESTI_HEADING_3 = 'Experiences.'
 // Retro's polaroid prints the kicker in that seat. The line is the artist's
 // copy, not the bio's `since`.
 export const CARD_LINE_3 = 'Performing since 2021'
+// Backline's layout-1 next-stop line under the bar (JP-175, call 1 A reopened, 2026-11-27): the frame's words, a field of
+// its own, since it claims a date and a venue. It is not read off the events map: the artist types it.
+export const NEXT_STOP_BACKLINE = 'Next stop · Gorilla, Manchester · 30.08'
 // Backline's layout-1 release ticket (plans/backline/layout-1.md, call 2 reopened, 2026-11-27): the frame's own
 // words, each a field of its own, since every one is a claim about the artist's release. The barcode is art. The
 // title's two runs are two fields: the frame sets the second in the olive on a line of its own.
@@ -2972,6 +3033,37 @@ export const RELEASE_BACKLINE = {
   releaseFormat: 'LP',
   releaseNo: 'No. 000412',
 }
+// Backline's layout-1 bio stamp (JP-178, call 1 A reopened, 2026-11-27): the frame's three texts, two on its ring and one in
+// its middle. They are the stamp's own: the header's role doesn't hold these words. Printed by BacklineStamp, off no other key.
+export const STAMP_BACKLINE = { stampLead: 'Manchester', stampTail: 'DJ · Selector', stampNote: 'est. 21' }
+// Backline's layout-1 map words (JP-183, JP-184): the radius stamp's second arc, the town's short form beside the rings' dot,
+// and the stamp on a sold-out gig. The stamp's first arc and its middle are the section's radius text, computed.
+export const MAP_BACKLINE = { stampTail: 'On the road', dotLabel: 'mcr', soldLabel: 'Sold out' }
+// `mcr` is Manchester's short form, so it is seeded for the seeded town alone: no rule yields another town's.
+export const mapDotSeed = (c) => {
+  const p = mapPlaceOf(c)
+  return p.name === MAP_PLACE.name && p.cc === MAP_PLACE.cc ? MAP_BACKLINE.dotLabel : ''
+}
+// The keys a seal, a stamp or the map's rings print inside an svg. The panel's focus box looks for them there alone
+// (EncoreBuilder's findFieldNode), since the same word may stand in the section's own copy (`Manchester`, in the bio's lead).
+export const STAMP_KEYS = [...Object.keys(STAMP_BACKLINE), 'dotLabel', 'ringLead', 'ringTail']
+// Backline's layout-1 calendar ticket (JP-187): the frame's words. The town after the event kind is the header's, and the number
+// after `noLabel` is not a field: it is the picked day, month then day, composed in sectionVm.
+export const CAL_TICKET_BACKLINE = {
+  requestLabel: 'Booking request · Admit 120', gigLabel: 'Gig', kindLabel: 'Private party', pencilLabel: 'Pencilled in', noLabel: 'No.',
+}
+// Backline's layout-1 review stamp (JP-188): the two phrases round its rings, set in capitals by the art. The score inside is `rating`.
+export const RING_BACKLINE = { ringLead: 'Five stars', ringTail: 'Hosts agree' }
+// Backline's layout-1 player ticket (JP-179): the frame's labels. The track's number after the side label is not one of
+// them: it is the cued track's place, which BacklineMedia computes.
+export const PLAYER_BACKLINE = { nowLabel: 'Now playing', sideLabel: 'Side A', trackLabel: 'Track', ticketNo: 'No. 000227' }
+// Backline's layout-1 setlist card (JP-182): the boxed stamp and the line under the songs. The card's head names the artist,
+// so it is composed, copyrightOf()'s shape: sectionVm resolves a typed one ahead of it, and fieldSeed mirrors both.
+export const SETLIST_BACKLINE = { sideStamp: 'Side A / Side B', encore: 'encore: whatever they shout loudest' }
+export const setlistHeadOf = (name) => `Setlist — ${name} — Gorilla, MCR`
+// Backline's layout-1 pricing ticket (JP-185): the words of each card's top row. The package's name follows the first, and its
+// number, its place in the whole list, follows the second: BacklinePricing prints both, so neither is part of a field.
+export const TICKET_BACKLINE = { admitLabel: 'Admit one', noLabel: 'No.' }
 // Layout 4's heads, each its composed page's own wrapper head over the section
 // (QA, 2026-09-15): the Book Us panel (964:72839), the gallery's column
 // (964:72784), the map band (964:72827) and the testimonials sheet — and the
@@ -3228,6 +3320,15 @@ const PRICING_CARD = [1]
 // Its credit row under the quote, which Lime's layout 2 draws as well.
 const PRICING_CREDIT = [1]
 
+const GIGS_HINT = 'Each row is one show. A row with a tickets link becomes '
+  + 'a real link on the published page; the list pages five at a time in '
+  + "layouts 1–3 (layout 3 shows one at a time on a phone) and one at a time in "
+  + "layout 4's ticker. "
+  + 'Layout 3 also turns the cities into its filter chips, and works out the weekday '
+  + 'its date disc prints from the month, the day and the year (four digits). On the '
+  + 'published page it also marks each show Upcoming or Past from that date, against '
+  + 'the day the page is visited.'
+
 export const FIELDS = {
   // Every element appearing in any header layout is exposed. A layout that
   // does not consume a key simply ignores it, so swapping layouts never
@@ -3260,9 +3361,8 @@ export const FIELDS = {
   header: [
     { k: 'image',     l: 'Background photo', type: 'image', aspect: [16, 9],
       hint: 'Fills the header behind the type.' },
-    // Backline's layout 1 draws no portrait (the polaroid was removed, call 2): measured 2026-11-24, the avatar
-    // moves layouts 2-4 only (a template this `in` does not name reads it everywhere, as before).
-    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1], in: { Backline: [1, 2, 3] },
+    // No `in`: every layout reads it. Backline's layout 1 draws it as the polaroid over the name (JP-176, 2026-11-27).
+    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1],
       hint: 'The portrait card and the small round avatar.' },
     // Kicker and Location are the artist's role and home town, so they also
     // reach the bio, the booking calendar, the enquiry form and the events map
@@ -3286,8 +3386,9 @@ export const FIELDS = {
       // rows of the designs that stopped have no cap either: `identityCap` reads
       // this entry without asking `in`, and a cap here would still tighten the
       // bio's hosted box.
-      in: { Retro: [2, 5], '*': [] },
-      chars: { Retro: [null, null, 17, null, null, 39] },
+      // Backline's layout 1 is the exception (JP-176, 2026-11-27): it prints both beside the polaroid.
+      in: { Retro: [2, 5], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, 17, null, null, 39], Backline: [31] },
       hint: 'Your role.' },
     // The layout-3 portrait card's line under the name (JP-061): the card's
     // own copy, so the kicker is not seeded apart there and the bio's Current
@@ -3334,8 +3435,8 @@ export const FIELDS = {
     { k: 'location',  l: 'Location',         d: 'Manchester, UK', shared: true,
       // Header-nav ticket (2026-11-11): no header layout but Retro's 6 prints it
       // any more (layouts 1–4 lost the line, layout 2 its place card and rail).
-      in: { Retro: [5], '*': [] },
-      chars: { Retro: [null, null, null, null, null, 42] },
+      in: { Retro: [5], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, null, null, null, 42], Backline: [31] },
       hint: 'Where you are based.' },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
@@ -3379,6 +3480,11 @@ export const FIELDS = {
     { k: 'showTags',  l: 'Tags',        type: 'select', d: 'show', opts: SHOW_HIDE_TAGS, shared: true,
       in: { Retro: [0, 2, 3, 4, 5], Lime: [0, 2, 3], Grunge: [0, 2, 3], Editorial: [0, 2, 3], Pop: [0, 2, 3], Lattice: [0, 2, 3], Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3] },
       hint: 'Show or hide the tag chips wherever they are printed.' },
+    // Backline's layout-1 next-stop line (NEXT_STOP_BACKLINE). Emptied, neither it nor its pin is drawn. Its cap, and the kicker's
+    // and location's 31 beside the polaroid: `limits.mjs header --themes=8 --designs=0 --upright --extra-lines=releaseTitle`
+    // (2026-11-27; 390 binds all three, each held to the frame's one line).
+    { k: 'nextStop',       l: 'Next stop', d: NEXT_STOP_BACKLINE, in: { Backline: [0], '*': [] }, chars: 45,
+      hint: 'The line under the menu button, such as your next gig. It does not follow the events map. Left empty, it is not drawn.' },
     // Backline's layout-1 release ticket (RELEASE_BACKLINE). Emptied, a line is not drawn; hidden, or with all
     // six emptied, there is no ticket. Caps: `limits.mjs header --themes=8 --designs=0 --upright
     // --extra-lines=releaseTitle` (2026-11-27; 390 binds all but the number; the title may take one more line,
@@ -3490,6 +3596,16 @@ export const FIELDS = {
     // `badgeSpin`; an absent key is today's rotating seal.
     { k: 'badgeMode', l: 'Badge', type: 'select', d: 'rotating', opts: BADGE_MODES, in: { Editorial: [0], Headliner: [2], '*': [0, 2] },
       hint: 'Show the circular badge turning, show it still, or hide it. Hidden leaves no gap.' },
+    // Backline's layout-1 stamp (JP-178, STAMP_BACKLINE): the words on its ring and in its middle. Emptied, a text is not drawn; the
+    // stamp's rings and stars stay (Badge hides it). `stamp` marks a text that must fit an arc or a ring: scripts/limits.mjs tests it by
+    // the width it would take unsqueezed (`data-fit`). Caps (limits.mjs bio --themes=8 --designs=0, 2026-11-28): the arcs hold 11 and 13
+    // (the lower one is its seed's own length; a fourteenth letter is 120 on its 118), the middle 12.
+    { k: 'stampLead', l: 'Stamp, upper arc', d: STAMP_BACKLINE.stampLead, in: { Backline: [0], '*': [] }, stamp: true, chars: 11,
+      hint: 'The first words round the stamp, in capitals: your town, or whatever you like. Left empty, that arc stays bare.' },
+    { k: 'stampTail', l: 'Stamp, lower arc', d: STAMP_BACKLINE.stampTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 13,
+      hint: 'The second words round the stamp, in capitals. Left empty, that arc stays bare.' },
+    { k: 'stampNote', l: 'Stamp, middle', d: STAMP_BACKLINE.stampNote, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
+      hint: 'The short line in the middle of the stamp. Left empty, the middle stays bare.' },
     // Layout 4's "Listen ↗" (JP-082, user call, 2026-09-29): the key the bio
     // already read, `vm.cta2` off its own content, which no field reached
     // (JP-059's census named it a control). Uncased; the ↗ is the markup's.
@@ -3541,6 +3657,18 @@ export const FIELDS = {
     { k: 'soundcloud', l: 'SoundCloud link', type: 'url', d: '', in: [0],
       hint: 'Where the Soundcloud button goes on the published page. In Lime and Grunge the button '
           + 'appears once this is filled; in the other templates an empty one stays a picture.' },
+    // Backline's layout-1 player ticket (JP-179, PLAYER_BACKLINE): its labels, uncased (the frame's capitals are CSS), each not
+    // drawn when emptied. Caps (limits.mjs media --themes=8 --designs=0, 2026-11-28, 390 binding): the heading and the side label share one
+    // row and measured 17 and 11, each beside the other's seed; they are held to 12 and 10 so that both at their caps still fit it.
+    // The stub's two measured 12 and 15.
+    { k: 'nowLabel', l: 'Player heading', d: PLAYER_BACKLINE.nowLabel, in: { Backline: [0], '*': [] }, chars: 12,
+      hint: 'The label at the top of the player ticket. Left empty, it is not drawn.' },
+    { k: 'sideLabel', l: 'Player side label', d: PLAYER_BACKLINE.sideLabel, in: { Backline: [0], '*': [] }, chars: 10,
+      hint: 'The label beside the heading. The number of the track on the player follows it, after a dot. Left empty, neither is drawn.' },
+    { k: 'trackLabel', l: 'Player stub label', d: PLAYER_BACKLINE.trackLabel, in: { Backline: [0], '*': [] }, chars: 12,
+      hint: 'The word on the ticket stub, over the barcode. Left empty, it is not drawn.' },
+    { k: 'ticketNo', l: 'Player ticket number', d: PLAYER_BACKLINE.ticketNo, in: { Backline: [0], '*': [] }, chars: 15,
+      hint: 'The number at the foot of the ticket stub. Left empty, it is not drawn.' },
     // Lime's and Grunge's layout 1 alone: their frames' Book Now pill, on the
     // page's booking target. `'*': []` and not an absent row — an uncovered
     // template is read everywhere by fieldReach, and no other template reads
@@ -3651,8 +3779,8 @@ export const FIELDS = {
           Paperback: [29, 16, 26, 18],
           // Headliner layout 1 measured 32 (desktop 41, tablet 32, mobile 32: a second line of the name); layouts 2-4 Grunge's.
           Headliner: [32, 34, 51, 25],
-          // Backline layout 1 measured 43 (desktop 58, tablet 44, mobile 43: the name's label line wraps at the card's content box); the rest Pop's.
-          Backline: [43, 16, 30, 18] },
+          // Backline layout 1 measured 25 (desktop 39, tablet 25, mobile 25: one line after `Admit one · ` and beside `No. 001`, JP-185; 43 while the name stood alone); the rest Pop's.
+          Backline: [25, 16, 30, 18] },
         // `num` is the first number run, the big numeral: a price of digits alone
         // sets whole in it, so it is measured apart from the total (`chars`, the
         // price with its small tail). User call, 2026-11-06. The numeral's cap is
@@ -3706,7 +3834,7 @@ export const FIELDS = {
           + 'to give a package layout 3’s Featured badge; with none ticked, it goes to the last '
           + 'package on show.' },
     { k: 'unit',    l: 'Price unit', d: PRICE_UNIT,
-      // Backline's layout 1 draws no unit: its card's top row is the plan's name over a `NO. 00N` that has no field, so the seed has no seat there (layouts 2-4 are Headliner's placeholders).
+      // Backline's layout 1 draws no unit: no master prints one, and the card's top row holds the ticket words, the plan's name and its number (JP-185), so the unit has no seat there (layouts 2-4 are placeholders).
       in: { Backline: [1, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [7, 37, 32, 69], Lime: [13, 40, 28, 88], Grunge: [15, 41, 33, 98], Editorial: [12, 37, 29, 53],
         Pop: [11, 39, 27, 51],
@@ -3718,6 +3846,14 @@ export const FIELDS = {
         Headliner: [16, 41, 33, 98] },
       hint: 'Printed after the price in layouts 1, 2 and 3. Layout 4 stands it above the price '
           + 'instead, as the kind of booking being priced, and drops a leading slash.' },
+    // Backline's layout-1 ticket (JP-185, TICKET_BACKLINE): the words before each package's name and before its number,
+    // uncased (the capitals are CSS), each not drawn when emptied.
+    // Caps (limits.mjs pricing --themes=8 --designs=0 --upright, 2026-11-28): the three texts share one line. Beside the seeds the words read 19 and
+    // the number label 15; they are held to 14 and 8 so that both with a name at its 25 stay on two lines.
+    { k: 'admitLabel', l: 'Ticket words', d: TICKET_BACKLINE.admitLabel, in: { Backline: [0], '*': [] }, chars: 14,
+      hint: 'Printed at the top of every package, before its name. Left empty, only the name is printed.' },
+    { k: 'noLabel', l: 'Ticket number label', d: TICKET_BACKLINE.noLabel, in: { Backline: [0], '*': [] }, chars: 8,
+      hint: 'Printed before each package’s number, which counts its place in your list. Left empty, neither is printed.' },
     { k: 'intro',   l: 'Intro line', type: 'area', d: PRICING_INTRO_3, in: [2],
       chars: [null, null, 240],
       hint: 'A line under the heading. Layout 3 only.' },
@@ -3845,6 +3981,21 @@ export const FIELDS = {
       hint: 'Tags become the filter chips above the list. Layout 4 draws no chips: it indexes the whole list A–Z instead. '
           + 'Layout 3 groups the songs into one set per tag and shows each song’s length in place of its artist; '
           + 'the other layouts show the artist and not the length.' },
+    // Backline's layout-1 setlist card (JP-182, SETLIST_BACKLINE): its head, the boxed stamp beside it and the line under
+    // the songs, uncased (the capitals of the first two are CSS), each not drawn when emptied; the card keeps their seats.
+    // No `d` on the head: it names the artist (setlistHeadOf, in sectionVm and fieldSeed).
+    // Caps (limits.mjs repertoire --themes=8 --designs=0, 2026-11-28, 390 binding). The head reads 42 on the frame's two lines and 65 with a third
+    // (--extra-lines=setlistHead); it is held to 60 on three, the name's own extra line, because its seed is 25 characters and the name (26 beside
+    // the media's artist line, 30 beside the footer's: 51 and 55), and the panel would call a longer seed shortened, which the page never does to a
+    // seed. The section has no IDENTITY_CHARS row for the name it prints, on purpose: the head wraps a long name, since a name clamped in the middle
+    // of the line is no stem of the seed and the canvas would not open the head. The stamp reads 20 beside the seeded head; it is held to 16,
+    // since it narrows the head as it grows (both at their caps in prose take the head to four lines at 390, nothing overlapping). The encore reads 48.
+    { k: 'setlistHead', l: 'Setlist heading', in: { Backline: [0], '*': [] }, chars: 60,
+      hint: 'The line at the top of the setlist card. It starts with your name and follows it until you type your own. Left empty, it is not drawn.' },
+    { k: 'sideStamp', l: 'Setlist stamp', d: SETLIST_BACKLINE.sideStamp, in: { Backline: [0], '*': [] }, chars: 16,
+      hint: 'The boxed words at the top right of the setlist card. Left empty, the box is not drawn.' },
+    { k: 'encore', l: 'Encore line', d: SETLIST_BACKLINE.encore, in: { Backline: [0], '*': [] }, chars: 48,
+      hint: 'The line under the songs. Left empty, it is not drawn.' },
     // The mood and length share one clipped line (`repSetLine()`), so they split
     // its budget, measured together: the length takes up to 10 ("90 minutes"),
     // the mood the rest, never under its seed's 14 (session 5).
@@ -3978,6 +4129,21 @@ export const FIELDS = {
           + 'empty this. Under Retro it is also layout 1’s button, and under Lattice, Paperback, Headliner and Backline layout 1’s '
           + '“Continue” button (emptied, the bar is not drawn). The other templates’ '
           + 'layout 1 has no button: its “Enquiry for …” line is the link.' },
+    // Backline's layout-1 ticket (JP-187, CAL_TICKET_BACKLINE): uncased (the frame's capitals are CSS), each not drawn when emptied.
+    // Measured 2026-11-30 (limits.mjs calendar --themes=8 --designs=0 --upright --extra-lines=…,requestLabel,kindLabel; all at 390): the heading holds
+    // 48 on two lines and the event kind 55 (both held to 40), the stamp 27 by box on the one line it never leaves (held to 15) and the stub label
+    // 13 on one line; the number label 18, held to 8.
+    { k: 'requestLabel', l: 'Ticket heading', d: CAL_TICKET_BACKLINE.requestLabel, in: { Backline: [0], '*': [] }, chars: 40,
+      hint: 'The line at the top of the ticket beside the month, printed in capitals. Left empty, it is not drawn.' },
+    { k: 'kindLabel', l: 'Ticket event kind', d: CAL_TICKET_BACKLINE.kindLabel, in: { Backline: [0], '*': [] }, chars: 40,
+      hint: 'Printed before your town, under the ticket’s date. Left empty, the town stands alone.' },
+    { k: 'pencilLabel', l: 'Ticket stamp', d: CAL_TICKET_BACKLINE.pencilLabel, in: { Backline: [0], '*': [] }, chars: 15,
+      hint: 'The tilted stamp across the foot of the ticket. Left empty, it is not drawn.' },
+    { k: 'gigLabel', l: 'Ticket stub label', d: CAL_TICKET_BACKLINE.gigLabel, in: { Backline: [0], '*': [] }, chars: 13,
+      hint: 'The word on the ticket’s stub, over the barcode. Left empty, it is not drawn.' },
+    { k: 'noLabel', l: 'Ticket number label', d: CAL_TICKET_BACKLINE.noLabel, in: { Backline: [0], '*': [] }, chars: 8,
+      hint: 'Printed at the foot of the stub, before the picked day’s number (0612 for 12 June), which shows only '
+          + 'while a day is picked. Left empty, neither is drawn.' },
     { k: 'slots',   l: 'Available dates', type: 'slots', max: 8, in: [1],
       cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 31] },
         price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 37] } },
@@ -4038,13 +4204,17 @@ export const FIELDS = {
           // first row wraps), city, time, month and day each alone (the city · time line shares one Inter Tight line that wraps, and the row grows);
           // layouts 2-4 are Grunge's rows, written out, as the earlier Headliner sections' were.
           Headliner: [24, 20, 41, 40],
-          // Backline layout 1 measured 2026-11-24 (limits.mjs map --themes=8 --designs=0, then --extra-lines for the three that wrap): the venue 23 on one line (the 24th wraps at 390;
-          // the title sets in TT2020 at 18 px there and the row grows by a line past it, which the frame's own first row does too); layouts 2-4 are Pop's rows, written out.
-          Backline: [23, 18, 28, 40] },
+          // Backline layout 1 measured 2026-11-29 beside the Sold out stamp (JP-184; limits.mjs map --themes=8 --designs=0, which ticks row 0): at 390 the stamp
+          // leaves the venue about 100 px, where it takes two lines (the frame's own first row) and a 20th letter takes a third. Layouts 2-4 are Pop's rows, written out.
+          Backline: [19, 18, 28, 40] },
         city: { Retro: [22, 14, 20, 13], Editorial: [29, 13, 23, 13], Pop: [13, 13, 20, 13], Paperback: [28, 13, 20, 13], Headliner: [72, 13, 20, 13],
-          // Backline layout 1: the city and the time share one label line that wraps at 390 (the frame's does), so each is capped alone at the shared rows' 20 and 13 (the probe reads 58 and 22 one line, 65 and 53 with a wrapped one).
-          Backline: [20, 13, 20, 13], '*': [20, 13, 20, 13] },
-        time: { Retro: [13, 5, 13, 10], Pop: [8, 5, 13, 13], Lattice: [15, 5, 13, 13], Paperback: [23, 5, 13, 13], Headliner: [27, 5, 13, 13], Backline: [13, 5, 13, 13], '*': [13, 5, 13, 13] },
+          // Backline layout 1: the city and the time share one label line that wraps at 390 (the frame's does), so each is capped alone. Beside the Sold out stamp the probe reads 18 for the city
+          // (a 19th takes a third line) and 16 for the time, held at the shared rows' 13 (2026-11-29).
+          Backline: [18, 13, 20, 13], '*': [20, 13, 20, 13] },
+        // No time cap is under 11, `Doors 22:00` (JP-184): Backline's layout-1 seed is stored with the first gig edit and follows the list to every template and layout,
+        // where a shorter cap drew `Door…` and lost the hour. Layout 2's was 5, its seed's length; limits.mjs reads 11 or more there on all nine (2026-11-29), and 11 at Pop's
+        // layout 1 and 25 at Retro's layout 4, which were 8 and 10.
+        time: { Retro: [13, 11, 13, 11], Pop: [11, 11, 13, 13], Lattice: [15, 11, 13, 13], Paperback: [23, 11, 13, 13], Headliner: [27, 11, 13, 13], Backline: [13, 11, 13, 13], '*': [13, 11, 13, 13] },
         month: { Retro: [7, 4, 11, 9], Lime: [5, 3, 12, 9], Pop: [9, 5, 12, 9], Lattice: [8, 5, 12, 9], Paperback: [8, 5, 12, 9], Headliner: [11, 5, 12, 9], Backline: [4, 5, 12, 9], '*': [5, 5, 12, 9] },
         day: { Retro: [5, 5, 5, 5], Lattice: [3, 3, 5, 5], Paperback: [4, 3, 5, 5], Headliner: [5, 3, 5, 5], Backline: [2, 3, 5, 5], '*': [6, 3, 5, 5] },
       },
@@ -4054,14 +4224,20 @@ export const FIELDS = {
       // chips (vm.gigChips) the way the songs' tags derive the repertoire's —
       // so a row's city is a control there as well as a fact. Layout 4 no
       // longer counts them: its stat wall is `stats` (JP-077).
-      hint: 'Each row is one show. A row with a tickets link becomes '
-          + 'a real link on the published page; the list pages five at a time in '
-          + "layouts 1–3 (layout 3 shows one at a time on a phone) and one at a time in "
-          + "layout 4's ticker. "
-          + 'Layout 3 also turns the cities into its filter chips, and works out the weekday '
-          + 'its date disc prints from the month, the day and the year (four digits). On the '
-          + 'published page it also marks each show Upcoming or Past from that date, against '
-          + 'the day the page is visited.' },
+      hint: {
+        '*': GIGS_HINT,
+        Backline: `${GIGS_HINT} In layout 1, a show ticked Sold out is stamped in place of its Tickets button.`,
+      } },
+    // Backline's layout-1 map (JP-183, JP-184, MAP_BACKLINE): uncased, each not drawn when emptied. `stamp` marks the two
+    // that are set in an svg and must fit it (limits.mjs judges them by `data-fit`).
+    // Caps (limits.mjs map --themes=8 --designs=0, 2026-11-29): the arc holds 11 (its seed's length) and the dot's label 5 inside the inner ring; the sold-out
+    // stamp keeps the frame's 98 px, and so the venue's room, for a label of ordinary letters up to 10; a wider one grows it, and by 14 letters (or 10 `W`s) the seeded venue's word breaks at 390 (one-offs: the probe sees the stamp alone).
+    { k: 'stampTail', l: 'Stamp, second arc', d: MAP_BACKLINE.stampTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 11,
+      hint: 'The words after the radius round the stamp, in capitals. Left empty, the radius is the only arc.' },
+    { k: 'dotLabel', l: 'Label by the map dot', d: MAP_BACKLINE.dotLabel, in: { Backline: [0], '*': [] }, stamp: true, chars: 5,
+      hint: 'A short name for your town beside the dot on the rings. It starts as “mcr” while the town is Manchester. Left empty, it is not drawn.' },
+    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], '*': [] }, chars: 10,
+      hint: 'Stamped on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.' },
     // JP-071: layout 3's eyebrow, JP-090: layout 1's, JP-095 (b): layout 2's
     // "Travel radius". Layouts 1 and 3 stopped drawing it 2026-11-12, so the
     // field is layout 2's alone and its seed is its `d`.
@@ -4225,7 +4401,13 @@ export const FIELDS = {
         Pop: [null, null, 7], Lattice: [null, null, 7], Paperback: [null, null, 4], Headliner: [null, null, 9], Backline: [4, null, 7] },
       hint: { '*': 'The big number on the stat card, printed out of 5. Empty it to show how many reviews there are instead.',
         Backline: 'Printed out of 5, in the round stamp (layout 1) and as the big number on the stat card (layout 3). '
-          + 'Emptying it leaves the stamp bare, and shows the review count on the stat card.' } },
+          + 'Emptying it leaves no score in the stamp, and shows the review count on the stat card.' } },
+    // Backline's layout-1 stamp (JP-188, RING_BACKLINE): `stamp` marks a field set in an svg that must fit it (limits.mjs judges it by `data-fit`).
+    // Measured 2026-11-30 (limits.mjs testimonials --themes=8 --designs=0 --upright): 10 and 12, the arcs' room in prose; the art squeezes wider letters onto the arc.
+    { k: 'ringLead', l: 'Stamp, first phrase', d: RING_BACKLINE.ringLead, in: { Backline: [0], '*': [] }, stamp: true, chars: 10,
+      hint: 'Round the upper left of the review stamp, in capitals. Left empty, it is not drawn.' },
+    { k: 'ringTail', l: 'Stamp, second phrase', d: RING_BACKLINE.ringTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
+      hint: 'Round the lower right of the review stamp, in capitals. Left empty, it is not drawn.' },
     { k: 'stars',   l: 'Star rating', d: TESTI_STARS, in: [1, 2],
       chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 37, 33], '*': [null, 44, 36] },
       hint: 'Layout 2 prints them in the corner of the card, beside the reviewer; layout 3 beside '
@@ -4400,6 +4582,26 @@ export const FIELDS = {
         // Paperback's frames set them as a row of pills that wraps (plans/paperback/layout-1.md, section 11).
         Paperback: 'The links are pills in a row that wraps, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
       } },
+    // Backline's layout-1 footer (JP-189, FOOTER_HEADS_BACKLINE): a head over each of the two derived columns and over the Social
+    // column. A head stands only over a column with rows, and an emptied one leaves its seat blank.
+    // Measured 2026-11-30 (limits.mjs footer --themes=8 --designs=0), all one-line seats: the heads 22 (narrow binds), a Social name 17
+    // (narrow, the links' own), the list's heading 44 (1440), its box hint 34 (1440) and its button 31 (1440).
+    { k: 'exploreLabel', l: 'First column heading', d: FOOTER_HEADS_BACKLINE.exploreLabel, in: { Backline: [0], '*': [] }, chars: 22,
+      hint: 'Over the first half of the footer links.' },
+    { k: 'moreLabel',    l: 'Second column heading', d: FOOTER_HEADS_BACKLINE.moreLabel, in: { Backline: [0], '*': [] }, chars: 22,
+      hint: 'Over the second half of the footer links.' },
+    { k: 'socialLabel',  l: 'Social heading', d: FOOTER_HEADS_BACKLINE.socialLabel, in: { Backline: [0], '*': [] }, chars: 22 },
+    // The twelfth repeater, the `songs` rule: an absent key means the seeded FOOTER_SOCIALS, an emptied array no Social column.
+    { k: 'socials', l: 'Social links', type: 'socials', max: 6, in: { Backline: [0], '*': [] },
+      cols: { label: 17 },
+      hint: 'A name with a web address opens it in a new tab. Without one it prints as plain words.' },
+    // …and its guest list (JP-190, GUEST_BACKLINE). It mails the Enquiry Form's address; with none, or with the button emptied,
+    // the Book pill takes its place.
+    { k: 'guestLabel',       l: 'Guest list heading', d: GUEST_BACKLINE.guestLabel, in: { Backline: [0], '*': [] }, chars: 44,
+      hint: 'Also the subject of the email a sign-up writes.' },
+    { k: 'guestPlaceholder', l: 'Guest list box hint', d: GUEST_BACKLINE.guestPlaceholder, in: { Backline: [0], '*': [] }, chars: 34 },
+    { k: 'guestCta',         l: 'Sign-up button', d: GUEST_BACKLINE.guestCta, in: { Backline: [0], '*': [] }, chars: 31,
+      hint: 'Opens the visitor’s mail app with an email to the Enquiry Form’s address; nothing is collected. With no address there, or with this empty, the footer shows the Button below instead.' },
     // Dead until the pill was given a target — the calendar's `cta`, which was
     // a field that edited nothing until it labelled that section's foot pill.
     // Its cap is a joint split with the link labels, which share its column
@@ -4408,7 +4610,10 @@ export const FIELDS = {
     // 49 at 1440, 82 at 768).
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36], Headliner: [41], Backline: [31], '*': [16] },
-      hint: 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.' },
+      hint: {
+        '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
+        Backline: 'Shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
+      } },
     // The same key the header's seal takes: `vm.showBadge` already reads this
     // section's own content, so the footer's seal was hidable by nothing only
     // because no field here named it.
@@ -4560,6 +4765,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Headliner' && design === 0) return initialsOf(artistName)
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
+    : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
     : f.k === 'email' && cat === 'calendar' ? email
     : f.k === 'heading' && cat === 'form' && design === 2 ? formHeading3(artistName)
     : f.k === 'heading' && design === 2 && HEADING_3[cat] ? HEADING_3[cat]
@@ -4575,6 +4781,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
           : f.k === 'heading' && cat === 'map' && design < 2 ? mapHeadingSeed(c, themeName, design)
     : f.k === 'base' && cat === 'map' ? mapBaseSeed(c, themeName, design)
     : f.k === 'terms' && cat === 'map' ? mapTermsSeed(c)
+    : f.k === 'dotLabel' && cat === 'map' ? mapDotSeed(c)
     : f.k === 'cta' && cat === 'calendar' && design === 3 ? CAL_SEND_4
     : f.k === 'cta' && cat === 'bio' && design === 0 && (themeName === 'Paperback' || themeName === 'Backline') ? BIO_CTA_PAPERBACK
     : f.k === 'cta' && cat === 'calendar' && design === 0 && (themeName === 'Lattice' || themeName === 'Paperback' || themeName === 'Headliner' || themeName === 'Backline') ? CAL_CTA_LATTICE
@@ -4587,6 +4794,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'statement' && cat === 'footer' && themeName === 'Backline' ? FOOTER_STATEMENT_BACKLINE
     : f.k === 'rowCta' && cat === 'pricing' && design === 2 ? PRICING_ROW_CTA_3
     : f.k === 'rowCta' && cat === 'pricing' && design === 3 ? PRICING_ROW_CTA
+    : f.def ? defSeed(f.def, themeName, design)
     : fieldDefault(f)
 }
 
@@ -4799,11 +5007,18 @@ export const INLINE_OFF = {
   'Headliner.0.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Headliner.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   'Backline.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
-  'Backline.0.header.kicker': 'not drawn: the layout-1 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
-  'Backline.0.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
+  // The bio's stamp (JP-178): its three texts are the stamp's svg art, which takes no click and holds no caret.
+  'Backline.0.bio.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.bio.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.bio.stampNote': 'text inside the stamp’s svg: the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.map.stampTail': 'text on the radius stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.map.dotLabel': 'text inside the coverage rings’ svg, which takes no click; the panel edits it, and its focus box lands on the label',
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
+  'Backline.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-190); the panel edits it',
+  'Backline.0.testimonials.ringLead': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.testimonials.ringTail': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   '*.*.pricing.tiers.tags': 'derived value: the filter chips are the distinct tags of every package',
   '*.3.video.videos.desc': 'not drawn: layout 4 prints the playing video’s title alone',
@@ -4954,9 +5169,8 @@ export const IDENTITY_CHARS = {
       count: { Retro: [null, 7, null, 7], '*': [null, 6, 8, 8] } },
     seal: { Retro: [19, null, 19], Lime: [13, null, 22], Grunge: [14, null, 14], Editorial: [16],
       Pop: [null, null, 12], Paperback: [null, null, 12],
-      // Backline layout 1 measured 2026-11-24 (limits.mjs bio --themes=8 --designs=0, `who.seal`: 11 at every width; the stamp sets the name twice,
-      // one copy to a 106 degree arc, and a twelfth letter meets its neighbour). Layouts 3 and 4 are Pop's, written out.
-      Backline: [11, null, 12] },
+      // Backline's layout-1 stamp prints three fields of its own, not the name (JP-178; FIELDS.bio `stampLead`); layouts 3 and 4 are Pop's, written out.
+      Backline: [null, null, 12] },
   },
   // No video row: layout 4's top bar printed the artist's name until 2026-10-28 and
   // prints the playing video's title since (`videos.title`), and layout 2 none.
@@ -5453,7 +5667,7 @@ export function directionsUrl(...parts) {
 // passed through untouched. An empty address returns '', and the pill goes
 // back to being the span it always was: the Soundcloud button's rule. The
 // address arrives through emailAddr(), so one it refuses is empty here too.
-export function enquiryMailto(email, { type, fields, message, msgLabel }) {
+export function enquiryMailto(email, { type, fields, message, msgLabel, subject: own }) {
   const to = String(email ?? '').trim()
   if (!to) return ''
   const body = [
@@ -5465,7 +5679,8 @@ export function enquiryMailto(email, { type, fields, message, msgLabel }) {
   // No type row on a layout that draws no chips, and none on a page whose
   // artist deleted them: the clause is dropped rather than left dangling, the
   // calendar's trailing-" at " rule.
-  const subject = type ? `${type} enquiry` : 'Enquiry'
+  // A caller with a subject of its own (Backline's guest list) takes the place of the whole line.
+  const subject = own || (type ? `${type} enquiry` : 'Enquiry')
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 

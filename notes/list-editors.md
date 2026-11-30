@@ -47,7 +47,7 @@ another `notes/` file.
   re-seeded by index once the array exists, or a row inserted third would steal track three's
   photograph. `map`'s `c.gigs` is an array of `{ venue, city, time, month, day, year, link }`,
   maintained by `GigsField` and the plainest of them: one key, one shape, no assets, and
-  `link` normalised through `extUrl()` onto `vm.gigs[].url`. Its `city` is read twice —
+  `link` normalised through `extUrl()` onto `vm.gigs[].url`. A row may also carry **`soldOut`**, a boolean ticked at Backline's layout 1 alone and **not in `GIG_KEYS`**; unset, `gigSoldOut()` resolves it, and an absent `c.gigs` is `gigsSeed(theme, design)` (notes/map.md, *JP-183 · JP-184*). Its `city` is read twice —
   as a fact on every row, and, in layout 3, as the **control** `vm.gigChips` derives the
   filter row from, which is why `vm.gigs[]` also carries a case-folded `cityKey`. Its `year`
   is printed nowhere (JP-069, user call, 2026-09-29; `GIGS` seeds 2025, the year whose weekdays
@@ -230,3 +230,10 @@ both read (`videosVal` is the steps' one-liner). Three things it does that no ot
   `byFor` (the watch address it was for), and a row whose `byFor` is its link is not written again, so an
   emptied title stays empty. Answers are held for the session in a module map (`OEMBED`), so a link pasted
   back, or a panel opened again, takes them without a request; a failed lookup is retried on a remount.
+
+## SocialsField (the footer's Social column, Backline's layout 1, JP-189, 2026-11-30)
+
+The twelfth repeater: `c.socials` is `[{ label, url }]`, LinksField's row less its target, seeded `FOOTER_SOCIALS` (four names, no addresses),
+which `sectionVm`, `repeaterRows` (`socialsVal`, and the canvas's inline editor through `INLINE_ROWS.footer`) and `limits.mjs` all read.
+The `songs` rule: absent means the seed, an emptied array no column. **`SOCIAL_KEYS` is `label` alone**, unlike `LINK_KEYS`: a row with an
+address and no name is blank. The address box is a `UrlInput`. Rows do not reorder.

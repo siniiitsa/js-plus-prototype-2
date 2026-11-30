@@ -38,7 +38,10 @@
 //            seal's own probes read a ring (header `badgeText`, `who.seal`):
 //            the page clamps the ring's copy of the name apart (sealCap), so
 //            every other probe leaves ring seats alone, and the seal's probes
-//            leave every other seat alone.
+//            leave every other seat alone;
+//   fit    — a stamp's text (a field marked `stamp`: Backline's layout-1 bio) is wider, unsqueezed, than the room its svg
+//            node states in `data-fit` (its arc's length, or the stamp's middle). It is the one test such a field takes:
+//            `textLength` squeezes a long word onto its arc without leaving the path, which the ring test cannot see.
 // The name (`title`, `who.title`) is allowed EXTRA_LINES past the frame's.
 // Block fields (`type: 'area'` but a heading or the footer's statement, the quote and blurb columns) skip `lines`.
 // The cap is the largest passing N under all three samples, the minimum over
@@ -202,6 +205,7 @@ const COLS = {
   formFields: { label: {}, placeholder: {} },
   quotes: { who: {}, quote: { block: true }, role: {}, when: {} },
   links: { label: {} },
+  socials: { label: {} },
 }
 const LISTS = { tags: ',', types: ',', rings: ',', promises: '\n' }
 const SKIP = new Set(['image', 'images', 'url', 'email', 'date', 'select', 'booked'])
@@ -213,15 +217,21 @@ const HEADS = new Set(['heading', 'statement'])
 function seedRows(cat, f, themeName, design) {
   switch (f.type) {
     case 'songs': return D.SONGS
-    case 'gigs': return D.GIGS
+    // Backline's layout 1 is probed with row 0 ticked sold out (JP-184): its stamp, a pixel wider than a Tickets button, leaves the
+    // narrowest venue column. The tick is stored, since the sample's own default drops once the probe rewrites its venue.
+    case 'gigs': {
+      const rows = D.gigsSeed(themeName, design)
+      return themeName === 'Backline' && design === 0 ? rows.map((r, i) => (i === 0 ? { ...r, soldOut: true } : r)) : rows
+    }
     case 'tiers': return D.tiersSeed(themeName, design)
-    case 'quotes': return D.QUOTES
+    case 'quotes': return D.quotesSeed(themeName, design)
     case 'links': return D.FOOTER_LINKS
+    case 'socials': return D.FOOTER_SOCIALS
     case 'slots': return D.CAL_SLOTS
     case 'stats': return D.MAP_STATS_4
     case 'steps': return D.FORM_STEPS
     case 'videos': return D.VIDEO_SEED
-    case 'formFields': return design === 3 ? D.FORM_FIELDS_4 : design === 1 || design === 2 ? D.FORM_FIELDS_CARD : D.FORM_FIELDS
+    case 'formFields': return D.formFieldsSeed(themeName, design)
     case 'sets': return D.repSetsOf({})
     case 'tracks': return D.TRACKS.map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
     default: return null
@@ -308,13 +318,16 @@ function queryOf(p, themeName, design, v) {
 // second column's last row stands beside Pop's sun (session 11).
 const rowsAt = (p, design) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
+  : p.f?.type === 'socials' ? D.FOOTER_SOCIALS.map((_, i) => i)
   : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? [0, 1] : [0])
 // Content a key needs on the page before it prints at all: the calendar's
 // prompt shows only while no day is cued, so the cued day (`open`) is booked,
 // reach.mjs's staging (session 7). A slot's kind is read in its row alone: the
 // foot's composed line ("Thursday evening selected") wraps or ellipsizes by
 // design, so the cued day is booked and the foot prints the prompt instead.
-const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.kind': { booked: [D.CAL_OPEN] } }
+// The footer's Book pill stands in the guest list's seat on Backline's layout 1 (JP-190), so it is probed with the sign-up button
+// emptied; no other template reads that key.
+const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.kind': { booked: [D.CAL_OPEN] }, 'footer.cta': { guestCta: '' } }
 // A sibling field whose seed prints the same string (media layout 2's counter
 // and fan chip are both "Featured") would be a seat of the probe's reference
 // as well, so it is renamed for the probe: the reference seats this field alone.
@@ -428,7 +441,8 @@ function measure(needles, drops = []) {
     const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim())
     const pic = ['IMG', 'SVG', 'VIDEO', 'CANVAS', 'BUTTON', 'INPUT', 'TEXTAREA'].includes(el.tagName.toUpperCase())
       || /url\(/.test(cs.backgroundImage)
-    if (own.length) others.push({ el, rs: own.flatMap(textRects) })
+    // Letters round a print copy may cross (below) are met by their glyphs: a textPath's line box is its whole arc's.
+    if (own.length) others.push({ el, rs: own.flatMap(textRects), loose: el.tagName === 'textPath' && !!el.ownerSVGElement.querySelector('[data-underprint]') })
     // A drawing or a turned picture is met by its painted pixels, not its box
     // (`paints`): the box of a turned square is wider than its ink (session 6).
     else if (pic) others.push({ el, rs: [el.getBoundingClientRect()], loose: el.tagName.toUpperCase() === 'SVG' || turnedUp(el) })
@@ -454,7 +468,7 @@ function measure(needles, drops = []) {
       const x = l + (r - l) * (i + 0.5) / 6, y = t + (btm - t) * (j + 0.5) / 6
       scrollTo(sx, sy + y - innerHeight / 2)
       const at = document.elementsFromPoint(x - (scrollX - sx), y - (scrollY - sy))
-      met = at.some((e) => (svg ? e !== el && el.contains(e) : el.contains(e)))
+      met = at.some((e) => (svg ? e !== el && el.contains(e) : el.contains(e)) && !e.closest('[data-underprint]'))
     }
     scrollTo(sx, sy)
     for (const [x, v] of saved) x.style.pointerEvents = v
@@ -493,8 +507,22 @@ function measure(needles, drops = []) {
     }
     return { P, spans, marks }
   }
+  // A stamp's text set straight and unsqueezed, in its artwork's units, beside the room `data-fit` states.
+  const fitOf = (el) => {
+    const at = el.closest('[data-fit]')
+    if (!at) return null
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+    const cs = getComputedStyle(at)
+    for (const k of ['fontFamily', 'fontWeight', 'fontSize', 'letterSpacing']) t.style[k] = cs[k]
+    t.textContent = at.textContent
+    at.closest('svg').appendChild(t)
+    const wide = +t.getComputedTextLength().toFixed(1)
+    t.remove()
+    return { room: +at.getAttribute('data-fit'), wide }
+  }
   const res = seats.map((el) => {
     const ink = inkOf(el)
+    const stamped = fitOf(el)
     // Lines are counted with every turned ancestor set upright: a transform
     // never moves a line break, but a leant card (Retro's and Pop's decks, Pop's
     // plan card) drifts one line's rects apart in `top` (session 4).
@@ -544,8 +572,9 @@ function measure(needles, drops = []) {
       // A fitted name's line box brushing a seal's disc by a pixel or two is read by eye, not failed
       // (the line box is a quarter-size taller than the glyphs it holds): plans/header-fit.md.
       && !(/[?&]linebox=1/.test(location.search) && o.el.closest('svg'))
-      // A print the copy is drawn over by design (`data-underprint`: the rings of Backline's layout-1 review stamp,
-      // under the card's pills and quote). The score inside them is text and still counts.
+      // A print the copy is drawn over by design (`data-underprint`: the rings and stars of Backline's layout-1 review
+      // stamp, under the card's pills and quote; `paints` passes over them too, or the svg round them would meet the copy).
+      // The phrases round the rings and the score inside them are text and still count.
       && !o.el.closest('[data-underprint]')
       // A torn seam painted over a band's head (`data-seam`: Backline's layout-1 footer). The name's line box starts inside the tear's deepest
       // notch at 768 and 390, as the frames stand it, while its letters stay clear: walked by pixels, ascenders and accents lose only to the shadow.
@@ -554,7 +583,7 @@ function measure(needles, drops = []) {
       && o.rs.some((r) => ink.some((k) => hit(r, k) && (!o.loose || paints(o.el, r, k))))).map((o) => pathOf(o.el))
     const w = Math.round(el.getBoundingClientRect().width)
     return { pastWhy, inH1: !!el.closest('h1'), path: pathOf(el), lines: tops.length, fs: parseFloat(getComputedStyle(el).fontSize), w, boxes, overlaps,
-      svg: !!el.closest('svg'), ring: ringOf(el) }
+      svg: !!el.closest('svg'), ring: ringOf(el), stamped }
   })
   return { seats: res, page: root.scrollWidth > Math.ceil(R.width) + 1 }
 }
@@ -614,7 +643,13 @@ function verdict(m, ref, allowed, p, floor = FLOOR[p.key] ?? 1) {
   if (m.page && !ref.page) return 'page'
   const ringProbe = p.ring || p.key === 'badgeText'
   if (ringProbe && !m.seats.some((s) => s.ring)) return 'unseen'
+  if (p.f?.stamp && !m.seats.some((s) => s.stamped)) return 'unseen'
   for (const [i, s] of m.seats.entries()) {
+    // A stamp's text takes the `fit` test alone, on its own seat: a section's copy may print the same word.
+    if (p.f?.stamp) {
+      if (s.stamped && s.stamped.wide > s.stamped.room + 0.5) return `fit ${s.stamped.wide}>${s.stamped.room}`
+      continue
+    }
     // A seat is compared with the reference's seat at its own path first: a
     // literal printing the seed seats the reference and not the value (calendar
     // layout 2's head link, "● Availability", ahead of the h2), and by index
@@ -817,10 +852,10 @@ if (flag('seed-list')) {
     for (let d = 0; d < n; d++) for (const f of D.FIELDS[cat]) {
       add(D.fieldSeed({ cat, f, themeName: t.name, design: d, artistName: 'Kai Mercer', email: D.FORM_EMAIL }))
     }
-    for (let d = 0; d < 4; d++) add(D.tiersSeed(t.name, d))
+    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d)])
   }
-  add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
-    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.repSetsOf({}), D.TRACKS, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS])
+  add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
+    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.repSetsOf({}), D.TRACKS, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS])
   console.log(JSON.stringify([...set]))
   process.exit(0)
 }

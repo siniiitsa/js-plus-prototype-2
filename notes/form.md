@@ -444,7 +444,7 @@ over in `g`, the same object as Lattice's, Paperback's and Headliner's; the bloc
   **The pill grows here** (`height: auto`, `min-height: 46`, wrapping): the kit's pill is one `nowrap` line, and a long one-word label ran out of the 390 card.
 - **A refused box** thickens its underline to 2 px and turns it olive (the palette has no red).
 - **The sent state** swaps the form card alone with a minimum of `sentH` (449 / 449 / 663): a lower-cased TT2020 head, the body, the address in olive as typed, and *Write another*.
-- **Seeds** are the shared ones, and match the frame's words. `Book Now`; Backline is not in `limeTreeTheme`.
+- **Seeds** are the shared ones, and match the frame's words (`Book Now`; Backline is not in `limeTreeTheme`), **but for two hints** (JP-192, 2026-11-27): layout 1's boxes seed from `FORM_FIELDS_BACKLINE`, whose date and guests placeholders read `DD / MM / YYYY` and `Approx.` as the frame types them. `formFieldsSeed(themeName, design)` is what `sectionVm`, the panel's `repeaterRows` and `limits.mjs` call.
 - **Not drawn** (call 1 A: the masters print no eyebrow or foot note). The frame's `DJ · LIVE BAND` is `vm.kicker` (`DJ · Live Act` seeded). The chips' sub-half-pixel hand turns are not reproduced.
 - **Caps** (2026-11-25, `limits.mjs form --themes=8 --designs=0 --upright`, then `--check` and `--seeds`: 0 failing, 0 over): `heading` **36** (the seed, a floor: 33 measured at 1440, where a fourth line sets;
   61 / 47 narrow), `fields.label` 41, `fields.placeholder` 30 (the 390 box clips), `typeLabel` / `messageLabel` 41, `message` 30, `button` **30**, `promises[]` 35 (9 rows; 16 measured, open), `types` 6 chips

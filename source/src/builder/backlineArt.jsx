@@ -138,7 +138,11 @@ export const GRAIN_OPACITY = { paper: 0.75, olive: 0.175, moss: 0.18, mustard: 0
 // header's flipped foot, which lies over the photograph, the ink its olive wash reads as there (`#232310` on the master; a fixed colour, so an
 // uploaded photograph keeps the seeded one's .18).
 //
-// A tear strip. `colour` is the neighbour band's ground.
+// A tear strip. `colour` is the neighbour band's ground, and `grain` / `tile` are the band's own tile and its `u(192)` (JP-191): the strip
+// carries the same `BacklineGrain` tile as the band above it, at `STRIP_GRAIN`'s opacity for its ground, or the flat body read as a stripe of
+// another shade over every seam. The fibre fringe is drawn above the layer, in a second svg, and stays flat. The layer is an HTML box cut to
+// the torn body (`clip-path`, the body again in the box's own unit square), not an SVG pattern inside the strip: the svg stretches to a window wider than 1440 (`preserveAspectRatio="none"`) and would stretch a pattern with it, where this tile stays
+// square, and WebKit applies no CSS filter (the olive's invert) to a shape inside an svg.
 // `id` makes the shadow's filter unique (the caller passes a `useId()`), `flip` turns it to the foot of a band
 // (the contour mirrored in y, the strip standing under the section it tears into).
 // each ground's fringe: the stroke's width and the frames' own fibre colour, read off the tear rasters (every one at alpha .82)
@@ -146,18 +150,19 @@ const TEAR_FRINGE = {
   paper: { w: 10, c: '#F7F8EF' }, mustard: { w: 11, c: '#F2F0D2' }, moss: { w: 12, c: '#EBE9CE' }, olive: { w: 13, c: '#797B5A' },
 }
 const TEAR_FIBRE_ALPHA = 0.82
+// The strip's grain opacity per ground, quieter than its band's (`GRAIN_OPACITY`): the strip always shows the tile's top 88 px, one of its stronger
+// zones, where the band's opacity read sd 5.3 on paper, 4.5 on olive and 5.5 on moss and mustard. Each lands on the frames' own strips: paper 3.3,
+// olive 3.8 to 4.2, moss 3.7 to 3.8, mustard 3.4.
+const STRIP_GRAIN = { paper: 0.47, olive: 0.157, moss: 0.123, mustard: 0.172 }
 // `a` over `b` at `t`, both `#RRGGBB`
 const mixHex = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(t * parseInt(a.slice(i, i + 2), 16) + (1 - t) * parseInt(b.slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('')
-export function BacklineTear({ tear = 'head', colour, ground = 'olive', below = '#EAECD7', height = 88, shadow = true, flip = false, id = 'bl-tear', style, ...rest }) {
+export function BacklineTear({ tear = 'head', colour, ground = 'olive', below = '#EAECD7', grain, tile, height = 88, shadow = true, flip = false, id = 'bl-tear', style, ...rest }) {
   const edge = BACKLINE_TEARS[tear] ?? BACKLINE_TEARS.head
   const body = edge + 'L1440 0L0 0Z'
   const fringe = TEAR_FRINGE[ground]
-  return (
-    <svg
-      viewBox="0 0 1440 88" preserveAspectRatio="none" aria-hidden="true"
-      style={{ display: 'block', width: '100%', height, overflow: 'visible', pointerEvents: 'none', transform: flip ? 'scaleY(-1)' : undefined, ...style }}
-      {...rest}
-    >
+  const box = { viewBox: '0 0 1440 88', preserveAspectRatio: 'none' }
+  const under = (
+    <svg {...box} style={{ display: 'block', width: '100%', height: '100%', overflow: 'visible' }}>
       {shadow && (
         <>
           <defs>
@@ -167,9 +172,25 @@ export function BacklineTear({ tear = 'head', colour, ground = 'olive', below = 
         </>
       )}
       <path d={body} fill={colour} />
+      <clipPath id={id + '-g'} clipPathUnits="objectBoundingBox"><path d={body} transform={`scale(${1 / 1440} ${1 / 88})`} /></clipPath>
+    </svg>
+  )
+  const over = (
+    <svg {...box} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
       <clipPath id={id + '-c'}><path d={body} /></clipPath>
       <path d={edge} fill="none" stroke={mixHex(fringe.c, below, TEAR_FIBRE_ALPHA)} strokeWidth={fringe.w} strokeLinejoin="round" clipPath={`url(#${id}-c)`} />
     </svg>
+  )
+  return (
+    <div
+      aria-hidden="true"
+      style={{ position: 'relative', width: '100%', height, pointerEvents: 'none', transform: flip ? 'scaleY(-1)' : undefined, ...style }}
+      {...rest}
+    >
+      {under}
+      {grain && <BacklineGrain src={grain} size={tile} tone={ground} opacity={STRIP_GRAIN[ground]} style={{ clipPath: `url(#${id}-g)` }} />}
+      {over}
+    </div>
   )
 }
 
@@ -213,14 +234,20 @@ export function BacklineTape({ colour, opacity = 0.8, width, style, ...rest }) {
   )
 }
 
-// The round stamp (the bio's badge: 1:5674, a 160 box turned 14 degrees; two rings, 4.37 and 1.90 thick, in the olive, the name set on a circle
-// between them, and a star after each copy). The frames' ring reads MANCHESTER ★ DJ · SELECTOR ★ and `est. 21` inside; the standing removals keep
-// the ring's text to the artist's name (`text`, twice, a copy to an arc) and leave the middle bare. The letters are Archivo Bold 14 on a baseline
-// 57.7 out (off the frames' glyph boxes: the letter centres stand 62.5 from the middle and the box is 15 tall), set evenly along each arc
-// (`textLength`), the first arc from -85 to 21 degrees from the top and the second from 51 to 157, with the stars at 36 and 180 (the frame's
-// letters run -80 to 180 with a 100 degree bare span at the lower left). `id` makes the arc paths unique (the caller passes a `useId()`).
-// `size` is the 160 box (a CSS length): the artwork is a 160 viewBox that overflows it by nothing, the turn being inside.
+// The round stamp (the bio's badge: 1:5674, a 160 box turned 14 degrees; two rings, 4.37 and 1.90 thick, in the olive, two words set on a circle
+// between them, a star after each, and a third word in the middle). The frame's words are fields (JP-178, call 1 A reopened, 2026-11-27):
+// `lead` (MANCHESTER) and `tail` (DJ · SELECTOR) on the ring in upper case, `note` (est. 21) in the middle as typed. An emptied word is not drawn;
+// the rings and the stars are art and stay. The ring's letters are Archivo Bold 14 on a baseline 57.7 out (off the frames' glyph boxes: the
+// letter centres stand 62.5 from the middle and the box is 15 tall), set evenly along each arc (`textLength`). The arcs are the frame's
+// letter angles from the top (1:5680-1:5702): the lead from -85 to 21 degrees, the tail from 49 to 166, with the stars at 36 and 180 (the
+// letters run -80 to 180 with a 100 degree bare span at the lower left). The middle is Inter 12, its baseline 87.6 (1:5703's box, 76 to 91).
+// `data-fit` is the room a word has, in the artwork's units (the arc's length; 72 inside the inner ring's 82): `textLength` squeezes a long
+// word onto its arc without leaving the path, so `scripts/limits.mjs` (its only reader) tests the width the word would take unsqueezed.
+// `id` makes the arc paths unique (the caller passes a `useId()`). `size` is the 160 box (a CSS length): the artwork is a 160 viewBox
+// that overflows it by nothing, the turn being inside.
 const STAMP_R = 57.7
+const STAMP_ARCS = [[-85, 21], [49, 166]]
+const STAMP_NOTE_ROOM = 72
 const stampPt = (r, deg) => [(80 + r * Math.sin((deg * Math.PI) / 180)).toFixed(3), (80 - r * Math.cos((deg * Math.PI) / 180)).toFixed(3)]
 const stampArc = (a, b) => `M${stampPt(STAMP_R, a).join(' ')}A${STAMP_R} ${STAMP_R} 0 0 1 ${stampPt(STAMP_R, b).join(' ')}`
 const stampStar = (deg) => {
@@ -233,25 +260,31 @@ const stampStar = (deg) => {
   }
   return pts.join(' ')
 }
-export function BacklineStamp({ text, ink, font, size, id = 'bl-stamp', style, ...rest }) {
-  const word = String(text ?? '').toUpperCase()
-  const arcs = [[-85, 21], [51, 157]]
-  const arcLen = (STAMP_R * 106 * Math.PI) / 180
-  // A name that would not fill its arc is set at its natural width (Archivo Bold 14 caps average 9.66 px an advance, stretched by at most 35 %) and
-  // centred on it, so a short name is not spread across the whole ring; one that fills it takes the arc by `textLength`.
-  const len = Math.min(arcLen, [...word].length * 9.66 * 1.35)
-  const start = (arcLen - len) / 2
+export function BacklineStamp({ lead, tail, note, ink, font, noteFont, size, id = 'bl-stamp', style, ...rest }) {
+  const words = [lead, tail].map((w) => String(w ?? '').trim().toUpperCase())
+  const middle = String(note ?? '').trim()
   return (
     <svg aria-hidden="true" viewBox="0 0 160 160" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
-      <defs>{arcs.map(([a, b], i) => <path key={i} id={`${id}-${i}`} d={stampArc(a, b)} />)}</defs>
+      <defs>{STAMP_ARCS.map(([a, b], i) => <path key={i} id={`${id}-${i}`} d={stampArc(a, b)} />)}</defs>
       <g transform="rotate(-14 80 80)">
         <circle cx="80" cy="80" r="76.47" stroke={ink} strokeWidth="4.37" />
         <circle cx="80" cy="80" r="41.835" stroke={ink} strokeWidth="1.9" />
-        {word && arcs.map((_, i) => (
-          <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 14 }}>
-            <textPath href={`#${id}-${i}`} startOffset={start.toFixed(2)} textLength={len.toFixed(2)} lengthAdjust="spacing">{word}</textPath>
-          </text>
-        ))}
+        {words.map((word, i) => {
+          if (!word) return null
+          const [a, b] = STAMP_ARCS[i]
+          const arcLen = (STAMP_R * (b - a) * Math.PI) / 180
+          // A word that would not fill its arc is set at its natural width (Archivo Bold 14 caps average 9.66 px an advance, stretched by at
+          // most 35 %) and centred on it, so a short word is not spread across the whole arc; one that fills it takes the arc by `textLength`.
+          const len = Math.min(arcLen, [...word].length * 9.66 * 1.35)
+          return (
+            <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 14 }}>
+              <textPath href={`#${id}-${i}`} startOffset={((arcLen - len) / 2).toFixed(2)} textLength={len.toFixed(2)} lengthAdjust="spacing" data-fit={arcLen.toFixed(2)}>{word}</textPath>
+            </text>
+          )
+        })}
+        {middle && (
+          <text x="80" y="87.6" textAnchor="middle" fill={ink} data-fit={STAMP_NOTE_ROOM} style={{ fontFamily: noteFont, fontWeight: 400, fontSize: 12 }}>{middle}</text>
+        )}
         <polygon points={stampStar(36)} fill={ink} />
         <polygon points={stampStar(180)} fill={ink} />
       </g>
@@ -263,14 +296,25 @@ export function BacklineStamp({ text, ink, font, size, id = 'bl-stamp', style, .
 // calendar's tickets draw the same kind). `BARCODE_BARS` is the frame's own [x, width] list across its 96 px; the artwork stands upright
 // as a 26 wide x 96 tall svg of horizontal stripes, the frame's -90deg turn applied (the bar at x = 0 is the foot). `dot` draws the small
 // disc the media's stub carries in its middle (the frame's radial gradient: solid to about 3 px, gone by 4). `size` is the 26 px width
-// (a CSS length): the height follows the 26 : 96 box. Pure ornament (no words, no number): the frames' `NO. 000227` is a claim the
-// artist's data does not hold.
+// (a CSS length): the height follows the 26 : 96 box. Pure ornament (no words, no number): the `NO. 000227` the frames set by it
+// is a field, printed by the section (`ticketNo`, JP-179).
 const BARCODE_BARS = [[0, 1], [3, 1], [7, 3], [12, 1], [14, 1], [18, 2], [21, 1], [24, 2], [28, 1], [31, 1], [33, 2], [37, 1], [40, 2], [44, 2], [47, 2], [52, 1], [55, 1], [59, 2], [62, 2], [65, 2], [69, 1], [73, 3], [78, 3], [84, 1], [87, 2], [91, 1], [93, 1]]
 export function BacklineBarcode({ ink, size, dot = false, dotR = 3.4, style, ...rest }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 26 96" fill="none" style={{ display: 'block', width: size, height: `calc(${size} * 96 / 26)`, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
       {BARCODE_BARS.map(([x, w]) => <rect key={x} x="0" y={96 - x - w} width="26" height={w} fill={ink} />)}
       {dot && <circle cx="13" cy="45" r={dotR} fill={ink} />}
+    </svg>
+  )
+}
+
+// The map pin before the hero's next-stop line (1:5570, 11 x 14): the drop in the line's own colour, its eye in the frame's
+// near-black. `size` is the 11 px width (a CSS length): the height follows the 11 : 14 box.
+export function BacklinePin({ ink, eye = '#0E0D0C', size, style, ...rest }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 11 14" fill="none" style={{ display: 'block', width: size, height: `calc(${size} * 14 / 11)`, pointerEvents: 'none', ...style }} {...rest}>
+      <path d="M5.5 0C6.959 0 8.358 0.579 9.389 1.611C10.421 2.642 11 4.041 11 5.5C11 9.6 5.5 14 5.5 14C5.5 14 0 9.6 0 5.5C0 4.041 0.579 2.642 1.611 1.611C2.642 0.579 4.041 0 5.5 0Z" fill={ink} />
+      <circle cx="5.5" cy="5.5" r="2" fill={eye} />
     </svg>
   )
 }
@@ -293,7 +337,8 @@ export function BacklineStrike({ colour, width, style, ...rest }) {
 // a dot about the box's centre, every size a fraction of the box's WIDTH (read off all three masters: the diameters are .18333 / .36667 / .55 / .73333 of it, the
 // two solid strokes .004167 and .002 of it, the dashes .002 of it, the dot's diameter .03 of it, `mcr` .02), so one svg fits the three widths. The dashed two are
 // 68 and 140 dashes of .4 of the pitch, one centred on three o'clock. `w` and `h` are the box in frame px (the viewBox: the svg scales to the box it is given).
-// `mcr` is the town's short form, set to the dot's upper right (left .5267 w, top h/2 - .0333 w); `label` is its text, `font` its face, `labelInk` its colour.
+// `mcr` is the town's short form, set to the dot's upper right (left .5267 w, top h/2 - .0333 w); `label` is its text (the `dotLabel` field, JP-183) and `font` its face, in the rings' ink.
+// `data-fit` is its room in the artwork's units, from its left edge to the inner ring's inside edge at the height of its tallest letters (.058 w): `scripts/limits.mjs` (its only reader) tests the word's width against it.
 export function BacklineRings({ w, h, ink, dot, label, font, style, ...rest }) {
   const cx = w / 2
   const cy = h / 2
@@ -314,18 +359,20 @@ export function BacklineRings({ w, h, ink, dot, label, font, style, ...rest }) {
       <circle cx={cx} cy={cy} r={d(3) / 2} stroke={ink} strokeWidth={w * 0.002} />
       {dashed(4, 140)}
       <circle cx={cx} cy={cy} r={w * 0.015} fill={dot} />
-      {label && <text x={w * 0.5267} y={cy - w * 0.0333 + w * 0.02 * 0.969} fill={ink} style={{ fontFamily: font, fontSize: w * 0.02 }}>{label}</text>}
+      {label && <text x={w * 0.5267} y={cy - w * 0.0333 + w * 0.02 * 0.969} fill={ink} data-fit={(w * 0.058).toFixed(2)} style={{ fontFamily: font, fontSize: w * 0.02 }}>{label}</text>}
     </svg>
   )
 }
 
 // The map's round stamp (1:6149 · 1:17940 · 1:19406, a 130 box turned 10 degrees: an outer ring 4 thick at radius 55 and an inner ring 2 thick at radius 29 about
 // (65, 65), the frame's `120 MILE ★ ON THE ROAD ★` set on the band between them in Archivo Bold 11 (letter centres 46 out, so the baseline 42.26: the cap
-// height's half is .34 em, the bio stamp's own measure) with `radius` in Inter 12 inside, a little below the middle). The words of the arcs are the radius's own:
-// `lead` ("120 mile", the first words of the `120 mile radius` the section prints) is set on both arcs, a copy to an arc as the bio's stamp sets the name (the
-// frame's second arc, `ON THE ROAD`, has no field), and `inner` ("radius") is the last word. The first arc runs -86.4 to -10.6 degrees from the top before the
-// turn (the frame's `120 MILE`: letter centres -81.6 to -15.4), the second 19.7 to 133.5 (`ON THE ROAD`), with a star at 2.7 and one at 146.4 degrees. A copy
-// shorter than its arc is set at its natural width (6.97 px a letter, the frame's `120 MILE` over its arc, stretched at most 10 %) and centred on it; a longer one fills the arc by `textLength`.
+// height's half is .34 em, the bio stamp's own measure) with `radius` in Inter 12 inside, a little below the middle). The first arc and the middle are the
+// radius's own: `lead` ("120 mile", the first words of the `120 mile radius` the section prints) and `inner` ("radius", its last word). `tail` is the second
+// arc, the artist's (the `stampTail` field, `On the road`, JP-183), in upper case; emptied, the stamp has one arc, and its rings and both stars stay (art).
+// The first arc runs -86.4 to -10.6 degrees from the top before the turn (the frame's `120 MILE`: letter centres -81.6 to -15.4), the second 19.7 to 133.5
+// (`ON THE ROAD`), with a star at 2.7 and one at 146.4 degrees. A copy shorter than its arc is set at its natural width (6.97 px a letter, the frame's
+// `120 MILE` over its arc, stretched at most 10 %) and centred on it; a longer one fills the arc by `textLength`. `data-fit` on the tail is its arc's length:
+// `textLength` squeezes a long word onto the arc without leaving the path, so `scripts/limits.mjs` (its only reader) tests the width it would take unsqueezed.
 // `id` makes the arc paths unique (the caller passes a `useId()`); `size` is the 130 box (a CSS length).
 const RS_R = 42.26
 const rsPt = (r, deg) => [(65 + r * Math.sin((deg * Math.PI) / 180)).toFixed(3), (65 - r * Math.cos((deg * Math.PI) / 180)).toFixed(3)]
@@ -340,8 +387,9 @@ const rsStar = (deg) => {
   }
   return pts.join(' ')
 }
-export function BacklineRadiusStamp({ lead, inner, ink, font, innerFont, size, id = 'bl-rstamp', style, ...rest }) {
+export function BacklineRadiusStamp({ lead, tail, inner, ink, font, innerFont, size, id = 'bl-rstamp', style, ...rest }) {
   const word = String(lead ?? '').toUpperCase()
+  const words = [word, String(tail ?? '').trim().toUpperCase()]
   const arcs = [[-86.4, -10.6], [19.7, 133.5]]
   return (
     <svg aria-hidden="true" viewBox="0 0 130 130" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
@@ -350,11 +398,12 @@ export function BacklineRadiusStamp({ lead, inner, ink, font, innerFont, size, i
         <circle cx="65" cy="65" r="55" stroke={ink} strokeWidth="4" />
         <circle cx="65" cy="65" r="29" stroke={ink} strokeWidth="2" />
         {word && arcs.map(([a, b], i) => {
+          if (!words[i]) return null
           const arcLen = (RS_R * (b - a) * Math.PI) / 180
-          const len = Math.min(arcLen, [...word].length * 6.97 * 1.1)
+          const len = Math.min(arcLen, [...words[i]].length * 6.97 * 1.1)
           return (
             <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 11 }}>
-              <textPath href={`#${id}-${i}`} startOffset={((arcLen - len) / 2).toFixed(2)} textLength={len.toFixed(2)} lengthAdjust="spacing">{word}</textPath>
+              <textPath href={`#${id}-${i}`} startOffset={((arcLen - len) / 2).toFixed(2)} textLength={len.toFixed(2)} lengthAdjust="spacing" data-fit={i === 1 ? arcLen.toFixed(2) : undefined}>{words[i]}</textPath>
             </text>
           )
         })}
@@ -368,7 +417,7 @@ export function BacklineRadiusStamp({ lead, inner, ink, font, innerFont, size, i
 
 // The ticket stub's barcode (section 7, the pricing's three cards: 1:6385 · 1:6459 · 1:6530, a 90 x 30 icon of 23 vertical bars at the card's foot-right, the same 23 on all three
 // cards and at all three widths: the media's turned barcode above is another bar set). `PRICE_BARS` is the frame's own [x, width] list across its 90 px. Pure ornament, no words:
-// the frames' `NO. 001` is not drawn (call 1 A). `size` is the 90 px width (a CSS length): the height follows the 90 : 30 box.
+// the frames' `NO. 001` is the card's top row's (`BacklinePricing`, JP-185). `size` is the 90 px width (a CSS length): the height follows the 90 : 30 box.
 const PRICE_BARS = [[0,1],[2,1],[5,1],[8,2],[12,1],[15,3],[21,2],[26,2],[29,1],[32,3],[37,3],[43,1],[46,1],[49,1],[52,2],[56,1],[59,1],[63,3],[68,2],[72,3],[77,3],[83,1],[87,2]]
 export function BacklinePriceBars({ ink, size, style, ...rest }) {
   return (
@@ -378,16 +427,58 @@ export function BacklinePriceBars({ ink, size, style, ...rest }) {
   )
 }
 
-// The testimonials' stamp (section 10: 1:6835 · 1:18607 · 1:19934, a 112 box turned 14 degrees, the same at all three widths): two bare rings in the olive about one
-// centre, the outer 46 out and 4 thick, the inner 20 out and 2 thick, in a 96 viewBox. The frames set `FIVE STARS ★ HOSTS AGREE ★` round the band between
-// them, which no field holds (call 1 A), so the band is bare; the number inside is the section's own copy (`rating`), drawn by the section as text. The bio's
-// stamp (`BacklineStamp`, .55 / .057 / .025 of its outer radius) and the map's (.53 / .073 / .036) are other proportions (this one is .43 / .087 / .043).
-// `size` is the 96 box (a CSS length).
-export function BacklineScoreRings({ ink, size, style, ...rest }) {
+// The testimonials' stamp (section 10: 1:6835 · 1:18607 · 1:19934, a 112 box turned 14 degrees, the same at all three widths): two rings in the olive about one
+// centre, the outer 46 out and 4 thick, the inner 20 out and 2 thick, in a 96 viewBox. Round the band between them run the frame's two phrases (`lead`,
+// FIVE STARS, and `tail`, HOSTS AGREE: the `ringLead` and `ringTail` fields, JP-188), in upper case, with a star after each. The number inside is the
+// section's own copy (`rating`), drawn by the section as text. The letters are Archivo Bold 10, tracked .06 em, on a baseline 33.07 out (the frame's
+// glyph centres stand 36.5 out and Archivo's cap is 6.86 tall), one clockwise circle: the lead centred 29.5 degrees left of the top before the turn and
+// the tail at 130.8, each at its natural width, with the stars' centres 36.5 out at 44.7 and 216.5 (1:6841-1:6861's own angles). An emptied phrase is
+// not drawn; the rings and both stars are art and stay. An arc is the room a phrase may take, up to its stars: one estimated wider than that
+// (`srWide`, by letter class, since nothing here can measure) is squeezed onto it, and `data-fit` states that room for `scripts/limits.mjs` (its only
+// reader), which tests the phrase's unsqueezed width against it. `data-underprint` marks the rings and stars alone: copy may cross them (they lie
+// under the card's pills and quote), and limits.mjs fails copy that crosses the letters.
+// The bio's stamp (`BacklineStamp`, .55 / .057 / .025 of its outer radius) and the map's (.53 / .073 / .036) are other proportions (this one is .43 / .087 / .043).
+// `id` makes the arc paths unique (the caller passes a `useId()`); `size` is the 96 box (a CSS length).
+const SR_R = 33.07
+const SR_ARCS = [[-93.5, 34.5], [55.8, 205.8]]
+const srPt = (r, deg) => [(48 + r * Math.sin((deg * Math.PI) / 180)).toFixed(3), (48 - r * Math.cos((deg * Math.PI) / 180)).toFixed(3)]
+const srArc = (a, b) => `M${srPt(SR_R, a).join(' ')}A${SR_R} ${SR_R} 0 0 1 ${srPt(SR_R, b).join(' ')}`
+const srWide = (word) => [...word].reduce((n, c) => n + ('MW'.includes(c) ? 10.2 : " I1.,:;'’!|·".includes(c) ? 3.9 : 7.5), 0)
+const srStar = (deg) => {
+  const [cx, cy] = srPt(36.5, deg)
+  const pts = []
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 1.75 : 4.4
+    const a = ((deg + i * 36) * Math.PI) / 180
+    pts.push(`${(+cx + r * Math.sin(a)).toFixed(2)},${(+cy - r * Math.cos(a)).toFixed(2)}`)
+  }
+  return pts.join(' ')
+}
+export function BacklineScoreRings({ lead, tail, ink, font, size, id = 'bl-sring', style, ...rest }) {
+  const words = [lead, tail].map((w) => String(w ?? '').trim().toUpperCase())
   return (
-    <svg aria-hidden="true" data-underprint="" viewBox="0 0 96 96" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
-      <circle cx="48" cy="48" r="46" stroke={ink} strokeWidth="4" />
-      <circle cx="48" cy="48" r="20" stroke={ink} strokeWidth="2" />
+    <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
+      <defs>{SR_ARCS.map(([a, b], i) => <path key={i} id={`${id}-${i}`} d={srArc(a, b)} />)}</defs>
+      <g data-underprint="">
+        <circle cx="48" cy="48" r="46" stroke={ink} strokeWidth="4" />
+        <circle cx="48" cy="48" r="20" stroke={ink} strokeWidth="2" />
+        <polygon points={srStar(44.7)} fill={ink} />
+        <polygon points={srStar(216.5)} fill={ink} />
+      </g>
+      {words.map((word, i) => {
+        if (!word) return null
+        const [a, b] = SR_ARCS[i]
+        const room = (SR_R * (b - a) * Math.PI) / 180
+        const squeeze = srWide(word) > room
+        return (
+          <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 10, letterSpacing: '0.6px' }}>
+            <textPath
+              href={`#${id}-${i}`} startOffset="50%" textAnchor="middle" textLength={squeeze ? room.toFixed(2) : undefined}
+              lengthAdjust={squeeze ? 'spacingAndGlyphs' : undefined} data-fit={room.toFixed(2)}
+            >{word}</textPath>
+          </text>
+        )
+      })}
     </svg>
   )
 }

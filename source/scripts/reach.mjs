@@ -37,6 +37,9 @@ const PROBES = [
   { name: 'header.align=centre', cats: ['header'], param: 'cj', value: { align: 'centre' } },
   { name: 'header.tags', cats: ['header'], param: 'cj', value: { tags: Z } },
   { name: 'header.showTags=hide', cats: ['header'], param: 'cj', value: { showTags: 'hide' } },
+  // Backline's layout-1 next-stop line (JP-175), and the artist photo, which its polaroid draws (JP-176).
+  { name: 'header.nextStop', cats: ['header'], param: 'cj', value: { nextStop: Z } },
+  { name: 'header.avatar', cats: ['header'], param: 'cj', value: { avatar: 'https://example.test/zz.jpg' } },
   // Backline's layout-1 release ticket (2026-11-27).
   { name: 'header.showRelease=hide', cats: ['header'], param: 'cj', value: { showRelease: 'hide' } },
   ...['releaseKicker', 'releaseTitle', 'releaseEdition', 'releaseFoot', 'releaseFormat', 'releaseNo']
@@ -53,6 +56,12 @@ const PROBES = [
   { name: 'bio.tag', cats: ['bio'], param: 'cj', value: { tag: Z } },
   // JP-082: layout 4's Listen link, on the key the bio already read.
   { name: 'bio.cta2', cats: ['bio'], param: 'cj', value: { cta2: Z } },
+  // Backline's layout-1 stamp (JP-178) and player labels (JP-179).
+  ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['nowLabel', 'sideLabel', 'trackLabel', 'ticketNo'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Backline's layout-1 setlist card (JP-182) and pricing ticket (JP-185).
+  ...['setlistHead', 'sideStamp', 'encore'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['admitLabel', 'noLabel'].map((k) => ({ name: `pricing.${k}`, cats: ['pricing'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'map.status', cats: ['map'], param: 'cj', value: { status: Z } },
   { name: 'map.updated', cats: ['map'], param: 'cj', value: { updated: Z } },
   { name: 'map.expand', cats: ['map'], param: 'cj', value: { expand: Z } },
@@ -151,6 +160,19 @@ const PROBES = [
   { name: 'map.gigs.year', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '' }] },
     value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '2025', link: '' }] } },
+  // Backline's layout-1 map words (JP-183, JP-184), and a gig's stored Sold out tick, which no other design may draw.
+  ...['stampTail', 'dotLabel', 'soldLabel'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Backline's layout-1 calendar ticket (JP-187) and review stamp (JP-188).
+  ...['requestLabel', 'gigLabel', 'kindLabel', 'pencilLabel', 'noLabel'].map((k) => ({ name: `calendar.${k}`, cats: ['calendar'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['ringLead', 'ringTail'].map((k) => ({ name: `testimonials.${k}`, cats: ['testimonials'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Backline's layout-1 footer: the column heads and Social column (JP-189) and the guest list (JP-190). The Book pill stands in the
+  // list's seat, so `footer.cta` is probed with the sign-up button emptied.
+  ...['exploreLabel', 'moreLabel', 'socialLabel', 'guestLabel', 'guestPlaceholder', 'guestCta'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'footer.socials', cats: ['footer'], param: 'cj', value: { socials: [{ label: 'ZZ', url: '' }] } },
+  { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '' }, value: { guestCta: '', cta: 'ZZ' } },
+  { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
+    base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },
+    value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: true }] } },
 ]
 const base = process.env.BASE || 'http://localhost:5173'
 const browser = await puppeteer.launch({ executablePath: headlessShell(), headless: 'shell' })

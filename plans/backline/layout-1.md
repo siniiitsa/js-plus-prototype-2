@@ -175,7 +175,18 @@ by lever.)
 
 ### 1. Do the standing copy removals hold for Backline, or does the frame win?  *(session 0 opens on this)*
 
-**settled: A (user call, 2026-11-24).** Every standing removal holds, and the rule behind them. The footer keeps its two derived columns and draws no newsletter; **the hero's polaroid avatar is not drawn** (no `avatar` field).
+**Reopened by the user after QA (2026-11-27), and built in QA round 2** ([`qa-fixes.md`](./qa-fixes.md), JP-174 … JP-192,
+through 2026-11-30). The rule behind A still holds in the half that says how a text is drawn: each one is a seeded, uncased
+field that is not drawn when emptied (a number that changes is computed). **Now drawn, at layout 1:** the LP ticket (call 2), the next-stop line, the polaroid with
+the act type and town; the bio stamp's three texts; the media ticket's four words and the cued track's number; the setlist
+head, `SIDE A / SIDE B` and the `encore:` line; the radius stamp's second arc, the dot's `mcr` and a gig's `Sold out`;
+pricing's `Admit one` and `No. 001`; the calendar ticket's five words and its number; the phrases round the review stamp;
+the footer's three column heads, its Social column and a guest list. **Still not drawn:** the header's wordmark and six
+inline links (the header-nav rule); the numbered section eyebrows `01`–`07` and the labels that went with them (the bio's
+`001` / `STRUCTURE · BIO_01` pair, the media's `5 / 5 FEATURED`); and pricing's price unit, which no master prints.
+
+~~**settled: A (user call, 2026-11-24).** Every standing removal holds, and the rule behind them. The footer keeps its two derived columns and draws no newsletter; **the hero's polaroid avatar is not drawn** (no `avatar` field).~~
+(As first settled; reopened above.)
 
 Paperback's, Lattice's and Headliner's call 1, with this frame's list (read from the 1440 pictures and the narrow heroes):
 
@@ -689,9 +700,13 @@ image box in a section's head), the digest and the root refresh.
 
 ### Open calls — everything the pass hands the user, in one place
 
-*(2026-11-27: **the hero's LP ticket is built** (call 2 reopened). The other literals under *Frame literals not drawn*,
-and the hero's `NEXT STOP`, polaroid, act type, town, wordmark and six links, stay removed by that day's scope call.
+*(2026-11-27: **the hero's LP ticket is built** (call 2 reopened). ~~The other literals under *Frame literals not drawn*,
+and the hero's `NEXT STOP`, polaroid, act type, town, wordmark and six links, stay removed by that day's scope call.~~
 QA named them as things the client may notice.)*
+
+*(2026-11-30, the sweep of QA round 2: the user reopened call 1 A for the rest too, and sessions 1–8 of
+[`qa-fixes.md`](./qa-fixes.md) built them. What that round settled is struck through below and in the sections' *For the
+user* lists, here and under* Settled in sections 1–11*; of the hero's list only the wordmark and the six links stay out.)*
 
 **The release ticket (2026-11-27): choices made without a call**
 
@@ -707,8 +722,10 @@ QA named them as things the client may notice.)*
 
 **To decide first**
 
-- **Keep the grained strip, or not** (*The tear and grain fixes*; keeping it first needs its wide-window stretch fixed; the other fixes in the sweep's table, s6.7 to s11.9, are built). With it,
-  three smaller gaps listed there: the streaked fibres, the gallery's film strip and the card grains.
+- ~~**Keep the grained strip, or not** (*The tear and grain fixes*; keeping it first needs its wide-window stretch fixed; the other fixes in the sweep's table, s6.7 to s11.9, are built).~~
+  **Settled by JP-191:** the strip carries the band's grain, as an HTML layer that does not stretch
+  ([`qa-fixes.md`](./qa-fixes.md), session 1). Still open from there: the streaked fibres, the gallery's film strip and the
+  card grains.
 - **Card 2's covered player buttons** at desktop width, a fault of Backline's alone (*the record*, item 5).
 - **Layouts 2–4's caps are not measured.** 22 specs (85 seats) still reach Pop's row and 43 (94 seats) carry numbers
   written out equal to Pop's (*Session 12 — the record*). Measuring them waits on your word.
@@ -721,12 +738,15 @@ QA named them as things the client may notice.)*
 
 **Frame literals not drawn, each wanting a field or nothing** (session 0, call 1 A)
 
-- The bio stamp's `est. 21` and ring words, so its middle is bare (s2.1). The media's six micro-copies (s3.4). The
-  gallery's `03 ┈┈` (s4.5) and the strip's two empty bars (s4.8). The repertoire's setlist head, `SIDE A / SIDE B`
-  stamp, `encore:` foot and eyebrow (s5.1). The map's second stamp arc, `mcr` and `Sold out` (s6.2–4). Pricing's
-  `ADMIT ONE ·`, `NO. 001` and price unit (s7.1–2). The calendar's eyebrow, request line, event kind,
-  `PENCILLED IN`, `GIG` and number (s8.2). The testimonials' ring words (s10.6). The footer's column headings, third
-  column, newsletter and seal (s11.1–2, s11.5).
+- ~~The bio stamp's `est. 21` and ring words, so its middle is bare (s2.1).~~ The media's `02 ┈┈ TOP TRACKS` and
+  `5 / 5 FEATURED` ~~and four more micro-copies~~ (s3.4). The gallery's `03 ┈┈` (s4.5) and the strip's two empty bars
+  (s4.8). The repertoire's eyebrow ~~, setlist head, `SIDE A / SIDE B` stamp and `encore:` foot~~ (s5.1). ~~The map's
+  second stamp arc, `mcr` and `Sold out` (s6.2–4).~~ Pricing's price unit ~~, `ADMIT ONE ·` and `NO. 001`~~ (s7.1–2).
+  The calendar's eyebrow ~~, request line, event kind, `PENCILLED IN`, `GIG` and number~~ (s8.2). ~~The testimonials'
+  ring words (s10.6). The footer's column headings, third column and newsletter (s11.1–2).~~ The footer draws no seal
+  (s11.5), and none of its frames does.
+- (Not in this list as first collected: the map's `05` and pricing's `06` eyebrow lines, and the header's wordmark and six
+  inline links, are not drawn either.)
 
 **Choices made where the frame could not settle one**
 
@@ -735,38 +755,43 @@ QA named them as things the client may notice.)*
   toolbar covers it (s1.7). (s1.2, the chips' words, is moot: the shared seed is the frame's six, capitals aside.)
 - Bio: the underline follows the last two words before the lead's dash (s2.2); the button is drawn at 768, where the
   master clips it (s2.3); a flat polaroid paper (s2.4); the heading's lower case and olive stop (s2.5).
-- Media: the cover is track one's art (s3.2); the cued track is the lit one (s3.3); flat ticket paper (s3.5); the sub
-  clamps at 390 alone (s3.6); new barcode and strike art (s3.8).
+- Media: ~~the cover is track one's art (s3.2)~~ (JP-180: it is track two's, which the seeded page cues); the cued
+  track is the lit one (s3.3); flat ticket paper (s3.5); the sub clamps at 390 alone (s3.6); new barcode and strike art
+  (s3.8).
 - Gallery: the stamp prints `railLabel`, seeded `Contact sheet` (s4.1); the head is seeded `See us in action.` (s4.2);
   **slot two is the viewer's picture** and shot two is dropped (s4.3); a pick is ringed in mustard (s4.4); the back
-  link's padding (s4.6); CSS dashes (s4.7).
+  link's padding (s4.6); ~~CSS dashes (s4.7)~~ (JP-181: the frame's inset outline).
 - Repertoire: at 390 the titles stand on one x under a turned card (s5.5).
 - Map: the rings art stands where the real map would, with no tiles or request (s6.1); the lit row is ringed (s6.5).
-- Pricing: no tab lit at rest (s7.3); the tape stays on the second package, whatever is Featured (s7.4); the small
-  print keeps the shared seed's Oxford comma (s7.8).
+- Pricing: ~~no tab lit at rest (s7.3)~~ (JP-186: Solo rests lit while every package carries it); the tape stays on the
+  second package, whatever is Featured (s7.4); ~~the small print keeps the shared seed's Oxford comma (s7.8)~~ (JP-192).
 - Calendar: a blank dashed rule with no day picked, **which is how the published page opens**, the seeded month being
   past (s8.3); the picked day keeps the row's size when narrow (s8.4).
-- Form: the placeholders print as seeded (s9.2); the role is the header's kicker (s9.3); a refused box is an olive
+- Form: ~~the placeholders print as seeded (s9.2)~~ (JP-192: seeded as the frame types them); the role is the header's
+  kicker (s9.3, kept by the JP-192 call); a refused box is an olive
   underline, the palette having no red (s9.4); the chips are not hand-turned (s9.6); the tape is torn at every width
   (s9.7).
 - Testimonials: the date line is drawn and the stamp prints the rating (s10.1); the published card holds the tallest
   review's height, so **one long review leaves short ones in a tall empty card** (s10.2); the quote keeps its typed
   marks (s10.5). A review with no quote is the date line and the pills; an emptied list is a one-line card, *No
   reviews yet.*, with no stamp (s10.7).
-- Footer: the Book pill takes the newsletter's seat (s11.3), the page is shorter than the frames by what was removed
-  (s11.6), and the links are the page's section names (s11.7).
+- Footer: ~~the Book pill takes the newsletter's seat (s11.3), the page is shorter than the frames by what was removed
+  (s11.6),~~ (JP-189, JP-190: the guest list is drawn, the pill only where it cannot be, and the heights match) and the
+  links are the page's section names (s11.7).
 - **`--ph`**: the repertoire's search and the form's boxes draw their hints at .45, where the frame is about .57
   (s5.4, s9.1). Joining is your call, as for Headliner.
 
 **Fits, caps and held heights**
 
-- Tight caps: the bio's heading 17 and ring 11 (s2.6), the media artist 26 (s3.7), the repertoire's title 18, artist
+- Tight caps: the bio's heading 17 ~~and ring 11~~ (s2.6; JP-178: the stamp is capped on its own three fields, 11, 13
+  and 12), the media artist 26 (s3.7), the repertoire's title 18, artist
   20 and heading 13 (s5.6), `Continue` 12 (s8.5).
 - The seeded pages draw no pager, so the repertoire's content sits 37 px low at 1440 and 768 and the map's right column
   is 66 short (s5.3, s6.6). The tablet bio is taller than its clipped master (s2.3).
 - A form head of 34 to 36 characters may set a fourth line at 1440 (s9.9); a near-empty form's sent state is taller
   than the form (s9.10). Extra pricing tags drop under the head (s7.9). A long last line moves the review pills 44 px
-  (s10.4); at 390 the score's stamp passes under a pill (s10.3); long or wide ratings clip at layout 3 or cross the ring
+  (s10.4); ~~at 390 the score's stamp passes under a pill (s10.3)~~ (JP-188: the pill row is held clear of the stamp's
+  lettering); long or wide ratings clip at layout 3 or cross the ring
   (s10.9). The footer's teeth reach the name's line box when narrow (s11.8).
 
 **The code and the published page**
@@ -807,6 +832,8 @@ investigated:
 6. **Which of the stamps is a badge?** The bio's round stamp is the badge seat at layout 1 (`badgeMode`); the map's
    and the testimonials' stamps and the gallery's `CONTACT SHEET` have no field, so call 1 A leaves a ring with no
    words or no ring at all — the map's ring is also the `120 mile radius` pill's seat (`vm.mapRadius`).
+   *(Answered in the sections: the bio's alone is the badge. The gallery's stamp prints `railLabel` (section 4), and since
+   QA round 2 the bio's, map's and testimonials' stamps print fields of their own.)*
 7. **Does the form's card straddle two bands, or is the card's left half a nested scheme?** The picture shows the
    paper page continuing behind a dark-olive left panel and a paper right panel: read the fills.
    *(Answered in section 9: neither. One paper ground (Scheme 1) and **two abutting cards**, each turned its own way with its own shadow; the dark panel is a nested card, `#38391C`, and no seam is straddled.)*
@@ -1060,8 +1087,9 @@ are in the session's scratchpad.
 
 1. **The dot's colour follows each master: olive at 1440, mustard at 768 and 390.** Two readings of the file; one colour at all three
    widths is a one-line change if the olive is an accident of the desktop master.
-2. **The chips print the seeded `TAG_LABELS`**, not the frame's `Default / Sold out / New release / Archive / Live / All access`
-   (the shared seeds hold six chips and the labels are the artist's). The seats and notches are the frame's.
+2. ~~**The chips print the seeded `TAG_LABELS`**, not the frame's `Default / Sold out / New release / Archive / Live / All access`
+   (the shared seeds hold six chips and the labels are the artist's). The seats and notches are the frame's.~~
+   *(Moot, noted at the sweep: the shared seed is the frame's six, capitals aside.)*
 3. **The open menu's links** (TT2020 lower-case, 1.7 × the body size) are not drawn by any frame.
 4. **The name wraps and shrinks** (the fit machinery, floor 50 %, then a character cap of 67) instead of the frame's strict single line.
 5. **No grain over the hero photograph**: the frame's grain is under the wash and covered.
@@ -1107,13 +1135,13 @@ are in the session's scratchpad.
 
 ### For the user (section 2)
 
-1. **The stamp's middle is bare.** The frame's `est. 21` is a claim the artist's data does not hold (call 1 A), and its ring text (`MANCHESTER ★ DJ · SELECTOR ★`) is the artist's name twice (`MANCHESTER` and `DJ · SELECTOR` are the frame's town and role: the header's location and kicker could feed the two arcs instead, a change of source in `BacklineBio`).
-   The ring takes at most 11 characters of a name.
+1. ~~**The stamp's middle is bare.** The frame's `est. 21` is a claim the artist's data does not hold (call 1 A), and its ring text (`MANCHESTER ★ DJ · SELECTOR ★`) is the artist's name twice (`MANCHESTER` and `DJ · SELECTOR` are the frame's town and role: the header's location and kicker could feed the two arcs instead, a change of source in `BacklineBio`).
+   The ring takes at most 11 characters of a name.~~ *(Superseded: JP-178 draws the stamp's three texts as fields; [`qa-fixes.md`](./qa-fixes.md), session 4.)*
 2. **The underline follows the copy**: the last two words before the lead's first spaced dash, when together they are at most 21 characters (a longer pair, `nowrap`, would outrun the 390 column). An artist who rewrites the lead without a dash loses the flourish (a lead with no dash draws no underline). The alternative is a fixed position at the frame's coordinates, which would sit under arbitrary words.
-3. **The 768 master clips the `Full bio` button** (its section is 1066 tall and the content 1345); the button is drawn at 768 as at 1440 and 390, so the tablet section is taller than the frame's, with the foot below it the 390 master's 70.8. The seed copy is also longer than the frame's, so every width's lead and About set a line or two more than the frames'.
+3. **The 768 master clips the `Full bio` button** (its section is 1066 tall and the content 1345); the button is drawn at 768 as at 1440 and 390, so the tablet section is taller than the frame's, with the foot below it the 390 master's 70.8. ~~The seed copy is also longer than the frame's, so every width's lead and About set a line or two more than the frames'.~~ *(JP-192 seeds the frame's lead and About.)*
 4. **The polaroid is a flat `#F1F2E5`**: the frame's paper raster is mottled, which the card does not carry; the grain over the band is session 0's tile, a touch blotchier than the frame's at this size.
 5. **The heading lower-cases** (call 4) and **a closing `.` is olive** (a typed full stop; the hero's dot is art). A heading with no full stop draws none.
-6. **The bio's two measured caps are tight**: the heading holds 17 (an eighteenth letter sets a third line in the turned statement) and the ring 11; the frame's own ring holds 10 and 12 letters an arc.
+6. **The bio's two measured caps are tight**: the heading holds 17 (an eighteenth letter sets a third line in the turned statement) ~~and the ring 11; the frame's own ring holds 10 and 12 letters an arc~~. *(JP-178: the ring prints its own fields, no longer the name.)*
 
 ### Settled in section 3 — the media
 
@@ -1144,9 +1172,9 @@ are in the session's scratchpad.
 ### For the user (section 3)
 
 1. **`your ear.` is mustard at all three widths.** The 1440 master paints the tail in the band's own olive (it vanishes); the two narrow masters paint it mustard. One colour at all widths is the one-line choice either way.
-2. **Row 1's thumbnail is the player's cover**, not the frame's own row-1 picture: the cover is seeded as track one's art (Headliner's call), so rows 1 and the card show one photograph. `backline-track-1.jpg` is removed from the repository.
-3. **The lit and struck row is the cued track** (the first, seeded), not the frame's row 02 / *Night Rain*; a visitor's choice moves it.
-4. **Six micro-copies are not drawn** (call 1 A): `NOW PLAYING`, `SIDE A · 02`, `TRACK`, `NO. 000227`, `02 ┈┈ TOP TRACKS` and `5 / 5 FEATURED`.
+2. ~~**Row 1's thumbnail is the player's cover**, not the frame's own row-1 picture: the cover is seeded as track one's art (Headliner's call), so rows 1 and the card show one photograph. `backline-track-1.jpg` is removed from the repository.~~ *(JP-180: the cover is track two's art, so row 2 and the card share it; `backline-track-1.jpg` is back.)*
+3. ~~**The lit and struck row is the cued track** (the first, seeded), not the frame's row 02 / *Night Rain*; a visitor's choice moves it.~~ *(JP-180: the seeded page cues track two, the frame's row.)*
+4. ~~**Six micro-copies are not drawn** (call 1 A): `NOW PLAYING`, `SIDE A · 02`, `TRACK`, `NO. 000227`,~~ **Still not drawn:** `02 ┈┈ TOP TRACKS` and `5 / 5 FEATURED`. *(JP-179 draws the other four.)*
 5. **The ticket's paper is flat `#E0DFC2` plus half-strength grain**; the frame's paper raster is mottled and not carried. The bites are a CSS mask, so the band shows through them.
 6. **The sub clamps to two lines at 390 alone**, as the frame's row 4 draws it (*Live at the Deaf Institute*); at 1440 and 768 it is one line.
 7. **The artist line holds 26 characters** at the narrowest width (33 at 1440, 37 at 768): the player's one ellipsised line.
@@ -1184,7 +1212,7 @@ are in the session's scratchpad.
 4. **A visitor's pick rings its tile in the mustard** (3 px inside): the frame rings none, and the olive is a low-contrast ring on the ink strip.
 5. **The eyebrow's `03 ┈┈` number is not drawn**; a typed `kicker` draws with its dashed rule alone.
 6. **The back link's left padding is the 768 master's**: the desktop master sets the text 4 px from the edge (a leaked value) and the narrow ones 14.23 and 13; all three widths take 13.23 + the border, with the arrow 6.24 from the right as the frame's.
-7. **The dashed rows are CSS dashes**, not the frame's raster's: the dash and gap are the browser's dash and gap, where the raster's are a touch longer; the notched corners are the frame's mask.
+7. ~~**The dashed rows are CSS dashes**, not the frame's raster's: the dash and gap are the browser's dash and gap, where the raster's are a touch longer; the notched corners are the frame's mask.~~ *(Superseded by JP-181: the closed rows draw the frame's inset dashed outline, and only the open row is notched.)*
 8. **The strip's two 7 px bars** (the frame's `Container` at the strip's edges, opacity .85) hold nothing the export draws, so they are not drawn.
 
 ### Settled in section 5 — the repertoire
@@ -1226,7 +1254,7 @@ are in the session's scratchpad.
 
 ### For the user (section 5)
 
-1. **The setlist head, the `SIDE A / SIDE B` stamp and the `encore:` foot are not drawn** (call 1 A): no field is their seat, so their space (88 above the rows, 64 / 64 / 78 below) stays as the card's padding and the card is the frame's height. The `04 ┈┈ REPERTOIRE` eyebrow likewise. Options: seed a field for any of them (the stamp's words are the likeliest), or leave the card bare as drawn.
+1. ~~**The setlist head, the `SIDE A / SIDE B` stamp and the `encore:` foot are not drawn** (call 1 A): no field is their seat, so their space (88 above the rows, 64 / 64 / 78 below) stays as the card's padding and the card is the frame's height.~~ *(JP-182 draws the three as fields.)* **Still not drawn:** the `04 ┈┈ REPERTOIRE` eyebrow. ~~Options: seed a field for any of them (the stamp's words are the likeliest), or leave the card bare as drawn.~~
 2. **`songs.` is moss at 1440 and mustard at 768 and 390**, as the frames paint it: one colour at all widths is a one-line choice either way (the media's `your ear.` is the other such case, settled mustard).
 3. **The seeded page is not the frame's 240 songs**: the heading counts the twelve seeded songs (`12 songs.`), and with one page there is no pager and no seat for it, so the section stands at the frame's height with its content 37 px lower than the 240-song picture at 1440 and 768. Add songs and the page grows to the frame's.
 4. **The search's hint is at the global .45**, the cream on the olive, where the frame's placeholder is `#757575`. A `--ph` join (Pop's, Paperback's) is a call, as it was for Headliner's; none is made here.
@@ -1245,11 +1273,11 @@ are in the session's scratchpad.
 ### For the user (section 6)
 
 1. **The paper square is the rings art, not the real map** (Lattice's, Paperback's and Headliner's call): no tiles, no request. Option: mount `RealMap` in the square's box (MapLibre, a network request from the canvas and the published tab).
-2. **The stamp's `ON THE ROAD` has no field**, so `120 mile` is set on both arcs. Options: seed a field for the second arc, or draw one arc only.
-3. **The `mcr` label by the dot is not drawn** (no field; no rule derives it from the town). Option: a seeded, uncased, drop-when-emptied field (`mcr`, three letters).
-4. **The turned `Sold out` stamp is not drawn** (no field), and the `Tickets` square only on a row with an address (JP-045).
+2. ~~**The stamp's `ON THE ROAD` has no field**, so `120 mile` is set on both arcs. Options: seed a field for the second arc, or draw one arc only.~~ *(JP-183: `stampTail`.)*
+3. ~~**The `mcr` label by the dot is not drawn** (no field; no rule derives it from the town). Option: a seeded, uncased, drop-when-emptied field (`mcr`, three letters).~~ *(JP-183: `dotLabel`.)*
+4. ~~**The turned `Sold out` stamp is not drawn** (no field), and~~ **The `Tickets` square shows only on a row with an address** (JP-045). *(JP-184 draws `Sold out`.)*
 5. **The lit row** (live pairing) is ringed 3 px inside in the olive; the frame draws none.
-6. **The seeded five gigs leave no pager**, so the section stands the card's height with the right column 66 shorter (Headliner's call). At 390 the frame's tickets are taller than ours because its venue and line wrap; they match at the frame's copy.
+6. **The seeded five gigs leave no pager**, so the section stands the card's height with the right column 66 shorter (Headliner's call). ~~At 390 the frame's tickets are taller than ours because its venue and line wrap; they match at the frame's copy.~~ *(JP-184 prints the 390 frame's doors time on the line.)*
 7. **The tail of the torn head is a simplified trace** (eps .5, +1.5 KB): its edge scatters by up to 2.7 px past x = 1191. A finer trace costs bytes; keep or refine at the end-of-pass sweep.
 8. **The tablet ticket's shadow** is a drop-shadow pair like the desktop's (the frame bakes it into a raster); judge it against the 768 picture.
 
@@ -1278,14 +1306,14 @@ are in the session's scratchpad.
 
 ### For the user (section 7)
 
-1. **`ADMIT ONE ·` and `NO. 001` are not drawn** (call 1 A): the name stands alone in the top row. Option: a seeded, uncased, drop-when-emptied field for the lead words; the number is derivable from the package's place.
-2. **The price unit (`/event`) is not drawn at layout 1**, and the field is hidden there. The frames print none. Its likeliest seat is where `NO. 00N` stands, top right, which is a call.
-3. **The tabs rest unlit** (JP-089), where the frame lights Solo over all three cards.
+1. ~~**`ADMIT ONE ·` and `NO. 001` are not drawn** (call 1 A): the name stands alone in the top row. Option: a seeded, uncased, drop-when-emptied field for the lead words; the number is derivable from the package's place.~~ *(JP-185 draws both: the words a field, the number computed.)*
+2. **The price unit (`/event`) is not drawn at layout 1**, and the field is hidden there. The frames print none. ~~Its likeliest seat is where `NO. 00N` stands, top right, which is a call.~~ *(`No. 00N` stands there since JP-185.)*
+3. ~~**The tabs rest unlit** (JP-089), where the frame lights Solo over all three cards.~~ *(JP-186: Solo rests lit while every package carries it.)*
 4. **The tape stays on the second package**, not on the Featured one: layout 1 reads no Featured tick (JP-048). With one package after a filter, the tape goes with its card.
 5. **The card grain is spottier than the frame's** fine mottle, because it is the kit's one tile. A finer second tile would cost about 28 KB.
 6. **The torn head is a seventh traced contour** (+7.2 KB), joining section 5's end-of-pass question about composing the strips.
-7. **The map's ticket shadow has the same shape as the bug fixed here** (`BACKLINE_MAP`'s `shadow` is 28 at 1440 and 14 narrow). **Not verified**: I did not read the map's SVG filter, and the frames may really differ by width. Nothing changed there. Read the filter at the sweep.
-8. **The small print reads `location, and`** where the frame has `location and`: it is the seed every template shares (`DEFS.pricingSub`), left as it is. A Backline seed would drop the comma.
+7. ~~**The map's ticket shadow has the same shape as the bug fixed here** (`BACKLINE_MAP`'s `shadow` is 28 at 1440 and 14 narrow). **Not verified**: I did not read the map's SVG filter, and the frames may really differ by width. Nothing changed there. Read the filter at the sweep.~~ *(Read and fixed at the 2026-11-25 sweep, `814acef`.)*
+8. ~~**The small print reads `location, and`** where the frame has `location and`: it is the seed every template shares (`DEFS.pricingSub`), left as it is. A Backline seed would drop the comma.~~ *(JP-192: a Backline seed.)*
 9. **More tags than fit beside the head drop under it** (the frame draws three short ones). At 768 the three occasions other templates seed already drop; at 1440 it takes more.
 
 ### Settled in section 8 — calendar
@@ -1315,11 +1343,11 @@ are in the session's scratchpad.
 ### For the user (section 8)
 
 1. **The head's second run is mustard at 1440**, where that master paints it olive on olive (invisible). The split is at the first comma; a typed head with no comma is all cream.
-2. **Not drawn** (call 1 A): `07 ┈┈ BOOKING`, `BOOKING REQUEST · ADMIT 120`, `Private party` (the ticket prints the town alone), the `PENCILLED IN` stamp, `GIG` and `NO. 0612`. Option: a seeded, uncased, drop-when-emptied field for the event kind.
+2. **Still not drawn:** `07 ┈┈ BOOKING`. ~~**Not drawn** (call 1 A): `BOOKING REQUEST · ADMIT 120`, `Private party` (the ticket prints the town alone), the `PENCILLED IN` stamp, `GIG` and `NO. 0612`. Option: a seeded, uncased, drop-when-emptied field for the event kind.~~ *(JP-187 draws them: five fields, and a number computed from the picked day.)*
 3. **With no day picked the ticket carries a blank dashed rule** (no frame draws the state). **The published page opens like that today**: the seeded opening date, June 2025, is past, so nothing is cued until a visitor picks.
 4. **The picked day keeps the row's size on the narrow widths**; those masters set it at 14 px among 22–24 px numbers.
 5. **`Continue` is capped at 12 characters** (the probe allows 40, which at 390 leaves the enquiry line a sliver).
-6. **The torn edge's fibres are brighter than this master's** (about 250 against 215, on a 233 body). It is the kit's `paper` tone, left as the other cream-on-olive heads have it. Only this master was measured; check the others at the sweep.
+6. ~~**The torn edge's fibres are brighter than this master's** (about 250 against 215, on a 233 body). It is the kit's `paper` tone, left as the other cream-on-olive heads have it. Only this master was measured; check the others at the sweep.~~ *(Fixed by the tear and grain fixes at the 2026-11-25 sweep.)*
 7. **The grain is spottier than the frame's**, on the band as on the card (the kit's one tile, as section 7's item 5).
 
 ### Settled in section 9 — form
@@ -1346,8 +1374,8 @@ are in the session's scratchpad.
 ### For the user (section 9)
 
 1. **Placeholders draw at .45**, where the frame's `#757575` is about .57 of the ink on the card. Joining `--ph` is your call.
-2. **The placeholders print as seeded** (`dd / mm / yyyy`, `approx.`); the frame types `DD / MM / YYYY` and `Approx.`. A Backline seed would fork `FORM_FIELDS`.
-3. **The role under the name is the header's** (`DJ · Live Act` seeded); the frame prints `DJ · LIVE BAND`.
+2. ~~**The placeholders print as seeded** (`dd / mm / yyyy`, `approx.`); the frame types `DD / MM / YYYY` and `Approx.`. A Backline seed would fork `FORM_FIELDS`.~~ *(JP-192: seeded as the frame types them.)*
+3. **The role under the name is the header's** (`DJ · Live Act` seeded); the frame prints `DJ · LIVE BAND`. *(Kept by the JP-192 call: the frame prints two different roles.)*
 4. **A refused box is a 2 px olive underline** with the line under the button: no frame draws the state, and the palette has no red.
 5. **The torn edge sits about 2 px lower than the master's** on a render, more at 768 and 390 (those masters sit 1 px higher than the desktop's). Judge it at the end-of-pass sweep, with the calendar's.
 6. **The chips' hand-turned fractions of a degree are not reproduced.**
@@ -1383,14 +1411,14 @@ are in the session's scratchpad.
 
 ### For the user (section 10)
 
-1. **The date line is drawn and the stamp prints `rating`** (your two calls). Emptying `rating` leaves two bare rings.
+1. **The date line is drawn and the stamp prints `rating`** (your two calls). ~~Emptying `rating` leaves two bare rings.~~ *(JP-188: it leaves the rings, the stars and the two phrases.)*
 2. **The published card holds the tallest review's height**, so the arrows never move. With one long review among short ones, a short one stands centred in a tall card, mostly empty paper (at the 190 cap the card is about 700 px at 768 and 780 at 390), and the published section can be taller than the canvas draws it. Option: let the card follow each review and pin the arrows to the section's top.
-3. **The score sits over the copy and the rings under it.** At 390 the frame paints the stamp over the foot of a pill; ours passes under the pill.
+3. **The score sits over the copy and the rings under it.** ~~At 390 the frame paints the stamp over the foot of a pill; ours passes under the pill.~~ *(JP-188: the pill row is held clear of the stamp's phrases.)*
 4. **At 1440 a long last line moves the pills and the card's foot 44 px down**, so the line clears the stamp.
-5. **The quote keeps the seed's straight `"` marks** and none is added, so a typed quote prints exactly as typed. It is lower-cased, and its last two words turn olive from three words up.
-6. **The frame's ring words (`FIVE STARS ★ HOSTS AGREE`) are not drawn** (call 1 A): no field.
+5. **The quote keeps ~~the seed's straight `"`~~ its own marks** *(the seed's are curly since JP-192)* and none is added, so a typed quote prints exactly as typed. It is lower-cased, and its last two words turn olive from three words up.
+6. ~~**The frame's ring words (`FIVE STARS ★ HOSTS AGREE`) are not drawn** (call 1 A): no field.~~ *(JP-188: `ringLead` and `ringTail`.)*
 7. **A review with no quote** is the date line and the pills; **an emptied list** is a one-line card, *No reviews yet.*, with no stamp.
-8. **Every torn head's paper side is one flat colour**, while the frames' (and our bands') paper is grained: against a grained paper band, the strip above a tear reads as a faint flat stripe, clearest in a wide Preview over the form. It is the kit's `BacklineTear`, in every section; judge it at the sweep.
+8. ~~**Every torn head's paper side is one flat colour**, while the frames' (and our bands') paper is grained: against a grained paper band, the strip above a tear reads as a faint flat stripe, clearest in a wide Preview over the form. It is the kit's `BacklineTear`, in every section; judge it at the sweep.~~ *(JP-191: every torn head carries the grain of the band above.)*
 9. **A score past three characters is set at 10 px** (the frame's is 12), to clear the inner ring. A `rating` typed longer than four at layout 3 prints clipped here (`4.9 / 5` reads `4.9…/5`), and four wide letters (`WWWW`) still cross the ring.
 10. **The rings carry a `data-underprint` attribute**, in the published markup too. Only `limits.mjs` reads it.
 
@@ -1408,15 +1436,15 @@ are in the session's scratchpad.
 
 ### For the user (section 11)
 
-1. **The column headings (`EXPLORE` / `MORE` / `SOCIAL`) are not drawn**: no field holds them, and their space stays above the links. Option: two seeded, drop-when-emptied fields, one over each of the two derived columns (`EXPLORE` and `MORE`).
-2. **Two columns, not three, and no newsletter** (your call 1). The frame's `SOCIAL` column is four services no field holds; the artist can add them as `link` rows, which fall into the two columns.
-3. **The Book pill stands in the newsletter's seat**, in the `SIGN UP →` button's cream and ink.
+1. ~~**The column headings (`EXPLORE` / `MORE` / `SOCIAL`) are not drawn**: no field holds them, and their space stays above the links. Option: two seeded, drop-when-emptied fields, one over each of the two derived columns (`EXPLORE` and `MORE`).~~ *(JP-189: three heading fields.)*
+2. ~~**Two columns, not three, and no newsletter** (your call 1). The frame's `SOCIAL` column is four services no field holds; the artist can add them as `link` rows, which fall into the two columns.~~ *(JP-189, JP-190: a Social column and a guest list.)*
+3. ~~**The Book pill stands in the newsletter's seat**, in the `SIGN UP →` button's cream and ink.~~ *(JP-190: the guest list has the seat; the Book pill stands there only when the page has no Enquiry Form address or the sign-up button is emptied.)*
 4. **The dot after the name is mustard at every width.** The 1440 master paints it the band's own olive, so it cannot be seen there; 768 and 390 paint it mustard.
 5. **No seal**, and the panel does not offer the footer's Seal select under Backline.
-6. **The footer is shorter than the frames** by what was removed: 326.8 at the frame's scale against 337.44, 423.81 against 546.72, 505.28 against 712.02.
+6. ~~**The footer is shorter than the frames** by what was removed: 326.8 at the frame's scale against 337.44, 423.81 against 546.72, 505.28 against 712.02.~~ *(JP-189, JP-190: it now stands at the frames' heights, 337.38, 546.48 and 711.72.)*
 7. **The seeded links read longer than the frame's** (`Shows/Coverage` where it reads `Shows`), since they are the page's section names.
 8. **At 768 and 390 the torn head's deepest teeth reach into the name's line box**, as the frames stand it. Tall ascenders and accents pass under the shadow; a crop shows no glyph visibly cut.
-9. **Parked for the sweep**, now seen on this seam too: the fibre reads brighter than the master's (about 238 luma against 207), the grain is spottier than the master's soft mottle, and the tear's paper side is flat against the grained mustard band above it (plain in the 1900 px Preview under the testimonials).
+9. **Parked for the sweep**, now seen on this seam too: ~~the fibre reads brighter than the master's (about 238 luma against 207),~~ the grain is spottier than the master's soft mottle ~~, and the tear's paper side is flat against the grained mustard band above it (plain in the 1900 px Preview under the testimonials)~~. *(The fibre: the tear fixes. The flat side: JP-191. The grain's spottiness stands.)*
 
 ## Inherited and used
 

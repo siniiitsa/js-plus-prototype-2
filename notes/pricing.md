@@ -17,7 +17,13 @@ another `notes/` file.
   visitor must make). A press lights a chip and filters to its packages, and a press on the lit
   chip clears it, the gallery tile's *second click resets*. The canvas pins -1. The frames' lit
   chip (*Club Night* at layout 1, *Duo* at layout 3) over every card is the one named diff left:
-  a lit chip that filters nothing would mislead on the published page. **Layout 3 seeds its own tags** (JP-070, user call,
+  a lit chip that filters nothing would mislead on the published page. **Backline's layout 1 is the amendment** (JP-186, user
+  call, 2026-11-27): it rests on its first tab, lit on the canvas and in the published tab, **only while every package carries
+  that tag** (`vm.tierRest`: 0, else -1, and -1 on every other template and layout), so a lit tab never hides anything. Its
+  seed makes that true: `TIERS_BACKLINE` through `tiersSeed` tags the Festival Set `Solo, Trio, Band`. An artist's own list
+  rests lit only if every package carries the first tab's tag. The state is `null` until the first press and resolves to
+  `vm.tierRest` where it is declared (`Math.min(null, n)` is 0, which would light a tab on every template). A press on the
+  lit tab clears it (-1, which stays cleared), as everywhere. **Layout 3 seeds its own tags** (JP-070, user call,
   2026-09-29, reversing the "one tag list for every layout" reply): its frames' capsule reads Duo /
   Trio / Band where Retro's layout 1 reads Solo / Trio / Band, so with `tiers` absent, `sectionVm`
   and `tiersVal` both read `TIERS_3` at `d === 2`. That is `TIERS` with *Solo* → *Duo* and nothing
@@ -390,7 +396,7 @@ seam's. The stage pattern: `BACKLINE_PRICING`, an `inline-size` container, the f
   words olive** (the media's rule: three or more words). It is fitted by `vm.titleWordEms` (`ttEms`). The seed is the frame's, with its
   full stop (`PRICING_HEADING_BACKLINE`, in `sectionVm` and `fieldSeed`).
 - **The tabs** are 44-tall 1 px ink boxes (padding 19.75, overlapping by 1.5), at the head's foot-right at 1440 and 768 and under the head
-  at 390. **At rest none is lit** (JP-089), though the frame lights Solo. A lit one is ink with cream type. **The list wraps, and where it
+  at 390. **At rest Solo is lit, as the frame lights it, while every package carries it** (JP-186, above; until 2026-11-27 none was, JP-089). A lit one is ink with cream type. **The list wraps, and where it
   cannot stand beside the head it drops under it whole.** The first build was one `nowrap` line like the frame's: with six tags it squeezed
   the head to 13 px (36 lines) at 768 and clipped tabs off the 390 page, and even the three occasions other templates seed gave the 768
   head a fourth line. Every box is pulled 1.5 up and left inside a 1.5 pad, so wrapped rows share a hairline as neighbours do. Walked at three
@@ -406,17 +412,24 @@ seam's. The stage pattern: `BACKLINE_PRICING`, an `inline-size` container, the f
 - **Grain**: mustard and moss take the kit's own `GRAIN_OPACITY`, the dark card .29. **Compare crops, not the sd.** Raising the opacities
   until the sd matched the frame's 4.6 drew separate dark speckles the frame does not have, because the kit's tile is spottier than the
   frame's fine mottle.
-- **Inside**: the package's name alone in the 14 px top row (the frame's `ADMIT ONE ·` and `NO. 00N` are not drawn, call 1 A; the row is
-  kept when the name is empty). Then the price as one run in TT2020 at 96 / 60 / 38 (lead, numeral and tail; a price with no digit sets at
+- **The top row** (JP-185, call 1 A reopened, 2026-11-28): `ADMIT ONE · <NAME>` and, flush right at .7 opacity, `NO. 001`, in the label face at 12, capitals by CSS. Two fields, `admitLabel` (`Admit one`) and `noLabel` (`No.`)
+  (`TICKET_BACKLINE`, `vm.admit`, read at this layout alone, uncased). The number is `vm.tiers[].no`: **the package's place in the whole list** (blank rows dropped), from `001`, so a filter renumbers nothing. **Each word is a
+  span of its own**; the ` · ` and the number are markup. So the canvas opens each where it is printed with no `INLINE_LINES` row (the plan asked for one, but `{cell}` reads a row's own cells, and the ticket words are the
+  section's), and a package name stays an exact-text node. Emptied: with no ticket words the name stands alone; with no number label the number goes too (the media's side label's rule); the row keeps its 14 with all three empty.
+  The row wraps, the name's side flexing and the number's held to 45 %.
+- **Inside**, under it: the price as one run in TT2020 at 96 / 60 / 38 (lead, numeral and tail; a price with no digit sets at
   .6), the blurb, and the features each led by a **drawn cross** (11 px, the text at 19; TT2020 has none) between dashed rules. The list takes the card's spare
   height and closes with its own rule. The foot holds the Book pill (166 × 46; `Book this set`, Paperback's and Headliner's seed; the
   button's ground is cream on the dark card and ink on the others), the frame's 1.3 px centre dot and the 90 × 30 barcode
   (`BacklinePriceBars`, 23 bars; ornament).
-- **The price unit is not drawn at layout 1.** No master prints one, and its only seat would be `NO. 00N`'s. `FIELDS.pricing.unit` gained
+- **The price unit is not drawn at layout 1.** No master prints one, and its only seat is the ticket number's. `FIELDS.pricing.unit` gained
   `in: { Backline: [1, 2, 3], '*': [0, 1, 2, 3] }`; layouts 2-4, the placeholders, still print it.
+- **The seeded small print is the frame's** (JP-192, 2026-11-27): `Prices may vary by date, location and length of set.`, no serial comma, through `defSeed('pricingSub', …)` at Backline's layout 1 alone. The head, the button and (since JP-186) the tags are Backline's own too.
 - **The small print** is `sub`, with the frame's `* ` in an `aria-hidden` span of its own, so the slot's node prints exactly the field. It
   drops with the field.
-- **Caps** (`limits.mjs pricing --themes=8 --designs=0 --upright`; `--check` 0 failing, `--seeds` 0 over): `heading` 45, `tiers.name` 43,
+- **The top row's caps** (JP-185, 2026-11-28): `tiers.name` **25**, down from 43, since it now follows the ticket words and shares the line with the number (39 / 25 / 25 on one line beside the seeds). `admitLabel` reads 19 and `noLabel`
+  15 beside the seeds; they are held to **14** and **8**, so that all three at their caps stay on two lines (wide letters take three; nothing overlaps).
+- **Caps** (`limits.mjs pricing --themes=8 --designs=0 --upright`; `--check` 0 failing, `--seeds` 0 over): `heading` 45, `tiers.name` 25 (above),
   `price` 7 (`num` 7), `feats` 34, `rowCta` 40, `sub` 81, three tags a package (`count` needed a Backline row, or `'*'`'s 4 wins over the
   Pop fallback). The blurb (160) and the feature count (15) hold. Layouts 2-4 are Pop's numbers.
 - **Data**: `reach.mjs 8` over pricing (the scratch copy, `ONLY=pricing`, 2,160 renders) held `rowCta` (layouts 1, 3, 4) and moved no

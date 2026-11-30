@@ -48,16 +48,16 @@ import {
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
-  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, PRICE_UNIT, QUOTES,
+  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, PRICE_UNIT, quotesSeed, defSeed,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
-  GIGS, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL,
+  gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL,
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
-  FORM_PROMISES, FORM_STEPS, STEP_KEYS, FORM_FIELDS, FORM_FIELDS_CARD, FORM_FIELDS_4, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  FOOTER_LINKS, FOOTER_TARGETS, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
+  FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
+  FOOTER_LINKS, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
-  TESTI_HEADING_2, CARD_LINE_3, RELEASE_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
+  TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
@@ -981,6 +981,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // JP-061 — the layout-3 portrait card's line under the name, the kicker's
   // seat in Retro's polaroid. Uncased, as the four above.
   vm.cardLine = cv('cardLine', CARD_LINE_3)
+  // Backline's layout-1 next-stop line (JP-175), the header's own: uncased, '' (not drawn, pin and all) when emptied.
+  vm.nextStop = cat === 'header' ? String(cv('nextStop', NEXT_STOP_BACKLINE)).trim() : ''
   // Backline's layout-1 release ticket, the header's own: uncased (the frame's casing is CSS), each line dropped
   // when emptied, and `null` when it is hidden or every line is empty.
   vm.release = null
@@ -988,6 +990,17 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const lines = Object.fromEntries(Object.entries(RELEASE_BACKLINE).map(([k, d]) => [k, String(cv(k, d)).trim()]))
     if (Object.values(lines).some(Boolean)) vm.release = lines
   }
+  // Backline's layout-1 stamp (JP-178) and player labels (JP-179): uncased (the frames' capitals are the art's and CSS), each
+  // '' (not drawn) when emptied.
+  const frameWords = (seeds) => Object.fromEntries(Object.entries(seeds).map(([k, d]) => [k, String(cv(k, d)).trim()]))
+  vm.stamp = cat === 'bio' ? frameWords(STAMP_BACKLINE) : null
+  vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
+  // …and its setlist card (JP-182), whose head names the artist, and its pricing ticket (JP-185).
+  vm.setlist = cat === 'repertoire' ? frameWords({ setlistHead: setlistHeadOf(artistName), ...SETLIST_BACKLINE }) : null
+  vm.admit = cat === 'pricing' ? frameWords(TICKET_BACKLINE) : null
+  // …and its calendar ticket (JP-187) and the phrases round its review stamp (JP-188).
+  vm.calTicket = cat === 'calendar' ? frameWords(CAL_TICKET_BACKLINE) : null
+  vm.testiRing = cat === 'testimonials' ? frameWords(RING_BACKLINE) : null
   // The header's badge has three states (header-nav ticket, 2026-11-11): its own
   // `badgeMode`, which folds onto the two things every reader already asks —
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
@@ -1247,7 +1260,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
 
   // bio
-  vm.bioP1 = cv('para1', DEFS.bioP1)
+  vm.bioP1 = cv('para1', defSeed('bioP1', T.name, d))
   // JP-037 — layout 2's foot row. The frame sets the line two-tone, its first
   // three words in the accent; split here, since EncoreSection composes
   // nothing. A line of three words or fewer is all lead. The pill is uncased.
@@ -1256,7 +1269,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.bioCta = cv('cta', d === 0 && (T.name === 'Paperback' || T.name === 'Backline') ? BIO_CTA_PAPERBACK : BIO_CTA)
   // JP-059 — layout 2's pill over the paragraph; `labelStyle` cases it.
   vm.bioTag = cv('tag', BIO_TAG)
-  vm.bioP2 = cv('para2', DEFS.bioP2)
+  vm.bioP2 = cv('para2', defSeed('bioP2', T.name, d))
   // Backline's layout-1 lead carries a hand-drawn underline (the frame's, under `reading rooms`, the two words before its dash): it is the last two
   // words ahead of the lead's first spaced dash, so it follows the artist's copy. {pre, mark, post} split the string without changing it; null
   // when the lead has no spaced dash with two or more words before it, or the two words run past 21 characters.
@@ -1359,6 +1372,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     }))
   }
   vm.tracks3 = vm.tracks.slice(0, 3)
+  // The track the player rests on: the second on Backline's layout 1, as its frame
+  // lights row 02 (JP-180), while the list is still the sample one — absent, or stored
+  // with at least one sample title still in its own row (user call, 2026-11-27). Not
+  // "absent" alone: the first rename or photo stores the whole list, and the card would
+  // jump to track one under the artist's hands. A list with every title replaced rests
+  // on track one. `Media` reads it while the visitor has chosen nothing.
+  const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === TRACKS[i]?.[0])
+  vm.mediaCue = cat === 'media' && T.name === 'Backline' && d === 0 && sampleList ? 1 : 0
 
   // video — the artist's YouTube links, which layouts 2 and 4 both play
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
@@ -1412,7 +1433,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // rule again: an absent key means TIERS, an emptied array means no packages,
   // and there is no null sentinel. Everything the card prints comes off the row
   // now, where only the name and the price used to (t1n/t1p/…, gone).
-  vm.pricingSub = cv('sub', DEFS.pricingSub)
+  vm.pricingSub = cv('sub', defSeed('pricingSub', T.name, d))
   // §10.2 sets the small print in a warm grey well above `muted`'s 64%.
   vm.pricingSubFg = rgba(tx, 0.46)
   vm.tierUnit = cv('unit', PRICE_UNIT)
@@ -1487,7 +1508,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // chips, and layout 3's FEATURED seat, with nothing ticked, lands on the last
   // real package. An absent key is tiersSeed()'s: TIERS, at layout 3 TIERS_3,
   // the frames' Duo / Trio / Band chips (JP-070), and at Lime's, Grunge's,
-  // Editorial's and Pop's layout 1 TIERS_1, their frames' three occasions (JP-089) —
+  // Editorial's and Pop's layout 1 TIERS_1, their frames' three occasions (JP-089),
+  // and at Backline's TIERS_BACKLINE (JP-186) —
   // FORM_FIELDS_4's gate; tiersVal calls the same function.
   const tierList = (Array.isArray(c.tiers) ? c.tiers : tiersSeed(T.name, d)).filter((t) => !blankRow(t, TIER_KEYS))
   vm.tiers = tierList.map((t, i) => {
@@ -1503,6 +1525,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // key would let a filtered-out card's DOM node become its neighbour's and
       // cross-fade one card hue into another.
       n: i,
+      // Backline's layout-1 ticket number (JP-185): that same place, from 001, so a filter renumbers nothing.
+      no: String(i + 1).padStart(3, '0'),
       name: String(t?.name ?? '').trim(), price,
       // Layouts 1–3 print the price as a display-size `amount` between a small
       // `lead` and a small `tail` (JP-058, JP-074: priceParts()); `price` stays
@@ -1574,6 +1598,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // and every package on show, and a second press on the lit chip clears it.
   // The repertoire's row keeps its All, which its frames draw.
   vm.tierChips = repChips(tierList).slice(1).map((ch) => ({ ...ch, label: cased(ch.label) }))
+  // The chip lit at rest, -1 for none (JP-089). Backline's layout 1 rests on the first
+  // chip, as its frame does, but only while every package carries that tag, so a lit
+  // tab never hides one (JP-186, user call, 2026-11-27, amending JP-089 for Backline).
+  const restTag = vm.tierChips[0]?.tag.toLowerCase()
+  vm.tierRest = cat === 'pricing' && T.name === 'Backline' && d === 0 && vm.tierChips.length > 1
+    && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
   // `images`, not `image`: an emptied array is already distinguishable from an
@@ -1918,6 +1948,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
           short: gone ? '' : `Enquiry About ${MONTHS[mo]} ${d}`,
           // Backline's layout-1 ticket prints the day in its own form, the frame's `thu 12 june 9:00pm` (the block lower-cases it), composed here like the line.
           stub: gone || !ticketDay ? '' : cased([`${CAL_DAYS[weekdayOf(y, mo, d)]} ${d} ${MONTHS[mo]}`, String(time ?? '').trim()].filter(Boolean).join(' ')),
+          // …and the ticket's number, the day as month then day (`0612` for 12 June; JP-187).
+          no: gone || !ticketDay ? '' : `${String(mo + 1).padStart(2, '0')}${String(d).padStart(2, '0')}`,
         })
       }
       // `label` is the one line layouts 1 draws; layout 3's head columns the
@@ -2167,7 +2199,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   const gigGround = gigDark ? vm.mapBg : bg
   const gigFallback = gigDark ? vm.mapFg : tx
   // The gig list follows `songs`, not `tracks`: one key, one shape. An absent
-  // key means the seeded GIGS, an emptied array means no gigs, and there is no
+  // key means the seeded list (gigsSeed(): GIGS, or Backline's layout-1 times), an emptied array means no gigs, and there is no
   // null sentinel. Venue and city are *not* put through cased() — the seeds are
   // deliberately mixed-case ("Private wedding", "Lake District") and the
   // renderer sets the venue in the display face without a transform.
@@ -2183,7 +2215,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // A gig with nothing in it is dropped first (`blankRow()`, the JP-051 sweep),
   // so the pins, the hues, the pager and the chips all follow the rendered
   // list: otherwise it is a blank row that lights a pin.
-  const gigList = (Array.isArray(c.gigs) ? c.gigs : GIGS).filter((g) => !blankRow(g, GIG_KEYS))
+  const gigRows = Array.isArray(c.gigs) ? c.gigs : gigsSeed(T.name, d)
+  const gigList = gigRows.filter((g) => !blankRow(g, GIG_KEYS))
   // Today, for each gig's status: live only, the calendar's rule, so the canvas
   // has no date and draws no pill (JP-106, user call, 2026-10-06).
   const gigToday = live ? parseDate(today) : null
@@ -2196,6 +2229,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     return {
       venue: g?.venue ?? '', city: g?.city ?? '', time: g?.time ?? '',
       month: g?.month ?? '', day: g?.day ?? '',
+      // Backline's layout-1 stamp in the Tickets button's place (JP-184), by the row's place in the list as stored.
+      soldOut: gigSoldOut(g, gigRows.indexOf(g)),
       // Paperback's row prints the city and the time on one line, and a missing half takes the separator with it.
       line: [String(g?.city ?? '').trim(), String(g?.time ?? '').trim()].filter(Boolean).join(' · '),
       // Layout 3's disc prints it under the day, the frames' JUL / 12 / SAT
@@ -2315,6 +2350,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapRadius = mapRadiusText(d, mapMiles)
   vm.mapBase = cv('base', mapBaseSeed(c, theme.name, d))
   vm.mapTerms = cv('terms', mapTermsSeed(c))
+  // Backline's layout-1 map words (JP-183, JP-184): uncased, each '' (not drawn) when emptied.
+  vm.mapWords = cat === 'map' ? frameWords({ ...MAP_BACKLINE, dotLabel: mapDotSeed(c) }) : null
   // The home value on layout 2's travel card is the map's own town now
   // (reverses JP-096), as the frame prints it, "Manchester, UK": the town and
   // its country code, which also keeps it apart from a gig's bare city when a
@@ -2337,13 +2374,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapCta = cv('cta', 'See all gigs')
 
   // testimonials — the songs rule, the gigs' and the packages': an absent key
-  // means the seeded QUOTES, an emptied array means no reviews at all, and
+  // means the seeded reviews (quotesSeed()), an emptied array means no reviews at all, and
   // there is no null sentinel. It was three flat keys over a fixed three rows,
   // which reached one review and could not add a fourth.
   // A review with nothing in it is dropped first (`blankRow()`, the JP-051
   // sweep): it would page to an empty card, add a numbered tile to layout 2's
   // rail and an empty cell — counted in the stat — to layout 3's wall.
-  const quoteList = (Array.isArray(c.quotes) ? c.quotes : QUOTES).filter((r) => !blankRow(r, QUOTE_KEYS))
+  const quoteList = (Array.isArray(c.quotes) ? c.quotes : quotesSeed(T.name, d)).filter((r) => !blankRow(r, QUOTE_KEYS))
   vm.quotes = quoteList.map((r, i) => {
     const who = String(r?.who ?? '').trim()
     const role = String(r?.role ?? '').trim()
@@ -2476,9 +2513,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // over the same raw list — never drops, and an emptied label reads Email.
   // Layout 4 seeds the frame's own five boxes (JP-054), and layouts 2 and 3
   // their card's three (JP-070), FORM_BTN_4's rule: the gate is on the absent
-  // key alone, and EditPanel's formFieldsVal mirrors it.
-  const formList = Array.isArray(c.fields) ? c.fields
-    : d === 3 ? FORM_FIELDS_4 : d === 1 || d === 2 ? FORM_FIELDS_CARD : FORM_FIELDS
+  // key alone, and EditPanel's formFieldsVal calls the same formFieldsSeed().
+  const formList = Array.isArray(c.fields) ? c.fields : formFieldsSeed(T.name, d)
   const formEmails = formList.filter((f) => f?.kind === 'email').length
   const formGuarded = (f) => f?.kind === 'email' && formEmails === 1
   vm.formFields = formList.filter((f) => formGuarded(f) || !blankRow(f, FORM_FIELD_KEYS)).map((f) => ({
@@ -2512,9 +2548,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.formSentTitle = cased('Check your mail app')
   vm.formSentBody = 'Your enquiry should be open in it, ready to send. If nothing happened, write to:'
   vm.formAgain = 'Write another'
-  // Two of the view-model's five function-valued keys — the calendar's
-  // layout-4 wizard carries the other three (`calWizard.dateOf`, `calMailto`,
-  // `calCheck`) — and they are here for the reason enquiryLine() is not: their inputs are the visitor's
+  // Two of the view-model's six function-valued keys — the calendar's
+  // layout-4 wizard carries three (`calWizard.dateOf`, `calMailto`,
+  // `calCheck`) and Backline's footer one (`footMailto`) — and they are here for the reason enquiryLine() is not: their inputs are the visitor's
   // keystrokes, which sectionVm never sees, so neither can be resolved to a
   // string ahead of time. EncoreSection hands over indexes and raw strings and
   // gets an href and a verdict back — every label, address and case decision
@@ -2625,6 +2661,32 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // only meant to hand the artist a field for a default they already had.
   vm.footerCta = cv('cta', 'Book Now')
   vm.footerCredit = FOOTER_CREDIT
+  // Backline's layout-1 footer (JP-189, JP-190): the column heads, the Social column and the guest list, which are uncased and the
+  // block's alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
+  if (T.name === 'Backline' && cat === 'footer') {
+    vm.footerHeads = frameWords(FOOTER_HEADS_BACKLINE)
+    vm.footerSocials = (Array.isArray(c.socials) ? c.socials : FOOTER_SOCIALS)
+      .filter((r) => !blankRow(r, SOCIAL_KEYS))
+      .map((r) => ({ label: String(r.label).trim(), url: extUrl(r.url) }))
+    // The list is mailed to the page's one enquiry address (`email`: pageEmail(), already through emailAddr()). With none, or with
+    // the button emptied, there is no list and the Book pill takes its seat.
+    const guest = frameWords(GUEST_BACKLINE)
+    const to = emailAddr(email)
+    vm.footerGuest = to && guest.guestCta ? guest : null
+    // The sixth function-valued key, formMailto's rule: its input is the visitor's address. It is judged by the enquiry form's own
+    // email rule, and goes in the body alone: the recipient is the artist's. `href` is '' for a refused one, with the line to print.
+    vm.footMailto = (value) => {
+      const check = enquiryErrors([{ kind: 'email' }], [value])
+      if (check.any) return { href: '', error: check.m[0] }
+      return {
+        href: enquiryMailto(to, {
+          subject: guest.guestLabel || GUEST_BACKLINE.guestLabel,
+          fields: [{ label: FORM_EMAIL_LABEL, value: emailAddr(value) }],
+        }),
+        error: '',
+      }
+    }
+  }
 
   vm[FLAG[cat]] = true
   return vm
@@ -4186,7 +4248,7 @@ function MilesField({ value, onChange }) {
   )
 }
 
-function GigsField({ caps, value, max, design, onChange }) {
+function GigsField({ caps, value, max, design, sellOut, onChange }) {
   const list = Array.isArray(value) ? value : []
 
   // Month, day and year take what a date reads (gigPart); a refused key leaves the box as it was.
@@ -4213,6 +4275,8 @@ function GigsField({ caps, value, max, design, onChange }) {
     if (y && !gigYearOk(y)) onChange(list.map((g, j) => (j === i ? { ...g, year: lastYear.current[i] ?? '' } : g)))
   }
   const removeAt = (i) => onChange(list.filter((_, j) => j !== i))
+  // The Sold out tick (JP-184). Both states are stored: an unticked first sample must stay unticked (gigSoldOut()'s default).
+  const setSold = (i, on) => onChange(list.map((g, j) => (j === i ? { ...g, soldOut: on } : g)))
   const add = () => onChange([...list, { venue: '', city: '', time: '', month: '', day: '', year: '', link: '' }])
 
   // The short fields that share a line: city and time, and month, day and
@@ -4292,6 +4356,17 @@ function GigsField({ caps, value, max, design, onChange }) {
           onChange={(v) => setAt(i, 'link', v)}
           className="h-auto" style={SONG_ROW_INPUT}
         />
+        {/* Drawn where the page draws the stamp, Backline's layout 1. The stored tick outlives a template or layout switch. */}
+        {sellOut && (
+          <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: '#1B1A17', cursor: 'pointer' }}>
+            <input
+              type="checkbox" checked={gigSoldOut(g, i)} onClick={stopE}
+              onChange={(e) => setSold(i, e.target.checked)}
+              style={{ width: '13px', height: '13px', margin: 0, accentColor: '#1B1A17', cursor: 'pointer' }}
+            />
+            <span style={{ fontWeight: 600 }}>Sold out</span>
+          </label>
+        )}
         {blankRow(g, GIG_KEYS) ? (
           <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{BLANK_GIG_HINT}</p>
         ) : gigDateNote(g, design) && (
@@ -5561,6 +5636,84 @@ function LinksField({ caps, value, max, navSections = [], onChange }) {
   )
 }
 
+/* ------------------------------------------------------------------- *
+ * SocialsField — the footer's Social column (JP-189; Backline's layout 1).
+ *
+ * The twelfth repeater. Row shape is { label, url }: LinksField's row
+ * without its target, since a social link only ever leaves the page. The
+ * name is what prints; the address is optional, and the seed carries none.
+ * ------------------------------------------------------------------- */
+const BLANK_SOCIAL_HINT = 'Rows without a name aren’t shown.'
+
+function SocialsField({ caps, value, max, onChange }) {
+  const list = Array.isArray(value) ? value : []
+
+  const setAt = (i, k, v) => onChange(list.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
+  const removeAt = (i) => onChange(list.filter((_, j) => j !== i))
+  const add = () => onChange([...list, { label: '', url: '' }])
+
+  const row = (i, r) => (
+    <div key={i} style={{
+      border: '1px solid #E9E7E0', borderRadius: '10px', padding: '8px',
+      display: 'flex', flexDirection: 'column', gap: '6px', background: '#FCFBF8',
+    }}>
+      <div style={{ ...ROW_HEAD }}>
+        <span style={{
+          width: '18px', flex: 'none', fontSize: '10px', fontWeight: 700, height: ROW_BOX_H, lineHeight: ROW_BOX_H,
+          color: '#98958A', textAlign: 'center',
+        }}>{i + 1}</span>
+        <CappedText cap={caps?.label}
+          value={r.label ?? ''} placeholder="Name — Instagram" onClick={stopE}
+          onChange={(e) => setAt(i, 'label', e.target.value)}
+          className="h-auto" style={{ ...SONG_ROW_INPUT, fontWeight: 600 }}
+        />
+        <button
+          type="button" aria-label={`Remove social link ${i + 1}`}
+          onClick={(e) => { stopE(e); removeAt(i) }}
+          className="hover:bg-destructive/10"
+          style={{
+            width: '22px', height: '22px', flex: 'none', borderRadius: '999px', marginTop: ROW_X_TOP,
+            border: '1px solid #E2DFD7', background: '#FFFFFF', color: '#B3261E',
+            cursor: 'pointer', display: 'inline-flex', alignItems: 'center',
+            justifyContent: 'center', padding: 0,
+          }}
+        ><X size={11} /></button>
+      </div>
+      <div style={{ paddingLeft: '25px', paddingRight: '29px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <UrlInput
+          value={r.url ?? ''} placeholder="instagram.com/kaimercer"
+          onChange={(v) => setAt(i, 'url', v)}
+          className="h-auto" style={SONG_ROW_INPUT}
+        />
+        {blankRow(r, SOCIAL_KEYS) && (
+          <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{BLANK_SOCIAL_HINT}</p>
+        )}
+      </div>
+    </div>
+  )
+
+  return (
+    <div onClick={stopE} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      {list.map((r, i) => row(i, r || {}))}
+      {list.length < max && (
+        <button
+          type="button" onClick={(e) => { stopE(e); add() }}
+          className="hover:border-foreground"
+          style={{
+            border: '1.5px dashed #C9C6BB', borderRadius: '10px', padding: '9px',
+            background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center',
+            justifyContent: 'center', gap: '5px', fontFamily: 'inherit',
+          }}
+        >
+          <Plus size={13} style={{ color: '#B9B6AA' }} />
+          <span style={{ fontSize: '12px', fontWeight: 600, color: '#5B5850' }}>Add social link</span>
+        </button>
+      )}
+      <p style={{ margin: 0, fontSize: '10px', color: '#98958A' }}>{list.length} of {max}</p>
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------------ *
  * §8.5 EditPanel — shared by the sidebar and the mobile edit sheet
  * ------------------------------------------------------------------ */
@@ -5599,28 +5752,32 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
   // they rename track one.
   const tracksVal = (k) => repeaterRows(sec, k, themeName)
   // And once more for the events map's gigs, whose seed needs no dressing —
-  // GIGS is already the row shape GigsField writes.
+  // gigsSeed() is already the row shape GigsField writes.
   const gigsVal = (k) => repeaterRows(sec, k, themeName)
   // And for the pricing packages, whose seed needs none either: TIERS carries
   // its tags as the comma string and its features as the newline one, which is
   // exactly what TiersField edits and what sectionVm splits — tiersSeed(), the
   // function sectionVm calls (TIERS_3 at layout 3, JP-070; TIERS_1 at Lime's,
-  // Grunge's, Editorial's and Pop's layout 1, JP-089), so the two resolve one list.
+  // Grunge's, Editorial's and Pop's layout 1, JP-089; TIERS_BACKLINE at Backline's,
+  // JP-186), so the two resolve one list.
   const tiersVal = (k) => repeaterRows(sec, k, themeName)
   // And for the enquiry form's boxes, whose seed needs no dressing either:
   // FORM_FIELDS is written as the { label, placeholder, kind } row that
-  // FormFieldsField edits and sectionVm reads — FORM_FIELDS_4 at layout 4
-  // (JP-054) and FORM_FIELDS_CARD at layouts 2 and 3 (JP-070), sectionVm's own
-  // gates, so the two resolve one list.
+  // FormFieldsField edits and sectionVm reads — formFieldsSeed(), the function
+  // sectionVm calls (FORM_FIELDS_4 at layout 4, JP-054; FORM_FIELDS_CARD at layouts
+  // 2 and 3, JP-070; Backline's own at its layout 1, JP-192), so the two resolve one list.
   const formFieldsVal = (k) => repeaterRows(sec, k, themeName)
   // And for the testimonials' reviews: QUOTES is written as the
   // { quote, who, role, when } row QuotesField edits, so this is the gigs' and
-  // the packages' one-liner rather than the tracks' dressing.
+  // the packages' one-liner rather than the tracks' dressing; quotesSeed() picks the
+  // list, as sectionVm does.
   const quotesVal = (k) => repeaterRows(sec, k, themeName)
   // And for the footer's sitemap: FOOTER_LINKS is written as the
   // { label, to } row LinksField edits — a `url` only appears on a row the
   // artist points at a web address — so this is the gigs' one-liner again.
   const linksVal = (k) => repeaterRows(sec, k, themeName)
+  // And the footer's Social column (JP-189): FOOTER_SOCIALS is the { label, url } row SocialsField edits.
+  const socialsVal = (k) => repeaterRows(sec, k, themeName)
   // The booking calendar's two. `bookedVal` is the songs' rule with an empty
   // seed; `openVal` has to run sectionVm's whole expression rather than just
   // its default, because clearing a date input stores '' — which the canvas
@@ -5747,7 +5904,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                       ) : f.type === 'miles' ? (
                         <MilesField value={mapMilesOf(sec.c)} onChange={(v) => set(v)} />
                       ) : f.type === 'gigs' ? (
-                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} onChange={(v) => set(v)} />
+                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} sellOut={themeName === 'Backline' && design === 0} onChange={(v) => set(v)} />
                       ) : f.type === 'tiers' ? (
                         <TiersField caps={caps} value={tiersVal(f.k)} max={f.max} onChange={(v) => set(v)} />
                       ) : f.type === 'formFields' ? (
@@ -5756,6 +5913,8 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                         <QuotesField caps={caps} value={quotesVal(f.k)} max={f.max} onChange={(v) => set(v)} />
                       ) : f.type === 'links' ? (
                         <LinksField caps={caps} value={linksVal(f.k)} max={f.max} navSections={navSections} onChange={(v) => set(v)} />
+                      ) : f.type === 'socials' ? (
+                        <SocialsField caps={caps} value={socialsVal(f.k)} max={f.max} onChange={(v) => set(v)} />
                       ) : f.type === 'slots' ? (
                         <SlotsField caps={caps} value={slotsVal(f.k)} max={f.max} open={openVal('open')} onChange={(v) => set(v)} />
                       ) : f.type === 'stats' ? (
@@ -6800,10 +6959,13 @@ function findFieldNode(root, text, key) {
     all.push({ el, sq: squash(el.textContent) })
   }
   // The element to box among the visible ones `test` passes, or null.
+  // A stamp's text is looked for inside its svg alone: with the stamp hidden or not drawn there is no box, rather than one
+  // round the same word in the section's own copy (`Manchester`, in Backline's bio lead).
+  const inStamp = STAMP_KEYS.includes(key)
   const pickBy = (test) => {
     const hits = []
     for (const { el, sq } of all) {
-      if (!test(sq)) continue
+      if (!test(sq) || (inStamp && !el.closest('svg'))) continue
       const r = el.getBoundingClientRect()
       if (!r.width || !r.height) continue
       hits.push({ el, sq })
@@ -6822,7 +6984,7 @@ function findFieldNode(root, text, key) {
         }
       } else if (key === 'badgeText') {
         pick = min.find((h) => h.el.closest('svg'))
-      } else if (key === 'releaseFormat') {
+      } else if (key === 'releaseFormat' || key === 'soldLabel') {
         // Backline's ticket: `LP` is also a word of the top line above it, so
         // the format's node is the one that prints nothing else.
         pick = min.find((h) => h.sq === squash(words.join('')))
@@ -6864,6 +7026,8 @@ function fieldRect(node) {
   const m = svg.getScreenCTM()
   const vb = svg.viewBox?.baseVal
   if (!m || !vb || !vb.width) return svg.getBoundingClientRect()
+  // A drawing that is not square is no disc (Backline's coverage rings and the label beside their dot): box the node itself.
+  if (Math.abs(vb.width - vb.height) > 0.5) return node.getBoundingClientRect()
   const d = vb.width * Math.hypot(m.a, m.b)
   const c = new DOMPoint(vb.x + vb.width / 2, vb.y + vb.height / 2).matrixTransform(m)
   return new DOMRect(c.x - d / 2, c.y - d / 2, d, d)
@@ -6895,7 +7059,7 @@ const INLINE_ROWS = {
   map: { gigs: ['venue', 'city', 'time', 'month', 'day'], stats: ['label', 'value', 'sub'] },
   testimonials: { quotes: ['quote', 'who', 'role', 'when'] },
   form: { fields: ['label', 'placeholder'], steps: ['title', 'sub'] },
-  footer: { links: ['label'] },
+  footer: { links: ['label'], socials: ['label'] },
   video: { videos: ['title', 'desc'] },
 }
 // Two cells the page prints as one line, `Manchester · 22:00`, `Mellow · 45 min`.
@@ -6946,13 +7110,15 @@ function repeaterRows(sec, k, themeName) {
         title: name, sub: `${rel} · ${dur}`, image: art[i] ?? null, audio: TRACK_AUDIO[i] ?? '',
       }))
     }
-    case 'gigs': return GIGS
+    // gigsSeed() is what sectionVm calls too (Backline's layout-1 times).
+    case 'gigs': return gigsSeed(themeName, design)
     // tiersSeed() is what sectionVm calls too (TIERS_3 at layout 3, TIERS_1 at Lime's...).
     case 'tiers': return tiersSeed(themeName, design)
-    // FORM_FIELDS_4 at layout 4 and FORM_FIELDS_CARD at layouts 2 and 3: sectionVm's own gates.
-    case 'fields': return design === 3 ? FORM_FIELDS_4 : design === 1 || design === 2 ? FORM_FIELDS_CARD : FORM_FIELDS
-    case 'quotes': return QUOTES
+    // formFieldsSeed() and quotesSeed() are what sectionVm calls too.
+    case 'fields': return formFieldsSeed(themeName, design)
+    case 'quotes': return quotesSeed(themeName, design)
     case 'links': return FOOTER_LINKS
+    case 'socials': return FOOTER_SOCIALS
     // CAL_SLOTS carries `after` (a day offset), which a rewrite keeps (JP-123).
     case 'slots': return CAL_SLOTS
     case 'stats': return sec.cat === 'map' ? mapStatsSeed(sec.c) : MAP_STATS_4
