@@ -5389,6 +5389,30 @@ function HeadlinerBio({ s }) {
   )
 }
 
+// Backline · layout 1 · the numbered section eyebrow, `NN ┈┈ WORDS` (JP-196; `vm.secEyebrow`, `null` when the words are emptied,
+// and then nothing is drawn). The frames' own numbers at all three widths: 13 type, a 28 rule dashed 2 on 1 off, 12 between the
+// three, a 14.94 line. The number is markup (`eyebrowNo` counts it off the page) and the words are the field's, a span apiece, so a
+// canvas click edits the words alone. Long words wrap beside the rule, the number and the rule staying on the first line. `ink`
+// is the band's (`s.text3` on paper and on the dark olive alike). Most of the frames' text nodes read 13 (the map's numbers
+// read 12), and at 4x the gallery's 390 digits ink 12.25 x 9.25, which is 13. The frames' number box stops short of 13's trailing tracking
+// (12.88 for `03`, where ours is 13.81), hence the -0.93; and their ink sits 0.5 (number) and 1 (words) lower in the line than
+// Blink's, hence the two `top`s.
+function BacklineEyebrow({ s, u, ink = s.text3 }) {
+  const e = s.secEyebrow
+  if (!e) return null
+  const type = { fontFamily: s.label, fontWeight: 700, fontSize: u(13), textTransform: 'uppercase' }
+  return (
+    <div style={row(u(12), { alignItems: 'flex-start', color: ink })}>
+      <span style={{ ...type, flex: 'none', position: 'relative', top: u(0.5), marginTop: u(0.57), marginRight: u(-0.93), lineHeight: u(13.8), letterSpacing: '0.055em' }}>{e.no}</span>
+      <span aria-hidden style={{
+        flex: 'none', width: u(28), height: 1, marginTop: u(6.97),
+        background: `repeating-linear-gradient(90deg, ${ink} 0 ${u(2)}, transparent ${u(2)} ${u(3)})`,
+      }} />
+      <span style={{ ...type, position: 'relative', top: u(1), lineHeight: u(14.94), letterSpacing: '0.06em', whiteSpace: 'normal', overflowWrap: 'anywhere', minWidth: 0 }}>{e.text}</span>
+    </div>
+  )
+}
+
 // Backline · layout 1 · the bio (plans/backline/layout-1.md, section 2; frames 1:5665 · 1:17466 · 1:18797, 824 / 1066 / 1256 tall): an own tree,
 // hookless in the sense that matters (it stands at the head of `Bio`, before any seam), though `useId` makes the stamp's arc paths unique. The
 // stage pattern: a `containerType: inline-size` root, `u(v)` turning a frame px into cqw of it, the frame's numbers at all three widths, the
@@ -5396,15 +5420,15 @@ function HeadlinerBio({ s }) {
 // not `writing-mode`: the frame's box is a horizontal one turned -90, as Headliner's), the round stamp, a lead with a hand-drawn underline, and
 // an `About` block under a dashed rule ending in the ink `Full bio` button.
 //
-// Draws what the standing rules leave (call 1 A): no `01 ┈┈ KM BIO` eyebrow and no `001` / `STRUCTURE · BIO_01` pair (their seats stay as
-// padding, so the polaroid keeps the frame's relation to the band's edge). The stamp's two ring texts and its middle are the artist's
+// The eyebrow is `01 ┈┈ KM BIO` (JP-196, `BacklineEyebrow`): at the left column's head at 1440, out of flow at 768 and 390. Draws what the standing rules
+// leave (call 1 A): no `001` / `STRUCTURE · BIO_01` pair (its seat stays as padding, so the polaroid keeps the frame's relation to the band's edge). The stamp's two ring texts and its middle are the artist's
 // fields, seeded with the frame's words (JP-178, `vm.stamp`). It draws no tear: the band's torn head is the hero's foot (BacklineHero), and
 // the next band's head is that band's own. The 768 master clips the `Full bio` button at its 1066-tall section (the container runs to 1345); it is drawn at 768 as at 1440 and 390, so the
 // tablet section is taller than the frame's (the foot below the button is the 390 master's 70.8).
 const BACKLINE_BIO = {
   desktop: { fw: 1440, top: 112, foot: 112, side: 48.96, colW: 426.016, h2: 124, x0: -113.13, y0: 0, lead: 38, ul: 1.73, leadTop: 8, stamp: [0, 213.47] },
-  tablet: { fw: 768, top: 84.94, foot: 70.8, figW: 426, h2: 77, x0: -32.22, y0: 0, lead: 34, ul: 2.96, gap: 73.62, gut: 26, lowW: 716, aboutW: 342, stamp: [387.37, 452.09] },
-  mobile: { fw: 390, top: 141, foot: 70.8, figW: 342, h2: 50, x0: -19, y0: 2.18, lead: 31, ul: 1.93, gap: 32, gut: 24, lowW: 342, aboutW: 342, stamp: [223.4, 468.77] },
+  tablet: { fw: 768, top: 84.94, foot: 70.8, figW: 426, h2: 77, x0: -32.22, y0: 0, lead: 34, ul: 2.96, gap: 73.62, gut: 26, lowW: 716, aboutW: 342, stamp: [387.37, 452.09], eb: [39.56, 526] },
+  mobile: { fw: 390, top: 141, foot: 70.8, figW: 342, h2: 50, x0: -19, y0: 2.18, lead: 31, ul: 1.93, gap: 32, gut: 24, lowW: 342, aboutW: 342, stamp: [223.4, 468.77], eb: [73.53, 149.52] },
 }
 const BL_CARD = '#F1F2E5'              // the polaroid raster's mean (1:5714's 427 x 601 PNG), sampled; sem/box/1 #F5F6E8 is 4 levels paler
 const BL_BIO_RULE = 'rgba(35, 36, 15, 0.22)'
@@ -5513,7 +5537,7 @@ function BacklineBio({ s }) {
       <BacklineGrain src={s.backlineGrain} size={u(192)} tone="paper" />
       {desk ? (
         <div style={{ position: 'relative', ...row(u(32), { alignItems: 'stretch' }), boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}` }}>
-          <div style={{ position: 'relative', flex: 'none', width: u(P.colW) }}>{stamp}</div>
+          <div style={{ position: 'relative', flex: 'none', width: u(P.colW) }}><BacklineEyebrow s={s} u={u} />{stamp}</div>
           {portrait}
           <div style={col(u(24), { flex: 'none', width: u(P.colW), justifyContent: 'space-between', minHeight: u(600) })}>
             <div style={{ paddingTop: u(P.leadTop) }}>{lead}</div>
@@ -5522,6 +5546,8 @@ function BacklineBio({ s }) {
         </div>
       ) : (
         <div style={{ position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} 0 ${u(P.foot)}` }}>
+          {/* out of flow, in the band's head over the polaroid: its width stops 12 short of the `001` chip's seat on the right */}
+          <div style={{ position: 'absolute', left: u(P.gut), top: u(P.eb[0]), width: u(P.eb[1]) }}><BacklineEyebrow s={s} u={u} /></div>
           <div style={{ marginLeft: s.mob ? u(24) : 'auto', marginRight: s.mob ? undefined : 'auto', width: u(figW) }}>{portrait}</div>
           <div style={{ boxSizing: 'border-box', marginTop: u(P.gap), marginLeft: u(P.gut), width: u(P.lowW), ...col(u(24)) }}>
             {lead}
@@ -8084,8 +8110,8 @@ function HeadlinerMedia({ s, m }) {
 // insets are in a child, and the root bleeds through the published surplus so the grain and the tear reach a wide window's edges.
 // Desktop is not x 0.82: the stage's width does the scaling. The frame centres its 700.594 of content in a 1057 box (178.2 above and below),
 // so the desktop child holds `minHeight` and centres, as Headliner's does.
-// Not drawn (the standing removals, call 1 A): `02 ┈┈ TOP TRACKS` (its 30.94 seat stays as padding, and so does the `5 / 5 FEATURED` label's,
-// which sets the head's measure: the head wraps in the room it leaves). The ticket's `NOW PLAYING`, `SIDE A`, `TRACK` and `NO. 000227` are
+// The eyebrow over the head is `02 ┈┈ TOP TRACKS` (JP-196, `BacklineEyebrow`, in the head's 30.94 seat). Not drawn (the standing removals, call 1 A):
+// `5 / 5 FEATURED` (its seat stays as padding and sets the head's measure: the head wraps in the room it leaves). The ticket's `NOW PLAYING`, `SIDE A`, `TRACK` and `NO. 000227` are
 // the artist's fields, seeded with the frame's words (JP-179, `vm.player`); the number after the side label is the cued track's place.
 // Named departures: the marked row is the player's track (`at`), not the frame's row 02, and the player names the cued track, not the frame's
 // *Night Rain* (Lattice's rule); the row number is the place, in two digits; the running time is drawn only while it differs from the
@@ -8121,7 +8147,7 @@ function BacklineMedia({ s, m }) {
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '0.06em', textTransform: 'uppercase', lineHeight: 'normal', ...extra })
 
   // The head: the last two words of three or more in the mustard (the frame's `your ear.`; the 1440 master paints it in the band's own olive, a
-  // token that hides it, so the narrow masters' mustard stands at all three widths), set in the room the removed label leaves.
+  // token that hides it, so the narrow masters' mustard stands at all three widths), set in the room the removed counter leaves.
   const words = String(s.title ?? '').trim().split(/\s+/).filter(Boolean)
   const k = words.length >= 3 ? 2 : words.length === 2 ? 1 : 0
   const lead = words.slice(0, words.length - k).join(' ')
@@ -8304,7 +8330,11 @@ function BacklineMedia({ s, m }) {
         position: 'relative', boxSizing: 'border-box', padding: `${u(P.v)} ${u(P.side)}`, minHeight: P.minH ? u(P.minH) : undefined,
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
       }}>
-        <div style={{ boxSizing: 'border-box', minHeight: u(P.headH), paddingTop: u(30.94) }}>{h2}</div>
+        <div style={{ boxSizing: 'border-box', minHeight: u(P.headH) }}>
+          {/* the eyebrow's seat, 14.94 and the 16 under it, kept when its words are emptied; it stops where the head does */}
+          <div style={{ boxSizing: 'border-box', minHeight: u(30.94), paddingBottom: u(16), maxWidth: u(measure) }}><BacklineEyebrow s={s} u={u} /></div>
+          {h2}
+        </div>
         <div style={{ marginTop: u(48) }}>
           {desk ? (
             <div style={{ display: 'grid', gridTemplateColumns: `${u(P.cols[0])} ${u(P.cols[1])}`, columnGap: u(P.cols[2]), alignItems: 'start' }}>
@@ -19104,8 +19134,8 @@ function HeadlinerRepertoire({ s, g }) {
 // The bio's and media's stage pattern: frame px verbatim at all three widths in cqw, vertical insets in a child, `vm.pad` the surplus alone. Two columns
 // at 1440 (535.844 and 651.047 on a 155.19 gutter; the rows hang from the left column's foot, 24 under the head), one column at 768 and 390 (a 36 / 28 gap).
 // The frame's top and foot are 112 / 90 / 67, the taller column's height between them, so nothing is centred.
-// Not drawn (the standing removals, call 1 A): `03 ┈┈ MEDIA`'s number (the eyebrow is `kicker`, seeded empty, so it is drawn only when typed, with its dashed rule;
-// its 14.94 seat stays as padding). The stamp is the credit line's seat: `railLabel`, seeded `Contact sheet` at Backline's layout 1 (the frame's word, uncased,
+// The eyebrow over the head is `03 ┈┈ MEDIA` (JP-196, `BacklineEyebrow`; its words are `kicker`, seeded `Media` here alone) in a 14.94 seat that stays when it is
+// emptied. The stamp is the credit line's seat: `railLabel`, seeded `Contact sheet` at Backline's layout 1 (the frame's word, uncased,
 // dropped when emptied), so the stamp's words are a field's. The frame's viewer picture is none of the seven, so the seed's slot two is that picture and
 // the canvas opens on it (`at`, Paperback's and Headliner's rule); the frame rings no tile, a visitor's own pick rings its tile in 3 px of the mustard.
 const BACKLINE_GALLERY = {
@@ -19153,13 +19183,6 @@ function BacklineGallery({ s, g }) {
     }}>{tail ? <>{lead}{' '}<span style={{ color: olive }}>{tail}</span></> : words[0]}</h2>
   ) : null
 
-  const eyebrow = s.galKicker ? (
-    <div style={row(u(12))}>
-      <span aria-hidden style={{ flex: 'none', width: u(28), height: 0, borderTop: `1px dashed ${olive}` }} />
-      <span style={label(u(13), { color: olive, letterSpacing: '0.06em', ...wrap })}>{s.galKicker}</span>
-    </div>
-  ) : null
-
   const arrow = (back, c) => (
     <svg aria-hidden viewBox="0 0 16 12" fill="none" style={{ display: 'block', width: u(16), height: u(12), flex: 'none', overflow: 'visible' }}>
       <path d={back ? 'M16 6H2M7 11L2 6L7 1' : 'M0 6H14M9 11L14 6L9 1'} stroke={c} strokeWidth="2" />
@@ -19194,7 +19217,7 @@ function BacklineGallery({ s, g }) {
   const left = (
     <div style={col('0px', { minWidth: 0, justifyContent: 'space-between', gap: u(24) })}>
       <div style={col(u(24), { minWidth: 0 })}>
-        <div style={{ minHeight: u(14.938) }}>{eyebrow}</div>
+        <div style={{ minHeight: u(14.94) }}><BacklineEyebrow s={s} u={u} /></div>
         {h2}
       </div>
       {rows}

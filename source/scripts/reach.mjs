@@ -145,6 +145,9 @@ const PROBES = [
   // and its open source row's label, the last at desktop alone.
   { name: 'gallery.kicker', cats: ['gallery'], param: 'cj', value: { kicker: Z } },
   { name: 'gallery.backLabel', cats: ['gallery'], param: 'cj', value: { backLabel: Z } },
+  // JP-196: Backline's layout-1 section eyebrows (the gallery's is `gallery.kicker` above).
+  { name: 'bio.eyebrow', cats: ['bio'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'media.eyebrow', cats: ['media'], param: 'cj', value: { eyebrow: Z } },
   { name: 'gallery.sourceLabel', cats: ['gallery'], param: 'cj', value: { sourceLabel: Z } },
   // JP-066: a song's length and layout 3's set details. The length is a column
   // of `songs`, so both sides carry the same one-song list and only the length

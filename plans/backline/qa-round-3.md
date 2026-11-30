@@ -125,6 +125,67 @@ the fallback at desktop. In each: no overlap, no sideways scroll, every link scr
 
 ## Sessions 2a and 2b: the section eyebrows (JP-196)
 
+### Session 2a: the shared parts, bio, media, gallery
+
+**Done 2026-11-30.** The gate passed (no root height moved); no question went back to the user. The full record is
+`notes/templates.md`, *Backline*, *The section eyebrows*. The brief under this record is as approved.
+
+**Settled** (open to the user's change)
+- **Counting before 2b:** the helper counts only the categories in its table, `EYEBROWS` (`data.js`), which holds the bio,
+  media and gallery today. So the numbers never gap at any commit, and **2b adds four rows**. Until then, a repertoire (or
+  map, pricing, calendar) standing between two of the three is numbered straight past, and gains its number when it joins.
+- `eyebrowNo(sections, at, themeName)` does not ask whether section `at` draws an eyebrow, so the layout picker can number a
+  layout the section is not on yet. It travels as `sectionVm({ secNo })` to `vm.secEyebrow = { no, text } | null`.
+- Callers: the canvas, `PublishedPage` and the edit panel's `LayoutPicker` pass the page's count; the harness takes `&no=`.
+  The add composer's thumbnails have no page, so they print the frame's number. `TemplatePreview` and `HeaderChoices` draw
+  the header alone and pass nothing.
+- The bio's composed seed takes the name **as typed** (before the clamp), as `fieldSeed` does.
+- The words are a field's, the number markup, in two spans: no `INLINE_PART` / `INLINE_LINES` row.
+- The gallery's `kicker` is shared with layout 4: words typed or cleared at one layout are at the other. Only the **seed** is
+  layout 1's.
+
+**What the frames say**
+- **13, both the number and the words** (lines 13.8 and 14.95, tracking 0.72 and 0.78), a 28 rule dashed 2 on 1 off, gaps
+  of 12. Capitals are CSS. The gallery's old 28 rule and 13 label were right.
+- **The map's number nodes read 12** at all widths, and pricing's at 390. Checked at 4x on the gallery only (ink 12.25 x 9.25,
+  which is 13). **2b: check the map's number at 4x.**
+- All of bio, media and gallery draw it at all three widths. Label box x, y: bio 113.35, 112 / 90.39, 39.56 / 88.39, 73.53;
+  media 113.8, 178.2 / 90.95, 90 / 88.84, 67; gallery 113.83, 112 / 90.99, 90 / 88.88, 67. The build is within 0.1 px
+  (the words' box is 1 lower than the frame's so that the ink matches).
+- Colour is the scheme's `text/3` on both grounds, **except the map's, which is ink `#23240F`** (its Scheme 3 `text3` is
+  olive, so it passes `ink={s.text1}`).
+- **For 2b**, the eyebrow row's x, y at 1440 / 768 / 390: repertoire 48.96, 144.8 / 26.11, 90.24 / 24, 67 (`#C7C59F`); map
+  48.96, 112 / 26.11, 108.98 / 24, 67 (`#23240F`); pricing 48.96, 111.99 / 26.11, 90 / 24, 67 (`#6F630A`); calendar
+  739.99, 151.84 / 26.11, 530 / 24, 497 (`#C7C59F`). **The calendar draws it at all three widths**; at 768 and 390 it stands
+  below the month card, not at the section's head.
+- **For Session 3:** the bio's chip is bottom-left **only at 1440** (container 48.96, 684). At 768 and 390 it stands at the
+  **top right, in the eyebrow's row** (564, 32.56, 178 x 28; 185.52, 67, 178.48 x 28). 2a's narrow bio eyebrow stops 12
+  short of those seats.
+
+**Caps** (layout 1; 390 binds each): `bio.eyebrow` **19** (on two lines, out of flow; `--extra-lines=eyebrow`, one line
+would hold 11), `media.eyebrow` **26**, `gallery.kicker` **39** (was 41).
+
+**Checks** (baseline `c6c61e1`)
+- Digest, themes 0–8, all categories, canvas and then live (1296 renders each): 15 files differ in each. They are theme 8's
+  bio, media and gallery layout 1 at three widths, and the header's layout 1 and `arch` 4 (Session 1's: the header alone,
+  digested against `e625b60`, 18 renders, 0 differ). In the three sections every changed row is a new eyebrow row (41 a
+  pass) or the same node moved by at most 0.1 px. **No root height moved.** Themes 0–7 and Backline's layouts 2–4: no
+  difference.
+- `limits.mjs bio|media|gallery --themes=8 --designs=0 --check` (bio with `--extra-lines=eyebrow`, gallery with
+  `--extra-lines=railLabel,sourceLabel,heading`): 0 failing. `--seeds`: 0 over.
+- `reach.mjs 8` (7752 renders, two new probes): `bio.eyebrow` and `media.eyebrow` move layout 1 alone; `gallery.kicker`
+  layouts 1 and 4.
+- `inline-probe` whole page, 1440 and 768: PASS (180 slots, was 177; the one dead click is the old one).
+  `focus-probe --prime`, whole page, both widths: PASS, each eyebrow field boxes its own words. `photo-probe`
+  `--cat bio,media,gallery` `--check`, `--blank`, `--drop`: PASS.
+- Real app, canvas, Preview and published tab at 1440 / 768 / 390, all five equal at every step: seeded `01` `02` `03`;
+  the gallery moved above the bio (it takes `01`); media deleted (the numbers close up) and re-added; the bio on layout 2
+  (no eyebrow, the later ones move up; its picker's layout-1 thumbnail still reads the bio's place); one and then two
+  eyebrows emptied (the boxes stay empty on remount); all three at their caps. No sideways scroll, no page or console error.
+- Emptied heights, in the harness: with its eyebrow emptied, each of the bio, media and gallery has the seeded root height at
+  all three widths (frame px: 823.96 / 1152.83 / 1255.47, 1056.99 / 1376.59 / 1205.64, 902.31 / 1350.56 / 931.34).
+- Not run here: the root `index.html` build (the sweep's).
+
 - **2a:** the number helper, the new input at every caller and `BacklineEyebrow`; then bio, media and gallery. Pilot on the
   gallery, which already draws the dashed rule.
 - **2b:** repertoire, map, pricing and calendar.

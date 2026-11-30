@@ -51,7 +51,7 @@ import {
   MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, PRICE_UNIT, quotesSeed, defSeed,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
-  gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL,
+  gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL, eyebrowOf, eyebrowNo,
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
@@ -344,13 +344,15 @@ export const pageDesignOf = (sections, themeName) => {
   return ((h.arch % n) + n) % n
 }
 
-export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = {}, tiers = [], email = '', Z, mob, live = false, embeds = true, navSections = [], column = false, realMap = false, today, page = -1, above = '', below = '', clamp = true, pageW }) {
+export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = {}, tiers = [], email = '', Z, mob, live = false, embeds = true, navSections = [], column = false, realMap = false, today, page = -1, above = '', below = '', clamp = true, pageW, secNo }) {
   const theme = THEMES[themeIdx]
   // A video has a frame at layouts 2 and 4 alone (plans/video.md, call 1) and
   // the calendar none at layout 3: `designOf` folds a hole onto a design that
   // exists, so a stored `arch` in one still renders.
   const d = designOf(cat, arch, theme.name)
   c = legacyContent(cat, c)
+  // The name as typed, for a seed composed from it that the panel and the canvas click resolve too (`fieldSeed`).
+  const typedName = artistName
   // The character caps (plans/char-limits.md): copy typed under another
   // layout's cap is shortened here, before anything below reads it, and keeps
   // its full text in the section's `c`. Inert within the caps, so seeds are
@@ -993,6 +995,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Backline's layout-1 stamp (JP-178) and player labels (JP-179): uncased (the frames' capitals are the art's and CSS), each
   // '' (not drawn) when emptied.
   const frameWords = (seeds) => Object.fromEntries(Object.entries(seeds).map(([k, d]) => [k, String(cv(k, d)).trim()]))
+  // …and its numbered section eyebrows (JP-196, EYEBROWS): `null` where the design draws none or the words are emptied. `secNo` is
+  // the caller's count over its page (`eyebrowNo`); with no page, the frame's own number for the category. Uncased (CSS).
+  const eb = eyebrowOf(cat, T.name, d)
+  const ebText = eb ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
+  vm.secEyebrow = ebText ? { no: String(secNo ?? eb.no).padStart(2, '0'), text: ebText } : null
   vm.stamp = cat === 'bio' ? frameWords(STAMP_BACKLINE) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
   // …and its setlist card (JP-182), whose head names the artist, and its pricing ticket (JP-185).
@@ -5822,6 +5829,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
             <Label style={groupLabel}>Layout</Label>
             <LayoutPicker
               cat={sec.cat} arch={sec.arch} content={sec.c}
+              secNo={eyebrowNo(sections, sections.findIndex((x) => x.id === sec.id), themeName)}
               themeIdx={themeIdx} artistName={artistName} identity={identity} tiers={tiers} email={email} navSections={navSections}
               onPick={(i) => api.setSection(sec.id, { arch: i })}
             />
@@ -6037,7 +6045,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
  * Every category offers exactly its designs (§4.4), each row named.
  * ------------------------------------------------------------------ */
 
-function LayoutPicker({ cat, arch, themeIdx, artistName, identity, tiers, email, navSections, content = {}, onPick }) {
+function LayoutPicker({ cat, arch, themeIdx, artistName, identity, tiers, email, navSections, content = {}, secNo, onPick }) {
   const [open, setOpen] = useState(false)
   const themeName = THEMES[themeIdx].name
   // A video is offered layouts 2 and 4 only (plans/video.md, call 1).
@@ -6103,7 +6111,7 @@ function LayoutPicker({ cat, arch, themeIdx, artistName, identity, tiers, email,
                   autoMax={210} radius={6}
                   vm={sectionVm({
                     themeIdx, cat, arch: i, c: content,
-                    artistName, identity, tiers, email, Z: SIZES.desktop, mob: false, navSections,
+                    artistName, identity, tiers, email, Z: SIZES.desktop, mob: false, navSections, secNo,
                   })}
                 />
               </span>
@@ -6624,7 +6632,7 @@ function PublishedPage({ themeIdx, sections: all, artistName, win, frameW }) {
       themeIdx, cat: sec.cat, arch: sec.arch, c: sec.c,
       artistName, identity, tiers, email, Z, mob: key === 'mobile', live: true, embeds, navSections,
       column: inColumns.get(i), realMap: true, today, page: pageDesignOf(sections, T.name),
-      above: sections[i - 1]?.cat, below: sections[i + 1]?.cat,
+      above: sections[i - 1]?.cat, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
       // a phone narrower than the 390 frame (plans/header-fit.md)
       pageW: key !== 'desktop' && w < canvasW ? w : undefined,
     })} />
@@ -8646,7 +8654,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
     const down = canMove(arr, sec.id, 1)
     const isHeader = sec.cat === 'header'
     return {
-      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[i - 1]?.cat, below: arr[i + 1]?.cat }),
+      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[i - 1]?.cat, below: arr[i + 1]?.cat, secNo: eyebrowNo(arr, i, T.name) }),
       layoutLabel: isHeader
         ? headerLayoutLabel(T.name, sec.arch)
         : layoutLabel(sec.cat, T.name, layoutChoices(sec.cat, T.name).includes(sec.arch) ? sec.arch : pageLayout(sec.cat, sec.arch, T.name)),

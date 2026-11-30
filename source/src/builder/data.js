@@ -2471,6 +2471,27 @@ export const repCountWord = (themeName, design) => (themeName === 'Backline' && 
 export const GALLERY_KICKER = ''
 export const GALLERY_BACK_LABEL = 'Back to beginning'
 
+// Backline's layout-1 section eyebrows (JP-196, user call, 2026-11-30): `NN ┈┈ WORDS` over the head. One row per category that
+// DRAWS one: `k` the field its words come from, `no` the frame's own number (for a caller with no page: the add composer's
+// thumbnails, the harness) and `seed` the frame's words, the bio's composed from the artist's name. The gallery's words are its
+// `kicker`, seeded here for Backline's layout 1 alone (GALLERY_KICKER stays empty for every other reader, layout 4 included).
+// A category joins the count by joining this table, so the page's numbers never skip.
+export const EYEBROWS = {
+  bio: { k: 'eyebrow', no: 1, seed: (name) => `${initialsOf(name)} bio` },
+  media: { k: 'eyebrow', no: 2, seed: () => 'Top tracks' },
+  gallery: { k: 'kicker', no: 3, seed: () => 'Media' },
+}
+export const eyebrowOf = (cat, themeName, design) => (themeName === 'Backline' && design === 0 ? EYEBROWS[cat] : undefined)
+// Whether a page section draws its eyebrow: one of the table's, on design 0, its words not emptied (an absent key is the seed).
+const drawsEyebrow = (sec, themeName) => {
+  const e = eyebrowOf(sec.cat, themeName, designOf(sec.cat, sec.arch, themeName))
+  const v = e && sec.c?.[e.k]
+  return !!e && (v === undefined || String(v).trim() !== '')
+}
+// The number the section at index `at` prints, by page order: one more than the sections above it that draw an eyebrow. It does
+// not ask whether that section draws one itself, so the layout picker can number a layout the section is not on yet.
+export const eyebrowNo = (sections, at, themeName) => sections.slice(0, at).filter((sec) => drawsEyebrow(sec, themeName)).length + 1
+
 // Pricing — the packages beside the section's filter row, and the seed for
 // FIELDS.pricing's structured editor: used whenever the section carries no
 // `tiers` key of its own. Already the row shape TiersField writes, GIGS-style,
@@ -3612,6 +3633,12 @@ export const FIELDS = {
   ],
   bio: [
     { k: 'image',     l: 'Photo', type: 'image', aspect: [4, 5], hint: "Fills the bio's portrait card." },
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). No `d`: the seed is composed from the name (`KM bio`), in sectionVm and fieldSeed.
+    // 19 (limits.mjs bio --themes=8 --designs=0 --extra-lines=eyebrow, 2026-11-30): 390 binds, on two lines short of the `001` chip's
+    // seat (11 would hold one). The row is out of flow there, so the second line moves nothing.
+    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], '*': [] }, chars: 19,
+      hint: 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
+          + 'section’s place on the page. Left empty, neither is drawn.' },
     // Caps: plans/char-limits.md, session 2. Where 1440 stacks the heading a
     // word a line (Lime's, Editorial's and Pop's layout 1, Pop's layout 4), the
     // head is fitted to its widest word (session 12) and may shrink to 75% of
@@ -3711,6 +3738,10 @@ export const FIELDS = {
   // one until a visitor picks another — and a second copy of that, editable
   // apart from the list, could only ever contradict it.
   media: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 26: one line at 390, in the head's measure.
+    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0], '*': [] }, chars: 26,
+      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     // A column's floor is its longest seeded row (session 3): Manchester at 3am
     // (17) and Live at the Deaf Institute · 7:01 (33), which the frames draw.
     { k: 'tracks',  l: 'Tracks', type: 'tracks', max: 8,
@@ -4103,8 +4134,11 @@ export const FIELDS = {
       hint: 'One per tile. Layout 1 shows the highlighted one in its viewer; layouts 2 and 4 show it as the large photo beside the others.' },
     // JP-120 (gallery): the eyebrow over the heading, the frames' word, uncased.
     { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: [0, 3],
-      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [41, null, null, 51], Paperback: [25, null, null, 39], Headliner: [45, null, null, 51], Backline: [41, null, null, 51], '*': [55, null, null, 51] },
-      hint: 'A small line over the heading. Empty by default; type one to show it.' },
+      // Backline's layout 1 re-measured beside the section number (JP-196, 2026-11-30): 39, 390 binding (41 with the rule alone).
+      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [41, null, null, 51], Paperback: [25, null, null, 39], Headliner: [45, null, null, 51], Backline: [39, null, null, 51], '*': [55, null, null, 51] },
+      hint: { '*': 'A small line over the heading. Empty by default; type one to show it.',
+        Backline: 'The words beside the section number over the heading in layout 1 (“Media”). The number follows the section’s '
+          + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.' } },
     { k: 'heading', l: 'Heading', d: 'See us in action',
       chars: { Retro: [20, 27, 18, 24], Lime: [19, 26, 18, 23], Grunge: [29, 26, 23, 24], Editorial: [16, 26, 11, 20],
         Pop: [16, 27, 15, 20], Lattice: [16, 27, 15, 20], Paperback: [16, 23, 15, 20],
@@ -4850,6 +4884,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
     : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
+    : eyebrowOf(cat, themeName, design)?.k === f.k ? eyebrowOf(cat, themeName, design).seed(artistName)
     : f.k === 'email' && cat === 'calendar' ? email
     : f.k === 'heading' && cat === 'form' && design === 2 ? formHeading3(artistName)
     : f.k === 'heading' && design === 2 && HEADING_3[cat] ? HEADING_3[cat]
