@@ -26,3 +26,9 @@ open: the Hero closed-menu images in the ticket were not seen; Stacked's 768 sea
 Editorial (layouts 1 and 4) and Pop (layout 4); its padding stays, so both controls keep their seats. The `fill` prop is gone; a
 `glass` prop marks Pop's layout-1 hero, the one translucent layer left (not in the ticket). Layout 4's Editorial / Pop hamburger now
 inks in `s.onScheme[1].bg` (the old capsule's cream / white), since the old dark ink would sit on the photograph.
+
+## 2026-11-30 — Backline's layout 1 is an exception (Backline QA round 3, JP-193 · JP-194)
+User call: match Backline's frames. Its layout 1 draws the name as a wordmark on the left and, at desktop, the links
+inline; at 768 and 390 the menu button stands **on the right**, after Book Now (kept at 390, where the frame draws none).
+Where the links don't fit at desktop, the button stands there too. The open menu's X is on the right to match. No other
+template or layout changes. Record: `notes/templates.md`, *Backline*, *The header*; `backline/qa-round-3.md`, session 1.

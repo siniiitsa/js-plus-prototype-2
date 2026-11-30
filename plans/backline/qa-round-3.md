@@ -39,6 +39,45 @@ values that change are computed; each new field gets `FIELDS`, `cv()`, markup, a
 
 ## Session 1: header (JP-193, JP-194)
 
+**Done 2026-11-30.** Both gates passed; no question went back to the user. The full record is `notes/templates.md`,
+*Backline*, *The header*. The brief below is as approved.
+
+**Corrections to the brief**
+- The wordmark is **30 / 27 / 25** frame px, not "48, tracked −2.16": the three text nodes are 165.67, 149.09 and 138.06 wide,
+  each 11 cells of 0.502 em. So it is 138 wide at 390, not 135.
+- Its dot is olive at 1440 and mustard at 768 and 390, as the `h1`'s is.
+
+**Gates**
+- (a) The nine seeded links fit inline **at the frame's own spacing**, centred: published at 1180, 1440 and 1900, and on the
+  editor canvas at windows 1440 (row 1014) and 1560 (1100).
+- (b) At 390 the wordmark keeps 25 beside Book Now and the button.
+
+**Settled** (open to the user's change)
+- `backlineNavFit` (`data.js`) → `vm.blNav`. Spacing tightens from 32 / 32 (between links / clear of wordmark and pill) to
+  18 / 24; the wordmark's floor is 18 at desktop and 16 narrow; 16 clear of the pill where there are no links.
+- Nine links stay inline for a name of up to about 42 characters; a longer one gets the menu button at desktop. At the
+  67 cap, 768 shows about 63 characters and 390 about 17, then `…` with no dot. **The Title cap is still 67.**
+- **A very wide button label:** the name yields, never the pill. It keeps at least four characters, set under the floor if it
+  must. Only a pathological label gets there (sixteen `W`s at 390: `Kai…` at 13); *Book a Free Call* leaves the seeded name
+  whole at 18.6.
+- The open menu at layout 1 has Book Now and the X on the right and **no wordmark** (the brief asked only for the X's side).
+- No nav section on the page: no button at desktop; 768 and 390 keep it, as before.
+- `header.cta1` stays in `INLINE_OFF`: the canvas toolbar still covers the pill at desktop, and the ledger is per design.
+
+**Checks** (baseline `c6c61e1`)
+- Fit rule in node: 38,592 combinations of width, name length (1–67), button label (1–16) and link set; none outruns the row.
+- Digest, `header,footer` canvas and `header` live, themes 0–8: only theme 8's header layout 1 differs (and `arch` 4, which
+  folds onto it), and every changed row is in the bar. Themes 0–7 and Backline's layouts 2–4: no difference.
+- Open menu, all nine templates' layouts 1–4 bar Backline's 1, three widths: 105 compared, 0 differ.
+- Published tab (real app), 1900 / 1440 / 1180 / 768 / 390, in five cases (seeded; Minimal; two nav sections; `Al`; 67
+  characters): no overlap, no sideways scroll, every link scrolls to its section, the X where the button was; no page error.
+- `limits.mjs header --themes=8 --designs=0 --check --upright --extra-lines=releaseTitle`: 0 failing (without
+  `--extra-lines` the ticket's title fails the same way on the baseline). `--seeds`: 0 over.
+- `inline-probe --cat header` 1440 and 768: PASS (a click on the wordmark opens Title). `focus-probe --prime` both widths:
+  PASS (Title's box is the `h1`). `photo-probe --cat header` `--check`, `--blank`, `--drop`: PASS; the photo's open sample
+  points fall from 111 to 103 of 143 at 1440 and 105 to 102 of 142 at 768, under the new words.
+- Not run here: the root `index.html` build (the sweep's).
+
 Read `notes/nav.md`, `notes/templates.md` (*Backline*, *The header*), `../header-nav.md` and `../header-fit.md`. Frames:
 `1:5543` / `1:17365` / `1:18699`. Gate everything on Backline **and** design 0. `HeaderV1`–`V3` keep `NavBar`.
 

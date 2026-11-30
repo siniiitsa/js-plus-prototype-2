@@ -1085,6 +1085,10 @@ function NavMenu({ s, color, menu }) {
 // artist's links in a column. The hero's bar is hidden while it is open.
 function MenuPanel({ s, menu }) {
   const [ground, ink] = menuColours(s)
+  // Backline's layout 1 keeps its menu button on the right (JP-194), so its panel's row does too: Book Now and the X where the
+  // bar's pill and button stand, at the bar's own gutter. Every other layout and template: the X left, the pill right.
+  const bl = s.backline && s.v0 ? s.blNav : null
+  const blDev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   return (
     <div style={{
       background: ground, color: ink, position: 'relative', zIndex: 3,
@@ -1096,18 +1100,21 @@ function MenuPanel({ s, menu }) {
       ...(s.v2 || s.v3 ? { margin: `calc(-1 * ${s.padY}) calc(-1 * ${s.padX}) ${s.padY}` } : null),
       ...col('24px', {
         alignItems: 'flex-start',
-        padding: s.v1 ? (s.mob ? '20px 16px 24px' : '24px 30px 30px') : `24px ${s.mob ? '20px' : s.padX} 30px`,
+        padding: bl ? '0 0 30px' : s.v1 ? (s.mob ? '20px 16px 24px' : '24px 30px 30px') : `24px ${s.mob ? '20px' : s.padX} 30px`,
+        ...(bl && { gap: '8px' }),
       }),
     }}>
-      <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
-        <span onClick={menu.toggle} style={{ display: 'flex', cursor: 'pointer' }}>
-          <X size={26} style={{ flex: 'none' }} />
-        </span>
-        {s.paperback ? <PaperbackPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-          : s.headliner ? <HeadlinerPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-          : s.backline ? <BacklinePill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-          : s.lattice ? <BracketButton s={s} to={s.bookTo} ink={ink} /> : <BookPill s={s} to={s.bookTo} />}
-      </div>
+      {bl ? <BacklineMenuRow s={s} menu={menu} P={BACKLINE_HERO[blDev]} pillGap={bl.pillGap} /> : (
+        <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
+          <span onClick={menu.toggle} style={{ display: 'flex', cursor: 'pointer' }}>
+            <X size={26} style={{ flex: 'none' }} />
+          </span>
+          {s.paperback ? <PaperbackPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+            : s.headliner ? <HeadlinerPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+            : s.backline ? <BacklinePill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+            : s.lattice ? <BracketButton s={s} to={s.bookTo} ink={ink} /> : <BookPill s={s} to={s.bookTo} />}
+        </div>
+      )}
       {s.paperback ? (
         // The frames' nav pills (1:2380): white, 44 tall, Figtree Bold 16, 6 apart, wrapping.
         <nav onClick={menu.toggle} style={row('6px', { flexWrap: 'wrap', alignItems: 'flex-start' })}>
@@ -1121,7 +1128,10 @@ function MenuPanel({ s, menu }) {
         </nav>
       ) : s.backline ? (
         // The typewriter face, lower-case, as the frames set the footer's links (TT2020 17, tracked -0.045em), at 1.7 x their size (no frame draws this menu).
-        <nav onClick={menu.toggle} style={col('14px', { alignItems: 'flex-start' })}>
+        <nav onClick={menu.toggle} style={col('14px', {
+          alignItems: 'flex-start',
+          paddingLeft: bl ? `calc(${s.surplus} + ${(BACKLINE_HERO[blDev].gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)` : undefined,
+        })}>
           {s.navLinks.map((l) => (
             <a key={l.label} href={navHref(s, l.to)} style={{
               color: ink, cursor: 'pointer', textDecoration: 'none', fontFamily: s.display, fontWeight: 400, fontSize: `calc(${s.bodyLg} * 1.7)`,
@@ -2406,10 +2416,11 @@ function HeadlinerPill({ s, label, to, ext, u, bg = s.onScheme[1].activeBg, ink 
 
 // The hamburger (1:15273): three 2px bars 20 wide and 6 apart in a 26 glyph in a 46 button; the button stands left of the gutter
 // by the 13px the bars sit in from it, so the ink starts on the gutter (the standing rule puts it left, where the frames' wordmark is).
-function HeadlinerBurger({ color, menu, u }) {
+// `style` is spread last: Backline's layout 1 stands the same button right of Book Now, its box flush with the right gutter.
+function HeadlinerBurger({ color, menu, u, style }) {
   return (
     <span onClick={menu?.toggle} style={{
-      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), marginLeft: `-${u(13)}`,
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), marginLeft: `-${u(13)}`, ...style,
     }}>
       <svg aria-hidden viewBox="0 0 26 26" fill="none" style={{ display: 'block', width: u(26), height: u(26) }}>
         <path d="M3 7H23M3 13H23M3 19H23" stroke={color} strokeWidth="2" strokeLinecap="square" />
@@ -2544,15 +2555,66 @@ function HeadlinerHero({ s, menu }) {
   )
 }
 
+// The template's dot after the name (the h1's and the wordmark's): a cell of the face's own advance, the disc 0.134em on the
+// baseline, drawn not typed, so there is no text for the title's slot to miss.
+function BacklineDot({ colour }) {
+  return (
+    <span aria-hidden style={{
+      display: 'inline-block', width: '0.547em', height: '0.134em', marginRight: '-0.045em',
+      backgroundImage: `radial-gradient(circle closest-side, ${colour} 96%, transparent 100%)`, backgroundSize: '0.134em 0.134em',
+      backgroundPosition: 'center', backgroundRepeat: 'no-repeat',
+    }} />
+  )
+}
+
+// The open menu's top row at layout 1 (`MenuPanel`): Book Now and the X where the bar's pill and menu button stand. Its own
+// stage, as wide as the hero's, so `u` puts them there at any window width.
+function BacklineMenuRow({ s, menu, P, pillGap }) {
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  return (
+    <div style={{ alignSelf: 'stretch', padding: `0 ${s.surplus}` }}>
+      <div style={{ containerType: 'inline-size' }}>
+        <div style={row(u(pillGap), { justifyContent: 'flex-end', padding: `${u(BL_BAR_TOP)} ${u(P.gut)} 0` })}>
+          <BacklinePill s={s} to={s.bookTo} u={u} />
+          <span onClick={menu.toggle} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
+            <X style={{ width: u(26), height: u(26) }} />
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// The bar's wordmark (frames 1:5550 · 1:17372 · 1:18705): the header's Title again, lower-case TT2020 at 30 / 27 / 25 with the
+// template's dot. The size and a long name's cut are the vm's (`blNav.mark`); a cut name drops the dot with its tail. The box
+// may shrink and clips, so a name in a face the sum does not know (anything TT2020 lacks) cannot run under the pill. `lift` is
+// JP-177's: the 768 and 390 frames set this text node over its box too.
+function BacklineWordmark({ s, fit, u, dot, ink, lift }) {
+  return (
+    <span style={{
+      flex: '0 1 auto', justifySelf: 'start', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', fontFamily: s.display, fontWeight: 400,
+      paddingRight: '0.045em', // the dot's cell stands out past its tracked advance by the tracking, and the box clips
+      fontSize: u(fit.size), lineHeight: 1.2, letterSpacing: BL_TRACK, textTransform: 'lowercase', color: ink,
+      position: lift ? 'relative' : undefined, top: lift ? `-${lift}em` : undefined,
+    }}>
+      {fit.cut ? fit.text : s.brand}
+      {!fit.cut && <BacklineDot colour={dot} />}
+    </span>
+  )
+}
+
 // Backline · layout 1 (plans/backline/layout-1.md, section 1; frames 1:5543 · 1:17365 · 1:18699, 975.30 / 914.44 / 880 tall): an own tree,
-// hookless, so it stands at `HeaderV0`'s head. A photograph under an olive wash and a two-gradient scrim, the bar (the hamburger left
-// and Book Now right, the standing rule), the name in TT2020 with the template's dot, the six notched chips, and a torn paper foot.
+// hookless, so it stands at `HeaderV0`'s head. A photograph under an olive wash and a two-gradient scrim, the bar (the name, the links
+// at desktop, Book Now, and the menu button on the right at the narrow widths: QA round 3, the header-nav rule's exception), the name
+// in TT2020 with the template's dot, the six notched chips, and a torn paper foot.
 // The stage pattern: a `containerType: inline-size` stage, `u(v)` turning a frame px into cqw of it, the frame's numbers verbatim at every
 // width (desktop is the frame x 0.82 on the 1180 canvas by that alone). The photograph, wash, scrim and tear hang off the root, not the
 // stage, so a published window wider than the frame carries them to its edges.
 //
-// Not drawn (call 1 A, 2026-11-24): the wordmark and six inline links. The rest of that call's header list is drawn since 2026-11-27:
-// the release ticket (call 2), and the next-stop line, the polaroid avatar and the act type and location beside it (JP-175, JP-176).
+// All of call 1 A's header list is drawn by now: the release ticket (call 2), the next-stop line, the polaroid avatar and the act type and
+// location beside it (JP-175, JP-176, 2026-11-27), and the wordmark and inline links (JP-193, 2026-11-30). The frames draw six links
+// where the page has up to nine, and no Book Now at 390: every section keeps its link (JP-033), and the phone keeps the button, the
+// hero's only booking control (user calls, 2026-11-30).
 // `foot` is the chip row's foot above the hero's foot (136 / 109 / 82, read off the three frames: the name's box ends 18 above the chips and
 // the stack is anchored at the foot, so a longer name grows upward). The ticket and the polaroid's row lead that stack, so at the seed both
 // stand on the frames' own spots and a longer name or more chips push them up rather than run under them. The ticket's foot is
@@ -2567,6 +2629,7 @@ const BACKLINE_HERO = {
   tablet: { fw: 768, h: 914.4375, gut: 26.11, foot: 109, name: 125, lift: 0.0635, ticket: { w: 460, gap: 114, title: 34, eyebrow: 13, tape: 174.8, side: 'flex-start' } },
   mobile: { fw: 390, h: 880, gut: 24, foot: 82, name: 61, lift: 0.0635, ticket: { w: 342, gap: 125, title: 31, eyebrow: 12, tape: 130, side: 'flex-start' } },
 }
+const BL_BAR_TOP = 17     // the bar's 46 row in its 80: the pill's and the menu button's top, and the open panel's X
 const BL_STACK_GAP = 18   // the name's box over the chips, and the polaroid's row over the name's
 const BL_FACE_H = 96      // the polaroid, and so the least its row stands
 const BL_STUB = 112       // the ticket's stub, its right-hand 112
@@ -2686,6 +2749,7 @@ function BacklineHero({ s, menu }) {
   const title = s.heroTitle || ''
   const cut = title.lastIndexOf(' ') + 1   // the last word stands with the dot, in one nowrap run (a break may not strand the dot)
   const dot = dev === 'desktop' ? tok.bg : tok.activeBg
+  const nav = s.blNav
   const nameStyle = {
     margin: 0, fontFamily: s.display, fontWeight: 400, color: cream, textTransform: 'lowercase',
     fontSize: fitSz(s, u(P.name), s.dispXl), lineHeight: BL_NAME_LH, letterSpacing: BL_TRACK,
@@ -2716,13 +2780,30 @@ function BacklineHero({ s, menu }) {
             style={dev === 'desktop' ? undefined : { width: u(1440), maxWidth: 'none' }}
           />
         </div>
-        {/* the bar */}
+        {/* the bar (QA round 3, JP-193 · JP-194): the name, the links at desktop, Book Now, and the menu button on the right wherever
+            the links are not inline. `vm.blNav` is the whole fit (`backlineNavFit`, data.js). Links centred on the page take a
+            `1fr auto 1fr` grid; else they take the middle of what the name and the pill leave. */}
         <div style={{
-          position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(17), ...row('0px', { justifyContent: 'space-between' }),
+          position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(BL_BAR_TOP), height: u(46),
+          ...(nav.centre ? { display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }
+            : row('0px', { justifyContent: 'space-between' })),
           visibility: menu?.open ? 'hidden' : undefined, zIndex: 4,
         }}>
-          <HeadlinerBurger color={cream} menu={menu} u={u} />
-          <BacklinePill s={s} to={s.bookTo} u={u} />
+          <BacklineWordmark s={s} fit={nav.mark} u={u} dot={dot} ink={cream} lift={P.lift} />
+          {nav.links && (
+            <nav style={row(u(nav.gap), nav.centre ? undefined : { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
+              {s.navLinks.map((l) => (
+                <a key={l.label} href={navHref(s, l.to)} style={{
+                  flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 700, fontSize: u(14), lineHeight: 'normal',
+                  letterSpacing: '0.06em', textTransform: 'uppercase', color: cream, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+                }}>{l.label}</a>
+              ))}
+            </nav>
+          )}
+          <div style={row(u(nav.pillGap), { flex: 'none', justifySelf: 'end' })}>
+            <BacklinePill s={s} to={s.bookTo} u={u} />
+            {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} style={{ marginLeft: 0 }} />}
+          </div>
         </div>
         {/* the next stop (JP-175), as wide as its words, so the photograph beside it still takes a click */}
         {s.nextStop && (
@@ -2744,12 +2825,7 @@ function BacklineHero({ s, menu }) {
             {title.slice(0, cut)}
             <span style={{ whiteSpace: 'nowrap' }}>
               {title.slice(cut)}
-              {/* the template's dot: a cell of the face's own advance, the disc 0.134em on the baseline, drawn not typed (no text for the title's slot to miss) */}
-              <span aria-hidden style={{
-                display: 'inline-block', width: '0.547em', height: '0.134em', marginRight: '-0.045em',
-                backgroundImage: `radial-gradient(circle closest-side, ${dot} 96%, transparent 100%)`, backgroundSize: '0.134em 0.134em',
-                backgroundPosition: 'center', backgroundRepeat: 'no-repeat',
-              }} />
+              <BacklineDot colour={dot} />
             </span>
           </h1>
           {s.showTags === 'show' && (

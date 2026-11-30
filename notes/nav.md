@@ -7,6 +7,11 @@
 > below are **history**: the code is gone. What still holds: anchors and `navHref()`, labels, `navMode`
 > (its default is now *Follow my sections* at every layout; Minimal stays pickable) and Retro's layouts
 > 5 and 6, which keep `NavLinks`.
+>
+> **One exception since 2026-11-30 (JP-193 · JP-194): Backline's layout 1** draws the name's wordmark and, at desktop, the
+> links inline again, with the menu button on the right wherever they are not. Its fit is `backlineNavFit` / `vm.blNav`,
+> a new rule, not a revival of `navFits` (`notes/templates.md`, *Backline*, *The header*). Its links go through
+> `navHref()` and the same delegated listener as every other nav link.
 
 Moved word for word out of `CLAUDE.md`'s *Intentional limits — not bugs* on 2026-09-30, so it
 loads only when a session works on it. "Above" and "below" may point into `CLAUDE.md` or

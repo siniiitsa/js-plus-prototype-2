@@ -1379,6 +1379,88 @@ export const antonEms = (text, track = 0.02) =>
 export const TT2020_ADVANCE = 0.547
 export const ttEms = (text, track = -0.045) => [...String(text)].length * (TT2020_ADVANCE + track)
 
+// Archivo Backline's capitals in em (`WEIGHT=700 node scripts/ems-table.mjs 'Archivo Backline'`), untracked. No kerning table:
+// the capitals' pairs are nearly all negative, so a sum without them lands over a measured label (the safe side for a fit).
+// "ABOUT" tracked 0.06 em sums to 43.85 at 14 px, where the frame's is 43.86.
+const ARCHIVO_BL_EM = {
+  0: 0.476, 1: 0.437, 2: 0.474, 3: 0.476, 4: 0.467, 5: 0.479, 6: 0.476, 7: 0.446, 8: 0.469, 9: 0.476,
+  A: 0.562, B: 0.557, C: 0.579, D: 0.581, E: 0.527, F: 0.469, G: 0.619, H: 0.586, I: 0.254, J: 0.474, K: 0.574, L: 0.463,
+  M: 0.731, N: 0.588, O: 0.623, P: 0.538, Q: 0.623, R: 0.572, S: 0.524, T: 0.512, U: 0.578, V: 0.54, W: 0.78, X: 0.556,
+  Y: 0.554, Z: 0.523, ' ': 0.147, '!': 0.269, '"': 0.381, '#': 0.512, '&': 0.598, "'": 0.211, '(': 0.354, ')': 0.354,
+  '+': 0.545, ',': 0.24, '-': 0.272, '.': 0.24, '/': 0.278, ':': 0.26, '?': 0.472, '·': 0.252, '–': 0.375, '—': 0.75,
+  '‘': 0.223, '’': 0.223, '“': 0.386, '”': 0.386,
+}
+// An accented capital takes its base letter's advance; anything else unlisted takes the widest, W's.
+export const archivoBlEms = (text, track = 0.06) =>
+  [...String(text).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '')]
+    .reduce((w, ch) => w + (ARCHIVO_BL_EM[ch] ?? 0.78) + track, 0)
+
+// Backline's layout-1 header bar: the name's wordmark, the artist's links inline at desktop, and Book Now (with the menu button
+// right of it wherever the links are not inline) (QA round 3, JP-193 · JP-194, user call, 2026-11-30; frames 1:5549 · 1:17371 ·
+// 1:18704). `EncoreSection` has no effect to measure with, so the fit is arithmetic, here, in **frame** px (the stage sets them in
+// cqw, so one sum holds at every canvas and window width). The wordmark is TT2020, monospaced, so its width is exact: a cell a
+// character and one for the drawn dot. The links and the pill's label are summed off the table above, 1% over.
+const BL_NAV = {
+  desktop: { W: 1440 - 2 * 48.96, mark: 30, floor: 18 },
+  tablet: { W: 768 - 2 * 26.11, mark: 27, floor: 16 },
+  mobile: { W: 390 - 2 * 24, mark: 25, floor: 16 },
+}
+const BL_NAV_BOX = {
+  link: 14,           // the links' and the pill label's type
+  gap: 32, gapMin: 18,     // text to text between links: the frame's, and as tight as they go
+  clear: 32, clearMin: 24, // from the links to the wordmark and to the pill
+  pill: 2 * 19.84 + 2,     // the pill less its label: its padding and 1 px border
+  burger: 46, burgerGap: 15.44, // the menu button's box, and what the 768 frame leaves between it and the pill
+  markClear: 16,           // the least between the wordmark and the pill where no links stand between them
+  stem: 4,                 // the fewest characters a cut name keeps before its …
+}
+// → { inline, links, centre, gap, pillGap, mark: { size, text, cut } }. `inline`: no menu button (the links, if the page has any, stand in
+// the bar). In order: the frame's spacing; tighter gaps; a smaller wordmark; then no inline links and the menu button. Without
+// links in the bar the name keeps its size while it fits, shrinks to the floor, then ends with `…` (and its dot goes). A pill label
+// so long that even a four-letter stem would not fit at the floor takes the stem under the floor: the name yields, never the pill.
+export function backlineNavFit({ dev, name, links, cta }) {
+  const F = BL_NAV[dev]
+  const B = BL_NAV_BOX
+  const cell = TT2020_ADVANCE - 0.045
+  const chars = [...String(name)]
+  const cells = chars.length + 1
+  const full = cells * cell * F.mark
+  const est = (t) => archivoBlEms(t) * B.link * 1.01
+  const pill = est(cta) + B.pill
+  const whole = (size) => ({ size: +size.toFixed(3), text: String(name), cut: false })
+  if (dev === 'desktop' && links.length) {
+    const text = links.reduce((w, l) => w + est(l), 0)
+    const gaps = links.length - 1
+    // what the wordmark may take at a spacing `t` of the way from the frame's (0) to the tightest (1)
+    const at = (t) => {
+      const gap = B.gap - t * (B.gap - B.gapMin)
+      const clear = B.clear - t * (B.clear - B.clearMin)
+      const wide = text + gap * gaps
+      return { gap, clear, wide, room: F.W - pill - 2 * clear - wide }
+    }
+    const loose = at(0)
+    const tight = at(1)
+    const t = loose.room >= full ? 0 : tight.room >= full ? (full - loose.room) / (tight.room - loose.room) : 1
+    const fit = at(t)
+    const size = Math.min(F.mark, fit.room / (cells * cell))
+    if (size >= F.floor - 1e-9) {
+      // centred on the page where both sides leave the room, else in the space between the wordmark and the pill
+      const side = (F.W - fit.wide) / 2
+      const centre = side >= Math.max(cells * cell * size, pill) + fit.clear
+      return { inline: true, links: true, centre, gap: +fit.gap.toFixed(3), pillGap: B.burgerGap, mark: whole(size) }
+    }
+  }
+  const inline = dev === 'desktop' && !links.length
+  const room = Math.max(0, F.W - pill - B.markClear - (inline ? 0 : B.burger + B.burgerGap))
+  const bar = { inline, links: false, centre: false, gap: 0, pillGap: B.burgerGap }
+  if (cells * cell * F.floor <= room) return { ...bar, mark: whole(Math.min(F.mark, room / (cells * cell))) }
+  const keep = Math.max(B.stem, Math.floor(room / (cell * F.floor) + 1e-9) - 1)
+  // a name no longer than the stem is never cut: it takes the size that fits it
+  if (keep >= chars.length) return { ...bar, mark: whole(room / (cells * cell)) }
+  const text = `${chars.slice(0, keep).join('').trimEnd()}…`
+  return { ...bar, mark: { size: +Math.min(F.floor, room / ((keep + 1) * cell)).toFixed(3), text, cut: true } }
+}
+
 // Gloock's, at its one weight (400) — Editorial's display and label face,
 // standing in for the caps-only Fisterra Fora, so set in caps as well. Read
 // off the rendered DOM (spans at 1000px in the loaded face, untracked: Sienna

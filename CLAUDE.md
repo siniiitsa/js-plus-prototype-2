@@ -170,8 +170,11 @@ mutated through a single `patch()` helper.
   rail; layout 3 no location. `FIELDS.header` `kicker` / `location` / `subtitle` / `cta2` therefore read
   only Retro's layouts 3, 5 and 6 (`in: { Retro: […], '*': [] }`; a template an `in` object does not name
   *reads* the field), the shared ones still hosted by the bio, calendar and form, with `INLINE_OFF` rows for
-  every design that stopped drawing them. **Backline's layout 1 is the one exception** (JP-176, user call,
-  2026-11-27): it prints both beside its polaroid, so `kicker` and `location` carry `Backline: [0]`. `navModeDefault` is *Follow my sections* at every layout (Minimal
+  every design that stopped drawing them. **Backline's layout 1 is the exception twice over.** It prints both beside its polaroid (JP-176, user call,
+  2026-11-27), so `kicker` and `location` carry `Backline: [0]`. **And its bar matches its frames** (JP-193 · JP-194, user call,
+  2026-11-30): the name as a wordmark, the links inline at desktop, and the menu button **on the right**, after Book Now, at 768 and 390
+  (and at desktop where the links don't fit); its open menu's X is on the right too. The fit is arithmetic in `data.js`
+  (`backlineNavFit` → `vm.blNav`; `notes/templates.md`, *Backline*, *The header*). `navModeDefault` is *Follow my sections* at every layout (Minimal
   stays pickable), and `vm.navFits` / `vm.navNameFit` are gone. **The badge has three states**: the header's
   `badgeMode` (`'rotating'` default, `'static'`, `'hidden'`) replaces its `showBadge`; `sectionVm` folds it
   into `vm.showBadge` (so every existing reader holds) and `vm.badgeSpin`, which `SealBadge` reads to drop
@@ -681,8 +684,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   (`blNotchMask` on a turned box, `backlineNotch` on a chip) with stamps, barcodes and hand marks. **The art carries no words
   the artist did not type** (session 0, call 1 A: a line with no field is **not drawn**). **QA round 2 reopened the call**
   (JP-174…JP-192, `plans/backline/qa-fixes.md`): the frames' ticket, stamp, setlist and footer lines are now fields, read at
-  layout 1; **still not drawn** are the header's wordmark and six inline links, the numbered section eyebrows with the labels
-  beside them, and pricing's price unit. **The footer's column heads, Social column and guest list are drawn** (JP-189,
+  layout 1; **QA round 3 reopens more** (`plans/backline/qa-round-3.md`; the header's wordmark and inline links are drawn since
+  2026-11-30), and **still not drawn** are the numbered section eyebrows with the labels beside them, and pricing's price unit. **The footer's column heads, Social column and guest list are drawn** (JP-189,
   JP-190: seven fields; the guest list needs the Enquiry Form's address, and the Book pill takes its seat without one). **The hero's LP release
   ticket is drawn** (call 2 reopened after QA, user calls 2026-11-27): six header fields read at Backline's layout 1 alone
   (`RELEASE_BACKLINE`, `LP` and the number included) and a Show / Hide, `vm.release`. **So are its next-stop line and its polaroid
