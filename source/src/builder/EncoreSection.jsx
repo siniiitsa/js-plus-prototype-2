@@ -22315,11 +22315,12 @@ function HeadlinerCalendar({ s, g }) {
 // Backline's layout-1 calendar (1:6558 · 1:18328 · 1:19659), a stage of its own: dark olive under the torn paper head, a tilted, taped paper
 // calendar, then the head over a tilted, notched ticket for the picked day, and under both a dashed rule, the terminal line and the mustard button.
 // The frame's px at all three widths. `cell` is [row, number, the number's top], the weekday row's height beside it; `card` is the padding under the
-// grid; `arrowTop` the squares' top inside the month row.
+// grid; `arrowTop` the squares' top inside the month row. On the ticket, `request` is its top line's type, `pencil` the tilted stamp's [type, width,
+// height, tracking], and `clear` the foot the text keeps under it.
 const BACKLINE_CALENDAR = {
-  desktop: { fw: 1440, top: 151.6, side: 48.96, cols: true, pad: 32, headTop: 32, headH: 47, month: 52, monthTop: 0, arrowTop: 2, week: 34, row: 52, day: 24, dayTop: 12, foot: 32, circle: [71, 3.1975], head: 72, headW: 651, date: 44, dateLh: 41.8, dateLines: 1, sub: 72 },
-  tablet: { fw: 768, top: 90, side: 26.11, cols: false, pad: 24, headTop: 27, headH: 42, month: 42, monthTop: 2, arrowTop: -0.5, week: 34, row: 52, day: 24, dayTop: 10.48, foot: 27, circle: [71, 3.351], head: 48, headW: 716, date: 35, dateLh: 33.25, dateLines: 1, sub: 63 },
-  mobile: { fw: 390, top: 67, side: 24, cols: false, pad: 16, headTop: 22, headH: 42, month: 34, monthTop: 5.5, arrowTop: -0.5, week: 34.61, row: 52.61, day: 22, dayTop: 12.1, foot: 18.34, circle: [71.61, 2.593], head: 38, headW: 342, date: 29, dateLh: 27.55, dateLines: 2, sub: 85, lineW: 188 },
+  desktop: { fw: 1440, top: 151.6, side: 48.96, cols: true, pad: 32, headTop: 32, headH: 47, month: 52, monthTop: 0, arrowTop: 2, week: 34, row: 52, day: 24, dayTop: 12, foot: 32, circle: [71, 3.1975], head: 72, headW: 651, date: 44, dateLh: 41.8, dateLines: 1, sub: 72, request: 13, pencil: [22, 167, 42, 1.32], clear: 83 },
+  tablet: { fw: 768, top: 90, side: 26.11, cols: false, pad: 24, headTop: 27, headH: 42, month: 42, monthTop: 2, arrowTop: -0.5, week: 34, row: 52, day: 24, dayTop: 10.48, foot: 27, circle: [71, 3.351], head: 48, headW: 716, date: 35, dateLh: 33.25, dateLines: 1, sub: 63, request: 13, pencil: [22, 167, 42, 1.32], clear: 83 },
+  mobile: { fw: 390, top: 67, side: 24, cols: false, pad: 16, headTop: 22, headH: 42, month: 34, monthTop: 5.5, arrowTop: -0.5, week: 34.61, row: 52.61, day: 22, dayTop: 12.1, foot: 18.34, circle: [71.61, 2.593], head: 38, headW: 342, date: 29, dateLh: 27.55, dateLines: 2, sub: 85, request: 12, pencil: [20, 154.59, 40, 1.2], clear: 80, lineW: 188 },
 }
 const BL_CAL_RULE = 'rgba(35, 36, 15, 0.22)'   // the dashed rules between the weeks (the frame's literal)
 function BacklineCalendar({ s, g }) {
@@ -22431,19 +22432,43 @@ function BacklineCalendar({ s, g }) {
     }}>{lead}{!!tail && <span style={{ color: mustard }}>{tail}</span>}</h2>
   ) : null
 
-  // The ticket: turned 2.5 degrees, its corners bitten by the mask and its shadows on the wrapper so they follow the bites. It prints the picked day and
-  // the town (the header's); the frame's `BOOKING REQUEST`, event kind, `PENCILLED IN`, `GIG` and number are not drawn (call 1 A) and their seats are
-  // kept where something is placed against them. With no day picked the date's line is a blank rule to be written on: the prompt stands in the terminal line.
+  // The ticket: turned 2.5 degrees, its corners bitten by the mask and its shadows on the wrapper so they follow the bites. It prints the frame's words
+  // (JP-187, `calTicket`: the top line, the event kind before the header's town, the stub's two labels), each not drawn when emptied; the top line keeps
+  // its 22 so the date does not move up. The number after `noLabel` is the picked day, month then day (`g.hit.no`). With no day picked the words and the
+  // barcode stand, the date's line is a blank rule to be written on (the prompt stands in the terminal line) and no number is drawn.
   // The date is never shrunk: one too long for its line wraps, as the 390 frame's seeded one does, in the 210 the ticket has.
+  const words = s.calTicket ?? {}
+  const small = (size, track, extra) => label(u(size), { lineHeight: u(size * 1.15), letterSpacing: u(track), ...extra })
   const mask = blNotchMask(u(12))
+  const stub = (edge, extra) => ({ position: 'absolute', left: u(6), right: u(6), ...edge, textAlign: 'center', overflowWrap: 'anywhere', ...extra })
+  // The stamp across the ticket's foot is the ticket's sibling, as in the frames: turned 10 degrees back, outside its turn, shadow and notches, and
+  // over it, on one line. Its right edge stands 130 in from the ticket's and its foot 26 up; a phrase too long to stand there gives up that 130 and slides
+  // toward the stub (the empty span shrinks first), and one longer than the seeded 12 characters keeps more of the foot under the text, since the turn
+  // lifts a wider stamp's right end.
+  const [stampType, stampW, stampH, stampTrack] = P.pencil
+  const pencilClear = words.pencilLabel ? P.clear + Math.max(0, words.pencilLabel.length - 12) * 4 : 26
+  const pencil = !!words.pencilLabel && (
+    <div style={{ position: 'absolute', left: u(14), right: u(14), bottom: u(26), display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', pointerEvents: 'none' }}>
+      <div style={{
+        flex: 'none', boxSizing: 'border-box', minWidth: u(stampW), height: u(stampH), padding: `0 ${u(12)}`, display: 'flex', alignItems: 'center',
+        border: `${u(3)} solid ${mustard}`, transform: 'rotate(-10deg)', pointerEvents: 'auto',
+        ...label(u(stampType), { letterSpacing: u(stampTrack), color: mustard, whiteSpace: 'nowrap' }),
+      }}><span>{words.pencilLabel}</span></div>
+      <span aria-hidden style={{ flex: `0 1000 ${u(116)}` }} />
+    </div>
+  )
   const ticket = (
-    <div style={{ position: 'relative', marginTop: u(30), transform: 'rotate(2.5deg)', filter: `drop-shadow(0 ${u(10)} ${u(14)} rgba(35, 36, 15, 0.22)) drop-shadow(0 ${u(1)} ${u(1)} rgba(35, 36, 15, 0.2))` }}>
+    <div style={{ position: 'relative', marginTop: u(30) }}>
+    <div style={{ position: 'relative', transform: 'rotate(2.5deg)', filter: `drop-shadow(0 ${u(10)} ${u(14)} rgba(35, 36, 15, 0.22)) drop-shadow(0 ${u(1)} ${u(1)} rgba(35, 36, 15, 0.2))` }}>
       <div style={{
         position: 'relative', display: 'flex', boxSizing: 'border-box', minHeight: u(210), background: BL_TICKET, color: ink,
         maskImage: mask, maskComposite: 'intersect', WebkitMaskImage: mask, WebkitMaskComposite: 'source-in',
       }}>
         <BacklineGrain src={s.backlineGrain} size={u(192)} tone="paper" opacity={0.5} />
-        <div style={{ position: 'relative', flex: '1 1 0', minWidth: 0, boxSizing: 'border-box', padding: `${u(44)} ${u(26)} ${u(26)}`, ...WRAP_LONG }}>
+        <div style={{ position: 'relative', flex: '1 1 0', minWidth: 0, boxSizing: 'border-box', padding: `${u(22)} ${u(26)} ${u(pencilClear)}`, ...WRAP_LONG }}>
+          <div style={{ minHeight: u(22) }}>
+            {!!words.requestLabel && <div style={small(P.request, 0.72, { paddingBottom: u(8.2), color: olive })}>{words.requestLabel}</div>}
+          </div>
           <div style={{ minHeight: u(P.dateLh * P.dateLines) }}>
             {when ? (
               <div style={display(u(P.date), { lineHeight: P.dateLh / P.date })}>{when.stub}</div>
@@ -22451,12 +22476,28 @@ function BacklineCalendar({ s, g }) {
               <div aria-hidden style={{ height: u(P.dateLh * P.dateLines * 0.86), backgroundImage: `repeating-linear-gradient(90deg, ${BL_PRICE_RULE_INK} 0 ${u(2)}, transparent ${u(2)}, transparent ${u(3)})`, backgroundSize: '100% 1px', backgroundPosition: 'bottom', backgroundRepeat: 'no-repeat' }} />
             )}
           </div>
-          {!!s.location && <div style={label(u(12), { marginTop: u(P.sub - 22 - P.dateLh * P.dateLines), lineHeight: u(13.8) })}>{s.location}</div>}
+          {/* the line runs 20 into the padding before the stub, so the header's seeded town, which carries its country, stays on it at 390; a longer pair wraps, the town whole.
+              14.2, not the frame's 13.8: Archivo's text box is 14 at this size, so a wrapped town's would meet the line above. */}
+          {(!!words.kindLabel || !!s.location) && (
+            <div style={small(12, 0.72, { marginTop: u(P.sub - 22 - P.dateLh * P.dateLines), marginRight: u(-20), lineHeight: u(14.2) })}>
+              {!!words.kindLabel && <span>{words.kindLabel}</span>}
+              {!!words.kindLabel && !!s.location && <span aria-hidden>{' · '}</span>}
+              {!!s.location && <span style={{ display: 'inline-block', maxWidth: '100%' }}>{s.location}</span>}
+            </div>
+          )}
         </div>
         <div style={{ position: 'relative', flex: 'none', width: u(118) }}>
+          {!!words.gigLabel && <div style={stub({ top: u(16) }, small(14, 0.84))}><span>{words.gigLabel}</span></div>}
           <BacklineBarcode ink={ink} size={u(26)} dot dotR={2} style={{ position: 'absolute', left: u(46), top: u(61) }} />
+          {!!words.noLabel && (
+            <div style={stub({ bottom: u(16.5) }, small(10, 0.6))}>
+              <span>{words.noLabel}</span>{!!when?.no && <>{' '}<span>{when.no}</span></>}
+            </div>
+          )}
         </div>
       </div>
+    </div>
+    {pencil}
     </div>
   )
 
@@ -30291,10 +30332,12 @@ function HeadlinerTestimonials({ s, g }) {
 // a 730 minimum, so a longer review grows the section. `fw` the frame, `side` the arrows' gutter, `card` the card's width, `quote` the type and `measure` its box
 // (the card less its padding), `rise` the narrow masters' quote text standing above its box, `tape` each tape's centre in from its side, and `stampX` / `stampY`
 // the stamp's centre in from the card's right and up from its foot (inside the card at 1440, over its foot on the narrow ones, as the masters draw it).
+// `pills` is the widest the centred pill row may be without reaching the stamp's letters (they run 40 out from its centre, the pills' foot standing 40
+// above the card's): a longer pair wraps there instead of printing across them.
 const BACKLINE_TESTI = {
-  desktop: { fw: 1440, side: 48.96, card: 980, quote: 66.24, measure: 868, rise: 0, tape: 177.6, stampX: 84, stampY: 83 },
-  tablet: { fw: 768, side: 26.11, card: 544, quote: 48, measure: 460, rise: 3.05, tape: 125.26, stampX: 42, stampY: 5 },
-  mobile: { fw: 390, side: 24, card: 342, quote: 38, measure: 286, rise: 2.41, tape: 101.03, stampX: 46, stampY: 9 },
+  desktop: { fw: 1440, side: 48.96, card: 980, quote: 66.24, measure: 868, rise: 0, tape: 177.6, stampX: 84, stampY: 83, pills: 736 },
+  tablet: { fw: 768, side: 26.11, card: 544, quote: 48, measure: 460, rise: 3.05, tape: 125.26, stampX: 42, stampY: 5, pills: 420 },
+  mobile: { fw: 390, side: 24, card: 342, quote: 38, measure: 286, rise: 2.41, tape: 101.03, stampX: 46, stampY: 9, pills: 198 },
 }
 // TT2020's advance in ems at the quote's -0.045em (`ttEms`, data.js). The face is monospaced, so a greedy wrap by character count is the browser's own, and the
 // length of the quote's last line is known without measuring: a hyphen or a dash is a break too, as in the browser.
@@ -30362,7 +30405,7 @@ function BacklineTestimonials({ s, g }) {
         )}
         {/* With neither pill the row keeps its 26 under a quote: the card's foot is what the stamp hangs from, and without it a second line of the quote would stand beside the ring. */}
         {(pills || !!text) && (
-          <div style={row(u(8), { flexWrap: 'wrap', justifyContent: 'center', minWidth: 0, minHeight: u(26) })}>
+          <div style={row(u(8), { flexWrap: 'wrap', justifyContent: 'center', alignSelf: 'center', width: '100%', maxWidth: u(P.pills), minWidth: 0, minHeight: u(26) })}>
             {!!r.who && pill(r.who, ink, cream, 0)}
             {!!r.role && pill(r.role, cream, ink, 1)}
           </div>
@@ -30383,8 +30426,9 @@ function BacklineTestimonials({ s, g }) {
     </div>
   ) : review(q)
 
-  // The stamp, turned 14 degrees: the two bare rings and, a hair under their centre, the section's `rating` out of 5 (emptied, the rings stay bare). The rings lie
-  // UNDER the card's copy, so a line or a pill that reaches them prints over the ring and every word stays whole; the frames paint them over the foot of a pill at 390.
+  // The stamp, turned 14 degrees: the two rings with the frame's two phrases round them (JP-188, `testiRing`) and, a hair under their centre, the section's
+  // `rating` out of 5 (emptied, no score). The rings and phrases lie UNDER the card's copy, so a line that reaches them prints over them and every word of
+  // the review stays whole; the frames paint them over the foot of a pill at 390. The pill row is held clear of the phrases (`P.pills`).
   // The score is its own layer over the copy, which never reaches it: under the copy column's box a click at 1440 could not open it on the canvas. It is the
   // frame's 12; past three characters it is 10, or `4.95/5` meets the inner ring on both sides.
   // An emptied list draws none: it would score no review, and the one-line card is too short to hold it.
@@ -30392,7 +30436,9 @@ function BacklineTestimonials({ s, g }) {
   const seat = { position: 'absolute', right: u(P.stampX - 48), bottom: u(P.stampY - 48), width: u(96), height: u(96), transform: 'rotate(14deg)', pointerEvents: 'none' }
   const stamp = q && (
     <>
-      <div style={{ ...seat, zIndex: 0 }}><BacklineScoreRings ink={green} size={u(96)} /></div>
+      <div style={{ ...seat, zIndex: 0 }}>
+        <BacklineScoreRings lead={s.testiRing?.ringLead} tail={s.testiRing?.ringTail} ink={green} font={s.ui} id={`bl-sring-${tearId}`} size={u(96)} />
+      </div>
       {!!rating && (
         <div style={{ ...seat, zIndex: 2 }}>
           <div style={{ position: 'absolute', left: 0, right: 0, top: u(42), display: 'flex', justifyContent: 'center', fontFamily: s.body, fontWeight: 400, fontSize: u(rating.length > 3 ? 10 : 12), lineHeight: u(15), color: green, whiteSpace: 'nowrap' }}>

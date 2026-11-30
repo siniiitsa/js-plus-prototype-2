@@ -162,6 +162,9 @@ const PROBES = [
     value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '2025', link: '' }] } },
   // Backline's layout-1 map words (JP-183, JP-184), and a gig's stored Sold out tick, which no other design may draw.
   ...['stampTail', 'dotLabel', 'soldLabel'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Backline's layout-1 calendar ticket (JP-187) and review stamp (JP-188).
+  ...['requestLabel', 'gigLabel', 'kindLabel', 'pencilLabel', 'noLabel'].map((k) => ({ name: `calendar.${k}`, cats: ['calendar'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['ringLead', 'ringTail'].map((k) => ({ name: `testimonials.${k}`, cats: ['testimonials'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },
     value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: true }] } },

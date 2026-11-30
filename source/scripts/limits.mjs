@@ -436,7 +436,8 @@ function measure(needles, drops = []) {
     const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim())
     const pic = ['IMG', 'SVG', 'VIDEO', 'CANVAS', 'BUTTON', 'INPUT', 'TEXTAREA'].includes(el.tagName.toUpperCase())
       || /url\(/.test(cs.backgroundImage)
-    if (own.length) others.push({ el, rs: own.flatMap(textRects) })
+    // Letters round a print copy may cross (below) are met by their glyphs: a textPath's line box is its whole arc's.
+    if (own.length) others.push({ el, rs: own.flatMap(textRects), loose: el.tagName === 'textPath' && !!el.ownerSVGElement.querySelector('[data-underprint]') })
     // A drawing or a turned picture is met by its painted pixels, not its box
     // (`paints`): the box of a turned square is wider than its ink (session 6).
     else if (pic) others.push({ el, rs: [el.getBoundingClientRect()], loose: el.tagName.toUpperCase() === 'SVG' || turnedUp(el) })
@@ -462,7 +463,7 @@ function measure(needles, drops = []) {
       const x = l + (r - l) * (i + 0.5) / 6, y = t + (btm - t) * (j + 0.5) / 6
       scrollTo(sx, sy + y - innerHeight / 2)
       const at = document.elementsFromPoint(x - (scrollX - sx), y - (scrollY - sy))
-      met = at.some((e) => (svg ? e !== el && el.contains(e) : el.contains(e)))
+      met = at.some((e) => (svg ? e !== el && el.contains(e) : el.contains(e)) && !e.closest('[data-underprint]'))
     }
     scrollTo(sx, sy)
     for (const [x, v] of saved) x.style.pointerEvents = v
@@ -566,8 +567,9 @@ function measure(needles, drops = []) {
       // A fitted name's line box brushing a seal's disc by a pixel or two is read by eye, not failed
       // (the line box is a quarter-size taller than the glyphs it holds): plans/header-fit.md.
       && !(/[?&]linebox=1/.test(location.search) && o.el.closest('svg'))
-      // A print the copy is drawn over by design (`data-underprint`: the rings of Backline's layout-1 review stamp,
-      // under the card's pills and quote). The score inside them is text and still counts.
+      // A print the copy is drawn over by design (`data-underprint`: the rings and stars of Backline's layout-1 review
+      // stamp, under the card's pills and quote; `paints` passes over them too, or the svg round them would meet the copy).
+      // The phrases round the rings and the score inside them are text and still count.
       && !o.el.closest('[data-underprint]')
       // A torn seam painted over a band's head (`data-seam`: Backline's layout-1 footer). The name's line box starts inside the tear's deepest
       // notch at 768 and 390, as the frames stand it, while its letters stay clear: walked by pixels, ascenders and accents lose only to the shadow.

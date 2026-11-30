@@ -165,6 +165,26 @@ The text below is the brief as approved.
 - **No day picked** (how the published page opens): all labels, the stamp and the barcode are drawn, the date stays a blank dashed rule, and the number is not drawn.
 - **Testimonials:** `ringLead` `Five stars`, `ringTail` `Hosts agree`, drawn round the score rings. The rating stays in the centre. Keep `data-underprint` behaviour correct for `limits.mjs`.
 
+**Done 2026-11-30.** Decisions are in `notes/{calendar,testimonials,templates}.md`.
+- **Fields.** The seven are plain scalar seeds read at Backline's layout 1 alone, uncased, each not drawn when emptied. None is stored with a list's first edit (checked: editing a review stores `quotes` alone). The number is composed per cell in `sectionVm` (`no`, beside `stub`).
+- **Calendar.** The ticket matches the three frames (the stamp's box within a pixel at 1440 and 768). The stamp is the ticket's sibling, over it, as the frames set it. With no day picked: every word, the stamp and the barcode, a blank dashed rule, no number.
+- **Testimonials.** The phrases and their two stars match the frames' positions, each at its natural width. An emptied phrase leaves the rings and both stars. Both keys are in `STAMP_KEYS`, are `INLINE_OFF`, and box the whole disc from the panel (a `focus-probe` `LEDGER` row).
+- **Departures from the frames.**
+  - The 390 frame prints `Manchester`; the header's seeded town is `Manchester, UK`. The kind line runs 20 further, so it stays on one line. A longer pair wraps with the town whole.
+  - The kind line's line height is 14.2, not 13.8: Archivo's text box is 14, and a wrapped town's met the line above.
+  - The `Pencilled in` stamp never wraps. A phrase too long for its seat slides toward the stub, and past 12 characters the ticket keeps 4 px more under its text per character (a second line grew into the town).
+  - The 390 frame paints the review stamp over the `Private host` pill's corner. Here the rings and phrases stay under the copy (session 10's call), and the pill row is held to 736 / 420 / 198 so no pill reaches the lettering.
+- **Caps** (all bound at 390). Ticket heading 40 (measures 48, two lines), event kind 40 (55), stamp 15 (27 by its box on the never-wrapping stamp, held), stub label 13, number label 8 (18). Ring phrases 10 and 12: little room past the seeds (`Five stars`, `Hosts agree`); wider letters are squeezed onto the arc. `who` and `role` stay 40, now on two lines at 390 (one line would be 26), so testimonials needs `--extra-lines=testimonials.quotes.who,testimonials.quotes.role,quotes.who,quotes.role`. Calendar's flags gain `requestLabel,calendar.requestLabel,kindLabel,calendar.kindLabel`. The town stays 48.
+  - Fields that share a row were also rendered at their caps together. All ticket fields in prose and in wide capitals at three widths: the ticket grows and no type meets other type or art; at 1440 a 15-`W` stamp hangs a few pixels over the ticket's foot. `who` and `role` at 40 with both phrases at their caps and rating `4.95`: no pill or quote line crosses a letter. The town at its own 48 beside an event kind at 40 also stays clear at three widths. `Wow mummy!` / `Awesome wow!` on the ring squeeze onto their arcs and still read.
+- **`limits.mjs`.** `data-underprint` moved off the svg onto a `<g>` round the rings and stars, so the phrases still count. Its hit test passes over underprint, and a phrase is met by its glyphs, not its arc's box. Control: with the pill row unlimited, `--check` fails `role` at 390; with the limit, 0 failing.
+- **Checks.**
+  - Digest against a worktree at `742fb05`, canvas and live (1296 renders each): themes 0 to 7 have no real difference; theme 8 differs in the 9 calendar (layouts 1 and 3, which fold together) and testimonials (layout 1) renders of each set. The canvas pair first showed 0.1 px text widths in themes 6 and 7. The unchanged baseline differed from its own first run in 70 of those files, and a back-to-back re-render of both sides gave 0 of 288.
+  - `limits.mjs` calendar and testimonials `--check` 0 failing, `--seeds` 0 over. `reach.mjs 8` agrees with every new row.
+  - `inline-probe` whole page at 1440 and 768: PASS (the 768 summary, the one read: 168 hit, 51 off, the same one dead click). `focus-probe --prime --check` (1440): 0 failing. With the first review's quote saying both phrases, each ring field still boxes the disc; an emptied phrase boxes nothing.
+  - In the panel, each new field typed past its cap stores the cap's length; published at cap, cleared, still empty after the panel remounts, published again, at 1440, 768 and 390 with no overflow.
+  - Published tab at the three widths: no day picked on opening; 24 December gives `1224` and 9 December `1209`.
+- **Not run:** `photo-probe` (neither section has a photo).
+
 ## Session 8: footer (JP-189, JP-190)
 
 - **Columns:**

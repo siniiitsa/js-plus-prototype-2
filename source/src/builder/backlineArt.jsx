@@ -427,16 +427,58 @@ export function BacklinePriceBars({ ink, size, style, ...rest }) {
   )
 }
 
-// The testimonials' stamp (section 10: 1:6835 · 1:18607 · 1:19934, a 112 box turned 14 degrees, the same at all three widths): two bare rings in the olive about one
-// centre, the outer 46 out and 4 thick, the inner 20 out and 2 thick, in a 96 viewBox. The frames set `FIVE STARS ★ HOSTS AGREE ★` round the band between
-// them, which no field holds (call 1 A), so the band is bare; the number inside is the section's own copy (`rating`), drawn by the section as text. The bio's
-// stamp (`BacklineStamp`, .55 / .057 / .025 of its outer radius) and the map's (.53 / .073 / .036) are other proportions (this one is .43 / .087 / .043).
-// `size` is the 96 box (a CSS length).
-export function BacklineScoreRings({ ink, size, style, ...rest }) {
+// The testimonials' stamp (section 10: 1:6835 · 1:18607 · 1:19934, a 112 box turned 14 degrees, the same at all three widths): two rings in the olive about one
+// centre, the outer 46 out and 4 thick, the inner 20 out and 2 thick, in a 96 viewBox. Round the band between them run the frame's two phrases (`lead`,
+// FIVE STARS, and `tail`, HOSTS AGREE: the `ringLead` and `ringTail` fields, JP-188), in upper case, with a star after each. The number inside is the
+// section's own copy (`rating`), drawn by the section as text. The letters are Archivo Bold 10, tracked .06 em, on a baseline 33.07 out (the frame's
+// glyph centres stand 36.5 out and Archivo's cap is 6.86 tall), one clockwise circle: the lead centred 29.5 degrees left of the top before the turn and
+// the tail at 130.8, each at its natural width, with the stars' centres 36.5 out at 44.7 and 216.5 (1:6841-1:6861's own angles). An emptied phrase is
+// not drawn; the rings and both stars are art and stay. An arc is the room a phrase may take, up to its stars: one estimated wider than that
+// (`srWide`, by letter class, since nothing here can measure) is squeezed onto it, and `data-fit` states that room for `scripts/limits.mjs` (its only
+// reader), which tests the phrase's unsqueezed width against it. `data-underprint` marks the rings and stars alone: copy may cross them (they lie
+// under the card's pills and quote), and limits.mjs fails copy that crosses the letters.
+// The bio's stamp (`BacklineStamp`, .55 / .057 / .025 of its outer radius) and the map's (.53 / .073 / .036) are other proportions (this one is .43 / .087 / .043).
+// `id` makes the arc paths unique (the caller passes a `useId()`); `size` is the 96 box (a CSS length).
+const SR_R = 33.07
+const SR_ARCS = [[-93.5, 34.5], [55.8, 205.8]]
+const srPt = (r, deg) => [(48 + r * Math.sin((deg * Math.PI) / 180)).toFixed(3), (48 - r * Math.cos((deg * Math.PI) / 180)).toFixed(3)]
+const srArc = (a, b) => `M${srPt(SR_R, a).join(' ')}A${SR_R} ${SR_R} 0 0 1 ${srPt(SR_R, b).join(' ')}`
+const srWide = (word) => [...word].reduce((n, c) => n + ('MW'.includes(c) ? 10.2 : " I1.,:;'’!|·".includes(c) ? 3.9 : 7.5), 0)
+const srStar = (deg) => {
+  const [cx, cy] = srPt(36.5, deg)
+  const pts = []
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 1.75 : 4.4
+    const a = ((deg + i * 36) * Math.PI) / 180
+    pts.push(`${(+cx + r * Math.sin(a)).toFixed(2)},${(+cy - r * Math.cos(a)).toFixed(2)}`)
+  }
+  return pts.join(' ')
+}
+export function BacklineScoreRings({ lead, tail, ink, font, size, id = 'bl-sring', style, ...rest }) {
+  const words = [lead, tail].map((w) => String(w ?? '').trim().toUpperCase())
   return (
-    <svg aria-hidden="true" data-underprint="" viewBox="0 0 96 96" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
-      <circle cx="48" cy="48" r="46" stroke={ink} strokeWidth="4" />
-      <circle cx="48" cy="48" r="20" stroke={ink} strokeWidth="2" />
+    <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
+      <defs>{SR_ARCS.map(([a, b], i) => <path key={i} id={`${id}-${i}`} d={srArc(a, b)} />)}</defs>
+      <g data-underprint="">
+        <circle cx="48" cy="48" r="46" stroke={ink} strokeWidth="4" />
+        <circle cx="48" cy="48" r="20" stroke={ink} strokeWidth="2" />
+        <polygon points={srStar(44.7)} fill={ink} />
+        <polygon points={srStar(216.5)} fill={ink} />
+      </g>
+      {words.map((word, i) => {
+        if (!word) return null
+        const [a, b] = SR_ARCS[i]
+        const room = (SR_R * (b - a) * Math.PI) / 180
+        const squeeze = srWide(word) > room
+        return (
+          <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 10, letterSpacing: '0.6px' }}>
+            <textPath
+              href={`#${id}-${i}`} startOffset="50%" textAnchor="middle" textLength={squeeze ? room.toFixed(2) : undefined}
+              lengthAdjust={squeeze ? 'spacingAndGlyphs' : undefined} data-fit={room.toFixed(2)}
+            >{word}</textPath>
+          </text>
+        )
+      })}
     </svg>
   )
 }

@@ -687,7 +687,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `location`), and at 768 and 390 the name stands 0.0635em over its box, as those frames set it (JP-177). The ticket, the polaroid's
   row, the name and the chips are one bottom-anchored column, so a longer name or more chips push the top of it up
   (`notes/templates.md`, *Backline*). The torn layer over a
-  band's head is tagged `data-seam` and the testimonials' score rings `data-underprint`; **only `limits.mjs` reads the two**,
+  band's head is tagged `data-seam` and the testimonials' score rings and stars `data-underprint`; **only `limits.mjs` reads the two**,
   though both reach the published markup. **The hero is 914.44 tall at 768 and 880 at 390** (`vm.heroH`, layout 1 of the header
   alone; 799.74 on the desktop canvas), and `TemplatePreview` passes `fit` for Backline too (user call, 2026-11-24). Layout 1
   draws **no seal in the header or the footer**; the bio's round stamp is the badge, Visible / Hidden only (`badgeOptsFor`).

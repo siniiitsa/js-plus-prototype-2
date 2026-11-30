@@ -3037,7 +3037,14 @@ export const mapDotSeed = (c) => {
 }
 // The keys a seal, a stamp or the map's rings print inside an svg. The panel's focus box looks for them there alone
 // (EncoreBuilder's findFieldNode), since the same word may stand in the section's own copy (`Manchester`, in the bio's lead).
-export const STAMP_KEYS = [...Object.keys(STAMP_BACKLINE), 'dotLabel']
+export const STAMP_KEYS = [...Object.keys(STAMP_BACKLINE), 'dotLabel', 'ringLead', 'ringTail']
+// Backline's layout-1 calendar ticket (JP-187): the frame's words. The town after the event kind is the header's, and the number
+// after `noLabel` is not a field: it is the picked day, month then day, composed in sectionVm.
+export const CAL_TICKET_BACKLINE = {
+  requestLabel: 'Booking request · Admit 120', gigLabel: 'Gig', kindLabel: 'Private party', pencilLabel: 'Pencilled in', noLabel: 'No.',
+}
+// Backline's layout-1 review stamp (JP-188): the two phrases round its rings, set in capitals by the art. The score inside is `rating`.
+export const RING_BACKLINE = { ringLead: 'Five stars', ringTail: 'Hosts agree' }
 // Backline's layout-1 player ticket (JP-179): the frame's labels. The track's number after the side label is not one of
 // them: it is the cued track's place, which BacklineMedia computes.
 export const PLAYER_BACKLINE = { nowLabel: 'Now playing', sideLabel: 'Side A', trackLabel: 'Track', ticketNo: 'No. 000227' }
@@ -4113,6 +4120,21 @@ export const FIELDS = {
           + 'empty this. Under Retro it is also layout 1’s button, and under Lattice, Paperback, Headliner and Backline layout 1’s '
           + '“Continue” button (emptied, the bar is not drawn). The other templates’ '
           + 'layout 1 has no button: its “Enquiry for …” line is the link.' },
+    // Backline's layout-1 ticket (JP-187, CAL_TICKET_BACKLINE): uncased (the frame's capitals are CSS), each not drawn when emptied.
+    // Measured 2026-11-30 (limits.mjs calendar --themes=8 --designs=0 --upright --extra-lines=…,requestLabel,kindLabel; all at 390): the heading holds
+    // 48 on two lines and the event kind 55 (both held to 40), the stamp 27 by box on the one line it never leaves (held to 15) and the stub label
+    // 13 on one line; the number label 18, held to 8.
+    { k: 'requestLabel', l: 'Ticket heading', d: CAL_TICKET_BACKLINE.requestLabel, in: { Backline: [0], '*': [] }, chars: 40,
+      hint: 'The line at the top of the ticket beside the month, printed in capitals. Left empty, it is not drawn.' },
+    { k: 'kindLabel', l: 'Ticket event kind', d: CAL_TICKET_BACKLINE.kindLabel, in: { Backline: [0], '*': [] }, chars: 40,
+      hint: 'Printed before your town, under the ticket’s date. Left empty, the town stands alone.' },
+    { k: 'pencilLabel', l: 'Ticket stamp', d: CAL_TICKET_BACKLINE.pencilLabel, in: { Backline: [0], '*': [] }, chars: 15,
+      hint: 'The tilted stamp across the foot of the ticket. Left empty, it is not drawn.' },
+    { k: 'gigLabel', l: 'Ticket stub label', d: CAL_TICKET_BACKLINE.gigLabel, in: { Backline: [0], '*': [] }, chars: 13,
+      hint: 'The word on the ticket’s stub, over the barcode. Left empty, it is not drawn.' },
+    { k: 'noLabel', l: 'Ticket number label', d: CAL_TICKET_BACKLINE.noLabel, in: { Backline: [0], '*': [] }, chars: 8,
+      hint: 'Printed at the foot of the stub, before the picked day’s number (0612 for 12 June), which shows only '
+          + 'while a day is picked. Left empty, neither is drawn.' },
     { k: 'slots',   l: 'Available dates', type: 'slots', max: 8, in: [1],
       cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 31] },
         price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 37] } },
@@ -4370,7 +4392,13 @@ export const FIELDS = {
         Pop: [null, null, 7], Lattice: [null, null, 7], Paperback: [null, null, 4], Headliner: [null, null, 9], Backline: [4, null, 7] },
       hint: { '*': 'The big number on the stat card, printed out of 5. Empty it to show how many reviews there are instead.',
         Backline: 'Printed out of 5, in the round stamp (layout 1) and as the big number on the stat card (layout 3). '
-          + 'Emptying it leaves the stamp bare, and shows the review count on the stat card.' } },
+          + 'Emptying it leaves no score in the stamp, and shows the review count on the stat card.' } },
+    // Backline's layout-1 stamp (JP-188, RING_BACKLINE): `stamp` marks a field set in an svg that must fit it (limits.mjs judges it by `data-fit`).
+    // Measured 2026-11-30 (limits.mjs testimonials --themes=8 --designs=0 --upright): 10 and 12, the arcs' room in prose; the art squeezes wider letters onto the arc.
+    { k: 'ringLead', l: 'Stamp, first phrase', d: RING_BACKLINE.ringLead, in: { Backline: [0], '*': [] }, stamp: true, chars: 10,
+      hint: 'Round the upper left of the review stamp, in capitals. Left empty, it is not drawn.' },
+    { k: 'ringTail', l: 'Stamp, second phrase', d: RING_BACKLINE.ringTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
+      hint: 'Round the lower right of the review stamp, in capitals. Left empty, it is not drawn.' },
     { k: 'stars',   l: 'Star rating', d: TESTI_STARS, in: [1, 2],
       chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 37, 33], '*': [null, 44, 36] },
       hint: 'Layout 2 prints them in the corner of the card, beside the reviewer; layout 3 beside '
@@ -4956,6 +4984,8 @@ export const INLINE_OFF = {
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
+  'Backline.0.testimonials.ringLead': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.0.testimonials.ringTail': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   '*.*.pricing.tiers.tags': 'derived value: the filter chips are the distinct tags of every package',
   '*.3.video.videos.desc': 'not drawn: layout 4 prints the playing video’s title alone',
