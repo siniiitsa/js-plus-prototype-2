@@ -230,12 +230,23 @@ The text below is the brief as approved.
 - **One fix.** Chrome floored three 3 px rules to 2: the calendar's `Pencilled in` stamp (JP-187), and, from the layout-1 pass, the gallery's `Contact sheet` stamp and the picked thumbnail's ring. Each asks `u(3.01)` now, as the map's stamp did. On the published tab at 1440, 768 and 390 no border asked in container units draws .45 px or more off. The desktop canvas still draws 2.
 - **Caps:** `--check` 0 failing in all 12 categories, `--seeds` 0 over. Gallery and calendar were re-checked after the fix.
 - **`reach.mjs 8`:** 7,656 renders; 104 fields against `fieldReach`, 0 disagree.
-- **Digest,** canvas and live, 1296 renders each, before the fix: themes 0 to 7 have no differing render; 51 theme-8 renders differ in each set, the set predicted before the run. **`build-digest.mjs`,** the old root `index.html` against the new one, fix included: only theme 8's three canvas files differ.
+- **What ran after the fix:** the border measurement, `build-digest`, and gallery and calendar's `--check` and `inline-probe`. The `dc4d5b5` digest, `reach`, `focus-probe`, `photo-probe`, the other caps, the whole-page `inline-probe` and the published walks ran before it.
+- **Digest,** canvas and live, 1296 renders each: themes 0 to 7 have no differing render; 51 theme-8 renders differ in each set, the set predicted before the run. **`build-digest.mjs`,** the old root `index.html` against the new one, fix included: only theme 8's three canvas files differ.
 - **Probes:** `inline-probe` whole page at 1440 and 768, PASS (177 slots hit, 52 off, one dead click, the heading's `12`); gallery and calendar re-run after the fix, PASS. `focus-probe --prime --check`: 284 controls, 0 failing; four controls that follow buttons were confirmed by a one-off. `photo-probe` whole page, `--check`, `--blank` (7 appended) and `--drop`: PASS.
 - **Published tab** at 1440, 768 and 390, beside the 33 section renders; the new fields seeded, emptied, in prose and in wide words at their caps; and the ticket states by real clicks and keys (`mailto:` intercepted). No page or console error, no sideways scroll, nothing outside its section.
 - **`index.html`:** 16,279,126 bytes. `published.html` is unchanged. The committed file opens over `file://`, loads both faces and publishes to `about:blank`.
 - **New, for the user.** The media ticket's four labels are cut with `…` when typed in wide letters up to the cap (the ticket number at all three widths, the others at 390, by under half a pixel in the milder case). `limits.mjs`'s sample sentences print whole.
-- **Seen, older than this round, left alone.** On the desktop canvas the filled header chips show a hairline across the middle: `backlineNotch`'s four 51 % tiles snap short (the same at `dc4d5b5`; the 1440 published tab has none). The `border` / `borderColor` React warning (Session 8).
+- **Seen, older than this round, left alone.** On the desktop canvas three of the filled header chips show a hairline across the middle (headless Chrome; the same at `dc4d5b5`; the 1440 published tab has none). The likely cause, not proved, is `backlineNotch`'s four 51 % tiles snapping short. The `border` / `borderColor` React warning (Session 8).
+
+**For the user: open items from all sessions**
+- **S1.** The strip grain (JP-191) was committed on request; its look has had no comment. The tile restarts at the strip's top, and the strip is a little quieter than its band. `stash@{0}` (the old trial) is not dropped.
+- **S2.** An artist who replaces only some sample songs still rests on track 2, and replacing the last sample title moves the card to track 1. The placeholder layouts 2–4 draw the sleeve as a soft 110 px crop. The seeded player title wraps at desktop (its photo is 26 px shorter). The bio at 768 is 1153 tall against 1066 (the master clips the button).
+- **S5.** The panel calls a composed setlist head over 60 shortened, though the page draws it whole.
+- **S6.** A wide five-letter dot label (`Mancs`) reaches the inner ring. A 19-letter venue whose words don't pair takes a third line at 390. At Pop's layout 1 on a phone, `Lake District · Doors 19:00` ellipsises. A stored list from another template whose first row is `Hidden Warehouse` is stamped on Backline. `mcr` is seeded for Manchester, GB only.
+- **S7.** A pencil stamp of 15 `W`s hangs over the ticket's foot at 1440. The review pill row is held clear of the stamp's phrases, so a name and role at their caps take two lines at 390.
+- **S8.** The guest-list hint draws at .45, not the frame's `#757575` (joining `--ph` is your call). SIGN UP only opens the mail app: nothing is collected or stored. The fallback Book pill is edited in the panel only. A wide column head at its cap takes two lines at 768 and 390.
+- **S9.** The player's labels cut wide lettering at their caps (above).
+- **Still open from layout 1** ([`layout-1.md`](./layout-1.md)): `--ph` for the repertoire search and form hints; layouts 2–4's caps are unmeasured and their placeholders not presentable; card 2's player buttons are covered at desktop; the masters' colour disagreements; the other choices listed there.
 
 ## Verification
 
@@ -272,8 +283,15 @@ Checked at the sweep (2026-11-30). All are on `backline-qa-round-2`; retest afte
 | JP-191 | Fixed: the strip above each tear is grained. The grain and fibre edge are close to the frames, not pixel-identical. |
 | JP-192 | Fixed, except the role: the frame contradicts itself, and one field feeds the hero and the form. |
 
-**Differences QA didn't file, left as they are:** the header's wordmark and inline links (it has a menu and Book Now); the numbered
-section eyebrows (`01 ┈┈ …`) and the track counter beside one; the 12th seeded song (*Valerie* again, where the frame has *Le Freak*),
-the song count and so the pagers on the songs and gigs; footer links using the page's section names; the narrow calendar printing
-*Manchester, UK* where the frame has *Manchester*; at 390 and 768, the second track's thumbnail (ours is the player's photo) and a
-review card 36 px taller (its pill row is held clear of the stamp).
+**Differences QA didn't file, left as they are:**
+- The header has a menu and Book Now, not the wordmark and inline links.
+- No numbered section eyebrows (`01 ┈┈ …`) or the labels beside them (the track counter among them), and no bio
+  `001 · Structure · Bio_01` chip.
+- The 12th sample song is *Valerie* again (the frame has *Le Freak*), and the heading counts 12 songs, not 240. So the songs have no
+  pager, and their heading and card sit about 36 px lower, centred in the section's fixed height. The five sample gigs fit one page, so
+  no pager there either.
+- Footer links use the page's section names.
+- The calendar ticket prints *Manchester, UK* at every width (the frames: *Manchester*).
+- The second track's thumbnail is the player's photo, at every width.
+- On the published page at 768 and 390 the review card is taller than the frame (364 against 316, and 396 against 324): it holds the
+  longest review's height, so the arrows don't move. The canvas card matches the frame.
