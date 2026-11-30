@@ -19136,7 +19136,8 @@ function BacklineGallery({ s, g }) {
   )
   const stamp = s.galRailLabel ? (
     <span style={{ flex: '0 1 auto', marginLeft: 'auto', minWidth: 0, transform: 'rotate(-3deg)' }}>
-      <span style={{ ...row('0px', { justifyContent: 'center' }), boxSizing: 'border-box', minWidth: u(142), minHeight: u(34), padding: `0 ${u(12)}`, border: `${u(3)} solid ${olive}`, color: olive }}>
+      {/* 3 px rules ask for 3.01 here and on the strip's ring: Chrome floors 2.9998 to 2. */}
+      <span style={{ ...row('0px', { justifyContent: 'center' }), boxSizing: 'border-box', minWidth: u(142), minHeight: u(34), padding: `0 ${u(12)}`, border: `${u(3.01)} solid ${olive}`, color: olive }}>
         <span data-inline="railLabel" style={label(u(14), { letterSpacing: '0.064em', ...wrap })}>{s.galRailLabel}</span>
       </span>
     </span>
@@ -19182,7 +19183,7 @@ function BacklineGallery({ s, g }) {
             <span style={{ position: 'absolute', inset: u(1) }}>
               <Photo s={s} slot={`images:${i}`} initialsSize={12} src={s.images[i]} ink={ink} />
             </span>
-            {i === marked && <span aria-hidden style={{ position: 'absolute', inset: 0, boxSizing: 'border-box', border: `${u(3)} solid ${mustard}`, pointerEvents: 'none' }} />}
+            {i === marked && <span aria-hidden style={{ position: 'absolute', inset: 0, boxSizing: 'border-box', border: `${u(3.01)} solid ${mustard}`, pointerEvents: 'none' }} />}
           </span>
         ))}
       </div>
@@ -22451,7 +22452,7 @@ function BacklineCalendar({ s, g }) {
     <div style={{ position: 'absolute', left: u(14), right: u(14), bottom: u(26), display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', pointerEvents: 'none' }}>
       <div style={{
         flex: 'none', boxSizing: 'border-box', minWidth: u(stampW), height: u(stampH), padding: `0 ${u(12)}`, display: 'flex', alignItems: 'center',
-        border: `${u(3)} solid ${mustard}`, transform: 'rotate(-10deg)', pointerEvents: 'auto',
+        border: `${u(3.01)} solid ${mustard}`, transform: 'rotate(-10deg)', pointerEvents: 'auto',
         ...label(u(stampType), { letterSpacing: u(stampTrack), color: mustard, whiteSpace: 'nowrap' }),
       }}><span>{words.pencilLabel}</span></div>
       <span aria-hidden style={{ flex: `0 1000 ${u(116)}` }} />
@@ -30328,7 +30329,7 @@ function HeadlinerTestimonials({ s, g }) {
 
 // Backline's layout-1 testimonials (plans/backline/layout-1.md, section 10; frames 1:6810 · 1:18582 · 1:19912, 730 tall at every width): a mustard band (Scheme 4)
 // under a torn paper head, holding one taped paper card turned -1 degree: the date line, the quote in TT2020 with its last two words olive, the two notched pills
-// (the attribution: the frames draw no byline line) and a bare round stamp round the section's `rating`; two 46 squares page it. A box that centres its content in
+// (the attribution: the frames draw no byline line) and a round stamp: the section's `rating` inside two rings with a phrase and a star above and below (`vm.testiRing`, JP-188); two 46 squares page it. A box that centres its content in
 // a 730 minimum, so a longer review grows the section. `fw` the frame, `side` the arrows' gutter, `card` the card's width, `quote` the type and `measure` its box
 // (the card less its padding), `rise` the narrow masters' quote text standing above its box, `tape` each tape's centre in from its side, and `stampX` / `stampY`
 // the stamp's centre in from the card's right and up from its foot (inside the card at 1440, over its foot on the narrow ones, as the masters draw it).

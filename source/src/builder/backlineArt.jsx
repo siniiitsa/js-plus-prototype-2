@@ -296,8 +296,8 @@ export function BacklineStamp({ lead, tail, note, ink, font, noteFont, size, id 
 // calendar's tickets draw the same kind). `BARCODE_BARS` is the frame's own [x, width] list across its 96 px; the artwork stands upright
 // as a 26 wide x 96 tall svg of horizontal stripes, the frame's -90deg turn applied (the bar at x = 0 is the foot). `dot` draws the small
 // disc the media's stub carries in its middle (the frame's radial gradient: solid to about 3 px, gone by 4). `size` is the 26 px width
-// (a CSS length): the height follows the 26 : 96 box. Pure ornament (no words, no number): the frames' `NO. 000227` is a claim the
-// artist's data does not hold.
+// (a CSS length): the height follows the 26 : 96 box. Pure ornament (no words, no number): the `NO. 000227` the frames set by it
+// is a field, printed by the section (`ticketNo`, JP-179).
 const BARCODE_BARS = [[0, 1], [3, 1], [7, 3], [12, 1], [14, 1], [18, 2], [21, 1], [24, 2], [28, 1], [31, 1], [33, 2], [37, 1], [40, 2], [44, 2], [47, 2], [52, 1], [55, 1], [59, 2], [62, 2], [65, 2], [69, 1], [73, 3], [78, 3], [84, 1], [87, 2], [91, 1], [93, 1]]
 export function BacklineBarcode({ ink, size, dot = false, dotR = 3.4, style, ...rest }) {
   return (
@@ -417,7 +417,7 @@ export function BacklineRadiusStamp({ lead, tail, inner, ink, font, innerFont, s
 
 // The ticket stub's barcode (section 7, the pricing's three cards: 1:6385 · 1:6459 · 1:6530, a 90 x 30 icon of 23 vertical bars at the card's foot-right, the same 23 on all three
 // cards and at all three widths: the media's turned barcode above is another bar set). `PRICE_BARS` is the frame's own [x, width] list across its 90 px. Pure ornament, no words:
-// the frames' `NO. 001` is not drawn (call 1 A). `size` is the 90 px width (a CSS length): the height follows the 90 : 30 box.
+// the frames' `NO. 001` is the card's top row's (`BacklinePricing`, JP-185). `size` is the 90 px width (a CSS length): the height follows the 90 : 30 box.
 const PRICE_BARS = [[0,1],[2,1],[5,1],[8,2],[12,1],[15,3],[21,2],[26,2],[29,1],[32,3],[37,3],[43,1],[46,1],[49,1],[52,2],[56,1],[59,1],[63,3],[68,2],[72,3],[77,3],[83,1],[87,2]]
 export function BacklinePriceBars({ ink, size, style, ...rest }) {
   return (

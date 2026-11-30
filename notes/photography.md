@@ -20,7 +20,8 @@ another `notes/` file.
   `SEEDS.Pop.avatars = { 3: … }`, which `defaultImage`'s avatar arm reads by design ahead of
   `avatar` — the one theme carrying `avatars`), the form's avatar
   and the calendar's crop are slots of their own, and its gallery strip departs from the frame
-  — seven different pictures of the shoot — since the frame borrows four of Retro's. **Remove** writes `null`, not `undefined` — `undefined`
+  — seven different pictures of the shoot — since the frame borrows four of Retro's. Lattice's,
+  Paperback's and Headliner's rows are the sixth to eighth shoots, and Backline's the ninth (below). **Remove** writes `null`, not `undefined` — `undefined`
   deletes the key, and an absent key is exactly what selects the seeded photo, so it would come
   straight back. For the same reason `Photo` treats `src={null}` (this slot has no picture) as
   distinct from no `src` prop at all (fall back to `s.image`): an empty gallery slot shows the
@@ -56,6 +57,25 @@ another `notes/` file.
   sites departs from its frame, whose FILL is centred and cuts the same heads. A new site joins
   by reading `s.imagePos` / `s.imagesPos[i]`, and a new seed by an entry measured the same way.
   An editable focus for uploads was the tester's rival fix; it was answered differently (below).
+
+## Backline's seeds (the ninth shoot)
+
+`SEEDS.Backline` in `photos.js`: 16 JPEGs (`backline-*.jpg`, 542,077 bytes raw). The one other raster is the paper grain's
+tile (`backline-grain.webp`, 27,632 bytes), which is art (`BACKLINE_ART`), not a picture slot.
+
+- **The header has two slots.** `image` is the hero, imported whole: the olive wash over it is markup, so the crop editor
+  edits the picture. `avatar` is the polaroid over the name at layout 1 (JP-176, 2026-11-27; `backline-avatar.jpg`). Since
+  then `FIELDS.header.avatar` has no `in`: every layout reads it. A removed polaroid keeps its card with the initials, and
+  that slot states its own ink and ground, because `Photo`'s placeholder tints are the dark ground's and vanish on a
+  near-white card. `photo-probe` passed over that blank card: it reads which key a write lands on, not what the slot draws.
+- **The player's cover is track two's art** (JP-180, 2026-11-27). The player has no cover field of its own, it shows the
+  cued track's art, and layout 1 cues track two while the sample list stands. So `BACKLINE_COVER` is
+  `BACKLINE_TRACK_ART[1]`, row two's thumbnail is the cover's centre crop, `backline-track-1.jpg` (restored) is row one's
+  and `backline-track-2.jpg` is removed. Layouts 2–4, the placeholders, cue track one, so their sleeve is its 110 px crop
+  and soft.
+- **Gallery slot two is the viewer's picture** (`BACKLINE_VIEWER`), so there is no `backline-shot-2.jpg`.
+- The form's `image` is its own crop (`backline-form-avatar.jpg`) and its layout-2 stage (`photo`) the hero; the video
+  stands on the hero; **the footer draws no photograph**.
 
 ## The image editor (user call, 2026-10-14)
 

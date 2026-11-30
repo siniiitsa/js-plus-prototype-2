@@ -225,6 +225,18 @@ The text below is the brief as approved.
 
 **Build:** `npm run build:standalone`, copy to the root `index.html` (and `published.html` if it changed), and record the byte size in CLAUDE.md.
 
+**Done 2026-11-30.** Digest baseline: `dc4d5b5`.
+- **Docs:** call 1 A is marked reopened in `layout-1.md`, and the superseded items there are struck. CLAUDE.md's Backline paragraph and the notes are corrected where they had gone stale; `notes/photography.md` gained *Backline's seeds*.
+- **One fix.** Chrome floored three 3 px rules to 2: the calendar's `Pencilled in` stamp (JP-187), and, from the layout-1 pass, the gallery's `Contact sheet` stamp and the picked thumbnail's ring. Each asks `u(3.01)` now, as the map's stamp did. On the published tab at 1440, 768 and 390 no border asked in container units draws .45 px or more off. The desktop canvas still draws 2.
+- **Caps:** `--check` 0 failing in all 12 categories, `--seeds` 0 over. Gallery and calendar were re-checked after the fix.
+- **`reach.mjs 8`:** 7,656 renders; 104 fields against `fieldReach`, 0 disagree.
+- **Digest,** canvas and live, 1296 renders each, before the fix: themes 0 to 7 have no differing render; 51 theme-8 renders differ in each set, the set predicted before the run. **`build-digest.mjs`,** the old root `index.html` against the new one, fix included: only theme 8's three canvas files differ.
+- **Probes:** `inline-probe` whole page at 1440 and 768, PASS (177 slots hit, 52 off, one dead click, the heading's `12`); gallery and calendar re-run after the fix, PASS. `focus-probe --prime --check`: 284 controls, 0 failing; four controls that follow buttons were confirmed by a one-off. `photo-probe` whole page, `--check`, `--blank` (7 appended) and `--drop`: PASS.
+- **Published tab** at 1440, 768 and 390, beside the 33 section renders; the new fields seeded, emptied, in prose and in wide words at their caps; and the ticket states by real clicks and keys (`mailto:` intercepted). No page or console error, no sideways scroll, nothing outside its section.
+- **`index.html`:** 16,279,126 bytes. `published.html` is unchanged. The committed file opens over `file://`, loads both faces and publishes to `about:blank`.
+- **New, for the user.** The media ticket's four labels are cut with `…` when typed in wide letters up to the cap (the ticket number at all three widths, the others at 390, by under half a pixel in the milder case). `limits.mjs`'s sample sentences print whole.
+- **Seen, older than this round, left alone.** On the desktop canvas the filled header chips show a hairline across the middle: `backlineNotch`'s four 51 % tiles snap short (the same at `dc4d5b5`; the 1440 published tab has none). The `border` / `borderColor` React warning (Session 8).
+
 ## Verification
 
 Each session runs the items for the sections it touched, from `source/`; the sweep runs them all.
@@ -238,14 +250,30 @@ Each session runs the items for the sections it touched, from `source/`; the swe
 
 ## QA reply (filled in at the sweep)
 
-| Ticket | Expected reply |
+Checked at the sweep (2026-11-30). All are on `backline-qa-round-2`; retest after merge. The new texts are editable in the panel (stamp-ring text in the panel only).
+
+| Ticket | Reply |
 |---|---|
-| JP-174 | Fixed in `dc4d5b5`; retest after merge. |
-| JP-175–178, 181–185, 187–189, 191 | Fixed. The new texts are editable in the panel (stamp-ring text in the panel only). |
-| JP-179 | Fixed. The published line fills only during real playback. The title is the cued track's; the frame's "Night Rain" doesn't match its own lit row. |
-| JP-180, 186 | Fixed for default content. A tab rests lit only when it hides nothing. |
-| JP-190 | Built. SIGN UP opens the mail app; nothing is collected or stored. |
+| JP-174 | Fixed in `dc4d5b5`: the LP ticket is back. |
+| JP-175, 176, 177 | Fixed: the next-stop line, the polaroid with act type and town, and the name's seat on tablet and phone. |
+| JP-178 | Fixed. |
+| JP-179 | Fixed. The timeline reads 00:00 until a track plays. The title is the cued track's; the frame's "Night Rain" doesn't match its own lit row. |
+| JP-180 | Fixed for the sample list: track 02 is cued. A list with every title replaced starts on track 1. |
+| JP-181 | Fixed. On the published page a social row shows only once its link is filled in. |
+| JP-182 | Fixed. |
+| JP-183 | Fixed. |
+| JP-184 | Fixed: a per-gig *Sold out* setting. The sample gigs have no ticket links, so no Tickets button is published until links are added. |
+| JP-185 | Fixed. |
+| JP-186 | Fixed for the sample packages: SOLO rests lit. A tab rests lit only when it hides nothing. |
+| JP-187 | Fixed. Until a day is picked, the date is a blank line and "No." has no number. |
+| JP-188 | Fixed. |
+| JP-189 | Fixed. The sample Social names have no addresses, so they are plain text until addresses are added. |
+| JP-190 | Built. SIGN UP opens the visitor's mail app, addressed to the enquiry form's email; nothing is collected or stored. With no form email, the Book button takes its place. |
+| JP-191 | Fixed: the strip above each tear is grained. The grain and fibre edge are close to the frames, not pixel-identical. |
 | JP-192 | Fixed, except the role: the frame contradicts itself, and one field feeds the hero and the form. |
 
-**Differences QA didn't file, left as they are:** the header's wordmark and inline links; the numbered section eyebrows (`01 ┈┈ …`);
-the 12th seeded song (*Valerie* again, where the frame has *Le Freak*) and the song count; footer links using the page's section names.
+**Differences QA didn't file, left as they are:** the header's wordmark and inline links (it has a menu and Book Now); the numbered
+section eyebrows (`01 ┈┈ …`) and the track counter beside one; the 12th seeded song (*Valerie* again, where the frame has *Le Freak*),
+the song count and so the pagers on the songs and gigs; footer links using the page's section names; the narrow calendar printing
+*Manchester, UK* where the frame has *Manchester*; at 390 and 768, the second track's thumbnail (ours is the player's photo) and a
+review card 36 px taller (its pill row is held clear of the stamp).

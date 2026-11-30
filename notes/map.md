@@ -465,7 +465,7 @@ dark-olive head** (the repertoire's olive, `s.onScheme[2].bg`).
   `manchester.` is exactly 11, and `mapHeadingSeed` seeds the town in the cap less one, plus the stop), `listLabel` 39, `base` 28, `terms` 58, `gigs.venue` 23 (one line at 390; a 24th wraps and the row grows), `city` 20 (venue and city are now 19 and 18: *JP-183 · JP-184*, below), `time` 13,
   `month` 4, `day` 2. The city and the time share one label line that wraps at 390 (the frame's does), so each is capped alone at the shared rows' 20 and 13 (the probe reads 58 / 22 on one line, 65 / 53 with a wrapped line). Layouts 2-4
   are Pop's rows, written out.
-- **`in` rows unchanged** (`reach.mjs 8` over the map, the scratch copy, `ONLY=map`, 2,832 renders: layout 1 reads `base`, `listLabel` and `terms`, as the existing rows say). `INLINE_OFF`: none needed (`inline-probe` PASS, 29 slots
+- **`in` rows unchanged** (`reach.mjs 8` over the map, the scratch copy, `ONLY=map`, 2,832 renders: layout 1 reads `base`, `listLabel` and `terms`, as the existing rows say). `INLINE_OFF`: none needed then (two rows since JP-183, below; `inline-probe` PASS, 29 slots
   hit at 1440 and 768, 0 off). `photo-probe` PASS (no photo slot); `focus-probe --prime --check` PASS (41 controls, 0 failing). A live walk at `&n=12&live=1`: the pager steps 1 / 2 / 3 and back, a picked row rings, the linked rows are
   `<a>`s with `noopener`.
 

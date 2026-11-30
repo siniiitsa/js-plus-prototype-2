@@ -3834,7 +3834,7 @@ export const FIELDS = {
           + 'to give a package layout 3’s Featured badge; with none ticked, it goes to the last '
           + 'package on show.' },
     { k: 'unit',    l: 'Price unit', d: PRICE_UNIT,
-      // Backline's layout 1 draws no unit: its card's top row is the plan's name over a `NO. 00N` that has no field, so the seed has no seat there (layouts 2-4 are Headliner's placeholders).
+      // Backline's layout 1 draws no unit: no master prints one, and the card's top row holds the ticket words, the plan's name and its number (JP-185), so the unit has no seat there (layouts 2-4 are placeholders).
       in: { Backline: [1, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [7, 37, 32, 69], Lime: [13, 40, 28, 88], Grunge: [15, 41, 33, 98], Editorial: [12, 37, 29, 53],
         Pop: [11, 39, 27, 51],
