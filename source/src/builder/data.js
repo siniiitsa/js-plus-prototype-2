@@ -1269,7 +1269,8 @@ export const catName = (id) => catById(id)?.name ?? id
 export const navLabel = (id) => catById(id)?.nav ?? catName(id)
 // The same word where a template's frames use another one: Headliner calls the map `Shows` (JP-212, user call,
 // 2026-12-01), where the shared word is `Shows/Coverage`. On every Headliner page, whatever the header's layout, so a
-// menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`).
+// menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`), and so do the header's
+// links, in the bar and in the open menu (`vm.navLinks`).
 export const themedNavLabel = (themeName, id) => (themeName === 'Headliner' && id === 'map' ? 'Shows' : navLabel(id))
 
 /* ------------------------------------------------------------------ *
@@ -1465,6 +1466,86 @@ export function backlineNavFit({ dev, name, links, cta }) {
   if (keep >= chars.length) return { ...bar, mark: whole(room / (cells * cell)) }
   const text = `${chars.slice(0, keep).join('').trimEnd()}…`
   return { ...bar, mark: { size: +Math.min(F.floor, room / ((keep + 1) * cell)).toFixed(3), text, cut: true } }
+}
+
+// Headliner's layout-1 header bar: a red square holding the name's initials, the name beside it, the artist's links inline at
+// desktop, and Book Now (with the menu button right of it wherever the links are not inline) (JP-200 · JP-201, user calls,
+// 2026-12-01; frames 1:4482 · 1:15263 · 1:16318). `backlineNavFit`'s shape and order, in **frame** px, so one sum holds at every
+// canvas and window width. The 390 frame draws no Book Now; the phone keeps it (the hero's only booking button), so there the
+// pill stands closer to the button (4 where 768 has 15.67; the button holds 13 clear round its bars) and the seeded name keeps
+// the frame's 22.
+const HL_NAV = {
+  desktop: { W: 1440 - 2 * 48.96, mark: 24, floor: 18, pillGap: 15.67, markClear: 16 },
+  tablet: { W: 768 - 2 * 26.11, mark: 24, floor: 16, pillGap: 15.67, markClear: 16 },
+  mobile: { W: 390 - 2 * 24, mark: 22, floor: 16, pillGap: 4, markClear: 10 },
+}
+const HL_NAV_BOX = {
+  link: 16,                  // the links' type
+  gap: 26, gapMin: 18,       // text to text between links: the frame's, and as tight as they go
+  clear: 32, clearMin: 24,   // from the links to the name and to the pill
+  logo: 50,                  // the square (40) and the gap beside it; neither shrinks
+  burger: 46,                // the menu button's box
+  stem: 4,                   // the fewest characters a cut name keeps before its …
+}
+const HL_PILL = { pad: 18, gap: 14, size: 16 }  // Book Now's side padding, the gap before its arrow, its type: the frame's
+const HL_PILL_TIGHT = { pad: 12, gap: 8 }       // …and as tight as its box goes where the name needs the room
+const HL_PILL_FIXED = 16 + 2                    // its arrow and its 1px border
+// A run's width in Anton's ems. `antonEms` reads the capitals to 0.1 % but three things short, which a cut name cannot afford:
+// the `…` (0.708 measured), an accented capital (its base letter's here) and Cyrillic (about 0.86 at its widest).
+const antonRunEms = (text, track) => [...String(text).toUpperCase().normalize('NFD').replace(/\p{M}/gu, '')]
+  .reduce((w, ch) => w + (ch === '…' ? 0.708 : ANTON_EM[ch] ?? (/\p{Script=Cyrillic}/u.test(ch) ? 0.86 : 0.494)) + track, 0)
+// → { inline, links, gap, pillGap, pill: { pad, gap, size }, mark: { size, text, cut } }. `inline`: no menu button (the links, if
+// the page has any, stand in the bar, centred between the name and the pill as the frame stands them). At desktop, in order: the
+// frame's spacing; tighter gaps; a smaller name; then no inline links and the menu button. Without links in the bar the name
+// keeps its size while it fits and shrinks to its floor; then Book Now's box tightens; then the name ends with `…`; and where
+// even four letters have no room (a very long button label at 390), the pill's label sets smaller, never the name.
+export function headlinerNavFit({ dev, name, links, cta, logo = true }) {
+  const F = HL_NAV[dev]
+  const B = HL_NAV_BOX
+  const est = (t, track) => antonRunEms(t, track) * 1.01
+  const logoW = logo ? B.logo : 0
+  const chars = [...String(name)]
+  const nameEms = est(name, -0.005)
+  const markW = (size) => logoW + nameEms * size
+  const sized = (room) => ({ size: +Math.min(F.mark, (room - logoW) / nameEms).toFixed(3), text: String(name), cut: false })
+  const ctaEms = est(cta, 0.02)
+  const pillW = (p) => 2 * p.pad + p.gap + HL_PILL_FIXED + ctaEms * p.size
+  if (dev === 'desktop' && links.length) {
+    const text = links.reduce((w, l) => w + est(l, 0.02) * B.link, 0)
+    // what the name may take at a spacing `t` of the way from the frame's (0) to the tightest (1)
+    const at = (t) => {
+      const gap = B.gap - t * (B.gap - B.gapMin)
+      const clear = B.clear - t * (B.clear - B.clearMin)
+      return { gap, room: F.W - pillW(HL_PILL) - 2 * clear - text - gap * (links.length - 1) }
+    }
+    const loose = at(0)
+    const tight = at(1)
+    const full = markW(F.mark)
+    const t = loose.room >= full ? 0 : tight.room >= full ? (full - loose.room) / (tight.room - loose.room) : 1
+    const fit = at(t)
+    if (fit.room >= markW(F.floor) - 1e-9) {
+      return { inline: true, links: true, gap: +fit.gap.toFixed(3), pillGap: F.pillGap, pill: HL_PILL, mark: sized(fit.room) }
+    }
+  }
+  const inline = dev === 'desktop' && !links.length
+  const beside = (p) => F.W - pillW(p) - F.markClear - (inline ? 0 : B.burger + F.pillGap)
+  const bar = { inline, links: false, gap: 0, pillGap: F.pillGap }
+  const tight = { ...HL_PILL, ...HL_PILL_TIGHT }
+  for (const pill of [HL_PILL, tight]) {
+    if (markW(F.floor) <= beside(pill)) return { ...bar, pill, mark: sized(beside(pill)) }
+  }
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  let keep = B.stem
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < B.stem) keep += 1
+  const stemmed = (k) => `${chars.slice(0, k).join('').trimEnd()}…`
+  // the least the name may take: its stem at the floor, or the whole of a name no longer than that
+  const least = keep >= chars.length ? markW(F.floor) : logoW + est(stemmed(keep), -0.005) * F.floor
+  const short = beside(tight) - least
+  const pill = short >= 0 ? tight : { ...tight, size: +(tight.size + short / ctaEms).toFixed(3) }
+  const room = Math.max(beside(tight), least)
+  if (keep >= chars.length) return { ...bar, pill, mark: sized(Math.min(room, markW(F.floor))) }
+  while (keep + 1 < chars.length && logoW + est(stemmed(keep + 1), -0.005) * F.floor <= room + 1e-9) keep += 1
+  return { ...bar, pill, mark: { size: F.floor, text: stemmed(keep), cut: true } }
 }
 
 // Gloock's, at its one weight (400) — Editorial's display and label face,
@@ -4809,7 +4890,7 @@ export const FIELDS = {
     // because no field here named it.
     // Backline's footer draws no seal and no disc (1:6867 · 1:18639 · 1:19969), so it does not offer the select.
     { k: 'showBadge', l: 'Seal', type: 'select', opts: SHOW_HIDE, d: 'show', in: { Backline: [], '*': [0] },
-      hint: { Headliner: 'The red square of letters beside the name.' } },
+      hint: { Headliner: 'The red square of letters beside the name in the footer. The header’s square always shows.' } },
     // Defaults to copyrightOf(name), special-cased.
     { k: 'copyright', l: 'Small print',
       // Lattice's measured: 25 at 390, a one-line copyright beside the credit (75 at 768, 157 at 1440).

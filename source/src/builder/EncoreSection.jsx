@@ -1085,10 +1085,14 @@ function NavMenu({ s, color, menu }) {
 // artist's links in a column. The hero's bar is hidden while it is open.
 function MenuPanel({ s, menu }) {
   const [ground, ink] = menuColours(s)
-  // Backline's layout 1 keeps its menu button on the right (JP-194), so its panel's row does too: Book Now and the X where the
-  // bar's pill and button stand, at the bar's own gutter. Every other layout and template: the X left, the pill right.
+  // Backline's and Headliner's layout 1 keep their menu button on the right (JP-194, JP-201), so their panel's row does too: Book
+  // Now and the X where the bar's pill and button stand, at the bar's own gutter, and the links on that gutter. Every other
+  // layout and template: the X left, the pill right.
   const bl = s.backline && s.v0 ? s.blNav : null
-  const blDev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const hl = s.headliner && s.v0 ? s.hlNav : null
+  const right = bl || hl
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
     <div style={{
       background: ground, color: ink, position: 'relative', zIndex: 3,
@@ -1100,11 +1104,13 @@ function MenuPanel({ s, menu }) {
       ...(s.v2 || s.v3 ? { margin: `calc(-1 * ${s.padY}) calc(-1 * ${s.padX}) ${s.padY}` } : null),
       ...col('24px', {
         alignItems: 'flex-start',
-        padding: bl ? '0 0 30px' : s.v1 ? (s.mob ? '20px 16px 24px' : '24px 30px 30px') : `24px ${s.mob ? '20px' : s.padX} 30px`,
-        ...(bl && { gap: '8px' }),
+        padding: right ? '0 0 30px' : s.v1 ? (s.mob ? '20px 16px 24px' : '24px 30px 30px') : `24px ${s.mob ? '20px' : s.padX} 30px`,
+        ...(right && { gap: '8px' }),
       }),
     }}>
-      {bl ? <BacklineMenuRow s={s} menu={menu} P={BACKLINE_HERO[blDev]} pillGap={bl.pillGap} /> : (
+      {bl ? <RightMenuRow s={s} menu={menu} P={BACKLINE_HERO[dev]} top={BL_BAR_TOP} pillGap={bl.pillGap} pill={(u) => <BacklinePill s={s} to={s.bookTo} u={u} />} />
+        : hl ? <RightMenuRow s={s} menu={menu} P={HEADLINER_HERO[dev]} top={HL_BAR_TOP} pillGap={hl.pillGap} pill={(u) => <HeadlinerBarPill s={s} u={u} fit={hl.pill} />} />
+        : (
         <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
           <span onClick={menu.toggle} style={{ display: 'flex', cursor: 'pointer' }}>
             <X size={26} style={{ flex: 'none' }} />
@@ -1130,7 +1136,7 @@ function MenuPanel({ s, menu }) {
         // The typewriter face, lower-case, as the frames set the footer's links (TT2020 17, tracked -0.045em), at 1.7 x their size (no frame draws this menu).
         <nav onClick={menu.toggle} style={col('14px', {
           alignItems: 'flex-start',
-          paddingLeft: bl ? `calc(${s.surplus} + ${(BACKLINE_HERO[blDev].gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)` : undefined,
+          paddingLeft: bl ? gutter(BACKLINE_HERO[dev]) : undefined,
         })}>
           {s.navLinks.map((l) => (
             <a key={l.label} href={navHref(s, l.to)} style={{
@@ -1140,7 +1146,7 @@ function MenuPanel({ s, menu }) {
           ))}
         </nav>
       ) : (
-        <nav onClick={menu.toggle} style={col('18px', { alignItems: 'flex-start' })}>
+        <nav onClick={menu.toggle} style={col('18px', { alignItems: 'flex-start', ...(hl && { paddingLeft: gutter(HEADLINER_HERO[dev]) }) })}>
           {s.navLinks.map((l) => (
             <a key={l.label} href={navHref(s, l.to)}
                style={labelStyle(s, s.lattice ? s.labelLg : s.dispSm, { color: ink, cursor: 'pointer' })}>{l.label}</a>
@@ -2375,8 +2381,9 @@ function PaperbackHero({ s, menu }) {
 // the right edge, JP-171), pure CSS, no hook, the polygon's corners written against the name's own
 // box (`calc(100% - 764)` is the stage's top, `calc(100% + 56)` its foot, whatever the name's height) so a name that wraps or
 // shrinks keeps its zones. The ringed numeral and the block arrow stand top right; an avatar and the six tag chips sit
-// above the name. The bar is the hamburger and Book Now (the header-nav rules: the frames' wordmark, logo, inline links and
-// the act-type and location lines are not drawn, nor the Fraunces tagline, call 1 of session 0).
+// above the name. The bar is the frames' (JP-200 · JP-201, an exception to the header-nav rule, as Backline's): the red square
+// and the name, the links at desktop, Book Now (kept at 390, where the frame draws none) and, wherever the links are not inline,
+// the menu button on the right. The act-type and location lines and the Fraunces tagline are not drawn (call 1 of session 0).
 //
 // Every length is the FRAME's px through `u`, in cqw of the stage (a container as wide as the page content, `s.surplus` in
 // from the hero's edges), so the picture holds its proportions on a canvas narrower than the frame; at the frame's own width
@@ -2389,6 +2396,7 @@ const HEADLINER_HERO = {
   mobile: { fw: 390, gut: 24, ring: 84, num: 34, arrow: 0, gap: 27.2, L: [0.48, 0.64], R: [0.74, 0.88], orange: false, imgX: 77 },
 }
 const HL_BAR = 80      // the in-frame bar
+const HL_BAR_TOP = 16.5   // the bar's 46 row in it: the pill's and the menu button's top, and the open panel's X
 const HL_STAGE = 820   // the stage under it
 const HL_FOOT = 56     // the name's box ends this far above the stage's foot
 const HL_HAIR = 'rgba(238,227,209,0.22)'
@@ -2414,13 +2422,46 @@ function HeadlinerPill({ s, label, to, ext, u, bg = s.onScheme[1].activeBg, ink 
   )
 }
 
-// The hamburger (1:15273): three 2px bars 20 wide and 6 apart in a 26 glyph in a 46 button; the button stands left of the gutter
-// by the 13px the bars sit in from it, so the ink starts on the gutter (the standing rule puts it left, where the frames' wordmark is).
-// `style` is spread last: Backline's layout 1 stands the same button right of Book Now, its box flush with the right gutter.
-function HeadlinerBurger({ color, menu, u, style }) {
+// The red square (1:4484 · 1:5485): `vm.monogram`, the name's initials on two lines. The header bar and the footer both stand it.
+// Its letters are derived, and `DJ Max` prints a tag `DJ` letter for letter, so the square and each line are `data-markup`: a
+// canvas click and the panel's focus box skip them (the mark is read on the very node, so the box and the lines both carry it).
+const HL_RED = '#CE1F1A'   // its ground: the one literal no scheme holds
+function HeadlinerMonogram({ s, u }) {
+  return (
+    <span aria-hidden data-markup="" style={{
+      ...col('0px', { alignItems: 'center', justifyContent: 'center' }), flex: 'none', width: u(40), height: u(40), boxSizing: 'border-box', overflow: 'hidden',
+      background: HL_RED, color: s.onScheme[1].bg, fontFamily: s.label, fontWeight: 400, fontSize: u(15), textTransform: 'uppercase',
+      lineHeight: u(14.7), letterSpacing: '-0.005em', textAlign: 'center', whiteSpace: 'nowrap',
+    }}>{s.monogram.map((w, i) => <span key={i} data-markup="">{w}</span>)}</span>
+  )
+}
+
+// The bar's name (1:4486): the square, then the header's Title again in Anton at 24 / 24 / 22. The size and a long name's cut are
+// the vm's (`hlNav.mark`). The box may shrink and clips, so a name in a face the sum does not know cannot run under the pill.
+function HeadlinerWordmark({ s, fit, u, ink }) {
+  return (
+    <div style={row(u(10), { flex: '0 1 auto', minWidth: 0 })}>
+      {s.monogram.length > 0 && <HeadlinerMonogram s={s} u={u} />}
+      <span style={{
+        minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', fontFamily: s.display, fontWeight: 400, fontSize: u(fit.size), lineHeight: 1.5,
+        letterSpacing: '-0.005em', textTransform: 'uppercase', color: ink,
+      }}>{fit.cut ? fit.text : s.brand}</span>
+    </div>
+  )
+}
+
+// Book Now in the bar and in the open menu's row: its padding, arrow gap and type are the fit's (`hlNav.pill`), the frame's unless
+// the name or a long label needs the room at 390.
+function HeadlinerBarPill({ s, u, fit }) {
+  return <HeadlinerPill s={s} to={s.bookTo} u={u} style={{ padding: `0 ${u(fit.pad)}`, gap: u(fit.gap), fontSize: u(fit.size) }} />
+}
+
+// The hamburger (1:15273): three 2px bars 20 wide and 6 apart in a 26 glyph in a 46 button, right of Book Now, its box flush
+// with the right gutter. Backline's layout 1 stands the same button there.
+function HeadlinerBurger({ color, menu, u }) {
   return (
     <span onClick={menu?.toggle} style={{
-      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), marginLeft: `-${u(13)}`, ...style,
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46),
     }}>
       <svg aria-hidden viewBox="0 0 26 26" fill="none" style={{ display: 'block', width: u(26), height: u(26) }}>
         <path d="M3 7H23M3 13H23M3 19H23" stroke={color} strokeWidth="2" strokeLinecap="square" />
@@ -2437,6 +2478,7 @@ function HeadlinerHero({ s, menu }) {
   const orange = tok.activeBg
   const cream = tok.bg
   const black = tok.activeFg
+  const nav = s.hlNav
   const [l0, l1] = P.L
   const [r0, r1] = P.R
   const pct = (f) => `${(f * 100).toFixed(3)}%`
@@ -2479,17 +2521,33 @@ function HeadlinerHero({ s, menu }) {
       {/* a published window wider than the stage: the orange field runs on to the edge, the maroon already does */}
       {P.orange && <div aria-hidden style={{ position: 'absolute', right: 0, width: s.surplus, top: `${(HL_BAR / 900) * 100}%`, bottom: 0, background: orange }} />}
       <div style={{ position: 'absolute', top: 0, bottom: 0, left: s.surplus, right: s.surplus, containerType: 'inline-size' }}>
-        {/* the bar */}
+        {/* the bar (JP-200 · JP-201): the square and the name, the links at desktop, centred between the name and the pill, Book Now,
+            and the menu button on the right wherever the links are not inline. `vm.hlNav` is the whole fit (`headlinerNavFit`). */}
         <div style={{
           position: 'absolute', left: 0, right: 0, top: 0, height: u(HL_BAR), boxSizing: 'border-box', borderBottom: `1px solid ${HL_HAIR}`,
           background: s.bg, zIndex: 4,
         }}>
           <div style={{
-            position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(16.5), ...row('0px', { justifyContent: 'space-between' }),
-            visibility: menu?.open ? 'hidden' : undefined,
+            position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(HL_BAR_TOP), height: u(46),
+            ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open ? 'hidden' : undefined,
           }}>
-            <HeadlinerBurger color={cream} menu={menu} u={u} />
-            <HeadlinerPill s={s} to={s.bookTo} u={u} />
+            <HeadlinerWordmark s={s} fit={nav.mark} u={u} ink={cream} />
+            {nav.links && (
+              // it takes the free space and never shrinks, with 16 clear each side (the fit leaves 24 or more): a name set wider
+              // than the fit's sum, as in a script Anton lacks, clips in its own box instead of running under the links
+              <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
+                {s.navLinks.map((l) => (
+                  <a key={l.label} href={navHref(s, l.to)} style={{
+                    flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 400, fontSize: u(16), lineHeight: 'normal',
+                    letterSpacing: '0.02em', textTransform: 'uppercase', color: cream, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+                  }}>{l.label}</a>
+                ))}
+              </nav>
+            )}
+            <div style={row(u(nav.pillGap), { flex: 'none' })}>
+              <HeadlinerBarPill s={s} u={u} fit={nav.pill} />
+              {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} />}
+            </div>
           </div>
         </div>
 
@@ -2567,15 +2625,15 @@ function BacklineDot({ colour }) {
   )
 }
 
-// The open menu's top row at layout 1 (`MenuPanel`): Book Now and the X where the bar's pill and menu button stand. Its own
-// stage, as wide as the hero's, so `u` puts them there at any window width.
-function BacklineMenuRow({ s, menu, P, pillGap }) {
+// The open menu's top row where the menu button stands on the right (Backline's and Headliner's layout 1, `MenuPanel`): Book Now
+// and the X where the bar's pill and button stand. Its own stage, as wide as the hero's, so `u` puts them there at any window width.
+function RightMenuRow({ s, menu, P, top, pillGap, pill }) {
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
   return (
     <div style={{ alignSelf: 'stretch', padding: `0 ${s.surplus}` }}>
       <div style={{ containerType: 'inline-size' }}>
-        <div style={row(u(pillGap), { justifyContent: 'flex-end', padding: `${u(BL_BAR_TOP)} ${u(P.gut)} 0` })}>
-          <BacklinePill s={s} to={s.bookTo} u={u} />
+        <div style={row(u(pillGap), { justifyContent: 'flex-end', padding: `${u(top)} ${u(P.gut)} 0` })}>
+          {pill(u)}
           <span onClick={menu.toggle} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
             <X style={{ width: u(26), height: u(26) }} />
           </span>
@@ -2802,7 +2860,7 @@ function BacklineHero({ s, menu }) {
           )}
           <div style={row(u(nav.pillGap), { flex: 'none', justifySelf: 'end' })}>
             <BacklinePill s={s} to={s.bookTo} u={u} />
-            {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} style={{ marginLeft: 0 }} />}
+            {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} />}
           </div>
         </div>
         {/* the next stop (JP-175), as wide as its words, so the photograph beside it still takes a click */}
@@ -37213,7 +37271,6 @@ const HEADLINER_FOOT = {
   tablet: { fw: 768, gut: 26.11, pad: 51, name: 24, tag: 27, linksW: 341.89, colW: 100.625 },
   mobile: { fw: 390, gut: 24, pad: 38, name: 22, tag: 25, colW: 100.64 },
 }
-const HL_FOOT_RED = '#CE1F1A'   // the monogram's square: the one literal no scheme holds
 function HeadlinerFooter({ s }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = HEADLINER_FOOT[dev]
@@ -37226,12 +37283,7 @@ function HeadlinerFooter({ s }) {
   const anton = (size, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: size, textTransform: 'uppercase', ...extra })
   const eyebrow = 26.6875    // the frame's eyebrow (14.69) and the 12 under it, where its links and button start
 
-  const mono = s.showBadge === 'show' && s.footerMono && s.footerMono.length > 0 && (
-    <span aria-hidden style={{
-      ...col('0px', { alignItems: 'center', justifyContent: 'center' }), flex: 'none', width: u(40), height: u(40), boxSizing: 'border-box', overflow: 'hidden',
-      background: HL_FOOT_RED, color: sand, ...anton(u(15), { lineHeight: u(14.7), letterSpacing: '-0.005em', textAlign: 'center', whiteSpace: 'nowrap' }),
-    }}>{s.footerMono.map((w, i) => <span key={i}>{w}</span>)}</span>
-  )
+  const mono = s.showBadge === 'show' && s.monogram.length > 0 && <HeadlinerMonogram s={s} u={u} />
   const name = !!String(s.brand || '').trim() && (
     <span style={anton(u(P.name), { flex: '0 1 auto', minWidth: 0, lineHeight: u(P.name), letterSpacing: '-0.005em', color: sand, overflowWrap: 'break-word' })}>{s.brand}</span>
   )

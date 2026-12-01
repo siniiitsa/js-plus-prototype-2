@@ -61,10 +61,10 @@ import {
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
-  catById, catName, navSectionsOf, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
+  catById, catName, navSectionsOf, themedNavLabel, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, headlinerNavFit, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
@@ -1115,12 +1115,27 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // the published page leaves it out, before navEms below measures the row.
   vm.navLinks = vm.navMode === 'minimal'
     ? minimalNav(navSections).filter((l) => !live || l.to)
-    : navSections.map((n) => ({ label: n.label, to: n.cat }))
+    // `themedNavLabel` is `n.label` everywhere but Headliner's map, which says `Shows` on every layout of that template.
+    : navSections.map((n) => ({ label: themedNavLabel(T.name, n.cat), to: n.cat }))
   // Backline's layout-1 bar alone carries the name and, at desktop, those links (JP-193 · JP-194, user call, 2026-11-30):
   // `blNav` is its fit, resolved here because the section has no effect to measure with (`backlineNavFit`, data.js). A key of
   // its own, not `navEms` / `navNameEms`: the other layouts' blocks test whether those are set.
   if (cat === 'header' && d === 0 && T.name === 'Backline') {
     vm.blNav = backlineNavFit({ dev: Z.dev, name: vm.brand, links: vm.navLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
+  // Headliner's layout 1 draws a red square beside the name in its header and its footer, the frames' `KAI` over `MER` (1:4485 ·
+  // 1:5485): the first three letters of the name's first and last word, upper-case. A one-word name stands alone; a clamp's `…`
+  // and any mark that is not a letter or a digit is not a letter of it. Composed here, not in EncoreSection (the hero's numeral
+  // is a field and the calendar's disc is `vm.initials`).
+  if (T.name === 'Headliner') {
+    const words = String(vm.brand || '').split(/\s+/).map((w) => [...w].filter((ch) => /[\p{L}\p{N}]/u.test(ch))).filter((w) => w.length)
+    vm.monogram = (words.length > 1 ? [words[0], words[words.length - 1]] : words).map((w) => w.slice(0, 3).join('').toUpperCase())
+  }
+  // …and its header bar is that square, the name, the links and Book Now (JP-200 · JP-201): `hlNav` is the fit (`headlinerNavFit`).
+  if (cat === 'header' && d === 0 && T.name === 'Headliner') {
+    vm.hlNav = headlinerNavFit({
+      dev: Z.dev, name: vm.brand, links: vm.navLinks.map((l) => l.label), cta: String(vm.cta1 ?? ''), logo: vm.monogram.length > 0,
+    })
   }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
@@ -1215,7 +1230,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `navNameFit` (the nav brand's one-line / two-line / floor fit, JP-091, JP-101,
   // JP-121) and `navFits` (the tablet header's links-or-burger sum, JP-039) are
   // gone: the bar of layouts 1–4 is the burger and the pill alone and carries no
-  // name or links (header-nav ticket, 2026-11-11).
+  // name or links (header-nav ticket, 2026-11-11). Backline's and Headliner's
+  // layout 1 are the exceptions, with fits of their own above (`blNav`, `hlNav`).
   // The header's two CTAs point at a section as well: Book Now at wherever the
   // page takes a booking, Listen at wherever it plays something (§4.3a).
   vm.bookTo = firstPresent(CTA_TARGETS.book, navSections)
@@ -2602,13 +2618,6 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // display face narrower than the frame's. Kept in step with FIELDS.footer's
   // own default, and rendered `pre-wrap` so an edited statement can break too.
   vm.footerStatement = cased(cv('statement', T.name === 'Headliner' ? FOOTER_STATEMENT_HEADLINER : T.name === 'Backline' ? FOOTER_STATEMENT_BACKLINE : FOOTER_STATEMENT))
-  // Headliner's layout-1 footer stands a red square on the frame's `KAI` over `MER` (1:5485): the first three letters of the name's first
-  // and last word, upper-case, so `Kai Mercer` is the frame's. A one-word name stands alone; a clamp's `…` and any mark that is not a
-  // letter or a digit is not a letter of it. Composed here, not in EncoreSection (the hero's numeral and the calendar's disc are `vm.initials`).
-  if (T.name === 'Headliner') {
-    const words = String(vm.brand || '').split(/\s+/).map((w) => [...w].filter((ch) => /[\p{L}\p{N}]/u.test(ch))).filter((w) => w.length)
-    vm.footerMono = (words.length > 1 ? [words[0], words[words.length - 1]] : words).map((w) => w.slice(0, 3).join('').toUpperCase())
-  }
   // The statement's widest word in the display face's ems × `faceK`
   // (`navFace`'s table) — `wordEms`' rule, for a third hand-scaled Bold that is
   // not `vm.title`: Editorial's footer fits the frame's 57.84 to it rather than

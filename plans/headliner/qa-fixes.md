@@ -169,6 +169,70 @@ moved on the canvas; `limits.mjs --themes=7 --designs=0`, `--check` 0 failing an
 
 ## Session 2: header bar (JP-200, JP-201)
 
+**Done 2026-12-01.** Both tickets, Headliner's layout 1. Both gates passed (nine links inline; the seeded name whole at 390 at
+the frame's 22), so no question went back to the user. No field key is new. The brief under this record is as planned.
+
+- **The bar** (`HeadlinerHero`): the red square and the name (24 / 24 / 22), the nine links inline at desktop (Anton 16, 26 apart),
+  Book Now, and the menu button on the right at 768 and 390, its box flush with the gutter. At 768 every box is within 0.2 px of the
+  frame. The fit is `headlinerNavFit` → `vm.hlNav` (`data.js`), in `backlineNavFit`'s order. Backline's function is untouched.
+- **The square** is `vm.monogram` (was `vm.footerMono`), drawn by one `HeadlinerMonogram` for the header and the footer, in
+  `HL_RED` (was `HL_FOOT_RED`). It is `data-markup`, box and both lines. Unmarked, it took a tag's clicks: with the name `DJ Max`
+  and a tag `DJ`, clicking the square opened the tag, and the tag's panel box landed on the square.
+- **`Shows`:** `vm.navLinks` reads `themedNavLabel`, so every Headliner header says it, bar and menu. Minimal is unchanged.
+- **The open menu:** Book Now and the X where the bar's two stand, the links on the gutter. Its top row is now shared with
+  Backline's (`BacklineMenuRow` → `RightMenuRow`). `HeadlinerBurger` lost its left-gutter offset and its `style` prop.
+
+Calls (the user may change any):
+
+1. **Links are centred between the name and Book Now**, as the frame stands them (731 against the page's 720). Backline centres
+   its links on the page.
+2. **390: Book Now stands 4 from the button's box**, where 768 has 15.67. The box holds 13 clear round its bars, so 17 shows.
+   The seeded name then stays at 22, about 14 from the pill.
+3. **Where a name or button label is long and the links aren't inline:** the name shrinks to 16; then Book Now's box tightens
+   (side padding 18 → 12, arrow gap 14 → 8); then the name ends with `…` (at least four letters); and only then the pill's label
+   sets smaller. At 390, *Book a Free Call* leaves the seeded name whole at 16.05. Sixteen `W`s give `Kai M…` with the label at
+   11.5, and with a 33-character all-wide name too, `WMWM…` at 10.5.
+4. **At desktop the nine links stay inline at the Title cap** (33), even in all-wide letters (the name at 20.1, the gaps tighter).
+   Only that name together with the sixteen-`W` label brings the menu button.
+5. **The square has no Show / Hide in the header.** The header's *Badge* is the hero ring. The footer's *Seal* toggle hides the
+   footer's square only, and its hint now says so. **For the user.**
+6. **The square and name are not a home link**, though the frame's layer is named one. Backline's wordmark isn't one either.
+7. **The square takes no click**, since its letters are derived. That includes a short name it prints whole (`Al`). The wordmark
+   opens Title, and the panel's Title box still takes the `h1`.
+8. **No nav section on the page:** no button at desktop; 768 and 390 keep it (Backline's rule).
+9. **The fit measures with its own `antonRunEms`**: `antonEms` reads `…` as 0.494 em (0.708 measured) and Cyrillic too narrow.
+   `antonEms` is unchanged. A Cyrillic name draws in a fallback face and is cut a little early at 390.
+10. **A name the sum still reads too narrow is clipped, never overlapped.** In Chinese, 33 characters ran 172 px under the links
+    at desktop. The links no longer give way (16 clear each side): the name's box clips, with no `…`.
+
+Checks:
+
+- `npm run build`.
+- `DJ Max` + tag `DJ` and `Pop Rocks` + tag `Pop`, 1440 and 768: the chip opens its tag, the square opens nothing, and the tag
+  row boxes the chip. At 1440, 33 Chinese characters and 31 Lisu ones clip with 16 clear each side. The Headliner digest is
+  identical before and after these two fixes (144 canvas, 144 live).
+- Digest, canvas and live, all nine themes (1296 renders each). Against `a71257b`, themes 0–6 and 8 have zero differing files.
+  Against `1f4de61`, only theme 7's header layout 1 differs (and `arch` 4, which folds onto it): every changed row is in the bar,
+  and no root height moved.
+- Open menu against `1f4de61`: 107 compared, 12 differ, all Headliner. Layout 1 has no menu at desktop now and a new panel when
+  narrow; layouts 2–4 differ only in the map's word.
+- Published tab (real app) at 1900 / 1440 / 1180 / 768 / 390, 11 cases (seeded, Minimal, two nav sections, none, `Al`, 33
+  characters in prose and in wide letters, a Cyrillic name, *Book a Free Call*, sixteen `W`s, both long): no overlap, no sideways
+  scroll, every link scrolls, the X where the button was, no page error.
+- Editor canvas at windows 1280 / 1440 / 1560 / 1900: nine inline links, no `href`. Preview's nine links all scroll. A name cut
+  on the Tablet canvas opens with all 33 characters. The template card and the setup modal's cards were looked at.
+- `limits.mjs header --themes=7 --designs=0 --check`: 0 failing, so the Title cap stays 33. `--seeds`: 0 over. **`--keys=title
+  --sweep` is flaky at 390:** it returned 9 or 80 from run to run, here and on `1f4de61`. At 9 its reason is `samples` (a length
+  that failed once and passed when rendered again). It no longer reproduces layout 1's 33.
+- `inline-probe --cat header` and `--cat footer`, 1440 and 768: PASS. `focus-probe --prime --check`: whole page at 1440 (232
+  controls, 0 failing, 1 accepted, before the two fixes); header (12, 0) and footer (20, 0) at 1440 and 768 after them.
+  `photo-probe --cat header` `--check`, `--blank`, `--drop`: PASS.
+- Not run here: `reach.mjs` (no field added) and the root build (the sweep's).
+
+**For the sweep:** CLAUDE.md and `notes/{nav,templates,footer}.md` still call Backline's bar the one exception. CLAUDE.md,
+`notes/footer.md` and `notes/templates.md` still name `HL_FOOT_RED`, and the two notes name `vm.footerMono`. CLAUDE.md's
+list of `data-markup` nodes needs the square, and `plans/header-nav.md` its dated note.
+
 Frames: `1:4481` / `1:15262` / `1:16317`. Read `notes/nav.md`, `../header-nav.md`, `../header-fit.md` and
 `../backline/qa-round-3.md`, session 1.
 
