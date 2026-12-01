@@ -998,11 +998,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Backline's layout-1 stamp (JP-178) and player labels (JP-179): uncased (the frames' capitals are the art's and CSS), each
   // '' (not drawn) when emptied.
   const frameWords = (seeds) => Object.fromEntries(Object.entries(seeds).map(([k, d]) => [k, String(cv(k, d)).trim()]))
-  // …and its numbered section eyebrows (JP-196, EYEBROWS): `null` where the design draws none or the words are emptied. `secNo` is
-  // the caller's count over its page (`eyebrowNo`); with no page, the frame's own number for the category. Uncased (CSS).
+  // …and the section eyebrows (Backline's, JP-196; Headliner's, JP-203 · JP-205; EYEBROWS): `null` where the design draws none or
+  // the words are emptied. A numbered row (Backline's) takes `secNo`, the caller's count over its page (`eyebrowNo`), or with no
+  // page the frame's own number for the category; Headliner's rows are unnumbered. Uncased (CSS).
   const eb = eyebrowOf(cat, T.name, d)
   const ebText = eb ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
-  vm.secEyebrow = ebText ? { no: String(secNo ?? eb.no).padStart(2, '0'), text: ebText } : null
+  vm.secEyebrow = ebText ? { no: eb.no ? String(secNo ?? eb.no).padStart(2, '0') : '', text: ebText } : null
   vm.stamp = cat === 'bio' ? frameWords(STAMP_BACKLINE) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
   // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.

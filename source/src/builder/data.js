@@ -2565,21 +2565,35 @@ export const repCountWord = (themeName, design) => (themeName === 'Backline' && 
 export const GALLERY_KICKER = ''
 export const GALLERY_BACK_LABEL = 'Back to beginning'
 
-// Backline's layout-1 section eyebrows (JP-196, user call, 2026-11-30): `NN ┈┈ WORDS` over the head. One row per category that
-// DRAWS one: `k` the field its words come from, `no` the frame's own number (for a caller with no page: the add composer's
-// thumbnails, the harness) and `seed` the frame's words, the bio's composed from the artist's name. The gallery's words are its
-// `kicker`, seeded here for Backline's layout 1 alone (GALLERY_KICKER stays empty for every other reader, layout 4 included).
-// The count takes the categories in this table alone, so a section that joins or leaves the eyebrows joins or leaves it here.
+// The layout-1 section eyebrows, one table per template that draws them, at its layout 1 alone. One row per category that DRAWS
+// one: `k` the field its words come from and `seed` the frame's words, the bio's composed from the artist's name. The gallery's
+// words are its `kicker`, seeded here for these layouts alone (GALLERY_KICKER stays empty for every other reader, layout 4
+// included).
+// Backline's (JP-196, user call, 2026-11-30) are numbered, `NN ┈┈ WORDS` over the head: `no` is the frame's own number (for a
+// caller with no page: the add composer's thumbnails, the harness). The count takes the categories in its table alone, so a
+// section that joins or leaves its eyebrows joins or leaves it here.
+// Headliner's (JP-203 · JP-205, 2026-12-01) are `— WORDS`, a rule and the words, with no number, so its rows carry no `no`.
+// The media's is the upper line of the pair beside the head, with no rule; the calendar draws none.
 export const EYEBROWS = {
-  bio: { k: 'eyebrow', no: 1, seed: (name) => `${initialsOf(name)} bio` },
-  media: { k: 'eyebrow', no: 2, seed: () => 'Top tracks' },
-  gallery: { k: 'kicker', no: 3, seed: () => 'Media' },
-  repertoire: { k: 'eyebrow', no: 4, seed: () => 'Repertoire' },
-  map: { k: 'eyebrow', no: 5, seed: () => 'Shows / coverage' },
-  pricing: { k: 'eyebrow', no: 6, seed: () => 'Pricing' },
-  calendar: { k: 'eyebrow', no: 7, seed: () => 'Booking' },
+  Backline: {
+    bio: { k: 'eyebrow', no: 1, seed: (name) => `${initialsOf(name)} bio` },
+    media: { k: 'eyebrow', no: 2, seed: () => 'Top tracks' },
+    gallery: { k: 'kicker', no: 3, seed: () => 'Media' },
+    repertoire: { k: 'eyebrow', no: 4, seed: () => 'Repertoire' },
+    map: { k: 'eyebrow', no: 5, seed: () => 'Shows / coverage' },
+    pricing: { k: 'eyebrow', no: 6, seed: () => 'Pricing' },
+    calendar: { k: 'eyebrow', no: 7, seed: () => 'Booking' },
+  },
+  Headliner: {
+    bio: { k: 'eyebrow', seed: (name) => `${initialsOf(name)} bio` },
+    media: { k: 'eyebrow', seed: () => 'Top tracks' },
+    gallery: { k: 'kicker', seed: () => 'Media' },
+    repertoire: { k: 'eyebrow', seed: () => 'Repertoire' },
+    map: { k: 'eyebrow', seed: () => 'Shows / coverage' },
+    pricing: { k: 'eyebrow', seed: () => 'Pricing' },
+  },
 }
-export const eyebrowOf = (cat, themeName, design) => (themeName === 'Backline' && design === 0 ? EYEBROWS[cat] : undefined)
+export const eyebrowOf = (cat, themeName, design) => (design === 0 ? EYEBROWS[themeName]?.[cat] : undefined)
 // Whether a page section draws its eyebrow: one of the table's, on design 0, its words not emptied (an absent key is the seed).
 const drawsEyebrow = (sec, themeName) => {
   const e = eyebrowOf(sec.cat, themeName, designOf(sec.cat, sec.arch, themeName))
@@ -3282,11 +3296,13 @@ export const RING_BACKLINE = { ringLead: 'Five stars', ringTail: 'Hosts agree' }
 // Backline's layout-1 player ticket (JP-179): the frame's labels. The track's number after the side label is not one of
 // them: it is the cued track's place, which BacklineMedia computes.
 export const PLAYER_BACKLINE = { nowLabel: 'Now playing', sideLabel: 'Side A', trackLabel: 'Track', ticketNo: 'No. 000227' }
-// Backline's layout-1 bio reference chip (JP-197): a number in a notched tag and a text in a dashed box beside it. Decorative
-// reference text: the number is the artist's and does not follow the page order, as the section eyebrow's does.
+// The layout-1 bio reference chip, Backline's (JP-197: a number in a notched tag and a text in a dashed box beside it) and
+// Headliner's (JP-204: a dark pill and an outlined one), whose frames print the same words. Decorative reference text: the
+// number is the artist's and does not follow the page order, as Backline's section eyebrow does.
 export const REF_BACKLINE = { refNo: '001', refNote: 'Structure · Bio_01' }
-// Backline's layout-1 media counter (JP-198): the word after `{n} / {n}`, `n` being the tracks drawn. The numbers are composed
-// by BacklineMedia and are no field.
+// The layout-1 media counter, Backline's (JP-198) and Headliner's (JP-205): the word after `{n} / {n}`, `n` being the tracks
+// drawn. The numbers are composed by the media's own tree and are no field. Headliner's frame types `featured`; its capitals
+// are CSS, so the two share one seed.
 export const MEDIA_COUNT_BACKLINE = 'Featured'
 // Backline's layout-1 setlist card (JP-182): the boxed stamp and the line under the songs. The card's head names the artist,
 // so it is composed, copyrightOf()'s shape: sectionVm resolves a typed one ahead of it, and fieldSeed mirrors both.
@@ -3783,9 +3799,13 @@ export const FIELDS = {
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). No `d`: the seed is composed from the name (`KM bio`), in sectionVm and fieldSeed.
     // 19 (limits.mjs bio --themes=8 --designs=0 --extra-lines=eyebrow, 2026-11-30): 390 binds, on two lines short of the `001` chip's
     // seat (11 would hold one). The row is out of flow there, so the second line moves nothing.
-    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], '*': [] }, chars: 19,
-      hint: 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
-          + 'section’s place on the page. Left empty, neither is drawn.' },
+    // Headliner's layout 1 draws it too, after an orange dash (JP-203). 28 (--themes=7 --designs=0, 2026-12-01): 1440 binds,
+    // one line in the 244 left of the vertical heading.
+    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [19], Headliner: [28] },
+      hint: { '*': 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
+          + 'section’s place on the page. Left empty, neither is drawn.',
+        Headliner: 'The small words after the orange dash (your initials and “bio” until you type your own). Left empty, the dash '
+          + 'and the words are not drawn.' } },
     // Caps: plans/char-limits.md, session 2. Where 1440 stacks the heading a
     // word a line (Lime's, Editorial's and Pop's layout 1, Pop's layout 4), the
     // head is fitted to its widest word (session 12) and may shrink to 75% of
@@ -3868,11 +3888,17 @@ export const FIELDS = {
     // emptied.
     // The caps are measured together: at 24 the narrow chip keeps to three lines, clear of the tape, even in all Ws beside a
     // 5-character number (26 reaches a fourth line, on the tape). The text takes a second line, since its seed fills one.
-    { k: 'refNo', l: 'Reference number', d: REF_BACKLINE.refNo, in: { Backline: [0], '*': [] }, chars: 5,
-      hint: 'The number in the notched tag of the reference chip. It is your own text: it does not follow the section’s place on '
-          + 'the page. Left empty, the tag is not drawn.' },
-    { k: 'refNote', l: 'Reference text', d: REF_BACKLINE.refNote, in: { Backline: [0], '*': [] }, chars: 24,
-      hint: 'The words in the dashed box of the reference chip. Left empty, the box is not drawn.' },
+    // Headliner's two pills (JP-204), measured 2026-12-01: beside the seeded number its text holds 29 (a second line at 1440 past
+    // that; beside a 5-character one it wraps sooner, inside the column). The number's tag holds far more; it keeps 5.
+    { k: 'refNo', l: 'Reference number', d: REF_BACKLINE.refNo, in: { Backline: [0], Headliner: [0], '*': [] },
+      chars: { Backline: [5], Headliner: [5] },
+      hint: { '*': 'The number in the notched tag of the reference chip. It is your own text: it does not follow the section’s place on '
+          + 'the page. Left empty, the tag is not drawn.',
+        Headliner: 'The number in the dark pill of the reference chip. Left empty, the dark pill is not drawn.' } },
+    { k: 'refNote', l: 'Reference text', d: REF_BACKLINE.refNote, in: { Backline: [0], Headliner: [0], '*': [] },
+      chars: { Backline: [24], Headliner: [29] },
+      hint: { '*': 'The words in the dashed box of the reference chip. Left empty, the box is not drawn.',
+        Headliner: 'The words in the outlined pill of the reference chip. Left empty, the outlined pill is not drawn.' } },
     // Layout 4's "Listen ↗" (JP-082, user call, 2026-09-29): the key the bio
     // already read, `vm.cta2` off its own content, which no field reached
     // (JP-059's census named it a control). Uncased; the ↗ is the markup's.
@@ -3895,9 +3921,13 @@ export const FIELDS = {
   // apart from the list, could only ever contradict it.
   media: [
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 26: one line at 390, in the head's measure.
-    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0], '*': [] }, chars: 26,
-      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
-          + 'neither is drawn.' },
+    // Headliner's (JP-205) is the upper line of the pair beside the heading. 23 (--extra-lines=eyebrow,countLabel, 2026-12-01): a
+    // long value wraps upward in the pair's 104.
+    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [26], Headliner: [23] },
+      hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.',
+        Headliner: 'The small line beside the heading, over the track count (under the heading on a phone). Left empty, it is '
+          + 'not drawn.' } },
     // A column's floor is its longest seeded row (session 3): Manchester at 3am
     // (17) and Live at the Deaf Institute · 7:01 (33), which the frames draw.
     { k: 'tracks',  l: 'Tracks', type: 'tracks', max: 8,
@@ -3912,8 +3942,9 @@ export const FIELDS = {
     // 5 Max" counter's two words were removed 2026-11-12, user call: notes/media.md.)
     { k: 'heading', l: 'Heading', d: 'Five worth your ear.',
       chars: { Retro: [20, 20, 25, 20], Grunge: [30, 20, 20, 25], Pop: [20, 20, 20, 23],
-        // Headliner's layout 1: the head is one line at 1440 at 20 characters (a 21st wraps it, which the section absorbs).
-        Headliner: [20, 20, 20, 25], '*': [20, 20, 20, 20] } },
+        // Headliner's layout 1: 19, the seed. Its head stops short of the pair beside it (JP-205), so a twentieth character can set
+        // a second line at 1440 and at 768 (with the head the page's width it held 20).
+        Headliner: [19, 20, 20, 25], '*': [20, 20, 20, 20] } },
     // JP-095 (a): the chip on the fan's front card, the frame's word, uncased.
     { k: 'chipLabel', l: 'Track tag', d: MEDIA_CHIP_LABEL, in: [1],
       chars: { Retro: [null, 10], Lime: [null, 9], Paperback: [null, 9], '*': [null, 10] },
@@ -3941,7 +3972,10 @@ export const FIELDS = {
     { k: 'ticketNo', l: 'Player ticket number', d: PLAYER_BACKLINE.ticketNo, in: { Backline: [0], '*': [] }, chars: 15,
       hint: 'The number at the foot of the ticket stub. Left empty, it is not drawn.' },
     // Backline's layout-1 counter at the head's foot-right (JP-198, MEDIA_COUNT_BACKLINE), uncased (CSS).
-    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0], '*': [] }, chars: 18,
+    // Headliner's (JP-205) is the lower line of its pair. The probe passes 22, where all wide letters ran off the section's top
+    // at 768; 18 keeps them inside (2026-12-01).
+    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0], Headliner: [0], '*': [] },
+      chars: { Backline: [18], Headliner: [18] },
       hint: 'The word after the track count beside the heading, as in “5 / 5 Featured”. The numbers follow your track list. '
           + 'Left empty, or with no tracks, nothing is drawn.' },
     // Lime's and Grunge's layout 1 alone: their frames' Book Now pill, on the
@@ -4028,9 +4062,11 @@ export const FIELDS = {
   // names the packages themselves in its chip row and reads no tags at all.
   pricing: [
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 34: one line at 390.
-    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], '*': [] }, chars: 34,
-      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
-          + 'neither is drawn.' },
+    // Headliner's (JP-203) 45: one line at 390 (limits.mjs --themes=7 --designs=0, 2026-12-01).
+    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [34], Headliner: [45] },
+      hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.',
+        Headliner: 'The small words after the orange dash over the heading. Left empty, the dash and the words are not drawn.' } },
     { k: 'heading', l: 'Heading', d: "Choose the set that's right for your night", in: [0, 1, 2],
       chars: { Retro: [42, 42, 44], Lime: [50, 42, 37], Grunge: [55, 44, 41], Editorial: [42, 42, 25],
         Pop: [48, 42, 28],
@@ -4209,9 +4245,11 @@ export const FIELDS = {
   // lists the sets the songs' tags make (REP_SETS, repSetsOf()).
   repertoire: [
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 36: one line at 768 too, in the head's left column (390 holds 39).
-    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], '*': [] }, chars: 36,
-      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
-          + 'neither is drawn.' },
+    // Headliner's (JP-203) 45: one line at 390 (limits.mjs --themes=7 --designs=0, 2026-12-01).
+    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [36], Headliner: [45] },
+      hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.',
+        Headliner: 'The small words after the orange dash over the heading. Left empty, the dash and the words are not drawn.' } },
     // No `d`: the heading falls back to the song count, in sectionVm and in
     // the panel alike, so it cannot claim 240 songs over a list of twelve.
     // Layouts 3 and 4 start from their frames' "Curated sets" (JP-070) and
@@ -4307,7 +4345,9 @@ export const FIELDS = {
       chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [41, null, null, 51], Paperback: [25, null, null, 39], Headliner: [45, null, null, 51], Backline: [39, null, null, 51], '*': [55, null, null, 51] },
       hint: { '*': 'A small line over the heading. Empty by default; type one to show it.',
         Backline: 'The words beside the section number over the heading in layout 1 (“Media”). The number follows the section’s '
-          + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.' } },
+          + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.',
+        Headliner: 'The small words after the orange dash over the heading in layout 1 (“Media”). Left empty, the dash and the '
+          + 'words are not drawn. In layout 4 the line is empty by default.' } },
     { k: 'heading', l: 'Heading', d: 'See us in action',
       chars: { Retro: [20, 27, 18, 24], Lime: [19, 26, 18, 23], Grunge: [29, 26, 23, 24], Editorial: [16, 26, 11, 20],
         Pop: [16, 27, 15, 20], Lattice: [16, 27, 15, 20], Paperback: [16, 23, 15, 20],
@@ -4471,9 +4511,11 @@ export const FIELDS = {
   // emptied array means no gigs, and there is no null sentinel.
   map: [
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390.
-    { k: 'eyebrow', l: 'Section label', d: 'Shows / coverage', in: { Backline: [0], '*': [] }, chars: 39,
-      hint: 'The words beside the section number over the town. The number follows the section’s place on the page. Left empty, '
-          + 'neither is drawn.' },
+    // Headliner's (JP-203) 45: one line at 390 (limits.mjs --themes=7 --designs=0, 2026-12-01).
+    { k: 'eyebrow', l: 'Section label', d: 'Shows / coverage', in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [39], Headliner: [45] },
+      hint: { '*': 'The words beside the section number over the town. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.',
+        Headliner: 'The small words after the amber dash over the town. Left empty, the dash and the words are not drawn.' } },
     // The real map (user call, 2026-11-09): a town picked from a lookup of real
     // places and a radius in miles. Neither is text the page prints as typed:
     // the heading, "Based in", the coverage strings and the ring labels derive
@@ -5345,6 +5387,8 @@ export const INLINE_PART = {
   'Backline.0.calendar.time': 'every',
   // The counter prints `5 / 5 Featured`: the word is the slot, a bare text node beside the numbers' own `data-markup` span.
   'Backline.0.media.countLabel': true,
+  // Headliner's is the same markup, the lower line of its pair (JP-205).
+  'Headliner.0.media.countLabel': true,
   'repertoire.songs.artist': true,
   // Layout 2 prints these inside a longer line: a bullet, an arrow or a count
   // beside the words (`32 reviews · 4.9 ★`, `Expand view→`). The words are

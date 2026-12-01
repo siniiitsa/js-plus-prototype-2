@@ -719,7 +719,7 @@ hold the record, and this file keeps what a later session touching a Headliner s
   tints are named literals (`HL_HAIR`, `HL_GAL_HAIR`, `HL_MEDIA_LIT`, `HL_FOOT_RED`).
 - **What the frames draw that the standing removals do not**: the inline nav and wordmark, the hero's tagline, the kicker and location lines,
   `KM BIO`, `001 · STRUCTURE · BIO_01`, `TOP TRACKS`, `SHOWS / COVERAGE`, `120 MILE RADIUS` and the footer's newsletter and three eyebrows. The
-  testimonials' `REVIEWED 6 DAYS AGO` is the one that *is* drawn, being `quotes.when`'s seed.
+  testimonials' `REVIEWED 6 DAYS AGO` is the one that *is* drawn, being `quotes.when`'s seed. The QA fixes reopen the call (`plans/headliner/qa-fixes.md`): the hero's words and, since 2026-12-01, the section labels, the bio's chip and the media's counter are drawn (below).
 - **Every section is an own tree** (none dresses `s.v0`), standing on `s.headliner` after the seam and handed the seam's `g`; the hero, bio and
   footer, which own no hook, stand at their section's head. A section whose frame centres its content in a taller box (the media's, the
   repertoire's and the testimonials') writes `minHeight` plus centring, so more content grows it.
@@ -755,6 +755,14 @@ hold the record, and this file keeps what a later session touching a Headliner s
 - Picker: `TemplatePreview` passes `fit` for Headliner (user call 2026-11-23), since its 738-tall hero outgrows the 1180 × 614 card.
 - Caps: title 33, tags 8 × 22, main button 16, numeral 3 (`limits.mjs header --themes=7 --designs=0`).
 
+**The section labels** (JP-203 · JP-204 · JP-205, 2026-12-01). One shape, `HeadlinerEyebrow`: a 22 x 2 dash and the words in Anton 15, capitals by
+CSS, the same px at the three widths, orange everywhere but the map's amber. It stands on the bio, gallery, repertoire, map and pricing; the calendar
+has none and no Headliner label is numbered. `EYEBROWS` (`data.js`) is a table per template: Headliner has its own rows (the field key and the seed,
+no `no`), `eyebrowOf` gates them to layout 1, and `vm.secEyebrow.no` is empty, so `secNo` is not read. The media draws its `eyebrow` without the dash,
+over the track count (`notes/media.md`), and the bio's reference chip is `HeadlinerRefChip` on Backline's two keys (`notes/bio.md`). Every label
+stands in a fixed seat that was the frame's padding, so no root height moves at the seed or with a label emptied. The fields are Backline's, `in`
+widened and `chars` split per template.
+
 **The bio** (`HeadlinerBio`, `EncoreSection.jsx`; own tree, the head of `Bio` on `s.v0 && s.headliner`; `notes/bio.md`, *Headliner layout 1*):
 - The stage pattern again (`HEADLINER_BIO`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the published tab's surplus alone).
 - **The statement is a transform**, the frame's own rotated horizontal box: `translateX(-100%) rotate(-90deg)` about the box's top-right corner, right-aligned so the lines' ends meet the portrait's top edge, in a `min(640u, max(5em, widest word))` measure that makes the frame's `READS THE` / `ROOM` break at every width. Not `writing-mode`, whose glyph seats differ by a few px.
@@ -768,7 +776,7 @@ hold the record, and this file keeps what a later session touching a Headliner s
 **The gallery** (`HeadlinerGallery`, `EncoreSection.jsx`; own tree, dispatched from `Gallery` after its hooks and seam; `notes/gallery.md`, *Headliner · layout 1*):
 - The stage pattern (`HEADLINER_GALLERY`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the surplus alone). A sand band, 96 / 77 / 58 round the taller column: nothing is centred in a taller box.
 - **Anton head set in two lines at the middle word** (the frame's break is not reachable by any measure), four flush rows on `rgba(30,30,30,.18)` rules with 54 x 45 block arrows (orange for the open row), a square outlined back link and a teal eye, a constant-aspect figure with a black and an orange 46 square in its foot-right corner, seven flat tiles on an 8 gap. The glyphs are drawn inline in the frame's own boxes (16 x 14 line arrow, 96 x 51 eye), not through `headlinerArt.jsx`'s differently-sized ones.
-- No credit line (`railLabel` is not read); `sourceLabel` prints at every width; the eyebrow is `kicker`, drawn only when typed. The canvas opens the viewer on slot 2 (`headlinerViewer`) and rings no tile.
+- No credit line (`railLabel` is not read); `sourceLabel` prints at every width; the eyebrow is `kicker`, seeded `Media` (the section labels, above). The canvas opens the viewer on slot 2 (`headlinerViewer`) and rings no tile.
 
 **The repertoire** (`HeadlinerRepertoire`, `EncoreSection.jsx`; own tree, dispatched from `Repertoire` after its seam; `notes/repertoire.md`, *Headliner · layout 1*):
 - The stage pattern (`HEADLINER_REP`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the surplus alone). A cream band that **centres its content in a 1067 box at 1440 and 768** (390 pads 58), like the media's 1440.

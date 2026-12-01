@@ -416,7 +416,7 @@ Paperback's, handed the same `g` (`shown`, `at0`, `lit`, `onPick`, `win` = `page
 - **The head** is the town in Anton (181.44 / 112 / 70, lh .98, -0.005em) and the `120 mile radius` pill (`vm.mapRadius`, amber, 28 tall) in a flex row with `flex-end`: the pill stands **at the head box's foot, 12 under the heading's
   baseline, not on it** (the frame's own: a 177.8 box whose line box ends below the glyphs). At 390 it is a column on a 14 gap with the pill left. **There is no empty sibling in this head** (the repertoire's had one): the two children are
   the hugging heading column and the pill, so nothing is reproduced as a spacer. The heading is fitted to its widest word against the room the pill leaves (`free` 1209.77 / 583.46 / 342); a two-word town wraps. The eyebrow
-  `Shows / coverage` is not drawn (no field), its 31.75 stays as padding.
+  `Shows / coverage` is `eyebrow` (JP-203, 2026-12-01), amber with its dash, in a fixed 31.75 seat; cap 45.
 - **The card is the rings art, not the real map** (Lattice's and Paperback's call): no `RealMap`, no tiles, no Photon request from the canvas or the published tab. `HeadlinerRings` (`headlinerArt.jsx`; the rings weren't written in session 0) draws
   four rings of diameter .2 / .4 / .6 / .8 of the box's *width* (the .2 and .6 solid at .005 / .0025 of it, the .4 and .8 dashed, 52 and 108 dashes of .43 of the pitch, one centred on three o'clock) and an orange dot of radius .02667 of the width,
   about the box's centre; the box is 24 in on three sides and flush to the foot, 607.05 x 505.84 as the **remainder** at 1440 (the grid stretches the card to the list's height; `areaMin` 300 keeps it a picture when the list is short or

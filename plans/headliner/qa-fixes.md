@@ -349,6 +349,81 @@ the small line's face a leak.
 
 ## Session 4: section labels, bio chip, media counter (JP-203, JP-204, JP-205)
 
+**Done 2026-12-01.** All three tickets, Headliner's layout 1. The brief under this record is as planned. No new field: all
+of them are Backline's keys, `in` widened and every cap split into a Backline row (unchanged) and a measured Headliner row.
+
+- **Frames:** in the harness every new node lands within about 0.1 frame px of its frame at the three widths, on one line at
+  the seed. One exception, from before: the repertoire's label stands 37 under the frame's at 1440 and 768, where the content
+  is centred and the seeded list draws no pager.
+- **JP-203.** `EYEBROWS` is a table per template. Headliner's rows carry no number, so `vm.secEyebrow.no` is empty and
+  `secNo` is not read. The gallery's `kicker` is seeded `Media`.
+- **JP-204.** `HeadlinerRefChip` on `refNo` and `refNote`.
+- **JP-205.** `eyebrow` over the count and `countLabel`. The numbers are `data-markup`; `INLINE_PART` has a Headliner row.
+
+Calls (the user may change any):
+
+1. **The media pair is out of flow at 1440 and 768**, at the head's foot-right, with the frame's 11.31 overhang past the
+   gutter at 1440. At 390 it is in flow, 24 under the head. Its foot padding is 13.9 against the frame's 13.99, so that it
+   doesn't outrun the frame's 390 head.
+2. **The head's measure is narrowed while the pair is drawn** (1242.8 at 1440, 597.2 at 768), so the media `heading` cap
+   goes **from 20 to 19**, the seed's length. With both lines emptied the head takes the width back.
+3. **The counter label's cap is 18**, under the probe's 22: at 22, all wide letters ran off the section's top at 768. A long
+   line wraps upward in the pair's 104. At 768 the head's box reaches 24 into the top inset (equal margin and padding, so
+   nothing moves) to hold it.
+4. **One line emptied:** the other keeps the pair's foot (at 390 it moves up). With no tracks the count is not drawn and the
+   eyebrow stays.
+5. **The seed is `Featured`**, shared with Backline. The frame types it in lower case; the capitals are CSS.
+6. **Every label stands in a fixed seat**, so a label emptied or wrapped moves nothing. At 1440 the bio's label and chip are
+   held to 244 wide, clear of the turned heading. Each half of the chip drops when emptied. `refNo` is the artist's text.
+7. **Caps:** bio `eyebrow` 28, `refNo` 5 (the tag holds far more; kept at Backline's), `refNote` 29; media `eyebrow` 23,
+   `countLabel` 18; gallery `kicker` 45 (unchanged); repertoire, map and pricing `eyebrow` 45. `refNote` was measured beside
+   the seeded number: beside a 5-character one, 29 takes a second line at 1440, inside the column, and nothing moves.
+
+**The two-field click test** (real app, real clicks, 1440 and 768; each node found by a unique placeholder, then clicked by
+its DOM path). **The click mapper is unchanged.**
+
+- **The media is clean.** With a track titled `Featured` or `5 / 5` (in its row and on the player, or in an uncued row), or
+  the heading or eyebrow reading `Featured`, or the heading reading `Top tracks`, every node opens its own field, on
+  Headliner and on Backline. A click on the counter's numbers opens nothing: they are markup.
+- **Other pairs, one word typed into both fields. For the user.** None collides at the seed. Backline was run at 1440. **The
+  map and pricing rows are new on Headliner with this session:** on `5d7a7ab`, which draws no section label, the list label
+  and all three units opened their own fields (1440 and 768). The two bio rows are between fields that are new here.
+
+| Same text in | Headliner | Backline |
+|---|---|---|
+| bio `eyebrow` and `refNote` | both nodes open nothing | same |
+| bio `refNo` and `refNote` | both nodes open nothing | same |
+| map `eyebrow` and `listLabel` | the list label opens the **eyebrow** | same |
+| pricing `eyebrow` and `unit` | the eyebrow and all three units open nothing | the eyebrow opens (no unit is drawn) |
+
+  Every other pair opened its own fields: media `eyebrow` and `countLabel`; gallery `kicker` with `heading` or
+  `sourceLabel`; the repertoire, map and pricing `eyebrow` with its `heading`.
+- **Noticed and left:** a headline's box reaches up over the label above it (repertoire and map at both widths, gallery and
+  pricing at 1440). No ink overlaps, and a real click still opens the label, since the mapper reads the whole stack.
+
+Checks:
+
+- `npm run build`.
+- Digest, canvas and live, all nine themes (1296 renders each). Against `a71257b`, only theme 7 differs: layout 1, and the
+  media's layouts 2–4 (session 1's allowed difference). Against `5d7a7ab`, only layout 1 of the bio, media, gallery,
+  repertoire, map and pricing differs. No root height moved, and no box that was already there moved, but for two meant ones:
+  the media headline is narrower at 1440 and 768, in place, and its head box at 768 reaches 24 further up.
+- `limits.mjs` for the six sections, `--themes=7 --designs=0 --check` (the media with
+  `--extra-lines=eyebrow,countLabel`): 0 failing. `--seeds`, themes 7 and 8, all sections: 0 over.
+- `reach.mjs 7`: the new rows reach layout 1 alone (`gallery.kicker` layouts 1 and 4, as before).
+- `inline-probe.mjs --theme Headliner --layout 1 --width 1440,768 --check`: PASS (157 and 156 slots hit, 0 failing, 43 off;
+  at 768 the one "not drawn" is the desktop-only small line).
+- `focus-probe.mjs --theme Headliner --prime --check`, 1440 and 768: 244 controls, 0 failing, 1 accepted.
+- `photo-probe.mjs --cat header,bio,media,gallery`, `--check`, `--blank`, `--drop`, 1440 and 768: PASS.
+- Published tab (real app) at 1440, 768 and 390: seeded, every label emptied, every label at its cap. Each of the 18 section
+  and width pairs keeps one height across the three; no sideways scroll, no text over text, no page or console error.
+
+**For the sweep:** CLAUDE.md still says Headliner draws no eyebrow without a seeded field as its seat (the section labels, the
+chip and the counter are drawn now), that `data-markup`, the counter's `countLabel` and the numbered eyebrows' fields are
+Backline's alone, and lists five Headliner ledger rows (`INLINE_PART` has one more now). `layout-1.md` still marks these
+labels not drawn. A plain `limits.mjs media --themes=7 --designs=0 --check` fails on `eyebrow` and `countLabel`, which wrap
+beside the heading: pass `--extra-lines=eyebrow,countLabel`.
+
 - **Eyebrows:** `— WORDS`, a rule and a label, **with no number**. Five sections: bio (`KM bio`, composed from the name),
   gallery (`Media`, in its `kicker`, already drawn when typed, so it only needs the seed), repertoire (`Repertoire`),
   map (`Shows / coverage`, amber on teal) and pricing (`Pricing`). The calendar has none.

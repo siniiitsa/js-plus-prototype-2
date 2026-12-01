@@ -5415,13 +5415,58 @@ function PaperbackBio({ s }) {
 // the 640 would hold it on one line) and grows to the right a line at a time. Written as a transform, not `writing-mode`,
 // because the frames' own box is a rotated horizontal one and the glyph seats differ by a few px between the two.
 //
-// Draws what the standing rules leave: no `KM bio` eyebrow, no `001` / `Structure · Bio_01` chips (their seats stay as
-// padding, so the portrait keeps the frame's relation), and no badge (the frame draws none). Fields it reads: `heading`,
-// `para1` (the lead), `para2` (the About paragraph), `image`.
+// Headliner · layout 1 · the section eyebrow, `— WORDS` (JP-203; `vm.secEyebrow`, `null` when the words are emptied, and then
+// nothing is drawn). The frames' own numbers at all three widths, on the bio, gallery, repertoire, map and pricing: a 22 x 2
+// rule 6.88 down, 10, then the words in Anton 15 / 15.75 at .02em, rule and words in the section's accent (`ink`: orange, the
+// map's amber). No number, unlike Backline's. Long words wrap beside the rule, which stays on the first line. The dash is the
+// span, so a canvas click edits the words alone.
+function HeadlinerEyebrow({ s, u, ink = s.onScheme[1].activeBg }) {
+  const e = s.secEyebrow
+  if (!e) return null
+  return (
+    <div style={row(u(10), { alignItems: 'flex-start' })}>
+      <span aria-hidden style={{ flex: 'none', width: u(22), height: u(2), marginTop: u(6.88), background: ink }} />
+      <span style={{
+        fontFamily: s.label, fontWeight: 400, fontSize: u(15), lineHeight: u(15.75), letterSpacing: '0.02em', textTransform: 'uppercase', color: ink,
+        whiteSpace: 'normal', overflowWrap: 'anywhere', minWidth: 0,
+      }}>{e.text}</span>
+    </div>
+  )
+}
+
+// The bio's reference chip (JP-204; frames 1:4634 · 1:15403 · 1:16453): the artist's number in a dark pill, 28 tall, and 6 to its
+// right the artist's text in an outlined one, 30 tall, tops level, both Anton 13 / 20 at .02em in capitals (CSS), 12 in from the
+// sides (the outline's 1 inside the frame's 13 and 5). The dark pill keeps one line; a long text wraps inside the outline, which
+// grows, its corners staying a one-line pill's (15). Each is dropped when emptied. Both are fields, so nothing here is markup.
+function HeadlinerRefChip({ s, u }) {
+  const { refNo, refNote } = s.refChip
+  if (!refNo && !refNote) return null
+  const type = {
+    boxSizing: 'border-box', fontFamily: s.label, fontWeight: 400, fontSize: u(13), lineHeight: u(20), letterSpacing: '0.02em', textTransform: 'uppercase',
+  }
+  return (
+    <div style={row(u(6), { alignItems: 'flex-start' })}>
+      {refNo && (
+        <span style={{ ...type, flex: 'none', height: u(28), padding: `${u(4)} ${u(12)}`, borderRadius: s.radiusChip, whiteSpace: 'pre', background: s.text1, color: s.onScheme[1].bg }}>{refNo}</span>
+      )}
+      {refNote && (
+        <span style={{
+          ...type, minWidth: 0, minHeight: u(30), padding: `calc(${u(5)} - 1px) calc(${u(13)} - 1px)`, borderRadius: u(15), border: `1px solid ${s.text1}`, color: s.text1,
+          whiteSpace: 'normal', overflowWrap: 'anywhere',
+        }}>{refNote}</span>
+      )}
+    </div>
+  )
+}
+
+// The eyebrow, `— KM BIO` (JP-203, `HeadlinerEyebrow`), and the reference chip, `001` and `STRUCTURE · BIO_01` (JP-204,
+// `HeadlinerRefChip`), stand at the head and the foot of the first column at 1440 and in the 101.75 seat over the portrait at
+// 768 and 390. Both seats are fixed, so an emptied or wrapped label moves nothing. It draws no badge (the frame draws none).
+// Fields it reads: `heading`, `para1` (the lead), `para2` (the About paragraph), `image`, `eyebrow`, `refNo`, `refNote`.
 const HEADLINER_BIO = {
-  desktop: { fw: 1440, top: 96, foot: 96, side: 49, colW: 426.016, h2: 150, x0: -198, y0: 0, lead: 34 },
-  tablet: { fw: 768, top: 77, foot: 77, seat: 101.75, colW: 426, h2: 124.839, x0: -149.65, y0: 0.85, lead: 31, lowGap: 32.25, lowW: 716, lowMin: 365, leadTop: 24.02, leadMin: 163.98 },
-  mobile: { fw: 390, top: 58, foot: 58, seat: 101.75, colW: 342, h2: 54.432, x0: -11.92, y0: 1.3, lead: 28, lowGap: 32, lowW: 342, lowMin: 319.47, leadTop: 0, leadMin: 142.67 },
+  desktop: { fw: 1440, top: 96, foot: 96, side: 49, colW: 426.016, free: 244, h2: 150, x0: -198, y0: 0, lead: 34 },
+  tablet: { fw: 768, top: 77, foot: 77, side: 26.11, seat: 101.75, colW: 426, h2: 124.839, x0: -149.65, y0: 0.85, lead: 31, lowGap: 32.25, lowW: 716, lowMin: 365, leadTop: 24.02, leadMin: 163.98 },
+  mobile: { fw: 390, top: 58, foot: 58, side: 24, seat: 101.75, colW: 342, h2: 54.432, x0: -11.92, y0: 1.3, lead: 28, lowGap: 32, lowW: 342, lowMin: 319.47, leadTop: 0, leadMin: 142.67 },
 }
 const HL_BIO_HAIR = 'rgba(30,30,30,0.18)'   // the frames' own literal, not a variable
 function HeadlinerBio({ s }) {
@@ -5465,7 +5510,12 @@ function HeadlinerBio({ s }) {
     <div style={{ position: 'relative', containerType: 'inline-size', overflow: 'hidden' }}>
       {dev === 'desktop' ? (
         <div style={{ ...row(u(32), { alignItems: 'stretch' }), boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}` }}>
-          <div style={{ flex: 'none', width: u(P.colW) }} />
+          {/* The first column: the eyebrow at its head, the chip at the portrait's foot. The statement starts 260 in from the column's left,
+              so both are held to `free`. */}
+          <div style={col(0, { flex: 'none', width: u(P.colW), height: u(640), justifyContent: 'space-between' })}>
+            <div style={{ maxWidth: u(P.free) }}><HeadlinerEyebrow s={s} u={u} /></div>
+            <div style={{ maxWidth: u(P.free) }}><HeadlinerRefChip s={s} u={u} /></div>
+          </div>
           {portrait}
           <div style={col(u(24), { flex: 'none', width: u(P.colW), justifyContent: 'space-between', minHeight: u(640) })}>
             <div>{lead}</div>
@@ -5474,7 +5524,11 @@ function HeadlinerBio({ s }) {
         </div>
       ) : (
         <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} 0 ${u(P.foot)}` }}>
-          <div style={{ height: u(P.seat) }} />
+          {/* The frame's 101.75: the eyebrow's 15.75, 24, the chip's 30 and 32. A fixed height, so neither moves the portrait. */}
+          <div style={{ boxSizing: 'border-box', height: u(P.seat), padding: `0 ${u(P.side)}` }}>
+            <div style={{ height: u(15.75 + 24) }}><HeadlinerEyebrow s={s} u={u} /></div>
+            <HeadlinerRefChip s={s} u={u} />
+          </div>
           <div style={{ marginLeft: s.mob ? u(24) : 'auto', marginRight: s.mob ? undefined : 'auto', width: u(P.colW) }}>{portrait}</div>
           <div style={{ boxSizing: 'border-box', marginTop: u(P.lowGap), marginLeft: u((P.fw - P.lowW) / 2), width: u(P.lowW), minHeight: u(P.lowMin) }}>
             {lead && <div style={{ boxSizing: 'border-box', paddingTop: u(P.leadTop), paddingBottom: u(24), minHeight: u(P.leadMin) }}>{lead}</div>}
@@ -8093,17 +8147,24 @@ function PaperbackMedia({ s, m }) {
 // Every length is the frame's px through `u`, in cqw of a stage as wide as the page (the hero's and the bio's mechanism);
 // the stage's vertical insets are in a child. Desktop is not x 0.82: the stage's width does the scaling. The frame centres its
 // 694.39 of content in a 1057 box (181.3 above and below), so the desktop child holds `minHeight` and centres, which is the
-// frame's number and grows when the artist adds tracks. Not drawn (the standing removals, call 1 of session 0): `TOP TRACKS`
-// and `5 / 5 FEATURED`. Their seat stays as padding at 390 (the head box is the frame's 201.09), as the bio's convention.
+// frame's number and grows when the artist adds tracks. The pair beside the head (JP-205) is `TOP TRACKS` (`eyebrow`, `vm.secEyebrow`,
+// no rule here) over `5 / 5 FEATURED` (`countLabel`, `n` the tracks drawn), amber, 8 apart over 13.9. At 1440 and 768 it is out of
+// flow at the head's foot-right, so it never moves the section; at 1440 the frame stands it 11.31 past the content's right edge, which
+// keeps the head at its own size. The head's box is held clear of it (`pairClear`), and a long line wraps upward inside `pairMax`. At 390
+// it is in flow, 24 under the head and flush left, inside the frame's 201.09 head box (13.9 for the frame's 13.99: the pair must not
+// outrun that box by a rounding). With `eyebrow` emptied, or the count's word emptied or no tracks, that line is not drawn and the
+// other keeps the pair's foot (its head at 390). The numbers are `data-markup` (a track can print `5 / 5`) and the word a bare text
+// node beside them, so a canvas click edits the word alone (INLINE_PART).
 // The marked row is the player's track (`at`), which rests on row 02 as the frame's does while the list is the sample one
 // (`vm.mediaCue`, JP-206). Named departures: the player names the cued track, not the frame's *Night Rain*, which matches no
 // row; the row number is the place (`1`), not `t.n`; the running time is drawn only while it differs from the subtitle (a
 // stored list's `sub` is the whole line).
 const HEADLINER_MEDIA = {
-  desktop: { fw: 1440, top: 96, minH: 1057, side: 48.96, headH: 152.39, h2: 155.52, cols: [884.047, 426.016, 32.015], contentW: 1342.08, card: 426.016, rowH: 85, numW: 34, gap: 16, art: 56, rowT: 22, rowTLh: 26, t: 44, artistTop: 9 },
-  tablet: { fw: 768, top: 77, side: 26.11, headH: 70.55, h2: 72, card: 426, contentW: 715.766, rowH: 85, numW: 34, gap: 16, art: 56, rowT: 22, rowTLh: 26, t: 35, artistTop: 7 },
+  desktop: { fw: 1440, top: 96, minH: 1057, side: 48.96, headH: 152.39, h2: 155.52, pairOver: 11.31, pairClear: 16, pairMax: 104, cols: [884.047, 426.016, 32.015], contentW: 1342.08, card: 426.016, rowH: 85, numW: 34, gap: 16, art: 56, rowT: 22, rowTLh: 26, t: 44, artistTop: 9 },
+  tablet: { fw: 768, top: 77, side: 26.11, headH: 70.55, h2: 72, pairOver: 0, pairClear: 24, pairMax: 104, headRoom: 24, card: 426, contentW: 715.766, rowH: 85, numW: 34, gap: 16, art: 56, rowT: 22, rowTLh: 26, t: 35, artistTop: 7 },
   mobile: { fw: 390, top: 58, side: 24, headH: 201.09, h2: 62, card: 342, contentW: 342, rowH: 73, numW: 22, gap: 10, art: 44, rowT: 18, rowTLh: 21, t: 29, artistTop: 7 },
 }
+const HL_MEDIA_PAIR = 94.563                      // the frame's pair box, its count line's width
 const HL_MEDIA_DIM = 'rgba(238,227,209,0.72)'   // an unmarked row's ink (the frame's literal)
 const HL_MEDIA_LIT = '#f4f4f4'                   // the marked row's title and sub
 function HeadlinerMedia({ s, m }) {
@@ -8118,10 +8179,29 @@ function HeadlinerMedia({ s, m }) {
   const ems = s.titleWordEms
   const trackEms = s.tracks[at]?.wordEms
 
+  const n = s.tracks.length
+  const pairLabel = s.secEyebrow?.text
+  const counted = !!s.countLabel && n > 0
+  const paired = !!pairLabel || counted
+  const pairLine = anton(u(16), u(16.8), { color: s.onScheme[3].activeBg, whiteSpace: 'normal', overflowWrap: 'anywhere' })
+  const pair = paired ? (
+    <div style={{
+      ...col(u(8)), boxSizing: 'border-box', paddingBottom: u(13.9), width: 'max-content',
+      ...(s.mob
+        ? { maxWidth: '100%', marginTop: u(24) }
+        : { position: 'absolute', right: u(-P.pairOver), bottom: 0, minWidth: u(HL_MEDIA_PAIR), maxWidth: u(P.pairMax), textAlign: 'right' }),
+    }}>
+      {pairLabel && <div style={pairLine}>{pairLabel}</div>}
+      {counted && <div style={pairLine}><span data-markup="">{`${n} / ${n}`}</span>{' '}{s.countLabel}</div>}
+    </div>
+  ) : null
+
+  // Beside the pair the head's box stops `pairClear` short of the pair's own 94.563, so a long head wraps and never runs under it.
+  const headW = paired && !s.mob ? P.contentW + P.pairOver - HL_MEDIA_PAIR - P.pairClear : P.contentW
   const h2 = s.title ? (
     <h2 style={{
-      margin: 0, color: black, textTransform: 'uppercase', fontFamily: s.display, fontWeight: 400, lineHeight: 0.98, letterSpacing: '-0.005em',
-      fontSize: ems ? `min(${u(P.h2)}, calc(${u(P.contentW)} / ${ems}))` : u(P.h2),
+      margin: 0, maxWidth: u(headW), color: black, textTransform: 'uppercase', fontFamily: s.display, fontWeight: 400, lineHeight: 0.98, letterSpacing: '-0.005em',
+      fontSize: ems ? `min(${u(P.h2)}, calc(${u(headW)} / ${ems}))` : u(P.h2),
     }}>{s.title}</h2>
   ) : null
 
@@ -8223,7 +8303,8 @@ function HeadlinerMedia({ s, m }) {
         boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)}`, minHeight: P.minH ? u(P.minH) : undefined,
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
       }}>
-        <div style={{ minHeight: u(P.headH) }}>{h2}</div>
+        {/* At 768 the head's one line is no taller than the pair, so its box reaches 24 into the top inset, where the pair wraps; nothing moves. */}
+        <div style={{ position: 'relative', boxSizing: 'content-box', minHeight: u(P.headH), ...(P.headRoom ? { marginTop: u(-P.headRoom), paddingTop: u(P.headRoom) } : null) }}>{h2}{pair}</div>
         <div style={{ marginTop: u(44) }}>
           {s.narrow ? (
             <div style={col(u(26))}>
@@ -12785,7 +12866,7 @@ function HeadlinerPricing({ s, g }) {
   ]
 
   // The head: the frame sets it in two <p>s, which a measure reproduces only at the width of `Night's set` exactly, so it is two lines at the middle word
-  // (the gallery's rule), the space kept before the <br> so the node's text is the field's own. The eyebrow's 31.75 is padding (no field).
+  // (the gallery's rule), the space kept before the <br> so the node's text is the field's own.
   const words = String(s.title || '').trim().split(/\s+/).filter(Boolean)
   const cut = words.length > 1 ? Math.ceil(words.length / 2) : 0
   const h2 = words.length ? (
@@ -12808,7 +12889,9 @@ function HeadlinerPricing({ s, g }) {
     </div>
   ) : null
   const head = (
-    <div style={{ minWidth: 0, paddingTop: u(31.75) }}>
+    <div style={{ minWidth: 0 }}>
+      {/* The eyebrow, `— PRICING` (JP-203), in a fixed 31.75. */}
+      <div style={{ height: u(31.75) }}><HeadlinerEyebrow s={s} u={u} /></div>
       {s.mob ? <div style={col(u(24), { alignItems: 'flex-start' })}>{h2}{tabs}</div> : <div style={row(u(24), { flexWrap: 'wrap', alignItems: 'flex-end' })}>{h2}{tabs}</div>}
     </div>
   )
@@ -18978,8 +19061,8 @@ function PaperbackGallery({ s, g }) {
 // The bio's stage pattern: frame px verbatim at all three widths in cqw, vertical insets in a child, `vm.pad` the surplus alone. Two columns
 // at 1440 (540.516 and 655.047 on a 146.5 gutter, 48.96 in), one column at 768 and 390 (a 36 / 28 gap between the head and the viewer).
 // The frame's top and foot are 96 / 77 / 58 and its content the taller column's (the rows, 657.25), so nothing is centred in a taller box.
-// Not drawn (the standing removals): the eyebrow `Media` is `kicker`, seeded empty, so it is drawn only when typed (its dash goes with it);
-// its 37.75 seat stays as padding. The frame has no credit line, so `railLabel` is not read here. The tile of the photograph in the viewer is
+// The eyebrow, `— MEDIA` (JP-203), is `kicker`, seeded for this layout (EYEBROWS), in a fixed 15.75 over the 22 gap; emptied, the seat
+// stays. The frame has no credit line, so `railLabel` is not read here. The tile of the photograph in the viewer is
 // ringed in 3 px of the orange, on the canvas and at rest too (JP-207). No master draws a ring, so its width and colour are ours.
 const HEADLINER_GALLERY = {
   desktop: { fw: 1440, top: 96, side: 48.96, cols: [540.516, 655.047], gutter: 146.5, h2: 129.6, rowH: 85.625, rowT: 64, padT: 13.84, padB: 9.985, iconT: 19.81 },
@@ -19032,13 +19115,6 @@ function HeadlinerGallery({ s, g }) {
     }}>{cut ? <>{words.slice(0, cut).join(' ')}{' '}<br />{words.slice(cut).join(' ')}</> : s.title}</h2>
   ) : null
 
-  const eyebrow = s.galKicker ? (
-    <div style={row(u(10))}>
-      <span aria-hidden style={{ flex: 'none', width: u(22), height: u(2), background: orange }} />
-      <span style={anton(u(15), u(15.75), { color: orange, ...wrap })}>{s.galKicker}</span>
-    </div>
-  ) : null
-
   // The frame's glyphs: the 54 x 45 block arrow, the 16 x 14 line arrow (stroke 2.4) and the 96 x 51 eye, drawn at their own boxes.
   const blockArrow = (fill) => (
     <svg aria-hidden viewBox="0 0 54 45" fill="none" style={{ display: 'block', width: u(54), height: u(45), overflow: 'visible' }}>
@@ -19069,7 +19145,8 @@ function HeadlinerGallery({ s, g }) {
 
   const left = (
     <div style={col(u(22), { minWidth: 0 })}>
-      <div style={{ minHeight: u(15.75) }}>{eyebrow}</div>
+      {/* The eyebrow, `— MEDIA` (JP-203): the field is `kicker`, seeded for this layout. A fixed seat, so a second line runs into the 22 under it. */}
+      <div style={{ height: u(15.75) }}><HeadlinerEyebrow s={s} u={u} /></div>
       {h2}
       {rows}
     </div>
@@ -19154,7 +19231,7 @@ function HeadlinerGallery({ s, g }) {
 // 141.02 x 128.69 at 390): kept as a spacer, because the frame's two-line `240 / SONGS` at 768 and 390 is that box squeezing the count (a flex shrink,
 // not a measure), and at 390 its height is what seats the count 11.09 down. The count's box is the frame's 254.55 at 768 and at most the room the
 // search leaves at 1440 (`hMax`), the head never shrinks, and the search takes what is left of the row (380 at 1440, 261.5 at 768).
-// Not drawn (the standing removals): the eyebrow `— REPERTOIRE` (no field carries it; its 31.75 stays as padding). With one page there is no
+// The eyebrow, `— REPERTOIRE` (JP-203, `eyebrow`), heads the content in a fixed 31.75, which stays when it is emptied. With one page there is no
 // pager and no seat for it (every template's rule), so the seeded twelve leave the content shorter than the frame's by the pager's 74.
 const HEADLINER_REP = {
   desktop: { fw: 1440, top: 96, minH: 1067, side: 48.96, search: 380, seat: [239.672, 82.063], h2: 149.76, hMax: 670, fitW: 850, rowT: 30, gap: 14, colGap: 47.983, rowGap: 0, chipPad: 18 },
@@ -19208,7 +19285,9 @@ function HeadlinerRepertoire({ s, g }) {
   )
 
   const head = (
-    <div style={{ paddingTop: u(31.75) }}>
+    <div>
+      {/* The eyebrow, `— REPERTOIRE` (JP-203), in the frame's 15.75 and the 16 under it: fixed, so a second line stays inside the seat. */}
+      <div style={{ height: u(31.75) }}><HeadlinerEyebrow s={s} u={u} /></div>
       {s.mob ? <div style={col(u(24))}>{left}{search}</div> : <div style={row(u(24), { justifyContent: 'space-between', alignItems: 'flex-end' })}>{left}{search}</div>}
     </div>
   )
@@ -25946,8 +26025,8 @@ function PaperbackMap({ s, g }) {
 // page of gigs, the pairing and the pager's window by `EventsMap` (Lattice's and Paperback's shape). The stage pattern: `u(v)` turns the frame's px into `cqw` of an
 // `inline-size` stage, the frame's numbers verbatim at all three widths. A teal band (Scheme 6, the root's own ground, no card) with nothing centred in a taller box
 // (96 / 77 / 58 round the content). The head is the town in Anton (181.44 / 112 / 70) and the `120 mile radius` pill at the head box's *foot* (`flex-end`: 12 under the
-// baseline, not on it), right at 1440 and 768 and under the head on a 14 gap at 390; the eyebrow `Shows / coverage` is not drawn (no field carries it) and its 31.75 stays
-// as padding. The body is two 655.05 columns on a 32 gap at 1440, the maroon card stretched to the list's height, and a stack on a 32 gap narrow. The card is the rings art
+// baseline, not on it), right at 1440 and 768 and under the head on a 14 gap at 390; the amber eyebrow `— Shows / coverage` (JP-203, `eyebrow`) stands over the head in a fixed
+// 31.75, which stays when it is emptied. The body is two 655.05 columns on a 32 gap at 1440, the maroon card stretched to the list's height, and a stack on a 32 gap narrow. The card is the rings art
 // (`HeadlinerRings`, not the real map: Lattice's and Paperback's call) over a ruled foot; its picture box is 24 in on three sides and flush to the foot, 505.84 tall at 1440
 // only as the remainder (667.77 x 556.47 at 768, 294 x 360 at 390), and its foot is the name in Anton 30 / 27 / 25 beside the terms in amber Anton 13, a flex row whose
 // name shrinks to its min-content at 390 and leaves the terms their two lines. The rows are flush on `HL_HAIR` rules: a flat 72-wide date tile (orange, amber, then sand,
@@ -25989,7 +26068,9 @@ function HeadlinerMap({ s, g }) {
     }}>{s.mapRadius}</span>
   ) : null
   const head = (
-    <div style={{ paddingTop: u(31.75), minWidth: 0 }}>
+    <div style={{ minWidth: 0 }}>
+      {/* The eyebrow, `— SHOWS / COVERAGE` in amber (JP-203), in a fixed 31.75. */}
+      <div style={{ height: u(31.75) }}><HeadlinerEyebrow s={s} u={u} ink={amber} /></div>
       {s.mob ? <div style={col(u(14))}>{h2}{pill}</div> : <div style={row(u(24), { alignItems: 'flex-end', justifyContent: 'space-between' })}>{h2}{pill}</div>}
     </div>
   )
