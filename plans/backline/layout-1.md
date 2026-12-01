@@ -181,9 +181,12 @@ field that is not drawn when emptied (a number that changes is computed). **Now 
 the act type and town; the bio stamp's three texts; the media ticket's four words and the cued track's number; the setlist
 head, `SIDE A / SIDE B` and the `encore:` line; the radius stamp's second arc, the dot's `mcr` and a gig's `Sold out`;
 pricing's `Admit one` and `No. 001`; the calendar ticket's five words and its number; the phrases round the review stamp;
-the footer's three column heads, its Social column and a guest list. **Still not drawn:** the header's wordmark and six
-inline links (the header-nav rule); the numbered section eyebrows `01`–`07` and the labels that went with them (the bio's
-`001` / `STRUCTURE · BIO_01` pair, the media's `5 / 5 FEATURED`); and pricing's price unit, which no master prints.
+the footer's three column heads, its Social column and a guest list. **Reopened again in QA round 3** (user calls,
+2026-11-30; [`qa-round-3.md`](./qa-round-3.md), JP-193 … JP-198, through 2026-12-01). **Now drawn too:** the header's
+wordmark and its inline links (the nine the page has, where the frame draws six; an exception to the header-nav rule); the
+numbered section eyebrows `01`–`07`, numbered by page order; the bio's `001` / `STRUCTURE · BIO_01` pair (two fields, not
+renumbered); and the media's `5 / 5 FEATURED` (a computed count and one field). **Still not drawn:** pricing's price unit,
+which no master prints.
 
 ~~**settled: A (user call, 2026-11-24).** Every standing removal holds, and the rule behind them. The footer keeps its two derived columns and draws no newsletter; **the hero's polaroid avatar is not drawn** (no `avatar` field).~~
 (As first settled; reopened above.)
@@ -404,6 +407,9 @@ Section 1 follows calls 1 and 2. Whichever way they go:
   signature (art or a literal, a decision: it is not the artist's text).
 - **The bar**: with call 1 A, hamburger left, Book Now right (`BookPill`'s Backline arm: a mustard rectangle, ink
   Archivo Condensed), at every width; the wordmark, the six inline links and the `NEXT STOP` line are not drawn.
+  *(All three are drawn now: JP-175, and JP-193 · JP-194, whose menu button stands on the right. **"Book Now at every
+  width" is wrong about the 390 frame:** `1:18699` draws the wordmark and the menu button alone. The build keeps Book Now
+  there by the user's call, 2026-11-30: it is the hero's only booking control.)*
 - **The polaroid avatar** is a keylined, tilted photograph beside the (removed) act type and location: with both
   removed, the avatar either stands alone or is not drawn (call 1's last paragraph).
 - **The six chips** print `vm.tagChips` on `vm.chips` (six `TAGS` seats): the frame's seats are plain / mustard / moss /
@@ -738,15 +744,15 @@ user* lists, here and under* Settled in sections 1–11*; of the hero's list onl
 
 **Frame literals not drawn, each wanting a field or nothing** (session 0, call 1 A)
 
-- ~~The bio stamp's `est. 21` and ring words, so its middle is bare (s2.1).~~ The media's `02 ┈┈ TOP TRACKS` and
-  `5 / 5 FEATURED` ~~and four more micro-copies~~ (s3.4). The gallery's `03 ┈┈` (s4.5) and the strip's two empty bars
-  (s4.8). The repertoire's eyebrow ~~, setlist head, `SIDE A / SIDE B` stamp and `encore:` foot~~ (s5.1). ~~The map's
+- ~~The bio stamp's `est. 21` and ring words, so its middle is bare (s2.1).~~ ~~The media's `02 ┈┈ TOP TRACKS` and
+  `5 / 5 FEATURED` and four more micro-copies (s3.4). The gallery's `03 ┈┈` (s4.5)~~ and the strip's two empty bars
+  (s4.8). ~~The repertoire's eyebrow, setlist head, `SIDE A / SIDE B` stamp and `encore:` foot (s5.1). The map's
   second stamp arc, `mcr` and `Sold out` (s6.2–4).~~ Pricing's price unit ~~, `ADMIT ONE ·` and `NO. 001`~~ (s7.1–2).
-  The calendar's eyebrow ~~, request line, event kind, `PENCILLED IN`, `GIG` and number~~ (s8.2). ~~The testimonials'
+  ~~The calendar's eyebrow, request line, event kind, `PENCILLED IN`, `GIG` and number (s8.2). The testimonials'
   ring words (s10.6). The footer's column headings, third column and newsletter (s11.1–2).~~ The footer draws no seal
   (s11.5), and none of its frames does.
-- (Not in this list as first collected: the map's `05` and pricing's `06` eyebrow lines, and the header's wordmark and six
-  inline links, are not drawn either.)
+- ~~(Not in this list as first collected: the map's `05` and pricing's `06` eyebrow lines, and the header's wordmark and six
+  inline links, are not drawn either.)~~ *(Drawn since QA round 3.)*
 
 **Choices made where the frame could not settle one**
 
@@ -1174,7 +1180,7 @@ are in the session's scratchpad.
 1. **`your ear.` is mustard at all three widths.** The 1440 master paints the tail in the band's own olive (it vanishes); the two narrow masters paint it mustard. One colour at all widths is the one-line choice either way.
 2. ~~**Row 1's thumbnail is the player's cover**, not the frame's own row-1 picture: the cover is seeded as track one's art (Headliner's call), so rows 1 and the card show one photograph. `backline-track-1.jpg` is removed from the repository.~~ *(JP-180: the cover is track two's art, so row 2 and the card share it; `backline-track-1.jpg` is back.)*
 3. ~~**The lit and struck row is the cued track** (the first, seeded), not the frame's row 02 / *Night Rain*; a visitor's choice moves it.~~ *(JP-180: the seeded page cues track two, the frame's row.)*
-4. ~~**Six micro-copies are not drawn** (call 1 A): `NOW PLAYING`, `SIDE A · 02`, `TRACK`, `NO. 000227`,~~ **Still not drawn:** `02 ┈┈ TOP TRACKS` and `5 / 5 FEATURED`. *(JP-179 draws the other four.)*
+4. ~~**Six micro-copies are not drawn** (call 1 A): `NOW PLAYING`, `SIDE A · 02`, `TRACK`, `NO. 000227`,~~ ~~**Still not drawn:** `02 ┈┈ TOP TRACKS` and `5 / 5 FEATURED`.~~ *(JP-179 draws the other four; JP-196 and JP-198 these two.)*
 5. **The ticket's paper is flat `#E0DFC2` plus half-strength grain**; the frame's paper raster is mottled and not carried. The bites are a CSS mask, so the band shows through them.
 6. **The sub clamps to two lines at 390 alone**, as the frame's row 4 draws it (*Live at the Deaf Institute*); at 1440 and 768 it is one line.
 7. **The artist line holds 26 characters** at the narrowest width (33 at 1440, 37 at 768): the player's one ellipsised line.
@@ -1210,7 +1216,7 @@ are in the session's scratchpad.
 2. **The head is seeded `See us in action.`** (a full stop, layout 1 of Backline only), where the shared seed has none: the frame prints it, and the olive last word carries it (the bio's and media's heads do the same).
 3. **Viewer = slot two.** The frame's viewer picture is none of the seven shots, so the second thumbnail is that picture and the second shot is dropped (`backline-shot-2.jpg` deleted, 12.9 KB). Options: keep it (a new eighth photograph the strip cannot reach), or restore the shot and let the canvas open on a thumbnail.
 4. **A visitor's pick rings its tile in the mustard** (3 px inside): the frame rings none, and the olive is a low-contrast ring on the ink strip.
-5. **The eyebrow's `03 ┈┈` number is not drawn**; a typed `kicker` draws with its dashed rule alone.
+5. ~~**The eyebrow's `03 ┈┈` number is not drawn**; a typed `kicker` draws with its dashed rule alone.~~ *(Drawn: JP-196, with the words seeded `Media`.)*
 6. **The back link's left padding is the 768 master's**: the desktop master sets the text 4 px from the edge (a leaked value) and the narrow ones 14.23 and 13; all three widths take 13.23 + the border, with the arrow 6.24 from the right as the frame's.
 7. ~~**The dashed rows are CSS dashes**, not the frame's raster's: the dash and gap are the browser's dash and gap, where the raster's are a touch longer; the notched corners are the frame's mask.~~ *(Superseded by JP-181: the closed rows draw the frame's inset dashed outline, and only the open row is notched.)*
 8. **The strip's two 7 px bars** (the frame's `Container` at the strip's edges, opacity .85) hold nothing the export draws, so they are not drawn.
@@ -1343,7 +1349,7 @@ are in the session's scratchpad.
 ### For the user (section 8)
 
 1. **The head's second run is mustard at 1440**, where that master paints it olive on olive (invisible). The split is at the first comma; a typed head with no comma is all cream.
-2. **Still not drawn:** `07 ┈┈ BOOKING`. ~~**Not drawn** (call 1 A): `BOOKING REQUEST · ADMIT 120`, `Private party` (the ticket prints the town alone), the `PENCILLED IN` stamp, `GIG` and `NO. 0612`. Option: a seeded, uncased, drop-when-emptied field for the event kind.~~ *(JP-187 draws them: five fields, and a number computed from the picked day.)*
+2. ~~**Still not drawn:** `07 ┈┈ BOOKING`.~~ *(Drawn: JP-196.)* ~~**Not drawn** (call 1 A): `BOOKING REQUEST · ADMIT 120`, `Private party` (the ticket prints the town alone), the `PENCILLED IN` stamp, `GIG` and `NO. 0612`. Option: a seeded, uncased, drop-when-emptied field for the event kind.~~ *(JP-187 draws them: five fields, and a number computed from the picked day.)*
 3. **With no day picked the ticket carries a blank dashed rule** (no frame draws the state). **The published page opens like that today**: the seeded opening date, June 2025, is past, so nothing is cued until a visitor picks.
 4. **The picked day keeps the row's size on the narrow widths**; those masters set it at 14 px among 22–24 px numbers.
 5. **`Continue` is capped at 12 characters** (the probe allows 40, which at 390 leaves the enquiry line a sliver).

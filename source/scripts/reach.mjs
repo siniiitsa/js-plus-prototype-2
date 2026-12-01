@@ -146,6 +146,9 @@ const PROBES = [
   { name: 'gallery.kicker', cats: ['gallery'], param: 'cj', value: { kicker: Z } },
   { name: 'gallery.backLabel', cats: ['gallery'], param: 'cj', value: { backLabel: Z } },
   // JP-196: Backline's layout-1 section eyebrows (the gallery's is `gallery.kicker` above).
+  // Backline's layout-1 bio reference chip (JP-197) and media counter word (JP-198).
+  ...['refNo', 'refNote'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'media.countLabel', cats: ['media'], param: 'cj', value: { countLabel: 'ZZ' } },
   { name: 'bio.eyebrow', cats: ['bio'], param: 'cj', value: { eyebrow: Z } },
   { name: 'media.eyebrow', cats: ['media'], param: 'cj', value: { eyebrow: Z } },
   { name: 'repertoire.eyebrow', cats: ['repertoire'], param: 'cj', value: { eyebrow: Z } },

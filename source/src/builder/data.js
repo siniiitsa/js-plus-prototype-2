@@ -3166,6 +3166,12 @@ export const RING_BACKLINE = { ringLead: 'Five stars', ringTail: 'Hosts agree' }
 // Backline's layout-1 player ticket (JP-179): the frame's labels. The track's number after the side label is not one of
 // them: it is the cued track's place, which BacklineMedia computes.
 export const PLAYER_BACKLINE = { nowLabel: 'Now playing', sideLabel: 'Side A', trackLabel: 'Track', ticketNo: 'No. 000227' }
+// Backline's layout-1 bio reference chip (JP-197): a number in a notched tag and a text in a dashed box beside it. Decorative
+// reference text: the number is the artist's and does not follow the page order, as the section eyebrow's does.
+export const REF_BACKLINE = { refNo: '001', refNote: 'Structure · Bio_01' }
+// Backline's layout-1 media counter (JP-198): the word after `{n} / {n}`, `n` being the tracks drawn. The numbers are composed
+// by BacklineMedia and are no field.
+export const MEDIA_COUNT_BACKLINE = 'Featured'
 // Backline's layout-1 setlist card (JP-182): the boxed stamp and the line under the songs. The card's head names the artist,
 // so it is composed, copyrightOf()'s shape: sectionVm resolves a typed one ahead of it, and fieldSeed mirrors both.
 export const SETLIST_BACKLINE = { sideStamp: 'Side A / Side B', encore: 'encore: whatever they shout loudest' }
@@ -3721,6 +3727,15 @@ export const FIELDS = {
       hint: 'The second words round the stamp, in capitals. Left empty, that arc stays bare.' },
     { k: 'stampNote', l: 'Stamp, middle', d: STAMP_BACKLINE.stampNote, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
       hint: 'The short line in the middle of the stamp. Left empty, the middle stays bare.' },
+    // Backline's layout-1 reference chip (JP-197, REF_BACKLINE), uncased (the frame's capitals are CSS), each not drawn when
+    // emptied.
+    // The caps are measured together: at 24 the narrow chip keeps to three lines, clear of the tape, even in all Ws beside a
+    // 5-character number (26 reaches a fourth line, on the tape). The text takes a second line, since its seed fills one.
+    { k: 'refNo', l: 'Reference number', d: REF_BACKLINE.refNo, in: { Backline: [0], '*': [] }, chars: 5,
+      hint: 'The number in the notched tag of the reference chip. It is your own text: it does not follow the section’s place on '
+          + 'the page. Left empty, the tag is not drawn.' },
+    { k: 'refNote', l: 'Reference text', d: REF_BACKLINE.refNote, in: { Backline: [0], '*': [] }, chars: 24,
+      hint: 'The words in the dashed box of the reference chip. Left empty, the box is not drawn.' },
     // Layout 4's "Listen ↗" (JP-082, user call, 2026-09-29): the key the bio
     // already read, `vm.cta2` off its own content, which no field reached
     // (JP-059's census named it a control). Uncased; the ↗ is the markup's.
@@ -3788,6 +3803,10 @@ export const FIELDS = {
       hint: 'The word on the ticket stub, over the barcode. Left empty, it is not drawn.' },
     { k: 'ticketNo', l: 'Player ticket number', d: PLAYER_BACKLINE.ticketNo, in: { Backline: [0], '*': [] }, chars: 15,
       hint: 'The number at the foot of the ticket stub. Left empty, it is not drawn.' },
+    // Backline's layout-1 counter at the head's foot-right (JP-198, MEDIA_COUNT_BACKLINE), uncased (CSS).
+    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0], '*': [] }, chars: 18,
+      hint: 'The word after the track count beside the heading, as in “5 / 5 Featured”. The numbers follow your track list. '
+          + 'Left empty, or with no tracks, nothing is drawn.' },
     // Lime's and Grunge's layout 1 alone: their frames' Book Now pill, on the
     // page's booking target. `'*': []` and not an absent row — an uncovered
     // template is read everywhere by fieldReach, and no other template reads
@@ -5187,6 +5206,8 @@ export const INLINE_PART = {
   // `every`: the slot's one copy is drawn on more than one node, and each opens it. Backline's layout-1 calendar prints the start time on the
   // picked day's ticket and again in the terminal line.
   'Backline.0.calendar.time': 'every',
+  // The counter prints `5 / 5 Featured`: the word is the slot, a bare text node beside the numbers' own `data-markup` span.
+  'Backline.0.media.countLabel': true,
   'repertoire.songs.artist': true,
   // Layout 2 prints these inside a longer line: a bullet, an arrow or a count
   // beside the words (`32 reviews · 4.9 ★`, `Expand view→`). The words are

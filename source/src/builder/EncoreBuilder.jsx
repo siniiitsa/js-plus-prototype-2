@@ -57,7 +57,7 @@ import {
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   FOOTER_LINKS, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
-  TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
+  TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
@@ -1002,6 +1002,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.secEyebrow = ebText ? { no: String(secNo ?? eb.no).padStart(2, '0'), text: ebText } : null
   vm.stamp = cat === 'bio' ? frameWords(STAMP_BACKLINE) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
+  // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.
+  vm.refChip = cat === 'bio' ? frameWords(REF_BACKLINE) : null
+  vm.countLabel = cat === 'media' ? String(cv('countLabel', MEDIA_COUNT_BACKLINE)).trim() : ''
   // …and its setlist card (JP-182), whose head names the artist, and its pricing ticket (JP-185).
   vm.setlist = cat === 'repertoire' ? frameWords({ setlistHead: setlistHeadOf(artistName), ...SETLIST_BACKLINE }) : null
   vm.admit = cat === 'pricing' ? frameWords(TICKET_BACKLINE) : null
@@ -6962,6 +6965,8 @@ function dressPublishedWindow(win, artistName, pageBg) {
 // key takes the first in document order, which is what a field with one
 // match always got.
 const isMarkup = (el) => !!el.hasAttribute?.('data-markup')
+// The text a node prints itself, its child elements' apart.
+const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('')
 const squash = (v) => String(v).replace(/\s+/g, '').toLowerCase()
 const FIELD_PREFIX_MIN = 8
 const FIELD_STEM_MIN = 4
@@ -6988,8 +6993,14 @@ function findFieldNode(root, text, key) {
     if (!hits.length) return null
     // The minimal matches: those with no matching element inside them. Hits
     // are in document order, so a descendant of one is the very next hit.
-    const min = hits.filter((h, i) => !(hits[i + 1] && h.el.contains(hits[i + 1].el))).filter((h) => !isMarkup(h.el))
+    let min = hits.filter((h, i) => !(hits[i + 1] && h.el.contains(hits[i + 1].el))).filter((h) => !isMarkup(h.el))
     if (!min.length) return null
+    // Backline's media counter (JP-198) is its word beside a number that is markup, in one line: it is the word's own
+    // box, and another field with the same word (the section label, the player's heading) takes it only when it is the
+    // one match.
+    const composed = (h) => [...h.el.children].some(isMarkup)
+    if (key === 'countLabel') min = [...min.filter(composed), ...min.filter((h) => !composed(h))]
+    else if (!min.every(composed)) min = min.filter((h) => !composed(h))
     if (min.length > 1) {
       let pick
       if (key === 'title') {
@@ -7812,6 +7823,10 @@ function inlineFieldAt(sec, wrap, target, pt, themeName, artistName) {
         } else if (lined && same.length === 1 && peers.length > 1) {
           // One slot, a line it is drawn on twice: Retro's byline and its pill both print a
           // lone `Hannah L.` once the role is emptied. Whichever node it is, it is that slot's.
+          mine = same[0]
+        } else if (!lined && same.length === 1 && [...a.children].some(isMarkup) && squash(ownText(a)) === squash(slot.text)) {
+          // Backline's media counter (JP-198): a node whose own text is the field's copy, beside a number that is markup,
+          // is that field's, however many longer lines on the page hold the word (a heading, `Our featured picks.`).
           mine = same[0]
         } else if (slot.every && !lined && same.length === 1 && peers.length > 1) {
           // One slot whose copy the page draws more than once (INLINE_PART's `every`): any of them is it.
