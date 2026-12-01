@@ -69,7 +69,7 @@ plans/
     layout-1.md   ← a sixth template, from the JustPay — Batch 2 Figma file (planned 2026-11-19)
   headliner/
     layout-1.md   ← an eighth template, "Headliner Structured", from the same Batch 2 file (closed 2026-11-24)
-    qa-fixes.md   ← QA, JP-199 … JP-212 (planned 2026-12-01)
+    qa-fixes.md   ← QA, JP-199 … JP-212 (2026-12-01)
   backline/
     layout-1.md   ← a ninth template, "Backline Evolved" (torn-paper scrapbook, TT2020 typewriter), from the same Batch 2 file (closed 2026-11-25)
     qa-fixes.md   ← QA round 2, JP-174 … JP-192 (2026-11-27 to 11-30)
@@ -259,7 +259,7 @@ section's *Settled* bullets in Pop and Lattice layout 1, the section's `notes/` 
 | Pass | Plan | Branch | Fitted |
 |---|---|---|---|
 | Layout 1 | [`headliner/layout-1.md`](./headliner/layout-1.md) | `headliner-layout-1`, forked from `main` (`d61842d`; closed 2026-11-24, swept, with the root `index.html` refreshed; push, PR and merge still open) | An eighth template from the *JustPay — Batch 2* file (`ORILFywSzuadscu6RzskCW`, frames *Headliner Structured — Claude Design*, desktop `1:4478`, tablet `1:15259`, mobile `1:16314`). The same eleven sections, in Retro's order, as full-bleed square-cornered colour bands (maroon, cream, sand, teal, amber, orange, near-black) set in Anton, Fraunces Light and Inter Tight; the hero is a 900-tall slanted-photo stage with a three-colour clipped title. Four user calls open session 0 (the standing removals, the hero's 900, Fraunces Light beside Retro's Fraunces Black, the name); each section may dress Retro's / Grunge's shared branch or take an own tree. Closed: session 0 (the foundation: the four calls, the schemes, the faces), sections 1–11 one per session (every one an own tree, each with its caps, ledgers and three probes), and the 2026-11-24 sweep (docs and `CONVENTIONS.md` group H, the whole-page published check, the root `index.html` +720,275 bytes, themes 0–6 digest-identical). Layouts 2–4 and setup cards 2–4 are placeholders. |
-| QA fixes | [`headliner/qa-fixes.md`](./headliner/qa-fixes.md) | `headliner-qa-fixes`, forked from `origin/main` (`a71257b`; planned 2026-12-01, sessions 1–7) | JP-199 … JP-212 on layout 1: the frames' header (wordmark, inline links, menu button on the right, tagline, act type and town), section labels, the bio chip and media counter, Sold out, the footer's columns and guest list, and the frames' default copy and resting states. Four user calls and one planning assumption head the plan. |
+| QA fixes | [`headliner/qa-fixes.md`](./headliner/qa-fixes.md) | `headliner-qa-fixes`, forked from `origin/main` (`a71257b`; 2026-12-01, sessions 1–7 done, swept, with the root `index.html` refreshed; push, PR and merge still open) | JP-199 … JP-212 on layout 1: the frames' header (wordmark, inline links, menu button on the right, tagline, act type and town), section labels, the bio chip and media counter, Sold out, the footer's columns and guest list, and the frames' default copy and resting states. Four user calls and one planning assumption head the plan. |
 
 **Reading order in a Headliner session:** `CLAUDE.md`, then the plan, then Paperback layout 1's *Session 0*, *Per-session
 procedure* and *Inherited and used*, [`CONVENTIONS.md`](./CONVENTIONS.md) groups A, B, C, D1, F and G, the section's

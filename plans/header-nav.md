@@ -32,3 +32,9 @@ User call: match Backline's frames. Its layout 1 draws the name as a wordmark on
 inline; at 768 and 390 the menu button stands **on the right**, after Book Now (kept at 390, where the frame draws none).
 Where the links don't fit at desktop, the button stands there too. The open menu's X is on the right to match. No other
 template or layout changes. Record: `notes/templates.md`, *Backline*, *The header*; `backline/qa-round-3.md`, session 1.
+
+## 2026-12-01 — Headliner's layout 1 is the second exception (Headliner QA, JP-200 · JP-201)
+As Backline's: a red square of initials and the name on the left, the links inline at desktop, the menu button **on the right**
+at 768 and 390 after Book Now (kept at 390, user call, where the frame draws none), and the open menu's X on the right. All nine
+links stay (JP-033), where the frame draws six. Header layouts 2–4 change in one word: the map's link says `Shows`. Record:
+`notes/templates.md`, *Headliner*, *The header*; `headliner/qa-fixes.md`, session 2.

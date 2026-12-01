@@ -418,8 +418,8 @@ the same object as Lattice's and Paperback's; the block owns no hook and there i
 - **Ledgers**: none (`INLINE_OFF` and `PHOTO_OFF` gain no row). `inline-probe`, layout 1 at 1440 and 768: PASS (21 slots hit, 5 unhit: the name, the role and the three numerals, which are no slot); `photo-probe`
   `--check`, `--blank` and `--drop`: PASS (the avatar, 1 slot); `focus-probe --prime --check`: PASS (27 controls, 0 failing, both widths).
 - **Placeholders draw at the global .45**, where the frame's `#757575` on cream is about .59 of the ink (the repertoire's search, section 5): `--ph` is the user's call.
-- **Seeds are the shared ones**: `Book Now` (the frame's `Book now`), the head `Let's make your night unforgettable.`, the three promises, the five chips and `Message` / `Event type` match the frame's words. The placeholders print
-  as seeded, `dd / mm / yyyy` and `approx.`, where the frame types `DD / MM / YYYY` and `Approx.` (Lattice's call: a Headliner-only seed would fork `FORM_FIELDS` and `formFieldsVal`).
+- **Seeds are the shared ones**: `Book Now` (the frame's `Book now`), the head `Let's make your night unforgettable.`, the three promises, the five chips and `Message` / `Event type` match the frame's words. The date and guests
+  placeholders are the frame's `DD / MM / YYYY` and `Approx.` (JP-212, 2026-12-01: `formFieldsSeed` gives Headliner Backline's `FORM_FIELDS_BACKLINE`).
 
 
 ## Backline — layout 1 (plans/backline/layout-1.md, section 9, 2026-11-25)

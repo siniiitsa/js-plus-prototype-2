@@ -700,7 +700,8 @@ have no notes file and are in the plan's *Conventions session 12*.
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner
 serif). **Only layout 1 is designed**, one section at a time; the plan's *Conventions → Settled in session 0* and *Settled in sections 1–11*
-hold the record, and this file keeps what a later session touching a Headliner section needs.
+hold the record (and [`plans/headliner/qa-fixes.md`](../plans/headliner/qa-fixes.md) the 2026-12-01 QA fixes, which reopen part of it), and
+this file keeps what a later session touching a Headliner section needs.
 
 **Its visual language** (the pass closed at the 2026-11-24 sweep; the plan's *Headliner's visual language* is the planning read):
 - **Brutalist and flat, the opposite of Paperback's.** Square corners at every card, field, button and arrow disc (`999` only on a chip or
@@ -713,13 +714,14 @@ hold the record, and this file keeps what a later session touching a Headliner s
   Tight; **Fraunces Headliner (Light 300, SOFT 0, WONK 1) is the serif**, drawn only where a seeded field is its seat (the bio's lead, the pricing
   blurb, the calendar's foot line, the footer's tagline).
 - **Art is five shapes** (`headlinerArt.jsx`: the wavy-line field in `HeadlinerWaves` / `HeadlinerWaveField`, `HeadlinerRings`, the ringed
-  numeral, `HeadlinerBlockArrow` and the line arrow, the eye), plus the maroon Anton `“` (type, not art), the footer's red monogram and the
+  numeral, `HeadlinerBlockArrow` and the line arrow, the eye), plus the maroon Anton `“` (type, not art), the header's and footer's red monogram and the
   shared 46 square arrow button (`headlinerSquare`). **The inks are scheme seats**, read `s.onScheme[n]` where a node stands on another ground
   (sand `[1].bg`, orange `[1].activeBg`, maroon `[3].bg`, amber `[3].activeBg`, teal `[6].bg`, black `s.activeFg`); the hairlines and a few
-  tints are named literals (`HL_HAIR`, `HL_GAL_HAIR`, `HL_MEDIA_LIT`, `HL_FOOT_RED`).
-- **What the frames draw that the standing removals do not**: the inline nav and wordmark, the hero's tagline, the kicker and location lines,
-  `KM BIO`, `001 · STRUCTURE · BIO_01`, `TOP TRACKS`, `SHOWS / COVERAGE`, `120 MILE RADIUS` and the footer's newsletter and three eyebrows. The
-  testimonials' `REVIEWED 6 DAYS AGO` is the one that *is* drawn, being `quotes.when`'s seed. The QA fixes reopen the call (`plans/headliner/qa-fixes.md`): the hero's words and, since 2026-12-01, the section labels, the bio's chip, the media's counter and the footer's heads, Social column and newsletter are drawn (below).
+  tints are named literals (`HL_HAIR`, `HL_GAL_HAIR`, `HL_MEDIA_LIT`, `HL_RED`, `HL_FOOT_BOX`, `HL_SMALL_FACE`).
+- **What the frames draw** and the pass left out under the standing removals (session 0, call 1) **is drawn since the QA fixes**
+  (JP-199 … JP-212, 2026-12-01): the wordmark and inline nav, the hero's tagline and small line, the act type and town, the section labels,
+  the bio's reference chip, the media's counter, *Sold out*, and the footer's column heads, Social column and newsletter. The map's
+  `120 MILE RADIUS` pill is not one of them: no ticket asks for it, and nothing about it changed.
 - **Every section is an own tree** (none dresses `s.v0`), standing on `s.headliner` after the seam and handed the seam's `g`; the hero, bio and
   footer, which own no hook, stand at their section's head. A section whose frame centres its content in a taller box (the media's, the
   repertoire's and the testimonials') writes `minHeight` plus centring, so more content grows it.
@@ -736,9 +738,23 @@ hold the record, and this file keeps what a later session touching a Headliner s
   grows upward. **At 390 there are two copies** (JP-171, 2026-11-26): the black one is the orange wedge's ink and that width draws no
   wedge, so it is not rendered and the cream zone runs on to the right edge (both on `P.orange`). Black there stood on the photograph
   from about x 340, which a long name reaches and the frame's `KAI MERCER` does not.
-- **The ringed numeral** is one svg, the disc its viewBox, so the seal-box rule applies; its text is `badgeText`, **defaulting to the
-  artist's initials** (`initialsOf` in `data.js`), cap 3 (the third sets at 0.72).
-- **The bar is hamburger + `HeadlinerPill`** only; the menu's Book Now row reads the same pill.
+- **The ringed numeral** is one svg, the disc its viewBox, so the seal-box rule applies; its text is `badgeText`, **seeded `26`**
+  (`HERO_NUMERAL_HEADLINER`, JP-212; until then the artist's initials), cap 3 (the third sets at 0.72). The calendar's disc keeps
+  `vm.initials`.
+- **The bar** (JP-200 · JP-201, 2026-12-01): the red square (`HeadlinerMonogram` in `HL_RED`, `vm.monogram`, shared with the footer) and
+  the name (`title`, 24 / 24 / 22), the page's nav links inline at desktop (Anton 16, 26 apart, centred between the name and Book Now),
+  `HeadlinerPill`, and the menu button **on the right** at 768 and 390. The frame draws six links; every section's link is drawn
+  (JP-033). **390 keeps Book Now** (user call): the hero's only booking button. The links say **`Shows`** for the map through
+  `themedNavLabel`, on every Headliner header and in the footer's seed; an artist's own label wins, and Minimal is unchanged.
+  - **The fit is arithmetic**, `headlinerNavFit` → `vm.hlNav` (`data.js`), in `backlineNavFit`'s order (the frame's spacing, tighter
+    gaps, a smaller name, then the menu button). Where a name or button label is long and the links aren't inline: the name shrinks to
+    16, then the Book Now box tightens, then the name ends with `…` (four letters at least), and only then the pill's label sets smaller.
+    It measures with its own `antonRunEms` (`antonEms` reads `…` and Cyrillic too narrow). **A name the sum still reads too narrow is
+    clipped, never overlapped** (33 Chinese characters). At desktop nine links stay inline at the Title cap.
+  - **The square is `data-markup`**, box and both lines, so it takes no click and a tag that matches its letters keeps its own
+    (`DJ Max` with a tag `DJ`). It has no Show / Hide in the header (the footer's *Seal* hides the footer's alone), and neither it nor
+    the name is a home link.
+  - **The open menu** puts Book Now and the X where the bar's two stand (`RightMenuRow`, shared with Backline's).
 - **The hero's words** (JP-199 · JP-202, 2026-12-01). The tagline (`tagline`, a new header field) is Fraunces Headliner at
   38 / 34 / 22 in a 364 / 250 / 168 box, 48 down the stage. Its **optical size is pinned to those numbers**
   (`fontVariationSettings`): left on auto, the canvas's smaller type set wider letters and the seed broke a third line. The 1440
@@ -753,7 +769,9 @@ hold the record, and this file keeps what a later session touching a Headliner s
   that always stands. The narrow frames need none. An all-capitals wide name at the Title cap still meets the small line's foot
   when both top lines are at their caps: it is at the fit's half-size floor, which stays.
 - Picker: `TemplatePreview` passes `fit` for Headliner (user call 2026-11-23), since its 738-tall hero outgrows the 1180 × 614 card.
-- Caps: title 33, tags 8 × 22, main button 16, numeral 3 (`limits.mjs header --themes=7 --designs=0`).
+- Caps: title 33, tags 8 × 22, main button 16, numeral 3, tagline 56, small line 139, act type and town 35 (`limits.mjs header
+  --themes=7 --designs=0`; `--check` needs `--extra-lines=tagline`). **Use `--check` for the Title cap**: `--keys=title --sweep` is
+  flaky at 390 (one render sometimes has no `#root` in time, and the scan reads that as a failed length).
 
 **The section labels** (JP-203 · JP-204 · JP-205, 2026-12-01). One shape, `HeadlinerEyebrow`: a 22 x 2 dash and the words in Anton 15, capitals by
 CSS, the same px at the three widths, orange everywhere but the map's amber. It stands on the bio, gallery, repertoire, map and pricing; the calendar
@@ -771,12 +789,13 @@ widened and `chars` split per template.
 **The media** (`HeadlinerMedia`, `EncoreSection.jsx`; own tree, dispatched from `Media` after its hooks and seam; `notes/media.md`, *Headliner · layout 1*):
 - The stage pattern (`HEADLINER_MEDIA`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the surplus alone). Desktop centres its content in a 1057 box (`minHeight` + centring).
 - Flush rows on `HL_HAIR` rules (place number, square cover, Inter Tight title and sub, Anton time, a 44 outlined square) beside a **426-tall black square card** whose photograph is the flex remainder; the transport stands on the title row's foot. The player's track is `at`, not the frame's row 02.
-- **The cover is seeded as track one's art** (`HEADLINER_TRACK_ART[0]`); the Soundcloud button is `HeadlinerPill`.
+- **The cover is seeded as track two's art** (`HEADLINER_TRACK_ART[1]`, JP-206), and the sample list rests on track 02
+  (`vm.mediaCue`, Backline's rule). The Soundcloud button is `HeadlinerPill`.
 
 **The gallery** (`HeadlinerGallery`, `EncoreSection.jsx`; own tree, dispatched from `Gallery` after its hooks and seam; `notes/gallery.md`, *Headliner · layout 1*):
 - The stage pattern (`HEADLINER_GALLERY`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the surplus alone). A sand band, 96 / 77 / 58 round the taller column: nothing is centred in a taller box.
 - **Anton head set in two lines at the middle word** (the frame's break is not reachable by any measure), four flush rows on `rgba(30,30,30,.18)` rules with 54 x 45 block arrows (orange for the open row), a square outlined back link and a teal eye, a constant-aspect figure with a black and an orange 46 square in its foot-right corner, seven flat tiles on an 8 gap. The glyphs are drawn inline in the frame's own boxes (16 x 14 line arrow, 96 x 51 eye), not through `headlinerArt.jsx`'s differently-sized ones.
-- No credit line (`railLabel` is not read); `sourceLabel` prints at every width; the eyebrow is `kicker`, seeded `Media` (the section labels, above). The canvas opens the viewer on slot 2 (`headlinerViewer`) and rings no tile.
+- No credit line (`railLabel` is not read); `sourceLabel` prints at every width; the eyebrow is `kicker`, seeded `Media` (the section labels, above). The canvas opens the viewer on slot 2 (`headlinerViewer`) and rings that tile at rest (JP-207).
 
 **The repertoire** (`HeadlinerRepertoire`, `EncoreSection.jsx`; own tree, dispatched from `Repertoire` after its seam; `notes/repertoire.md`, *Headliner · layout 1*):
 - The stage pattern (`HEADLINER_REP`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the surplus alone). A cream band that **centres its content in a 1067 box at 1440 and 768** (390 pads 58), like the media's 1440.
@@ -786,13 +805,13 @@ widened and `chars` split per template.
 **The map** (`HeadlinerMap`, `EncoreSection.jsx`; own tree, dispatched from `EventsMap`'s `if (s.limeTree)` after the seam; `notes/map.md`, *Headliner · layout 1*):
 - The stage pattern (`HEADLINER_MAP`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the surplus alone). A teal band with nothing centred in a taller box (96 / 77 / 58 round the content). **The head's pill stands at the head box's foot** (`flex-end`, 12 under the baseline), and there is no empty sibling to reproduce.
 - **A flat maroon card of rings art, not the real map** (`HeadlinerRings`, the frame's rings in fractions of the box's width: no `RealMap`, no Photon request) over a ruled foot, **stretched to the list's height at 1440**; the foot's name shrinks to its min-content at 390 and the terms wrap.
-- Flush rows on `HL_HAIR` rules with a flat 72-wide date tile **filled by the gig's place in the whole list** (orange, amber, sand x 3, repeating every five: the frame's `Sold out` / `Tickets` states do not decide it), the venue in Anton over `City · time`, an outlined `Tickets` pill only on a row with an address; a pager of 44 squares (prev outlined, the current page and next orange), space-between at every width, drawn only past one page. The lit row (live) is ringed 3 px inside in amber.
+- Flush rows on `HL_HAIR` rules with a flat 72-wide date tile **filled by the gig's place in the whole list** (orange, amber, sand x 3, repeating every five: the frame's `Sold out` / `Tickets` states do not decide it), the venue in Anton over `City · time`, an outlined `Tickets` pill only on a row with an address, and **an orange `Sold out` pill in its place** on a row ticked `soldOut` (JP-208: Backline's field and `soldLabel`; a linked row stays a link; the first sample gig is sold out by resolver; `notes/map.md`); a pager of 44 squares (prev outlined, the current page and next orange), space-between at every width, drawn only past one page. The lit row (live) is ringed 3 px inside in amber.
 
 
 **The pricing** (`HeadlinerPricing`, `EncoreSection.jsx`; own tree, dispatched from `Pricing`'s `if (s.limeTree)` after the seam; `notes/pricing.md`, *Headliner · layout 1*):
 - The stage pattern (`HEADLINER_PRICING`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the surplus alone). A sand band, 96 / 77 / 58 round the content: nothing is centred in a taller box.
 - **Three flat square cards** (orange, maroon, teal; no ring, no turn, no badge) **filled by the package's place in the stored list (`t.n % 3`)**, each `min-height: 540` with a flex-grow list of 44-tall rows on 1 px rules carrying an Anton `01..` numeral flush right, over a per-seat `HeadlinerPill` (it takes `bg` and `ink`). The tablet's odd last card spans both columns.
-- The head is two lines at the middle word (the gallery's rule) with three outlined 44-tall pill tabs at its foot (right at 1440 / 768, under it at 390); no tab is lit at rest.
+- The head is two lines at the middle word (the gallery's rule) with three outlined 44-tall pill tabs at its foot (right at 1440 / 768, under it at 390). **The sample deck rests on `Solo`, lit** (JP-209, `vm.tierRest`), which hides none of the three cards; an artist's own list rests with no tab lit. The sample unit reads `/ event`.
 
 **The calendar** (`HeadlinerCalendar`, `EncoreSection.jsx`; own tree, dispatched from `Calendar` after its hooks and seam; `notes/calendar.md`, *Headliner · layout 1*):
 - The stage pattern (`HEADLINER_CAL`, `u()` in cqw, the frame's px at all three widths, `vm.pad` = the surplus alone). A flat cream card on the amber band (the section's own Scheme 4 seat, so no `cardOnPage`); a month half and a maroon wave-field panel side by side at 1440 and stacked at 768 and 390, over a ruled foot; nothing is centred in a taller box.

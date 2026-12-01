@@ -144,6 +144,8 @@ another `notes/` file.
 - **Caps** (`limits.mjs footer --themes=5`, then `--check`: 0 fail; `--seeds`: 0 over): statement **37**, link label **19**, button **36**, copyright **25**, the name (`IDENTITY_CHARS.footer.title`) **39**. The ring is not drawn,
   so `who.seal` reads *unseen* and `IDENTITY_CHARS.footer.seal` keeps Pop's number, unread.
 - **The seed's `Shows/Coverage`** (`navLabel('map')`, shared with the header's nav) prints where the frame draws *Shows*; the label is the artist's copy, so it is not forked.
+  (Headliner's seed does fork it since JP-212: `footerLinksSeed` gives that template `Shows`, through `themedNavLabel`, which its
+  header's nav reads too. An artist's own label wins.)
 
 ## Paperback — layout 1 (2026-11-21; `plans/paperback/layout-1.md`, *Settled in section 11*)
 

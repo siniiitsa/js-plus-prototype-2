@@ -21,7 +21,9 @@ another `notes/` file.
   `avatar` — the one theme carrying `avatars`), the form's avatar
   and the calendar's crop are slots of their own, and its gallery strip departs from the frame
   — seven different pictures of the shoot — since the frame borrows four of Retro's. Lattice's,
-  Paperback's and Headliner's rows are the sixth to eighth shoots, and Backline's the ninth (below). **Remove** writes `null`, not `undefined` — `undefined`
+  Paperback's and Headliner's rows are the sixth to eighth shoots, and Backline's the ninth (below). (Since JP-206, 2026-12-01,
+  Headliner's player cover sits at index 1 of `HEADLINER_TRACK_ART`, the cued track's, and `headliner-shot-2.jpg` is deleted: the
+  shoot is eleven files.) **Remove** writes `null`, not `undefined` — `undefined`
   deletes the key, and an absent key is exactly what selects the seeded photo, so it would come
   straight back. For the same reason `Photo` treats `src={null}` (this slot has no picture) as
   distinct from no `src` prop at all (fall back to `s.image`): an empty gallery slot shows the

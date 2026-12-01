@@ -101,7 +101,11 @@ another `notes/` file.
   `images`, not
   `image`: an absent key means the seeded `SONGS` / `TRACKS` / `GIGS` / `TIERS` (`TIERS_3` at pricing layout 3, `TIERS_1` at Lime's, Grunge's, Editorial's and Pop's layout 1 — `tiersSeed()`) / `FORM_FIELDS` (`FORM_FIELDS_CARD` at form layouts 2 and 3, `FORM_FIELDS_4` at 4) / `QUOTES` / `FOOTER_LINKS` / `slotSeed()` / `MAP_STATS_4` / `FORM_STEPS`, an emptied array
   means none, and there is no
-  `null` sentinel. **A blank row is not a row** (JP-048): `blankRow(row, keys)` in `data.js`
+  `null` sentinel. Four of these seeds are themed for Headliner's layout 1 since JP-212 and JP-209 (2026-12-01), each through a
+  resolver `sectionVm` and `repeaterRows` share: `tiersSeed` (Backline's all-Solo `TIERS_BACKLINE`), `quotesSeed`
+  (`QUOTES_HEADLINER`, the shared quotes without their marks), `formFieldsSeed` (`FORM_FIELDS_BACKLINE`) and `footerLinksSeed`
+  (`Shows` for the map, on every Headliner page, through `themedNavLabel`).
+  **A blank row is not a row** (JP-048): `blankRow(row, keys)` in `data.js`
   is true when every one of a row's keys trims to empty, and `sectionVm` drops such a package
   (over `TIER_KEYS`, all five) before the hue walk and `n`, so on both surfaces the page is the
   page without it — the canvas included, JP-045's rule. `TiersField` keeps the row, the artist

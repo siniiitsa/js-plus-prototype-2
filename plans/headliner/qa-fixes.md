@@ -626,6 +626,92 @@ Checks:
 - Check the QA reply below against the build, and list **the differences QA didn't file** (start from layout 1's *Open
   calls*: the pager seats, the footer's seats, the lit map row, the player's title).
 
+### Done (2026-12-01)
+
+All of *Verification*, over the whole page. No file under `source/` changed.
+
+- **Digest**, canvas and live, all nine themes (1296 renders each), two servers, against `a71257b`: **themes 0–6 and 8
+  show zero rows.** Theme 7 differs in 45 canvas renders and 42 live ones: layout 1 of the header (and the layout that
+  folds onto it), bio, media, gallery, repertoire, map, pricing, testimonials and the footer (`&page=2` too), plus the form
+  on the canvas. Media at layouts 2–4 differs by one image address alone (JP-206's art move). The calendar didn't move.
+  At layout 1 only the 390 footer changed height on the canvas: 568.2 → 654.8.
+- **Caps:** `limits.mjs --themes=7 --designs=0 --check`, every section: 0 failing, with `--extra-lines=tagline` (header),
+  `eyebrow,countLabel` (media), `gigs.venue` (map) and `links.label,socials.label` (footer). `--seeds`, every section,
+  all nine themes: 0 over.
+- **Reach:** themes 7 and 8. Every new or widened key reaches layout 1 alone, `who.*` agrees with `IDENTITY_READS` row by
+  row, and the panel lists what is drawn, with one gap that predates these sessions: Headliner's layout-3 placeholder header draws `cardLine` and the panel has no box for
+  it (the field's row is the same on `a71257b`). The other mismatches are the shared identity keys.
+- **Probes:** `inline-probe`, whole page, 1440 and 768: PASS (167 and 166 slots hit, 0 failing, 0 dead click, 44 off).
+  `focus-probe --prime --check`: 264 controls a width, 0 failing, 1 accepted. `photo-probe` on header, bio, media and
+  gallery, `--check`, `--blank` (7 appended) and `--drop`: PASS (15 slots a width).
+- **A footer label with a `/`, typed on the canvas** (`Shows/Coverage`): each half opens the label with the caret at the
+  clicked character, the typed letter is stored and drawn, and Backspace restores it.
+- **Root build:** `index.html` is 16,285,160 bytes, 4,812 fewer than before (`headliner-shot-2.jpg` is gone).
+  `published.html` didn't change.
+- **QA reply, on the root build served over HTTP:** published tab at 1440, 768 and 390, no console error, no sideways
+  scroll, no `<form>`. Every ticket's claim holds. Also walked: four tracks (`4 / 4`, track 02 still cued), all titles
+  replaced (track 1 cued), two gig links (one Sold out, one Tickets), and no form email or an emptied button (the Book
+  pill). The guest list refused an empty box, and a valid address wrote the `mailto:` to the form's email. The published
+  header menu on all four setup cards, at 768 and 390: the map link reads *Shows* on each; layout 1's menu button and its
+  X stand on the right, cards 2–4 keep theirs on the left.
+- **Every new field at once, emptied and at its cap,** three widths: nothing leaves its section's width or makes the page
+  scroll sideways. At the caps only the footer grows, by 96. The emptied button was walked apart, since it removes the
+  whole guest list.
+- **Beside the frames,** every ticket's section at 1440, 768 and 390. The differences are the ones below.
+- **Docs:** CLAUDE.md, README, the notes files, `layout-1.md` (call 1 marked reopened, superseded *Open calls* struck),
+  `plans/header-nav.md`, `plans/README.md`.
+
+**Differences QA didn't file** (published page, sample content):
+
+- **Gallery:** only the *Gallery* row is published. The frames also draw *YouTube*, *Instagram* and *TikTok*; each
+  appears once it has an address (every template's rule; the canvas draws all four). The section is about 10 short at 1440
+  and about 200 short at 768 and 390.
+- **Map at 390:** the frame breaks `Hidden Warehouse` onto two lines beside the pill; ours fits it on one by about 0.1 px
+  (session 5, call 5).
+- **Repertoire and map:** no pager, since the sample lists fit one page. The heading counts 12 songs, not 240, and the map
+  reads `05 of 05`, not `05 of 12`. The repertoire's content sits about 37 low at 1440 and 768, and the 390 section and
+  all three maps are shorter than the frames.
+- **The 12th sample song** is *Valerie* again; the frames have *Le Freak*. The sample list is shared between templates.
+- **The form card's avatar:** the frames draw a different picture there; ours is the hero's portrait. Its role reads
+  `DJ · Live Act`, the frame's `DJ · Live Band` (in JP-212's reply).
+- **Media:** row 02's thumbnail is a crop of the player's cover, so rows 02 and 03 look nearly alike. The sample's
+  two-line player title makes the cover shorter at all three widths. `Echo & The Floor` is `Echo & the Floor` in the frames.
+- **Gallery strip:** the second thumbnail is the viewer's picture. The ring on it is ours (JP-207).
+- **Placeholders** draw lighter (.45) than the form frame's (about .59).
+- **Ours, with no frame:** the lit map row's 3 px amber ring, the maroon (footer: orange) refused boxes, and no
+  *Featured* mark on a package.
+- **Footer:** the red square's letters are derived from the name.
+- **Hero:** the published avatar has a thin light edge at the top and left.
+- **Layouts 2–4** are still placeholders. Some caps are held below what the layout could take (`layout-1.md`).
+
+**For the user** (calls the sessions made; none changed here):
+
+- The header's red square has no Show / Hide; the footer's *Seal* hides only the footer's (session 2, call 5).
+- The hero's small line is in Chakra Petch, the frame's own face for it (session 3, call 1).
+- At 390, an act type or town past about 16 characters runs onto the photo (session 3, call 4). A 33-character all-wide
+  name covers 18 px of the small line at desktop (call 6).
+- Session 1's calls 5–7 are the media items above. Session 5's call 6: the map's tick is called *Sold-out stamp* in the
+  panel, though Headliner draws a pill.
+- **Two fields with identical text** can't be told apart by a canvas click. No seeds collide, and the click mapper is
+  unchanged. Where two typed values match:
+  - Header: an act type or town that matches a tag takes the click from both (session 3, call 7; Backline does the same).
+  - Neither opens: bio eyebrow and reference note; the two reference chips; `soldLabel` and the map eyebrow; two footer
+    texts in session 6's table.
+  - One takes or loses the other's click: map eyebrow and list label (the list label opens the eyebrow); pricing eyebrow and
+    price unit (the eyebrow and the units open nothing; Backline's eyebrow opens); `soldLabel` equal to the list label (the
+    list label opens `soldLabel`), to the map's base, terms or venue text (neither opens), or reading `Tickets` beside a
+    linked row's *Tickets* (both open `soldLabel`).
+  - The footer: two text boxes, a button and a link, or the hint and a heading with the same words: neither opens;
+    emptying one restores the other, and a field stored but not drawn still counts.
+  - All of these are new on Headliner, with the fields that made them: the act type or town against a tag (session 3), the
+    two bio rows and the map and pricing rows (session 4; before it the list label and the units opened their own
+    fields), `soldLabel` (session 5) and the footer (session 6).
+  - The full tables are in the records of sessions 3–6.
+
+**Noticed and left:** headline boxes reach over the labels above them (no ink overlaps); the panel's address box logs a
+React `borderColor` warning (`UrlInput`, unchanged); `limits.mjs --sweep` on the Title is flaky, so it was checked with
+`--check`.
+
 ## Verification
 
 Each session runs the items for what it touched, from `source/`; the sweep runs them all.
@@ -641,11 +727,11 @@ Each session runs the items for what it touched, from `source/`; the sweep runs 
 - Published tab at 1440, 768 and 390 beside the Figma renders, one pass per ticket, with each new field seeded, emptied
   and at its cap.
 
-## QA reply (check at the sweep)
+## QA reply (checked at the sweep, 2026-12-01)
 
-| Ticket | Draft reply |
+| Ticket | Reply |
 |---|---|
-| JP-199 | Fixed; both lines are editable. |
+| JP-199 | Fixed; both lines are editable. The small line shows on desktop only, as in the frames. |
 | JP-200 | Fixed: logo, name and inline links. There are nine links, one per section, where the frame draws six. Tablet and phone have none, as in the frames. |
 | JP-201 | Fixed: the menu button is on the right. By design: the phone keeps Book Now, the hero's only booking button. |
 | JP-202 | Fixed. |
@@ -660,4 +746,6 @@ Each session runs the items for what it touched, from `source/`; the sweep runs 
 | JP-211 | Built. Subscribe opens the visitor's mail app, addressed to the enquiry form's email; nothing is collected or stored. With no form email, the Book button takes its place. |
 | JP-212 | Fixed, except the role: the hero frame says *Live Act* and the form frame *Live Band*, and one field feeds both. |
 
-All of these are Headliner layout 1 only, except the footer's (JP-210, JP-211 and JP-212's footer link), which show on every Headliner page.
+All of these are Headliner layout 1 only, with three exceptions. The footer has one design, so JP-210, JP-211 and its
+part of JP-212 show on every Headliner page. The map's menu link now reads *Shows* in the header menu on every Headliner
+layout too. And JP-206 moved a sample picture, so the media player's cover picture also changed on layouts 2–4.
