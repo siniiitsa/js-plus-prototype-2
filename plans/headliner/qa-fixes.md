@@ -1,0 +1,257 @@
+# Headliner QA: JP-199 … JP-212
+
+## Context
+
+QA tested Headliner's layout 1 on `f54c65e` against the frames. Nothing merged since then fixes any of these tickets
+(checked in the diff of `f54c65e..a71257b` when this plan was written), so none is a reply-only ticket.
+
+None is a bug in the code. They are layout 1's own choices: call 1 A (the standing copy removals and the header-nav
+rule) and the *Open calls* of [`layout-1.md`](./layout-1.md). QA cites a ruling of 27.11: the design comes before the
+earlier client subtasks. Backline got the same tickets in rounds 2 and 3 ([`../backline/qa-fixes.md`](../backline/qa-fixes.md),
+[`../backline/qa-round-3.md`](../backline/qa-round-3.md)), so most of the machinery exists.
+
+**Assumed when planning, not asked** (the user may overrule)
+
+- Every fix is **Headliner's layout 1 alone**; no other template or layout changes. **The footer is the exception in reach,
+  not in kind:** it has one design, so its changes (the `Shows` link and session 6) show on every Headliner page.
+- The removals are **reopened for Headliner as they were for Backline**, on the tickets and the 27.11 ruling: the frames'
+  texts become editable fields, seeded with the frames' words, uncased, not drawn when emptied, and the header matches the
+  frames (wordmark, inline links, menu button on the right, tagline, act type and town). This is an exception to the
+  header-nav rule and to the 11-11 / 11-12 removals.
+
+**User calls (2026-12-01)**
+
+- **390 header (JP-201):** **keep Book Now.** It is the hero's only booking button. The frame draws logo, name and menu
+  button alone.
+- **Hero ring (JP-212):** seed **`26`**, editable. The calendar's ring keeps `KM`, as its frame does.
+- **`Shows` (JP-200, JP-212):** Headliner says **`Shows`** in the header and the footer. The header **keeps all nine
+  links** (JP-033: no section may be unreachable from the nav), where the frame draws six.
+- **Role (JP-212):** stays **`DJ · Live Act`**. The hero frame says *Live Act* (JP-202 quotes it) and the form frame
+  says *Live Band*, and one field feeds both.
+
+**Branch:** `headliner-qa-fixes`, off **`origin/main`** (`a71257b`; the local `main` is stale). One commit or more per
+session. Push and PR only when asked. Session 1's first commit holds this plan and its row in `plans/README.md`.
+**Digest baseline:** `a71257b`.
+**Figma:** file `ORILFywSzuadscu6RzskCW`; masters `1:4478` / `1:15259` / `1:16314`; per-section node ids are in
+[`layout-1.md`](./layout-1.md), *The sections*.
+**Code:** `source/src/builder/` (`EncoreSection.jsx`, `EncoreBuilder.jsx`, `data.js`, `headlinerArt.jsx`, `photos.js`).
+
+Each session ends with a commit and a paste-ready prompt for the next one, then stops.
+
+## Rules for every session
+
+- **Read first:** `CLAUDE.md`, this plan, the touched sections' `notes/<cat>.md` (their *Headliner* and *Backline*
+  entries), `notes/templates.md` (*Headliner*, *Backline*), and the matching session record in the two Backline plans.
+- **Read all three frames** of every node a ticket touches before writing code. QA's list is not the measurement.
+- **Reuse Backline's field keys.** Widen `in` to `{ Backline: [0], Headliner: [0], '*': [] }`. Keep what Backline does
+  byte-identical.
+- **A reused field's cap is usually a single number** (`chars: 19`), which Headliner would silently inherit. Turn it into
+  a per-template spec, keep Backline's number, and measure Headliner's own
+  (`limits.mjs <cat> --themes=7 --designs=0`, then `--check` and `--seeds`).
+- A field needs: `FIELDS`, `cv()` in `sectionVm`, markup, a `reach.mjs` probe, a measured cap, an updated hint, notes.
+  A panel hint that names Backline alone, or Headliner's old behaviour, is now wrong.
+- A changed shared seed becomes a resolver used by **both** `sectionVm` and `fieldSeed` / `repeaterRows`. A heading's
+  fallback is also in `EditPanel`'s chain. Shared constants don't move.
+- **Frame defaults act only on seeded content.** An artist's own list never opens on track 2, hides packages or shows a
+  gig as sold out.
+- **Words are fields; values that change are computed.** The frames' capitals are CSS.
+- **Drop each `INLINE_OFF` row that stops being true**, and add one, with its reason, for anything the canvas can't edit.
+- **Digest gate: themes 0–6 and 8 show zero rows**, and so do Headliner's layouts 2–4. Two exceptions: session 1's media
+  art, and the footer, whose one design also renders at those layouts (its `&page=2` render included). Backline is the likeliest to move, since the helpers being widened are gated on it.
+- `EncoreSection` stays effect-free, with inline styles only.
+
+## Sessions
+
+| # | Tickets | What |
+|---|---|---|
+| 1 | JP-212, 206, 209, 207 | Seeds and resting states |
+| 2 | JP-200, 201 | Header bar |
+| 3 | JP-199, 202 | Hero stage |
+| 4 | JP-203, 204, 205 | Section labels, bio chip, media counter |
+| 5 | JP-208 | Map: Sold out |
+| 6 | JP-210, 211 | Footer: columns, Social, guest list |
+| 7 | all | Sweep, docs, root build, QA reply |
+
+## Session 1: seeds and resting states (JP-212, JP-206, JP-209, JP-207)
+
+### JP-212, default copy
+
+Headliner's layout 1 (the footer: every Headliner page). **Take every string from the Headliner frame**, not from Backline's seed, even where the
+ticket makes them look alike. The ticket quotes some of them in part.
+
+| Item | Change | Seam to start from |
+|---|---|---|
+| Hero ring | initials → `26` | `vm.badgeText`'s Headliner arm and its mirror in `fieldSeed`; the *Badge text* hint. The calendar's disc and the footer's monogram don't read it: check that both stay as they are |
+| Bio heading | no full stop | `sectionVm`, `fieldSeed`, `EditPanel`'s chain |
+| Bio lead | the frame's, ending `… not the algorithm.` | `defSeed('bioP1')` |
+| Bio About | `House, disco, soul and 80s. Weddings, …` | `defSeed('bioP2')` |
+| Media heading | no full stop | as the bio heading |
+| Pricing unit | `/ event` | a Headliner seed beside `PRICE_UNIT` (new: Backline draws no unit). Check the other readers of the unit |
+| Pricing note | no Oxford comma | `defSeed('pricingSub')` |
+| Form hints | `DD / MM / YYYY`, `Approx.` | `formFieldsSeed` |
+| Review quotes | **no quote marks at all** (the big `“` is the art) | `quotesSeed`: strip them. Backline's are curly; Headliner's are bare. Compare the wording too |
+| Footer link | `Shows/Coverage` → `Shows` | `FOOTER_LINKS` is built from `navLabel(to)`: see *One resolver for `Shows`* below |
+| Role | unchanged (user call) | — |
+
+**One resolver for `Shows`.** Write one themed label resolver here and use it for the footer-links seed, in `sectionVm`
+**and** `repeaterRows`; session 2 reuses it for the header. Links go by `to`, so the anchors hold. It is Headliner's on
+**every** page, header layouts 2–4 included, so their menus and the footer under them say the same word (their menus
+therefore change in session 2: an allowed difference in the open-menu check).
+
+After the copy: `--seeds` on every touched section, and re-check the bio and media heights against the frames (layout 1
+recorded the 390 bio about 30 px tall because of the longer seeds). A head without its stop is refitted, so re-measure
+its size.
+
+### JP-206, the player rests on track 02
+
+- Widen `vm.mediaCue` to Headliner. Keep Backline's rule (`sampleList`: track 2 while any sample title is still in its
+  own row), and read why in `../backline/qa-fixes.md`, session 2. Check that `HeadlinerMedia` and `Media`'s seam read it.
+- **Move the cover to index 1 of `HEADLINER_TRACK_ART`** and put shot 1 back at index 0 (`photos.js`). Otherwise the
+  player shows the wrong picture. Check `HEADLINER_COVER`'s other readers. Headliner's layouts 2–4 draw track art, so
+  their media digests change: that is the one allowed difference there.
+- The canvas already draws `02:28` / `04:22` (`NOW_PLAYING`). The published `00:00` is the real clock: **don't fake
+  progress**; it goes in the QA reply. The title is the cued track's, not the frame's *Night Rain*.
+
+### JP-209, SOLO rests lit
+
+Widen `tiersSeed`'s all-Solo list and `vm.tierRest` to Headliner. Check that the three cards keep their fills (they
+follow the stored place) and that the longer tag list fits.
+
+### JP-207, the current thumbnail is ringed
+
+At rest `HeadlinerGallery` already shows slot 2 (`at`) and rings nothing (`marked` is -1 until a visitor picks).
+`PaperbackGallery`'s dispatch, just above it, passes `marked: video ? -1 : at`: follow it. The ring is drawn at rest now, so QA will compare it: read the frame's ring width and colour, and measure
+the published border at 1440, 768 and 390. Chrome floored Backline's 3 px `cqw` borders to 2, and it asks `u(3.01)`
+(`../backline/qa-fixes.md`, session 9). Walk the arrows, a tile,
+the YouTube player (no ring) and a list with one photo.
+
+## Session 2: header bar (JP-200, JP-201)
+
+Frames: `1:4481` / `1:15262` / `1:16317`. Read `notes/nav.md`, `../header-nav.md`, `../header-fit.md` and
+`../backline/qa-round-3.md`, session 1.
+
+| Width | Left | Middle | Right |
+|---|---|---|---|
+| 1440 | red square + wordmark | inline links | Book Now |
+| 768 | red square + wordmark | | Book Now, menu button |
+| 390 | red square + wordmark | | Book Now, menu button (Book Now is our departure) |
+
+- **Red square:** `#CE1F1A`, 40, `KAI` over `MER`. Reuse the footer's derivation (`vm.footerMono`) under a key the header
+  reads too. No new show/hide control; list it for the user.
+- **Wordmark:** the header's Title, not a new field, so a canvas click opens it and the panel's Title box still takes the
+  `h1` (largest type).
+- **Links:** `s.navLinks` through `navHref()` (no `href` on the canvas), Anton upper-case, both nav modes. **`Shows`** for
+  the map, in the inline row and the menu, through **session 1's resolver** (every Headliner page). Read how `notes/nav.md` labels links first; an
+  artist's own label wins.
+- **Fit:** arithmetic in `data.js`, as `backlineNavFit` → `vm.blNav` (there's no effect to measure with). Share its order
+  (frame spacing, tighter gaps, smaller wordmark, then the menu button) without changing Backline's output. Widths from
+  `antonEms`. An estimate says nine links fit at 1440 (about 576 px of text at 16 px, in a 1342 row).
+- **390 gate:** the square, gap and name (about 154), the pill (132) and the button's box (46) come to about 332 of 342,
+  **before the gaps** (estimates). The user chose to keep Book Now and to let the name or pill get smaller. If the seeded
+  name can't stand beside them whole at a readable size (about 16 px or more), stop and ask.
+- **Gate:** the nine links show inline at 1440 published and on the 1180 canvas. If not, stop and ask.
+- **Open menu:** the X on the right, as Backline's.
+- Long names: a floor, then `…`. Test at the Title cap (33). **The cap must not go down.**
+
+**Check:** published at 1900 / 1440 / 1180 / 768 / 390: seeded, Minimal, two nav sections, `Al`, 33 characters, a long
+button label, menu open and closed. No overlap, no sideways scroll, every link scrolls. A digest of the open menu for the
+other templates. `inline-probe`, `focus-probe --prime` and `photo-probe` on the header.
+
+## Session 3: hero stage (JP-199, JP-202)
+
+- **Tagline:** two header fields, the Fraunces line and the small Inter line (`s.serif`, weight 300). The ticket and QA's
+  crops show the small line at 1440 only: confirm on all three frames. First check whether an existing key (`subtitle`)
+  can carry either without dragging another layout's copy along.
+- **Act type and town** beside the avatar, at all widths: `kicker` and `location`, as Backline's JP-176. Add Headliner's
+  design 0 to their `in`, and delete `INLINE_OFF`'s `Headliner.0.header.kicker` and `.location`.
+- The tagline's room is the **slanted maroon wedge**, and the name's column is bottom-anchored and grows **up** toward
+  it. `limits.mjs` compares boxes and may not see a slanted edge: check what it reports, and look at the pictures. The
+  tagline must not land on the face or the orange wedge at its cap.
+- **Re-check the title cap (33)** with the new rows, at 390 above all (JP-171: two colour copies there). Names that wrap
+  must not push anything into the tagline or the bar.
+- A canvas click on each of the four texts opens its field. `photo-probe` on the header: the photo stays clickable.
+
+## Session 4: section labels, bio chip, media counter (JP-203, JP-204, JP-205)
+
+- **Eyebrows:** `— WORDS`, a rule and a label, **with no number**. Five sections: bio (`KM bio`, composed from the name),
+  gallery (`Media`, in its `kicker`, already drawn when typed, so it only needs the seed), repertoire (`Repertoire`),
+  map (`Shows / coverage`, amber on teal) and pricing (`Pricing`). The calendar has none.
+- `EYEBROWS`, `eyebrowOf` and `eyebrowNo` are Backline's table **and** its numbering. Give Headliner its own rows; don't
+  widen the theme test with an `||`. Headliner needs no `secNo`.
+- Seats were kept as padding (about 31.75). **Gate: no root height moves at the seed**, nor when an eyebrow is emptied.
+- **Bio chip (JP-204):** `refNo` `001` and `refNote` `Structure · Bio_01`.
+- **Media (JP-205):** one pair at the head's foot-right: `Top tracks` (the media's `eyebrow` key) over `n / n Featured`
+  (`countLabel`). Read where 768 and 390 put it (390 keeps an empty seat under the head). The numbers are `data-markup`;
+  copy Backline's `INLINE_PART` row and rerun its two-field click test (a track title reading `Featured` or `5 / 5`).
+
+## Session 5: map, Sold out (JP-208)
+
+- Widen the `GigsField` checkbox (`sellOut`), `gigSoldOut`'s readers and `soldLabel` to Headliner: an orange pill in
+  Tickets' place, even on a row with a link; with a link the row stays a link. Read `../backline/qa-fixes.md`,
+  session 6, for why the first gig's state is a resolver and not a seed flag.
+- **Don't inherit Backline's `Doors` times.** Compare Headliner's frame with the seeded gigs and change them only if its
+  words differ.
+- `gigs.venue` 24 and `gigs.city` 72 were measured **alone**. Measure them again beside the pill: widen `limits.mjs`'s
+  tick of row 1 to theme 7. A gig time cap must stay 11 or more.
+
+## Session 6: footer (JP-210, JP-211)
+
+- **Columns:** `exploreLabel` and `moreLabel` over the two derived columns, `socialLabel` and the `socials` repeater as the
+  third (Backline's keys and rules, `../backline/qa-fixes.md`, session 8).
+- **Guest list:** `guestLabel` `Join the guest list`, the frame's placeholder, and its button, **`Subscribe`** (not
+  Backline's `Sign up`): Headliner needs its own seed set. No `<form>`; a real input only when `s.live`;
+  `vm.footMailto`; the recipient is `pageEmail()`. With no form email, or an emptied button, the Book pill takes the
+  seat, so `cta` stays listed.
+- `useState` goes inside `HeadlinerFooter`. It stands at `Footer`'s head, which must stay hook-free.
+- The placeholder stays at .45 unless the user asks for `--ph`.
+- **Gate:** heights against the frames (395.31 / 491.94 / **655.02**; the 390 build is 568 today).
+- Walk the published states as Backline's session did: empty, invalid, valid, Enter and click, no email, emptied button.
+
+## Session 7: sweep
+
+- All of *Verification*, over the whole page, against `a71257b`.
+- **Docs:** mark call 1 reopened in `layout-1.md` and strike the superseded *Open calls*. CLAUDE.md: Headliner's
+  paragraph, and every line that says **Backline alone**: the header-nav rule and its exceptions, the footer guest list
+  (the "fully-resolved" exceptions, the `s.live` list, the `--ph` list), `data-markup`, `mediaCue` / `tierRest`, the
+  hero's contents. Then `notes/{templates,nav,bio,media,gallery,repertoire,map,pricing,form,footer,testimonials,list-editors,photography}.md`
+  and `plans/README.md`.
+- `npm run build:standalone`, copy to the root `index.html` (and `published.html` if it changed), and record the byte size
+  in CLAUDE.md.
+- Check the QA reply below against the build, and list **the differences QA didn't file** (start from layout 1's *Open
+  calls*: the pager seats, the footer's seats, the lit map row, the player's title).
+
+## Verification
+
+Each session runs the items for what it touched, from `source/`; the sweep runs them all.
+
+- `digest.mjs` against `a71257b` (two-server recipe): **themes 0–6 and 8 show zero rows**; theme 7 changes only as
+  intended.
+- `limits.mjs <cat> --themes=7 --designs=0`, then `--check` (0 failing) and `--seeds` (0 over). `--seeds` for Backline too
+  wherever a shared cap spec changed shape.
+- `reach.mjs 7` with a probe for each new or widened key, and `reach.mjs 8` once at the sweep.
+- `inline-probe.mjs --theme Headliner --layout 1 --width 1440,768 --check`: PASS.
+- `focus-probe.mjs --theme Headliner --prime --check`: 0 failing.
+- `photo-probe.mjs` with `--check`, `--blank` and `--drop` for header, bio, media and gallery.
+- Published tab at 1440, 768 and 390 beside the Figma renders, one pass per ticket, with each new field seeded, emptied
+  and at its cap.
+
+## QA reply (check at the sweep)
+
+| Ticket | Draft reply |
+|---|---|
+| JP-199 | Fixed; both lines are editable. |
+| JP-200 | Fixed: logo, name and inline links. There are nine links, one per section, where the frame draws six. Tablet and phone have none, as in the frames. |
+| JP-201 | Fixed: the menu button is on the right. By design: the phone keeps Book Now, the hero's only booking button. |
+| JP-202 | Fixed. |
+| JP-203 | Fixed on all five sections; the words are editable. |
+| JP-204 | Fixed; both texts are editable. |
+| JP-205 | Fixed. The count follows the track list; the words are editable. |
+| JP-206 | Fixed for the sample list: track 02 is cued. The published timeline reads 00:00 until a track plays. The title is the cued track's; the frame's "Night Rain" doesn't match its own lit row. A list with every title replaced starts on track 1. |
+| JP-207 | Fixed. |
+| JP-208 | Fixed: a per-gig *Sold out* setting. The sample gigs have no ticket links, so no Tickets button is published until links are added. |
+| JP-209 | Fixed for the sample packages. A tab rests lit only when it hides nothing. |
+| JP-210 | Fixed. The sample Social names have no addresses, so they are plain text until addresses are added. |
+| JP-211 | Built. Subscribe opens the visitor's mail app, addressed to the enquiry form's email; nothing is collected or stored. With no form email, the Book button takes its place. |
+| JP-212 | Fixed, except the role: the hero frame says *Live Act* and the form frame *Live Band*, and one field feeds both. |
+
+All of these are Headliner layout 1 only, except the footer's (JP-210, JP-211 and JP-212's footer link), which show on every Headliner page.
