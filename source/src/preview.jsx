@@ -257,6 +257,9 @@ const s = sectionVm({
   // &above=video / &below=video stand a video beside the section, as the page's array does (layout 4's media and gallery seams).
   ...(q.get('above') ? { above: q.get('above') } : null),
   ...(q.get('below') ? { below: q.get('below') } : null),
+  // &no=5 is the section's number among the page's eyebrows (`eyebrowNo`), as the canvas and PublishedPage count it; absent, the
+  // frame's own number for the category.
+  ...(q.get('no') ? { secNo: Number(q.get('no')) } : null),
   // &noclamp=1 renders past the character caps (scripts/limits.mjs measures there).
   ...(q.get('noclamp') === '1' ? { clamp: false } : null),
   // &fw=1088 draws the desktop page that wide, as the editor's canvas is in a 1440 window (the header's title fit reads it).

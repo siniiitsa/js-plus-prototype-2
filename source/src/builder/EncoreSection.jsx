@@ -1085,6 +1085,10 @@ function NavMenu({ s, color, menu }) {
 // artist's links in a column. The hero's bar is hidden while it is open.
 function MenuPanel({ s, menu }) {
   const [ground, ink] = menuColours(s)
+  // Backline's layout 1 keeps its menu button on the right (JP-194), so its panel's row does too: Book Now and the X where the
+  // bar's pill and button stand, at the bar's own gutter. Every other layout and template: the X left, the pill right.
+  const bl = s.backline && s.v0 ? s.blNav : null
+  const blDev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   return (
     <div style={{
       background: ground, color: ink, position: 'relative', zIndex: 3,
@@ -1096,18 +1100,21 @@ function MenuPanel({ s, menu }) {
       ...(s.v2 || s.v3 ? { margin: `calc(-1 * ${s.padY}) calc(-1 * ${s.padX}) ${s.padY}` } : null),
       ...col('24px', {
         alignItems: 'flex-start',
-        padding: s.v1 ? (s.mob ? '20px 16px 24px' : '24px 30px 30px') : `24px ${s.mob ? '20px' : s.padX} 30px`,
+        padding: bl ? '0 0 30px' : s.v1 ? (s.mob ? '20px 16px 24px' : '24px 30px 30px') : `24px ${s.mob ? '20px' : s.padX} 30px`,
+        ...(bl && { gap: '8px' }),
       }),
     }}>
-      <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
-        <span onClick={menu.toggle} style={{ display: 'flex', cursor: 'pointer' }}>
-          <X size={26} style={{ flex: 'none' }} />
-        </span>
-        {s.paperback ? <PaperbackPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-          : s.headliner ? <HeadlinerPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-          : s.backline ? <BacklinePill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-          : s.lattice ? <BracketButton s={s} to={s.bookTo} ink={ink} /> : <BookPill s={s} to={s.bookTo} />}
-      </div>
+      {bl ? <BacklineMenuRow s={s} menu={menu} P={BACKLINE_HERO[blDev]} pillGap={bl.pillGap} /> : (
+        <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
+          <span onClick={menu.toggle} style={{ display: 'flex', cursor: 'pointer' }}>
+            <X size={26} style={{ flex: 'none' }} />
+          </span>
+          {s.paperback ? <PaperbackPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+            : s.headliner ? <HeadlinerPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+            : s.backline ? <BacklinePill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+            : s.lattice ? <BracketButton s={s} to={s.bookTo} ink={ink} /> : <BookPill s={s} to={s.bookTo} />}
+        </div>
+      )}
       {s.paperback ? (
         // The frames' nav pills (1:2380): white, 44 tall, Figtree Bold 16, 6 apart, wrapping.
         <nav onClick={menu.toggle} style={row('6px', { flexWrap: 'wrap', alignItems: 'flex-start' })}>
@@ -1121,7 +1128,10 @@ function MenuPanel({ s, menu }) {
         </nav>
       ) : s.backline ? (
         // The typewriter face, lower-case, as the frames set the footer's links (TT2020 17, tracked -0.045em), at 1.7 x their size (no frame draws this menu).
-        <nav onClick={menu.toggle} style={col('14px', { alignItems: 'flex-start' })}>
+        <nav onClick={menu.toggle} style={col('14px', {
+          alignItems: 'flex-start',
+          paddingLeft: bl ? `calc(${s.surplus} + ${(BACKLINE_HERO[blDev].gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)` : undefined,
+        })}>
           {s.navLinks.map((l) => (
             <a key={l.label} href={navHref(s, l.to)} style={{
               color: ink, cursor: 'pointer', textDecoration: 'none', fontFamily: s.display, fontWeight: 400, fontSize: `calc(${s.bodyLg} * 1.7)`,
@@ -2406,10 +2416,11 @@ function HeadlinerPill({ s, label, to, ext, u, bg = s.onScheme[1].activeBg, ink 
 
 // The hamburger (1:15273): three 2px bars 20 wide and 6 apart in a 26 glyph in a 46 button; the button stands left of the gutter
 // by the 13px the bars sit in from it, so the ink starts on the gutter (the standing rule puts it left, where the frames' wordmark is).
-function HeadlinerBurger({ color, menu, u }) {
+// `style` is spread last: Backline's layout 1 stands the same button right of Book Now, its box flush with the right gutter.
+function HeadlinerBurger({ color, menu, u, style }) {
   return (
     <span onClick={menu?.toggle} style={{
-      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), marginLeft: `-${u(13)}`,
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), marginLeft: `-${u(13)}`, ...style,
     }}>
       <svg aria-hidden viewBox="0 0 26 26" fill="none" style={{ display: 'block', width: u(26), height: u(26) }}>
         <path d="M3 7H23M3 13H23M3 19H23" stroke={color} strokeWidth="2" strokeLinecap="square" />
@@ -2544,15 +2555,66 @@ function HeadlinerHero({ s, menu }) {
   )
 }
 
+// The template's dot after the name (the h1's and the wordmark's): a cell of the face's own advance, the disc 0.134em on the
+// baseline, drawn not typed, so there is no text for the title's slot to miss.
+function BacklineDot({ colour }) {
+  return (
+    <span aria-hidden style={{
+      display: 'inline-block', width: '0.547em', height: '0.134em', marginRight: '-0.045em',
+      backgroundImage: `radial-gradient(circle closest-side, ${colour} 96%, transparent 100%)`, backgroundSize: '0.134em 0.134em',
+      backgroundPosition: 'center', backgroundRepeat: 'no-repeat',
+    }} />
+  )
+}
+
+// The open menu's top row at layout 1 (`MenuPanel`): Book Now and the X where the bar's pill and menu button stand. Its own
+// stage, as wide as the hero's, so `u` puts them there at any window width.
+function BacklineMenuRow({ s, menu, P, pillGap }) {
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  return (
+    <div style={{ alignSelf: 'stretch', padding: `0 ${s.surplus}` }}>
+      <div style={{ containerType: 'inline-size' }}>
+        <div style={row(u(pillGap), { justifyContent: 'flex-end', padding: `${u(BL_BAR_TOP)} ${u(P.gut)} 0` })}>
+          <BacklinePill s={s} to={s.bookTo} u={u} />
+          <span onClick={menu.toggle} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
+            <X style={{ width: u(26), height: u(26) }} />
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// The bar's wordmark (frames 1:5550 · 1:17372 · 1:18705): the header's Title again, lower-case TT2020 at 30 / 27 / 25 with the
+// template's dot. The size and a long name's cut are the vm's (`blNav.mark`); a cut name drops the dot with its tail. The box
+// may shrink and clips, so a name in a face the sum does not know (anything TT2020 lacks) cannot run under the pill. `lift` is
+// JP-177's: the 768 and 390 frames set this text node over its box too.
+function BacklineWordmark({ s, fit, u, dot, ink, lift }) {
+  return (
+    <span style={{
+      flex: '0 1 auto', justifySelf: 'start', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', fontFamily: s.display, fontWeight: 400,
+      paddingRight: '0.045em', // the dot's cell stands out past its tracked advance by the tracking, and the box clips
+      fontSize: u(fit.size), lineHeight: 1.2, letterSpacing: BL_TRACK, textTransform: 'lowercase', color: ink,
+      position: lift ? 'relative' : undefined, top: lift ? `-${lift}em` : undefined,
+    }}>
+      {fit.cut ? fit.text : s.brand}
+      {!fit.cut && <BacklineDot colour={dot} />}
+    </span>
+  )
+}
+
 // Backline · layout 1 (plans/backline/layout-1.md, section 1; frames 1:5543 · 1:17365 · 1:18699, 975.30 / 914.44 / 880 tall): an own tree,
-// hookless, so it stands at `HeaderV0`'s head. A photograph under an olive wash and a two-gradient scrim, the bar (the hamburger left
-// and Book Now right, the standing rule), the name in TT2020 with the template's dot, the six notched chips, and a torn paper foot.
+// hookless, so it stands at `HeaderV0`'s head. A photograph under an olive wash and a two-gradient scrim, the bar (the name, the links
+// at desktop, Book Now, and the menu button on the right at the narrow widths: QA round 3, the header-nav rule's exception), the name
+// in TT2020 with the template's dot, the six notched chips, and a torn paper foot.
 // The stage pattern: a `containerType: inline-size` stage, `u(v)` turning a frame px into cqw of it, the frame's numbers verbatim at every
 // width (desktop is the frame x 0.82 on the 1180 canvas by that alone). The photograph, wash, scrim and tear hang off the root, not the
 // stage, so a published window wider than the frame carries them to its edges.
 //
-// Not drawn (call 1 A, 2026-11-24): the wordmark and six inline links. The rest of that call's header list is drawn since 2026-11-27:
-// the release ticket (call 2), and the next-stop line, the polaroid avatar and the act type and location beside it (JP-175, JP-176).
+// All of call 1 A's header list is drawn by now: the release ticket (call 2), the next-stop line, the polaroid avatar and the act type and
+// location beside it (JP-175, JP-176, 2026-11-27), and the wordmark and inline links (JP-193, 2026-11-30). The frames draw six links
+// where the page has up to nine, and no Book Now at 390: every section keeps its link (JP-033), and the phone keeps the button, the
+// hero's only booking control (user calls, 2026-11-30).
 // `foot` is the chip row's foot above the hero's foot (136 / 109 / 82, read off the three frames: the name's box ends 18 above the chips and
 // the stack is anchored at the foot, so a longer name grows upward). The ticket and the polaroid's row lead that stack, so at the seed both
 // stand on the frames' own spots and a longer name or more chips push them up rather than run under them. The ticket's foot is
@@ -2567,6 +2629,7 @@ const BACKLINE_HERO = {
   tablet: { fw: 768, h: 914.4375, gut: 26.11, foot: 109, name: 125, lift: 0.0635, ticket: { w: 460, gap: 114, title: 34, eyebrow: 13, tape: 174.8, side: 'flex-start' } },
   mobile: { fw: 390, h: 880, gut: 24, foot: 82, name: 61, lift: 0.0635, ticket: { w: 342, gap: 125, title: 31, eyebrow: 12, tape: 130, side: 'flex-start' } },
 }
+const BL_BAR_TOP = 17     // the bar's 46 row in its 80: the pill's and the menu button's top, and the open panel's X
 const BL_STACK_GAP = 18   // the name's box over the chips, and the polaroid's row over the name's
 const BL_FACE_H = 96      // the polaroid, and so the least its row stands
 const BL_STUB = 112       // the ticket's stub, its right-hand 112
@@ -2686,6 +2749,7 @@ function BacklineHero({ s, menu }) {
   const title = s.heroTitle || ''
   const cut = title.lastIndexOf(' ') + 1   // the last word stands with the dot, in one nowrap run (a break may not strand the dot)
   const dot = dev === 'desktop' ? tok.bg : tok.activeBg
+  const nav = s.blNav
   const nameStyle = {
     margin: 0, fontFamily: s.display, fontWeight: 400, color: cream, textTransform: 'lowercase',
     fontSize: fitSz(s, u(P.name), s.dispXl), lineHeight: BL_NAME_LH, letterSpacing: BL_TRACK,
@@ -2716,13 +2780,30 @@ function BacklineHero({ s, menu }) {
             style={dev === 'desktop' ? undefined : { width: u(1440), maxWidth: 'none' }}
           />
         </div>
-        {/* the bar */}
+        {/* the bar (QA round 3, JP-193 · JP-194): the name, the links at desktop, Book Now, and the menu button on the right wherever
+            the links are not inline. `vm.blNav` is the whole fit (`backlineNavFit`, data.js). Links centred on the page take a
+            `1fr auto 1fr` grid; else they take the middle of what the name and the pill leave. */}
         <div style={{
-          position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(17), ...row('0px', { justifyContent: 'space-between' }),
+          position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(BL_BAR_TOP), height: u(46),
+          ...(nav.centre ? { display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }
+            : row('0px', { justifyContent: 'space-between' })),
           visibility: menu?.open ? 'hidden' : undefined, zIndex: 4,
         }}>
-          <HeadlinerBurger color={cream} menu={menu} u={u} />
-          <BacklinePill s={s} to={s.bookTo} u={u} />
+          <BacklineWordmark s={s} fit={nav.mark} u={u} dot={dot} ink={cream} lift={P.lift} />
+          {nav.links && (
+            <nav style={row(u(nav.gap), nav.centre ? undefined : { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
+              {s.navLinks.map((l) => (
+                <a key={l.label} href={navHref(s, l.to)} style={{
+                  flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 700, fontSize: u(14), lineHeight: 'normal',
+                  letterSpacing: '0.06em', textTransform: 'uppercase', color: cream, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+                }}>{l.label}</a>
+              ))}
+            </nav>
+          )}
+          <div style={row(u(nav.pillGap), { flex: 'none', justifySelf: 'end' })}>
+            <BacklinePill s={s} to={s.bookTo} u={u} />
+            {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} style={{ marginLeft: 0 }} />}
+          </div>
         </div>
         {/* the next stop (JP-175), as wide as its words, so the photograph beside it still takes a click */}
         {s.nextStop && (
@@ -2744,12 +2825,7 @@ function BacklineHero({ s, menu }) {
             {title.slice(0, cut)}
             <span style={{ whiteSpace: 'nowrap' }}>
               {title.slice(cut)}
-              {/* the template's dot: a cell of the face's own advance, the disc 0.134em on the baseline, drawn not typed (no text for the title's slot to miss) */}
-              <span aria-hidden style={{
-                display: 'inline-block', width: '0.547em', height: '0.134em', marginRight: '-0.045em',
-                backgroundImage: `radial-gradient(circle closest-side, ${dot} 96%, transparent 100%)`, backgroundSize: '0.134em 0.134em',
-                backgroundPosition: 'center', backgroundRepeat: 'no-repeat',
-              }} />
+              <BacklineDot colour={dot} />
             </span>
           </h1>
           {s.showTags === 'show' && (
@@ -5313,6 +5389,33 @@ function HeadlinerBio({ s }) {
   )
 }
 
+// Backline · layout 1 · the numbered section eyebrow, `NN ┈┈ WORDS` (JP-196; `vm.secEyebrow`, `null` when the words are emptied,
+// and then nothing is drawn). The frames' own numbers at all three widths: 13 type, a 28 rule dashed 2 on 1 off, 12 between the
+// three, a 14.94 line. The number is markup (`eyebrowNo` counts it off the page) and the words are the field's, a span apiece, so a
+// canvas click edits the words alone. The number is `data-markup`: the map's `05` is also what a gig on the 5th prints, and unmarked
+// it opened that gig's day, and with two such gigs their day cells opened nothing. Long words wrap beside the rule, the number and
+// the rule staying on the first line. `ink` is the band's (`s.text3` on paper and on the dark olive alike; the map's is ink). `num`
+// is the number's size: 13 in the frames, but 12 on the map at all three widths and on pricing at 390 (at 4x their digits ink
+// 11.25 x 8.5, against 13's 12.25 x 9.25). The frames' number box is about 12.88 at either size, so at 13 it stops short of the
+// trailing tracking (ours is 13.81), hence the -0.93; and their ink sits 0.5 (number) and 1 (words) lower in the line than Blink's,
+// hence the two `top`s.
+function BacklineEyebrow({ s, u, ink = s.text3, num = 13 }) {
+  const e = s.secEyebrow
+  if (!e) return null
+  const type = { fontFamily: s.label, fontWeight: 700, fontSize: u(13), textTransform: 'uppercase' }
+  const small = num === 12
+  return (
+    <div style={row(u(12), { alignItems: 'flex-start', color: ink })}>
+      <span data-markup="" style={{ ...type, fontSize: u(num), flex: 'none', position: 'relative', top: u(0.5), marginTop: u(0.57), marginRight: u(small ? 0 : -0.93), lineHeight: u(13.8), letterSpacing: small ? '0.06em' : '0.055em' }}>{e.no}</span>
+      <span aria-hidden style={{
+        flex: 'none', width: u(28), height: 1, marginTop: u(6.97),
+        background: `repeating-linear-gradient(90deg, ${ink} 0 ${u(2)}, transparent ${u(2)} ${u(3)})`,
+      }} />
+      <span style={{ ...type, position: 'relative', top: u(1), lineHeight: u(14.94), letterSpacing: '0.06em', whiteSpace: 'normal', overflowWrap: 'anywhere', minWidth: 0 }}>{e.text}</span>
+    </div>
+  )
+}
+
 // Backline · layout 1 · the bio (plans/backline/layout-1.md, section 2; frames 1:5665 · 1:17466 · 1:18797, 824 / 1066 / 1256 tall): an own tree,
 // hookless in the sense that matters (it stands at the head of `Bio`, before any seam), though `useId` makes the stamp's arc paths unique. The
 // stage pattern: a `containerType: inline-size` root, `u(v)` turning a frame px into cqw of it, the frame's numbers at all three widths, the
@@ -5320,18 +5423,51 @@ function HeadlinerBio({ s }) {
 // not `writing-mode`: the frame's box is a horizontal one turned -90, as Headliner's), the round stamp, a lead with a hand-drawn underline, and
 // an `About` block under a dashed rule ending in the ink `Full bio` button.
 //
-// Draws what the standing rules leave (call 1 A): no `01 ┈┈ KM BIO` eyebrow and no `001` / `STRUCTURE · BIO_01` pair (their seats stay as
-// padding, so the polaroid keeps the frame's relation to the band's edge). The stamp's two ring texts and its middle are the artist's
+// The eyebrow is `01 ┈┈ KM BIO` (JP-196, `BacklineEyebrow`): at the left column's head at 1440, out of flow at 768 and 390. The reference chip, `001` and
+// `STRUCTURE · BIO_01` (JP-197, `BacklineRefChip`, `vm.refChip`), is at that column's foot at 1440 and at the top right of the eyebrow's row at 768 and 390, out of
+// flow at every width, so emptying it moves nothing. The stamp's two ring texts and its middle are the artist's
 // fields, seeded with the frame's words (JP-178, `vm.stamp`). It draws no tear: the band's torn head is the hero's foot (BacklineHero), and
 // the next band's head is that band's own. The 768 master clips the `Full bio` button at its 1066-tall section (the container runs to 1345); it is drawn at 768 as at 1440 and 390, so the
 // tablet section is taller than the frame's (the foot below the button is the 390 master's 70.8).
 const BACKLINE_BIO = {
-  desktop: { fw: 1440, top: 112, foot: 112, side: 48.96, colW: 426.016, h2: 124, x0: -113.13, y0: 0, lead: 38, ul: 1.73, leadTop: 8, stamp: [0, 213.47] },
-  tablet: { fw: 768, top: 84.94, foot: 70.8, figW: 426, h2: 77, x0: -32.22, y0: 0, lead: 34, ul: 2.96, gap: 73.62, gut: 26, lowW: 716, aboutW: 342, stamp: [387.37, 452.09] },
-  mobile: { fw: 390, top: 141, foot: 70.8, figW: 342, h2: 50, x0: -19, y0: 2.18, lead: 31, ul: 1.93, gap: 32, gut: 24, lowW: 342, aboutW: 342, stamp: [223.4, 468.77] },
+  desktop: { fw: 1440, top: 112, foot: 112, side: 48.96, colW: 426.016, h2: 124, x0: -113.13, y0: 0, lead: 38, ul: 1.73, leadTop: 8, stamp: [0, 213.47], chip: { foot: 600, w: 320 } },
+  tablet: { fw: 768, top: 84.94, foot: 70.8, figW: 426, h2: 77, x0: -32.22, y0: 0, lead: 34, ul: 2.96, gap: 73.62, gut: 26, lowW: 716, aboutW: 342, stamp: [387.37, 452.09], eb: [39.56, 526], chip: { top: 32.56, right: 26, w: 320 } },
+  mobile: { fw: 390, top: 141, foot: 70.8, figW: 342, h2: 50, x0: -19, y0: 2.18, lead: 31, ul: 1.93, gap: 32, gut: 24, lowW: 342, aboutW: 342, stamp: [223.4, 468.77], eb: [73.53, 149.52], chip: { top: 67, right: 26, w: 180 } },
 }
 const BL_CARD = '#F1F2E5'              // the polaroid raster's mean (1:5714's 427 x 601 PNG), sampled; sem/box/1 #F5F6E8 is 4 levels paler
 const BL_BIO_RULE = 'rgba(35, 36, 15, 0.22)'
+
+// The bio's reference chip (JP-197; frames 1:5704 · 1:17475 · 1:18806): the artist's number in an ink tag with a 5 px bite out of each corner, 26 tall,
+// and 6 to its right the artist's text in a dashed ink box, 28 tall, both Archivo Backline 12 in capitals (CSS), 10 in from the sides. The tag is cut by
+// the cards' mask over one fill, not the header chips' `backlineNotch`, whose four tiles can show a hairline across the middle. The frames set the box's text
+// inside its 1 px border, a px under the tag's, and both sit 0.9 lower in the line than Blink's, hence the uneven paddings. The tag keeps one line;
+// a long text wraps inside its box, which grows. Each is dropped when emptied, and with both emptied nothing is drawn. Both are fields, so nothing here
+// is markup.
+function BacklineRefChip({ s, u, end }) {
+  const { refNo, refNote } = s.refChip
+  if (!refNo && !refNote) return null
+  const type = {
+    boxSizing: 'border-box', fontFamily: s.label, fontWeight: 700, fontSize: u(12), lineHeight: u(13), letterSpacing: '0.06em', textTransform: 'uppercase',
+  }
+  const bite = blNotchMask(u(5))
+  return (
+    <div style={row(u(6), { alignItems: 'flex-start', justifyContent: end ? 'flex-end' : 'flex-start', minHeight: u(28) })}>
+      {refNo && (
+        <span style={{
+          ...type, flex: 'none', height: u(26), padding: `${u(7.4)} ${u(10)} ${u(5.6)}`, whiteSpace: 'pre', background: s.text1, color: s.box1,
+          maskImage: bite, maskComposite: 'intersect', WebkitMaskImage: bite, WebkitMaskComposite: 'source-in',
+        }}>{refNo}</span>
+      )}
+      {refNote && (
+        <span style={{
+          ...type, minWidth: 0, minHeight: u(28), padding: `calc(${u(8.4)} - 1px) ${u(10)} calc(${u(6.6)} - 1px)`, border: `1px dashed ${s.text1}`, color: s.text1,
+          whiteSpace: 'normal', overflowWrap: 'anywhere',
+        }}>{refNote}</span>
+      )}
+    </div>
+  )
+}
+
 function BacklineBio({ s }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = BACKLINE_BIO[dev]
@@ -5437,7 +5573,12 @@ function BacklineBio({ s }) {
       <BacklineGrain src={s.backlineGrain} size={u(192)} tone="paper" />
       {desk ? (
         <div style={{ position: 'relative', ...row(u(32), { alignItems: 'stretch' }), boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}` }}>
-          <div style={{ position: 'relative', flex: 'none', width: u(P.colW) }}>{stamp}</div>
+          <div style={{ position: 'relative', flex: 'none', width: u(P.colW) }}>
+            <BacklineEyebrow s={s} u={u} />
+            {stamp}
+            {/* the chip's foot is the polaroid's (the frame's 600), whatever its height: a second line grows it upward */}
+            <div style={{ position: 'absolute', left: 0, bottom: `calc(100% - ${u(P.chip.foot)})`, width: u(P.chip.w) }}><BacklineRefChip s={s} u={u} /></div>
+          </div>
           {portrait}
           <div style={col(u(24), { flex: 'none', width: u(P.colW), justifyContent: 'space-between', minHeight: u(600) })}>
             <div style={{ paddingTop: u(P.leadTop) }}>{lead}</div>
@@ -5446,6 +5587,9 @@ function BacklineBio({ s }) {
         </div>
       ) : (
         <div style={{ position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} 0 ${u(P.foot)}` }}>
+          {/* out of flow, in the band's head over the polaroid: its width stops short of the reference chip's seat on the right */}
+          <div style={{ position: 'absolute', left: u(P.gut), top: u(P.eb[0]), width: u(P.eb[1]) }}><BacklineEyebrow s={s} u={u} /></div>
+          <div style={{ position: 'absolute', right: u(P.chip.right), top: u(P.chip.top), width: u(P.chip.w) }}><BacklineRefChip s={s} u={u} end /></div>
           <div style={{ marginLeft: s.mob ? u(24) : 'auto', marginRight: s.mob ? undefined : 'auto', width: u(figW) }}>{portrait}</div>
           <div style={{ boxSizing: 'border-box', marginTop: u(P.gap), marginLeft: u(P.gut), width: u(P.lowW), ...col(u(24)) }}>
             {lead}
@@ -8008,18 +8152,19 @@ function HeadlinerMedia({ s, m }) {
 // insets are in a child, and the root bleeds through the published surplus so the grain and the tear reach a wide window's edges.
 // Desktop is not x 0.82: the stage's width does the scaling. The frame centres its 700.594 of content in a 1057 box (178.2 above and below),
 // so the desktop child holds `minHeight` and centres, as Headliner's does.
-// Not drawn (the standing removals, call 1 A): `02 ┈┈ TOP TRACKS` (its 30.94 seat stays as padding, and so does the `5 / 5 FEATURED` label's,
-// which sets the head's measure: the head wraps in the room it leaves). The ticket's `NOW PLAYING`, `SIDE A`, `TRACK` and `NO. 000227` are
+// The eyebrow over the head is `02 ┈┈ TOP TRACKS` (JP-196, `BacklineEyebrow`, in the head's 30.94 seat). The counter, `5 / 5 FEATURED` (JP-198,
+// `vm.countLabel`), stands at the head's foot-right in the `labelW` the frames give it, which also sets the head's measure: the head wraps in the room it
+// leaves. The ticket's `NOW PLAYING`, `SIDE A`, `TRACK` and `NO. 000227` are
 // the artist's fields, seeded with the frame's words (JP-179, `vm.player`); the number after the side label is the cued track's place.
 // Named departures: the marked row is the player's track (`at`), not the frame's row 02, and the player names the cued track, not the frame's
 // *Night Rain* (Lattice's rule); the row number is the place, in two digits; the running time is drawn only while it differs from the
 // subtitle (a stored list's `sub` is the whole line).
 const BACKLINE_MEDIA = {
-  desktop: { fw: 1440, v: 96, minH: 1057, side: 48.96, headH: 134.594, h2: 115.2, labelW: 88.063, contentW: 1342.078, cols: [881.391, 421, 39.687], card: 421, numW: 34, gap: 18, rowH: 89, art: 60, rowT: 30, litDy: 7, strikeTop: 22, subH: 11,
+  desktop: { fw: 1440, v: 96, minH: 1057, side: 48.96, headH: 134.594, h2: 115.2, labelW: 88.063, countGrow: 16, contentW: 1342.078, cols: [881.391, 421, 39.687], card: 421, numW: 34, gap: 18, rowH: 89, art: 60, rowT: 30, litDy: 7, strikeTop: 22, subH: 11,
     t: 36, tLh: 32.4, photoX: 26, bottom: 22, tape: 80.69, tapeY: -14, stub: [321, 37, 178], stack: false },
-  tablet: { fw: 768, v: 90, side: 26.11, headH: 158.72, h2: 71, labelW: 76.06, contentW: 715.766, card: 421, numW: 34, gap: 18, rowH: 89, art: 60, rowT: 27, litDy: 1.86, strikeTop: 12.3, subH: 11,
+  tablet: { fw: 768, v: 90, side: 26.11, headH: 158.72, h2: 71, labelW: 76.06, countGrow: 16, contentW: 715.766, card: 421, numW: 34, gap: 18, rowH: 89, art: 60, rowT: 27, litDy: 1.86, strikeTop: 12.3, subH: 11,
     t: 32, tLh: 29, photoX: 26, bottom: 21, tape: 80.69, tapeY: -14, stub: [321, 37, 178], stack: true },
-  mobile: { fw: 390, v: 67, side: 24, headH: 113.72, h2: 46, labelW: 61.56, contentW: 342, card: 342, numW: 22, gap: 10, rowH: 73, art: 44, rowT: 18, litDy: 0.24, strikeTop: 7.2, subH: 11,
+  mobile: { fw: 390, v: 67, side: 24, headH: 113.72, h2: 46, labelW: 61.56, countGrow: 16, contentW: 342, card: 342, numW: 22, gap: 10, rowH: 73, art: 44, rowT: 18, litDy: 0.24, strikeTop: 7.2, subH: 11,
     t: 30, tLh: 27, photoX: 26, bottom: 21, tape: 57, tapeY: -14, stub: [242, 37, 178], stack: true },
 }
 const BL_RULE = 'rgba(237, 239, 218, 0.24)'    // the dashed rules (the frame's literal)
@@ -8045,7 +8190,7 @@ function BacklineMedia({ s, m }) {
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '0.06em', textTransform: 'uppercase', lineHeight: 'normal', ...extra })
 
   // The head: the last two words of three or more in the mustard (the frame's `your ear.`; the 1440 master paints it in the band's own olive, a
-  // token that hides it, so the narrow masters' mustard stands at all three widths), set in the room the removed label leaves.
+  // token that hides it, so the narrow masters' mustard stands at all three widths), set in the room the removed counter leaves.
   const words = String(s.title ?? '').trim().split(/\s+/).filter(Boolean)
   const k = words.length >= 3 ? 2 : words.length === 2 ? 1 : 0
   const lead = words.slice(0, words.length - k).join(' ')
@@ -8056,6 +8201,22 @@ function BacklineMedia({ s, m }) {
       margin: 0, maxWidth: u(measure), color: cream, textTransform: 'lowercase', fontFamily: s.display, fontWeight: 400, lineHeight: 0.9, letterSpacing: '-0.045em',
       fontSize: ems ? `min(${u(P.h2)}, calc(${u(measure)} / ${ems}))` : u(P.h2),
     }}>{lead}{tail && <>{lead && ' '}<span style={{ color: mustard }}>{tail}</span></>}</h2>
+  ) : null
+
+  // The counter (JP-198; 1:5748 · 1:17546 · 1:18882): `n / n` and the artist's word, `n` the tracks drawn. Out of flow, at the head's foot-right and at
+  // least `labelW` wide (88.06 / 76.06 / 61.56), so it never moves the section; the narrow frames break it after the numbers. It may grow `grow` px into
+  // the 24 between it and the head, and a longer text wraps upward, into the column the head and the eyebrow stop short of. The numbers are `data-markup`
+  // (a track or a label can print `5 / 5`), and the word is a bare text node beside them, so a canvas click edits the word alone (INLINE_PART) and a field
+  // that prints the same word keeps its own click. With the word emptied, or no tracks, nothing is drawn.
+  const n = s.tracks.length
+  const counter = s.countLabel && n > 0 ? (
+    <div style={{
+      position: 'absolute', right: 0, bottom: 0, boxSizing: 'border-box', width: 'max-content', minWidth: u(P.labelW), maxWidth: u(P.labelW + P.countGrow),
+    }}>
+      <div style={label(u(13), { position: 'relative', top: u(1), lineHeight: u(14.94), color: s.text3, whiteSpace: 'normal', overflowWrap: 'anywhere' })}>
+        <span data-markup="" style={desk ? undefined : { display: 'block' }}>{`${n} / ${n}`}</span>{' '}{s.countLabel}
+      </div>
+    </div>
   ) : null
 
   const glyph = (w, h, vb, children, style) => (
@@ -8228,7 +8389,12 @@ function BacklineMedia({ s, m }) {
         position: 'relative', boxSizing: 'border-box', padding: `${u(P.v)} ${u(P.side)}`, minHeight: P.minH ? u(P.minH) : undefined,
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
       }}>
-        <div style={{ boxSizing: 'border-box', minHeight: u(P.headH), paddingTop: u(30.94) }}>{h2}</div>
+        <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.headH) }}>
+          {/* the eyebrow's seat, 14.94 and the 16 under it, kept when its words are emptied; it stops where the head does */}
+          <div style={{ boxSizing: 'border-box', minHeight: u(30.94), paddingBottom: u(16), maxWidth: u(measure) }}><BacklineEyebrow s={s} u={u} /></div>
+          {h2}
+          {counter}
+        </div>
         <div style={{ marginTop: u(48) }}>
           {desk ? (
             <div style={{ display: 'grid', gridTemplateColumns: `${u(P.cols[0])} ${u(P.cols[1])}`, columnGap: u(P.cols[2]), alignItems: 'start' }}>
@@ -12613,7 +12779,7 @@ function HeadlinerPricing({ s, g }) {
 // stage pattern: `u(v)` turns the frame's px into `cqw` of an `inline-size` stage, the frame's numbers verbatim at all three widths. A paper band (Scheme 1, the root's own ground and grain) under a moss
 // torn head (the pricing's own contour: `BACKLINE_TEARS.pricing`, the seventh), with the frame's insets 112 / 90 / 67 above and below. The head is three lines of TT2020 at an 8.2 em measure (the frame's
 // 16 characters at every width: 77.76 / 48 / 38, the last two words olive), the Solo / Trio / Band tab list at its foot-right (under it at 390), then the cards on a 44 gap and the small print. The eyebrow
-// `06 ┈┈ PRICING` is not drawn (call 1 A) and its 30.94 stays as padding. A card is 560 tall at every width (a minimum: a longer blurb grows it) and **a ticket**: its paper cut by four 14 px bites
+// `06 ┈┈ PRICING` (JP-196, `BacklineEyebrow`) stands in the head's 30.94. A card is 560 tall at every width (a minimum: a longer blurb grows it) and **a ticket**: its paper cut by four 14 px bites
 // (`blNotchMask`), turned by the package's place in the whole list (`t.n % 3`: -1.2, +0.8, -0.6 degrees, as the fills, so a filter that hides one card leaves the others their seats), a drop shadow on the
 // turned wrapper so it follows the bites, grain on a ground of its own (dark olive, mustard, moss), a tape on the middle seat. Inside: the top row, `ADMIT ONE · <the package's name>` and, flush right at .7, `NO. 001`
 // (JP-185, call 1 A reopened, 2026-11-28; `vm.admit`'s two words, the number `t.no`, the package's place in the whole list; the price unit, which no master prints, is not drawn), the price in TT2020 at 96 / 60 / 38, the blurb, the features each led by a drawn cross (TT2020 has none) on dashed rules, the list the card's flex remainder, and the
@@ -12672,7 +12838,11 @@ function BacklinePricing({ s, g }) {
   ) : null
   const head = (
     <div style={s.mob ? col(u(24), { alignItems: 'flex-start' }) : row(u(24), { flexWrap: 'wrap', alignItems: 'flex-end' })}>
-      <div style={{ minWidth: 0, paddingTop: u(P.h2Top) }}>{h2}</div>
+      <div style={{ minWidth: 0 }}>
+        {/* the eyebrow's seat is the old head padding, a minimum; it stops at the head's measure */}
+        <div style={{ minHeight: u(P.h2Top), maxWidth: u(P.h2 * 8.205) }}><BacklineEyebrow s={s} u={u} num={s.mob ? 12 : 13} /></div>
+        {h2}
+      </div>
       {tabs}
     </div>
   )
@@ -19028,8 +19198,8 @@ function HeadlinerRepertoire({ s, g }) {
 // The bio's and media's stage pattern: frame px verbatim at all three widths in cqw, vertical insets in a child, `vm.pad` the surplus alone. Two columns
 // at 1440 (535.844 and 651.047 on a 155.19 gutter; the rows hang from the left column's foot, 24 under the head), one column at 768 and 390 (a 36 / 28 gap).
 // The frame's top and foot are 112 / 90 / 67, the taller column's height between them, so nothing is centred.
-// Not drawn (the standing removals, call 1 A): `03 ┈┈ MEDIA`'s number (the eyebrow is `kicker`, seeded empty, so it is drawn only when typed, with its dashed rule;
-// its 14.94 seat stays as padding). The stamp is the credit line's seat: `railLabel`, seeded `Contact sheet` at Backline's layout 1 (the frame's word, uncased,
+// The eyebrow over the head is `03 ┈┈ MEDIA` (JP-196, `BacklineEyebrow`; its words are `kicker`, seeded `Media` here alone) in a 14.94 seat that stays when it is
+// emptied. The stamp is the credit line's seat: `railLabel`, seeded `Contact sheet` at Backline's layout 1 (the frame's word, uncased,
 // dropped when emptied), so the stamp's words are a field's. The frame's viewer picture is none of the seven, so the seed's slot two is that picture and
 // the canvas opens on it (`at`, Paperback's and Headliner's rule); the frame rings no tile, a visitor's own pick rings its tile in 3 px of the mustard.
 const BACKLINE_GALLERY = {
@@ -19077,13 +19247,6 @@ function BacklineGallery({ s, g }) {
     }}>{tail ? <>{lead}{' '}<span style={{ color: olive }}>{tail}</span></> : words[0]}</h2>
   ) : null
 
-  const eyebrow = s.galKicker ? (
-    <div style={row(u(12))}>
-      <span aria-hidden style={{ flex: 'none', width: u(28), height: 0, borderTop: `1px dashed ${olive}` }} />
-      <span style={label(u(13), { color: olive, letterSpacing: '0.06em', ...wrap })}>{s.galKicker}</span>
-    </div>
-  ) : null
-
   const arrow = (back, c) => (
     <svg aria-hidden viewBox="0 0 16 12" fill="none" style={{ display: 'block', width: u(16), height: u(12), flex: 'none', overflow: 'visible' }}>
       <path d={back ? 'M16 6H2M7 11L2 6L7 1' : 'M0 6H14M9 11L14 6L9 1'} stroke={c} strokeWidth="2" />
@@ -19118,7 +19281,7 @@ function BacklineGallery({ s, g }) {
   const left = (
     <div style={col('0px', { minWidth: 0, justifyContent: 'space-between', gap: u(24) })}>
       <div style={col(u(24), { minWidth: 0 })}>
-        <div style={{ minHeight: u(14.938) }}>{eyebrow}</div>
+        <div style={{ minHeight: u(14.94) }}><BacklineEyebrow s={s} u={u} /></div>
         {h2}
       </div>
       {rows}
@@ -19225,7 +19388,7 @@ function BacklineGallery({ s, g }) {
 // then a pager of 44 squares (two arrows and `1 2 3 … 20`, the current one a filled cream). `Repertoire`'s seam (search, chips, pager) is handed over in `g`,
 // as Lattice's, Paperback's and Headliner's are. The bio's stage pattern: frame px verbatim at all three widths in cqw, vertical insets in a child, `vm.pad`
 // the surplus alone; the content is centred in a 1067 box, as the frames' two wide ones are (padding 112 / 90 / 67, the gallery's).
-// Not drawn (the standing removals, call 1 A): `04 ┈┈ REPERTOIRE` (no field; its 30.94 stays as padding).
+// The eyebrow over the head is `04 ┈┈ REPERTOIRE` (JP-196, `BacklineEyebrow`), in the head's old padding (30.94, 22.44 at 768), which stays when it is emptied.
 // The card's own words are drawn (JP-182, call 1 A reopened, 2026-11-28; `vm.setlist`): the head (`SETLIST — KAI MERCER — GORILLA, MCR`, the artist's name composed
 // into its seed) and the boxed `SIDE A / SIDE B` in a 32 row 44 down and 12 over the list, and the `encore:` line in TT2020 16 under it. Both seats are minimums
 // (`footH` 32 / 32 / 46, the card's own 32 under it: the frame's 88 above and 64 / 64 / 78 below), so a card with a text emptied is the same height, a longer one grows it.
@@ -19286,7 +19449,14 @@ function BacklineRepertoire({ s, g }) {
       </div>
     </div>
   )
-  const left = <div style={{ flex: '0 1 auto', minWidth: 0, paddingTop: u(P.hPad) }}>{h2}</div>
+  // The eyebrow's seat is the old head padding, so emptying it moves nothing. It stops where the head's room does. Its height is fixed, not a
+  // minimum: at 768 the padding is 22.44, and the second line wide letters at the cap take hangs 7.4 into the gap over the count's ink.
+  const left = (
+    <div style={{ flex: '0 1 auto', minWidth: 0 }}>
+      <div style={{ height: u(P.hPad), maxWidth: u(P.fitW) }}><BacklineEyebrow s={s} u={u} /></div>
+      {h2}
+    </div>
+  )
   const head = s.mob
     ? <div style={col(u(24))}><div style={{ alignSelf: 'flex-start', minWidth: 0 }}>{left}</div>{search}</div>
     : <div style={row(u(24), { alignItems: 'flex-end' })}>{left}{search}</div>
@@ -22420,7 +22590,7 @@ function BacklineCalendar({ s, g }) {
     </div>
   )
 
-  // The head: the frame's `07 ┈┈ BOOKING` line is not drawn (call 1 A) and keeps its seat. The run after the first comma is mustard; the 1440 master
+  // The head, under the `07 ┈┈ BOOKING` eyebrow (JP-196), which at 768 and 390 stands below the month card with it. The run after the first comma is mustard; the 1440 master
   // paints it in the band's own colour, which would hide the artist's words, so all three widths take the 768 / 390 masters' mustard.
   const title = String(s.title ?? '')
   const comma = title.indexOf(',')
@@ -22504,7 +22674,8 @@ function BacklineCalendar({ s, g }) {
 
   const right = (
     <div style={{ minWidth: 0, alignSelf: 'start' }}>
-      <div aria-hidden style={{ height: u(14.94 + 30) }} />
+      {/* the eyebrow's seat, 14.94 and the 30 under it, a minimum: emptied, the head stays where it is */}
+      <div style={{ minHeight: u(14.94 + 30) }}><BacklineEyebrow s={s} u={u} /></div>
       {h2}
       {ticket}
     </div>
@@ -25829,7 +26000,7 @@ function HeadlinerMap({ s, g }) {
 // frame's numbers verbatim at all three widths. A moss band (Scheme 3, the root's own ground, no card) under a dark-olive tear (the map's own contour: `BACKLINE_TEARS.map`),
 // with the frame's insets 112 / 90 / 67 above and below. The head is the town in TT2020 (144 / 89 / 58, lower-case, one line) and the round `120 mile ★` stamp, in the
 // head's right corner at 1440 and 768 and over the paper square's top-right corner at 390 (the frame's own, clipped by the section there). The eyebrow `05 ┈┈ SHOWS /
-// COVERAGE` is not drawn (call 1 A) and its 30.94 stays as padding. The body is two 651.05 columns on a 40 gap at 1440 and a stack on a 40 gap narrow. Left, the paper
+// COVERAGE` (JP-196, `BacklineEyebrow`, in ink, its number 12) stands 30.94 over the head's box. The body is two 651.05 columns on a 40 gap at 1440 and a stack on a 40 gap narrow. Left, the paper
 // square: a turned (-1 degree) card of the band's paper `BL_CARD` with the frames' two shadows, a half-strength grain, a tape at the top, the rings in a box 12 in (627 x 559
 // / 692 x 530 / 318 x 340) and a foot of the base line (TT2020, lower-case) beside the terms (Archivo, olive, upper-case), a flex row that shrinks both at 390 as the frame's does.
 // Right, `UPCOMING GIGS` / `05 OF 12`, then the gigs as paper tickets: 100 / 92 / content-driven tall, four bites of 12, turned by the gig's place in the whole list (-0.8, 0.6, -0.4, 0.7,
@@ -25881,8 +26052,11 @@ function BacklineMap({ s, g }) {
       ...display(s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.free)} / ${s.titleWordEms}))` : u(P.h2)),
     }}>{s.title}</h2>
   ) : null
+  // The eyebrow's seat is the old head padding, a minimum: the eyebrow stands 30.94 over the head's box, which is the section's top inset at
+  // 1440 and 390 and 18.98 under it at 768, where the frame centres the head beside the stamp. Its ink is the head's (the frames'), not `text3`.
   const head = (
-    <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.headH), paddingTop: u(P.h2Top) }}>
+    <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.headH) }}>
+      <div style={{ boxSizing: 'border-box', minHeight: u(P.h2Top), paddingTop: u(P.h2Top - 30.94), maxWidth: u(P.free) }}><BacklineEyebrow s={s} u={u} ink={ink} num={12} /></div>
       {h2}
       {!s.mob && stamp}
     </div>

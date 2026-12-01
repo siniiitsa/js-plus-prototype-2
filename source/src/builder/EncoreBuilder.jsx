@@ -51,20 +51,20 @@ import {
   MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, PRICE_UNIT, quotesSeed, defSeed,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
-  gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL,
+  gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL, eyebrowOf, eyebrowNo,
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   FOOTER_LINKS, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
-  TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
+  TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
   catById, catName, navSectionsOf, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
@@ -344,13 +344,15 @@ export const pageDesignOf = (sections, themeName) => {
   return ((h.arch % n) + n) % n
 }
 
-export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = {}, tiers = [], email = '', Z, mob, live = false, embeds = true, navSections = [], column = false, realMap = false, today, page = -1, above = '', below = '', clamp = true, pageW }) {
+export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = {}, tiers = [], email = '', Z, mob, live = false, embeds = true, navSections = [], column = false, realMap = false, today, page = -1, above = '', below = '', clamp = true, pageW, secNo }) {
   const theme = THEMES[themeIdx]
   // A video has a frame at layouts 2 and 4 alone (plans/video.md, call 1) and
   // the calendar none at layout 3: `designOf` folds a hole onto a design that
   // exists, so a stored `arch` in one still renders.
   const d = designOf(cat, arch, theme.name)
   c = legacyContent(cat, c)
+  // The name as typed, for a seed composed from it that the panel and the canvas click resolve too (`fieldSeed`).
+  const typedName = artistName
   // The character caps (plans/char-limits.md): copy typed under another
   // layout's cap is shortened here, before anything below reads it, and keeps
   // its full text in the section's `c`. Inert within the caps, so seeds are
@@ -993,8 +995,16 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Backline's layout-1 stamp (JP-178) and player labels (JP-179): uncased (the frames' capitals are the art's and CSS), each
   // '' (not drawn) when emptied.
   const frameWords = (seeds) => Object.fromEntries(Object.entries(seeds).map(([k, d]) => [k, String(cv(k, d)).trim()]))
+  // …and its numbered section eyebrows (JP-196, EYEBROWS): `null` where the design draws none or the words are emptied. `secNo` is
+  // the caller's count over its page (`eyebrowNo`); with no page, the frame's own number for the category. Uncased (CSS).
+  const eb = eyebrowOf(cat, T.name, d)
+  const ebText = eb ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
+  vm.secEyebrow = ebText ? { no: String(secNo ?? eb.no).padStart(2, '0'), text: ebText } : null
   vm.stamp = cat === 'bio' ? frameWords(STAMP_BACKLINE) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
+  // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.
+  vm.refChip = cat === 'bio' ? frameWords(REF_BACKLINE) : null
+  vm.countLabel = cat === 'media' ? String(cv('countLabel', MEDIA_COUNT_BACKLINE)).trim() : ''
   // …and its setlist card (JP-182), whose head names the artist, and its pricing ticket (JP-185).
   vm.setlist = cat === 'repertoire' ? frameWords({ setlistHead: setlistHeadOf(artistName), ...SETLIST_BACKLINE }) : null
   vm.admit = cat === 'pricing' ? frameWords(TICKET_BACKLINE) : null
@@ -1106,6 +1116,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.navLinks = vm.navMode === 'minimal'
     ? minimalNav(navSections).filter((l) => !live || l.to)
     : navSections.map((n) => ({ label: n.label, to: n.cat }))
+  // Backline's layout-1 bar alone carries the name and, at desktop, those links (JP-193 · JP-194, user call, 2026-11-30):
+  // `blNav` is its fit, resolved here because the section has no effect to measure with (`backlineNavFit`, data.js). A key of
+  // its own, not `navEms` / `navNameEms`: the other layouts' blocks test whether those are set.
+  if (cat === 'header' && d === 0 && T.name === 'Backline') {
+    vm.blNav = backlineNavFit({ dev: Z.dev, name: vm.brand, links: vm.navLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
   // spare. NavBar divides the room it has by this, so the links drop below
@@ -5816,6 +5832,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
             <Label style={groupLabel}>Layout</Label>
             <LayoutPicker
               cat={sec.cat} arch={sec.arch} content={sec.c}
+              secNo={eyebrowNo(sections, sections.findIndex((x) => x.id === sec.id), themeName)}
               themeIdx={themeIdx} artistName={artistName} identity={identity} tiers={tiers} email={email} navSections={navSections}
               onPick={(i) => api.setSection(sec.id, { arch: i })}
             />
@@ -6031,7 +6048,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
  * Every category offers exactly its designs (§4.4), each row named.
  * ------------------------------------------------------------------ */
 
-function LayoutPicker({ cat, arch, themeIdx, artistName, identity, tiers, email, navSections, content = {}, onPick }) {
+function LayoutPicker({ cat, arch, themeIdx, artistName, identity, tiers, email, navSections, content = {}, secNo, onPick }) {
   const [open, setOpen] = useState(false)
   const themeName = THEMES[themeIdx].name
   // A video is offered layouts 2 and 4 only (plans/video.md, call 1).
@@ -6097,7 +6114,7 @@ function LayoutPicker({ cat, arch, themeIdx, artistName, identity, tiers, email,
                   autoMax={210} radius={6}
                   vm={sectionVm({
                     themeIdx, cat, arch: i, c: content,
-                    artistName, identity, tiers, email, Z: SIZES.desktop, mob: false, navSections,
+                    artistName, identity, tiers, email, Z: SIZES.desktop, mob: false, navSections, secNo,
                   })}
                 />
               </span>
@@ -6618,7 +6635,7 @@ function PublishedPage({ themeIdx, sections: all, artistName, win, frameW }) {
       themeIdx, cat: sec.cat, arch: sec.arch, c: sec.c,
       artistName, identity, tiers, email, Z, mob: key === 'mobile', live: true, embeds, navSections,
       column: inColumns.get(i), realMap: true, today, page: pageDesignOf(sections, T.name),
-      above: sections[i - 1]?.cat, below: sections[i + 1]?.cat,
+      above: sections[i - 1]?.cat, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
       // a phone narrower than the 390 frame (plans/header-fit.md)
       pageW: key !== 'desktop' && w < canvasW ? w : undefined,
     })} />
@@ -6947,6 +6964,9 @@ function dressPublishedWindow(win, artistName, pageBg) {
 // A tag row takes only the chip that is the row, or none. Any other
 // key takes the first in document order, which is what a field with one
 // match always got.
+const isMarkup = (el) => !!el.hasAttribute?.('data-markup')
+// The text a node prints itself, its child elements' apart.
+const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('')
 const squash = (v) => String(v).replace(/\s+/g, '').toLowerCase()
 const FIELD_PREFIX_MIN = 8
 const FIELD_STEM_MIN = 4
@@ -6973,7 +6993,14 @@ function findFieldNode(root, text, key) {
     if (!hits.length) return null
     // The minimal matches: those with no matching element inside them. Hits
     // are in document order, so a descendant of one is the very next hit.
-    const min = hits.filter((h, i) => !(hits[i + 1] && h.el.contains(hits[i + 1].el)))
+    let min = hits.filter((h, i) => !(hits[i + 1] && h.el.contains(hits[i + 1].el))).filter((h) => !isMarkup(h.el))
+    if (!min.length) return null
+    // Backline's media counter (JP-198) is its word beside a number that is markup, in one line: it is the word's own
+    // box, and another field with the same word (the section label, the player's heading) takes it only when it is the
+    // one match.
+    const composed = (h) => [...h.el.children].some(isMarkup)
+    if (key === 'countLabel') min = [...min.filter(composed), ...min.filter((h) => !composed(h))]
+    else if (!min.every(composed)) min = min.filter((h) => !composed(h))
     if (min.length > 1) {
       let pick
       if (key === 'title') {
@@ -7607,9 +7634,11 @@ function caretAt(node, words, text, pt) {
 
 // Every element that prints `sq` (a squashed copy) and has none inside it that
 // does, in document order: the nodes a repeated copy stands on.
+// A `data-markup` node (Backline's eyebrow number, which can print the very digits of a gig's day) is markup and no
+// field's copy. It is dropped after the minimal test, so the row round it never stands in as a peer.
 function minimalPeers(root, test) {
   const hits = [...root.querySelectorAll('*')].filter((e) => !e.closest('svg') && test(e) && e.getBoundingClientRect().width)
-  return hits.filter((h) => !hits.some((o) => o !== h && h.contains(o)))
+  return hits.filter((h) => !isMarkup(h) && !hits.some((o) => o !== h && h.contains(o)))
 }
 
 // The slot of `col` (a column's slots in row order) that the drawn node `a` is, when
@@ -7669,6 +7698,7 @@ function inlineFieldAt(sec, wrap, target, pt, themeName, artistName) {
   }
 
   const from = (start) => {
+    if (isMarkup(start)) return null
     // The header's seal: the ring's text is the name twice over, and it turns, so
     // the whole disc is the target and the field floats beside it.
     const svg = sec.cat === 'header' ? start.closest?.('svg') : null
@@ -7793,6 +7823,10 @@ function inlineFieldAt(sec, wrap, target, pt, themeName, artistName) {
         } else if (lined && same.length === 1 && peers.length > 1) {
           // One slot, a line it is drawn on twice: Retro's byline and its pill both print a
           // lone `Hannah L.` once the role is emptied. Whichever node it is, it is that slot's.
+          mine = same[0]
+        } else if (!lined && same.length === 1 && [...a.children].some(isMarkup) && squash(ownText(a)) === squash(slot.text)) {
+          // Backline's media counter (JP-198): a node whose own text is the field's copy, beside a number that is markup,
+          // is that field's, however many longer lines on the page hold the word (a heading, `Our featured picks.`).
           mine = same[0]
         } else if (slot.every && !lined && same.length === 1 && peers.length > 1) {
           // One slot whose copy the page draws more than once (INLINE_PART's `every`): any of them is it.
@@ -8640,7 +8674,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
     const down = canMove(arr, sec.id, 1)
     const isHeader = sec.cat === 'header'
     return {
-      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[i - 1]?.cat, below: arr[i + 1]?.cat }),
+      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[i - 1]?.cat, below: arr[i + 1]?.cat, secNo: eyebrowNo(arr, i, T.name) }),
       layoutLabel: isHeader
         ? headerLayoutLabel(T.name, sec.arch)
         : layoutLabel(sec.cat, T.name, layoutChoices(sec.cat, T.name).includes(sec.arch) ? sec.arch : pageLayout(sec.cat, sec.arch, T.name)),

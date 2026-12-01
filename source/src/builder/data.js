@@ -1379,6 +1379,90 @@ export const antonEms = (text, track = 0.02) =>
 export const TT2020_ADVANCE = 0.547
 export const ttEms = (text, track = -0.045) => [...String(text)].length * (TT2020_ADVANCE + track)
 
+// Archivo Backline's capitals in em (`WEIGHT=700 node scripts/ems-table.mjs 'Archivo Backline'`), untracked. No kerning table:
+// the capitals' pairs are nearly all negative, so a sum without them lands over a measured label (the safe side for a fit).
+// "ABOUT" tracked 0.06 em sums to 43.85 at 14 px, where the frame's is 43.86.
+const ARCHIVO_BL_EM = {
+  0: 0.476, 1: 0.437, 2: 0.474, 3: 0.476, 4: 0.467, 5: 0.479, 6: 0.476, 7: 0.446, 8: 0.469, 9: 0.476,
+  A: 0.562, B: 0.557, C: 0.579, D: 0.581, E: 0.527, F: 0.469, G: 0.619, H: 0.586, I: 0.254, J: 0.474, K: 0.574, L: 0.463,
+  M: 0.731, N: 0.588, O: 0.623, P: 0.538, Q: 0.623, R: 0.572, S: 0.524, T: 0.512, U: 0.578, V: 0.54, W: 0.78, X: 0.556,
+  Y: 0.554, Z: 0.523, ' ': 0.147, '!': 0.269, '"': 0.381, '#': 0.512, '&': 0.598, "'": 0.211, '(': 0.354, ')': 0.354,
+  '+': 0.545, ',': 0.24, '-': 0.272, '.': 0.24, '/': 0.278, ':': 0.26, '?': 0.472, '·': 0.252, '–': 0.375, '—': 0.75,
+  '‘': 0.223, '’': 0.223, '“': 0.386, '”': 0.386,
+}
+// An accented capital takes its base letter's advance; anything else unlisted takes the widest, W's.
+export const archivoBlEms = (text, track = 0.06) =>
+  [...String(text).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '')]
+    .reduce((w, ch) => w + (ARCHIVO_BL_EM[ch] ?? 0.78) + track, 0)
+
+// Backline's layout-1 header bar: the name's wordmark, the artist's links inline at desktop, and Book Now (with the menu button
+// right of it wherever the links are not inline) (QA round 3, JP-193 · JP-194, user call, 2026-11-30; frames 1:5549 · 1:17371 ·
+// 1:18704). `EncoreSection` has no effect to measure with, so the fit is arithmetic, here, in **frame** px (the stage sets them in
+// cqw, so one sum holds at every canvas and window width). The wordmark is TT2020, monospaced, so its width is exact: a cell a
+// character and one for the drawn dot. The links and the pill's label are summed off the table above, 1% over.
+const BL_NAV = {
+  desktop: { W: 1440 - 2 * 48.96, mark: 30, floor: 18 },
+  tablet: { W: 768 - 2 * 26.11, mark: 27, floor: 16 },
+  mobile: { W: 390 - 2 * 24, mark: 25, floor: 16 },
+}
+const BL_NAV_BOX = {
+  link: 14,           // the links' and the pill label's type
+  gap: 32, gapMin: 18,     // text to text between links: the frame's, and as tight as they go
+  clear: 32, clearMin: 24, // from the links to the wordmark and to the pill
+  pill: 2 * 19.84 + 2,     // the pill less its label: its padding and 1 px border
+  burger: 46, burgerGap: 15.44, // the menu button's box, and what the 768 frame leaves between it and the pill
+  markClear: 16,           // the least between the wordmark and the pill where no links stand between them
+  stem: 4,                 // the fewest characters a cut name keeps before its …
+}
+// → { inline, links, centre, gap, pillGap, mark: { size, text, cut } }. `inline`: no menu button (the links, if the page has any, stand in
+// the bar). In order: the frame's spacing; tighter gaps; a smaller wordmark; then no inline links and the menu button. Without
+// links in the bar the name keeps its size while it fits, shrinks to the floor, then ends with `…` (and its dot goes). A pill label
+// so long that even a four-letter stem would not fit at the floor takes the stem under the floor: the name yields, never the pill.
+export function backlineNavFit({ dev, name, links, cta }) {
+  const F = BL_NAV[dev]
+  const B = BL_NAV_BOX
+  const cell = TT2020_ADVANCE - 0.045
+  const chars = [...String(name)]
+  const cells = chars.length + 1
+  const full = cells * cell * F.mark
+  const est = (t) => archivoBlEms(t) * B.link * 1.01
+  const pill = est(cta) + B.pill
+  const whole = (size) => ({ size: +size.toFixed(3), text: String(name), cut: false })
+  if (dev === 'desktop' && links.length) {
+    const text = links.reduce((w, l) => w + est(l), 0)
+    const gaps = links.length - 1
+    // what the wordmark may take at a spacing `t` of the way from the frame's (0) to the tightest (1)
+    const at = (t) => {
+      const gap = B.gap - t * (B.gap - B.gapMin)
+      const clear = B.clear - t * (B.clear - B.clearMin)
+      const wide = text + gap * gaps
+      return { gap, clear, wide, room: F.W - pill - 2 * clear - wide }
+    }
+    const loose = at(0)
+    const tight = at(1)
+    const t = loose.room >= full ? 0 : tight.room >= full ? (full - loose.room) / (tight.room - loose.room) : 1
+    const fit = at(t)
+    const size = Math.min(F.mark, fit.room / (cells * cell))
+    if (size >= F.floor - 1e-9) {
+      // centred on the page where both sides leave the room, else in the space between the wordmark and the pill
+      const side = (F.W - fit.wide) / 2
+      const centre = side >= Math.max(cells * cell * size, pill) + fit.clear
+      return { inline: true, links: true, centre, gap: +fit.gap.toFixed(3), pillGap: B.burgerGap, mark: whole(size) }
+    }
+  }
+  const inline = dev === 'desktop' && !links.length
+  const room = Math.max(0, F.W - pill - B.markClear - (inline ? 0 : B.burger + B.burgerGap))
+  const bar = { inline, links: false, centre: false, gap: 0, pillGap: B.burgerGap }
+  if (cells * cell * F.floor <= room) return { ...bar, mark: whole(Math.min(F.mark, room / (cells * cell))) }
+  let keep = Math.max(B.stem, Math.floor(room / (cell * F.floor) + 1e-9) - 1)
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < B.stem) keep += 1
+  // a name no longer than the stem is never cut: it takes the size that fits it
+  if (keep >= chars.length) return { ...bar, mark: whole(room / (cells * cell)) }
+  const text = `${chars.slice(0, keep).join('').trimEnd()}…`
+  return { ...bar, mark: { size: +Math.min(F.floor, room / ((keep + 1) * cell)).toFixed(3), text, cut: true } }
+}
+
 // Gloock's, at its one weight (400) — Editorial's display and label face,
 // standing in for the caps-only Fisterra Fora, so set in caps as well. Read
 // off the rendered DOM (spans at 1000px in the loaded face, untracked: Sienna
@@ -2387,6 +2471,31 @@ export const repCountWord = (themeName, design) => (themeName === 'Backline' && 
 export const GALLERY_KICKER = ''
 export const GALLERY_BACK_LABEL = 'Back to beginning'
 
+// Backline's layout-1 section eyebrows (JP-196, user call, 2026-11-30): `NN ┈┈ WORDS` over the head. One row per category that
+// DRAWS one: `k` the field its words come from, `no` the frame's own number (for a caller with no page: the add composer's
+// thumbnails, the harness) and `seed` the frame's words, the bio's composed from the artist's name. The gallery's words are its
+// `kicker`, seeded here for Backline's layout 1 alone (GALLERY_KICKER stays empty for every other reader, layout 4 included).
+// The count takes the categories in this table alone, so a section that joins or leaves the eyebrows joins or leaves it here.
+export const EYEBROWS = {
+  bio: { k: 'eyebrow', no: 1, seed: (name) => `${initialsOf(name)} bio` },
+  media: { k: 'eyebrow', no: 2, seed: () => 'Top tracks' },
+  gallery: { k: 'kicker', no: 3, seed: () => 'Media' },
+  repertoire: { k: 'eyebrow', no: 4, seed: () => 'Repertoire' },
+  map: { k: 'eyebrow', no: 5, seed: () => 'Shows / coverage' },
+  pricing: { k: 'eyebrow', no: 6, seed: () => 'Pricing' },
+  calendar: { k: 'eyebrow', no: 7, seed: () => 'Booking' },
+}
+export const eyebrowOf = (cat, themeName, design) => (themeName === 'Backline' && design === 0 ? EYEBROWS[cat] : undefined)
+// Whether a page section draws its eyebrow: one of the table's, on design 0, its words not emptied (an absent key is the seed).
+const drawsEyebrow = (sec, themeName) => {
+  const e = eyebrowOf(sec.cat, themeName, designOf(sec.cat, sec.arch, themeName))
+  const v = e && sec.c?.[e.k]
+  return !!e && (v === undefined || String(v).trim() !== '')
+}
+// The number the section at index `at` prints, by page order: one more than the sections above it that draw an eyebrow. It does
+// not ask whether that section draws one itself, so the layout picker can number a layout the section is not on yet.
+export const eyebrowNo = (sections, at, themeName) => sections.slice(0, at).filter((sec) => drawsEyebrow(sec, themeName)).length + 1
+
 // Pricing — the packages beside the section's filter row, and the seed for
 // FIELDS.pricing's structured editor: used whenever the section carries no
 // `tiers` key of its own. Already the row shape TiersField writes, GIGS-style,
@@ -3057,6 +3166,12 @@ export const RING_BACKLINE = { ringLead: 'Five stars', ringTail: 'Hosts agree' }
 // Backline's layout-1 player ticket (JP-179): the frame's labels. The track's number after the side label is not one of
 // them: it is the cued track's place, which BacklineMedia computes.
 export const PLAYER_BACKLINE = { nowLabel: 'Now playing', sideLabel: 'Side A', trackLabel: 'Track', ticketNo: 'No. 000227' }
+// Backline's layout-1 bio reference chip (JP-197): a number in a notched tag and a text in a dashed box beside it. Decorative
+// reference text: the number is the artist's and does not follow the page order, as the section eyebrow's does.
+export const REF_BACKLINE = { refNo: '001', refNote: 'Structure · Bio_01' }
+// Backline's layout-1 media counter (JP-198): the word after `{n} / {n}`, `n` being the tracks drawn. The numbers are composed
+// by BacklineMedia and are no field.
+export const MEDIA_COUNT_BACKLINE = 'Featured'
 // Backline's layout-1 setlist card (JP-182): the boxed stamp and the line under the songs. The card's head names the artist,
 // so it is composed, copyrightOf()'s shape: sectionVm resolves a typed one ahead of it, and fieldSeed mirrors both.
 export const SETLIST_BACKLINE = { sideStamp: 'Side A / Side B', encore: 'encore: whatever they shout loudest' }
@@ -3528,6 +3643,12 @@ export const FIELDS = {
   ],
   bio: [
     { k: 'image',     l: 'Photo', type: 'image', aspect: [4, 5], hint: "Fills the bio's portrait card." },
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). No `d`: the seed is composed from the name (`KM bio`), in sectionVm and fieldSeed.
+    // 19 (limits.mjs bio --themes=8 --designs=0 --extra-lines=eyebrow, 2026-11-30): 390 binds, on two lines short of the `001` chip's
+    // seat (11 would hold one). The row is out of flow there, so the second line moves nothing.
+    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], '*': [] }, chars: 19,
+      hint: 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
+          + 'section’s place on the page. Left empty, neither is drawn.' },
     // Caps: plans/char-limits.md, session 2. Where 1440 stacks the heading a
     // word a line (Lime's, Editorial's and Pop's layout 1, Pop's layout 4), the
     // head is fitted to its widest word (session 12) and may shrink to 75% of
@@ -3606,6 +3727,15 @@ export const FIELDS = {
       hint: 'The second words round the stamp, in capitals. Left empty, that arc stays bare.' },
     { k: 'stampNote', l: 'Stamp, middle', d: STAMP_BACKLINE.stampNote, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
       hint: 'The short line in the middle of the stamp. Left empty, the middle stays bare.' },
+    // Backline's layout-1 reference chip (JP-197, REF_BACKLINE), uncased (the frame's capitals are CSS), each not drawn when
+    // emptied.
+    // The caps are measured together: at 24 the narrow chip keeps to three lines, clear of the tape, even in all Ws beside a
+    // 5-character number (26 reaches a fourth line, on the tape). The text takes a second line, since its seed fills one.
+    { k: 'refNo', l: 'Reference number', d: REF_BACKLINE.refNo, in: { Backline: [0], '*': [] }, chars: 5,
+      hint: 'The number in the notched tag of the reference chip. It is your own text: it does not follow the section’s place on '
+          + 'the page. Left empty, the tag is not drawn.' },
+    { k: 'refNote', l: 'Reference text', d: REF_BACKLINE.refNote, in: { Backline: [0], '*': [] }, chars: 24,
+      hint: 'The words in the dashed box of the reference chip. Left empty, the box is not drawn.' },
     // Layout 4's "Listen ↗" (JP-082, user call, 2026-09-29): the key the bio
     // already read, `vm.cta2` off its own content, which no field reached
     // (JP-059's census named it a control). Uncased; the ↗ is the markup's.
@@ -3627,6 +3757,10 @@ export const FIELDS = {
   // one until a visitor picks another — and a second copy of that, editable
   // apart from the list, could only ever contradict it.
   media: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 26: one line at 390, in the head's measure.
+    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0], '*': [] }, chars: 26,
+      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     // A column's floor is its longest seeded row (session 3): Manchester at 3am
     // (17) and Live at the Deaf Institute · 7:01 (33), which the frames draw.
     { k: 'tracks',  l: 'Tracks', type: 'tracks', max: 8,
@@ -3669,6 +3803,10 @@ export const FIELDS = {
       hint: 'The word on the ticket stub, over the barcode. Left empty, it is not drawn.' },
     { k: 'ticketNo', l: 'Player ticket number', d: PLAYER_BACKLINE.ticketNo, in: { Backline: [0], '*': [] }, chars: 15,
       hint: 'The number at the foot of the ticket stub. Left empty, it is not drawn.' },
+    // Backline's layout-1 counter at the head's foot-right (JP-198, MEDIA_COUNT_BACKLINE), uncased (CSS).
+    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0], '*': [] }, chars: 18,
+      hint: 'The word after the track count beside the heading, as in “5 / 5 Featured”. The numbers follow your track list. '
+          + 'Left empty, or with no tracks, nothing is drawn.' },
     // Lime's and Grunge's layout 1 alone: their frames' Book Now pill, on the
     // page's booking target. `'*': []` and not an absent row — an uncovered
     // template is read everywhere by fieldReach, and no other template reads
@@ -3752,6 +3890,10 @@ export const FIELDS = {
   // sentinel. The tags are layout 1's filter row, the repertoire's rule; layout 2
   // names the packages themselves in its chip row and reads no tags at all.
   pricing: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 34: one line at 390.
+    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], '*': [] }, chars: 34,
+      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     { k: 'heading', l: 'Heading', d: "Choose the set that's right for your night", in: [0, 1, 2],
       chars: { Retro: [42, 42, 44], Lime: [50, 42, 37], Grunge: [55, 44, 41], Editorial: [42, 42, 25],
         Pop: [48, 42, 28],
@@ -3928,6 +4070,10 @@ export const FIELDS = {
   // { [case-folded tag]: { mood, length } }, maintained by SetsField, which
   // lists the sets the songs' tags make (REP_SETS, repSetsOf()).
   repertoire: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 36: one line at 768 too, in the head's left column (390 holds 39).
+    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], '*': [] }, chars: 36,
+      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     // No `d`: the heading falls back to the song count, in sectionVm and in
     // the panel alike, so it cannot claim 240 songs over a list of twelve.
     // Layouts 3 and 4 start from their frames' "Curated sets" (JP-070) and
@@ -4019,8 +4165,11 @@ export const FIELDS = {
       hint: 'One per tile. Layout 1 shows the highlighted one in its viewer; layouts 2 and 4 show it as the large photo beside the others.' },
     // JP-120 (gallery): the eyebrow over the heading, the frames' word, uncased.
     { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: [0, 3],
-      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [41, null, null, 51], Paperback: [25, null, null, 39], Headliner: [45, null, null, 51], Backline: [41, null, null, 51], '*': [55, null, null, 51] },
-      hint: 'A small line over the heading. Empty by default; type one to show it.' },
+      // Backline's layout 1 re-measured beside the section number (JP-196, 2026-11-30): 39, 390 binding (41 with the rule alone).
+      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [41, null, null, 51], Paperback: [25, null, null, 39], Headliner: [45, null, null, 51], Backline: [39, null, null, 51], '*': [55, null, null, 51] },
+      hint: { '*': 'A small line over the heading. Empty by default; type one to show it.',
+        Backline: 'The words beside the section number over the heading in layout 1 (“Media”). The number follows the section’s '
+          + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.' } },
     { k: 'heading', l: 'Heading', d: 'See us in action',
       chars: { Retro: [20, 27, 18, 24], Lime: [19, 26, 18, 23], Grunge: [29, 26, 23, 24], Editorial: [16, 26, 11, 20],
         Pop: [16, 27, 15, 20], Lattice: [16, 27, 15, 20], Paperback: [16, 23, 15, 20],
@@ -4067,6 +4216,10 @@ export const FIELDS = {
   // (JP-052), and `email` the address layout 4's Send Enquiry mails (JP-076).
   // `in` records each key's reach.
   calendar: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390.
+    { k: 'eyebrow', l: 'Section label', d: 'Booking', in: { Backline: [0], '*': [] }, chars: 39,
+      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     // Lattice's layout 1 draws a dotted torus (art, not a photograph) in that seat, so only layout 4's disc reads it.
     { k: 'image',   l: 'Photo', type: 'image', aspect: [1, 1], in: { Lattice: [3], Paperback: [3], Headliner: [3], Backline: [3], '*': [0, 3] },
       hint: 'Fills the polaroid stack beside the month in layout 1, and the small disc on '
@@ -4179,6 +4332,10 @@ export const FIELDS = {
   // tracks' — one key, one shape — so an absent key means the seeded GIGS, an
   // emptied array means no gigs, and there is no null sentinel.
   map: [
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390.
+    { k: 'eyebrow', l: 'Section label', d: 'Shows / coverage', in: { Backline: [0], '*': [] }, chars: 39,
+      hint: 'The words beside the section number over the town. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.' },
     // The real map (user call, 2026-11-09): a town picked from a lookup of real
     // places and a radius in miles. Neither is text the page prints as typed:
     // the heading, "Based in", the coverage strings and the ring labels derive
@@ -4766,6 +4923,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
     : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
+    : eyebrowOf(cat, themeName, design)?.k === f.k ? eyebrowOf(cat, themeName, design).seed(artistName)
     : f.k === 'email' && cat === 'calendar' ? email
     : f.k === 'heading' && cat === 'form' && design === 2 ? formHeading3(artistName)
     : f.k === 'heading' && design === 2 && HEADING_3[cat] ? HEADING_3[cat]
@@ -5048,6 +5206,8 @@ export const INLINE_PART = {
   // `every`: the slot's one copy is drawn on more than one node, and each opens it. Backline's layout-1 calendar prints the start time on the
   // picked day's ticket and again in the terminal line.
   'Backline.0.calendar.time': 'every',
+  // The counter prints `5 / 5 Featured`: the word is the slot, a bare text node beside the numbers' own `data-markup` span.
+  'Backline.0.media.countLabel': true,
   'repertoire.songs.artist': true,
   // Layout 2 prints these inside a longer line: a bullet, an arrow or a count
   // beside the words (`32 reviews · 4.9 ★`, `Expand view→`). The words are
