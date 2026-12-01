@@ -2837,9 +2837,12 @@ export const gigsSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ?
 // and a stored one always wins; it is not in GIG_KEYS, so a tick alone does not make a row. With none stored, only the
 // frame's own sold-out gig is: the first sample, while it is still in its own row (JP-180's rule). A seed flag would be
 // stored with the first edit of any gig, and an artist typing their gig over the first sample would publish it sold out.
-// Only Backline's layout 1 draws it.
+// Only the designs `sellsOut` names draw it.
 export const gigSoldOut = (g, i) => (typeof g?.soldOut === 'boolean' ? g.soldOut
   : i === 0 && String(g?.venue ?? '').trim() === GIGS[0].venue)
+// The designs whose map draws Sold out: Backline's stamp (JP-184) and Headliner's pill (JP-208), layout 1 of each.
+// GigsField shows its tick there alone, and limits.mjs measures the gig columns beside it.
+export const sellsOut = (themeName, d) => d === 0 && (themeName === 'Backline' || themeName === 'Headliner')
 // The events map's real place and reach (user call, 2026-11-09). `c.place` is
 // `{ name, region, country, lat, lon }`, picked from the panel's lookup and
 // stored whole; `c.miles` is the radius in miles. Both are seeded here, and
@@ -4537,21 +4540,22 @@ export const FIELDS = {
           // Paperback layout 1 measured 2026-11-21 (limits.mjs map --themes=6 --designs=0): the other
           // designs keep the row they read before (Pop's venue, `'*'` for the rest).
           Paperback: [25, 18, 26, 32],
-          // Headliner layout 1 measured 2026-11-23 (limits.mjs map --themes=7 --designs=0): venue 24 (a 25th wraps it at 390, where the frame's own
-          // first row wraps), city, time, month and day each alone (the city · time line shares one Inter Tight line that wraps, and the row grows);
-          // layouts 2-4 are Grunge's rows, written out, as the earlier Headliner sections' were.
+          // Headliner layout 1 measured 2026-12-01 beside the Sold out pill (JP-208; limits.mjs map --themes=7 --designs=0, which ticks row 0). At 390 the pill leaves the
+          // venue about 178 px, so it is allowed a second line (--extra-lines=gigs.venue), as the frame's own sold-out row takes, inside the same 106 px row: it holds 31
+          // there, and stays at 24, the one line an unsold row holds (measured alone, 2026-11-23). City and time came down under the pill (72 → 46, 27 → 14); month and day each alone
+          // (the city · time line shares one Inter Tight line that wraps, and the row grows); layouts 2-4 are Grunge's rows, written out, as the earlier Headliner sections' were.
           Headliner: [24, 20, 41, 40],
           // Backline layout 1 measured 2026-11-29 beside the Sold out stamp (JP-184; limits.mjs map --themes=8 --designs=0, which ticks row 0): at 390 the stamp
           // leaves the venue about 100 px, where it takes two lines (the frame's own first row) and a 20th letter takes a third. Layouts 2-4 are Pop's rows, written out.
           Backline: [19, 18, 28, 40] },
-        city: { Retro: [22, 14, 20, 13], Editorial: [29, 13, 23, 13], Pop: [13, 13, 20, 13], Paperback: [28, 13, 20, 13], Headliner: [72, 13, 20, 13],
+        city: { Retro: [22, 14, 20, 13], Editorial: [29, 13, 23, 13], Pop: [13, 13, 20, 13], Paperback: [28, 13, 20, 13], Headliner: [46, 13, 20, 13],
           // Backline layout 1: the city and the time share one label line that wraps at 390 (the frame's does), so each is capped alone. Beside the Sold out stamp the probe reads 18 for the city
           // (a 19th takes a third line) and 16 for the time, held at the shared rows' 13 (2026-11-29).
           Backline: [18, 13, 20, 13], '*': [20, 13, 20, 13] },
         // No time cap is under 11, `Doors 22:00` (JP-184): Backline's layout-1 seed is stored with the first gig edit and follows the list to every template and layout,
         // where a shorter cap drew `Door…` and lost the hour. Layout 2's was 5, its seed's length; limits.mjs reads 11 or more there on all nine (2026-11-29), and 11 at Pop's
         // layout 1 and 25 at Retro's layout 4, which were 8 and 10.
-        time: { Retro: [13, 11, 13, 11], Pop: [11, 11, 13, 13], Lattice: [15, 11, 13, 13], Paperback: [23, 11, 13, 13], Headliner: [27, 11, 13, 13], Backline: [13, 11, 13, 13], '*': [13, 11, 13, 13] },
+        time: { Retro: [13, 11, 13, 11], Pop: [11, 11, 13, 13], Lattice: [15, 11, 13, 13], Paperback: [23, 11, 13, 13], Headliner: [14, 11, 13, 13], Backline: [13, 11, 13, 13], '*': [13, 11, 13, 13] },
         month: { Retro: [7, 4, 11, 9], Lime: [5, 3, 12, 9], Pop: [9, 5, 12, 9], Lattice: [8, 5, 12, 9], Paperback: [8, 5, 12, 9], Headliner: [11, 5, 12, 9], Backline: [4, 5, 12, 9], '*': [5, 5, 12, 9] },
         day: { Retro: [5, 5, 5, 5], Lattice: [3, 3, 5, 5], Paperback: [4, 3, 5, 5], Headliner: [5, 3, 5, 5], Backline: [2, 3, 5, 5], '*': [6, 3, 5, 5] },
       },
@@ -4564,17 +4568,21 @@ export const FIELDS = {
       hint: {
         '*': GIGS_HINT,
         Backline: `${GIGS_HINT} In layout 1, a show ticked Sold out is stamped in place of its Tickets button.`,
+        Headliner: `${GIGS_HINT} In layout 1, a show ticked Sold out has a pill in place of its Tickets button.`,
       } },
     // Backline's layout-1 map (JP-183, JP-184, MAP_BACKLINE): uncased, each not drawn when emptied. `stamp` marks the two
     // that are set in an svg and must fit it (limits.mjs judges them by `data-fit`).
     // Caps (limits.mjs map --themes=8 --designs=0, 2026-11-29): the arc holds 11 (its seed's length) and the dot's label 5 inside the inner ring; the sold-out
     // stamp keeps the frame's 98 px, and so the venue's room, for a label of ordinary letters up to 10; a wider one grows it, and by 14 letters (or 10 `W`s) the seeded venue's word breaks at 390 (one-offs: the probe sees the stamp alone).
+    // Headliner's pill (JP-208, 2026-12-01) is as wide as its words: at 390 the seeded row stays 106 tall to 11 characters, all `W`s too (a 12th grows it, and a 13th `W` breaks the venue's word),
+    // and the venue at its cap beside it still takes two lines (one-offs again: the probe sees the pill alone and reads 41).
     { k: 'stampTail', l: 'Stamp, second arc', d: MAP_BACKLINE.stampTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 11,
       hint: 'The words after the radius round the stamp, in capitals. Left empty, the radius is the only arc.' },
     { k: 'dotLabel', l: 'Label by the map dot', d: MAP_BACKLINE.dotLabel, in: { Backline: [0], '*': [] }, stamp: true, chars: 5,
       hint: 'A short name for your town beside the dot on the rings. It starts as “mcr” while the town is Manchester. Left empty, it is not drawn.' },
-    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], '*': [] }, chars: 10,
-      hint: 'Stamped on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.' },
+    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [10], Headliner: [11] },
+      hint: { '*': 'Stamped on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
+        Headliner: 'The words in the orange pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.' } },
     // JP-071: layout 3's eyebrow, JP-090: layout 1's, JP-095 (b): layout 2's
     // "Travel radius". Layouts 1 and 3 stopped drawing it 2026-11-12, so the
     // field is layout 2's alone and its seed is its `d`.

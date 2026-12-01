@@ -26032,7 +26032,7 @@ function PaperbackMap({ s, g }) {
 // name shrinks to its min-content at 390 and leaves the terms their two lines. The rows are flush on `HL_HAIR` rules: a flat 72-wide date tile (orange, amber, then sand,
 // **by the gig's place in the whole list**, so a page turn does not recolour: the frame's first row is `Sold out` and its second `Tickets`, and the second and third share a
 // state and differ in fill, so it is the index), the venue in Anton over `City · time` in Inter Tight at .85, and a 1 px outlined `Tickets` pill **only on a row with an
-// address** (JP-045; the frame's orange `Sold out` has no field). Rows are 107.19 / 90.55 / 106 tall; at 390 the frame's five are all 106 (its first venue wraps beside the
+// address** (JP-045). A gig ticked sold out has the frame's orange pill in that place (`soldLabel`, JP-208). Rows are 107.19 / 90.55 / 106 tall; at 390 the frame's five are all 106 (its first venue wraps beside the
 // Sold-out pill), so 106 is the floor of a row there. The pager draws only past one page (every template's rule), so the seeded five leave the section 54 short of the
 // frame's: space-between, an outlined prev square, the window's squares (the current one orange) and an orange next square, at every width. The `05 of 12` is derived.
 const HEADLINER_MAP = {
@@ -26119,7 +26119,14 @@ function HeadlinerMap({ s, g }) {
             <span style={{ fontFamily: s.body, fontWeight: 400, fontSize: u(15), letterSpacing: '-0.015em', lineHeight: 'normal', color: HL_MEDIA_LIT, opacity: 0.85, overflowWrap: 'anywhere' }}>{gig.line}</span>
           )}
         </span>
-        {!!gig.url && (
+        {/* A sold-out gig's orange pill takes the outlined one's place, a linked row's too (JP-208; the row stays its link). It is the
+            radius pill's box in the first tile's orange: 28 tall, 12 a side, no rule, as wide as its words. Emptied, neither is drawn. */}
+        {gig.soldOut ? !!s.mapWords.soldLabel && (
+          <span style={{
+            ...anton(u(13)), flex: 'none', boxSizing: 'border-box', height: u(28), padding: `0 ${u(12)}`, display: 'inline-flex', alignItems: 'center',
+            borderRadius: s.radiusChip, background: orange, color: black, whiteSpace: 'nowrap',
+          }}>{s.mapWords.soldLabel}</span>
+        ) : !!gig.url && (
           <span style={{
             ...anton(u(13)), flex: 'none', boxSizing: 'border-box', height: u(30), padding: `0 ${u(12)}`, display: 'inline-flex', alignItems: 'center',
             border: `1px solid ${sand}`, borderRadius: s.radiusChip, color: sand, whiteSpace: 'nowrap',

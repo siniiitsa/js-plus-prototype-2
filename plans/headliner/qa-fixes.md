@@ -437,6 +437,74 @@ beside the heading: pass `--extra-lines=eyebrow,countLabel`.
 
 ## Session 5: map, Sold out (JP-208)
 
+**Done 2026-12-01.** Headliner's layout 1. The brief under this record is as planned. No new field: `soldLabel` and the gig's
+`soldOut` are Backline's. `sellsOut(theme, design)` (`data.js`) now names the two designs that draw them, and `GigsField` and
+`limits.mjs` read it (the brief's "row 1" is the first row).
+
+- **The pill** (`HeadlinerMap`): orange `#F85E34`, black Anton 13, 28 tall, 12 a side, no rule, as wide as its words, in
+  *Tickets*' place. A linked row stays a link. With the label emptied, neither pill is drawn.
+- **Frames** (`1:4999` · `1:15770` · `1:16820`): 70.63 x 28 against 70.64 x 28, within .2 px in place at the three widths. With a
+  second page of gigs, the published section is within .4 px of the frames' heights.
+- **The first gig's sold-out stays Backline's resolver** (`gigSoldOut`), not a seed flag.
+- **Times unchanged.** All three frames print plain times, with no *Doors*, and the seeded venues, cities and dates.
+
+Calls (the user may change any):
+
+1. **The venue stays at 24, on two lines at 390.** On one line beside the pill it holds 17, under the seed's own 18
+   (`The Deaf Institute`). With a second line, as the frame's sold-out row takes, it holds 31. 24 is what an unsold row holds on
+   one line. **A plain `--check` fails on it: pass `--extra-lines=gigs.venue`.**
+2. **City 72 → 46, time 27 → 14**, measured beside the pill under the same line counts as before (city two lines at 390, time
+   one). A cap is per column, so it holds on every row, sold out or not. Stored copy is not trimmed.
+3. **`soldLabel` is 11** (Backline keeps 10). The probe sees the pill alone and reads 41. At 390 the seeded row stays 106 tall
+   to 11 characters, all `W`s too. At 12 it grows, and a longer venue can take a third line. At 13 `W`s, `WAREHOUSE` breaks.
+4. **All four at their caps at once** make a 144 px row at 390: the venue on two lines over city and time on three. No word
+   breaks and nothing scrolls sideways. At 768 and 1440 each stays on one line.
+5. **At 390 the seeded `Hidden Warehouse` stays on one line**, where the frame breaks it: it fits by about .1 px (our column
+   179.48, the frame's 179.34). The row is 106 either way. Not forced.
+6. **The panel still calls the field *Sold-out stamp*** on Headliner. A field's label is one string for every template. The
+   hint under it says *orange pill*. **For the user.**
+
+**The identical-text click test** (real app, real clicks, 1440 and 768; nodes found by a unique placeholder, then clicked by
+DOM path). **The click mapper is unchanged.** Backline gave the same result in every case. No seeds collide. With the pill's
+label emptied (so no pill is drawn), each of these fields opens its own box (run on Headliner). **For the user.**
+
+| The pill's label reads the same as | Result |
+|---|---|
+| map `eyebrow` | both open nothing |
+| map `listLabel` | the list label opens **`soldLabel`** |
+| map `heading` | each opens its own |
+| map `base`, `terms`, or any gig's venue | both open nothing |
+| *Tickets*, beside a linked row's own *Tickets* | both open `soldLabel` |
+
+Two rows ticked: both pills open the one `soldLabel`.
+
+Checks:
+
+- `npm run build`.
+- Digest, canvas and live, all nine themes (1296 renders each). Against `a71257b`, only theme 7 differs. Against `17f3cb8`, only
+  its map's layout 1 differs: one element added (the pill), the first row's text column narrower, and no height moved. The
+  parallel canvas run also showed two Lattice header renders as moved. Re-run one tree at a time, none of Lattice's 18 header
+  renders differs.
+- `limits.mjs map --themes=7 --designs=0 --check --extra-lines=gigs.venue`: 0 failing. `--keys=gigs.time --check` on every
+  template and layout: 0 failing. Backline's `soldLabel`, `gigs.venue` and `gigs.city` (with `--extra-lines=gigs.venue`): 0
+  failing. `--seeds`, themes 7 and 8, all sections: 0 over.
+- `reach.mjs 7`: `map.soldLabel` and `map.gigs.soldOut` reach layout 1 alone.
+- `inline-probe.mjs --theme Headliner --layout 1 --width 1440,768 --check`: PASS (158 and 157 slots hit, 0 failing, 43 off).
+  `focus-probe.mjs --theme Headliner --prime --check`, 1440 and 768: 250 controls, 0 failing, 1 accepted. `photo-probe` not
+  run: the map has no photo.
+- Published tab (real app) at 1440, 768 and 390: seeded; sold out with and without a link (a real click on the pill opens the
+  row's link); the label emptied, at 11 `W`s, and all caps at once; no row sold out; the first row renamed; a stored untick;
+  an artist's own list; seven gigs with the 7th sold out on page 2 (same height on both pages). No sideways scroll, no page or
+  console error.
+- Panel (real clicks and keys): the label stops at 11 and stays empty when cleared and remounted; renaming row 5 keeps the
+  pill; renaming row 1 drops it and typing the name back restores it; a hand untick and tick stay stored through layout 2,
+  Pop and Backline and back; removing the first row moves no pill onto the next.
+
+**For the sweep:** CLAUDE.md and `notes/templates.md` (*Headliner*) still treat the frame's *Sold out* as having no field and
+undrawn. `layout-1.md` marks it not drawn and records the caps as 24 / 72 / 27. `notes/map.md` and `notes/list-editors.md` are
+updated. A plain `limits.mjs map --themes=7 --designs=0 --check` now fails on `gigs.venue`, which wraps beside the pill: pass
+`--extra-lines=gigs.venue`.
+
 - Widen the `GigsField` checkbox (`sellOut`), `gigSoldOut`'s readers and `soldLabel` to Headliner: an orange pill in
   Tickets' place, even on a row with a link; with a link the row stays a link. Read `../backline/qa-fixes.md`,
   session 6, for why the first gig's state is a resolver and not a seed flag.
