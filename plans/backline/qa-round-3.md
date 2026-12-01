@@ -281,6 +281,62 @@ second line inside their seats.
 
 ## Session 3: bio chip, media counter, sweep (JP-197, JP-198)
 
+**Done 2026-12-01**, with the sweep. The gate passed: bio and media keep their root heights at all three widths, seeded
+and with `refNo`, `refNote`, both, or `countLabel` emptied (frame px: bio 823.96 / 1152.83 / 1255.47, media 1056.99 /
+1376.59 / 1205.64). The full records are `notes/bio.md` (the reference chip) and `notes/media.md` (the counter).
+
+**User call, 2026-12-01: leave `media.eyebrow` (26) and `gallery.kicker` (39) as they are.** In wide capitals either can
+take a second line at 390, and its section grows about 15 px. Nothing is cut or covered. No code changed for it.
+
+**Settled**
+- **The chip:** `refNo` (`001`, cap 5) and `refNote` (`Structure · Bio_01`, cap 24), each drawn only when not emptied and
+  not renumbered with the page. Bottom-left at 1440; top right in the eyebrow's row at 768 and 390. Widest 320 / 320 /
+  180 frame px. The note takes a second line, since its seed already fills one; 24 is the most that stays clear of the
+  tape at 390 in all `W`s beside a 5-character number (26 puts a fourth line on it). The tag is on a flat box, so its
+  notch is `blNotchMask`. Every chip box is within about 0.5 frame px of its frame.
+- **The counter:** `countLabel` (*Counter label*, `Featured`, cap 18), printed `{n} / {n} {word}` at the head's
+  foot-right: one line at 1440, the numbers on their own line at 768 and 390. It may grow 16 frame px past the frame's
+  label width, then wraps upward. Emptied, or with no tracks, nothing is drawn. Boxes are within 0.1 frame px.
+- **Markup:** the counter's numbers are `data-markup` (the chip prints no markup). Two matcher changes in
+  `EncoreBuilder.jsx` came out of testing them, both reachable only through `data-markup`, which only Backline emits:
+  - *Click:* with a longer line holding the word (the heading *Our featured picks.*), a click on the counter's word did
+    nothing. A node whose **own** text is a part slot's copy, beside a `data-markup` child, is now that slot's.
+  - *Focus box:* *Counter label* boxed the eyebrow when the eyebrow read `Featured`, and *Player heading* boxed the
+    counter when it read `Featured`. The composed node now ranks first for `countLabel`, and for any other key only
+    when it is the one match.
+- **Click tests** (scratch scripts, not committed), 1440 and 768. With one field printing `Featured` or `5 / 5` (a track
+  title, the eyebrow, the player heading), the counter's word opens `countLabel`, its numbers open nothing and the field
+  opens itself; each panel field boxes its own node. With the mark removed, a click on the numbers opens the `5 / 5`
+  track, so the mark is what does it.
+- **Pre-existing, left alone:** two single fields holding the same text on one page open nothing on a click (checked with
+  `Featured` and with an unrelated word), while the counter still opens. Some other markup still prints digits or words
+  a field could print (the media rows' `01`–`05`, the player's `· 02`, the bio's `About`).
+
+**Sweep, 2026-12-01** (baseline `c6c61e1`)
+- Digest, themes 0–8, all categories, canvas and then live (1296 renders each): 30 files differ in each. They are theme
+  8's layout 1 of the header (and its `arch` 4), bio, media, gallery, repertoire, map, pricing and calendar (and its
+  `arch` 2, which folds onto layout 1), at three widths, and **all 30 keep `c6c61e1`'s root size**. Themes 0–7 and
+  Backline's layouts 2–4: no difference. Against `ef54933`, 6 files differ in each: the bio's and the media's layout 1,
+  which gain the chip's four rows and the counter's three. No existing row changes.
+- `limits.mjs --themes=8 --designs=0 --check`, all twelve categories with their flags: 0 failing. `--seeds`: 0 over.
+- `reach.mjs 8`: `bio.refNo`, `bio.refNote` and `media.countLabel` each move layout 1 alone.
+- `inline-probe` whole page, 1440 and 768: PASS (187 slots at each, was 184: the three new fields; 16 paged, 52 off, the
+  same one dead click, the repertoire heading's `12`).
+- `focus-probe --prime --check`, 1440 and 768: PASS, 293 controls each. At each width its report measures the *Counter
+  label* box above the window; a focus from a far-scrolled canvas, with only the panel scrolled, rests it in view on the
+  counter.
+- `photo-probe` `--check`, `--blank` and `--drop`, header and media: PASS.
+- **Published tab** at 1440 / 768 / 390: seeded, every new field of JP-196 … JP-198 emptied, and all at their caps. No
+  sideways scroll. The only root heights to change are media and gallery at 390 at the caps (the user call above).
+- States: the player's arrows and rows; pricing's tabs; the calendar before a pick, picked and unpicked; the menu open
+  and closed; the guest list empty, invalid, valid, and with no enquiry address (the Book pill takes its seat); a linked
+  gig with Tickets, a linked gig sold out and an unlinked one sold out. No page error. The only console errors are the
+  sample tracks' audio files, which the headless browser could not fetch.
+- **JP-195:** the published header was captured at 1440, 768 and 390; the polaroid stands with `DJ · Live Act` and
+  `Manchester, UK` at all three. The captures are not committed.
+
+The brief as approved:
+
 - **Bio chip** (`001` in a notched ink chip, then a dashed box with `Structure · Bio_01`), bottom-left. QA reports 1440 and
   768; **read the 390 frame** and follow it. Two bio fields, `refNo` (`001`) and `refNote` (`Structure · Bio_01`), each drawn
   only when not emptied. They are decorative reference text, so they are **not** renumbered with the page. The notch is
@@ -299,7 +355,10 @@ second line inside their seats.
 - `npm run build:standalone`, copy to the root `index.html` (and `published.html` if it changed), and record the size in CLAUDE.md.
 - Fill in the QA reply below.
 
-## QA reply (draft; confirm at the sweep)
+## QA reply
+
+Checked at the sweep (2026-12-01). All are on `backline-qa-round-3`; retest after merge. The new texts are editable in the
+panel.
 
 | Ticket | Reply |
 |---|---|
@@ -307,7 +366,7 @@ second line inside their seats.
 | JP-194 | Fixed: the menu button is on the right. By design: the phone keeps Book Now, the hero's only booking button. |
 | JP-195 | Already fixed in the last round (JP-176). The crops are from `f54c65e`, which is older than the fix. |
 | JP-196 | Fixed. The words are editable. The numbers follow the section order on the page. |
-| JP-197 | Fixed; both texts are editable. |
+| JP-197 | Fixed, and both texts are editable. As in the frames, it is bottom-left on desktop and top right on tablet and phone. |
 | JP-198 | Fixed. The count follows the track list; the word is editable. |
 
 All of these are Backline layout 1 only. Other templates keep the earlier header and label removals.
