@@ -739,6 +739,19 @@ hold the record, and this file keeps what a later session touching a Headliner s
 - **The ringed numeral** is one svg, the disc its viewBox, so the seal-box rule applies; its text is `badgeText`, **defaulting to the
   artist's initials** (`initialsOf` in `data.js`), cap 3 (the third sets at 0.72).
 - **The bar is hamburger + `HeadlinerPill`** only; the menu's Book Now row reads the same pill.
+- **The hero's words** (JP-199 · JP-202, 2026-12-01). The tagline (`tagline`, a new header field) is Fraunces Headliner at
+  38 / 34 / 22 in a 364 / 250 / 168 box, 48 down the stage. Its **optical size is pinned to those numbers**
+  (`fontVariationSettings`): left on auto, the canvas's smaller type set wider letters and the seed broke a third line. The 1440
+  box is 4 over the frame's 360. The small line under it is `subtitle` (seeded from `DEFS_HEADLINER.heroSub`), drawn at
+  **desktop alone**, in **Chakra Petch** (`HL_SMALL_FACE`, a named literal). That is the frame's `font/ui` in its own Headliner
+  mode and the one node that reads it; session 0 took the same variable for a leak, and `THEMES[7].ui` stays Inter Tight. The act
+  type over the town (`kicker`, `location`) stands 14 off the avatar, a node each. Each of the four drops when emptied.
+  Caps: tagline 56 (one line over the frame's), small line 139 (three lines), act type and town 35 (one line each; past about 16
+  characters at 390 they run off the maroon onto the photograph).
+- **The desktop name leaves the tagline its room** (`HEADLINER_TAG_ROOM`, passed to `titleFitK` as `ceil` while either top line
+  is drawn): a wrapped name grows upward, and two lines at full size reached the tagline. Under a ceiling one full line is all
+  that always stands. The narrow frames need none. An all-capitals wide name at the Title cap still meets the small line's foot
+  when both top lines are at their caps: it is at the fit's half-size floor, which stays.
 - Picker: `TemplatePreview` passes `fit` for Headliner (user call 2026-11-23), since its 738-tall hero outgrows the 1180 × 614 card.
 - Caps: title 33, tags 8 × 22, main button 16, numeral 3 (`limits.mjs header --themes=7 --designs=0`).
 

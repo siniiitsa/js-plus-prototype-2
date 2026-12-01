@@ -265,6 +265,76 @@ other templates. `inline-probe`, `focus-probe --prime` and `photo-probe` on the 
 
 ## Session 3: hero stage (JP-199, JP-202)
 
+**Done 2026-12-01.** Both tickets, Headliner's layout 1. The brief under this record is as planned, except for the small
+line's face (call 1). One new field, `tagline`.
+
+- **Frames (confirmed):** the small line is on the 1440 frame only (`1:4601`). The act type and town stand 14 off the avatar at
+  all three widths. In the harness the new boxes land within half a pixel of the frames at 1440, 768 and 390.
+- **JP-199.** The Fraunces line is `tagline`, at 38 / 34 / 22, with 2 / 3 / 3 lines at the seed. The small line is the existing
+  `subtitle` key (only Retro's layout 5 reads it otherwise), seeded for this header from `DEFS_HEADLINER.heroSub`.
+- **JP-202.** `kicker` and `location` beside the avatar. Headliner's design 0 joins their `in`; the two `INLINE_OFF` rows are
+  gone.
+- **Panel box:** `findFieldNode` now gives `kicker` and `location` the node that prints the value alone, as it does `soldLabel`.
+  Unfixed, an act type of `DJ` boxed the word in the tagline.
+
+Calls (the user may change any):
+
+1. **The small line is in Chakra Petch.** That is the frame's `font/ui` in its own Headliner variable mode, and this node is
+   the only one on the three masters that reads it. Session 0 took it for a Grunge leak, and the brief says Inter. It is a
+   named literal (`HL_SMALL_FACE`); the theme's UI face stays Inter Tight. **For the user.**
+2. **The tagline's optical size is pinned to the frame's type size**, and its 1440 box is 364 against the frame's 360. Without
+   both, the seed broke a third line.
+3. **Caps:** tagline 56 (one line over the frame's; measured with `--extra-lines=tagline`, since with none over it is 39, under
+   the seed); small line 139 (three lines on three prose samples; a fourth sample took four, which still clears the name's
+   column); act type and town 35 (one line each, 390 binds). They also tighten the bio's hosted boxes while the header is on
+   layout 1.
+4. **At 390 an act type or town past about 16 characters runs off the maroon onto the photograph.** A cap that kept it on the
+   maroon would refuse `Newcastle upon Tyne, UK`. **For the user.**
+5. **The desktop name now has a ceiling** (`HEADLINER_TAG_ROOM`) while the tagline or small line is drawn. A name that wraps
+   grows upward, and two lines at full size reached the tagline even at its seed. Wrapped names set smaller than before (32
+   characters: 115 px on two lines, against 147 on three with both top lines emptied). The narrow frames need no ceiling.
+6. **One overlap is left:** a 33-character name in all-wide capitals, with both top lines at their caps, covers 18 canvas px of
+   the small line's foot at desktop. The name is already at the fit's half-size floor, which stays.
+7. **An act type or town that matches a tag word for word takes the click from both.** With act type `DJ` and a tag `DJ` (or
+   town `Live` and a tag `Live`), a canvas click on either copy opens nothing, and that **tag row's** panel box lands on the
+   act type or town, not the chip. The act type's and town's own boxes are right. **This is new on Headliner:** on `63c76c7`,
+   which draws neither line, both chips opened Tags and were boxed. Backline behaves the same on all four nodes and both tag
+   rows (its lines have been drawn since JP-176), so the click mapper and the tag ranking are unchanged. The seeds don't
+   collide. **For the user.**
+
+Checks (final code, but for two comment-only edits made after them):
+
+- `npm run build`.
+- Digest, canvas and live, all nine themes (1296 renders each). Against `a71257b`, only theme 7 differs. Against `63c76c7`,
+  only its header's layout 1 differs (and `arch` 4, which folds onto it): rows are only added, and no root height moved. So
+  Headliner's header layouts 2–4 are untouched.
+- `limits.mjs header --themes=7 --designs=0 --check --extra-lines=tagline`: 0 failing, so the Title cap stays 33. `--seeds`: 0
+  over (themes 7 and 8, all sections). `bio,form --check --keys=who.kicker,who.location`: 0 failing.
+- **The Title sweep is still flaky, and now known why:** at 390 one render sometimes has no `#root` within its 10 s (the third
+  sample at length 10, the first one scanned), passes when rendered again, and the scan reads that as a `samples` failure
+  at 9. A second `fonts.ready` wait and timer polling didn't cure it, so the script is unchanged. A clean run reads 80, open, at
+  all three widths, so the sweep no longer reproduces 33; `--check` holds 33.
+- `reach.mjs 7` with a new `header.tagline` probe: `tagline`, `kicker` and `location` reach header layout 1 (and 5, which folds
+  onto it); `subtitle` the same, in 2 of 6 renders (desktop only). `who.*` agrees with `IDENTITY_READS`.
+- `inline-probe --cat header`, 1440 and 768: PASS (the small line is not drawn at 768). `focus-probe --prime --check`,
+  Headliner's whole page at 1440 and 768: 236 controls, 0 failing, 1 accepted. Backline's and Retro's header, bio and form at
+  1440: 0 failing. `photo-probe --cat header` `--check`, `--blank`, `--drop`: PASS, with as many of the photo's points open as
+  on `63c76c7`.
+- Published tab (real app): the seed at 1900 / 1440 / 1280 / 1180 / 768 / 390, then each field emptied, both top lines and both
+  face lines emptied, every cap, and a 32-character name, at 1440 / 768 / 390. No sideways scroll or page error, at least 75 px
+  between the top lines and the foot's column, act type and town on one line each.
+- The editor's Desktop canvas at windows 1190 / 1280 / 1440 (838 / 928 / 1088 px wide): the seeded tagline holds two lines,
+  and with a 32-character name and every cap at least 49 px stays clear. The template card and setup card 1 were looked at.
+- Not run here: the root build (the sweep's).
+
+**Noticed and left:** the avatar shows a thin light edge on its top and left on the published page. Its rows in the digest are
+those of `63c76c7`.
+
+**For the sweep:** CLAUDE.md still says Backline's layout 1 is the one that prints the act type and town in the header, lists
+neither the tagline nor `HEADLINER_TAG_ROOM`, counts Headliner's `kicker` / `location` among its undrawn lines and `INLINE_OFF`
+rows, and says Headliner reaches the spec fallback for the header's keys. `layout-1.md` still marks the tagline not drawn and
+the small line's face a leak.
+
 - **Tagline:** two header fields, the Fraunces line and the small Inter line (`s.serif`, weight 300). The ticket and QA's
   crops show the small line at 1440 only: confirm on all three frames. First check whether an existing key (`subtitle`)
   can carry either without dragging another layout's copy along.

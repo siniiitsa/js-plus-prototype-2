@@ -2383,7 +2383,8 @@ function PaperbackHero({ s, menu }) {
 // shrinks keeps its zones. The ringed numeral and the block arrow stand top right; an avatar and the six tag chips sit
 // above the name. The bar is the frames' (JP-200 · JP-201, an exception to the header-nav rule, as Backline's): the red square
 // and the name, the links at desktop, Book Now (kept at 390, where the frame draws none) and, wherever the links are not inline,
-// the menu button on the right. The act-type and location lines and the Fraunces tagline are not drawn (call 1 of session 0).
+// the menu button on the right. So are the words (JP-199 · JP-202, call 1 reopened): the Fraunces tagline at the head of the maroon
+// wedge, with a small line under it at 1440 alone, and the act type over the town beside the avatar.
 //
 // Every length is the FRAME's px through `u`, in cqw of the stage (a container as wide as the page content, `s.surplus` in
 // from the hero's edges), so the picture holds its proportions on a canvas narrower than the frame; at the frame's own width
@@ -2391,15 +2392,16 @@ function PaperbackHero({ s, menu }) {
 // own: 475.2 -> 763.2 and 892.8 -> 1137.6 of 1440; 307.2 -> 445.44 and 522.24 -> 645.12 of 768; 187.2 -> 249.6 and
 // 288.6 -> 343.2 of 390).
 const HEADLINER_HERO = {
-  desktop: { fw: 1440, gut: 48.96, ring: 124, num: 52, arrow: 150, gap: 24, L: [0.33, 0.53], R: [0.62, 0.79], orange: true },
-  tablet: { fw: 768, gut: 26.11, ring: 124, num: 42, arrow: 150, gap: 28.1, L: [0.4, 0.58], R: [0.68, 0.84], orange: true },
-  mobile: { fw: 390, gut: 24, ring: 84, num: 34, arrow: 0, gap: 27.2, L: [0.48, 0.64], R: [0.74, 0.88], orange: false, imgX: 77 },
+  desktop: { fw: 1440, gut: 48.96, ring: 124, num: 52, arrow: 150, gap: 24, L: [0.33, 0.53], R: [0.62, 0.79], orange: true, tag: [38, 364], small: 360 },
+  tablet: { fw: 768, gut: 26.11, ring: 124, num: 42, arrow: 150, gap: 28.1, L: [0.4, 0.58], R: [0.68, 0.84], orange: true, tag: [34, 250] },
+  mobile: { fw: 390, gut: 24, ring: 84, num: 34, arrow: 0, gap: 27.2, L: [0.48, 0.64], R: [0.74, 0.88], orange: false, imgX: 77, tag: [22, 168] },
 }
 const HL_BAR = 80      // the in-frame bar
 const HL_BAR_TOP = 16.5   // the bar's 46 row in it: the pill's and the menu button's top, and the open panel's X
 const HL_STAGE = 820   // the stage under it
 const HL_FOOT = 56     // the name's box ends this far above the stage's foot
 const HL_HAIR = 'rgba(238,227,209,0.22)'
+const HL_SMALL_FACE = "'Chakra Petch', sans-serif"   // the hero's small line alone (1:4601)
 
 // Book now (1:4501): a square orange button, Anton 16 tracked .02em, the arrow 14 to the right of the label.
 // The pricing cards' three buttons (1:5117 · 1:5158 · 1:5199) are the same box in another ground and ink: `bg` and `ink` override the orange.
@@ -2580,11 +2582,48 @@ function HeadlinerHero({ s, menu }) {
             <HeadlinerBlockArrow fill={black} width={P.arrow} style={{ position: 'absolute', right: u(P.gut), top: u(204), width: u(P.arrow), height: 'auto' }} />
           )}
 
-          {/* the avatar, the chips and the name, anchored at the foot so a longer name grows upward */}
+          {/* the tagline (1:4600 · 1:15370 · 1:16420) and, at desktop, the small line 18 under it (1:4601), each a node of its own so a
+              click opens its own field and each dropped when emptied. The box is the frame's measure (360 / 250 / 168; the 1440 one 4
+              over, since Chrome's seeded second line takes 358.4 of the 360), 48 down the stage, and the serif's optical size is
+              pinned to the frame's type size, or the canvas's smaller type sets wider letters and breaks a third line. The
+              stage: the wedge only widens downward, so a longer line stays on the maroon, and the photograph beside it takes its clicks.
+              It stands ahead of the foot's column, which paints over it. The small line is in Chakra Petch, the frame's `font/ui` in
+              its Headliner mode and the one node that reads it: a named literal, so the theme's UI face stays Inter Tight. */}
+          {(!!s.tagline || (!!P.small && !!s.subtitle)) && (
+            <div style={{ position: 'absolute', left: u(P.gut), top: u(48), ...col(u(18), { alignItems: 'flex-start' }), color: orange }}>
+              {!!s.tagline && (
+                <p style={{
+                  margin: 0, width: u(P.tag[1]), fontFamily: s.serif, fontWeight: 300, fontSize: u(P.tag[0]), lineHeight: 1.06,
+                  letterSpacing: '-0.015em', fontVariationSettings: `'opsz' ${P.tag[0]}`, overflowWrap: 'break-word',
+                }}>{s.tagline}</p>
+              )}
+              {!!P.small && !!s.subtitle && (
+                <p style={{
+                  margin: 0, width: u(P.small), fontFamily: HL_SMALL_FACE, fontWeight: 400, fontSize: u(17), lineHeight: u(21.75),
+                  letterSpacing: u(-0.225), overflowWrap: 'break-word',
+                }}>{s.subtitle}</p>
+              )}
+            </div>
+          )}
+
+          {/* the avatar with the act type and town, the chips and the name, anchored at the foot so a longer name grows upward */}
           <div style={{ position: 'absolute', left: u(P.gut), right: u(P.gut), bottom: u(HL_FOOT), ...col(u(P.gap)) }}>
             <div style={col(u(14), { alignItems: 'flex-start' })}>
-              <div style={{ width: u(72), height: u(72), overflow: 'hidden', background: tok.box1 }}>
-                <Photo s={s} avatar initialsSize={28} />
+              {/* the act type over the town (1:4613), 14 off the avatar and centred on it: the header's `kicker` and `location`, a node
+                  each so each is edited by its own text, each dropped when emptied */}
+              <div style={row(u(14), { alignSelf: 'stretch' })}>
+                <div style={{ flex: 'none', width: u(72), height: u(72), overflow: 'hidden', background: tok.box1 }}>
+                  <Photo s={s} avatar initialsSize={28} />
+                </div>
+                {(!!s.kicker || !!s.location) && (
+                  <div style={{
+                    minWidth: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(16), lineHeight: u(18.4), letterSpacing: '0.02em',
+                    textTransform: 'uppercase', color: cream, overflowWrap: 'anywhere',
+                  }}>
+                    {!!s.kicker && <div>{s.kicker}</div>}
+                    {!!s.location && <div>{s.location}</div>}
+                  </div>
+                )}
               </div>
               {s.showTags === 'show' && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: u(6) }}>

@@ -211,7 +211,8 @@ mutated through a single `patch()` helper.
   ring all hold the artist's name. So `findFieldNode` collects every minimal match and the
   field's `key` (carried in `focusF`, so the box-following layout effect and the scroll pick the
   same node) ranks them: `title` the largest type, `badgeText` the match inside an svg,
-  `releaseFormat` the match that is the value alone (Backline's `LP` is also a word of the ticket's top line), any other
+  `releaseFormat` the match that is the value alone (Backline's `LP` is also a word of the ticket's top line), as `soldLabel`,
+  `kicker` and `location` (a bare `DJ` is also a word of Headliner's tagline, which stands first; JP-199), any other
   key the first in document order. A node composed of a copy and a markup child (Backline's media counter, JP-198) is
   ranked first for `countLabel`, and for any other key only when it is the one match. **The node a canvas click opened the inline editor on
   (`inlineNode`) is the box's only while that editor is open on that field** (JP-165): it is dropped when the

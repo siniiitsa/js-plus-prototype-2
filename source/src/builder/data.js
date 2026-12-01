@@ -2063,7 +2063,8 @@ export const TITLE_SITES = {
   // 1440 = 219.63), lh 0.98, set -0.005em, anchored by its foot so a longer name grows upward. W is the room between
   // the gutters (the frame's own text box: 1342.08 x 0.82 at 1440, 715.77 at 768, 342 at 390) and the hero is 738 /
   // 900 / 900 tall. The seed ("KAI MERCER", 4.37em) is one line at every width; the ring and the block arrow stand
-  // right of x 1241 x 0.82, past W, so there is no `room` and no `bs`. Layouts 2-4 copy Pop's rows.
+  // right of x 1241 x 0.82, past W, so there is no `room` and no `bs`. Layouts 2-4 copy Pop's rows. The desktop name has a
+  // room of its own while the tagline stands over it (HEADLINER_TAG_ROOM, JP-199).
   Headliner: [
     TS([219.63, 156, 58], 0.98, [1, 1, 1], [1100.5, 715.8, 342], [738, 900, 900]),
     TS([67, 51, 36], 0.89, [1, 1, 1], [521, 324, 370], [800, 811, 682]),
@@ -2132,17 +2133,25 @@ export function fitTitleSize({ words, space, inline, W, H, lh, base, beside = 0,
   return min
 }
 
+// What Headliner's layout-1 desktop name may stand while the tagline or the small line is drawn above it (JP-199), in canvas px.
+// The foot's column grows up toward them: 820 (the stage) less 56 under the name, 24 over it, 116 for the avatar's row and the
+// chips, 252 for the two texts' foot at their caps (48 + three lines of each, 18 between) and 8 clear, in frame px, x 0.82.
+// The narrow frames hold the texts at their caps over a name at the fit's two lines already, so they take none.
+export const HEADLINER_TAG_ROOM = Math.round((820 - 56 - 24 - 116 - 252 - 8) * 0.82)
+
 // A header's fit as [the fraction of its own size, the floor it is held to], from the name's
 // words in ems. 1 for a name that needs no help, and for a design with no site. The floor is
 // half the layout's size at its frame and falls with a page narrower than the frame, which is
 // drawn proportionally smaller (plans/header-fit.md).
-export function titleFitK(themeName, design, dev, words, space, pageW) {
+// `ceil`, in canvas px, is a room a caller's content adds to the site's own (HEADLINER_TAG_ROOM); under one, two full lines
+// no longer always stand.
+export function titleFitK(themeName, design, dev, words, space, pageW, ceil = Infinity) {
   const site = TITLE_SITES[themeName]?.[design]
   const i = { desktop: 0, tablet: 1, mobile: 2 }[dev]
   if (!site || i == null || !words.length) return [1, TITLE_FIT.floor]
   const pick = (v) => (v.length > 1 ? v[i] : v[0])
   const base = site.b[i]
-  let W = site.W[i], R = site.R[i], room = site.room ? pick(site.room) : Infinity, beside = site.bs?.[i] || 0
+  let W = site.W[i], R = site.R[i], room = Math.min(ceil, site.room ? pick(site.room) : Infinity), beside = site.bs?.[i] || 0
   // A page laid out narrower than the frame it was drawn at: the editor's desktop canvas (as wide as
   // the window leaves it, up to 1180) and a published page on a phone narrower than 390. Layout 1's
   // root is an aspect ratio, so it loses height in proportion as well as width, none of which the
@@ -2162,7 +2171,7 @@ export function titleFitK(themeName, design, dev, words, space, pageW) {
   // where it starts to shrink (user call, 2026-11-18: the text must visibly get smaller as it wraps).
   const H = Math.min(TITLE_FIT.share * R, room, 2 * site.lh * base)
   const size = fitTitleSize({
-    words, space, inline: !!site.il[i], W, H, lh: site.lh, base, beside, minLines: site.bs ? 1 : 2, floor,
+    words, space, inline: !!site.il[i], W, H, lh: site.lh, base, beside, minLines: site.bs || ceil < Infinity ? 1 : 2, floor,
   })
   return [Math.min(1, size / base), floor]
 }
@@ -3117,8 +3126,9 @@ const DEFS_BACKLINE = {
   pricingSub: 'Prices may vary by date, location and length of set.',
 }
 // Headliner's layout 1 prints its own frames' words (JP-212): 1:4627 (the lead, About) and 1:5067 (the small
-// print). Its lead is not Backline's: `based in Manchester`, `not the algorithm`.
+// print). Its lead is not Backline's: `based in Manchester`, `not the algorithm`. `heroSub` is the hero's small line (JP-199, 1:4601).
 const DEFS_HEADLINER = {
+  heroSub:    'House, disco, soul and 80s — chosen by the room, not the algorithm.',
   bioP1:      'DJ and selector based in Manchester. Five years of reading rooms — chosen by the room, not the algorithm.',
   bioP2:      'House, disco, soul and 80s. Weddings, clubs, private parties and the odd festival main stage.',
   pricingSub: 'Prices may vary by date, location and length of set.',
@@ -3353,6 +3363,9 @@ export const HEADINGS_HEADLINER = { bio: 'Reads the room', media: 'Five worth yo
 // The number in Headliner's layout-1 hero ring (JP-212, user call, 2026-12-01): the frame's, until typed over. The
 // calendar's disc stays the artist's initials, and the footer's square its own letters.
 export const HERO_NUMERAL_HEADLINER = '26'
+// Headliner's layout-1 hero tagline (JP-199, 1:4600): the Fraunces line at its head. The small line under it is the header's
+// `subtitle`, seeded from DEFS_HEADLINER.
+export const TAGLINE_HEADLINER = 'A DJ who reads the room, then turns it up.'
 // Headliner's layout-1 head is the frame's `Pick your night's set` (1:5076), where the shared seed is the Retro / Lime sentence.
 export const PRICING_HEADING_HEADLINER = "Pick your night's set"
 // Backline's layout-1 head is the frame's three lines with their full stop (1:6322); its Book pill's `Book this set` is Paperback's and Headliner's seed.
@@ -3612,9 +3625,10 @@ export const FIELDS = {
       // rows of the designs that stopped have no cap either: `identityCap` reads
       // this entry without asking `in`, and a cap here would still tighten the
       // bio's hosted box.
-      // Backline's layout 1 is the exception (JP-176, 2026-11-27): it prints both beside the polaroid.
-      in: { Retro: [2, 5], Backline: [0], '*': [] },
-      chars: { Retro: [null, null, 17, null, null, 39], Backline: [31] },
+      // Backline's layout 1 is the exception (JP-176, 2026-11-27): it prints both beside the polaroid. So is Headliner's,
+      // beside its square avatar (JP-202, 2026-12-01).
+      in: { Retro: [2, 5], Headliner: [0], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, 17, null, null, 39], Headliner: [35], Backline: [31] },
       hint: 'Your role.' },
     // The layout-3 portrait card's line under the name (JP-061): the card's
     // own copy, so the kicker is not seeded apart there and the bio's Current
@@ -3653,16 +3667,26 @@ export const FIELDS = {
       // longer name sets down past the half-size floor; 80, open, at 768 and 390: the name wraps and grows upward, and the
       // chip row stays under it). The three placeholders keep Pop's 80.
       chars: { Retro: [80, 80, 14, 80, 56, 39], Lime: 80, Grunge: 80, Editorial: 80, Pop: 80, Lattice: 80, Paperback: [14, 80, 80, 80], Headliner: [33, 80, 80, 80], Backline: [67, 80, 80, 80] } },
+    // Headliner's layout-1 tagline (JP-199, 2026-12-01): the Fraunces line at the head of the hero, at every width.
+    // Emptied, it is not drawn.
+    // Caps (limits.mjs header --themes=7 --designs=0, 2026-12-01): 56 is one line over the frame's 2 / 3 / 3 (`--extra-lines=tagline`;
+    // with none over, 39, under the seed). The small line is a block field the probe does not bound by lines: 139 is the most three
+    // lines of its 360 box held over three prose samples. The act type and town hold one line each to 35 (390 binds).
+    { k: 'tagline',   l: 'Tagline', d: TAGLINE_HEADLINER, in: { Headliner: [0], '*': [] }, chars: 56,
+      hint: 'The large line at the top of the header. Left empty, it is not drawn.' },
     // Header-nav ticket (2026-11-11): layout 2 no longer prints the description
-    // under the name, so only Retro's layout 5 reads it.
+    // under the name, so only Retro's layout 5 reads it, and Headliner's layout 1 as
+    // the small line under its tagline, which its frames draw at desktop alone (JP-199).
     { k: 'subtitle',  l: 'Subtitle',         type: 'area', def: 'heroSub',
-      in: { Retro: [4], '*': [] },
-      chars: { Retro: [null, null, null, null, 104] } },
+      in: { Retro: [4], Headliner: [0], '*': [] },
+      chars: { Retro: [null, null, null, null, 104], Headliner: [139] },
+      hint: { Headliner: 'The small line under the tagline. Layout 1 draws it on desktop only. Left empty, it is not drawn.' } },
     { k: 'location',  l: 'Location',         d: 'Manchester, UK', shared: true,
       // Header-nav ticket (2026-11-11): no header layout but Retro's 6 prints it
       // any more (layouts 1–4 lost the line, layout 2 its place card and rail).
-      in: { Retro: [5], Backline: [0], '*': [] },
-      chars: { Retro: [null, null, null, null, null, 42], Backline: [31] },
+      // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202).
+      in: { Retro: [5], Headliner: [0], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, null, null, null, 42], Headliner: [35], Backline: [31] },
       hint: 'Where you are based.' },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
@@ -5276,9 +5300,6 @@ export const INLINE_OFF = {
   'Lattice.1.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Lattice.2.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Lattice.3.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
-  // Headliner's layout-1 header (the only fitted one; layouts 2–4 are placeholders until their pass) draws neither line.
-  'Headliner.0.header.kicker': 'not drawn: the layout-1 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
-  'Headliner.0.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Headliner.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   'Backline.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   // The bio's stamp (JP-178): its three texts are the stamp's svg art, which takes no click and holds no caret.

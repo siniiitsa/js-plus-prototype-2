@@ -48,7 +48,7 @@ import {
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
-  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, HEADINGS_HEADLINER, HERO_NUMERAL_HEADLINER,
+  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, HEADINGS_HEADLINER, HERO_NUMERAL_HEADLINER, TAGLINE_HEADLINER,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
   gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL, eyebrowOf, eyebrowNo,
@@ -64,7 +64,7 @@ import {
   catById, catName, navSectionsOf, themedNavLabel, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, headlinerNavFit, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, headlinerNavFit, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
@@ -967,7 +967,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // layout-3 card line is `vm.cardLine`, below.
   const own = cat === 'header' ? c : identity
   vm.kicker = own.kicker !== undefined ? own.kicker : 'DJ · Live Act'
-  vm.subtitle = cv('subtitle', DEFS.heroSub)
+  // Retro's layout 5 reads it, and Headliner's layout 1 as the hero's small line, in its frame's words (JP-199).
+  vm.subtitle = cv('subtitle', cat === 'header' ? defSeed('heroSub', T.name, d) : DEFS.heroSub)
+  // Headliner's layout-1 tagline (JP-199), the header's own: uncased, '' (not drawn) when emptied.
+  vm.tagline = cat === 'header' ? String(cv('tagline', TAGLINE_HEADLINER)).trim() : ''
   vm.location = own.location !== undefined ? own.location : 'Manchester, UK'
   // "DJ · Live Act · Manchester, UK", composed here so an emptied half drops
   // with its separator rather than leaving a bare " · ".
@@ -1225,7 +1228,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const words = vm.brand.split(/\s+/).filter(Boolean).map((w) => face(w))
     // Layout 1's name ends in the template's dot (a cell of its own, BacklineHero), which stays with the last word.
     if (T.name === 'Backline' && d === 0 && words.length) words[words.length - 1] += ttEms('.')
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), pageW)
+    // Headliner's desktop name leaves the tagline over it its room (JP-199).
+    const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM : undefined
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), pageW, tagRoom)
   }
   // `navNameFit` (the nav brand's one-line / two-line / floor fit, JP-091, JP-101,
   // JP-121) and `navFits` (the tablet header's links-or-burger sum, JP-039) are
@@ -7030,9 +7035,11 @@ function findFieldNode(root, text, key) {
         }
       } else if (key === 'badgeText') {
         pick = min.find((h) => h.el.closest('svg'))
-      } else if (key === 'releaseFormat' || key === 'soldLabel') {
+      } else if (key === 'releaseFormat' || key === 'soldLabel' || key === 'kicker' || key === 'location') {
         // Backline's ticket: `LP` is also a word of the top line above it, so
-        // the format's node is the one that prints nothing else.
+        // the format's node is the one that prints nothing else. So is the act
+        // type's and the town's: a bare `DJ` is also a word of Headliner's
+        // tagline, which stands first (JP-199). With no such node, the first.
         pick = min.find((h) => h.sq === squash(words.join('')))
       }
       if (pick) return pick.el

@@ -44,6 +44,8 @@ const PROBES = [
   { name: 'header.showRelease=hide', cats: ['header'], param: 'cj', value: { showRelease: 'hide' } },
   ...['releaseKicker', 'releaseTitle', 'releaseEdition', 'releaseFoot', 'releaseFormat', 'releaseNo']
     .map((k) => ({ name: `header.${k}`, cats: ['header'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Headliner's layout-1 tagline (JP-199); the small line under it is `header.subtitle` above.
+  { name: 'header.tagline', cats: ['header'], param: 'cj', value: { tagline: Z } },
   { name: 'header.heroCta', cats: ['header'], param: 'cj', value: { heroCta: Z } },
   // JP-059: the rest of layout 2's copy — the pill over the name, the two
   // cards under the photograph, and the bio card's pill.
