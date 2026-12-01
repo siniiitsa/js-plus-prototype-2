@@ -125,6 +125,48 @@ the published border at 1440, 768 and 390. Chrome floored Backline's 3 px `cqw` 
 (`../backline/qa-fixes.md`, session 9). Walk the arrows, a tile,
 the YouTube player (no ring) and a list with one photo.
 
+**Done 2026-12-01.** All four tickets, Headliner's layout 1; the footer's `Shows` is on every Headliner page. No field key is new.
+
+- **JP-212.** Ring `26` (`HERO_NUMERAL_HEADLINER`); bio and media heads without the stop (`HEADINGS_HEADLINER`); lead, About and small
+  print (`DEFS_HEADLINER`); `/ event` (`priceUnitSeed`); the two form hints; bare quotes (`QUOTES_HEADLINER`); the footer's `Shows`
+  (`themedNavLabel`, `footerLinksSeed`). The calendar's disc keeps the initials and the footer's monogram is untouched. Role unchanged.
+  The bio's section height, lead and About now measure within 1 px of its frames at all three widths (390: 1209.2 against 1209.22). Both heads keep the
+  frames' sizes and line counts (media: 155.5 on one line, 72, 62 on two).
+- **JP-206.** The cue and `HEADLINER_TRACK_ART` as planned. At 1440, 768 and 390 the published player rests on row 02, and Next and Prev
+  walk from it. A list with every title replaced, or of the artist's own two tracks, rests on track 1; one with only track 2 renamed
+  stays on 02. In the editor, renaming the title on the card doesn't move the card, and a photo uploaded through the sleeve shows in it.
+- **JP-209.** `SOLO` rests lit over all three cards at the three widths. The fills are as before, and a second press clears the tab.
+- **JP-207.** The published ring measures 3 screen px at all three widths (2.458 px × the desktop zoom of 1.22 at 1440; the canvas floors
+  it to 2). It follows the arrows and the tiles, is gone while the YouTube player stands, and rings slot 1 of a one-photo list.
+
+Calls:
+
+1. **JP-207: no gallery frame draws a ring**, at any width (fills, strokes, effects and opacity of every strip node, and a 3× export).
+   The block's own live ring is kept (3 px, `s.ac`, inset), now drawn at rest and on the canvas. Its width and colour are ours.
+2. **Headliner has its own `DEFS`**: its lead differs from Backline's (`based in Manchester`, `not the algorithm`). The About and the
+   small print are the same words.
+3. **Quote marks are stripped from rows 1 and 5**, the two that carried them. The frame shows one review; its wording matches row 1.
+4. **`headliner-shot-2.jpg` is deleted** (Backline's precedent). Layouts 2–4 cue track 1, so their sleeve is now shot 1's 176 px crop.
+5. **Row 02's thumbnail no longer matches the frame.** The frame gives it a stage shot (the deleted file) and shows the interview photo
+   in the sleeve only. One field feeds both, so the thumbnail is now the sleeve's crop, and rows 02 and 03 look nearly alike. This
+   follows the plan; the other choice is the frame's thumbnail with the wrong picture in the player. **For the user.**
+6. **The player's title is now fitted to its widest word** (`tracks[].wordEms`, a container round the title). It was outside the ticket,
+   but the cued `Manchester at 3am` broke inside the word at 390 (27.9 px there now; the frame's size is 29). A clamped one-word title
+   can still break before its `…`, which the ems table lacks; it takes copy typed under layout 3's cap of 21.
+7. **The cued title takes two lines**, where the frame's `Night Rain` takes one. The card's height is fixed, so the cover is shorter:
+   224.1 against 267.3 at 1440, 241.8 against 276 at 768, 255.8 against 281.9 at 390.
+8. **`pricing.tiers.name`'s cap is 31, from 32**: `/ event` is a character wider beside the name (measured 40 / 31 / 32; `unit` keeps 16).
+9. **A Headliner *Badge text* hint is new** (there was none). `TIERS_BACKLINE` and `FORM_FIELDS_BACKLINE` keep their names and are shared.
+10. **The header's links and menu don't read `themedNavLabel` yet**: that is session 2's.
+
+Noticed and left: the frame writes `Echo & the Floor`, the shared seed `Echo & The Floor`; no ticket names it.
+
+Checks (final code): `npm run build`; the digest against `a71257b`, themes 0–6 and 8 at zero rows, theme 7 changed only in the header,
+bio, media, gallery, pricing, form, testimonials and footer (media's layouts 2–4 in image URLs alone), with no layout-1 root height
+moved on the canvas; `limits.mjs --themes=7 --designs=0`, `--check` 0 failing and `--seeds` 0 over (Backline's too);
+`inline-probe` `--width 1440,768 --check` PASS; `focus-probe --prime` 0 failing at 1440 and 768; `photo-probe` `--check`, `--blank` and
+`--drop` PASS for header, bio, media and gallery. The published walk at 1440, 768 and 390 logged no errors.
+
 ## Session 2: header bar (JP-200, JP-201)
 
 Frames: `1:4481` / `1:15262` / `1:16317`. Read `notes/nav.md`, `../header-nav.md`, `../header-fit.md` and
@@ -247,7 +289,7 @@ Each session runs the items for what it touched, from `source/`; the sweep runs 
 | JP-204 | Fixed; both texts are editable. |
 | JP-205 | Fixed. The count follows the track list; the words are editable. |
 | JP-206 | Fixed for the sample list: track 02 is cued. The published timeline reads 00:00 until a track plays. The title is the cued track's; the frame's "Night Rain" doesn't match its own lit row. A list with every title replaced starts on track 1. |
-| JP-207 | Fixed. |
+| JP-207 | Fixed. No gallery frame draws a ring, so its width and colour are ours. |
 | JP-208 | Fixed: a per-gig *Sold out* setting. The sample gigs have no ticket links, so no Tickets button is published until links are added. |
 | JP-209 | Fixed for the sample packages. A tab rests lit only when it hides nothing. |
 | JP-210 | Fixed. The sample Social names have no addresses, so they are plain text until addresses are added. |

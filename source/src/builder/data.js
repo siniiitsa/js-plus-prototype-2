@@ -1267,6 +1267,10 @@ export const CATS = [
 export const catById = (id) => CATS.find((c) => c.id === id)
 export const catName = (id) => catById(id)?.name ?? id
 export const navLabel = (id) => catById(id)?.nav ?? catName(id)
+// The same word where a template's frames use another one: Headliner calls the map `Shows` (JP-212, user call,
+// 2026-12-01), where the shared word is `Shows/Coverage`. On every Headliner page, whatever the header's layout, so a
+// menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`).
+export const themedNavLabel = (themeName, id) => (themeName === 'Headliner' && id === 'map' ? 'Shows' : navLabel(id))
 
 /* ------------------------------------------------------------------ *
  * §4.3a Nav targets.
@@ -2548,19 +2552,20 @@ export const TIERS_1 = TIERS.map((t, i) => ({ ...t, tags: ['Private Event', 'Clu
 // (plans/lattice/layout-1.md, session 0), and its chips read Solo / Trio / Band.
 export const limeTreeTheme = (themeName) =>
   themeName === 'Lime' || themeName === 'Grunge' || themeName === 'Editorial' || themeName === 'Pop'
-// Backline's layout 1 (JP-186, user call, 2026-11-27): its frame lights SOLO over all
-// three cards, so the Festival Set takes Solo too and the lit tab hides nothing at
-// rest (`vm.tierRest`). The tags alone move, as TIERS_1's and TIERS_3's do.
+// Backline's layout 1 (JP-186, user call, 2026-11-27) and Headliner's (JP-209): their
+// frames light SOLO over all three cards, so the Festival Set takes Solo too and the lit
+// tab hides nothing at rest (`vm.tierRest`). The tags alone move, as TIERS_1's and
+// TIERS_3's do.
 export const TIERS_BACKLINE = TIERS.map((t, i) => (i === 2 ? { ...t, tags: 'Solo, Trio, Band' } : t))
 // The packages an absent `tiers` key stands for, by template and design (`d`,
 // `arch % designCount`): layout 3's frames' Duo on every template (JP-070),
 // layout 1's frames' three occasions under Lime, Grunge, Editorial and Pop
-// (JP-089; Pop's frame's row 964:58630), TIERS_BACKLINE at Backline's layout 1
-// (JP-186), and TIERS everywhere else.
+// (JP-089; Pop's frame's row 964:58630), TIERS_BACKLINE at Backline's and
+// Headliner's layout 1 (JP-186, JP-209), and TIERS everywhere else.
 export const tiersSeed = (themeName, d) =>
   d === 2 ? TIERS_3
     : d === 0 && limeTreeTheme(themeName) ? TIERS_1
-      : d === 0 && themeName === 'Backline' ? TIERS_BACKLINE : TIERS
+      : d === 0 && (themeName === 'Backline' || themeName === 'Headliner') ? TIERS_BACKLINE : TIERS
 
 // Every key a package row carries — what `blankRow()` asks of it. A row is
 // blank only when all five are, whichever of them a layout prints. The
@@ -2572,6 +2577,9 @@ export const TIER_KEYS = ['name', 'price', 'tags', 'blurb', 'feats']
 // The suffix beside every card's price. A field rather than the literal the
 // frame draws, because /event is one booking model among several.
 export const PRICE_UNIT = '/event'
+// Headliner's layout 1 spaces it, as its frame does (JP-212, 1:5080).
+export const PRICE_UNIT_HEADLINER = '/ event'
+export const priceUnitSeed = (themeName, d) => (themeName === 'Headliner' && d === 0 ? PRICE_UNIT_HEADLINER : PRICE_UNIT)
 
 // The reviews the testimonials card pages through, in the row shape QuotesField
 // edits — the GIGS and TIERS case, so its seed needs no dressing. `when` is the
@@ -2594,9 +2602,12 @@ export const QUOTES = [
 // Backline's layout 1 sets its frame's curly marks (JP-192, 1:6810), on the rows that
 // carry straight ones; a row with no marks gains none.
 export const QUOTES_BACKLINE = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"/, '“').replace(/"$/, '”') }))
+// Headliner's layout 1 sets no marks at all (JP-212, 1:5463): the frame's big maroon `“` is the quote's mark.
+export const QUOTES_HEADLINER = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"|"$/g, '') }))
 // The reviews an absent `quotes` key stands for, `tiersSeed`'s shape: sectionVm and
 // the panel's seed both call it.
-export const quotesSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ? QUOTES_BACKLINE : QUOTES)
+export const quotesSeed = (themeName, d) => (
+  d !== 0 ? QUOTES : themeName === 'Backline' ? QUOTES_BACKLINE : themeName === 'Headliner' ? QUOTES_HEADLINER : QUOTES)
 // What `blankRow()` asks of a QuotesField row (the JP-051 sweep).
 export const QUOTE_KEYS = ['quote', 'who', 'role', 'when']
 
@@ -2877,17 +2888,19 @@ export const FORM_FIELDS_CARD = [
   { label: 'Event type', placeholder: 'Wedding, party…', kind: 'text' },
   { label: 'Your email', placeholder: 'you@email.com',   kind: 'email' },
 ]
-// Backline's layout 1 types the date and guests hints as its frame does (JP-192, 1:6725).
+// Backline's layout 1 types the date and guests hints as its frame does (JP-192, 1:6725),
+// and Headliner's frame types the same two (JP-212, 1:5385).
 export const FORM_FIELDS_BACKLINE = FORM_FIELDS.map((f) => (
   f.kind === 'date' ? { ...f, placeholder: 'DD / MM / YYYY' }
     : f.kind === 'number' ? { ...f, placeholder: 'Approx.' } : f))
 // The boxes an absent `fields` key stands for, by template and design: layout 4's five
-// (JP-054), layouts 2 and 3's card (JP-070), Backline's own at its layout 1, and
-// FORM_FIELDS everywhere else. sectionVm and the panel's seed both call it.
+// (JP-054), layouts 2 and 3's card (JP-070), FORM_FIELDS_BACKLINE at Backline's and
+// Headliner's layout 1, and FORM_FIELDS everywhere else. sectionVm and the panel's seed
+// both call it.
 export const formFieldsSeed = (themeName, d) =>
   d === 3 ? FORM_FIELDS_4
     : d === 1 || d === 2 ? FORM_FIELDS_CARD
-      : themeName === 'Backline' ? FORM_FIELDS_BACKLINE : FORM_FIELDS
+      : themeName === 'Backline' || themeName === 'Headliner' ? FORM_FIELDS_BACKLINE : FORM_FIELDS
 // What `blankRow()` asks of a box (JP-051): the two strings it can print. Not
 // `kind`, which is a select that always holds a value, so asking it too would
 // make no row blank. A box with only a placeholder is still a box; in layouts
@@ -2936,6 +2949,10 @@ export const FORM_MSG_LABEL = 'Message'
 // draw these eight, and a ninth would unbalance the two columns of four.
 export const FOOTER_LINKS = ['bio', 'media', 'gallery', 'repertoire', 'map', 'pricing', 'form', 'testimonials']
   .map((to) => ({ label: navLabel(to), to }))
+// The rows an absent `links` key stands for: FOOTER_LINKS in the template's own words (`themedNavLabel`). The footer
+// has one design, so this is every Headliner page. sectionVm and `repeaterRows` both call it.
+const FOOTER_LINKS_HEADLINER = FOOTER_LINKS.map((r) => ({ ...r, label: themedNavLabel('Headliner', r.to) }))
+export const footerLinksSeed = (themeName) => (themeName === 'Headliner' ? FOOTER_LINKS_HEADLINER : FOOTER_LINKS)
 // Backline's layout-1 footer (JP-189, JP-190, call 1 A reopened, 2026-11-27): the frame's three column heads, its Social column
 // and its guest list. The first two heads stand over the two derived columns (`vm.footerCols`). Uncased (the frame's capitals are CSS).
 export const FOOTER_HEADS_BACKLINE = { exploreLabel: 'Explore', moreLabel: 'More', socialLabel: 'Social' }
@@ -3018,9 +3035,17 @@ const DEFS_BACKLINE = {
   bioP2:      'House, disco, soul and 80s. Weddings, clubs, private parties and the odd festival main stage.',
   pricingSub: 'Prices may vary by date, location and length of set.',
 }
+// Headliner's layout 1 prints its own frames' words (JP-212): 1:4627 (the lead, About) and 1:5067 (the small
+// print). Its lead is not Backline's: `based in Manchester`, `not the algorithm`.
+const DEFS_HEADLINER = {
+  bioP1:      'DJ and selector based in Manchester. Five years of reading rooms — chosen by the room, not the algorithm.',
+  bioP2:      'House, disco, soul and 80s. Weddings, clubs, private parties and the odd festival main stage.',
+  pricingSub: 'Prices may vary by date, location and length of set.',
+}
+const DEFS_BY_THEME = { Backline: DEFS_BACKLINE, Headliner: DEFS_HEADLINER }
 // A DEFS seed by template and design: sectionVm and fieldSeed both call it.
 export const defSeed = (key, themeName, d) =>
-  (themeName === 'Backline' && d === 0 ? DEFS_BACKLINE[key] : undefined) ?? DEFS[key]
+  (d === 0 ? DEFS_BY_THEME[themeName]?.[key] : undefined) ?? DEFS[key]
 
 // §10.2 scheduler — the date the calendar is cued to, and the time its enquiry
 // line prints. One date does both jobs: CAL_OPEN names the month the grid opens
@@ -3242,6 +3267,11 @@ export const PRICING_ROW_CTA = 'Start Enquiry'
 export const PRICING_ROW_CTA_3 = 'Book'
 // Paperback's layout-1 cards draw the frame's `Book this set` (1:3028), seeded as that; Headliner's (1:5117) draw the same words.
 export const PRICING_ROW_CTA_PAPERBACK = 'Book this set'
+// Headliner's layout-1 bio and media heads carry no full stop (JP-212, 1:4627 · 1:4650), where the shared seeds do.
+export const HEADINGS_HEADLINER = { bio: 'Reads the room', media: 'Five worth your ear' }
+// The number in Headliner's layout-1 hero ring (JP-212, user call, 2026-12-01): the frame's, until typed over. The
+// calendar's disc stays the artist's initials, and the footer's square its own letters.
+export const HERO_NUMERAL_HEADLINER = '26'
 // Headliner's layout-1 head is the frame's `Pick your night's set` (1:5076), where the shared seed is the Retro / Lime sentence.
 export const PRICING_HEADING_HEADLINER = "Pick your night's set"
 // Backline's layout-1 head is the frame's three lines with their full stop (1:6322); its Book pill's `Book this set` is Paperback's and Headliner's seed.
@@ -3628,10 +3658,12 @@ export const FIELDS = {
       in: { Retro: [0, 1, 3, 4, 5], Lime: [3], Grunge: [0, 3], Editorial: [3], Pop: [0, 3], Lattice: [3], Paperback: [0, 3], Headliner: [0, 3], Backline: [3] },
       chars: { Retro: 19, Lime: [null, null, null, 13], Grunge: [14, null, null, 14], Editorial: [null, null, null, 10],
         Pop: [12, null, null, 10], Lattice: [null, null, null, 13], Paperback: [12, null, null, 10],
-        // Headliner layout 1 prints the ringed numeral ("26" in the frame, the artist's initials until typed over) inside a
+        // Headliner layout 1 prints the ringed numeral (the frame's "26" until typed over, JP-212) inside a
         // 96 / 96 / 56 px hole: three characters, the third setting the numeral at 0.72 (three capital Ws are 72 px in the
         // 56 hole at full size at 390; the probe's three-letter sentinel needs the third seat too).
-        Headliner: [3, null, null, 14] } },
+        Headliner: [3, null, null, 14] },
+      hint: { Headliner: 'Layout 1 sets this number in the hero’s ring: “26” until you type your own, three characters at most. '
+        + 'Layout 4’s badge prints your name until then.' } },
     { k: 'navMode',   l: 'Menu style', type: 'select', d: 'sections', opts: [
       { v: 'sections', l: 'Follow my sections' },
       { v: 'minimal',  l: 'Minimal (Music · Gigs · About)' },
@@ -3919,8 +3951,9 @@ export const FIELDS = {
           Lattice: [16, 16, 30, 18],
           // Paperback layout 1 measured 29 (desktop 37, tablet 29, mobile 30); the rest Pop's.
           Paperback: [29, 16, 26, 18],
-          // Headliner layout 1 measured 32 (desktop 41, tablet 32, mobile 32: a second line of the name); layouts 2-4 Grunge's.
-          Headliner: [32, 34, 51, 25],
+          // Headliner layout 1 measured 31 (desktop 40, tablet 31, mobile 32: a second line of the name beside the `/ event`
+          // unit, JP-212, whose space cost one character); layouts 2-4 Grunge's.
+          Headliner: [31, 34, 51, 25],
           // Backline layout 1 measured 25 (desktop 39, tablet 25, mobile 25: one line after `Admit one · ` and beside `No. 001`, JP-185; 43 while the name stood alone); the rest Pop's.
           Backline: [25, 16, 30, 18] },
         // `num` is the first number run, the big numeral: a price of digits alone
@@ -4912,14 +4945,14 @@ export const HEADING_4 = {
 // map's coverage joined with JP-105 (mapRadiusSeed). Layouts 3 and 4's heads
 // come ahead of the song count, which sectionVm's later assignment says the
 // other way round (JP-070, JP-081).
-// The artist's initials, at most two: the placeholder discs' letters, and Headliner layout 1's ringed numeral.
+// The artist's initials, at most two: the placeholder discs' letters, and the Headliner calendar's disc.
 export const initialsOf = (name) =>
   String(name).trim().split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase()
 
 export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email }) {
   const songs = Array.isArray(c.songs) ? c.songs : SONGS
   // Headliner's layout-1 hero rings a numeral where the others ring the name (plans/headliner/layout-1.md, section 1).
-  if (f.k === 'badgeText' && cat === 'header' && themeName === 'Headliner' && design === 0) return initialsOf(artistName)
+  if (f.k === 'badgeText' && cat === 'header' && themeName === 'Headliner' && design === 0) return HERO_NUMERAL_HEADLINER
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
     : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
@@ -4928,6 +4961,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'heading' && cat === 'form' && design === 2 ? formHeading3(artistName)
     : f.k === 'heading' && design === 2 && HEADING_3[cat] ? HEADING_3[cat]
     : f.k === 'heading' && design === 3 && HEADING_4[cat] ? HEADING_4[cat]
+    : f.k === 'heading' && design === 0 && themeName === 'Headliner' && HEADINGS_HEADLINER[cat] ? HEADINGS_HEADLINER[cat]
+    : f.k === 'unit' && cat === 'pricing' ? priceUnitSeed(themeName, design)
     : f.k === 'heading' && cat === 'calendar' && design === 0 && themeName === 'Headliner' ? CAL_HEADING_HEADLINER
     : f.k === 'heading' && cat === 'calendar' && design === 0 && themeName === 'Backline' ? CAL_HEADING_BACKLINE
     : f.k === 'heading' && cat === 'calendar' && design === 0 && limeTreeTheme(themeName) ? CAL_HEADING_1

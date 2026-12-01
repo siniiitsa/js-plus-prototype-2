@@ -108,7 +108,6 @@ import headlinerAvatar from './photos/headliner-avatar.jpg'
 import headlinerBio from './photos/headliner-bio.jpg'
 import headlinerCover from './photos/headliner-cover.jpg'
 import headlinerShot1 from './photos/headliner-shot-1.jpg'
-import headlinerShot2 from './photos/headliner-shot-2.jpg'
 import headlinerShot3 from './photos/headliner-shot-3.jpg'
 import headlinerShot4 from './photos/headliner-shot-4.jpg'
 import headlinerShot5 from './photos/headliner-shot-5.jpg'
@@ -358,18 +357,18 @@ export const PAPERBACK_VIEWER = paperbackViewer
 
 // Headliner's layout-1 frames (1:4478 · 1:15259 · 1:16314, JustPay — Batch 2, "Headliner Structured — Claude
 // Design") are an eighth shoot: a performer with orange-red hair, tinted sunglasses and a navy-orange-cream
-// jacket on an orange and maroon set, twelve photographs here (plans/headliner/layout-1.md, *Settled in
+// jacket on an orange and maroon set, eleven photographs here (plans/headliner/layout-1.md, *Settled in
 // session 0*), none of them in Retro's, Pop's, Lattice's or Paperback's. The hero (1536 wide in the frame; it
 // is clipped to a slanted parallelogram in markup, so the picture is imported whole), the avatar, the bio's
 // portrait on its orange ground, the media player's large cover (`headlinerCover`), the gallery's
-// seven thumbnails (`headlinerShot1`..`7`, which are also the media list's five row covers, in order: the
-// frames re-crop them at 56 px) and the gallery viewer's own (`headlinerViewer`, the singing shot, none of the
+// thumbnails (`headlinerShot1` and `3`..`7`, of which 1 and 3-5 are also media row covers, which the frames
+// re-crop at 56 px) and the gallery viewer's own (`headlinerViewer`, the singing shot, none of the
 // seven). The form's avatar is the avatar. The footer draws no photograph. Re-encoded with `sips`: the hero
 // 1440 px q55, the rest at their frames' sizes (146-656 px), 485 KB in all.
 //
 // The gallery strip stands the viewer's picture in its second slot, as Paperback's does: the viewer can only show a
-// slot (plans/headliner/layout-1.md, section 4 settles whether it is the second or the first). `headlinerShot2`
-// stays the media's second row cover.
+// slot (plans/headliner/layout-1.md, section 4 settles whether it is the second or the first). The frame's second
+// thumbnail is therefore not drawn here.
 export const HEADLINER_PHOTOS = {
   header: headlinerHero,
   bio: headlinerBio,
@@ -380,12 +379,12 @@ export const HEADLINER_PHOTOS = {
   pricing: REVIEWERS,
 }
 // The media player's large cover (the frame's `Night Rain` picture, none of the five rows'). The player has no cover field of
-// its own (it shows the cued track's art, and the canvas cues track one), and the 176 px row crops would be a soft 378 px
-// sleeve, so section 3 seeds the cover as **track one's art**: the player draws the frame's picture at full size and row one's
-// 56 px thumbnail is its centre crop (the frame's is shot 1, a different frame of the same session; the gallery's first
-// thumbnail keeps shot 1). Rows 2-5 are shots 2-5 in order, as the frame's.
+// its own (it shows the cued track's art, and layout 1 cues track two, JP-206), and the 176 px row crops would be a soft 378 px
+// sleeve, so the cover is seeded as **track two's art**: the player draws the frame's picture at full size and row two's
+// 56 px thumbnail is its centre crop (the frame's is its shot 2, which no file here holds any more). The other rows are shots
+// 1 and 3-5, as the frame's. Layouts 2-4, the placeholders, cue track one, so their sleeve is that row's 176 px crop.
 export const HEADLINER_COVER = headlinerCover
-export const HEADLINER_TRACK_ART = [HEADLINER_COVER, headlinerShot2, headlinerShot3, headlinerShot4, headlinerShot5]
+export const HEADLINER_TRACK_ART = [headlinerShot1, HEADLINER_COVER, headlinerShot3, headlinerShot4, headlinerShot5]
 export const HEADLINER_VIEWER = headlinerViewer
 
 // Backline's layout-1 frames (1:5543 · 1:5665 · 1:5736 · 1:5934 · 1:6725 and their narrow masters, JustPay — Batch 2,

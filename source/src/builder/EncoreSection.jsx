@@ -7998,9 +7998,10 @@ function PaperbackMedia({ s, m }) {
 // 694.39 of content in a 1057 box (181.3 above and below), so the desktop child holds `minHeight` and centres, which is the
 // frame's number and grows when the artist adds tracks. Not drawn (the standing removals, call 1 of session 0): `TOP TRACKS`
 // and `5 / 5 FEATURED`. Their seat stays as padding at 390 (the head box is the frame's 201.09), as the bio's convention.
-// Named departures: the marked row is the player's track (`at`), not the frame's row 02, and the player names the cued
-// track, not the frame's *Night Rain* (Lattice's rule); the row number is the place (`1`), not `t.n`; the running time is drawn
-// only while it differs from the subtitle (a stored list's `sub` is the whole line).
+// The marked row is the player's track (`at`), which rests on row 02 as the frame's does while the list is the sample one
+// (`vm.mediaCue`, JP-206). Named departures: the player names the cued track, not the frame's *Night Rain*, which matches no
+// row; the row number is the place (`1`), not `t.n`; the running time is drawn only while it differs from the subtitle (a
+// stored list's `sub` is the whole line).
 const HEADLINER_MEDIA = {
   desktop: { fw: 1440, top: 96, minH: 1057, side: 48.96, headH: 152.39, h2: 155.52, cols: [884.047, 426.016, 32.015], contentW: 1342.08, card: 426.016, rowH: 85, numW: 34, gap: 16, art: 56, rowT: 22, rowTLh: 26, t: 44, artistTop: 9 },
   tablet: { fw: 768, top: 77, side: 26.11, headH: 70.55, h2: 72, card: 426, contentW: 715.766, rowH: 85, numW: 34, gap: 16, art: 56, rowT: 22, rowTLh: 26, t: 35, artistTop: 7 },
@@ -8018,6 +8019,7 @@ function HeadlinerMedia({ s, m }) {
   const black = s.activeFg               // the head's and the card's #020202
   const anton = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: size, lineHeight: lh, letterSpacing: '0.02em', textTransform: 'uppercase', ...extra })
   const ems = s.titleWordEms
+  const trackEms = s.tracks[at]?.wordEms
 
   const h2 = s.title ? (
     <h2 style={{
@@ -8087,7 +8089,14 @@ function HeadlinerMedia({ s, m }) {
       {/* The transport stands on the row's foot (the frame's offsets 17.11 / 8.3 / 2.39 are the row less the 44), not its middle. */}
       <div style={row(u(16), { justifyContent: 'space-between', alignItems: 'flex-end' })}>
         <div style={col(0, { flex: 1, minWidth: 0 })}>
-          <span style={{ fontFamily: s.display, fontWeight: 400, fontSize: u(P.t), lineHeight: 0.98, letterSpacing: '-0.005em', textTransform: 'uppercase', color: cream, overflowWrap: 'anywhere' }}>{now.track}</span>
+          {/* The wrapper carries the frame's size and is the title's own container, so a word wider than the column shrinks the type
+              to fit it rather than break (JP-206). `overflowWrap` is the last resort. */}
+          <span style={{ display: 'block', containerType: 'inline-size', fontSize: u(P.t), lineHeight: 0.98 }}>
+            <span style={{
+              display: 'block', fontFamily: s.display, fontWeight: 400, lineHeight: 0.98, letterSpacing: '-0.005em', textTransform: 'uppercase', color: cream,
+              fontSize: trackEms ? `min(1em, calc(100cqi / ${trackEms}))` : '1em', overflowWrap: 'anywhere',
+            }}>{now.track}</span>
+          </span>
           {/* The frame's artist line is an 18 box whose 14.7 text starts 9 (7 narrow) down, so it overhangs the block's foot by 5.7 (3.7). */}
           <span style={anton(u(14), u(14.7), {
             color: s.text1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
@@ -8431,8 +8440,8 @@ function Media({ s }) {
   // media keys cannot leave the button lying.
   //
   // `cur` starts at null, meaning nothing has been chosen yet. The player rests on
-  // `vm.mediaCue` until then — track one, or track two on Backline's sample list
-  // (JP-180) — derived each render and never stored.
+  // `vm.mediaCue` until then — track one, or track two on Backline's and
+  // Headliner's sample list (JP-180, JP-206) — derived each render and never stored.
   // The card shows that track either way — it is the one the player is cued to — but
   // nothing is *marked as playing* until the visitor picks, and the clock does
   // not start until then. Test `cur !== null`: `null >= 0` is true.
@@ -12964,8 +12973,8 @@ function Pricing({ s }) {
   // -1 is "no chip lit, every package on show", the row's rest (JP-089): the
   // row carries no All, so a press on the lit chip puts it back. Layout 2,
   // which picks one package rather than filtering, floors it at 0. Until the
-  // first press the chip is `vm.tierRest`: -1, or 0 where Backline's layout 1
-  // rests on a lit tab that hides nothing (JP-186). It is resolved here, once, so
+  // first press the chip is `vm.tierRest`: -1, or 0 where Backline's or Headliner's
+  // layout 1 rests on a lit tab that hides nothing (JP-186, JP-209). It is resolved here, once, so
   // no reader below meets the untouched null (`Math.min(null, n)` is 0).
   const [pressed, setChip] = useState(null)
   const chip = pressed ?? s.tierRest
@@ -12994,7 +13003,8 @@ function Pricing({ s }) {
     // tag they delete can leave `chip` past the end of it. -1 lights nothing
     // and filters nothing. The canvas pins the rest, `vm.tierRest`: every package
     // on show, the frames' three cards (their lit Club Night is not drawn,
-    // JP-089; Backline's lit Solo is, since every package carries it, JP-186).
+    // JP-089; Backline's and Headliner's lit Solo is, since every package
+    // carries it, JP-186, JP-209).
     // A row too short to draw is -1, or a republish down to one tag would leave a
     // filter on that nothing on the page can clear.
     const active = s.tierChips.length > 1 ? Math.min(s.live ? chip : s.tierRest, s.tierChips.length - 1) : -1
@@ -18872,8 +18882,8 @@ function PaperbackGallery({ s, g }) {
 // at 1440 (540.516 and 655.047 on a 146.5 gutter, 48.96 in), one column at 768 and 390 (a 36 / 28 gap between the head and the viewer).
 // The frame's top and foot are 96 / 77 / 58 and its content the taller column's (the rows, 657.25), so nothing is centred in a taller box.
 // Not drawn (the standing removals): the eyebrow `Media` is `kicker`, seeded empty, so it is drawn only when typed (its dash goes with it);
-// its 37.75 seat stays as padding. The frame has no credit line, so `railLabel` is not read here. The canvas draws no marked tile (the frame
-// rings none; Lattice's rule): a visitor's own pick rings its tile in 3 px of the orange, live only.
+// its 37.75 seat stays as padding. The frame has no credit line, so `railLabel` is not read here. The tile of the photograph in the viewer is
+// ringed in 3 px of the orange, on the canvas and at rest too (JP-207). No master draws a ring, so its width and colour are ours.
 const HEADLINER_GALLERY = {
   desktop: { fw: 1440, top: 96, side: 48.96, cols: [540.516, 655.047], gutter: 146.5, h2: 129.6, rowH: 85.625, rowT: 64, padT: 13.84, padB: 9.985, iconT: 19.81 },
   tablet: { fw: 768, top: 77, side: 26.11, gutter: 36, h2: 80, rowH: 69.469, rowT: 48, padT: 12.88, padB: 9.989, iconT: 11.73 },
@@ -19013,7 +19023,8 @@ function HeadlinerGallery({ s, g }) {
           <span style={{ position: 'absolute', inset: 0 }}>
             <Photo s={s} slot={`images:${i}`} initialsSize={12} src={s.images[i]} ink={black} />
           </span>
-          {i === marked && <span aria-hidden style={{ position: 'absolute', inset: 0, boxSizing: 'border-box', border: `${u(3)} solid ${orange}`, pointerEvents: 'none' }} />}
+          {/* 3.01, not 3: Chrome floors a `cqw` border that lands a hair under 3 px to 2 (Backline's QA round 2). */}
+          {i === marked && <span aria-hidden style={{ position: 'absolute', inset: 0, boxSizing: 'border-box', border: `${u(3.01)} solid ${orange}`, pointerEvents: 'none' }} />}
         </span>
       ))}
     </div>
@@ -19805,11 +19816,11 @@ function Gallery({ s }) {
     }
 
     // Headliner's layout-1 gallery is a block of its own (HeadlinerGallery), after the seam. The canvas opens the viewer on the second slot (the
-    // seed's second photograph is the frame's viewer picture, Paperback's shape) and rings no tile; a visitor's pick rings its own.
+    // seed's second photograph is the frame's viewer picture, Paperback's shape), and the tile of the photograph in the viewer is ringed, at rest
+    // too (JP-207); no tile is while the YouTube player stands there.
     if (s.headliner) {
-      const picked = s.live && pick >= 0
-      const at = picked ? pick : s.images.length > 1 ? 1 : 0
-      return <HeadlinerGallery s={s} g={{ at, marked: picked && !video ? pick : -1, strip, go, srcRows, srcAct, video, player }} />
+      const at = s.live && pick >= 0 ? pick : s.images.length > 1 ? 1 : 0
+      return <HeadlinerGallery s={s} g={{ at, marked: video ? -1 : at, strip, go, srcRows, srcAct, video, player }} />
     }
 
     // Lattice's layout-1 gallery is a block of its own (LatticeGallery), after the seam. It opens on

@@ -225,7 +225,7 @@ function seedRows(cat, f, themeName, design) {
     }
     case 'tiers': return D.tiersSeed(themeName, design)
     case 'quotes': return D.quotesSeed(themeName, design)
-    case 'links': return D.FOOTER_LINKS
+    case 'links': return D.footerLinksSeed(themeName)
     case 'socials': return D.FOOTER_SOCIALS
     case 'slots': return D.CAL_SLOTS
     case 'stats': return D.MAP_STATS_4
@@ -852,7 +852,8 @@ if (flag('seed-list')) {
     for (let d = 0; d < n; d++) for (const f of D.FIELDS[cat]) {
       add(D.fieldSeed({ cat, f, themeName: t.name, design: d, artistName: 'Kai Mercer', email: D.FORM_EMAIL }))
     }
-    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d)])
+    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d), D.quotesSeed(t.name, d), D.formFieldsSeed(t.name, d),
+      D.footerLinksSeed(t.name)])
   }
   add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
     D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.repSetsOf({}), D.TRACKS, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS])

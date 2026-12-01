@@ -48,14 +48,14 @@ import {
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
-  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, PRICE_UNIT, quotesSeed, defSeed,
+  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, HEADINGS_HEADLINER, HERO_NUMERAL_HEADLINER,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
   gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL, eyebrowOf, eyebrowNo,
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  FOOTER_LINKS, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
+  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -1028,8 +1028,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // (sealCap, data.js), so a long name never sets its two copies over each
   // other; Badge text is capped to the same fit in the panel.
   vm.badgeText = c.badgeText !== undefined ? c.badgeText
-    // Headliner's layout-1 ring holds a numeral, not the name (fieldSeed mirrors it): the artist's initials until typed over.
-    : T.name === 'Headliner' && cat === 'header' && d === 0 ? initials
+    // Headliner's layout-1 ring holds a numeral, not the name (fieldSeed mirrors it): the frame's until typed over (JP-212).
+    : T.name === 'Headliner' && cat === 'header' && d === 0 ? HERO_NUMERAL_HEADLINER
     : clamp ? clampCapped(name, sealCap(cat, theme.name, d)) : name
   vm.navMode = cv('navMode', cat === 'header' ? navModeDefault(T.name, d) : 'sections')
   vm.align = cv('align', 'left')
@@ -1388,14 +1388,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     }))
   }
   vm.tracks3 = vm.tracks.slice(0, 3)
-  // The track the player rests on: the second on Backline's layout 1, as its frame
-  // lights row 02 (JP-180), while the list is still the sample one — absent, or stored
+  // The track the player rests on: the second on Backline's and Headliner's layout 1, as
+  // their frames light row 02 (JP-180, JP-206), while the list is still the sample one — absent, or stored
   // with at least one sample title still in its own row (user call, 2026-11-27). Not
   // "absent" alone: the first rename or photo stores the whole list, and the card would
   // jump to track one under the artist's hands. A list with every title replaced rests
   // on track one. `Media` reads it while the visitor has chosen nothing.
   const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === TRACKS[i]?.[0])
-  vm.mediaCue = cat === 'media' && T.name === 'Backline' && d === 0 && sampleList ? 1 : 0
+  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Headliner') && d === 0 && sampleList ? 1 : 0
 
   // video — the artist's YouTube links, which layouts 2 and 4 both play
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
@@ -1452,7 +1452,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.pricingSub = cv('sub', defSeed('pricingSub', T.name, d))
   // §10.2 sets the small print in a warm grey well above `muted`'s 64%.
   vm.pricingSubFg = rgba(tx, 0.46)
-  vm.tierUnit = cv('unit', PRICE_UNIT)
+  vm.tierUnit = cv('unit', priceUnitSeed(T.name, d))
   // §10.2 layout 4 is the one design that prints no unit *after* its price: its
   // frame heads the price column with the kind of thing being sold instead
   // (SET / PROJECT), which is what the unit already names. So the same field is
@@ -1614,11 +1614,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // and every package on show, and a second press on the lit chip clears it.
   // The repertoire's row keeps its All, which its frames draw.
   vm.tierChips = repChips(tierList).slice(1).map((ch) => ({ ...ch, label: cased(ch.label) }))
-  // The chip lit at rest, -1 for none (JP-089). Backline's layout 1 rests on the first
-  // chip, as its frame does, but only while every package carries that tag, so a lit
-  // tab never hides one (JP-186, user call, 2026-11-27, amending JP-089 for Backline).
+  // The chip lit at rest, -1 for none (JP-089). Backline's and Headliner's layout 1 rest
+  // on the first chip, as their frames do, but only while every package carries that tag,
+  // so a lit tab never hides one (JP-186, user call, 2026-11-27, amending JP-089 for
+  // Backline; JP-209 for Headliner).
   const restTag = vm.tierChips[0]?.tag.toLowerCase()
-  vm.tierRest = cat === 'pricing' && T.name === 'Backline' && d === 0 && vm.tierChips.length > 1
+  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Headliner') && d === 0 && vm.tierChips.length > 1
     && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
@@ -1674,6 +1675,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // head. EditPanel mirrors it. Lattice's layout 1 (widened to `limeTree`) keeps TITLES.calendar,
   // "Availability": its frames set that word as the `[ 007 ]` eyebrow's own, and `heading` is its seat.
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Headliner') vm.title = cased(PRICING_HEADING_HEADLINER)
+  // Headliner's layout-1 bio and media heads are the frames' words with no full stop (JP-212; fieldSeed mirrors them).
+  if (d === 0 && c.heading === undefined && T.name === 'Headliner' && HEADINGS_HEADLINER[cat]) vm.title = cased(HEADINGS_HEADLINER[cat])
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
@@ -1717,6 +1720,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // repertoire's count (`240 SONGS`: its widest word, against the room the head box leaves it); the map's town is the widest word against the room the pill leaves, and the pricing's head the same against the room the tabs leave.
   if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005))).toFixed(3)
+  }
+  // The player card's title stands beside the transport, in a column 134 wide at 390, so it is fitted to its widest word by
+  // the same rule (JP-206: the cued track is now the second, whose `Manchester` broke inside the word there).
+  if (T.name === 'Headliner' && cat === 'media' && d === 0) {
+    vm.tracks = vm.tracks.map((t) => ({
+      ...t, wordEms: +Math.max(0, ...String(t.name).split(/\s+/).map((w) => antonEms(w, -0.005))).toFixed(3),
+    }))
   }
   // Backline's layout-1 bio statement is TT2020 turned a quarter turn in a 600 measure (the polaroid's height), fitted to its widest word in the
   // face's ems (`ttEms`: monospaced, so a character count) at the frames' -0.045em tracking, the header's rule.
@@ -2647,7 +2657,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // A row with neither a label nor an address prints nothing to click, so it is
   // dropped on both surfaces, before the halving below (`blankRow()`, the
   // JP-051 sweep) — unlike a missing section, which the canvas keeps.
-  const linkRows = (Array.isArray(c.links) ? c.links : FOOTER_LINKS).filter((r) => !blankRow(r, LINK_KEYS))
+  const linkRows = (Array.isArray(c.links) ? c.links : footerLinksSeed(T.name)).filter((r) => !blankRow(r, LINK_KEYS))
   vm.footerLinks = linkRows.flatMap((r) => {
     // No target reads as 'none', which is what LinksField's select shows for it.
     const to = String(r?.to ?? '').trim() || 'none'
@@ -7144,7 +7154,7 @@ function repeaterRows(sec, k, themeName) {
     // formFieldsSeed() and quotesSeed() are what sectionVm calls too.
     case 'fields': return formFieldsSeed(themeName, design)
     case 'quotes': return quotesSeed(themeName, design)
-    case 'links': return FOOTER_LINKS
+    case 'links': return footerLinksSeed(themeName)
     case 'socials': return FOOTER_SOCIALS
     // CAL_SLOTS carries `after` (a day offset), which a rewrite keeps (JP-123).
     case 'slots': return CAL_SLOTS
