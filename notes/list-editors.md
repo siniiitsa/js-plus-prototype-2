@@ -231,7 +231,7 @@ both read (`videosVal` is the steps' one-liner). Three things it does that no ot
   emptied title stays empty. Answers are held for the session in a module map (`OEMBED`), so a link pasted
   back, or a panel opened again, takes them without a request; a failed lookup is retried on a remount.
 
-## SocialsField (the footer's Social column, Backline's layout 1, JP-189, 2026-11-30)
+## SocialsField (the footer's Social column, Backline's and Headliner's layout 1: JP-189, 2026-11-30; JP-210, 2026-12-01)
 
 The twelfth repeater: `c.socials` is `[{ label, url }]`, LinksField's row less its target, seeded `FOOTER_SOCIALS` (four names, no addresses),
 which `sectionVm`, `repeaterRows` (`socialsVal`, and the canvas's inline editor through `INLINE_ROWS.footer`) and `limits.mjs` all read.

@@ -515,6 +515,93 @@ updated. A plain `limits.mjs map --themes=7 --designs=0 --check` now fails on `g
 
 ## Session 6: footer (JP-210, JP-211)
 
+**Done 2026-12-01.** Headliner's footer, which has one design, so every Headliner page shows it. The brief under this record
+is as planned. `notes/footer.md`, *Headliner · layout 1 · the column heads, Social and the guest list*, holds the rules.
+
+- **The seven fields** are Backline's, `in` widened to `{ Backline: [0], Headliner: [0] }`. Heads, Social names, list heading
+  and box hint share Backline's seeds. The button's is its own (`GUEST_HEADLINER`, `Subscribe`, read through `guestSeed()`).
+- **The columns** are the frame's three at all three widths. The guest list takes its seat at each. The Book pill takes it
+  with no enquiry address (emptied, invalid, or the form deleted) or an emptied button.
+- **Gate:** 395.25 / 491.91 / 654.81 against 395.31 / 491.94 / 655.02. Boxes within .1 px, ink within a pixel of the 1x
+  renders. Seeded in the app: 395 / 492 / 655. With the fallback pill, 390 is 568.
+- **Caps:** heads 15, `guestLabel` 49, `guestPlaceholder` 40, `guestCta` 34, link label and Social name 19 on two lines.
+  Backline's numbers are unchanged; each shared cap is now a per-template spec. `statement`, `cta`, `copyright` and the
+  name are unchanged.
+- **Ledger:** one new `INLINE_OFF` row, `Headliner.0.footer.cta` (not drawn on the seeded page).
+
+Calls (the user may change any):
+
+1. **Link label cap 18 → 19, over two lines.** The frame's columns (100.65 at 768 and 390) hold 11 on one line. A wrapped
+   label sets on a 24 line; a one-line box is as it was. Stored copy is not trimmed.
+2. **One link size for all three columns,** fitted to the widest word: 20, down to 16. The seeds hold 20. Without it
+   `Testimonials`, `Performances` and `Photography` broke inside the word on narrow frames, which the old wider columns
+   never did. `Performances` sets all the links at 16.5 there. A longer word still breaks.
+3. **A label may also break after a `/`** (`Shows/` over `Coverage`). A canvas click on either half opens the label.
+4. **Always three equal columns.** The old two no longer grow into free room. A column with no rows is not drawn; an
+   emptied head keeps its space.
+5. **The heads are set 0.8 down,** to match the frame's ink.
+6. **The refused state** (no frame draws it): a 2 px orange ring and a sand message. `HeadlinerForm`'s maroon would not show
+   on `#1E1E1E`.
+7. **The box hint stays at .45,** no `--ph`. The frame's `#757575` is about .42 of the sand.
+8. **The box's `#F4F4F4` ring is a literal** (`HL_FOOT_BOX`): no scheme holds it.
+9. **At 768 with no columns** the list or the pill drops to the margin (Backline's rule).
+10. **A long button label wraps** and the button grows.
+11. **The fallback Book button is edited in the panel only,** since the seeded canvas doesn't draw it. The *Button* box has
+    Backline's hint, which says when it shows.
+12. **Known.** Within the cap, wide words can put a head on two lines (`Wander the whol`). That column's links then sit
+    lower than its neighbours', as on Backline.
+
+**The identical-text click test** (real app, real clicks, 1440 and 768, Headliner and Backline; nodes found by a unique
+placeholder, then clicked by DOM path). **The click mapper is unchanged**, and the two templates gave the same results.
+No seeds collide. **For the user.**
+
+| Both read the same | Result | With either emptied, the other |
+|---|---|---|
+| a head and a link in its column; the two link heads; the list heading and a head | both open nothing | opens its own |
+| `socialLabel` and a Social name; a link and a Social name | both open nothing | opens its own |
+| the button and a link, the list heading or the box hint; the hint and the heading | both open nothing | opens its own (emptying the button removes the whole list) |
+
+A field that is stored but not drawn still counts. With `socials` emptied, a `socialLabel` that reads like a link leaves the
+link opening nothing. With the button emptied, the list's hidden heading does the same to a head or link.
+
+Checks:
+
+- `npm run build`.
+- Digest, canvas and live, all nine themes (1296 renders each). Against `a71257b`, only theme 7 differs: themes 0–6
+  and 8 show zero rows. Against `aad9637`, only theme 7's footer differs: its six renders in each run, the `&page=2` ones
+  included. The six runs went one at a time, and no render was a false diff.
+- `limits.mjs footer --themes=7 --designs=0 --check --extra-lines=links.label,socials.label`: 0 failing. Backline's footer
+  (`--themes=8 --designs=0 --check`): 0 failing. `--seeds`, every section and template: 0 over.
+- `reach.mjs 7`: the seven new keys and `footer.cta` reach layout 1 alone.
+- `inline-probe.mjs --theme Headliner --layout 1 --width 1440,768 --check`: PASS (167 and 166 slots hit, 0 failing, 44 off;
+  the footer 20 hit, 0 WRONG). `focus-probe.mjs --theme Headliner --prime --check`, 1440 and 768: 264 controls, 0 failing,
+  1 accepted. `photo-probe` not run: the footer has no photo.
+- A harness stress run: every footer text at its cap in four kinds of words, six Social rows and ten links, and each
+  emptied state, canvas and live at four widths. 112 renders, no overflow, overlap or sideways scroll; planted faults were
+  caught.
+- Published tab (real app), the guest list at 1440, 768 and 390: empty and invalid refused by click, Enter and Space; a valid
+  address writes the mail by click and Enter, correctly encoded. No `<form>`; the canvas has no input and no link. At caps
+  and with the new words cleared, also at three widths: no sideways scroll.
+- Published tab at 1440 only: each fallback (the button emptied, also pictured at 390; the form address emptied, invalid, or
+  the form deleted and restored); a changed form address is the new recipient; an emptied heading leaves the box named
+  `Email` and keeps the seeded subject.
+- Panel (real clicks and keys): each new box stops at its cap and stays empty when cleared and remounted; a Social address
+  makes an `<a>` (a `javascript:` one stays plain words). Retro hides the seven fields; Backline and Headliner keep the
+  stored copy.
+- One React dev warning in the walk (`Removing borderColor border`) comes from the panel's address box, `UrlInput`, when a
+  refused address is edited. That code is unchanged.
+
+**For the sweep:**
+
+- CLAUDE.md calls the footer guest list Backline's alone in the "fully-resolved" exceptions (`vm.footMailto`) and the
+  `s.live` list, and its placeholder note names Backline's box alone at .45 (it counts the `--ph` sets, which are unchanged).
+- CLAUDE.md's Headliner paragraph and `layout-1.md` (sections *footer (11)*, the table row and *Open calls*) still say the
+  newsletter and the footer's eyebrows are not drawn, that the footer has two derived columns, that the Book pill sits in
+  the newsletter's seat, and that link labels cap at 18. `notes/footer.md`, `notes/templates.md` and
+  `notes/list-editors.md` are updated.
+- A plain `limits.mjs footer --themes=7 --designs=0 --check` now fails on `links.label` and `socials.label`: pass
+  `--extra-lines=links.label,socials.label`.
+
 - **Columns:** `exploreLabel` and `moreLabel` over the two derived columns, `socialLabel` and the `socials` repeater as the
   third (Backline's keys and rules, `../backline/qa-fixes.md`, session 8).
 - **Guest list:** `guestLabel` `Join the guest list`, the frame's placeholder, and its button, **`Subscribe`** (not

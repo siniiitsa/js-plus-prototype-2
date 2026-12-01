@@ -37384,20 +37384,31 @@ function LatticeFooter({ s }) {
   )
 }
 
-// Headliner's layout-1 footer (Batch 2 file, 1:5480 · 1:16253 · 1:17302: 395.31 / 491.94 / 655.02 tall; plans/headliner/layout-1.md, section 11). A bare `#1E1E1E` band (Scheme 7, the section's own
-// ground: no card, no art) holding a 40 square `#CE1F1A` monogram (`KAI` over `MER`, Anton 15) beside the name in Anton 24 / 24 / 22, the tagline in Fraunces Light (30 / 27 / 25, lh 1.06,
-// -0.015em: the statement's seat), the link columns (Anton 20, 31-tall boxes 43 apart, the first 26.69 down where the frame's eyebrows stood), a sand Book pill in the newsletter's seat, and a
-// 1 px rule at `rgba(238,227,209,.22)` over the copyright and the credit (Anton 13, +.02em). Nothing is centred in a taller box: 64 / 51 / 38 round the content, 48 to the rule, the small print
-// 18 under it. Desktop is a row on a 32 gap (540.516 | 426.016 | 311.516), 768 two rows (the left block, then the links beside the pill's column at x 400) and 390 three. The standing removals
-// hold: the newsletter (its eyebrow, email box and button) is not drawn, the two derived link columns stand where the frame has three (the third, `Social`, is four services no field holds),
-// and the eyebrows have no field, so their seat stays as padding. Every length is the FRAME's px through `u`, in cqw of a stage (a container as wide as the page content, `s.surplus` in from
-// the root's edges), so the picture holds its proportions on a canvas narrower than the frame. The seam is Lime's restated: `extLink` / `navHref` per link row, the pill on `bookTo` (no
-// self-exclusion filter: `footer` is not in CTA_TARGETS.book) and dropped with its label.
+// Headliner's layout-1 footer (Batch 2 file, 1:5480 · 1:16253 · 1:17302: 395.31 / 491.94 / 655.02 tall; plans/headliner/layout-1.md, section 11, and
+// plans/headliner/qa-fixes.md, session 6). A bare `#1E1E1E` band (Scheme 7, the section's own ground: no card, no art) holding a 40 square `#CE1F1A`
+// monogram (`KAI` over `MER`, Anton 15) beside the name in Anton 24 / 24 / 22, the tagline in Fraunces Light (30 / 27 / 25, lh 1.06, -0.015em: the
+// statement's seat), the link columns, the guest list, and a 1 px rule at `rgba(238,227,209,.22)` over the copyright and the credit (Anton 13, +.02em).
+// Nothing is centred in a taller box: 64 / 51 / 38 round the content, 48 to the rule, the small print 18 under it. Desktop is a row on a 32 gap
+// (540.516 | 426.016 | 311.516), 768 two rows (the left block, then the links beside the guest list at x 400) and 390 three.
+// The columns (JP-210) are the two derived ones (`vm.footerCols`) and Social (`vm.footerSocials`): three equal ones on a 20 gap at every width
+// (128.67 at 1440, about 100.65 on narrow frames), each under an orange Anton 14 head whose box is the 26.69 down to the first link. Links are Anton 20
+// in 31-tall boxes 43 apart; a label that outruns its column wraps on a 24 line, so its lines stand closer than two links do. A column with no rows is
+// not drawn, head and all; an emptied head leaves its seat blank. A Social name with no address is plain words.
+// The guest list (JP-211) takes the third grid column at 1440, the second at 768, and stands under the links at 390: the same head, the visitor's
+// email box (48 tall, a 1 px #F4F4F4 ring) and the sand Subscribe button. **There is no <form>** (notes/form.md): the box is an <input> only when
+// `s.live` and a picture on the canvas, and the button is an <a href="mailto:"> composed by `vm.footMailto` from what is in the box. A refused address
+// leaves the <a> with no href, a role of button, turns the ring orange and 2 px, and prints the enquiry form's email line. Nothing is stored or sent.
+// With no list (`vm.footerGuest` null: no enquiry address, or the button emptied) the Book pill takes its seat, level with the first link.
+// Every length is the FRAME's px through `u`, in cqw of a stage (a container as wide as the page content, `s.surplus` in from the root's edges), so
+// the picture holds its proportions on a canvas narrower than the frame. The seam is Lime's restated: `extLink` / `navHref` per link row, the pill on
+// `bookTo` (no self-exclusion filter: `footer` is not in CTA_TARGETS.book) and dropped with its label.
 const HEADLINER_FOOT = {
-  desktop: { fw: 1440, gut: 48.96, pad: 64, name: 24, tag: 30, leftW: 540.516, linksW: 426.016, colW: 128.672, newsW: 311.516 },
-  tablet: { fw: 768, gut: 26.11, pad: 51, name: 24, tag: 27, linksW: 341.89, colW: 100.625 },
-  mobile: { fw: 390, gut: 24, pad: 38, name: 22, tag: 25, colW: 100.64 },
+  desktop: { fw: 1440, gut: 48.96, pad: 64, name: 24, tag: 30, leftW: 540.516, linksW: 426.016 },
+  tablet: { fw: 768, gut: 26.11, pad: 51, name: 24, tag: 27, linksW: 341.89 },
+  mobile: { fw: 390, gut: 24, pad: 38, name: 22, tag: 25 },
 }
+const HL_FOOT_BOX = '#F4F4F4'   // the guest list's idle ring (1:5527), a literal no scheme holds
+const HL_FOOT_LINK_MIN = 16     // the least a long word brings the link size down to, from the frame's 20
 function HeadlinerFooter({ s }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = HEADLINER_FOOT[dev]
@@ -37405,10 +37416,18 @@ function HeadlinerFooter({ s }) {
   const mob = dev === 'mobile'
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
   const O = s.onScheme
-  const sand = O[1].bg       // every ink on the band, #EEE3D1
-  const dark = O[1].text1    // the pill's type, #1E1E1E
+  const sand = O[1].bg          // the band's ink, #EEE3D1
+  const dark = O[1].text1       // the buttons' type, #1E1E1E
+  const orange = O[1].activeBg  // the column heads, and a refused box's ring, #F85E34
   const anton = (size, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: size, textTransform: 'uppercase', ...extra })
-  const eyebrow = 26.6875    // the frame's eyebrow (14.69) and the 12 under it, where its links and button start
+  const ui = (size, extra) => ({ fontFamily: s.body, fontWeight: 400, fontSize: size, letterSpacing: '-0.015em', ...extra })
+  const eyebrow = 26.6875    // the frame's head (14.69) and the 12 under it, where a column's links and the guest box start
+  // The guest list's two pieces of state, a published page's alone: what the visitor has typed, and the line a refused address gets.
+  const [from, setFrom] = useState('')
+  const [refusal, setRefusal] = useState('')
+  const boxRef = useRef(null)
+  const sendRef = useRef(null)
+  const errId = useId()
 
   const mono = s.showBadge === 'show' && s.monogram.length > 0 && <HeadlinerMonogram s={s} u={u} />
   const name = !!String(s.brand || '').trim() && (
@@ -37424,30 +37443,105 @@ function HeadlinerFooter({ s }) {
     </div>
   ) : <div />
 
-  // An address the artist typed leaves the page in a new tab, a section id scrolls, and on the canvas both resolve to an <a> with no href at all (`navHref`).
-  // The two derived columns grow into the dropped third's seat rather than wrap a long label at the frame's column width.
-  const links = s.footerLinks.length > 0 && (
-    <div style={{ display: 'flex', alignItems: 'flex-start', gap: u(20), minWidth: 0, paddingTop: u(eyebrow) }}>
-      {s.footerCols.map((cl, ci) => (
-        <div key={ci} style={col(u(12), { flex: '0 1 auto', minWidth: `min(${u(P.colW)}, 100%)` })}>
-          {cl.map((l, i) => {
-            const ext = extLink(s, l.url)
-            return (
-              <a key={i} {...(ext || { href: navHref(s, l.to) })} style={anton(u(20), {
-                display: 'block', minHeight: u(31), color: sand, cursor: 'pointer', textDecoration: 'none', lineHeight: 'normal', letterSpacing: '0.02em', overflowWrap: 'anywhere',
-              })}>{l.label}</a>
-            )
-          })}
-        </div>
-      ))}
+  // A column's or the list's head. The space under it is the box's padding, so a head on two lines keeps it; the minimum is an emptied head's seat.
+  const headBox = (text) => (
+    <div style={{ boxSizing: 'border-box', minHeight: u(eyebrow), paddingBottom: u(12) }}>
+      {!!text && <div style={anton(u(14), { lineHeight: u(14.6875), letterSpacing: '0.02em', color: orange, overflowWrap: 'anywhere', position: 'relative', top: u(0.8) })}>{text}</div>}
     </div>
   )
-  // The Book pill is the newsletter's `SUBSCRIBE →` box in its own sand and ink; it stands level with the first link where the links stand beside it.
+  // A link is a 31-tall box: a 24 line with 3 over and 4 under, which stands one line where the frame's does and sets a wrapped label's lines closer
+  // than two links stand. The three columns are the frame's own widths, so the one link size comes down from 20 for a word wider than a column
+  // (`footerWordEms`; `Performances` sets 16.5 on a narrow frame), to a floor of 16; a longer word breaks. An address the artist typed leaves
+  // the page in a new tab, a section id scrolls, and the canvas carries no href.
+  const colW = ((P.linksW || P.fw - 2 * P.gut) - 40) / 3
+  const linkSize = s.footerWordEms ? Math.max(HL_FOOT_LINK_MIN, Math.min(20, colW / s.footerWordEms)) : 20
+  const slashed = (t) => t.split('/').flatMap((part, k, all) => (k < all.length - 1 ? [`${part}/`, <wbr key={k} />] : [part]))   // a label may also break after a `/`
+  const linkType = anton(u(linkSize), {
+    display: 'block', boxSizing: 'border-box', minHeight: u(31), padding: `${u(3)} 0 ${u(4)}`, lineHeight: u(24), letterSpacing: '0.02em', color: sand, textDecoration: 'none', overflowWrap: 'anywhere',
+  })
+  const column = (key, title, rows) => (
+    <div key={key} style={{ minWidth: 0 }}>
+      {headBox(title)}
+      <div style={col(u(12))}>{rows}</div>
+    </div>
+  )
+  const groups = [
+    ...s.footerCols.map((cl, ci) => cl.length > 0 && column(
+      ci, ci === 0 ? s.footerHeads.exploreLabel : s.footerHeads.moreLabel,
+      cl.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return <a key={i} {...(ext || { href: navHref(s, l.to) })} style={{ ...linkType, cursor: 'pointer' }}>{slashed(l.label)}</a>
+      }),
+    )),
+    s.footerSocials.length > 0 && column(
+      'social', s.footerHeads.socialLabel,
+      s.footerSocials.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return ext
+          ? <a key={i} {...ext} style={{ ...linkType, cursor: 'pointer' }}>{slashed(l.label)}</a>
+          : <span key={i} style={linkType}>{slashed(l.label)}</span>
+      }),
+    ),
+  ].filter(Boolean)
+  // Three equal columns whatever stands in them, so a column that is not drawn leaves the others their width.
+  const links = groups.length > 0 && (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: u(20), alignItems: 'start', minWidth: 0 }}>
+      {groups}
+    </div>
+  )
+
+  const guest = s.footerGuest
+  // Composed on every render, as the enquiry form's is: the href always carries what is in the box, and the click only decides whether to
+  // let it through. Enter in the box clicks the same <a>, so there is one path. A mailto takes no target (extLink's rule).
+  const sign = guest && s.live ? s.footMailto(from) : null
+  const refuse = (e) => {
+    e.preventDefault()
+    setRefusal(sign.error)
+    boxRef.current?.focus()
+  }
+  const signProps = !sign ? null : sign.href
+    ? { ref: sendRef, href: sign.href, onClick: () => setRefusal('') }
+    : { ref: sendRef, role: 'button', tabIndex: 0, onClick: refuse, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') refuse(e) } }
+  // A refused box changes colour as well as weight (HeadlinerForm's rule): the ring and a 1 px inset in orange, 2 px in all, which the 48 holds.
+  const emailBox = (extra) => ui(u(16), {
+    boxSizing: 'border-box', width: '100%', minWidth: 0, height: u(48), margin: 0, padding: `0 ${u(14)}`, outline: 'none', borderRadius: 0,
+    border: `1px solid ${refusal ? orange : HL_FOOT_BOX}`, boxShadow: refusal ? `inset 0 0 0 1px ${orange}` : undefined, background: 'transparent', color: sand, ...extra,
+  })
+  // Subscribe is HeadlinerPill's box. The pill is otherwise one line at 46, so this caller lets it grow with a long label.
+  const signBox = { flex: '0 1 auto', minWidth: 0, maxWidth: '100%', height: 'auto', minHeight: u(46), padding: `${u(6)} ${u(18)}`, whiteSpace: 'normal', overflowWrap: 'anywhere' }
+  const guestList = !!guest && (
+    <div style={col('0px', { minWidth: 0 })}>
+      {headBox(guest.guestLabel)}
+      {s.live ? (
+        <input
+          ref={boxRef} type="email" name="email" autoComplete="email" value={from} placeholder={guest.guestPlaceholder}
+          aria-label={guest.guestLabel || guest.guestPlaceholder || 'Email'} aria-invalid={refusal ? true : undefined} aria-describedby={refusal ? errId : undefined}
+          onChange={(e) => { setFrom(e.target.value); setRefusal('') }}
+          // With no <form> Enter submits nothing by itself.
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); sendRef.current?.click() } }}
+          style={emailBox()}
+        />
+      ) : (
+        // the canvas draws the hint at `::placeholder`'s .45 (index.css), which is what the live box draws; the frame's #757575 is about .42 of the sand
+        <span style={emailBox({ display: 'flex', alignItems: 'center' })}>
+          <span style={{ opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden' }}>{guest.guestPlaceholder}</span>
+        </span>
+      )}
+      <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0, marginTop: u(12) }}>
+        <HeadlinerPill s={s} label={guest.guestCta} u={u} bg={sand} ink={dark} as={signProps ? 'a' : 'span'} tagProps={signProps} style={signBox} />
+      </div>
+      {!!refusal && (
+        <span id={errId} role="alert" style={ui(u(15), { marginTop: u(12), lineHeight: u(20), color: sand })}>{refusal}</span>
+      )}
+    </div>
+  )
+  // The fallback: the Book pill in the list's seat and in its button's sand, level with the first link where the links stand beside it.
   const pill = !!s.footerCta && (
-    <div style={{ display: 'flex', minWidth: 0, ...(mob ? null : { paddingTop: u(eyebrow) }) }}>
+    <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0, paddingTop: mob || (!desk && !links) ? 0 : u(eyebrow) }}>
       <HeadlinerPill s={s} label={s.footerCta} to={s.bookTo} u={u} bg={sand} ink={dark} style={{ maxWidth: '100%' }} />
     </div>
   )
+  const aside = guestList || pill
 
   const small = (
     <div style={{
@@ -37464,19 +37558,21 @@ function HeadlinerFooter({ s }) {
     <div style={{ position: 'relative', containerType: 'inline-size', overflow: 'hidden' }}>
       <div style={{ boxSizing: 'border-box', padding: `${u(P.pad)} ${u(P.gut)}` }}>
         {desk ? (
+          // the guest list (or the pill) keeps its column whatever stands in the other two
           <div style={{ display: 'grid', gridTemplateColumns: `${u(P.leftW)} ${u(P.linksW)} minmax(0, 1fr)`, columnGap: u(32), alignItems: 'start' }}>
-            {left}<div style={{ minWidth: 0 }}>{links}</div>{pill}
+            {left}<div style={{ minWidth: 0 }}>{links}</div>{aside || <div />}
           </div>
         ) : (
           <div style={col(u(32), { minWidth: 0 })}>
             {left}
-            {mob ? (
-              <>{links}{pill}</>
-            ) : (links || pill) ? (
+            {mob || !links ? (
+              <>{links}{aside}</>
+            ) : (
+              // with no columns the guest list (or the pill) drops to the margin, under the tagline, rather than stand alone in the second one
               <div style={{ display: 'grid', gridTemplateColumns: `${u(P.linksW)} minmax(0, 1fr)`, columnGap: u(32), alignItems: 'start' }}>
-                <div style={{ minWidth: 0 }}>{links}</div>{pill}
+                <div style={{ minWidth: 0 }}>{links}</div>{aside || <div />}
               </div>
-            ) : null}
+            )}
           </div>
         )}
         {small}
@@ -37829,7 +37925,7 @@ function Footer({ s }) {
   // Lattice's layout-1 footer is a block of its own (LatticeFooter). `Footer` owns no hook, so the block can
   // stand at the head of the function, ahead of Lime's; the seam is restated in it.
   // Backline's layout-1 footer is a block of its own (BacklineFooter), ahead of Headliner's; its hooks (the tear's id, the guest list's state) are the block's own, not `Footer`'s.
-  // Headliner's layout-1 footer is a block of its own (HeadlinerFooter), ahead of Paperback's: no hook here either.
+  // Headliner's layout-1 footer is a block of its own (HeadlinerFooter), ahead of Paperback's; its guest list's state is the block's own too.
   if (s.limeTree && s.backline) return <BacklineFooter s={s} />
   if (s.limeTree && s.headliner) return <HeadlinerFooter s={s} />
   if (s.limeTree && s.paperback) return <PaperbackFooter s={s} />

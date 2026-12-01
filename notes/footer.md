@@ -159,6 +159,10 @@ another `notes/` file.
 
 ## Headliner — layout 1 (2026-11-24; `plans/headliner/layout-1.md`, *Settled in section 11*)
 
+**Superseded in part on 2026-12-01 (JP-210, JP-211; the next section):** the frame's three column heads, its Social column and its newsletter
+are drawn. So the bullets below on the links, the newsletter and its Book pill, the seeded heights and the `statement` / link label / `cta`
+caps are history where the two differ. The monogram is now `vm.monogram` in `HL_RED` (JP-200).
+
 - **The block is `HeadlinerFooter`, standing at the head of `Footer` on `s.limeTree && s.headliner`, ahead of Paperback's line.** `Footer` owns no hook, so the dispatch is an early return (**if `Footer` ever gains a hook, it must move below it**: Lattice's and Paperback's rule). Frames `1:5480` · `1:16253` · `1:17302` (395.31 / 491.94 / 655.02 tall). `HEADLINER_FOOT` holds the per-width numbers; `u(v)` is the frame px in `cqw` of a `containerType: inline-size` stage, `vm.pad = '0px <surplus>'` (`footer` joins the Headliner pad condition in `EncoreBuilder.jsx`), the vertical insets in a child. **Nothing is centred in a taller box**: 64 / 51 / 38 round the content, 48 to the rule, 18 under it, 13.625 of small print.
 - **The picture:** a bare `#1E1E1E` band (Scheme 7, the section's own ground). Every ink is the frame's sand `#EEE3D1`, read as `s.onScheme[1].bg` (not `s.tx`, which is the seat's cream), the Book pill's type `s.onScheme[1].text1`, the rule `HL_HAIR`. The monogram's `#CE1F1A` (`HL_FOOT_RED`) is the one literal no scheme holds. Desktop is a grid on a 32 gap (540.516 | 426.016 | 311.516), **768 two rows** (the left block, then the links 341.89 beside the pill's column), **390 three** (left, links, pill, 32 apart).
 - **The links are the two derived columns** (`vm.footerCols`), which are the frame's first two columns exactly (the seed's first four and last four links; the frame's third, `SOCIAL`, is four services no field holds). Anton 20, 31-tall boxes 43 apart, the first 26.69 down (where the frame's `EXPLORE` / `MORE` / `SOCIAL` eyebrows stood: no field, so **their seat stays as padding**). A column is `min(colW, 100%)` wide at the least and **grows into the dropped third column's seat** (the seed's `Shows/Coverage` sets 140 where the frame's `Shows` is 55 in 128.67), wrapping between words only past that.
@@ -223,3 +227,47 @@ Call 1 A is reopened for the footer: the frame's three heads, its Social column 
   stop where the probe's prose takes a second line.
 - **Known:** wider words take that second line within the cap at 768 and 390 (*Wander the whole progr*, *Meet me somewhere onli*). The head keeps its
   space, and that column's own links stand 14 lower than its neighbour's.
+
+## Headliner · layout 1 · the column heads, Social and the guest list (JP-210, JP-211; 2026-12-01; `plans/headliner/qa-fixes.md`, session 6)
+
+The footer has one design, so this is every Headliner page. The seven fields are Backline's (the section above), their `in` widened to
+`{ Backline: [0], Headliner: [0], '*': [] }`, and the vm keys are the same four: `footerHeads`, `footerSocials`, `footerGuest`, `footMailto`.
+Its rules hold here too: a head only over a column with rows; a Social name with no address is plain words; no `<form>`; the input only when
+`s.live`; the recipient is `pageEmail()`; a refused address leaves the `<a>` with no `href`; Enter in the box clicks that `<a>`; with no
+list the Book pill takes the seat. `HeadlinerFooter` restates the block rather than share `BacklineFooter`'s, and holds its own state.
+
+- **Seeds:** the heads, Social names, list heading and box hint are Backline's. **The button reads `Subscribe`**: `GUEST_HEADLINER`,
+  read through `guestSeed(themeName)` by `sectionVm` **and** `fieldSeed`.
+- **The columns are three equal ones at the frame's widths** (128.67 at 1440, about 100.65 at 768 and 390, on a 20 gap), Social in the
+  third **at every width**, where Backline wraps it below on narrow frames. The old two derived columns grew into the third's room; they
+  no longer do. A column that is not drawn leaves the others their width.
+- **One link size, fitted to the widest word** (`vm.footerWordEms`, `headlinerFootEms` in `data.js`, `antonRunEms` x 1.01): 20, down to
+  `HL_FOOT_LINK_MIN` 16, for the links and the Social names together. The seeds hold 20 (`Soundcloud` sets 98.75 in 100.65).
+  `Testimonials`, `Photography` and `Performances` each stay on one line; unfitted they broke inside the word on narrow frames. A longer
+  word still breaks. A label may also break after a `/` (`<wbr>`: a stored `Shows/Coverage` reads `Shows/` over `Coverage`).
+- **A link is a 31 box with a 24 line** (3 over, 4 under), so one line stands where it did and a wrapped label's lines stand 24 apart,
+  closer than two links (43).
+- **Heads:** Anton 14 / 14.69, +.02em, `#F85E34` (`s.onScheme[1].activeBg`), set 0.8 down (measured: the ink stood 0.6 to 1 high). The
+  box is the 26.69 the old padding seat held, so an emptied head moves nothing.
+- **The guest list** takes the 311.5 column at 1440, x 400 at 768, and stands under the links on the 32 gap at 390. The box is 48 tall, a
+  1 px `#F4F4F4` ring (`HL_FOOT_BOX`, the literal no scheme holds), Inter Tight 16 in sand, the hint at `::placeholder`'s .45 (the
+  frame's `#757575` is about .42 of the sand, so no `--ph`). Subscribe is `HeadlinerPill` in sand, let grow with a long label.
+- **Refused:** the ring turns orange with a 1 px inset (2 px in all), and *Enter a valid email address.* prints in sand under the button.
+  The form's maroon would not show on `#1E1E1E`. No frame draws the state.
+- **With no columns at 768** the list (or the pill) drops to the margin, as Backline's does.
+- **Ledger:** `INLINE_OFF['Headliner.0.footer.cta']`: the seeded page draws no Book pill, so **when the pill does show, the panel alone
+  edits it**. `limits.mjs` and `reach.mjs` already probe it with `guestCta` emptied.
+- **Heights:** the seeded root is 395.25 / 491.91 / 654.81 against the frames' 395.31 / 491.94 / 655.02. Ink rows are within a pixel of
+  the 1x renders. With the fallback pill 390 is 568.16.
+- **Caps** (`limits.mjs footer --themes=7 --designs=0`): heads **15** (one line, 768 binds), `guestLabel` **49**, `guestPlaceholder`
+  **40**, `guestCta` **34**; `cta` 41, `statement` 59, `copyright` 39 and the name 31 are unchanged. **Link label and Social name 19,
+  over two lines** (link label was 18 in the wider columns): **`--check` needs `--extra-lines=links.label,socials.label`**. On one line
+  the narrow columns hold 11, one over the seeded `Soundcloud` and `Repertoire`. Backline's numbers are unchanged; every reused cap is
+  now a per-template spec.
+- **Known.** Within the cap, wide words can take a second line in a head (`Wander the whol`). The head keeps its space, and that
+  column's links stand lower than its neighbours' (Backline's known limit).
+- **Identical text** (real clicks, 1440 and 768; Backline the same): two footer nodes that print one word both open nothing (a head and a
+  link, two heads, `socialLabel` and a Social name, a link and a Social name, `guestLabel` and a head or the button, the box hint and the
+  button or the heading, the button and a link). With one of the two emptied, the other opens its own field. A field that is stored but
+  not drawn (the list's words while `guestCta` is empty, `socialLabel` with no Social rows) still counts. No seeds collide. The click
+  mapper is unchanged.

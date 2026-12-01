@@ -1494,6 +1494,10 @@ const HL_PILL_FIXED = 16 + 2                    // its arrow and its 1px border
 // the `…` (0.708 measured), an accented capital (its base letter's here) and Cyrillic (about 0.86 at its widest).
 const antonRunEms = (text, track) => [...String(text).toUpperCase().normalize('NFD').replace(/\p{M}/gu, '')]
   .reduce((w, ch) => w + (ch === '…' ? 0.708 : ANTON_EM[ch] ?? (/\p{Script=Cyrillic}/u.test(ch) ? 0.86 : 0.494)) + track, 0)
+// Headliner's footer sets its links and Social names in three fixed columns (JP-210), so one link size is fitted to the widest word
+// in any of them. A word ends at a space or after a `/`, where the label may also break (`Shows/` over `Coverage`).
+export const headlinerFootEms = (labels) => Math.max(0, ...labels
+  .flatMap((l) => String(l).replace(/\//g, '/ ').split(/\s+/)).map((w) => antonRunEms(w, 0.02) * 1.01))
 // → { inline, links, gap, pillGap, pill: { pad, gap, size }, mark: { size, text, cut } }. `inline`: no menu button (the links, if
 // the page has any, stand in the bar, centred between the name and the pill as the frame stands them). At desktop, in order: the
 // frame's spacing; tighter gaps; a smaller name; then no inline links and the menu button. Without links in the bar the name
@@ -3069,6 +3073,10 @@ export const FOOTER_SOCIALS = ['Instagram', 'Soundcloud', 'TikTok', 'YouTube'].m
 // What `blankRow()` asks of a SocialsField row: its name alone, since an address with no name prints nothing to click.
 export const SOCIAL_KEYS = ['label']
 export const GUEST_BACKLINE = { guestLabel: 'Join the guest list', guestPlaceholder: 'you@email.com', guestCta: 'Sign up' }
+// Headliner draws the same heads, Social column and guest list (JP-210, JP-211, 2026-12-01). Its frame's button reads Subscribe (1:5531)
+// and the rest of its words are Backline's. sectionVm and `fieldSeed` both read the list's seeds through `guestSeed`.
+export const GUEST_HEADLINER = { ...GUEST_BACKLINE, guestCta: 'Subscribe' }
+export const guestSeed = (themeName) => (themeName === 'Headliner' ? GUEST_HEADLINER : GUEST_BACKLINE)
 // What `blankRow()` asks of a LinksField row (the JP-051 sweep): the two strings
 // it can print or follow. Not `to`, a select that always holds a value — 'none'
 // on a new row — which is FORM_FIELD_KEYS' reason for leaving out `kind`. A row
@@ -3095,6 +3103,8 @@ export const FOOTER_TARGETS = [
   { v: 'link', l: 'Web address' },
 ]
 
+// The Book button's hint where it stands only in the guest list's place.
+const FOOTER_CTA_FALLBACK_HINT = 'Shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.'
 // Not a field: it is the platform's byline, not the artist's.
 export const FOOTER_CREDIT = 'A JustPay Product'
 // The frames' own hard break — see sectionVm, which is the other half of it.
@@ -4919,7 +4929,7 @@ export const FIELDS = {
     { k: 'links',    l: 'Footer links', type: 'links', max: 10,
       // Read in every row at once: the two columns stand side by side (session 11).
       // Lattice's measured: 19 at 390 (a one-line label in its 159-wide cell; 24 at 1440, 41 at 768).
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47], Headliner: [18], Backline: [17] } },
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47], Headliner: [19], Backline: [17] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
@@ -4927,25 +4937,28 @@ export const FIELDS = {
         // Paperback's frames set them as a row of pills that wraps (plans/paperback/layout-1.md, section 11).
         Paperback: 'The links are pills in a row that wraps, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
       } },
-    // Backline's layout-1 footer (JP-189, FOOTER_HEADS_BACKLINE): a head over each of the two derived columns and over the Social
+    // Backline's layout-1 footer (JP-189, FOOTER_HEADS_BACKLINE), and Headliner's (JP-210): a head over each of the two derived columns and over the Social
     // column. A head stands only over a column with rows, and an emptied one leaves its seat blank.
     // Measured 2026-11-30 (limits.mjs footer --themes=8 --designs=0), all one-line seats: the heads 22 (narrow binds), a Social name 17
     // (narrow, the links' own), the list's heading 44 (1440), its box hint 34 (1440) and its button 31 (1440).
-    { k: 'exploreLabel', l: 'First column heading', d: FOOTER_HEADS_BACKLINE.exploreLabel, in: { Backline: [0], '*': [] }, chars: 22,
+    // Headliner's, 2026-12-01 (--themes=7), its three columns 128.67 wide at 1440 and about 100.65 narrow: the heads 15 on one line
+    // (768 binds), the list's heading 49, hint 40 and button 34 (1440 binds each). A link label and a Social name are 19 over TWO lines
+    // (--extra-lines=links.label,socials.label): on one line the narrow columns hold 11, one over the seeded Soundcloud and Repertoire.
+    { k: 'exploreLabel', l: 'First column heading', d: FOOTER_HEADS_BACKLINE.exploreLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [22], Headliner: [15] },
       hint: 'Over the first half of the footer links.' },
-    { k: 'moreLabel',    l: 'Second column heading', d: FOOTER_HEADS_BACKLINE.moreLabel, in: { Backline: [0], '*': [] }, chars: 22,
+    { k: 'moreLabel',    l: 'Second column heading', d: FOOTER_HEADS_BACKLINE.moreLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [22], Headliner: [15] },
       hint: 'Over the second half of the footer links.' },
-    { k: 'socialLabel',  l: 'Social heading', d: FOOTER_HEADS_BACKLINE.socialLabel, in: { Backline: [0], '*': [] }, chars: 22 },
+    { k: 'socialLabel',  l: 'Social heading', d: FOOTER_HEADS_BACKLINE.socialLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [22], Headliner: [15] } },
     // The twelfth repeater, the `songs` rule: an absent key means the seeded FOOTER_SOCIALS, an emptied array no Social column.
-    { k: 'socials', l: 'Social links', type: 'socials', max: 6, in: { Backline: [0], '*': [] },
-      cols: { label: 17 },
+    { k: 'socials', l: 'Social links', type: 'socials', max: 6, in: { Backline: [0], Headliner: [0], '*': [] },
+      cols: { label: { Backline: [17], Headliner: [19] } },
       hint: 'A name with a web address opens it in a new tab. Without one it prints as plain words.' },
-    // …and its guest list (JP-190, GUEST_BACKLINE). It mails the Enquiry Form's address; with none, or with the button emptied,
+    // …and its guest list (JP-190, JP-211; `guestSeed`). It mails the Enquiry Form's address; with none, or with the button emptied,
     // the Book pill takes its place.
-    { k: 'guestLabel',       l: 'Guest list heading', d: GUEST_BACKLINE.guestLabel, in: { Backline: [0], '*': [] }, chars: 44,
+    { k: 'guestLabel',       l: 'Guest list heading', d: GUEST_BACKLINE.guestLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [44], Headliner: [49] },
       hint: 'Also the subject of the email a sign-up writes.' },
-    { k: 'guestPlaceholder', l: 'Guest list box hint', d: GUEST_BACKLINE.guestPlaceholder, in: { Backline: [0], '*': [] }, chars: 34 },
-    { k: 'guestCta',         l: 'Sign-up button', d: GUEST_BACKLINE.guestCta, in: { Backline: [0], '*': [] }, chars: 31,
+    { k: 'guestPlaceholder', l: 'Guest list box hint', d: GUEST_BACKLINE.guestPlaceholder, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [34], Headliner: [40] } },
+    { k: 'guestCta',         l: 'Sign-up button', d: GUEST_BACKLINE.guestCta, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [31], Headliner: [34] },
       hint: 'Opens the visitor’s mail app with an email to the Enquiry Form’s address; nothing is collected. With no address there, or with this empty, the footer shows the Button below instead.' },
     // Dead until the pill was given a target — the calendar's `cta`, which was
     // a field that edited nothing until it labelled that section's foot pill.
@@ -4957,7 +4970,8 @@ export const FIELDS = {
     { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36], Headliner: [41], Backline: [31], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
-        Backline: 'Shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
+        Backline: FOOTER_CTA_FALLBACK_HINT,
+        Headliner: FOOTER_CTA_FALLBACK_HINT,
       } },
     // The same key the header's seal takes: `vm.showBadge` already reads this
     // section's own content, so the footer's seal was hidable by nothing only
@@ -5140,6 +5154,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'railLabel' && cat === 'gallery' && design === 0 && themeName === 'Backline' ? GALLERY_RAIL_LABEL_BACKLINE
     : f.k === 'statement' && cat === 'footer' && themeName === 'Headliner' ? FOOTER_STATEMENT_HEADLINER
     : f.k === 'statement' && cat === 'footer' && themeName === 'Backline' ? FOOTER_STATEMENT_BACKLINE
+    : f.k === 'guestCta' && cat === 'footer' ? guestSeed(themeName).guestCta
     : f.k === 'rowCta' && cat === 'pricing' && design === 2 ? PRICING_ROW_CTA_3
     : f.k === 'rowCta' && cat === 'pricing' && design === 3 ? PRICING_ROW_CTA
     : f.def ? defSeed(f.def, themeName, design)
@@ -5361,6 +5376,7 @@ export const INLINE_OFF = {
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
+  'Headliner.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-211); the panel edits it',
   'Backline.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-190); the panel edits it',
   'Backline.0.testimonials.ringLead': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.testimonials.ringTail': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',

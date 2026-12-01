@@ -55,7 +55,7 @@ import {
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
+  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -64,7 +64,7 @@ import {
   catById, catName, navSectionsOf, themedNavLabel, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, headlinerNavFit, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, headlinerNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
@@ -2598,7 +2598,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.formAgain = 'Write another'
   // Two of the view-model's six function-valued keys — the calendar's
   // layout-4 wizard carries three (`calWizard.dateOf`, `calMailto`,
-  // `calCheck`) and Backline's footer one (`footMailto`) — and they are here for the reason enquiryLine() is not: their inputs are the visitor's
+  // `calCheck`) and Backline's and Headliner's footers one (`footMailto`) — and they are here for the reason enquiryLine() is not: their inputs are the visitor's
   // keystrokes, which sectionVm never sees, so neither can be resolved to a
   // string ahead of time. EncoreSection hands over indexes and raw strings and
   // gets an href and a verdict back — every label, address and case decision
@@ -2702,16 +2702,19 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // only meant to hand the artist a field for a default they already had.
   vm.footerCta = cv('cta', 'Book Now')
   vm.footerCredit = FOOTER_CREDIT
-  // Backline's layout-1 footer (JP-189, JP-190): the column heads, the Social column and the guest list, which are uncased and the
-  // block's alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
-  if (T.name === 'Backline' && cat === 'footer') {
+  // Backline's layout-1 footer (JP-189, JP-190) and Headliner's (JP-210, JP-211): the column heads, the Social column and the guest
+  // list, which are uncased and the two blocks' alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
+  if ((T.name === 'Backline' || T.name === 'Headliner') && cat === 'footer') {
     vm.footerHeads = frameWords(FOOTER_HEADS_BACKLINE)
     vm.footerSocials = (Array.isArray(c.socials) ? c.socials : FOOTER_SOCIALS)
       .filter((r) => !blankRow(r, SOCIAL_KEYS))
       .map((r) => ({ label: String(r.label).trim(), url: extUrl(r.url) }))
+    // Headliner's three columns are 100.65 wide on narrow frames: one link size, fitted to the widest word (HeadlinerFooter).
+    if (T.name === 'Headliner') vm.footerWordEms = +headlinerFootEms([...vm.footerLinks, ...vm.footerSocials].map((l) => l.label)).toFixed(3)
     // The list is mailed to the page's one enquiry address (`email`: pageEmail(), already through emailAddr()). With none, or with
     // the button emptied, there is no list and the Book pill takes its seat.
-    const guest = frameWords(GUEST_BACKLINE)
+    const seeds = guestSeed(T.name)
+    const guest = frameWords(seeds)
     const to = emailAddr(email)
     vm.footerGuest = to && guest.guestCta ? guest : null
     // The sixth function-valued key, formMailto's rule: its input is the visitor's address. It is judged by the enquiry form's own
@@ -2721,7 +2724,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       if (check.any) return { href: '', error: check.m[0] }
       return {
         href: enquiryMailto(to, {
-          subject: guest.guestLabel || GUEST_BACKLINE.guestLabel,
+          subject: guest.guestLabel || seeds.guestLabel,
           fields: [{ label: FORM_EMAIL_LABEL, value: emailAddr(value) }],
         }),
         error: '',
