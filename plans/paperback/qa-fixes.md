@@ -274,6 +274,31 @@ the shared one.
   is **derived** (shown / max, `5 / 5` for five), the word `featured` is the field.
 - `limits.mjs media repertoire --themes=6 --check` and `--seeds`; `inline-probe --cat media`, `--cat repertoire`.
 
+### Session 4 result (2026-12-02)
+
+**JP-220: measured, not a regression, no code change.** The repertoire at 768 is **1066.9** (1655.9 at 390; 874.2 on the 1180 desktop canvas) at `daa3d4a`, `060f125` and HEAD alike; the pager's seat did not grow.
+The 22 px QA saw is the **held pager's** (JP-172) tallest-page rule: a later page with a row that sets a third title line lifts the pager and the root on every page (the canvas draws page 1 alone and never shows it).
+The cause and the numbers are in `notes/repertoire.md`. **Open call for the user:** keep it (by design); cap `songs.title` for Paperback so no row sets a third line; or un-hold Paperback's pager.
+
+**What changed** (Paperback layout 1 alone; five fields, each `in: { Paperback: [0], '*': [] }`, seed = `sectionVm`'s = `fieldSeed`'s, uncased, dropped when emptied):
+
+| Item | Done |
+|---|---|
+| JP-233 `Top tracks` | media `eyebrow`, Caveat Bold, turned -6, box [411,30] / [271,28] / [180,25] at the head's corner. Cap 39 |
+| JP-218 `Repertoire` | repertoire `eyebrow`, same recipe, box [463,30] / [298,28] / [200,25] over the count. Cap 12 |
+| JP-235 `5 / 5 featured` | media `countLabel` (`featured`, cap 9), the numbers derived `n / n` (n = tracks drawn; the repeater's max is 8, which would print `5 / 8`), drawn only with a word and a track; the word is its own span, so the matcher needed no edit |
+| JP-217 / 219 rings | media `ringText` (`New mix · Every month`) and repertoire `ringText` (`Requests welcome · 240+ songs`, seeded, not derived), **768 and 390 alone**. `PaperbackRing`, the hero vinyl's recipe at each disc's scale; turns read back against the frames' glyph angles in screen space: media -14.91 (0.38 degrees worst), repertoire +8.33 (0.65). Caps 29, `stamp: 'fit'` |
+| Heights | Media 1057 / 1398.7 / 1361.2 and repertoire 994.9 seeded at 768, unchanged |
+
+**Frame-reading trap, recorded in `notes/templates.md`:** the metadata's y for a rotated paragraph is its bounding box's, read with the wrong sign; the design context's `top-[…]` is the number to use (the first cut stood the repertoire script 32 px low).
+
+**Ledger.** `INLINE_OFF` `Paperback.0.media.ringText` and `Paperback.0.repertoire.ringText` (svg textPath at tablet and phone width, bullets for the typed dots). `reach.mjs 6` probes for all five fields: layout 1 alone (the rings 4 of 6 renders: 768 and 390).
+
+**Proof.** `limits.mjs media,repertoire --themes=6 --check` and `--seeds`: 0 failing, 0 over. `inline-probe --theme Paperback --layout 1 --cat media,repertoire --width 1440,768 --check`: PASS (34 slots hit at each width, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, no dead click; 1 unhit under an overlay at 768). `focus-probe --prime --check`: PASS (65 controls, 0 failing, both widths). No photo moved, so no photo-probe.
+Digest against `060f125` (all 1,296 renders, port and `?t=` stamps normalised): **themes 0-5, 7 and 8: 0 differing files**; theme 6 differs in the cats sessions 1-4 touched (session 1's optical-size pin reaches every Paperback section at desktop).
+
+**Not done / calls for the user.** JP-220's trade-off (above). `countLabel` and `eyebrow` collide in key with Backline's round 3 on `backline-qa-round-3` (`countLabel` seed `Featured`, `in: { Backline: [0] }`): the merge needs one entry with a per-template seed. The root `index.html` is not refreshed.
+
 ## Session 5: gallery, map and pricing (JP-236, 233 `Media` / `Shows / coverage` / `Pricing`, 221, 222, 224)
 
 - **JP-236.** The gallery's credit `railLabel` seeds `{name} gallery` (the frame's `Kai Mercer gallery`), composed in `sectionVm`

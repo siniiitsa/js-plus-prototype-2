@@ -2328,6 +2328,16 @@ export const BOOKING_NOTE_PAPERBACK = 'Booking 2026'
 export const ME_NOTE_PAPERBACK = "that's me!"
 export const REF_PAPERBACK = { refNo: '001', refLabel: 'Structure · Bio_01' }
 export const bioEyebrowOf = (name) => `${initialsOf(name)} bio`
+// Paperback's layout-1 media and repertoire words that the frames set as script and ring text (QA round 1, session 4, JP-217 / 218 / 219 /
+// 233 / 235). Each is seeded with the frame's words, uncased, and not drawn when emptied. The ring words (1:11187's disc, 1:11325's) are drawn
+// at tablet and phone width alone (the 1440 frames' discs are plain), uppercase in the svg, the typed middle dot set as the frame's bullet; `240+
+// songs` is the frame's number, seeded and not derived. The media's `5 / 5 featured` is a counter, its numbers the tracks drawn
+// (`n / n`, as Backline's JP-198) and the word `featured` the field.
+export const MEDIA_EYEBROW_PAPERBACK = 'Top tracks'
+export const MEDIA_COUNT_PAPERBACK = 'featured'
+export const MEDIA_RING_PAPERBACK = 'New mix · Every month'
+export const REP_EYEBROW_PAPERBACK = 'Repertoire'
+export const REP_RING_PAPERBACK = 'Requests welcome · 240+ songs'
 // JP-059 — the rest of layout 2's copy, which Lime's fit had kept as literals:
 // the pill over the name, the two cards' copy under the header's photograph,
 // and the bio card's pill. Byte for byte what every template's twelve header
@@ -3719,6 +3729,16 @@ export const FIELDS = {
           + "The player shows the track it is on, so track one's artwork is the sleeve." },
     // (The kicker "Top tracks", the "● Popular" list label and the "5 Featured /
     // 5 Max" counter's two words were removed 2026-11-12, user call: notes/media.md.)
+    // Paperback's layout 1 (QA round 1, session 4): the frame's script over the heading (JP-233), the `5 / 5 featured` counter's word (JP-235;
+    // the numbers follow the track list) and the words round the disc's ring (JP-217). Uncased, each not drawn when emptied.
+    // Measured (limits.mjs media --themes=6 --designs=0, session 4): eyebrow 39 (the phone binds; 69 / 70 at tablet / desktop), counter word 9 (the phone's room beside the
+    // sparkles; 25 / 32 at desktop / tablet), ring 29 (the arc's room unsqueezed, the same at 768 and 390: the seed's 21 is well inside it).
+    { k: 'eyebrow', l: 'Small heading', d: MEDIA_EYEBROW_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 39,
+      hint: 'The handwritten line over the heading. Left empty, it is not drawn.' },
+    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 9,
+      hint: 'The word after the track count at the head’s right, as in “5 / 5 featured”. The numbers follow your track list. Left empty, or with no tracks, nothing is drawn.' },
+    { k: 'ringText', l: 'Disc ring text', d: MEDIA_RING_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 29, stamp: 'fit',
+      hint: 'The words round the music-note disc, in capitals. Shown at tablet and phone width: the desktop disc is a plain ring. Left empty, the ring is bare.' },
     { k: 'heading', l: 'Heading', d: 'Five worth your ear.',
       chars: { Retro: [20, 20, 25, 20], Grunge: [30, 20, 20, 25], Pop: [20, 20, 20, 23],
         // Headliner's layout 1: the head is one line at 1440 at 20 characters (a 21st wraps it, which the section absorbs).
@@ -4013,6 +4033,14 @@ export const FIELDS = {
     // Layouts 3 and 4 start from their frames' "Curated sets" (JP-070) and
     // "Repertoire" (JP-081) instead, which count nothing. An emptied heading
     // stays empty at every layout.
+    // Paperback's layout 1 (QA round 1, session 4): the frame's script over the count (JP-218) and the words round the heart disc's ring (JP-219).
+    // Uncased, each not drawn when emptied; `240+ songs` in the ring is the frame's number, not the count.
+    // Measured (limits.mjs repertoire --themes=6 --designs=0, session 4): eyebrow 12 (the phone binds; 25 at tablet, where it meets the count, 35 at desktop), ring 29
+    // (the seed's own 29 just fits its arc, 318.9 against 313 at 30).
+    { k: 'eyebrow', l: 'Small heading', d: REP_EYEBROW_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 12,
+      hint: 'The handwritten line over the heading. Left empty, it is not drawn.' },
+    { k: 'ringText', l: 'Disc ring text', d: REP_RING_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 29, stamp: 'fit',
+      hint: 'The words round the heart disc, in capitals. Shown at tablet and phone width: the desktop disc is a plain ring. Left empty, the ring is bare. The number is yours: it does not follow the song count.' },
     { k: 'heading', l: 'Heading',
       chars: { Retro: [14, 31, 20, 17], Lime: [11, 32, 19, 15], Grunge: [13, 38, 25, 20], Editorial: [8, 21, 12, 10],
         Pop: [11, 25, 17, 10],
@@ -5097,6 +5125,9 @@ export const INLINE_OFF = {
   // Paperback's vinyl ring (JP-213): the words are an svg textPath at tablet width alone, set in the frame's bullets where the field holds middle dots, so a click on
   // the sticker finds no text that holds the field's copy. The panel edits it, and its focus box lands on the disc.
   'Paperback.0.header.badgeText': 'text on the vinyl’s ring (an svg textPath, drawn at tablet width alone, its separators set as bullets): the sticker takes no click; the panel edits it, and its focus box lands on the disc',
+  // The discs' rings (JP-217, JP-219): svg textPaths at tablet and phone width alone, their separators set as bullets: the disc takes no click; the panel edits them, and the focus box lands on the disc.
+  'Paperback.0.media.ringText': 'text on the music-note disc’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the disc takes no click; the panel edits it, and its focus box lands on the disc',
+  'Paperback.0.repertoire.ringText': 'text on the heart disc’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the disc takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampNote': 'text inside the stamp’s svg: the stamp takes no click; the panel edits it, and its focus box lands on the disc',

@@ -2234,6 +2234,28 @@ function PaperbackVinyl({ s, ring }) {
   )
 }
 
+// The ring words on the media's and the repertoire's discs (QA round 1, session 4, JP-217 / 219; frames 1:11187 / 1:11325 at 768, the same at 390):
+// the hero vinyl's recipe at the disc's scale. The frame places each glyph on a baseline radius `R` (the hero's 56.6 of its 150 box, so 0.377 of the
+// disc) from about 9 o'clock round clockwise, the closing bullet and a gap ending the circle; one textPath on a circle of that radius with its
+// length set to the circumference does the same, turned `rot` back so the glyph angles meet the frame's (read back in screen space, all ancestor turns
+// counted: `plans/paperback/qa-fixes.md`, session 4). The typed separators (a middle dot) are the frame's bullets, the words are uppercase here, not in
+// the seed, and `data-fit` states the arc plus `over`, what the frame's own string overruns it by (textLength squeezes that back) for limits.mjs.
+function PaperbackRing({ cx, cy, R, size, color, face, words, rot, over }) {
+  const id = useId().replace(/:/g, '')
+  const arc = 2 * Math.PI * R
+  const name = String(words || '').toUpperCase().replace(/\s*[·•]\s*/g, ' • ').trim()
+  if (!name) return null
+  return (
+    <g>
+      <defs><path id={id} d={`M${cx - R} ${cy}a${R} ${R} 0 1 1 ${2 * R} 0a${R} ${R} 0 1 1 ${-2 * R} 0`} /></defs>
+      <text data-fit={(arc + over).toFixed(1)} fill={color} fontFamily={face} fontWeight="700" fontSize={size} letterSpacing="0.3em"
+        textLength={arc - 0.5} lengthAdjust="spacing" transform={`rotate(${rot} ${cx} ${cy})`}>
+        <textPath href={`#${id}`}>{`${name} •`}</textPath>
+      </text>
+    </g>
+  )
+}
+
 // Paperback's hero (Batch 2 file, 1:2318 · 1:10905 · 1:12139: 1440 / 768 / 390, all 750 tall; the
 // frames carry no component sets, so the verdict came from the pictures: an own tree, the seam
 // HeaderRoot's). A pale-yellow squiggle field on yellow with a rounded foot (40); a photograph on a
@@ -7749,18 +7771,25 @@ const PAPER_MEDIA = {
     fw: 1440, top: 66.37, foot: 66.37, side: 48.96, padX: 48, seat: 56, headH: 212.27, h2: 95.04, conf: 'confettiMedia', cw: 1342.08, ch: 924.27,
     spark: [[422.875, 158.27], [464.875, 136.27], [474.875, 184.27]], free: 423, colW: [820.047, 394.016, 32.015], headW: 1246.08,
     numL: 16, numW: 40, gap: 16, art: 56, rowR: 16, rowT: 26, card: { w: 394, padT: 28, padX: 28, padB: 28, sleeve: 217, t: 40, tH: 55, badge: 358 },
+    // the scripts (1:2480 · 1:2491): the eyebrow's box [w, h, size, line height] at the head's corner, the counter's [h, size, line height, bottom] at its right foot
+    eyebrow: [411, 30, 32, 30.4], count: [29, 30, 28.5, 14], ring: false,
   },
   tablet: {
     fw: 768, top: 24, foot: 24, side: 26.11, padX: 36, seat: 54, headH: 150.3, h2: 59, conf: 'confettiMediaTablet', cw: 715.766, ch: 1350.3,
     spark: [[282.69, 96.3], [324.69, 74.3], [334.69, 122.3]], free: 282, headW: 643.77,
     numL: 16, numW: 40, gap: 16, art: 56, rowR: 16, rowT: 26, card: { w: 394, padT: 24, padX: 21, padB: 23, sleeve: 233, t: 32, tH: 48, badge: 358 },
+    eyebrow: [271, 28, 29, 27.55], count: [26, 27, 25.65, 14], ring: true,
   },
   mobile: {
     fw: 390, top: 24, foot: 24, side: 12, padX: 16, seat: 51, headH: 113, h2: 38, conf: 'confettiMediaMobile', cw: 366, ch: 1313,
     spark: [[192.25, 59], [234.25, 37], [244.25, 85]], free: 192, headW: 334,
     numL: 12, numW: 22, gap: 10, art: 44, rowR: 12, rowT: 18, card: { w: 334, padT: 20, padX: 16, padB: 20, sleeve: 246, t: 26, tH: 42, badge: 298 },
+    eyebrow: [180, 25, 26, 24.7], count: [21, 22, 20.9, 0], ring: true,
   },
 }
+// the ring's turn and its overrun (measured, session 4: see qa-fixes.md)
+const MEDIA_RING_ROT = -14.91
+const MEDIA_RING_OVER = 0
 function PaperbackMedia({ s, m }) {
   const { at, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick } = m
   const P = PAPER_MEDIA[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
@@ -7780,9 +7809,27 @@ function PaperbackMedia({ s, m }) {
       margin: 0, maxWidth: u(P.free), color: ink, ...lines(s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.free)} / ${s.titleWordEms}))` : u(P.h2), 0.82),
     }}>{s.title}</h2>
   ) : null
+  // The script over the heading (`Top tracks`, 1:2480 · 1:11084 · 1:12270): a paragraph box the frame turns -6 about its centre, at the head's corner, the text at the
+  // box's own corner; and the counter at the head's right foot (`5 / 5 featured`, 1:2491 · 1:11095 · 1:12275), turned +6, its numbers the tracks drawn (`n / n`) and only
+  // the word a field. The two are separate spans, so a click on the word is that field's alone.
+  const script = (size, lh, extra) => ({ position: 'absolute', whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(size), lineHeight: u(lh), letterSpacing: '-0.01em', color: s.text3, ...extra })
+  const [ew, eh, es, elh] = P.eyebrow
+  const [kh, ks, klh, kb] = P.count
+  const eyebrow = s.mediaEyebrow && (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={script(es, elh, { left: 0, top: 0 })}>{s.mediaEyebrow}</span>
+    </div>
+  )
+  const counter = s.mediaCountWord && s.tracks.length > 0 && (
+    <div style={{ position: 'absolute', right: 0, bottom: u(kb), height: u(kh), width: 'max-content', transform: 'rotate(6deg)' }}>
+      <span style={{ ...script(ks, klh, { position: 'static', display: 'block' }) }}><span>{`${s.tracks.length} / ${s.tracks.length}`}</span>{' '}<span>{s.mediaCountWord}</span></span>
+    </div>
+  )
   const head = (
     <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.headH), paddingTop: u(P.seat) }}>
+      {eyebrow}
       {h2}
+      {counter}
       <PaperbackSparkle size={44} fill={yellow} ink={ink} style={{ position: 'absolute', left: u(P.spark[0][0]), top: u(P.spark[0][1]), width: u(44), height: u(44) }} />
       <PaperbackSparkle size={26} fill={s.ac} ink={ink} style={{ position: 'absolute', left: u(P.spark[1][0]), top: u(P.spark[1][1]), width: u(26), height: u(26) }} />
       <PaperbackSparkle size={16} fill={PAPER_WHITE} ink={ink} style={{ position: 'absolute', left: u(P.spark[2][0]), top: u(P.spark[2][1]), width: u(16), height: u(16) }} />
@@ -7884,6 +7931,7 @@ function PaperbackMedia({ s, m }) {
       }}>
         <circle cx="64" cy="64" r="62.08" fill={s.ac} stroke={ink} strokeWidth="1.92" />
         <circle cx="64" cy="64" r="32" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.92" />
+        {P.ring && <PaperbackRing cx={64} cy={64} R={48.3} size={10.88} color={PAPER_WHITE} face={s.label} words={s.mediaRing} rot={MEDIA_RING_ROT} over={MEDIA_RING_OVER} />}
         <PaperbackArt name="note" x="49.44" y="48.48" width="27.2" height="30.72" />
       </svg>
       {audio}
@@ -15837,17 +15885,21 @@ function LatticeRepertoire({ s, g }) {
 const PAPER_REP = {
   desktop: {
     fw: 1440, top: 102.62, foot: 102.62, side: 48.96, padX: 48, seat: 54.39, h2: 106.56, free: 664, search: 420, blob: [1002.08, -140],
-    disc: 132, discAt: [3.92, -24], rowGap: 12, numL: 20, numW: 40, gap: 12, rowT: 22, chipR: 20, pagerFoot: 0,
+    disc: 132, discAt: [3.92, -24], rowGap: 12, numL: 20, numW: 40, gap: 12, rowT: 22, chipR: 20, pagerFoot: 0,    // the script over the count (1:2700 · 1:11323 · 1:12509): [box w, h, size, line height, top in the head], turned -6 about its centre (the box stands at the head's top: the metadata's y for the rotated paragraph is the bounding box's, read with the wrong sign); the ring words at tablet and phone alone
+    eyebrow: [463, 30, 32, 30.4, 0], ring: false,
   },
   tablet: {
     fw: 768, top: 80.68, foot: 80.68, side: 26.11, padX: 36, seat: 51.53, h2: 66, free: 500, search: 420, blob: [375.77, -140],
-    disc: 132, discAt: [4.58, -66], rowGap: 12, numL: 20, numW: 40, gap: 12, rowT: 22, chipR: 20, pagerFoot: 0,
+    disc: 132, discAt: [4.58, -66], rowGap: 12, numL: 20, numW: 40, gap: 12, rowT: 22, chipR: 20, pagerFoot: 0,    eyebrow: [298, 28, 29, 27.55, 0], ring: true,
   },
   mobile: {
     fw: 390, top: 24, foot: 24.06, side: 24, padX: 24, seat: 48.69, h2: 43, free: 294, search: 0, blob: [2, -140],
-    disc: 104, discAt: [-86, -113], rowGap: 28, numL: 12, numW: 22, gap: 10, rowT: 20, chipR: 12, pagerFoot: 58.2,
+    disc: 104, discAt: [-86, -113], rowGap: 28, numL: 12, numW: 22, gap: 10, rowT: 20, chipR: 12, pagerFoot: 58.2,    eyebrow: [200, 25, 26, 24.7, 0], ring: true,
   },
 }
+// the ring's turn and its overrun (measured, session 4: see qa-fixes.md)
+const REP_RING_ROT = 8.33
+const REP_RING_OVER = 0
 function PaperbackRepertoire({ s, g }) {
   const { title, q, onQuery, active, onChip, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets, first } = g
   const P = PAPER_REP[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
@@ -15876,11 +15928,20 @@ function PaperbackRepertoire({ s, g }) {
     }}>
       <circle cx="66" cy="66" r="64.02" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.98" />
       <circle cx="66" cy="66" r="33" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.98" />
+      {P.ring && <PaperbackRing cx={66} cy={66} R={49.82} size={11.22} color={ink} face={s.label} words={s.repRing} rot={REP_RING_ROT} over={REP_RING_OVER} />}
       <PaperbackArt name="heart" x="51.35" y="53.95" />
     </svg>
   )
+  // The script `Repertoire` over the count: a paragraph box turned -6 about its centre at the head's corner, the text at the box's own corner, in the seat the heading leaves.
+  const [ew, eh, es, elh, et] = P.eyebrow
+  const eyebrow = s.repEyebrow && (
+    <div style={{ position: 'absolute', zIndex: 1, left: 0, top: u(et), width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={{ position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(es), lineHeight: u(elh), letterSpacing: '-0.01em', color: s.text3 }}>{s.repEyebrow}</span>
+    </div>
+  )
   const head = (
     <div style={{ position: 'relative', paddingTop: u(P.seat), flex: s.narrow ? undefined : '1 1 0', minWidth: 0 }}>
+      {eyebrow}
       <div style={{ position: 'relative', width: 'fit-content', maxWidth: u(P.free) }}>
         {h2}
         {h2 && disc}

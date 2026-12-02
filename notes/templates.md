@@ -685,7 +685,7 @@ SVG, no effect, no library, the frames' own vectors transcribed once and read fr
 one, session by session; the ones still standing are listed in the plan's *The tickets*): a script note or eyebrow is drawn only where a
 seeded, uncased, drop-when-emptied field is its seat, so the frame's inline nav, wordmark, `DJ LIVE`, kicker pills, `Top tracks`, `5 / 5 featured`,
 `Repertoire`, `home turf`, `Shows / coverage`, `Reviewed 6 days ago`, `pick your night!` and `Your night, your playlist` were not drawn (`Booking 2026`,
-the bio's `KM bio` / `that's me!` and its chips came back in session 3, below; the arrows go with their notes, though the map's black arrow is), and
+the bio's `KM bio` / `that's me!` and its chips came back in session 3, below, and the media's and the repertoire's scripts and ring words in session 4; the arrows go with their notes, though the map's black arrow is), and
 **the footer's *Join the guest list* newsletter is not drawn** (call 2, option A: the builder has no backend and a dead box on a
 published page is a lie to the visitor); its freed seat is the footer photograph's, and the Book pill takes the family seat under
 the link pills. The calls the user is asked to make about these are the plan's *Open calls*.
@@ -738,6 +738,17 @@ Five fields, each `in: { Paperback: [0], '*': [] }`, seeded with the frames' wor
 - Hero and bio heights unchanged (hero 750 at 768 and 390, 614 on the desktop canvas; bio 681.75 / 1213 / 1211.59).
 
 **QA round 1, session 2 (JP-228; 2026-12-02; `plans/paperback/qa-fixes.md`): seeds and rest states.** Paperback resolvers, each for layout 1 alone and each the shape of `tiersSeed`, so sectionVm, the panel's resolver (`fieldSeed` / `repeaterRows`) and `limits.mjs` call one function: `tagLabelsSeed` (`Sold out`, `New release`, `All access`; reads the header's raw `tags` through `identity` for the bio too, with the section's own design), `cta1Seed` (`Book now` on the hero, which the header's menu pill shares, and `formBtnSeed`'s submit), `tracksSeed`, `priceUnitSeed`, `quotesSeed`, `formFieldsSeed`, `tiersSeed`, `footerLinksSeed` and `defSeed` (now a per-template table). `vm.mediaCue` and `vm.tierRest` name Paperback beside Backline. The gallery's `Youtube` / `Tiktok` and the footer's credit are chosen in `sectionVm` behind the flag. **The shared constants (`TAG_LABELS`, `TRACKS`, `QUOTES`, `FORM_FIELDS`, `FOOTER_LINKS`, `PRICE_UNIT`, `FOOTER_CREDIT`) did not move**, and the other eight templates digest to zero rows. Not changed, by the assumed calls: the bio's role line (`DJ · Live Act · Manchester, UK`, one `kicker` and `location` for the bio and the form) and the form's role. Frame default acts only on seeded content: an artist's own list never opens on track two, hides a package or is re-spelled.
+
+**QA round 1, session 4 (JP-217 / 218 / 219 / 220 / 233 `Top tracks` and `Repertoire` / 235; 2026-12-02): the media's and the repertoire's scripts and rings.** Five fields, each `in: { Paperback: [0], '*': [] }`,
+seeded with the frames' words, uncased and not drawn when emptied; the record is `notes/media.md` and `notes/repertoire.md` (*QA round 1, session 4*).
+- **`PaperbackRing`** (`EncoreSection.jsx`, beside `PaperbackVinyl`) is the hero vinyl's ring at any disc's scale: one `textPath` on a circle of radius `R` (0.377 of the hero's 150 box: 48.3 on the media's 128 disc, 49.82 on the repertoire's 132), Figtree Bold at the disc's scale of 12.75
+  (10.88 / 11.22), tracked 0.3em, `textLength` = the circumference, closed by ` •`, uppercase in JS and the typed `·` set as the frame's bullet. **Each ring's turn is read back in screen space against the frame's own glyph rotations, every ancestor turn counted**
+  (`getRotationOfChar` + the text's `getScreenCTM` angle; the frame's per-glyph `rotate(…)` from `get_design_context` are page-space): media -14.91 (0.38 degrees at worst over 18 glyphs), repertoire +8.33 (0.65 over 26). Each ring states its own `data-fit`: the seed's tracked width
+  (219 of 303.5, 309.9 of 313) does not overrun its arc, so `over` is 0 (the hero's 7.5 is its own string's). **Drawn at 768 and 390 alone** (`P.ring`); both 1440 discs are plain; the hint says so.
+- **Rotated paragraphs in the frames (the scripts): the metadata's y is the bounding box's, read with the wrong sign.** The design context's `top-[-14.09px]` is the box's true bounding-box top; the box itself stands at the wrapper's top. Use the context, not the metadata, for a turned script's seat.
+- **`5 / 5 featured`**: numbers derived (`n / n`, the tracks drawn), word a field (`countLabel`); the matcher needs no edit because the word is its own span (Backline's version marks the number as `data-markup` instead, on `backline-qa-round-3`).
+- **JP-220 was not a regression of the layout** (`notes/repertoire.md`): the held pager's tallest-page rule, visible only on the published page when a later page sets a third title line.
+- Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 4 result*).
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 

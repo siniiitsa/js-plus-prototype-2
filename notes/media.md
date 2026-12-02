@@ -269,9 +269,8 @@ imperatively, `cur` starts at -1, the card names the cued track).
   `containerType: inline-size` stage as wide as the page, so the stage's width does the scaling); the stage's vertical insets are in a child and `vm.pad = '0px <surplus>'`
   (`EncoreBuilder.jsx`, beside the bio's). A cyan card (`s.onScheme[2].box3`, radius 40) at 48.96 / 26.11 / 12 in, padded 64 / 48 / 36 / 16, on the white page; the head, then a 48
   gap, then the list column and the player (a 820.05 : 394.02 grid at 1440, a stack with 28 gaps at 768 and 390).
-- **Removed copy holds** (call 1): the `Top tracks` and `5 / 5 featured` scripts. The kicker's 56 / 54 / 51 seat stays as padding (the bio's convention), so the section is the frame's
-  1057 / 1398.7 / 1361.3 tall. **The ring text the 768 and 390 frames print round the disc (`NEW MIX · EVERY MONTH`) is not drawn**, at any width: the 1440 frame draws none and no field carries
-  it, so the disc is the same pink ring, white disc and note everywhere. The disc is decoration, not a badge (no `badgeMode` on the media).
+- **Removed copy** (call 1) **was reopened 2026-12-02: see *QA round 1, session 4* below**, which draws the `Top tracks` and `5 / 5 featured` scripts and the ring text. The kicker's 56 / 54 / 51 seat stays as padding (the bio's convention), so the section is the frame's
+  1057 / 1398.7 / 1361.3 tall. The disc is decoration, not a badge (no `badgeMode` on the media).
 - **Head.** Bricolage ExtraBold 800, -0.035em, lh .82, at 95.04 / 59 / 38. It **wraps and fits to the room left of the sparkles** (`free` 423 / 282 / 192, the sparkles' left edge): `maxWidth: u(free)`
   and the font `min(u(size), calc(u(free) / titleWordEms))`, `vm.titleWordEms` now set for the Paperback media as for its bio. The first cut wrapped at 5.4em and `limits.mjs` found the heading overlapping the sparkles at
   11 characters; held to the free width it breaks after "worth" for the seed and only a third line (17 characters of prose) can cost anything, which the heading's 20 already allows.
@@ -293,6 +292,24 @@ imperatively, `cur` starts at -1, the card names the cued track).
   the heading and the five titles). `photo-probe` PASS (layout 1: 5 slots at both widths, `--blank` and `--drop` too); `focus-probe --prime` layouts 1–4 PASS.
 
 - **QA round 1, session 2 (JP-228, JP-216, JP-223; 2026-12-02; `plans/paperback/qa-fixes.md`).** **The resting track is `vm.mediaCue`, Backline's rule** (JP-216, `sampleList` in `sectionVm`): on Paperback's layout 1 the player rests on track two while the list is the sample one (absent, or stored with at least one sample title still in its own row), else track one; layouts 2–4 rest on track one. So the canvas lights **row 02** (yellow, pink disc) and the player names the cued `Manchester at 3am` with its art; this **supersedes** the *Marked row* bullet above (row 1, `Late Lights`). **The frame's player names `Night Rain`, a track that is not in its list**, so that one word cannot be matched: the card names the cued track. The clock (`02:28 / 04:22`) and the yellow fill (56.15 % on the canvas, `now.pct` live, 0 under an empty list) were already the frame's. Row four's seed is the frame's `Echo & the Floor` (`TRACKS_PAPERBACK`, `tracksSeed(themeName, d)`, which `sectionVm`, `repeaterRows` and the sample-list test all call; `TRACKS` did not move). Live, `cur` is `null` until the visitor picks, so Play from rest loads track two.
+
+- **QA round 1, session 4 (JP-217 / 233 `Top tracks` / 235; 2026-12-02; `plans/paperback/qa-fixes.md`): the scripts and the disc's ring.** Three fields, each `in: { Paperback: [0], '*': [] }`,
+  seeded with the frame's words, uncased, not drawn when emptied (`MEDIA_EYEBROW_PAPERBACK`, `MEDIA_COUNT_PAPERBACK`, `MEDIA_RING_PAPERBACK` in `data.js`; `vm.mediaEyebrow`, `vm.mediaCountWord`, `vm.mediaRing`,
+  one `cv()` line each in `sectionVm`, so the seed is the same string in the panel).
+  - **`eyebrow` (`Top tracks`)**: Caveat Bold in `s.text3` (32 / 29 / 26, line height .95, -0.01em), a paragraph box **[411, 30] / [271, 28] / [180, 25]** at the head's corner, turned -6 about its centre, the text at the box's own corner
+    (nodes 1:2480 · 1:11084 · 1:12270). **The box's top is 0**: Figma's metadata reports a rotated paragraph's *bounding-box* y with the wrong sign (+14.24 for a box whose true bounding box top is -14.09), so the design context's
+    `top-[-14.09px]` is the number to trust. The seat (56 / 54 / 51) was already padding: the head's height did not change.
+  - **`countLabel` (the word of `5 / 5 featured`)**: the numbers are **derived, `n / n` with n the tracks drawn** (Backline's JP-198 shape; the repeater's own max is 8, which would print `5 / 8` at the seed and
+    break the frame's `5 / 5`), the word is the field. Caveat Bold 30 / 27 / 22, turned +6, right-aligned at the head's right edge, bottom 14 / 14 / 0 above its foot (1:2491 · 1:11095 · 1:12275); drawn only with a word and at least one track.
+    **The numbers and the word are two spans**, so the click-to-edit matcher finds the word as a node that prints exactly the field's copy: Backline's matcher edits (`data-markup`, `ownText`, the `composed` ordering) are
+    on `backline-qa-round-3` and not on this branch, and are not needed. **Merge call:** that branch's `FIELDS.media.countLabel` has the same key (seed `Featured`, `in: { Backline: [0] }`): the merge needs one entry with a per-template seed.
+  - **`ringText` (`NEW MIX · EVERY MONTH`)**: **drawn at 768 and 390 alone** (the 1440 frame's disc is plain; the hint says so, `railLabel`'s precedent). `PaperbackRing` (`EncoreSection.jsx`) is the hero vinyl's recipe at the disc's scale (the disc is the hero's 150 box at 0.853:
+    R 48.3, 10.88 px Figtree Bold, tracked 0.3em, `textLength` = the circumference, closed by ` •`, uppercase in JS, the typed `·` set as the frame's bullet), white. **Read back in screen space against the frame's 18 glyph rotations
+    (1:11216 …), every ancestor turn counted (the disc's 10 and the card's 3): the residual is 0.38 degrees at the worst after turning the text -14.91.** The frame's string sets 219 px of a 303.5 arc and the frame spreads it
+    by spacing, which `lengthAdjust="spacing"` does the same; the seed does not overrun its arc, so `data-fit` is the arc itself (`over` 0; the hero's 7.5 was its own string's overrun). Cap **29** (`stamp: 'fit'`: the unsqueezed width against the arc, 309.3 against 303.5 at 30).
+    The ring is an svg textPath: `INLINE_OFF` `Paperback.0.media.ringText` (the panel edits it, the focus box lands on the disc).
+  - Caps (`limits.mjs media --themes=6 --designs=0`): eyebrow **39** (the phone binds), counter word **9** (the phone's room beside the sparkles; the frame's own counter overlaps the small sparkle at 390, as ours does), ring **29**.
+    `--check` and `--seeds`: 0 failing. Heights unchanged (1057 / 1398.7 / 1361.3).
 
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
