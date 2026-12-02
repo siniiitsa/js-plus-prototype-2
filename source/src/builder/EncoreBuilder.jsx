@@ -8243,6 +8243,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
       x: b.x, y: b.y, w: b.w, h: b.h, tf: b.tf, caret: tone, at,
       css: {
         fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle,
+        fontVariationSettings: cs.fontVariationSettings,
         lineHeight: `${b.lh}px`, letterSpacing: cs.letterSpacing, textTransform: cs.textTransform,
         textAlign: cs.textAlign, whiteSpace: cs.whiteSpace, textWrap: cs.textWrap, overflowWrap: cs.overflowWrap,
         wordBreak: cs.wordBreak, textIndent: '0px',

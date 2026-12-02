@@ -2138,6 +2138,22 @@ function LatticeHero({ s, menu }) {
   )
 }
 
+// Bricolage's optical size at the FRAME's size (JP-229, QA round 1). The face's `opsz` axis (12..96) is live and
+// `font-optical-sizing: auto` sets it to the used px, which at desktop is the frame's size x ~0.82 (the 1180 canvas
+// draws the 1440 frame, and the published tab's `zoom` does not raise it): a 95 px head took opsz 78 where the frame's
+// own 1:1 render takes 95, and set 2.5 % wider (+15 px). The frames' text boxes are the 1:1 auto render (not the
+// `opsz: 14` Figma reports, which would be 12 % wider). So at desktop the axis is pinned to the frame's px, read off the
+// first `cqw` length in `size` (`u()`'s, 100 cqw = the 1440 frame): a fitted `min(u(h2), room / ems)` takes the frame's
+// size, and a container sets it once for the span that fits inside it (the property inherits). Tablet and mobile draw the
+// frame 1:1, so auto is already right and they get none.
+const PAPER_FW = 1440
+const paperOpsz = (s, size) => {
+  if (s.mob || s.narrow) return null
+  const m = /(\d+(?:\.\d+)?)cqw/.exec(String(size))
+  if (!m) return null
+  return { fontVariationSettings: `'opsz' ${+Math.min(96, Math.max(12, (+m[1] * PAPER_FW) / 100)).toFixed(2)}` }
+}
+
 // Paperback's split pill (Batch 2 file, 1:2391): a label box and, three apart, a separate arrow
 // square, both `sem/active/bg` at radius/control 8 and 48 tall, the label in Figtree Bold 16 at
 // -0.01em. `u` turns a frame px into a CSS length, so the hero (a container: cqw) and the open
@@ -2291,7 +2307,7 @@ function PaperbackHero({ s, menu }) {
           <span aria-hidden style={{
             ...at(P.km[0], P.km[1], 126, 126), boxSizing: 'border-box', borderRadius: '50%', border: `${u(3)} solid ${PAPER_WHITE}`, background: s.ac,
             ...row('0px', { justifyContent: 'center' }), color: PAPER_WHITE, transform: 'rotate(-12deg)',
-            fontFamily: s.display, fontWeight: 800, fontSize: u(P.kmSize), letterSpacing: '-0.035em', lineHeight: 1,
+            fontFamily: s.display, fontWeight: 800, fontSize: u(P.kmSize), letterSpacing: '-0.035em', lineHeight: 1, ...paperOpsz(s, u(P.kmSize)),
           }}>{s.initials}</span>
         )}
 
@@ -2302,7 +2318,7 @@ function PaperbackHero({ s, menu }) {
           <div style={{ paddingLeft: u(P.indent) }}>
             <h1 style={{
               margin: 0, maxWidth: u(P.titleW), fontFamily: s.display, fontWeight: 800, color: ink,
-              fontSize: fitSz(s, u(s.mob ? 55 : s.narrow ? 86 : 138.24), s.dispXl), lineHeight: 0.8, letterSpacing: '-0.035em',
+              fontSize: fitSz(s, u(s.mob ? 55 : s.narrow ? 86 : 138.24), s.dispXl), lineHeight: 0.8, letterSpacing: '-0.035em', ...paperOpsz(s, u(138.24)),
               overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
             }}>
               {words.length > 0 && `${words.join(' ')} `}
@@ -5151,7 +5167,7 @@ function PaperbackBio({ s }) {
   const headW = nar ? P.headW : 431.34
   const h2 = (
     <h2 style={{
-      margin: 0, fontFamily: s.display, fontWeight: 800, color: ink, lineHeight: 0.82, letterSpacing: '-0.035em',
+      margin: 0, fontFamily: s.display, fontWeight: 800, color: ink, lineHeight: 0.82, letterSpacing: '-0.035em', ...paperOpsz(s, u(P.h2)),
       fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(headW)} / ${s.titleWordEms}))` : u(P.h2),
     }}>{s.title}</h2>
   )
@@ -7690,7 +7706,7 @@ function PaperbackMedia({ s, m }) {
   const yellow = s.onScheme[1].box2
   // The chips' colours by the row's place, as the frame's five rows draw them: yellow, cyan, magenta, ink, orange.
   const CHIPS = [[yellow, ink], [cyan, ink], [s.onScheme[7].bg, ink], [s.onScheme[8].bg, PAPER_WHITE], [s.onScheme[4].bg, ink]]
-  const lines = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em' })
+  const lines = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, size) })
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '-0.01em', ...extra })
 
   // The head wraps and fits to the room left of the sparkles (`free`: their left edge), which the frame sets beside the second line.
@@ -12352,7 +12368,7 @@ function PaperbackPricing({ s, g }) {
   const ink = O[8].bg
   const yellow = O[1].box2
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '-0.01em', ...extra })
-  const display = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...extra })
+  const display = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, size), ...extra })
   const body = (size, extra) => ({ fontFamily: s.body, fontWeight: 600, fontSize: size, letterSpacing: '-0.01em', ...extra })
   // The three seats: the card's ground, the ink on it, and the tick's disc (the tick itself takes the card's ground).
   const SEATS = [
@@ -15784,7 +15800,7 @@ function PaperbackRepertoire({ s, g }) {
   // The count; the disc hangs off the wrapper that hugs it, at the offset each master draws from the string's end.
   const h2 = String(title || '').trim() ? (
     <h2 style={{
-      margin: 0, color: ink, fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 0.82,
+      margin: 0, color: ink, fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 0.82, ...paperOpsz(s, u(P.h2)),
       fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.free)} / ${s.titleWordEms}))` : u(P.h2),
     }}>{title}</h2>
   ) : null
@@ -15855,7 +15871,7 @@ function PaperbackRepertoire({ s, g }) {
       }}>
         <span style={label(u(14), { flex: 'none', width: u(P.numW), lineHeight: 1.2, color: s.text3, whiteSpace: 'nowrap' })}>{String(t.n).padStart(2, '0')}</span>
         {/* A container, so the text can fit the room the chip leaves it: the size is set here (cqw of the stage) and the text takes `min(1em, …)`. */}
-        <span style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size', fontSize: u(P.rowT), lineHeight: 1 }}>
+        <span style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size', fontSize: u(P.rowT), lineHeight: 1, ...paperOpsz(s, u(P.rowT)) }}>
           <span style={{
             display: 'block', color: ink, fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1, overflowWrap: 'anywhere',
             fontSize: t.ems ? `min(1em, calc(100cqi / ${t.ems}))` : '1em',
@@ -18556,7 +18572,7 @@ function PaperbackGallery({ s, g }) {
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
   const ink = s.tx
   const yellow = s.onScheme[1].box2
-  const bricolage = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em' })
+  const bricolage = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, size) })
   const script = (size) => ({ fontFamily: s.script, fontWeight: 700, fontSize: u(size), lineHeight: 0.95, letterSpacing: '-0.01em', color: s.text3 })
   const wrap = { whiteSpace: 'normal', overflowWrap: 'anywhere', minWidth: 0 }
 
@@ -22012,7 +22028,7 @@ function PaperbackCalendar({ s, g }) {
   const head = (
     <div style={row(u(12), { height: u(P.headH), justifyContent: 'space-between' })}>
       {arrow(true, -1)}
-      <div style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size', display: 'flex', justifyContent: 'center', fontSize: u(P.headFs) }}>
+      <div style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size', display: 'flex', justifyContent: 'center', fontSize: u(P.headFs), ...paperOpsz(s, u(P.headFs)) }}>
         <span style={{
           fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 0.9, color: s.tx, whiteSpace: 'nowrap',
           fontSize: ems ? `min(1em, calc(100cqi / ${ems.toFixed(3)}))` : '1em',
@@ -25518,7 +25534,7 @@ function PaperbackMap({ s, g }) {
   const ink = O[8].bg
   const yellow = O[1].box2
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '-0.01em', ...extra })
-  const display = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...extra })
+  const display = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, size), ...extra })
   // The date tiles' colours by the gig's place in the whole list, as the frame's five: lilac, yellow, pink, cyan, magenta.
   const TILES = [O[6].bg, yellow, O[5].bg, O[2].box3, O[7].bg]
 
@@ -30160,7 +30176,7 @@ function PaperbackTestimonials({ s, g }) {
         </div>
       )}
       {!!q.quote && (
-        <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.quoteFs) }}>
+        <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.quoteFs), ...paperOpsz(s, u(P.quoteFs)) }}>
           <p style={{
             margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: 0.9, letterSpacing: '-0.035em', color: ink, overflowWrap: 'break-word',
             fontSize: q.wordEms ? `min(1em, calc(100cqi / ${q.wordEms}))` : '1em',
@@ -33275,7 +33291,7 @@ function PaperbackForm({ s, g }) {
   // The panel's head: Bricolage ExtraBold in the content box, wrapping between words and shrinking only when its widest word would outrun the box
   // (`vm.titleWordEms`, the table less the tracking, times the per-width `fit` the table's 1000px reading needs).
   const head = (size, extra) => ({
-    margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: 0.86, letterSpacing: '-0.035em', color: PAPER_WHITE, overflowWrap: 'break-word', ...extra, fontSize: size,
+    margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: 0.86, letterSpacing: '-0.035em', color: PAPER_WHITE, overflowWrap: 'break-word', ...paperOpsz(s, size), ...extra, fontSize: size,
   })
   const nameLine = String(s.brand || '').trim()
   const roleLine = String(s.kicker || '').trim()
@@ -33298,7 +33314,7 @@ function PaperbackForm({ s, g }) {
           )}
         </div>
         {!!String(s.title || '').trim() && (
-          <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.headFs) }}>
+          <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.headFs), ...paperOpsz(s, u(P.headFs)) }}>
             <h2 style={head(s.titleWordEms ? `min(1em, calc(100cqi / ${(s.titleWordEms * P.fit).toFixed(3)}))` : '1em')}>{s.title}</h2>
           </div>
         )}
@@ -37365,7 +37381,7 @@ function PaperbackFooter({ s }) {
   // The name, fitted to its widest word: the container's font-size is the frame's, the text `min(1em, 100cqi / ems)`
   // (a nested container resets cqw, so the size is set on the container).
   const name = !!String(s.brand || '').trim() && (
-    <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.name) }}>
+    <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.name), ...paperOpsz(s, u(P.name)) }}>
       <div style={{
         fontFamily: s.display, fontWeight: 800, lineHeight: 0.9, letterSpacing: '-0.035em', color: s.tx, overflowWrap: 'break-word',
         fontSize: s.footerWordEms ? `min(1em, calc(100cqi / ${s.footerWordEms}))` : '1em',
@@ -37412,7 +37428,7 @@ function PaperbackFooter({ s }) {
         <span aria-hidden style={{
           position: 'absolute', right: u(10), top: 0, width: u(98), height: u(98), boxSizing: 'border-box', borderRadius: '50%',
           border: `${u(3)} solid ${PAPER_WHITE}`, background: s.bg, color: s.tx, ...row('0px', { justifyContent: 'center' }),
-          fontFamily: s.display, fontWeight: 800, fontSize: u(P.kmFs), letterSpacing: '-0.035em', lineHeight: 1, whiteSpace: 'nowrap',
+          fontFamily: s.display, fontWeight: 800, fontSize: u(P.kmFs), letterSpacing: '-0.035em', lineHeight: 1, whiteSpace: 'nowrap', ...paperOpsz(s, u(P.kmFs)),
         }}>{s.initials}</span>
       )}
       {at(44, 6, 242, <PaperbackSparkle size={44} fill={yellow} ink={ink} style={full} />)}

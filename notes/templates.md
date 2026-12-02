@@ -632,12 +632,30 @@ is Scheme 3 and `s.ac` there is orange.
 **Faces.** Display **Bricolage Grotesque ExtraBold (800)** at −3.5 %, label / UI / body **Figtree** Bold and SemiBold at −1 %, and a
 **third face, the script, Caveat Bold** (`THEMES[6].script`, `vm.script` = `T.script ?? T.body`; the first template to carry one),
 all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`, none in `published.html`. `faceK` is 1
-(`font-optical-sizing: auto` measured within about 0.8 % of the frame). Casing is `'title'` and `dls` 0: the frames type every
+(`font-optical-sizing: auto` measured within about 0.8 % of the frame, **at 117 frame px and over and at tablet and mobile alone**: see *The optical size* below). Casing is `'title'` and `dls` 0: the frames type every
 string in mixed case. **Bricolage fits through an em table** (`bricolageEms`, `WEIGHT=800 node scripts/ems-table.mjs`, the advance
 less the tracking, 0.035 em a glyph): the table is read at 1000 px, so a head at 20–75 px sets **3–12 % wider** and each fit
 carries a measured per-site factor (the map's and pricing's heads 1–1.0745 by size, the calendar's month 1.09 / 1.115 / 1.125, the
 repertoire's song titles 1.13, the form 1.12, the testimonials' quote 1.12, **the footer's name 1.18**, because `W`, `M` and `m` runs need 1.05 beyond
 the form's 1.12). `vm.titleWordEms` fits a head to the room beside its decoration.
+
+**The optical size (JP-229, QA round 1, session 1).** Bricolage's served file carries a live `opsz` axis (12..96; the
+`family=Bricolage+Grotesque:opsz,wght@12..96,800` entry in `index.html` / `preview.html` is right, and so is `-0.035em`), and
+`font-optical-sizing: auto` sets it to the **used px**. The 1440 frame is drawn on the 1180 canvas at about x 0.82 (the
+published tab's `zoom` does not raise it: measured, opsz stays at the unzoomed size), so a 95.04 head took opsz 78 where the
+frame's own render takes 95, and set **+2.5 % wider** (623.7 against 608.3 frame px; the other three heads +1.7 to +2.2 %, a
+price, a track title or the month +1.1 to +1.4 %). A size of 117 frame px and over is clamped at 96 either way, which is why
+`Kai Mercer` (138) and `Manchester` (121) matched. **Tablet and mobile draw the frame 1:1, so auto is right there and they
+are untouched.** The frames' text boxes are the 1:1 auto render plus one tracking step (Figma counts the last glyph's
+tracking: 612 = 608.3 + 3.33); the `opsz: 14` Figma reports in `fontName.variationSettings` is not rendered (it would be 681).
+**The fix is `paperOpsz(s, size)` in `EncoreSection.jsx`**: at desktop it pins `font-variation-settings: 'opsz' <frame px>`
+(12..96), read off the first `cqw` length of `size` (`u()`'s, 100 cqw = 1440), on every Bricolage run of the eleven blocks,
+and on the container where the run is `1em` of one (the property inherits). A fitted head takes the frame's size, not the
+shrunk one. `InlineEditor`'s style copy carries `fontVariationSettings`, or its caret would drift from the glyphs. Layouts 2-4
+(Lime's / Pop's trees) and the video draw Bricolage with no pin: they are placeholders. `bricolageEms` and the per-site `fit`
+factors are **not** regenerated: the face and its table (read at the 96 ceiling) are unchanged, and a higher opsz only narrows,
+so no fit or cap can break; 768 and 390 still need the fits. Fraunces (Retro, Headliner's alias) has a live `opsz` too, so the
+same mechanism applies to its canvas sizes; **not touched**.
 
 **Decoration, all behind `s.paperback`** (the art is `paperbackArt.jsx`: `PaperbackArt`, `PaperbackSparkle`, `PaperbackWaves`; pure
 SVG, no effect, no library, the frames' own vectors transcribed once and read from here):

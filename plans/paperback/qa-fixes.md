@@ -86,7 +86,7 @@ session reports it):
   session; session 7 does.
 - Findings first: a ticket whose cause is not the call (JP-220, JP-229) is **measured before any code**, with numbers.
 
-## Session 1: JP-229, the heads' width (measure first)
+## Session 1: JP-229, the heads' width (measure first) — **DONE** (commit `746e0b8`)
 
 QA reports `See us in action`, `Five worth your ear.`, `Choose the set…`, `Reads the room.` 2–3 % (+8…16 px) wider than the
 frame at 1440, same breaks, font sizes equal to the plan's. Not found at the 2026-11-22 proofs, and it moves **every head's fit
@@ -108,6 +108,54 @@ and cap**, so it goes first.
 - If it is the letter-spacing: one constant. Re-check the footer's and the hero's fitted names, which carry their own `fit`.
 - Record the finding in `notes/templates.md`, *Paperback* (the face's axes or the spacing), and in this plan.
 - Digest baseline for the whole plan: record the commit that session 1 starts from.
+
+### Session 1 result (2026-12-02)
+
+**Digest baseline for the whole plan: `060f125`** (the plan's own commit, on `c6c61e1`'s code; served from a git worktree).
+
+**Cause: neither of the two suspects.** The family entry is right (`opsz,wght@12..96,800`; the served face has a live `opsz`
+axis) and the spacing is right (`-0.035em` is the frame's `-3.3264 px` at 95.04). The frames' heads and the build both set
+`font-optical-sizing: auto`, which sets `opsz` to the **used px**, and the build's used px at desktop is the frame's x 0.82
+(the canvas is the 1440 frame on a 1180 stage; the published tab's CSS `zoom` does not raise `opsz`, measured). So a 95.04
+head took `opsz` 78 where the frame's own render takes 95, and the face sets narrower as `opsz` rises:
+
+| Head | frame size | 1:1 auto (the frame) | the build, before | after the pin |
+|---|---|---|---|---|
+| `See us in action` | 95.04 | 608.3 | 623.7 (+2.5 %) | 608.2 |
+| `Five worth` / `your ear.` | 95.04 | 410.8 / 340.9 | 422.8 / 349.5 (+2.9 / +2.5 %) | 410.7 / 340.9 |
+| `Reads the room.` (2 lines) | 100.8 | opsz 96 | opsz 82.6 | opsz 96 |
+| `Choose the set…` (3 lines) | 77.76 | opsz 77.76 | opsz 63.7 (+1.7 %) | opsz 77.76 |
+
+(frame px; "after" is the canvas width / 0.8194, and the published tab at zoom 1.2203 gives 608.2.) The frame's auto-width text
+boxes read the 1:1 auto render plus one tracking step (612 = 608.3 + 3.33; Figma counts the last glyph's tracking). Figma also
+reports `opsz: 14` in `fontName.variationSettings`: **not rendered** (it would be 681), so nobody should chase it.
+`Kai Mercer` (138) and `Manchester` (121) matched because 0.82 x their size is still over the 96 ceiling (117 frame px and
+over). **768 and 390 draw the frame 1:1, so `auto` is right there**: the frames' boxes equal the build's ink plus one tracking
+step at both (gallery 400 against 397.8 + 2.1; 266 against 263.8 + 1.3), and they are untouched by construction.
+
+**Fix: `paperOpsz(s, size)` in `EncoreSection.jsx`**, desktop only, behind the Paperback blocks: it pins `font-variation-settings:
+'opsz' <frame px>` (12..96), read off the first `cqw` length of the size string (100 cqw = the 1440 frame), on every Bricolage run
+of the eleven blocks (53 text nodes across the layout-1 sections; a fitted head takes the frame's size, and a `1em` child of a
+container takes it from the container, since the property inherits). `InlineEditor`'s style copy gained `fontVariationSettings`
+(an explicit list, or the caret drifts up to 2.5 % off the glyphs). **Reported call:** every Bricolage run is pinned, not only
+the four heads (a price, a track title, the month and the quote were +1.1 to +1.4 % wide from the same cause).
+
+**Not done, on purpose.** `bricolageEms` and the per-site `fit` factors are **not regenerated**: the face and the table (read at the
+96 ceiling) are unchanged, a higher `opsz` only narrows, so no fit or cap can break, and 768 / 390 still need the fits. A fitted
+name (hero, footer) that shrinks now sets a little narrower at desktop. Layouts 2-4 and the video draw Bricolage through Lime's /
+Pop's trees (placeholders) with no pin. Fraunces (Retro, Headliner's alias) has a live `opsz` too; the same mechanism probably holds
+for its canvas, **not touched**.
+
+**Proof.** Heads re-measured on the real nodes (`heads.mjs`-style range rects, 3 widths x 4 heads): desktop on the predicted
+widths, tablet and mobile byte-identical to before. Digest `060f125` against the change, themes 0-8 x all cats x 3 widths (1296
+renders): **0 differing files for themes 0-5, 7 and 8, and for theme 6 at tablet and mobile**; theme 6 desktop differs in 5
+files, all Bricolage boxes (calendar month, media track titles, pricing prices, the repertoire head and the disc that hangs off
+its end, now closer to the frame). The digest does not read `font-variation-settings` and a block head with a fixed column moves
+no box, so the pin is proved by the sweep (every Bricolage text node of the 12 cats at desktop: 0 unpinned except the video's, a
+placeholder). `limits.mjs --themes=6 --seeds`: 0 over; `--check`: 10 fields fail at their caps **before and after alike**
+(identical cells; `pricing.tiers.price` and `.num`, `pricing.rowCta`, `gallery.railLabel` / `backLabel` / `sourceLabel`,
+`testimonials.quotes.who` / `.quote` / `.role` / `.when`; none at desktop but `gallery.railLabel`): pre-existing, left for the
+section sessions that own them. `inline-probe --theme Paperback --layout 1 --cat gallery,bio,media --width 1440,768 --check`: PASS.
 
 ## Session 2: seeds and rest states (JP-228, JP-216, JP-223)
 
