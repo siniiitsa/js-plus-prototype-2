@@ -171,7 +171,9 @@ mutated through a single `patch()` helper.
   only Retro's layouts 3, 5 and 6 (`in: { Retro: […], '*': [] }`; a template an `in` object does not name
   *reads* the field), the shared ones still hosted by the bio, calendar and form, with `INLINE_OFF` rows for
   every design that stopped drawing them. **Backline's layout 1 is the one exception** (JP-176, user call,
-  2026-11-27): it prints both beside its polaroid, so `kicker` and `location` carry `Backline: [0]`. `navModeDefault` is *Follow my sections* at every layout (Minimal
+  2026-11-27): it prints both beside its polaroid, so `kicker` and `location` carry `Backline: [0]`. **Paperback's layout 1 gains one line of its own**
+  (JP-214, QA round 1, user call, 2026-12-02): the script note `bookingNote` (seeded `Booking 2026`, at 1440 and 768) beside the photo card, a field
+  of its own with `in: { Paperback: [0], '*': [] }`, and its vinyl rings `badgeText` seeded with the frame's words at 768 alone (JP-213). `navModeDefault` is *Follow my sections* at every layout (Minimal
   stays pickable), and `vm.navFits` / `vm.navNameFit` are gone. **The badge has three states**: the header's
   `badgeMode` (`'rotating'` default, `'static'`, `'hidden'`) replaces its `showBadge`; `sectionVm` folds it
   into `vm.showBadge` (so every existing reader holds) and `vm.badgeSpin`, which `SealBadge` reads to drop
@@ -603,10 +605,12 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   functions, the frames' own vectors, no effect): tilted cards with a white keyline, tape strips, four-point sparkles, blobs,
   confetti and a hero squiggle field (one 5,935-curve path at every width), doodle discs (vinyl, note, heart, headphones,
   trophy, chat) and hand-drawn marks (the hero's underline, the calendar's circle); **no grain, arcs or tears, and straight seams
-  except the hero's rounded foot**. **The standing removals hold** (call 1, option A): a script eyebrow or note is drawn
-  only where a seeded, uncased, drop-when-emptied field already is its seat, so the frame's inline nav, wordmark, kicker pills,
-  `Booking 2026`, `Top tracks`, `Reviewed 6 days ago`, `pick your night!` and the footer's *Join the guest list* newsletter
-  (call 2, option A) are **not drawn**. **The hero is 750 tall at 768 and 390** (`vm.heroH`, layout 1 of the header
+  except the hero's rounded foot**. **The standing removals** (call 1, option A) **are being reopened** (QA round 1,
+  user call 2026-12-02, `plans/paperback/qa-fixes.md`: every frame text with no field becomes one, a session at a time; session 3 brought back the
+  hero's `Booking 2026` and the vinyl's ring words and the bio's `KM bio`, `that's me!` and chips): a script eyebrow or note is drawn
+  only where a seeded, uncased, drop-when-emptied field is its seat, so the frame's inline nav, wordmark, kicker pills,
+  `Top tracks`, `Reviewed 6 days ago`, `pick your night!` and the footer's *Join the guest list* newsletter
+  (call 2, option A) are **not drawn** until their sessions. **The hero is 750 tall at 768 and 390** (`vm.heroH`, layout 1 of the header
   alone). **Photography** is a seventh shoot of eleven JPEGs (`paperback-*.jpg`: hero, avatar, bio, shots 1–7, the gallery
   viewer's own picture; 959,840 bytes raw, 1152 px q50), `PAPERBACK_PHOTOS` / `PAPERBACK_TRACK_ART` / `PAPERBACK_VIEWER` and
   `SEEDS.Paperback` in `photos.js`; the footer's photograph is shot 4 behind a Paperback-only `footer.image` field. Its **caps

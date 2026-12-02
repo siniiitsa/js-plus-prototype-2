@@ -2318,6 +2318,16 @@ export const BIO_CREDIT = 'five years of rooms read & floors moved'
 export const BIO_CTA = 'Book Now'
 // Paperback's layout-1 bio draws the frame's black split pill `Full bio` (1:2441), seeded as that.
 export const BIO_CTA_PAPERBACK = 'Full bio'
+// Paperback's layout-1 words that the frames set as script and chips (QA round 1, session 3, JP-213 / 214 / 215 / 233 / 234; user call,
+// 2026-12-02: call 1 reopened). Each is seeded with the frame's own words, uncased, and not drawn when emptied. `BADGE_PAPERBACK` is the
+// vinyl's ring (1:2369 · 1:10959…: `NOW BOOKING • WEDDINGS • CLUBS •`, drawn at tablet width alone); the separators are typed as middle
+// dots and the ring sets them as the frame's bullets. The bio's `KM bio` is the artist's initials, composed (`bioEyebrowOf`, copyrightOf()'s
+// shape: sectionVm resolves a typed one ahead of it and fieldSeed mirrors both).
+export const BADGE_PAPERBACK = 'Now booking · Weddings · Clubs'
+export const BOOKING_NOTE_PAPERBACK = 'Booking 2026'
+export const ME_NOTE_PAPERBACK = "that's me!"
+export const REF_PAPERBACK = { refNo: '001', refLabel: 'Structure · Bio_01' }
+export const bioEyebrowOf = (name) => `${initialsOf(name)} bio`
 // JP-059 — the rest of layout 2's copy, which Lime's fit had kept as literals:
 // the pill over the name, the two cards' copy under the header's photograph,
 // and the bio card's pill. Byte for byte what every template's twelve header
@@ -3517,7 +3527,8 @@ export const FIELDS = {
     { k: 'tags',      l: 'Tags',             type: 'area', d: TAG_LABELS, shared: true, list: ',',
       in: { Retro: [0, 2, 3, 4, 5], Lime: [0, 2, 3], Grunge: [0, 2, 3], Editorial: [0, 2, 3], Pop: [0, 2, 3], Lattice: [0, 2, 3], Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3] },
       chars: { Retro: [22, null, 22, 22, 15, 22], '*': [22, null, 22, 22] },
-      count: { Retro: [8, null, 7, 7, 6, 6], Pop: [6, null, 6, 6], Lattice: [6, null, 6, 6], '*': [8, null, 6, 6] },
+      // Paperback layout 1: 7 (was the shared 8). An eighth chip at 768 runs into the script note `Booking 2026` right of the name (JP-214, session 3).
+      count: { Retro: [8, null, 7, 7, 6, 6], Pop: [6, null, 6, 6], Lattice: [6, null, 6, 6], Paperback: [7, null, 6, 6], '*': [8, null, 6, 6] },
       rows: { placeholder: 'Tag', add: 'Add tag' },
       hint: 'Your genre chips. One per row; a comma starts a new row.' },
     { k: 'showTags',  l: 'Tags',        type: 'select', d: 'show', opts: SHOW_HIDE_TAGS, shared: true,
@@ -3554,12 +3565,23 @@ export const FIELDS = {
     // artist's name, clamped to the same fit (sealCap).
     { k: 'badgeText', l: 'Corner badge text',                    // defaults to the artist's name — special-cased
       in: { Retro: [0, 1, 3, 4, 5], Lime: [3], Grunge: [0, 3], Editorial: [3], Pop: [0, 3], Lattice: [3], Paperback: [0, 3], Headliner: [0, 3], Backline: [3] },
+      // Paperback's layout-1 ring is seeded with the frame's words, not the name (JP-213), and is drawn at tablet width alone (the
+      // frame's 1440 vinyl is a plain disc and its 390 frame draws none), so the hint says so (`railLabel`'s precedent, JP-098).
+      // `stamp: 'fit'`: where the ring's svg states a `data-fit` (that ring), limits.mjs takes the fit test alone, as for a stamp.
+      stamp: 'fit',
+      hint: { Paperback: 'The words round the vinyl, in capitals. Shown at tablet width: the desktop vinyl is a plain disc and the phone draws none. Left empty, the ring is bare.' },
       chars: { Retro: 19, Lime: [null, null, null, 13], Grunge: [14, null, null, 14], Editorial: [null, null, null, 10],
-        Pop: [12, null, null, 10], Lattice: [null, null, null, 13], Paperback: [12, null, null, 10],
+        Pop: [12, null, null, 10], Lattice: [null, null, null, 13], Paperback: [30, null, null, 10],
         // Headliner layout 1 prints the ringed numeral ("26" in the frame, the artist's initials until typed over) inside a
         // 96 / 96 / 56 px hole: three characters, the third setting the numeral at 0.72 (three capital Ws are 72 px in the
         // 56 hole at full size at 390; the probe's three-letter sentinel needs the third seat too).
         Headliner: [3, null, null, 14] } },
+    // Paperback's layout-1 script note beside the photo card (JP-214, BOOKING_NOTE_PAPERBACK), drawn at 1440 and 768 alone: uncased, not drawn
+    // when emptied. A phone frame has none, so the hint says so.
+    // Measured (limits.mjs header --themes=6 --designs=0, JP-214): 15 on one line at 1440 and 768; a second line would take 30. The ring's
+    // `badgeText` above is 30 at tablet (`--widths=tablet`, the fit test against the arc: the seed's 30 just fit).
+    { k: 'bookingNote', l: 'Script note', d: BOOKING_NOTE_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 15,
+      hint: 'The handwritten note beside the photo card. Shown at tablet and desktop width; the phone draws none. Left empty, it is not drawn.' },
     { k: 'navMode',   l: 'Menu style', type: 'select', d: 'sections', opts: [
       { v: 'sections', l: 'Follow my sections' },
       { v: 'minimal',  l: 'Minimal (Music · Gigs · About)' },
@@ -3575,6 +3597,11 @@ export const FIELDS = {
     // word a line (Lime's, Editorial's and Pop's layout 1, Pop's layout 4), the
     // head is fitted to its widest word (session 12) and may shrink to 75% of
     // the seed's size, the name's floor; 768 and 390 bind there (notes/bio.md).
+    // Paperback's layout-1 script over the heading (JP-233): the frame's `KM bio`, whose letters are the artist's initials, so it is composed
+    // (`bioEyebrowOf`, in sectionVm and fieldSeed). Uncased, not drawn when emptied.
+    // Measured (limits.mjs bio --themes=6 --designs=0, JP-233): 14 at 1440, where the line meets the `that's me!` note past it (45 / 41 at 768 / 390).
+    { k: 'eyebrow',   l: 'Small heading', in: { Paperback: [0], '*': [] }, chars: 14,
+      hint: 'The handwritten line over the heading. Seeded with your initials and “bio”. Left empty, it is not drawn.' },
     { k: 'heading',   l: 'Heading', d: 'Reads the room.', in: [0, 2, 3],
       chars: { Retro: [20, null, 19, 23], Lime: [19, null, 18, 21], Grunge: [21, null, 20, 18],
         Editorial: [15, null, 15, 17], Pop: [17, null, 17, 19],
@@ -3608,6 +3635,16 @@ export const FIELDS = {
       hint: { '*': 'The button beside the footer line. Left empty, it is not drawn.',
         Paperback: 'The black pill under the About copy (layout 1) and the button beside the footer line (layout 2). Left empty, it is not drawn.',
         Backline: 'The ink button under the About copy (layout 1) and the button beside the footer line (layout 2). Left empty, it is not drawn.' } },
+    // Paperback's layout-1 script beside the portrait with its arrow (JP-215, ME_NOTE_PAPERBACK), at 1440 alone, and the two chips
+    // under the head / at the foot of its column (JP-234, REF_PAPERBACK; the number is the artist's own text and does not follow the page).
+    // Measured (JP-215): 10, the frame's one line before the arrow (17 with a second line). The chips (JP-234): 5 and 18 are held together, so
+    // that the worst case (five Ws and eighteen Ws) just clears the 342 px column at 390; alone each measured 39 and 44.
+    { k: 'meNote',    l: 'Portrait note', d: ME_NOTE_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 10,
+      hint: 'The handwritten note and arrow beside the portrait. Shown at desktop width alone. Left empty, neither is drawn.' },
+    { k: 'refNo',     l: 'Reference number', d: REF_PAPERBACK.refNo, in: { Paperback: [0], '*': [] }, chars: 5,
+      hint: 'The black chip: at the foot of the heading column on desktop, under the heading on tablet and phone. Your own text. Left empty, the chip is not drawn.' },
+    { k: 'refLabel',  l: 'Reference text', d: REF_PAPERBACK.refLabel, in: { Paperback: [0], '*': [] }, chars: 18,
+      hint: 'The lilac chip beside the reference number. Left empty, the chip is not drawn.' },
     // Layout 3's ID card draws a row of stats, and the frame's first one is
     // "Performing since: June 2021". Seeded with the frame's copy (QA,
     // 2026-09-15 — layout 2's price row and bookings line were the precedent),
@@ -4806,6 +4843,9 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   const songs = Array.isArray(c.songs) ? c.songs : SONGS
   // Headliner's layout-1 hero rings a numeral where the others ring the name (plans/headliner/layout-1.md, section 1).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Headliner' && design === 0) return initialsOf(artistName)
+  // Paperback's layout-1 vinyl rings the frame's words (JP-213), and the bio's script eyebrow is the initials and `bio` (JP-233).
+  if (f.k === 'badgeText' && cat === 'header' && themeName === 'Paperback' && design === 0) return BADGE_PAPERBACK
+  if (f.k === 'eyebrow' && cat === 'bio') return bioEyebrowOf(artistName)
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
     : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
@@ -5054,6 +5094,9 @@ export const INLINE_OFF = {
   'Headliner.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   'Backline.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   // The bio's stamp (JP-178): its three texts are the stamp's svg art, which takes no click and holds no caret.
+  // Paperback's vinyl ring (JP-213): the words are an svg textPath at tablet width alone, set in the frame's bullets where the field holds middle dots, so a click on
+  // the sticker finds no text that holds the field's copy. The panel edits it, and its focus box lands on the disc.
+  'Paperback.0.header.badgeText': 'text on the vinyl’s ring (an svg textPath, drawn at tablet width alone, its separators set as bullets): the sticker takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampNote': 'text inside the stamp’s svg: the stamp takes no click; the panel edits it, and its focus box lands on the disc',

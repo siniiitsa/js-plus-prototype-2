@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, ME_NOTE_PAPERBACK, REF_PAPERBACK, bioEyebrowOf, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
@@ -1001,6 +1001,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // …and its calendar ticket (JP-187) and the phrases round its review stamp (JP-188).
   vm.calTicket = cat === 'calendar' ? frameWords(CAL_TICKET_BACKLINE) : null
   vm.testiRing = cat === 'testimonials' ? frameWords(RING_BACKLINE) : null
+  // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
+  // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
+  vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
+  vm.bioEyebrow = cat === 'bio' ? String(cv('eyebrow', bioEyebrowOf(artistName))).trim() : ''
+  vm.meNote = cat === 'bio' ? String(cv('meNote', ME_NOTE_PAPERBACK)).trim() : ''
+  vm.paperRef = cat === 'bio' ? frameWords(REF_PAPERBACK) : null
   // The header's badge has three states (header-nav ticket, 2026-11-11): its own
   // `badgeMode`, which folds onto the two things every reader already asks —
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
@@ -1020,6 +1026,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.badgeText = c.badgeText !== undefined ? c.badgeText
     // Headliner's layout-1 ring holds a numeral, not the name (fieldSeed mirrors it): the artist's initials until typed over.
     : T.name === 'Headliner' && cat === 'header' && d === 0 ? initials
+    // Paperback's layout-1 vinyl rings the frame's words, not the name (JP-213; fieldSeed mirrors it).
+    : T.name === 'Paperback' && cat === 'header' && d === 0 ? BADGE_PAPERBACK
     : clamp ? clampCapped(name, sealCap(cat, theme.name, d)) : name
   vm.navMode = cv('navMode', cat === 'header' ? navModeDefault(T.name, d) : 'sections')
   vm.align = cv('align', 'left')

@@ -59,7 +59,8 @@ const base = process.env.BASE || 'http://localhost:5173'
 const outDir = path.join(process.env.OUT || path.join(os.tmpdir(), 'encore-focus-probe'), 'focus-probe')
 fs.mkdirSync(outDir, { recursive: true })
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
-const sq = (v) => String(v ?? '').replace(/\s+/g, '').toLowerCase()
+// `·` and `•` read as one: Paperback's vinyl ring sets the typed middle dots as the frame's bullets (JP-213), the same words.
+const sq = (v) => String(v ?? '').replace(/\s+/g, '').replace(/[•·]/g, '·').toLowerCase()
 
 // Two fields the page prints in one line, so a box on the line is each one's and reads as "the
 // previous box": a row is a call, not a way to quiet the probe. One row per section and label.

@@ -213,7 +213,7 @@ testimonials and header at 1440 and 768.
 
 **Proof.** Digest `060f125` against the working tree, all nine themes x every cat x 3 widths (1296 renders; the baseline predates session 1, so session 1's opsz pin is in the desktop rows too): **0 differing files for themes 0-5, 7 and 8; 30 for theme 6**, all layout 1 (header x6 with `arch` 4's fold, bio none, gallery, media, pricing, form, testimonials, footer x6 with `&page=2`, and the desktop calendar and repertoire from session 1), each row a text, a width that follows it or a rest-state colour. The footer changed height at 768 only, through the `Reviews` wrap. `limits.mjs ... --themes=6 --seeds`: 0 over. `inline-probe --theme Paperback --layout 1 --cat media,pricing,form,testimonials` and `--cat header,gallery,footer`, 1440 and 768: PASS (61 and 23 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED, no dead click). `focus-probe --prime --check` on the same eight sections at 1440: 146 controls, 0 failing. `limits.mjs` over all eleven sections, `--themes=6 --check`: **10 capped fields fail at their cap, the same ten session 1 recorded** (gallery `railLabel` / `backLabel` / `sourceLabel`, pricing `price` / `price.num` / `rowCta`, testimonials `quote` / `who` / `role` / `when`), none new and none from a seed this session changed.
 
-## Session 3: header, hero and bio (JP-213, 214, 215, 233 `KM bio`, 234)
+## Session 3: header, hero and bio (JP-213, 214, 215, 233 `KM bio`, 234) — **DONE**
 
 - **JP-213, the vinyl's ring.** The existing `badgeText` field prints the artist's name at 1440 and 768. The frame prints
   `NOW BOOKING · WEDDINGS · CLUBS` at 768 and a plain disc at 1440 (no sticker at 390). Seed `badgeText` with the frame's words
@@ -232,6 +232,28 @@ testimonials and header at 1440 and 768.
   Two fields, `refNo` / `refLabel`, seeded with the frame's words; drawn at the 1440 foot and the 390 head; the 768 frame is
   checked before deciding (the QA crops do not show it). The bio's height must stay the frame's: 832 / 1213 / 1211.
 - Update `notes/bio.md` and `notes/templates.md`, *Paperback*; amend CLAUDE.md's header-copy sentence if the hero gains a line.
+
+### Session 3 result (2026-12-02)
+
+**What changed** (Paperback layout 1 alone; five fields, each `in: { Paperback: [0], '*': [] }`, seed = `sectionVm`'s = `fieldSeed`'s, uncased, dropped when emptied):
+
+| Item | Done |
+|---|---|
+| JP-213 ring | `badgeText` seeded `BADGE_PAPERBACK` (`Now booking · Weddings · Clubs`) for the header's layout 1; the name no longer reaches the ring. Drawn **at 768 alone** (`P.ring`; a plain disc at 1440, no sticker at 390), uppercase in JS, the typed `·` set as the frame's `•`, text turned back 1.6 (glyph angles read back against the frame's 26: within 2.3, 1.6 on average). Hint *Shown at tablet width*. Hidden still removes the disc. Cap **30**, measured at tablet only |
+| `limits.mjs` | `stamp: 'fit'` (new): the fit test where a seat states `data-fit`, the ordinary ring test elsewhere; `data-fit` = arc + 7.5 (the frame's own string overruns its circle by that and the frame squeezes it back) |
+| `IDENTITY_CHARS.header.seal` | There is none; `who.seal` reads `unseen` for the header and the bio at layout 1 (checked in the `--check` run) |
+| JP-214 | `bookingNote` (`Booking 2026`), Caveat Bold in `s.text3`, turned -8, at (1314.5, 666) at 1440 and (649, 667.5) at 768, none at 390. Cap 15 |
+| **Side effect** | `header.tags` Paperback count at layout 1 is **7** (was the shared 8): an eighth chip at 768 ran into the note (`limits.mjs --check`). Layouts 3-4 unchanged |
+| JP-215 | `meNote` (`that's me!`) with `arrowIndigo` (already in `paperbackArt.jsx`, byte-equal to node 1:2427), 1440 alone. Cap 10 |
+| JP-233 `KM bio` | `eyebrow` = `bioEyebrowOf(name)` = `initialsOf(name)` + ` bio`, composed in `sectionVm` and `fieldSeed`; at 1440 and 390, and at 768 as the frame draws it (the head's script, turned -6 about its box centre with the frame's own text offset). Cap 14 |
+| JP-234 | `refNo` (`001`, black) and `refLabel` (`Structure · Bio_01`, lilac `s.onScheme[6].bg`): 1440 foot of the heading column, **768 and 390 under the head** (the 768 frame was read: it draws them). Caps 5 and 18 |
+| Heights | Bio 681.75 / 1213 / 1211.59 and the hero 750 at 768 and 390, unchanged |
+
+**Ledger.** `INLINE_OFF` `Paperback.0.header.badgeText` (the ring is an svg textPath at tablet width alone, in bullets). `focus-probe` now reads `·` and `•` as one (`sq`), a probe-wide, comparison-only change: the box on the ring is the disc, which is what JP-148 wants. `reach.mjs 6`: the four bio fields read layout 1 alone, `bookingNote` and `badgeText` at layout 1 at tablet and layout 5 folds (4 of 6 renders, the ring and note drawn at 768 only); `badgeText` still also moves layout 4, as before.
+
+**Proof.** `inline-probe --theme Paperback --layout 1 --cat header,bio --width 1440,768 --check`: PASS (16 and 15 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, no dead click, 3 off). `focus-probe --prime --check` header and bio at 1440 and 768: PASS. `limits.mjs header,bio --themes=6 --seeds`: 0 over; `--check`: 0 failing after the tags count (the one failure was `header.tags#` at 768). `photo-probe` not run: no photo moved. Digest `060f125` against the working tree (1296 renders): **0 differing files for themes 0-5, 7 and 8; 33 for theme 6** (session 2's 30, plus the bio's three; the header's six were already there). The header at 390 differs only by session 2's chip widths.
+
+**Not done / calls for the user.** The frame's ring and notes are one line each; a second line is left open (caps 30 / 17 would take it). `eyebrow`'s name collides in kind, not in key, with Backline's JP-196 on `backline-qa-round-3` (merge call). The root `index.html` was not refreshed.
 
 ## Session 4: media and repertoire (JP-217, 218, 219, 220, 233 `Top tracks`, 235)
 

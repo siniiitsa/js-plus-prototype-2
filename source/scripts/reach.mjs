@@ -39,6 +39,9 @@ const PROBES = [
   { name: 'header.showTags=hide', cats: ['header'], param: 'cj', value: { showTags: 'hide' } },
   // Backline's layout-1 next-stop line (JP-175), and the artist photo, which its polaroid draws (JP-176).
   { name: 'header.nextStop', cats: ['header'], param: 'cj', value: { nextStop: Z } },
+  // Paperback's layout-1 script notes, the ring's words and the bio's eyebrow and reference chips (QA round 1, session 3: JP-213 / 214 / 215 / 233 / 234).
+  { name: 'header.bookingNote', cats: ['header'], param: 'cj', value: { bookingNote: Z } },
+  ...['eyebrow', 'meNote', 'refNo', 'refLabel'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'header.avatar', cats: ['header'], param: 'cj', value: { avatar: 'https://example.test/zz.jpg' } },
   // Backline's layout-1 release ticket (2026-11-27).
   { name: 'header.showRelease=hide', cats: ['header'], param: 'cj', value: { showRelease: 'hide' } },

@@ -681,10 +681,11 @@ SVG, no effect, no library, the frames' own vectors transcribed once and read fr
 - **No grain, arcs or tears; straight seams except the hero's rounded foot.** The hero is **750 tall at 768 and 390**
   (`vm.heroH`, layout 1 of the header alone; desktop is the other templates' 614).
 
-**The standing removals hold** (session 0, call 1, option A, user): a script note or eyebrow is drawn only where a seeded,
-uncased, drop-when-emptied field is its seat, so the frame's inline nav, wordmark, `DJ LIVE`, kicker pills, `Booking 2026`, the bio's
-`KM bio` / `that's me!`, `Top tracks`, `5 / 5 featured`, `Repertoire`, `home turf`, `Shows / coverage`, `Reviewed 6 days ago`, `pick your
-night!` and `Your night, your playlist` are not drawn (the arrows go with their notes, though the map's black arrow is), and
+**The standing removals held** (session 0, call 1, option A, user; **reopened 2026-12-02, QA round 1**: every frame text with no field becomes
+one, session by session; the ones still standing are listed in the plan's *The tickets*): a script note or eyebrow is drawn only where a
+seeded, uncased, drop-when-emptied field is its seat, so the frame's inline nav, wordmark, `DJ LIVE`, kicker pills, `Top tracks`, `5 / 5 featured`,
+`Repertoire`, `home turf`, `Shows / coverage`, `Reviewed 6 days ago`, `pick your night!` and `Your night, your playlist` were not drawn (`Booking 2026`,
+the bio's `KM bio` / `that's me!` and its chips came back in session 3, below; the arrows go with their notes, though the map's black arrow is), and
 **the footer's *Join the guest list* newsletter is not drawn** (call 2, option A: the builder has no backend and a dead box on a
 published page is a lie to the visitor); its freed seat is the footer photograph's, and the Book pill takes the family seat under
 the link pills. The calls the user is asked to make about these are the plan's *Open calls*.
@@ -713,6 +714,28 @@ Probes pass at **layouts 1–4**: `inline-probe` (143–154 slots a page), `phot
 (`bio`, `media`, `gallery`, `repertoire`, `map`, `pricing`, `calendar`, `form`, `testimonials`, `video`; the footer's notes file
 holds *Paperback — layout 1* alone, its four caps being layout 1's, since it has one design); the header's layouts 2–4 caps
 have no notes file and are in the plan's *Conventions session 12*.
+
+**QA round 1, session 3 (JP-213 / 214 / 215 / 233 `KM bio` / 234; 2026-12-02): the hero's ring and note, the bio's script and chips.**
+Five fields, each `in: { Paperback: [0], '*': [] }`, seeded with the frames' words, uncased and not drawn when emptied; the record of the bio's three is
+`notes/bio.md` (*Paperback layout 1: the script eyebrow…*), the hero's two are here (the header has no notes file).
+- **The vinyl's ring (JP-213).** `badgeText` is seeded `Now booking · Weddings · Clubs` for Paperback layout 1 (`BADGE_PAPERBACK`, in `sectionVm`'s `vm.badgeText`
+  and `fieldSeed`; the name no longer reaches the ring, and `IDENTITY_CHARS.header.seal` has no row: `who.seal` is `unseen` for the header). The ring is
+  **drawn at 768 alone**; the 1440 frame's band is empty (`P.ring: false`: a plain disc) and 390 draws no sticker, so the hint says *Shown at tablet width*
+  (`railLabel`'s precedent, JP-098; `in` cannot name a width). Hidden still removes the disc (`badgeMode`), Static stops it. The ring is one `textPath`
+  on a 56.6 circle, **uppercase in JS** (`toUpperCase`), tracked 0.3em (the frame's: glyph pitch 13.5 px on a 12.75 px face) with `textLength` = the
+  circumference, closed by ` •`; the typed `·` separators are set as the frame's bullets. **Read back against the frame's 26 glyph angles
+  (1:10959 …): all within 2.3 degrees, 1.6 on average, so the text is turned back 1.6** (`transform="rotate(-1.6 75 75)"` on the `<text>`; the
+  spin is on the `<g>`). The frame's string sets 362.4 px straight on a 355.6 circle and the frame squeezes it back (0.2 px a gap), so `data-fit` on the
+  `<text>` states **arc + 7.5**, and `limits.mjs` takes the fit test alone for it: `FIELDS.header.badgeText.stamp: 'fit'` (new: a stamp where a seat
+  states `data-fit`, the ordinary ring test everywhere else; `stamp: true` is still Backline's). Cap **30**, measured with `--widths=tablet` (the field is
+  `unseen` at 1440 and 390 by design). The header's click-to-edit reaches the ring only through an svg whose text holds the field's value, and the
+  bullets differ from the typed dots, so the ring is `INLINE_OFF` (the panel edits it; the focus box finds `now booking` by the prefix retry and lands on the disc).
+- **The script note (JP-214).** `bookingNote`, seeded `Booking 2026`, Caveat Bold in `s.text3`, at the frame's seat **right of the photo card at 1440
+  (centre 1314.5, 666) and right of the name at 768 (649, 667.5)**, turned -8 about its centre (nodes 1:2336 / 1:10925, 34 / 31 px, -0.01em); **not drawn at
+  390**. One line, `width: max-content` centred on the frame box (the frame's 155 / 142 px boxes are a pixel or two narrower than our Caveat sets the
+  seed: a fixed box wrapped it), wrapping only past 1.2 x the frame's box. `FIELDS.header.bookingNote` takes `in: { Paperback: [0] }`, so layouts 2-4 and the
+  other eight templates read nothing (`reach.mjs 6`: layout 1 at 1440 and 768, 4 of 6 renders). Cap 15 (30 with a second line, left open).
+- Hero and bio heights unchanged (hero 750 at 768 and 390, 614 on the desktop canvas; bio 681.75 / 1213 / 1211.59).
 
 **QA round 1, session 2 (JP-228; 2026-12-02; `plans/paperback/qa-fixes.md`): seeds and rest states.** Paperback resolvers, each for layout 1 alone and each the shape of `tiersSeed`, so sectionVm, the panel's resolver (`fieldSeed` / `repeaterRows`) and `limits.mjs` call one function: `tagLabelsSeed` (`Sold out`, `New release`, `All access`; reads the header's raw `tags` through `identity` for the bio too, with the section's own design), `cta1Seed` (`Book now` on the hero, which the header's menu pill shares, and `formBtnSeed`'s submit), `tracksSeed`, `priceUnitSeed`, `quotesSeed`, `formFieldsSeed`, `tiersSeed`, `footerLinksSeed` and `defSeed` (now a per-template table). `vm.mediaCue` and `vm.tierRest` name Paperback beside Backline. The gallery's `Youtube` / `Tiktok` and the footer's credit are chosen in `sectionVm` behind the flag. **The shared constants (`TAG_LABELS`, `TRACKS`, `QUOTES`, `FORM_FIELDS`, `FOOTER_LINKS`, `PRICE_UNIT`, `FOOTER_CREDIT`) did not move**, and the other eight templates digest to zero rows. Not changed, by the assumed calls: the bio's role line (`DJ · Live Act · Manchester, UK`, one `kicker` and `location` for the bio and the form) and the form's role. Frame default acts only on seeded content: an artist's own list never opens on track two, hides a package or is re-spelled.
 

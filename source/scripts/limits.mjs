@@ -643,10 +643,13 @@ function verdict(m, ref, allowed, p, floor = FLOOR[p.key] ?? 1) {
   if (m.page && !ref.page) return 'page'
   const ringProbe = p.ring || p.key === 'badgeText'
   if (ringProbe && !m.seats.some((s) => s.ring)) return 'unseen'
-  if (p.f?.stamp && !m.seats.some((s) => s.stamped)) return 'unseen'
+  // `stamp: true` is a stamp's field everywhere; `stamp: 'fit'` (Paperback's vinyl ring, the header's Corner badge text) takes the fit test
+  // where a seat states a `data-fit` and the ordinary ring test where none does (every other template's seal).
+  const stampy = p.f?.stamp === true || (p.f?.stamp === 'fit' && m.seats.some((s) => s.stamped))
+  if (stampy && !m.seats.some((s) => s.stamped)) return 'unseen'
   for (const [i, s] of m.seats.entries()) {
     // A stamp's text takes the `fit` test alone, on its own seat: a section's copy may print the same word.
-    if (p.f?.stamp) {
+    if (stampy) {
       if (s.stamped && s.stamped.wide > s.stamped.room + 0.5) return `fit ${s.stamped.wide}>${s.stamped.room}`
       continue
     }
