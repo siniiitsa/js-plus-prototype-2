@@ -255,7 +255,7 @@ testimonials and header at 1440 and 768.
 
 **Not done / calls for the user.** The frame's ring and notes are one line each; a second line is left open (caps 30 / 17 would take it). `eyebrow`'s name collides in kind, not in key, with Backline's JP-196 on `backline-qa-round-3` (merge call). The root `index.html` was not refreshed.
 
-## Session 4: media and repertoire (JP-217, 218, 219, 220, 233 `Top tracks`, 235)
+## Session 4: media and repertoire (JP-217, 218, 219, 220, 233 `Top tracks`, 235) — DONE at dec5829
 
 **Start with JP-220, measured.** The repertoire at 768 was 1067 on 2026-11-23 (26 songs) and is 1089 today: the pager seat grew
 22 px. Candidates, in the order of the log: **JP-172's held pager on the other eight templates** (2026-11-26/27, +673 bytes of root) and **the layout-1 repertoire pager fix** (+1,634 bytes), both in the root-size line of CLAUDE.md. Bisect with `git bisect` or by diffing
