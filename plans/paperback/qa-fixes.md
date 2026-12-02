@@ -213,7 +213,7 @@ testimonials and header at 1440 and 768.
 
 **Proof.** Digest `060f125` against the working tree, all nine themes x every cat x 3 widths (1296 renders; the baseline predates session 1, so session 1's opsz pin is in the desktop rows too): **0 differing files for themes 0-5, 7 and 8; 30 for theme 6**, all layout 1 (header x6 with `arch` 4's fold, bio none, gallery, media, pricing, form, testimonials, footer x6 with `&page=2`, and the desktop calendar and repertoire from session 1), each row a text, a width that follows it or a rest-state colour. The footer changed height at 768 only, through the `Reviews` wrap. `limits.mjs ... --themes=6 --seeds`: 0 over. `inline-probe --theme Paperback --layout 1 --cat media,pricing,form,testimonials` and `--cat header,gallery,footer`, 1440 and 768: PASS (61 and 23 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED, no dead click). `focus-probe --prime --check` on the same eight sections at 1440: 146 controls, 0 failing. `limits.mjs` over all eleven sections, `--themes=6 --check`: **10 capped fields fail at their cap, the same ten session 1 recorded** (gallery `railLabel` / `backLabel` / `sourceLabel`, pricing `price` / `price.num` / `rowCta`, testimonials `quote` / `who` / `role` / `when`), none new and none from a seed this session changed.
 
-## Session 3: header, hero and bio (JP-213, 214, 215, 233 `KM bio`, 234) — **DONE**
+## Session 3: header, hero and bio (JP-213, 214, 215, 233 `KM bio`, 234) — **DONE** (commit `8b7142b`)
 
 - **JP-213, the vinyl's ring.** The existing `badgeText` field prints the artist's name at 1440 and 768. The frame prints
   `NOW BOOKING · WEDDINGS · CLUBS` at 768 and a plain disc at 1440 (no sticker at 390). Seed `badgeText` with the frame's words
