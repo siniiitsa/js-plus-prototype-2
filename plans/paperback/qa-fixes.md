@@ -299,7 +299,7 @@ Digest against `060f125` (all 1,296 renders, port and `?t=` stamps normalised): 
 
 **Not done / calls for the user.** JP-220's trade-off (above). `countLabel` and `eyebrow` collide in key with Backline's round 3 on `backline-qa-round-3` (`countLabel` seed `Featured`, `in: { Backline: [0] }`): the merge needs one entry with a per-template seed. The root `index.html` is not refreshed.
 
-## Session 5: gallery, map and pricing (JP-236, 233 `Media` / `Shows / coverage` / `Pricing`, 221, 222, 224) — DONE (code at the commit below; sha in the follow-up)
+## Session 5: gallery, map and pricing (JP-236, 233 `Media` / `Shows / coverage` / `Pricing`, 221, 222, 224) — DONE at 47fdc66
 
 - **JP-236.** The gallery's credit `railLabel` seeds `{name} gallery` (the frame's `Kai Mercer gallery`), composed in `sectionVm`
   and `fieldSeed` (Backline's `setlistHeadOf` shape). It wraps to three lines in the frame's 104 / 93 / 85 box: check the cap with
