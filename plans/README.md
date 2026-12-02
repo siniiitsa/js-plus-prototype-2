@@ -73,6 +73,7 @@ plans/
     layout-1.md   ← a ninth template, "Backline Evolved" (torn-paper scrapbook, TT2020 typewriter), from the same Batch 2 file (closed 2026-11-25)
   paperback/
     layout-1.md   ← a seventh template, "Paperback Playful", from the same Batch 2 file (closed 2026-11-23)
+    qa-fixes.md   ← QA round 1: JP-213 … JP-236 (the call-1 texts reopened as fields, rest states, the heads' width; planned 2026-12-02)
   pop/
     layout-1.md
     layout-2.md

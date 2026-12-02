@@ -1,0 +1,234 @@
+# Paperback QA, round 1: JP-213 … JP-236
+
+## Context
+
+QA tested the committed build (`c6c61e1`, root `index.html` 16,279,126 bytes) against the Paperback frames
+(file `ORILFywSzuadscu6RzskCW`; masters `1:2316` / `1:10903` / `1:12137`; per-section node ids in
+`layout-1.md`, *The sections*). All 24 tickets are Low. Most are not bugs: Paperback's **call 1** (session 0,
+option A) left out every frame text with no editable field, and *Open calls* recorded each one. **The user has now
+reopened it (2026-12-02),** the way Backline's QA round 2 did (`plans/backline/qa-fixes.md`, round 3 on the branch
+`backline-qa-round-3`, which is not in `main`).
+
+**User calls (2026-12-02)**
+- **Call 1 is reopened for every frame text that has no field** (JP-213, 214, 215, 217, 218, 219, 224, 225, 226, 227, 233,
+  and the `Sold out` stamp, JP-222): each becomes an editable field, **seeded with the frame's words, uncased, not drawn
+  when emptied**, read at Paperback's layout 1 alone.
+- **JP-230 / 231 / 232 are closed as by design.** The header bar is a hamburger and Book Now at every width on every
+  template (header-nav ticket, 2026-11-11, `plans/header-nav.md`), and the hero prints no act type or town pill.
+  Hamburger-left at 768 and 390, the Book Now at 390 and the missing wordmark and links stay. They are answered in the
+  QA reply, not coded.
+- **JP-234 / 235 / 236 are reopened** (Backline's round 3 restored the same two lines, JP-197 / JP-198; JP-236 is the
+  gallery credit's seed).
+
+**Assumed, to be confirmed in the QA reply** (the user did not rule on these, so each is the least invasive reading and a
+session reports it):
+- **JP-216 and JP-223 follow Backline's JP-180 / JP-186** (user calls, 2026-11-27: *match both*): the seeded media list
+  rests on track 2 and the seeded pricing rests on a lit *Solo*. This reverses two Paperback answers of 2026-11-23 (*row 1
+  marked, player naming the cued track: kept*; *no tab lit at rest: kept*).
+- **The role stays `DJ · Live Act`** (Backline JP-192's call): one `kicker` feeds the bio's role line and the form's
+  credit (`DJ · Live band` in the frame), and the frame's hero says *Live act*. So JP-228's role line and form role are
+  **not** changed, and the bio line's missing dot and `, UK` stay (`location` is the header's shared field). Say so.
+- **The hero's ring text at 1440 is a plain disc** (JP-213, the frame): the text is read at tablet width alone, the hint
+  says so (`railLabel`'s precedent, JP-098). This reverses the *Open call* "drawn at 1440 too".
+
+**Branch:** `paperback-qa-round-1`, off `main`. One commit or more per session. Push and PR only when asked.
+**Code:** `source/src/builder/` (`EncoreSection.jsx`, `EncoreBuilder.jsx`, `data.js`, `paperbackArt.jsx`, `photos.js`).
+**Each session ends with a commit and a paste-ready prompt for the next one, then stops** (the *Hand off* rule).
+
+## The tickets, sorted
+
+| Ticket | What | Kind | Session |
+|---|---|---|---|
+| JP-229 | Big heads 2–3 % wider than the frame at 1440 | **Real, suspected face** | 1 |
+| JP-228 | Default texts differ (13 items, below) | Seeds | 2 |
+| JP-216 | Media: row 02 lit, player `Night Rain`, `02:28 / 04:22`, yellow progress | Rest state | 2 |
+| JP-223 | Pricing: `Solo` lit at rest | Rest state | 2 |
+| JP-213 | Hero: ring text on the vinyl (1440 plain, 768 `NOW BOOKING · WEDDINGS · CLUBS`) | Field | 3 |
+| JP-214 | Hero: script `Booking 2026` (1440, 768) | Field | 3 |
+| JP-215 | Bio: `that's me!` + arrow (1440) | Field | 3 |
+| JP-233 | Five script eyebrows: `KM bio`, `Top tracks`, `Media`, `Shows / coverage`, `Pricing` | Fields | 3 / 4 / 5 |
+| JP-234 | Bio: `001` + `Structure · Bio_01` chips (1440 foot, 390 head) | Fields | 3 |
+| JP-217 | Media: disc ring `NEW MIX · EVERY MONTH` (768, 390) | Field | 4 |
+| JP-235 | Media: `5 / 5 featured` | Field | 4 |
+| JP-218 | Repertoire: script `Repertoire` | Field | 4 |
+| JP-219 | Repertoire: disc ring `REQUESTS WELCOME · 240+ SONGS` (768, 390) | Field | 4 |
+| JP-220 | Repertoire 768: 22 px too much above the pager (1089 against 1067) | **Regression** since 2026-11-23 | 4 |
+| JP-221 | Map: `home turf` caption | Field | 5 |
+| JP-222 | Map: `Sold out` stamp not drawn | Arm of an existing field | 5 |
+| JP-224 | Pricing: badge ring `MOST BOOKED` (768, 390) | Field | 5 |
+| JP-236 | Gallery: credit `Kai Mercer gallery` | Seed (composed) | 5 |
+| JP-225 | Calendar: `pick your night!`, `Your night, your playlist` | Two fields | 6 |
+| JP-226 | Testimonials: disc ring `FIVE-STAR HOSTS • REVIEWED •` (768, 390) | Field | 6 |
+| JP-227 | Footer: `Join the guest list` + email box + `Subscribe →`, photo back at the frame's seat | Fields | 6 |
+| JP-230 / 231 / 232 | Header wordmark and links, hamburger side, 390 Book Now, hero pills | **By design** | — |
+
+## Rules for every session
+
+- A new field takes `in: { Paperback: [0], '*': [] }`. Follow Backline's `dc4d5b5` and round 3: `FIELDS`, `cv()` in `sectionVm`,
+  the markup, a `reach.mjs` probe, a measured cap (`limits.mjs <cat> --themes=6`), the notes. **`FIELDS` seed and `sectionVm`
+  seed are the same string** (`fieldSeed`, `repeaterRows`).
+- A changed shared seed becomes a **Paperback resolver** used by both `sectionVm` and `fieldSeed` / `repeaterRows` (the
+  `tiersSeed` shape). **A shared constant does not move**: the other eight templates must digest to zero rows.
+- **Frame defaults act only on seeded content.** An artist's own list never opens on track 2, hides a package, or shows a gig
+  as sold out (`gigSoldOut`'s rule, JP-180's `sampleList`).
+- **Words are fields; values that change are computed** (`Booking 2026` is the artist's words, `05 of 05` is derived).
+- **A ring that is not drawn at a width says so in the field's hint** (the frames draw it at 768 and 390 alone, so `in` cannot
+  name the width, JP-098). Text inside an SVG ring is out of reach of text-matched inline editing: give it an `INLINE_OFF` row with
+  the reason, and check with `focus-probe --prime` that the panel's focus box lands on the disc (`fieldRect`).
+- A script that stands behind another node needs its box measured against the frame at **all three widths** (the frames' own
+  numbers, `u()` in `cqw`, never × 0.82). **Section heights must stay the frame's**: the kicker seats are kept as padding already,
+  so a new script must fill a seat, not grow the section. Re-check each section's root height against the frame after.
+- Faces: scripts are Caveat Bold (`s.script`, `vm.script`), casing `'title'`, nothing upper-cased by the field (ring text is
+  uppercase in the frames: draw it uppercase in the SVG style, as the hero's ring does, not in the seed).
+- Themes 0–5, 7 and 8 must digest to zero rows. `EncoreSection` stays effect-free, inline styles only.
+- Probes at the end of every session that touches a section: `inline-probe.mjs --theme 6 --layout 1 --cat <cat> --width 1440,768 --check`,
+  `focus-probe.mjs --prime --check`, `photo-probe.mjs --check` where a photo moves. Do **not** refresh the root `index.html` per
+  session; session 7 does.
+- Findings first: a ticket whose cause is not the call (JP-220, JP-229) is **measured before any code**, with numbers.
+
+## Session 1: JP-229, the heads' width (measure first)
+
+QA reports `See us in action`, `Five worth your ear.`, `Choose the set…`, `Reads the room.` 2–3 % (+8…16 px) wider than the
+frame at 1440, same breaks, font sizes equal to the plan's. Not found at the 2026-11-22 proofs, and it moves **every head's fit
+and cap**, so it goes first.
+
+- **Hypothesis to test first:** Bricolage Grotesque has `opsz` (12–96) and `wdth` axes. The frames' HTML sets display type with
+  `font-optical-sizing: auto` (so at 80–140 px `opsz` is at its top end, which sets narrower), while our `<link>` asks for
+  `wght@800` only and Google serves the default `opsz`. Read `index.html` / `preview.html`'s `family=` and the `@font-face` that
+  results; read the frame's Dev Mode CSS (`font-variation-settings`, `font-stretch`, letter-spacing, the size) for the four
+  heads. A *letter-spacing* off by a few thousandths of an em (the code sets `-0.035em`; read what the frame's CSS says) is the second
+  suspect: 0.005em over 16 characters at 140 px is about 11 px.
+- Measure ink width of each of the four heads at 1440 in the build and in the frame (`get_screenshot` + the canvas scan, or
+  `get_design_context` text box widths). Settle the cause by changing **one** variable in the page and re-measuring.
+- If it is the face's axes: fix the `family=` entry (one combined entry, in `index.html` **and** `preview.html`; `published.html`
+  loads none) or pin the alias in `index.css` as `Fraunces Headliner` is. Then **regenerate `bricolageEms`'s table**
+  (`WEIGHT=800 node scripts/ems-table.mjs`, and the per-site `fit` factors that were measured against the old face), re-run
+  `limits.mjs --themes=6 --check` and `--seeds` for all eleven sections (a head's cap may rise). **Other templates that use
+  Bricolage must not move**: Paperback is the only one (check `THEMES[].display`), so confirm with a digest at themes 0–5, 7, 8.
+- If it is the letter-spacing: one constant. Re-check the footer's and the hero's fitted names, which carry their own `fit`.
+- Record the finding in `notes/templates.md`, *Paperback* (the face's axes or the spacing), and in this plan.
+- Digest baseline for the whole plan: record the commit that session 1 starts from.
+
+## Session 2: seeds and rest states (JP-228, JP-216, JP-223)
+
+Paperback resolvers only (`tiersSeed`'s shape). **JP-228, item by item** (the frame, then what to do):
+
+| Item | Build | Frame | Action |
+|---|---|---|---|
+| Hero chips | `Sold Out` / `New Release` / `All Access` | `Sold out` / `New release` / `All access` | Paperback seed of `tags` (shared header seed; resolve through the header's `tags` default, not `TAG_LABELS`) |
+| `Book Now` on the hero and the form | `Book Now` | `Book now` | Paperback `cta1` / form `cta` seeds. The header's menu pill is `cta1` too: check the header-nav rule |
+| Bio role line | `DJ · Live Act · Manchester, UK` | `DJ · Live act Manchester` | **Not changed** (assumed call above); say so |
+| Media row 04 | `Echo & The Floor` | `Echo & the Floor` | Paperback `tracks` seed (`tracksSeed`) |
+| Gallery rows | `YouTube` / `TikTok` | `Youtube` / `Tiktok` | The services' names are literals; give Paperback's rows the frame's spelling, behind `s.paperback`, never in `extUrl` / the shared label |
+| Pricing unit | `/event` | `/ event` | The field's seed (`price.unit`) takes the space for Paperback |
+| Pricing small print | `…date, location, and length of set.` | `…date, location and length of set.` | Paperback seed. **Correct the plan:** `layout-1.md` *Open calls*, section 7 says the frame carries the Oxford comma; it does not |
+| Form role | `DJ · Live Act` | `DJ · Live band` | **Not changed** (assumed call above) |
+| Form placeholders | `dd / mm / yyyy`, `approx.` | `DD / MM / YYYY`, `Approx.` | `FORM_FIELDS` Paperback resolver, shared with the panel (Backline's `formFieldsSeed`) |
+| Review quote | `"…"` straight | `“…”` curly | Paperback `quotesSeed`: only the rows whose seeds have straight marks (Backline's rule). Reverses Open call "straight quotes: kept" |
+| Footer `Shows/Coverage` | `Shows/Coverage` | `Shows` | The nav label is the artist's copy shared with the header menu: read `notes/nav.md`, then a Paperback nav-label seed if it is one resolver (the 768 `Reviews` wrap goes with it). If it cannot be made Paperback-only, leave it and say why |
+| Footer credit | `A JustPay Product` | `A JustPay product` | `FOOTER_CREDIT` is the platform's constant at every template: do **not** move it. A Paperback-only casing at the render site if one line, else leave and say so |
+
+**JP-216, media rest state** (Backline JP-180's rule, `sampleList`): the seeded list rests on **track 2** while any sample title
+is still in its own row, else track 1. Row 02 is the lit row, with the pink play. **The player cannot name `Night Rain`** (the
+frame's player names a track that is not in its list, as *Open calls* section 3 says): it names the cued track, `Manchester at
+3am`. The yellow progress bar and `02:28 / 04:22` are decided from Backline's rule (*no progress is faked*): a rail always
+drawn; the fill 56 % on the canvas only; times real when live. Tell the user that this is the one part of the ticket the build
+cannot match, with the reason. Placeholder layouts 2–4 keep cueing track 1.
+
+**JP-223, pricing rest state** (JP-186): `Solo` lit at rest **when every seeded package carries the first chip's tag**
+(`tierRest`), so a lit tab never hides a package; tag the seeded packages for it (a Paperback `TIERS_PAPERBACK` via
+`tiersSeed`). An artist's own packages that do not all carry it rest on none. Reverses "No tab lit at rest".
+
+Checks: digest (themes 0–5, 7, 8 zero rows; theme 6 changes only layout 1 text, media and pricing rest state, the form's
+placeholders), `limits.mjs` for the sections whose seed changed (`--seeds`: 0 over), `inline-probe` for media, pricing, form,
+testimonials and header at 1440 and 768.
+
+## Session 3: header, hero and bio (JP-213, 214, 215, 233 `KM bio`, 234)
+
+- **JP-213, the vinyl's ring.** The existing `badgeText` field prints the artist's name at 1440 and 768. The frame prints
+  `NOW BOOKING · WEDDINGS · CLUBS` at 768 and a plain disc at 1440 (no sticker at 390). Seed `badgeText` with the frame's words
+  for Paperback (`Now booking · Weddings · Clubs`, uncased, ring drawn uppercase in SVG), draw the ring at **768 only**, the plain
+  disc at 1440, and hint "Shown at tablet width". The three badge states act on the sticker where it stands. Re-measure the
+  ring's arc fit and `badgeText`'s cap with the new seed (the frame's string is 30 characters). Keep `Hidden` removing the disc.
+  The name no longer reaches the ring: check `IDENTITY_CHARS.header.seal` is unused for Paperback and `who.seal` reads *unseen*.
+- **JP-214.** New header field `bookingNote`, seeded `Booking 2026`, script, at the frame's seat right of the photo card at 1440
+  and right of the name at 768 (frame numbers from the two nodes, never from the QA crops). Not drawn at 390.
+- **JP-215.** New bio field `meNote`, seeded `that's me!`, with the frame's arrow (a vector in `paperbackArt.jsx`, from
+  `1:2397`), 1440 only.
+- **JP-233 `KM bio`.** New bio field `eyebrow` (check the existing `FIELDS.bio` for a free name; `Bio` eyebrow was removed 2026-11-11), seeded
+  `KM bio`: **the frame's `KM` are the artist's initials**, so compose it (`initialsOf`, cap 3) + ` bio` in `sectionVm` **and** `fieldSeed`
+  as `copyrightOf` does, uncased. Drawn at 390 (head) and 1440.
+- **JP-234.** `001` (black) + `Structure · Bio_01` (lilac) chips: Backline's JP-197 is the recipe (see its commit `e665714`).
+  Two fields, `refNo` / `refLabel`, seeded with the frame's words; drawn at the 1440 foot and the 390 head; the 768 frame is
+  checked before deciding (the QA crops do not show it). The bio's height must stay the frame's: 832 / 1213 / 1211.
+- Update `notes/bio.md` and `notes/templates.md`, *Paperback*; amend CLAUDE.md's header-copy sentence if the hero gains a line.
+
+## Session 4: media and repertoire (JP-217, 218, 219, 220, 233 `Top tracks`, 235)
+
+**Start with JP-220, measured.** The repertoire at 768 was 1067 on 2026-11-23 (26 songs) and is 1089 today: the pager seat grew
+22 px. Candidates, in the order of the log: **JP-172's held pager on the other eight templates** (2026-11-26/27, +673 bytes of root) and **the layout-1 repertoire pager fix** (+1,634 bytes), both in the root-size line of CLAUDE.md. Bisect with `git bisect` or by diffing
+`PaperbackRepertoire`'s pager block between `daa3d4a` and `HEAD`, reading `getBoundingClientRect()` of the last row, the pager
+and the root at 768 with 26 songs. Fix the cause, then re-check 390 and 1440 (the frames: 1067 at 1440 and 768, 1656 at 390),
+and note the cause in `notes/repertoire.md`. If the seat is the held-pager's `min-height` the fix is Paperback's own value, not
+the shared one.
+
+- **JP-217 / 219.** Ring text `NEW MIX · EVERY MONTH` on the media disc, `REQUESTS WELCOME · 240+ SONGS` on the repertoire disc:
+  fields `ringText`, 768 and 390 only (the 1440 frames print none; hint says so), seeded, ring in SVG uppercase, textPath
+  geometry from the frames' own ring (radius and start angle measured from the node, as Backline's `BacklineStamp` was within 1.4°).
+  `240+ songs` is the frame's number: seed it, do not derive it (the repertoire's head stays the real count).
+- **JP-218 / JP-233.** Repertoire script `Repertoire`, media script `Top tracks`: fields `eyebrow`, at the kickers' kept seats
+  (the media's 56 px seat, the repertoire's head seat). No height change.
+- **JP-235.** Media `5 / 5 featured` script (`countLabel` was removed 2026-11-12: Backline's JP-198 is the recipe): `featured` count
+  is **derived** (shown / max, `5 / 5` for five), the word `featured` is the field.
+- `limits.mjs media repertoire --themes=6 --check` and `--seeds`; `inline-probe --cat media`, `--cat repertoire`.
+
+## Session 5: gallery, map and pricing (JP-236, 233 `Media` / `Shows / coverage` / `Pricing`, 221, 222, 224)
+
+- **JP-236.** The gallery's credit `railLabel` seeds `{name} gallery` (the frame's `Kai Mercer gallery`), composed in `sectionVm`
+  and `fieldSeed` (Backline's `setlistHeadOf` shape). It wraps to three lines in the frame's 104 / 93 / 85 box: check the cap with
+  a long name (the stored name is capped, not the credit). **`Media` script:** seed the gallery's `Small heading` with `Media` for
+  Paperback (it is seeded empty at every template: a Paperback resolver).
+- **JP-221.** Map field `homeLabel`? **No**: `homeLabel` / `homeCaption` already exist for layout 2. Name the new one
+  `turfLabel` (`FIELDS.map`, `in: Paperback [0]`), seeded `home turf`, script beside the existing arrow at 1440 only.
+- **JP-222.** `gigSoldOut` and the `soldOut` tick exist (JP-184, Backline layout 1 alone: `MAP_BACKLINE.soldLabel`). Give
+  Paperback layout 1 an arm: a pink `Sold out` pill (frame numbers from `1:2822`) **in place of `Tickets`**, drawn for a gig that
+  `gigSoldOut` says is sold out, link-less. Seed the first sample gig sold out (the frame's), as Backline's. Re-word the data.js
+  comment *Only Backline's layout 1 draws it*. A stored tick always wins.
+- **JP-233 `Shows / coverage`** (map) and **`Pricing`** (pricing): fields `eyebrow`, at the kept seats.
+- **JP-224.** Pricing badge ring `MOST BOOKED`, 768 and 390 only: field `badgeRing`, the badge's `badgeLabel`-style hint.
+- Heights: map 983 / 983 / 983 (the 768 and 390 builds are 925 / 917 *because the pager is absent*, an accepted call, unchanged),
+  pricing 1067 / 1479 / 2037.
+
+## Session 6: calendar, testimonials and footer (JP-225, 226, 227)
+
+- **JP-225.** Calendar `pick your night!` (the seat under the month's last row at 768 and 1440 foot) and `Your night, your
+  playlist` (the corner above the speaker tile): two fields, `footNote` and `tileNote`, seeded, uncased. Both are the frame's
+  seats at 768 (`pick your night!` over two lines); 1440 draws them as the crops show. Check the 390 frame before drawing.
+  The calendar's `prompt` is a different, unrelated line (*Pick a date to enquire*).
+- **JP-226.** Testimonials disc ring `FIVE-STAR HOSTS • REVIEWED •` (the bullets are the frame's), 768 and 390: `ringText`.
+- **JP-227, the footer's guest list**, Backline's JP-190 recipe (`BacklineFooter` holds the state; read `notes/footer.md`): fields
+  `guestHeading` (`Join the guest list`), `guestLabel` (`Email address`), `guestPlaceholder` (`you@email.com`, `--ph: .45` or the
+  frame's; state the call), `guestButton` (`Subscribe`). A real email box and a `Subscribe →` **`<a href="mailto:">`** to the page's
+  enquiry address (`vm.footMailto`, a closure, no `<form>`, a picture on the canvas). **No enquiry form on the page:** the Book Now
+  pill takes the family seat as today and the photo keeps the frame's. With one, the guest list takes the frame's right column and
+  **the photo returns to the middle column's centre** (call 2 option A's two seats are reversed). Update CLAUDE.md's `s.live`
+  list (eighteen things, **Backline's footer guest list** is named; add Paperback's) and its footer sentence.
+- `limits.mjs testimonials footer --themes=6`; `inline-probe --cat footer`, `focus-probe --prime`.
+
+## Session 7: the sweep and the build
+
+- A whole-page `inline-probe --theme 6 --layout 1 --width 1440,768 --check`, `focus-probe --prime --check`, `photo-probe --check`
+  (the photo slots moved only in the footer): PASS. `limits.mjs --themes=6 --check` and `--seeds`: 0 failing. Digest, canvas and
+  live, all nine themes: 0 to 5, 7, 8 no differing render; 6 only the planned deltas.
+- Section heights at 1440 / 768 / 390 against the frames (the table in `layout-1.md`).
+- Docs: CLAUDE.md (the call-1 paragraph for Paperback now lists fields; the sizes line of the root `index.html`; the `--ph` list if
+  the guest list's box is new; the `s.live` list), `notes/templates.md` *Paperback*, the section notes, and **`layout-1.md`'s *Open
+  calls* amended** (each reopened call marked *reversed 2026-12-02*, the Oxford-comma claim corrected). A *QA reply* section below
+  with the ticket by ticket answers, including JP-230 / 231 / 232 (by design, with the header-nav ticket's reason), JP-216's player
+  name, and the three assumed calls.
+- The deliberate separate step: `cp source/dist-standalone/index.html index.html && cp source/public/published.html published.html`
+  after `npm run build:standalone`. One commit.
+
+## QA reply
+
+*(written by session 7)*
