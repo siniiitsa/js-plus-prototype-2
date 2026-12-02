@@ -41,21 +41,21 @@ import {
   audioProblem, audioSizeText, readAudio, verifyAudio,
 } from './audioFiles.js'
 import {
-  THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TRACKS, TAGS, TAG_LABELS, HERO_CTA, BIO_CREDIT, BIO_CTA,
+  THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TAGS, HERO_CTA, BIO_CREDIT, BIO_CTA,
   FACE_TITLE, FACE_BODY, BIO_TAG,
   BIO_SINCE_LABEL, BIO_ROLE_LABEL, BIO_BASE_LABEL, BIO_ABOUT_LABEL,
   FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat,
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
-  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, PRICE_UNIT, quotesSeed, defSeed,
+  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, tracksSeed, tagLabelsSeed, cta1Seed, footerLinksSeed, FOOTER_CREDIT_PAPERBACK,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
-  gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL,
+  gigsSeed, gigSoldOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_SOURCE_LABELS_PAPERBACK, GALLERY_KICKER, GALLERY_BACK_LABEL,
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  FOOTER_LINKS, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
+  FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -970,7 +970,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // "DJ · Live Act · Manchester, UK", composed here so an emptied half drops
   // with its separator rather than leaving a bare " · ".
   vm.roleLine = [vm.kicker, vm.location].filter(Boolean).join(' · ')
-  vm.cta1 = cv('cta1', 'Book Now')
+  vm.cta1 = cv('cta1', cta1Seed(T.name, d))
   vm.cta2 = cv('cta2', 'Listen')
   // JP-037 — layout 2's hero pill. Uncased, the footer pill's rule.
   vm.heroCta = cv('heroCta', HERO_CTA)
@@ -1238,7 +1238,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // index, wrapping. `showTags` travels with them, and an emptied list hides
   // the row as Hide does: every reader of it is a chip-row gate, and a row of
   // none would still spend its gap and padding.
-  const tagList = songTags(own.tags !== undefined ? own.tags : TAG_LABELS)
+  const tagList = songTags(own.tags !== undefined ? own.tags : tagLabelsSeed(T.name, d))
   vm.tagChips = tagList.map((t, i) => ({ label: cased(t), ...vm.chips[i % vm.chips.length] }))
   vm.showTags = tagList.length && own.showTags !== 'hide' ? 'show' : 'hide'
 
@@ -1366,7 +1366,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
                img: t?.image ?? null, src: uploadedAudio(t) || extUrl(t?.audio ?? '', true) || null }
     })
   } else {
-    vm.tracks = TRACKS.map(([name, dur, rel], i) => ({
+    vm.tracks = tracksSeed(T.name, d).map(([name, dur, rel], i) => ({
       row: i, n: '0' + (i + 1), name: cased(name), dur, sub: `${rel} · ${dur}`, rel, byline: byline(rel),
       img: seedArt[i] ?? null, src: TRACK_AUDIO[i] ?? null,
     }))
@@ -1378,8 +1378,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // "absent" alone: the first rename or photo stores the whole list, and the card would
   // jump to track one under the artist's hands. A list with every title replaced rests
   // on track one. `Media` reads it while the visitor has chosen nothing.
-  const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === TRACKS[i]?.[0])
-  vm.mediaCue = cat === 'media' && T.name === 'Backline' && d === 0 && sampleList ? 1 : 0
+  const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === tracksSeed(T.name, d)[i]?.[0])
+  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Paperback') && d === 0 && sampleList ? 1 : 0
 
   // video — the artist's YouTube links, which layouts 2 and 4 both play
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
@@ -1436,7 +1436,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.pricingSub = cv('sub', defSeed('pricingSub', T.name, d))
   // §10.2 sets the small print in a warm grey well above `muted`'s 64%.
   vm.pricingSubFg = rgba(tx, 0.46)
-  vm.tierUnit = cv('unit', PRICE_UNIT)
+  vm.tierUnit = cv('unit', priceUnitSeed(T.name, d))
   // §10.2 layout 4 is the one design that prints no unit *after* its price: its
   // frame heads the price column with the kind of thing being sold instead
   // (SET / PROJECT), which is what the unit already names. So the same field is
@@ -1602,7 +1602,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // chip, as its frame does, but only while every package carries that tag, so a lit
   // tab never hides one (JP-186, user call, 2026-11-27, amending JP-089 for Backline).
   const restTag = vm.tierChips[0]?.tag.toLowerCase()
-  vm.tierRest = cat === 'pricing' && T.name === 'Backline' && d === 0 && vm.tierChips.length > 1
+  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback') && d === 0 && vm.tierChips.length > 1
     && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
@@ -1880,7 +1880,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.gallerySources = GALLERY_SOURCES.map((g, i) => {
     const cbg = T.tags[[1, 3, 0, 2][i] % T.tags.length]
     return {
-      label: i === 0 ? String(cv('sourceLabel', g.l)).trim() || g.l : cased(g.l),
+      label: i === 0 ? String(cv('sourceLabel', g.l)).trim() || g.l
+        : cased(T.name === 'Paperback' && d === 0 ? GALLERY_SOURCE_LABELS_PAPERBACK[g.k] ?? g.l : g.l),
       bg: cbg, fg: contrast(cbg), ink: legible(cbg), on: i === 0,
       url: g.k ? extUrl(cv(g.k, '')) : '',
       // A YouTube video or playlist plays in the viewer instead of leaving the
@@ -2631,7 +2632,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // A row with neither a label nor an address prints nothing to click, so it is
   // dropped on both surfaces, before the halving below (`blankRow()`, the
   // JP-051 sweep) — unlike a missing section, which the canvas keeps.
-  const linkRows = (Array.isArray(c.links) ? c.links : FOOTER_LINKS).filter((r) => !blankRow(r, LINK_KEYS))
+  const linkRows = (Array.isArray(c.links) ? c.links : footerLinksSeed(T.name)).filter((r) => !blankRow(r, LINK_KEYS))
   vm.footerLinks = linkRows.flatMap((r) => {
     // No target reads as 'none', which is what LinksField's select shows for it.
     const to = String(r?.to ?? '').trim() || 'none'
@@ -2660,7 +2661,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // footer's pill on Pop — a picture that moved, on a change that was
   // only meant to hand the artist a field for a default they already had.
   vm.footerCta = cv('cta', 'Book Now')
-  vm.footerCredit = FOOTER_CREDIT
+  vm.footerCredit = T.name === 'Paperback' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
   // Backline's layout-1 footer (JP-189, JP-190): the column heads, the Social column and the guest list, which are uncased and the
   // block's alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
   if (T.name === 'Backline' && cat === 'footer') {
@@ -7106,7 +7107,7 @@ function repeaterRows(sec, k, themeName) {
       // and sound files included, so nothing the user could see — or hear —
       // disappears the moment they rename track one.
       const art = defaultTrackArt(sec.cat, themeName) ?? []
-      return TRACKS.map(([name, dur, rel], i) => ({
+      return tracksSeed(themeName, design).map(([name, dur, rel], i) => ({
         title: name, sub: `${rel} · ${dur}`, image: art[i] ?? null, audio: TRACK_AUDIO[i] ?? '',
       }))
     }
@@ -7117,7 +7118,7 @@ function repeaterRows(sec, k, themeName) {
     // formFieldsSeed() and quotesSeed() are what sectionVm calls too.
     case 'fields': return formFieldsSeed(themeName, design)
     case 'quotes': return quotesSeed(themeName, design)
-    case 'links': return FOOTER_LINKS
+    case 'links': return footerLinksSeed(themeName)
     case 'socials': return FOOTER_SOCIALS
     // CAL_SLOTS carries `after` (a day offset), which a rewrite keeps (JP-123).
     case 'slots': return CAL_SLOTS

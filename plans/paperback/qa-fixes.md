@@ -157,7 +157,7 @@ placeholder). `limits.mjs --themes=6 --seeds`: 0 over; `--check`: 10 fields fail
 `testimonials.quotes.who` / `.quote` / `.role` / `.when`; none at desktop but `gallery.railLabel`): pre-existing, left for the
 section sessions that own them. `inline-probe --theme Paperback --layout 1 --cat gallery,bio,media --width 1440,768 --check`: PASS.
 
-## Session 2: seeds and rest states (JP-228, JP-216, JP-223)
+## Session 2: seeds and rest states (JP-228, JP-216, JP-223) — **DONE** (commit `SHA2`)
 
 Paperback resolvers only (`tiersSeed`'s shape). **JP-228, item by item** (the frame, then what to do):
 
@@ -190,6 +190,28 @@ cannot match, with the reason. Placeholder layouts 2–4 keep cueing track 1.
 Checks: digest (themes 0–5, 7, 8 zero rows; theme 6 changes only layout 1 text, media and pricing rest state, the form's
 placeholders), `limits.mjs` for the sections whose seed changed (`--seeds`: 0 over), `inline-probe` for media, pricing, form,
 testimonials and header at 1440 and 768.
+
+### Session 2 result (2026-12-02)
+
+**What changed** (Paperback layout 1 alone; every shared constant stayed; each seed is one function that `sectionVm`, the panel's resolver and `limits.mjs` all call):
+
+| Item | Done |
+|---|---|
+| Hero chips | `TAG_LABELS_PAPERBACK` (`Sold out`, `New release`, `All access`) through `tagLabelsSeed(themeName, d)`: `sectionVm`'s chip row (the header's and, through `identity`, the bio's) and `fieldSeed`'s header `tags` |
+| `Book now` | `cta1Seed` (the hero, **and the header's menu pill, which is the same `cta1` field**) and `formBtnSeed` (the form's submit). The footer's and the calendar's `Book Now` are not in the ticket and stay |
+| Bio role line, form role | **Not changed** (assumed call): one `kicker` / `location` feeds the bio, the form and the hero |
+| Media row 04 | `TRACKS_PAPERBACK` / `tracksSeed`: `Echo & the Floor` (also the sample-list test's titles) |
+| Gallery rows | `Youtube` / `Tiktok` in `sectionVm`'s `vm.gallerySources` behind the flag (`GALLERY_SOURCE_LABELS_PAPERBACK`) |
+| Pricing unit | `priceUnitSeed`: `/ event` |
+| Small print | `DEFS_PAPERBACK.pricingSub` through the now per-template `defSeed`: no Oxford comma. **`layout-1.md` *Open calls* corrected** (the line said the frame carries it; it does not), and the other reopened calls there are marked *reversed 2026-12-02* |
+| Form placeholders | `FORM_FIELDS_PAPERBACK` (= Backline's list) through `formFieldsSeed` |
+| Quote marks | `QUOTES_PAPERBACK` through `quotesSeed`: curly on the two rows that carry marks |
+| Footer `Shows` | `FOOTER_LINKS_PAPERBACK` through `footerLinksSeed`: **one resolver, Paperback-only**; the header's menu keeps `Shows/Coverage` (`navLabel`). The 768 `Reviews` wrap is gone (footer 718.1 to 668.1) |
+| Footer credit | `FOOTER_CREDIT_PAPERBACK` chosen at `vm.footerCredit` in `sectionVm` (one line); `FOOTER_CREDIT` did not move |
+| JP-216 | `vm.mediaCue` names Paperback beside Backline: row 02 lit with the pink play, the player naming `Manchester at 3am` with its art. **The one part the build cannot match: the frame's player says `Night Rain`, a track that is not in its list** (it names the cued track). `02:28 / 04:22` and the yellow fill (56.15 % on the canvas) were already drawn; no progress is faked live |
+| JP-223 | `TIERS_PAPERBACK` (the Festival Set takes `Solo`), `vm.tierRest` 0 while every package carries the first chip's tag. A stored list that does not rests on none |
+
+**Proof.** Digest `060f125` against the working tree, all nine themes x every cat x 3 widths (1296 renders; the baseline predates session 1, so session 1's opsz pin is in the desktop rows too): **0 differing files for themes 0-5, 7 and 8; 30 for theme 6**, all layout 1 (header x6 with `arch` 4's fold, bio none, gallery, media, pricing, form, testimonials, footer x6 with `&page=2`, and the desktop calendar and repertoire from session 1), each row a text, a width that follows it or a rest-state colour. The footer changed height at 768 only, through the `Reviews` wrap. `limits.mjs ... --themes=6 --seeds`: 0 over. `inline-probe --theme Paperback --layout 1 --cat media,pricing,form,testimonials` and `--cat header,gallery,footer`, 1440 and 768: PASS (61 and 23 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED, no dead click). `focus-probe --prime --check` on the same eight sections at 1440: 146 controls, 0 failing. `limits.mjs` over all eleven sections, `--themes=6 --check`: **10 capped fields fail at their cap, the same ten session 1 recorded** (gallery `railLabel` / `backLabel` / `sourceLabel`, pricing `price` / `price.num` / `rowCta`, testimonials `quote` / `who` / `role` / `when`), none new and none from a seed this session changed.
 
 ## Session 3: header, hero and bio (JP-213, 214, 215, 233 `KM bio`, 234)
 

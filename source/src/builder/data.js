@@ -2200,6 +2200,10 @@ export const TRACKS = [
   ['Echo & The Floor',   '7:01', 'Live at the Deaf Institute'],
   ['Roomtone',           '5:24', 'Hidden Sessions Vol. 2'],
 ]
+// Paperback's layout-1 list sets row four as its frame does (JP-228, QA round 1): `Echo & the Floor`, a lower-case `the`. The shared
+// TRACKS stand everywhere else, and `tracksSeed()` is the one expression sectionVm, the panel's resolver and limits.mjs all call.
+export const TRACKS_PAPERBACK = TRACKS.map((t, i) => (i === 3 ? ['Echo & the Floor', t[1], t[2]] : t))
+export const tracksSeed = (themeName, d) => (themeName === 'Paperback' && d === 0 ? TRACKS_PAPERBACK : TRACKS)
 
 // The audio behind the seeded tracks above, one per TRACKS row (a row the artist
 // edits can also carry an uploaded `file`, which plays instead). Unlike the
@@ -2294,6 +2298,16 @@ export const VIDEO_ALL = 'View All ›'
 // layout-4 header and Lime's layout-2 bio draw five, and seed the sixth anyway.
 export const TAGS = ['Default', 'Sold Out', 'New Release', 'Archive', 'Live', 'All Access']
 export const TAG_LABELS = 'Default, Sold Out, New Release, Archive, Live, All Access'
+// Paperback's layout-1 hero sets its chips as its frame does (JP-228, QA round 1, user call, 2026-12-02): sentence case, three of the
+// six words lower-cased (`Sold out`, `New release`, `All access`). TAG_LABELS stands everywhere else, and so does TAGS, the palette.
+export const TAG_LABELS_PAPERBACK = 'Default, Sold out, New release, Archive, Live, All access'
+// The header's tags an absent `tags` key stands for, by template and design: sectionVm (the header's own chip row and the bio's, which
+// read the header's raw key through `identity`) and fieldSeed both call it.
+export const tagLabelsSeed = (themeName, d) => (themeName === 'Paperback' && d === 0 ? TAG_LABELS_PAPERBACK : TAG_LABELS)
+// Paperback's layout-1 hero and form print the frames' `Book now` (JP-228): the header's Main button, which the menu pill reads too (one
+// field), and the form's submit. Every other seat keeps `Book Now`.
+export const BOOK_NOW_PAPERBACK = 'Book now'
+export const cta1Seed = (themeName, d) => (themeName === 'Paperback' && d === 0 ? BOOK_NOW_PAPERBACK : 'Book Now')
 
 // JP-037 — layout 2's copy that was a literal in EncoreSection: the hero's
 // pill, and the bio card's credit line and the pill beside it. Each is the
@@ -2443,6 +2457,9 @@ export const limeTreeTheme = (themeName) =>
 // three cards, so the Festival Set takes Solo too and the lit tab hides nothing at
 // rest (`vm.tierRest`). The tags alone move, as TIERS_1's and TIERS_3's do.
 export const TIERS_BACKLINE = TIERS.map((t, i) => (i === 2 ? { ...t, tags: 'Solo, Trio, Band' } : t))
+// Paperback's layout 1 (JP-223, QA round 1, user call, 2026-12-02, Backline's JP-186 again): its frame lights SOLO over all three cards,
+// so the Festival Set takes Solo too and the lit tab hides nothing at rest. Tags alone move.
+export const TIERS_PAPERBACK = TIERS_BACKLINE
 // The packages an absent `tiers` key stands for, by template and design (`d`,
 // `arch % designCount`): layout 3's frames' Duo on every template (JP-070),
 // layout 1's frames' three occasions under Lime, Grunge, Editorial and Pop
@@ -2451,7 +2468,8 @@ export const TIERS_BACKLINE = TIERS.map((t, i) => (i === 2 ? { ...t, tags: 'Solo
 export const tiersSeed = (themeName, d) =>
   d === 2 ? TIERS_3
     : d === 0 && limeTreeTheme(themeName) ? TIERS_1
-      : d === 0 && themeName === 'Backline' ? TIERS_BACKLINE : TIERS
+      : d === 0 && themeName === 'Backline' ? TIERS_BACKLINE
+        : d === 0 && themeName === 'Paperback' ? TIERS_PAPERBACK : TIERS
 
 // Every key a package row carries — what `blankRow()` asks of it. A row is
 // blank only when all five are, whichever of them a layout prints. The
@@ -2463,6 +2481,10 @@ export const TIER_KEYS = ['name', 'price', 'tags', 'blurb', 'feats']
 // The suffix beside every card's price. A field rather than the literal the
 // frame draws, because /event is one booking model among several.
 export const PRICE_UNIT = '/event'
+// Paperback's layout-1 prices set the frame's `/ event` (JP-228, QA round 1), with the space. `vm.tierKind` strips a leading slash and the
+// spaces after it, so the layouts that read it are unchanged.
+export const PRICE_UNIT_PAPERBACK = '/ event'
+export const priceUnitSeed = (themeName, d) => (themeName === 'Paperback' && d === 0 ? PRICE_UNIT_PAPERBACK : PRICE_UNIT)
 
 // The reviews the testimonials card pages through, in the row shape QuotesField
 // edits — the GIGS and TIERS case, so its seed needs no dressing. `when` is the
@@ -2485,9 +2507,12 @@ export const QUOTES = [
 // Backline's layout 1 sets its frame's curly marks (JP-192, 1:6810), on the rows that
 // carry straight ones; a row with no marks gains none.
 export const QUOTES_BACKLINE = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"/, '“').replace(/"$/, '”') }))
+// Paperback's layout 1 sets the same curly marks on the same two rows (JP-228, QA round 1, reversing "straight quotes: kept").
+export const QUOTES_PAPERBACK = QUOTES_BACKLINE
 // The reviews an absent `quotes` key stands for, `tiersSeed`'s shape: sectionVm and
 // the panel's seed both call it.
-export const quotesSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ? QUOTES_BACKLINE : QUOTES)
+export const quotesSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ? QUOTES_BACKLINE
+  : themeName === 'Paperback' && d === 0 ? QUOTES_PAPERBACK : QUOTES)
 // What `blankRow()` asks of a QuotesField row (the JP-051 sweep).
 export const QUOTE_KEYS = ['quote', 'who', 'role', 'when']
 
@@ -2711,6 +2736,9 @@ export const GALLERY_SOURCES = [
   { l: 'Instagram', k: 'instagram' },
   { l: 'TikTok',    k: 'tiktok' },
 ]
+// Paperback's layout-1 rows spell the services as its frame does, `Youtube` and `Tiktok` (JP-228, QA round 1, user call, 2026-12-02): the
+// names are literals, so only this template's rows move, here and not in extUrl or GALLERY_SOURCES. Keyed by the row's link key.
+export const GALLERY_SOURCE_LABELS_PAPERBACK = { youtube: 'Youtube', tiktok: 'Tiktok' }
 
 // Enquiry form — the split context panel and the field set beside it. All four
 // of these were the section's content until it became the artist's: they are
@@ -2772,13 +2800,16 @@ export const FORM_FIELDS_CARD = [
 export const FORM_FIELDS_BACKLINE = FORM_FIELDS.map((f) => (
   f.kind === 'date' ? { ...f, placeholder: 'DD / MM / YYYY' }
     : f.kind === 'number' ? { ...f, placeholder: 'Approx.' } : f))
+// Paperback's layout 1 types the same two hints as its frame does (JP-228, QA round 1; Backline's list, the frames agree).
+export const FORM_FIELDS_PAPERBACK = FORM_FIELDS_BACKLINE
 // The boxes an absent `fields` key stands for, by template and design: layout 4's five
 // (JP-054), layouts 2 and 3's card (JP-070), Backline's own at its layout 1, and
 // FORM_FIELDS everywhere else. sectionVm and the panel's seed both call it.
 export const formFieldsSeed = (themeName, d) =>
   d === 3 ? FORM_FIELDS_4
     : d === 1 || d === 2 ? FORM_FIELDS_CARD
-      : themeName === 'Backline' ? FORM_FIELDS_BACKLINE : FORM_FIELDS
+      : themeName === 'Backline' ? FORM_FIELDS_BACKLINE
+        : themeName === 'Paperback' ? FORM_FIELDS_PAPERBACK : FORM_FIELDS
 // What `blankRow()` asks of a box (JP-051): the two strings it can print. Not
 // `kind`, which is a select that always holds a value, so asking it too would
 // make no row blank. A box with only a placeholder is still a box; in layouts
@@ -2827,6 +2858,10 @@ export const FORM_MSG_LABEL = 'Message'
 // draw these eight, and a ninth would unbalance the two columns of four.
 export const FOOTER_LINKS = ['bio', 'media', 'gallery', 'repertoire', 'map', 'pricing', 'form', 'testimonials']
   .map((to) => ({ label: navLabel(to), to }))
+// Paperback's footer draws the frame's `Shows` where the shared seed reads the nav's `Shows/Coverage` (JP-228, QA round 1). The header's
+// menu keeps navLabel(): it is one word for the visitor on every template, and the footer's rows are the artist's to reword.
+export const FOOTER_LINKS_PAPERBACK = FOOTER_LINKS.map((r) => (r.to === 'map' ? { ...r, label: 'Shows' } : r))
+export const footerLinksSeed = (themeName) => (themeName === 'Paperback' ? FOOTER_LINKS_PAPERBACK : FOOTER_LINKS)
 // Backline's layout-1 footer (JP-189, JP-190, call 1 A reopened, 2026-11-27): the frame's three column heads, its Social column
 // and its guest list. The first two heads stand over the two derived columns (`vm.footerCols`). Uncased (the frame's capitals are CSS).
 export const FOOTER_HEADS_BACKLINE = { exploreLabel: 'Explore', moreLabel: 'More', socialLabel: 'Social' }
@@ -2864,6 +2899,9 @@ export const FOOTER_TARGETS = [
 
 // Not a field: it is the platform's byline, not the artist's.
 export const FOOTER_CREDIT = 'A JustPay Product'
+// Paperback's footer sets the credit as its frame does, `A JustPay product` (JP-228, QA round 1). The constant above is the platform's and
+// does not move; only the footer's string is chosen per template, in sectionVm.
+export const FOOTER_CREDIT_PAPERBACK = 'A JustPay product'
 // The frames' own hard break — see sectionVm, which is the other half of it.
 export const FOOTER_STATEMENT = "Let's make\nyour night unforgettable."
 // Headliner's layout-1 footer draws the frame's own tagline (1:5489) in the statement's seat, where the shared seed is the form's head
@@ -2909,9 +2947,14 @@ const DEFS_BACKLINE = {
   bioP2:      'House, disco, soul and 80s. Weddings, clubs, private parties and the odd festival main stage.',
   pricingSub: 'Prices may vary by date, location and length of set.',
 }
+// Paperback's layout-1 small print has no Oxford comma (JP-228, QA round 1: the frame reads `date, location and length of set`,
+// which corrects layout-1.md's *Open calls* section 7). Its other defaults are the shared ones.
+const DEFS_PAPERBACK = {
+  pricingSub: 'Prices may vary by date, location and length of set.',
+}
 // A DEFS seed by template and design: sectionVm and fieldSeed both call it.
 export const defSeed = (key, themeName, d) =>
-  (themeName === 'Backline' && d === 0 ? DEFS_BACKLINE[key] : undefined) ?? DEFS[key]
+  (d === 0 ? (themeName === 'Backline' ? DEFS_BACKLINE : themeName === 'Paperback' ? DEFS_PAPERBACK : null)?.[key] : undefined) ?? DEFS[key]
 
 // §10.2 scheduler — the date the calendar is cued to, and the time its enquiry
 // line prints. One date does both jobs: CAL_OPEN names the month the grid opens
@@ -3101,7 +3144,7 @@ export const FORM_BTN_1 = 'Enquire'
 // JP-054, with JP-089's template gate): the one expression sectionVm and
 // EditPanel both call. Pop's layout-1 frame reads *Enquire* too (964:58632).
 export const formBtnSeed = (themeName, d) =>
-  d === 3 ? FORM_BTN_4 : d === 0 && limeTreeTheme(themeName) ? FORM_BTN_1 : 'Book Now'
+  d === 3 ? FORM_BTN_4 : d === 0 && limeTreeTheme(themeName) ? FORM_BTN_1 : cta1Seed(themeName, d)
 // The address every enquiry is mailed to, as the enquiry form seeds it. Named
 // because two sections resolve it (JP-053): the form's own sectionVm, and the
 // booking calendar's layout-4 wizard through pageEmail() below.
@@ -4777,6 +4820,9 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'heading' && cat === 'testimonials' && design === 1 ? TESTI_HEADING_2
     : f.k === 'rating' && cat === 'testimonials' && design === 0 && themeName === 'Backline' ? TESTI_RATING_BACKLINE
     : f.k === 'navMode' && cat === 'header' ? navModeDefault(themeName, design)
+    : f.k === 'tags' && cat === 'header' ? tagLabelsSeed(themeName, design)
+    : f.k === 'cta1' && cat === 'header' ? cta1Seed(themeName, design)
+    : f.k === 'unit' && cat === 'pricing' ? priceUnitSeed(themeName, design)
     : f.k === 'button' && cat === 'form' ? formBtnSeed(themeName, design)
           : f.k === 'heading' && cat === 'map' && design < 2 ? mapHeadingSeed(c, themeName, design)
     : f.k === 'base' && cat === 'map' ? mapBaseSeed(c, themeName, design)

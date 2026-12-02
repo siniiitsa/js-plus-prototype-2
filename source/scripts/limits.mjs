@@ -225,7 +225,7 @@ function seedRows(cat, f, themeName, design) {
     }
     case 'tiers': return D.tiersSeed(themeName, design)
     case 'quotes': return D.quotesSeed(themeName, design)
-    case 'links': return D.FOOTER_LINKS
+    case 'links': return D.footerLinksSeed(themeName)
     case 'socials': return D.FOOTER_SOCIALS
     case 'slots': return D.CAL_SLOTS
     case 'stats': return D.MAP_STATS_4
@@ -233,7 +233,7 @@ function seedRows(cat, f, themeName, design) {
     case 'videos': return D.VIDEO_SEED
     case 'formFields': return D.formFieldsSeed(themeName, design)
     case 'sets': return D.repSetsOf({})
-    case 'tracks': return D.TRACKS.map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
+    case 'tracks': return D.tracksSeed(themeName, design).map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
     default: return null
   }
 }
@@ -283,7 +283,7 @@ function probesOf(cat) {
 // The seed string of a probe's value, as the panel resolves it (fieldSeed).
 function seedOf(p, themeName, design) {
   if (p.who === 'title') return 'Kai Mercer'
-  if (p.who) return { kicker: 'DJ · Live Act', location: D.FIELDS.header.find((f) => f.k === 'location')?.d ?? '', tags: D.TAG_LABELS }[p.who]
+  if (p.who) return { kicker: 'DJ · Live Act', location: D.FIELDS.header.find((f) => f.k === 'location')?.d ?? '', tags: D.tagLabelsSeed(themeName, design) }[p.who]
   if (p.col) {
     const rows = seedRows(p.cat, p.f, themeName, design)
     const r0 = Array.isArray(rows) ? rows[0] : rows && Object.values(rows)[0]
@@ -855,7 +855,7 @@ if (flag('seed-list')) {
     for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d)])
   }
   add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
-    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.repSetsOf({}), D.TRACKS, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS])
+    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.FOOTER_LINKS_PAPERBACK, D.repSetsOf({}), D.TRACKS, D.TRACKS_PAPERBACK, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS, D.TAG_LABELS_PAPERBACK])
   console.log(JSON.stringify([...set]))
   process.exit(0)
 }
