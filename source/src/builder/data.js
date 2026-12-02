@@ -2338,6 +2338,16 @@ export const MEDIA_COUNT_PAPERBACK = 'featured'
 export const MEDIA_RING_PAPERBACK = 'New mix · Every month'
 export const REP_EYEBROW_PAPERBACK = 'Repertoire'
 export const REP_RING_PAPERBACK = 'Requests welcome · 240+ songs'
+// Paperback's layout-1 calendar scripts, testimonials ring and footer guest list (QA round 1, session 6, JP-225 / 226 / 227): seeded with the frames'
+// words, uncased, each not drawn when emptied. The two calendar scripts are the frames' (`pick your night!` under the month grid, `Your night, your
+// playlist` over the speaker tile's corner); the testimonials ring (1:12041's disc, 768 and 390 alone, uppercase in the svg, the typed middle dot set as
+// the frame's bullet) reads `FIVE-STAR HOSTS • REVIEWED •` once its closing bullet is the ring's own; the guest list is the footer's newsletter (the
+// heading, the box's label and hint, the button), mailed to the page's enquiry address (`GUEST_BACKLINE`'s seam, `vm.footMailto`). `guestLabel` is
+// Backline's key for its heading, so Paperback's *box label* is `guestEmailLabel`.
+export const CAL_FOOT_NOTE_PAPERBACK = 'pick your night!'
+export const CAL_TILE_NOTE_PAPERBACK = 'Your night, your playlist'
+export const TESTI_RING_PAPERBACK = 'Five-star hosts · Reviewed'
+export const GUEST_PAPERBACK = { guestHeading: 'Join the guest list', guestEmailLabel: 'Email address', guestPlaceholder: 'you@email.com', guestButton: 'Subscribe' }
 // JP-059 — the rest of layout 2's copy, which Lime's fit had kept as literals:
 // the pill over the name, the two cards' copy under the header's photograph,
 // and the bio card's pill. Byte for byte what every template's twelve header
@@ -4233,6 +4243,11 @@ export const FIELDS = {
         Backline: [25, null, null, 33] },
       hint: "Printed in layout 1's enquiry line, and on its own in layout 4's "
           + 'date card. Leave it empty and the line stops at the date.' },
+    // Paperback's layout-1 scripts (QA round 1, session 6, JP-225): the frame's two handwritten lines, seeded, uncased, each not drawn when emptied.
+    { k: 'footNote', l: 'Note under the month', d: CAL_FOOT_NOTE_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 17,
+      hint: 'The handwritten line under the month grid, beside its last row. Left empty, it is not drawn.' },
+    { k: 'tileNote', l: 'Note by the speaker', d: CAL_TILE_NOTE_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 26,
+      hint: 'The handwritten line over the speaker tile’s top corner. Left empty, it is not drawn.' },
     // JP-095 (a): the line every layout prints while no day is cued. Cased in
     // sectionVm, as the slot line beside it is; emptied, the seed again.
     { k: 'prompt',  l: 'Calendar instruction text', d: CAL_PROMPT,
@@ -4554,6 +4569,9 @@ export const FIELDS = {
       hint: 'Round the upper left of the review stamp, in capitals. Left empty, it is not drawn.' },
     { k: 'ringTail', l: 'Stamp, second phrase', d: RING_BACKLINE.ringTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
       hint: 'Round the lower right of the review stamp, in capitals. Left empty, it is not drawn.' },
+    // Paperback's layout 1 (JP-226): the words round the star disc, drawn at tablet and phone width alone (the 1440 disc is a plain ring), in capitals by the svg.
+    { k: 'ringText', l: 'Star badge ring text', d: TESTI_RING_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 29, stamp: 'fit',
+      hint: 'The words round the star badge on the review card, in capitals. Shown at tablet and phone width: the desktop badge is a plain ring. Left empty, the ring is bare.' },
     { k: 'stars',   l: 'Star rating', d: TESTI_STARS, in: [1, 2],
       chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 37, 33], '*': [null, 44, 36] },
       hint: 'Layout 2 prints them in the corner of the card, beside the reviewer; layout 3 beside '
@@ -4745,8 +4763,17 @@ export const FIELDS = {
     // the Book pill takes its place.
     { k: 'guestLabel',       l: 'Guest list heading', d: GUEST_BACKLINE.guestLabel, in: { Backline: [0], '*': [] }, chars: 44,
       hint: 'Also the subject of the email a sign-up writes.' },
-    { k: 'guestPlaceholder', l: 'Guest list box hint', d: GUEST_BACKLINE.guestPlaceholder, in: { Backline: [0], '*': [] }, chars: 34 },
+    // Paperback's layout-1 guest list shares the key and the seed (JP-227); its cap is its own.
+    { k: 'guestPlaceholder', l: 'Guest list box hint', d: GUEST_BACKLINE.guestPlaceholder, in: { Backline: [0], Paperback: [0], '*': [] }, chars: { Paperback: 41, '*': 34 } },
     { k: 'guestCta',         l: 'Sign-up button', d: GUEST_BACKLINE.guestCta, in: { Backline: [0], '*': [] }, chars: 31,
+      hint: 'Opens the visitor’s mail app with an email to the Enquiry Form’s address; nothing is collected. With no address there, or with this empty, the footer shows the Button below instead.' },
+    // Paperback's layout-1 guest list (JP-227, GUEST_PAPERBACK): the frame's newsletter, drawn while the page carries an Enquiry Form (its address is where a
+    // sign-up is mailed). `guestPlaceholder` is Backline's key with the same seed; the box's label above it is `guestEmailLabel` (Backline's `guestLabel` is its heading).
+    { k: 'guestHeading',    l: 'Guest list heading', d: GUEST_PAPERBACK.guestHeading, in: { Paperback: [0], '*': [] }, chars: 23,
+      hint: 'Also the subject of the email a sign-up writes. Left empty, the heading is not drawn.' },
+    { k: 'guestEmailLabel', l: 'Guest list box label', d: GUEST_PAPERBACK.guestEmailLabel, in: { Paperback: [0], '*': [] }, chars: 57,
+      hint: 'The small line over the email box. Left empty, it is not drawn.' },
+    { k: 'guestButton',     l: 'Sign-up button', d: GUEST_PAPERBACK.guestButton, in: { Paperback: [0], '*': [] }, chars: 36,
       hint: 'Opens the visitor’s mail app with an email to the Enquiry Form’s address; nothing is collected. With no address there, or with this empty, the footer shows the Button below instead.' },
     // Dead until the pill was given a target — the calendar's `cta`, which was
     // a field that edited nothing until it labelled that section's foot pill.
@@ -4759,6 +4786,7 @@ export const FIELDS = {
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
         Backline: 'Shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
+        Paperback: 'Shown only in the guest list’s place: when the page has no Enquiry Form (or its address is empty), or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
       } },
     // The same key the header's seal takes: `vm.showBadge` already reads this
     // section's own content, so the footer's seal was hidable by nothing only
@@ -5179,6 +5207,9 @@ export const INLINE_OFF = {
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Backline.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-190); the panel edits it',
+  // Paperback's footer (JP-227): the Book pill stands in the guest list's place alone, as Backline's does; and the testimonials disc's ring (JP-226), an svg textPath at tablet and phone width alone.
+  'Paperback.0.footer.cta': 'not drawn while the guest list stands, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-227); the panel edits it',
+  'Paperback.0.testimonials.ringText': 'text on the star disc’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the disc takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.testimonials.ringLead': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.testimonials.ringTail': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',

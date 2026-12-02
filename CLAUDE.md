@@ -81,9 +81,9 @@ draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), an
 Every section is projected through **`sectionVm()`** into a flat, fully-resolved view-model
 before rendering, so `EncoreSection` does zero colour maths. `sectionVm` takes `themeIdx` as an
 argument rather than reading state, so previews can render a theme that is not the active one.
-The **enquiry form, the calendar's layout-4 wizard and Backline's footer guest list are the exceptions to "fully-resolved"**:
+The **enquiry form, the calendar's layout-4 wizard and the footer guest lists (Backline's and Paperback's) are the exceptions to "fully-resolved"**:
 the form's `vm.formMailto` and `vm.formCheck`, the wizard's `vm.calWizard.dateOf` (JP-052),
-`vm.calMailto` and `vm.calCheck` (JP-053), and the footer's `vm.footMailto` (JP-190), are *closures*, not values, because their inputs are
+`vm.calMailto` and `vm.calCheck` (JP-053), and the footer's `vm.footMailto` (JP-190; JP-227 gave Paperback's layout 1 the same key), are *closures*, not values, because their inputs are
 the visitor's keystrokes and `sectionVm` never sees those. Everything else about them — the
 address, the labels, the casing, the date parse and the booked and past tests — is still bound in
 `sectionVm`, so `EncoreSection` hands over indexes and raw strings and composes nothing. They are
@@ -609,10 +609,10 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   user call 2026-12-02, `plans/paperback/qa-fixes.md`: every frame text with no field becomes one, a session at a time; session 3 brought back the
   hero's `Booking 2026` and the vinyl's ring words and the bio's `KM bio`, `that's me!` and chips, and session 4 the media's `Top tracks`,
   `5 / 5 featured` (its word; the numbers are the tracks drawn) and disc ring and the repertoire's `Repertoire` and disc ring, and session 5 the gallery's `Media` and
-  `Kai Mercer gallery` credit, the map's `Shows / coverage`, `home turf` and pink `Sold out` pill (`gigSoldOut`'s second arm) and pricing's `Pricing` and `MOST BOOKED` badge ring): a script eyebrow or note is drawn
+  `Kai Mercer gallery` credit, the map's `Shows / coverage`, `home turf` and pink `Sold out` pill (`gigSoldOut`'s second arm) and pricing's `Pricing` and `MOST BOOKED` badge ring, and session 6 the calendar's `pick your night!` and `Your night, your playlist`, the testimonials disc's `FIVE-STAR HOSTS • REVIEWED •` ring and the footer's guest list): a script eyebrow or note is drawn
   only where a seeded, uncased, drop-when-emptied field is its seat, so the frame's inline nav, wordmark, kicker pills,
-  `Reviewed 6 days ago`, `pick your night!` and the footer's *Join the guest list* newsletter
-  (call 2, option A) are **not drawn** until their sessions. **The hero is 750 tall at 768 and 390** (`vm.heroH`, layout 1 of the header
+  `Reviewed 6 days ago` and `pick your night!` are **not drawn** until their sessions (the last is session 6's; the footer's *Join the guest list* newsletter, call 2
+  option A, is the guest list now: drawn while the page has an Enquiry Form address, its right column and the photo back at the middle column's centre; `notes/footer.md`). **The hero is 750 tall at 768 and 390** (`vm.heroH`, layout 1 of the header
   alone). **Photography** is a seventh shoot of eleven JPEGs (`paperback-*.jpg`: hero, avatar, bio, shots 1–7, the gallery
   viewer's own picture; 959,840 bytes raw, 1152 px q50), `PAPERBACK_PHOTOS` / `PAPERBACK_TRACK_ART` / `PAPERBACK_VIEWER` and
   `SEEDS.Paperback` in `photos.js`; the footer's photograph is shot 4 behind a Paperback-only `footer.image` field. Its **caps
@@ -797,7 +797,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   only width past 1440 goes into the gutters (`padX`, as before). Tablet and mobile never zoom,
   and nothing in `EncoreSection` knows; it has no vw / vh unit for the zoom to disagree with.
 - **`s.live` is false everywhere except the published tab.** It is the seam for making a control
-  real, and **eighteen things read it**: `Repertoire` — its search field, its filter chips and
+  real, and **nineteen things read it**: `Repertoire` — its search field, its filter chips and
   its pager, and in layout 3 the set cards' *View full set* reveal, which is the one control
   in the file that is a **reveal rather than a toggle**: the frame draws four song rows and a
   link, so the link is what reaches the fifth song and there is no way back, and in layout 4
@@ -830,6 +830,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   the **footer's link columns and its Book pill** (below),
   **Backline's footer guest list** (JP-190, layout 1: a real email box and a Sign up `<a href="mailto:">` to the page's enquiry address,
   with no `<form>`; a picture on the canvas; `notes/footer.md`),
+  **Paperback's footer guest list** (JP-227, layout 1: the same recipe in `PaperbackFooter`, which owns the box's state; `Subscribe` is an `<a href="mailto:">`,
+  and the Book pill stands only where the list does not; its fields are `guestHeading`, `guestEmailLabel`, `guestPlaceholder` and `guestButton`),
   **Lime's media-player Book pill** (layout 1: `vm.mediaCta` on `vm.bookTo`, below),
   **the video's players** (every template): layout 2's stage and rows, and layout 4's picture and its two skip discs, which step
   through the same list, so a click mounts a YouTube embed, or links out to YouTube where the tab has no http(s) origin (`notes/video.md`,

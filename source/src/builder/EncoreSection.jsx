@@ -22137,14 +22137,21 @@ const PAPER_CAL = {
   desktop: {
     fw: 1440, top: 141.1, side: 48.96, padX: 48, padY: 48, headH: 46.797, headFs: 52, halfH: 360.797, tile: [256, 256], blob: [91.52, -29.61], disc: [156.51, 265.39],
     circle: [-0.77, -2.8], lineFs: 17, lineLh: 20.4, conf: 'confettiCalendar', ring: 'circle', fit: 1.09,
+    // The two scripts (QA round 1, session 6, JP-225; nodes 1:3222 / 1:3236 · 1:11884 / 1:11898 · 1:13066 / 1:13080). `foot` is the frame's paragraph box in the LEFT half
+    // ([left, top, w, h], top measured from the half's top in the five-row June, whose height is `leftH`, turned -4 about its centre) with the text's own seat inside it ([x, y, w]) and size;
+    // `col` is the first grid column the text reaches. `tnote` is the box in the RIGHT half ([left, top, w, h], turned 6) and the text's width.
+    foot: { box: [348.33, 318, 152, 29], fs: 30, text: [0, 0, 152], col: 4, wrap: false, leftH: 360.797 }, tnote: { box: [478.05, 10, 125, 61], fs: 32, w: 126 }, gap: 28,
   },
   tablet: {
     fw: 768, top: 70, side: 26.11, padX: 36, padY: 41, headH: 44, headFs: 42, halfH: 358, tile: [242, 248], blob: [-59.06, -31], disc: [49.81, 284.27],
     circle: [-0.82, 0], lineFs: 17, lineLh: 20.4, conf: 'confettiCalendarTablet', ring: 'circleTablet', fit: 1.115,
+    foot: { box: [176.38, 318, 126, 51], fs: 27, text: [0, 0, 126], col: 4, wrap: true, leftH: 358 }, tnote: { box: [188.9, 10, 113, 55], fs: 29, w: 114 }, gap: 28,
   },
   mobile: {
     fw: 390, top: 24, side: 24, padX: 24, padY: 34, headH: 44, headFs: 34, halfH: 240, tile: [232, 240], blob: [-63, -90], disc: [2, 205],
     circle: [-0.82, 0], lineFs: 15, lineLh: 18, conf: 'confettiCalendarMobile', ring: 'circleMobile', fit: 1.125,
+    // at 390 the frame sets the text 62.47 into its 122 x 48 box and 4.16 above it, so it stands at the box's right and clears the grid's edge
+    foot: { box: [171.86, 318, 122, 48], fs: 25, text: [62.47, -4.16, 90], col: 5, wrap: true, leftH: 358 }, tnote: { box: [192, 10, 102, 49], fs: 26, w: 102 }, gap: 40,
   },
 }
 function PaperbackCalendar({ s, g }) {
@@ -22214,13 +22221,30 @@ function PaperbackCalendar({ s, g }) {
     )
   }
 
+  // The scripts (JP-225): a handwritten line is a box of the frame's size turned about its centre, the text's own seat inside it (`P.foot`, `P.tile`), in Caveat Bold,
+  // `text3`, 0.95 high, -0.01em. `pick your night!` stands under the grid's last row at the frame's seat, measured from the grid's foot so a six-row month keeps it there;
+  // where the last row is full to the text's first column (a month ending late in the week) it stands below the grid instead and the half takes the room, since the
+  // cells would be under it. `Your night, your playlist` is the right half's, over the tile's top corner, under the confetti.
+  const script = (fs, extra) => ({ position: 'absolute', fontFamily: s.script, fontWeight: 700, fontSize: u(fs), lineHeight: 0.95, letterSpacing: '-0.01em', color: s.text3, ...extra })
+  const { foot: FN, tnote: TL } = P
+  const lastRow = ((month.cells.length - 1) % 7) + 1
+  const under = lastRow > FN.col
+  const footNote = !!s.calFootNote && (
+    <div style={{
+      position: 'absolute', left: u(FN.box[0]), top: under ? `calc(100% + ${u(2)})` : `calc(100% - ${u(FN.leftH - FN.box[1])})`, width: u(FN.box[2]), height: u(FN.box[3]),
+      transform: 'rotate(-4deg)',
+    }}>
+      <div style={script(FN.fs, { left: u(FN.text[0]), top: u(FN.text[1]), width: u(FN.text[2]), whiteSpace: FN.wrap ? undefined : 'nowrap' })}>{s.calFootNote}</div>
+    </div>
+  )
   const left = (
-    <div style={col(u(14), { minWidth: 0 })}>
+    <div style={{ ...col(u(14), { minWidth: 0 }), position: 'relative', marginBottom: footNote && under ? u(Math.max(0, FN.box[3] + 6 - P.gap)) : undefined }}>
       {head}
       <div style={col(u(6))}>
         {names}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: u(6) }}>{month.cells.map(day)}</div>
       </div>
+      {footNote}
     </div>
   )
 
@@ -22236,6 +22260,11 @@ function PaperbackCalendar({ s, g }) {
       }}>
         <PaperbackArt name="speaker" width={u(200)} height={u(200)} />
       </div>
+      {!!s.calTileNote && (
+        <div style={{ position: 'absolute', left: u(TL.box[0]), top: u(TL.box[1]), width: u(TL.box[2]), height: u(TL.box[3]), transform: 'rotate(6deg)' }}>
+          <div style={script(TL.fs, { left: 0, top: 0, width: u(TL.w) })}>{s.calTileNote}</div>
+        </div>
+      )}
       <PaperbackArt name={P.conf} aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
       <div aria-hidden style={{
         position: 'absolute', left: u(dx - 51), top: u(dy - 51), width: u(102), height: u(102), boxSizing: 'border-box', borderRadius: '50%', background: PAPER_WHITE,
@@ -30281,18 +30310,25 @@ function LatticeTestimonials({ s, g }) {
 // column (padding, then 20 between the script, the quote and the chips) so a longer review grows the card, and the stage holds the 730 band.
 const PAPER_TESTI = {
   desktop: {
-    fw: 1440, h: 730, gut: 48.96, cardW: 720, cardH: 273, padX: 40, padT: 40, padB: 40, scriptFs: 28, scriptH: 41, scriptBox: 27, quoteFs: 48, disc: [124, 16, 8],
+    fw: 1440, h: 730, gut: 48.96, cardW: 720, cardH: 273, padX: 40, padT: 40, padB: 40, scriptFs: 28, scriptH: 41, scriptBox: 27, quoteFs: 48, disc: [124, 16, 8], ring: false,
     spark: [[-54, 245], [-12, 223], [-2, 271]], trophy: [[256.6, 145.0], [1164.6, 605.0]], fit: 1.12,
   },
   tablet: {
-    fw: 768, h: 730, gut: 26.11, cardH: 240, padX: 30, padT: 34, padB: 34, scriptFs: 25, scriptH: 38, scriptBox: 24, quoteFs: 38, disc: [124, 16, 8],
+    fw: 768, h: 730, gut: 26.11, cardH: 240, padX: 30, padT: 34, padB: 34, scriptFs: 25, scriptH: 38, scriptBox: 24, quoteFs: 38, disc: [124, 16, 8], ring: true,
     spark: [[-54, 212], [-12, 190], [-2, 238]], trophy: [[162.5, 145.0], [600.1, 605.0]], fit: 1.12,
   },
   mobile: {
-    fw: 390, h: 730, gut: 24, cardH: 244, padX: 20, padT: 28, padB: 28, scriptFs: 23, scriptH: 36, scriptBox: 22, quoteFs: 32, disc: [104, 38, -2],
+    fw: 390, h: 730, gut: 24, cardH: 244, padX: 20, padT: 28, padB: 28, scriptFs: 23, scriptH: 36, scriptBox: 22, quoteFs: 32, disc: [104, 38, -2], ring: true,
     spark: [[-54, 216], [-12, 194], [-2, 242]], trophy: [[109.6, 145.0], [282.6, 605.0]], fit: 1.12,
   },
 }
+// The star disc's ring words (QA round 1, session 6, JP-226; 1:12042's group at 768, 1:13222's at 390: the same ring at 124 and 104): `PaperbackRing`'s recipe, Figtree Bold
+// 10.54 in the 124 viewBox (8.84 on the 104 disc, which scales it), baseline radius 0.377 of the disc as the media's and the pricing badge's. Drawn at 768 and 390 alone.
+// TESTI_RING_ROT is read back against the frame's own render of the disc (a 4x export of 1:12041 / 1:13220, the ring's white pixels' angular occupancy cross-correlated with
+// ours: 0 degrees at both widths at +0.2). The frame's 24 per-glyph angles are the ring's own frame, unturned, and fit -1.8 with 0.5 degree at worst: 2 degrees from the render.
+const TESTI_RING_R = 46.75
+const TESTI_RING_ROT = 0.2
+const TESTI_RING_OVER = 0
 function PaperbackTestimonials({ s, g }) {
   const { q, paging, step } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
@@ -30326,6 +30362,7 @@ function PaperbackTestimonials({ s, g }) {
     <div style={{ position: 'absolute', width: u(D), height: u(D), right: u(dr - D / 2), top: u(dt - D / 2), transform: 'rotate(8deg)', zIndex: 2 }}>
       <svg aria-hidden viewBox="0 0 124 124" fill="none" style={{ display: 'block', ...fill, overflow: 'visible' }}>
         <circle cx="62" cy="62" r="60.14" fill={s.ac} stroke={ink} strokeWidth="1.86" />
+        {P.ring && <PaperbackRing cx={62} cy={62} R={TESTI_RING_R} size={10.54} color={PAPER_WHITE} face={s.label} words={s.testiRingWords} rot={TESTI_RING_ROT} over={TESTI_RING_OVER} />}
         <circle cx="62" cy="62" r="31" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.86" />
         <PaperbackArt name="star" x="45.725" y="45.1" width="32.55" height="31" />
       </svg>
@@ -37526,20 +37563,31 @@ function BacklineFooter({ s }) {
 // (Scheme 3, the section's own ground) holding the artist's name in Bricolage ExtraBold (44 / 35 / 29, lh .9, -0.035em), the sitemap as a row of white-12% pills
 // that wraps (44 tall, radius 999, Figtree Bold 14, 6 apart both ways), the Book pill (a pink split pill, `PaperbackPill`) under them, a photograph on a 351 x 280
 // keyline card turned -8 degrees (262 wide at 390) in a 300-tall box with an initials disc 10 in from its right edge, three sparkles, and a full-bleed rule at white 30%
-// over the copyright and the credit. The frame's newsletter (`Join the guest list`, an email box, `Subscribe`) is not drawn (call 2: A): its column is the photo's at 1440
-// (centred in the two columns the frame gives the photo and the form), and at 768 and 390 the photo is the last block. Every length is the FRAME's px through `u`, in cqw of
+// over the copyright and the credit. The frame's newsletter (`Join the guest list`, an email box, `Subscribe`) is the page's guest list (QA round 1, session 6, JP-227, Backline's
+// JP-190 recipe): drawn while the page has an Enquiry Form to mail it to (`vm.footerGuest`), it takes the frame's right column at 1440 (the photo back at the middle column's centre) and
+// stands under the photo at 768 and 390, and the Book pill, which the frame does not draw, stands only where it does not. Without a list (no form address, or the button emptied) the freed
+// seat is the photo's, as call 2 (A) had it: at 1440 centred in the two columns the frame gives the photo and the form, and at 768 and 390 the photo is the last block. There is no <form>
+// (notes/form.md): the box is an <input> only when `s.live` and a picture on the canvas, and Subscribe is an <a href="mailto:"> composed by `vm.footMailto`. Every length is the FRAME's px through `u`, in cqw of
 // a stage (a container as wide as the page content, `s.surplus` in from the root's edges), so the picture holds its proportions on a canvas narrower than the frame.
 // The left block is a flow (name, pills, pill, 24 apart) in a 300-tall seat at 1440, so ten long labels grow the band rather than overflow it.
 // The seam is Lime's restated: `extLink` / `navHref` per link row (read row by row, so the wrap is the frame's), the pill on `bookTo` and dropped with its label.
 // Scheme 3's `tx` is white and `ac` orange here, so the frame's pink, yellow and ink are read off their own schemes (`onScheme`), as PaperbackMap does.
 const PAPER_FOOTER = {
-  desktop: { fw: 1440, gut: 48.96, top: 72, name: 44, photoW: 431.34, cardW: 351, kmFs: 35 },
-  tablet: { fw: 768, gut: 26.11, top: 58, name: 35, photoW: 431, cardW: 351, kmFs: 32 },
-  mobile: { fw: 390, gut: 24, top: 43, name: 29, photoW: 342, cardW: 262, kmFs: 29 },
+  // `guest` is the guest list's own numbers (1:3430 · 1:12116 · 1:13298): the head's size, the 14 gaps between head, label block and button are the frame's at every width, `w` its width
+  // at 768 (a column of two on a 24 gap; the full width at 390), and 1440's column is the third of the three.
+  desktop: { fw: 1440, gut: 48.96, top: 72, name: 44, photoW: 431.34, cardW: 351, kmFs: 35, guest: { head: 36, w: 431.36 } },
+  tablet: { fw: 768, gut: 26.11, top: 58, name: 35, photoW: 431, cardW: 351, kmFs: 32, guest: { head: 32, w: 345.891 } },
+  mobile: { fw: 390, gut: 24, top: 43, name: 29, photoW: 342, cardW: 262, kmFs: 29, guest: { head: 30, w: null } },
 }
 const PAPER_FOOT_PILL = 'rgba(255, 255, 255, 0.12)'
 const PAPER_FOOT_RULE = 'rgba(255, 255, 255, 0.3)'
 function PaperbackFooter({ s }) {
+  // The guest list's state (JP-227): the box's text, the refusal line, and two refs so Enter in the box clicks the one <a>. `Footer` owns no hook; this block does.
+  const [from, setFrom] = useState('')
+  const [refusal, setRefusal] = useState('')
+  const boxRef = useRef(null)
+  const sendRef = useRef(null)
+  const errId = useId()
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = PAPER_FOOTER[dev]
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
@@ -37575,12 +37623,63 @@ function PaperbackFooter({ s }) {
     </div>
   )
   // `bookTo` with no self-exclusion filter (`footer` is not in CTA_TARGETS.book); an emptied label drops it.
-  const pill = !!s.footerCta && <PaperbackPill s={s} label={s.footerCta} to={s.bookTo} u={u} bg={pink} fg={PAPER_WHITE} style={{ alignSelf: 'flex-start' }} />
+  const guest = s.footerGuest
+  // The Book pill stands only where the guest list does not (the frame draws none beside its newsletter).
+  const pill = !guest && !!s.footerCta && <PaperbackPill s={s} label={s.footerCta} to={s.bookTo} u={u} bg={pink} fg={PAPER_WHITE} style={{ alignSelf: 'flex-start' }} />
   const left = (name || links || pill) ? (
     <div style={{ ...col(u(24), { minWidth: 0 }), ...(desk ? { alignSelf: 'center' } : null) }}>
       {name}{links}{pill}
     </div>
   ) : null
+
+  // The guest list: Bricolage head, the box's label, a white 52-tall box (radius 8, Figtree SemiBold 16, the hint at the ink's .565, which is the frame's #757575 on white) and the pink
+  // split Subscribe pill, 14 apart. Composed on every render, as the enquiry form's is: the href always carries what is in the box and the click only decides whether to let it through.
+  // A refused address leaves the <a> with no href, a role of button and the enquiry form's email line under it; the box takes a pink ring.
+  const G = P.guest
+  const sign = guest && s.live ? s.footMailto(from) : null
+  const refuse = (e) => {
+    e.preventDefault()
+    setRefusal(sign.error)
+    boxRef.current?.focus()
+  }
+  const signProps = !sign ? null : sign.href
+    ? { ref: sendRef, href: sign.href, onClick: () => setRefusal('') }
+    : { ref: sendRef, role: 'button', tabIndex: 0, onClick: refuse, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') refuse(e) } }
+  const boxStyle = {
+    boxSizing: 'border-box', width: '100%', minWidth: 0, height: u(52), margin: 0, padding: `0 ${u(18)}`, outline: 'none', background: PAPER_WHITE, color: ink,
+    border: refusal ? `${u(2)} solid ${pink}` : 'none', borderRadius: u(8),
+    fontFamily: s.label, fontWeight: 600, fontSize: u(16), letterSpacing: '-0.01em', lineHeight: 'normal',
+  }
+  const guestList = !!guest && (
+    <div style={{ ...col(u(14), { minWidth: 0 }), ...(desk ? { alignSelf: 'center' } : { width: G.w ? u(G.w) : '100%' }) }}>
+      {!!guest.guestHeading && (
+        <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(G.head), ...paperOpsz(s, u(G.head)) }}>
+          <div style={{ fontFamily: s.display, fontWeight: 800, lineHeight: 0.9, letterSpacing: '-0.035em', color: s.tx, overflowWrap: 'break-word' }}>{guest.guestHeading}</div>
+        </div>
+      )}
+      <div style={col(u(6), { minWidth: 0 })}>
+        {!!guest.guestEmailLabel && <span style={label(u(13), { display: 'block', lineHeight: 1.2, color: s.tx })}>{guest.guestEmailLabel}</span>}
+        {s.live ? (
+          <input
+            ref={boxRef} type="email" name="email" autoComplete="email" value={from} placeholder={guest.guestPlaceholder}
+            aria-label={guest.guestEmailLabel || guest.guestHeading || guest.guestPlaceholder || 'Email'} aria-invalid={refusal ? true : undefined} aria-describedby={refusal ? errId : undefined}
+            onChange={(e) => { setFrom(e.target.value); setRefusal('') }}
+            // With no <form> Enter submits nothing by itself.
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); sendRef.current?.click() } }}
+            style={{ ...boxStyle, '--ph': PAPER_FORM_PH }}
+          />
+        ) : (
+          <span style={{ ...boxStyle, display: 'flex', alignItems: 'center' }}>
+            <span style={{ opacity: PAPER_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{guest.guestPlaceholder}</span>
+          </span>
+        )}
+      </div>
+      <div style={{ display: 'flex', minWidth: 0 }}>
+        <PaperbackPill s={s} u={u} bg={pink} fg={PAPER_WHITE} label={guest.guestButton} as={signProps ? 'a' : 'span'} tagProps={signProps} style={{ alignSelf: 'flex-start' }} />
+      </div>
+      {!!refusal && <span id={errId} role="alert" style={label(u(14), { lineHeight: 1.2, color: s.tx })}>{refusal}</span>}
+    </div>
+  )
 
   const at = (size, x, y, node) => (
     <div aria-hidden style={{ position: 'absolute', left: u(x), top: u(y), width: u(size), height: u(size), pointerEvents: 'none' }}>{node}</div>
@@ -37588,7 +37687,7 @@ function PaperbackFooter({ s }) {
   const full = { width: '100%', height: '100%' }
   const photo = (
     <div style={{
-      position: 'relative', flex: 'none', width: u(P.photoW), height: u(300), ...(desk ? { justifySelf: 'center' } : { alignSelf: 'center' }),
+      position: 'relative', flex: 'none', width: u(P.photoW), height: u(300), ...(desk ? { justifySelf: 'center', ...(guest ? { gridColumn: 2 } : null) } : { alignSelf: 'center' }),
     }}>
       <div style={{
         position: 'absolute', left: u((P.photoW - P.cardW) / 2), top: u(10), width: u(P.cardW), height: u(280), boxSizing: 'border-box',
@@ -37613,12 +37712,12 @@ function PaperbackFooter({ s }) {
     <div style={{ position: 'relative', containerType: 'inline-size' }}>
       <div style={{ padding: `${u(P.top)} ${u(P.gut)} 0` }}>
         {desk ? (
-          // The frame's three 431.36 columns, 24 apart: the name and pills, the photo, and the column the newsletter held, which the photo takes (centred in the two).
-          <div style={{ display: 'grid', gridTemplateColumns: `${u(431.36)} minmax(0, 1fr)`, columnGap: u(24), alignItems: 'center', minHeight: u(300) }}>
-            {left}{photo}
+          // The frame's three 431.36 columns, 24 apart: the name and pills, the photo, and the guest list. With none, the photo takes the third column's room (centred in the two).
+          <div style={{ display: 'grid', gridTemplateColumns: guest ? 'repeat(3, minmax(0, 1fr))' : `${u(431.36)} minmax(0, 1fr)`, columnGap: u(24), alignItems: 'center', minHeight: u(300) }}>
+            {left}{photo}{guestList}
           </div>
         ) : (
-          <div style={col(u(24), { minWidth: 0 })}>{left}{photo}</div>
+          <div style={col(u(24), { minWidth: 0 })}>{left}{photo}{guestList}</div>
         )}
       </div>
       {/* the rule bleeds to the page's edges, over the root's surplus */}

@@ -759,6 +759,14 @@ Seven fields and one arm, each `in: { Paperback: [0], '*': [] }` (the two galler
 - **Frame-reading again:** the three scripts' boxes are unturned boxes at the head's corner (`left: 0; top: 0`, turned about their centres), their size and line height from the design context; pricing's 1440 text stands 8.95 above its box, the frame's own offset.
 - Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 5 result*).
 
+**QA round 1, session 6 (JP-225 / 226 / 227; 2026-12-02): the calendar's two scripts, the testimonials disc's ring and the footer's guest list.**
+Seven fields (`calendar.footNote`, `calendar.tileNote`, `testimonials.ringText`, `footer.guestHeading`, `guestEmailLabel`, `guestButton` and the shared `guestPlaceholder`, which Backline's guest list already read), each `in: { Paperback: [0], '*': [] }` but the placeholder's, seeded with the frames' words, uncased and not drawn when emptied; the records are `notes/calendar.md`, `notes/testimonials.md` and `notes/footer.md`.
+- **The calendar's scripts** are Caveat Bold turned -4 (under the month, beside the last row) and +6 (over the speaker tile). **A month whose last row is full to the note's column** (a rule the frames, which draw June 2025 alone, do not state) **stands the note below the grid** and the half grows by its height. The 390 note's text box is 90 wide, not the frame's 123, so a longer note stays on the panel.
+- **The star disc's ring** is `PaperbackRing` on the disc's 124 viewBox (R 46.75, size 10.54) at 768 and 390, **its turn read from the frame's own 4x render** (0.2 degree, where the glyph list alone said -1.8): cross-correlating the ring's white pixels' angular occupancy against ours is the more reliable read when the ring sits inside a turned disc.
+- **The footer's guest list** is Backline's JP-190 recipe (`PaperbackFooter` owns the state; an `<a href="mailto:">` through `vm.footMailto`, no `<form>`, a picture on the canvas): with an Enquiry Form address it takes the frame's right column and **the photo returns to the middle column's centre**, the Book pill dropped; without one the page keeps call 2's layout. `guestEmailLabel` stands in for the brief's `guestLabel`, Backline's key for its heading. The placeholder draws at the frame's `#757575` (`--ph: 0.565`).
+- **Caps** (`limits.mjs`, `--check` and `--seeds`: 0 failing, 0 over): `footNote` 17, `tileNote` 26 (**one line past the frame's two**, `EXTRA_LINES.tileNote`), `ringText` 29, `guestHeading` 23, `guestEmailLabel` 57, `guestPlaceholder` 41, `guestButton` 36. Ledger rows: `Paperback.0.testimonials.ringText` and `Paperback.0.footer.cta`.
+- Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 6 result*).
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner

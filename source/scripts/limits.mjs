@@ -110,7 +110,8 @@ function censusLines(cat, themeName, design, w, seed) {
 const FLOOR = { title: 0.75, 'who.title': 0.75 }
 // The video's layout-2 row titles wrap to two lines and clamp (notes/video.md,
 // *YouTube links*): the seed's one line is not the frame's limit there.
-const EXTRA_LINES = { title: 1, 'who.title': 1, 'videos.title': 1 }
+// `tileNote` (Paperback's calendar, JP-225): the frame sets two short lines in a 126-wide box over the speaker tile's corner, and a third reads over the tile without meeting its art (session 6).
+const EXTRA_LINES = { title: 1, 'who.title': 1, 'videos.title': 1, tileNote: 1 }
 // The header's own title is FITTED to a share of the header, whatever its length
 // (plans/header-fit.md, user call 2026-11-18): it sets smaller down to half its
 // layout's size, and takes the lines that takes, so it has no line census and
@@ -327,7 +328,7 @@ const rowsAt = (p, design) => (p.f?.type === 'quotes' ? Array.from({ length: p.f
 // design, so the cued day is booked and the foot prints the prompt instead.
 // The footer's Book pill stands in the guest list's seat on Backline's layout 1 (JP-190), so it is probed with the sign-up button
 // emptied; no other template reads that key.
-const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.kind': { booked: [D.CAL_OPEN] }, 'footer.cta': { guestCta: '' } }
+const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.kind': { booked: [D.CAL_OPEN] }, 'footer.cta': { guestCta: '', guestButton: '' } }
 // A sibling field whose seed prints the same string (media layout 2's counter
 // and fan chip are both "Featured") would be a seat of the probe's reference
 // as well, so it is renamed for the probe: the reference seats this field alone.

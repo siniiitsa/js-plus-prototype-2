@@ -339,7 +339,7 @@ Digest against `060f125` (1,152 renders each side, port and `?t=` stamps normali
 
 **Calls for the user.** "Link-less" was read as the pill being drawn with no address (the seeded rows carry none), the row staying its link if it has one, as Backline's does. The ring repeats a phrase of 11 characters or fewer twice, as the frame does. `home turf` is 1440 only. The gallery credit does not follow the name once typed over. `eyebrow` collides in key with Backline's round 3 on `backline-qa-round-3` (merge: one entry, a per-template seed), as `countLabel` does. The root `index.html` is not refreshed.
 
-## Session 6: calendar, testimonials and footer (JP-225, 226, 227)
+## Session 6: calendar, testimonials and footer (JP-225, 226, 227) — DONE at SHA
 
 - **JP-225.** Calendar `pick your night!` (the seat under the month's last row at 768 and 1440 foot) and `Your night, your
   playlist` (the corner above the speaker tile): two fields, `footNote` and `tileNote`, seeded, uncased. Both are the frame's
@@ -354,6 +354,33 @@ Digest against `060f125` (1,152 renders each side, port and `?t=` stamps normali
   **the photo returns to the middle column's centre** (call 2 option A's two seats are reversed). Update CLAUDE.md's `s.live`
   list (eighteen things, **Backline's footer guest list** is named; add Paperback's) and its footer sentence.
 - `limits.mjs testimonials footer --themes=6`; `inline-probe --cat footer`, `focus-probe --prime`.
+
+### Session 6 result (2026-12-02)
+
+**What changed** (Paperback layout 1 alone; no photo moved, so no `photo-probe`):
+
+| Item | Done |
+|---|---|
+| JP-225 | calendar `footNote` (`pick your night!`, cap 17) and `tileNote` (`Your night, your playlist`, cap 26), Caveat Bold turned -4 and +6, at the frames' seats at all three widths (the 390 frame checked: two lines at 25). A month whose last row is full to the note's column stands the note below the grid and the left half grows by its height (a rule the June 2025 frames do not state; checked on February 2026 at 768 and 1440) |
+| JP-226 | testimonials `ringText` (`Five-star hosts · Reviewed`, cap 29, `stamp: 'fit'`), 768 and 390 alone, `PaperbackRing` on the 124 viewBox (R 46.75, 10.54), turn **0.2** read from the frame's own 4x export of the disc (0 degrees remaining at both widths; the glyph list alone said -1.8) |
+| JP-227 | the footer's guest list, Backline's JP-190 recipe: `guestHeading`, `guestEmailLabel`, `guestPlaceholder` (Backline's key, widened) and `guestButton`; a real `<input type="email">` live, `Subscribe` an `<a href="mailto:">` through `vm.footMailto`, no `<form>`, a picture on the canvas. With an Enquiry Form address it takes the right column and the photo returns to the middle column's centre; without one (or with the button emptied) the Book pill and call 2's layout stand |
+| Heights | calendar 835 / 676 / 910 and testimonials unchanged; footer **486.5 / 798.4 / 876.2** with the list (the frames' 798.47 and 876.27), 486.5 / 717.6 / 747.6 without |
+
+**Caps:** `calendar.footNote` 17, `tileNote` 26 (one line past the frame's two: `EXTRA_LINES.tileNote` in `limits.mjs`; 18 without), `testimonials.ringText` 29, `footer.guestHeading` 23, `guestEmailLabel` 57, `guestPlaceholder` 41 (Paperback's row; Backline's stays 34), `guestButton` 36. The 390 footNote's text box is 90 wide, not the frame's 123, so a longer note stays on the panel; the seed breaks as the frame's does.
+
+**Ledger.** `INLINE_OFF` `Paperback.0.testimonials.ringText` (svg textPath) and `Paperback.0.footer.cta` (not drawn while the list stands, the seeded page). `reach.mjs 6` probes: `calendar.footNote`, `calendar.tileNote`, `testimonials.ringText`, `footer.guestHeading`, `guestEmailLabel`, `guestButton`; `footer.cta` is probed with `guestButton` emptied (and `limits.mjs`'s `KEY_CJ` likewise). All move layout 1 only (the ring: 4 of 6 renders, not at 1440).
+
+**Proof.** `limits.mjs calendar,testimonials,footer --themes=6 --designs=0 --check --upright`: 0 failing (the known testimonials failures did not recur at design 0 with `--upright`); `--seeds`: 0 over. `inline-probe --theme Paperback --layout 1 --cat calendar,testimonials,footer --width 1440,768 --check`: PASS (21 slots hit per width, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, no dead click). `focus-probe --prime --check`: PASS (50 controls at 1440 and 768, 27 at 390 for calendar and testimonials). Live behaviour of the guest list, driven in the harness: rest, a refused `nope` (alert, `aria-invalid`, box refocused), typing clears, a valid address gives `mailto:book@kai.example?subject=Join%20the%20guest%20list&body=Email%3A%20fan%40example.com`, 0 forms; with no address or an emptied button the list is gone and Book Now returns.
+Digest against `060f125` (1,152 renders each side, port and `?t=` stamps normalised): **themes 0-5, 7 and 8: 0 differing files**.
+
+**Calls for the user.**
+- **`guestEmailLabel`, not `guestLabel`.** `guestLabel` is Backline's key for its heading (*Join the guest list*); one key in one FIELDS cat cannot be two fields. Paperback's heading is `guestHeading`, the box's label `guestEmailLabel`.
+- **The Book pill is dropped while the guest list stands** (the frame draws none beside its newsletter), and returns when the page has no Enquiry Form address or the button is emptied.
+- **`--ph` is the frame's `#757575`** (0.565 of the ink on white, `PAPER_FORM_PH`, as Paperback's form), not .45.
+- **`tileNote` may wrap to a third line** (cap 26); the third line reads over the tile's yellow, clear of the speaker's art.
+- **The 390 `footNote` wraps at 90 px**, not the frame's 123, or any note past the seed ran off the panel.
+- The calendar collision rule above (a full last row drops the note below the grid).
+The root `index.html` is not refreshed.
 
 ## Session 7: the sweep and the build
 

@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, ME_NOTE_PAPERBACK, REF_PAPERBACK, bioEyebrowOf, MEDIA_EYEBROW_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_RING_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryCreditOf, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, ME_NOTE_PAPERBACK, REF_PAPERBACK, bioEyebrowOf, MEDIA_EYEBROW_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_RING_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, TESTI_RING_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryCreditOf, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
@@ -1020,6 +1020,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapTurf = cat === 'map' ? String(cv('turfLabel', MAP_TURF_PAPERBACK)).trim() : ''
   vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', PRICING_EYEBROW_PAPERBACK)).trim() : ''
   vm.priceRing = cat === 'pricing' ? String(cv('badgeRing', PRICING_RING_PAPERBACK)).trim() : ''
+  // Paperback's layout-1 calendar scripts (JP-225), testimonials ring (JP-226; session 6): the same shape, uncased and '' (not drawn) when emptied.
+  vm.calFootNote = cat === 'calendar' ? String(cv('footNote', CAL_FOOT_NOTE_PAPERBACK)).trim() : ''
+  vm.calTileNote = cat === 'calendar' ? String(cv('tileNote', CAL_TILE_NOTE_PAPERBACK)).trim() : ''
+  vm.testiRingWords = cat === 'testimonials' ? String(cv('ringText', TESTI_RING_PAPERBACK)).trim() : ''
   // The header's badge has three states (header-nav ticket, 2026-11-11): its own
   // `badgeMode`, which folds onto the two things every reader already asks —
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
@@ -2704,6 +2708,25 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       return {
         href: enquiryMailto(to, {
           subject: guest.guestLabel || GUEST_BACKLINE.guestLabel,
+          fields: [{ label: FORM_EMAIL_LABEL, value: emailAddr(value) }],
+        }),
+        error: '',
+      }
+    }
+  }
+
+  // Paperback's layout-1 footer guest list (JP-227, session 6), Backline's recipe (JP-190) with its own words: mailed to the page's one enquiry address; with none,
+  // or with the button emptied, there is no list and the Book pill keeps its seat. An emptied heading, box label or hint is not drawn and keeps the list.
+  if (T.name === 'Paperback' && cat === 'footer') {
+    const guest = frameWords(GUEST_PAPERBACK)
+    const to = emailAddr(email)
+    vm.footerGuest = to && guest.guestButton ? guest : null
+    vm.footMailto = (value) => {
+      const check = enquiryErrors([{ kind: 'email' }], [value])
+      if (check.any) return { href: '', error: check.m[0] }
+      return {
+        href: enquiryMailto(to, {
+          subject: guest.guestHeading || GUEST_PAPERBACK.guestHeading,
           fields: [{ label: FORM_EMAIL_LABEL, value: emailAddr(value) }],
         }),
         error: '',
