@@ -256,8 +256,8 @@ arrow, tile and the back link leave the video). Frame `1:2617` · `1:11239` · `
   pick moves both. **The frame's viewer picture is none of the seven** (`PAPERBACK_VIEWER`), and the viewer can only show a slot, so the seed's slot 2 *is* that picture (`PAPERBACK_PHOTOS.gallery[1]`); the 85px
   thumbnail differs from the frame's by that one photograph. The playing video takes the viewer's seat, hides the arrows and marks no tile.
 - **Copy.** The head (`heading`, Bricolage 800, lh .82, -0.035em at 95.04 / 59 / 38) wraps in the column and is fitted to its widest word (`vm.titleWordEms`, extended to the gallery for Paperback). The script `Media`
-  is `kicker`, seeded empty, so **drawn only when typed**, in its frame seat (a 655-wide box turned -6 degrees about its centre, so its left end sits 34 down; the 44 / 42 / 39 seat stays as padding). The credit script
-  is `railLabel` alone (`Gallery`; the artist's name that stood over it is gone, 2026-11-12), Caveat 28 / 25 / 23 in a 104 / 93 / 85 box turned 4 degrees: it wraps there, which is the frame's own (it prints three lines at 1440, two
+  is `kicker`, **seeded `Media` for Paperback's layout 1** (QA round 1, session 5, JP-233; every other template seeds it empty), drawn in its frame seat (a 655-wide box turned -6 degrees about its centre, so its left end sits 34 down; the 44 / 42 / 39 seat stays as padding). The credit script
+  is `railLabel` alone, **seeded `{name} gallery`** (the frame's `Kai Mercer gallery`; JP-236, session 5), Caveat 28 / 25 / 23 in a 104 / 93 / 85 box turned 4 degrees: it wraps there, which is the frame's own (it prints three lines at 1440, two
   at 768 and 390). `backLabel` is the white pill (the arrow is the markup's; it wraps rather than clip). Both `Gallery` labels carry the inert `data-inline` marks (`sourceLabel`, `railLabel`; text cannot tell them apart); the kicker has none.
 - **Decoration.** The pink tape (130 x 30, turned 40 degrees, `s.ac` at .9, the hero's torn polygon clip) centred at (620 / 681 / 307, 37) in the card's box; three sparkles at the card's left edge (44 yellow, 26 lilac
   `s.chips[0].bg`, 16 pink `s.ac`, ink outlines), in front of the rows' right edge at 1440 and clipped by the page at 768 and 390 as the frame's are. Round white arrow discs (44, a 2px ink arrow) are `paperArrow()`.
@@ -315,6 +315,12 @@ The two marks are scoped to layout 1 (`*.0.gallery.…` in `INLINE_MARKED`; Retr
 Under Lime the head arc is the media's olive `s.box1` (user call, 2026-09-18), unless a video stands directly above the gallery: then it is the page `s.bg`, the frame's dome meeting the video band's ground, gated on `s.videoAbove` (`sectionVm({ above })`, the previous section's category). See `notes/video.md`, *Lime · layout 4*, the seam bullet.
 
 - **QA round 1, session 2 (JP-228, JP-216, JP-223; 2026-12-02; `plans/paperback/qa-fixes.md`).** The rows read `Youtube` and `Tiktok`, the frame's spelling (JP-228): `GALLERY_SOURCE_LABELS_PAPERBACK`, applied in `sectionVm`'s `vm.gallerySources` behind `T.name === 'Paperback' && d === 0`. The names stay literals, not slots, and `GALLERY_SOURCES`, `extUrl` and the panel's *YouTube link* labels did not move.
+
+- **QA round 1, session 5 (JP-236, JP-233 `Media`; 2026-12-02; `plans/paperback/qa-fixes.md`).** Two seeds, layout 1 alone, each one function that `sectionVm`, `fieldSeed` and `limits.mjs` call.
+  `railLabel` is `galleryCreditOf(name)` (`{name} gallery`, composed in `sectionVm` off the header's name as `copyrightOf` is, and mirrored in `fieldSeed`; a typed credit wins and does not follow the name),
+  and `kicker` is `GALLERY_KICKER_PAPERBACK` (`Media`) where `GALLERY_KICKER` stays `''` at every other template and at Paperback's layout 4 (Lime's tree). **Nothing was redrawn**: the script's seat and the credit's 104 / 93 / 85 box were already
+  the frame's, and only a seed fills them (the credit wraps to three lines at 1440 and two at 768 and 390, as in the frame). **The credit's cap is 25, not 18** (`limits.mjs gallery --themes=6 --designs=0`: 25 at all three widths, where the old 18 was the seed `Gallery`'s measure and failed its own `--check` at the cap),
+  and the longest credit the header's own name cap can make is 14 + 8 = 22, inside it: the stored name is capped (the header's `title`, 14 at Paperback's layout 1), not the credit. The kicker's cap stays 25.
 
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 

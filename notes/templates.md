@@ -750,6 +750,15 @@ seeded with the frames' words, uncased and not drawn when emptied; the record is
 - **JP-220 was not a regression of the layout** (`notes/repertoire.md`): the held pager's tallest-page rule, visible only on the published page when a later page sets a third title line.
 - Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 4 result*).
 
+**QA round 1, session 5 (JP-221 / 222 / 224 / 233 `Media`, `Shows / coverage` and `Pricing` / 236; 2026-12-02): the gallery's, the map's and pricing's scripts, the sold-out pill and the badge's ring.**
+Seven fields and one arm, each `in: { Paperback: [0], '*': [] }` (the two gallery fields are seeds of existing fields), seeded with the frames' words, uncased and not drawn when emptied; the record is `notes/gallery.md`, `notes/map.md` and `notes/pricing.md` (*QA round 1, session 5*).
+- **Seeds:** the gallery's `railLabel` is `galleryCreditOf(name)` (`{name} gallery`, composed like `copyrightOf`), its `kicker` `Media`. Both are chosen at `d === 0` for Paperback in `sectionVm` and `fieldSeed`; every other template and Paperback's layout 4 are unchanged.
+- **Fields:** map `eyebrow` (`Shows / coverage`) and `turfLabel` (`home turf`, desktop only: the narrow cards clip it, as the frames' do), pricing `eyebrow` (`Pricing`) and `badgeRing` (`Most booked`, 768 and 390 alone). `soldLabel` (Backline's key and seed) gained Paperback's layout 1.
+- **The `Sold out` pill** is the second arm of `gigSoldOut` (JP-184): the resolver and the seeded first-row default are shared and unchanged; the panel's tick shows at Backline's and Paperback's layout 1.
+- **`PaperbackRing` takes a phrase laid twice** for the badge (`paperRingTwice`: 11 characters or fewer are `W · W`, the frame's `MOST BOOKED • MOST BOOKED •`); its turn, -13.85, was read back against 22 glyph rotations to 0.4 degree. The ring is `INLINE_OFF` (`Paperback.0.pricing.badgeRing`).
+- **Frame-reading again:** the three scripts' boxes are unturned boxes at the head's corner (`left: 0; top: 0`, turned about their centres), their size and line height from the design context; pricing's 1440 text stands 8.95 above its box, the frame's own offset.
+- Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 5 result*).
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner

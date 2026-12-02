@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, GUEST_BACKLINE, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, ME_NOTE_PAPERBACK, REF_PAPERBACK, bioEyebrowOf, MEDIA_EYEBROW_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_RING_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, ME_NOTE_PAPERBACK, REF_PAPERBACK, bioEyebrowOf, MEDIA_EYEBROW_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_RING_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryCreditOf, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
@@ -1014,6 +1014,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mediaRing = cat === 'media' ? String(cv('ringText', MEDIA_RING_PAPERBACK)).trim() : ''
   vm.repEyebrow = cat === 'repertoire' ? String(cv('eyebrow', REP_EYEBROW_PAPERBACK)).trim() : ''
   vm.repRing = cat === 'repertoire' ? String(cv('ringText', REP_RING_PAPERBACK)).trim() : ''
+  // Paperback's layout-1 map scripts (JP-233 `Shows / coverage`, JP-221 `home turf`) and pricing's (JP-233 `Pricing`) and its badge's ring (JP-224;
+  // session 5): the same shape, uncased and '' (not drawn) when emptied. The sold-out pill's word is `vm.mapWords.soldLabel`, Backline's key.
+  vm.mapEyebrow = cat === 'map' ? String(cv('eyebrow', MAP_EYEBROW_PAPERBACK)).trim() : ''
+  vm.mapTurf = cat === 'map' ? String(cv('turfLabel', MAP_TURF_PAPERBACK)).trim() : ''
+  vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', PRICING_EYEBROW_PAPERBACK)).trim() : ''
+  vm.priceRing = cat === 'pricing' ? String(cv('badgeRing', PRICING_RING_PAPERBACK)).trim() : ''
   // The header's badge has three states (header-nav ticket, 2026-11-11): its own
   // `badgeMode`, which folds onto the two things every reader already asks —
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
@@ -1872,13 +1878,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // uncased; emptied, the row goes. The heading is the caption's, at every width.
   // JP-120 (gallery) prints it as layout 1's credit line too, under the name.
   // Backline's layout 1 draws the credit line as the turned `Contact sheet` stamp, so that is its seed there (the frame's word, uncased).
-  vm.galRailLabel = cv('railLabel', d === 0 && T.name === 'Backline' ? GALLERY_RAIL_LABEL_BACKLINE : GALLERY_RAIL_LABEL)
+  // Paperback's layout 1 draws the frame's `Kai Mercer gallery`, composed off the artist's name (JP-236, session 5).
+  vm.galRailLabel = cv('railLabel', d === 0 && T.name === 'Backline' ? GALLERY_RAIL_LABEL_BACKLINE : d === 0 && T.name === 'Paperback' ? galleryCreditOf(artistName) : GALLERY_RAIL_LABEL)
   // JP-120 (gallery), user call, 2026-10-08 — layout 1's eyebrow (layout 4's
   // too) and its back link, the frames' words, uncased. An emptied kicker is
   // not drawn; the back link is a control that stands whatever it says, so
   // emptied, it reads its seed again (venueCta's rule), as the open source
   // row's label below does.
-  vm.galKicker = cv('kicker', GALLERY_KICKER)
+  vm.galKicker = cv('kicker', d === 0 && T.name === 'Paperback' ? GALLERY_KICKER_PAPERBACK : GALLERY_KICKER)
   vm.galBackLabel = String(cv('backLabel', GALLERY_BACK_LABEL)).trim() || GALLERY_BACK_LABEL
   // Tag order per the Figma gallery frame: Gallery/YouTube/Instagram/TikTok
   // tiles read accent-red, olive, purple, yellow — tags 1, 3, 0, 2 in Retro.
@@ -5920,7 +5927,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                       ) : f.type === 'miles' ? (
                         <MilesField value={mapMilesOf(sec.c)} onChange={(v) => set(v)} />
                       ) : f.type === 'gigs' ? (
-                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} sellOut={themeName === 'Backline' && design === 0} onChange={(v) => set(v)} />
+                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} sellOut={(themeName === 'Backline' || themeName === 'Paperback') && design === 0} onChange={(v) => set(v)} />
                       ) : f.type === 'tiers' ? (
                         <TiersField caps={caps} value={tiersVal(f.k)} max={f.max} onChange={(v) => set(v)} />
                       ) : f.type === 'formFields' ? (

@@ -608,7 +608,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   except the hero's rounded foot**. **The standing removals** (call 1, option A) **are being reopened** (QA round 1,
   user call 2026-12-02, `plans/paperback/qa-fixes.md`: every frame text with no field becomes one, a session at a time; session 3 brought back the
   hero's `Booking 2026` and the vinyl's ring words and the bio's `KM bio`, `that's me!` and chips, and session 4 the media's `Top tracks`,
-  `5 / 5 featured` (its word; the numbers are the tracks drawn) and disc ring and the repertoire's `Repertoire` and disc ring): a script eyebrow or note is drawn
+  `5 / 5 featured` (its word; the numbers are the tracks drawn) and disc ring and the repertoire's `Repertoire` and disc ring, and session 5 the gallery's `Media` and
+  `Kai Mercer gallery` credit, the map's `Shows / coverage`, `home turf` and pink `Sold out` pill (`gigSoldOut`'s second arm) and pricing's `Pricing` and `MOST BOOKED` badge ring): a script eyebrow or note is drawn
   only where a seeded, uncased, drop-when-emptied field is its seat, so the frame's inline nav, wordmark, kicker pills,
   `Reviewed 6 days ago`, `pick your night!` and the footer's *Join the guest list* newsletter
   (call 2, option A) are **not drawn** until their sessions. **The hero is 750 tall at 768 and 390** (`vm.heroH`, layout 1 of the header

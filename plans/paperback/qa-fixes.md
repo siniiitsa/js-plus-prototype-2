@@ -299,7 +299,7 @@ Digest against `060f125` (all 1,296 renders, port and `?t=` stamps normalised): 
 
 **Not done / calls for the user.** JP-220's trade-off (above). `countLabel` and `eyebrow` collide in key with Backline's round 3 on `backline-qa-round-3` (`countLabel` seed `Featured`, `in: { Backline: [0] }`): the merge needs one entry with a per-template seed. The root `index.html` is not refreshed.
 
-## Session 5: gallery, map and pricing (JP-236, 233 `Media` / `Shows / coverage` / `Pricing`, 221, 222, 224)
+## Session 5: gallery, map and pricing (JP-236, 233 `Media` / `Shows / coverage` / `Pricing`, 221, 222, 224) — DONE (code at the commit below; sha in the follow-up)
 
 - **JP-236.** The gallery's credit `railLabel` seeds `{name} gallery` (the frame's `Kai Mercer gallery`), composed in `sectionVm`
   and `fieldSeed` (Backline's `setlistHeadOf` shape). It wraps to three lines in the frame's 104 / 93 / 85 box: check the cap with
@@ -315,6 +315,29 @@ Digest against `060f125` (all 1,296 renders, port and `?t=` stamps normalised): 
 - **JP-224.** Pricing badge ring `MOST BOOKED`, 768 and 390 only: field `badgeRing`, the badge's `badgeLabel`-style hint.
 - Heights: map 983 / 983 / 983 (the 768 and 390 builds are 925 / 917 *because the pager is absent*, an accepted call, unchanged),
   pricing 1067 / 1479 / 2037.
+
+### Session 5 result (2026-12-02)
+
+**What changed** (Paperback layout 1 alone; no photo moved, so no `photo-probe`):
+
+| Item | Done |
+|---|---|
+| JP-236 | gallery `railLabel` seeds `{name} gallery` (`galleryCreditOf`, in `sectionVm` and `fieldSeed`); `kicker` seeds `Media` for Paperback's layout 1 (`GALLERY_KICKER_PAPERBACK`). No render change: the seats were already the frame's. **Cap 25** (was 18; measured 25 at all three widths), the longest credit the title cap (14) can make is 22. `IDENTITY_CHARS.gallery.title` for Paperback fell 106 to **18**, since the name now prints in the credit |
+| JP-221 | map `turfLabel` (`home turf`, cap 33), Caveat Bold 30 turned +4 beside the arrow, **1440 only**: the 768 and 390 frames draw it over the card's top edge where the card clips it |
+| JP-222 | `gigSoldOut`'s second arm: a pink (`onScheme[5]`) `Sold out` pill in the Tickets chip's box (26 tall, 68.6 wide at the seed), drawn for any sold-out gig with or without an address; a linked row stays its link. `soldLabel` takes Paperback (cap 12); the panel's tick shows at Backline's and Paperback's layout 1. The first seeded gig is sold out. The data.js comment names both templates |
+| JP-233 | map `eyebrow` (`Shows / coverage`, cap 26) and pricing `eyebrow` (`Pricing`, cap 17), Caveat Bold turned -6 at the head's corner; pricing's 1440 text stands at the frame's (0.94, -8.95) in its box |
+| JP-224 | pricing `badgeRing` (`Most booked`, cap 29, `stamp: 'fit'`), **768 and 390 alone**, `PaperbackRing` on the badge's 128 viewBox, `R` 48.3, the phrase laid twice while it is 11 characters or fewer (the frame prints it twice); turn -13.85 read back against the frame's 22 glyph angles: 0.4 degree worst |
+| Heights | map 983.0 at 1440, 925 / 917 narrow (the absent pager); pricing 1067.4 / 1479.3 / 2037.8; unchanged |
+
+**Caps the seeded sold-out pill moved:** `map.gigs.city` 28 to **17** and `map.gigs.time` 23 to **11** (at 390 the pill takes 68.6 of the row, so the `city · time` line wraps past those). A Tickets chip on a linked row would have done the same.
+
+**Ledger.** `INLINE_OFF` `Paperback.0.pricing.badgeRing` (svg textPath). `reach.mjs 6` probes for all seven keys (`gallery.kicker`, `gallery.railLabel`, `map.eyebrow`, `map.turfLabel`, `map.soldLabel`, `pricing.eyebrow`, `pricing.badgeRing`).
+
+**Proof.** `limits.mjs gallery,map,pricing --themes=6 --check`: 5 failing, all of the known ten and none new (gallery `backLabel` / `sourceLabel` at 390, pricing `price`, `price.num`, `rowCta` at 768); **gallery `railLabel`, which was one of the ten, now passes**. `--seeds`: 0 over.
+`inline-probe --theme Paperback --layout 1 --cat gallery,map,pricing --width 1440,768 --check`: PASS (68 slots hit at 1440 and 67 at 768, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, no dead click). `focus-probe --prime --check`: PASS (96 controls, 0 failing, both widths).
+Digest against `060f125` (1,152 renders each side, port and `?t=` stamps normalised): **themes 0-5, 7 and 8: 0 differing files**.
+
+**Calls for the user.** "Link-less" was read as the pill being drawn with no address (the seeded rows carry none), the row staying its link if it has one, as Backline's does. The ring repeats a phrase of 11 characters or fewer twice, as the frame does. `home turf` is 1440 only. The gallery credit does not follow the name once typed over. `eyebrow` collides in key with Backline's round 3 on `backline-qa-round-3` (merge: one entry, a per-template seed), as `countLabel` does. The root `index.html` is not refreshed.
 
 ## Session 6: calendar, testimonials and footer (JP-225, 226, 227)
 

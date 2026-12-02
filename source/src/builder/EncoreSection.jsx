@@ -12461,17 +12461,27 @@ const PAPER_PRICING = {
   desktop: {
     fw: 1440, top: 96, foot: 96, side: 48.96, gap: 40, hw: 665.05, h2: 77.76, seat: 58, headH: 256.67, fit: 1, cols: 3, colGap: 28, pad: '28px 28px 27px', fs: 18, price: 72, priceLh: 57.6,
     badge: [128, 23.9, 6], tail: 22, sub: 26, subLh: 24.7, subH: 39, tab: 42,
+    // the script over the head (1:2976 · 1:11615 · 1:12798): [box w, h, size, line height, text left, text top]; the badge's ring is drawn at tablet and phone width
+    eyebrow: [665, 30, 32, 30.4, 0.94, -8.95], ring: false,
   },
   tablet: {
     fw: 768, top: 77, foot: 77, side: 26.11, gap: 40, hw: 429.39, h2: 48, seat: 56, fit: 1, cols: 2, colGap: 28, pad: '24px 21px 24px', fs: 18, price: 48, priceLh: 38.4,
     badge: [128, 50.1, 8], tail: 18, sub: 26, subLh: 24.7, subH: 39, tab: 42,
+    eyebrow: [429, 28, 29, 27.55, 0, 0], ring: true,
   },
   mobile: {
     fw: 390, top: 58, foot: 58, side: 24, gap: 40, hw: 342, h2: 38, seat: 53, fit: 1, cols: 1, colGap: 28, pad: '20px 16px 20px', fs: 18, price: 38, priceLh: 30.4,
     badge: [104, 54, 8.1], tail: 16, sub: 24, subLh: 22.8, subH: 60, tab: 42,
+    eyebrow: [342, 25, 26, 24.7, 0, 0], ring: true,
   },
 }
 const PAPER_PRICE_TURN = [-3, 2, -2]
+// The badge's ring (JP-224, 1:11761's 22 glyphs): the frame sets `MOST BOOKED • MOST BOOKED •`, the phrase twice round the circle. The field holds it once; it is
+// laid twice while it fits twice (one lap's room is 12 glyph places, the seed's 11 letters and a bullet), else once, as the media's and the repertoire's rings are.
+// The turn and the overrun were read back against the frame's glyph rotations (plans/paperback/qa-fixes.md, session 5).
+const paperRingTwice = (words) => { const w = String(words || '').trim(); return w && w.length <= 11 ? `${w} · ${w}` : w }
+const PRICE_RING_ROT = -13.85
+const PRICE_RING_OVER = 0
 function PaperbackPricing({ s, g }) {
   const { shown, active, pressChip } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
@@ -12500,8 +12510,17 @@ function PaperbackPricing({ s, g }) {
       ...display(s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.hw)} / ${(s.titleWordEms * P.fit).toFixed(3)}))` : u(P.h2), 0.85),
     }}>{s.title}</h2>
   ) : null
+  // The script `Pricing` (QA round 1, session 5, JP-233): a paragraph box turned -6 about its centre at the head's corner, the text at the frame's own offset in it
+  // (the 1440 frame sets it 8.95 above the box), in the indigo; the seat stays as padding when it is emptied.
+  const [ew, eh, es, elh, etx, ety] = P.eyebrow
+  const eyebrow = s.priceEyebrow && (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={{ position: 'absolute', left: u(etx), top: u(ety), whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(es), lineHeight: u(elh), letterSpacing: '-0.01em', color: s.text3 }}>{s.priceEyebrow}</span>
+    </div>
+  )
   const head = (
     <div style={{ position: 'relative', flex: 'none', width: u(P.hw), maxWidth: '100%', paddingTop: u(P.seat), minHeight: u(P.headH ?? P.seat) }}>
+      {eyebrow}
       {h2}
       {sparkle(16, 96, 44, O[5].bg)}
       {sparkle(58, 74, 26, yellow)}
@@ -12577,6 +12596,7 @@ function PaperbackPricing({ s, g }) {
           }}>
             <circle cx="64" cy="64" r="62.08" fill={yellow} stroke={ink} strokeWidth="1.92" />
             <circle cx="64" cy="64" r="32" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.92" />
+            {P.ring && <PaperbackRing cx={64} cy={64} R={48.3} size={10.88} color={ink} face={s.label} words={paperRingTwice(s.priceRing)} rot={PRICE_RING_ROT} over={PRICE_RING_OVER} />}
             <PaperbackArt name="star" x={47.2} y={46.56} width={33.6} height={32} />
           </svg>
         )}
@@ -25641,14 +25661,18 @@ const PAPER_MAP = {
   desktop: {
     fw: 1440, top: 130.36, foot: 129.97, side: 48.96, seat: 56.5, h2: 120.96, free: 1100, gap: 28, colGap: 28.03, card: [657, 539], spark: [[11.98, -0.5], [57.98, -24.5], [68.98, 28.5]],
     arrow: [323, 152.5], footH: 92, baseT: 26, baseLh: 31, dayT: 30, titleT: 22, tileGap: 16, art: true, fit: 1,
+    // the script over the town (1:2851 · 1:11497 · 1:12680): the unturned box [w, h, size, line height] at the head's corner, turned -6 about its centre
+    eyebrow: [607, 29, 30, 28.5],
   },
   tablet: {
     fw: 768, top: 97.48, foot: 97.5, side: 26.11, seat: 53.65, h2: 75, free: 470, gap: 28, colGap: 28, card: [716, 92], spark: [[12.1, 2.35], [58.1, -21.65], [69.1, 31.35]],
     arrow: [356, -74], footH: 92, baseT: 26, baseLh: 31, dayT: 27, titleT: 22, tileGap: 16, art: false, fit: 1.033,
+    eyebrow: [388, 26, 27, 25.65],
   },
   mobile: {
     fw: 390, top: 82.34, foot: 82.36, side: 24, seat: 51.75, h2: 48, free: 262, gap: 28, colGap: 28, card: [342, 89], spark: [[11.97, 4.25], [57.97, -19.75], [68.97, 33.25]],
     arrow: [169, -76], footH: 89, baseT: 24, baseLh: 28, dayT: 25, titleT: 20, tileGap: 10, art: false, fit: 1.0745,
+    eyebrow: [258, 24, 25, 23.75],
   },
 }
 function PaperbackMap({ s, g }) {
@@ -25680,7 +25704,15 @@ function PaperbackMap({ s, g }) {
       {sparkle(2, 18, PAPER_WHITE)}
     </div>
   ) : null
-  const head = <div style={{ paddingTop: u(P.seat), minWidth: 0 }}>{h2}</div>
+  // The script over the town, `Shows / coverage` (QA round 1, session 5, JP-233): a paragraph box turned -6 about its centre at the head's corner, in the seat
+  // the heading leaves (the seat stays as padding when it is emptied), in the page's yellow.
+  const [ew, eh, es, elh] = P.eyebrow
+  const eyebrow = s.mapEyebrow && (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={{ position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(es), lineHeight: u(elh), letterSpacing: '-0.01em', color: yellow }}>{s.mapEyebrow}</span>
+    </div>
+  )
+  const head = <div style={{ position: 'relative', paddingTop: u(P.seat), minWidth: 0 }}>{eyebrow}{h2}</div>
   const pill = (
     <span style={{
       ...label(u(16)), flex: 'none', alignSelf: s.mob ? 'flex-start' : 'flex-end', boxSizing: 'border-box', height: u(44), padding: `0 ${u(16)}`, display: 'inline-flex',
@@ -25709,6 +25741,13 @@ function PaperbackMap({ s, g }) {
         </div>
       )}
       <PaperbackArt name="arrowBlack" aria-hidden style={{ position: 'absolute', left: u(P.arrow[0]), top: u(P.arrow[1]), width: u(90), height: u(90), pointerEvents: 'none' }} />
+      {/* `home turf` (1:2880, JP-221): the arrow's caption, a 97 x 29 box turned +4 about its centre at the arrow's top-left less (3.5, 31), over the arrow. The narrow
+          frames put the arrow, and so its caption, over the card's top edge, where the card clips it: it is drawn at desktop width alone. */}
+      {P.art && !!s.mapTurf && (
+        <div style={{ position: 'absolute', left: u(P.arrow[0] - 3.5), top: u(P.arrow[1] - 31), width: u(97), height: u(29), transform: 'rotate(4deg)' }}>
+          <span style={{ position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(30), lineHeight: u(28.5), letterSpacing: '-0.01em', color: ink }}>{s.mapTurf}</span>
+        </div>
+      )}
     </div>
   )
 
@@ -25733,7 +25772,14 @@ function PaperbackMap({ s, g }) {
           <span style={display(u(P.titleT), u(P.titleT), { color: ink, overflowWrap: 'break-word' })}>{gig.venue}</span>
           {!!gig.line && <span style={label(u(14), { lineHeight: u(16.8), color: s.bg, overflowWrap: 'anywhere' })}>{gig.line}</span>}
         </span>
-        {!!gig.url && (
+        {/* A sold-out gig's pink pill takes the Tickets chip's place (1:2900 · 1:11542 · 1:12725, JP-222): the chip's own box (26 tall, 10 in, the 13 px label), pink
+            with white type. `gigSoldOut` says which gigs, and a row without an address draws it too; a linked row stays its link, as Backline's does. Emptied, the place stays bare. */}
+        {gig.soldOut ? !!s.mapWords.soldLabel && (
+          <span style={{
+            ...label(u(13)), flex: 'none', boxSizing: 'border-box', height: u(26), padding: `0 ${u(10)}`, display: 'inline-flex', alignItems: 'center',
+            borderRadius: s.radiusChip, background: O[5].bg, color: PAPER_WHITE, whiteSpace: 'nowrap',
+          }}>{s.mapWords.soldLabel}</span>
+        ) : !!gig.url && (
           <span style={{
             ...label(u(13)), flex: 'none', boxSizing: 'border-box', height: u(26), padding: `0 ${u(10)}`, display: 'inline-flex', alignItems: 'center',
             borderRadius: s.radiusChip, background: ink, color: PAPER_WHITE, whiteSpace: 'nowrap',
