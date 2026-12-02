@@ -339,7 +339,7 @@ Digest against `060f125` (1,152 renders each side, port and `?t=` stamps normali
 
 **Calls for the user.** "Link-less" was read as the pill being drawn with no address (the seeded rows carry none), the row staying its link if it has one, as Backline's does. The ring repeats a phrase of 11 characters or fewer twice, as the frame does. `home turf` is 1440 only. The gallery credit does not follow the name once typed over. `eyebrow` collides in key with Backline's round 3 on `backline-qa-round-3` (merge: one entry, a per-template seed), as `countLabel` does. The root `index.html` is not refreshed.
 
-## Session 6: calendar, testimonials and footer (JP-225, 226, 227) — DONE at SHA
+## Session 6: calendar, testimonials and footer (JP-225, 226, 227) — DONE at 89ca2f1
 
 - **JP-225.** Calendar `pick your night!` (the seat under the month's last row at 768 and 1440 foot) and `Your night, your
   playlist` (the corner above the speaker tile): two fields, `footNote` and `tileNote`, seeded, uncased. Both are the frame's
