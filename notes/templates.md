@@ -672,7 +672,7 @@ SVG, no effect, no library, the frames' own vectors transcribed once and read fr
   it) and a **vinyl sticker** whose ring text spins under `badgeSpin`.
 - **Doodle discs**: an icon (vinyl, note, heart, headphones, speaker, chat bubble, trophy, star) in a white disc with a 2 px black
   ring; **hand-drawn marks**: the calendar's indigo circle round the picked day (a narrower loop at 768 and 390) and the map's
-  black arrow (the bio's curved arrow goes with its removed script note and is not drawn).
+  black arrow, and the bio's curved indigo arrow beside `that's me!` (`arrowIndigo`, 1440 alone, drawn with its note since QA round 1 session 3).
 - **Controls**: `PaperbackPill`, the one split pill (a label box and, 3 apart, a 48 square, radius 8, Figtree Bold 16; black
   for Full bio / Soundcloud, pink Book Now), `paperArrow(u, back, ink)` for the round discs of the gallery, map, repertoire and
   testimonials, white pill chips with a 2 px black ring where selected, a yellow active pager disc. Chips are 26 tall, 13 px
@@ -681,14 +681,18 @@ SVG, no effect, no library, the frames' own vectors transcribed once and read fr
 - **No grain, arcs or tears; straight seams except the hero's rounded foot.** The hero is **750 tall at 768 and 390**
   (`vm.heroH`, layout 1 of the header alone; desktop is the other templates' 614).
 
-**The standing removals held** (session 0, call 1, option A, user; **reopened 2026-12-02, QA round 1**: every frame text with no field becomes
-one, session by session; the ones still standing are listed in the plan's *The tickets*): a script note or eyebrow is drawn only where a
-seeded, uncased, drop-when-emptied field is its seat, so the frame's inline nav, wordmark, `DJ LIVE`, kicker pills, `Top tracks`, `5 / 5 featured`,
-`Repertoire`, `home turf`, `Shows / coverage`, `Reviewed 6 days ago`, `pick your night!` and `Your night, your playlist` were not drawn (`Booking 2026`,
-the bio's `KM bio` / `that's me!` and its chips came back in session 3, below, and the media's and the repertoire's scripts and ring words in session 4; the arrows go with their notes, though the map's black arrow is), and
-**the footer's *Join the guest list* newsletter is not drawn** (call 2, option A: the builder has no backend and a dead box on a
-published page is a lie to the visitor); its freed seat is the footer photograph's, and the Book pill takes the family seat under
-the link pills. The calls the user is asked to make about these are the plan's *Open calls*.
+**The standing removals were reopened 2026-12-02 (QA round 1, `plans/paperback/qa-fixes.md`; session 0's call 1, option A, and call 2).** A frame
+text with no field became one, session by session (3 to 6): a script note or eyebrow is drawn only where a seeded, uncased,
+drop-when-emptied field is its seat, read at layout 1 alone. Back, with their fields: the hero's `Booking 2026` and the vinyl's ring words,
+the bio's `KM bio`, `that's me!`, `001` and `Structure · Bio_01`, the media's `Top tracks`, `5 / 5 featured` and disc ring, the repertoire's
+`Repertoire` and disc ring, the gallery's `Media` and `Kai Mercer gallery`, the map's `Shows / coverage`, `home turf` and pink `Sold out`
+pill, pricing's `Pricing` and badge ring, the calendar's `pick your night!` and `Your night, your playlist`, the testimonials' disc ring, and
+**the footer's *Join the guest list*** (call 2, option A reversed: a real email box and `Subscribe`, an `<a href="mailto:">` to the page's
+Enquiry Form address, drawn only while the page has one; it takes the right column, the photo returns to the middle column's centre and the
+Book pill is dropped while it stands, `notes/footer.md`). **Still not drawn, by the frames' own absence of a field**: the inline nav, the
+wordmark, `DJ LIVE` and the kicker pills (JP-230 / 231 / 232, answered *by design* in the plan's *QA reply*: the header bar is a hamburger
+and Book Now at every width, header-nav ticket, 2026-11-11). `Reviewed 6 days ago` was already the review's `when` field. The calls the user is
+asked to make about these are the plan's *Open calls* and *QA reply*.
 
 **Photography** is a seventh shoot, eleven JPEGs in `photos/paperback-*.jpg` (hero, avatar, bio, `shot-1`…`7`, `viewer`;
 959,840 bytes raw, re-encoded at 1152 px q50 and the avatar 512 px q60, about 1.28 MB inlined), seated by `PAPERBACK_PHOTOS`
