@@ -86,7 +86,7 @@ session reports it):
   session; session 7 does.
 - Findings first: a ticket whose cause is not the call (JP-220, JP-229) is **measured before any code**, with numbers.
 
-## Session 1: JP-229, the heads' width (measure first) — **DONE** (commit `746e0b8`)
+## Session 1: JP-229, the heads' width (measure first) — **DONE** (commit `0c654ee`)
 
 QA reports `See us in action`, `Five worth your ear.`, `Choose the set…`, `Reads the room.` 2–3 % (+8…16 px) wider than the
 frame at 1440, same breaks, font sizes equal to the plan's. Not found at the 2026-11-22 proofs, and it moves **every head's fit
