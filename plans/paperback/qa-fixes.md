@@ -157,7 +157,7 @@ placeholder). `limits.mjs --themes=6 --seeds`: 0 over; `--check`: 10 fields fail
 `testimonials.quotes.who` / `.quote` / `.role` / `.when`; none at desktop but `gallery.railLabel`): pre-existing, left for the
 section sessions that own them. `inline-probe --theme Paperback --layout 1 --cat gallery,bio,media --width 1440,768 --check`: PASS.
 
-## Session 2: seeds and rest states (JP-228, JP-216, JP-223) — **DONE** (commit `SHA2`)
+## Session 2: seeds and rest states (JP-228, JP-216, JP-223) — **DONE** (commit `d5da134`)
 
 Paperback resolvers only (`tiersSeed`'s shape). **JP-228, item by item** (the frame, then what to do):
 
