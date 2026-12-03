@@ -125,11 +125,14 @@ the shared seam in a new picture. The section's root carries the warm glow as it
 - **The rows**: a 1px `s.tx` 3px-radius box, min 66 tall, padded 10 / 20 (12 at 390), 16 apart (28 at 390), the number in a 40 box (22 at 390), the title Archivo 400 at 20 (the body face, not
   the display alias), the artist an orange mono 11 label. **The title never breaks inside a word** (`minWidth: min-content`): the frame sets 768's *September* at 18 to keep it beside *Earth, Wind
   & Fire*, which a fixed 20 cannot, so the artist wraps under itself there (two lines in a 66 row). *I Wanna Dance* wraps between its words at 768, as the frame does.
-- **No eyebrow.** `[ 004 ] ——— REPERTOIRE` is not drawn: no field holds it and the standing removals hold (plan call 1). `vm.pad` is the frame's 113.6 / 116.77 / 58 top and foot, so the head
-  starts where the eyebrow did and the section is 42.4 shorter.
-- **No pager seat is held.** With one page (the seeded twelve) no pager is drawn, as at every other template, so the section is 78 shorter again (the pager's 46 and the 32 above it):
-  776.2 / 946.6 / 1434.2 against the frames' 874.9 / 1067 / 1554.6. Past twelve songs the pager stands exactly where the frame's does (checked with 240 songs: arrows 36.08 and pages 37.72
-  at 1440, 44 / 46 with the 6 gaps at 768 and 390, the 390 row spans the measure to 328 + 38).
+- **The eyebrow** `[ 004 ] ——— REPERTOIRE` (JP-243, 2026-12-03, reversing call 1 for it): `eyebrow`, widened to Lattice's layout 1, seeded
+  `Repertoire`, `LatticeEyebrow` 28 over the count inside the heading's column, so the search stays on the head's foot. It stands over an emptied
+  heading too. Emptied, the row and its gap go and the section is the height it was without them. `vm.pad` is the frame's 113.6 / 116.77 / 58 top and
+  foot. Cap 25 (one line at 390).
+- **No pager seat is held.** With one page (the seeded twelve) no pager is drawn, as at every other template, so the section is 78 short of its
+  frames (the pager's 46 and the 32 above it): 810.8 / 989 / 1476.6 against 874.9 / 1067 / 1554.6. Past twelve songs the pager stands exactly where
+  the frame's does (checked with 240 songs: arrows 36.08 and pages 37.72 at 1440, 44 / 46 with the 6 gaps at 768 and 390, the 390 row spans the
+  measure to 328 + 38).
 - **The hint is typed in capitals** (`SEARCH SONGS OR ARTISTS…`), so the live box's placeholder (index.css: ink at .45, which is the frame's `#757575` on `#111`) and the canvas span read the same with no
   `--ph`, and what the visitor types keeps its case.
 - **Caps** (`limits.mjs repertoire --themes=5 --designs=0 --check`, 0 fail; `--seeds` 0 over): heading 12 (1440 12, 768 17, 390 12), song title 17 (Pop's, the seeded *Don't Stop Me Now*'s floor at 768; measured 48 / 13 / 18),

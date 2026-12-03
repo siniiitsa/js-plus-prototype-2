@@ -382,8 +382,13 @@ step closures only while `s.live`. Not Lime's *Compact tile*: that is a raster m
 - **The lit row** (live only, the seam's `lit(i)`): ink under paper, its fill bled 12 either side. The frames draw no lit row; this is the pairing's look.
 - **The pager shows only past one page** (`pageWindow` answers no labels for one), so the seeded five gigs draw none; the frames' `01 02 03` pager over five rows has no seat held. At the foot of the panel at
   1440 (`marginTop: auto`), in flow under the rows narrow.
-- **No eyebrow** (`[ 005 ] ——— SHOWS / COVERAGE`, no field, call 1). **`vm.pad`** is the frames' 131.45 / 77 / 58 top and foot with the content insets, in `EncoreBuilder.jsx` after Pop's inset block.
-  The heading fits its widest word through `vm.titleWordEms` (now also `map`).
+- **The eyebrow** `[ 005 ] ——— SHOWS / COVERAGE` (JP-243, 2026-12-03, reversing call 1 for it): `eyebrow`, widened to Lattice's layout 1,
+  `LatticeEyebrow` as a row of its own 32 over the head. Emptied, the row and its gap go. **`vm.pad`** is the frames' 131.45 / 77 / 58 top and foot with
+  the content insets, in `EncoreBuilder.jsx` after Pop's inset block. The heading fits its widest word through `vm.titleWordEms` (now also `map`). Cap 25
+  (one line at 390).
+- **Heights** 806.6 / 1289.5 / 1299.5 against the frames' 806.1 (983 x .82) / 1351.5 / 1454: narrow, the absent pager's 62, and at 390 another 92.5
+  because the frame's four unticketed rows each carry a *Tickets* pill that wraps their lines (101 and 81.2 a row), which a gig with no address does
+  not draw (JP-045); with addresses on them the section is 1391.8, the frame less the pager.
 - **Caps** (`limits.mjs map --themes=5 --designs=0`, `--check` 0 fail, `--seeds` 0 over): `heading` 12, `base` 19, `terms` 39, `listLabel` 31, `soldLabel` 10, and beside the sold-out pill
   `gigs.venue` 21 (26 before JP-247, when the canvas drew no pill), `city` 14 (20), `time` 14 (15), `month` 8, `day` 3 (each measured alone; the city · time line shares one mono line that
   wraps). Layouts 2-4 stay Pop's rows.

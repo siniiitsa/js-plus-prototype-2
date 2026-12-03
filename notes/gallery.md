@@ -238,11 +238,20 @@ picture. Differences that bind:
   caption always draws. `sectionVm` (`vm.galOpenCaption`) and `fieldSeed` (`seedImages`, passed by the panel and the canvas box) both call it. The pill grows upward
   from its 30 and stops 8 short of the arrows. The number, the dot and the padding open nothing on the canvas (clicked in the editor at 1440 and 768); no `data-markup`.
 - **The counter** `0N — 07` is derived (the frame's `02 — 15` counts photos the page does not have); the progress line's played segment is `(N) / 7` of the track.
-- **The eyebrow** `[ 003 ] ——— KICKER` is drawn only when the artist types a `kicker` (seeded empty); the `[ 003 ]` is the markup's literal and goes with
-  it. At desktop its seat (14.4 + 32 frame px) is kept empty so the columns stand where the frame's do; narrow it collapses.
-- **The credit is one line** (`railLabel`; the name stays removed) and the head row keeps the frame's 30.4 height, so the figure stands 50.4 down at every width.
+- **The eyebrow** `[ 003 ] ——— MEDIA` (JP-243, 2026-12-03, reversing "drawn only when typed"): `kicker`, seeded `Media` for this layout through
+  `EYEBROWS.Lattice` (the shared `GALLERY_KICKER` stays empty, layout 4's reading included), drawn by `LatticeEyebrow` with the page's number
+  (notes/templates.md). Emptied, nothing is drawn and the sections below renumber; at desktop its seat (14.4 + 32 frame px) is kept so the columns
+  stand where the frame's do, narrow it collapses.
+- **The credit is the artist's name over `railLabel`** (JP-244, 2026-12-03, reversing the 2026-11-12 removal of the name for this layout): `s.brand`
+  in ink over *Gallery* in `s.text3`, 4 apart, right-aligned beside the back link, inside the frame's 30.4 head row, so the figure still stands 50.4
+  down. No new field: the name is the header's Title, so it is `data-markup` (a click on it only selects the section, and a `railLabel` typed as the
+  name boxes the label, not the name; proved in the editor with the mark stripped as the control). **An emptied `railLabel` drops the line alone**,
+  the name stays (the field's hint speaks of the line). A pair too wide for the row drops under the back link, still to the right, and moves the
+  photograph down by the link's line; a long name wraps there (at 390 a name and labels at their caps add 38.4). The name's cap is
+  `IDENTITY_CHARS.gallery.title` Lattice **85** (two lines at 390); the header's own Title box stops at 80, so it never binds in the app.
 - **A playing video** takes the figure's seat and hides the caption and arrows; the row switches as in the other blocks.
-- **Caps** (`limits.mjs gallery --themes=5 --designs=0`): `kicker` 41, `sourceLabel` 25 (it prints at every width here, so the narrow reading binds: 62 / 69 / 25),
+- **Heights** 756.9 / 1438.1 / 1020.1 (the frames' 923.09 x .82, 1438.13, 1020.05).
+- **Caps** (`limits.mjs gallery --themes=5 --designs=0`): `kicker` 25 (41 before the number, JP-243), `sourceLabel` 25 (it prints at every width here, so the narrow reading binds: 62 / 69 / 25),
   `railLabel` 45, `openCaption` 15 (one line beside the arrows at 390), `heading` 16 (line packing: a 14-character *Kestrel Nights* fills the first line, so the seed's 16 is the floor, as Editorial's and Pop's), `backLabel` 34 as everywhere.
 
 ## Paperback · layout 1 (plans/paperback/layout-1.md, section 4, 2026-11-20)

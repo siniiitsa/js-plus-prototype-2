@@ -2726,15 +2726,23 @@ export const PRICING_RING_PAPERBACK = 'Most booked'
 // section that joins or leaves its eyebrows joins or leaves it here.
 // Headliner's (JP-203 · JP-205, 2026-12-01) are `— WORDS`, a rule and the words, with no number, so its rows carry no `no`.
 // The media's is the upper line of the pair beside the head, with no rule; the calendar draws none.
-// Lattice's (JP-241 · JP-242, 2026-12-03) are numbered, `[ 00N ] —— WORDS`, so its rows say `digits: 3`. The bio's numbered row
-// is the line at the foot of its heading column, whose words are `refNote`; the `KM bio` above the heading (its `eyebrow`) is
-// not part of the row. A row with no `k` takes a number and draws nothing: the enquiry form's, so that the testimonials
-// after it print the frame's 009.
+// Lattice's (JP-241 · JP-242 · JP-243, 2026-12-03) are numbered, `[ 00N ] —— WORDS`, so its rows say `digits: 3`. The bio's
+// numbered row is the line at the foot of its heading column, whose words are `refNote`; the `KM bio` above the heading (its
+// `eyebrow`) is not part of the row. The calendar's words are its `heading` (the section prints no other head), so an emptied
+// heading drops the row and its number with it. A row with no `k` takes a number whatever its section says: the enquiry
+// form's, which draws nothing, so that the testimonials after it print the frame's 009; and the testimonials', whose words are
+// a repeater cell (each review's `when`), one line at a time.
 export const EYEBROWS = {
   Lattice: {
     bio: { k: 'refNote', no: 1, digits: 3, seed: () => REF_BACKLINE.refNote },
     media: { k: 'eyebrow', no: 2, digits: 3, seed: () => 'Top tracks' },
+    gallery: { k: 'kicker', no: 3, digits: 3, seed: () => 'Media' },
+    repertoire: { k: 'eyebrow', no: 4, digits: 3, seed: () => 'Repertoire' },
+    map: { k: 'eyebrow', no: 5, digits: 3, seed: () => 'Shows / coverage' },
+    pricing: { k: 'eyebrow', no: 6, digits: 3, seed: () => 'Pricing' },
+    calendar: { k: 'heading', no: 7, digits: 3, seed: () => TITLES.calendar },
     form: { no: 8, digits: 3 },
+    testimonials: { no: 9, digits: 3 },
   },
   Backline: {
     bio: { k: 'eyebrow', no: 1, seed: (name) => `${initialsOf(name)} bio` },
@@ -2756,7 +2764,7 @@ export const EYEBROWS = {
 }
 export const eyebrowOf = (cat, themeName, design) => (design === 0 ? EYEBROWS[themeName]?.[cat] : undefined)
 // Whether a page section takes a number: one of the table's, on design 0, its words not emptied (an absent key is the seed; a
-// row with no field always takes one).
+// row with no `k` always takes one).
 const drawsEyebrow = (sec, themeName) => {
   const e = eyebrowOf(sec.cat, themeName, designOf(sec.cat, sec.arch, themeName))
   const v = e && sec.c?.[e.k]
@@ -4328,7 +4336,8 @@ export const FIELDS = {
     // Headliner's (JP-203) 45: one line at 390 (limits.mjs --themes=7 --designs=0, 2026-12-01).
     // One entry for the three templates (QA round 1's merge with Backline's round 3 and Headliner's QA): `in`, `chars` and the hint are per template;
     // Paperback's is a script over the heading, uncased and not drawn when emptied, seeded `Pricing` like the others.
-    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], Headliner: [0], Paperback: [0], '*': [] }, chars: { Backline: [34], Headliner: [45], Paperback: [17] },
+    // Lattice's layout-1 `[ 006 ] —— Pricing` (JP-243): 25.
+    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] }, chars: { Backline: [34], Headliner: [45], Lattice: [25], Paperback: [17] },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Headliner: 'The small words after the orange dash over the heading. Left empty, the dash and the words are not drawn.',
@@ -4515,7 +4524,8 @@ export const FIELDS = {
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 36: one line at 768 too, in the head's left column (390 holds 39).
     // Headliner's (JP-203) 45: one line at 390 (limits.mjs --themes=7 --designs=0, 2026-12-01).
     // Paperback's (QA round 1, JP-218) is a script over the heading, uncased and not drawn when emptied: 12.
-    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], Headliner: [0], Paperback: [0], '*': [] }, chars: { Backline: [36], Headliner: [45], Paperback: [12] },
+    // Lattice's layout-1 `[ 004 ] —— Repertoire` (JP-243): 25.
+    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] }, chars: { Backline: [36], Headliner: [45], Lattice: [25], Paperback: [12] },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Headliner: 'The small words after the orange dash over the heading. Left empty, the dash and the words are not drawn.',
@@ -4622,9 +4632,12 @@ export const FIELDS = {
     // JP-120 (gallery): the eyebrow over the heading, the frames' word, uncased.
     { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: [0, 3],
       // Backline's layout 1 re-measured beside the section number (JP-196, 2026-11-30): 39, 390 binding (41 with the rule alone).
-      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [41, null, null, 51], Paperback: [25, null, null, 39], Headliner: [45, null, null, 51], Backline: [39, null, null, 51], '*': [55, null, null, 51] },
+      // Lattice's layout 1 re-measured as the numbered row's words (JP-243): 25, one line at 390.
+      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, null, null, 51], Paperback: [25, null, null, 39], Headliner: [45, null, null, 51], Backline: [39, null, null, 51], '*': [55, null, null, 51] },
       hint: { '*': 'A small line over the heading. Empty by default; type one to show it.',
         Backline: 'The words beside the section number over the heading in layout 1 (“Media”). The number follows the section’s '
+          + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.',
+        Lattice: 'The words beside the section number over the heading in layout 1 (“Media”). The number follows the section’s '
           + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.',
         Paperback: 'The handwritten line over the heading in layout 1. Left empty, it is not drawn.',
         Headliner: 'The small words after the orange dash over the heading in layout 1 (“Media”). Left empty, the dash and the '
@@ -4692,7 +4705,9 @@ export const FIELDS = {
       chars: { Retro: [null, 25, 36, 18], Lime: [25, 22, 32, 18], Grunge: [28, 24, 35, 23], Editorial: [14, 14, 21, 11], Pop: [13, 20, 24, 15],
         Lattice: [25, 20, 24, 15], Paperback: [13, 14, 24, 15], Headliner: [14, 24, 35, 23],
         // Backline's layout 1 measured (limits.mjs calendar --themes=8 --designs=0 --upright): 32 binds at 1440, where a longer head makes a third line; layouts 2-4 are Pop's, provisional.
-        Backline: [32, 20, 24, 15] } },
+        Backline: [32, 20, 24, 15] },
+      hint: { Lattice: 'In layout 1, the words beside the section number over the dotted ring. The number follows the section’s '
+        + 'place on the page; left empty, neither is drawn.' } },
     { k: 'open',    l: 'Calendar start date', type: 'date', d: CAL_OPEN,
       hint: 'The month the calendar opens on, and the date it opens picked. '
           + `Layouts 1 and 3 page through ${CAL_SPAN} months from there, layout 2's seeded `
@@ -4803,7 +4818,8 @@ export const FIELDS = {
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390.
     // Headliner's (JP-203) 45: one line at 390 (limits.mjs --themes=7 --designs=0, 2026-12-01).
     // Paperback's (QA round 1, JP-233) is a script over the town, uncased and not drawn when emptied: 26 (the 607 x 29 box at desktop; 49 at tablet, 38 at phone).
-    { k: 'eyebrow', l: 'Section label', d: 'Shows / coverage', in: { Backline: [0], Headliner: [0], Paperback: [0], '*': [] }, chars: { Backline: [39], Headliner: [45], Paperback: [26] },
+    // Lattice's layout-1 `[ 005 ] —— Shows / coverage` (JP-243): 25.
+    { k: 'eyebrow', l: 'Section label', d: 'Shows / coverage', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] }, chars: { Backline: [39], Headliner: [45], Lattice: [25], Paperback: [26] },
       hint: { '*': 'The words beside the section number over the town. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Headliner: 'The small words after the amber dash over the town. Left empty, the dash and the words are not drawn.',
@@ -5902,7 +5918,8 @@ export const IDENTITY_CHARS = {
   // session 1 read 28–29 before the box test told a clip from an overshoot).
   gallery: {
     // Paperback's layout 1 prints the name in the credit `{name} gallery` (JP-236, session 5): 18 (limits.mjs gallery --themes=6 --designs=0 --keys=who.title; the credit meets its neighbours past it).
-    title: { Retro: [80, 27], Pop: [80, 27], Paperback: [18, 23], '*': [106, 26] },
+    // Lattice's layout 1 prints it over the credit line at the head's right (JP-244): 85, two lines at 390.
+    title: { Retro: [80, 27], Pop: [80, 27], Lattice: [85, 26], Paperback: [18, 23], '*': [106, 26] },
   },
   map: {
     location: { Retro: [null, 18], Lime: [null, 15], Pop: [null, 18], '*': [null, 17] },

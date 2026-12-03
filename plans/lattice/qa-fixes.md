@@ -467,6 +467,68 @@ nothing new is live in it (session 7).
 - Heights: gallery 923 × 0.82 / 1438 / 1020; map 983 / 1351 / 1454; pricing 1032 / 1572 / 2107; repertoire 1067 / 1067 /
   1555 (it stays short by the pager's seat while the seeded list is one page: say so).
 
+### Session 6, result
+
+**Done 2026-12-03**, on `lattice-qa-fixes` after `008f7bb`. All eighteen frames of the six sections read.
+
+- **The rows.** `EYEBROWS.Lattice` is complete: gallery `kicker` (`Media`), repertoire, map and pricing `eyebrow`
+  (`Repertoire`, `Shows / coverage`, `Pricing`, the three fields widened to Lattice's layout 1), calendar `heading`, and
+  the testimonials as a row with no `k`. The seeded page reads 001 to 007 and 009; the form takes 008 and draws nothing.
+- **`vm.secNum`** is new: the number alone, which the testimonials print beside the picked review's `when`. The calendar
+  and testimonials keep their own markup (centred; all ink), with the computed number `data-markup`.
+- **JP-243's seats:** 32 over the gallery's heading and the map's head row, 28 over the repertoire's and pricing's
+  heading, inside its column.
+- **JP-244:** the artist's name in ink over `railLabel` in teal, 4 apart, right-aligned in the 30.4 head row. No new
+  field; the name is `data-markup`.
+- **Heights** (1440 canvas / 768 / 390): gallery `756.88 / 1438.14 / 1020.06` (frames 923.09 × 0.82 / 1438.13 / 1020.05);
+  pricing `845.94 / 1571.58 / 2106.77` (1031.83 × 0.82 / 1572 / 2107); repertoire `810.84 / 989.02 / 1476.58`, **78 short**
+  of 1067 × 0.82 / 1067 / 1554.58 (the pager's seat: one page of seeded songs draws none); map `806.56 / 1289.48 /
+  1299.45` (983 × 0.82 / 1351.47 / 1454): 62 short narrow for the same reason, and 92.5 more at 390, where the frame's four
+  unticketed rows carry a *Tickets* pill that a gig with no address does not draw (JP-045; with addresses on them it is
+  1391.8, the frame less the pager). Calendar and testimonials did not move.
+
+Calls:
+1. **The calendar's words are its heading**, so a heading emptied (or left as spaces) drops the row and its number and the
+   testimonials move up one. The Heading box carries a Lattice hint saying so.
+2. **The testimonials always count**, as the form does: their words are one per review, so a review with an emptied `when`
+   draws no row and renumbers nothing, and paging the published reviews never changes a number.
+3. **Emptied rows.** The repertoire, map and pricing rows go with their gap: each section is then exactly the height it was
+   at `008f7bb`, at all three widths. The gallery keeps its desktop seat (the columns stand where the frame's do) and
+   collapses narrow, as before; the calendar keeps its seat, as before.
+4. **An emptied credit line drops the line alone**; the name stays. The name is the header's, so the gallery has no box for
+   it: a click on it only selects the section.
+5. **A long pair** (name or credit) drops under the back link, still to the right, and pushes the photograph down by the
+   link's line.
+6. **Caps:** `eyebrow` 25 on the repertoire, map and pricing; gallery `kicker` 25 (41 before the number sat beside it);
+   `railLabel` 45 stands; the name in the gallery 85, two lines at 390. The header's Title box stops at 80, so the last
+   never binds in the app.
+
+**For session 7's docs:** `CLAUDE.md`'s Lattice paragraph and `secNo` passage (all of `EYEBROWS.Lattice`, `vm.secNum`);
+`layout-1.md`'s *Settled in section 4* (the typed-only `[ 003 ]`, the removed name, the one-line credit, `kicker` 41),
+*5*, *6* and *7* (no eyebrow, call 1; the section heights), *8* and *10* (the literal `007` / `009` and the calls to
+confirm on them) and *Open calls* (the eyebrow items), marked *reversed 2026-12-03*. The notes files are done.
+
+**Not matched, for the QA reply:** the map's `12 mile radius` (ours reads the miles the section holds), the gallery's
+`02 — 15` (ours counts the photos on the page), and the heights above.
+
+Checks (final code, but for comments: they were reflowed after the probes and walks, one once more after the digest; the
+build passes on the last of them). Digest,
+nine templates, 1296 renders, one tree at a time: against `008f7bb` 12 differ, Lattice's gallery, repertoire, map and
+pricing layout 1 at three widths (the calendar and testimonials, whose numbers are computed now, digest as zero: the probe
+reads text, not attributes); against `799822d` 54, all Lattice (sessions 1–5's 51 and repertoire layout 1's three).
+`limits.mjs gallery,repertoire,map,pricing,calendar,testimonials --themes=5 --designs=0 --check`: 0 failing; `--seeds`,
+all twelve sections: 0 over. `reach.mjs 5`: `repertoire.eyebrow`, `map.eyebrow` and `pricing.eyebrow` reach layout 1
+alone, `gallery.kicker` layouts 1 and 4. On those six sections, `inline-probe --cat … --width 1440,768 --check`: PASS, 0
+dead click, no new ledger row; `focus-probe --prime --check`: PASS, 165 controls a width. `photo-probe --cat gallery`
+(`--check`, `--blank`, `--drop`): PASS, 7 slots a width. Real clicks in the editor at 1440 and 768, with a song, a venue,
+a package, the calendar heading and a `when` typed as their own section's number, and the credit line typed `Kai Mercer`:
+each number and the name open nothing and each typed node opens its field; with the marks stripped (the control) each
+number opens the typed field, and the Heading and credit boxes land on the derived node (the other four are repeater
+cells, which draw no box). Session 5's leftover click, `featured` in a media heading *Our featured picks.*, opens the
+Heading at both widths. Walked: reorder, delete and each eyebrow emptied or blank renumber; the layout picker's thumbnails
+print the page's numbers, the add composer's the frame's, and Preview agrees with the canvas. The published tab was not
+opened: nothing new is live in it (session 7).
+
 ## Session 7: sweep, docs, build, QA reply
 
 - Whole-page probes at layout 1, 1440 and 768: `inline-probe` (no `--cat`), `focus-probe --prime`, `photo-probe`

@@ -222,7 +222,7 @@ picture (they wrap at both ends and are not drawn at one review, as before). Eve
 - **The card** is one 1px, 20-radius box on the section's own ground (`s.bg`, opaque: no dot shows inside it), ruled in full ink, with a white 22% halo (`0 0 90`, a `boxShadow`, no spread: the Figure's DROP_SHADOW reads radius 90, spread 0, read off the node; Figma's radius is CSS's blur, and the column of the 390 raster above the card matches `0 0 90`, not 45, which the design-context export's `drop-shadow(0 0 45)` suggested). Padding 36 across and
   down at 1440, 27 / 31 at 768, 18 / 25 at 390; 24 between rows. At 1440 it is a fixed 720 centred; at 768 it fills the track between the arrows (24 off each); at 390 the column, with the arrows in a row under it.
 - **The eyebrow row** is `[ 009 ]`, a 40-wide rule and `quotes.when`, 16 apart. **`when` is the seat of the words** (the seed is *Reviewed 6 days ago*, byte for byte; per review, uncased, dropped when emptied), so
-  `[ 009 ]` and the rule are the markup's around it and go with an emptied `when`, the calendar's `[ 007 ]` precedent. `[ 009 ]` is a literal and does not follow the section's place on the page. No new field.
+  the number and the rule are the markup's around it and go with an emptied `when`. **The number is the page's** (JP-243, 2026-12-03, reversing the literal `009`): `vm.secNum`, counted like every numbered eyebrow (notes/templates.md), `data-markup`. The words are a repeater cell, so the section **counts whether or not the picked review prints a row**: one review's emptied `when` renumbers nothing. No new field.
 - **The quote** is `Archivo Lattice` 500 at line 1, uppercase, +0.004em (the alias-corrected tracking every Lattice head uses, not the frame's raw -0.01em), fitted to its widest word through `100cqi` and
   `vm.quotes[].wordEms` (now also Lattice's, with the per-glyph 0.004em). Three lines at 1440 and 768 and four at 390, as the frames.
 - **The caption** is a 1px rule across the card, then the byline (`who` and `role` as two mono 12 labels, 16 apart) and, right of it, the two chips (`who` filled teal, `role` ruled; 26 tall, radius 3, a 5px
@@ -236,7 +236,7 @@ picture (they wrap at both ends and are not drawn at one review, as before). Eve
   730 at the seed and stays there while the reviews page (a long one grows it past 730). Empty list: *No reviews yet.* inside the card.
 
 **Calls for the user to confirm.**
-1. **The `[ 009 ]` is a literal** drawn only with a `when` (above); it does not count sections.
+1. **Closed (JP-243, 2026-12-03): the number follows the page** and is drawn only with a `when` (above).
 2. **Closed (JP-249, 2026-12-03): the seeded quotes carry the frame's curly `“ ”`** (`QUOTES_LATTICE`, Backline's list, through `quotesSeed`; layout 1; the first and fifth rows, which carried marks). The line
    counts (3 / 3 / 4) and the section's heights did not move. An artist's own quote is printed as typed.
 3. **The chips repeat the byline** (the frame's own reading); emptying a name or role drops its label and its chip, and the caption with both.

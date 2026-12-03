@@ -313,7 +313,10 @@ Frames `1:915` · `1:9547` · `1:10518`. **A block of its own, `LatticePricing`*
   (`£475 — £1,450` reads `£475 —…` at its cap). `limits.mjs` read the earlier small-tail build (a body-face tail on the baseline) as two lines at every width.
 - **The unit is the frame's `/ event`** (mono, upper-cased, right of `[ 0N ]`; JP-249, 2026-12-03: `PRICE_UNIT_LATTICE` through `priceUnitSeed`, layout 1; until then the shared `/event`
   printed). It is one stored string, so the slot stays editable. The small print keeps the shared seed's Oxford comma, which Lattice's frame sets too.
-- **Removed / not drawn**: the `[ 006 ] — PRICING` eyebrow (call 1; no field). The frames draw no `Most popular` or `Sold out`: nothing to gate.
+- **The eyebrow** `[ 006 ] ——— PRICING` (JP-243, 2026-12-03, reversing call 1 for it): `eyebrow`, widened to Lattice's layout 1, seeded `Pricing`,
+  `LatticeEyebrow` 28 over the heading inside its column (732.22 / 585.77 / the measure), so the chip row stays on the head's foot at 1440. It stands
+  over an emptied heading too. Emptied, the row and its gap go. Cap 25 (one line at 390). Heights 845.9 / 1571.6 / 2106.8 (the frames' 1031.83 x .82,
+  1572, 2107). The frames draw no `Most popular` or `Sold out`: nothing to gate.
 - **Glow** is the root's own `radial-gradient(ellipse 60% 55% at 50% 75%, glow 14%, 0 at 70%)` (`s.pr && s.v0 && s.lattice`), which all three frames' `gradientTransform`s reduce to. No `url()`.
 - **Caps** (`FIELDS.pricing`, measured with `limits.mjs pricing --themes=5 --designs=0`): `heading` 42 (floor: measured 32, the seed's four lines at 390 are the frame's), `tiers.name` 16 (floor, measured
   15), `tiers.price` 9, `tiers.price.num` **7** (measured 9 / 10 / 12; held to Pop's provisional 7 because the scalar is one number per template, the tightest layout's, and layouts 2-4 are unmeasured),

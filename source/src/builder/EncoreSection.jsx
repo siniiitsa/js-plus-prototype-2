@@ -5335,10 +5335,12 @@ function HeaderV5({ s }) {
  * §10.4 All other categories
  * ------------------------------------------------------------------ */
 
-// Lattice · layout 1 · the numbered section eyebrow, `[ 00N ] —— WORDS` (JP-241 · JP-242; `vm.secEyebrow`, `null` when the words
-// are emptied, and then nothing is drawn). The frames' row at all three widths: the number in the section's ink, 16, a 40 x 1 rule
-// 6.69 down, 16, then the words in `text/3`; 12 mono capitals on a 14.4 line. Long words wrap beside the rule, which stays on the
-// first line. The number is markup (`eyebrowNo` counts it off the page), so it is `data-markup` and a click on it opens no field
+// Lattice · layout 1 · the numbered section eyebrow, `[ 00N ] —— WORDS` (JP-241 · JP-242 · JP-243; `vm.secEyebrow`, `null` when the
+// words are emptied, and then nothing is drawn). The bio, media, gallery, repertoire, map and pricing draw this; the calendar
+// (centred, its words the `heading`) and the testimonials (all ink, its words a review's `when`) draw the row in their own
+// markup. The frames' row at all three widths: the number in the section's ink, 16, a 40 x 1 rule 6.69 down, 16, then the
+// words in `text/3`; 12 mono capitals on a 14.4 line. Long words wrap beside the rule, which stays on the first line. The
+// number is markup (`eyebrowNo` counts it off the page), so it is `data-markup` and a click on it opens no field
 // that happens to print it; the words are the field's, a span of their own.
 function LatticeEyebrow({ s, u }) {
   const e = s.secEyebrow
@@ -12852,7 +12854,8 @@ function Video({ s }) {
 // now, and the chip row above them filters it on the published page.
 // Lattice's layout-1 pricing (frames 1:915 · 1:9547 · 1:10518): a block of its own, after `Pricing`'s seam
 // (`active`, `shown` and the chip press stay there and come over in `g`). Every number is the frame's (desktop x
-// 0.82 through `u`, 768 and 390 verbatim; raw sizes, not the ramp). A heading over a boxed, segmented chip row
+// 0.82 through `u`, 768 and 390 verbatim; raw sizes, not the ramp). The numbered row (`[ 006 ] PRICING`, JP-243) 28 over a
+// heading, over a boxed, segmented chip row
 // (at its right at 1440, under it narrow), then the packages as three coloured 20-radius cards, each on a scheme
 // of its own by the package's place in the whole list (3 dark, 5 orange, 4 teal: the page ground's `#111` stands
 // in `tx` on the two bright ones) with a soft halo in its own colour: a mono `[ 0N ]` and the unit over the name
@@ -12876,11 +12879,15 @@ function LatticePricing({ s, g }) {
 
   // The heading fits its widest word (`vm.titleWordEms`, the bio's rule) in the frame's own measure:
   // 732.22 at 1440, 585.77 at 768, the column at 390.
-  const heading = String(s.title || '').trim() ? (
-    <div style={{ containerType: 'inline-size', width: '100%', minWidth: 0, flex: s.narrow ? undefined : '1 1 0', maxWidth: s.mob ? undefined : tab ? '585.77px' : u(732.22) }}>
-      <h2 style={{
-        margin: 0, ...display(s.titleWordEms ? `min(${hz}px, calc(100cqi / ${s.titleWordEms}))` : `${hz}px`, 1), color: s.tx,
-      }}>{s.title}</h2>
+  const titled = !!String(s.title || '').trim()
+  const heading = titled || s.secEyebrow ? (
+    <div style={col(u(28), { containerType: 'inline-size', width: '100%', minWidth: 0, flex: s.narrow ? undefined : '1 1 0', maxWidth: s.mob ? undefined : tab ? '585.77px' : u(732.22) })}>
+      <LatticeEyebrow s={s} u={u} />
+      {titled && (
+        <h2 style={{
+          margin: 0, ...display(s.titleWordEms ? `min(${hz}px, calc(100cqi / ${s.titleWordEms}))` : `${hz}px`, 1), color: s.tx,
+        }}>{s.title}</h2>
+      )}
     </div>
   ) : null
 
@@ -16288,8 +16295,8 @@ function Pager({ s, colour, fill, frame = {} }) {
 // zero-padded numerals. A page is twelve songs at every width (two columns of six at 768, one of
 // twelve at 390), which `Repertoire` computes (`perPage`, `columns`) and hands over in `g` along
 // with the search, chip and pager handlers, so the published repertoire is the one seam in a new
-// picture. The frame's `[ 004 ] REPERTOIRE` eyebrow is not drawn: no field holds it, and the
-// standing removals hold (call 1). Sizes are the frame's raw ones, not the ramp's (which rounds
+// picture. The frame's `[ 004 ] REPERTOIRE` row stands 28 over the count (`LatticeEyebrow`, JP-243).
+// Sizes are the frame's raw ones, not the ramp's (which rounds
 // 12 / 11 / 20 x 0.82 to 10 / 9 / 13). The warm glow is the root's own background, not a node.
 function LatticeRepertoire({ s, g }) {
   const { title, q, onQuery, active, onChip, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
@@ -16302,14 +16309,18 @@ function LatticeRepertoire({ s, g }) {
   })
   const hz = s.mob ? 38 : tab ? 59 : 95.04 * k
 
-  // The count, in the display face at 95.04 / 59 / 38, line 0.9. A word wider than the column is
+  // The numbered row, 28, then the count in the display face at 95.04 / 59 / 38, line 0.9. A word wider than the column is
   // fitted to it (`vm.titleWordEms`, the bio's rule); words otherwise wrap between themselves.
-  const heading = String(title || '').trim() ? (
-    <div style={{ containerType: 'inline-size', width: '100%', minWidth: 0, flex: s.narrow ? undefined : '1 1 0' }}>
-      <h2 style={{
-        margin: 0, fontFamily: s.display, fontWeight: 500, lineHeight: 0.9, letterSpacing: '0.004em', textTransform: 'uppercase',
-        color: ink, fontSize: s.titleWordEms ? `min(${hz}px, calc(100cqi / ${s.titleWordEms}))` : `${hz}px`,
-      }}>{title}</h2>
+  const counted = !!String(title || '').trim()
+  const heading = counted || s.secEyebrow ? (
+    <div style={col(u(28), { containerType: 'inline-size', width: '100%', minWidth: 0, flex: s.narrow ? undefined : '1 1 0' })}>
+      <LatticeEyebrow s={s} u={u} />
+      {counted && (
+        <h2 style={{
+          margin: 0, fontFamily: s.display, fontWeight: 500, lineHeight: 0.9, letterSpacing: '0.004em', textTransform: 'uppercase',
+          color: ink, fontSize: s.titleWordEms ? `min(${hz}px, calc(100cqi / ${s.titleWordEms}))` : `${hz}px`,
+        }}>{title}</h2>
+      )}
     </div>
   ) : null
 
@@ -19050,8 +19061,8 @@ const galActive = (s) => (s.images.length > 3 ? 3 : 0)
 // stand at every width, and a 1px progress line with a counter closes the column. `Gallery` owns
 // the hooks and the seam (`pick`, `src`, `go`, `srcRows`, `srcAct`, the embed) and hands them over
 // in `g`, so the published gallery is the one seam in a new picture. The frame's `[ 003 ] MEDIA`
-// eyebrow is drawn only when the artist types a `kicker` (seeded empty: the standing removals
-// hold) and its `Kai Mercer` credit line is gone (QA 2026-11-12); the caption's `IMG_0N` and the
+// row is `LatticeEyebrow`, its words the `kicker` (JP-243), and the head's right block is the
+// artist's name over the credit line (`railLabel`, JP-244); the caption's `IMG_0N` and the
 // counter's `0N — 07` are derived from the viewer's slot, not fields. The viewer opens on the
 // second slot, as the frame's `IMG_02` does, and that slot alone (`home`) takes the words after
 // the number, `openCaption` (JP-246).
@@ -19093,13 +19104,7 @@ function LatticeGallery({ s, g }) {
     </div>
   ) : null
 
-  const eyebrow = s.galKicker ? (
-    <div style={row(u(16), { flexWrap: 'wrap', rowGap: '4px' })}>
-      <span style={lab(u(12), { flex: 'none' })}>[ 003 ]</span>
-      <span aria-hidden style={{ flex: 'none', width: u(40), height: '1px', background: ink }} />
-      <span style={lab(u(12), { color: s.text3, ...wrap })}>{s.galKicker}</span>
-    </div>
-  ) : null
+  const eyebrow = s.secEyebrow && <LatticeEyebrow s={s} u={u} />
 
   const srcEls = srcRows.map(({ g: r, i }) => {
     const link = srcAct(r, i)
@@ -19134,9 +19139,12 @@ function LatticeGallery({ s, g }) {
       <span onClick={s.live ? () => go(0) : undefined} style={lab(u(11), { color: s.text3, cursor: s.live ? 'pointer' : undefined, ...wrap })}>
         <span aria-hidden>←</span>{' '}<span>{s.galBackLabel}</span>
       </span>
-      {s.galRailLabel && (
-        <span data-inline="railLabel" style={lab(u(11), { color: s.text3, textAlign: 'right', flex: '0 1 auto', ...wrap })}>{s.galRailLabel}</span>
-      )}
+      {/* The artist's name over the credit line, 4 apart, to the right (JP-244). The name is the header's, so it is markup
+          here: no field of this section prints it, and a heading or a label typed the same keeps its own node. */}
+      <span style={col(u(4), { alignItems: 'flex-end', flex: '0 1 auto', minWidth: 0, marginLeft: 'auto', textAlign: 'right' })}>
+        <span data-markup="" style={lab(u(11), wrap)}>{s.brand}</span>
+        {s.galRailLabel && <span data-inline="railLabel" style={lab(u(11), { color: s.text3, ...wrap })}>{s.galRailLabel}</span>}
+      </span>
     </div>
   )
 
@@ -22610,13 +22618,14 @@ function LatticeCalendar({ s, g }) {
     </div>
   )
 
-  // The right half: the eyebrow (the section's `heading`, drawn only while it holds a word; its seat is kept),
+  // The right half: the eyebrow (`[ 00N ]`, counted off the page, beside the section's `heading`, drawn only while it holds a
+  // word; its seat is kept),
   // the art at a fixed height 64 from the top, and the town row at the foot.
   const eyebrow = (
     <div style={row(u(16), { justifyContent: 'center', height: u(14.375), minWidth: 0 })}>
-      {!!s.title && (
+      {!!s.secEyebrow && (
         <>
-          <span style={mono(u(12), { color: ink, whiteSpace: 'nowrap' })}>[ 007 ]</span>
+          <span data-markup="" style={mono(u(12), { color: ink, whiteSpace: 'nowrap' })}>{`[ ${s.secEyebrow.no} ]`}</span>
           <span aria-hidden style={{ flex: 'none', width: u(40), height: 1, background: ink }} />
           <span style={mono(u(12), { color: dim, minWidth: 0, overflowWrap: 'anywhere' })}>{s.title}</span>
         </>
@@ -26065,10 +26074,10 @@ function GeoMark({ color, ring = color, u }) {
 
 // Lattice's layout-1 events map (frames 1:796 · 1:9429 · 1:10401): a block of its own, after `EventsMap`'s seam
 // (`perPage`, `pg`, `shown`, `lit`, `onPick` and the pager's window stay there and come over in `g`). Every
-// number is the frame's (desktop x 0.82 through `u`, 768 and 390 verbatim; raw sizes, not the ramp). A heading
-// over a radius line, then two 1px cards side by side at 24 (stacked 24 apart narrow): the coverage card, a dotted
-// bowl 470 tall over a ruled foot, and the gig panel, a count, ruled table rows (the date left, the venue and its
-// city line, a *Tickets* pill right) and a square pager. The frames draw no pin and no lit row, and the picture is
+// number is the frame's (desktop x 0.82 through `u`, 768 and 390 verbatim; raw sizes, not the ramp). The numbered
+// row (`[ 005 ] SHOWS / COVERAGE`, JP-243) 32 over a heading over a radius line, then two 1px cards side by side
+// at 24 (stacked 24 apart narrow): the coverage card, a dotted bowl 470 tall over a ruled foot, and the gig panel,
+// a count, ruled table rows (the date left, the venue and its city line, a *Tickets* pill right) and a square pager. The frames draw no pin and no lit row, and the picture is
 // art, not a map: it is the frame's raster used as a mask (so the card inks it, and `limits.mjs` does not count a
 // `url(`), with the centre marker, the place and the `R = N mi` corner label drawn on it. The real map is not drawn.
 function LatticeMap({ s, g }) {
@@ -26221,6 +26230,7 @@ function LatticeMap({ s, g }) {
 
   return (
     <div style={col(u(32))}>
+      <LatticeEyebrow s={s} u={u} />
       <div style={s.mob ? col(u(24), { alignItems: 'flex-start' }) : row(u(24), { alignItems: 'flex-end', justifyContent: 'space-between' })}>
         {heading}
         {radius}
@@ -30753,7 +30763,8 @@ function EventsMap({ s }) {
 // 10*): a block of its own, after `Testimonials`' seam (`n`, `q`, `paging` and `step` stay its and go over in
 // `g`; `cur` is its hook). Every number is the frame's, desktop x 0.82 through `u`, 768 and 390 verbatim, raw
 // sizes (43.2 / 35 / 29 quote, 12 and 11 mono), not the ramp. One card on the section's own ground, ruled in
-// full ink at radius 20 with a white 22% halo (`boxShadow`), over the root's dot field: an eyebrow row, the
+// full ink at radius 20 with a white 22% halo (`boxShadow`), over the root's dot field: an eyebrow row (the page's number,
+// `vm.secNum`, beside the picked review's `when`; JP-243), the
 // quote, a ruled caption (the name and role as two mono labels, then the two chips). The arrows are 44 square
 // 3px boxes flanking the card at 1440 and 768 and a centred row under it at 390. The card is centred in a
 // 730 band (`minHeight`, with `vm.pad`'s 96 / 77 / 58 the section's own breathing room).
@@ -30798,7 +30809,7 @@ function LatticeTestimonials({ s, g }) {
     <>
       {!!q.when && (
         <div style={row(u(16), { minWidth: 0 })}>
-          <span style={mono(u(12), { flex: 'none', whiteSpace: 'nowrap', color: ink })}>[ 009 ]</span>
+          <span data-markup="" style={mono(u(12), { flex: 'none', whiteSpace: 'nowrap', color: ink })}>{`[ ${s.secNum} ]`}</span>
           <span aria-hidden style={{ width: u(40), height: 1, flex: 'none', background: ink }} />
           <span style={mono(u(12), { minWidth: 0, color: ink, overflowWrap: 'anywhere' })}>{q.when}</span>
         </div>

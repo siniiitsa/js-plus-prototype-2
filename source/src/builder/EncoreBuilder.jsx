@@ -672,29 +672,29 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     vm.pad = `${v} calc(${vm.surplus} + ${Z.dev === 'desktop' ? '40.15px' : Z.dev === 'tablet' ? '26.11px' : '24px'}) ${v}`
   }
   // …and the gallery's (1:588 · 1:9221 · 1:10193): 96 top and foot at 1440 (x 0.82, 78.72), 77 at 768 and
-  // 58 at 390, the same content insets. The frames' eyebrow row is not drawn, but the block keeps its
-  // seat at desktop (the columns are 731.09 tall in the frame), so the padding is the frame's.
+  // 58 at 390, the same content insets. The numbered eyebrow (JP-243) is the left column's head; emptied, its
+  // seat is kept at desktop (the columns are 731.09 tall in the frame) and gone narrow.
   if (d === 0 && cat === 'gallery' && T.name === 'Lattice') {
     const v = Z.dev === 'desktop' ? '78.72px' : Z.dev === 'tablet' ? '77px' : '58px'
     vm.pad = `${v} calc(${vm.surplus} + ${Z.dev === 'desktop' ? '40.15px' : Z.dev === 'tablet' ? '26.11px' : '24px'}) ${v}`
   }
   // …and the repertoire's (1:673 · 1:9306 · 1:10278): 138.54 top and foot at 1440 (x 0.82, 113.6), 116.77 at
-  // 768 and 58 at 390, the same content insets. The frames' eyebrow row is not drawn (call 1), so the head
-  // starts where it did and the section is 42 shorter.
+  // 768 and 58 at 390, the same content insets. The content starts at the numbered eyebrow (JP-243), 28 over
+  // the heading; emptied, the section is 42 shorter. With one page of songs the pager's 78 is not held either.
   if (d === 0 && cat === 'repertoire' && T.name === 'Lattice') {
     const v = Z.dev === 'desktop' ? '113.6px' : Z.dev === 'tablet' ? '116.77px' : '58px'
     vm.pad = `${v} calc(${vm.surplus} + ${Z.dev === 'desktop' ? '40.15px' : Z.dev === 'tablet' ? '26.11px' : '24px'}) ${v}`
   }
   // …and the map's (1:796 · 1:9429 · 1:10401): 131.45 top and foot at 1440 (x 0.82, 107.79), 77 at 768 and
-  // 58 at 390, the same content insets. The frames' eyebrow row is not drawn (call 1), so the head starts
-  // where it did and the section is 46 shorter (38 on desktop).
+  // 58 at 390, the same content insets. The content starts at the numbered eyebrow (JP-243), 32 over the head
+  // row; emptied, the section is 46 shorter (38 on desktop).
   if (d === 0 && cat === 'map' && T.name === 'Lattice') {
     const v = Z.dev === 'desktop' ? '107.79px' : Z.dev === 'tablet' ? '77px' : '58px'
     vm.pad = `${v} calc(${vm.surplus} + ${Z.dev === 'desktop' ? '40.15px' : Z.dev === 'tablet' ? '26.11px' : '24px'}) ${v}`
   }
   // …and the pricing's (1:915 · 1:9547 · 1:10518): 96 top and foot at 1440 (x 0.82, 78.72), 77 at 768 and
-  // 58 at 390, the same content insets. The frames' eyebrow row is not drawn (call 1), so the head starts
-  // where it did and the section is 42 shorter (35 on desktop).
+  // 58 at 390, the same content insets. The content starts at the numbered eyebrow (JP-243), 28 over the
+  // heading; emptied, the section is 42 shorter (35 on desktop).
   if (d === 0 && cat === 'pricing' && T.name === 'Lattice') {
     const v = Z.dev === 'desktop' ? '78.72px' : Z.dev === 'tablet' ? '77px' : '58px'
     vm.pad = `${v} calc(${vm.surplus} + ${Z.dev === 'desktop' ? '40.15px' : Z.dev === 'tablet' ? '26.11px' : '24px'}) ${v}`
@@ -997,13 +997,16 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Backline's layout-1 stamp (JP-178) and player labels (JP-179): uncased (the frames' capitals are the art's and CSS), each
   // '' (not drawn) when emptied.
   const frameWords = (seeds) => Object.fromEntries(Object.entries(seeds).map(([k, d]) => [k, String(cv(k, d)).trim()]))
-  // …and the section eyebrows (Backline's, JP-196; Headliner's, JP-203 · JP-205; Lattice's, JP-241 · JP-242; EYEBROWS): `null`
-  // where the design draws none or the words are emptied. A numbered row (Backline's, in two digits; Lattice's, in three) takes
-  // `secNo`, the caller's count over its page (`eyebrowNo`), or with no page the frame's own number for the category;
-  // Headliner's rows are unnumbered. A row with no field (Lattice's form) counts and draws nothing. Uncased (CSS).
+  // …and the section eyebrows (Backline's, JP-196; Headliner's, JP-203 · JP-205; Lattice's, JP-241 · JP-242 · JP-243; EYEBROWS).
+  // `secNum` is a numbered row's number (Backline's, in two digits; Lattice's, in three): `secNo`, the caller's count over its
+  // page (`eyebrowNo`), or with no page the frame's own number for the category; '' on Headliner's unnumbered rows.
+  // `secEyebrow` is the row with its words, `null` where the design draws none or they are emptied. A row with no field draws
+  // nothing of its own: Lattice's form only counts, and its testimonials print `secNum` beside the picked review's `when`.
+  // Uncased (CSS).
   const eb = eyebrowOf(cat, T.name, d)
   const ebText = eb?.k ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
-  vm.secEyebrow = ebText ? { no: eb.no ? String(secNo ?? eb.no).padStart(eb.digits ?? 2, '0') : '', text: ebText } : null
+  vm.secNum = eb?.no ? String(secNo ?? eb.no).padStart(eb.digits ?? 2, '0') : ''
+  vm.secEyebrow = ebText ? { no: vm.secNum, text: ebText } : null
   vm.stamp = cat === 'bio' ? frameWords(STAMP_BACKLINE) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
   // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.

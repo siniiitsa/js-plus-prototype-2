@@ -577,7 +577,7 @@ are the face's `navFace`, upper-cased, with **+0.004em per glyph** added by ever
 - **The standing removals hold** (session 0, call 1, user, option A): no wordmark, inline links, kicker line,
   bio initials or reference line, and no `[ 00N ] ——— LABEL` eyebrow except where a seeded, uncased,
   drop-when-emptied `FIELDS` field already is its seat (the calendar's `heading`, the gallery's `kicker`, the
-  testimonials' `quotes.when`).
+  testimonials' `quotes.when`). **The QA fixes reversed it for the hero's line and for every numbered eyebrow** (below).
 - **Photography** is four photographs (`lattice-hero`, `-portrait`, `-bio`, `-alt`; 573 KB raw, each a 1536-wide JPEG
   used as the frame's own file), re-cropped for every thumbnail, track cover and avatar. `SEEDS.Lattice` seats them;
   the five track covers go through `rowArt`, which `defaultTrackArt` reads before `ROW_ART`. Video has no frame and
@@ -595,18 +595,26 @@ so the act type drops under the town where both don't fit (an emptied half goes,
 square). Each is capped at 37, one line beside the square at 390. Below 390 the hero still shrinks with the width, so
 the taller stack stands closer to the disc and the bar there.
 
-**The numbered section eyebrows** (JP-241 · JP-242, 2026-12-03, reversing the standing removals above for the bio and the
-media; `plans/lattice/qa-fixes.md`). `[ 00N ] —— WORDS`, layout 1 alone, on the machinery of Backline's (*The section
+**The numbered section eyebrows** (JP-241 · JP-242 · JP-243, 2026-12-03, reversing the standing removals above;
+`plans/lattice/qa-fixes.md`). `[ 00N ] —— WORDS`, layout 1 alone, on the machinery of Backline's (*The section
 eyebrows*, under Backline below): `EYEBROWS.Lattice`, `eyebrowNo`, `sectionVm({ secNo })`, `vm.secEyebrow`, and the number
 `data-markup`.
 - **Three digits** (`digits: 3` on each of Lattice's rows; Backline's stay two).
-- **The rows so far**: the bio (its words `refNote`, on the line at the foot of its heading column), the media (`eyebrow`)
-  and the enquiry form, **a row with no field**: it takes a number and draws nothing, its frame printing none, so that the
-  testimonials can print the frame's 009. The calendar's and testimonials' literal `[ 007 ]` / `[ 009 ]`, and the gallery,
-  repertoire, map and pricing, join the table in the next session.
+- **The rows**: the bio (its words `refNote`, on the line at the foot of its heading column), the media (`eyebrow`), the
+  gallery (`kicker`, seeded `Media` for this layout alone), the repertoire, map and pricing (`eyebrow`: `Repertoire`,
+  `Shows / coverage`, `Pricing`), the calendar (**its `heading`**, `Availability`: the section prints no other head), the
+  enquiry form (**a row with no field**: it takes a number and draws nothing, its frame printing none) and the testimonials
+  (**a number with no `k`**: their words are a repeater cell, each review's `when`, so the section counts whatever its
+  reviews say). The seeded page reads 001 to 007 and 009, as the frames do.
+- **`vm.secNum`** is the number alone, for the testimonials; `vm.secEyebrow` is the row with its words, `null` without them.
 - **`LatticeEyebrow`** (`EncoreSection.jsx`) is the row at every width: the number in the section's ink, a 40 x 1 rule 6.69
   down, the words in `s.text3`, 16 apart, 12 mono capitals on a 14.4 line; long words wrap beside the rule. Emptied, the
-  number and rule go with the words, and the sections below renumber.
+  number and rule go with the words, and the sections below renumber. The calendar (centred in a seat it keeps, the same
+  colours) and the testimonials (all ink, inside the card) draw it in their own markup, with the same computed `data-markup`
+  number.
+- **Seats**: 32 over the gallery's heading (the left column) and the map's head row, 28 over the repertoire's and pricing's
+  heading, inside the heading's column, so the search and the chips stay on the head's foot. Emptied, the row and its gap go
+  (the section is the height it was before the row), except the gallery's desktop seat and the calendar's.
 - **`KM bio` over the bio's heading is not part of the row**: it is the bio's `eyebrow`, the seed `bioEyebrowOf` composes
   from the name (notes/bio.md).
 
