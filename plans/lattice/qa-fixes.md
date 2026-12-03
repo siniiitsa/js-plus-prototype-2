@@ -1,0 +1,197 @@
+# Lattice QA: JP-237 … JP-249
+
+## Context
+
+QA tested Lattice's layout 1 against the frames (file `ORILFywSzuadscu6RzskCW`; masters `1:306` / `1:8953` / `1:9934`;
+per-section node ids in [`layout-1.md`](./layout-1.md), *The sections*). Almost nothing here is a bug in the code: the
+tickets reopen layout 1's recorded choices (call 1 A, the standing copy removals, and the *Open calls*), on QA's
+ruling of 27.11 that the design comes before the earlier client subtasks (`1amvuf5xq2v`). Headliner
+([`../headliner/qa-fixes.md`](../headliner/qa-fixes.md)) and Backline ([`../backline/qa-fixes.md`](../backline/qa-fixes.md),
+[`../backline/qa-round-3.md`](../backline/qa-round-3.md)) got the same tickets, so most of the machinery exists.
+
+**User call (2026-12-03)**
+- **The header matches the frames** (JP-237, 238, 239): wordmark, inline links at desktop, menu button on the right,
+  the `■ Manchester, UK  DJ · Live Act` line. **Book Now stays at 390**, though the frame has none (Headliner's call:
+  it is the hero's only booking button). **All nine nav links stay** (JP-033), where the frame draws eight. This is the
+  opposite of Paperback's 2026-12-02 answer, and is Lattice's alone.
+
+**Assumed when planning, not asked** (the user may overrule; each goes in the QA reply)
+- Every fix is **Lattice's layout 1 alone**. Two exceptions in reach: the footer has one design, and `Shows` is said by
+  every Lattice menu and footer.
+- Reopened removals follow the house shape: **editable fields, seeded with the frame's words, uncased, not drawn when
+  emptied.** Values that change are computed.
+- **The `[ 00N ]` numbers are the page's count** (Backline's JP-196, `eyebrowNo`), three digits, **with the enquiry form
+  taking a number it does not draw**: the default order then prints the frames' own 001 … 007 and 009, and a reorder
+  renumbers. The calendar's and testimonials' literal `007` / `009` join the count. The bio's number is the one on its
+  foot line.
+- **The gallery's `· Club night` gets a new caption field** for the resting photo's slot alone (session 2 has the rule).
+- **The role stays `DJ · Live Act`** (Headliner's user call): the form frame's `DJ · Live Band` comes from the same field.
+- **The bio's foot keeps `Manchester, UK`**: one header `location` feeds the hero line (`MANCHESTER, UK`, JP-239), the
+  bio's vertical rail (the same) and the foot, where the frame alone drops `, UK`.
+- **JP-248 reverses the recorded JP-089 answer** (no chip lit at rest) for Lattice, as Backline's, Headliner's and
+  Paperback's did.
+
+**Branch:** `lattice-qa-fixes`, off `origin/main` (`799822d` when planned; fetch first). Session 1's first commit holds
+this plan and its row in `plans/README.md`. One commit or more per session. Push and PR only when asked.
+**Digest baseline:** `799822d`.
+**Code:** `source/src/builder/` (`EncoreSection.jsx`, `EncoreBuilder.jsx`, `data.js`, `photos.js`).
+**Each session ends with a commit and a paste-ready prompt for the next one, then stops.**
+
+## The tickets, sorted
+
+| Ticket | What | Kind | Session |
+|---|---|---|---|
+| JP-249 | Default texts: map dot, `/ event`, form placeholders, curly quotes, footer `Shows` (role and bio foot: not changed) | Seeds | 1 |
+| JP-248 | Pricing: `Solo` lit at rest | Rest state | 1 |
+| JP-245 | Media rests on track 02, clock and progress | Rest state | 2 |
+| JP-246 | Gallery rests on `IMG_02 · Club night` | Rest state + caption | 2 |
+| JP-247 | Map: no `Sold out` | Arm of an existing field | 2 |
+| JP-237 | Header 1440: wordmark and inline links | Header bar | 3 |
+| JP-238 | Header 768 / 390: menu button on the right | Header bar | 3 |
+| JP-240 | Header 1440: Book Now 7–9 px low | Deliberate offset, removed | 3 |
+| JP-239 | Hero: town and act type line (390 avatar 30 px low) | Fields reopened | 4 |
+| JP-241 | Bio: `KM / BIO`, `[ 001 ] —— Structure · Bio_01` (768 / 390 47 px short) | Fields | 5 |
+| JP-242 | Media: `[ 002 ] —— Top tracks`, `5 / 5 featured` (42–46 px short) | Fields | 5 |
+| JP-243 | Eyebrows `[ 003 ] Media`, `[ 004 ] Repertoire`, `[ 005 ] Shows / coverage`, `[ 006 ] Pricing` | Fields | 6 |
+| JP-244 | Gallery: `Kai Mercer` over `Gallery` | Derived line | 6 |
+
+## Rules for every session
+
+- **Read first:** `CLAUDE.md`, this plan, `layout-1.md` (call 1, the touched sections' *Settled* records, *Open calls*),
+  `notes/<cat>.md` for each touched section (*Lattice*, *Backline*, *Headliner* entries), `notes/templates.md`, and the
+  matching session record in the Headliner and Backline QA plans.
+- **Read all three frames** of every node a ticket touches before writing code (`create_session`, then the
+  `figma-design-to-code` skill before `get_design_context`). QA's list and screenshots are not the measurement. The frames
+  are an HTML-to-Figma import; watch for the import artefacts `layout-1.md` records.
+- **Reuse existing field keys** (`eyebrow`, `refNote`, `countLabel`, gallery `kicker`, `soldLabel`) and widen `in` to
+  Lattice's layout 1. Keep the other templates' behaviour byte-identical.
+- **Caps:** a reused field's spec either names templates (and `specAt` then reads **Pop's** row for Lattice, or nothing)
+  or is a single number Lattice would silently inherit. Give each an explicit Lattice row, measured with
+  `limits.mjs <cat> --themes=5 --designs=0`, then `--check` and `--seeds`. No seed over its cap.
+- A field needs `FIELDS`, `cv()` in `sectionVm`, markup, a `reach.mjs` probe, a measured cap, an updated hint, notes. A
+  panel hint that describes Lattice's old behaviour is now wrong.
+- A changed shared seed becomes a resolver used by **both** `sectionVm` and `fieldSeed` / `repeaterRows` (a heading's
+  fallback is also in `EditPanel`'s chain). Shared constants don't move.
+- **Frame defaults act only on seeded content.** An artist's own list never opens on track 2, hides packages or shows a
+  gig as sold out.
+- **Restored rows undo the compensations for their removal** (held desktop seats, the media's 390 `top: 98`, the bio's
+  flank padding). Re-check every touched section's root height against the frame at 1440 (× 0.82), 768 and 390.
+- **Drop each `INLINE_OFF` row that stops being true**; add one, with its reason, for anything the canvas can't edit.
+  A derived node that can print what a field prints is `data-markup`.
+- **Digest gate:** themes 0–4 and 6–8 at zero rows, and Lattice's layouts 2–4 too. Allowed differences: `Shows` in every
+  Lattice menu and footer; the footer (one design); anything a session changes in shared track or gallery art, named in
+  its record.
+- `EncoreSection` stays effect-free, inline styles only.
+- **Probes** at the end of a session, per touched section: `inline-probe.mjs --theme Lattice --layout 1 --cat <cat>
+  --width 1440,768 --check`, `focus-probe.mjs --prime --check`, `photo-probe.mjs` (`--check`, `--blank`, `--drop`) where a
+  photo is involved. Do **not** refresh the root `index.html` until session 7.
+
+## Session 1: seeds and the lit tab (JP-249, JP-248)
+
+| Item | Change | Seam to start from |
+|---|---|---|
+| Map dot | `Manchester, UK` → `Manchester` under the marker | `LatticeMap` prints `s.mapHome` (`mapBaseStat`, name and country). A Lattice layout-1 reading of the map's own town; the heading and *Based in* foot stay. Check `mapHome`'s other readers |
+| Pricing unit | `/event` → `/ event` | `priceUnitSeed`. Measure the `unit` and `tiers.name` caps again (Headliner's name cap fell by one) |
+| Form placeholders | `DD / MM / YYYY`, `Approx.` | `formFieldsSeed` (`FORM_FIELDS_BACKLINE`; check the rest of its rows match the Lattice frame) |
+| Review quotes | curly `“ ”` | `quotesSeed` (`QUOTES_BACKLINE`). Re-check line counts and the quote's fit (`quotes[].wordEms`) |
+| `Shows` | `Shows/Coverage` → `Shows` | `themedNavLabel` and `footerLinksSeed` (generalise `FOOTER_LINKS_HEADLINER`). Moves the Lattice header menu on every layout |
+| Role `DJ · Live Band` | **not changed** | reply only |
+| Bio foot without `, UK` | **not changed** | reply only |
+
+**JP-248:** widen `tiersSeed` (`TIERS_BACKLINE`) and `vm.tierRest` to Lattice's layout 1. Check `LatticePricing` reads the
+resting tab, the lit tab is the frame's teal, a second press clears it, the cards keep their seats, and the longer tag
+list fits. An artist's packages that don't all carry the first tag rest on none.
+
+## Session 2: rest states (JP-245, JP-246, JP-247)
+
+**JP-245, media.** Widen `vm.mediaCue` to Lattice (`sampleList`'s rule; `../backline/qa-fixes.md`, session 2). Row 02 is
+then marked and the card reads `02 / 05`.
+- **Check the pictures.** In QA's crop the frame's sleeve looks like row 01's thumbnail, not row 02's. One field feeds
+  row and sleeve; Headliner moved the cover to index 1 of its track art and let the thumbnail differ. Read the frame's
+  fills before touching `LATTICE_TRACK_ART`, and say which other layouts draw it.
+- **Clock and progress.** The canvas should already draw `NOW_PLAYING`'s `02:28` / `04:22` with all bars lit (verify).
+  The published `00:00` is the real element's clock and stays: **no faked progress**. The idle published meter is dimmed
+  where the frame's bars are all lit; if it can read as the frame does before first play without claiming progress, say
+  how, else leave it.
+- **The title** is the cued track's (`Manchester at 3am`). The frame's `Night Rain` is in no list: reply only.
+
+**JP-246, gallery.** `LatticeGallery` opens on index 2 and prints `IMG_03`; the frame prints `IMG_02 · Club night`.
+- Read **which strip tile's picture** the frame's viewer shows, then choose: open on index 1 and make that slot the
+  viewer's picture (reorder the seed, or a viewer picture as Backline's slot two has). The resting picture must still
+  match the frame. Check `SEEDS.Lattice.gallery`'s other readers.
+- **`· Club night`** has no field. Proposed: a caption field for the resting slot, seeded `Club night`, drawn after
+  `IMG_02` on that slot alone; the seed only while the slot holds the sample picture, a typed one always. Other slots
+  print `IMG_0N`. Record the call.
+- **`— 15`** is a count the page doesn't have: the counter stays computed (`02 — 07`). Reply only.
+
+**JP-247, map.** Widen `sellsOut` and `soldLabel` to Lattice's layout 1 (JP-208 / JP-222's arm): the frame's filled orange
+`■ Sold out` pill in the tickets pill's seat, `gigSoldOut` over the **stored** index, drawn on the canvas and live, with
+or without a tickets link. `GigsField` then shows its tick; the gig columns' caps are measured beside the pill.
+
+## Session 3: header bar (JP-237, JP-238, JP-240)
+
+**The bar** (`LatticeHero`, `LatticeBurger`, `BracketButton`; nodes `1:308` · `1:8955` · `1:9936`):
+- The wordmark: nine-dot mark, name in mono caps, rule. The footer draws the same row: share one component. The name is
+  `s.brand` and opens Title on the canvas.
+- 1440: the links inline (all nine, `Shows` from session 1), no menu button. 768: wordmark, Book Now, menu button.
+  390: the same, **Book Now kept** (user call). The open menu's X and Book Now stand where the bar's do (`RightMenuRow`).
+- A fit in `data.js` → `vm`, in `headlinerNavFit`'s order (tighter gaps, smaller name, then the menu button; never an
+  overlap). Azeret Mono is monospaced, so it is arithmetic. Walk: a long name, a long button label, Minimal, two nav
+  sections, none, 33 wide or non-Latin characters.
+- **Stop and ask the user** if either gate fails: all nine links inline at 1440 with the seeded name; and the seeded
+  name, Book Now and the menu button together at 390. Both are user calls, so neither a link nor the pill is dropped on
+  a session's own say.
+
+**JP-240.** The desktop bar's `27` top padding is deliberate (section 1): at the frame's `20` the canvas's section toolbar
+covers Book Now's label and a click opens nothing. Take the frame's value at every width, and follow Backline's route for
+its covered pill (an `INLINE_OFF` row; read it first, and what it does to the 768 click). Measure the published bar
+against the frame afterwards.
+
+## Session 4: the hero line (JP-239)
+
+Widen the header's `kicker` and `location` `in` to Lattice's layout 1 and drop their `Lattice.0` ledger rows
+(1–3 stay). The line: teal square, town in ink, act type in orange; over the name at 1440 and 768, between card and name
+at 390, where the card must then stand at the frame's height. Re-run the title's fit with the long-name stress cases and
+measure both caps. Hero stays 750.
+
+## Session 5: bio and media labels (JP-241, JP-242)
+
+**The numbered row** (this session builds it, session 6 reuses it): `EYEBROWS.Lattice`, `vm.secEyebrow` padded to three
+digits for Lattice, the number in its own span (`data-markup`), the form as a row that counts and draws nothing. Check
+that every `sectionVm` caller already passes `secNo`, and the no-page fallback prints the frame's number. Backline's and
+Headliner's output must not move.
+
+**JP-241, bio.** `KM / Bio` (field `eyebrow`, seeded from the initials; two lines at 1440, one at 390) and the foot line
+`[ 001 ] —— Structure · Bio_01` (number computed; words in `refNote`; emptied, the whole line goes). The 1440 flank
+padding that held their seats is replaced by the real rows. Frame heights: 769 × 0.82 / 939 / 1050.
+
+**JP-242, media.** `[ 002 ] —— Top tracks` (`eyebrow`) and `5 / 5 featured` (`countLabel`; the numbers computed and
+`data-markup`, as `BacklineMedia` counts them). Undo the 390 `top: 98`. Frame heights: 1057 × 0.82 / 1404 / 1422.
+
+## Session 6: the remaining eyebrows and the gallery credit (JP-243, JP-244)
+
+- **Gallery `[ 003 ] Media`:** `kicker`, seeded `Media` for Lattice's layout 1 through the table (the shared seed stays
+  empty). The literal `[ 003 ]` becomes the computed number.
+- **Repertoire `[ 004 ]`, map `[ 005 ] Shows / coverage`, pricing `[ 006 ]`:** `eyebrow`, widened to Lattice. QA notes
+  the earlier subtasks never removed the repertoire's and pricing's.
+- **Calendar and testimonials:** their words stay where they are (`heading`, `quotes.when`); the literal `007` / `009`
+  becomes the computed number. Walk: reorder, delete a section, empty an eyebrow, the layout picker's thumbnail, the
+  add composer.
+- **JP-244:** the artist's name (derived, ink) over the credit `Gallery` (`railLabel`, teal), right-aligned beside the
+  back link. No new field; the name line needs its click and focus-box verdict and a cap for a long name.
+- Heights: gallery 923 × 0.82 / 1438 / 1020; map 983 / 1351 / 1454; pricing 1032 / 1572 / 2107; repertoire 1067 / 1067 /
+  1555 (it stays short by the pager's seat while the seeded list is one page: say so).
+
+## Session 7: sweep, docs, build, QA reply
+
+- Whole-page probes at layout 1, 1440 and 768: `inline-probe` (no `--cat`), `focus-probe --prime`, `photo-probe`
+  (`--check`, `--blank`, `--drop`); `limits.mjs … --themes=5 --seeds` and `--check` (layouts 2–4 already fail 101 caps,
+  `layout-1.md`: compare, add none); `reach.mjs 5` against `fieldReach()`.
+- Full digest against `799822d`; `page-check.mjs Lattice 0`; the published tab at 1440 / 768 / 390 against the frames.
+- Docs: `CLAUDE.md` (the header-bar bullet gains Lattice; the `FIELDS` / header copy; the Lattice paragraph), `README.md`,
+  `notes/templates.md` and the section notes, `layout-1.md`'s call 1 and *Open calls* marked *reversed 2026-12-03* where
+  they are, `plans/README.md`.
+- Refresh the root `index.html` and `published.html`; the two-build digest; say what the file grew by.
+- **QA reply, in the tester's language:** per ticket, and what the build deliberately does not match (the player's title
+  and published clock, `02 — 15`, `Live Band`, the bio foot's `, UK`, nine links, Book Now at 390, and each call the
+  sessions made).
