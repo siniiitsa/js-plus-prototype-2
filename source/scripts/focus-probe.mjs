@@ -76,7 +76,12 @@ const ACCEPTED = [
   { theme: 'Headliner', cat: 'calendar', label: /^Calendar instruction text$/, why: "the prompt shows only while no day is cued, so it is not drawn, and its first words `Pick a date` are the head's `Pick a date.` (notes/calendar.md, Headliner · layout 1)" },
   { theme: 'Backline', cat: 'calendar', label: /^Calendar instruction text$/, why: "the prompt shows only while no day is cued, so it is not drawn, and its first words `Pick a date` are the head's `Pick a date, we’ll do the rest.` (notes/calendar.md, Backline · layout 1)" },
 ]
+// A field the page draws in part: its box is judged on the part that is drawn.
+const DRAWN = [
+  { theme: 'Backline', cat: 'calendar', label: /^Location$/, of: (v) => v.split(',')[0], why: 'the calendar ticket prints the town alone (JP-187)' },
+]
 let curTheme = ''
+const drawn = (cat, label, v) => DRAWN.find((l) => l.theme === curTheme && l.cat === cat && l.label.test(label || ''))?.of(v) ?? v
 const accepted = (cat, label) => ACCEPTED.find((l) => l.theme === curTheme && l.cat === cat && l.label.test(label || ''))
 const ledgered = (cat, label) => LEDGER.find((l) => l.cat === cat && l.label.test(label || ''))
 
@@ -228,7 +233,7 @@ const verdictOf = (c, r, prev, cat) => {
   if (r.focus && r.focus.sid !== cat.id) return 'FOCUSF-OTHER-SECTION'
   if (!r.box) return 'ok'
   if (!isText) return 'BOX-ON-NONTEXT'
-  const first = sq((c.value || '').split('\n')[0]).slice(0, 12)
+  const first = sq(drawn(cat.cat, c.label, c.value || '').split('\n')[0]).slice(0, 12)
   const covers = sq(r.covers)
   const wrong = !!first && !covers.includes(first) && !covers.includes('…')
   const stale = prev && JSON.stringify(prev.box) === JSON.stringify(r.box) && prev.label !== c.label

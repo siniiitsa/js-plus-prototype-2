@@ -346,9 +346,14 @@ function twinsOf(p, themeName, design) {
   }
   return out
 }
+// A seat that prints the part before the first comma: Backline's calendar ticket and its town (JP-187). Its samples are
+// read without commas, or the text past one would be missing from the seat.
+const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] } }
+const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
 // The value at length n: the text, a list whose item 0 is the text, or a list
 // of n items cut from the seed's own (cycled).
 function valueAt(p, seed, si, n, themeName, design) {
+  if (townSeat(p, themeName, design)) return samplesOf(p)[si].replace(/,/g, '').slice(0, n).replace(/\s+$/, (m) => 'x'.repeat(m.length))
   if (p.mode === 'text') return textOf(si, n, p)
   const items = seed.split(p.list).map((t) => t.trim()).filter(Boolean)
   const j = p.list === ',' ? ', ' : '\n'
@@ -748,7 +753,7 @@ async function runProbe(pg, p, t) {
       // frame's copy, so its look is the frame's), or a short value's where
       // the seed is empty or does not print.
       const sq = art ? dressArt(qBase + queryOf(p, themeName, a, seed), art) : qBase + lbx + queryOf(p, themeName, a, seed)
-      const sm = seed.trim() ? await render(pg, sq, needlesOf(p, seed), drops) : null
+      const sm = seed.trim() ? await render(pg, sq, needlesOf(p, townSeat(p, themeName, a) ? seed.split(',')[0] : seed), drops) : null
       const ref = sm?.seats.length ? sm : await at(0, p.mode === 'count' ? 1 : 7)
       // A seal's probe needs a ring at the reference; any other, a seat.
       // A seed a literal prints too seats the reference where the field itself
