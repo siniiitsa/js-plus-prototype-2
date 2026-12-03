@@ -1006,6 +1006,8 @@ export const THEMES = [
     // The page's own ground: the paper of Scheme 1's band.
     pageGround: '#EAECD7',
     display: "'TT2020 Base', 'Courier Prime', monospace",
+    // The same face with the 768 and 390 frames' baseline (backline-fonts.css, JP-177); layout 1 and the footer, narrow widths.
+    displayNarrow: "'TT2020 Base Narrow', 'Courier Prime', monospace",
     label: "'Archivo Backline', 'Archivo', sans-serif",
     ui: "'Archivo', sans-serif",
     body: "'Inter', sans-serif",

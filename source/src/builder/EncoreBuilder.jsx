@@ -425,7 +425,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     mapFg: paperOf(bg, tx),
 
     // theme typography
-    display: T.display, label: T.label, body: T.body, dls: T.dls,
+    // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
+    // with those metrics (`displayNarrow`, no other theme's). Layout 1 and the footer: the placeholder cards have no frames.
+    display: T.displayNarrow && Z.dev !== 'desktop' && d === 0 ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,

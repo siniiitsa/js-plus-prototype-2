@@ -2847,15 +2847,13 @@ function RightMenuRow({ s, menu, P, top, pillGap, pill }) {
 
 // The bar's wordmark (frames 1:5550 · 1:17372 · 1:18705): the header's Title again, lower-case TT2020 at 30 / 27 / 25 with the
 // template's dot. The size and a long name's cut are the vm's (`blNav.mark`); a cut name drops the dot with its tail. The box
-// may shrink and clips, so a name in a face the sum does not know (anything TT2020 lacks) cannot run under the pill. `lift` is
-// JP-177's: the 768 and 390 frames set this text node over its box too.
-function BacklineWordmark({ s, fit, u, dot, ink, lift }) {
+// may shrink and clips, so a name in a face the sum does not know (anything TT2020 lacks) cannot run under the pill.
+function BacklineWordmark({ s, fit, u, dot, ink }) {
   return (
     <span style={{
       flex: '0 1 auto', justifySelf: 'start', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', fontFamily: s.display, fontWeight: 400,
       paddingRight: '0.045em', // the dot's cell stands out past its tracked advance by the tracking, and the box clips
       fontSize: u(fit.size), lineHeight: 1.2, letterSpacing: BL_TRACK, textTransform: 'lowercase', color: ink,
-      position: lift ? 'relative' : undefined, top: lift ? `-${lift}em` : undefined,
     }}>
       {fit.cut ? fit.text : s.brand}
       {!fit.cut && <BacklineDot colour={dot} />}
@@ -2880,14 +2878,14 @@ function BacklineWordmark({ s, fit, u, dot, ink, lift }) {
 // stand on the frames' own spots and a longer name or more chips push them up rather than run under them. The ticket's foot is
 // `ticket.gap` over the name's box: the 96 row, the 18 under it, and what is left between ticket and row (0, 0 and 11). The next-stop line
 // is not in the stack: it hangs at y 108, under the bar, at all three widths.
-// `lift` (JP-177) raises the name alone, in its own ems: the 768 and 390 frames set the name's text node 7.94 and 3.87 px above its
-// heading box (0.0635 em of 125 and of 61), and the box, which the chips and the row are laid against, is where the build already stood.
+// The 768 and 390 frames set every typewriter line 0.0635em above its box; the narrow face does that (`s.display`, JP-177), so the
+// numbers here are the frames' boxes.
 // The two dot colours are the frames' own: the 1440 master sets it `sem/tag/7/bg` (the olive of the wash), the 768 and 390 masters the
 // mustard.
 const BACKLINE_HERO = {
-  desktop: { fw: 1440, h: 975.297, gut: 48.96, foot: 136, name: 201.6, lift: 0, ticket: { w: 460, gap: 114, title: 38, eyebrow: 13, tape: 174.8, side: 'flex-end' } },
-  tablet: { fw: 768, h: 914.4375, gut: 26.11, foot: 109, name: 125, lift: 0.0635, ticket: { w: 460, gap: 114, title: 34, eyebrow: 13, tape: 174.8, side: 'flex-start' } },
-  mobile: { fw: 390, h: 880, gut: 24, foot: 82, name: 61, lift: 0.0635, ticket: { w: 342, gap: 125, title: 31, eyebrow: 12, tape: 130, side: 'flex-start' } },
+  desktop: { fw: 1440, h: 975.297, gut: 48.96, foot: 136, name: 201.6, ticket: { w: 460, gap: 114, title: 38, eyebrow: 13, tape: 174.8, side: 'flex-end' } },
+  tablet: { fw: 768, h: 914.4375, gut: 26.11, foot: 109, name: 125, ticket: { w: 460, gap: 114, title: 34, eyebrow: 13, tape: 174.8, side: 'flex-start' } },
+  mobile: { fw: 390, h: 880, gut: 24, foot: 82, name: 61, ticket: { w: 342, gap: 125, title: 31, eyebrow: 12, tape: 130, side: 'flex-start' } },
 }
 const BL_BAR_TOP = 17     // the bar's 46 row in its 80: the pill's and the menu button's top, and the open panel's X
 const BL_STACK_GAP = 18   // the name's box over the chips, and the polaroid's row over the name's
@@ -3014,8 +3012,6 @@ function BacklineHero({ s, menu }) {
     margin: 0, fontFamily: s.display, fontWeight: 400, color: cream, textTransform: 'lowercase',
     fontSize: fitSz(s, u(P.name), s.dispXl), lineHeight: BL_NAME_LH, letterSpacing: BL_TRACK,
     overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
-    // JP-177: drawn over its box, not moved with it, so nothing else in the stack shifts.
-    position: P.lift ? 'relative' : undefined, top: P.lift ? `-${P.lift}em` : undefined,
   }
   return (
     <div style={{
@@ -3049,7 +3045,7 @@ function BacklineHero({ s, menu }) {
             : row('0px', { justifyContent: 'space-between' })),
           visibility: menu?.open ? 'hidden' : undefined, zIndex: 4,
         }}>
-          <BacklineWordmark s={s} fit={nav.mark} u={u} dot={dot} ink={cream} lift={P.lift} />
+          <BacklineWordmark s={s} fit={nav.mark} u={u} dot={dot} ink={cream} />
           {nav.links && (
             <nav style={row(u(nav.gap), nav.centre ? undefined : { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
               {s.navLinks.map((l) => (
@@ -13305,8 +13301,8 @@ function HeadlinerPricing({ s, g }) {
 // foot: the Book pill on its seat's ground and the 23-bar barcode. The deck is three columns on a 24 gap at 1440, two at 768 with the odd last card spanning both, one at 390.
 const BACKLINE_PRICING = {
   desktop: { fw: 1440, top: 112, foot: 112, side: 48.96, h2: 77.76, h2Top: 30.94, free: 1100, price: 96, priceLh: 86.4, blurbT: 22, blurbLh: 24.2, blurbB: 21.6, blurb: 22, pb: 21, cols: 3 },
-  tablet: { fw: 768, top: 90, foot: 90, side: 26.11, h2: 48, h2Top: 30.94, free: 490, price: 60, priceLh: 54, blurbT: 20.6, blurbLh: 24.2, blurbB: 23.5, blurb: 22, pb: 19.5, cols: 2 },
-  mobile: { fw: 390, top: 67, foot: 67, side: 24, h2: 38, h2Top: 30.94, free: 342, price: 38, priceLh: 34.2, blurbT: 18.73, blurbLh: 22, blurbB: 21.27, blurb: 20, pb: 20, cols: 1 },
+  tablet: { fw: 768, top: 90, foot: 90, side: 26.11, h2: 48, h2Top: 30.94, free: 490, price: 60, priceLh: 54, blurbT: 22, blurbLh: 24.2, blurbB: 22.1, blurb: 22, pb: 19.5, cols: 2 },
+  mobile: { fw: 390, top: 67, foot: 67, side: 24, h2: 38, h2Top: 30.94, free: 342, price: 38, priceLh: 34.2, blurbT: 20, blurbLh: 22, blurbB: 20, blurb: 20, pb: 20, cols: 1 },
 }
 const BL_PRICE_TURN = [-1.2, 0.8, -0.6]            // the cards' CSS turns by seat (the frames' rotate-[-1.2deg] / [0.8deg] / [-0.6deg], the emitter's own sign: the right edge of the first lifts)
 const BL_PRICE_DARK = '#38391C'                         // the first card's ground, sampled off the master's own raster (1:6385: mean of 87,024 px); the nearest scheme seat is Scheme 2's tag 3, #363719, two levels away
@@ -19941,8 +19937,8 @@ function BacklineGallery({ s, g }) {
 // (TT2020's one advance, `sectionVm`). With one page there is no pager and no seat for it (every template's rule).
 const BACKLINE_REP = {
   desktop: { fw: 1440, top: 112, minH: 1067, side: 48.96, inset: 44, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 599, colGap: 56, rowGap: 0, titleL: 52, rowT: 28, rowTs: 22, padT: 11, padB: 11, numDy: 2, gap: 12, h2: 123.84, lh: 0.9, hPad: 30.94, fitW: 938, search: 380, tapes: [153.94, 1161.23] },
-  tablet: { fw: 768, top: 90, minH: 1067, side: 26.11, inset: 33, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 297, colGap: 56, rowGap: 0, titleL: 52, rowT: 25, rowTs: 22, padT: 9.41, padB: 12.59, numDy: 3, gap: 12, h2: 77, lh: 0.955, hPad: 22.44, fitW: 349, search: 380, tapes: [110.1, 591.56] },
-  mobile: { fw: 390, top: 67, minH: 1532.94, side: 24, inset: 22, footH: 46, enc: 20, encLh: 17, encN: 2, colW: 298, colGap: 0, rowGap: 28, titleL: 35, rowT: 23, rowTs: 20, padT: 9.4, padB: 12.6, numDy: 3, gap: 24, h2: 50, lh: 0.9, hPad: 30.94, hDy: -2.5, fitW: 342, tapes: [83.94, 251.2] },
+  tablet: { fw: 768, top: 90, minH: 1067, side: 26.11, inset: 33, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 297, colGap: 56, rowGap: 0, titleL: 52, rowT: 25, rowTs: 22, padT: 11, padB: 11, numDy: 1.41, gap: 12, h2: 77, lh: 0.955, hPad: 22.44, fitW: 349, search: 380, tapes: [110.1, 591.56] },
+  mobile: { fw: 390, top: 67, minH: 1532.94, side: 24, inset: 22, footH: 46, enc: 20, encLh: 17, encN: 2, colW: 298, colGap: 0, rowGap: 28, titleL: 35, rowT: 23, rowTs: 20, padT: 11, padB: 11, numDy: 1.4, gap: 24, h2: 50, lh: 0.9, hPad: 30.94, fitW: 342, tapes: [83.94, 251.2] },
 }
 function BacklineRepertoire({ s, g }) {
   const { title, q, onQuery, active, onChip, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
@@ -19963,7 +19959,7 @@ function BacklineRepertoire({ s, g }) {
   const last = words.length > 1 ? words[words.length - 1] : ''
   const h2 = words.length ? (
     <h2 style={{
-      margin: 0, ...(P.hDy ? { position: 'relative', top: u(P.hDy) } : null), color: cream, textTransform: 'lowercase', fontFamily: s.display, fontWeight: 400, lineHeight: P.lh, letterSpacing: '-0.045em',
+      margin: 0, color: cream, textTransform: 'lowercase', fontFamily: s.display, fontWeight: 400, lineHeight: P.lh, letterSpacing: '-0.045em',
       fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.fitW)} / ${s.titleWordEms}))` : u(P.h2),
     }}>{last ? <>{lead}{' '}<span style={{ color: tail }}>{last}</span></> : words[0]}</h2>
   ) : null
@@ -23065,8 +23061,8 @@ function HeadlinerCalendar({ s, g }) {
 // height, tracking], and `clear` the foot the text keeps under it.
 const BACKLINE_CALENDAR = {
   desktop: { fw: 1440, top: 151.6, side: 48.96, cols: true, pad: 32, headTop: 32, headH: 47, month: 52, monthTop: 0, arrowTop: 2, week: 34, row: 52, day: 24, dayTop: 12, foot: 32, circle: [71, 3.1975], head: 72, headW: 651, date: 44, dateLh: 41.8, dateLines: 1, sub: 72, request: 13, pencil: [22, 167, 42, 1.32], clear: 83 },
-  tablet: { fw: 768, top: 90, side: 26.11, cols: false, pad: 24, headTop: 27, headH: 42, month: 42, monthTop: 2, arrowTop: -0.5, week: 34, row: 52, day: 24, dayTop: 10.48, foot: 27, circle: [71, 3.351], head: 48, headW: 716, date: 35, dateLh: 33.25, dateLines: 1, sub: 63, request: 13, pencil: [22, 167, 42, 1.32], clear: 83 },
-  mobile: { fw: 390, top: 67, side: 24, cols: false, pad: 16, headTop: 22, headH: 42, month: 34, monthTop: 5.5, arrowTop: -0.5, week: 34.61, row: 52.61, day: 22, dayTop: 12.1, foot: 18.34, circle: [71.61, 2.593], head: 38, headW: 342, date: 29, dateLh: 27.55, dateLines: 2, sub: 85, request: 12, pencil: [20, 154.59, 40, 1.2], clear: 80, lineW: 188 },
+  tablet: { fw: 768, top: 90, side: 26.11, cols: false, pad: 24, headTop: 27, headH: 42, month: 42, monthTop: 2, arrowTop: -0.5, week: 34, row: 52, day: 24, dayTop: 12, foot: 27, circle: [71, 3.351], head: 48, headW: 716, date: 35, dateLh: 33.25, dateLines: 1, sub: 63, request: 13, pencil: [22, 167, 42, 1.32], clear: 83 },
+  mobile: { fw: 390, top: 67, side: 24, cols: false, pad: 16, headTop: 22, headH: 42, month: 34, monthTop: 5.5, arrowTop: -0.5, week: 34.61, row: 52.61, day: 22, dayTop: 13.5, foot: 18.34, circle: [71.61, 2.593], head: 38, headW: 342, date: 29, dateLh: 27.55, dateLines: 2, sub: 85, request: 12, pencil: [20, 154.59, 40, 1.2], clear: 80, lineW: 188 },
 }
 const BL_CAL_RULE = 'rgba(35, 36, 15, 0.22)'   // the dashed rules between the weeks (the frame's literal)
 function BacklineCalendar({ s, g }) {
@@ -26631,16 +26627,16 @@ function HeadlinerMap({ s, g }) {
 // the window's squares (the current one ink) and an ink next square, space-between, at every width.
 const BACKLINE_MAP = {
   desktop: {
-    fw: 1440, top: 112, foot: 112, side: 48.96, h2: 144, lh: 0.9, hDy: 0, h2Top: 30.94, headH: 160.516, free: 1188, stampTop: 30.52, gap: 36, colGap: 39.98, cardH: 621, box: [627, 559], capH: 38,
-    nameT: 28, nameDy: 14, termsDy: 19, tape: 333.4, tg: 8, rowMin: 56, dateW: 71, dateGap: 17, pillGap: 18, monthDy: -0.98, dayT: 40, dayDy: 0, titleT: 28,
+    fw: 1440, top: 112, foot: 112, side: 48.96, h2: 144, lh: 0.9, h2Top: 30.94, headH: 160.516, free: 1188, stampTop: 30.52, gap: 36, colGap: 39.98, cardH: 621, box: [627, 559], capH: 38,
+    nameT: 28, nameDy: 14, termsDy: 19, tape: 333.4, tg: 8, rowMin: 56, dateW: 71, dateGap: 17, pillGap: 18, monthDy: -0.98, dayT: 40, titleT: 28,
   },
   tablet: {
-    fw: 768, top: 90, foot: 90, side: 26.11, h2: 89, lh: 0.9, hDy: -5.65, h2Top: 49.92, headH: 130, free: 561.77, stampTop: 0, gap: 36, bodyGap: 40.344, cardH: 591, box: [692, 530], capH: 37,
-    nameT: 25, nameDy: 14, termsDy: 18, tape: 360.7, tg: 8.375, rowMin: 48, dateW: 70, dateGap: 18, pillGap: 18, monthDy: -1, dayT: 32, dayDy: -2.03, titleT: 25,
+    fw: 768, top: 90, foot: 90, side: 26.11, h2: 89, lh: 0.9, h2Top: 49.92, headH: 130, free: 561.77, stampTop: 0, gap: 36, bodyGap: 40.344, cardH: 591, box: [692, 530], capH: 37,
+    nameT: 25, nameDy: 14, termsDy: 18, tape: 360.7, tg: 8.375, rowMin: 48, dateW: 70, dateGap: 18, pillGap: 18, monthDy: -1, dayT: 32, titleT: 25,
   },
   mobile: {
-    fw: 390, top: 67, foot: 67, side: 24, h2: 58, lh: 0.9, hDy: -3.68, h2Top: 30.94, headH: 83.125, free: 342, stamp: [271.23, 145.55], gap: 44, bodyGap: 40, cardH: 416, box: [318, 340], capH: 52,
-    nameT: 23, nameDy: 12.54, termsDy: 17, tape: 203.6, tg: 8.27, rowMin: 0, dateW: 71, dateGap: 9, pillGap: 10, monthDy: -1, dayT: 26, dayDy: -1.65, titleT: 18, dateH: 44,
+    fw: 390, top: 67, foot: 67, side: 24, h2: 58, lh: 0.9, h2Top: 30.94, headH: 83.125, free: 342, stamp: [271.23, 145.55], gap: 44, bodyGap: 40, cardH: 416, box: [318, 340], capH: 52,
+    nameT: 23, nameDy: 14, termsDy: 17, tape: 203.6, tg: 8.27, rowMin: 0, dateW: 71, dateGap: 9, pillGap: 10, monthDy: -1, dayT: 26, titleT: 18, dateH: 44,
   },
 }
 // The tickets' CSS turns by the gig's place in the whole list (the frames' five rows, Figma's rotation negated).
@@ -26670,7 +26666,7 @@ function BacklineMap({ s, g }) {
 
   const h2 = String(s.title || '').trim() ? (
     <h2 style={{
-      margin: 0, minWidth: 0, maxWidth: u(P.free), ...(P.hDy ? { position: 'relative', top: u(P.hDy) } : null), color: ink, textTransform: 'lowercase', lineHeight: P.lh,
+      margin: 0, minWidth: 0, maxWidth: u(P.free), color: ink, textTransform: 'lowercase', lineHeight: P.lh,
       ...display(s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.free)} / ${s.titleWordEms}))` : u(P.h2)),
     }}>{s.title}</h2>
   ) : null
@@ -26738,7 +26734,7 @@ function BacklineMap({ s, g }) {
               {/* the frame's dotted rule: a 1 px line in 2 px dashes on a 2 px gap, which a CSS dashed border (3 px on 3) cannot draw */}
               <span aria-hidden style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 1, backgroundImage: `repeating-linear-gradient(to bottom, ${ink} 0 ${u(1.8)}, transparent ${u(1.8)} ${u(3.6)})` }} />
               <div style={label(u(12), { lineHeight: u(13.8), height: u(13.7), position: 'relative', top: u(P.monthDy), color: ink })}>{gig.month}</div>
-              <div style={display(u(P.dayT), { lineHeight: 0.95, position: 'relative', top: u(P.dayDy), color: ink })}>{gig.day}</div>
+              <div style={display(u(P.dayT), { lineHeight: 0.95, color: ink })}>{gig.day}</div>
             </div>
             <div style={col(u(4), { flex: '1 1 0', minWidth: 0 })}>
               <div style={display(u(P.titleT), { lineHeight: 1, color: ink, overflowWrap: 'anywhere' })}>{gig.venue}</div>
@@ -31136,14 +31132,14 @@ function HeadlinerTestimonials({ s, g }) {
 // under a torn paper head, holding one taped paper card turned -1 degree: the date line, the quote in TT2020 with its last two words olive, the two notched pills
 // (the attribution: the frames draw no byline line) and a round stamp: the section's `rating` inside two rings with a phrase and a star above and below (`vm.testiRing`, JP-188); two 46 squares page it. A box that centres its content in
 // a 730 minimum, so a longer review grows the section. `fw` the frame, `side` the arrows' gutter, `card` the card's width, `quote` the type and `measure` its box
-// (the card less its padding), `rise` the narrow masters' quote text standing above its box, `tape` each tape's centre in from its side, and `stampX` / `stampY`
+// (the card less its padding), `tape` each tape's centre in from its side, and `stampX` / `stampY`
 // the stamp's centre in from the card's right and up from its foot (inside the card at 1440, over its foot on the narrow ones, as the masters draw it).
 // `pills` is the widest the centred pill row may be without reaching the stamp's letters (they run 40 out from its centre, the pills' foot standing 40
 // above the card's): a longer pair wraps there instead of printing across them.
 const BACKLINE_TESTI = {
-  desktop: { fw: 1440, side: 48.96, card: 980, quote: 66.24, measure: 868, rise: 0, tape: 177.6, stampX: 84, stampY: 83, pills: 736 },
-  tablet: { fw: 768, side: 26.11, card: 544, quote: 48, measure: 460, rise: 3.05, tape: 125.26, stampX: 42, stampY: 5, pills: 420 },
-  mobile: { fw: 390, side: 24, card: 342, quote: 38, measure: 286, rise: 2.41, tape: 101.03, stampX: 46, stampY: 9, pills: 198 },
+  desktop: { fw: 1440, side: 48.96, card: 980, quote: 66.24, measure: 868, tape: 177.6, stampX: 84, stampY: 83, pills: 736 },
+  tablet: { fw: 768, side: 26.11, card: 544, quote: 48, measure: 460, tape: 125.26, stampX: 42, stampY: 5, pills: 420 },
+  mobile: { fw: 390, side: 24, card: 342, quote: 38, measure: 286, tape: 101.03, stampX: 46, stampY: 9, pills: 198 },
 }
 // TT2020's advance in ems at the quote's -0.045em (`ttEms`, data.js). The face is monospaced, so a greedy wrap by character count is the browser's own, and the
 // length of the quote's last line is known without measuring: a hyphen or a dash is a break too, as in the browser.
@@ -31204,7 +31200,7 @@ function BacklineTestimonials({ s, g }) {
         {!!text && (
           <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.quote), marginBottom: clear ? u(clear) : undefined }}>
             <p style={{
-              margin: 0, position: 'relative', top: u(-P.rise), fontFamily: s.display, fontWeight: 400, lineHeight: 1, letterSpacing: '-0.045em', textTransform: 'lowercase', textAlign: 'center', color: ink,
+              margin: 0, fontFamily: s.display, fontWeight: 400, lineHeight: 1, letterSpacing: '-0.045em', textTransform: 'lowercase', textAlign: 'center', color: ink,
               overflowWrap: 'break-word', fontSize: r.wordEms ? `min(1em, calc(100cqi / ${r.wordEms}))` : '1em',
             }}>{lead}{!!m && <><span style={{ color: green }}>{m[2]}</span>{m[3]}</>}</p>
           </div>
@@ -38023,9 +38019,9 @@ function HeadlinerFooter({ s }) {
 // the page content, and the root bleeds through the published tab's surplus so the grain and the tear reach the window's edges. The seam is
 // Lime's restated: `extLink` / `navHref` per link row, the pill on `bookTo` (no self-exclusion filter) and dropped with its label.
 const BACKLINE_FOOTER = {
-  desktop: { fw: 1440, gut: 48.96, top: 80, name: 48, nameRise: 0, textRise: 0, leftW: 426.016, linksW: 540.516, cols: 3 },
-  tablet: { fw: 768, gut: 26.11, top: 64, name: 38, nameRise: 2.41, textRise: 1.08, linksW: 341.891, cols: 2 },
-  mobile: { fw: 390, gut: 24, top: 48, name: 32, nameRise: 2.03, textRise: 1.08, cols: 2 },
+  desktop: { fw: 1440, gut: 48.96, top: 80, name: 48, leftW: 426.016, linksW: 540.516, cols: 3 },
+  tablet: { fw: 768, gut: 26.11, top: 64, name: 38, linksW: 341.891, cols: 2 },
+  mobile: { fw: 390, gut: 24, top: 48, name: 32, cols: 2 },
 }
 function BacklineFooter({ s }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
@@ -38056,13 +38052,13 @@ function BacklineFooter({ s }) {
   const name = !!title && (
     <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.name) }}>
       <span style={{
-        display: 'block', position: 'relative', top: u(-P.nameRise), fontFamily: s.display, fontWeight: 400, lineHeight: 1, letterSpacing: '-0.045em', textTransform: 'lowercase', color: cream,
+        display: 'block', fontFamily: s.display, fontWeight: 400, lineHeight: 1, letterSpacing: '-0.045em', textTransform: 'lowercase', color: cream,
         fontSize: s.footerWordEms ? `min(1em, calc(100cqi / ${s.footerWordEms}))` : '1em', overflowWrap: 'break-word',
       }}>{title.slice(0, cut)}<span style={{ whiteSpace: 'nowrap' }}>{title.slice(cut)}<span style={{ color: mustard }}>.</span></span></span>
     </div>
   )
   const tagline = !!s.footerStatement && (
-    <p style={type({ margin: 0, position: 'relative', top: u(-P.textRise), lineHeight: u(25.5), whiteSpace: 'pre-wrap', overflowWrap: 'break-word' })}>{s.footerStatement}</p>
+    <p style={type({ margin: 0, lineHeight: u(25.5), whiteSpace: 'pre-wrap', overflowWrap: 'break-word' })}>{s.footerStatement}</p>
   )
   const left = (
     <div style={col(u(20), { minWidth: 0 })}>{name}{tagline}</div>
@@ -38134,9 +38130,9 @@ function BacklineFooter({ s }) {
     ? { ref: sendRef, href: sign.href, onClick: () => setRefusal('') }
     : { ref: sendRef, role: 'button', tabIndex: 0, onClick: refuse, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') refuse(e) } }
   // No box but its underline, 1 px of cream; a refused one is mustard, with a 1 px inset making 2, so the 46 holds (BacklineForm's mark).
-  // The bottom padding stands the text where the frames set the hint: above the box's middle, a little further on the narrow frames.
+  // The bottom padding stands the text where the frames set the hint, above the box's middle.
   const emailBox = (extra) => type({
-    boxSizing: 'border-box', width: '100%', minWidth: 0, height: u(46), margin: 0, padding: `0 ${u(2)} ${u(6 + 2 * P.textRise)}`, outline: 'none', borderRadius: 0, border: 'none',
+    boxSizing: 'border-box', width: '100%', minWidth: 0, height: u(46), margin: 0, padding: `0 ${u(2)} ${u(6)}`, outline: 'none', borderRadius: 0, border: 'none',
     borderBottom: `1px solid ${refusal ? mustard : cream}`, boxShadow: refusal ? `inset 0 -1px 0 ${mustard}` : undefined, background: 'transparent', ...extra,
   })
   const guestList = !!guest && (
