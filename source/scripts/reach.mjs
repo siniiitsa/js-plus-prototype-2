@@ -39,6 +39,19 @@ const PROBES = [
   { name: 'header.showTags=hide', cats: ['header'], param: 'cj', value: { showTags: 'hide' } },
   // Backline's layout-1 next-stop line (JP-175), and the artist photo, which its polaroid draws (JP-176).
   { name: 'header.nextStop', cats: ['header'], param: 'cj', value: { nextStop: Z } },
+  // Paperback's layout-1 script notes, the ring's words and the bio's eyebrow and reference chips (QA round 1, session 3: JP-213 / 214 / 215 / 233 / 234).
+  { name: 'header.bookingNote', cats: ['header'], param: 'cj', value: { bookingNote: Z } },
+  ...['eyebrow', 'meNote', 'refNo', 'refLabel'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-1 media and repertoire scripts, the counter's word and the discs' ring words (QA round 1, session 4: JP-217 / 218 / 219 / 233 / 235).
+  ...['eyebrow', 'countLabel', 'ringText'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['eyebrow', 'ringText'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-1 gallery kicker and credit, the map's two scripts and the sold-out word, pricing's script and the badge's ring (QA round 1, session 5: JP-221 / 222 / 224 / 233 / 236).
+  ...['kicker', 'railLabel'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['eyebrow', 'turfLabel', 'soldLabel'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['eyebrow', 'badgeRing'].map((k) => ({ name: `pricing.${k}`, cats: ['pricing'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-1 calendar notes and the testimonials disc's ring words (QA round 1, session 6: JP-225 / 226).
+  ...['footNote', 'tileNote'].map((k) => ({ name: `calendar.${k}`, cats: ['calendar'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'testimonials.ringText', cats: ['testimonials'], param: 'cj', value: { ringText: 'ZZ' } },
   { name: 'header.avatar', cats: ['header'], param: 'cj', value: { avatar: 'https://example.test/zz.jpg' } },
   // Backline's layout-1 release ticket (2026-11-27).
   { name: 'header.showRelease=hide', cats: ['header'], param: 'cj', value: { showRelease: 'hide' } },
@@ -181,7 +194,9 @@ const PROBES = [
   // list's seat, so `footer.cta` is probed with the sign-up button emptied.
   ...['exploreLabel', 'moreLabel', 'socialLabel', 'guestLabel', 'guestPlaceholder', 'guestCta'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'footer.socials', cats: ['footer'], param: 'cj', value: { socials: [{ label: 'ZZ', url: '' }] } },
-  { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '' }, value: { guestCta: '', cta: 'ZZ' } },
+  // Paperback's layout-1 footer guest list (JP-227): the same seat, so `footer.cta` is probed with Backline's sign-up button and Paperback's both emptied.
+  ...['guestHeading', 'guestEmailLabel', 'guestButton'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '', guestButton: '' }, value: { guestCta: '', guestButton: '', cta: 'ZZ' } },
   { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },
     value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: true }] } },

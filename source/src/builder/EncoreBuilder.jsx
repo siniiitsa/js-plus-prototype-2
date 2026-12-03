@@ -41,7 +41,7 @@ import {
   audioProblem, audioSizeText, readAudio, verifyAudio,
 } from './audioFiles.js'
 import {
-  THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TRACKS, TAGS, TAG_LABELS, HERO_CTA, BIO_CREDIT, BIO_CTA,
+  THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TAGS, HERO_CTA, BIO_CREDIT, BIO_CTA,
   FACE_TITLE, FACE_BODY, BIO_TAG,
   BIO_SINCE_LABEL, BIO_ROLE_LABEL, BIO_BASE_LABEL, BIO_ABOUT_LABEL,
   FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat,
@@ -58,6 +58,7 @@ import {
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
+  BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
@@ -975,7 +976,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // "DJ · Live Act · Manchester, UK", composed here so an emptied half drops
   // with its separator rather than leaving a bare " · ".
   vm.roleLine = [vm.kicker, vm.location].filter(Boolean).join(' · ')
-  vm.cta1 = cv('cta1', 'Book Now')
+  vm.cta1 = cv('cta1', cta1Seed(T.name, d))
   vm.cta2 = cv('cta2', 'Listen')
   // JP-037 — layout 2's hero pill. Uncased, the footer pill's rule.
   vm.heroCta = cv('heroCta', HERO_CTA)
@@ -1015,6 +1016,29 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // …and its calendar ticket (JP-187) and the phrases round its review stamp (JP-188).
   vm.calTicket = cat === 'calendar' ? frameWords(CAL_TICKET_BACKLINE) : null
   vm.testiRing = cat === 'testimonials' ? frameWords(RING_BACKLINE) : null
+  // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
+  // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
+  vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
+  vm.bioEyebrow = cat === 'bio' ? String(cv('eyebrow', bioEyebrowOf(artistName))).trim() : ''
+  vm.meNote = cat === 'bio' ? String(cv('meNote', ME_NOTE_PAPERBACK)).trim() : ''
+  vm.paperRef = cat === 'bio' ? frameWords(REF_PAPERBACK) : null
+  // Paperback's layout-1 media scripts and ring (JP-233 `Top tracks`, JP-235 `featured`, JP-217) and the repertoire's (JP-218, JP-219; session 4): the
+  // same shape, uncased and '' (not drawn) when emptied. The counter's numbers are BacklineMedia's kind, composed where it draws; only the word is a field.
+  vm.mediaEyebrow = cat === 'media' ? String(cv('eyebrow', MEDIA_EYEBROW_PAPERBACK)).trim() : ''
+  vm.mediaCountWord = cat === 'media' ? String(cv('countLabel', MEDIA_COUNT_PAPERBACK)).trim() : ''
+  vm.mediaRing = cat === 'media' ? String(cv('ringText', MEDIA_RING_PAPERBACK)).trim() : ''
+  vm.repEyebrow = cat === 'repertoire' ? String(cv('eyebrow', REP_EYEBROW_PAPERBACK)).trim() : ''
+  vm.repRing = cat === 'repertoire' ? String(cv('ringText', REP_RING_PAPERBACK)).trim() : ''
+  // Paperback's layout-1 map scripts (JP-233 `Shows / coverage`, JP-221 `home turf`) and pricing's (JP-233 `Pricing`) and its badge's ring (JP-224;
+  // session 5): the same shape, uncased and '' (not drawn) when emptied. The sold-out pill's word is `vm.mapWords.soldLabel`, Backline's key.
+  vm.mapEyebrow = cat === 'map' ? String(cv('eyebrow', MAP_EYEBROW_PAPERBACK)).trim() : ''
+  vm.mapTurf = cat === 'map' ? String(cv('turfLabel', MAP_TURF_PAPERBACK)).trim() : ''
+  vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', PRICING_EYEBROW_PAPERBACK)).trim() : ''
+  vm.priceRing = cat === 'pricing' ? String(cv('badgeRing', PRICING_RING_PAPERBACK)).trim() : ''
+  // Paperback's layout-1 calendar scripts (JP-225), testimonials ring (JP-226; session 6): the same shape, uncased and '' (not drawn) when emptied.
+  vm.calFootNote = cat === 'calendar' ? String(cv('footNote', CAL_FOOT_NOTE_PAPERBACK)).trim() : ''
+  vm.calTileNote = cat === 'calendar' ? String(cv('tileNote', CAL_TILE_NOTE_PAPERBACK)).trim() : ''
+  vm.testiRingWords = cat === 'testimonials' ? String(cv('ringText', TESTI_RING_PAPERBACK)).trim() : ''
   // The header's badge has three states (header-nav ticket, 2026-11-11): its own
   // `badgeMode`, which folds onto the two things every reader already asks —
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
@@ -1034,6 +1058,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.badgeText = c.badgeText !== undefined ? c.badgeText
     // Headliner's layout-1 ring holds a numeral, not the name (fieldSeed mirrors it): the frame's until typed over (JP-212).
     : T.name === 'Headliner' && cat === 'header' && d === 0 ? HERO_NUMERAL_HEADLINER
+    // Paperback's layout-1 vinyl rings the frame's words, not the name (JP-213; fieldSeed mirrors it).
+    : T.name === 'Paperback' && cat === 'header' && d === 0 ? BADGE_PAPERBACK
     : clamp ? clampCapped(name, sealCap(cat, theme.name, d)) : name
   vm.navMode = cv('navMode', cat === 'header' ? navModeDefault(T.name, d) : 'sections')
   vm.align = cv('align', 'left')
@@ -1276,7 +1302,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // index, wrapping. `showTags` travels with them, and an emptied list hides
   // the row as Hide does: every reader of it is a chip-row gate, and a row of
   // none would still spend its gap and padding.
-  const tagList = songTags(own.tags !== undefined ? own.tags : TAG_LABELS)
+  const tagList = songTags(own.tags !== undefined ? own.tags : tagLabelsSeed(T.name, d))
   vm.tagChips = tagList.map((t, i) => ({ label: cased(t), ...vm.chips[i % vm.chips.length] }))
   vm.showTags = tagList.length && own.showTags !== 'hide' ? 'show' : 'hide'
 
@@ -1404,7 +1430,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
                img: t?.image ?? null, src: uploadedAudio(t) || extUrl(t?.audio ?? '', true) || null }
     })
   } else {
-    vm.tracks = TRACKS.map(([name, dur, rel], i) => ({
+    vm.tracks = tracksSeed(T.name, d).map(([name, dur, rel], i) => ({
       row: i, n: '0' + (i + 1), name: cased(name), dur, sub: `${rel} · ${dur}`, rel, byline: byline(rel),
       img: seedArt[i] ?? null, src: TRACK_AUDIO[i] ?? null,
     }))
@@ -1416,8 +1442,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // "absent" alone: the first rename or photo stores the whole list, and the card would
   // jump to track one under the artist's hands. A list with every title replaced rests
   // on track one. `Media` reads it while the visitor has chosen nothing.
-  const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === TRACKS[i]?.[0])
-  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Headliner') && d === 0 && sampleList ? 1 : 0
+  const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === tracksSeed(T.name, d)[i]?.[0])
+  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner') && d === 0 && sampleList ? 1 : 0
 
   // video — the artist's YouTube links, which layouts 2 and 4 both play
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
@@ -1641,7 +1667,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // so a lit tab never hides one (JP-186, user call, 2026-11-27, amending JP-089 for
   // Backline; JP-209 for Headliner).
   const restTag = vm.tierChips[0]?.tag.toLowerCase()
-  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Headliner') && d === 0 && vm.tierChips.length > 1
+  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner') && d === 0 && vm.tierChips.length > 1
     && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
@@ -1905,13 +1931,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // uncased; emptied, the row goes. The heading is the caption's, at every width.
   // JP-120 (gallery) prints it as layout 1's credit line too, under the name.
   // Backline's layout 1 draws the credit line as the turned `Contact sheet` stamp, so that is its seed there (the frame's word, uncased).
-  vm.galRailLabel = cv('railLabel', d === 0 && T.name === 'Backline' ? GALLERY_RAIL_LABEL_BACKLINE : GALLERY_RAIL_LABEL)
+  // Paperback's layout 1 draws the frame's `Kai Mercer gallery`, composed off the artist's name (JP-236, session 5).
+  vm.galRailLabel = cv('railLabel', d === 0 && T.name === 'Backline' ? GALLERY_RAIL_LABEL_BACKLINE : d === 0 && T.name === 'Paperback' ? galleryCreditOf(artistName) : GALLERY_RAIL_LABEL)
   // JP-120 (gallery), user call, 2026-10-08 — layout 1's eyebrow (layout 4's
   // too) and its back link, the frames' words, uncased. An emptied kicker is
   // not drawn; the back link is a control that stands whatever it says, so
   // emptied, it reads its seed again (venueCta's rule), as the open source
   // row's label below does.
-  vm.galKicker = cv('kicker', GALLERY_KICKER)
+  vm.galKicker = cv('kicker', d === 0 && T.name === 'Paperback' ? GALLERY_KICKER_PAPERBACK : GALLERY_KICKER)
   vm.galBackLabel = String(cv('backLabel', GALLERY_BACK_LABEL)).trim() || GALLERY_BACK_LABEL
   // Tag order per the Figma gallery frame: Gallery/YouTube/Instagram/TikTok
   // tiles read accent-red, olive, purple, yellow — tags 1, 3, 0, 2 in Retro.
@@ -1928,7 +1955,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.gallerySources = GALLERY_SOURCES.map((g, i) => {
     const cbg = T.tags[[1, 3, 0, 2][i] % T.tags.length]
     return {
-      label: i === 0 ? String(cv('sourceLabel', g.l)).trim() || g.l : cased(g.l),
+      label: i === 0 ? String(cv('sourceLabel', g.l)).trim() || g.l
+        : cased(T.name === 'Paperback' && d === 0 ? GALLERY_SOURCE_LABELS_PAPERBACK[g.k] ?? g.l : g.l),
       bg: cbg, fg: contrast(cbg), ink: legible(cbg), on: i === 0,
       url: g.k ? extUrl(cv(g.k, '')) : '',
       // A YouTube video or playlist plays in the viewer instead of leaving the
@@ -2701,7 +2729,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // footer's pill on Pop — a picture that moved, on a change that was
   // only meant to hand the artist a field for a default they already had.
   vm.footerCta = cv('cta', 'Book Now')
-  vm.footerCredit = FOOTER_CREDIT
+  vm.footerCredit = T.name === 'Paperback' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
   // Backline's layout-1 footer (JP-189, JP-190) and Headliner's (JP-210, JP-211): the column heads, the Social column and the guest
   // list, which are uncased and the two blocks' alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
   if ((T.name === 'Backline' || T.name === 'Headliner') && cat === 'footer') {
@@ -2725,6 +2753,25 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       return {
         href: enquiryMailto(to, {
           subject: guest.guestLabel || seeds.guestLabel,
+          fields: [{ label: FORM_EMAIL_LABEL, value: emailAddr(value) }],
+        }),
+        error: '',
+      }
+    }
+  }
+
+  // Paperback's layout-1 footer guest list (JP-227, session 6), Backline's recipe (JP-190) with its own words: mailed to the page's one enquiry address; with none,
+  // or with the button emptied, there is no list and the Book pill keeps its seat. An emptied heading, box label or hint is not drawn and keeps the list.
+  if (T.name === 'Paperback' && cat === 'footer') {
+    const guest = frameWords(GUEST_PAPERBACK)
+    const to = emailAddr(email)
+    vm.footerGuest = to && guest.guestButton ? guest : null
+    vm.footMailto = (value) => {
+      const check = enquiryErrors([{ kind: 'email' }], [value])
+      if (check.any) return { href: '', error: check.m[0] }
+      return {
+        href: enquiryMailto(to, {
+          subject: guest.guestHeading || GUEST_PAPERBACK.guestHeading,
           fields: [{ label: FORM_EMAIL_LABEL, value: emailAddr(value) }],
         }),
         error: '',
@@ -7163,7 +7210,7 @@ function repeaterRows(sec, k, themeName) {
       // and sound files included, so nothing the user could see — or hear —
       // disappears the moment they rename track one.
       const art = defaultTrackArt(sec.cat, themeName) ?? []
-      return TRACKS.map(([name, dur, rel], i) => ({
+      return tracksSeed(themeName, design).map(([name, dur, rel], i) => ({
         title: name, sub: `${rel} · ${dur}`, image: art[i] ?? null, audio: TRACK_AUDIO[i] ?? '',
       }))
     }
@@ -8307,6 +8354,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
       x: b.x, y: b.y, w: b.w, h: b.h, tf: b.tf, caret: tone, at,
       css: {
         fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle,
+        fontVariationSettings: cs.fontVariationSettings,
         lineHeight: `${b.lh}px`, letterSpacing: cs.letterSpacing, textTransform: cs.textTransform,
         textAlign: cs.textAlign, whiteSpace: cs.whiteSpace, textWrap: cs.textWrap, overflowWrap: cs.overflowWrap,
         wordBreak: cs.wordBreak, textIndent: '0px',

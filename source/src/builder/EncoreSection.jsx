@@ -2154,6 +2154,22 @@ function LatticeHero({ s, menu }) {
   )
 }
 
+// Bricolage's optical size at the FRAME's size (JP-229, QA round 1). The face's `opsz` axis (12..96) is live and
+// `font-optical-sizing: auto` sets it to the used px, which at desktop is the frame's size x ~0.82 (the 1180 canvas
+// draws the 1440 frame, and the published tab's `zoom` does not raise it): a 95 px head took opsz 78 where the frame's
+// own 1:1 render takes 95, and set 2.5 % wider (+15 px). The frames' text boxes are the 1:1 auto render (not the
+// `opsz: 14` Figma reports, which would be 12 % wider). So at desktop the axis is pinned to the frame's px, read off the
+// first `cqw` length in `size` (`u()`'s, 100 cqw = the 1440 frame): a fitted `min(u(h2), room / ems)` takes the frame's
+// size, and a container sets it once for the span that fits inside it (the property inherits). Tablet and mobile draw the
+// frame 1:1, so auto is already right and they get none.
+const PAPER_FW = 1440
+const paperOpsz = (s, size) => {
+  if (s.mob || s.narrow) return null
+  const m = /(\d+(?:\.\d+)?)cqw/.exec(String(size))
+  if (!m) return null
+  return { fontVariationSettings: `'opsz' ${+Math.min(96, Math.max(12, (+m[1] * PAPER_FW) / 100)).toFixed(2)}` }
+}
+
 // Paperback's split pill (Batch 2 file, 1:2391): a label box and, three apart, a separate arrow
 // square, both `sem/active/bg` at radius/control 8 and 48 tall, the label in Figtree Bold 16 at
 // -0.01em. `u` turns a frame px into a CSS length, so the hero (a container: cqw) and the open
@@ -2199,15 +2215,21 @@ function PaperbackBurger({ color, menu, u }) {
 }
 
 // The hero's vinyl sticker (1:2366 · 1:10955): a 150 box turned -8 degrees holding a white disc
-// (147.75, 2.25 ring), a ring (77.25) and the 39px vinyl; at 768 the artist's name runs twice round
-// the band between them (12.75 Figtree Bold, capitals, the frame's NOW BOOKING / WEDDINGS / CLUBS
-// is the name by the seal rule), and the ring turns under `badgeSpin`. The 1440 frame leaves
-// the band empty and the 390 one draws no sticker; the ring is drawn at 1440 as well (a call, so the
-// Corner badge text field and its three states act at both widths the sticker stands at).
+// (147.75, 2.25 ring), a ring (77.25) and the 39px vinyl. At 768 alone the frame sets words round the band between
+// them (12.75 Figtree Bold, capitals, tracked .3em, `NOW BOOKING • WEDDINGS • CLUBS •`: the Corner badge text field,
+// seeded with those words since QA round 1, JP-213) and the ring turns under `badgeSpin`; the 1440 frame leaves the
+// band empty (a plain disc) and the 390 one draws no sticker. The frame places each glyph on a 56.2 baseline radius from
+// 9 o'clock round clockwise, the closing bullet and a gap ending the circle; here one textPath on a 56.6 circle with its
+// length set to the circumference does the same (the glyph angles were read back against the frame's: all 26 within
+// 0.7 degrees once the text is turned back 1.6). The typed separators (a middle dot) are the frame's bullets, and
+// `data-fit` states the arc plus the 7.5 the frame's own string overruns it by (362.4 set straight on a 355.6 circle, which
+// textLength squeezes back, 0.2 px a gap) for limits.mjs, which compares the unsqueezed tracked width with it: that is the
+// field's cap (the seed's 30 characters just fit; a 31st does not).
 function PaperbackVinyl({ s, ring }) {
   const id = useId().replace(/:/g, '')
   const R = 56.6
-  const name = (s.badgeText || '').toUpperCase()
+  const arc = 2 * Math.PI * R
+  const name = (s.badgeText || '').toUpperCase().replace(/\s*[·•]\s*/g, ' • ').trim()
   // One svg, the disc, the ring and the vinyl inside it: the builder's seal rule opens the badge-text
   // box off the outermost svg, so a click on the vinyl in the middle is the seal's as well.
   return (
@@ -2217,13 +2239,36 @@ function PaperbackVinyl({ s, ring }) {
       {ring && name && (
         <g className={s.badgeSpin ? 'seal-spin' : undefined} style={{ transformOrigin: '75px 75px' }}>
           <defs><path id={id} d={`M${75 - R} 75a${R} ${R} 0 1 1 ${2 * R} 0a${R} ${R} 0 1 1 ${-2 * R} 0`} /></defs>
-          <text fill={s.tx} fontFamily={s.label} fontWeight="700" fontSize="12.75" textLength={2 * Math.PI * R - 1} lengthAdjust="spacing">
-            <textPath href={`#${id}`}>{`${name} • ${name} •`}</textPath>
+          <text data-fit={(arc + 7.5).toFixed(1)} fill={s.tx} fontFamily={s.label} fontWeight="700" fontSize="12.75" letterSpacing="0.3em"
+            textLength={arc - 0.5} lengthAdjust="spacing" transform="rotate(-1.6 75 75)">
+            <textPath href={`#${id}`}>{`${name} •`}</textPath>
           </text>
         </g>
       )}
       <PaperbackArt name="vinylMini" x="55.5" y="55.5" width="39" height="39" />
     </svg>
+  )
+}
+
+// The ring words on the media's and the repertoire's discs (QA round 1, session 4, JP-217 / 219; frames 1:11187 / 1:11325 at 768, the same at 390):
+// the hero vinyl's recipe at the disc's scale. The frame places each glyph on a baseline radius `R` (the hero's 56.6 of its 150 box, so 0.377 of the
+// disc) from about 9 o'clock round clockwise, the closing bullet and a gap ending the circle; one textPath on a circle of that radius with its
+// length set to the circumference does the same, turned `rot` back so the glyph angles meet the frame's (read back in screen space, all ancestor turns
+// counted: `plans/paperback/qa-fixes.md`, session 4). The typed separators (a middle dot) are the frame's bullets, the words are uppercase here, not in
+// the seed, and `data-fit` states the arc plus `over`, what the frame's own string overruns it by (textLength squeezes that back) for limits.mjs.
+function PaperbackRing({ cx, cy, R, size, color, face, words, rot, over }) {
+  const id = useId().replace(/:/g, '')
+  const arc = 2 * Math.PI * R
+  const name = String(words || '').toUpperCase().replace(/\s*[·•]\s*/g, ' • ').trim()
+  if (!name) return null
+  return (
+    <g>
+      <defs><path id={id} d={`M${cx - R} ${cy}a${R} ${R} 0 1 1 ${2 * R} 0a${R} ${R} 0 1 1 ${-2 * R} 0`} /></defs>
+      <text data-fit={(arc + over).toFixed(1)} fill={color} fontFamily={face} fontWeight="700" fontSize={size} letterSpacing="0.3em"
+        textLength={arc - 0.5} lengthAdjust="spacing" transform={`rotate(${rot} ${cx} ${cy})`}>
+        <textPath href={`#${id}`}>{`${name} •`}</textPath>
+      </text>
+    </g>
   )
 }
 
@@ -2248,11 +2293,14 @@ const PAPER_WHITE = '#FFFFFF'
 const PAPER_HERO = {
   desktop: {
     fw: 1440, gut: 48.96, barTop: 18, foot: 72, indent: 184, titleW: 640, stroke: 6.34, under: 0.844, kmSize: 46,
-    box: [1137, 376], card: { L: 0, w: 450, h: 560 }, tape: [225, 0], km: [935, 169], vinyl: [897, 421], ring: true, avatar: [129, 550],
+    box: [1137, 376], card: { L: 0, w: 450, h: 560 }, tape: [225, 0], km: [935, 169], vinyl: [897, 421], ring: false, avatar: [129, 550],
+    // the script note (1:2336): its 155 x 32 box's centre in the frame, then the size and line height
+    note: [1314.5, 666, 155, 32, 34, 32.3],
   },
   tablet: {
     fw: 768, gut: 26.11, barTop: 18, foot: 58, indent: 184, titleW: 531.7, stroke: 5.04, under: 0.857, kmSize: 37,
     box: [465, 376], card: { L: 121.54, w: 328.459, h: 408.749 }, tape: [288.8, 2.06], km: [362.4, 168], vinyl: [319.05, 349.7], ring: true, avatar: [106.1, 564],
+    note: [649, 667.5, 142, 29, 31, 29.45],
   },
   mobile: {
     fw: 390, gut: 24, barTop: 18, foot: 43, indent: 0, titleW: 342, stroke: 4.13, under: 0.898,
@@ -2307,7 +2355,7 @@ function PaperbackHero({ s, menu }) {
           <span aria-hidden style={{
             ...at(P.km[0], P.km[1], 126, 126), boxSizing: 'border-box', borderRadius: '50%', border: `${u(3)} solid ${PAPER_WHITE}`, background: s.ac,
             ...row('0px', { justifyContent: 'center' }), color: PAPER_WHITE, transform: 'rotate(-12deg)',
-            fontFamily: s.display, fontWeight: 800, fontSize: u(P.kmSize), letterSpacing: '-0.035em', lineHeight: 1,
+            fontFamily: s.display, fontWeight: 800, fontSize: u(P.kmSize), letterSpacing: '-0.035em', lineHeight: 1, ...paperOpsz(s, u(P.kmSize)),
           }}>{s.initials}</span>
         )}
 
@@ -2318,7 +2366,7 @@ function PaperbackHero({ s, menu }) {
           <div style={{ paddingLeft: u(P.indent) }}>
             <h1 style={{
               margin: 0, maxWidth: u(P.titleW), fontFamily: s.display, fontWeight: 800, color: ink,
-              fontSize: fitSz(s, u(s.mob ? 55 : s.narrow ? 86 : 138.24), s.dispXl), lineHeight: 0.8, letterSpacing: '-0.035em',
+              fontSize: fitSz(s, u(s.mob ? 55 : s.narrow ? 86 : 138.24), s.dispXl), lineHeight: 0.8, letterSpacing: '-0.035em', ...paperOpsz(s, u(138.24)),
               overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
             }}>
               {words.length > 0 && `${words.join(' ')} `}
@@ -2357,6 +2405,15 @@ function PaperbackHero({ s, menu }) {
           <div style={at(P.vinyl[0], P.vinyl[1], 150, 150)}>
             <PaperbackVinyl s={s} ring={P.ring} />
           </div>
+        )}
+
+        {/* the script note right of the photo card (1:2336 · 1:10925): one line turned -8 about the frame box's centre; it wraps only past a fifth wider than the frame's box */}
+        {P.note && s.bookingNote && (
+          <p style={{
+            position: 'absolute', margin: 0, left: u(P.note[0]), top: u(P.note[1]), width: 'max-content', maxWidth: u(P.note[2] * 1.2), textAlign: 'center',
+            transform: 'translate(-50%, -50%) rotate(-8deg)', fontFamily: s.script, fontWeight: 700, fontSize: u(P.note[4]),
+            lineHeight: u(P.note[5]), letterSpacing: '-0.01em', color: s.text3, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+          }}>{s.bookingNote}</p>
         )}
 
         <div style={{
@@ -5297,20 +5354,25 @@ function LatticeBio({ s }) {
 // Drawn: the blob, the portrait on a 411 x 600 card (6 keyline, 24 radius) turned -4 degrees with a yellow tape
 // strip at its top edge turned 3, the vinyl doodle (turned -16, its disc turning under `badgeSpin`, gone with
 // Hidden) and the three sparkles; the head; `About`; the paragraph; the black `Full bio` split pill (`bioCta`);
-// and the script role line (`vm.roleLine`, two lines at 768 and 390 as the frames break it). Not drawn, by the
-// standing rules (call 1 of session 0): the script `KM bio` and `that's me!` with its arrow (no field carries
-// them), the `001` and `Structure · Bio_01` chips (the initials eyebrow and `refLabel`, removed 2026-11-11).
-// Their seats stay as padding, so the head, the blob and the portrait keep the frame's relations.
+// and the script role line (`vm.roleLine`, two lines at 768 and 390 as the frames break it). The script `KM bio`
+// (`vm.bioEyebrow`: the initials and `bio`), `that's me!` with its arrow (`vm.meNote`, 1440 alone) and the `001` and
+// `Structure · Bio_01` chips (`vm.paperRef`: at the 1440 column's foot, under the head at 768 and 390) are fields
+// since QA round 1, session 3 (JP-233 / 215 / 234, call 1 reopened 2026-12-02), each in the seat that was padding.
+// The eyebrow is a paragraph box the frame turns -6 about its centre with the text laid at the frame's own offset in
+// it (at 768 and 390 that is 30 / 10 px above the box, which the turn brings down over the head's seat).
 //
 // Every length is the frame's px through `u`, in cqw of a stage as wide as the page (the hero's mechanism), so
 // the picture keeps its proportions on a canvas narrower than the frame; the stage's own padding is in its
 // child, since a container's own lengths do not resolve against it.
 const PAPER_BIO = {
-  desktop: { fw: 1440, top: 96, foot: 96, h2: 100.8, card: [411, 600], blob: [460.8, 40], spark: [381.34, 423.34, 433.34], note: 30 },
+  desktop: { fw: 1440, top: 96, foot: 96, h2: 100.8, card: [411, 600], blob: [460.8, 40], spark: [381.34, 423.34, 433.34], note: 30,
+    eyebrow: [431, 30, 32, 30.4, 0, 0] },
   tablet: { fw: 768, top: 77, foot: 50.4, h2: 62, card: [411, 600], blob: [175.07, 107.38], spark: [381, 423, 433], note: 27,
-    headTop: 42, headFoot: 40, gapA: 36, gapB: 35.625, headL: 26.11, headW: 715.77, aboutL: 26, aboutW: 713, colW: 431, noteW: 346 },
+    headTop: 42, headFoot: 40, gapA: 36, gapB: 35.625, headL: 26.11, headW: 715.77, aboutL: 26, aboutW: 713, colW: 431, noteW: 346,
+    eyebrow: [716, 28, 29, 27.55, 3.14, -29.84] },
   mobile: { fw: 390, top: 58, foot: 58, h2: 40, card: [322, 600], blob: [54.13, 107.38], spark: [292, 334, 344], note: 25,
-    headTop: 39, headFoot: 40, gapA: 28, gapB: 28, headL: 24, headW: 342, aboutL: 24, aboutW: 342, colW: 342, noteW: 342 },
+    headTop: 39, headFoot: 40, gapA: 28, gapB: 28, headL: 24, headW: 342, aboutL: 24, aboutW: 342, colW: 342, noteW: 342,
+    eyebrow: [342, 25, 26, 24.7, 1.05, -9.95] },
 }
 function PaperbackBio({ s }) {
   const P = PAPER_BIO[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
@@ -5324,9 +5386,41 @@ function PaperbackBio({ s }) {
   const headW = nar ? P.headW : 431.34
   const h2 = (
     <h2 style={{
-      margin: 0, fontFamily: s.display, fontWeight: 800, color: ink, lineHeight: 0.82, letterSpacing: '-0.035em',
+      margin: 0, fontFamily: s.display, fontWeight: 800, color: ink, lineHeight: 0.82, letterSpacing: '-0.035em', ...paperOpsz(s, u(P.h2)),
       fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(headW)} / ${s.titleWordEms}))` : u(P.h2),
     }}>{s.title}</h2>
+  )
+  // The script over the head (1:2402 · 1:11009 · 1:12196): [box w, box h, size, line height, text left, text top], the box turned -6 about its centre.
+  const [ew, eh, es, elh, etl, ett] = P.eyebrow
+  const eyebrow = s.bioEyebrow && (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={{
+        position: 'absolute', left: u(etl), top: u(ett), whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(es), lineHeight: u(elh),
+        letterSpacing: '-0.01em', color: s.text3,
+      }}>{s.bioEyebrow}</span>
+    </div>
+  )
+  // The two reference chips (1:2407 · 1:11013 · 1:12200): the black one's number and the lilac one's words, each dropped when emptied.
+  const chipStyle = (bg, fg) => ({
+    ...row('0px', { justifyContent: 'center' }), height: u(26), padding: `0 ${u(10)}`, boxSizing: 'border-box', borderRadius: s.radiusChip, whiteSpace: 'nowrap',
+    background: bg, color: fg, fontFamily: s.label, fontWeight: 700, fontSize: u(13), letterSpacing: '-0.01em', lineHeight: 1.2,
+  })
+  const refChips = (s.paperRef?.refNo || s.paperRef?.refLabel) && (
+    <div style={{ display: 'flex', gap: u(6) }}>
+      {s.paperRef.refNo && <span style={chipStyle(ink, PAPER_WHITE)}>{s.paperRef.refNo}</span>}
+      {s.paperRef.refLabel && <span style={chipStyle(s.onScheme[6].bg, ink)}>{s.paperRef.refLabel}</span>}
+    </div>
+  )
+  // `that's me!` with its arrow (1:2423): a 224 x 60 box 196 left of the portrait's column and 110 down, the note's 112 x 32 box (centred at 56, 30)
+  // turned -6 and the arrow 114 across; the note is one line and wraps only past 118, short of the arrow's stroke.
+  const meNote = !nar && s.meNote && (
+    <div style={{ position: 'absolute', left: u(-196), top: u(110), width: u(223.797), height: u(60) }}>
+      <p style={{
+        position: 'absolute', margin: 0, left: u(56), top: u(30), width: 'max-content', maxWidth: u(118), textAlign: 'center', transform: 'translate(-50%, -50%) rotate(-6deg)',
+        fontFamily: s.script, fontWeight: 700, fontSize: u(34), lineHeight: u(32.3), letterSpacing: '-0.01em', color: s.text3, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+      }}>{s.meNote}</p>
+      <PaperbackArt name="arrowIndigo" aria-hidden width={u(110)} height={u(60)} style={{ position: 'absolute', left: u(114), top: 0 }} />
+    </div>
   )
   const portrait = (
     <div style={{ position: 'relative', width: nar ? u(P.colW) : '100%', height: u(640), flex: 'none' }}>
@@ -5350,6 +5444,7 @@ function PaperbackBio({ s }) {
           <PaperbackArt name="vinylBurst" width="130" height="130" />
         </svg>
       )}
+      {meNote}
       <PaperbackSparkle size={44} fill={s.ac} ink={ink} style={place(P.spark[0], 576, 44, 44)} />
       <PaperbackSparkle size={26} fill={tapeBg} ink={ink} style={place(P.spark[1], 554, 26, 26)} />
       <PaperbackSparkle size={16} fill={s.chips[0].bg} ink={ink} style={place(P.spark[2], 602, 16, 16)} />
@@ -5376,7 +5471,11 @@ function PaperbackBio({ s }) {
       <div style={{ position: 'relative', paddingTop: u(P.top), paddingBottom: u(P.foot) }}>
         {nar ? (
           <>
-            <div style={{ boxSizing: 'border-box', marginLeft: u(P.headL), width: u(P.headW), padding: `${u(P.headTop)} 0 ${u(P.headFoot)}` }}>{h2}</div>
+            <div style={{ position: 'relative', boxSizing: 'border-box', marginLeft: u(P.headL), width: u(P.headW), padding: `${u(P.headTop)} 0 ${u(P.headFoot)}` }}>
+              {eyebrow}
+              {h2}
+              {refChips && <div style={{ position: 'absolute', left: 0, bottom: 0, height: u(40), paddingTop: u(14), boxSizing: 'border-box' }}>{refChips}</div>}
+            </div>
             <div style={{ marginTop: u(P.gapA), marginLeft: s.mob ? u(24) : 'auto', marginRight: s.mob ? undefined : 'auto', width: u(P.colW) }}>{portrait}</div>
             <div style={{ marginTop: u(P.gapB), marginLeft: u(P.aboutL), width: u(P.aboutW), ...col(u(24)) }}>
               {about}
@@ -5387,7 +5486,11 @@ function PaperbackBio({ s }) {
           <div style={{ position: 'relative', height: u(640) }}>
             <div style={{
               ...place(48.96, 0, 431.34, 640), boxSizing: 'border-box', paddingTop: u(18), ...col('0', { justifyContent: 'center' }),
-            }}>{h2}</div>
+            }}>
+              {eyebrow}
+              {h2}
+              {refChips && <div style={{ position: 'absolute', left: 0, top: u(614) }}>{refChips}</div>}
+            </div>
             <div style={place(504.27, 0, 431.34, 640)}>{portrait}</div>
             <div style={place(1073.43, 0, 317.52, 640)}>
               {about}
@@ -7963,18 +8066,25 @@ const PAPER_MEDIA = {
     fw: 1440, top: 66.37, foot: 66.37, side: 48.96, padX: 48, seat: 56, headH: 212.27, h2: 95.04, conf: 'confettiMedia', cw: 1342.08, ch: 924.27,
     spark: [[422.875, 158.27], [464.875, 136.27], [474.875, 184.27]], free: 423, colW: [820.047, 394.016, 32.015], headW: 1246.08,
     numL: 16, numW: 40, gap: 16, art: 56, rowR: 16, rowT: 26, card: { w: 394, padT: 28, padX: 28, padB: 28, sleeve: 217, t: 40, tH: 55, badge: 358 },
+    // the scripts (1:2480 · 1:2491): the eyebrow's box [w, h, size, line height] at the head's corner, the counter's [h, size, line height, bottom] at its right foot
+    eyebrow: [411, 30, 32, 30.4], count: [29, 30, 28.5, 14], ring: false,
   },
   tablet: {
     fw: 768, top: 24, foot: 24, side: 26.11, padX: 36, seat: 54, headH: 150.3, h2: 59, conf: 'confettiMediaTablet', cw: 715.766, ch: 1350.3,
     spark: [[282.69, 96.3], [324.69, 74.3], [334.69, 122.3]], free: 282, headW: 643.77,
     numL: 16, numW: 40, gap: 16, art: 56, rowR: 16, rowT: 26, card: { w: 394, padT: 24, padX: 21, padB: 23, sleeve: 233, t: 32, tH: 48, badge: 358 },
+    eyebrow: [271, 28, 29, 27.55], count: [26, 27, 25.65, 14], ring: true,
   },
   mobile: {
     fw: 390, top: 24, foot: 24, side: 12, padX: 16, seat: 51, headH: 113, h2: 38, conf: 'confettiMediaMobile', cw: 366, ch: 1313,
     spark: [[192.25, 59], [234.25, 37], [244.25, 85]], free: 192, headW: 334,
     numL: 12, numW: 22, gap: 10, art: 44, rowR: 12, rowT: 18, card: { w: 334, padT: 20, padX: 16, padB: 20, sleeve: 246, t: 26, tH: 42, badge: 298 },
+    eyebrow: [180, 25, 26, 24.7], count: [21, 22, 20.9, 0], ring: true,
   },
 }
+// the ring's turn and its overrun (measured, session 4: see qa-fixes.md)
+const MEDIA_RING_ROT = -14.91
+const MEDIA_RING_OVER = 0
 function PaperbackMedia({ s, m }) {
   const { at, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick } = m
   const P = PAPER_MEDIA[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
@@ -7985,7 +8095,7 @@ function PaperbackMedia({ s, m }) {
   const yellow = s.onScheme[1].box2
   // The chips' colours by the row's place, as the frame's five rows draw them: yellow, cyan, magenta, ink, orange.
   const CHIPS = [[yellow, ink], [cyan, ink], [s.onScheme[7].bg, ink], [s.onScheme[8].bg, PAPER_WHITE], [s.onScheme[4].bg, ink]]
-  const lines = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em' })
+  const lines = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, size) })
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '-0.01em', ...extra })
 
   // The head wraps and fits to the room left of the sparkles (`free`: their left edge), which the frame sets beside the second line.
@@ -7994,9 +8104,27 @@ function PaperbackMedia({ s, m }) {
       margin: 0, maxWidth: u(P.free), color: ink, ...lines(s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.free)} / ${s.titleWordEms}))` : u(P.h2), 0.82),
     }}>{s.title}</h2>
   ) : null
+  // The script over the heading (`Top tracks`, 1:2480 · 1:11084 · 1:12270): a paragraph box the frame turns -6 about its centre, at the head's corner, the text at the
+  // box's own corner; and the counter at the head's right foot (`5 / 5 featured`, 1:2491 · 1:11095 · 1:12275), turned +6, its numbers the tracks drawn (`n / n`) and only
+  // the word a field. The two are separate spans, so a click on the word is that field's alone.
+  const script = (size, lh, extra) => ({ position: 'absolute', whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(size), lineHeight: u(lh), letterSpacing: '-0.01em', color: s.text3, ...extra })
+  const [ew, eh, es, elh] = P.eyebrow
+  const [kh, ks, klh, kb] = P.count
+  const eyebrow = s.mediaEyebrow && (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={script(es, elh, { left: 0, top: 0 })}>{s.mediaEyebrow}</span>
+    </div>
+  )
+  const counter = s.mediaCountWord && s.tracks.length > 0 && (
+    <div style={{ position: 'absolute', right: 0, bottom: u(kb), height: u(kh), width: 'max-content', transform: 'rotate(6deg)' }}>
+      <span style={{ ...script(ks, klh, { position: 'static', display: 'block' }) }}><span>{`${s.tracks.length} / ${s.tracks.length}`}</span>{' '}<span>{s.mediaCountWord}</span></span>
+    </div>
+  )
   const head = (
     <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.headH), paddingTop: u(P.seat) }}>
+      {eyebrow}
       {h2}
+      {counter}
       <PaperbackSparkle size={44} fill={yellow} ink={ink} style={{ position: 'absolute', left: u(P.spark[0][0]), top: u(P.spark[0][1]), width: u(44), height: u(44) }} />
       <PaperbackSparkle size={26} fill={s.ac} ink={ink} style={{ position: 'absolute', left: u(P.spark[1][0]), top: u(P.spark[1][1]), width: u(26), height: u(26) }} />
       <PaperbackSparkle size={16} fill={PAPER_WHITE} ink={ink} style={{ position: 'absolute', left: u(P.spark[2][0]), top: u(P.spark[2][1]), width: u(16), height: u(16) }} />
@@ -8098,6 +8226,7 @@ function PaperbackMedia({ s, m }) {
       }}>
         <circle cx="64" cy="64" r="62.08" fill={s.ac} stroke={ink} strokeWidth="1.92" />
         <circle cx="64" cy="64" r="32" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.92" />
+        {P.ring && <PaperbackRing cx={64} cy={64} R={48.3} size={10.88} color={PAPER_WHITE} face={s.label} words={s.mediaRing} rot={MEDIA_RING_ROT} over={MEDIA_RING_OVER} />}
         <PaperbackArt name="note" x="49.44" y="48.48" width="27.2" height="30.72" />
       </svg>
       {audio}
@@ -12685,17 +12814,27 @@ const PAPER_PRICING = {
   desktop: {
     fw: 1440, top: 96, foot: 96, side: 48.96, gap: 40, hw: 665.05, h2: 77.76, seat: 58, headH: 256.67, fit: 1, cols: 3, colGap: 28, pad: '28px 28px 27px', fs: 18, price: 72, priceLh: 57.6,
     badge: [128, 23.9, 6], tail: 22, sub: 26, subLh: 24.7, subH: 39, tab: 42,
+    // the script over the head (1:2976 · 1:11615 · 1:12798): [box w, h, size, line height, text left, text top]; the badge's ring is drawn at tablet and phone width
+    eyebrow: [665, 30, 32, 30.4, 0.94, -8.95], ring: false,
   },
   tablet: {
     fw: 768, top: 77, foot: 77, side: 26.11, gap: 40, hw: 429.39, h2: 48, seat: 56, fit: 1, cols: 2, colGap: 28, pad: '24px 21px 24px', fs: 18, price: 48, priceLh: 38.4,
     badge: [128, 50.1, 8], tail: 18, sub: 26, subLh: 24.7, subH: 39, tab: 42,
+    eyebrow: [429, 28, 29, 27.55, 0, 0], ring: true,
   },
   mobile: {
     fw: 390, top: 58, foot: 58, side: 24, gap: 40, hw: 342, h2: 38, seat: 53, fit: 1, cols: 1, colGap: 28, pad: '20px 16px 20px', fs: 18, price: 38, priceLh: 30.4,
     badge: [104, 54, 8.1], tail: 16, sub: 24, subLh: 22.8, subH: 60, tab: 42,
+    eyebrow: [342, 25, 26, 24.7, 0, 0], ring: true,
   },
 }
 const PAPER_PRICE_TURN = [-3, 2, -2]
+// The badge's ring (JP-224, 1:11761's 22 glyphs): the frame sets `MOST BOOKED • MOST BOOKED •`, the phrase twice round the circle. The field holds it once; it is
+// laid twice while it fits twice (one lap's room is 12 glyph places, the seed's 11 letters and a bullet), else once, as the media's and the repertoire's rings are.
+// The turn and the overrun were read back against the frame's glyph rotations (plans/paperback/qa-fixes.md, session 5).
+const paperRingTwice = (words) => { const w = String(words || '').trim(); return w && w.length <= 11 ? `${w} · ${w}` : w }
+const PRICE_RING_ROT = -13.85
+const PRICE_RING_OVER = 0
 function PaperbackPricing({ s, g }) {
   const { shown, active, pressChip } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
@@ -12705,7 +12844,7 @@ function PaperbackPricing({ s, g }) {
   const ink = O[8].bg
   const yellow = O[1].box2
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '-0.01em', ...extra })
-  const display = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...extra })
+  const display = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, size), ...extra })
   const body = (size, extra) => ({ fontFamily: s.body, fontWeight: 600, fontSize: size, letterSpacing: '-0.01em', ...extra })
   // The three seats: the card's ground, the ink on it, and the tick's disc (the tick itself takes the card's ground).
   const SEATS = [
@@ -12724,8 +12863,17 @@ function PaperbackPricing({ s, g }) {
       ...display(s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.hw)} / ${(s.titleWordEms * P.fit).toFixed(3)}))` : u(P.h2), 0.85),
     }}>{s.title}</h2>
   ) : null
+  // The script `Pricing` (QA round 1, session 5, JP-233): a paragraph box turned -6 about its centre at the head's corner, the text at the frame's own offset in it
+  // (the 1440 frame sets it 8.95 above the box), in the indigo; the seat stays as padding when it is emptied.
+  const [ew, eh, es, elh, etx, ety] = P.eyebrow
+  const eyebrow = s.priceEyebrow && (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={{ position: 'absolute', left: u(etx), top: u(ety), whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(es), lineHeight: u(elh), letterSpacing: '-0.01em', color: s.text3 }}>{s.priceEyebrow}</span>
+    </div>
+  )
   const head = (
     <div style={{ position: 'relative', flex: 'none', width: u(P.hw), maxWidth: '100%', paddingTop: u(P.seat), minHeight: u(P.headH ?? P.seat) }}>
+      {eyebrow}
       {h2}
       {sparkle(16, 96, 44, O[5].bg)}
       {sparkle(58, 74, 26, yellow)}
@@ -12801,6 +12949,7 @@ function PaperbackPricing({ s, g }) {
           }}>
             <circle cx="64" cy="64" r="62.08" fill={yellow} stroke={ink} strokeWidth="1.92" />
             <circle cx="64" cy="64" r="32" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.92" />
+            {P.ring && <PaperbackRing cx={64} cy={64} R={48.3} size={10.88} color={ink} face={s.label} words={paperRingTwice(s.priceRing)} rot={PRICE_RING_ROT} over={PRICE_RING_OVER} />}
             <PaperbackArt name="star" x={47.2} y={46.56} width={33.6} height={32} />
           </svg>
         )}
@@ -16116,17 +16265,21 @@ function LatticeRepertoire({ s, g }) {
 const PAPER_REP = {
   desktop: {
     fw: 1440, top: 102.62, foot: 102.62, side: 48.96, padX: 48, seat: 54.39, h2: 106.56, free: 664, search: 420, blob: [1002.08, -140],
-    disc: 132, discAt: [3.92, -24], rowGap: 12, numL: 20, numW: 40, gap: 12, rowT: 22, chipR: 20, pagerFoot: 0,
+    disc: 132, discAt: [3.92, -24], rowGap: 12, numL: 20, numW: 40, gap: 12, rowT: 22, chipR: 20, pagerFoot: 0,    // the script over the count (1:2700 · 1:11323 · 1:12509): [box w, h, size, line height, top in the head], turned -6 about its centre (the box stands at the head's top: the metadata's y for the rotated paragraph is the bounding box's, read with the wrong sign); the ring words at tablet and phone alone
+    eyebrow: [463, 30, 32, 30.4, 0], ring: false,
   },
   tablet: {
     fw: 768, top: 80.68, foot: 80.68, side: 26.11, padX: 36, seat: 51.53, h2: 66, free: 500, search: 420, blob: [375.77, -140],
-    disc: 132, discAt: [4.58, -66], rowGap: 12, numL: 20, numW: 40, gap: 12, rowT: 22, chipR: 20, pagerFoot: 0,
+    disc: 132, discAt: [4.58, -66], rowGap: 12, numL: 20, numW: 40, gap: 12, rowT: 22, chipR: 20, pagerFoot: 0,    eyebrow: [298, 28, 29, 27.55, 0], ring: true,
   },
   mobile: {
     fw: 390, top: 24, foot: 24.06, side: 24, padX: 24, seat: 48.69, h2: 43, free: 294, search: 0, blob: [2, -140],
-    disc: 104, discAt: [-86, -113], rowGap: 28, numL: 12, numW: 22, gap: 10, rowT: 20, chipR: 12, pagerFoot: 58.2,
+    disc: 104, discAt: [-86, -113], rowGap: 28, numL: 12, numW: 22, gap: 10, rowT: 20, chipR: 12, pagerFoot: 58.2,    eyebrow: [200, 25, 26, 24.7, 0], ring: true,
   },
 }
+// the ring's turn and its overrun (measured, session 4: see qa-fixes.md)
+const REP_RING_ROT = 8.33
+const REP_RING_OVER = 0
 function PaperbackRepertoire({ s, g }) {
   const { title, q, onQuery, active, onChip, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets, first } = g
   const P = PAPER_REP[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
@@ -16144,7 +16297,7 @@ function PaperbackRepertoire({ s, g }) {
   // The count; the disc hangs off the wrapper that hugs it, at the offset each master draws from the string's end.
   const h2 = String(title || '').trim() ? (
     <h2 style={{
-      margin: 0, color: ink, fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 0.82,
+      margin: 0, color: ink, fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 0.82, ...paperOpsz(s, u(P.h2)),
       fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.free)} / ${s.titleWordEms}))` : u(P.h2),
     }}>{title}</h2>
   ) : null
@@ -16155,11 +16308,20 @@ function PaperbackRepertoire({ s, g }) {
     }}>
       <circle cx="66" cy="66" r="64.02" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.98" />
       <circle cx="66" cy="66" r="33" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.98" />
+      {P.ring && <PaperbackRing cx={66} cy={66} R={49.82} size={11.22} color={ink} face={s.label} words={s.repRing} rot={REP_RING_ROT} over={REP_RING_OVER} />}
       <PaperbackArt name="heart" x="51.35" y="53.95" />
     </svg>
   )
+  // The script `Repertoire` over the count: a paragraph box turned -6 about its centre at the head's corner, the text at the box's own corner, in the seat the heading leaves.
+  const [ew, eh, es, elh, et] = P.eyebrow
+  const eyebrow = s.repEyebrow && (
+    <div style={{ position: 'absolute', zIndex: 1, left: 0, top: u(et), width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={{ position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(es), lineHeight: u(elh), letterSpacing: '-0.01em', color: s.text3 }}>{s.repEyebrow}</span>
+    </div>
+  )
   const head = (
     <div style={{ position: 'relative', paddingTop: u(P.seat), flex: s.narrow ? undefined : '1 1 0', minWidth: 0 }}>
+      {eyebrow}
       <div style={{ position: 'relative', width: 'fit-content', maxWidth: u(P.free) }}>
         {h2}
         {h2 && disc}
@@ -16215,7 +16377,7 @@ function PaperbackRepertoire({ s, g }) {
       }}>
         <span style={label(u(14), { flex: 'none', width: u(P.numW), lineHeight: 1.2, color: s.text3, whiteSpace: 'nowrap' })}>{String(t.n).padStart(2, '0')}</span>
         {/* A container, so the text can fit the room the chip leaves it: the size is set here (cqw of the stage) and the text takes `min(1em, …)`. */}
-        <span style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size', fontSize: u(P.rowT), lineHeight: 1 }}>
+        <span style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size', fontSize: u(P.rowT), lineHeight: 1, ...paperOpsz(s, u(P.rowT)) }}>
           <span style={{
             display: 'block', color: ink, fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1, overflowWrap: 'anywhere',
             fontSize: t.ems ? `min(1em, calc(100cqi / ${t.ems}))` : '1em',
@@ -18916,7 +19078,7 @@ function PaperbackGallery({ s, g }) {
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
   const ink = s.tx
   const yellow = s.onScheme[1].box2
-  const bricolage = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em' })
+  const bricolage = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, size) })
   const script = (size) => ({ fontFamily: s.script, fontWeight: 700, fontSize: u(size), lineHeight: 0.95, letterSpacing: '-0.01em', color: s.text3 })
   const wrap = { whiteSpace: 'normal', overflowWrap: 'anywhere', minWidth: 0 }
 
@@ -22332,14 +22494,21 @@ const PAPER_CAL = {
   desktop: {
     fw: 1440, top: 141.1, side: 48.96, padX: 48, padY: 48, headH: 46.797, headFs: 52, halfH: 360.797, tile: [256, 256], blob: [91.52, -29.61], disc: [156.51, 265.39],
     circle: [-0.77, -2.8], lineFs: 17, lineLh: 20.4, conf: 'confettiCalendar', ring: 'circle', fit: 1.09,
+    // The two scripts (QA round 1, session 6, JP-225; nodes 1:3222 / 1:3236 · 1:11884 / 1:11898 · 1:13066 / 1:13080). `foot` is the frame's paragraph box in the LEFT half
+    // ([left, top, w, h], top measured from the half's top in the five-row June, whose height is `leftH`, turned -4 about its centre) with the text's own seat inside it ([x, y, w]) and size;
+    // `col` is the first grid column the text reaches. `tnote` is the box in the RIGHT half ([left, top, w, h], turned 6) and the text's width.
+    foot: { box: [348.33, 318, 152, 29], fs: 30, text: [0, 0, 152], col: 4, wrap: false, leftH: 360.797 }, tnote: { box: [478.05, 10, 125, 61], fs: 32, w: 126 }, gap: 28,
   },
   tablet: {
     fw: 768, top: 70, side: 26.11, padX: 36, padY: 41, headH: 44, headFs: 42, halfH: 358, tile: [242, 248], blob: [-59.06, -31], disc: [49.81, 284.27],
     circle: [-0.82, 0], lineFs: 17, lineLh: 20.4, conf: 'confettiCalendarTablet', ring: 'circleTablet', fit: 1.115,
+    foot: { box: [176.38, 318, 126, 51], fs: 27, text: [0, 0, 126], col: 4, wrap: true, leftH: 358 }, tnote: { box: [188.9, 10, 113, 55], fs: 29, w: 114 }, gap: 28,
   },
   mobile: {
     fw: 390, top: 24, side: 24, padX: 24, padY: 34, headH: 44, headFs: 34, halfH: 240, tile: [232, 240], blob: [-63, -90], disc: [2, 205],
     circle: [-0.82, 0], lineFs: 15, lineLh: 18, conf: 'confettiCalendarMobile', ring: 'circleMobile', fit: 1.125,
+    // at 390 the frame sets the text 62.47 into its 122 x 48 box and 4.16 above it, so it stands at the box's right and clears the grid's edge
+    foot: { box: [171.86, 318, 122, 48], fs: 25, text: [62.47, -4.16, 90], col: 5, wrap: true, leftH: 358 }, tnote: { box: [192, 10, 102, 49], fs: 26, w: 102 }, gap: 40,
   },
 }
 function PaperbackCalendar({ s, g }) {
@@ -22369,7 +22538,7 @@ function PaperbackCalendar({ s, g }) {
   const head = (
     <div style={row(u(12), { height: u(P.headH), justifyContent: 'space-between' })}>
       {arrow(true, -1)}
-      <div style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size', display: 'flex', justifyContent: 'center', fontSize: u(P.headFs) }}>
+      <div style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size', display: 'flex', justifyContent: 'center', fontSize: u(P.headFs), ...paperOpsz(s, u(P.headFs)) }}>
         <span style={{
           fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 0.9, color: s.tx, whiteSpace: 'nowrap',
           fontSize: ems ? `min(1em, calc(100cqi / ${ems.toFixed(3)}))` : '1em',
@@ -22409,13 +22578,30 @@ function PaperbackCalendar({ s, g }) {
     )
   }
 
+  // The scripts (JP-225): a handwritten line is a box of the frame's size turned about its centre, the text's own seat inside it (`P.foot`, `P.tile`), in Caveat Bold,
+  // `text3`, 0.95 high, -0.01em. `pick your night!` stands under the grid's last row at the frame's seat, measured from the grid's foot so a six-row month keeps it there;
+  // where the last row is full to the text's first column (a month ending late in the week) it stands below the grid instead and the half takes the room, since the
+  // cells would be under it. `Your night, your playlist` is the right half's, over the tile's top corner, under the confetti.
+  const script = (fs, extra) => ({ position: 'absolute', fontFamily: s.script, fontWeight: 700, fontSize: u(fs), lineHeight: 0.95, letterSpacing: '-0.01em', color: s.text3, ...extra })
+  const { foot: FN, tnote: TL } = P
+  const lastRow = ((month.cells.length - 1) % 7) + 1
+  const under = lastRow > FN.col
+  const footNote = !!s.calFootNote && (
+    <div style={{
+      position: 'absolute', left: u(FN.box[0]), top: under ? `calc(100% + ${u(2)})` : `calc(100% - ${u(FN.leftH - FN.box[1])})`, width: u(FN.box[2]), height: u(FN.box[3]),
+      transform: 'rotate(-4deg)',
+    }}>
+      <div style={script(FN.fs, { left: u(FN.text[0]), top: u(FN.text[1]), width: u(FN.text[2]), whiteSpace: FN.wrap ? undefined : 'nowrap' })}>{s.calFootNote}</div>
+    </div>
+  )
   const left = (
-    <div style={col(u(14), { minWidth: 0 })}>
+    <div style={{ ...col(u(14), { minWidth: 0 }), position: 'relative', marginBottom: footNote && under ? u(Math.max(0, FN.box[3] + 6 - P.gap)) : undefined }}>
       {head}
       <div style={col(u(6))}>
         {names}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: u(6) }}>{month.cells.map(day)}</div>
       </div>
+      {footNote}
     </div>
   )
 
@@ -22431,6 +22617,11 @@ function PaperbackCalendar({ s, g }) {
       }}>
         <PaperbackArt name="speaker" width={u(200)} height={u(200)} />
       </div>
+      {!!s.calTileNote && (
+        <div style={{ position: 'absolute', left: u(TL.box[0]), top: u(TL.box[1]), width: u(TL.box[2]), height: u(TL.box[3]), transform: 'rotate(6deg)' }}>
+          <div style={script(TL.fs, { left: 0, top: 0, width: u(TL.w) })}>{s.calTileNote}</div>
+        </div>
+      )}
       <PaperbackArt name={P.conf} aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
       <div aria-hidden style={{
         position: 'absolute', left: u(dx - 51), top: u(dy - 51), width: u(102), height: u(102), boxSizing: 'border-box', borderRadius: '50%', background: PAPER_WHITE,
@@ -25857,14 +26048,18 @@ const PAPER_MAP = {
   desktop: {
     fw: 1440, top: 130.36, foot: 129.97, side: 48.96, seat: 56.5, h2: 120.96, free: 1100, gap: 28, colGap: 28.03, card: [657, 539], spark: [[11.98, -0.5], [57.98, -24.5], [68.98, 28.5]],
     arrow: [323, 152.5], footH: 92, baseT: 26, baseLh: 31, dayT: 30, titleT: 22, tileGap: 16, art: true, fit: 1,
+    // the script over the town (1:2851 · 1:11497 · 1:12680): the unturned box [w, h, size, line height] at the head's corner, turned -6 about its centre
+    eyebrow: [607, 29, 30, 28.5],
   },
   tablet: {
     fw: 768, top: 97.48, foot: 97.5, side: 26.11, seat: 53.65, h2: 75, free: 470, gap: 28, colGap: 28, card: [716, 92], spark: [[12.1, 2.35], [58.1, -21.65], [69.1, 31.35]],
     arrow: [356, -74], footH: 92, baseT: 26, baseLh: 31, dayT: 27, titleT: 22, tileGap: 16, art: false, fit: 1.033,
+    eyebrow: [388, 26, 27, 25.65],
   },
   mobile: {
     fw: 390, top: 82.34, foot: 82.36, side: 24, seat: 51.75, h2: 48, free: 262, gap: 28, colGap: 28, card: [342, 89], spark: [[11.97, 4.25], [57.97, -19.75], [68.97, 33.25]],
     arrow: [169, -76], footH: 89, baseT: 24, baseLh: 28, dayT: 25, titleT: 20, tileGap: 10, art: false, fit: 1.0745,
+    eyebrow: [258, 24, 25, 23.75],
   },
 }
 function PaperbackMap({ s, g }) {
@@ -25876,7 +26071,7 @@ function PaperbackMap({ s, g }) {
   const ink = O[8].bg
   const yellow = O[1].box2
   const label = (size, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: size, letterSpacing: '-0.01em', ...extra })
-  const display = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...extra })
+  const display = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, size), ...extra })
   // The date tiles' colours by the gig's place in the whole list, as the frame's five: lilac, yellow, pink, cyan, magenta.
   const TILES = [O[6].bg, yellow, O[5].bg, O[2].box3, O[7].bg]
 
@@ -25896,7 +26091,15 @@ function PaperbackMap({ s, g }) {
       {sparkle(2, 18, PAPER_WHITE)}
     </div>
   ) : null
-  const head = <div style={{ paddingTop: u(P.seat), minWidth: 0 }}>{h2}</div>
+  // The script over the town, `Shows / coverage` (QA round 1, session 5, JP-233): a paragraph box turned -6 about its centre at the head's corner, in the seat
+  // the heading leaves (the seat stays as padding when it is emptied), in the page's yellow.
+  const [ew, eh, es, elh] = P.eyebrow
+  const eyebrow = s.mapEyebrow && (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: u(ew), height: u(eh), transform: 'rotate(-6deg)' }}>
+      <span style={{ position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(es), lineHeight: u(elh), letterSpacing: '-0.01em', color: yellow }}>{s.mapEyebrow}</span>
+    </div>
+  )
+  const head = <div style={{ position: 'relative', paddingTop: u(P.seat), minWidth: 0 }}>{eyebrow}{h2}</div>
   const pill = (
     <span style={{
       ...label(u(16)), flex: 'none', alignSelf: s.mob ? 'flex-start' : 'flex-end', boxSizing: 'border-box', height: u(44), padding: `0 ${u(16)}`, display: 'inline-flex',
@@ -25925,6 +26128,13 @@ function PaperbackMap({ s, g }) {
         </div>
       )}
       <PaperbackArt name="arrowBlack" aria-hidden style={{ position: 'absolute', left: u(P.arrow[0]), top: u(P.arrow[1]), width: u(90), height: u(90), pointerEvents: 'none' }} />
+      {/* `home turf` (1:2880, JP-221): the arrow's caption, a 97 x 29 box turned +4 about its centre at the arrow's top-left less (3.5, 31), over the arrow. The narrow
+          frames put the arrow, and so its caption, over the card's top edge, where the card clips it: it is drawn at desktop width alone. */}
+      {P.art && !!s.mapTurf && (
+        <div style={{ position: 'absolute', left: u(P.arrow[0] - 3.5), top: u(P.arrow[1] - 31), width: u(97), height: u(29), transform: 'rotate(4deg)' }}>
+          <span style={{ position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', fontFamily: s.script, fontWeight: 700, fontSize: u(30), lineHeight: u(28.5), letterSpacing: '-0.01em', color: ink }}>{s.mapTurf}</span>
+        </div>
+      )}
     </div>
   )
 
@@ -25949,7 +26159,14 @@ function PaperbackMap({ s, g }) {
           <span style={display(u(P.titleT), u(P.titleT), { color: ink, overflowWrap: 'break-word' })}>{gig.venue}</span>
           {!!gig.line && <span style={label(u(14), { lineHeight: u(16.8), color: s.bg, overflowWrap: 'anywhere' })}>{gig.line}</span>}
         </span>
-        {!!gig.url && (
+        {/* A sold-out gig's pink pill takes the Tickets chip's place (1:2900 · 1:11542 · 1:12725, JP-222): the chip's own box (26 tall, 10 in, the 13 px label), pink
+            with white type. `gigSoldOut` says which gigs, and a row without an address draws it too; a linked row stays its link, as Backline's does. Emptied, the place stays bare. */}
+        {gig.soldOut ? !!s.mapWords.soldLabel && (
+          <span style={{
+            ...label(u(13)), flex: 'none', boxSizing: 'border-box', height: u(26), padding: `0 ${u(10)}`, display: 'inline-flex', alignItems: 'center',
+            borderRadius: s.radiusChip, background: O[5].bg, color: PAPER_WHITE, whiteSpace: 'nowrap',
+          }}>{s.mapWords.soldLabel}</span>
+        ) : !!gig.url && (
           <span style={{
             ...label(u(13)), flex: 'none', boxSizing: 'border-box', height: u(26), padding: `0 ${u(10)}`, display: 'inline-flex', alignItems: 'center',
             borderRadius: s.radiusChip, background: ink, color: PAPER_WHITE, whiteSpace: 'nowrap',
@@ -30463,18 +30680,25 @@ function LatticeTestimonials({ s, g }) {
 // column (padding, then 20 between the script, the quote and the chips) so a longer review grows the card, and the stage holds the 730 band.
 const PAPER_TESTI = {
   desktop: {
-    fw: 1440, h: 730, gut: 48.96, cardW: 720, cardH: 273, padX: 40, padT: 40, padB: 40, scriptFs: 28, scriptH: 41, scriptBox: 27, quoteFs: 48, disc: [124, 16, 8],
+    fw: 1440, h: 730, gut: 48.96, cardW: 720, cardH: 273, padX: 40, padT: 40, padB: 40, scriptFs: 28, scriptH: 41, scriptBox: 27, quoteFs: 48, disc: [124, 16, 8], ring: false,
     spark: [[-54, 245], [-12, 223], [-2, 271]], trophy: [[256.6, 145.0], [1164.6, 605.0]], fit: 1.12,
   },
   tablet: {
-    fw: 768, h: 730, gut: 26.11, cardH: 240, padX: 30, padT: 34, padB: 34, scriptFs: 25, scriptH: 38, scriptBox: 24, quoteFs: 38, disc: [124, 16, 8],
+    fw: 768, h: 730, gut: 26.11, cardH: 240, padX: 30, padT: 34, padB: 34, scriptFs: 25, scriptH: 38, scriptBox: 24, quoteFs: 38, disc: [124, 16, 8], ring: true,
     spark: [[-54, 212], [-12, 190], [-2, 238]], trophy: [[162.5, 145.0], [600.1, 605.0]], fit: 1.12,
   },
   mobile: {
-    fw: 390, h: 730, gut: 24, cardH: 244, padX: 20, padT: 28, padB: 28, scriptFs: 23, scriptH: 36, scriptBox: 22, quoteFs: 32, disc: [104, 38, -2],
+    fw: 390, h: 730, gut: 24, cardH: 244, padX: 20, padT: 28, padB: 28, scriptFs: 23, scriptH: 36, scriptBox: 22, quoteFs: 32, disc: [104, 38, -2], ring: true,
     spark: [[-54, 216], [-12, 194], [-2, 242]], trophy: [[109.6, 145.0], [282.6, 605.0]], fit: 1.12,
   },
 }
+// The star disc's ring words (QA round 1, session 6, JP-226; 1:12042's group at 768, 1:13222's at 390: the same ring at 124 and 104): `PaperbackRing`'s recipe, Figtree Bold
+// 10.54 in the 124 viewBox (8.84 on the 104 disc, which scales it), baseline radius 0.377 of the disc as the media's and the pricing badge's. Drawn at 768 and 390 alone.
+// TESTI_RING_ROT is read back against the frame's own render of the disc (a 4x export of 1:12041 / 1:13220, the ring's white pixels' angular occupancy cross-correlated with
+// ours: 0 degrees at both widths at +0.2). The frame's 24 per-glyph angles are the ring's own frame, unturned, and fit -1.8 with 0.5 degree at worst: 2 degrees from the render.
+const TESTI_RING_R = 46.75
+const TESTI_RING_ROT = 0.2
+const TESTI_RING_OVER = 0
 function PaperbackTestimonials({ s, g }) {
   const { q, paging, step } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
@@ -30508,6 +30732,7 @@ function PaperbackTestimonials({ s, g }) {
     <div style={{ position: 'absolute', width: u(D), height: u(D), right: u(dr - D / 2), top: u(dt - D / 2), transform: 'rotate(8deg)', zIndex: 2 }}>
       <svg aria-hidden viewBox="0 0 124 124" fill="none" style={{ display: 'block', ...fill, overflow: 'visible' }}>
         <circle cx="62" cy="62" r="60.14" fill={s.ac} stroke={ink} strokeWidth="1.86" />
+        {P.ring && <PaperbackRing cx={62} cy={62} R={TESTI_RING_R} size={10.54} color={PAPER_WHITE} face={s.label} words={s.testiRingWords} rot={TESTI_RING_ROT} over={TESTI_RING_OVER} />}
         <circle cx="62" cy="62" r="31" fill={PAPER_WHITE} stroke={ink} strokeWidth="1.86" />
         <PaperbackArt name="star" x="45.725" y="45.1" width="32.55" height="31" />
       </svg>
@@ -30530,7 +30755,7 @@ function PaperbackTestimonials({ s, g }) {
         </div>
       )}
       {!!q.quote && (
-        <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.quoteFs) }}>
+        <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.quoteFs), ...paperOpsz(s, u(P.quoteFs)) }}>
           <p style={{
             margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: 0.9, letterSpacing: '-0.035em', color: ink, overflowWrap: 'break-word',
             fontSize: q.wordEms ? `min(1em, calc(100cqi / ${q.wordEms}))` : '1em',
@@ -33645,7 +33870,7 @@ function PaperbackForm({ s, g }) {
   // The panel's head: Bricolage ExtraBold in the content box, wrapping between words and shrinking only when its widest word would outrun the box
   // (`vm.titleWordEms`, the table less the tracking, times the per-width `fit` the table's 1000px reading needs).
   const head = (size, extra) => ({
-    margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: 0.86, letterSpacing: '-0.035em', color: PAPER_WHITE, overflowWrap: 'break-word', ...extra, fontSize: size,
+    margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: 0.86, letterSpacing: '-0.035em', color: PAPER_WHITE, overflowWrap: 'break-word', ...paperOpsz(s, size), ...extra, fontSize: size,
   })
   const nameLine = String(s.brand || '').trim()
   const roleLine = String(s.kicker || '').trim()
@@ -33668,7 +33893,7 @@ function PaperbackForm({ s, g }) {
           )}
         </div>
         {!!String(s.title || '').trim() && (
-          <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.headFs) }}>
+          <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.headFs), ...paperOpsz(s, u(P.headFs)) }}>
             <h2 style={head(s.titleWordEms ? `min(1em, calc(100cqi / ${(s.titleWordEms * P.fit).toFixed(3)}))` : '1em')}>{s.title}</h2>
           </div>
         )}
@@ -37798,20 +38023,31 @@ function BacklineFooter({ s }) {
 // (Scheme 3, the section's own ground) holding the artist's name in Bricolage ExtraBold (44 / 35 / 29, lh .9, -0.035em), the sitemap as a row of white-12% pills
 // that wraps (44 tall, radius 999, Figtree Bold 14, 6 apart both ways), the Book pill (a pink split pill, `PaperbackPill`) under them, a photograph on a 351 x 280
 // keyline card turned -8 degrees (262 wide at 390) in a 300-tall box with an initials disc 10 in from its right edge, three sparkles, and a full-bleed rule at white 30%
-// over the copyright and the credit. The frame's newsletter (`Join the guest list`, an email box, `Subscribe`) is not drawn (call 2: A): its column is the photo's at 1440
-// (centred in the two columns the frame gives the photo and the form), and at 768 and 390 the photo is the last block. Every length is the FRAME's px through `u`, in cqw of
+// over the copyright and the credit. The frame's newsletter (`Join the guest list`, an email box, `Subscribe`) is the page's guest list (QA round 1, session 6, JP-227, Backline's
+// JP-190 recipe): drawn while the page has an Enquiry Form to mail it to (`vm.footerGuest`), it takes the frame's right column at 1440 (the photo back at the middle column's centre) and
+// stands under the photo at 768 and 390, and the Book pill, which the frame does not draw, stands only where it does not. Without a list (no form address, or the button emptied) the freed
+// seat is the photo's, as call 2 (A) had it: at 1440 centred in the two columns the frame gives the photo and the form, and at 768 and 390 the photo is the last block. There is no <form>
+// (notes/form.md): the box is an <input> only when `s.live` and a picture on the canvas, and Subscribe is an <a href="mailto:"> composed by `vm.footMailto`. Every length is the FRAME's px through `u`, in cqw of
 // a stage (a container as wide as the page content, `s.surplus` in from the root's edges), so the picture holds its proportions on a canvas narrower than the frame.
 // The left block is a flow (name, pills, pill, 24 apart) in a 300-tall seat at 1440, so ten long labels grow the band rather than overflow it.
 // The seam is Lime's restated: `extLink` / `navHref` per link row (read row by row, so the wrap is the frame's), the pill on `bookTo` and dropped with its label.
 // Scheme 3's `tx` is white and `ac` orange here, so the frame's pink, yellow and ink are read off their own schemes (`onScheme`), as PaperbackMap does.
 const PAPER_FOOTER = {
-  desktop: { fw: 1440, gut: 48.96, top: 72, name: 44, photoW: 431.34, cardW: 351, kmFs: 35 },
-  tablet: { fw: 768, gut: 26.11, top: 58, name: 35, photoW: 431, cardW: 351, kmFs: 32 },
-  mobile: { fw: 390, gut: 24, top: 43, name: 29, photoW: 342, cardW: 262, kmFs: 29 },
+  // `guest` is the guest list's own numbers (1:3430 · 1:12116 · 1:13298): the head's size, the 14 gaps between head, label block and button are the frame's at every width, `w` its width
+  // at 768 (a column of two on a 24 gap; the full width at 390), and 1440's column is the third of the three.
+  desktop: { fw: 1440, gut: 48.96, top: 72, name: 44, photoW: 431.34, cardW: 351, kmFs: 35, guest: { head: 36, w: 431.36 } },
+  tablet: { fw: 768, gut: 26.11, top: 58, name: 35, photoW: 431, cardW: 351, kmFs: 32, guest: { head: 32, w: 345.891 } },
+  mobile: { fw: 390, gut: 24, top: 43, name: 29, photoW: 342, cardW: 262, kmFs: 29, guest: { head: 30, w: null } },
 }
 const PAPER_FOOT_PILL = 'rgba(255, 255, 255, 0.12)'
 const PAPER_FOOT_RULE = 'rgba(255, 255, 255, 0.3)'
 function PaperbackFooter({ s }) {
+  // The guest list's state (JP-227): the box's text, the refusal line, and two refs so Enter in the box clicks the one <a>. `Footer` owns no hook; this block does.
+  const [from, setFrom] = useState('')
+  const [refusal, setRefusal] = useState('')
+  const boxRef = useRef(null)
+  const sendRef = useRef(null)
+  const errId = useId()
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = PAPER_FOOTER[dev]
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
@@ -37825,7 +38061,7 @@ function PaperbackFooter({ s }) {
   // The name, fitted to its widest word: the container's font-size is the frame's, the text `min(1em, 100cqi / ems)`
   // (a nested container resets cqw, so the size is set on the container).
   const name = !!String(s.brand || '').trim() && (
-    <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.name) }}>
+    <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(P.name), ...paperOpsz(s, u(P.name)) }}>
       <div style={{
         fontFamily: s.display, fontWeight: 800, lineHeight: 0.9, letterSpacing: '-0.035em', color: s.tx, overflowWrap: 'break-word',
         fontSize: s.footerWordEms ? `min(1em, calc(100cqi / ${s.footerWordEms}))` : '1em',
@@ -37847,12 +38083,63 @@ function PaperbackFooter({ s }) {
     </div>
   )
   // `bookTo` with no self-exclusion filter (`footer` is not in CTA_TARGETS.book); an emptied label drops it.
-  const pill = !!s.footerCta && <PaperbackPill s={s} label={s.footerCta} to={s.bookTo} u={u} bg={pink} fg={PAPER_WHITE} style={{ alignSelf: 'flex-start' }} />
+  const guest = s.footerGuest
+  // The Book pill stands only where the guest list does not (the frame draws none beside its newsletter).
+  const pill = !guest && !!s.footerCta && <PaperbackPill s={s} label={s.footerCta} to={s.bookTo} u={u} bg={pink} fg={PAPER_WHITE} style={{ alignSelf: 'flex-start' }} />
   const left = (name || links || pill) ? (
     <div style={{ ...col(u(24), { minWidth: 0 }), ...(desk ? { alignSelf: 'center' } : null) }}>
       {name}{links}{pill}
     </div>
   ) : null
+
+  // The guest list: Bricolage head, the box's label, a white 52-tall box (radius 8, Figtree SemiBold 16, the hint at the ink's .565, which is the frame's #757575 on white) and the pink
+  // split Subscribe pill, 14 apart. Composed on every render, as the enquiry form's is: the href always carries what is in the box and the click only decides whether to let it through.
+  // A refused address leaves the <a> with no href, a role of button and the enquiry form's email line under it; the box takes a pink ring.
+  const G = P.guest
+  const sign = guest && s.live ? s.footMailto(from) : null
+  const refuse = (e) => {
+    e.preventDefault()
+    setRefusal(sign.error)
+    boxRef.current?.focus()
+  }
+  const signProps = !sign ? null : sign.href
+    ? { ref: sendRef, href: sign.href, onClick: () => setRefusal('') }
+    : { ref: sendRef, role: 'button', tabIndex: 0, onClick: refuse, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') refuse(e) } }
+  const boxStyle = {
+    boxSizing: 'border-box', width: '100%', minWidth: 0, height: u(52), margin: 0, padding: `0 ${u(18)}`, outline: 'none', background: PAPER_WHITE, color: ink,
+    border: refusal ? `${u(2)} solid ${pink}` : 'none', borderRadius: u(8),
+    fontFamily: s.label, fontWeight: 600, fontSize: u(16), letterSpacing: '-0.01em', lineHeight: 'normal',
+  }
+  const guestList = !!guest && (
+    <div style={{ ...col(u(14), { minWidth: 0 }), ...(desk ? { alignSelf: 'center' } : { width: G.w ? u(G.w) : '100%' }) }}>
+      {!!guest.guestHeading && (
+        <div style={{ containerType: 'inline-size', minWidth: 0, fontSize: u(G.head), ...paperOpsz(s, u(G.head)) }}>
+          <div style={{ fontFamily: s.display, fontWeight: 800, lineHeight: 0.9, letterSpacing: '-0.035em', color: s.tx, overflowWrap: 'break-word' }}>{guest.guestHeading}</div>
+        </div>
+      )}
+      <div style={col(u(6), { minWidth: 0 })}>
+        {!!guest.guestEmailLabel && <span style={label(u(13), { display: 'block', lineHeight: 1.2, color: s.tx })}>{guest.guestEmailLabel}</span>}
+        {s.live ? (
+          <input
+            ref={boxRef} type="email" name="email" autoComplete="email" value={from} placeholder={guest.guestPlaceholder}
+            aria-label={guest.guestEmailLabel || guest.guestHeading || guest.guestPlaceholder || 'Email'} aria-invalid={refusal ? true : undefined} aria-describedby={refusal ? errId : undefined}
+            onChange={(e) => { setFrom(e.target.value); setRefusal('') }}
+            // With no <form> Enter submits nothing by itself.
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); sendRef.current?.click() } }}
+            style={{ ...boxStyle, '--ph': PAPER_FORM_PH }}
+          />
+        ) : (
+          <span style={{ ...boxStyle, display: 'flex', alignItems: 'center' }}>
+            <span style={{ opacity: PAPER_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{guest.guestPlaceholder}</span>
+          </span>
+        )}
+      </div>
+      <div style={{ display: 'flex', minWidth: 0 }}>
+        <PaperbackPill s={s} u={u} bg={pink} fg={PAPER_WHITE} label={guest.guestButton} as={signProps ? 'a' : 'span'} tagProps={signProps} style={{ alignSelf: 'flex-start' }} />
+      </div>
+      {!!refusal && <span id={errId} role="alert" style={label(u(14), { lineHeight: 1.2, color: s.tx })}>{refusal}</span>}
+    </div>
+  )
 
   const at = (size, x, y, node) => (
     <div aria-hidden style={{ position: 'absolute', left: u(x), top: u(y), width: u(size), height: u(size), pointerEvents: 'none' }}>{node}</div>
@@ -37860,7 +38147,7 @@ function PaperbackFooter({ s }) {
   const full = { width: '100%', height: '100%' }
   const photo = (
     <div style={{
-      position: 'relative', flex: 'none', width: u(P.photoW), height: u(300), ...(desk ? { justifySelf: 'center' } : { alignSelf: 'center' }),
+      position: 'relative', flex: 'none', width: u(P.photoW), height: u(300), ...(desk ? { justifySelf: 'center', ...(guest ? { gridColumn: 2 } : null) } : { alignSelf: 'center' }),
     }}>
       <div style={{
         position: 'absolute', left: u((P.photoW - P.cardW) / 2), top: u(10), width: u(P.cardW), height: u(280), boxSizing: 'border-box',
@@ -37872,7 +38159,7 @@ function PaperbackFooter({ s }) {
         <span aria-hidden style={{
           position: 'absolute', right: u(10), top: 0, width: u(98), height: u(98), boxSizing: 'border-box', borderRadius: '50%',
           border: `${u(3)} solid ${PAPER_WHITE}`, background: s.bg, color: s.tx, ...row('0px', { justifyContent: 'center' }),
-          fontFamily: s.display, fontWeight: 800, fontSize: u(P.kmFs), letterSpacing: '-0.035em', lineHeight: 1, whiteSpace: 'nowrap',
+          fontFamily: s.display, fontWeight: 800, fontSize: u(P.kmFs), letterSpacing: '-0.035em', lineHeight: 1, whiteSpace: 'nowrap', ...paperOpsz(s, u(P.kmFs)),
         }}>{s.initials}</span>
       )}
       {at(44, 6, 242, <PaperbackSparkle size={44} fill={yellow} ink={ink} style={full} />)}
@@ -37885,12 +38172,12 @@ function PaperbackFooter({ s }) {
     <div style={{ position: 'relative', containerType: 'inline-size' }}>
       <div style={{ padding: `${u(P.top)} ${u(P.gut)} 0` }}>
         {desk ? (
-          // The frame's three 431.36 columns, 24 apart: the name and pills, the photo, and the column the newsletter held, which the photo takes (centred in the two).
-          <div style={{ display: 'grid', gridTemplateColumns: `${u(431.36)} minmax(0, 1fr)`, columnGap: u(24), alignItems: 'center', minHeight: u(300) }}>
-            {left}{photo}
+          // The frame's three 431.36 columns, 24 apart: the name and pills, the photo, and the guest list. With none, the photo takes the third column's room (centred in the two).
+          <div style={{ display: 'grid', gridTemplateColumns: guest ? 'repeat(3, minmax(0, 1fr))' : `${u(431.36)} minmax(0, 1fr)`, columnGap: u(24), alignItems: 'center', minHeight: u(300) }}>
+            {left}{photo}{guestList}
           </div>
         ) : (
-          <div style={col(u(24), { minWidth: 0 })}>{left}{photo}</div>
+          <div style={col(u(24), { minWidth: 0 })}>{left}{photo}{guestList}</div>
         )}
       </div>
       {/* the rule bleeds to the page's edges, over the root's surplus */}

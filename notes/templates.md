@@ -632,12 +632,30 @@ is Scheme 3 and `s.ac` there is orange.
 **Faces.** Display **Bricolage Grotesque ExtraBold (800)** at −3.5 %, label / UI / body **Figtree** Bold and SemiBold at −1 %, and a
 **third face, the script, Caveat Bold** (`THEMES[6].script`, `vm.script` = `T.script ?? T.body`; the first template to carry one),
 all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`, none in `published.html`. `faceK` is 1
-(`font-optical-sizing: auto` measured within about 0.8 % of the frame). Casing is `'title'` and `dls` 0: the frames type every
+(`font-optical-sizing: auto` measured within about 0.8 % of the frame, **at 117 frame px and over and at tablet and mobile alone**: see *The optical size* below). Casing is `'title'` and `dls` 0: the frames type every
 string in mixed case. **Bricolage fits through an em table** (`bricolageEms`, `WEIGHT=800 node scripts/ems-table.mjs`, the advance
 less the tracking, 0.035 em a glyph): the table is read at 1000 px, so a head at 20–75 px sets **3–12 % wider** and each fit
 carries a measured per-site factor (the map's and pricing's heads 1–1.0745 by size, the calendar's month 1.09 / 1.115 / 1.125, the
 repertoire's song titles 1.13, the form 1.12, the testimonials' quote 1.12, **the footer's name 1.18**, because `W`, `M` and `m` runs need 1.05 beyond
 the form's 1.12). `vm.titleWordEms` fits a head to the room beside its decoration.
+
+**The optical size (JP-229, QA round 1, session 1).** Bricolage's served file carries a live `opsz` axis (12..96; the
+`family=Bricolage+Grotesque:opsz,wght@12..96,800` entry in `index.html` / `preview.html` is right, and so is `-0.035em`), and
+`font-optical-sizing: auto` sets it to the **used px**. The 1440 frame is drawn on the 1180 canvas at about x 0.82 (the
+published tab's `zoom` does not raise it: measured, opsz stays at the unzoomed size), so a 95.04 head took opsz 78 where the
+frame's own render takes 95, and set **+2.5 % wider** (623.7 against 608.3 frame px; the other three heads +1.7 to +2.2 %, a
+price, a track title or the month +1.1 to +1.4 %). A size of 117 frame px and over is clamped at 96 either way, which is why
+`Kai Mercer` (138) and `Manchester` (121) matched. **Tablet and mobile draw the frame 1:1, so auto is right there and they
+are untouched.** The frames' text boxes are the 1:1 auto render plus one tracking step (Figma counts the last glyph's
+tracking: 612 = 608.3 + 3.33); the `opsz: 14` Figma reports in `fontName.variationSettings` is not rendered (it would be 681).
+**The fix is `paperOpsz(s, size)` in `EncoreSection.jsx`**: at desktop it pins `font-variation-settings: 'opsz' <frame px>`
+(12..96), read off the first `cqw` length of `size` (`u()`'s, 100 cqw = 1440), on every Bricolage run of the eleven blocks,
+and on the container where the run is `1em` of one (the property inherits). A fitted head takes the frame's size, not the
+shrunk one. `InlineEditor`'s style copy carries `fontVariationSettings`, or its caret would drift from the glyphs. Layouts 2-4
+(Lime's / Pop's trees) and the video draw Bricolage with no pin: they are placeholders. `bricolageEms` and the per-site `fit`
+factors are **not** regenerated: the face and its table (read at the 96 ceiling) are unchanged, and a higher opsz only narrows,
+so no fit or cap can break; 768 and 390 still need the fits. Fraunces (Retro, Headliner's alias) has a live `opsz` too, so the
+same mechanism applies to its canvas sizes; **not touched**.
 
 **Decoration, all behind `s.paperback`** (the art is `paperbackArt.jsx`: `PaperbackArt`, `PaperbackSparkle`, `PaperbackWaves`; pure
 SVG, no effect, no library, the frames' own vectors transcribed once and read from here):
@@ -654,7 +672,7 @@ SVG, no effect, no library, the frames' own vectors transcribed once and read fr
   it) and a **vinyl sticker** whose ring text spins under `badgeSpin`.
 - **Doodle discs**: an icon (vinyl, note, heart, headphones, speaker, chat bubble, trophy, star) in a white disc with a 2 px black
   ring; **hand-drawn marks**: the calendar's indigo circle round the picked day (a narrower loop at 768 and 390) and the map's
-  black arrow (the bio's curved arrow goes with its removed script note and is not drawn).
+  black arrow, and the bio's curved indigo arrow beside `that's me!` (`arrowIndigo`, 1440 alone, drawn with its note since QA round 1 session 3).
 - **Controls**: `PaperbackPill`, the one split pill (a label box and, 3 apart, a 48 square, radius 8, Figtree Bold 16; black
   for Full bio / Soundcloud, pink Book Now), `paperArrow(u, back, ink)` for the round discs of the gallery, map, repertoire and
   testimonials, white pill chips with a 2 px black ring where selected, a yellow active pager disc. Chips are 26 tall, 13 px
@@ -663,13 +681,18 @@ SVG, no effect, no library, the frames' own vectors transcribed once and read fr
 - **No grain, arcs or tears; straight seams except the hero's rounded foot.** The hero is **750 tall at 768 and 390**
   (`vm.heroH`, layout 1 of the header alone; desktop is the other templates' 614).
 
-**The standing removals hold** (session 0, call 1, option A, user): a script note or eyebrow is drawn only where a seeded,
-uncased, drop-when-emptied field is its seat, so the frame's inline nav, wordmark, `DJ LIVE`, kicker pills, `Booking 2026`, the bio's
-`KM bio` / `that's me!`, `Top tracks`, `5 / 5 featured`, `Repertoire`, `home turf`, `Shows / coverage`, `Reviewed 6 days ago`, `pick your
-night!` and `Your night, your playlist` are not drawn (the arrows go with their notes, though the map's black arrow is), and
-**the footer's *Join the guest list* newsletter is not drawn** (call 2, option A: the builder has no backend and a dead box on a
-published page is a lie to the visitor); its freed seat is the footer photograph's, and the Book pill takes the family seat under
-the link pills. The calls the user is asked to make about these are the plan's *Open calls*.
+**The standing removals were reopened 2026-12-02 (QA round 1, `plans/paperback/qa-fixes.md`; session 0's call 1, option A, and call 2).** A frame
+text with no field became one, session by session (3 to 6): a script note or eyebrow is drawn only where a seeded, uncased,
+drop-when-emptied field is its seat, read at layout 1 alone. Back, with their fields: the hero's `Booking 2026` and the vinyl's ring words,
+the bio's `KM bio`, `that's me!`, `001` and `Structure · Bio_01`, the media's `Top tracks`, `5 / 5 featured` and disc ring, the repertoire's
+`Repertoire` and disc ring, the gallery's `Media` and `Kai Mercer gallery`, the map's `Shows / coverage`, `home turf` and pink `Sold out`
+pill, pricing's `Pricing` and badge ring, the calendar's `pick your night!` and `Your night, your playlist`, the testimonials' disc ring, and
+**the footer's *Join the guest list*** (call 2, option A reversed: a real email box and `Subscribe`, an `<a href="mailto:">` to the page's
+Enquiry Form address, drawn only while the page has one; it takes the right column, the photo returns to the middle column's centre and the
+Book pill is dropped while it stands, `notes/footer.md`). **Still not drawn, by the frames' own absence of a field**: the inline nav, the
+wordmark, `DJ LIVE` and the kicker pills (JP-230 / 231 / 232, answered *by design* in the plan's *QA reply*: the header bar is a hamburger
+and Book Now at every width, header-nav ticket, 2026-11-11). `Reviewed 6 days ago` was already the review's `when` field. The calls the user is
+asked to make about these are the plan's *Open calls* and *QA reply*.
 
 **Photography** is a seventh shoot, eleven JPEGs in `photos/paperback-*.jpg` (hero, avatar, bio, `shot-1`…`7`, `viewer`;
 959,840 bytes raw, re-encoded at 1152 px q50 and the avatar 512 px q60, about 1.28 MB inlined), seated by `PAPERBACK_PHOTOS`
@@ -695,6 +718,58 @@ Probes pass at **layouts 1–4**: `inline-probe` (143–154 slots a page), `phot
 (`bio`, `media`, `gallery`, `repertoire`, `map`, `pricing`, `calendar`, `form`, `testimonials`, `video`; the footer's notes file
 holds *Paperback — layout 1* alone, its four caps being layout 1's, since it has one design); the header's layouts 2–4 caps
 have no notes file and are in the plan's *Conventions session 12*.
+
+**QA round 1, session 3 (JP-213 / 214 / 215 / 233 `KM bio` / 234; 2026-12-02): the hero's ring and note, the bio's script and chips.**
+Five fields, each `in: { Paperback: [0], '*': [] }`, seeded with the frames' words, uncased and not drawn when emptied; the record of the bio's three is
+`notes/bio.md` (*Paperback layout 1: the script eyebrow…*), the hero's two are here (the header has no notes file).
+- **The vinyl's ring (JP-213).** `badgeText` is seeded `Now booking · Weddings · Clubs` for Paperback layout 1 (`BADGE_PAPERBACK`, in `sectionVm`'s `vm.badgeText`
+  and `fieldSeed`; the name no longer reaches the ring, and `IDENTITY_CHARS.header.seal` has no row: `who.seal` is `unseen` for the header). The ring is
+  **drawn at 768 alone**; the 1440 frame's band is empty (`P.ring: false`: a plain disc) and 390 draws no sticker, so the hint says *Shown at tablet width*
+  (`railLabel`'s precedent, JP-098; `in` cannot name a width). Hidden still removes the disc (`badgeMode`), Static stops it. The ring is one `textPath`
+  on a 56.6 circle, **uppercase in JS** (`toUpperCase`), tracked 0.3em (the frame's: glyph pitch 13.5 px on a 12.75 px face) with `textLength` = the
+  circumference, closed by ` •`; the typed `·` separators are set as the frame's bullets. **Read back against the frame's 26 glyph angles
+  (1:10959 …): all within 2.3 degrees, 1.6 on average, so the text is turned back 1.6** (`transform="rotate(-1.6 75 75)"` on the `<text>`; the
+  spin is on the `<g>`). The frame's string sets 362.4 px straight on a 355.6 circle and the frame squeezes it back (0.2 px a gap), so `data-fit` on the
+  `<text>` states **arc + 7.5**, and `limits.mjs` takes the fit test alone for it: `FIELDS.header.badgeText.stamp: 'fit'` (new: a stamp where a seat
+  states `data-fit`, the ordinary ring test everywhere else; `stamp: true` is still Backline's). Cap **30**, measured with `--widths=tablet` (the field is
+  `unseen` at 1440 and 390 by design). The header's click-to-edit reaches the ring only through an svg whose text holds the field's value, and the
+  bullets differ from the typed dots, so the ring is `INLINE_OFF` (the panel edits it; the focus box finds `now booking` by the prefix retry and lands on the disc).
+- **The script note (JP-214).** `bookingNote`, seeded `Booking 2026`, Caveat Bold in `s.text3`, at the frame's seat **right of the photo card at 1440
+  (centre 1314.5, 666) and right of the name at 768 (649, 667.5)**, turned -8 about its centre (nodes 1:2336 / 1:10925, 34 / 31 px, -0.01em); **not drawn at
+  390**. One line, `width: max-content` centred on the frame box (the frame's 155 / 142 px boxes are a pixel or two narrower than our Caveat sets the
+  seed: a fixed box wrapped it), wrapping only past 1.2 x the frame's box. `FIELDS.header.bookingNote` takes `in: { Paperback: [0] }`, so layouts 2-4 and the
+  other eight templates read nothing (`reach.mjs 6`: layout 1 at 1440 and 768, 4 of 6 renders). Cap 15 (30 with a second line, left open).
+- Hero and bio heights unchanged (hero 750 at 768 and 390, 614 on the desktop canvas; bio 681.75 / 1213 / 1211.59).
+
+**QA round 1, session 2 (JP-228; 2026-12-02; `plans/paperback/qa-fixes.md`): seeds and rest states.** Paperback resolvers, each for layout 1 alone and each the shape of `tiersSeed`, so sectionVm, the panel's resolver (`fieldSeed` / `repeaterRows`) and `limits.mjs` call one function: `tagLabelsSeed` (`Sold out`, `New release`, `All access`; reads the header's raw `tags` through `identity` for the bio too, with the section's own design), `cta1Seed` (`Book now` on the hero, which the header's menu pill shares, and `formBtnSeed`'s submit), `tracksSeed`, `priceUnitSeed`, `quotesSeed`, `formFieldsSeed`, `tiersSeed`, `footerLinksSeed` and `defSeed` (now a per-template table). `vm.mediaCue` and `vm.tierRest` name Paperback beside Backline. The gallery's `Youtube` / `Tiktok` and the footer's credit are chosen in `sectionVm` behind the flag. **The shared constants (`TAG_LABELS`, `TRACKS`, `QUOTES`, `FORM_FIELDS`, `FOOTER_LINKS`, `PRICE_UNIT`, `FOOTER_CREDIT`) did not move**, and the other eight templates digest to zero rows. Not changed, by the assumed calls: the bio's role line (`DJ · Live Act · Manchester, UK`, one `kicker` and `location` for the bio and the form) and the form's role. Frame default acts only on seeded content: an artist's own list never opens on track two, hides a package or is re-spelled.
+
+**QA round 1, session 4 (JP-217 / 218 / 219 / 220 / 233 `Top tracks` and `Repertoire` / 235; 2026-12-02): the media's and the repertoire's scripts and rings.** Five fields, each `in: { Paperback: [0], '*': [] }`,
+seeded with the frames' words, uncased and not drawn when emptied; the record is `notes/media.md` and `notes/repertoire.md` (*QA round 1, session 4*).
+- **`PaperbackRing`** (`EncoreSection.jsx`, beside `PaperbackVinyl`) is the hero vinyl's ring at any disc's scale: one `textPath` on a circle of radius `R` (0.377 of the hero's 150 box: 48.3 on the media's 128 disc, 49.82 on the repertoire's 132), Figtree Bold at the disc's scale of 12.75
+  (10.88 / 11.22), tracked 0.3em, `textLength` = the circumference, closed by ` •`, uppercase in JS and the typed `·` set as the frame's bullet. **Each ring's turn is read back in screen space against the frame's own glyph rotations, every ancestor turn counted**
+  (`getRotationOfChar` + the text's `getScreenCTM` angle; the frame's per-glyph `rotate(…)` from `get_design_context` are page-space): media -14.91 (0.38 degrees at worst over 18 glyphs), repertoire +8.33 (0.65 over 26). Each ring states its own `data-fit`: the seed's tracked width
+  (219 of 303.5, 309.9 of 313) does not overrun its arc, so `over` is 0 (the hero's 7.5 is its own string's). **Drawn at 768 and 390 alone** (`P.ring`); both 1440 discs are plain; the hint says so.
+- **Rotated paragraphs in the frames (the scripts): the metadata's y is the bounding box's, read with the wrong sign.** The design context's `top-[-14.09px]` is the box's true bounding-box top; the box itself stands at the wrapper's top. Use the context, not the metadata, for a turned script's seat.
+- **`5 / 5 featured`**: numbers derived (`n / n`, the tracks drawn), word a field (`countLabel`); the matcher needs no edit because the word is its own span (Backline's version marks the number as `data-markup` instead, on `backline-qa-round-3`).
+- **JP-220 was not a regression of the layout** (`notes/repertoire.md`): the held pager's tallest-page rule, visible only on the published page when a later page sets a third title line.
+- Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 4 result*).
+
+**QA round 1, session 5 (JP-221 / 222 / 224 / 233 `Media`, `Shows / coverage` and `Pricing` / 236; 2026-12-02): the gallery's, the map's and pricing's scripts, the sold-out pill and the badge's ring.**
+Seven fields and one arm, each `in: { Paperback: [0], '*': [] }` (the two gallery fields are seeds of existing fields), seeded with the frames' words, uncased and not drawn when emptied; the record is `notes/gallery.md`, `notes/map.md` and `notes/pricing.md` (*QA round 1, session 5*).
+- **Seeds:** the gallery's `railLabel` is `galleryCreditOf(name)` (`{name} gallery`, composed like `copyrightOf`), its `kicker` `Media`. Both are chosen at `d === 0` for Paperback in `sectionVm` and `fieldSeed`; every other template and Paperback's layout 4 are unchanged.
+- **Fields:** map `eyebrow` (`Shows / coverage`) and `turfLabel` (`home turf`, desktop only: the narrow cards clip it, as the frames' do), pricing `eyebrow` (`Pricing`) and `badgeRing` (`Most booked`, 768 and 390 alone). `soldLabel` (Backline's key and seed) gained Paperback's layout 1.
+- **The `Sold out` pill** is the second arm of `gigSoldOut` (JP-184): the resolver and the seeded first-row default are shared and unchanged; the panel's tick shows at Backline's and Paperback's layout 1.
+- **`PaperbackRing` takes a phrase laid twice** for the badge (`paperRingTwice`: 11 characters or fewer are `W · W`, the frame's `MOST BOOKED • MOST BOOKED •`); its turn, -13.85, was read back against 22 glyph rotations to 0.4 degree. The ring is `INLINE_OFF` (`Paperback.0.pricing.badgeRing`).
+- **Frame-reading again:** the three scripts' boxes are unturned boxes at the head's corner (`left: 0; top: 0`, turned about their centres), their size and line height from the design context; pricing's 1440 text stands 8.95 above its box, the frame's own offset.
+- Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 5 result*).
+
+**QA round 1, session 6 (JP-225 / 226 / 227; 2026-12-02): the calendar's two scripts, the testimonials disc's ring and the footer's guest list.**
+Seven fields (`calendar.footNote`, `calendar.tileNote`, `testimonials.ringText`, `footer.guestHeading`, `guestEmailLabel`, `guestButton` and the shared `guestPlaceholder`, which Backline's guest list already read), each `in: { Paperback: [0], '*': [] }` but the placeholder's, seeded with the frames' words, uncased and not drawn when emptied; the records are `notes/calendar.md`, `notes/testimonials.md` and `notes/footer.md`.
+- **The calendar's scripts** are Caveat Bold turned -4 (under the month, beside the last row) and +6 (over the speaker tile). **A month whose last row is full to the note's column** (a rule the frames, which draw June 2025 alone, do not state) **stands the note below the grid** and the half grows by its height. The 390 note's text box is 90 wide, not the frame's 123, so a longer note stays on the panel.
+- **The star disc's ring** is `PaperbackRing` on the disc's 124 viewBox (R 46.75, size 10.54) at 768 and 390, **its turn read from the frame's own 4x render** (0.2 degree, where the glyph list alone said -1.8): cross-correlating the ring's white pixels' angular occupancy against ours is the more reliable read when the ring sits inside a turned disc.
+- **The footer's guest list** is Backline's JP-190 recipe (`PaperbackFooter` owns the state; an `<a href="mailto:">` through `vm.footMailto`, no `<form>`, a picture on the canvas): with an Enquiry Form address it takes the frame's right column and **the photo returns to the middle column's centre**, the Book pill dropped; without one the page keeps call 2's layout. `guestEmailLabel` stands in for the brief's `guestLabel`, Backline's key for its heading. The placeholder draws at the frame's `#757575` (`--ph: 0.565`).
+- **Caps** (`limits.mjs`, `--check` and `--seeds`: 0 failing, 0 over): `footNote` 17, `tileNote` 26 (**one line past the frame's two**, `EXTRA_LINES.tileNote`), `ringText` 29, `guestHeading` 23, `guestEmailLabel` 57, `guestPlaceholder` 41, `guestButton` 36. Ledger rows: `Paperback.0.testimonials.ringText` and `Paperback.0.footer.cta`.
+- Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 6 result*).
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 

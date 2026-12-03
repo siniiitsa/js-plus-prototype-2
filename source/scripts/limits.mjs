@@ -110,7 +110,8 @@ function censusLines(cat, themeName, design, w, seed) {
 const FLOOR = { title: 0.75, 'who.title': 0.75 }
 // The video's layout-2 row titles wrap to two lines and clamp (notes/video.md,
 // *YouTube links*): the seed's one line is not the frame's limit there.
-const EXTRA_LINES = { title: 1, 'who.title': 1, 'videos.title': 1 }
+// `tileNote` (Paperback's calendar, JP-225): the frame sets two short lines in a 126-wide box over the speaker tile's corner, and a third reads over the tile without meeting its art (session 6).
+const EXTRA_LINES = { title: 1, 'who.title': 1, 'videos.title': 1, tileNote: 1 }
 // The header's own title is FITTED to a share of the header, whatever its length
 // (plans/header-fit.md, user call 2026-11-18): it sets smaller down to half its
 // layout's size, and takes the lines that takes, so it has no line census and
@@ -234,7 +235,7 @@ function seedRows(cat, f, themeName, design) {
     case 'videos': return D.VIDEO_SEED
     case 'formFields': return D.formFieldsSeed(themeName, design)
     case 'sets': return D.repSetsOf({})
-    case 'tracks': return D.TRACKS.map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
+    case 'tracks': return D.tracksSeed(themeName, design).map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
     default: return null
   }
 }
@@ -284,7 +285,7 @@ function probesOf(cat) {
 // The seed string of a probe's value, as the panel resolves it (fieldSeed).
 function seedOf(p, themeName, design) {
   if (p.who === 'title') return 'Kai Mercer'
-  if (p.who) return { kicker: 'DJ · Live Act', location: D.FIELDS.header.find((f) => f.k === 'location')?.d ?? '', tags: D.TAG_LABELS }[p.who]
+  if (p.who) return { kicker: 'DJ · Live Act', location: D.FIELDS.header.find((f) => f.k === 'location')?.d ?? '', tags: D.tagLabelsSeed(themeName, design) }[p.who]
   if (p.col) {
     const rows = seedRows(p.cat, p.f, themeName, design)
     const r0 = Array.isArray(rows) ? rows[0] : rows && Object.values(rows)[0]
@@ -328,7 +329,7 @@ const rowsAt = (p, design) => (p.f?.type === 'quotes' ? Array.from({ length: p.f
 // design, so the cued day is booked and the foot prints the prompt instead.
 // The footer's Book pill stands in the guest list's seat on Backline's layout 1 (JP-190), so it is probed with the sign-up button
 // emptied; no other template reads that key.
-const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.kind': { booked: [D.CAL_OPEN] }, 'footer.cta': { guestCta: '' } }
+const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.kind': { booked: [D.CAL_OPEN] }, 'footer.cta': { guestCta: '', guestButton: '' } }
 // A sibling field whose seed prints the same string (media layout 2's counter
 // and fan chip are both "Featured") would be a seat of the probe's reference
 // as well, so it is renamed for the probe: the reference seats this field alone.
@@ -644,10 +645,13 @@ function verdict(m, ref, allowed, p, floor = FLOOR[p.key] ?? 1) {
   if (m.page && !ref.page) return 'page'
   const ringProbe = p.ring || p.key === 'badgeText'
   if (ringProbe && !m.seats.some((s) => s.ring)) return 'unseen'
-  if (p.f?.stamp && !m.seats.some((s) => s.stamped)) return 'unseen'
+  // `stamp: true` is a stamp's field everywhere; `stamp: 'fit'` (Paperback's vinyl ring, the header's Corner badge text) takes the fit test
+  // where a seat states a `data-fit` and the ordinary ring test where none does (every other template's seal).
+  const stampy = p.f?.stamp === true || (p.f?.stamp === 'fit' && m.seats.some((s) => s.stamped))
+  if (stampy && !m.seats.some((s) => s.stamped)) return 'unseen'
   for (const [i, s] of m.seats.entries()) {
     // A stamp's text takes the `fit` test alone, on its own seat: a section's copy may print the same word.
-    if (p.f?.stamp) {
+    if (stampy) {
       if (s.stamped && s.stamped.wide > s.stamped.room + 0.5) return `fit ${s.stamped.wide}>${s.stamped.room}`
       continue
     }
@@ -857,7 +861,7 @@ if (flag('seed-list')) {
       D.footerLinksSeed(t.name)])
   }
   add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
-    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.repSetsOf({}), D.TRACKS, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS])
+    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.FOOTER_LINKS_PAPERBACK, D.repSetsOf({}), D.TRACKS, D.TRACKS_PAPERBACK, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS, D.TAG_LABELS_PAPERBACK])
   console.log(JSON.stringify([...set]))
   process.exit(0)
 }
