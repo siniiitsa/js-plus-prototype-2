@@ -1269,12 +1269,12 @@ export const CATS = [
 export const catById = (id) => CATS.find((c) => c.id === id)
 export const catName = (id) => catById(id)?.name ?? id
 export const navLabel = (id) => catById(id)?.nav ?? catName(id)
-// The same word where a template's frames use another one: Headliner (JP-212, user call, 2026-12-01) and Lattice
-// (JP-249) call the map `Shows`, where the shared word is `Shows/Coverage`. On every page of those two, whatever the
-// header's layout, so a menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`),
+// The same word where a template's frames use another one: Headliner (JP-212, user call, 2026-12-01), Lattice
+// (JP-249) and Backline (JP-193, QA round 4, 2026-12-04) call the map `Shows`, where the shared word is `Shows/Coverage`.
+// On every page of those three, whatever the header's layout, so a menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`),
 // and so do the header's links, in the bar and in the open menu (`vm.navLinks`).
 export const themedNavLabel = (themeName, id) => (
-  (themeName === 'Headliner' || themeName === 'Lattice') && id === 'map' ? 'Shows' : navLabel(id))
+  (themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Backline') && id === 'map' ? 'Shows' : navLabel(id))
 
 /* ------------------------------------------------------------------ *
  * §4.3a Nav targets.
@@ -3263,9 +3263,11 @@ export const FOOTER_LINKS_PAPERBACK = FOOTER_LINKS.map((r) => (r.to === 'map' ? 
 const themedFooterLinks = (themeName) => FOOTER_LINKS.map((r) => ({ ...r, label: themedNavLabel(themeName, r.to) }))
 const FOOTER_LINKS_HEADLINER = themedFooterLinks('Headliner')
 const FOOTER_LINKS_LATTICE = themedFooterLinks('Lattice')
+const FOOTER_LINKS_BACKLINE = themedFooterLinks('Backline')
 export const footerLinksSeed = (themeName) => (themeName === 'Paperback' ? FOOTER_LINKS_PAPERBACK
   : themeName === 'Headliner' ? FOOTER_LINKS_HEADLINER
-    : themeName === 'Lattice' ? FOOTER_LINKS_LATTICE : FOOTER_LINKS)
+    : themeName === 'Lattice' ? FOOTER_LINKS_LATTICE
+      : themeName === 'Backline' ? FOOTER_LINKS_BACKLINE : FOOTER_LINKS)
 // Backline's layout-1 footer (JP-189, JP-190, call 1 A reopened, 2026-11-27): the frame's three column heads, its Social column
 // and its guest list. The first two heads stand over the two derived columns (`vm.footerCols`). Uncased (the frame's capitals are CSS).
 export const FOOTER_HEADS_BACKLINE = { exploreLabel: 'Explore', moreLabel: 'More', socialLabel: 'Social' }

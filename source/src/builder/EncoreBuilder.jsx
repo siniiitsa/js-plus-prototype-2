@@ -1154,7 +1154,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // the published page leaves it out, before navEms below measures the row.
   vm.navLinks = vm.navMode === 'minimal'
     ? minimalNav(navSections).filter((l) => !live || l.to)
-    // `themedNavLabel` is `n.label` everywhere but Headliner's and Lattice's map, which says `Shows` on every layout of those templates.
+    // `themedNavLabel` is `n.label` everywhere but Headliner's, Lattice's and Backline's map, which says `Shows` on every layout of those templates.
     : navSections.map((n) => ({ label: themedNavLabel(T.name, n.cat), to: n.cat }))
   // Backline's layout-1 bar alone carries the name and, at desktop, those links (JP-193 · JP-194, user call, 2026-11-30):
   // `blNav` is its fit, resolved here because the section has no effect to measure with (`backlineNavFit`, data.js). A key of
