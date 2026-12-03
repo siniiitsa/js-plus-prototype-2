@@ -172,6 +172,69 @@ then marked and the card reads `02 / 05`.
 `■ Sold out` pill in the tickets pill's seat, `gigSoldOut` over the **stored** index, drawn on the canvas and live, with
 or without a tickets link. `GigsField` then shows its tick; the gig columns' caps are measured beside the pill.
 
+### Session 2, result
+
+**Done 2026-12-03**, on `lattice-qa-fixes` after `4e54c8c`. Frames read: media `1:419` · `1:9052` · `1:10024`, gallery
+`1:588` · `1:9221` · `1:10193`, map `1:796` · `1:9429` · `1:10401`. The frames' fills were matched to the repo's photos
+byte for byte.
+
+- **JP-245.** `vm.mediaCue` covers Lattice's layout 1 (`sampleList`'s rule): row 02 is marked and the card reads
+  `02 / 05` over `Manchester at 3am`, canvas and live. The canvas clock and all-lit bars were already there. The published
+  meter is now all lit until the visitor chooses a track (`chosen`), under the real clock's `00:00`; after the first pick
+  it splits as before.
+- **JP-246.** The viewer opens on slot 2 and prints `IMG_02 · Club night`; no tile is ringed at rest. `LATTICE_PHOTOS.gallery`
+  slots 2 and 3 are swapped, so the viewer is the frame's picture. New field `openCaption` (*Opening photo caption*,
+  Lattice layout 1, cap 15), `galleryOpenSeed`, `fieldSeed`'s new `seedImages`.
+- **JP-247.** `sellsOut` and `soldLabel` cover Lattice's layout 1: the orange `■ Sold out` pill in the tickets pill's
+  seat, canvas and live, with or without a link. Against the frames: pill 95.7 x 26 (95.73), the seeded row 68.5 at 768
+  and 101 at 390 (68.48 / 100.97). `GigsField` shows its tick.
+- **Reply only:** the frame's `Night Rain` is in no list (the card names the cued track); its `— 15` is a count the page
+  doesn't have (`02 — 07`).
+
+Calls:
+1. **Row 02's thumbnail departs from the frame.** The frame's sleeve is row 01's picture and one field feeds row and
+   sleeve, so `LATTICE_TRACK_ART[1]` took the sleeve's picture (Headliner's JP-206 route). Rows 01–03 now show one
+   picture. The other choice keeps the thumbnail and shows the wrong sleeve. Lattice's media layouts 2–4 draw the same art.
+2. **The idle published meter is all lit.** Nothing is loaded and the clock reads `00:00`, so it claims no progress.
+3. **The card title takes two lines at 1440 and 390** (between words), so the sleeve is 30 frame px shorter than the
+   frame's at 1440 and 25 at 390. The card keeps its 466. The title was not shrunk.
+4. **The gallery's frame contradicts itself** (`IMG_02` over the picture of tiles 3 and 5), so tiles 2 and 3 trade places.
+   Lattice's gallery layouts 2–4 draw that strip too.
+5. **`openCaption`'s seed goes with the sample photo.** It shows while slot 2 holds the seed's second picture; replacing or
+   removing that photo drops it, a typed caption stays, an emptied one leaves `IMG_02`. No `data-markup`: the number, the
+   dot and the pill's padding were clicked in the editor at 1440 and 768 and open nothing; the words open the field.
+6. **Gig caps fell beside the pill** (Lattice layout 1): `venue` 26 → 21, `city` 20 → 14, `time` 15 → 14; `soldLabel` is
+   10 (an eleventh character takes a third venue line at 390). The seeds all fit. The caps were measured apart (`venue`
+   beside the seeded `Sold out`, `soldLabel` beside the seeded venue), so both at their caps may give the venue a third
+   line at 390; the two together were not measured.
+7. **A sold-out gig with a link shows the pill, not Tickets**, and the row stays the link (JP-208's call).
+
+**Reversed in `layout-1.md`, for session 7 to mark** *reversed 2026-12-03* (none is its call 1, which stands):
+*Settled in section 3*, calls 1 (the canvas drew row 1 and `01 / 05`) and 3 (the idle published meter started dim);
+*Settled in section 4*, calls 1 (opened on the third slot) and 2 (`Club night` dropped), and call 3's `03 — 07`, now
+`02 — 07`; *Settled in section 6*, call 3 (`SOLD OUT` not drawn) and its `venue` / `city` / `time` caps; and the same
+items in *Open calls* (Media, Gallery, and (d)'s *no `SOLD OUT`*).
+
+Left standing against the frames, not these tickets: the gallery's `[ 003 ] — Media` line (session 6; the 768 canvas is
+1391.8 against 1438), and at the map the `[ 005 ]` line (session 6), the pager under five rows and the canvas's *Tickets*
+pills on unlinked rows (JP-045). `CLAUDE.md` waits for session 7.
+
+Checks (final code): `npm run build` passes. Digest, nine templates, 1296 renders. Against `4e54c8c` 27 differ, all
+Lattice: media, gallery and map at layout 1 (three widths each), and media and gallery at layouts 2–4, where only photo
+addresses changed (calls 1 and 4). One root moved, the map at 390, 1220.1 → 1253.1 (the sold-out row's frame height).
+Against `799822d` 42 differ: session 1's 18 and 24 of these. The other eight templates are at zero rows.
+`limits.mjs media,gallery,map`: `--themes=5 --designs=0 --check` 0 failing, `--seeds` 0 over. `reach.mjs 5`:
+`openCaption`, `soldLabel` and `gigs.soldOut` move layout 1 alone. `inline-probe --cat media|gallery|map` (1440, 768,
+`--check`): PASS, 11 / 5 / 30 slots, 0 dead click (the map's marker accepted). `focus-probe --prime --check` on the
+three: PASS, 73 controls a width. `photo-probe` on media and gallery (`--check`, `--blank` with 7 appended, `--drop`):
+PASS; it lists the viewer as `partial`, the caption pill covering 4–5 of 144 points.
+
+Walked by hand in the editor and in Preview: the caption pill's dead spots at 1440 and 768; a photo uploaded over slot 1
+keeps the caption, over the viewer drops it and empties the panel box, a typed one stays; renaming the cued track keeps
+the card on 02; an upload through the sleeve writes track 2 and shows; ticking a second gig draws a second pill; Next
+splits the meter; a linked sold-out row is the link, and a lit row keeps ink on orange. The published tab itself waits
+for session 7.
+
 ## Session 3: header bar (JP-237, JP-238, JP-240)
 
 **The bar** (`LatticeHero`, `LatticeBurger`, `BracketButton`; nodes `1:308` · `1:8955` · `1:9936`):

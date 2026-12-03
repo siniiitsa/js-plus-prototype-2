@@ -300,15 +300,22 @@ export const POP_PHOTOS = {
 // frames' other rasters (the dot fields, the dotted disc, the map card and the
 // calendar's torus) are art, not photography, and are the sections' own.
 //
-// The gallery strip is the frame's seven in the frame's order; the track covers
-// are the frame's five (RETRO_TRACK_ART's shape, Lattice's own pictures).
+// The gallery strip is the frame's seven and the track covers its five
+// (RETRO_TRACK_ART's shape, Lattice's own pictures), each with one departure,
+// since the section opens on the second slot and that slot's picture is also what
+// the frame's big image shows:
+//   - the gallery's frame captions its viewer `IMG_02` and shows the picture of
+//     its third and fifth tiles, so slots two and three swap (JP-246);
+//   - the media frame lights row 02 and shows row 01's picture in its sleeve,
+//     and one field feeds row and sleeve, so row 02 takes that picture (JP-245;
+//     Headliner's JP-206 route).
 export const LATTICE_PHOTOS = {
   header: latticeHero,
   bio: latticeBio,
   // No frame draws the video; the hero stands in, as Retro's poster does.
   video: latticeHero,
   form: latticeAlt,
-  gallery: [latticeAlt, latticeBio, latticePortrait, latticeHero, latticePortrait, latticeAlt, latticeAlt],
+  gallery: [latticeAlt, latticePortrait, latticeBio, latticeHero, latticePortrait, latticeAlt, latticeAlt],
   pricing: REVIEWERS,
 }
 // The dotted disc (header, and later the footer, the map card and the calendar's
@@ -324,7 +331,7 @@ export const LATTICE_ART = {
   map: { desktop: latticeMapDesktop, tablet: latticeMapTablet, mobile: latticeMapMobile },
   calendar: { desktop: latticeCalDesktop, tablet: latticeCalTablet, mobile: latticeCalMobile },
 }
-export const LATTICE_TRACK_ART = [latticeAlt, latticePortrait, latticeAlt, latticePortrait, latticeHero]
+export const LATTICE_TRACK_ART = [latticeAlt, latticeAlt, latticeAlt, latticePortrait, latticeHero]
 
 // Paperback's layout-1 frames (1:2316 · 1:10903 · 1:12137, JustPay — Batch 2) are a seventh
 // shoot: a performer with silver-pink hair in a holographic jacket on a pink and teal stage,

@@ -7882,10 +7882,11 @@ const WAVE_PLAYED = 17 / WAVE.length
 // FEATURED` counter are not drawn (user call, section 0: the standing removals hold). The
 // card's `Now playing` is the frame's literal and its `0N / 0M` a derived position, neither a
 // field. The frame marks row 02 and names a track that is not in its list; the card names the
-// cued track here (`at`) and the row that is it takes the frame's marked ground, the layout-4
-// tile's seat. The meter is one ink in the frame, so the played / idle split is drawn live only.
+// cued track here (`at`, resting on `vm.mediaCue`: the sample list's second, JP-245) and the row
+// that is it takes the frame's marked ground, the layout-4 tile's seat. The meter is one ink in
+// the frame, so the played / idle split is drawn only once the visitor has chosen a track.
 function LatticeMedia({ s, m }) {
-  const { at, count, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick } = m
+  const { at, count, playing, chosen, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick } = m
   const tab = isTablet(s)
   const k = s.narrow ? 1 : 0.82
   const u = (v) => `${Math.round(v * k * 100) / 100}px`
@@ -7974,7 +7975,9 @@ function LatticeMedia({ s, m }) {
   const pill = <BracketButton s={s} label="Soundcloud" ext={s.soundcloud} k={k} />
 
   const nBars = 48
-  const lit = s.live ? Math.round((now.pct / 100) * nBars) : nBars
+  // Before a track is chosen the published meter is the frame's one-ink picture too: nothing is loaded and the clock reads 00:00,
+  // so there is no played share to draw (JP-245).
+  const lit = chosen ? Math.round((now.pct / 100) * nBars) : nBars
   const cardPad = s.mob ? `20px 16px` : tab ? `24px 21px` : u(28)
   const card = (
     <div style={{
@@ -8847,7 +8850,7 @@ function Media({ s }) {
   // Lattice layout 1 (1:419 · 1:9052 · 1:10024) is a block of its own, handed the seam this
   // function resolved above; it stands here and not at the head so the hooks keep their order.
   if (s.v0 && s.lattice) {
-    return <LatticeMedia s={s} m={{ at, count, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />
+    return <LatticeMedia s={s} m={{ at, count, playing, chosen, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />
   }
   if (s.v0 && s.paperback) {
     return <PaperbackMedia s={s} m={{ at, count, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />
@@ -18879,7 +18882,9 @@ const galActive = (s) => (s.images.length > 3 ? 3 : 0)
 // in `g`, so the published gallery is the one seam in a new picture. The frame's `[ 003 ] MEDIA`
 // eyebrow is drawn only when the artist types a `kicker` (seeded empty: the standing removals
 // hold) and its `Kai Mercer` credit line is gone (QA 2026-11-12); the caption's `IMG_0N` and the
-// counter's `0N — 07` are derived from the viewer's slot, not fields.
+// counter's `0N — 07` are derived from the viewer's slot, not fields. The viewer opens on the
+// second slot, as the frame's `IMG_02` does, and that slot alone (`home`) takes the words after
+// the number, `openCaption` (JP-246).
 const LATTICE_SRC_ICONS = [
   <><path d="M2 3H16V15H2V3Z" /><path d="M2 13L6 9L9 12L12 9L16 13" /></>,
   <><path d="M1.5 4H16.5V14H1.5V4Z" /><path d="M7.5 6.5V11.5L11.5 9L7.5 6.5Z" fill="currentColor" /></>,
@@ -18888,7 +18893,8 @@ const LATTICE_SRC_ICONS = [
 ]
 
 function LatticeGallery({ s, g }) {
-  const { at, marked, strip, go, srcRows, srcAct, video, player } = g
+  const { at, home, marked, strip, go, srcRows, srcAct, video, player } = g
+  const caption = at === home ? s.galOpenCaption : ''
   const desk = !s.narrow
   const k = desk ? 0.82 : 1
   const u = (v) => `${Math.round(v * k * 100) / 100}px`
@@ -18979,11 +18985,19 @@ function LatticeGallery({ s, g }) {
           <div style={{ position: 'absolute', inset: 0 }}>
             <Photo s={s} slot={`images:${at}`} initialsSize={52} src={s.images[at]} ink={ink} style={{ objectPosition: s.imagesPos[at] }} />
           </div>
+          {/* The figcaption: the slot's number and, on the opening photo, its words. It stops 8 short of the arrows and grows
+              upward if the words wrap, which no caption at the field's cap does. */}
           <span style={{
-            position: 'absolute', left: u(16), bottom: u(16), boxSizing: 'border-box', height: u(30), padding: `0 ${u(10)}`,
+            position: 'absolute', left: u(16), bottom: u(16), boxSizing: 'border-box', minHeight: u(30), padding: `${u(4)} ${u(10)}`,
+            maxWidth: `calc(100% - ${u(16 + 16 + 94 + 8)})`,
             display: 'inline-flex', alignItems: 'center', background: s.bg, borderRadius: s.radiusSm,
-            ...lab(u(11), { whiteSpace: 'nowrap' }),
-          }}>IMG_{pad2(at + 1)}</span>
+            ...lab(u(11)),
+          }}>
+            <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+              <span style={{ whiteSpace: 'nowrap' }}>IMG_{pad2(at + 1)}</span>
+              {!!caption && <>{' · '}<span>{caption}</span></>}
+            </span>
+          </span>
           <div style={row(u(6), { position: 'absolute', right: u(16), bottom: u(16) })}>
             <span onClick={s.live ? () => go(at - 1) : undefined} style={sq()}>←</span>
             <span onClick={s.live ? () => go(at + 1) : undefined} style={sq()}>→</span>
@@ -20164,11 +20178,13 @@ function Gallery({ s }) {
     }
 
     // Lattice's layout-1 gallery is a block of its own (LatticeGallery), after the seam. It opens on
-    // the frame's viewer, which is the third tile's photograph, not Lime's fourth.
+    // the second slot, the frame's `IMG_02` (JP-246; the seed's second photograph is the frame's
+    // viewer picture), and rings no tile; a visitor's pick rings its own.
     if (s.lattice) {
       const picked = s.live && pick >= 0
-      const at = picked ? pick : s.images.length > 2 ? 2 : 0
-      return <LatticeGallery s={s} g={{ at, marked: picked && !video ? pick : -1, strip, go, srcRows, srcAct, video, player }} />
+      const home = s.images.length > 1 ? 1 : 0
+      const at = picked ? pick : home
+      return <LatticeGallery s={s} g={{ at, home, marked: picked && !video ? pick : -1, strip, go, srcRows, srcAct, video, player }} />
     }
 
     // Lime layout 1 (964:58591 · 986:39880 at 768 · 989:22110 at 390) is the
@@ -25952,9 +25968,16 @@ function LatticeMap({ s, g }) {
   )
 
   // A gig row: the date (a mono month over a display day) in a 64 column, the venue over a mono city line, and a pill
-  // at the right. The pill is the row's tickets link, so it stands only where there is one (JP-045): the canvas draws
-  // none of the frame's *Tickets*, and the frame's orange *Sold out* has no field. The lit row (live) is the open
-  // row's look: ink under paper, its fill bled 12 either side so the type does not stand on its edge.
+  // at the right. The outlined pill is the row's tickets link, so it stands only where there is one (JP-045): the canvas
+  // draws none of the frame's *Tickets*. A gig ticked sold out has the frame's orange pill in that place, with or
+  // without a link (JP-247: `soldLabel`, not drawn when emptied; a linked row stays its link). It keeps its own ink on
+  // orange on the lit row too. The lit row (live) is the open row's look: ink under paper, its fill bled 12 either side
+  // so the type does not stand on its edge.
+  const pill = (extra) => row(u(8), {
+    ...mono(u(11)), flex: 'none', boxSizing: 'border-box', height: u(26), padding: `0 ${u(10)}`,
+    borderRadius: s.radiusSm, whiteSpace: 'nowrap', ...extra,
+  })
+  const dot = <span aria-hidden style={{ width: u(5), height: u(5), background: 'currentColor' }} />
   const rows = (list, from, current) => list.map((gig, i) => {
     const link = extLink(s, gig.url)
     const Tag = link ? 'a' : 'div'
@@ -25977,12 +26000,14 @@ function LatticeMap({ s, g }) {
           }}>{gig.venue}</span>
           <span style={mono(u(11), { color: sub, overflowWrap: 'anywhere' })}>{gig.city} · {gig.time}</span>
         </span>
-        {!!gig.url && (
-          <span style={row(u(8), {
-            ...mono(u(11)), flex: 'none', boxSizing: 'border-box', height: u(26), padding: `0 ${u(10)}`,
-            border: '1px solid currentColor', borderRadius: s.radiusSm, color: fg, whiteSpace: 'nowrap',
-          })}>
-            <span aria-hidden style={{ width: u(5), height: u(5), background: 'currentColor' }} />
+        {gig.soldOut ? !!s.mapWords.soldLabel && (
+          <span style={pill({ border: '1px solid transparent', background: S7.bg, color: ink })}>
+            {dot}
+            <span>{s.mapWords.soldLabel}</span>
+          </span>
+        ) : !!gig.url && (
+          <span style={pill({ border: '1px solid currentColor', color: fg })}>
+            {dot}
             <span>Tickets</span>
           </span>
         )}

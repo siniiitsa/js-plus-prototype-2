@@ -373,15 +373,20 @@ step closures only while `s.live`. Not Lime's *Compact tile*: that is a raster m
   `data-markup`: a click on it opens nothing and the panel's Heading box does not land on it. **The marker's box and square are marked too**: unmarked, a click on the square or the 8 gap walked up to the box, whose
   whole text is the town, and opened Heading (`inline-probe` clicks glyphs alone and missed it). Then `R = N mi`
   (`vm.mapMiles`) at the top right in `s.text3`. The foot is `vm.mapBase` over `vm.mapTerms`; each drops when emptied and the rule over them goes when both are.
-- **The status pill is the tickets link (JP-045).** A gig with a `url` draws the frame's outlined `TICKETS` pill (a 5 square glyph span and the word span); a gig with none draws no pill. The frame's
-  orange `SOLD OUT` has no field and is not drawn. The pill is inside the row, which is the `<a>` (`extLink`), so a click on it is the row's.
+- **The status pill is the tickets link (JP-045).** A gig with a `url` draws the frame's outlined `TICKETS` pill (a 5 square glyph span and the word span); a gig with none draws no pill.
+  The pill is inside the row, which is the `<a>` (`extLink`), so a click on it is the row's.
+- **A gig ticked sold out has the frame's orange pill in that seat** (JP-247, 2026-12-03; `sellsOut` and `soldLabel` widened to Lattice's layout 1; JP-184's `gigSoldOut` over the stored
+  index, so the first sample rests sold out): Scheme 7's orange under `s.tx`, a transparent 1px border, 26 tall, canvas and live, with or without a link (a linked row stays its link), and
+  the same ink on orange on the lit row. `soldLabel` (cap 10) uncased in the field, set in capitals by the pill; emptied, the seat stays bare. At 390 the seeded row is the frame's 101
+  (venue and city each on two lines) and 68.5 at 768; an eleventh character of the label takes a third venue line.
 - **The lit row** (live only, the seam's `lit(i)`): ink under paper, its fill bled 12 either side. The frames draw no lit row; this is the pairing's look.
 - **The pager shows only past one page** (`pageWindow` answers no labels for one), so the seeded five gigs draw none; the frames' `01 02 03` pager over five rows has no seat held. At the foot of the panel at
   1440 (`marginTop: auto`), in flow under the rows narrow.
 - **No eyebrow** (`[ 005 ] ——— SHOWS / COVERAGE`, no field, call 1). **`vm.pad`** is the frames' 131.45 / 77 / 58 top and foot with the content insets, in `EncoreBuilder.jsx` after Pop's inset block.
   The heading fits its widest word through `vm.titleWordEms` (now also `map`).
-- **Caps** (`limits.mjs map --themes=5 --designs=0`, `--check` 0 fail, `--seeds` 0 over): `heading` 12, `base` 19, `terms` 39, `listLabel` 31, `gigs.venue` 26, `city` 20, `time` 15, `month` 8, `day` 3
-  (each measured alone; the city · time line shares one mono line that wraps). Layouts 2-4 stay Pop's rows.
+- **Caps** (`limits.mjs map --themes=5 --designs=0`, `--check` 0 fail, `--seeds` 0 over): `heading` 12, `base` 19, `terms` 39, `listLabel` 31, `soldLabel` 10, and beside the sold-out pill
+  `gigs.venue` 21 (26 before JP-247, when the canvas drew no pill), `city` 14 (20), `time` 14 (15), `month` 8, `day` 3 (each measured alone; the city · time line shares one mono line that
+  wraps). Layouts 2-4 stay Pop's rows.
 - `INLINE_OFF`: none needed. `inline-probe` (1440 and 768) PASS, 29 slots hit, 0 UNLEDGERED; `photo-probe` PASS (no photo slot); `focus-probe --prime` PASS (41 controls). Since JP-249 the marker is listed
   `accepted`: the probe lets a `data-markup` node print a slot's words and open nothing.
 

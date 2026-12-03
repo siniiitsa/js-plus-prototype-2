@@ -47,7 +47,7 @@ another `notes/` file.
   re-seeded by index once the array exists, or a row inserted third would steal track three's
   photograph. `map`'s `c.gigs` is an array of `{ venue, city, time, month, day, year, link }`,
   maintained by `GigsField` and the plainest of them: one key, one shape, no assets, and
-  `link` normalised through `extUrl()` onto `vm.gigs[].url`. A row may also carry **`soldOut`**, a boolean ticked at Backline's and Headliner's layout 1 alone (`sellsOut`) and **not in `GIG_KEYS`**; unset, `gigSoldOut()` resolves it, and an absent `c.gigs` is `gigsSeed(theme, design)` (notes/map.md, *JP-183 · JP-184*, *JP-208*). Its `city` is read twice —
+  `link` normalised through `extUrl()` onto `vm.gigs[].url`. A row may also carry **`soldOut`**, a boolean ticked at layout 1 of Backline, Paperback, Headliner and Lattice alone (`sellsOut`) and **not in `GIG_KEYS`**; unset, `gigSoldOut()` resolves it, and an absent `c.gigs` is `gigsSeed(theme, design)` (notes/map.md, *JP-183 · JP-184*, *JP-208*). Its `city` is read twice —
   as a fact on every row, and, in layout 3, as the **control** `vm.gigChips` derives the
   filter row from, which is why `vm.gigs[]` also carries a case-folded `cityKey`. Its `year`
   is printed nowhere (JP-069, user call, 2026-09-29; `GIGS` seeds 2025, the year whose weekdays

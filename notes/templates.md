@@ -581,7 +581,8 @@ are the face's `navFace`, upper-cased, with **+0.004em per glyph** added by ever
 - **Photography** is four photographs (`lattice-hero`, `-portrait`, `-bio`, `-alt`; 573 KB raw, each a 1536-wide JPEG
   used as the frame's own file), re-cropped for every thumbnail, track cover and avatar. `SEEDS.Lattice` seats them;
   the five track covers go through `rowArt`, which `defaultTrackArt` reads before `ROW_ART`. Video has no frame and
-  stands on the hero.
+  stands on the hero. Two seats depart from the frames (JP-245, JP-246, 2026-12-03): gallery slots two and three are
+  swapped, and the cued second track takes the sleeve's picture (`notes/gallery.md`, `notes/media.md`).
 
 **The hero is 750 tall at 768 and 390** (`vm.heroH = 750` for a Lattice header off desktop); desktop and the picker's
 aspect are the other templates'. **A header card's `badgeText` seat** is `Lattice: [3]`.

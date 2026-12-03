@@ -228,17 +228,22 @@ picture. Differences that bind:
 - **Seven tiles at every width, no sliding window, no `srcScroll`.** The 390 master draws all seven (40.3 each), so Lattice is Editorial's case, not the
   four-tile windows above; the source rows stack at all three widths (116.7 tall at 1440, 64 at 768 and 390), so the file's one scroll container does not
   exist here. An empty social row is still not rendered when `s.live`.
-- **The first paint opens on slot 2, not `galActive()`'s slot 3** (`s.images.length > 2 ? 2 : 0`): the frames' viewer is the portrait, the strip's third
-  photograph, where Lime's seed is the fourth. No tile is marked on the canvas or the published first paint (the frame draws none); a visitor's own pick
-  rings its tile in 3px of Scheme 7's orange inside, a live state the frame cannot show.
-- **Derived copy, not fields.** The caption pill reads `IMG_0N` (the frame's `IMG_02 · Club night`, whose second half no field holds) and the counter
-  `0N — 07` (the frame's `02 — 15`); the progress line's played segment is `(N) / 7` of the track. Both follow the viewer's slot.
+- **The viewer opens on the second slot** (JP-246, 2026-12-03; `images.length > 1 ? 1 : 0`, where it opened on the third and printed `IMG_03`). The frame captions
+  its viewer `IMG_02` but shows the picture of its third and fifth tiles, so the seed's slots two and three are swapped (`LATTICE_PHOTOS.gallery`): the viewer
+  matches the frame, tiles two and three trade places, and Lattice's layouts 2-4 draw that strip too. No tile is marked on the canvas or the published first paint
+  (the frame draws none); a visitor's own pick rings its tile in 3px of Scheme 7's orange inside, a live state the frame cannot show.
+- **The caption pill** is `IMG_0N`, derived from the viewer's slot, and on the opening slot alone `· ` and **`openCaption`** (a field of its own, `in: { Lattice: [0] }`,
+  cap 15, uncased, not drawn when emptied). Its seed `Club night` goes with the sample photograph: `galleryOpenSeed(c.images, defaultImages(…))` seeds it while
+  `images` is absent or its second slot is still the seed's second picture (the first edit of any photo stores the whole array, so absence alone is no test); a typed
+  caption always draws. `sectionVm` (`vm.galOpenCaption`) and `fieldSeed` (`seedImages`, passed by the panel and the canvas box) both call it. The pill grows upward
+  from its 30 and stops 8 short of the arrows. The number, the dot and the padding open nothing on the canvas (clicked in the editor at 1440 and 768); no `data-markup`.
+- **The counter** `0N — 07` is derived (the frame's `02 — 15` counts photos the page does not have); the progress line's played segment is `(N) / 7` of the track.
 - **The eyebrow** `[ 003 ] ——— KICKER` is drawn only when the artist types a `kicker` (seeded empty); the `[ 003 ]` is the markup's literal and goes with
   it. At desktop its seat (14.4 + 32 frame px) is kept empty so the columns stand where the frame's do; narrow it collapses.
 - **The credit is one line** (`railLabel`; the name stays removed) and the head row keeps the frame's 30.4 height, so the figure stands 50.4 down at every width.
 - **A playing video** takes the figure's seat and hides the caption and arrows; the row switches as in the other blocks.
 - **Caps** (`limits.mjs gallery --themes=5 --designs=0`): `kicker` 41, `sourceLabel` 25 (it prints at every width here, so the narrow reading binds: 62 / 69 / 25),
-  `railLabel` 45, `heading` 16 (line packing: a 14-character *Kestrel Nights* fills the first line, so the seed's 16 is the floor, as Editorial's and Pop's), `backLabel` 34 as everywhere.
+  `railLabel` 45, `openCaption` 15 (one line beside the arrows at 390), `heading` 16 (line packing: a 14-character *Kestrel Nights* fills the first line, so the seed's 16 is the floor, as Editorial's and Pop's), `backLabel` 34 as everywhere.
 
 ## Paperback · layout 1 (plans/paperback/layout-1.md, section 4, 2026-11-20)
 

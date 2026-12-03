@@ -23,7 +23,8 @@ another `notes/` file.
   — seven different pictures of the shoot — since the frame borrows four of Retro's. Lattice's,
   Paperback's and Headliner's rows are the sixth to eighth shoots, and Backline's the ninth (below). (Since JP-206, 2026-12-01,
   Headliner's player cover sits at index 1 of `HEADLINER_TRACK_ART`, the cued track's, and `headliner-shot-2.jpg` is deleted: the
-  shoot is eleven files.) **Remove** writes `null`, not `undefined` — `undefined`
+  shoot is eleven files. Since JP-245 and JP-246, 2026-12-03, Lattice's gallery slots two and three are swapped, so the slot its viewer opens
+  on holds the frame's big picture, and `LATTICE_TRACK_ART[1]`, the cued track's, is the media frame's sleeve picture.) **Remove** writes `null`, not `undefined` — `undefined`
   deletes the key, and an absent key is exactly what selects the seeded photo, so it would come
   straight back. For the same reason `Photo` treats `src={null}` (this slot has no picture) as
   distinct from no `src` prop at all (fall back to `s.image`): an empty gallery slot shows the

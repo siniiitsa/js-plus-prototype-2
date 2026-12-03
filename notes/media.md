@@ -244,17 +244,22 @@ sleeveSlot, audio, goTo, toggle, onPick }`, so the player is the one seam in a n
   there); the other two widths are the box reading, top 106.13 / 77 and gap 56.
 - **Two literals the frame draws that are not removals:** the card's `Now playing` label (a frame label with no field, JP-071's "unreported sibling stays
   a literal") and the `0N / 0M` position, which is derived (`at + 1` of the list length, `00 / 00` when empty), not the removed `5 / 5 Featured` counter.
-- **The marked row is the card's track, not the frame's.** The frame marks row 02, prints `02 / 05` and names *Night Rain*, which is not in its list.
-  The card names the cued track (`at`, the sleeve's rule), so the marked ground (`s.box1`, radius 3) and filled square sit on row `at` — layout 4's tile
-  seat — and the canvas draws row 1 and `01 / 05`. Pause shows on the marked row only while `playing`.
-- **The meter** is 48 flex bars, gap 3, heights `4 + i % 9`, one ink in the frame. Live it lights the played share (`now.pct`) and dims the rest to .3; the
-  canvas keeps the frame's all-lit picture (as layout 3's `WAVE_PLAYED` keeps its mid-song clock).
+- **The player rests on track 02** (JP-245, 2026-12-03: `vm.mediaCue`, the sample list's second, by the `sampleList` rule of JP-180 / JP-206), so row 02 takes
+  the marked ground (`s.box1`, radius 3) and filled square, and the card reads `02 / 05`, canvas and live. The marked row is still the card's track (`at`),
+  layout 4's tile seat. The card names that row's title, `Manchester at 3am`; the frame's *Night Rain* is in no list. Pause shows on the marked row only while `playing`.
+- **The cover is row 02's art, and the frame's sleeve is row 01's picture.** One field feeds row and sleeve, so `LATTICE_TRACK_ART[1]` is the sleeve's
+  picture (`[alt, alt, alt, portrait, hero]`): row 02's thumbnail departs from the frame's (the portrait), Headliner's JP-206 route. Lattice's media at
+  layouts 2-4 draws the same art, so their row 02 picture moved too.
+- **The meter** is 48 flex bars, gap 3, heights `4 + i % 9`, one ink in the frame. **Until the visitor chooses a track it is all lit, live too** (JP-245: `chosen`,
+  not `s.live`): nothing is loaded and the clock reads `00:00`, so there is no played share to draw, and no progress is claimed. From the first pick it lights the
+  played share (`now.pct`) and dims the rest to .3. The canvas keeps `NOW_PLAYING`'s `02:28` / `04:22` over the all-lit bars; the published clock is the element's.
 - **Soundcloud** is `BracketButton ext={s.soundcloud}`: a picture on the canvas and while the address is empty, an outbound link in the published tab. `cta`
   reads nothing under Lattice (`'*': []`).
 - **Ground and glow.** Scheme 8 (`#111`); the root's own `radial-gradient(ellipse 42% 38.5% at 85% 60%, glow 14%, 0)`, the frames' one gradient at every
   width (no `url(`, so `limits.mjs` does not count it). `vm.pad` 106.13 / 77 / 58 top and foot, the bio's content insets.
-- **The card title wraps, it does not clip.** The seeded `Manchester at 3am` is 315 in a 308 box at 390 and 310 in 305.5 at 1440, so the title breaks
-  (`overflowWrap: anywhere`, centred); the sleeve is the flex remainder, so a second line costs it 25-30 and the card stays 466. The artist line ellipsises.
+- **The card title wraps, it does not clip.** The resting `Manchester at 3am` is 315 in a 308 box at 390 and 310 in 305.5 at 1440, so it takes two lines there
+  (between words; `overflowWrap: anywhere`, centred); the sleeve is the flex remainder, so the second line costs it 30 frame px at 1440 and 25 at 390 (176 and
+  202 against the frame's one-line card) and the card stays 466. Seventeen-character samples on row 02 keep every word whole at the three widths. The artist line ellipsises.
 - **Caps** (`limits.mjs media --themes=5 --designs=0 --check`): `heading` 20 and `tracks.title` 17 / `sub` 33 hold at their seeds (the seeded rows wrap at 390 in
   the frame, so the probe's one-line test is not the bound there); `IDENTITY_CHARS.media.title.Lattice[0]` = 40, the artist line's box at 390.
 

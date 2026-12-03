@@ -218,7 +218,7 @@ const HEADS = new Set(['heading', 'statement'])
 function seedRows(cat, f, themeName, design) {
   switch (f.type) {
     case 'songs': return D.SONGS
-    // A design that draws Sold out (`sellsOut`: Backline's and Headliner's layout 1, JP-184 · JP-208) is probed with row 0 ticked: its
+    // A design that draws Sold out (`sellsOut`: layout 1 of Backline, Paperback, Headliner and Lattice) is probed with row 0 ticked: its
     // stamp or pill, wider than a Tickets button, leaves the narrowest venue column. The tick is stored, since the sample's own default
     // drops once the probe rewrites its venue.
     case 'gigs': {

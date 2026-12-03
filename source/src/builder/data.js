@@ -2613,6 +2613,12 @@ export const repCountWord = (themeName, design) => (themeName === 'Backline' && 
 // 2026-11-12: a legacyContent rule that read a stored 'Media' as empty was removed).
 export const GALLERY_KICKER = ''
 export const GALLERY_BACK_LABEL = 'Back to beginning'
+// Lattice's layout-1 gallery opens on its second photo, and its frame captions that one `IMG_02 · Club night` (JP-246). The words are
+// `openCaption`, drawn after the number on the opening photo alone. They are seeded only while the second slot still holds the sample
+// photograph: `images` is the stored list (absent: every sample stands; the first edit of any photo stores the whole list, so absence
+// alone is no test) and `seeds` the template's sample list, which this file cannot import. sectionVm and fieldSeed both call it.
+export const GALLERY_OPEN_CAPTION = 'Club night'
+export const galleryOpenSeed = (images, seeds) => (!Array.isArray(images) || images[1] === seeds?.[1] ? GALLERY_OPEN_CAPTION : '')
 // Paperback's layout-1 gallery (QA round 1, session 5, JP-236 and JP-233 `Media`): the credit script under the back link is the frame's
 // `Kai Mercer gallery`, the artist's name and a word, so it is composed (copyrightOf's and setlistHeadOf's shape: sectionVm resolves a typed one
 // ahead of it and fieldSeed mirrors both); and the frame's script over the heading, `Media`, is seeded here although every other template
@@ -2917,12 +2923,13 @@ export const gigsSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ?
 // and a stored one always wins; it is not in GIG_KEYS, so a tick alone does not make a row. With none stored, only the
 // frame's own sold-out gig is: the first sample, while it is still in its own row (JP-180's rule). A seed flag would be
 // stored with the first edit of any gig, and an artist typing their gig over the first sample would publish it sold out.
-// Only the designs `sellsOut` names draw it (Backline's JP-184, Paperback's JP-222 and Headliner's JP-208, each in its own arm).
+// Only the designs `sellsOut` names draw it (Backline's JP-184, Paperback's JP-222, Headliner's JP-208 and Lattice's JP-247, each in its own arm).
 export const gigSoldOut = (g, i) => (typeof g?.soldOut === 'boolean' ? g.soldOut
   : i === 0 && String(g?.venue ?? '').trim() === GIGS[0].venue)
-// The designs whose map draws Sold out: Backline's stamp (JP-184), Paperback's pill (JP-222) and Headliner's pill (JP-208), layout 1 of each.
-// GigsField shows its tick there alone, and limits.mjs measures the gig columns beside it.
-export const sellsOut = (themeName, d) => d === 0 && (themeName === 'Backline' || themeName === 'Paperback' || themeName === 'Headliner')
+// The designs whose map draws Sold out: Backline's stamp (JP-184) and the pills of Paperback (JP-222), Headliner (JP-208) and Lattice
+// (JP-247), layout 1 of each. GigsField shows its tick there alone, and limits.mjs measures the gig columns beside it.
+const SELLS_OUT = ['Backline', 'Paperback', 'Headliner', 'Lattice']
+export const sellsOut = (themeName, d) => d === 0 && SELLS_OUT.includes(themeName)
 // The events map's real place and reach (user call, 2026-11-09). `c.place` is
 // `{ name, region, country, lat, lon }`, picked from the panel's lookup and
 // stored whole; `c.miles` is the radius in miles. Both are seeded here, and
@@ -4501,6 +4508,11 @@ export const FIELDS = {
   gallery: [
     { k: 'images',  l: 'Photos', type: 'images', max: 7, aspect: [3, 2],
       hint: 'One per tile. Layout 1 shows the highlighted one in its viewer; layouts 2 and 4 show it as the large photo beside the others.' },
+    // JP-246: Lattice's layout-1 caption for the photo its viewer opens on (galleryOpenSeed). Uncased, not drawn when emptied.
+    // The cap is one line of the figcaption beside the arrows at 390 (limits.mjs gallery --themes=5 --designs=0, 2026-12-03).
+    { k: 'openCaption', l: 'Opening photo caption', d: GALLERY_OPEN_CAPTION, in: { Lattice: [0], '*': [] }, chars: { Lattice: [15] },
+      hint: 'The words after IMG_02 on the second photo, the one the gallery opens on. “Club night” goes with the sample photo: '
+        + 'replace that photo and it goes too, unless you have typed your own. Left empty, only the number shows.' },
     // JP-120 (gallery): the eyebrow over the heading, the frames' word, uncased.
     { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: [0, 3],
       // Backline's layout 1 re-measured beside the section number (JP-196, 2026-11-30): 39, 390 binding (41 with the rule alone).
@@ -4705,9 +4717,10 @@ export const FIELDS = {
       cols: {
         venue: { Retro: [34, 21, 41, 36], Lime: [32, 18, 37, 40], Grunge: [36, 20, 41, 40], Editorial: [19, 18, 25, 40],
           Pop: [18, 18, 28, 40],
-          // Lattice layout 1 measured 2026-11-19 (limits.mjs map --themes=5 --designs=0): venue,
-          // city and time each alone; the city · time line shares one mono line that wraps.
-          Lattice: [26, 18, 28, 40],
+          // Lattice layout 1 re-measured beside the Sold out pill (JP-247, 2026-12-03; limits.mjs map --themes=5 --designs=0, which ticks row 0): venue,
+          // city and time each alone; the city · time line shares one mono line that wraps. At 390 the pill leaves the pair 112 px: the venue takes the frame's
+          // two lines and holds 21 (26 while the canvas drew no pill), the city 14 (20), the time 14 (15).
+          Lattice: [21, 18, 28, 40],
           // Paperback layout 1 measured 2026-11-21 (limits.mjs map --themes=6 --designs=0): the other
           // designs keep the row they read before (Pop's venue, `'*'` for the rest).
           Paperback: [25, 18, 26, 32],
@@ -4719,7 +4732,7 @@ export const FIELDS = {
           // Backline layout 1 measured 2026-11-29 beside the Sold out stamp (JP-184; limits.mjs map --themes=8 --designs=0, which ticks row 0): at 390 the stamp
           // leaves the venue about 100 px, where it takes two lines (the frame's own first row) and a 20th letter takes a third. Layouts 2-4 are Pop's rows, written out.
           Backline: [19, 18, 28, 40] },
-        city: { Retro: [22, 14, 20, 13], Editorial: [29, 13, 23, 13], Pop: [13, 13, 20, 13], Paperback: [17, 13, 20, 13], Headliner: [46, 13, 20, 13],
+        city: { Retro: [22, 14, 20, 13], Editorial: [29, 13, 23, 13], Pop: [13, 13, 20, 13], Lattice: [14, 13, 20, 13], Paperback: [17, 13, 20, 13], Headliner: [46, 13, 20, 13],
           // Backline layout 1: the city and the time share one label line that wraps at 390 (the frame's does), so each is capped alone. Beside the Sold out stamp the probe reads 18 for the city
           // (a 19th takes a third line) and 16 for the time, held at the shared rows' 13 (2026-11-29).
           Backline: [18, 13, 20, 13], '*': [20, 13, 20, 13] },
@@ -4728,7 +4741,7 @@ export const FIELDS = {
         // No time cap is under 11, `Doors 22:00` (JP-184): Backline's layout-1 seed is stored with the first gig edit and follows the list to every template and layout,
         // where a shorter cap drew `Door…` and lost the hour. Layout 2's was 5, its seed's length; limits.mjs reads 11 or more there on all nine (2026-11-29), and 11 at Pop's
         // layout 1 and 25 at Retro's layout 4, which were 8 and 10.
-        time: { Retro: [13, 11, 13, 11], Pop: [11, 11, 13, 13], Lattice: [15, 11, 13, 13], Paperback: [11, 11, 13, 13], Headliner: [14, 11, 13, 13], Backline: [13, 11, 13, 13], '*': [13, 11, 13, 13] },
+        time: { Retro: [13, 11, 13, 11], Pop: [11, 11, 13, 13], Lattice: [14, 11, 13, 13], Paperback: [11, 11, 13, 13], Headliner: [14, 11, 13, 13], Backline: [13, 11, 13, 13], '*': [13, 11, 13, 13] },
         month: { Retro: [7, 4, 11, 9], Lime: [5, 3, 12, 9], Pop: [9, 5, 12, 9], Lattice: [8, 5, 12, 9], Paperback: [8, 5, 12, 9], Headliner: [11, 5, 12, 9], Backline: [4, 5, 12, 9], '*': [5, 5, 12, 9] },
         day: { Retro: [5, 5, 5, 5], Lattice: [3, 3, 5, 5], Paperback: [4, 3, 5, 5], Headliner: [5, 3, 5, 5], Backline: [2, 3, 5, 5], '*': [6, 3, 5, 5] },
       },
@@ -4743,6 +4756,7 @@ export const FIELDS = {
         Backline: `${GIGS_HINT} In layout 1, a show ticked Sold out is stamped in place of its Tickets button.`,
         Paperback: `${GIGS_HINT} In layout 1, a show ticked Sold out gets a pink pill in place of its Tickets button.`,
         Headliner: `${GIGS_HINT} In layout 1, a show ticked Sold out has a pill in place of its Tickets button.`,
+        Lattice: `${GIGS_HINT} In layout 1, a show ticked Sold out gets an orange pill in place of its Tickets button.`,
       } },
     // Backline's layout-1 map (JP-183, JP-184, MAP_BACKLINE): uncased, each not drawn when emptied. `stamp` marks the two
     // that are set in an svg and must fit it (limits.mjs judges them by `data-fit`).
@@ -4754,10 +4768,11 @@ export const FIELDS = {
       hint: 'The words after the radius round the stamp, in capitals. Left empty, the radius is the only arc.' },
     { k: 'dotLabel', l: 'Label by the map dot', d: MAP_BACKLINE.dotLabel, in: { Backline: [0], '*': [] }, stamp: true, chars: 5,
       hint: 'A short name for your town beside the dot on the rings. It starts as “mcr” while the town is Manchester. Left empty, it is not drawn.' },
-    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], Paperback: [0], Headliner: [0], '*': [] }, chars: { Backline: [10], Paperback: [12], Headliner: [11] },
+    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], Paperback: [0], Headliner: [0], Lattice: [0], '*': [] }, chars: { Backline: [10], Paperback: [12], Headliner: [11], Lattice: [10] },
       hint: { '*': 'Stamped on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
         Paperback: 'The pink pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
-        Headliner: 'The words in the orange pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.' } },
+        Headliner: 'The words in the orange pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
+        Lattice: 'The words in the orange pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.' } },
     // Paperback's layout-1 map scripts (QA round 1, session 5): the frame's script over the town (JP-233 `Shows / coverage`, the shared `eyebrow` entry below) and the one beside the card's
     // arrow (JP-221 `home turf`, drawn at desktop width alone: the narrow cards clip it away, as the frames do). Uncased, each not drawn when emptied.
     // Measured (limits.mjs map --themes=6 --designs=0, session 5): eyebrow 26 (the 607 x 29 box at desktop; 49 at tablet, 38 at phone), turf 33 (the card's room at desktop),
@@ -5302,8 +5317,10 @@ export const HEADING_4 = {
 export const initialsOf = (name) =>
   String(name).trim().split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase()
 
-export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email }) {
+export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email, seedImages }) {
   const songs = Array.isArray(c.songs) ? c.songs : SONGS
+  // The gallery's opening caption goes with the sample photograph (JP-246); `seedImages` is the template's sample list.
+  if (f.k === 'openCaption' && cat === 'gallery') return galleryOpenSeed(c.images, seedImages)
   // Headliner's layout-1 hero rings a numeral where the others ring the name (plans/headliner/layout-1.md, section 1).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Headliner' && design === 0) return HERO_NUMERAL_HEADLINER
   // Paperback's layout-1 vinyl rings the frame's words (JP-213), and the bio's script eyebrow is the initials and `bio` (JP-233).
