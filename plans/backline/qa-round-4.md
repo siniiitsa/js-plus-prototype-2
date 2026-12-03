@@ -61,10 +61,18 @@ rest outside 1.6 px, read from the numbers alone:
 - the header ticket's title and the calendar's terminal line at 390: the tops are on the frame (within 0.7), the bottoms
   are not (a turned line of another width, or one line of a two-line node matched);
 - two 768 pricing blurbs: 1–4 px at one end, as before this round or about a pixel nearer;
-- **the 390 gig list's rows 2–5, 10–46 px above the frame's, the same before this round** (the frame's venue boxes are
-  two lines tall; not looked into, not changed).
+- **the 390 gig list's rows 2–5, 10–46 px above the frame's, the same before this round**: the frame sets venue names on
+  two lines where the build keeps one. Why was not looked into; not changed.
 
-Smaller type was compared by box only: the media rows' second line at 390 stands about 1.5 px high.
+In the published root app the header wordmark is within 1 px of its frame at 768 and 390, and the media player's title
+(measured with the frame's words in place of the cued track's) within 1 px at its top.
+
+Smaller type was compared by box only (estimates, not ink). Past about 1 px: the repertoire's search placeholder (about
+3 low), the form's promises (2.5 low) and box placeholders (1.6–1.9 low) and the pricing feature lines (1.6 low), each
+nearer than before on macOS; and the media rows' second line at 390 (about 1.5 high) and the form's message placeholder
+(about 1 high), which moved away by the raise.
+
+Also seen, unchanged and not this ticket's: the bio's underline at 390 sits a line lower than the frame's.
 
 ## Step 2: `Shows` (JP-193)
 
