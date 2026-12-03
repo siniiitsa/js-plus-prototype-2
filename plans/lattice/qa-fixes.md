@@ -410,7 +410,8 @@ media player `1:419` · `1:9052` · `1:10024`.
   (frames 769 x 0.82 / 939 / 1050).
 - **JP-242.** `[ 002 ] —— Top tracks` and `5 / 5 Featured` (`countLabel`; the numbers are the tracks drawn). The 390
   pad is 58 again and the eyebrow carries the frame's own 40. Heights `866.84 / 1404.36 / 1422.39` (1057 x 0.82 / 1404.4
-  / 1422.4). Text seats read within 0.5 px of the frames.
+  / 1422.4). The headings and the small rows read within 0.5 px of the frames, but for the desktop counter, 0.8 left of the
+  frame's x: it is flush right on a 1180 canvas, where 1440 x 0.82 is 1180.8.
 
 Calls:
 1. **The bio's number counts on its foot line**, not on `KM bio`: emptying `KM bio` renumbers nothing; emptying the foot
@@ -437,10 +438,11 @@ calendar's `007`. `LatticeEyebrow` draws the whole row from `vm.secEyebrow`.
 or counter, the 390 `top: 98`, 832 / 1362 / 1376) and *Open calls* (the media eyebrow, the per-section bio and media
 heights), marked *reversed 2026-12-03*.
 
-Checks (final code). The build passes. Digest, nine templates, 1296 renders, one tree at a time: against `902e582` 6
+Checks. The build and the digests are on the final code, as is a last `photo-probe --check`; the rest ran before
+`LatticeEyebrow` was moved up the file and a comment reflowed, and were not run again. The build passes. Digest, nine templates, 1296 renders, one tree at a time: against `902e582` 6
 differ, Lattice's bio and media layout 1 at three widths; against `799822d` 51, all Lattice (sessions 1–4's 48 and bio
-layout 1's three). The first `902e582` run read 77, with Paperback and Headliner rows from its cold server; run again warm
-it read 6. `limits.mjs bio,media --seeds`: 0 over; `bio` and `media --themes=5 --designs=0 --check` (`media` with
+layout 1's three). The first `902e582` run read 77, 71 of them Paperback and Headliner renders; run again on the same server it
+read 6, and `799822d` matched the working tree on every non-Lattice render in both comparisons. `limits.mjs bio,media --seeds`: 0 over; `bio` and `media --themes=5 --designs=0 --check` (`media` with
 `--extra-lines=countLabel`): 0 failing. `reach.mjs 5`: the four widened fields reach layout 1 alone. `inline-probe --cat
 bio` and `--cat media` (1440, 768, `--check`): PASS, 4 and 13 slots a width, 0 dead click. `focus-probe --prime --check` on
 both: PASS, 26 controls a width. `photo-probe` on both (`--check`, `--blank`, `--drop`): PASS, 6 slots a width. Real clicks
