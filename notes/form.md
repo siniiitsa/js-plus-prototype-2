@@ -349,8 +349,8 @@ draws *Wedding* lit, so rule and frame agree). The block owns no hook.
   not shorter for it. `formBtnSeed` seeds *Book Now* at Lattice (`limeTreeTheme` excludes it) and the frame agrees.
 
 **Calls for the user to confirm.**
-1. **The placeholders print as seeded**, `dd / mm / yyyy` and `approx.`, where the frame types `DD / MM / YYYY` and `Approx.`: a difference of case. A Lattice-only seed would need `FORM_FIELDS` forked and
-   `EditPanel`'s `formFieldsVal` mirrored; not done.
+1. **Closed (JP-249, 2026-12-03): the placeholders are the frame's `DD / MM / YYYY` and `Approx.`** (`FORM_FIELDS_LATTICE`, Backline's list, through `formFieldsSeed`, which `sectionVm` and the panel's
+   `repeaterRows` share; layout 1 alone). Until then the shared lower-case hints printed.
 2. **The role line prints the header's kicker** (`DJ · Live Act`), where the frame types `DJ · LIVE BAND`: the artist's copy, `IDENTITY_READS.kicker.form` read `[0, 1]` already.
 3. **The list's rules stop short** (382.688 at 1440) as the render draws them, and the head sets in 419, although the panel's content box is 421; stacked they take the column.
 4. **The 10 and 20 under the chips** at 768 and 390 follow the render, not the frames' 16 gap; the row looks tight at 768.

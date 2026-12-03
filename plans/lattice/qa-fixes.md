@@ -102,6 +102,50 @@ this plan and its row in `plans/README.md`. One commit or more per session. Push
 resting tab, the lit tab is the frame's teal, a second press clears it, the cards keep their seats, and the longer tag
 list fits. An artist's packages that don't all carry the first tag rest on none.
 
+### Session 1, result
+
+**Done 2026-12-03**, on `lattice-qa-fixes` off `origin/main` at `799822d` (it had not moved). Frames read at all three
+widths: map `1:796` · `1:9429` · `1:10401`, pricing `1:915` · `1:9547` · `1:10518`, form `1:1147` · `1:9778` · `1:10748`,
+testimonials `1:1222` · `1:9851` · `1:10821`, footer `1:1251` · `1:9880` · `1:10850`, header `1:308` · `1:8955` · `1:9936` (only
+1440 draws inline links). Every new seed is Lattice only, through a resolver `sectionVm` and the panel share.
+
+- **JP-249, map.** The town under the marker is a new `vm.mapMarker` (`mapPlaceLabel`, cut at 16): `Manchester`.
+  `vm.mapHome` is unchanged (the Retro and Lime-tree travel cards read it).
+- **JP-249, pricing.** `PRICE_UNIT_LATTICE` `/ event` (layout 1). Caps measured again: `unit` 29, unchanged;
+  `tiers.name` measures 15 and stays at 16, as before; `tiers.tags` count 3, unchanged.
+- **JP-249, form.** `FORM_FIELDS_LATTICE` (Backline's list): `DD / MM / YYYY`, `Approx.`; the other rows already matched.
+- **JP-249, testimonials.** `QUOTES_LATTICE` (Backline's list): curly `“ ”`. Lines 3 / 3 / 4 and roots 598.6 / 730 / 730,
+  unchanged; the width table already carries both marks.
+- **JP-249, `Shows`.** `themedNavLabel` names Lattice, and the footer seeds `FOOTER_LINKS_LATTICE`. The menu says `Shows`
+  (to `#map`) on all four Lattice header layouts.
+- **JP-249, not changed** (reply only): the role `DJ · Live Band` and the bio foot without `, UK`.
+- **JP-248.** `tiersSeed` and `vm.tierRest` cover Lattice's layout 1. At rest *Solo* is lit (teal under `#111`) over all
+  three cards, canvas and live; a press on it clears it and it stays cleared; *Trio* filters to two cards that keep
+  their numbers and grounds; a list where one package lacks `Solo` rests on none. `LatticePricing` needed no code.
+
+Calls:
+1. **The marker's town is derived, not a field**, and `data-markup`: it prints the word the seeded heading and a gig's
+   city print, so unmarked it would take or lose their clicks. It opens nothing on the canvas. The marker's box and square
+   carry the mark too: with the label alone marked, a click on the square or the gap under it opened Heading (clicked in
+   the editor at 1440 and 768; `inline-probe` clicks glyphs only and did not see it).
+   `CLAUDE.md`'s list of `data-markup` nodes and its footer / seed mentions wait for session 7.
+2. **`inline-probe` learned `data-markup`**: such a node that prints a slot's words and opens nothing is now listed as
+   `accepted` (before: UNREACHED, failing) and is no dead click. A node marked by mistake would pass the same way.
+3. **The pricing small print keeps its Oxford comma**: Lattice's frame sets it (Paperback's and Headliner's don't).
+4. **Paperback's menu keeps `Shows/Coverage`**; its footer already seeded `Shows`. No ticket here touches it.
+
+Checks (final code): `npm run build` passes. Digest, nine templates against `799822d`, 1296 renders: 18 differ, all
+Lattice layout 1 (footer, also with `page=2`, form, map, pricing, testimonials, at three widths), each the change
+above; no root moved; the other eight templates and Lattice's layouts 2–4 are at zero rows (the digest does not open
+the menu: walked live). `limits.mjs pricing,form,testimonials,footer,map,header --themes=5 --seeds`: 0 over;
+`--designs=0 --check` on the first five: 0 failing. `inline-probe --cat map,pricing,form,testimonials,footer` (1440, 768,
+`--check`): PASS, 95 slots hit, 0 dead click, the marker accepted. `focus-probe --prime --check` on the same: PASS, 145
+controls a width, 0 failing. `photo-probe --cat form` (`--check`, `--blank`, `--drop`): PASS. The header was not edited,
+so it got no section probe; its menu was opened live. The marker's second and third marks came last: after them the
+build passes, Lattice's 144 renders are byte-identical to the first run's, and `inline-probe` and `focus-probe` on the map
+pass again. Pricing's and testimonials' probe counts equal the baseline's (30 and 4 slots); pricing lists a seventh
+`off`, the new `Solo` tag.
+
 ## Session 2: rest states (JP-245, JP-246, JP-247)
 
 **JP-245, media.** Widen `vm.mediaCue` to Lattice (`sampleList`'s rule; `../backline/qa-fixes.md`, session 2). Row 02 is

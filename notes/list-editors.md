@@ -104,7 +104,9 @@ another `notes/` file.
   `null` sentinel. Four of these seeds are themed for Headliner's layout 1 since JP-212 and JP-209 (2026-12-01), each through a
   resolver `sectionVm` and `repeaterRows` share: `tiersSeed` (Backline's all-Solo `TIERS_BACKLINE`), `quotesSeed`
   (`QUOTES_HEADLINER`, the shared quotes without their marks), `formFieldsSeed` (`FORM_FIELDS_BACKLINE`) and `footerLinksSeed`
-  (`Shows` for the map, on every Headliner page, through `themedNavLabel`).
+  (`Shows` for the map, on every Headliner page, through `themedNavLabel`). Lattice's layout 1 takes the same four since JP-248
+  and JP-249 (2026-12-03), `QUOTES_LATTICE` and `FORM_FIELDS_LATTICE` being Backline's lists, with `FOOTER_LINKS_LATTICE`, and its
+  price unit seeds `/ event` (`priceUnitSeed`).
   **A blank row is not a row** (JP-048): `blankRow(row, keys)` in `data.js`
   is true when every one of a row's keys trims to empty, and `sectionVm` drops such a package
   (over `TIER_KEYS`, all five) before the hue walk and `n`, so on both surfaces the page is the

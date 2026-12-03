@@ -1267,11 +1267,12 @@ export const CATS = [
 export const catById = (id) => CATS.find((c) => c.id === id)
 export const catName = (id) => catById(id)?.name ?? id
 export const navLabel = (id) => catById(id)?.nav ?? catName(id)
-// The same word where a template's frames use another one: Headliner calls the map `Shows` (JP-212, user call,
-// 2026-12-01), where the shared word is `Shows/Coverage`. On every Headliner page, whatever the header's layout, so a
-// menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`), and so do the header's
-// links, in the bar and in the open menu (`vm.navLinks`).
-export const themedNavLabel = (themeName, id) => (themeName === 'Headliner' && id === 'map' ? 'Shows' : navLabel(id))
+// The same word where a template's frames use another one: Headliner (JP-212, user call, 2026-12-01) and Lattice
+// (JP-249) call the map `Shows`, where the shared word is `Shows/Coverage`. On every page of those two, whatever the
+// header's layout, so a menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`),
+// and so do the header's links, in the bar and in the open menu (`vm.navLinks`).
+export const themedNavLabel = (themeName, id) => (
+  (themeName === 'Headliner' || themeName === 'Lattice') && id === 'map' ? 'Shows' : navLabel(id))
 
 /* ------------------------------------------------------------------ *
  * §4.3a Nav targets.
@@ -2718,9 +2719,9 @@ export const TIERS_1 = TIERS.map((t, i) => ({ ...t, tags: ['Private Event', 'Clu
 // (plans/lattice/layout-1.md, session 0), and its chips read Solo / Trio / Band.
 export const limeTreeTheme = (themeName) =>
   themeName === 'Lime' || themeName === 'Grunge' || themeName === 'Editorial' || themeName === 'Pop'
-// Backline's layout 1 (JP-186, user call, 2026-11-27) and Headliner's (JP-209): their
-// frames light SOLO over all three cards, so the Festival Set takes Solo too and the lit
-// tab hides nothing at rest (`vm.tierRest`). The tags alone move, as TIERS_1's and
+// Backline's layout 1 (JP-186, user call, 2026-11-27), Headliner's (JP-209) and Lattice's
+// (JP-248): their frames light SOLO over all three cards, so the Festival Set takes Solo too
+// and the lit tab hides nothing at rest (`vm.tierRest`). The tags alone move, as TIERS_1's and
 // TIERS_3's do.
 export const TIERS_BACKLINE = TIERS.map((t, i) => (i === 2 ? { ...t, tags: 'Solo, Trio, Band' } : t))
 // Paperback's layout 1 (JP-223, QA round 1, user call, 2026-12-02, Backline's JP-186 again): its frame lights SOLO over all three cards,
@@ -2729,12 +2730,13 @@ export const TIERS_PAPERBACK = TIERS_BACKLINE
 // The packages an absent `tiers` key stands for, by template and design (`d`,
 // `arch % designCount`): layout 3's frames' Duo on every template (JP-070),
 // layout 1's frames' three occasions under Lime, Grunge, Editorial and Pop
-// (JP-089; Pop's frame's row 964:58630), TIERS_BACKLINE at Backline's and
-// Headliner's layout 1 (JP-186, JP-209), and TIERS everywhere else.
+// (JP-089; Pop's frame's row 964:58630), TIERS_BACKLINE at Backline's, Headliner's
+// and Lattice's layout 1 (JP-186, JP-209, JP-248), TIERS_PAPERBACK (the same list) at
+// Paperback's, and TIERS everywhere else.
 export const tiersSeed = (themeName, d) =>
   d === 2 ? TIERS_3
     : d === 0 && limeTreeTheme(themeName) ? TIERS_1
-      : d === 0 && (themeName === 'Backline' || themeName === 'Headliner') ? TIERS_BACKLINE
+      : d === 0 && (themeName === 'Backline' || themeName === 'Headliner' || themeName === 'Lattice') ? TIERS_BACKLINE
         : d === 0 && themeName === 'Paperback' ? TIERS_PAPERBACK : TIERS
 
 // Every key a package row carries — what `blankRow()` asks of it. A row is
@@ -2752,8 +2754,11 @@ export const PRICE_UNIT = '/event'
 export const PRICE_UNIT_PAPERBACK = '/ event'
 // Headliner's layout 1 spaces it, as its frame does (JP-212, 1:5080).
 export const PRICE_UNIT_HEADLINER = '/ event'
+// Lattice's layout 1 spaces it too (JP-249, 1:940).
+export const PRICE_UNIT_LATTICE = '/ event'
 export const priceUnitSeed = (themeName, d) => (d === 0 && themeName === 'Paperback' ? PRICE_UNIT_PAPERBACK
-  : d === 0 && themeName === 'Headliner' ? PRICE_UNIT_HEADLINER : PRICE_UNIT)
+  : d === 0 && themeName === 'Headliner' ? PRICE_UNIT_HEADLINER
+    : d === 0 && themeName === 'Lattice' ? PRICE_UNIT_LATTICE : PRICE_UNIT)
 
 // The reviews the testimonials card pages through, in the row shape QuotesField
 // edits — the GIGS and TIERS case, so its seed needs no dressing. `when` is the
@@ -2778,13 +2783,15 @@ export const QUOTES = [
 export const QUOTES_BACKLINE = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"/, '“').replace(/"$/, '”') }))
 // Paperback's layout 1 sets the same curly marks on the same two rows (JP-228, QA round 1, reversing "straight quotes: kept").
 export const QUOTES_PAPERBACK = QUOTES_BACKLINE
+// Lattice's layout 1 sets the curly marks too (JP-249, 1:1235).
+export const QUOTES_LATTICE = QUOTES_BACKLINE
 // Headliner's layout 1 sets no marks at all (JP-212, 1:5463): the frame's big maroon `“` is the quote's mark.
 export const QUOTES_HEADLINER = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"|"$/g, '') }))
 // The reviews an absent `quotes` key stands for, `tiersSeed`'s shape: sectionVm and
 // the panel's seed both call it.
 export const quotesSeed = (themeName, d) => (
   d !== 0 ? QUOTES : themeName === 'Backline' ? QUOTES_BACKLINE : themeName === 'Paperback' ? QUOTES_PAPERBACK
-    : themeName === 'Headliner' ? QUOTES_HEADLINER : QUOTES)
+    : themeName === 'Headliner' ? QUOTES_HEADLINER : themeName === 'Lattice' ? QUOTES_LATTICE : QUOTES)
 // What `blankRow()` asks of a QuotesField row (the JP-051 sweep).
 export const QUOTE_KEYS = ['quote', 'who', 'role', 'when']
 
@@ -3078,15 +3085,18 @@ export const FORM_FIELDS_BACKLINE = FORM_FIELDS.map((f) => (
     : f.kind === 'number' ? { ...f, placeholder: 'Approx.' } : f))
 // Paperback's layout 1 types the same two hints as its frame does (JP-228, QA round 1; Backline's list, the frames agree).
 export const FORM_FIELDS_PAPERBACK = FORM_FIELDS_BACKLINE
+// And Lattice's (JP-249, 1:1195 · 1:1200).
+export const FORM_FIELDS_LATTICE = FORM_FIELDS_BACKLINE
 // The boxes an absent `fields` key stands for, by template and design: layout 4's five
 // (JP-054), layouts 2 and 3's card (JP-070), FORM_FIELDS_BACKLINE at Backline's and
-// Headliner's layout 1, and FORM_FIELDS everywhere else. sectionVm and the panel's seed
+// Headliner's layout 1 (the same list at Paperback's and Lattice's), and FORM_FIELDS everywhere else. sectionVm and the panel's seed
 // both call it.
 export const formFieldsSeed = (themeName, d) =>
   d === 3 ? FORM_FIELDS_4
     : d === 1 || d === 2 ? FORM_FIELDS_CARD
       : themeName === 'Backline' || themeName === 'Headliner' ? FORM_FIELDS_BACKLINE
-        : themeName === 'Paperback' ? FORM_FIELDS_PAPERBACK : FORM_FIELDS
+        : themeName === 'Paperback' ? FORM_FIELDS_PAPERBACK
+          : themeName === 'Lattice' ? FORM_FIELDS_LATTICE : FORM_FIELDS
 // What `blankRow()` asks of a box (JP-051): the two strings it can print. Not
 // `kind`, which is a select that always holds a value, so asking it too would
 // make no row blank. A box with only a placeholder is still a box; in layouts
@@ -3138,11 +3148,14 @@ export const FOOTER_LINKS = ['bio', 'media', 'gallery', 'repertoire', 'map', 'pr
 // Paperback's footer draws the frame's `Shows` where the shared seed reads the nav's `Shows/Coverage` (JP-228, QA round 1). The header's
 // menu keeps navLabel(): it is one word for the visitor on every template, and the footer's rows are the artist's to reword.
 export const FOOTER_LINKS_PAPERBACK = FOOTER_LINKS.map((r) => (r.to === 'map' ? { ...r, label: 'Shows' } : r))
-// The rows an absent `links` key stands for: FOOTER_LINKS in the template's own words (`themedNavLabel`). Headliner's footer
-// has one design, so this is every Headliner page. sectionVm and `repeaterRows` both call it.
-const FOOTER_LINKS_HEADLINER = FOOTER_LINKS.map((r) => ({ ...r, label: themedNavLabel('Headliner', r.to) }))
+// The rows an absent `links` key stands for: FOOTER_LINKS in the template's own words (`themedNavLabel`). The footer
+// has one design, so this is every page of the template. sectionVm and `repeaterRows` both call it.
+const themedFooterLinks = (themeName) => FOOTER_LINKS.map((r) => ({ ...r, label: themedNavLabel(themeName, r.to) }))
+const FOOTER_LINKS_HEADLINER = themedFooterLinks('Headliner')
+const FOOTER_LINKS_LATTICE = themedFooterLinks('Lattice')
 export const footerLinksSeed = (themeName) => (themeName === 'Paperback' ? FOOTER_LINKS_PAPERBACK
-  : themeName === 'Headliner' ? FOOTER_LINKS_HEADLINER : FOOTER_LINKS)
+  : themeName === 'Headliner' ? FOOTER_LINKS_HEADLINER
+    : themeName === 'Lattice' ? FOOTER_LINKS_LATTICE : FOOTER_LINKS)
 // Backline's layout-1 footer (JP-189, JP-190, call 1 A reopened, 2026-11-27): the frame's three column heads, its Social column
 // and its guest list. The first two heads stand over the two derived columns (`vm.footerCols`). Uncased (the frame's capitals are CSS).
 export const FOOTER_HEADS_BACKLINE = { exploreLabel: 'Explore', moreLabel: 'More', socialLabel: 'Social' }

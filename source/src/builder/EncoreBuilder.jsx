@@ -44,7 +44,7 @@ import {
   THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TAGS, HERO_CTA, BIO_CREDIT, BIO_CTA,
   FACE_TITLE, FACE_BODY, BIO_TAG,
   BIO_SINCE_LABEL, BIO_ROLE_LABEL, BIO_BASE_LABEL, BIO_ABOUT_LABEL,
-  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat,
+  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel,
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
@@ -1145,7 +1145,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // the published page leaves it out, before navEms below measures the row.
   vm.navLinks = vm.navMode === 'minimal'
     ? minimalNav(navSections).filter((l) => !live || l.to)
-    // `themedNavLabel` is `n.label` everywhere but Headliner's map, which says `Shows` on every layout of that template.
+    // `themedNavLabel` is `n.label` everywhere but Headliner's and Lattice's map, which says `Shows` on every layout of those templates.
     : navSections.map((n) => ({ label: themedNavLabel(T.name, n.cat), to: n.cat }))
   // Backline's layout-1 bar alone carries the name and, at desktop, those links (JP-193 · JP-194, user call, 2026-11-30):
   // `blNav` is its fit, resolved here because the section has no effect to measure with (`backlineNavFit`, data.js). A key of
@@ -1573,7 +1573,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // real package. An absent key is tiersSeed()'s: TIERS, at layout 3 TIERS_3,
   // the frames' Duo / Trio / Band chips (JP-070), and at Lime's, Grunge's,
   // Editorial's and Pop's layout 1 TIERS_1, their frames' three occasions (JP-089),
-  // and at Backline's TIERS_BACKLINE (JP-186) —
+  // and at Backline's, Headliner's and Lattice's TIERS_BACKLINE (JP-186, JP-209, JP-248) —
   // FORM_FIELDS_4's gate; tiersVal calls the same function.
   const tierList = (Array.isArray(c.tiers) ? c.tiers : tiersSeed(T.name, d)).filter((t) => !blankRow(t, TIER_KEYS))
   vm.tiers = tierList.map((t, i) => {
@@ -1662,12 +1662,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // and every package on show, and a second press on the lit chip clears it.
   // The repertoire's row keeps its All, which its frames draw.
   vm.tierChips = repChips(tierList).slice(1).map((ch) => ({ ...ch, label: cased(ch.label) }))
-  // The chip lit at rest, -1 for none (JP-089). Backline's and Headliner's layout 1 rest
-  // on the first chip, as their frames do, but only while every package carries that tag,
-  // so a lit tab never hides one (JP-186, user call, 2026-11-27, amending JP-089 for
-  // Backline; JP-209 for Headliner).
+  // The chip lit at rest, -1 for none (JP-089). Backline's, Headliner's, Paperback's and
+  // Lattice's layout 1 rest on the first chip, as their frames do, but only while every
+  // package carries that tag, so a lit tab never hides one (JP-186, user call, 2026-11-27,
+  // amending JP-089 for Backline; JP-209, JP-223, JP-248 for the others).
   const restTag = vm.tierChips[0]?.tag.toLowerCase()
-  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner') && d === 0 && vm.tierChips.length > 1
+  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice') && d === 0 && vm.tierChips.length > 1
     && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
@@ -2433,6 +2433,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // its country code, which also keeps it apart from a gig's bare city when a
   // click on the canvas has to tell the two apart.
   vm.mapHome = mapBaseStat(c, 16)
+  // The place under Lattice's layout-1 marker: the map's town alone, as its frames print it (JP-249).
+  vm.mapMarker = mapPlaceLabel(c, 16)
   vm.mapTravelTime = cv('travelTime', MAP_TRAVEL_TIME)
   vm.mapFee = cv('fee', MAP_FEE)
   // Layout 3's map panel copy — the frame's own, seeded and emptiable (QA,

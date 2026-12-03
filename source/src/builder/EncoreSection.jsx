@@ -12712,7 +12712,8 @@ function LatticePricing({ s, g }) {
   ) : null
 
   // The chip row: a 1px ring, 4 in, 40-tall tabs 4 apart; the lit one is filled teal under ink. It stands only over
-  // two or more tags (nothing to filter otherwise), and at rest none is lit (JP-089: the frame lights *Solo*).
+  // two or more tags (nothing to filter otherwise). At rest the first is lit, as the frames light *Solo*, while every
+  // package carries its tag (`vm.tierRest`, JP-248); a press on the lit tab clears it.
   const chips = s.tierChips.length > 1 ? (
     <div style={{
       ...row(u(4), { flexWrap: 'wrap' }), boxSizing: 'border-box', flex: 'none', maxWidth: '100%', padding: s.narrow ? '4px' : '3.1px',
@@ -13302,8 +13303,9 @@ function Pricing({ s }) {
   // -1 is "no chip lit, every package on show", the row's rest (JP-089): the
   // row carries no All, so a press on the lit chip puts it back. Layout 2,
   // which picks one package rather than filtering, floors it at 0. Until the
-  // first press the chip is `vm.tierRest`: -1, or 0 where Backline's or Headliner's
-  // layout 1 rests on a lit tab that hides nothing (JP-186, JP-209). It is resolved here, once, so
+  // first press the chip is `vm.tierRest`: -1, or 0 where Backline's, Headliner's,
+  // Paperback's or Lattice's layout 1 rests on a lit tab that hides nothing (JP-186, JP-209,
+  // JP-223, JP-248). It is resolved here, once, so
   // no reader below meets the untouched null (`Math.min(null, n)` is 0).
   const [pressed, setChip] = useState(null)
   const chip = pressed ?? s.tierRest
@@ -13332,8 +13334,8 @@ function Pricing({ s }) {
     // tag they delete can leave `chip` past the end of it. -1 lights nothing
     // and filters nothing. The canvas pins the rest, `vm.tierRest`: every package
     // on show, the frames' three cards (their lit Club Night is not drawn,
-    // JP-089; Backline's and Headliner's lit Solo is, since every package
-    // carries it, JP-186, JP-209).
+    // JP-089; Backline's, Headliner's, Paperback's and Lattice's lit Solo is,
+    // since every package carries it, JP-186, JP-209, JP-223, JP-248).
     // A row too short to draw is -1, or a republish down to one tag would leave a
     // filter on that nothing on the page can clear.
     const active = s.tierChips.length > 1 ? Math.min(s.live ? chip : s.tierRest, s.tierChips.length - 1) : -1
@@ -25912,7 +25914,7 @@ function LatticeMap({ s, g }) {
 
   // The coverage card. The art is the frame's raster for this width, inked; the glow is the art box's own gradient.
   const dev = s.mob ? 'mobile' : tab ? 'tablet' : 'desktop'
-  const place = s.mapHome
+  const place = s.mapMarker
   const foot = !!(s.mapBase || s.mapTerms)
   const card = (
     <div style={col(0, { boxSizing: 'border-box', minWidth: 0, border: `1px solid ${ink}`, borderRadius: u(20), overflow: 'hidden' })}>
@@ -25926,10 +25928,12 @@ function LatticeMap({ s, g }) {
           WebkitMaskSize: 'cover', maskSize: 'cover', WebkitMaskPosition: 'center', maskPosition: 'center',
           WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
         }} />
-        {/* The marker: a teal 10 square with the place under it, centred, 275.56 down. */}
-        <div style={col(u(8), { position: 'absolute', left: '50%', top: u(275.56), transform: 'translateX(-50%)', alignItems: 'center' })}>
-          <span aria-hidden style={{ width: u(10), height: u(10), background: s.chips[0].bg }} />
-          {!!place && <span style={mono(u(12), { whiteSpace: 'nowrap', color: ink })}>{place}</span>}
+        {/* The marker: a teal 10 square with the town under it, centred, 275.56 down. The town is derived from the picked
+            place, and the seeded heading and a gig's city print the same word, so it is `data-markup`: no field's copy.
+            The box and the square are marked too, or a click on either walks up to a box whose whole text is the town. */}
+        <div data-markup="" style={col(u(8), { position: 'absolute', left: '50%', top: u(275.56), transform: 'translateX(-50%)', alignItems: 'center' })}>
+          <span aria-hidden data-markup="" style={{ width: u(10), height: u(10), background: s.chips[0].bg }} />
+          {!!place && <span data-markup="" style={mono(u(12), { whiteSpace: 'nowrap', color: ink })}>{place}</span>}
         </div>
         <span style={mono(u(11), { position: 'absolute', right: u(20), top: u(20), whiteSpace: 'nowrap', color: dim })}>{`R = ${s.mapMiles} mi`}</span>
       </div>

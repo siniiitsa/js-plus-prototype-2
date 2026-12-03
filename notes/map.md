@@ -368,7 +368,10 @@ step closures only while `s.live`. Not Lime's *Compact tile*: that is a raster m
   frame's raster as a **mask** (`LATTICE_ART.map.{desktop,tablet,mobile}`, lossless webp of the ink alone, ~16 KB each, 657 x 470 / 714 x 470 / 340 x 470 css): an `aria-hidden` span inside the card
   paints `s.tx` through it, so the card inks the art and a theme change recolours it. The mask is a span rather than the root's background because it is inside the card; the **warm glow is the card
   art box's own `radial-gradient`** (`s.onScheme[7]`'s orange at 16% to 0 at 75%), never a `url(`. `limits.mjs` counts no picture in the section.
-- **The marker and the corner label are drawn on it**: a 10 teal square (`s.chips[0].bg`) with the place (`vm.mapHome`, the header's town) under it, 275.56 down at 1440, and `R = N mi`
+- **The marker and the corner label are drawn on it**: a 10 teal square (`s.chips[0].bg`) with the town under it (`vm.mapMarker`, the place's name alone, `Manchester`, cut at 16; JP-249, 2026-12-03: it read
+  `vm.mapHome`, `Manchester, UK`, which the other templates' travel cards keep), 275.56 down at 1440. It is derived, not a field, and prints the same word as the seeded heading and a gig's city, so it is
+  `data-markup`: a click on it opens nothing and the panel's Heading box does not land on it. **The marker's box and square are marked too**: unmarked, a click on the square or the 8 gap walked up to the box, whose
+  whole text is the town, and opened Heading (`inline-probe` clicks glyphs alone and missed it). Then `R = N mi`
   (`vm.mapMiles`) at the top right in `s.text3`. The foot is `vm.mapBase` over `vm.mapTerms`; each drops when emptied and the rule over them goes when both are.
 - **The status pill is the tickets link (JP-045).** A gig with a `url` draws the frame's outlined `TICKETS` pill (a 5 square glyph span and the word span); a gig with none draws no pill. The frame's
   orange `SOLD OUT` has no field and is not drawn. The pill is inside the row, which is the `<a>` (`extLink`), so a click on it is the row's.
@@ -379,7 +382,8 @@ step closures only while `s.live`. Not Lime's *Compact tile*: that is a raster m
   The heading fits its widest word through `vm.titleWordEms` (now also `map`).
 - **Caps** (`limits.mjs map --themes=5 --designs=0`, `--check` 0 fail, `--seeds` 0 over): `heading` 12, `base` 19, `terms` 39, `listLabel` 31, `gigs.venue` 26, `city` 20, `time` 15, `month` 8, `day` 3
   (each measured alone; the city · time line shares one mono line that wraps). Layouts 2-4 stay Pop's rows.
-- `INLINE_OFF`: none needed. `inline-probe` (1440 and 768) PASS, 29 slots hit, 0 UNLEDGERED; `photo-probe` PASS (no photo slot); `focus-probe --prime` PASS (41 controls).
+- `INLINE_OFF`: none needed. `inline-probe` (1440 and 768) PASS, 29 slots hit, 0 UNLEDGERED; `photo-probe` PASS (no photo slot); `focus-probe --prime` PASS (41 controls). Since JP-249 the marker is listed
+  `accepted`: the probe lets a `data-markup` node print a slot's words and open nothing.
 
 ## Paperback · layout 1 (plans/paperback/layout-1.md, section 6, 2026-11-21)
 

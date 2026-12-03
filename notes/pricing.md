@@ -19,7 +19,8 @@ another `notes/` file.
   chip (*Club Night* at layout 1, *Duo* at layout 3) over every card is the one named diff left:
   a lit chip that filters nothing would mislead on the published page. **Backline's layout 1 is the amendment** (JP-186, user
   call, 2026-11-27): it rests on its first tab, lit on the canvas and in the published tab, **only while every package carries
-  that tag** (`vm.tierRest`: 0, else -1, and -1 on every other template and layout), so a lit tab never hides anything. Its
+  that tag** (`vm.tierRest`: 0, else -1; declared on Backline's layout 1 and, since JP-209, JP-223 and JP-248, on Headliner's,
+  Paperback's and Lattice's; every other template and layout rests unlit), so a lit tab never hides anything. Its
   seed makes that true: `TIERS_BACKLINE` through `tiersSeed` tags the Festival Set `Solo, Trio, Band`. An artist's own list
   rests lit only if every package carries the first tab's tag. The state is `null` until the first press and resolves to
   `vm.tierRest` where it is declared (`Math.min(null, n)` is 0, which would light a tab on every template). A press on the
@@ -305,12 +306,14 @@ Frames `1:915` · `1:9547` · `1:10518`. **A block of its own, `LatticePricing`*
 - **Grid**: three columns at 1440 (a fourth wraps), **two at 768 with the last card of an odd count spanning both**, one at 390, 24 apart everywhere; every card `min-height` 520 (x 0.82
   at desktop, where the content is taller), the bar pinned to its foot by `margin-top: auto` over the frame's 22 flow gap. Padding 28 / `24px 21px` / `20px 16px`.
 - **The chip row** is a boxed segmented control (1px `s.tx` ring, 3px, 4 in, 40-tall tabs, the lit one `s.activeBg` under `s.activeFg`), at the right of the head at 1440 and under the heading narrow.
-  Not drawn at one tag or fewer, wraps inside 342 at 390. **At rest none is lit** (JP-089 stands; the frame lights *Solo*).
+  Not drawn at one tag or fewer, wraps inside 342 at 390. **At rest *Solo* is lit, as the frame lights it, while every package carries it** (JP-248, 2026-12-03; JP-186's
+  rule, `vm.tierRest`; until then none was, JP-089). The seed is `TIERS_BACKLINE` (the Festival Set takes `Solo` too), so the lit tab hides nothing; an artist's own list that
+  does not tag every package with the first tab rests on none, and a press on the lit tab clears it.
 - **The price is one run in the display face**, as the frame sets `£450`: the lead, the numeral and a range's tail are inline spans of one size, and a tail wraps at its spaces
   (`£475 — £1,450` reads `£475 —…` at its cap). `limits.mjs` read the earlier small-tail build (a body-face tail on the baseline) as two lines at every width.
-- **The unit prints as stored**, `/EVENT` (mono, right of `[ 0N ]`), where the frame prints `/ EVENT`. Printing `/ ` + `vm.tierKind` would take layout 4's `Lattice.0.pricing.unit` ledger row;
-  the stored text keeps the slot editable. A call for the user to confirm.
-- **Removed / not drawn**: the `[ 006 ] — PRICING` eyebrow (call 1; no field), the frames' lit chip. The frames draw no `Most popular` or `Sold out`: nothing to gate.
+- **The unit is the frame's `/ event`** (mono, upper-cased, right of `[ 0N ]`; JP-249, 2026-12-03: `PRICE_UNIT_LATTICE` through `priceUnitSeed`, layout 1; until then the shared `/event`
+  printed). It is one stored string, so the slot stays editable. The small print keeps the shared seed's Oxford comma, which Lattice's frame sets too.
+- **Removed / not drawn**: the `[ 006 ] — PRICING` eyebrow (call 1; no field). The frames draw no `Most popular` or `Sold out`: nothing to gate.
 - **Glow** is the root's own `radial-gradient(ellipse 60% 55% at 50% 75%, glow 14%, 0 at 70%)` (`s.pr && s.v0 && s.lattice`), which all three frames' `gradientTransform`s reduce to. No `url()`.
 - **Caps** (`FIELDS.pricing`, measured with `limits.mjs pricing --themes=5 --designs=0`): `heading` 42 (floor: measured 32, the seed's four lines at 390 are the frame's), `tiers.name` 16 (floor, measured
   15), `tiers.price` 9, `tiers.price.num` **7** (measured 9 / 10 / 12; held to Pop's provisional 7 because the scalar is one number per template, the tightest layout's, and layouts 2-4 are unmeasured),
@@ -320,7 +323,7 @@ Frames `1:915` · `1:9547` · `1:10518`. **A block of its own, `LatticePricing`*
 ## Inline editing (Lattice layout 1, 2026-11-19)
 
 Every field the layout reads is printed, so `INLINE_OFF` has no Lattice pricing row. `inline-probe --theme Lattice --layout 1 --cat pricing --width 1440,768 --check`: PASS, 30 slots hit, 0 UNLEDGERED
-(the 6 `off` are the derived `tiers[].tags`, as every template). The price is lead, numeral and tail spans, the `*.0.` slots Lime's block already settled; the unit is a slot on its stored `/event`.
+(the 7 `off` since JP-248's third `Solo`, 6 before, are the derived `tiers[].tags`, as every template). The price is lead, numeral and tail spans, the `*.0.` slots Lime's block already settled; the unit is a slot on its stored `/ event`.
 
 ## Inline editing (plans/inline-edit-all.md, Retro layout 2, 2026-10-21)
 

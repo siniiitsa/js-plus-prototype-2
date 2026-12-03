@@ -58,7 +58,9 @@
 //              text at 390). Fails --check. The same cover over copy that is no slot's is listed as
 //              `covered lit`, not failing.
 //   accepted   an UNREACHED / COVERED node that ACCEPTED (top of the script) names, with its reason: the
-//              layout-3 city chips (`Manchester · 4`) and layout 2's `● Availability`. Listed, not failing.
+//              layout-3 city chips (`Manchester · 4`) and layout 2's `● Availability`; or a node the section
+//              marks `data-markup` that happens to print a slot's words (Lattice's town under the map marker),
+//              which opens nothing by design. Listed, not failing.
 //   dead click a node that prints a hit slot's copy (the same words) and opens nothing, while another node of the
 //              section opens it: `--check` counts the slot hit and cannot see the dead node. Not failing. Known
 //              noise: the gallery's vertical `Gallery` wordmark, a row's own number (`12`), vertical type
@@ -223,7 +225,7 @@ function pageHelpers() {
     // not `pointer-events: none` (`elementsFromPoint` never returns one that is, so this guards the reading, not
     // the stack). It is what a click on the text lands on instead (JP-159).
     const decor = above.find((e) => { const h = e.closest('[aria-hidden="true"]'); return h && root.contains(h) && getComputedStyle(e).pointerEvents !== 'none' })
-    return { x, y, text, svg: t.svg, vertical, decor: decor ? describe(decor) : null, over: above.length ? describe(above[0]) : null, overText: above.length ? above[0].textContent : null, pe: above.length ? getComputedStyle(above[0]).pointerEvents : null }
+    return { x, y, text, svg: t.svg, vertical, markup: !!t.el.closest('[data-markup]'), decor: decor ? describe(decor) : null, over: above.length ? describe(above[0]) : null, overText: above.length ? above[0].textContent : null, pe: above.length ? getComputedStyle(above[0]).pointerEvents : null }
   }
   function describe(e) {
     if (!e) return null
@@ -493,7 +495,7 @@ async function runCombo(theme, layout, width) {
           res.unhit++; secRow.unhit++
           if (aim.over) res.covered.push({ sec: sec.cat, text: row.text.slice(0, 40), ...r.stack })
         } else record(r, row)
-        clicked.push({ i, full: texts[i], text: row.text, result: r.result, slot: r.slot, covered: !!aim.over, decor: aim.decor, vertical: aim.vertical })
+        clicked.push({ i, full: texts[i], text: row.text, result: r.result, slot: r.slot, covered: !!aim.over, decor: aim.decor, vertical: aim.vertical, markup: aim.markup })
         emit({ ...row, result: r.result, slot: r.slot, label: r.label, ...r.stack, restore: r.restore, why: r.why })
       }
 
@@ -501,7 +503,7 @@ async function runCombo(theme, layout, width) {
       // it: the slot counts as hit, so `--check` cannot see the dead one. Reported, not failing.
       // Not counted: a node under another element (`covered`), and one with no word in it (`·`).
       const opened = new Map(clicked.filter((x) => x.result === 'hit').map((x) => [sq(x.text), x.slot]))
-      for (const x of clicked) if (x.result === 'unhit' && !x.covered && hasWord(x.text) && opened.has(sq(x.text))) res.dead.push({ sec: sec.cat, id: opened.get(sq(x.text)), text: x.text.slice(0, 40) })
+      for (const x of clicked) if (x.result === 'unhit' && !x.covered && !x.markup && hasWord(x.text) && opened.has(sq(x.text))) res.dead.push({ sec: sec.cat, id: opened.get(sq(x.text)), text: x.text.slice(0, 40) })
       for (const d of res.dead.filter((x) => x.sec === sec.cat)) emit({ kind: 'slot', ...d, result: 'dead click' })
 
       // Phase 2: a slot the page prints inside a longer line is reached by a click
@@ -553,6 +555,11 @@ async function runCombo(theme, layout, width) {
         for (const u of active) if (printsCopy(x.full, u.text) && !exactOther(u) && !owners.some((o) => sq(o.text) === sq(u.text))) owners.push(u)
         if (!owners.length) {
           if (x.decor) { res.coveredLit.push({ sec: sec.cat, text: x.text, over: x.decor }); emit({ kind: 'node', sec: sec.cat, text: x.text, result: 'covered literal', over: x.decor }) }
+          continue
+        }
+        // A `data-markup` node is no field's copy by the section's own mark (the app's `isMarkup`), whatever it prints.
+        if (x.markup) {
+          if (!res.accepted.some((a) => a.sec === sec.cat && a.text === x.full.slice(0, 50))) res.accepted.push({ sec: sec.cat, id: owners[0].id, text: x.full.slice(0, 50), copy: owners[0].text.slice(0, 40), why: `data-markup: derived, no field's copy (it prints ${owners[0].id}'s words)` })
           continue
         }
         for (const u of owners.sort((a, b) => b.text.length - a.text.length).slice(0, 3)) {

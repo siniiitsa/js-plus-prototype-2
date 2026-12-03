@@ -237,7 +237,8 @@ picture (they wrap at both ends and are not drawn at one review, as before). Eve
 
 **Calls for the user to confirm.**
 1. **The `[ 009 ]` is a literal** drawn only with a `when` (above); it does not count sections.
-2. **The seeded quotes print straight `"`**, where the frame sets `“ ”`: the shared seed is straight on every template, and the stored copy is the artist's.
+2. **Closed (JP-249, 2026-12-03): the seeded quotes carry the frame's curly `“ ”`** (`QUOTES_LATTICE`, Backline's list, through `quotesSeed`; layout 1; the first and fifth rows, which carried marks). The line
+   counts (3 / 3 / 4) and the section's heights did not move. An artist's own quote is printed as typed.
 3. **The chips repeat the byline** (the frame's own reading); emptying a name or role drops its label and its chip, and the caption with both.
 4. **The padding is chosen**, not read (above), and the card keeps its width at one review.
 5. **`quotes.when` is capped at 21 at every width**, the 390 one-line limit and the longest seed (*Reviewed 3 weeks ago*): *Reviewed 11 months ago* (22) prints with `…` at 1440, where 62 fit, though the row wraps safely.
@@ -245,7 +246,7 @@ picture (they wrap at both ends and are not drawn at one review, as before). Eve
 
 **Fields and caps** (`limits.mjs testimonials --themes=5 --designs=0`, then `--check`: 0 fail; `--seeds`: 0 over). Layout 1 reads `quotes` alone (`heading`, `sub`, `stars`, `rating` and `cta` are layouts 2-4's).
 Explicit `Lattice` rows: `quotes.who` **35** and `quotes.role` **35** (77 / 63 / 35 each; both print twice and wrap), `quotes.when` **21** (62 / 47 / 21, the seed's own at 390), `quotes.quote` held to the shared
-**190** (measured open at 400: the card grows); `heading` and `rating` carry Pop's numbers for layouts 2-4 (unmeasured). No `INLINE_OFF` row: the block prints every field the layout reads. The quote's +0.004em tracking is proved by line counts only (3 / 3 / 4 against the frames'); the seed's leading straight `"` stops a line-one width comparison.
+**190** (measured open at 400: the card grows); `heading` and `rating` carry Pop's numbers for layouts 2-4 (unmeasured). No `INLINE_OFF` row: the block prints every field the layout reads. The quote's +0.004em tracking is proved by line counts only (3 / 3 / 4 against the frames').
 
 ## Paperback — layout 1 (plans/paperback/layout-1.md, section 10, 2026-11-21)
 
