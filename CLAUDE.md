@@ -7,7 +7,7 @@ repeat it. What follows is only what a fresh session tends to get wrong.
 
 All source lives in **`source/`**. Two files at the repo root are *not* source:
 
-- **`index.html`** (~16.3 MB — most of it the inlined photography of all nine templates; 16,315,218 bytes after Lattice's QA fixes of 2026-12-03, 9,876 more than the 16,305,342 Paperback's QA round 1 merged with Headliner's and Backline's QA on `main` that day left, itself 20,182 more than the 16,285,160 Headliner's QA fixes of 2026-12-01 left, itself 4,812 fewer than the 16,289,972 Backline's QA round 3 of the same day left (the deleted `headliner-shot-2.jpg` outweighs the new code), itself 10,846 more than the 16,279,126 Backline's QA round 2 of 2026-11-30 left, itself 26,671 more than the 16,252,455 Backline's release ticket of 2026-11-27 left, itself 3,687 more than the 16,248,768 the header background fix of that day left, 1,634 more than the 16,247,134 the layout-1 repertoire pager fix left, itself 673 more than the 16,246,461 JP-172's held pager on the other eight templates left, itself 936 more than the 16,245,525 the Backline QA fixes of 2026-11-26 left, itself 841 more than the 16,244,684 JP-173 left, itself 240 more than the 16,244,444 JP-171 left, itself 32 more than the 16,244,412 Backline's tear and grain fixes left, itself 756 more than the 16,243,656 its pass left, which was +0.94 MB on the 15.31 MB the Headliner pass left, itself +0.72 MB on the 14.59 MB before it, which was +1.56 MB after the Paperback pass, on the 13.03 MB the Lattice pass left, +1.10 MB) is the generated
+- **`index.html`** (~16.3 MB — most of it the inlined photography of all nine templates; 16,347,240 bytes after Backline's QA round 4 of 2026-12-04, 32,022 more than the 16,315,218 Lattice's QA fixes of 2026-12-03 left, itself 9,876 more than the 16,305,342 Paperback's QA round 1 merged with Headliner's and Backline's QA on `main` that day left, itself 20,182 more than the 16,285,160 Headliner's QA fixes of 2026-12-01 left, itself 4,812 fewer than the 16,289,972 Backline's QA round 3 of the same day left (the deleted `headliner-shot-2.jpg` outweighs the new code), itself 10,846 more than the 16,279,126 Backline's QA round 2 of 2026-11-30 left, itself 26,671 more than the 16,252,455 Backline's release ticket of 2026-11-27 left, itself 3,687 more than the 16,248,768 the header background fix of that day left, 1,634 more than the 16,247,134 the layout-1 repertoire pager fix left, itself 673 more than the 16,246,461 JP-172's held pager on the other eight templates left, itself 936 more than the 16,245,525 the Backline QA fixes of 2026-11-26 left, itself 841 more than the 16,244,684 JP-173 left, itself 240 more than the 16,244,444 JP-171 left, itself 32 more than the 16,244,412 Backline's tear and grain fixes left, itself 756 more than the 16,243,656 its pass left, which was +0.94 MB on the 15.31 MB the Headliner pass left, itself +0.72 MB on the 14.59 MB before it, which was +1.56 MB after the Paperback pass, on the 13.03 MB the Lattice pass left, +1.10 MB) is the generated
   single-file build, committed so the demo is
   double-clickable. Never hand-edit it.
 - **`mock-template.html`** (~12 MB, untracked) is a reference artefact.
@@ -182,6 +182,8 @@ mutated through a single `patch()` helper.
   Lattice's between a nine-dot mark and a rule, `LatticeWordmark`, the footer's own row), the links inline at
   desktop, and the menu button **on the right**, after Book Now, at 768 and 390 (and at desktop where the links don't fit); the open
   menu's X is on the right too. **Lattice keeps Book Now at 390 and all nine links**, where its frames draw no pill and eight links (user call).
+  **So do Backline's and Headliner's** (user calls, 2026-12-04): 390 keeps Book Now, and the bar keeps one link a section where the
+  frames draw six. Backline's map link reads `Shows`, in bar, menu and footer, as Headliner's and Lattice's do (`themedNavLabel`, JP-193).
   Each fit is arithmetic in `data.js` (`backlineNavFit` → `vm.blNav`, `headlinerNavFit` → `vm.hlNav`, `latticeNavFit` → `vm.ltNav`;
   `notes/templates.md`, *Backline*, *Headliner* and *Lattice*, *The header*). Lattice's bar stands the frame's 20 from the top (JP-240), so
   the canvas's section toolbar covers Book Now's words and the panel edits them (`INLINE_OFF` `Lattice.0.header.cta1`). **Paperback's layout 1 gains one line of its own**
@@ -739,7 +741,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   ticket is drawn** (call 2 reopened after QA, user calls 2026-11-27): six header fields read at Backline's layout 1 alone
   (`RELEASE_BACKLINE`, `LP` and the number included) and a Show / Hide, `vm.release`. **So are its next-stop line and its polaroid
   with the act type and town beside it** (JP-175, JP-176, user calls 2026-11-27: `nextStop`, the `avatar` slot, `kicker`,
-  `location`), and at 768 and 390 the name stands 0.0635em over its box, as those frames set it (JP-177). The ticket, the polaroid's
+  `location`), and at 768 and 390 the name stands 0.0635em over its box, as every typewriter line does there (the narrow face, JP-177). The ticket, the polaroid's
   row, the name and the chips are one bottom-anchored column, so a longer name or more chips push the top of it up
   (`notes/templates.md`, *Backline*). The torn layer over a
   band's head is tagged `data-seam`, and the testimonials' score rings and stars and the media's photo tape
@@ -750,7 +752,10 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   **Faces** (`casing: 'title'`; the frames' lower-case display is a per-site CSS transform): display **TT2020 Base**, a typewriter
   face that is **not on Google Fonts** (OFL 1.1, subset to 24 KB and inlined as a data URI in `src/backline-fonts.css`, behind
   `Courier Prime` and `monospace`; **monospaced at 0.547 em**, so a head's fit is arithmetic, `ttEms`, and it has no arrow,
-  star, cross or bullet: those are SVG), labels **`Archivo Backline`** (a CSS alias pinning Archivo at width 75, weight 700), UI
+  star, cross or bullet: those are SVG; **written twice, each face with one set of vertical metrics in both tables**
+  (`scripts/tt2020-metrics.mjs`, JP-177), because the font's two sets disagree between operating systems: `TT2020 Base` for desktop and
+  `TT2020 Base Narrow` (`THEMES[8].displayNarrow`) for layout 1 and the footer at 768 and 390, whose frames set every typewriter line
+  0.0635em above its box. Never write that raise as an offset; `notes/templates.md`, *Backline*), labels **`Archivo Backline`** (a CSS alias pinning Archivo at width 75, weight 700), UI
   Archivo, body Inter. **It carries `schemes`** (`THEMES[8]`: Scheme 1 paper `#EAECD7` as its palette, Schemes 2–5 beside it:
   dark olive `#4C4E29`, moss `#A7A03B`, mustard `#D2BD21` and the paper card `#F5F6E8`), `SCHEMES_OF.Backline` rows 0–3 identical:
   the header, media, video, repertoire, calendar and footer stand on 2, the map on 3, the testimonials on 4 and the rest on the

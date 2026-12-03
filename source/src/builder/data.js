@@ -1006,6 +1006,8 @@ export const THEMES = [
     // The page's own ground: the paper of Scheme 1's band.
     pageGround: '#EAECD7',
     display: "'TT2020 Base', 'Courier Prime', monospace",
+    // The same face with the 768 and 390 frames' baseline (backline-fonts.css, JP-177); layout 1 and the footer, narrow widths.
+    displayNarrow: "'TT2020 Base Narrow', 'Courier Prime', monospace",
     label: "'Archivo Backline', 'Archivo', sans-serif",
     ui: "'Archivo', sans-serif",
     body: "'Inter', sans-serif",
@@ -1267,12 +1269,12 @@ export const CATS = [
 export const catById = (id) => CATS.find((c) => c.id === id)
 export const catName = (id) => catById(id)?.name ?? id
 export const navLabel = (id) => catById(id)?.nav ?? catName(id)
-// The same word where a template's frames use another one: Headliner (JP-212, user call, 2026-12-01) and Lattice
-// (JP-249) call the map `Shows`, where the shared word is `Shows/Coverage`. On every page of those two, whatever the
-// header's layout, so a menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`),
+// The same word where a template's frames use another one: Headliner (JP-212, user call, 2026-12-01), Lattice
+// (JP-249) and Backline (JP-193, QA round 4, 2026-12-04) call the map `Shows`, where the shared word is `Shows/Coverage`.
+// On every page of those three, whatever the header's layout, so a menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`),
 // and so do the header's links, in the bar and in the open menu (`vm.navLinks`).
 export const themedNavLabel = (themeName, id) => (
-  (themeName === 'Headliner' || themeName === 'Lattice') && id === 'map' ? 'Shows' : navLabel(id))
+  (themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Backline') && id === 'map' ? 'Shows' : navLabel(id))
 
 /* ------------------------------------------------------------------ *
  * §4.3a Nav targets.
@@ -3261,9 +3263,11 @@ export const FOOTER_LINKS_PAPERBACK = FOOTER_LINKS.map((r) => (r.to === 'map' ? 
 const themedFooterLinks = (themeName) => FOOTER_LINKS.map((r) => ({ ...r, label: themedNavLabel(themeName, r.to) }))
 const FOOTER_LINKS_HEADLINER = themedFooterLinks('Headliner')
 const FOOTER_LINKS_LATTICE = themedFooterLinks('Lattice')
+const FOOTER_LINKS_BACKLINE = themedFooterLinks('Backline')
 export const footerLinksSeed = (themeName) => (themeName === 'Paperback' ? FOOTER_LINKS_PAPERBACK
   : themeName === 'Headliner' ? FOOTER_LINKS_HEADLINER
-    : themeName === 'Lattice' ? FOOTER_LINKS_LATTICE : FOOTER_LINKS)
+    : themeName === 'Lattice' ? FOOTER_LINKS_LATTICE
+      : themeName === 'Backline' ? FOOTER_LINKS_BACKLINE : FOOTER_LINKS)
 // Backline's layout-1 footer (JP-189, JP-190, call 1 A reopened, 2026-11-27): the frame's three column heads, its Social column
 // and its guest list. The first two heads stand over the two derived columns (`vm.footerCols`). Uncased (the frame's capitals are CSS).
 export const FOOTER_HEADS_BACKLINE = { exploreLabel: 'Explore', moreLabel: 'More', socialLabel: 'Social' }
@@ -3926,7 +3930,7 @@ export const FIELDS = {
       // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202), Lattice's ahead of it (JP-239).
       in: { Retro: [5], Lattice: [0], Headliner: [0], Backline: [0], '*': [] },
       chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Headliner: [35], Backline: [31] },
-      hint: 'Where you are based.' },
+      hint: { '*': 'Where you are based.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.' } },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
     // from the nav's Book Now, so it is a field of its own. Emptied, no pill.
@@ -5359,6 +5363,10 @@ export const copyrightOf = (name) => `© 2026 ${name}`
 // `pre-wrap`, so the break folds to a space there.
 export const formHeading3 = (name) => `Book ${name} for\nyour event`
 
+// The town alone: the header's Location up to its first comma (JP-187, QA round 4, user call, 2026-12-04). Backline's
+// layout-1 calendar ticket prints `Manchester` where the field reads `Manchester, UK`; every other seat prints it whole.
+export const townOf = (location) => String(location ?? '').split(',')[0].trim()
+
 // F1 — the artist's role and home town, as the header's Kicker and Location
 // hold them: the one place either is typed. Raw, so an absent key still means
 // "the seed" and an emptied one means "none" in every section sectionVm
@@ -6054,7 +6062,8 @@ export function identityHint(f, sec, sections, themeName) {
     })
     .map((s) => catName(s.cat))
   const uniq = [...new Set(others)]
-  return uniq.length ? `${f.hint} Also printed in: ${uniq.join(', ')}.` : f.hint
+  const hint = f.hint && typeof f.hint === 'object' ? (f.hint[themeName] ?? f.hint['*']) : f.hint
+  return uniq.length ? `${hint} Also printed in: ${uniq.join(', ')}.` : hint
 }
 
 // The fit of the artist's name on section `cat`'s seal ring at this design:

@@ -13,8 +13,8 @@
 > name's wordmark and, at desktop, the links inline again, with the menu button on the right wherever they are not. Their fits are
 > `backlineNavFit` / `vm.blNav`, `headlinerNavFit` / `vm.hlNav` and `latticeNavFit` / `vm.ltNav`, new rules, not a revival of
 > `navFits` (`notes/templates.md`, *Backline*, *Headliner* and *Lattice*, *The header*). Their links go through `navHref()` and the same delegated listener as every other nav
-> link. **Headliner's say `Shows`** for the map, in bar and menu on all its header layouts, **and so does Lattice's menu** (JP-249,
-> 2026-12-03): `themedNavLabel` (`data.js`), which
+> link. **Headliner's say `Shows`** for the map, in bar and menu on all its header layouts, **and so do Lattice's menu** (JP-249,
+> 2026-12-03) **and Backline's bar and menu** (JP-193, QA round 4, 2026-12-04; its nine links all stay, user call): `themedNavLabel` (`data.js`), which
 > `vm.navLinks` and the footer's seeded links read. An artist's own label wins.
 
 Moved word for word out of `CLAUDE.md`'s *Intentional limits — not bugs* on 2026-09-30, so it

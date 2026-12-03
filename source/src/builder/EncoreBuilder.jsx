@@ -62,7 +62,7 @@ import {
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
-  catById, catName, navSectionsOf, themedNavLabel, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
+  catById, catName, navSectionsOf, themedNavLabel, townOf, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
   VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
@@ -425,7 +425,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     mapFg: paperOf(bg, tx),
 
     // theme typography
-    display: T.display, label: T.label, body: T.body, dls: T.dls,
+    // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
+    // with those metrics (`displayNarrow`, no other theme's). Layout 1 and the footer: the placeholder cards have no frames.
+    display: T.displayNarrow && Z.dev !== 'desktop' && d === 0 ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -1017,6 +1019,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.admit = cat === 'pricing' ? frameWords(TICKET_BACKLINE) : null
   // …and its calendar ticket (JP-187) and the phrases round its review stamp (JP-188).
   vm.calTicket = cat === 'calendar' ? frameWords(CAL_TICKET_BACKLINE) : null
+  // The ticket's town is the header's Location up to its first comma (`townOf`); findFieldNode boxes it for that field.
+  vm.ticketTown = townOf(vm.location)
   vm.testiRing = cat === 'testimonials' ? frameWords(RING_BACKLINE) : null
   // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
@@ -1152,7 +1156,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // the published page leaves it out, before navEms below measures the row.
   vm.navLinks = vm.navMode === 'minimal'
     ? minimalNav(navSections).filter((l) => !live || l.to)
-    // `themedNavLabel` is `n.label` everywhere but Headliner's and Lattice's map, which says `Shows` on every layout of those templates.
+    // `themedNavLabel` is `n.label` everywhere but Headliner's, Lattice's and Backline's map, which says `Shows` on every layout of those templates.
     : navSections.map((n) => ({ label: themedNavLabel(T.name, n.cat), to: n.cat }))
   // Backline's layout-1 bar alone carries the name and, at desktop, those links (JP-193 · JP-194, user call, 2026-11-30):
   // `blNav` is its fit, resolved here because the section has no effect to measure with (`backlineNavFit`, data.js). A key of
@@ -7131,7 +7135,11 @@ function findFieldNode(root, text, key) {
   const stemOk = (sq) => sq.endsWith('…') && sq.length - 1 >= FIELD_STEM_MIN &&
     sq.length - 1 < full.length && full.startsWith(sq.slice(0, -1))
   for (const { sq } of all) if (stemOk(sq)) best = Math.max(best, sq.length)
-  return best ? pickBy((sq) => sq.length === best && stemOk(sq)) : null
+  const clamped = best ? pickBy((sq) => sq.length === best && stemOk(sq)) : null
+  if (clamped || key !== 'location') return clamped
+  // Backline's calendar ticket prints the town alone (`townOf`, JP-187), so a Location with a comma is looked for as its town.
+  const town = townOf(text)
+  return town && town !== String(text).trim() ? findFieldNode(root, town, key) : null
 }
 
 // The rectangle to box for `node`. A node inside an svg (the seal's ring) is

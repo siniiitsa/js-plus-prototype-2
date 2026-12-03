@@ -232,9 +232,9 @@ Call 1 A is reopened for the footer: the frame's three heads, its Social column 
   row (**the fallback pill is therefore edited in the panel alone**), and `limits.mjs` (`KEY_CJ`) and `reach.mjs` probe it with `guestCta` emptied.
   An emptied `guestLabel` or `guestPlaceholder` keeps the list.
 - **Against the frames:** the seeded root is 337.38 / 546.48 / 711.72 tall at 1440 / 768 / 390 (frames 337.44 / 546.72 / 712.02); heads,
-  links, hint, underline and button ink are within a pixel. The heads are set 0.8 down, and the box carries `6 + 2 × textRise` of bottom
-  padding to stand the hint where the frames do. **The hint draws at `::placeholder`'s .45**, not the frame's `#757575`, like Backline's other
-  boxes (CLAUDE.md, `--ph`). Footer links still use the page's section names (`Shows/Coverage` where the frame says *Shows*).
+  links, hint, underline and button ink are within a pixel. The heads are set 0.8 down, and the box carries 6 of bottom
+  padding to stand the hint where the frames do (the narrow frames' extra raise is the narrow face's, JP-177). **The hint draws at `::placeholder`'s .45**, not the frame's `#757575`, like Backline's other
+  boxes (CLAUDE.md, `--ph`). The map's footer link reads `Shows`, as the frames' (`themedNavLabel`; JP-193, QA round 4, 2026-12-04).
 - **Caps** (`limits.mjs footer --themes=8 --designs=0`, no extra flags): heads **22**, Social name **17**, `guestLabel` **44**,
   `guestPlaceholder` **34**, `guestCta` **31**; link label 17, `cta` 31, `statement` 74, `copyright` 36 and the name 30 are unchanged. The caps
   stop where the probe's prose takes a second line.
