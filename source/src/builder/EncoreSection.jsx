@@ -5335,6 +5335,24 @@ function HeaderV5({ s }) {
  * §10.4 All other categories
  * ------------------------------------------------------------------ */
 
+// Lattice · layout 1 · the numbered section eyebrow, `[ 00N ] —— WORDS` (JP-241 · JP-242; `vm.secEyebrow`, `null` when the words
+// are emptied, and then nothing is drawn). The frames' row at all three widths: the number in the section's ink, 16, a 40 x 1 rule
+// 6.69 down, 16, then the words in `text/3`; 12 mono capitals on a 14.4 line. Long words wrap beside the rule, which stays on the
+// first line. The number is markup (`eyebrowNo` counts it off the page), so it is `data-markup` and a click on it opens no field
+// that happens to print it; the words are the field's, a span of their own.
+function LatticeEyebrow({ s, u }) {
+  const e = s.secEyebrow
+  if (!e) return null
+  const type = { fontFamily: s.mono, fontSize: u(12), lineHeight: 1.2, letterSpacing: '0.04em', textTransform: 'uppercase' }
+  return (
+    <div style={row(u(16), { alignItems: 'flex-start', minWidth: 0 })}>
+      <span data-markup="" style={{ ...type, flex: 'none', whiteSpace: 'nowrap', color: s.tx }}>{`[ ${e.no} ]`}</span>
+      <span aria-hidden style={{ flex: 'none', width: u(40), height: '1px', marginTop: u(6.69), background: s.tx }} />
+      <span style={{ ...type, minWidth: 0, color: s.text3, overflowWrap: 'anywhere' }}>{e.text}</span>
+    </div>
+  )
+}
+
 // v0 — Bio layout 1 · Flanked portrait (§10.2 reference design)
 //
 // A tilted photo card held between two columns of small orange labels: the
@@ -5345,10 +5363,14 @@ function HeaderV5({ s }) {
 // an inner glow and a seal, this is a plain 20-radius portrait with a rail beside it
 // (a teal square, the town set vertical, a hairline), and the dotted disc is a white
 // mark in `mix-blend-mode: difference` over the portrait's lower-left corner, drawn at
-// desktop alone (the 768 and 390 masters clip it to nothing). The frame's `KM / BIO`
-// mark and its `[ 001 ] Structure · Bio_01` line are removed copy (user call,
-// 2026-11-19), so the heading stands alone in its flank, centred in the column at
-// desktop. Desktop is the frame's 12-column grid (89.83 columns, 24 gaps): the flank takes
+// desktop alone (the 768 and 390 masters clip it to nothing). The heading's flank is
+// the frame's three rows (JP-241, 2026-12-03): `KM bio` (`vm.bioEyebrowLines`, two
+// lines at 1440 and 768), the statement, and the numbered line `[ 001 ] —— Structure ·
+// Bio_01` (`LatticeEyebrow`). At desktop they are the head, middle and foot of the 657
+// column, the two small rows in seats that stay when emptied, so the statement holds its
+// place. At 768 and 390 they stack with no gap, the numbered line drawn 11 / 10 under its
+// slot as the frames have it, and an emptied row goes with its seat. Desktop is the
+// frame's 12-column grid (89.83 columns, 24 gaps): the flank takes
 // columns 1-4, the portrait and its rail 5-8 and the About copy 10-12. Every size is the frame's (desktop x 0.82 through `u`; 768 and 390 verbatim);
 // the ramp's own keys carry the type, the heading a raw 77.76 / 48 / 38 (no token),
 // stacked a word a line by its `min-content` width; the labels and body are the frame's raw 12 / 11 / 16
@@ -5365,20 +5387,33 @@ function LatticeBio({ s }) {
     textTransform: 'uppercase', color: ink, ...extra,
   })
   const hz = s.mob ? 38 : tab ? 48 : 77.76 * k
+  // `KM bio`: the frames' two lines are 14.4 tall and 4 apart, so one line height of 18.38 pulled back by half the
+  // difference. The break is a `<br>` and not a `pre-line` newline, which would let Enter type one into the field.
+  const [markHead, markTail] = s.bioEyebrowLines
+  const mark = markHead && (
+    <div style={lab(u(12), {
+      width: 'fit-content', maxWidth: '100%', lineHeight: u(18.38), margin: `${u(-1.99)} 0`, overflowWrap: 'anywhere',
+      // the 390 frame sets the two words 27 apart
+      wordSpacing: s.mob ? '2.16px' : undefined,
+    })}>{markHead}{markTail && <>{' '}<br />{markTail}</>}</div>
+  )
+  const line = s.secEyebrow && <LatticeEyebrow s={s} u={u} />
   const heading = (
-    <div style={col('0', {
-      justifyContent: s.narrow ? 'flex-start' : 'center', alignItems: 'flex-start', minWidth: 0,
-      containerType: 'inline-size', flex: s.narrow ? undefined : 1,
-      // The frame spaces `KM / BIO`, the head and the reference line apart (the head's top is
-      // 221.05 in a 657 column); both rows are removed, so their heights stand as padding and
-      // the seeded head keeps its seat (centring alone would sit it 7.5 px high).
-      ...(!s.narrow && { padding: `${u(32.77)} 0 ${u(14.38)}` }),
-    })}>
-      <h2 style={{
-        margin: 0, width: 'min-content', fontFamily: s.display, fontWeight: 500, lineHeight: 1,
-        fontSize: s.titleWordEms ? `min(${hz}px, calc(100cqi / ${s.titleWordEms}))` : `${hz}px`,
-        letterSpacing: '0.004em', textTransform: 'uppercase', color: ink,
-      }}>{s.title}</h2>
+    <div style={col('0', { minWidth: 0, flex: s.narrow ? undefined : 1 })}>
+      {(mark || !s.narrow) && <div style={col('0', { minHeight: u(32.77), flex: 'none' })}>{mark}</div>}
+      <div style={col('0', {
+        justifyContent: s.narrow ? 'flex-start' : 'center', alignItems: 'flex-start', minWidth: 0,
+        containerType: 'inline-size', flex: s.narrow ? undefined : 1,
+      })}>
+        <h2 style={{
+          margin: 0, width: 'min-content', fontFamily: s.display, fontWeight: 500, lineHeight: 1,
+          fontSize: s.titleWordEms ? `min(${hz}px, calc(100cqi / ${s.titleWordEms}))` : `${hz}px`,
+          letterSpacing: '0.004em', textTransform: 'uppercase', color: ink,
+        }}>{s.title}</h2>
+      </div>
+      {s.narrow
+        ? line && <div style={{ position: 'relative', top: s.mob ? '10px' : '11px' }}>{line}</div>
+        : <div style={col('0', { minHeight: u(14.38), flex: 'none', justifyContent: 'flex-end' })}>{line}</div>}
     </div>
   )
   const rail = (
@@ -7984,8 +8019,11 @@ const WAVE_PLAYED = 17 / WAVE.length
 // is a 20-radius `#1B1B1B` box with a teal halo and a square-cornered sleeve, three square
 // transport buttons and a 48-bar meter (plans/lattice/layout-1.md, section 3). `Media` owns
 // the one <audio> and every hook and hands the seam over in `m`, so the published player is
-// the same one in a new picture. The frame's `[ 002 ] TOP TRACKS` eyebrow and its `5 / 5
-// FEATURED` counter are not drawn (user call, section 0: the standing removals hold). The
+// the same one in a new picture. The head is the frame's (JP-242, 2026-12-03): the numbered
+// eyebrow `[ 002 ] —— Top tracks` (`LatticeEyebrow`) over the heading, and the counter
+// `5 / 5 Featured` at its foot-right, on two lines at 390. The counter's numbers are the
+// tracks drawn, `n / n`, and `data-markup`; its word is `countLabel`, a bare text node beside
+// them. The eyebrow goes with its words, the counter with its word or an empty list. The
 // card's `Now playing` is the frame's literal and its `0N / 0M` a derived position, neither a
 // field. The frame marks row 02 and names a track that is not in its list; the card names the
 // cued track here (`at`, resting on `vm.mediaCue`: the sample list's second, JP-245) and the row
@@ -8022,6 +8060,32 @@ function LatticeMedia({ s, m }) {
         margin: 0, maxWidth: s.mob ? '6.9em' : '8em',
         ...disp(s.titleWordEms ? `min(${hz}px, calc(100cqi / ${s.titleWordEms}))` : `${hz}px`),
       }}>{s.title}</h2>
+    </div>
+  ) : null
+
+  // The 390 master's eyebrow sits 40 under the section's top inset (an import artefact the frame's height holds), with
+  // the heading 32 under it; the wider two set it on the inset, 28 over the heading.
+  const eyebrow = s.secEyebrow && (
+    <div style={{ margin: s.mob ? '40px 0 32px' : `0 0 ${u(27.98)}` }}><LatticeEyebrow s={s} u={u} /></div>
+  )
+  // The counter stands at the head's foot-right (6 over the heading's last line at 390), beside the heading and not the
+  // eyebrow, which keeps the head's whole width; long, it wraps upward and the heading takes the width it leaves.
+  const counter = !!s.countLabel && count > 0 && (
+    <div style={lab(u(12), {
+      flex: 'none', maxWidth: s.mob ? '80px' : '40%', overflowWrap: 'anywhere', marginBottom: s.mob ? '6px' : undefined,
+    })}>
+      <span data-markup="" style={s.mob ? { display: 'block' } : undefined}>{`${count} / ${count}`}</span>{' '}{s.countLabel}
+    </div>
+  )
+  const head = (eyebrow || heading || counter) ? (
+    <div style={{ minWidth: 0 }}>
+      {eyebrow}
+      {(heading || counter) && (
+        <div style={row(s.mob ? '12px' : u(24), { alignItems: 'flex-end' })}>
+          <div style={{ flex: '1 1 0', minWidth: 0 }}>{heading}</div>
+          {counter}
+        </div>
+      )}
     </div>
   ) : null
 
@@ -8134,7 +8198,7 @@ function LatticeMedia({ s, m }) {
 
   return (
     <div style={col(s.mob ? '50px' : u(56), { position: 'relative' })}>
-      {heading}
+      {head}
       {s.narrow ? (
         <div style={col(u(40))}>
           {list}

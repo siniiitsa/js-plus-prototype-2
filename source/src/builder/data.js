@@ -2726,7 +2726,16 @@ export const PRICING_RING_PAPERBACK = 'Most booked'
 // section that joins or leaves its eyebrows joins or leaves it here.
 // Headliner's (JP-203 · JP-205, 2026-12-01) are `— WORDS`, a rule and the words, with no number, so its rows carry no `no`.
 // The media's is the upper line of the pair beside the head, with no rule; the calendar draws none.
+// Lattice's (JP-241 · JP-242, 2026-12-03) are numbered, `[ 00N ] —— WORDS`, so its rows say `digits: 3`. The bio's numbered row
+// is the line at the foot of its heading column, whose words are `refNote`; the `KM bio` above the heading (its `eyebrow`) is
+// not part of the row. A row with no `k` takes a number and draws nothing: the enquiry form's, so that the testimonials
+// after it print the frame's 009.
 export const EYEBROWS = {
+  Lattice: {
+    bio: { k: 'refNote', no: 1, digits: 3, seed: () => REF_BACKLINE.refNote },
+    media: { k: 'eyebrow', no: 2, digits: 3, seed: () => 'Top tracks' },
+    form: { no: 8, digits: 3 },
+  },
   Backline: {
     bio: { k: 'eyebrow', no: 1, seed: (name) => `${initialsOf(name)} bio` },
     media: { k: 'eyebrow', no: 2, seed: () => 'Top tracks' },
@@ -2746,7 +2755,8 @@ export const EYEBROWS = {
   },
 }
 export const eyebrowOf = (cat, themeName, design) => (design === 0 ? EYEBROWS[themeName]?.[cat] : undefined)
-// Whether a page section draws its eyebrow: one of the table's, on design 0, its words not emptied (an absent key is the seed).
+// Whether a page section takes a number: one of the table's, on design 0, its words not emptied (an absent key is the seed; a
+// row with no field always takes one).
 const drawsEyebrow = (sec, themeName) => {
   const e = eyebrowOf(sec.cat, themeName, designOf(sec.cat, sec.arch, themeName))
   const v = e && sec.c?.[e.k]
@@ -4020,11 +4030,15 @@ export const FIELDS = {
     // one line in the 244 left of the vertical heading.
     // Paperback's layout-1 script over the heading (JP-233): the frame's `KM bio`, composed from the initials (`bioEyebrowOf`, in sectionVm and fieldSeed).
     // Uncased, not drawn when emptied. Measured (limits.mjs bio --themes=6 --designs=0, JP-233): 14 at 1440, where the line meets the `that's me!` note past it (45 / 41 at 768 / 390).
-    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], Headliner: [0], Paperback: [0], '*': [] }, chars: { Backline: [19], Headliner: [28], Paperback: [14] },
+    // Lattice's layout-1 `KM bio` over the heading (JP-241), the same composed seed, and no part of the numbered line below it.
+    // 39 (limits.mjs bio --themes=5 --designs=0, 2026-12-03): 390 binds, where it is one line (1440 55, 768 89).
+    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] }, chars: { Backline: [19], Headliner: [28], Lattice: [39], Paperback: [14] },
       hint: { '*': 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
           + 'section’s place on the page. Left empty, neither is drawn.',
         Headliner: 'The small words after the orange dash (your initials and “bio” until you type your own). Left empty, the dash '
           + 'and the words are not drawn.',
+        Lattice: 'The small words over the heading (your initials and “bio” until you type your own). On desktop and tablet the '
+          + 'last word takes a line of its own. Left empty, they are not drawn.',
         Paperback: 'The handwritten line over the heading. Seeded with your initials and “bio”. Left empty, it is not drawn.' } },
     // Caps: plans/char-limits.md, session 2. Where 1440 stacks the heading a
     // word a line (Lime's, Editorial's and Pop's layout 1, Pop's layout 4), the
@@ -4125,10 +4139,14 @@ export const FIELDS = {
       hint: { '*': 'The number in the notched tag of the reference chip. It is your own text: it does not follow the section’s place on '
           + 'the page. Left empty, the tag is not drawn.',
         Headliner: 'The number in the dark pill of the reference chip. Left empty, the dark pill is not drawn.' } },
-    { k: 'refNote', l: 'Reference text', d: REF_BACKLINE.refNote, in: { Backline: [0], Headliner: [0], '*': [] },
-      chars: { Backline: [24], Headliner: [29] },
+    // Lattice's layout 1 (JP-241) sets it on the numbered line at the foot of the heading column (EYEBROWS): 25
+    // (--themes=5 --designs=0, 2026-12-03), one line at 390 (1440 36, 768 70).
+    { k: 'refNote', l: 'Reference text', d: REF_BACKLINE.refNote, in: { Backline: [0], Headliner: [0], Lattice: [0], '*': [] },
+      chars: { Backline: [24], Headliner: [29], Lattice: [25] },
       hint: { '*': 'The words in the dashed box of the reference chip. Left empty, the box is not drawn.',
-        Headliner: 'The words in the outlined pill of the reference chip. Left empty, the outlined pill is not drawn.' } },
+        Headliner: 'The words in the outlined pill of the reference chip. Left empty, the outlined pill is not drawn.',
+        Lattice: 'The words after the section number, at the foot of the heading column (under the heading on tablet and phone). '
+          + 'The number follows the section’s place on the page. Left empty, the whole line goes, number and rule included.' } },
     // Layout 4's "Listen ↗" (JP-082, user call, 2026-09-29): the key the bio
     // already read, `vm.cta2` off its own content, which no field reached
     // (JP-059's census named it a control). Uncased; the ↗ is the markup's.
@@ -4154,7 +4172,8 @@ export const FIELDS = {
     // Headliner's (JP-205) is the upper line of the pair beside the heading. 23 (--extra-lines=eyebrow,countLabel, 2026-12-01): a
     // long value wraps upward in the pair's 104.
     // Paperback's (QA round 1, JP-233) is a script over the heading, uncased and not drawn when emptied: 39 (the phone binds; 69 / 70 at tablet / desktop).
-    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0], Headliner: [0], Paperback: [0], '*': [] }, chars: { Backline: [26], Headliner: [23], Paperback: [39] },
+    // Lattice's layout-1 `[ 002 ] —— Top tracks` (JP-242): 25 (--themes=5 --designs=0, 2026-12-03), one line at 390.
+    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] }, chars: { Backline: [26], Headliner: [23], Lattice: [25], Paperback: [39] },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Headliner: 'The small line beside the heading, over the track count (under the heading on a phone). Left empty, it is '
@@ -4213,8 +4232,10 @@ export const FIELDS = {
     // Headliner's (JP-205) is the lower line of its pair. The probe passes 22, where all wide letters ran off the section's top
     // at 768; 18 keeps them inside (2026-12-01).
     // Paperback's (JP-235) is the word after `5 / 5`, seeded `featured` (fieldSeed): 9, the phone's room beside the sparkles (25 / 32 at desktop / tablet).
-    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0], Headliner: [0], Paperback: [0], '*': [] },
-      chars: { Backline: [18], Headliner: [18], Paperback: [9] },
+    // Lattice's (JP-242) is the same pair of numbers and word, at the head's foot-right: 17 (--themes=5 --designs=0
+    // --extra-lines=countLabel, 2026-12-03; 390 binds, in the counter's 80 column).
+    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] },
+      chars: { Backline: [18], Headliner: [18], Lattice: [17], Paperback: [9] },
       hint: 'The word after the track count beside the heading, as in “5 / 5 Featured”. The numbers follow your track list. '
           + 'Left empty, or with no tracks, nothing is drawn.' },
     // Lime's and Grunge's layout 1 alone: their frames' Book Now pill, on the
@@ -5408,9 +5429,10 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (f.k === 'openCaption' && cat === 'gallery') return galleryOpenSeed(c.images, seedImages)
   // Headliner's layout-1 hero rings a numeral where the others ring the name (plans/headliner/layout-1.md, section 1).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Headliner' && design === 0) return HERO_NUMERAL_HEADLINER
-  // Paperback's layout-1 vinyl rings the frame's words (JP-213), and the bio's script eyebrow is the initials and `bio` (JP-233).
+  // Paperback's layout-1 vinyl rings the frame's words (JP-213), and the bio's script eyebrow is the initials and `bio` (JP-233), as
+  // Lattice's `KM bio` is (JP-241).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Paperback' && design === 0) return BADGE_PAPERBACK
-  if (f.k === 'eyebrow' && cat === 'bio' && themeName === 'Paperback' && design === 0) return bioEyebrowOf(artistName)
+  if (f.k === 'eyebrow' && cat === 'bio' && (themeName === 'Paperback' || themeName === 'Lattice') && design === 0) return bioEyebrowOf(artistName)
   // The counter's word is per template: one `countLabel` entry in FIELDS, Backline's and Headliner's `d` its default.
   if (f.k === 'countLabel' && cat === 'media' && themeName === 'Paperback' && design === 0) return MEDIA_COUNT_PAPERBACK
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
@@ -5717,8 +5739,9 @@ export const INLINE_PART = {
   'Backline.0.calendar.time': 'every',
   // The counter prints `5 / 5 Featured`: the word is the slot, a bare text node beside the numbers' own `data-markup` span.
   'Backline.0.media.countLabel': true,
-  // Headliner's is the same markup, the lower line of its pair (JP-205).
+  // Headliner's is the same markup, the lower line of its pair (JP-205), and Lattice's, at the head's foot-right (JP-242).
   'Headliner.0.media.countLabel': true,
+  'Lattice.0.media.countLabel': true,
   'repertoire.songs.artist': true,
   // Layout 2 prints these inside a longer line: a bullet, an arrow or a count
   // beside the words (`32 reviews · 4.9 ★`, `Expand view→`). The words are

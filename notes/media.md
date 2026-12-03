@@ -238,12 +238,15 @@ sleeveSlot, audio, goTo, toggle, onPick }`, so the player is the one seam in a n
   card title, 12 / 11 mono), not the ramp. Rows are 93 tall (`minHeight`, so a wrapped 390 row grows rather than clips), a 1px hairline in `s.tx`
   each, number · title+sub · 56 cover (44 at 390) · 44 square button, 3px radius. Grid 886.72 : 431.375 at 24 (desktop); the card is 466 tall at
   every width, its sleeve the flex remainder (206.4 / 217.4 / 227.4), centred at 431 at 768 and full width at 390 below the Soundcloud pill.
-- **Removed copy holds** (user call, section 0): the `[ 002 ] TOP TRACKS` eyebrow and `5 / 5 FEATURED` are not drawn. The head is the heading alone, so
-  the section is 42 / 42 / 46 shorter than the frame's 1057 / 1404 / 1422 (832 / 1362 / 1376 drawn). The 390 master's head box starts 40 down (an import artefact:
-  its eyebrow sits at y 98, not 58), so the head takes the eyebrow's seat (top 98) and keeps the frame's 50 to the list (the heading overflows its box by 6
-  there); the other two widths are the box reading, top 106.13 / 77 and gap 56.
-- **Two literals the frame draws that are not removals:** the card's `Now playing` label (a frame label with no field, JP-071's "unreported sibling stays
-  a literal") and the `0N / 0M` position, which is derived (`at + 1` of the list length, `00 / 00` when empty), not the removed `5 / 5 Featured` counter.
+- **The head is the frame's** (JP-242, 2026-12-03, reversing section 0's removal): the numbered eyebrow `[ 002 ] —— Top tracks` (`eyebrow`,
+  `LatticeEyebrow`; notes/templates.md) 28 over the heading, and the counter at the head's foot-right. The heights are the frames' (866.84 on the canvas,
+  1404.36, 1422.39). The 390 master sets its eyebrow 40 under the section's top inset (an import artefact: y 98, not 58) with the heading 32 under it; the
+  40 belongs to the eyebrow's own box, so `vm.pad` is the same 58 as the foot, and an emptied eyebrow gives both back.
+- **The counter** is Backline's markup: `n / n` (the tracks drawn) in a `data-markup` span, `countLabel` (seeded `Featured`) a bare text node beside
+  it, with `INLINE_PART`'s `Lattice.0.media.countLabel`. It stands beside the heading, not the eyebrow, which keeps the head's whole width. At 390 it is
+  two lines, 80 wide at most, 6 over the heading's last line, and a long word wraps upward. Not drawn when the word is emptied or the list is empty.
+- **Two literals the frame draws on the card:** the card's `Now playing` label (a frame label with no field, JP-071's "unreported sibling stays
+  a literal") and the `0N / 0M` position, which is derived (`at + 1` of the list length, `00 / 00` when empty) and is not the head's counter.
 - **The player rests on track 02** (JP-245, 2026-12-03: `vm.mediaCue`, the sample list's second, by the `sampleList` rule of JP-180 / JP-206), so row 02 takes
   the marked ground (`s.box1`, radius 3) and filled square, and the card reads `02 / 05`, canvas and live. The marked row is still the card's track (`at`),
   layout 4's tile seat. The card names that row's title, `Manchester at 3am`; the frame's *Night Rain* is in no list. Pause shows on the marked row only while `playing`.
@@ -262,6 +265,7 @@ sleeveSlot, audio, goTo, toggle, onPick }`, so the player is the one seam in a n
   202 against the frame's one-line card) and the card stays 466. Seventeen-character samples on row 02 keep every word whole at the three widths. The artist line ellipsises.
 - **Caps** (`limits.mjs media --themes=5 --designs=0 --check`): `heading` 20 and `tracks.title` 17 / `sub` 33 hold at their seeds (the seeded rows wrap at 390 in
   the frame, so the probe's one-line test is not the bound there); `IDENTITY_CHARS.media.title.Lattice[0]` = 40, the artist line's box at 390.
+  JP-242's two: `eyebrow` 25 (390, one line) and `countLabel` 17 (`--extra-lines=countLabel`, as Backline's and Headliner's: the counter wraps upward).
 
 
 ## Paperback · layout 1 (plans/paperback/layout-1.md, section 3, 2026-11-20)

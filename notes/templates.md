@@ -595,6 +595,21 @@ so the act type drops under the town where both don't fit (an emptied half goes,
 square). Each is capped at 37, one line beside the square at 390. Below 390 the hero still shrinks with the width, so
 the taller stack stands closer to the disc and the bar there.
 
+**The numbered section eyebrows** (JP-241 · JP-242, 2026-12-03, reversing the standing removals above for the bio and the
+media; `plans/lattice/qa-fixes.md`). `[ 00N ] —— WORDS`, layout 1 alone, on the machinery of Backline's (*The section
+eyebrows*, under Backline below): `EYEBROWS.Lattice`, `eyebrowNo`, `sectionVm({ secNo })`, `vm.secEyebrow`, and the number
+`data-markup`.
+- **Three digits** (`digits: 3` on each of Lattice's rows; Backline's stay two).
+- **The rows so far**: the bio (its words `refNote`, on the line at the foot of its heading column), the media (`eyebrow`)
+  and the enquiry form, **a row with no field**: it takes a number and draws nothing, its frame printing none, so that the
+  testimonials can print the frame's 009. The calendar's and testimonials' literal `[ 007 ]` / `[ 009 ]`, and the gallery,
+  repertoire, map and pricing, join the table in the next session.
+- **`LatticeEyebrow`** (`EncoreSection.jsx`) is the row at every width: the number in the section's ink, a 40 x 1 rule 6.69
+  down, the words in `s.text3`, 16 apart, 12 mono capitals on a 14.4 line; long words wrap beside the rule. Emptied, the
+  number and rule go with the words, and the sections below renumber.
+- **`KM bio` over the bio's heading is not part of the row**: it is the bio's `eyebrow`, the seed `bioEyebrowOf` composes
+  from the name (notes/bio.md).
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:
@@ -1009,7 +1024,7 @@ The frames bind no variables (each section's only fill is a grain raster), so ev
 - Scheme 2's seat 3 (`tags`) is the sampled `#363719`; `ttEms` and `TITLE_SITES.Backline` are in `data.js`; `backlineNotch` (a ticket-notched chip) is in `backlineArt.jsx` and `BacklinePill` (the template's one button) in `EncoreSection.jsx`.
 
 **The section eyebrows** (`BacklineEyebrow`, JP-196, QA round 3, 2026-11-30; `plans/backline/qa-round-3.md`, Sessions 2a and 2b). `NN ┈┈ WORDS` over a section's head, layout 1 alone, in seven sections: bio, media, gallery, repertoire, map, pricing and calendar.
-- **One table, `EYEBROWS`** (`data.js`): a category's field key, the frame's own number and the seed. The count takes the categories in this table alone, so a section that joins or leaves the eyebrows joins or leaves it here.
+- **One table, `EYEBROWS`** (`data.js`): a category's field key, the frame's own number and the seed (Lattice's rows share the table: *Lattice*, above). The count takes the categories in this table alone, so a section that joins or leaves the eyebrows joins or leaves it here.
 - **The number is computed.** `eyebrowNo(sections, at, themeName)` is one more than the sections above `at` that draw an eyebrow (in the table, `designOf` 0, stored words not trimming to empty; an absent key is the seed). It does not ask whether section `at` draws one, so the layout picker can number a layout the section is not on. The seeded page reads 01 to 07, the frames' own numbers.
 - **`sectionVm({ secNo })`** carries it, and `vm.secEyebrow` is `{ no, text }` or `null` (words trimmed; emptied, the number and rule go too). **Not `vm.eyebrow`**, a type-ramp size. Callers: the canvas, `PublishedPage` (so Preview) and the edit panel's `LayoutPicker` pass the page's count; the harness takes `&no=`. **A caller with no page prints the frame's own number** (the add composer's thumbnails, a section not on the page yet; the harness without `&no=`). `TemplatePreview` and `HeaderChoices` render the header alone and pass nothing.
 - **The component** takes `u` and `ink`: 13 capitals in `s.label` (Archivo Backline), a 28 rule dashed 2 on 1 off, 12 gaps, a 14.94 line. `ink` defaults to `s.text3`, which is the frames' colour on paper (`#6F630A`) and on the dark olive (`#C7C59F`). **The map's frames draw it in ink (`#23240F`), where its Scheme 3 `s.text3` is the olive**, so the map passes `ink={s.text1}`.

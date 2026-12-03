@@ -665,13 +665,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // the pricing (1:6322 · 1:18100 · 1:19431) in section 7, the calendar (1:6558 · 1:18328 · 1:19659) in section 8, the form (1:6725 · 1:18496 · 1:19825) in section 9, the testimonials (1:6810 · 1:18582 · 1:19912) in section 10 and the footer (1:6867 · 1:18639 · 1:19969) in section 11.
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Backline') vm.pad = `0px ${vm.surplus}`
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
-  // and 58 at 390, the same content insets. The 390 master's head box starts 40 down (an import
-  // artefact: the eyebrow row sits at y 98, not 58), so with the eyebrow removed the head takes
-  // the eyebrow's seat and the top is 98.
+  // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
+  // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
   if (d === 0 && cat === 'media' && T.name === 'Lattice') {
     const v = Z.dev === 'desktop' ? '106.13px' : Z.dev === 'tablet' ? '77px' : '58px'
-    const top = Z.dev === 'mobile' ? '98px' : v
-    vm.pad = `${top} calc(${vm.surplus} + ${Z.dev === 'desktop' ? '40.15px' : Z.dev === 'tablet' ? '26.11px' : '24px'}) ${v}`
+    vm.pad = `${v} calc(${vm.surplus} + ${Z.dev === 'desktop' ? '40.15px' : Z.dev === 'tablet' ? '26.11px' : '24px'}) ${v}`
   }
   // …and the gallery's (1:588 · 1:9221 · 1:10193): 96 top and foot at 1440 (x 0.82, 78.72), 77 at 768 and
   // 58 at 390, the same content insets. The frames' eyebrow row is not drawn, but the block keeps its
@@ -999,12 +997,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Backline's layout-1 stamp (JP-178) and player labels (JP-179): uncased (the frames' capitals are the art's and CSS), each
   // '' (not drawn) when emptied.
   const frameWords = (seeds) => Object.fromEntries(Object.entries(seeds).map(([k, d]) => [k, String(cv(k, d)).trim()]))
-  // …and the section eyebrows (Backline's, JP-196; Headliner's, JP-203 · JP-205; EYEBROWS): `null` where the design draws none or
-  // the words are emptied. A numbered row (Backline's) takes `secNo`, the caller's count over its page (`eyebrowNo`), or with no
-  // page the frame's own number for the category; Headliner's rows are unnumbered. Uncased (CSS).
+  // …and the section eyebrows (Backline's, JP-196; Headliner's, JP-203 · JP-205; Lattice's, JP-241 · JP-242; EYEBROWS): `null`
+  // where the design draws none or the words are emptied. A numbered row (Backline's, in two digits; Lattice's, in three) takes
+  // `secNo`, the caller's count over its page (`eyebrowNo`), or with no page the frame's own number for the category;
+  // Headliner's rows are unnumbered. A row with no field (Lattice's form) counts and draws nothing. Uncased (CSS).
   const eb = eyebrowOf(cat, T.name, d)
-  const ebText = eb ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
-  vm.secEyebrow = ebText ? { no: eb.no ? String(secNo ?? eb.no).padStart(2, '0') : '', text: ebText } : null
+  const ebText = eb?.k ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
+  vm.secEyebrow = ebText ? { no: eb.no ? String(secNo ?? eb.no).padStart(eb.digits ?? 2, '0') : '', text: ebText } : null
   vm.stamp = cat === 'bio' ? frameWords(STAMP_BACKLINE) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
   // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.
@@ -1019,7 +1018,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
   vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
-  vm.bioEyebrow = cat === 'bio' ? String(cv('eyebrow', bioEyebrowOf(artistName))).trim() : ''
+  // Lattice's `KM bio` (JP-241) composes from the name as typed, as `fieldSeed` does.
+  vm.bioEyebrow = cat === 'bio' ? String(cv('eyebrow', bioEyebrowOf(T.name === 'Lattice' ? typedName : artistName))).trim() : ''
+  // Lattice's frames stand its last word on a line of its own at 1440 and 768, and set it all on one line at 390: the words
+  // before the break and after it, one part where there is no break.
+  const bioWords = vm.bioEyebrow.split(/\s+/)
+  vm.bioEyebrowLines = !vm.bioEyebrow ? [] : mob || bioWords.length < 2 ? [vm.bioEyebrow] : [bioWords.slice(0, -1).join(' '), bioWords.at(-1)]
   vm.meNote = cat === 'bio' ? String(cv('meNote', ME_NOTE_PAPERBACK)).trim() : ''
   vm.paperRef = cat === 'bio' ? frameWords(REF_PAPERBACK) : null
   // Paperback's layout-1 media scripts and ring (JP-233 `Top tracks`, JP-235 `featured`, JP-217) and the repertoire's (JP-218, JP-219; session 4): the

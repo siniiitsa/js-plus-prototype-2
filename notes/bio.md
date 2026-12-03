@@ -74,12 +74,20 @@ QA ticket, all five templates. User calls in the session that built it.
 
 ## Lattice layout 1 (2026-11-19, plans/lattice/layout-1.md *Settled in section 2*)
 
-- **An own-tree block, `LatticeBio`** (`EncoreSection.jsx`), dispatched ahead of Lime's block on `s.v0 && s.lattice`. A plain 20-radius portrait with a rail (a teal square, the town set vertical, a 1px line), on a 12-column grid at desktop; no arch, glow or seal. `KM / BIO` and the `[ 001 ] Structure · Bio_01` line are removed copy, as everywhere (user call, 2026-11-19).
+- **An own-tree block, `LatticeBio`** (`EncoreSection.jsx`), dispatched ahead of Lime's block on `s.v0 && s.lattice`. A plain 20-radius portrait with a rail (a teal square, the town set vertical, a 1px line), on a 12-column grid at desktop; no arch, glow or seal. `KM bio` and the numbered foot line were removed copy until JP-241 (below).
 - **The heading** is a raw 77.76 / 48 / 38 (not a ramp key), `Archivo Lattice` 500, and stacks **one word a line at every width** (`width: min-content`): the frame's seed has hard breaks. It is fitted to its flank through `vm.titleWordEms` (set for Lattice's bio only). Its cap is 21 (`Lattice: [21, null, 17, 19]`): it passes because the probe's widest word is seven letters, and a 21-letter word sets at 38% of the size at 1440, as Lime's and Pop's do.
 - **Raw type, not the ramp**: 12 / 11 / 16 x 0.82 (`u()`), because the ramp's 10 / 9 / 13 wraps the paragraph a line early at 1440.
 - **The disc is desktop alone** (the narrow masters clip it away), a white mask in `mix-blend-mode: difference`. So `badgeMode: hidden` changes nothing at 768 and 390; `badgeOptsFor` offers Visible / Hidden.
 - **The dot field is the root's own `background-image`** (`vm.bioDots`), never a node: `scripts/limits.mjs` counts a `url()` background as a picture and read a long paragraph entering its box as an overlap (`para1` came back 237 at 768 until it moved).
 - Caps: `IDENTITY_CHARS.bio.location` `Lattice: [19, 34, 15]` (the vertical rail is the tightest), `kicker` 20 off `'*'`, `para1` 390 holds (open at 400).
+
+### Lattice · layout 1 · `KM bio` and the numbered line (JP-241, 2026-12-03)
+
+- **`KM bio`** is `FIELDS.bio.eyebrow`, no `d`: the initials and `bio` (`bioEyebrowOf`), composed from the name as typed in `sectionVm` and `fieldSeed` alike, uncased (CSS), not drawn when emptied. The frames set the last word on a line of its own at 1440 and 768 and the whole on one line at 390 (`vm.bioEyebrowLines`; the break is a `<br>`, so the canvas editor's Enter types none; at 390 a 2.16 word spacing sets the two words the frame's 27 apart). A one-word value is one line everywhere.
+- **The foot line** `[ 001 ] —— Structure · Bio_01` is the section's numbered eyebrow (`LatticeEyebrow`; notes/templates.md), its words `refNote` (Backline's key, seeded `Structure · Bio_01`). The number is the page's count; the panel's `refNo` is not read under Lattice. Emptied, the whole line goes.
+- **The flank is the frame's three rows**, replacing the padding that held their seats. At 1440 they are the head, middle and foot of the 657 column; the two small rows stand in seats of 32.77 and 14.38 that stay when emptied, so the statement does not move. At 768 and 390 they stack with no gap and the numbered line is drawn 11 / 10 under its slot, as the frames have it (their boxes are 191.17 / 161.17 and the line overflows them); **an emptied row goes with its seat** there, and the section is shorter by it.
+- **Heights** match the frames: 630.55 on the canvas (769 x 0.82), 939.17 and 1050.06.
+- **Caps** (`limits.mjs bio --themes=5 --designs=0`): `eyebrow` 39 and `refNote` 25, 390 binding both.
 
 ## Paperback layout 1 (2026-11-20, plans/paperback/layout-1.md *Settled in sections 1–11*)
 

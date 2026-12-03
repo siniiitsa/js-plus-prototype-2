@@ -395,6 +395,62 @@ padding that held their seats is replaced by the real rows. Frame heights: 769 �
 **JP-242, media.** `[ 002 ] —— Top tracks` (`eyebrow`) and `5 / 5 featured` (`countLabel`; the numbers computed and
 `data-markup`, as `BacklineMedia` counts them). Undo the 390 `top: 98`. Frame heights: 1057 × 0.82 / 1404 / 1422.
 
+### Session 5, result
+
+**Done 2026-12-03**, on `lattice-qa-fixes` after `902e582`. Frames read: the bio `1:386` · `1:9019` · `1:9991` and the
+media player `1:419` · `1:9052` · `1:10024`.
+
+- **The numbered row.** `EYEBROWS.Lattice` (`digits: 3`), `vm.secEyebrow` and the new `LatticeEyebrow`: `[ 00N ]` in ink,
+  the 40 x 1 rule, the words in `text/3`, the number `data-markup`. Its rows are the bio (`k: 'refNote'`), the media
+  (`eyebrow`) and the form, which has no `k`: it counts and draws nothing. The canvas, `PublishedPage` and the edit
+  panel's `LayoutPicker` already passed `secNo`; a caller with no page prints the frame's own number. Backline and
+  Headliner do not move (digest below).
+- **JP-241.** `KM bio` (`eyebrow`; two lines at 1440 and 768, one at 390) and the foot line `[ 001 ] —— Structure ·
+  Bio_01` (`refNote`). The 1440 flank padding is gone: the three rows are real. Heights `630.55 / 939.17 / 1050.06`
+  (frames 769 x 0.82 / 939 / 1050).
+- **JP-242.** `[ 002 ] —— Top tracks` and `5 / 5 Featured` (`countLabel`; the numbers are the tracks drawn). The 390
+  pad is 58 again and the eyebrow carries the frame's own 40. Heights `866.84 / 1404.36 / 1422.39` (1057 x 0.82 / 1404.4
+  / 1422.4). Text seats read within 0.5 px of the frames.
+
+Calls:
+1. **The bio's number counts on its foot line**, not on `KM bio`: emptying `KM bio` renumbers nothing; emptying the foot
+   line takes the line and its number, and the media becomes 001.
+2. **Emptied rows.** At 1440 the bio's two small rows keep their seats, so the statement does not move. At 768 and 390 an
+   emptied row goes with its seat (`939` → `906` without `KM bio`, `925` without the line, `892` without both; `1050` →
+   `1017 / 1036 / 1003`). The media's emptied eyebrow also gives its seat back (`1404` → `1362`, `1422` → `1336`, the
+   canvas `867` → `832`). That is the height Lattice drew before this session; Backline and Headliner hold their seats.
+3. **The seed is `KM bio`** (the frame's two text nodes; the ticket writes `KM / Bio`). The last word takes the second
+   line, so a longer value of your own breaks before its last word; one word is one line.
+4. **The counter stands beside the heading, not the eyebrow**, which keeps the head's whole width. At 390 it is at most 80
+   wide, and a word over about nine letters breaks inside it.
+5. **Caps:** bio `eyebrow` 39 and `refNote` 25; media `eyebrow` 25 and `countLabel` 17, the last measured with its extra
+   line, as Backline's and Headliner's 18 were (one line fewer would cap it at 9).
+6. **Seen, not changed:** a canvas click at the very start of a word puts the caret before the space ahead of it
+   (`caretAt` counts non-space characters). It is every template's.
+
+**For session 6:** the table's `k` reads a scalar field. The testimonials' words are a repeater column (`quotes.when`),
+and a row with no `k` gets no `vm.secEyebrow`, so the literal `009` needs the number on its own; decide the same for the
+calendar's `007`. `LatticeEyebrow` draws the whole row from `vm.secEyebrow`.
+
+**For session 7's docs:** `CLAUDE.md`'s Lattice paragraph and `secNo` passage; `layout-1.md`'s *Settled in section 2*
+(the removed `KM / BIO` and reference line, the flank padding, the 892 / 1003 heights), *Settled in section 3* (no eyebrow
+or counter, the 390 `top: 98`, 832 / 1362 / 1376) and *Open calls* (the media eyebrow, the per-section bio and media
+heights), marked *reversed 2026-12-03*.
+
+Checks (final code). The build passes. Digest, nine templates, 1296 renders, one tree at a time: against `902e582` 6
+differ, Lattice's bio and media layout 1 at three widths; against `799822d` 51, all Lattice (sessions 1–4's 48 and bio
+layout 1's three). The first `902e582` run read 77, with Paperback and Headliner rows from its cold server; run again warm
+it read 6. `limits.mjs bio,media --seeds`: 0 over; `bio` and `media --themes=5 --designs=0 --check` (`media` with
+`--extra-lines=countLabel`): 0 failing. `reach.mjs 5`: the four widened fields reach layout 1 alone. `inline-probe --cat
+bio` and `--cat media` (1440, 768, `--check`): PASS, 4 and 13 slots a width, 0 dead click. `focus-probe --prime --check` on
+both: PASS, 26 controls a width. `photo-probe` on both (`--check`, `--blank`, `--drop`): PASS, 6 slots a width. Real clicks
+in the editor at 1440 and 768: the numbers, the rules, the gaps beside them, the space beside the counter's numbers and
+the gap over the heading open nothing; `KM`, `bio` and each line's words open their own field. With a track titled `5 / 5`,
+`[ 002 ]` or `Featured` and a foot line typed `[ 001 ]`, each of those opens its own field and the numbers still open
+nothing (with the marks stripped off the page they open the track and the line). Walked: reorder, delete and an emptied
+foot line renumber; every new field emptied, and at its cap, at the three widths. The published tab was not opened:
+nothing new is live in it (session 7).
+
 ## Session 6: the remaining eyebrows and the gallery credit (JP-243, JP-244)
 
 - **Gallery `[ 003 ] Media`:** `kicker`, seeded `Media` for Lattice's layout 1 through the table (the shared seed stays
