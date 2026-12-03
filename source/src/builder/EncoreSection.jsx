@@ -1085,12 +1085,13 @@ function NavMenu({ s, color, menu }) {
 // artist's links in a column. The hero's bar is hidden while it is open.
 function MenuPanel({ s, menu }) {
   const [ground, ink] = menuColours(s)
-  // Backline's and Headliner's layout 1 keep their menu button on the right (JP-194, JP-201), so their panel's row does too: Book
-  // Now and the X where the bar's pill and button stand, at the bar's own gutter, and the links on that gutter. Every other
-  // layout and template: the X left, the pill right.
+  // Backline's, Headliner's and Lattice's layout 1 keep their menu button on the right (JP-194, JP-201, JP-238), so their panel's
+  // row does too: Book Now and the X where the bar's pill and button stand, at the bar's own gutter, and the links on that
+  // gutter. Every other layout and template: the X left, the pill right.
   const bl = s.backline && s.v0 ? s.blNav : null
   const hl = s.headliner && s.v0 ? s.hlNav : null
-  const right = bl || hl
+  const lt = s.lattice && s.v0 ? s.ltNav : null
+  const right = bl || hl || lt
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
@@ -1110,6 +1111,7 @@ function MenuPanel({ s, menu }) {
     }}>
       {bl ? <RightMenuRow s={s} menu={menu} P={BACKLINE_HERO[dev]} top={BL_BAR_TOP} pillGap={bl.pillGap} pill={(u) => <BacklinePill s={s} to={s.bookTo} u={u} />} />
         : hl ? <RightMenuRow s={s} menu={menu} P={HEADLINER_HERO[dev]} top={HL_BAR_TOP} pillGap={hl.pillGap} pill={(u) => <HeadlinerBarPill s={s} u={u} fit={hl.pill} />} />
+        : lt ? <LatticeMenuRow s={s} menu={menu} F={LATTICE_BAR[dev]} nav={lt} gutter={gutter(LATTICE_BAR[dev])} />
         : (
         <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
           <span onClick={menu.toggle} style={{ display: 'flex', cursor: 'pointer' }}>
@@ -1146,7 +1148,10 @@ function MenuPanel({ s, menu }) {
           ))}
         </nav>
       ) : (
-        <nav onClick={menu.toggle} style={col('18px', { alignItems: 'flex-start', ...(hl && { paddingLeft: gutter(HEADLINER_HERO[dev]) }) })}>
+        <nav onClick={menu.toggle} style={col('18px', {
+          alignItems: 'flex-start',
+          ...(hl && { paddingLeft: gutter(HEADLINER_HERO[dev]) }), ...(lt && { paddingLeft: gutter(LATTICE_BAR[dev]) }),
+        })}>
           {s.navLinks.map((l) => (
             <a key={l.label} href={navHref(s, l.to)}
                style={labelStyle(s, s.lattice ? s.labelLg : s.dispSm, { color: ink, cursor: 'pointer' })}>{l.label}</a>
@@ -2004,13 +2009,14 @@ function NavBar({ s, colour, pill, glass: glassOn, menu }) {
 
 // Lattice's bracket-cornered button (1:344): a mono caps label and an arrow
 // between four 9 x 9 corner marks, 1px, on a 130 x 44 box with no ground (the frame
-// draws it at 768 as well, and at 1440 only as the hero's Book Now). `k` scales it
-// (0.82 on the desktop canvas). Under `s.live` it links to the section that takes
-// a booking, as BookPill does; elsewhere it is a picture. Opt-in: nothing but
-// Lattice's header and open menu pass through it.
-function BracketButton({ s, label, to, ext, ink, k = 1, style }) {
+// draws it at 768 as well). `k` scales it (0.82 on the desktop canvas); `u`, where
+// passed, is the unit instead (the header bar's, which scales with a narrow row).
+// Under `s.live` it links to the section that takes a booking, as BookPill does;
+// elsewhere it is a picture. Lattice's alone: its header, open menu, media player
+// and footer.
+function BracketButton({ s, label, to, ext, ink, k = 1, u, style }) {
   const c = ink ?? s.tx
-  const px = (v) => `${Math.round(v * k * 100) / 100}px`
+  const px = u ?? ((v) => `${Math.round(v * k * 100) / 100}px`)
   // `to` is a page anchor (Book Now); `ext` an outward address (the media player's
   // Soundcloud), which `extLink` keeps a picture on the canvas and while it is empty.
   const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
@@ -2032,38 +2038,87 @@ function BracketButton({ s, label, to, ext, ink, k = 1, style }) {
   )
 }
 
-// Lattice's three-bar hamburger (1:8984): 20 wide, 2px bars 4 apart, in a 46 x 46
-// button whose ink starts 13px in — the bars stand on the gutter, so the box takes
-// that back as a negative margin.
-function LatticeBurger({ s, color, menu, k }) {
-  const px = (v) => `${Math.round(v * k * 100) / 100}px`
+// Lattice's header bar (JP-237 · JP-238; frames 1:312 · 1:8959 · 1:9940): `fw` the frame, `gut` its side inset, `h` the row's
+// height. The row stands 20 from the top at every width (JP-240).
+const LATTICE_BAR = {
+  desktop: { fw: 1440, gut: 48.96, h: 44 },
+  tablet: { fw: 768, gut: 26.11, h: 46 },
+  mobile: { fw: 390, gut: 24, h: 46 },
+}
+const LT_BAR_TOP = 20
+
+// The bar's row, and the open menu's. Its measures are the frame's (x 0.82 at desktop), and where the row is narrower than the
+// frame's (the canvas in a narrow window, a phone under 390) they scale down together with it, so the fit's sum, taken on the
+// frame (`latticeNavFit`), holds there too. A wider row never scales them up: the rest of Lattice's hero stands at fixed px.
+function LatticeBarRow({ s, F, children }) {
+  const k = s.narrow ? 1 : 0.82
+  const u = (v) => `min(${Math.round(v * k * 1000) / 1000}px, ${((v / (F.fw - 2 * F.gut)) * 100).toFixed(4)}cqw)`
+  return <div style={{ containerType: 'inline-size' }}>{children(u)}</div>
+}
+
+// Book Now in the bar and in the open menu's row: its padding, arrow gap and type are the fit's (`ltNav.pill`), the frame's
+// unless the name or a long label needs the room.
+function LatticeBarPill({ s, u, fit }) {
+  return <BracketButton s={s} to={s.bookTo} u={u} style={{ padding: `0 ${u(fit.pad)}`, gap: u(fit.gap), fontSize: u(fit.size) }} />
+}
+
+// The open menu's top row: Book Now and the X where the bar's pill and button stand.
+function LatticeMenuRow({ s, menu, F, nav, gutter }) {
+  const k = s.narrow ? 1 : 0.82
   return (
-    <span onClick={menu?.toggle} style={{
-      ...col(px(4), { alignItems: 'stretch', justifyContent: 'center' }), flex: 'none', cursor: 'pointer',
-      width: px(46), height: px(46), padding: `0 ${px(13)}`, marginLeft: `-${px(13)}`, boxSizing: 'border-box',
-    }}>
-      {[0, 1, 2].map((i) => <span key={i} style={{ height: px(2), background: color }} />)}
-    </span>
+    <div style={{ alignSelf: 'stretch', padding: `${LT_BAR_TOP * k}px ${gutter} 0` }}>
+      <LatticeBarRow s={s} F={F}>{(u) => (
+        <div style={row(u(nav.pillGap), { justifyContent: 'flex-end', height: u(F.h) })}>
+          <LatticeBarPill s={s} u={u} fit={nav.pill} />
+          <span onClick={menu.toggle} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
+            <X style={{ width: u(26), height: u(26) }} />
+          </span>
+        </div>
+      )}</LatticeBarRow>
+    </div>
+  )
+}
+
+// Lattice's mono capitals, as the bar and the footer set them: tracked 0.04em on a 1.2 line.
+const latticeMono = (s, size, extra) => ({
+  fontFamily: s.mono, fontSize: size, lineHeight: 1.2, letterSpacing: '0.04em', textTransform: 'uppercase', ...extra,
+})
+
+// The wordmark row (1:313 in the header's bar, 1:1255 in the footer): a nine-dot mark, the artist's name and a 1px rule, 12
+// apart. `group` styles the mark-and-name pair and `nameStyle` the name; `rule` is the rule's box, left out where there is none.
+function LatticeWordmark({ u, ink, name, style, group, nameStyle, rule }) {
+  return (
+    <div style={row(u(12), { minHeight: u(18), minWidth: 0, ...style })}>
+      <span style={row(u(12), group)}>
+        <span aria-hidden style={{ position: 'relative', flex: 'none', width: u(18), height: u(18) }}>
+          {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => (
+            <span key={`${r}${c}`} style={{ position: 'absolute', left: u(c * 7), top: u(r * 7), width: u(4), height: u(4), background: ink }} />
+          )))}
+        </span>
+        <span style={nameStyle}>{name}</span>
+      </span>
+      {rule && <span aria-hidden style={{ height: 1, ...rule, background: ink }} />}
+    </div>
   )
 }
 
 // Lattice's hero (Batch 2 file, 1:308 · 1:8955 · 1:9936: 1440 / 768 / 390, all 750
 // tall; desktop numbers x 0.82). A new composition under HeaderV0's skeleton, so a
 // block of its own and no other template reads it: a #111 ground with a warm glow
-// bottom-right, the photograph at .55, a vertical scrim, the dot field, a bar of
-// hamburger and bracketed Book Now, the dotted disc, then the identity block on the
-// floor — a 194 card (radius 20, 1px ring) beside the name at 128 (105 on the
-// canvas) in the expanded Archivo, and a row of six square mono chips. The frame's
-// wordmark and rule, the inline links and the `MANCHESTER, UK · DJ · LIVE ACT` line
-// are not drawn (the header-nav ticket's standing removals, user call 2026-11-19).
-// The column is bottom-aligned to the card with the frame's 6.03 under the name,
-// The desktop bar stands 7 frame px (5.7 canvas) lower than the frame's: the builder's section
-// toolbar (right 8, top 8, 99 x 31) covers the label's centre at the frame's height, so a click
-// on Book Now opened nothing (inline-probe MISSING); tablet's already clears it.
-// so the name stands where the frame's does with the kicker row gone. Its tracking is the
-// frame's -0.01em plus the 0.0141em the Archivo alias lacks in width (measured: the frame's
+// bottom-right, the photograph at .55, a vertical scrim, the dot field, the bar, the
+// dotted disc, then the identity block on the floor — a 194 card (radius 20, 1px
+// ring) beside the name at 128 (105 on the canvas) in the expanded Archivo, and a
+// row of six square mono chips. The bar is the frame's (JP-237 · JP-238, user call,
+// 2026-12-03, reversing the pass's call 1 for it): the wordmark, the links inline at
+// desktop, the bracketed Book Now (kept at 390, where the frame draws none) and the
+// menu button on the right wherever the links are not inline. The `MANCHESTER, UK ·
+// DJ · LIVE ACT` line is not drawn. The column is bottom-aligned to the card with
+// the frame's 6.03 under the name, so the name stands where the frame's does with
+// the kicker row gone. Its tracking is the frame's -0.01em plus the 0.0141em the Archivo alias lacks in width (measured: the frame's
 // ink runs 895 at 1440 where the alias gives 879), so the ink lands on the frame's.
 function LatticeHero({ s, menu }) {
+  const F = LATTICE_BAR[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
+  const nav = s.ltNav
   const tab = isTablet(s)
   const k = s.narrow ? 1 : 0.82
   const px = (v) => `${Math.round(v * k * 100) / 100}px`
@@ -2082,7 +2137,7 @@ function LatticeHero({ s, menu }) {
       position: 'relative', width: '100%', aspectRatio: s.mob ? '390 / 750' : s.narrow ? '768 / 750' : '16 / 8.33',
       maxHeight: s.heroH, overflow: 'hidden', color: ink,
       display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-      padding: `${px(s.narrow ? 20 : 27)} ${padX} ${px(56)}`,
+      padding: `${px(LT_BAR_TOP)} ${padX} ${px(56)}`,
       background: `radial-gradient(ellipse 60% 55% at 80% 85%, ${orange}24 0%, ${orange}00 70%), ${s.bg}`,
     }}>
       <div aria-hidden style={{ position: 'absolute', inset: 0, opacity: 0.55 }}>
@@ -2094,12 +2149,38 @@ function LatticeHero({ s, menu }) {
         backgroundImage: `url("${s.dotField}")`, backgroundSize: '100% 100%',
       }} />
 
-      <div style={{
-        position: 'relative', ...row('0px', { justifyContent: 'space-between', minHeight: px(46) }),
-        visibility: menu?.open ? 'hidden' : undefined,
-      }}>
-        <LatticeBurger s={s} color={ink} menu={menu} k={k} />
-        <BracketButton s={s} to={s.bookTo} k={k} />
+      {/* the bar (JP-237 · JP-238): the wordmark, the links at desktop, centred between it and the pill as the frame stands
+          them, Book Now, and the menu button on the right wherever the links are not inline. `vm.ltNav` is the whole fit
+          (`latticeNavFit`, data.js). */}
+      <div style={{ position: 'relative', visibility: menu?.open ? 'hidden' : undefined }}>
+        <LatticeBarRow s={s} F={F}>{(u) => (
+          <div style={row('0px', { justifyContent: 'space-between', height: u(F.h) })}>
+            <LatticeWordmark
+              u={u} ink={ink} name={nav.mark.cut ? nav.mark.text : s.brand}
+              style={{ flex: '0 1 auto' }} group={{ flex: '0 1 auto', minWidth: 0 }}
+              // the cut is the fit's; the box's own ellipsis is for a face the sum does not know
+              nameStyle={latticeMono(s, u(nav.mark.size), {
+                minWidth: 0, color: ink, lineHeight: 1.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+              })}
+              // a width, not a basis, so the wordmark is sized with it; it gives way ahead of the name
+              rule={nav.mark.rule > 0 ? { flex: '0 1000 auto', width: u(nav.mark.rule), minWidth: 0 } : null}
+            />
+            {nav.links && (
+              <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
+                {s.navLinks.map((l) => (
+                  <a key={l.label} href={navHref(s, l.to)} style={latticeMono(s, u(12), {
+                    flex: 'none', display: 'flex', alignItems: 'center', height: u(44), lineHeight: 'normal', color: ink,
+                    textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+                  })}>{l.label}</a>
+                ))}
+              </nav>
+            )}
+            <div style={row(u(nav.pillGap), { flex: 'none' })}>
+              <LatticeBarPill s={s} u={u} fit={nav.pill} />
+              {!nav.inline && <HeadlinerBurger color={ink} menu={menu} u={u} />}
+            </div>
+          </div>
+        )}</LatticeBarRow>
       </div>
 
       {s.showBadge === 'show' && s.latticeDisc && (
@@ -2201,8 +2282,8 @@ function PaperbackPill({ s, label, to, ext, u, bg, fg, style, as, tagProps }) {
 
 // Paperback's hamburger (1:11001): three 2px bars 20 wide and 6 apart in a 46 x 46 button; the
 // button stands left of the gutter by the 13px of padding the bars have, so the ink starts on it
-// (LatticeBurger's seat: the standing header-nav rule puts the hamburger left, where the frames'
-// 768 and 390 masters draw the wordmark).
+// (the standing header-nav rule puts the hamburger left, where the frames' 768 and 390 masters
+// draw the wordmark).
 function PaperbackBurger({ color, menu, u }) {
   return (
     <span onClick={menu?.toggle} style={{
@@ -2516,7 +2597,7 @@ function HeadlinerBarPill({ s, u, fit }) {
 }
 
 // The hamburger (1:15273): three 2px bars 20 wide and 6 apart in a 26 glyph in a 46 button, right of Book Now, its box flush
-// with the right gutter. Backline's layout 1 stands the same button there.
+// with the right gutter. Backline's and Lattice's layout 1 stand the same button there (Lattice's frames draw this very glyph).
 function HeadlinerBurger({ color, menu, u }) {
   return (
     <span onClick={menu?.toggle} style={{
@@ -37513,9 +37594,7 @@ function LatticeFooter({ s }) {
   const k = desk ? 0.82 : 1
   const u = (v) => `${Math.round(v * k * 100) / 100}px`
   const ink = s.tx
-  const mono = (size, extra) => ({
-    fontFamily: s.mono, fontSize: size, lineHeight: 1.2, letterSpacing: '0.04em', textTransform: 'uppercase', ...extra,
-  })
+  const mono = (size, extra) => latticeMono(s, size, extra)
   // `vm.pad`'s top and foot (EncoreBuilder.jsx): 96 / 80 at 1440, 56 / 40 narrow. The 480 floor at 1440 centres
   // the content in the rest (the frame's 96.91 / 80.9 are 96 / 80 round a 302.19 box and 1.81 spare).
   const padT = desk ? 78.72 : 56
@@ -37525,24 +37604,16 @@ function LatticeFooter({ s }) {
   // The disc's ink stands 70 off the block's right: the group's measure stops 20 short of its left edge.
   const discRoom = showDisc ? (70 + s.latticeDisc.discW + 20) * k : 0
 
-  const mark = (
-    <span aria-hidden style={{ position: 'relative', flex: 'none', width: u(18), height: u(18) }}>
-      {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => (
-        <span key={`${r}${c}`} style={{ position: 'absolute', left: u(c * 7), top: u(r * 7), width: u(4), height: u(4), background: ink }} />
-      )))}
-    </span>
-  )
   const wordmark = (
-    <div style={row(u(12), { minHeight: u(18), minWidth: 0 })}>
-      <span style={row(u(12), {
+    <LatticeWordmark
+      u={u} ink={ink} name={s.brand}
+      group={{
         minWidth: 'min-content', flex: '0 1 auto',
         ...(discRoom ? { maxWidth: `calc(100% - ${Math.round(discRoom * 100) / 100}px)` } : null),
-      })}>
-        {mark}
-        <span style={mono(u(12), { color: ink, whiteSpace: 'normal', overflowWrap: 'break-word' })}>{s.brand}</span>
-      </span>
-      <span aria-hidden style={{ height: 1, flex: '1 1 0', maxWidth: u(96), minWidth: s.narrow ? '30px' : '0px', background: ink }} />
-    </div>
+      }}
+      nameStyle={mono(u(12), { color: ink, whiteSpace: 'normal', overflowWrap: 'break-word' })}
+      rule={{ flex: '1 1 0', maxWidth: u(96), minWidth: s.narrow ? '30px' : '0px' }}
+    />
   )
 
   // The statement's measure is 11em of its own size: it folds the seed's one typed break into the frame's three

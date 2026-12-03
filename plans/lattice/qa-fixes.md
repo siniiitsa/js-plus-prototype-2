@@ -254,6 +254,68 @@ covers Book Now's label and a click opens nothing. Take the frame's value at eve
 its covered pill (an `INLINE_OFF` row; read it first, and what it does to the 768 click). Measure the published bar
 against the frame afterwards.
 
+### Session 3, result
+
+**Done 2026-12-03**, on `lattice-qa-fixes` after `14f90f7`. Frames read at all three widths: bar `1:312` · `1:8959` ·
+`1:9940` (headers `1:308` · `1:8955` · `1:9936`), footers `1:1251` · `1:9880` · `1:10850`. **Both gates passed**, so no link
+and no pill was dropped: at 1440 all nine links stand at the frame's 24 gaps with 126 frame px clear on each side (the
+frame leaves 187.5 around eight), and at 390 the name, Book Now (129.9) and the button stand together.
+
+- **JP-237.** At 1440 the bar is the wordmark, the nine links centred between it and the pill, and Book Now; no button.
+- **JP-238.** At 768 and 390: wordmark, Book Now, menu button on the right (the pill kept at 390). The open menu's Book Now
+  and X stand where the bar's do, and its links on the bar's gutter.
+- **The wordmark** is `LatticeWordmark`, shared with the footer (the footer digests to zero rows against `14f90f7`). The name
+  is `s.brand` and opens Title on the canvas, as do the mark and the rule beside it (nothing marked `data-markup`).
+  `LatticeBurger` is gone: the frame's glyph is `HeadlinerBurger`'s, byte for byte.
+- **The fit** is `latticeNavFit` (`data.js`) → `vm.ltNav`, a count of Azeret Mono's one advance.
+- **JP-240.** The bar is 20 from the top at every width.
+- **Published against the frames:** at 1440 mark `48.98, 32.98`, rule ending `237.65` (frame 237.8), pill `1261.17, 20,
+  129.84 × 43.98` (`1261.07, 20, 129.97 × 44`); at 768 pill `549.02, 21` and button `695.89, 20` (the frame's); at 390 button
+  `320, 20` (the frame's) and name at `24`. Hero heights unchanged.
+
+Calls:
+1. **JP-240 costs the canvas its click on Book Now**, ledgered as the plan asked (`INLINE_OFF`
+   `Lattice.0.header.cta1`; the panel edits it). Measured in the editor before the row: at the 1440 and 1560 windows a
+   click on the left quarter of the words still opened the box and one from 45 % on hit the toolbar (pencil and arrows);
+   at 1280 and 1181 it took all of them. **On the Tablet tab every point on the words opened, and the row takes that away
+   too** (the ledger is per design). `inline-probe` slides its aim along covered words, so it would pass
+   without the row: dropping the row is the other choice, and gives tablet and wide windows their click back.
+2. **The fit's order.** 1440: the rule shortens, gaps 24 → 16 and clearances 32 → 24, the name down to 10, then the links
+   go behind a menu button. 768 / 390 (and 1440 with no inline links): the rule shortens or goes, the name down to 10,
+   Book Now's padding 22 / 12 → 14 / 8, the name cut with `…` (at least four characters), and last the pill's label
+   sets smaller (only a long label in a wide script at 390).
+3. **At 390 the seeded rule is 26.7 of the frame's 64**, and the pill stands 4 from the button's box: the frame draws no
+   pill there. *Book a Free Call* takes the rule and sets the name at 10.9; a 16-character Japanese label there cuts the
+   seeded name to `Kai M…` and sets smaller itself.
+4. **At 1440** a 61-character name keeps all nine links (rule gone, name near its floor); a 69-character one gives them to
+   the button. With no nav sections there is no button at 1440; narrow widths always have it.
+5. **The bar scales down with a row narrower than the frame's** (`min(px, cqw)` in its own container): the canvas in a
+   1440 window sets it at 0.92 of the rest of the hero, which stands at fixed px, and at 1181 at about 0.7; a phone under
+   390 scales it too. It never scales up. The published desktop is zoomed, so it is the frame's from 1180 to 1440.
+6. **With no inline links at 1440** (a very long name) the button stands at the right, as at 768.
+
+**For session 7's docs:** `CLAUDE.md`'s header-bar bullet gains Lattice (wordmark, links, button on the right, the fit,
+the ledger row); `layout-1.md`'s call 1, *Settled in section 1* (*The bar*: hamburger left, no wordmark, and the 5.7 px
+drop) and *Open calls* (*Standing-rule calls* (a) for the bar, and the header's 5.7 px) are *reversed 2026-12-03*;
+`notes/templates.md`, `notes/nav.md` and `notes/footer.md` (the shared wordmark) want the same.
+
+**Seen, not this session's:** with a 33-`W` name the footer's wordmark scrolls the published page sideways under 390 (49 px
+at 320, 9 at 360), the same at `14f90f7`.
+
+Checks (final code): `npm run build` passes. Digest, nine templates, 1296 renders: against `14f90f7` 6 differ, Lattice's
+header layout 1 (and its fold, `arch` 4) at three widths; against `799822d` 48, those and sessions 1 and 2's 42, all
+Lattice. Layouts 2–4 and the other eight templates are at zero rows. The open menu of 68 other header renders (nine
+templates, layouts 1–4, 1440 and 390; Lattice's layout 1 apart) is identical to `14f90f7`'s. Fit walk in the harness,
+21 content cases (long, wide, Cyrillic, emoji and Japanese names; long and empty button labels; Minimal; two and no nav
+sections) at nine widths from 320 to the 1180 canvas: no overlap, nothing past the row. Published tab: the seed at 12
+widths from 1920 to 320 and seven cases at five: every inline and menu link scrolls to its section, Book Now to the
+form (to pricing on the two-section page; no link where there is no section), the X closes, no console errors; the one sideways scroll is the footer's,
+above. Editor: the wordmark clicked at 1440, 768 and (a cut name) on the Mobile tab opens Title; the template card, the
+setup modal and the layout picker draw the bar. `limits.mjs header --themes=5 --designs=0 --check`: 0 failing (`title`
+80, `cta1` 16); `--seeds`: 0 over. `inline-probe --cat header,footer` (1440, 768, `--check`): PASS, 18 slots a width, 0
+dead click, 3 off. `focus-probe --prime --check` on both: PASS, 32 controls a width. `photo-probe --cat header`
+(`--check`, `--blank`, `--drop`): PASS.
+
 ## Session 4: the hero line (JP-239)
 
 Widen the header's `kicker` and `location` `in` to Lattice's layout 1 and drop their `Lattice.0` ledger rows

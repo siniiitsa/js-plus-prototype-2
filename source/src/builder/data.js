@@ -1553,6 +1553,89 @@ export function headlinerNavFit({ dev, name, links, cta, logo = true }) {
   return { ...bar, pill, mark: { size: F.floor, text: stemmed(keep), cut: true } }
 }
 
+// Lattice's layout-1 header bar: the nine-dot mark, the name and a rule, the artist's links inline at desktop, and the bracketed
+// Book Now (with the menu button right of it wherever the links are not inline) (JP-237 · JP-238, user call, 2026-12-03; frames
+// 1:312 · 1:8959 · 1:9940). `headlinerNavFit`'s shape and order, in **frame** px. All of it is Azeret Mono 12 tracked 0.04em,
+// which is monospaced, so the sum is a count: 0.65em an advance (`KAI MERCER` is 82.81 in the frames). The 390 frame draws no
+// Book Now; the phone keeps it (user call), so there the pill stands 4 from the button's box and the rule gives up its width.
+const LT_NAV = {
+  desktop: { W: 1440 - 2 * 48.96, pillGap: 16.92, markClear: 16 },
+  tablet: { W: 768 - 2 * 26.11, pillGap: 16.92, markClear: 16 },
+  mobile: { W: 390 - 2 * 24, pillGap: 4, markClear: 10 },
+}
+const LT_NAV_BOX = {
+  type: 12, floor: 10,       // the links', the pill's and the name's type, and the least the name sets
+  gap: 24, gapMin: 16,       // text to text between links: the frame's, and as tight as they go
+  clear: 32, clearMin: 24,   // from the links to the wordmark and to the pill
+  mark: 30,                  // the nine-dot mark (18) and the gap beside it
+  rule: 64, ruleGap: 12, ruleMin: 8, // the rule after the name takes what is left, up to the frame's 64; shorter than 8 it goes
+  burger: 46,                // the menu button's box
+  stem: 4,                   // the fewest characters a cut name keeps before its …
+}
+const LT_PILL = { pad: 22, gap: 12, size: 12 }  // Book Now's side padding, the gap before its arrow, its type: the frame's
+const LT_PILL_TIGHT = { pad: 14, gap: 8 }       // …and as tight as its box goes where the name needs the room
+// A run's width in ems of tracked Azeret Mono capitals. What the face lacks is drawn by a fallback: an ideograph at a full em,
+// an emoji wider still; anything else is taken for one cell. A combining mark adds nothing.
+const monoEms = (text) => [...String(text).toUpperCase()].reduce((w, ch) => w + (/\p{M}/u.test(ch) ? 0
+  : (/\p{Emoji_Presentation}/u.test(ch) ? 1.3
+    : /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\uFF00-\uFF60]/u.test(ch) ? 1 : 0.65) + 0.04), 0)
+// → { inline, links, gap, pillGap, pill: { pad, gap, size }, mark: { size, text, cut, rule } }. `inline`: no menu button (the
+// links, if the page has any, stand in the bar, centred between the wordmark and the pill as the frame stands them). At desktop,
+// in order: the frame's spacing, the rule giving way first; tighter gaps; a smaller name; then no inline links and the menu
+// button. Without links in the bar the name keeps its size while it fits and shrinks to its floor; then Book Now's box tightens;
+// then the name ends with `…`; and where even four characters have no room (a long label in a wide script at 390), the pill's
+// label sets smaller, never the name.
+export function latticeNavFit({ dev, name, links, cta }) {
+  const F = LT_NAV[dev]
+  const B = LT_NAV_BOX
+  const ems = monoEms(name) || 0.69
+  const ctaEms = monoEms(cta) + monoEms('→')
+  const pillW = (p) => 2 * p.pad + p.gap + ctaEms * p.size
+  // the wordmark in `room`: the name at the frame's size or what fits, the rule in what the name leaves
+  const sized = (room) => {
+    const size = Math.min(B.type, (room - B.mark) / ems)
+    const left = room - B.mark - ems * size - B.ruleGap
+    return { size: +size.toFixed(3), text: String(name), cut: false, rule: left >= B.ruleMin ? +Math.min(B.rule, left).toFixed(2) : 0 }
+  }
+  if (dev === 'desktop' && links.length) {
+    const text = links.reduce((w, l) => w + monoEms(l) * B.type, 0)
+    // what the wordmark may take at a spacing `t` of the way from the frame's (0) to the tightest (1)
+    const at = (t) => {
+      const gap = B.gap - t * (B.gap - B.gapMin)
+      const clear = B.clear - t * (B.clear - B.clearMin)
+      return { gap, room: F.W - pillW(LT_PILL) - 2 * clear - text - gap * (links.length - 1) }
+    }
+    const loose = at(0)
+    const tight = at(1)
+    const full = B.mark + ems * B.type
+    const t = loose.room >= full ? 0 : tight.room >= full ? (full - loose.room) / (tight.room - loose.room) : 1
+    const fit = at(t)
+    if (fit.room >= B.mark + ems * B.floor - 1e-9) {
+      return { inline: true, links: true, gap: +fit.gap.toFixed(3), pillGap: F.pillGap, pill: LT_PILL, mark: sized(fit.room) }
+    }
+  }
+  const inline = dev === 'desktop' && !links.length
+  const beside = (p) => F.W - pillW(p) - F.markClear - (inline ? 0 : B.burger + F.pillGap)
+  const bar = { inline, links: false, gap: 0, pillGap: F.pillGap }
+  const tight = { ...LT_PILL, ...LT_PILL_TIGHT }
+  for (const pill of [LT_PILL, tight]) {
+    if (B.mark + ems * B.floor <= beside(pill)) return { ...bar, pill, mark: sized(beside(pill)) }
+  }
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  const chars = [...String(name)]
+  let keep = B.stem
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < B.stem) keep += 1
+  const stemmed = (k) => `${chars.slice(0, k).join('').trimEnd()}…`
+  // the least the name may take: its stem at the floor, or the whole of a name no longer than that
+  const least = B.mark + (keep >= chars.length ? ems : monoEms(stemmed(keep))) * B.floor
+  const short = beside(tight) - least
+  const pill = short >= 0 ? tight : { ...tight, size: +(tight.size + short / ctaEms).toFixed(3) }
+  const room = Math.max(beside(tight), least)
+  if (keep >= chars.length) return { ...bar, pill, mark: sized(Math.min(room, least)) }
+  while (keep + 1 < chars.length && B.mark + monoEms(stemmed(keep + 1)) * B.floor <= room + 1e-9) keep += 1
+  return { ...bar, pill, mark: { size: B.floor, text: stemmed(keep), cut: true, rule: 0 } }
+}
+
 // Gloock's, at its one weight (400) — Editorial's display and label face,
 // standing in for the caps-only Fisterra Fora, so set in caps as well. Read
 // off the rendered DOM (spans at 1000px in the loaded face, untracked: Sienna
@@ -5593,6 +5676,7 @@ export const INLINE_OFF = {
   'Backline.0.map.stampTail': 'text on the radius stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.map.dotLabel': 'text inside the coverage rings’ svg, which takes no click; the panel edits it, and its focus box lands on the label',
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
+  'Lattice.0.header.cta1': 'Backline’s row (JP-240, user call, 2026-12-03): the frame sets the desktop bar 20 from the top and Book Now at its right gutter, under the canvas’s own toolbar (right 8, top 8, about 100 wide), which takes the click on the words, all of them in a window of about 1280 or narrower; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Headliner.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-211); the panel edits it',
