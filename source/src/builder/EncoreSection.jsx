@@ -2107,15 +2107,19 @@ function LatticeWordmark({ u, ink, name, style, group, nameStyle, rule }) {
 // block of its own and no other template reads it: a #111 ground with a warm glow
 // bottom-right, the photograph at .55, a vertical scrim, the dot field, the bar, the
 // dotted disc, then the identity block on the floor — a 194 card (radius 20, 1px
-// ring) beside the name at 128 (105 on the canvas) in the expanded Archivo, and a
-// row of six square mono chips. The bar is the frame's (JP-237 · JP-238, user call,
-// 2026-12-03, reversing the pass's call 1 for it): the wordmark, the links inline at
-// desktop, the bracketed Book Now (kept at 390, where the frame draws none) and the
-// menu button on the right wherever the links are not inline. The `MANCHESTER, UK ·
-// DJ · LIVE ACT` line is not drawn. The column is bottom-aligned to the card with
-// the frame's 6.03 under the name, so the name stands where the frame's does with
-// the kicker row gone. Its tracking is the frame's -0.01em plus the 0.0141em the Archivo alias lacks in width (measured: the frame's
-// ink runs 895 at 1440 where the alias gives 879), so the ink lands on the frame's.
+// ring) beside the town and act type line over the name at 128 (105 on the canvas)
+// in the expanded Archivo, and a row of six square mono chips. The bar is the
+// frame's (JP-237 · JP-238, user call, 2026-12-03, reversing the pass's call 1 for
+// it): the wordmark, the links inline at desktop, the bracketed Book Now (kept at
+// 390, where the frame draws none) and the menu button on the right wherever the
+// links are not inline. The `■ MANCHESTER, UK  DJ · LIVE ACT` line (JP-239,
+// 2026-12-03, reversing call 1 for it too) is the header's own `location` and
+// `kicker`, 18 over the name; at 390 the card stands over the line. The column is
+// bottom-aligned to the card with the frame's 6.03 under the name, so a taller
+// column (a name or a line that wraps) grows upward. The name's tracking is the
+// frame's -0.01em plus the 0.0141em the Archivo alias lacks in width (measured:
+// the frame's ink runs 895 at 1440 where the alias gives 879), so the ink lands on
+// the frame's.
 function LatticeHero({ s, menu }) {
   const F = LATTICE_BAR[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
   const nav = s.ltNav
@@ -2127,6 +2131,10 @@ function LatticeHero({ s, menu }) {
   const padX = `calc(${s.surplus} + ${s.mob ? '24px' : tab ? '26.11px' : '40.15px'})`
   const card = 194 * k
   const ink = s.tx
+  const town = String(s.location ?? '').trim()
+  const act = String(s.kicker ?? '').trim()
+  // each of the line's two texts: its own box, which wraps only where it alone is wider than the column
+  const lineText = (color) => latticeMono(s, px(12), { minWidth: 0, color, overflowWrap: 'anywhere' })
   // The six chips by seat: outline, orange, teal, dark, orange, outline (the frame's own pairs).
   const SEAT = [
     { line: true }, { bg: s.chips[1].bg, fg: s.bg }, { bg: s.chips[0].bg, fg: s.bg },
@@ -2207,6 +2215,23 @@ function LatticeHero({ s, menu }) {
             minWidth: 0, flex: s.mob ? undefined : '1 1 0', width: s.mob ? '100%' : undefined,
             maxWidth: s.narrow ? undefined : px(915.72), paddingBottom: px(6.03),
           }}>
+            {/* the line (JP-239): a teal square, the town, the act type in orange, 20 apart. The frame's one line is the
+                seed's: where the two don't fit, the act type drops under the town. An emptied half goes, both take the row. */}
+            {(town || act) && (
+              <div style={{
+                display: 'flex', alignItems: 'flex-start', gap: px(20), marginBottom: px(18),
+                justifyContent: centred ? 'center' : 'flex-start',
+              }}>
+                <span aria-hidden style={{ flex: 'none', width: px(8), height: px(8), marginTop: px(3.19), background: s.chips[0].bg }} />
+                <div style={{
+                  display: 'flex', flexWrap: 'wrap', columnGap: px(20), minWidth: 0,
+                  justifyContent: centred ? 'center' : 'flex-start',
+                }}>
+                  {town && <span style={lineText(ink)}>{town}</span>}
+                  {act && <span style={lineText(s.text3)}>{act}</span>}
+                </div>
+              </div>
+            )}
             <Title s={s} size={fitSz(s, s.dispXl, s.dispXl)} color={ink} inline lh={0.86}
                    align={centred ? 'center' : 'left'} style={{ letterSpacing: '0.004em' }} />
           </div>

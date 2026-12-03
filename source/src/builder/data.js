@@ -3844,10 +3844,12 @@ export const FIELDS = {
       // rows of the designs that stopped have no cap either: `identityCap` reads
       // this entry without asking `in`, and a cap here would still tighten the
       // bio's hosted box.
-      // Backline's layout 1 is the exception (JP-176, 2026-11-27): it prints both beside the polaroid. So is Headliner's,
-      // beside its square avatar (JP-202, 2026-12-01).
-      in: { Retro: [2, 5], Headliner: [0], Backline: [0], '*': [] },
-      chars: { Retro: [null, null, 17, null, null, 39], Headliner: [35], Backline: [31] },
+      // Backline's layout 1 is the exception (JP-176, 2026-11-27): it prints both beside the polaroid. So are Headliner's,
+      // beside its square avatar (JP-202, 2026-12-01), and Lattice's, in the line over the name (JP-239, 2026-12-03).
+      // Lattice's 37, here and for Location, is one line of the text beside the square at 390 (limits.mjs header
+      // --themes=5 --designs=0; 55 at 768, 107 at 1440). The two share the line and part where they don't both fit.
+      in: { Retro: [2, 5], Lattice: [0], Headliner: [0], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, 17, null, null, 39], Lattice: [37], Headliner: [35], Backline: [31] },
       hint: 'Your role.' },
     // The layout-3 portrait card's line under the name (JP-061): the card's
     // own copy, so the kicker is not seeded apart there and the bio's Current
@@ -3903,9 +3905,9 @@ export const FIELDS = {
     { k: 'location',  l: 'Location',         d: 'Manchester, UK', shared: true,
       // Header-nav ticket (2026-11-11): no header layout but Retro's 6 prints it
       // any more (layouts 1–4 lost the line, layout 2 its place card and rail).
-      // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202).
-      in: { Retro: [5], Headliner: [0], Backline: [0], '*': [] },
-      chars: { Retro: [null, null, null, null, null, 42], Headliner: [35], Backline: [31] },
+      // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202), Lattice's ahead of it (JP-239).
+      in: { Retro: [5], Lattice: [0], Headliner: [0], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Headliner: [35], Backline: [31] },
       hint: 'Where you are based.' },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
@@ -5651,11 +5653,9 @@ export const INLINE_OFF = {
   'Paperback.1.media.tracks.sub': 'derived value: the seeded page prints the release and the running time as two nodes, and the whole line only once the list is stored',
   'Paperback.2.media.tracks.sub': 'derived value: the seeded page prints the release and the running time as two nodes, and the whole line only once the list is stored',
   'Paperback.3.media.tracks.sub': 'derived value: the page prints the release alone (the list tile’s Single); the running times are the player’s clock',
-  'Lattice.0.header.kicker': 'not drawn: the layout-1 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.2.header.kicker': 'not drawn: the layout-3 card prints the card line in the kicker’s seat (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.3.header.kicker': 'not drawn: the layout-4 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
-  'Lattice.0.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Lattice.1.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Lattice.2.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Lattice.3.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',

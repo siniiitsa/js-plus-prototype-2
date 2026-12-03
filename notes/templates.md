@@ -587,6 +587,14 @@ are the face's `navFace`, upper-cased, with **+0.004em per glyph** added by ever
 **The hero is 750 tall at 768 and 390** (`vm.heroH = 750` for a Lattice header off desktop); desktop and the picker's
 aspect are the other templates'. **A header card's `badgeText` seat** is `Lattice: [3]`.
 
+**The hero line** (JP-239, 2026-12-03, reversing the standing removals above for it): layout 1 prints the header's
+`location` and `kicker` over the name, an 8 teal square, the town in ink and the act type in `text/3` orange, 20 apart
+and 18 over the heading; at 390 it stands between the card and the name. The row is the head of the name's column, so a
+name or a line that wraps grows upward. The frame's one line is the seed's: each text is its own box in a wrapping row,
+so the act type drops under the town where both don't fit (an emptied half goes, both emptied take the row and the
+square). Each is capped at 37, one line beside the square at 390. Below 390 the hero still shrinks with the width, so
+the taller stack stands closer to the disc and the bar there.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

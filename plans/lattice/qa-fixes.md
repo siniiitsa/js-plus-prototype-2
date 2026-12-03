@@ -324,6 +324,63 @@ Widen the header's `kicker` and `location` `in` to Lattice's layout 1 and drop t
 at 390, where the card must then stand at the frame's height. Re-run the title's fit with the long-name stress cases and
 measure both caps. Hero stays 750.
 
+### Session 4, result
+
+**Done 2026-12-03**, on `lattice-qa-fixes` after `94e3c99`. Frames read: `1:308` · `1:8955` · `1:9936` (the line `1:359` ·
+`1:8992` · `1:9964`).
+
+- **JP-239.** Layout 1 draws the line: an 8 teal square, the town in ink, the act type in orange (`text/3`), 20 apart and
+  18 over the name; at 390 between the card and the name. It is the header's own `location` and `kicker`, both now listed
+  in the header's panel, and their two `Lattice.0` ledger rows are gone (1–3 stay). The hero is 750; no root moved.
+- **Published against the frames** (the real app): at 1440 square / town / act type at x `275.1 / 303.1 / 439.1` (frame
+  `274.96 / 302.96 / 438.88`), the row's top `490.6` (`491.53`; the published hero is 749.3 tall there). At 768 `252.1 /
+  280.1 / 416`, top `465.7` (`252.11 / 280.11 / 416.03`, `465.73`). At 390 the card's top is `253.9` (`253.91`; it stood
+  at `286.3`), the row `479.9`, the name `512.3`, the chips `634`.
+- **The title's fit** needed no change (`TITLE_SITES` untouched): in every long-name render the name's size and height are
+  `94e3c99`'s (desktop canvas, also at `&fw=1088` and `838`; tablet; 390; and under those widths).
+- **Caps:** `kicker` 37 and `location` 37, one line each beside the square at 390 (55 at 768, 107 at 1440). On the seeded
+  page the panel's two boxes still hold 20 and 19, the bio's tighter caps.
+
+Calls:
+1. **The frame's one line is the seed's.** Each text is its own box in a wrapping row, so the act type drops under the town
+   where the two don't both fit, and a text wraps inside itself only where it alone is wider than the column (a wide script
+   at its cap, a phone under 390). The column grows upward. The seed holds one line down to 320.
+2. **An emptied half goes; both emptied take the row and the square.**
+3. **Nothing is `data-markup`.** Clicked in the editor (Desktop at 1440 and 1181, Tablet, Mobile): the town opens Location,
+   the act type Small heading, the square opens nothing, and the gaps between and beside the texts open the background
+   photo, as the hero's empty space does. The 18 gap under the row opens the Title on the Desktop and Tablet tabs (the
+   name's glyph box reaches into it) and the photo on Mobile.
+4. **Under 390 the hero still shrinks with the width, as before, and the line makes the stack there 32 frame px taller.**
+   Seeded, nothing is clipped from 320 up. At 360 the card's top is 162 (was 195) and its box crosses the disc's by 4 px at
+   the disc's tip; at 320 and 344 the card covered part of the disc already and covers more. With the chips and both line
+   texts at their caps the last chips now clip on small phones: 60 px at 320 with the seeded name (none before), 2 px at
+   360 with an 80-character one (none before), and with 80 wide letters 63 px at 360 (they cleared by 12.5) and 117 at 320
+   (41 before). At 390 nothing clipped in any case tried, but in that last one the chips end 5.8 px off the hero's foot
+   (52.6 before) and the card is up against the bar. **For the user:** holding the hero at 750 on phones under 390 too
+   would, by arithmetic, clear the seeded overlap and every clip here but about 5 px of the 80-wide-letter one at 360. Not
+   done and not tried, since it changes the hero's height on those phones.
+5. **Three more meetings with the disc, all at extreme values:** at 390 centred, an 80-letter wide name now reaches it (card
+   top 166 against the disc's foot at 195.5; was 198.6); on the editor's narrowest Desktop canvas (838) both line texts at
+   37 run under its foot by about 2 px (the seeded page's panel stops them at 20 and 19); and on a published page 600 wide
+   an 80-character name runs into it in more cases than before.
+6. **An act type or town equal to a tag word for word takes the click from both** (tried with the act type `Live`: neither
+   it nor the `Live` chip opens). Headliner and Backline do the same; it is new on Lattice. The seeds don't collide.
+
+**For session 7's docs:** `CLAUDE.md`'s header-bar bullet (Lattice's layout 1 prints the act type and town too), the
+`FIELDS` / header copy and the Lattice paragraph; `layout-1.md`'s call 1, *Settled in section 1* (the kicker row gone, the
+two ledger rows) and *Open calls*, *Standing-rule calls* (a), marked *reversed 2026-12-03*; `notes/templates.md`'s
+standing removals bullet (this session added the paragraph *The hero line* beside it).
+
+Checks (final code, but for a comment reflow after them: the build passes and Lattice's 18 header renders are unchanged).
+Digest, nine templates, 1296 renders, one tree at a time: against `94e3c99` 6 differ, Lattice's header layout 1 (and its
+fold, `arch` 4) at three widths; against `799822d` still 48, all Lattice. `limits.mjs header --themes=5 --designs=0
+--check`: 0 failing (`title` 80 and the chips' 22 hold on the taller stack); `--seeds`, all twelve sections: 0 over.
+`reach.mjs 5`: `header.kicker` and `header.location` reach layout 1 (and 5, which folds onto it). `inline-probe --cat
+header` (1440, 768, `--check`): PASS, 9 slots a width, 0 dead click, 1 off (`cta1`). `focus-probe --prime --check` on the
+header, bio, form and calendar: PASS, 52 controls a width. `photo-probe --cat header` (`--check`, `--blank`, `--drop`):
+PASS; the background is `partial` at 112 of 138 points open at 1440 (114 before) and 121 of 135 at 768 (125). Published tab
+at nine widths from 1920 to 320, seeded: no sideways scroll and no page error. The setup modal's card 1 draws the line.
+
 ## Session 5: bio and media labels (JP-241, JP-242)
 
 **The numbered row** (this session builds it, session 6 reuses it): `EYEBROWS.Lattice`, `vm.secEyebrow` padded to three
