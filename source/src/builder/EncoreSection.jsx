@@ -23218,13 +23218,13 @@ function BacklineCalendar({ s, g }) {
               <div aria-hidden style={{ height: u(P.dateLh * P.dateLines * 0.86), backgroundImage: `repeating-linear-gradient(90deg, ${BL_PRICE_RULE_INK} 0 ${u(2)}, transparent ${u(2)}, transparent ${u(3)})`, backgroundSize: '100% 1px', backgroundPosition: 'bottom', backgroundRepeat: 'no-repeat' }} />
             )}
           </div>
-          {/* the line runs 20 into the padding before the stub, so the header's seeded town, which carries its country, stays on it at 390; a longer pair wraps, the town whole.
+          {/* the town alone (`s.ticketTown`, the header's Location up to its first comma; JP-187). The line runs 20 into the padding before the stub; a longer pair wraps, the town whole.
               14.2, not the frame's 13.8: Archivo's text box is 14 at this size, so a wrapped town's would meet the line above. */}
-          {(!!words.kindLabel || !!s.location) && (
+          {(!!words.kindLabel || !!s.ticketTown) && (
             <div style={small(12, 0.72, { marginTop: u(P.sub - 22 - P.dateLh * P.dateLines), marginRight: u(-20), lineHeight: u(14.2) })}>
               {!!words.kindLabel && <span>{words.kindLabel}</span>}
-              {!!words.kindLabel && !!s.location && <span aria-hidden>{' · '}</span>}
-              {!!s.location && <span style={{ display: 'inline-block', maxWidth: '100%' }}>{s.location}</span>}
+              {!!words.kindLabel && !!s.ticketTown && <span aria-hidden>{' · '}</span>}
+              {!!s.ticketTown && <span style={{ display: 'inline-block', maxWidth: '100%' }}>{s.ticketTown}</span>}
             </div>
           )}
         </div>

@@ -3930,7 +3930,7 @@ export const FIELDS = {
       // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202), Lattice's ahead of it (JP-239).
       in: { Retro: [5], Lattice: [0], Headliner: [0], Backline: [0], '*': [] },
       chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Headliner: [35], Backline: [31] },
-      hint: 'Where you are based.' },
+      hint: { '*': 'Where you are based.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.' } },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
     // from the nav's Book Now, so it is a field of its own. Emptied, no pill.
@@ -5363,6 +5363,10 @@ export const copyrightOf = (name) => `© 2026 ${name}`
 // `pre-wrap`, so the break folds to a space there.
 export const formHeading3 = (name) => `Book ${name} for\nyour event`
 
+// The town alone: the header's Location up to its first comma (JP-187, QA round 4, user call, 2026-12-04). Backline's
+// layout-1 calendar ticket prints `Manchester` where the field reads `Manchester, UK`; every other seat prints it whole.
+export const townOf = (location) => String(location ?? '').split(',')[0].trim()
+
 // F1 — the artist's role and home town, as the header's Kicker and Location
 // hold them: the one place either is typed. Raw, so an absent key still means
 // "the seed" and an emptied one means "none" in every section sectionVm
@@ -6058,7 +6062,8 @@ export function identityHint(f, sec, sections, themeName) {
     })
     .map((s) => catName(s.cat))
   const uniq = [...new Set(others)]
-  return uniq.length ? `${f.hint} Also printed in: ${uniq.join(', ')}.` : f.hint
+  const hint = f.hint && typeof f.hint === 'object' ? (f.hint[themeName] ?? f.hint['*']) : f.hint
+  return uniq.length ? `${hint} Also printed in: ${uniq.join(', ')}.` : hint
 }
 
 // The fit of the artist's name on section `cat`'s seal ring at this design:
