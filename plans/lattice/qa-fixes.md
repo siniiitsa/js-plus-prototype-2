@@ -548,3 +548,91 @@ opened: nothing new is live in it (session 7).
 - **QA reply, in the tester's language:** per ticket, and what the build deliberately does not match (the player's title
   and published clock, `02 — 15`, `Live Band`, the bio foot's `, UK`, nine links, Book Now at 390, and each call the
   sessions made).
+
+### Session 7, result
+
+**Done 2026-12-03**, on `lattice-qa-fixes` after `8bd606f`. `origin/main` had not moved (`799822d`). No `source/` file
+changed in this session.
+
+Probes, whole page at layout 1, 1440 and 768:
+- `inline-probe --check`: PASS. 159 slots hit at each width; 0 WRONG, NOT-RESTORED, MISSING, UNREACHED, COVERED or not
+  drawn; 16 paged, 39 off, 0 dead click, 1 accepted (the map marker's town).
+- `focus-probe --prime --check`: PASS, 252 controls, 0 failing, 0 shared-line.
+- `photo-probe`: `--check` PASS (16 slots a width, 19 clicks, no dead spot), `--blank` PASS (7 appended), `--drop` PASS.
+  `partial`: the header background (121 of 135 points open at 768) and the gallery's viewer (139 of 144), as recorded.
+- `limits.mjs --themes=5 --seeds`: 0 over. `--check`: layout 1 has 0 failing; layouts 2–4 fail 101 caps, the set
+  `layout-1.md` records (98, and 3 of the media's under `--extra-lines=countLabel`). None added.
+- `reach.mjs 5`, 9228 renders: agrees with `fieldReach()` and `IDENTITY_READS`, but for the calendar's recorded layout-3
+  fold.
+
+Digest against `799822d`, nine templates, 1296 renders a tree, one tree at a time: 54 differ, all Lattice, as session 6
+left it: layout 1's header (and its fold, `arch` 4), bio, media, gallery, repertoire, map, pricing, form, testimonials
+and footer (also `page=2`) at three widths, and media and gallery at layouts 2–4 (photo addresses). The other eight
+templates are at zero rows.
+
+Published tab, walked from the real app at 1440, 768 and 390 against the frames: no page error and no sideways scroll.
+- The eyebrows read 001 to 007 and 009 at all three widths. With the gallery moved first and the repertoire deleted, the
+  canvas and a new publish both read 001 to 006 and 008 (the form takes 007).
+- Section heights are sessions 1–6's. The gallery reads 228 under the canvas at 768 and 390 (1210.14 and 792.06): the
+  three source rows with no address are not drawn live (`srcRows`, every template's rule). At 1440 the right column sets
+  the height.
+- Live, at 1440 and 390: the media card rests on 02 at `00:00` with the meter all lit, and a pick starts the clock and
+  splits it. The gallery rests on `IMG_02 · Club night`, `02 — 07`; the arrows and *Back to beginning* step it. *Solo*
+  rests lit over three cards, a press clears it, *Trio* leaves 02 and 03. Paging the reviews keeps `[ 009 ]`.
+- `page-check.mjs Lattice 0`: no error or warning; every header and footer link scrolls to its section, Book Now to the
+  form; the audio plays; the form refuses an empty send and composes the mailto; at 390 the burger opens and nothing
+  overflows. Its `menu: opened false` at 1440 is the bar with no burger (JP-237).
+
+Docs: `CLAUDE.md` (the header bar, `secNo`, the focus box, `data-markup`, the Lattice paragraph, probe counts, size),
+`README.md`, `notes/templates.md`, `notes/nav.md`, `notes/footer.md`, `layout-1.md` (call 1, the *Settled* records and
+*Open calls* marked *reversed 2026-12-03*) and `plans/README.md`.
+
+Build: the root `index.html` is 16,315,218 bytes, 9,876 more than `799822d`'s 16,305,342 (code alone: the QA fixes add
+no asset). `published.html` was copied and is unchanged. Two-build digest (`build-digest.mjs`, card 1, both builds from
+one origin): themes 0–4 and 6–8 and the header modal are identical, Lattice's three tabs moved. The first walk of the
+old build read six Backline mobile text rows 0.1 px off; a second walk of each build matched there.
+
+Open for the user:
+- Session 3: the `Lattice.0.header.cta1` ledger row. Dropping it gives the Tablet tab and wide windows their canvas click
+  on Book Now back.
+- Session 4: holding the hero at 750 on phones under 390 would, by arithmetic, clear the seeded card / disc overlap
+  there and nearly every clip. The height is left alone.
+- Session 2: the `venue` and `soldLabel` caps were measured apart; both at their caps may give the venue a third line at
+  390.
+- Session 3, not this ticket's and older than it: a 33-`W` name scrolls the footer sideways under 390.
+
+## QA reply (checked at the sweep, 2026-12-03)
+
+| Ticket | Reply |
+|---|---|
+| JP-237 | Fixed: the logo, name and rule, and the links inline on desktop. There are nine links, one per section, where the frame draws eight. A very long name or button label moves the links behind a menu button. |
+| JP-238 | Fixed: the menu button is on the right. By design the phone keeps Book Now, which the frame doesn't draw, so the line beside the name is shorter there. A long button label shrinks that line and the name, and can cut the name with "…". |
+| JP-239 | Fixed: town and act type, both editable. |
+| JP-240 | Fixed: the bar is 20 from the top. One side effect, in the editor only: Book Now's words are edited in the side panel, not by clicking them, because the section toolbar covers them on some screen sizes. |
+| JP-241 | Fixed; both lines are editable. The first is pre-filled *KM bio* and breaks into two lines on desktop and tablet, as in the frames. The number follows the section's place on the page. |
+| JP-242 | Fixed. The count follows the track list; the words are editable. |
+| JP-243 | Fixed. Numbers follow the page, so reordering or deleting sections renumbers them. The enquiry form takes number 008 and shows none, as in the frames. On the booking calendar the words are its Heading: empty it and the line goes. On the testimonials the words are each review's date line, and the section keeps its number even where that is empty. |
+| JP-244 | Fixed: the artist's name over *Gallery*. The name is the header's, so it is changed there. A long name or credit drops under *Back to beginning*. |
+| JP-245 | Fixed for the sample list: track 02 is cued. The published timeline reads 00:00 until a track plays. The title is the cued track's; the frame's "Night Rain" is in no track list. |
+| JP-246 | Fixed for the sample photos. The caption is a new field, *Opening photo caption*; it goes if the photo is replaced, unless you typed your own. The counter shows the photos on the page (02 — 07), not the frame's 15. |
+| JP-247 | Fixed: a per-gig *Sold out* setting, on for the first sample gig. |
+| JP-248 | Fixed for the sample packages: *Solo* is lit at rest. |
+| JP-249 | Fixed: the map label (it follows the map's town, with no box of its own), "/ event", the form placeholders, curly quotes and *Shows* in the footer and menu. Not changed: the role stays *DJ · Live Act* (the form frame says *Live Band*, and one field feeds both), and the bio's foot keeps ", UK" (the same location field feeds the header). |
+
+**Where the build differs from the frames, beyond the above**
+- Media: row 02's thumbnail uses the same picture as the player's cover, as the frame's cover does, so rows 01–03 show
+  one picture. *Manchester at 3am* takes two lines on desktop and phone, so the cover there is a little smaller.
+- Gallery: two thumbnails trade places, so that the open photo is the frame's. The YouTube, Instagram and TikTok rows
+  are published only once they have links.
+- Map: the radius is the section's own (120 miles), not the frame's "12 mile radius". Tickets buttons are published only
+  on gigs with a link. Five sample gigs make one page, so there is no pager: the section is 62 px shorter than the frame
+  on tablet and phone, and on the phone a further 92 px shorter while the gigs have no links.
+- Repertoire: one page of sample songs draws no pager, so the section is 78 px shorter than the frame at every width.
+- A sold-out gig with a ticket link shows *Sold out*, and its row stays the link.
+- Any of the new labels, left empty, is not drawn.
+- Shorter character limits where new elements take room: gig venue 21, city 14, time 14; *Sold out* label 10.
+
+All of this is Lattice layout 1 only, with three exceptions: the footer has one design (its part of JP-249), *Shows*
+reads in the menu on every Lattice header layout, and JP-245 and JP-246 moved sample pictures, which the media and
+gallery layouts 2–4 also show.
+

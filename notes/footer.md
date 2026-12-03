@@ -145,6 +145,8 @@ another `notes/` file.
   so `who.seal` reads *unseen* and `IDENTITY_CHARS.footer.seal` keeps Pop's number, unread.
 - **The map's row seeds `Shows`**, as the frame draws it (JP-249, 2026-12-03: `FOOTER_LINKS_LATTICE` through `footerLinksSeed` and `themedNavLabel`, which Lattice's header menu reads too, on every
   Lattice layout; until then the shared `Shows/Coverage` printed). Headliner's has since JP-212. Paperback's footer seeds `Shows` (JP-228) while its menu keeps `Shows/Coverage`. An artist's own label wins.
+- **The wordmark row is shared with the header** (JP-237, 2026-12-03): `LatticeWordmark`, drawn by this footer and the
+  layout-1 header bar (`notes/templates.md`, *Lattice*, *The header*). The footer's picture did not move.
 
 ## Paperback — layout 1 (2026-11-21; `plans/paperback/layout-1.md`, *Settled in section 11*)
 

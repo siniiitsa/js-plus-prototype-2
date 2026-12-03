@@ -200,7 +200,7 @@ the only module that imports them.
   photographs), so from then on it is theirs and survives a template switch.
 - **Imports, never fetches.** §8.6 forbids a network request in the render path.
   `vite-plugin-singlefile` forces `assetsInlineLimit = () => true`, so all 108 files are
-  base64-inlined and the committed `index.html` still opens from `file://`. It is ~16.3 MB (16,285,160 bytes after Headliner's QA fixes of 2026-12-01, `CLAUDE.md` keeps the history since; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
+  base64-inlined and the committed `index.html` still opens from `file://`. It is ~16.3 MB (16,315,218 bytes after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
   (The plain `npm run build` path has no such override and would emit them to `dist/assets/`
   instead; only the standalone build feeds the committed demo.)
 - **`null` is the explicit-clear sentinel.** A fresh section carries no `image` key at all, and
@@ -285,8 +285,8 @@ That distinction is the whole design, and it buys two things:
   A label with no such section stays on the canvas, is named in a hint above the Navigation links select,
   and is left out of the published nav, the footer's rule.
   At layouts 1–4 the bar is the hamburger and Book Now at every width, and the hamburger opens a
-  menu in flow above the hero (the photograph is pushed down, never covered). Backline's and Headliner's
-  layout 1 are the exceptions: the name as a wordmark, the links inline at desktop, and the hamburger on
+  menu in flow above the hero (the photograph is pushed down, never covered). Backline's, Headliner's and
+  Lattice's layout 1 are the exceptions: the name as a wordmark, the links inline at desktop, and the hamburger on
   the right where they are not. Retro's layouts 5 and 6
   still collapse their links to a hamburger below the desktop frame, which opens a full-screen menu.
   The panels are deliberately thin — no Escape key, no scroll lock, no focus trap — because each of
@@ -718,8 +718,9 @@ These are intentional limits, not oversights — see §12 for the full list. The
   grey `#DADADA` grounds with an orange `#ED6D40` testimonials band, every edge straight, on 1px hairline boxes
   and square 3px chips, with bracket-cornered Book Now buttons, a per-width vector dot field, dotted
   raster art in place of a seal or a map, and Archivo at its expanded width (`Archivo Lattice`, an
-  `@font-face` alias) over Azeret Mono. Its header is the hamburger-and-Book-Now bar of every template, the
-  frame's wordmark, inline links and kicker line left undrawn on purpose (user call, 2026-11-19). It carries
+  `@font-face` alias) over Azeret Mono. The pass first left the frames' wordmark, inline links, kicker line and
+  numbered eyebrows undrawn (user call, 2026-11-19); the QA fixes of 2026-12-03 (`plans/lattice/qa-fixes.md`)
+  draw them at layout 1, with the frames' resting states and default copy. It carries
   `schemes` like Editorial and Pop. Layouts 2–4 and the four setup cards 2–4 render and publish in Lattice's
   tokens but are Retro's and Lime's arms until a layout pass fits them. See `notes/templates.md`.
   **Paperback is designed at layout 1 only**: the seventh template, from the same Batch 2 file (*Paperback Playful*), whose

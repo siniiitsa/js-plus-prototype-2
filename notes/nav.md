@@ -8,10 +8,11 @@
 > (its default is now *Follow my sections* at every layout; Minimal stays pickable) and Retro's layouts
 > 5 and 6, which keep `NavLinks`.
 >
-> **Two exceptions: Backline's layout 1** (JP-193 · JP-194, 2026-11-30) **and Headliner's** (JP-200 · JP-201, 2026-12-01) draw the
+> **Three exceptions: Backline's layout 1** (JP-193 · JP-194, 2026-11-30)**, Headliner's** (JP-200 · JP-201, 2026-12-01) **and
+> Lattice's** (JP-237 · JP-238, 2026-12-03) draw the
 > name's wordmark and, at desktop, the links inline again, with the menu button on the right wherever they are not. Their fits are
-> `backlineNavFit` / `vm.blNav` and `headlinerNavFit` / `vm.hlNav`, new rules, not a revival of `navFits` (`notes/templates.md`,
-> *Backline* and *Headliner*, *The header*). Their links go through `navHref()` and the same delegated listener as every other nav
+> `backlineNavFit` / `vm.blNav`, `headlinerNavFit` / `vm.hlNav` and `latticeNavFit` / `vm.ltNav`, new rules, not a revival of
+> `navFits` (`notes/templates.md`, *Backline*, *Headliner* and *Lattice*, *The header*). Their links go through `navHref()` and the same delegated listener as every other nav
 > link. **Headliner's say `Shows`** for the map, in bar and menu on all its header layouts, **and so does Lattice's menu** (JP-249,
 > 2026-12-03): `themedNavLabel` (`data.js`), which
 > `vm.navLinks` and the footer's seeded links read. An artist's own label wins.

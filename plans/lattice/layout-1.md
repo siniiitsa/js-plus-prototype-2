@@ -137,7 +137,7 @@ the narrow header was read too):
 **settled (user call, 2026-11-19, session 0, option A): every standing removal holds for Lattice.** The frame's
 wordmark + rule, inline links, `■ MANCHESTER, UK · DJ · LIVE ACT` kicker line, bio `KM / BIO` and reference line,
 and the removed eyebrows are **not drawn**; a `[ 00N ] ——— LABEL` eyebrow is drawn only where a seeded, uncased,
-drop-when-emptied `FIELDS` field already exists for it. Evidence read first: at 768 the bar is wordmark + rule,
+drop-when-emptied `FIELDS` field already exists for it. *[Reversed 2026-12-03 for layout 1 by QA, JP-237 … JP-244 ([`qa-fixes.md`](./qa-fixes.md)): all of it is drawn.]* Evidence read first: at 768 the bar is wordmark + rule,
 a bracket `BOOK NOW →` and a hamburger; at 390 wordmark + rule and a hamburger (no Book Now); the dotted disc top-right, a
 rounded avatar card with a white hairline, the kicker line, a two-line title and six square chips are common to both.
 Lattice's header is therefore the hamburger-and-Book-Now bar at every width, like every other template.
@@ -632,7 +632,7 @@ a new composition that reuses `Title`, `Photo` and `fitSz` and draws its own dis
 - A `#111` ground with a warm radial glow at the lower right (`onScheme[1].activeBg` at 14%), the photograph at .55 in a wrapper,
   `SCRIM.lattice` (`#111` .55 → .15 at 40% → .9) and the dot field. Block means against the frame agree to 1–3 counts of 255 in
   the middle rows at all three widths.
-- **The bar** is the hamburger on the left and a bracket-cornered Book Now on the right (`BracketButton`: mono caps label and
+- **The bar** is the hamburger on the left and a bracket-cornered Book Now on the right *[Reversed 2026-12-03: JP-237 · JP-238 · JP-240 draw the frames’ wordmark and links, put the button on the right and take the 5.7 px drop out.]* (`BracketButton`: mono caps label and
   arrow between four 9 × 9 corner marks, 130 × 44; `LatticeBurger`: three 2px bars 20 wide in a 46 box whose ink starts 13 in).
   The frame's tablet and mobile masters put the hamburger on the *right* and keep a wordmark with a rule; the standing
   header-nav removals win (hamburger left, no wordmark). **The desktop bar stands 5.7 canvas px lower than the frame's (a call for the user to confirm)**
@@ -659,7 +659,7 @@ a new composition that reuses `Title`, `Photo` and `fitSz` and draws its own dis
 Measured at layout 1 with `limits.mjs --check`: `title` 80, `cta1` 16 and the chip text 22 hold at all three widths.
 `align: centre` renders at all three widths (the card stands over the name at 390; at 768 it stays left and the name column
 centres its text), and `badgeMode: hidden` removes the disc.
-`INLINE_OFF`: `Lattice.{0..3}.header.kicker` and `.location`. Caps for the card-2 and card-3 fields (`heroCta`, `faceTitle`, `faceBody`, `cardLine`, `badgeText` at 4) are Pop's / Lime's, **not
+`INLINE_OFF`: `Lattice.{0..3}.header.kicker` and `.location`. *[Reversed 2026-12-03 for layout 1: JP-239 draws the line, and the two `Lattice.0` rows are gone.]* Caps for the card-2 and card-3 fields (`heroCta`, `faceTitle`, `faceBody`, `cardLine`, `badgeText` at 4) are Pop's / Lime's, **not
 measured for Lattice** (owed to the layout 2, 3 and 4 passes).
 
 **The four cards.** Layouts 2–4 render `HeaderV1`–`V3` in Lattice tokens and are legible at all three widths: no Lattice frame
@@ -705,7 +705,7 @@ Lattice at design 0). Every number is the frame's (desktop x 0.82 through `u`; 7
   to one word a line at 1440 in a 431 flank. This is a call for the user to confirm: any typed head now does the same, so "A B C D E F G H
   I J K" (21 characters) stacks eleven high and grows the row. Fitted to its flank (`vm.titleWordEms`, set for Lattice's bio only, with
   the +0.004em): a 21-letter word sets at 38% at 1440 and 49% at 390. `containerType: inline-size` on the flank, `100cqi` as Lime's.
-- **Removed copy and what it left.** `KM / BIO` and `[ 001 ] --- STRUCTURE · BIO_01` are not drawn (user call, section 0). At 1440 the
+- **Removed copy and what it left.** `KM / BIO` and `[ 001 ] --- STRUCTURE · BIO_01` are not drawn (user call, section 0). *[Reversed 2026-12-03: JP-241 draws both, the flank padding is gone, and the heights are the frames’ (630.55 / 939.17 / 1050.06).]* At 1440 the
   head keeps the frame's seat (top 221.05, 227.16 on the canvas, proved) by padding the flank with the two rows' heights (32.77 above, 14.38
   below) round a centred head. 768 and 390 stack the heading, a 36 / 28 gap, then the body: **892 and 1003 tall against the frames' 939
   and 1050**, the removed rows' height (47) shorter.
@@ -762,14 +762,14 @@ pill is `BracketButton` with a new `ext` arm (`extLink`: a picture on the canvas
 106.13 / 77 / 58 with the bio's content insets, and a 98 top at 390 (below).
 
 **Calls for the user to confirm.**
-1. **The marked row is the card's track, not the frame's.** The frame marks row 02, prints `02 / 05` and names *Night Rain*, which is not in its list.
+1. **The marked row is the card's track, not the frame's.** *[Reversed 2026-12-03 in part: JP-245 cues track 02 on the seeded list (`02 / 05`).]* The frame marks row 02, prints `02 / 05` and names *Night Rain*, which is not in its list.
    The card names the cued track (`at`), so the marked ground and filled square sit on row `at` (layout 4's tile seat): the canvas draws row 1 and
    `01 / 05`. Pause shows on the marked row and the centre square only while `playing`.
 2. **Two literals and a derived position.** `Now playing` is the frame's label with no field (JP-071's unreported-sibling rule); `0N / 0M` is derived from
    `at` and the list length, `00 / 00` empty. Neither is the removed `5 / 5 Featured`; say if it should go.
-3. **The meter's playhead is live-only.** The frame draws all 48 bars in one ink; live, the played share is lit and the rest dim to .3 (so the idle
+3. **The meter's playhead is live-only.** *[Reversed 2026-12-03 in part: the idle published meter is all lit until a track is chosen (JP-245).]* The frame draws all 48 bars in one ink; live, the played share is lit and the rest dim to .3 (so the idle
    published player starts dim), and the canvas keeps the frame's all-lit picture.
-4. **Heights.** The eyebrow row is removed, so the section is 832 / 1362 / 1376 drawn against the frame's 1057 / 1404 / 1422 (42 / 42 / 46 shorter). The 390
+4. **Heights.** The eyebrow row is removed, *[Reversed 2026-12-03: JP-242 draws the eyebrow and counter, the 390 pad is 58 again (866.84 / 1404.36 / 1422.39).]* so the section is 832 / 1362 / 1376 drawn against the frame's 1057 / 1404 / 1422 (42 / 42 / 46 shorter). The 390
    master's head box starts 40 down (import artefact; its eyebrow is at y 98), so the head takes the eyebrow's seat there, top 98, with the frame's 50
    to the list.
 5. **The card title wraps** where the frame's *Night Rain* never did: the seeded `Manchester at 3am` is 315 in a 308 box at 390 (310 in 305.5 at 1440),
@@ -808,12 +808,12 @@ and a `+` / `×` in a 24 box; the open row is filled ink. Right: the back link a
 78.72 / 77 / 58 top and foot, the bio's content insets. No glow, no dots, no seam: Scheme 2's `#F2F2F2`.
 
 **Calls for the user to confirm** (the frame and a standing rule, or the frame and the data, disagree):
-1. **The viewer opens on slot 2, not the shared `galActive()` slot 3.** The frame's viewer is the third tile's photograph (the portrait) and prints `02`; Lime's seed is the fourth. Slot 2 keeps the frame's picture; nothing outside the block reads it (grepped `EncoreBuilder.jsx`, `data.js`, `scripts/`).
-2. **The caption is `IMG_0N`.** The frame's `IMG_02 · Club night`: "Club night" has no field and would be wrong on six of seven photographs, so it is dropped; `IMG_0N` is derived from the viewer's slot.
-3. **The counter and the progress line follow the data.** The canvas draws `03 — 07` with a 3/7 segment where the frame draws `02 — 15` and 2/15 (a count the page does not have).
+1. **The viewer opens on slot 2, not the shared `galActive()` slot 3.** *[Reversed 2026-12-03: JP-246 opens on the second slot, with gallery slots two and three swapped.]* The frame's viewer is the third tile's photograph (the portrait) and prints `02`; Lime's seed is the fourth. Slot 2 keeps the frame's picture; nothing outside the block reads it (grepped `EncoreBuilder.jsx`, `data.js`, `scripts/`).
+2. **The caption is `IMG_0N`.** *[Reversed 2026-12-03 for the resting slot: the new `openCaption` field seeds *Club night* (JP-246).]* The frame's `IMG_02 · Club night`: "Club night" has no field and would be wrong on six of seven photographs, so it is dropped; `IMG_0N` is derived from the viewer's slot.
+3. **The counter and the progress line follow the data.** *[Reversed 2026-12-03 in its numbers only: the canvas now draws `02 — 07` (JP-246).]* The canvas draws `03 — 07` with a 3/7 segment where the frame draws `02 — 15` and 2/15 (a count the page does not have).
 4. **The pick ring is live-only.** The frame marks no tile, so the canvas and the first paint mark none; a visitor's own pick rings its tile in 3px of Scheme 7's orange, inside.
-5. **`[ 003 ] ——— KICKER` is a literal around a typed kicker.** Seeded empty, so not drawn (call 1 holds); typed, the `[ 003 ]` and rule come with it. At desktop its seat is kept empty so the columns stand where the frame's do.
-6. **Heights.** Desktop keeps the frame's 923 x 0.82 = 756.84 (the eyebrow's seat held). 768 and 390 follow the *render* with the eyebrow row removed: 1391.8 and 973.7 against the masters' 1438 and 1020 (46.4 shorter each). No master's head box was offset here (unlike the media's 390).
+5. **`[ 003 ] ——— KICKER` is a literal around a typed kicker.** *[Reversed 2026-12-03: JP-243 seeds *Media* and computes the number; `kicker` is capped at 25, and the artist’s name stands over the credit (JP-244).]* Seeded empty, so not drawn (call 1 holds); typed, the `[ 003 ]` and rule come with it. At desktop its seat is kept empty so the columns stand where the frame's do.
+6. **Heights.** Desktop keeps the frame's 923 x 0.82 = 756.84 (the eyebrow's seat held). *[Reversed 2026-12-03 narrow: with the eyebrow drawn, 1438.14 / 1020.06.]* 768 and 390 follow the *render* with the eyebrow row removed: 1391.8 and 973.7 against the masters' 1438 and 1020 (46.4 shorter each). No master's head box was offset here (unlike the media's 390).
 7. **`sourceLabel` prints at every width** (the rows are full-width at 768 and 390, where Lime's are icon tiles), so its cap is the narrow reading, 25. The panel's hint still says "on desktop only" (it is template-wide copy); `notes/gallery.md` says otherwise for Lattice.
 
 **Fields and caps.** `FIELDS.gallery` layout 1 reads `heading`, `kicker`, `railLabel`, `backLabel`, `sourceLabel`, `images` and the three addresses. `limits.mjs gallery --themes=5 --designs=0`: `kicker` 41, `sourceLabel` 25 (62 / 69 / 25), `railLabel` 45,
@@ -843,7 +843,7 @@ width. `vm.pad`: 113.6 / 116.77 / 58 top and foot, the bio's content insets. The
 `gradientTransform`s reduce to (no `url(`).
 
 **Calls for the user to confirm.**
-1. **The `[ 004 ] ——— REPERTOIRE` eyebrow is not drawn** (call 1 holds: no field, no seeded label). The section is 42.4 shorter for it, and 78 shorter again while no pager is drawn.
+1. **The `[ 004 ] ——— REPERTOIRE` eyebrow is not drawn** (call 1 holds: no field, no seeded label). *[Reversed 2026-12-03: JP-243 draws it; the section is now short by the pager’s seat alone (810.84 / 989.02 / 1476.58).]* The section is 42.4 shorter for it, and 78 shorter again while no pager is drawn.
 2. **Twelve songs a page at every width, for Lattice alone.** The frames draw twelve at 768 (two columns of six) and at 390 (one of twelve), where every other template's narrow page is six
    (`perPage`, `columns`: a Lattice arm each). With the seeded twelve the section is one page, so **no pager is drawn** at any width (the frames show 240 songs and 20 pages); no seat is held for it.
    Past twelve it stands where the frame's does (proved with 240 songs).
@@ -887,10 +887,10 @@ the **glow is the art box's own `radial-gradient`**. A mask rather than a backgr
 (the mask is a CSS mask, the glow a gradient).
 
 **Calls for the user to confirm.**
-1. **The `[ 005 ] ——— SHOWS / COVERAGE` eyebrow is not drawn** (call 1 holds). The section is shorter for it, and for the pager's seat (call 5): 937 at 1440 (frame 983, less the eyebrow's 46), 1243 at 768 (frame 1351) and 1220 at 390 (frame 1454, whose long venues also wrap beside the pill).
+1. **The `[ 005 ] ——— SHOWS / COVERAGE` eyebrow is not drawn** (call 1 holds). *[Reversed 2026-12-03: JP-243 draws it (806.56 / 1289.48 / 1299.45).]* The section is shorter for it, and for the pager's seat (call 5): 937 at 1440 (frame 983, less the eyebrow's 46), 1243 at 768 (frame 1351) and 1220 at 390 (frame 1454, whose long venues also wrap beside the pill).
 2. **The picture is the dotted art, not the real map.** The frames draw no tiles; `RealMap` is not mounted for Lattice, so the Photon town lookup stays the panel's alone and `s.mapGeo` is unused here.
-3. **`SOLD OUT` is not drawn** (no field; JP-045 forbids an affordance with no state behind it). The `TICKETS` pill shows only on a gig with a tickets link.
-4. **The radius line reads `120 MILE RADIUS`** (`vm.mapRadius`, from the picker's miles); the frames' `12 MILE RADIUS` is a typo against their own `R = 120 MI`. The place under the marker is the header's town (`MANCHESTER, UK`; the frames say `MANCHESTER`).
+3. **`SOLD OUT` is not drawn** (no field; JP-045 forbids an affordance with no state behind it). *[Reversed 2026-12-03: JP-247 draws the pill over `soldLabel` and each gig’s tick; `venue` is capped at 21, `city` and `time` at 14.]* The `TICKETS` pill shows only on a gig with a tickets link.
+4. **The radius line reads `120 MILE RADIUS`** (`vm.mapRadius`, from the picker's miles); the frames' `12 MILE RADIUS` is a typo against their own `R = 120 MI`. *[Reversed 2026-12-03 for the marker alone: it prints the town, `Manchester` (JP-249); the radius line stands.]* The place under the marker is the header's town (`MANCHESTER, UK`; the frames say `MANCHESTER`).
 5. **No pager over one page.** The frames draw `01 02 03` under five rows; the seeded five gigs are one page, so none is drawn and no seat is held. It stands as the frame's from six gigs.
 6. **A lit row is drawn when live** (the pairing's look: ink under paper, bled 12 either side); the frames have none.
 7. **The panel's rows are the frame's five at 68.5 pitch narrow**; at 390 the city · time line wraps under a long venue beside a tickets pill (the frame's own wrap).
@@ -926,9 +926,9 @@ in `EncoreBuilder.jsx` after Pop's inset block. The glow is the root's own `radi
 in the block** (the halo is a `boxShadow`, the glow a gradient on the root). The head boxes carry no import artefact here: heights are the render's, the frame's boxes agree (heading 180 / 144 / 160 = 3 / 3 / 4 lines).
 
 **Calls for the user to confirm.**
-1. **No chip is lit at rest.** The frames light *Solo* over all three cards; JP-089 stands (a lit chip that filters nothing misleads on the published page). A press lights a tab teal and filters; a press on the lit tab clears it.
-2. **The `[ 006 ] ——— PRICING` eyebrow is not drawn** (call 1 holds: no field). The section is 812.2 / 1529.2 / 2064.4 tall drawn against the frames' 846.2 (1032 x 0.82) / 1571.6 / 2106.8: the eyebrow's 42.4 shorter, 34.8 on desktop.
-3. **The unit prints as stored, `/EVENT`,** where the frame prints `/ EVENT`. Printing `/ ` and `vm.tierKind` is layout 4's route and would need a `Lattice.0.pricing.unit` ledger row; the stored text keeps the slot a hit.
+1. **No chip is lit at rest.** *[Reversed 2026-12-03: JP-248 rests the seeded page on *Solo*.]* The frames light *Solo* over all three cards; JP-089 stands (a lit chip that filters nothing misleads on the published page). A press lights a tab teal and filters; a press on the lit tab clears it.
+2. **The `[ 006 ] ——— PRICING` eyebrow is not drawn** (call 1 holds: no field). *[Reversed 2026-12-03: JP-243 draws it (845.94 / 1571.58 / 2106.77).]* The section is 812.2 / 1529.2 / 2064.4 tall drawn against the frames' 846.2 (1032 x 0.82) / 1571.6 / 2106.8: the eyebrow's 42.4 shorter, 34.8 on desktop.
+3. **The unit prints as stored, `/EVENT`,** where the frame prints `/ EVENT`. *[Reversed 2026-12-03: the seed is `/ event` (JP-249).]* Printing `/ ` and `vm.tierKind` is layout 4's route and would need a `Lattice.0.pricing.unit` ledger row; the stored text keeps the slot a hit.
 4. **Seats follow the package, not the rendered position.** Package *n* is dark / orange / teal by `n % 3` and numbered `[ 0(n+1) ]`; the filter hides cards without recolouring or renumbering the rest (Retro's whole-list rule; Lime's and Pop's
    seats move with the rendered index). A fourth package starts the colours again.
 5. **The price is one run in the display face.** The frame has only `£450`-shaped prices; a range's second half sets at the numeral's size and wraps at its spaces (cap 9: `£475 — £1,450` reads `£475 —…`), where layouts 1-3
@@ -975,7 +975,7 @@ draw five rows (June 2025), no booked or past day, and nothing the seam's counts
 
 **Calls for the user to confirm.**
 1. **The `[ 007 ] --- AVAILABILITY` eyebrow is drawn, because `heading` is that word's seat** (seeded *Availability*, uncased, dropped when emptied; call 1's rule). `sectionVm`'s "Book Now" seed for the family's layout 1 is gated
-   `&& !vm.lattice` so the canvas and the panel agree (`fieldSeed` already read `limeTreeTheme`, which excludes Lattice). **The `[ 007 ]` is a literal** and does not follow the section's place on the page; the rule and the
+   `&& !vm.lattice` so the canvas and the panel agree (`fieldSeed` already read `limeTreeTheme`, which excludes Lattice). **The `[ 007 ]` is a literal** and does not follow the section's place on the page; *[Reversed 2026-12-03: the number is the page’s count (JP-243).]* the rule and the
    numeral go with an emptied heading, the seat is kept.
 2. **Continue is `cta`, and it reverses JP-088 for Lattice.** The frame draws a button where JP-088 removed the family's pill (its reason, *no frame draws it*, no longer holds); `cta` is seeded `Continue` for Lattice's layout 1
    (`CAL_CTA_LATTICE`, `vm.calCta` and `fieldSeed`; layout 4's wizard keeps `CAL_SEND_4`). Live it is an `<a href="#form">` (`calBookTo`) **whether or not a day is cued** (Retro's pill rule), a picture on the canvas, and an
@@ -1030,7 +1030,7 @@ boxes in a 1px full-ink ring under orange mono labels, paired two to a row (18 a
 clips it at 48 (the card is 496.55 = 2 + 494.55), so the height follows the *render* (48 at every width); the fieldset box is 8 short of its content at 768 and 390 (below).
 
 **Calls for the user to confirm.**
-1. **The placeholders print as seeded** (`dd / mm / yyyy`, `approx.`) where the frames type `DD / MM / YYYY` and `Approx.`: a case difference. A Lattice seed would fork `FORM_FIELDS` and `EditPanel`'s `formFieldsVal`; not done.
+1. **The placeholders print as seeded** (`dd / mm / yyyy`, `approx.`) where the frames type `DD / MM / YYYY` and `Approx.`: a case difference. A Lattice seed would fork `FORM_FIELDS` and `EditPanel`'s `formFieldsVal`; not done. *[Reversed 2026-12-03: done, JP-249.]*
 2. **The role line prints the header's kicker** (`DJ · Live Act`) where the frames type `DJ · LIVE BAND`: the artist's copy (`IDENTITY_READS.kicker.form` read `[0, 1]` already).
 3. **The list's rules and the avatar row stop at 382.688 (x .82) at 1440,** as the render draws them, and the head sets in 419, although the panel's content box is 421 (the masters' own boxes, from a narrower layout);
    stacked they take the column.
@@ -1085,8 +1085,8 @@ holds the frame's 730 band and centres the card in it: the section is 598.6 / 73
 **`titleWordEms`'s Lattice list does not gain `testimonials`:** layout 1 prints no heading (the quote is fitted per review through `wordEms`).
 
 **Calls for the user to confirm.**
-1. **`[ 009 ]` is a literal,** drawn only with a `when`; it does not count sections.
-2. **The seeded quotes print straight `"`,** where the frame sets `“ ”`: the seed is shared by every template and the stored copy is the artist's.
+1. **`[ 009 ]` is a literal,** drawn only with a `when`; it does not count sections. *[Reversed 2026-12-03: it is the page’s count (JP-243).]*
+2. **The seeded quotes print straight `"`,** where the frame sets `“ ”`: the seed is shared by every template and the stored copy is the artist's. *[Reversed 2026-12-03: Lattice seeds curly quotes (JP-249).]*
 3. **The chips repeat the byline,** as the frame draws them; an emptied name or role drops its label and its chip, and both drop the caption and its rule.
 4. **The padding is chosen** (the frames state only a card centred in 730), and the card keeps its width at one review (the arrows' tracks held).
 5. **A long review grows the section past 730** (190 characters: 796 / 824 / 1133 tall), centred in its pads; the 730 is a floor, not a clamp.
@@ -1141,7 +1141,7 @@ beside `FOOTER_CREDIT` at the right. **Glow:** the root's own `radial-gradient(e
 1. **The links read row by row from the flat list,** where the standing rule (and the panel's hint) halves them into two columns in order. The frame's DOM order is `FOOTER_LINKS`' own, laid in a 2-column grid; the halved columns would draw *About, Top Tracks, Media, Repertoire* down the left where the frame draws
    *About, Media, Shows, Enquiries*. Only Lattice reads `footerLinks`; every other template keeps `footerCols`. `FIELDS.footer.links.hint` is now `{ '*': …, Lattice: … }` (`EditPanel` reads the template's), so Lattice's hint says "two to a row, read across and then down".
 2. **The wordmark row is drawn** (the nine-dot mark, the artist's name, a rule), though call 1 of session 0 removed the *header's* wordmark. It is the footer's own element in every template (its text is `s.brand`, no field), and the standing removals name the header, the bio and the eyebrows. Say so if the removal was meant to reach it.
-3. **The seeded `Shows/Coverage`** (`navLabel('map')`, shared with the header's nav) prints where the frame draws *Shows*: the label is the artist's copy, so it is not forked (the last differing block in the 768 and 390 pixel diffs).
+3. **The seeded `Shows/Coverage`** (`navLabel('map')`, shared with the header's nav) prints where the frame draws *Shows*: the label is the artist's copy, so it is not forked (the last differing block in the 768 and 390 pixel diffs). *[Reversed 2026-12-03: Lattice’s menu and footer say *Shows* (JP-249).]*
 4. **The left block's right border is drawn as rendered** at 768 and 390, where it stands at the stacked block's right edge over the links: it looks like an import leftover of the desktop's column rule, and the frame draws it.
 5. **The statement's 11em measure is chosen,** not read (the masters set three hand-broken lines in a 747.875 box; the seed has one break). It folds the seed into the frame's three lines at every width.
 6. **The disc is not drawn at 390** (the master has none), so the footer's `showBadge` (*Seal*, Show / Hide) changes nothing there, as the bio's. It does not spin; the three-state `badgeMode` is the header's and the bio's, not the footer's.
@@ -1199,8 +1199,13 @@ orange (a straight edge, drawn by neither) and the page gutter at 1440+ (the bot
 ### Open calls — everything the pass hands the user, in one place (collected 2026-11-20)
 
 Each is the section's own numbered list in *Settled in section N*; the decision is the user's and none blocks the merge.
+**Many were answered by QA's tickets JP-237 … JP-249 (2026-12-03, [`qa-fixes.md`](./qa-fixes.md)) and are reversed:** (a), (b)
+and (c) below whole; in (d) the `SOLD OUT` pill and the town under the marker; media's cued row, idle meter, eyebrow, counter
+and heights; the gallery's opening slot, caption, `[ 003 ]`, name and heights; the repertoire's, map's and pricing's eyebrows;
+pricing's resting chip and unit; the calendar's literal `[ 007 ]`; the form's placeholders; the testimonials' literal `[ 009 ]`
+and straight quotes; the footer's `Shows/Coverage`. Each is marked *reversed 2026-12-03* in its section.
 
-**Standing-rule calls (the frame lost, or the rule was applied to Lattice).** (a) The header is the hamburger and Book Now at every width, the frame's wordmark, inline links and `■ MANCHESTER · DJ` kicker line **not drawn** (session 0, option A, the user's call). (b) **The desktop header bar stands 5.7 canvas px lower than the frame's** so the section toolbar does not cover Book Now (section 1). (c) The `[ 00N ] ——— LABEL` eyebrows are drawn only where a seeded field is the label's seat: the calendar's `[ 007 ] AVAILABILITY`, the gallery's `[ 003 ]` (seeded empty, so not drawn) and the testimonials' `[ 009 ] REVIEWED …` (around `quotes.when`); media's, the repertoire's, the map's and pricing's are not drawn, so those sections stand 34-46 px shorter than the frames. (d) The map's `120 MILE RADIUS` (the frames' `12` is a typo against their own `R = 120 MI`); no `SOLD OUT`; the radius line and place are the picker's and the header's.
+**Standing-rule calls (the frame lost, or the rule was applied to Lattice).** *[(a)–(c) reversed 2026-12-03, and parts of (d): see above.]* (a) The header is the hamburger and Book Now at every width, the frame's wordmark, inline links and `■ MANCHESTER · DJ` kicker line **not drawn** (session 0, option A, the user's call). (b) **The desktop header bar stands 5.7 canvas px lower than the frame's** so the section toolbar does not cover Book Now (section 1). (c) The `[ 00N ] ——— LABEL` eyebrows are drawn only where a seeded field is the label's seat: the calendar's `[ 007 ] AVAILABILITY`, the gallery's `[ 003 ]` (seeded empty, so not drawn) and the testimonials' `[ 009 ] REVIEWED …` (around `quotes.when`); media's, the repertoire's, the map's and pricing's are not drawn, so those sections stand 34-46 px shorter than the frames. (d) The map's `120 MILE RADIUS` (the frames' `12` is a typo against their own `R = 120 MI`); no `SOLD OUT`; the radius line and place are the picker's and the header's.
 **Per section, as numbered there.** Header: the bar's 5.7 px (b). Bio: the head sets one word a line at 1440 and 390 and fits to its flank (`titleWordEms`), and the 768 / 390 heights (892 / 1003) with the two rows removed. Media (5): the marked row is the cued track, not the frame's row 02; `Now playing` and `0N / 0M` are literals / derived; the meter's playhead is live-only; the heights 42 / 42 / 46 short; the card title wraps. Gallery (7): the viewer opens on slot 2; the caption is `IMG_0N`; the counter follows the data; the pick ring is live-only; `[ 003 ]` is a literal around a typed kicker; the heights; `sourceLabel` prints at every width (cap 25). Repertoire (5): no eyebrow; **twelve songs a page at every width for Lattice alone**; the pager keeps four numerals; 768's *September* is not squeezed; the seeded twelfth song is *Valerie*. Map (7): see (d); the picture is the dotted art, not `RealMap`; no pager over one page; a lit row when live; the panel's rows. Pricing (9): **no chip is lit at rest** (JP-089 stands against the frames' lit *Solo*); the unit prints as stored `/EVENT`; seats follow the package, not the rendered position; the price is one display run; `[ 0N ]` is derived; the cards are 520 tall at least; `tiers.price.num` 7; the Book bar is a plain rectangle. Calendar (8): `[ 007 ]` is a literal; **Continue is `cta` and reverses JP-088 for Lattice**; a booked / past day is the family's (.38, no strike); the 390 master's border is not drawn; the art box is pinned to five rows; `cta` is capped at 12; `image` no longer reaches layout 1; the numerals are zero-padded in the block. Form (9): the placeholders print as seeded (a case difference); the role line is the header's kicker; the list's rules stop at 382.688; the message label's gap at 768 / 390; the chip starts at 0; **a refused box is 2px of the label's orange**; `button` is capped at 35; the card is 1099.7 wide where the frame's is 1102.1; the sent state swaps the form half only. Testimonials (7): `[ 009 ]` is a literal; the seed's straight quotes; the chips repeat the byline; the padding is chosen; a long review grows the section past 730; `when` is capped at 21; `who` / `role` at 35 and wrap. **Footer (8):** the links read row by row (the hint is Lattice's), the wordmark row is drawn though the header's is not, `Shows/Coverage` prints where the frame draws *Shows*, the left block's right border is drawn at 768 and 390, the statement's 11em measure is chosen, no disc at 390 (so `showBadge` changes nothing there) and no spin, the 36 / 28 block gaps, the credit stays a literal.
 **Found by the sweep.** (e) **The page gutter** (`vm.pageBg`, `documentElement`, the picker's dots) is Scheme 1's `#DADADA` while most sections stand on `#111`: invisible at 1300 / 1600 / 1920, seen only on an overscroll above the hero and below the footer; **decided, 2026-11-20 (user): the page ground is `#111`** (`THEMES[5].pageGround`, `pageGroundOf()` in `EncoreBuilder.jsx`; the published `documentElement` measured `rgb(17, 17, 17)` at 1300 / 1600 / 1920 with the bio and the map still `#DADADA`; two-build digest of the old root file against the rebuild: 0 of 19 files differ, themes 0-5 alike, the digest reading section roots only). (f) **The size**: `index.html` is 13.03 MB (+1.10 MB). (g) **Layouts 2-4 are placeholders**, so: 101 caps fail at their cap there (the keys, by layout and section, are in *Learned on session 12*: bio, calendar, form, gallery, header, map, media, pricing, repertoire, testimonials and video), 16 caps still read Pop's row, 39 Lattice array rows carry Pop's number at layouts 2-4 and the dev warning above, until those layouts have frames (open question 2).
 

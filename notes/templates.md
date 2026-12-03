@@ -568,16 +568,15 @@ are the face's `navFace`, upper-cased, with **+0.004em per glyph** added by ever
   header, bio and footer draw it; the map card and the calendar's torus are per-width WebPs (`lattice-map-*`,
   `lattice-calendar-*`) — art, not photography, and never an upload slot.
 - **`BracketButton`** (four 9 × 9 corner marks round a mono caps label and an arrow, 130 × 44) is Book Now, the
-  Soundcloud pill and the footer's pill; `LatticeBurger` is the header's hamburger (a 46 hit area, three 2px bars).
+  Soundcloud pill and the footer's pill. The header's hamburger is `HeadlinerBurger`, the frame's glyph byte for byte.
   The pricing Book bar and the form's and calendar's bars are plain rectangles, as drawn.
 - **Square chips** (3px, `radiusChip`) and 1px hairline boxes (`bw` 1, radius 20 on cards); mono 11–12 labels.
   **Glows** are each root's own percentage `radial-gradient` (60% × 55%, 14% to 0 at 70%): orange behind the
   repertoire and form, teal behind pricing and the footer (the media's is 42% × 38.5% at 85% / 60%, the calendar's torus sits on a teal-at-18% glow of its own), a white 22% `0 0 90` halo round the
   testimonials' card.
-- **The standing removals hold** (session 0, call 1, user, option A): no wordmark, inline links, kicker line,
-  bio initials or reference line, and no `[ 00N ] ——— LABEL` eyebrow except where a seeded, uncased,
-  drop-when-emptied `FIELDS` field already is its seat (the calendar's `heading`, the gallery's `kicker`, the
-  testimonials' `quotes.when`). **The QA fixes reversed it for the hero's line and for every numbered eyebrow** (below).
+- **The standing removals** (session 0, call 1, user, option A: no wordmark, inline links, kicker line, bio initials or
+  reference line, and no `[ 00N ] ——— LABEL` eyebrow without a field as its seat) **were reversed by the QA fixes,
+  2026-12-03** (JP-237 … JP-244, `plans/lattice/qa-fixes.md`): all of it is drawn now (below), at layout 1 alone.
 - **Photography** is four photographs (`lattice-hero`, `-portrait`, `-bio`, `-alt`; 573 KB raw, each a 1536-wide JPEG
   used as the frame's own file), re-cropped for every thumbnail, track cover and avatar. `SEEDS.Lattice` seats them;
   the five track covers go through `rowArt`, which `defaultTrackArt` reads before `ROW_ART`. Video has no frame and
@@ -586,6 +585,23 @@ are the face's `navFace`, upper-cased, with **+0.004em per glyph** added by ever
 
 **The hero is 750 tall at 768 and 390** (`vm.heroH = 750` for a Lattice header off desktop); desktop and the picker's
 aspect are the other templates'. **A header card's `badgeText` seat** is `Lattice: [3]`.
+
+**The header** (JP-237 · JP-238 · JP-240, user call, 2026-12-03; frames `1:308` · `1:8955` · `1:9936`), layout 1 alone,
+the third exception to the header-nav rule after Backline's and Headliner's:
+- **The bar** is the wordmark; at 1440 the artist's links inline, centred between it and Book Now, and no button; at 768
+  and 390 Book Now and the **menu button on the right**. **Book Now stays at 390**, where the frame draws none, and **all
+  nine seeded links** stand where it draws eight (user calls). It stands the frame's 20 from the top at every width
+  (JP-240), so the canvas's section toolbar covers Book Now's words (`INLINE_OFF` `Lattice.0.header.cta1`).
+- **The wordmark** is `LatticeWordmark` (nine-dot mark, the name in mono capitals, a rule), the footer's own row. The
+  name is the header's Title, not a field, and a canvas click on it opens Title.
+- **The fit** is `latticeNavFit` (`data.js`) → `vm.ltNav`, arithmetic on Azeret Mono's one advance. At 1440, in order:
+  the rule shortens; gaps 24 → 16 and clearances 32 → 24; the name sets down to 10; then the links go behind a menu
+  button. Without inline links: the rule shortens or goes, the name sets down to 10, Book Now's padding tightens, the
+  name is cut to a stem of at least four printing characters and `…`, and only then does the pill's label set smaller.
+  The seeded rule is 26.7 of the frame's 64 at 390. A page with no nav section has no button at 1440.
+- **The bar scales down** with a row narrower than the frame's (`min(px, cqw)` in its own container), and never up: the
+  canvas in a 1440 window sets it at 0.92 of the rest of the hero.
+- **The open menu's** Book Now and X stand where the bar's do (`RightMenuRow`), its links on the bar's gutter.
 
 **The hero line** (JP-239, 2026-12-03, reversing the standing removals above for it): layout 1 prints the header's
 `location` and `kicker` over the name, an 8 teal square, the town in ink and the act type in `text/3` orange, 20 apart
