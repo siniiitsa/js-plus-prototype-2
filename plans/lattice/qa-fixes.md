@@ -309,12 +309,13 @@ templates, layouts 1–4, 1440 and 390; Lattice's layout 1 apart) is identical t
 21 content cases (long, wide, Cyrillic, emoji and Japanese names; long and empty button labels; Minimal; two and no nav
 sections) at nine widths from 320 to the 1180 canvas: no overlap, nothing past the row. Published tab: the seed at 12
 widths from 1920 to 320 and seven cases at five: every inline and menu link scrolls to its section, Book Now to the
-form (to pricing on the two-section page; no link where there is no section), the X closes, no console errors; the one sideways scroll is the footer's,
+form (to pricing on the two-section page; no link where there is no section), the X closes, no page errors; the one sideways scroll is the footer's,
 above. Editor: the wordmark clicked at 1440, 768 and (a cut name) on the Mobile tab opens Title; the template card, the
 setup modal and the layout picker draw the bar. `limits.mjs header --themes=5 --designs=0 --check`: 0 failing (`title`
 80, `cta1` 16); `--seeds`: 0 over. `inline-probe --cat header,footer` (1440, 768, `--check`): PASS, 18 slots a width, 0
 dead click, 3 off. `focus-probe --prime --check` on both: PASS, 32 controls a width. `photo-probe --cat header`
-(`--check`, `--blank`, `--drop`): PASS.
+(`--check`, `--blank`, `--drop`): PASS; it lists the header background as `partial` (114 of 138 points open at 1440, 125 of
+135 at 768), the bar's and the hero's type covering the rest.
 
 ## Session 4: the hero line (JP-239)
 
