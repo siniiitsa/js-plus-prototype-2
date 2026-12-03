@@ -570,7 +570,10 @@ left it: layout 1's header (and its fold, `arch` 4), bio, media, gallery, repert
 and footer (also `page=2`) at three widths, and media and gallery at layouts 2–4 (photo addresses). The other eight
 templates are at zero rows.
 
-Published tab, walked from the real app at 1440, 768 and 390 against the frames: no page error and no sideways scroll.
+Published tab, walked from the real app (the working tree's dev server) at 1440, 768 and 390: no page error and no
+sideways scroll. All eleven sections at the three widths, 33 shots, were set beside their frames' screenshots and
+compared by eye at reduced size. What differs is in the QA reply; the one difference no earlier record names is the
+390 row title of track 02, which breaks after `at` where the frame breaks after `Manchester`.
 - The eyebrows read 001 to 007 and 009 at all three widths. With the gallery moved first and the repertoire deleted, the
   canvas and a new publish both read 001 to 006 and 008 (the form takes 007).
 - Section heights are sessions 1–6's. The gallery reads 228 under the canvas at 768 and 390 (1210.14 and 792.06): the
@@ -605,15 +608,15 @@ Open for the user:
 
 | Ticket | Reply |
 |---|---|
-| JP-237 | Fixed: the logo, name and rule, and the links inline on desktop. There are nine links, one per section, where the frame draws eight. A very long name or button label moves the links behind a menu button. |
+| JP-237 | Fixed: the logo, name and rule, and the links inline on desktop. There are nine links, one per section, where the frame draws eight. A very long name or button label first tightens the spacing and shrinks the name, and in the end moves the links behind a menu button. In the editor only, the desktop view draws the bar smaller than the rest of the header (about 92% in a 1440 window, less in a narrower one); the published page matches the frame. |
 | JP-238 | Fixed: the menu button is on the right. By design the phone keeps Book Now, which the frame doesn't draw, so the line beside the name is shorter there. A long button label shrinks that line and the name, and can cut the name with "…". |
-| JP-239 | Fixed: town and act type, both editable. |
+| JP-239 | Fixed: town and act type, both editable, and the phone's photo card now sits where the frame has it. Where the two don't fit on one line, the act type drops under the town. Left empty, a text is not drawn, and with both empty the square goes too. If the town or act type is word for word the same as one of the tags, clicking either of the two in the editor opens nothing; use the side panel. |
 | JP-240 | Fixed: the bar is 20 from the top. One side effect, in the editor only: Book Now's words are edited in the side panel, not by clicking them, because the section toolbar covers them on some screen sizes. |
-| JP-241 | Fixed; both lines are editable. The first is pre-filled *KM bio* and breaks into two lines on desktop and tablet, as in the frames. The number follows the section's place on the page. |
-| JP-242 | Fixed. The count follows the track list; the words are editable. |
-| JP-243 | Fixed. Numbers follow the page, so reordering or deleting sections renumbers them. The enquiry form takes number 008 and shows none, as in the frames. On the booking calendar the words are its Heading: empty it and the line goes. On the testimonials the words are each review's date line, and the section keeps its number even where that is empty. |
+| JP-241 | Fixed; both lines are editable. The first is pre-filled *KM bio* and breaks into two lines on desktop and tablet, as in the frames. The number sits on the bottom line and follows the section's place on the page: empty that line and its number goes, and later sections move up. An empty line keeps its space on desktop only. |
+| JP-242 | Fixed. The count follows the track list; the words are editable. On the phone a count word longer than about nine letters breaks across lines. |
+| JP-243 | Fixed. Numbers follow the page, so reordering or deleting sections renumbers them. The enquiry form takes number 008 and shows none, as in the frames. On the booking calendar the words are its Heading: empty it and the line and its number go. On the testimonials the words are each review's date line, and the section keeps its number even where that is empty. An empty line on the repertoire, map or pricing takes its space with it; the gallery keeps the space on desktop, and the calendar keeps it. |
 | JP-244 | Fixed: the artist's name over *Gallery*. The name is the header's, so it is changed there. A long name or credit drops under *Back to beginning*. |
-| JP-245 | Fixed for the sample list: track 02 is cued. The published timeline reads 00:00 until a track plays. The title is the cued track's; the frame's "Night Rain" is in no track list. |
+| JP-245 | Fixed for the sample list: track 02 is cued. The published timeline reads 00:00 until a track plays, with all its bars lit until a track is chosen. The title is the cued track's; the frame's "Night Rain" is in no track list. |
 | JP-246 | Fixed for the sample photos. The caption is a new field, *Opening photo caption*; it goes if the photo is replaced, unless you typed your own. The counter shows the photos on the page (02 — 07), not the frame's 15. |
 | JP-247 | Fixed: a per-gig *Sold out* setting, on for the first sample gig. |
 | JP-248 | Fixed for the sample packages: *Solo* is lit at rest. |
@@ -621,18 +624,31 @@ Open for the user:
 
 **Where the build differs from the frames, beyond the above**
 - Media: row 02's thumbnail uses the same picture as the player's cover, as the frame's cover does, so rows 01–03 show
-  one picture. *Manchester at 3am* takes two lines on desktop and phone, so the cover there is a little smaller.
+  one picture. *Manchester at 3am* takes two lines in the player on desktop and phone, so the cover there is a little
+  smaller; in the phone's track list it breaks after *at*.
 - Gallery: two thumbnails trade places, so that the open photo is the frame's. The YouTube, Instagram and TikTok rows
-  are published only once they have links.
+  are published only once they have links; until then the section is 228 px shorter than the frame on tablet and phone.
 - Map: the radius is the section's own (120 miles), not the frame's "12 mile radius". Tickets buttons are published only
   on gigs with a link. Five sample gigs make one page, so there is no pager: the section is 62 px shorter than the frame
   on tablet and phone, and on the phone a further 92 px shorter while the gigs have no links.
-- Repertoire: one page of sample songs draws no pager, so the section is 78 px shorter than the frame at every width.
+- Repertoire: the heading counts your list (*12 Songs*, the frame says 240), and the sample list's last song is not the
+  frame's. One page of songs draws no pager, so the section is 78 px shorter than the frame at every width. On tablet
+  *Earth, Wind & Fire* wraps where the frame sets *September* smaller.
+- Calendar: the published page opens on the current month with no day picked; the frame shows June 2025 with the 12th
+  picked.
 - A sold-out gig with a ticket link shows *Sold out*, and its row stays the link.
 - Any of the new labels, left empty, is not drawn.
-- Shorter character limits where new elements take room: gig venue 21, city 14, time 14; *Sold out* label 10.
+- Phones narrower than 390: the header shrinks with the screen, as before, and the new line makes it more crowded. The
+  photo card can run into the dotted disc, and with very long town, act type and tags the last tags can be cut off. With
+  the sample copy no text is cut off down to 320.
+
+**Character limits**
+- New fields: town and act type in the header 37 each (while the page has a bio, its shorter limits apply); the bio's
+  *KM bio* 39 and bottom line 25; the media line 25 and count word 17; the repertoire, map and pricing lines 25; the
+  opening photo caption 15; the *Sold out* label 10.
+- Shorter than before, to make room: the gallery's eyebrow 25 (was 41); gig venue 21 (was 26), city 14 (was 20), time 14
+  (was 15).
 
 All of this is Lattice layout 1 only, with three exceptions: the footer has one design (its part of JP-249), *Shows*
 reads in the menu on every Lattice header layout, and JP-245 and JP-246 moved sample pictures, which the media and
 gallery layouts 2–4 also show.
-
