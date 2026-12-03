@@ -511,6 +511,10 @@ confirm on them) and *Open calls* (the eyebrow items), marked *reversed 2026-12-
 **Not matched, for the QA reply:** the map's `12 mile radius` (ours reads the miles the section holds), the gallery's
 `02 — 15` (ours counts the photos on the page), and the heights above.
 
+**For session 7:** the published tab was opened in neither session 5 nor 6, so the live walk at 1440 / 768 / 390 covers
+both. `limits.mjs media --check` takes `--extra-lines=countLabel`. Session 4's under-390 hero question is still the
+user's.
+
 Checks (final code, but for comments: they were reflowed after the probes and walks, one once more after the digest; the
 build passes on the last of them). Digest,
 nine templates, 1296 renders, one tree at a time: against `008f7bb` 12 differ, Lattice's gallery, repertoire, map and
@@ -524,7 +528,9 @@ dead click, no new ledger row; `focus-probe --prime --check`: PASS, 165 controls
 a package, the calendar heading and a `when` typed as their own section's number, and the credit line typed `Kai Mercer`:
 each number and the name open nothing and each typed node opens its field; with the marks stripped (the control) each
 number opens the typed field, and the Heading and credit boxes land on the derived node (the other four are repeater
-cells, which draw no box). Session 5's leftover click, `featured` in a media heading *Our featured picks.*, opens the
+cells, which draw no box). The credit line is matched by its mark, not its text, so the name opens nothing there with or
+without its own: its click was proved apart, with the gallery heading typed `Kai Mercer` (the name opens nothing;
+stripped, it opens the Heading). Session 5's leftover click, `featured` in a media heading *Our featured picks.*, opens the
 Heading at both widths. Walked: reorder, delete and each eyebrow emptied or blank renumber; the layout picker's thumbnails
 print the page's numbers, the add composer's the frame's, and Preview agrees with the canvas. The published tab was not
 opened: nothing new is live in it (session 7).

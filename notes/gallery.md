@@ -245,7 +245,8 @@ picture. Differences that bind:
 - **The credit is the artist's name over `railLabel`** (JP-244, 2026-12-03, reversing the 2026-11-12 removal of the name for this layout): `s.brand`
   in ink over *Gallery* in `s.text3`, 4 apart, right-aligned beside the back link, inside the frame's 30.4 head row, so the figure still stands 50.4
   down. No new field: the name is the header's Title, so it is `data-markup` (a click on it only selects the section, and a `railLabel` typed as the
-  name boxes the label, not the name; proved in the editor with the mark stripped as the control). **An emptied `railLabel` drops the line alone**,
+  name boxes the label, not the name. Both proved in the editor with the mark stripped as the control: with the heading typed as the name, a
+  click on the stripped name opens the heading; with the credit line typed so, its box lands on the stripped name). **An emptied `railLabel` drops the line alone**,
   the name stays (the field's hint speaks of the line). A pair too wide for the row drops under the back link, still to the right, and moves the
   photograph down by the link's line; a long name wraps there (at 390 a name and labels at their caps add 38.4). The name's cap is
   `IDENTITY_CHARS.gallery.title` Lattice **85** (two lines at 390); the header's own Title box stops at 80, so it never binds in the app.
