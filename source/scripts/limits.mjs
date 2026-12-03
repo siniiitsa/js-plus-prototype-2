@@ -218,11 +218,12 @@ const HEADS = new Set(['heading', 'statement'])
 function seedRows(cat, f, themeName, design) {
   switch (f.type) {
     case 'songs': return D.SONGS
-    // Backline's layout 1 is probed with row 0 ticked sold out (JP-184): its stamp, a pixel wider than a Tickets button, leaves the
-    // narrowest venue column. The tick is stored, since the sample's own default drops once the probe rewrites its venue.
+    // A design that draws Sold out (`sellsOut`: Backline's and Headliner's layout 1, JP-184 · JP-208) is probed with row 0 ticked: its
+    // stamp or pill, wider than a Tickets button, leaves the narrowest venue column. The tick is stored, since the sample's own default
+    // drops once the probe rewrites its venue.
     case 'gigs': {
       const rows = D.gigsSeed(themeName, design)
-      return themeName === 'Backline' && design === 0 ? rows.map((r, i) => (i === 0 ? { ...r, soldOut: true } : r)) : rows
+      return D.sellsOut(themeName, design) ? rows.map((r, i) => (i === 0 ? { ...r, soldOut: true } : r)) : rows
     }
     case 'tiers': return D.tiersSeed(themeName, design)
     case 'quotes': return D.quotesSeed(themeName, design)
@@ -856,7 +857,8 @@ if (flag('seed-list')) {
     for (let d = 0; d < n; d++) for (const f of D.FIELDS[cat]) {
       add(D.fieldSeed({ cat, f, themeName: t.name, design: d, artistName: 'Kai Mercer', email: D.FORM_EMAIL }))
     }
-    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d)])
+    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d), D.quotesSeed(t.name, d), D.formFieldsSeed(t.name, d),
+      D.footerLinksSeed(t.name)])
   }
   add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
     D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.FOOTER_LINKS_PAPERBACK, D.repSetsOf({}), D.TRACKS, D.TRACKS_PAPERBACK, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS, D.TAG_LABELS_PAPERBACK])

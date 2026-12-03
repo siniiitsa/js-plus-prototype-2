@@ -7,7 +7,7 @@ repeat it. What follows is only what a fresh session tends to get wrong.
 
 All source lives in **`source/`**. Two files at the repo root are *not* source:
 
-- **`index.html`** (~16.3 MB — most of it the inlined photography of all nine templates; 16,299,739 bytes after Paperback's QA round 1 of 2026-12-02, 20,613 more than the 16,279,126 Backline's QA round 2 of 2026-11-30 left, itself 26,671 more than the 16,252,455 Backline's release ticket of 2026-11-27 left, itself 3,687 more than the 16,248,768 the header background fix of that day left, 1,634 more than the 16,247,134 the layout-1 repertoire pager fix left, itself 673 more than the 16,246,461 JP-172's held pager on the other eight templates left, itself 936 more than the 16,245,525 the Backline QA fixes of 2026-11-26 left, itself 841 more than the 16,244,684 JP-173 left, itself 240 more than the 16,244,444 JP-171 left, itself 32 more than the 16,244,412 Backline's tear and grain fixes left, itself 756 more than the 16,243,656 its pass left, which was +0.94 MB on the 15.31 MB the Headliner pass left, itself +0.72 MB on the 14.59 MB before it, which was +1.56 MB after the Paperback pass, on the 13.03 MB the Lattice pass left, +1.10 MB) is the generated
+- **`index.html`** (~16.3 MB — most of it the inlined photography of all nine templates; 16,305,342 bytes after Paperback's QA round 1 merged with Headliner's and Backline's QA on `main` (2026-12-03), 20,182 more than the 16,285,160 Headliner's QA fixes of 2026-12-01 left, itself 4,812 fewer than the 16,289,972 Backline's QA round 3 of the same day left (the deleted `headliner-shot-2.jpg` outweighs the new code), itself 10,846 more than the 16,279,126 Backline's QA round 2 of 2026-11-30 left, itself 26,671 more than the 16,252,455 Backline's release ticket of 2026-11-27 left, itself 3,687 more than the 16,248,768 the header background fix of that day left, 1,634 more than the 16,247,134 the layout-1 repertoire pager fix left, itself 673 more than the 16,246,461 JP-172's held pager on the other eight templates left, itself 936 more than the 16,245,525 the Backline QA fixes of 2026-11-26 left, itself 841 more than the 16,244,684 JP-173 left, itself 240 more than the 16,244,444 JP-171 left, itself 32 more than the 16,244,412 Backline's tear and grain fixes left, itself 756 more than the 16,243,656 its pass left, which was +0.94 MB on the 15.31 MB the Headliner pass left, itself +0.72 MB on the 14.59 MB before it, which was +1.56 MB after the Paperback pass, on the 13.03 MB the Lattice pass left, +1.10 MB) is the generated
   single-file build, committed so the demo is
   double-clickable. Never hand-edit it.
 - **`mock-template.html`** (~12 MB, untracked) is a reference artefact.
@@ -49,7 +49,7 @@ The hand-written code is `src/builder/` (`EncoreBuilder.jsx`, `EncoreSection.jsx
 shadcn.
 
 `photos.js` is the only module that imports the files in `src/builder/photos/`. Keep those
-imports out of `data.js` — it is documented as pure, import-free data, and the assets are ~9.4 MB (109 files).
+imports out of `data.js` — it is documented as pure, import-free data, and the assets are ~9.4 MB (108 files).
 
 ## The one architectural rule
 
@@ -76,12 +76,12 @@ frame states 50% (JP-119's retest, user call, 2026-10-12: 3.07:1 where 50% is 2.
 layout-1 form and its footer guest-list box (JP-227) set `--ph: 0.565` on their boxes, the frame's ink at that tint on white (`PAPER_FORM_PH`;
 the label sits above the box, so the placeholder is a hint). Every
 other placeholder is a hint at .45, so a box joins by a call, not by the rule alone: **Headliner's layout-1 repertoire search and form boxes
-draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. Backline's footer guest-list box (JP-190) draws at .45 as well, where its frame states `#757575` on the olive.
+draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
 
 Every section is projected through **`sectionVm()`** into a flat, fully-resolved view-model
 before rendering, so `EncoreSection` does zero colour maths. `sectionVm` takes `themeIdx` as an
 argument rather than reading state, so previews can render a theme that is not the active one.
-The **enquiry form, the calendar's layout-4 wizard and the footer guest lists (Backline's and Paperback's) are the exceptions to "fully-resolved"**:
+The **enquiry form, the calendar's layout-4 wizard and the footer guest lists (Backline's and Headliner's layout 1, and Paperback's) are the exceptions to "fully-resolved"**:
 the form's `vm.formMailto` and `vm.formCheck`, the wizard's `vm.calWizard.dateOf` (JP-052),
 `vm.calMailto` and `vm.calCheck` (JP-053), and the footer's `vm.footMailto` (JP-190; JP-227 gave Paperback's layout 1 the same key), are *closures*, not values, because their inputs are
 the visitor's keystrokes and `sectionVm` never sees those. Everything else about them — the
@@ -89,8 +89,12 @@ address, the labels, the casing, the date parse and the booked and past tests �
 `sectionVm`, so `EncoreSection` hands over indexes and raw strings and composes nothing. They are
 the only function-valued keys on the whole view-model.
 
-**Three inputs name the rest of the page**, because a few seams are drawn against a neighbour that
-may or may not stand there. `page` is the header's design (the footer's seat, below). `above` and
+**Four inputs name the rest of the page**, because a few seams are drawn against a neighbour that
+may or may not stand there, and one number counts the sections. The fourth is **`secNo`** (JP-196),
+Backline layout 1's section-eyebrow number: the canvas, `PublishedPage` and the edit panel's
+`LayoutPicker` pass `eyebrowNo(sections, i, themeName)` (`data.js`), and a caller with no page gets
+the frame's own number for the category (`notes/templates.md`, *Backline*, *The section eyebrows*).
+**A new `sectionVm` caller that has the page's array passes it.** Of the other three, `page` is the header's design (the footer's seat, below). `above` and
 `below` are the *categories* of the sections either side (`plans/video.md`, session 3): the canvas
 and `PublishedPage`, the two callers that hold the page's array, pass `arr[i - 1]?.cat` and
 `arr[i + 1]?.cat`, and `sectionVm` folds them into booleans, `vm.videoAbove` / `vm.videoBelow` and
@@ -170,8 +174,13 @@ mutated through a single `patch()` helper.
   rail; layout 3 no location. `FIELDS.header` `kicker` / `location` / `subtitle` / `cta2` therefore read
   only Retro's layouts 3, 5 and 6 (`in: { Retro: […], '*': [] }`; a template an `in` object does not name
   *reads* the field), the shared ones still hosted by the bio, calendar and form, with `INLINE_OFF` rows for
-  every design that stopped drawing them. **Backline's layout 1 is the one exception** (JP-176, user call,
-  2026-11-27): it prints both beside its polaroid, so `kicker` and `location` carry `Backline: [0]`. **Paperback's layout 1 gains one line of its own**
+  every design that stopped drawing them. **Backline's and Headliner's layout 1 are the exceptions, twice over.** Both print the act type
+  and town (JP-176, 2026-11-27; JP-202, 2026-12-01), so `kicker` and `location` carry a `[0]` row for each, and Headliner's also reads
+  `subtitle`, as the small line under its own `tagline` (JP-199). **And each bar matches its frames** (JP-193 · JP-194, 2026-11-30;
+  JP-200 · JP-201, 2026-12-01; user calls): the name as a wordmark (Headliner's beside a red square of its initials), the links inline at
+  desktop, and the menu button **on the right**, after Book Now, at 768 and 390 (and at desktop where the links don't fit); the open
+  menu's X is on the right too. Each fit is arithmetic in `data.js` (`backlineNavFit` → `vm.blNav`, `headlinerNavFit` → `vm.hlNav`;
+  `notes/templates.md`, *Backline* and *Headliner*, *The header*). **Paperback's layout 1 gains one line of its own**
   (JP-214, QA round 1, user call, 2026-12-02): the script note `bookingNote` (seeded `Booking 2026`, at 1440 and 768) beside the photo card, a field
   of its own with `in: { Paperback: [0], '*': [] }`, and its vinyl rings `badgeText` seeded with the frame's words at 768 alone (JP-213). `navModeDefault` is *Follow my sections* at every layout (Minimal
   stays pickable), and `vm.navFits` / `vm.navNameFit` are gone. **The badge has three states**: the header's
@@ -206,8 +215,10 @@ mutated through a single `patch()` helper.
   ring all hold the artist's name. So `findFieldNode` collects every minimal match and the
   field's `key` (carried in `focusF`, so the box-following layout effect and the scroll pick the
   same node) ranks them: `title` the largest type, `badgeText` the match inside an svg,
-  `releaseFormat` the match that is the value alone (Backline's `LP` is also a word of the ticket's top line), any other
-  key the first in document order. **The node a canvas click opened the inline editor on
+  `releaseFormat` the match that is the value alone (Backline's `LP` is also a word of the ticket's top line), as `soldLabel`,
+  `kicker` and `location` (a bare `DJ` is also a word of Headliner's tagline, which stands first; JP-199), any other
+  key the first in document order. A node composed of a copy and a markup child (the media counter, JP-198 and JP-205) is
+  ranked first for `countLabel`, and for any other key only when it is the one match. **The node a canvas click opened the inline editor on
   (`inlineNode`) is the box's only while that editor is open on that field** (JP-165): it is dropped when the
   editor closes and when a panel field takes the focus, or every later panel field of the section was
   boxed on the last canvas click. `scripts/focus-probe.mjs --prime --check` proves it (it clicks canvas copy,
@@ -249,7 +260,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   exceptions are the ones the probe skips or the audit shows as noise: a node under another element (the media fan's back
   cards), vertical type (Retro layout 2's `Manchester, UK` rail, the gallery's `Gallery` wordmark) and markup that is not the
   field's copy (`·`, a song's row number). Pass 20 found the kicker dead on one of two nodes and fixed it with an
-  `INLINE_LINES` row, not a ledger row. **Lattice layout 1 passed whole at the end of its pass** (2026-11-20, 1440 and 768: 148 slots hit, 0 WRONG, 0 UNREACHED, 0 dead click, 39 slots ledgered off at each width). **Paperback passed at layouts 1–4** (session 12, 2026-11-21/22: 143–154 slots hit per page and width, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / UNLEDGERED, no dead click); **layout 1 passed whole again after QA round 1** (session 7, 2026-12-02, 1440 and 768: 160 and 158 slots hit, 0 failing, 0 dead click, 51 off and 16 paged at each width; the two *not drawn* at 768 are `bio.meNote` and `map.turfLabel`, 1440 alone by design); layouts 2–4 ride the `INLINE_OFF` rows written for the other templates' designs (`inlineRule` falls from `Paperback.<design>.` to `Paperback.*.`, `*.<design>.`, `*.*.`), so the `Paperback.*` rows are few (the sections' own, written as each passed; session 12 added none). **Headliner layout 1 passed section by section** (`--cat <cat>`, 1440 and 768, 2026-11-23/24, each ending `inline-probe: PASS`, no dead click), with five ledger rows only: `Headliner.0.header.kicker` and `.location` (not drawn), `.media.tracks.sub`, `.repertoire.songs.length` and `.calendar.prompt`. **Backline layout 1 passed section by section and then whole** (2026-11-25, 1440 and 768: 144 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, 16 paged and 45 off at each width, one reported dead click, the seeded `12` of the repertoire's heading). Its ledger rows are `INLINE_OFF`'s `Backline.0.*` (the header's pill, which the canvas toolbar covers; the words inside the stamps' and rings' svgs; derived and undrawn copy; the footer's fallback `cta`), and the header's kicker and location left it with JP-176 (those counts predate the QA fixes; the whole page's last run, 2026-11-30, `--check` PASS at 1440 and 768: 177 slots hit, 0 failing, 16 paged and 52 off at each width, the same one dead click). `--width 768` clicks the Tablet tab and keeps the window at 1440, because a window
+  `INLINE_LINES` row, not a ledger row. **Lattice layout 1 passed whole at the end of its pass** (2026-11-20, 1440 and 768: 148 slots hit, 0 WRONG, 0 UNREACHED, 0 dead click, 39 slots ledgered off at each width). **Paperback passed at layouts 1–4** (session 12, 2026-11-21/22: 143–154 slots hit per page and width, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / UNLEDGERED, no dead click); **layout 1 passed whole again after QA round 1** (session 7, 2026-12-02, 1440 and 768: 160 and 158 slots hit, 0 failing, 0 dead click, 51 off and 16 paged at each width; the two *not drawn* at 768 are `bio.meNote` and `map.turfLabel`, 1440 alone by design); layouts 2–4 ride the `INLINE_OFF` rows written for the other templates' designs (`inlineRule` falls from `Paperback.<design>.` to `Paperback.*.`, `*.<design>.`, `*.*.`), so the `Paperback.*` rows are few (the sections' own, written as each passed; session 12 added none). **Headliner layout 1 passed section by section** (`--cat <cat>`, 1440 and 768, 2026-11-23/24, each ending `inline-probe: PASS`, no dead click), with five ledger rows then. **Since its QA fixes the whole page passes in one run** (their sweep, 2026-12-01: 1440 and 768, 167 and 166 slots hit, 0 failing, 0 dead click, 16 paged and 44 off at each width, 1 not drawn at 768); the ledger is `INLINE_OFF`'s `Headliner.0.media.tracks.sub`, `.repertoire.songs.length`, `.calendar.prompt` and `.footer.cta`, and `INLINE_PART`'s `Headliner.0.media.countLabel`. **Backline layout 1 passed section by section and then whole** (2026-11-25, 1440 and 768: 144 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, 16 paged and 45 off at each width, one reported dead click, the seeded `12` of the repertoire's heading). Its ledger rows are `INLINE_OFF`'s `Backline.0.*` (the header's pill, which the canvas toolbar covers; the words inside the stamps' and rings' svgs; derived and undrawn copy; the footer's fallback `cta`), and the header's kicker and location left it with JP-176 (those counts predate the QA fixes; the whole page's last run, QA round 3's sweep, 2026-12-01, `--check` PASS at 1440 and 768: 187 slots hit, 0 failing, 16 paged and 52 off at each width, the same one dead click). `--width 768` clicks the Tablet tab and keeps the window at 1440, because a window
   at 820 or under is the phone chrome. Until a page's pass in `plans/inline-edit-all.md` it is on and unproved.
   `InlineEditor` opens a `<textarea>` over the text's own line rectangles (`inlineBox`)
   with transparent type and a caret, so the page keeps drawing the copy; a tilted card's box is given the
@@ -273,9 +284,14 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   rows from the same tags and `inlineSlots` puts the others in the ledger (`off`, *live-only copy*), which also keeps the exact-copy pairing honest
   (plans/retro/inline-layout-3.md). The box is re-placed on the canvas's
   scroll, so it keeps to a sticky card; vertical type anywhere in a node leaves it to the panel.
-  `EncoreSection` carries **two inert `data-inline` marks and no other text mark** (photos carry `data-photo`, below; the gallery's credit line and source
-  label, `railLabel` and `sourceLabel`, which text cannot tell from each other or from Retro's vertical wordmark; set
-  in the gallery's two layout-1 blocks, Retro's and the Lime tree's); do not add more where text can decide. Nothing in
+  `EncoreSection` carries **three inert text marks** (photos carry `data-photo`, below): two `data-inline`, on the gallery's credit line and source
+  label (`railLabel` and `sourceLabel`, which text cannot tell from each other or from Retro's vertical wordmark; set
+  in the gallery's two layout-1 blocks, Retro's and the Lime tree's), and `data-markup`, on Backline's eyebrow number (JP-196), the
+  numbers of the media counter (`5 / 5`: Backline's JP-198, Headliner's JP-205) and Headliner's red square of initials, box and lines,
+  in the header and the footer (JP-200), which are markup and can print what a field prints (the map's `05`, a gig's day;
+  a track titled `5 / 5`; a tag `DJ` under the name `DJ Max`), so the click, the peer count and the focus box skip them; do not add more where text can decide.
+  **A node whose own text is a part slot's copy, beside a `data-markup` child, is that slot's**, however many longer lines hold the
+  word (the counter's *Featured* under a heading *Our featured picks.*). Nothing in
   the published tab, the preview or the thumbnails mounts the editor. Enter inserts a line break only where the
   node's `white-space` keeps one (`pre-*`).
 - **Clicking a photo on the canvas opens the image editor on it** (user call, 2026-10-23; `plans/photo-edit.md`; desktop and
@@ -351,8 +367,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   to empty: the box may sit empty (with a "Your name is required" line) while the page keeps the
   last name, and leaving it puts that name back — so no slot ever falls back to the prop once
   the artist has typed one, and Publish never meets an empty name. Header `badgeText` and footer `copyright` have
-  no static default for that reason; `EditPanel` special-cases them beside `title`, and the
-  form's `heading` at layout 3 beside them. **The
+  no static default for that reason (Headliner's hero ring excepted, seeded `26`, JP-212); `EditPanel` special-cases them
+  beside `title`, and the form's `heading` at layout 3 beside them. **The
   artist's role and town are the header's too** (F1): `headerIdentity()` in `data.js` reads the
   header's raw `kicker` / `location`, and `sectionVm({ identity })` gives them to every other
   section — the bio (its role lines, polaroid rail and ID card), the calendar (layout 1's polaroid
@@ -422,7 +438,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   Date keeps its seat, and both emptied drop the row) and media's `chipLabel` (the fan's
   `● Featured`). (The media counter's `countLabel` / `totalLabel` — "5 Featured / 5 Max",
   layout 1's "5 / 5 Featured" — went 2026-11-12 with the media `kicker` ("Top tracks") and
-  `listLabel`: notes/media.md. The testimonials' "✎ What clients say" went with its `kicker` field, 2026-11-12.)
+  `listLabel`: notes/media.md. Backline's and Headliner's layout 1 read a `countLabel` again, JP-198 and JP-205. The testimonials' "✎ What clients say" went with its `kicker` field, 2026-11-12.)
   The calendar's `prompt`, *Pick a date to enquire*, which every layout prints
   while no day is cued, reads its seed again when emptied and stays `cased()`. **And the map's
   layout-2 travel card and list, every template** (JP-095 (b) · JP-096, user call, 2026-10-01):
@@ -568,8 +584,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   nor `'*'` is **read as Pop's** by `specAt` (`data.js`: `spec[Lattice] ?? spec['*'] ?? spec.Pop`, and the
   same for Paperback and Backline; **Headliner's fallback is Grunge's row, then Pop's**, since it sets Anton in square frames), so a cap a layout-2–4 pass has not re-measured is Pop's, not an absence. **Paperback
   no longer reaches the fallback** (session 12): every spec and `IDENTITY_CHARS` entry carries its own row, so
-  a number added later needs a Paperback row or it falls through to Pop's silently. **Headliner still reaches its fallback** for twenty
-  specs (counted at the sweep: the ones its layout 1 does not read, such as every `seal` row, `cta` / `venueCta` / `routeCta`, the
+  a number added later needs a Paperback row or it falls through to Pop's silently. **Headliner still reaches its fallback** for eighteen
+  specs (recounted at the QA sweep, 2026-12-01: ones its layout 1 does not read, such as every `seal` row, `cta` / `venueCta` / `routeCta`, the
   calendar's `slots`, `video.videos.title` and the header's layout-2 and -3 keys; every spec layout 1 reads has its own row, and layouts 2–4 are
   Grunge's numbers written out), so a layout-2–4 pass for Headliner re-measures them. **`in` rows and the `INLINE_OFF` / `PHOTO_OFF`
   ledgers have no such fallback**: an `in` object that names neither Lattice nor `'*'` *reads* the field.
@@ -630,7 +646,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   each section is a `Headliner*` function (`HeadlinerHero`, `HeadlinerBio`, `HeadlinerMedia`, `HeadlinerGallery`,
   `HeadlinerRepertoire`, `HeadlinerMap`, `HeadlinerPricing`, `HeadlinerCalendar`, `HeadlinerForm`, `HeadlinerTestimonials`,
   `HeadlinerFooter`) standing on `s.headliner` *after* the section's hooks and seam, except the hookless hero, bio and footer, which
-  stand at the head; so a section's published controls are the shared seam's and only its picture is Headliner's. **The stage
+  stand at the head (`HeadlinerFooter` itself holds the guest list's state since JP-211, since `Footer` owns no hook); so a section's
+  published controls are the shared seam's and only its picture is Headliner's. **The stage
   pattern** is Paperback's: a `HEADLINER_<CAT>` table of the frame's numbers, a `containerType: inline-size` root with `overflow:
   hidden`, `u(v)` turning a frame px into `cqw`, **the frame's own numbers at all three widths**, vertical insets in a child, and
   `vm.pad = '0px <surplus>'` (one line in `EncoreBuilder.jsx` names the ten sections that share it). A head is fitted by
@@ -643,11 +660,17 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `headlinerLineArrow` are the shared 46 square arrow button. **The hero is 900 tall at 768 and 390** (`vm.heroH`; desktop keeps its
   aspect, 738 on the canvas) with a photograph under two clipped wedge panels and a **three-colour name that is three stacked
   clipped copies** (two at 390, which has no orange panel; the real `<h1>` and the `aria-hidden` divs, none `pointer-events: none`, so a click reaches the title slot);
-  the numeral's text is `badgeText`, **defaulting to the initials** (`initialsOf`, cap 3), and `badgeOptsFor` offers Visible /
-  Hidden only. `TemplatePreview` passes `fit` for Headliner alone (user call, 2026-11-23) because its hero outgrows the picker's card.
-  **The standing removals hold** (session 0, call 1: the hero's tagline, the footer's newsletter, the kicker / location lines and
-  every script or serif eyebrow with no seeded, uncased, drop-when-emptied field as its seat are **not drawn**; the seat stays as
-  padding where the frame centres or spaces round it). **Faces:** display and labels **Anton** (already loaded for Retro, no `faceK`),
+  the numeral's text is `badgeText`, **seeded `26`** (`HERO_NUMERAL_HEADLINER`, JP-212; cap 3; the calendar's disc and the footer's
+  square keep the name's initials), and `badgeOptsFor` offers Visible / Hidden only. `TemplatePreview` passes `fit` for Headliner
+  (user call, 2026-11-23) because its hero outgrows the picker's card.
+  **QA reopened session 0's call 1** (JP-199 … JP-212, 2026-12-01, `plans/headliner/qa-fixes.md`): what the frames print is
+  now drawn from editable fields, seeded with the frames' words, uncased, not drawn when emptied. That is the header's wordmark and
+  inline links (above, *The header bar*), the tagline and its small line (desktop alone, in Chakra Petch; a wrapped desktop name
+  leaves it room, `HEADLINER_TAG_ROOM`), the act type and town beside the avatar, the section labels (bio, gallery, repertoire,
+  map, pricing; none numbered), the bio's reference chip, the media's count, the map's *Sold out* pill, and the footer's three
+  column heads, Social column and guest list. Most of those keys are Backline's, their `chars` split per template. **The frames' resting
+  states act only on seeded content**: the sample list cues track 02 and the sample packages rest on *Solo* (`mediaCue` /
+  `tierRest`, Backline's two keys), the gallery's current tile is ringed, and the first sample gig is sold out. **Faces:** display and labels **Anton** (already loaded for Retro, no `faceK`),
   UI and body **Inter Tight** (`family=Inter+Tight:wght@400;500;600` in `index.html` and `preview.html`; `published.html` loads
   none), and the serif **`Fraunces Headliner`**, a CSS alias in `index.css` pinning the file Google serves for `Fraunces` at
   **Light 300, SOFT 0, WONK 1** (opsz live), with **no `Fraunces` entry added to any `<link>`** so Retro's Fraunces Black (900, SOFT 100)
@@ -658,15 +681,18 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   the gallery and pricing on the theme's own 1 (sand), the calendar on 4 (amber), the testimonials on 5 (orange), the map on 6 (teal)
   and the footer on 7 (`#1E1E1E`), and nested nodes read `s.onScheme[n]`. **The page's own ground is sand** (`pageGround`, equal to
   `palette[0]`). Its Scheme 1 adds a `sem` key and a vm key, **`text1`** (`s.text1`, plumbed beside `text3`: maroon and ink set it amber
-  where `text/2` is cream), and the one literal no scheme holds is the footer monogram's `#CE1F1A` (`HL_FOOT_RED`). **Photography** is an
-  eighth shoot of twelve JPEGs (`headliner-*.jpg`: hero, avatar, bio, cover, shots 1–7, the gallery viewer's own picture; 484,700
-  bytes raw), `HEADLINER_PHOTOS` / `HEADLINER_TRACK_ART` / `HEADLINER_VIEWER` / `HEADLINER_COVER` and `SEEDS.Headliner` in `photos.js`;
-  the media player's cover is seeded as track one's art, and **the footer draws no photograph** (no `footer` key, no `footer.image`
-  field). Its **caps are measured at layout 1 per section** (`limits.mjs --themes=7`, `--check` and `--seeds`: 0 failing, 0 over, the
-  heads being the fields that fill their measure first), layouts 2–4 are Grunge's rows written out, and the seeds the sections
-  re-wrote for Headliner (the pricing's head and button, the calendar's head and button, the footer's statement) are seeded in
-  `sectionVm` **and** `fieldSeed`. The calls the sections made on their own are the plan's *For the user* lists, collected in its
-  *Open calls*.
+  where `text/2` is cream). Literals no scheme holds include the monogram square's `#CE1F1A` (`HL_RED`), the footer box's ring
+  `HL_FOOT_BOX` and the hero's small-line face `HL_SMALL_FACE`. **Photography** is an
+  eighth shoot of eleven JPEGs (`headliner-*.jpg`: hero, avatar, bio, cover, shots 1 and 3–7, the gallery viewer's own picture;
+  470,005 bytes raw), `HEADLINER_PHOTOS` / `HEADLINER_TRACK_ART` / `HEADLINER_VIEWER` / `HEADLINER_COVER` and `SEEDS.Headliner` in `photos.js`;
+  the media player's cover is seeded as **track two's** art, the cued track (JP-206), and **the footer draws no photograph** (no
+  `footer` key, no `footer.image` field). Its **caps are measured at layout 1 per section** (`limits.mjs --themes=7`, `--check`
+  and `--seeds`: 0 failing, 0 over; where a line wraps by design a plain `--check` fails, so pass
+  `--extra-lines=tagline` for the header, `eyebrow,countLabel` for the media, `gigs.venue` for the map and
+  `links.label,socials.label` for the footer), layouts 2–4 are Grunge's rows written out, and the seeds re-written for Headliner
+  (the QA fixes' own among them) go through resolvers or tables `sectionVm` **and** `fieldSeed` both read. The calls the sections
+  and the QA sessions made on their own are the *For the user* lists of the two plans (`layout-1.md`'s *Open calls*;
+  `qa-fixes.md`).
 - **Backline is the ninth template and the fourth own-tree one: eleven blocks, none widening a Lime block**
   (`plans/backline/layout-1.md`, `notes/templates.md` *Backline*; 2026-11-24 to 11-25; **only layout 1 is designed** —
   layouts 2–4 and the four header cards 2–4 are Lime's / Pop's trees in Backline's tokens, the placeholders, which render and
@@ -689,8 +715,10 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   (`blNotchMask` on a turned box, `backlineNotch` on a chip) with stamps, barcodes and hand marks. **The art carries no words
   the artist did not type** (session 0, call 1 A: a line with no field is **not drawn**). **QA round 2 reopened the call**
   (JP-174…JP-192, `plans/backline/qa-fixes.md`): the frames' ticket, stamp, setlist and footer lines are now fields, read at
-  layout 1; **still not drawn** are the header's wordmark and six inline links, the numbered section eyebrows with the labels
-  beside them, and pricing's price unit. **The footer's column heads, Social column and guest list are drawn** (JP-189,
+  layout 1; **QA round 3 reopens more** (`plans/backline/qa-round-3.md`; the header's wordmark and inline links, the numbered
+  section eyebrows of the bio, media, gallery, repertoire, map, pricing and calendar, and the two labels beside them: the bio's
+  reference chip, `refNo` / `refNote`, not renumbered with the page, and the media's counter, `n / n` and `countLabel`; all drawn
+  since 2026-11-30 to 12-01), and **still not drawn** is pricing's price unit. **The footer's column heads, Social column and guest list are drawn** (JP-189,
   JP-190: seven fields; the guest list needs the Enquiry Form's address, and the Book pill takes its seat without one). **The hero's LP release
   ticket is drawn** (call 2 reopened after QA, user calls 2026-11-27): six header fields read at Backline's layout 1 alone
   (`RELEASE_BACKLINE`, `LP` and the number included) and a Show / Hide, `vm.release`. **So are its next-stop line and its polaroid
@@ -830,8 +858,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   initial tiles instead, layout 4 pages it from a pair of arrow discs in its head, and layout 3
   reads it **not at all**: it is a wall of every review, so there is nothing to page),
   the **footer's link columns and its Book pill** (below),
-  **Backline's footer guest list** (JP-190, layout 1: a real email box and a Sign up `<a href="mailto:">` to the page's enquiry address,
-  with no `<form>`; a picture on the canvas; `notes/footer.md`),
+  **Backline's and Headliner's footer guest list** (JP-190, JP-211, layout 1: a real email box and a Sign up / Subscribe
+  `<a href="mailto:">` to the page's enquiry address, with no `<form>`; a picture on the canvas; `notes/footer.md`),
   **Paperback's footer guest list** (JP-227, layout 1: the same recipe in `PaperbackFooter`, which owns the box's state; `Subscribe` is an `<a href="mailto:">`,
   and the Book pill stands only where the list does not; its fields are `guestHeading`, `guestEmailLabel`, `guestPlaceholder` and `guestButton`),
   **Lime's media-player Book pill** (layout 1: `vm.mediaCta` on `vm.bookTo`, below),
@@ -840,7 +868,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   *YouTube links* and *Layout 4 plays the list*; its panel's title lookup is the builder's first network request, the events map's Photon town lookup its second),
   and the four sets of outbound links — the **media player's
   Soundcloud button**, the **gallery's YouTube / Instagram / TikTok rows**, the
-  **events map's per-gig tickets link** and the **footer's web-address rows** (Backline's Social names among them, JP-189)
+  **events map's per-gig tickets link** and the **footer's web-address rows** (Backline's and Headliner's Social names among them, JP-189, JP-210)
   (`extLink()` in `EncoreSection`, `extUrl()` in
   `data.js`: they open in a new tab, and a schemeless address is given `https://`, or
   `<base href>` would resolve it against the builder; anything `urlProblem()` refuses — a scheme

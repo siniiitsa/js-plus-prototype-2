@@ -57,6 +57,8 @@ const PROBES = [
   { name: 'header.showRelease=hide', cats: ['header'], param: 'cj', value: { showRelease: 'hide' } },
   ...['releaseKicker', 'releaseTitle', 'releaseEdition', 'releaseFoot', 'releaseFormat', 'releaseNo']
     .map((k) => ({ name: `header.${k}`, cats: ['header'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Headliner's layout-1 tagline (JP-199); the small line under it is `header.subtitle` above.
+  { name: 'header.tagline', cats: ['header'], param: 'cj', value: { tagline: Z } },
   { name: 'header.heroCta', cats: ['header'], param: 'cj', value: { heroCta: Z } },
   // JP-059: the rest of layout 2's copy — the pill over the name, the two
   // cards under the photograph, and the bio card's pill.
@@ -158,6 +160,16 @@ const PROBES = [
   // and its open source row's label, the last at desktop alone.
   { name: 'gallery.kicker', cats: ['gallery'], param: 'cj', value: { kicker: Z } },
   { name: 'gallery.backLabel', cats: ['gallery'], param: 'cj', value: { backLabel: Z } },
+  // JP-196: Backline's layout-1 section eyebrows (the gallery's is `gallery.kicker` above).
+  // Backline's layout-1 bio reference chip (JP-197) and media counter word (JP-198).
+  ...['refNo', 'refNote'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'media.countLabel', cats: ['media'], param: 'cj', value: { countLabel: 'ZZ' } },
+  { name: 'bio.eyebrow', cats: ['bio'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'media.eyebrow', cats: ['media'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'repertoire.eyebrow', cats: ['repertoire'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'map.eyebrow', cats: ['map'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'pricing.eyebrow', cats: ['pricing'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'calendar.eyebrow', cats: ['calendar'], param: 'cj', value: { eyebrow: Z } },
   { name: 'gallery.sourceLabel', cats: ['gallery'], param: 'cj', value: { sourceLabel: Z } },
   // JP-066: a song's length and layout 3's set details. The length is a column
   // of `songs`, so both sides carry the same one-song list and only the length

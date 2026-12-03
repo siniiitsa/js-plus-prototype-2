@@ -177,6 +177,11 @@ and written back here as *settled: …*.
 
 ### 1. Do the standing copy removals hold for Headliner, or does the frame win?  *(session 0 opens on this)*
 
+> **Settled A in session 0, and reopened 2026-12-01 by QA** (JP-199 … JP-212, on the ruling of 27.11 that the design comes
+> before the earlier client subtasks; [`qa-fixes.md`](./qa-fixes.md)). The frames' header, section labels, bio chip, media
+> counter, *Sold out*, footer columns and guest list are drawn from editable fields. This plan's *not drawn* and *removed*
+> lines about them are history.
+
 Paperback's and Lattice's call 1, with this frame's list (read from the 1440 pictures and the narrow heroes):
 
 | Section | The frame draws | Standing rule it meets |
@@ -1038,15 +1043,18 @@ the sidebar's layout picker show them as they are.
 
 *(collected at the sweep from the per-section lists; none was asked during the pass, since each was a call the frames could not settle)*
 
+*(**2026-12-01:** the QA fixes closed or changed several. A struck line is superseded; [`qa-fixes.md`](./qa-fixes.md) has the
+record, and its own calls *For the user*.)*
+
 - **Placeholders at the global .45** (sections 5 and 9): the repertoire's search and the form's boxes, where the frame's `#757575` is about .59 of the ink on the cream. Alternative: `--ph: 0.6` on the boxes and the canvas span.
 - **The seeded pager seats** (sections 5, 6): the repertoire's twelve and the map's five draw no pager (every template's rule), so the 1440 and 768 repertoire content stands about 37 px low in its 1067 and the 390 repertoire and the map are 74 and 54 px shorter than the frames. Alternative: hold the seat.
-- **Copy the frames print that the builder's seeds do not**: the bio's lead and About paragraph are longer than the frame's (5 and 3 lines against 4 and 2, and the statement keeps `ROOM.`'s stop); the testimonials' first quote keeps its straight `"` marks under the big `“`; the pricing's unit prints `/EVENT` and its small print keeps the Oxford comma; the footer's `Shows/Coverage` stands where the frame says `Shows`; the form's placeholders print as seeded (`dd / mm / yyyy`) and its role line the header's kicker (`DJ · Live Act`).
-- **A field drawn that a rule might have removed**: the bio's second paragraph under `About` (section 2); `REVIEWED 6 DAYS AGO` as `quotes.when` (section 10); the footer's tagline through `statement`, re-seeded (section 11).
-- **Seats the frame cannot show**: no pricing tab lit at rest and no Featured mark (section 7), a lit map row ringed 3 px in amber (section 6), a visitor's picked gallery tile ringed 3 px in orange (section 4), a refused form box in maroon since no palette has a red (section 9).
-- **The cover is track one's art** (section 3), so row 1's thumbnail is the cover's crop; **the gallery's second thumbnail is the viewer's own picture** (section 4); the 390 media head keeps 80 px of empty maroon where the removed labels stood.
-- **The footer** (section 11): the Book pill takes the newsletter's seat in sand (not orange); the right-hand third of the 1440 band is empty (the dropped third link column and the newsletter); at 390 the pill follows the links, so the footer is 568 where the frame is 655; the monogram's words are derived from the name, where the hero and the calendar print the initials.
-- **Caps that are held, not measured open** (sections 7 to 11): the calendar's `cta` 12 (measured 37), the form's `heading` 36 (the seed; the probe reads 31), the testimonials' `quote` 190 (open at 400), the `who` and `role` at 54, the map's `city` 72 and `venue` 24; a typed value past them wraps or grows the section.
-- **The sweep's own**: **twenty specs still reach the Grunge / Pop fallback** (item 1 above) and **layouts 2–4's caps are Grunge's rows written out, not measured on Headliner's placeholder cards**: for whoever fits layouts 2–4, with the placeholders' colours (Lime's and Pop's trees in Headliner's tokens) and whatever seeds the cards cannot hold, which were not listed here as Paperback's 27 were.
+- ~~**Copy the frames print that the builder's seeds do not**: the bio's lead and About paragraph are longer than the frame's (5 and 3 lines against 4 and 2, and the statement keeps `ROOM.`'s stop); the testimonials' first quote keeps its straight `"` marks under the big `“`; the pricing's unit prints `/EVENT` and its small print keeps the Oxford comma; the footer's `Shows/Coverage` stands where the frame says `Shows`; the form's placeholders print as seeded (`dd / mm / yyyy`)~~ (JP-212: seeded with the frames' words). **Still open:** the form's role line prints the header's kicker, `DJ · Live Act`, where the form frame says *Live Band* (user call, 2026-12-01: one field feeds both).
+- **A field drawn that a rule might have removed**: the bio's second paragraph under `About` (section 2); `REVIEWED 6 DAYS AGO` as `quotes.when` (section 10); the footer's tagline through `statement`, re-seeded (section 11). *(Moot since the removals were reopened.)*
+- **Seats the frame cannot show**: ~~no pricing tab lit at rest~~ (JP-209: `Solo` rests lit on the sample packages) and no Featured mark (section 7), a lit map row ringed 3 px in amber (section 6), a gallery tile ringed 3 px in orange (section 4; since JP-207 the current tile, at rest too), a refused form box in maroon since no palette has a red (section 9; the footer's guest list, JP-211, refuses in orange).
+- ~~**The cover is track one's art** (section 3), so row 1's thumbnail is the cover's crop~~ (JP-206: it is track two's, so row 02's is); **the gallery's second thumbnail is the viewer's own picture** (section 4); ~~the 390 media head keeps 80 px of empty maroon where the removed labels stood~~ (JP-205 draws them).
+- **The footer** (section 11): ~~the Book pill takes the newsletter's seat in sand (not orange); the right-hand third of the 1440 band is empty (the dropped third link column and the newsletter); at 390 the pill follows the links, so the footer is 568 where the frame is 655~~ (JP-210, JP-211: the third column and the guest list are drawn, and the pill is the fallback); the monogram's words are derived from the name, where the calendar prints the initials (the hero's ring is seeded `26` since JP-212).
+- **Caps that are held, not measured open** (sections 7 to 11): the calendar's `cta` 12 (measured 37), the form's `heading` 36 (the seed; the probe reads 31), the testimonials' `quote` 190 (open at 400), the `who` and `role` at 54, the map's ~~`city` 72 and~~ `venue` 24 (city 46 and time 14 since JP-208, measured beside the *Sold out* pill; venue 24 now over two lines at 390); a typed value past them wraps or grows the section.
+- **The sweep's own**: **twenty specs still reach the Grunge / Pop fallback** (eighteen since the QA fixes) (item 1 above) and **layouts 2–4's caps are Grunge's rows written out, not measured on Headliner's placeholder cards**: for whoever fits layouts 2–4, with the placeholders' colours (Lime's and Pop's trees in Headliner's tokens) and whatever seeds the cards cannot hold, which were not listed here as Paperback's 27 were.
 - **Header cards 2–4 and layouts 2–4 are placeholders**; Figma was not touched.
 
 ## Open questions
