@@ -19936,9 +19936,9 @@ function BacklineGallery({ s, g }) {
 // single word that would outrun it steps down a size (the 768 frame's *Superstition* and *September* at 22 against 25), both read off `t.ems` / `t.aems`
 // (TT2020's one advance, `sectionVm`). With one page there is no pager and no seat for it (every template's rule).
 const BACKLINE_REP = {
-  desktop: { fw: 1440, top: 112, minH: 1067, side: 48.96, inset: 44, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 599, colGap: 56, rowGap: 0, titleL: 52, rowT: 28, rowTs: 22, padT: 11, padB: 11, numDy: 2, gap: 12, h2: 123.84, lh: 0.9, hPad: 30.94, fitW: 938, search: 380, tapes: [153.94, 1161.23] },
-  tablet: { fw: 768, top: 90, minH: 1067, side: 26.11, inset: 33, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 297, colGap: 56, rowGap: 0, titleL: 52, rowT: 25, rowTs: 22, padT: 11, padB: 11, numDy: 1.41, gap: 12, h2: 77, lh: 0.955, hPad: 22.44, fitW: 349, search: 380, tapes: [110.1, 591.56] },
-  mobile: { fw: 390, top: 67, minH: 1532.94, side: 24, inset: 22, footH: 46, enc: 20, encLh: 17, encN: 2, colW: 298, colGap: 0, rowGap: 28, titleL: 35, rowT: 23, rowTs: 20, padT: 11, padB: 11, numDy: 1.4, gap: 24, h2: 50, lh: 0.9, hPad: 30.94, fitW: 342, tapes: [83.94, 251.2] },
+  desktop: { fw: 1440, top: 112, minH: 1067, side: 48.96, inset: 44, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 599, colGap: 56, rowGap: 0, titleL: 52, rowT: 28, rowTs: 22, padT: 11, padB: 11, numDy: 2, gap: 12, h2: 123.84, lh: 0.9, hPad: 30.94, encDy: -1.5, fitW: 938, search: 380, tapes: [153.94, 1161.23] },
+  tablet: { fw: 768, top: 90, minH: 1067, side: 26.11, inset: 33, footH: 32, enc: 22, encLh: 18, encN: 1, colW: 297, colGap: 56, rowGap: 0, titleL: 52, rowT: 25, rowTs: 22, padT: 11, padB: 11, numDy: 1.41, gap: 12, h2: 77, lh: 0.9, hPad: 30.94, encDy: 0, fitW: 349, search: 380, tapes: [110.1, 591.56] },
+  mobile: { fw: 390, top: 67, minH: 1532.94, side: 24, inset: 22, footH: 46, enc: 20, encLh: 17, encN: 2, colW: 298, colGap: 0, rowGap: 28, titleL: 35, rowT: 23, rowTs: 20, padT: 11, padB: 11, numDy: 1.4, gap: 24, h2: 50, lh: 0.9, hPad: 30.94, encDy: 0, fitW: 342, tapes: [83.94, 251.2] },
 }
 function BacklineRepertoire({ s, g }) {
   const { title, q, onQuery, active, onChip, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
@@ -20103,7 +20103,7 @@ function BacklineRepertoire({ s, g }) {
     <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.footH), ...(words182.encore ? { paddingTop: u(16) } : null) }}>
       {!!words182.encore && (
         <div style={{
-          position: 'relative', top: u(-1.5), marginBottom: u(P.footH - 16 - P.encN * P.encLh), color: paper.text3, fontFamily: s.display, fontWeight: 400, fontSize: u(P.enc), lineHeight: u(P.encLh), overflowWrap: 'anywhere',
+          position: 'relative', top: u(P.encDy), marginBottom: u(P.footH - 16 - P.encN * P.encLh), color: paper.text3, fontFamily: s.display, fontWeight: 400, fontSize: u(P.enc), lineHeight: u(P.encLh), overflowWrap: 'anywhere',
         }}>{words182.encore}</div>
       )}
     </div>

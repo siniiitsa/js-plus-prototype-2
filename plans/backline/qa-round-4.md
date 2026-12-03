@@ -44,16 +44,27 @@ written the same raise by hand in more places than the two `lift`s. Each would h
 | footer | `nameRise`, `textRise`, and the guest box's extra bottom padding |
 | map | the head's `hDy`, the gig day's `dayDy`; the 390 caption's `nameDy` is now 14 |
 | testimonials | the quote's `rise` |
-| repertoire | narrow row paddings back to 11 / 11 (the Archivo numbers kept still by `numDy`); the 390 head's `hDy` |
+| repertoire | narrow row paddings back to 11 / 11 (the Archivo numbers kept still by `numDy`); the 390 head's `hDy`; the 768 head's tighter `hPad` and looser line (22.44 / 0.955, now the frame's 30.94 / 0.9; the block's height is unchanged); the narrow encore's −1.5 (`encDy`; desktop keeps it) |
 | calendar | the narrow `dayTop`, now 12 / 13.5 |
 | pricing | the narrow blurb paddings, now 22 / 22.1 and 20 / 20 |
 
-After the removals those element boxes sit on the frames' element boxes (within about half a pixel). Kept, because they are
-the frames' own geometry and not the raise: the media's `litDy` and `strikeTop`, the bio's underline, the calendar's circle,
-the repertoire encore's −1.5 (all widths).
+Kept, because they are the frames' own geometry and not the raise: the media's `litDy` and `strikeTop`, the bio's
+underline, the calendar's circle.
 
-**Left as found, not part of this ticket:** a pixel or so on a few small lines (the media row's second line, the bio lead,
-the calendar's terminal line).
+**The first gate missed two lines** (the 768 repertoire head and the narrow encore): it compared line boxes against a
+typed list, and the seeded head's words are not the frame's. The check that settled it compares **ink**: the frames set
+glyphs on the text node's box (Figma's render bounds), so 88 typewriter lines of 22 px and up at 768 and 390 were each
+isolated in the build and scanned against their nodes. Before the two fixes 77 of 88 were within 1.6 px at the middle;
+after them all 25 repertoire lines are (the 768 head reads rows 123–172 and 207–251, the frame 123–172 and 207–252). The
+rest outside 1.6 px, read from the numbers alone:
+
+- the header ticket's title and the calendar's terminal line at 390: the tops are on the frame (within 0.7), the bottoms
+  are not (a turned line of another width, or one line of a two-line node matched);
+- two 768 pricing blurbs: 1–4 px at one end, as before this round or about a pixel nearer;
+- **the 390 gig list's rows 2–5, 10–46 px above the frame's, the same before this round** (the frame's venue boxes are
+  two lines tall; not looked into, not changed).
+
+Smaller type was compared by box only: the media rows' second line at 390 stands about 1.5 px high.
 
 ## Step 2: `Shows` (JP-193)
 
@@ -67,8 +78,7 @@ An artist's own footer label wins.
 The field, its cap and every other seat keep the whole value. Tried: seeded, `Brooklyn, NY`, no comma,
 `Greater Manchester Area, UK`, `, UK` (no town, no `·`), emptied, padded spaces; 1440 and 390, before and after picking a day.
 `findFieldNode` falls back to the town, so focusing Location in the calendar's panel still boxes the ticket. The field's
-Backline hint says what the ticket prints. `limits.mjs`'s sentence samples carry commas, so its `who.location` probe of this
-seat reads a shorter town for some samples; the first sample has no comma within the cap of 48.
+Backline hint says what the ticket prints. `limits.mjs` reads this seat's samples without commas (`TOWN_SEATS`).
 
 ## Open, waiting on the BA
 
@@ -83,6 +93,10 @@ seat reads a shorter town for some samples; the first sample has no comma within
 - `digest.mjs`, all nine templates, canvas and live, against `759b05f`: themes 0–7 identical, and Backline's layouts 2–4
   too. Backline's rows that moved: narrow layout 1 and the footer (the face, and the removed offsets), then the 1440 bar's
   links, the footer's `Shows` and the ticket's line.
+- After the repertoire fix: `digest.mjs`, theme 8, canvas and live, moves only the layout-1 repertoire at 768 and 390;
+  `limits.mjs repertoire` `--check` and `--seeds` 0 failing; `inline-probe --cat repertoire --width 768`: PASS.
+- `limits.mjs` map, testimonials and pricing `--check`: 0 failing, as on the baseline. `focus-probe --prime --check` on
+  Retro and Lattice layout 1 (the town fallback is every template's): PASS.
 - The committed `index.html`, published, on macOS: the name's ink starts at row 650 / 663 / 671 at 1440 / 768 / 390 (frames
   651 / 663 / 671); the narrow face loads; nine links, inline and centred at 1440, in the menu at 768 and 390; menu and
   footer read `Shows`; the ticket reads `PRIVATE PARTY · MANCHESTER` before and after picking a day; no page errors.

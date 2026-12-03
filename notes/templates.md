@@ -1006,7 +1006,7 @@ The frames bind no variables (each section's only fill is a grain raster), so ev
   the footer at 768 and 390. The tables are patched because Safari ignores CSS `ascent-override`. **Never write the raise by hand**:
   an offset read off a narrow text node is the node, and the face already stands there; read the element's box. The offsets earlier
   rounds wrote for it are gone (the hero's name and wordmark `lift`, the footer's `nameRise` / `textRise`, the map's `hDy` /
-  `dayDy` / 390 caption, the testimonials' `rise`, the repertoire's narrow row paddings and 390 `hDy`, the calendar's narrow
+  `dayDy` / 390 caption, the testimonials' `rise`, the repertoire's narrow row paddings, 390 `hDy`, 768 head and narrow encore, the calendar's narrow
   `dayTop`, pricing's narrow blurb paddings).
 - **Art** (`backlineArt.jsx`, pure SVG): the tears, the grain, the notch, `BacklineTape`, the two kinds of barcode, `BacklinePin`, the bio's stamp, the
   map's rings and radius stamp, the testimonials' score rings and the media's hand-drawn strike. The calendar's circle and the bio's
