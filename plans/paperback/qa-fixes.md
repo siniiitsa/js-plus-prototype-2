@@ -449,3 +449,15 @@ All 24 tickets were Low. Twenty are answered in code, three (JP-230 / 231 / 232)
 - **The build:** `npm run build:standalone`, copied to the root `index.html` (16,299,739 bytes, +20,613 on the 16,279,126 QA tested) and `published.html` (unchanged, byte-identical), the deliberate separate step; CLAUDE.md's size line is updated.
 
 **Open for the user (collected):** JP-220's three options; the assumed calls above; `pricing.unit`'s cap under `--upright`; the nine known cap failures; `eyebrow` / `countLabel` against Backline's round 3.
+
+### Answers to the open calls (user, 2026-12-03)
+
+Decided in the session that followed the close at `68f4de5`. **No code, seed or cap moved**, so `limits.mjs` was not re-run and the root `index.html` is unchanged.
+
+1. **JP-220: keep the held pager.** By design (JP-172): the published page sizes every page to the tallest one. No cap on `songs.title`, no un-hold. The QA reply's answer stands: not a regression, 1066.9 at 768.
+2. **The nine assumed calls are confirmed as written** (*Assumed calls*, 1 to 9, including JP-216 / JP-223 matching Backline's JP-180 / JP-186, the role staying `DJ · Live Act`, the hero's ring a plain disc at 1440, `guestEmailLabel`, the Book pill dropped while the guest list stands, the guest box's `--ph` 0.565, `tileNote` wrapping to three lines and the 390 `footNote` at 90 px).
+3. **`pricing.unit`'s cap stays 11.** The `--upright` failure at 768 (9 measured upright, 12 without) is a judgement call between two ways to measure a turned card; the seed `/ event` fits both. A future cap change re-measures both ways.
+4. **`eyebrow` and `countLabel` against Backline's round 3: one `FIELDS` entry per key, with a per-template seed, cap and `in`.** Neither branch is changed now; **whichever merges second folds the other template into the first's entry**. The collision, read off `data.js` here and on `backline-qa-round-3` at `0516c5b`: `eyebrow` in **bio, media, repertoire, map and pricing** (Backline's round 3 adds it to the calendar too; Paperback has none there) and `countLabel` in **media**. Each branch's entry is one template's (`in: { <Template>: [0], '*': [] }`) with its own `d` and `chars` (Paperback's `eyebrow` caps 14 / 39 / 17 / 12 / 26 and its `countLabel` 9; Backline's 19 / 26 / 36 / 39 / 34 and 18), so the merged entry needs `d`, `chars` and the label `l` ('Small heading' against 'Section label') per template, and `in` naming both. Check that `fieldSeed` and the `d` readers accept a per-template object before choosing the shape; the `INLINE_OFF` / ledger rows are keyed by template and stay separate.
+
+**Still open** (not asked in this session): the nine known cap failures under `--check`, which are session 1's and none new.
+
