@@ -3616,7 +3616,7 @@ export const TESTI_HEADING_3 = 'Experiences.'
 // (964:68654, 964:68686, 964:68718): FIELDS.header.cardLine's seed, which
 // Lime's, Grunge's and Editorial's card reads. It was the kicker's layout-3
 // seed until JP-061, which printed one word in the card and another in the
-// bio's Current role; the kicker is now 'DJ · Live Act' at every layout.
+// bio's Current role; the kicker now has one seed at every layout (`kickerSeed`).
 // Retro's polaroid prints the kicker in that seat. The line is the artist's
 // copy, not the bio's `since`.
 export const CARD_LINE_3 = 'Performing since 2021'
@@ -4044,8 +4044,8 @@ export const FIELDS = {
       // Retro's layout 3 holds 14 (the polaroid's nowrap caption clips), layout 5 56 and
       // layout 6 39 (the 390 card).
       //
-      // Paperback's layout 1 holds 14 (`limits.mjs header --themes=6 --designs=0 --keys=title --sweep`: 60 at
-      // 1440, 21 at 390, 14 at 768 where a second line climbs into the vinyl sticker and the photo card); its
+      // Paperback's layout 1 holds 14 (`limits.mjs header --themes=6 --designs=0 --keys=title --sweep`, re-read with the
+      // pills over the name, 2026-12-04: 60 at 1440, 143 at 390, 14 at 768 where a second line climbs into the vinyl sticker and the photo card); its
       // other three layouts are placeholders and keep Pop's 80, which --check holds.
       //
       // Headliner's layout 1 holds 33 (`limits.mjs header --themes=7 --designs=0 --keys=title --sweep`: open to 80 at 1440 and
@@ -6031,8 +6031,9 @@ export function inlineRule(table, themeName, design, group) {
 // chip is held to twice the longest seed (a sized seat).
 export const IDENTITY_CHARS = {
   // Paperback's layout-1 bio line prints the act type and the town alone (JP-228): 18 each is one line at 1440, the
-  // frame's (limits.mjs bio --themes=6 --designs=0 --upright, the line held to 1 at 1440 and 2 narrow; 2026-12-04).
-  // Location's cap bounds the whole string, though the line stops at its first comma.
+  // frame's (limits.mjs bio --themes=6 --designs=0 --keys=who.kicker,who.location --upright, 2026-12-04: at 19 the line
+  // wraps and one half's box meets the other's; 768 and 390 hold more). Location's cap bounds the whole string, though
+  // the line stops at its first comma.
   bio: {
     title: { Retro: [null, 55, 19, 48], Lime: [null, 49, 20, 49], Grunge: [null, 65, 18, 60],
       Editorial: [null, 37, 14, 31], Pop: [null, 37, 17, 39], Paperback: [null, 30, 17, 38] },

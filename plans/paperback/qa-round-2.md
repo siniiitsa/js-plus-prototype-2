@@ -149,7 +149,10 @@ them where no glyph does, so Location read 19 at 768. `TOWN_SEATS` gains the bio
 `DRAWN` row, and now closes a select's open list: the list was swallowing the next control's click, which then read `ok`
 untested.
 
-Calls made here:
+The committed probe reproduces both 18s (`limits.mjs bio --themes=6 --designs=0 --keys=who.kicker,who.location --upright`,
+re-run after the span split; `--check` there: 0 failing). `inline-probe --cat header --width 390 --check`: PASS, 11 slots.
+
+Calls made here (they join the QA reply's list; **call 1 needs the user's answer**):
 1. **The 1440 bio line is held to one line**, as the frame has it. Location's 18 bounds the whole string, so
    `Newcastle upon Tyne` (19) does not fit while the page's bio is on layout 1 (the old cap there was 17). Letting the line take
    the two lines its box already holds would put both caps in the thirties.
@@ -161,7 +164,8 @@ header and bio again after the span change: PASS. `focus-probe --prime --check` 
 --check` (1440, 768), `--blank --drop`, and the header at 390 (a scratch copy: the script takes no 390): PASS. `limits.mjs`
 `header --check`, `bio,form --check --upright`: 0 failing; `header,bio,form --seeds`: 0 over. Stress cases in the harness (pills at
 the cap, Japanese and Cyrillic, a wide two-word name, either half and both emptied): the column grows upward, nothing runs
-under the avatar; a name of fourteen `M`/`W` runs past the 390 edge, which this session did not touch. Digest, header, bio and
+under the avatar; a name of fourteen `M`/`W` runs past the hero's right edge at 768 and 390. This session did not change the
+name's code (read off the diff, not off a baseline render). Digest, header, bio and
 form, canvas, nine templates, 378 renders against `191ed2e`: Paperback alone differs (header layout 1 and its fold, bio 1–4,
 form 1–2); at bio 2–4 and the form only the one letter and its width.
 
@@ -170,6 +174,13 @@ form 1–2, `who.location` bio 1–3 and calendar 4, which is `IDENTITY_READS` a
 
 **Not yet looked at** (session 3), besides session 1's list: Preview and the published tab with the pills; the `&live=1` digest;
 the canvas digest of the other nine sections.
+
+**For session 3**
+- `focus-probe` now tests the control after a select, which it used to skip. It was run on header, bio and form only, so a
+  whole-page run may turn up failures that are old rather than regressions.
+- The 390 photo proof was a throwaway copy of `photo-probe` with 390 allowed, header and `--check` only. Add
+  `inline-probe --cat header --width 390` to the sweep.
+- Docs pass, beyond the list below: `notes/bio.md` still gives the bio's layout-1 kicker and location caps as 13 and 17.
 
 ## Session 3: sweep, docs, build, reply
 
