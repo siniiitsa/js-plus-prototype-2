@@ -139,6 +139,10 @@ const EXTRA_AT = { 'testimonials.quotes.who': { Retro: [0] }, 'testimonials.quot
 // the copyright (JP-122), and at its 0.86 line the two lines' text boxes overlap
 // where their ink does not (session 11).
 const DROPS = { 'footer.copyright': { Pop: [D.FOOTER_CREDIT] } }
+// Keys whose seat stands over the header's name: the name is read on its line boxes there (?namebox=1). Paperback's two
+// layout-1 pills sit 10 over a name set at line-height .8, whose em box runs 17 px up into them where no glyph does, and
+// the column is in flow, so a wrapped pill row pushes up instead (JP-232).
+const NAME_BOX = { 'header.kicker': { Paperback: [0] }, 'header.location': { Paperback: [0] } }
 // --no-floor=stats.value lets a key's fitted seat shrink without bound, to read
 // a fit the user left floorless (map layout 4's stat value, JP-110, session 8).
 for (const k of (opt('no-floor', '') || '').split(',').filter(Boolean)) FLOOR[k] = 0
@@ -285,7 +289,7 @@ function probesOf(cat) {
 // The seed string of a probe's value, as the panel resolves it (fieldSeed).
 function seedOf(p, themeName, design) {
   if (p.who === 'title') return 'Kai Mercer'
-  if (p.who) return { kicker: 'DJ · Live Act', location: D.FIELDS.header.find((f) => f.k === 'location')?.d ?? '', tags: D.tagLabelsSeed(themeName, design) }[p.who]
+  if (p.who) return { kicker: D.kickerSeed(themeName), location: D.FIELDS.header.find((f) => f.k === 'location')?.d ?? '', tags: D.tagLabelsSeed(themeName, design) }[p.who]
   if (p.col) {
     const rows = seedRows(p.cat, p.f, themeName, design)
     const r0 = Array.isArray(rows) ? rows[0] : rows && Object.values(rows)[0]
@@ -346,9 +350,9 @@ function twinsOf(p, themeName, design) {
   }
   return out
 }
-// A seat that prints the part before the first comma: Backline's calendar ticket and its town (JP-187). Its samples are
-// read without commas, or the text past one would be missing from the seat.
-const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] } }
+// A seat that prints the part before the first comma: Backline's calendar ticket and its town (JP-187), and Paperback's
+// bio line (JP-228). Its samples are read without commas, or the text past one would be missing from the seat.
+const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0] } }
 const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
 // The value at length n: the text, a list whose item 0 is the text, or a list
 // of n items cut from the seed's own (cycled).
@@ -417,7 +421,7 @@ function measure(needles, drops = []) {
     // line-height .75-.89, so the font's own em box, which a text range returns,
     // runs a quarter-size past the line above and below it where no glyph does
     // (plans/header-fit.md). The shrink is what keeps those lines apart.
-    if (!/[?&]linebox=1/.test(location.search)) return rs
+    if (!/[?&](line|name)box=1/.test(location.search)) return rs
     const el = n.nodeType === 3 ? n.parentElement : n
     if (!el.closest('h1')) return rs // only the name's own lines: the cards print it too, by their own rules
     const lh = parseFloat(getComputedStyle(el).lineHeight)
@@ -746,7 +750,7 @@ async function runProbe(pg, p, t) {
       const qBase = `cat=${p.cat}&arch=${a}&theme=${t}&w=${w}${col ? `&column=${col}` : ''}${flag('upright') ? '&upright=1' : ''}`
       const art = p.f?.type === 'tracks' ? await artOf(pg, themeName) : null
       const drops = DROPS[`${p.cat}.${p.key}`]?.[themeName] ?? []
-      const lbx = fitted(p) ? '&linebox=1' : ''
+      const lbx = fitted(p) ? '&linebox=1' : NAME_BOX[`${p.cat}.${p.key}`]?.[themeName]?.includes(a) ? '&namebox=1' : ''
       const q = (v) => (art ? dressArt(qBase + queryOf(p, themeName, a, v), art) : qBase + lbx + queryOf(p, themeName, a, v))
       const at = (si, n) => { const v = valueAt(p, seed, si, n, themeName, a); return render(pg, q(v), needlesOf(p, v), drops) }
       // The reference every test is against: the seed's own render (the
@@ -866,7 +870,7 @@ if (flag('seed-list')) {
       D.footerLinksSeed(t.name)])
   }
   add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
-    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.FOOTER_LINKS_PAPERBACK, D.repSetsOf({}), D.TRACKS, D.TRACKS_PAPERBACK, 'Kai Mercer', 'DJ · Live Act', D.TAG_LABELS, D.TAG_LABELS_PAPERBACK])
+    D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.FOOTER_LINKS_PAPERBACK, D.repSetsOf({}), D.TRACKS, D.TRACKS_PAPERBACK, 'Kai Mercer', D.KICKER_SEED, D.kickerSeed('Paperback'), D.TAG_LABELS, D.TAG_LABELS_PAPERBACK])
   console.log(JSON.stringify([...set]))
   process.exit(0)
 }

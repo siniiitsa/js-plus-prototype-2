@@ -1085,13 +1085,14 @@ function NavMenu({ s, color, menu }) {
 // artist's links in a column. The hero's bar is hidden while it is open.
 function MenuPanel({ s, menu }) {
   const [ground, ink] = menuColours(s)
-  // Backline's, Headliner's and Lattice's layout 1 keep their menu button on the right (JP-194, JP-201, JP-238), so their panel's
-  // row does too: Book Now and the X where the bar's pill and button stand, at the bar's own gutter, and the links on that
-  // gutter. Every other layout and template: the X left, the pill right.
+  // Backline's, Headliner's, Lattice's and Paperback's layout 1 keep their menu button on the right (JP-194, JP-201, JP-238,
+  // JP-231), so their panel's row does too: Book Now and the X where the bar's pill and button stand, at the bar's own gutter,
+  // and the links on that gutter. Every other layout and template: the X left, the pill right.
   const bl = s.backline && s.v0 ? s.blNav : null
   const hl = s.headliner && s.v0 ? s.hlNav : null
   const lt = s.lattice && s.v0 ? s.ltNav : null
-  const right = bl || hl || lt
+  const pb = s.paperback && s.v0 ? s.pbNav : null
+  const right = bl || hl || lt || pb
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
@@ -1112,6 +1113,7 @@ function MenuPanel({ s, menu }) {
       {bl ? <RightMenuRow s={s} menu={menu} P={BACKLINE_HERO[dev]} top={BL_BAR_TOP} pillGap={bl.pillGap} pill={(u) => <BacklinePill s={s} to={s.bookTo} u={u} />} />
         : hl ? <RightMenuRow s={s} menu={menu} P={HEADLINER_HERO[dev]} top={HL_BAR_TOP} pillGap={hl.pillGap} pill={(u) => <HeadlinerBarPill s={s} u={u} fit={hl.pill} />} />
         : lt ? <LatticeMenuRow s={s} menu={menu} F={LATTICE_BAR[dev]} nav={lt} gutter={gutter(LATTICE_BAR[dev])} />
+        : pb ? <RightMenuRow s={s} menu={menu} P={PAPER_HERO[dev]} top={s.mob ? 17 : PAPER_HERO[dev].barTop} pillGap={pb.pillGap} pill={(u) => <PaperbackPill s={s} to={s.bookTo} u={u} fit={pb.pill} />} />
         : (
         <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
           <span onClick={menu.toggle} style={{ display: 'flex', cursor: 'pointer' }}>
@@ -1124,15 +1126,11 @@ function MenuPanel({ s, menu }) {
         </div>
       )}
       {s.paperback ? (
-        // The frames' nav pills (1:2380): white, 44 tall, Figtree Bold 16, 6 apart, wrapping.
-        <nav onClick={menu.toggle} style={row('6px', { flexWrap: 'wrap', alignItems: 'flex-start' })}>
-          {s.navLinks.map((l) => (
-            <a key={l.label} href={navHref(s, l.to)} style={{
-              ...row('0px', { justifyContent: 'center' }), height: '44px', padding: '0 16px', boxSizing: 'border-box',
-              borderRadius: s.radiusChip, background: PAPER_WHITE, color: ink, cursor: 'pointer', textDecoration: 'none',
-              fontFamily: s.label, fontWeight: 700, fontSize: '16px', letterSpacing: '-0.01em', whiteSpace: 'nowrap',
-            }}>{l.label}</a>
-          ))}
+        // The frames' nav pills (1:2380), 6 apart, wrapping; at layout 1 on the bar's gutter.
+        <nav onClick={menu.toggle} style={row('6px', {
+          flexWrap: 'wrap', alignItems: 'flex-start', ...(pb && { padding: `0 ${gutter(PAPER_HERO[dev])}` }),
+        })}>
+          {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} />)}
         </nav>
       ) : s.backline ? (
         // The typewriter face, lower-case, as the frames set the footer's links (TT2020 17, tracked -0.045em), at 1.7 x their size (no frame draws this menu).
@@ -2282,7 +2280,9 @@ const paperOpsz = (s, size) => {
 // menu's panel (a plain px) draw the one pill. A link only under `s.live` (`BookPill`'s rule); `ext`
 // is an outward address, as `BracketButton`'s. The black Soundcloud / Full bio pills the later
 // sections draw are this shape in another ground (`bg`, `fg`).
-function PaperbackPill({ s, label, to, ext, u, bg, fg, style, as, tagProps }) {
+function PaperbackPill({ s, label, to, ext, u, bg, fg, style, as, tagProps, fit }) {
+  // `fit` is the header bar's (`pbNav.pill`): the label's side padding and type and the arrow's square, the frame's unless a
+  // long name or label needs the room at 390.
   // `as` + `tagProps` hand the pill to a seam that owns the element (the form's mailto submit is the seam's `Pill`: an `<a href>`, a
   // `role="button"` refusal or an inert span), so only the picture is this one's.
   const link = tagProps ?? (ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null)
@@ -2293,10 +2293,10 @@ function PaperbackPill({ s, label, to, ext, u, bg, fg, style, as, tagProps }) {
   return (
     <Tag {...link} style={{ ...row(u(3)), flex: 'none', cursor: 'pointer', textDecoration: 'none', ...style }}>
       <span style={{
-        ...cell, padding: `0 ${u(18)}`, whiteSpace: 'nowrap',
-        fontFamily: s.label, fontWeight: 700, fontSize: u(16), letterSpacing: '-0.01em', lineHeight: 1.2,
+        ...cell, padding: `0 ${u(fit?.pad ?? 18)}`, whiteSpace: 'nowrap',
+        fontFamily: s.label, fontWeight: 700, fontSize: u(fit?.size ?? 16), letterSpacing: '-0.01em', lineHeight: 1.2,
       }}>{label ?? s.cta1}</span>
-      <span aria-hidden style={{ ...cell, width: u(48), flex: 'none' }}>
+      <span aria-hidden style={{ ...cell, width: u(fit?.arrow ?? 48), flex: 'none' }}>
         <svg viewBox="0 0 14 14" fill="none" style={{ display: 'block', width: u(14), height: u(14) }}>
           <path d="M1 7H12M7.5 11.5L12 7L7.5 2.5" stroke={ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -2305,18 +2305,53 @@ function PaperbackPill({ s, label, to, ext, u, bg, fg, style, as, tagProps }) {
   )
 }
 
-// Paperback's hamburger (1:11001): three 2px bars 20 wide and 6 apart in a 46 x 46 button; the
-// button stands left of the gutter by the 13px of padding the bars have, so the ink starts on it
-// (the standing header-nav rule puts the hamburger left, where the frames' 768 and 390 masters
-// draw the wordmark).
+// Paperback's hamburger (1:11001): three 2px bars 20 wide and 6 apart in a 46 x 46 button, right of
+// Book Now with the box flush on the right gutter, as the 768 and 390 frames stand it (JP-231).
 function PaperbackBurger({ color, menu, u }) {
   return (
     <span onClick={menu?.toggle} style={{
       ...col(u(4), { alignItems: 'stretch', justifyContent: 'center' }), flex: 'none', cursor: 'pointer',
-      width: u(46), height: u(46), padding: `0 ${u(13)}`, marginLeft: `-${u(13)}`, boxSizing: 'border-box',
+      width: u(46), height: u(46), padding: `0 ${u(13)}`, boxSizing: 'border-box',
     }}>
       {[0, 1, 2].map((i) => <span key={i} style={{ height: u(2), background: color }} />)}
     </span>
+  )
+}
+
+// One nav link of the bar and of the open menu (1:2381): a white pill 44 tall, Figtree Bold 16. `u` turns a frame px into a
+// length (the bar's cqw, the panel's px); `pad` is the bar's fit.
+function PaperbackNavPill({ s, l, u, ink, pad = 16 }) {
+  return (
+    <a href={navHref(s, l.to)} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', height: u(44), padding: `0 ${u(pad)}`, boxSizing: 'border-box',
+      borderRadius: s.radiusChip, background: PAPER_WHITE, color: ink, cursor: 'pointer', textDecoration: 'none',
+      fontFamily: s.label, fontWeight: 700, fontSize: u(16), letterSpacing: '-0.01em', whiteSpace: 'nowrap',
+    }}>{l.label}</a>
+  )
+}
+
+// The bar's name (1:2377 · 1:10992 · 1:12184; JP-230): the header's Title again in Bricolage ExtraBold at 30 / 27 / 25, and
+// beside it the small line (`vm.brandTag`, `DJ` over `Live`), its top 14 above the name's foot. The size, a long name's cut and
+// the line's box width are the vm's (`pbNav.mark`). The line is ONE node broken by its width: a node a word would print `Live`,
+// the copy of a tag chip, and a canvas click could not tell the two apart. The name's box clips, with room above and below for
+// accents and descenders, so a name that sets wider than the fit's sum cannot run under what stands beside it.
+function PaperbackWordmark({ s, fit, u, ink }) {
+  const size = u(fit.size)
+  return (
+    <div style={row(u(5), { flex: '0 1 auto', minWidth: 0, alignItems: 'flex-start' })}>
+      <span style={{
+        minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', margin: `${u(-6)} 0 0`, padding: `${u(6)} 0 ${u(8)}`,
+        fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: 1, letterSpacing: '-0.035em', color: ink,
+        ...paperOpsz(s, size),
+      }}>{fit.cut ? fit.text : s.brand}</span>
+      {fit.tag > 0 && (
+        <span style={{
+          flex: 'none', width: u(fit.tag), maxHeight: u(22), overflow: 'hidden', marginTop: u(fit.size - 14),
+          fontFamily: s.label, fontWeight: 700, fontSize: u(11), lineHeight: u(11), letterSpacing: '0.06em',
+          textTransform: 'uppercase', color: ink,
+        }}>{s.brandTag}</span>
+      )}
+    </div>
   )
 }
 
@@ -2383,10 +2418,10 @@ function PaperbackRing({ cx, cy, R, size, color, face, words, rot, over }) {
 // HeaderRoot's). A pale-yellow squiggle field on yellow with a rounded foot (40); a photograph on a
 // tilted keyline card (6 degrees) with tape, three sparkles, a pink initials disc and, up to 768, a
 // vinyl sticker; a tilted avatar card; the name at 138 / 86 / 55 in Bricolage ExtraBold, -0.035em, lh
-// .8, with a hand-drawn pink underline under its last word; and the tag chips. The bar is the
-// hamburger and Book Now (the header-nav rules: the frames' wordmark, inline pills and, at 768,
-// the right-hand hamburger are not drawn; the kicker and location pills and the script note
-// `Booking 2026` are not either, call 1 of session 0).
+// .8, with a hand-drawn pink underline under its last word; over the name two pills, the town and
+// the act type (JP-232); and the tag chips. The bar is the frames' (JP-230 · JP-231): the name and
+// its small line, the link pills at desktop, Book Now and the menu button on the right. The script
+// note `Booking 2026` is a field (JP-214).
 //
 // Every length is the FRAME's px through `u`, in cqw of the stage (a container as wide as the page
 // content, `s.surplus` in from the hero's edges), so the picture holds its proportions when the
@@ -2410,12 +2445,13 @@ const PAPER_HERO = {
   },
   mobile: {
     fw: 390, gut: 24, barTop: 18, foot: 43, indent: 0, titleW: 342, stroke: 4.13, under: 0.898,
-    box: [87, 376], card: { L: 203.65, w: 296.043, h: 368.409 }, tapeOut: [235.24, 108.84], avatar: [104, 443],
+    box: [87, 376], card: { L: 203.65, w: 296.043, h: 368.409 }, tapeOut: [235.24, 108.84],
   },
 }
 function PaperbackHero({ s, menu }) {
   const P = PAPER_HERO[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const nav = s.pbNav
   const ink = s.tx
   const badge = s.showBadge === 'show' && !s.mob
   const [bx, by] = P.box
@@ -2426,6 +2462,17 @@ function PaperbackHero({ s, menu }) {
   const last = words.pop()
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const tapeRect = { width: u(118), height: u(30), background: s.onScheme[2].box3 }
+  // The avatar's card, turned -4 degrees: its box and its picture, seated twice below by width.
+  const avatarBox = {
+    width: u(160), height: u(160), boxSizing: 'border-box', border: `${u(5)} solid ${PAPER_WHITE}`,
+    borderRadius: u(24), overflow: 'hidden', transform: 'rotate(-4deg)', background: s.box1,
+  }
+  const avatar = <Photo s={s} avatar initialsSize={40} />
+  const heroPill = (bg) => ({
+    ...row('0px', { justifyContent: 'center' }), boxSizing: 'border-box', maxWidth: '100%', minHeight: u(26), padding: `0 ${u(10)}`,
+    borderRadius: s.radiusChip, background: bg, color: PAPER_WHITE, overflowWrap: 'anywhere',
+    fontFamily: s.label, fontWeight: 700, fontSize: u(13), letterSpacing: '-0.01em', lineHeight: 1.2,
+  })
   return (
     <div style={{
       position: 'relative', width: '100%', aspectRatio: `${P.fw} / 750`, maxHeight: s.heroH, overflow: 'hidden', color: ink,
@@ -2465,11 +2512,20 @@ function PaperbackHero({ s, menu }) {
           }}>{s.initials}</span>
         )}
 
-        {/* the name and the chips, anchored at the foot so a longer name grows upward */}
+        {/* the name, its two pills and the chips, anchored at the foot so a longer name grows upward; at 390 the avatar's
+            card heads the same column, as the frame stacks it (1:12157), so the name pushes it up instead of running under it */}
         <div style={{
           position: 'absolute', left: u(P.gut), right: u(P.gut), bottom: u(P.foot), ...col(u(22)),
         }}>
+          {s.mob && <div style={{ ...avatarBox, position: 'relative', flex: 'none', marginBottom: u(2) }}>{avatar}</div>}
           <div style={{ paddingLeft: u(P.indent) }}>
+            {(!!s.location || !!s.kicker) && (
+              // the town in ink, then the act type in pink, 26 tall and 8 apart, 10 over the name (1:2344; JP-232)
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: u(8), maxWidth: u(P.titleW), marginBottom: u(10) }}>
+                {!!s.location && <span style={heroPill(ink)}>{s.location}</span>}
+                {!!s.kicker && <span style={heroPill(s.ac)}>{s.kicker}</span>}
+              </div>
+            )}
             <h1 style={{
               margin: 0, maxWidth: u(P.titleW), fontFamily: s.display, fontWeight: 800, color: ink,
               fontSize: fitSz(s, u(s.mob ? 55 : s.narrow ? 86 : 138.24), s.dispXl), lineHeight: 0.8, letterSpacing: '-0.035em', ...paperOpsz(s, u(138.24)),
@@ -2499,13 +2555,8 @@ function PaperbackHero({ s, menu }) {
           )}
         </div>
 
-        {/* the avatar's card, turned -4 degrees */}
-        <div style={{
-          ...at(P.avatar[0], P.avatar[1], 160, 160), boxSizing: 'border-box', border: `${u(5)} solid ${PAPER_WHITE}`,
-          borderRadius: u(24), overflow: 'hidden', transform: 'rotate(-4deg)', background: s.box1,
-        }}>
-          <Photo s={s} avatar initialsSize={40} />
-        </div>
+        {/* the avatar's card up to 768 and over: absolute beside the name (390's is in the name's column above) */}
+        {P.avatar && <div style={{ ...at(P.avatar[0], P.avatar[1], 160, 160), ...avatarBox }}>{avatar}</div>}
 
         {badge && P.vinyl && (
           <div style={at(P.vinyl[0], P.vinyl[1], 150, 150)}>
@@ -2522,12 +2573,24 @@ function PaperbackHero({ s, menu }) {
           }}>{s.bookingNote}</p>
         )}
 
+        {/* the bar (JP-230 · JP-231): the name and its small line, the link pills at desktop, centred between the name and
+            Book Now, Book Now (kept at 390, where the frame draws none) and, wherever the links are not inline, the menu
+            button on the right. `vm.pbNav` is the whole fit (`paperbackNavFit`). */}
         <div style={{
-          position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(P.barTop), minHeight: u(48),
+          position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(P.barTop), height: u(s.mob ? 46 : 48),
           ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open ? 'hidden' : undefined,
         }}>
-          <PaperbackBurger color={ink} menu={menu} u={u} />
-          <PaperbackPill s={s} to={s.bookTo} u={u} />
+          <PaperbackWordmark s={s} fit={nav.mark} u={u} ink={ink} />
+          {nav.links && (
+            // it takes the free space and never shrinks, with 8 clear each side (the fit leaves 16 or more)
+            <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(8)}`, justifyContent: 'center' })}>
+              {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={u} ink={ink} pad={nav.pad} />)}
+            </nav>
+          )}
+          <div style={row(u(nav.pillGap), { flex: 'none' })}>
+            <PaperbackPill s={s} to={s.bookTo} u={u} fit={nav.pill} />
+            {!nav.inline && <PaperbackBurger color={ink} menu={menu} u={u} />}
+          </div>
         </div>
       </div>
     </div>
@@ -5493,7 +5556,8 @@ function LatticeBio({ s }) {
 // Drawn: the blob, the portrait on a 411 x 600 card (6 keyline, 24 radius) turned -4 degrees with a yellow tape
 // strip at its top edge turned 3, the vinyl doodle (turned -16, its disc turning under `badgeSpin`, gone with
 // Hidden) and the three sparkles; the head; `About`; the paragraph; the black `Full bio` split pill (`bioCta`);
-// and the script role line (`vm.roleLine`, two lines at 768 and 390 as the frames break it). The script `KM bio`
+// and the script role line (`vm.paperRole`: the act type and the town alone, a space between, two lines at 768 and
+// 390 as the frames break it; JP-228). The script `KM bio`
 // (`vm.bioEyebrow`: the initials and `bio`), `that's me!` with its arrow (`vm.meNote`, 1440 alone) and the `001` and
 // `Structure · Bio_01` chips (`vm.paperRef`: at the 1440 column's foot, under the head at 768 and 390) are fields
 // since QA round 1, session 3 (JP-233 / 215 / 234, call 1 reopened 2026-12-02), each in the seat that was padding.
@@ -5589,11 +5653,15 @@ function PaperbackBio({ s }) {
       <PaperbackSparkle size={16} fill={s.chips[0].bg} ink={ink} style={place(P.spark[2], 602, 16, 16)} />
     </div>
   )
-  const role = (s.kicker || s.location) && (
+  const line = s.paperRole
+  const role = line && (
     <p style={{
       margin: 0, fontFamily: s.script, fontWeight: 700, fontSize: u(P.note), lineHeight: 0.95, letterSpacing: '-0.01em',
       color: s.text3, transform: 'rotate(-4deg)', minHeight: nar ? undefined : u(57), width: nar ? u(P.noteW) : undefined,
-    }}>{nar ? <>{s.kicker}{s.kicker && s.location && <br />}{s.location}</> : s.roleLine}</p>
+    }}>
+      {/* each half in a span of its own, so a panel field's box finds it: the About paragraph holds the town too */}
+      {line.act && <span>{line.act}</span>}{line.act && line.town && (nar ? <br /> : ' ')}{line.town && <span>{line.town}</span>}
+    </p>
   )
   const about = (
     <div style={col(u(16), { alignItems: 'flex-start' })}>

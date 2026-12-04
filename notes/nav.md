@@ -8,14 +8,14 @@
 > (its default is now *Follow my sections* at every layout; Minimal stays pickable) and Retro's layouts
 > 5 and 6, which keep `NavLinks`.
 >
-> **Three exceptions: Backline's layout 1** (JP-193 · JP-194, 2026-11-30)**, Headliner's** (JP-200 · JP-201, 2026-12-01) **and
-> Lattice's** (JP-237 · JP-238, 2026-12-03) draw the
+> **Four exceptions: Backline's layout 1** (JP-193 · JP-194, 2026-11-30)**, Headliner's** (JP-200 · JP-201, 2026-12-01)**,
+> Lattice's** (JP-237 · JP-238, 2026-12-03) **and Paperback's** (JP-230 · JP-231, 2026-12-04) draw the
 > name's wordmark and, at desktop, the links inline again, with the menu button on the right wherever they are not. Their fits are
-> `backlineNavFit` / `vm.blNav`, `headlinerNavFit` / `vm.hlNav` and `latticeNavFit` / `vm.ltNav`, new rules, not a revival of
-> `navFits` (`notes/templates.md`, *Backline*, *Headliner* and *Lattice*, *The header*). Their links go through `navHref()` and the same delegated listener as every other nav
+> `backlineNavFit` / `vm.blNav`, `headlinerNavFit` / `vm.hlNav`, `latticeNavFit` / `vm.ltNav` and `paperbackNavFit` / `vm.pbNav`, new rules, not a revival of
+> `navFits` (`notes/templates.md`, *Backline*, *Headliner*, *Lattice* and *Paperback*, *The header*). Their links go through `navHref()` and the same delegated listener as every other nav
 > link. **Headliner's say `Shows`** for the map, in bar and menu on all its header layouts, **and so do Lattice's menu** (JP-249,
-> 2026-12-03) **and Backline's bar and menu** (JP-193, QA round 4, 2026-12-04; its nine links all stay, user call): `themedNavLabel` (`data.js`), which
-> `vm.navLinks` and the footer's seeded links read. An artist's own label wins.
+> 2026-12-03) **and Backline's bar and menu** (JP-193, QA round 4, 2026-12-04; its nine links all stay, user call) **and Paperback's, on every layout** (JP-230, 2026-12-04; nine links at 1440 where the frame
+> draws five): `themedNavLabel` (`data.js`), which `vm.navLinks` and the footer's seeded links read. An artist's own label wins.
 
 Moved word for word out of `CLAUDE.md`'s *Intentional limits — not bugs* on 2026-09-30, so it
 loads only when a session works on it. "Above" and "below" may point into `CLAUDE.md` or

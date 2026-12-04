@@ -79,6 +79,7 @@ const ACCEPTED = [
 // A field the page draws in part: its box is judged on the part that is drawn.
 const DRAWN = [
   { theme: 'Backline', cat: 'calendar', label: /^Location$/, of: (v) => v.split(',')[0], why: 'the calendar ticket prints the town alone (JP-187)' },
+  { theme: 'Paperback', cat: 'bio', label: /^Location$/, of: (v) => v.split(',')[0], why: 'the layout-1 bio line prints the town alone (JP-228)' },
 ]
 let curTheme = ''
 const drawn = (cat, label, v) => DRAWN.find((l) => l.theme === curTheme && l.cat === cat && l.label.test(label || ''))?.of(v) ?? v
@@ -271,6 +272,9 @@ async function runCombo(theme, layout, width) {
         try { await h.evaluate((e) => e.scrollIntoView({ block: 'center' })); await h.click() } catch { await h.evaluate((e) => e.focus()) }
         await wait(300)
         const r = await page.evaluate((sid) => window.__box(sid), sec.id)
+        // A select's click leaves its list open, which swallows the next control's click: that control then read as `ok`
+        // with no box, untested. Close it.
+        if (await page.$('[role=listbox]')) { await page.keyboard.press('Escape'); await wait(200) }
         const verdict = verdictOf(c, r, prev, sec)
         res.controls++
         if (verdict === 'shared line') res.shared++

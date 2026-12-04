@@ -200,7 +200,7 @@ the only module that imports them.
   photographs), so from then on it is theirs and survives a template switch.
 - **Imports, never fetches.** §8.6 forbids a network request in the render path.
   `vite-plugin-singlefile` forces `assetsInlineLimit = () => true`, so all 108 files are
-  base64-inlined and the committed `index.html` still opens from `file://`. It is ~16.3 MB (16,315,218 bytes after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
+  base64-inlined and the committed `index.html` still opens from `file://`. It is ~16.4 MB (16,353,802 bytes after Paperback's QA round 2 of 2026-12-04; 16,315,218 after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
   (The plain `npm run build` path has no such override and would emit them to `dist/assets/`
   instead; only the standalone build feeds the committed demo.)
 - **`null` is the explicit-clear sentinel.** A fresh section carries no `image` key at all, and
@@ -285,8 +285,8 @@ That distinction is the whole design, and it buys two things:
   A label with no such section stays on the canvas, is named in a hint above the Navigation links select,
   and is left out of the published nav, the footer's rule.
   At layouts 1–4 the bar is the hamburger and Book Now at every width, and the hamburger opens a
-  menu in flow above the hero (the photograph is pushed down, never covered). Backline's, Headliner's and
-  Lattice's layout 1 are the exceptions: the name as a wordmark, the links inline at desktop, and the hamburger on
+  menu in flow above the hero (the photograph is pushed down, never covered). Backline's, Headliner's,
+  Lattice's and Paperback's layout 1 are the exceptions: the name as a wordmark, the links inline at desktop, and the hamburger on
   the right where they are not. Retro's layouts 5 and 6
   still collapse their links to a hamburger below the desktop frame, which opens a full-screen menu.
   The panels are deliberately thin — no Escape key, no scroll lock, no focus trap — because each of
@@ -731,8 +731,10 @@ These are intentional limits, not oversights — see §12 for the full list. The
   bands, and cards on white for the rest; tilted keylined photo cards, tape, sparkles, confetti, doodle discs and hand-drawn
   marks (the underline, the circle) from `paperbackArt.jsx`, rounded corners (24 on cards, 999 on pills) and no grain, arcs
   or tears. Faces: Bricolage Grotesque ExtraBold for display, Figtree for labels and body, and **Caveat Bold, the first
-  template script face**, for the notes (the standing copy removals hold, so a note is drawn only where a field is its seat).
-  Its header is the hamburger-and-Book-Now bar of every template, 750 tall at 768 and 390. It carries `schemes`
+  template script face**, for the notes. The first pass drew a note only where a field already was its seat; the two QA
+  rounds (`plans/paperback/qa-fixes.md`, `qa-round-2.md`) gave every frame text a seeded, editable field. Its layout-1
+  header is the frames' (a wordmark with `DJ Live`, inline link pills at desktop, the menu button on the right where
+  they are not, the town and act-type pills over the name), 750 tall at 768 and 390. It carries `schemes`
   like Editorial, Pop and Lattice, and every character cap is its own. Layouts 2–4 and the four setup cards 2–4 render and
   publish in Paperback's tokens but are Lime's and Pop's arms until a layout pass fits them. See `notes/templates.md`.
   **Headliner is designed at layout 1 only**: the eighth template, from the same Batch 2 file (*Headliner Structured*), and
