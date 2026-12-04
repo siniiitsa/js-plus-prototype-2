@@ -34771,6 +34771,13 @@ function EnquiryForm({ s }) {
     'aria-describedby': errs ? pid : undefined,
   })
   const msgBad = !!(errs && errs.msg?.bad)
+  // Where the prompt line stands at layout 1 under Retro, Lime, Grunge, Editorial and Pop (QA, 2026-12-04):
+  // under the first box it speaks for, so the box that takes the focus on a phone has its reason beside it,
+  // not below the pill and off the screen. A row's index, 'msg', or null once every refusal is corrected,
+  // when the generic prompt goes back under the pill. One line carries `pid` at a time.
+  const errRow = errs ? (errs.m || []).findIndex(Boolean) : -1
+  const errKey = errRow >= 0 ? errRow : errs?.msg?.m ? 'msg' : null
+  const errText = errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt
 
   // Lattice's layout-1 form is a block of its own (LatticeForm), after the seam: every piece of the live
   // seam above goes over in `g`, so the published boxes, chip, mailto, refusal and sent state are the one
@@ -34955,6 +34962,15 @@ function EnquiryForm({ s }) {
     // input keeps the frame's stated height. A refused box draws its own.
     const foot = (bad) => ed && !bad && <DashRule dash={7 * z} colour={s.stroke1} />
 
+    // The prompt line, wherever `errKey` stands it: under a box it starts at the box's own text, at the foot
+    // it stays centred under the pill.
+    const errLine = (key) => errs && errKey === key && (
+      <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, {
+        color: G.on,
+        ...(key === null ? { textAlign: 'center' } : { padding: ed ? 0 : `0 ${u(24)}` }),
+      })}>{errText}</span>
+    )
+
     const field = (f, i) => {
       const bad = !!(errs && errs.f[i])
       return (
@@ -34982,6 +34998,7 @@ function EnquiryForm({ s }) {
             <span style={{ ...box(bad), display: 'flex', alignItems: 'center', ...(G.ph && { color: G.ph }) }}>{f.placeholder}</span>
           )}
           {foot(bad)}
+          {errLine(i)}
         </div>
       )
     }
@@ -34993,6 +35010,9 @@ function EnquiryForm({ s }) {
       <div key={r} style={{
         display: 'grid', gap: u(G.pairGap),
         gridTemplateColumns: s.mob ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
+        // A line under one box of a pair must not stretch its neighbour: Editorial's dashed rule hangs on the
+        // field's foot and would drop away from the box. Set while refused alone, so the canvas is as it was.
+        ...(errs && { alignItems: 'start' }),
       }}>{fs.map((f, j) => field(f, r * 2 + j))}</div>
     )
 
@@ -35230,13 +35250,12 @@ function EnquiryForm({ s }) {
                 })}>{s.formMessage}</span>
               )}
               {foot(msgBad)}
+              {errLine('msg')}
             </div>
             <Pill {...pillLink} onClick={onSubmit} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
               {s.formBtn}{disc}
             </Pill>
-            {errs && (
-              <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, { color: G.on, textAlign: 'center' })}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
-            )}
+            {errLine(null)}
           </>
         )}
       </div>
@@ -35354,6 +35373,15 @@ function EnquiryForm({ s }) {
       boxShadow: bad ? `inset 0 ${u(-3)} 0 ${ctlInk}` : undefined,
     })
 
+    // The prompt line, wherever `errKey` stands it: under a box it starts at the box's own text, at the foot
+    // it stays centred under the pill.
+    const errLine = (key) => errs && errKey === key && (
+      <span id={pid} role="alert" style={{
+        fontFamily: s.body, fontSize: u(12), color: formFg,
+        ...(key === null ? { textAlign: 'center' } : { padding: `0 ${u(24)}` }),
+      }}>{errText}</span>
+    )
+
     // Repertoire's search box is the precedent: on the published page a real
     // field, on the canvas the same span it has always been, both carrying the
     // frame's own type so the box does not jump when the page is published.
@@ -35382,6 +35410,7 @@ function EnquiryForm({ s }) {
           ) : (
             <span style={{ ...ctl(bad), display: 'flex', alignItems: 'center' }}>{f.placeholder}</span>
           )}
+          {errLine(i)}
         </div>
       )
     }
@@ -35537,6 +35566,7 @@ function EnquiryForm({ s }) {
                     padding: `${u(20)} ${u(24)}`,
                   }}>{s.formMessage}</span>
                 )}
+                {errLine('msg')}
               </div>
               <Pill {...pillLink} onClick={onSubmit} style={{
                 ...row(u(10), { justifyContent: 'center' }),
@@ -35553,11 +35583,7 @@ function EnquiryForm({ s }) {
                 {s.formBtn}
                 <Asterisk size={Math.round(20 * scale)} color={s.acFg} />
               </Pill>
-              {errs && (
-                <span id={pid} role="alert" style={{
-                  fontFamily: s.body, fontSize: u(12), color: formFg, textAlign: 'center',
-                }}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
-              )}
+              {errLine(null)}
             </>
           )}
         </div>
