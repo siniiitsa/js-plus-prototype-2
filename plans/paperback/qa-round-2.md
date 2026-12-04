@@ -92,8 +92,15 @@ no overlap and nothing past the row; the only clipping or cutting is the ladder'
 Digest, header and footer, canvas, nine templates, 216 renders against `191ed2e`: 6 differ, Paperback's header layout 1 (and
 its fold, `arch` 4) at three widths.
 
-**Not yet looked at** (session 3): the editor's setup card and layout-picker thumbnail, Preview and the published tab (links
-scrolling, a 1180–1440 window).
+**Not yet looked at** (session 3): the editor's setup card and layout-picker thumbnail; Preview and the published tab (links
+scrolling, a 1180–1440 window); the open menu at Paperback's layouts 2–4 (its pills are now the shared `PaperbackNavPill`,
+which adds `flex: none`, and the map link there reads `Shows`; the digest renders the closed bar alone); the open menu at 1440
+when the links fall back to the button; the `&live=1` digest, **run one side at a time**.
+
+**Owed from session 1** (session 2): the `reach.mjs 6` run, in the background (it outlasts a 600 s foreground call).
+
+**CLAUDE.md is stale until session 3:** it still says Paperback's wordmark, inline nav and kicker pills are undrawn by design
+and that its header prints no act type. This plan governs.
 
 ## Session 2: the hero pills and the bio line (JP-232, JP-228)
 
@@ -132,12 +139,12 @@ scrolling, a 1180–1440 window).
 - `digest.mjs`, canvas and live, all nine themes against the baseline: themes 0–5, 7, 8 zero rows. Paperback: the layout-1 header
   and bio line, plus only the one-letter act-type change wherever it prints (bio, form, header) at layouts 1–4.
 
-## QA reply (to finalise in session 2)
+## QA reply (to finalise in session 3)
 
 | Ticket | Reply |
 |---|---|
 | JP-230 | Fixed: wordmark with `DJ Live`, inline links at 1440. Nine links, one per section, where the frame draws five. |
-| JP-231 | Fixed: menu button on the right at 768 / 390. Book now stays at 390; the name sets smaller to fit it. |
+| JP-231 | Fixed: menu button on the right at 768 / 390. Book now stays at 390; to fit it the name sets 20.8 against the frame's 25, and Book now's side padding is 12 against 18. |
 | JP-232 | Fixed: town and act-type pills over the name, editable. |
 | JP-216 | Unchanged, waiting on the BA (as JP-179 / JP-206): `Night Rain` is not in the list; the published player is at 00:00 until a track plays. |
 | JP-228 | Bio line now reads `DJ · Live act Manchester`; the act type is spelled `Live act`. Waiting on the BA (as JP-192 / JP-212): the form's `Live band`; one field feeds the hero, bio and form, and the frames disagree. |
