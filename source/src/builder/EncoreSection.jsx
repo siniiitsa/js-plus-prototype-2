@@ -33866,7 +33866,7 @@ function Testimonials({ s }) {
 // in `g` and nothing here is a hook; there is no <form>, ever (notes/form.md). Sizes are the
 // frames' raw ones, not the ramp's.
 function LatticeForm({ s, g }) {
-  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const tab = isTablet(s)
   const desk = !s.narrow
   const k = s.narrow ? 1 : 0.82
@@ -34040,7 +34040,7 @@ function LatticeForm({ s, g }) {
           </Pill>
           {errs && (
             <span id={pid} role="alert" style={mono(u(11), { color: orange, textAlign: 'center' })}>
-              {errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}
+              {errText}
             </span>
           )}
         </>
@@ -34086,7 +34086,7 @@ const PAPER_FORM = {
 // The frame's placeholder is #757575 on white, which is the ink (#0B0B0B) at this strength: `index.css`'s `--ph` and the canvas span draw the same.
 const PAPER_FORM_PH = 0.565
 function PaperbackForm({ s, g }) {
-  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = PAPER_FORM[dev]
   const desk = !s.narrow
@@ -34249,7 +34249,7 @@ function PaperbackForm({ s, g }) {
             {submit()}
             {errs && (
               <span id={pid} role="alert" style={face(u(14), 700, { lineHeight: 1.3, color: ink })}>
-                {errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}
+                {errText}
               </span>
             )}
           </div>
@@ -34284,7 +34284,7 @@ const HEADLINER_FORM = {
   mobile: { fw: 390, top: 58, side: 24, px: 20, py: 28, rowGap: 28, pair: 28, head: 38, room: 302, sentH: 729.44 },
 }
 function HeadlinerForm({ s, g }) {
-  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = HEADLINER_FORM[dev]
   const desk = dev === 'desktop'
@@ -34427,7 +34427,7 @@ function HeadlinerForm({ s, g }) {
             {submit()}
             {errs && (
               <span id={pid} role="alert" style={anton(u(14), { lineHeight: 1.3, color: maroon })}>
-                {errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}
+                {errText}
               </span>
             )}
           </div>
@@ -34457,7 +34457,7 @@ const BACKLINE_FORM = {
   mobile: { fw: 390, py: 67, side: 24, px: 20, pt: 28, head: 33, headW: 302, fl: 28, fr: 20, sentH: 663, sentHead: 28 },
 }
 function BacklineForm({ s, g }) {
-  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = BACKLINE_FORM[dev]
   const desk = dev === 'desktop'
@@ -34626,7 +34626,7 @@ function BacklineForm({ s, g }) {
         {button(s.formBtn, Pill, { ...pillLink, onClick: onSubmit }, { cursor: onSubmit ? 'pointer' : undefined })}
         {errs && (
           <span id={pid} role="alert" style={typed(u(15), { lineHeight: 1.4, color: green })}>
-            {errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}
+            {errText}
           </span>
         )}
       </div>
@@ -34683,9 +34683,11 @@ function EnquiryForm({ s }) {
   // choice is what a form does. The pricing chips pin 0 on the canvas for the
   // same reason. Do not "fix" this to -1.
   const [type, setType] = useState(0)
-  // null until a submit is refused, then { f: bool[], any }. Cleared per field
-  // as each is corrected, so the form stops marking a box the visitor has just
-  // filled. No effect anywhere: set on the click, read on the render.
+  // null until a submit is refused, then `formCheck`'s own verdict, taken again on
+  // every keystroke (QA, 2026-12-04): a box keeps its mark and message until its
+  // value passes, and the whole object goes back to null once nothing is refused,
+  // so no prompt outlives a correction. No effect anywhere: set in the handlers,
+  // read on the render.
   const [errs, setErrs] = useState(null)
   const [sent, setSent] = useState(false)
   // The refused control to focus, and the prompt line's id for aria-describedby:
@@ -34707,14 +34709,24 @@ function EnquiryForm({ s }) {
   // than a claim the visitor never made.
   const showTypes = !!s.v0 && nTypes > 0
   const at = (i) => vals[i] ?? ''
+  // Before a refusal there is nothing to take again, and a form that has gone
+  // valid stays quiet if an entry is then spoilt: the pill loses its href, and
+  // the next activation says why.
+  const recheck = (nextVals, nextMsg) => setErrs((e) => {
+    if (!e) return e
+    const next = s.formCheck({ vals: nextVals, msg: nextMsg })
+    return next.any ? next : null
+  })
   const setMessage = (v) => {
     setMsg(v)
-    setErrs((e) => (e ? { ...e, msg: { bad: false, m: '' } } : e))
+    recheck(vals, v)
   }
   const setAt = (i, raw) => {
     const v = s.formFields[i]?.kind === 'date' ? maskDate(raw) : raw
-    setVals((prev) => { const next = prev.slice(); next[i] = v; return next })
-    setErrs((e) => (e ? { ...e, f: e.f.map((x, j) => (j === i ? false : x)), m: (e.m || []).map((x, j) => (j === i ? '' : x)) } : e))
+    const next = vals.slice()
+    next[i] = v
+    setVals(next)
+    recheck(next, msg)
   }
 
   // The submit is an <a href="mailto:…">, never a <form>. A <form> here has no
@@ -34771,28 +34783,30 @@ function EnquiryForm({ s }) {
     'aria-describedby': errs ? pid : undefined,
   })
   const msgBad = !!(errs && errs.msg?.bad)
-  // Where the prompt line stands at layout 1 under Retro, Lime, Grunge, Editorial and Pop (QA, 2026-12-04):
-  // under the first box it speaks for, so the box that takes the focus on a phone has its reason beside it,
-  // not below the pill and off the screen. A row's index, 'msg', or null once every refusal is corrected,
-  // when the generic prompt goes back under the pill. One line carries `pid` at a time.
-  const errRow = errs ? (errs.m || []).findIndex(Boolean) : -1
-  const errKey = errRow >= 0 ? errRow : errs?.msg?.m ? 'msg' : null
-  const errText = errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt
+  // The one prompt line is the first refused control's own message, in page order;
+  // every refusal `enquiryErrors` returns carries one. At layout 1 under Retro,
+  // Lime, Grunge, Editorial and Pop it stands under that control (QA, 2026-12-04),
+  // `errKey` being a row's index or 'msg', so the box that takes the focus on a
+  // phone has its reason beside it, not below the pill and off the screen. One
+  // line carries `pid` at a time.
+  const errRow = errs ? errs.m.findIndex(Boolean) : -1
+  const errKey = errRow >= 0 ? errRow : 'msg'
+  const errText = errRow >= 0 ? errs.m[errRow] : errs?.msg.m
 
   // Lattice's layout-1 form is a block of its own (LatticeForm), after the seam: every piece of the live
   // seam above goes over in `g`, so the published boxes, chip, mailto, refusal and sent state are the one
   // seam in a new picture.
   if (s.v0 && s.limeTree && s.backline) {
-    return <BacklineForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+    return <BacklineForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
   if (s.v0 && s.limeTree && s.headliner) {
-    return <HeadlinerForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+    return <HeadlinerForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
   if (s.v0 && s.limeTree && s.paperback) {
-    return <PaperbackForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+    return <PaperbackForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
   if (s.v0 && s.limeTree && s.lattice) {
-    return <LatticeForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+    return <LatticeForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
 
   // Lime — the split frames 964:58596 / 986:39885 / 986:39897, as a block
@@ -34962,12 +34976,10 @@ function EnquiryForm({ s }) {
     // input keeps the frame's stated height. A refused box draws its own.
     const foot = (bad) => ed && !bad && <DashRule dash={7 * z} colour={s.stroke1} />
 
-    // The prompt line, wherever `errKey` stands it: under a box it starts at the box's own text, at the foot
-    // it stays centred under the pill.
+    // The prompt line, under the box `errKey` names and starting at that box's own text.
     const errLine = (key) => errs && errKey === key && (
       <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, {
-        color: G.on,
-        ...(key === null ? { textAlign: 'center' } : { padding: ed ? 0 : `0 ${u(24)}` }),
+        color: G.on, padding: ed ? 0 : `0 ${u(24)}`,
       })}>{errText}</span>
     )
 
@@ -35255,7 +35267,6 @@ function EnquiryForm({ s }) {
             <Pill {...pillLink} onClick={onSubmit} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
               {s.formBtn}{disc}
             </Pill>
-            {errLine(null)}
           </>
         )}
       </div>
@@ -35373,12 +35384,10 @@ function EnquiryForm({ s }) {
       boxShadow: bad ? `inset 0 ${u(-3)} 0 ${ctlInk}` : undefined,
     })
 
-    // The prompt line, wherever `errKey` stands it: under a box it starts at the box's own text, at the foot
-    // it stays centred under the pill.
+    // The prompt line, under the box `errKey` names and starting at that box's own text.
     const errLine = (key) => errs && errKey === key && (
       <span id={pid} role="alert" style={{
-        fontFamily: s.body, fontSize: u(12), color: formFg,
-        ...(key === null ? { textAlign: 'center' } : { padding: `0 ${u(24)}` }),
+        fontFamily: s.body, fontSize: u(12), color: formFg, padding: `0 ${u(24)}`,
       }}>{errText}</span>
     )
 
@@ -35583,7 +35592,6 @@ function EnquiryForm({ s }) {
                 {s.formBtn}
                 <Asterisk size={Math.round(20 * scale)} color={s.acFg} />
               </Pill>
-              {errLine(null)}
             </>
           )}
         </div>
@@ -35965,7 +35973,7 @@ function EnquiryForm({ s }) {
                   </Pill>
                 </div>
                 {errs && (
-                  <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, { textAlign: 'center' })}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
+                  <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, { textAlign: 'center' })}>{errText}</span>
                 )}
                 {/* Body/SM, centred: the frame's "No charge to enquire", which
                     is the `note` field Retro's layout 2 reads. Emptied, it drops. */}
@@ -36370,7 +36378,7 @@ function EnquiryForm({ s }) {
                 {errs && (
                   <span id={pid} role="alert" style={{
                     fontFamily: s.body, fontSize: u(T.bodySm), textAlign: 'center',
-                  }}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
+                  }}>{errText}</span>
                 )}
                 {foot}
               </>
@@ -36778,7 +36786,7 @@ function EnquiryForm({ s }) {
                   </Pill>
                 </div>
                 {errs && (
-                  <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, { textAlign: 'center' })}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
+                  <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, { textAlign: 'center' })}>{errText}</span>
                 )}
                 {!!s.formNote && (
                   <p style={type(s.body, s.bodySm, 1.4, { margin: 0, textAlign: 'center' })}>{s.formNote}</p>
@@ -36964,7 +36972,7 @@ function EnquiryForm({ s }) {
               {errs && (
                 <span id={pid} role="alert" style={{
                   fontFamily: s.body, fontSize: u(T.bodySm), textAlign: 'center',
-                }}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
+                }}>{errText}</span>
               )}
               {/* The frame's "No charge to enquire" — layout 2's `note`. Emptied,
                   the card simply ends on its pill. */}
@@ -37261,7 +37269,7 @@ function EnquiryForm({ s }) {
               {s.formBtn}{disc}
             </Pill>
             {errs && (
-              <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, { textAlign: 'center' })}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
+              <span id={pid} role="alert" style={type(s.body, s.bodySm, 1.4, { textAlign: 'center' })}>{errText}</span>
             )}
           </>
         )}
@@ -37397,7 +37405,7 @@ function EnquiryForm({ s }) {
   //    the promises went back to layouts 1 and 2.
   //  - **"WHAT HAPPENS NEXT" is a literal**, `vm.formStepsLabel` — the frame's
   //    own word for the column, and this section keeps its literals on the view
-  //    model (`formPrompt`, `formAgain`) rather than in the renderer. The
+  //    model (`formSentTitle`, `formAgain`) rather than in the renderer. The
   //    MESSAGE label over the last box is the artist's since JP-082,
   //    `vm.formMsgLabel` off `FIELDS.form.messageLabel`, as layout 1's EVENT
   //    TYPE is since JP-090 (`typeLabel`).
@@ -37615,7 +37623,7 @@ function EnquiryForm({ s }) {
             {errs && (
               <span id={pid} role="alert" style={{
                 fontFamily: s.body, fontSize: u(T.bodySm), textAlign: 'center',
-              }}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
+              }}>{errText}</span>
             )}
           </>
         )}
@@ -37763,7 +37771,7 @@ function EnquiryForm({ s }) {
         {s.formBtn}
       </Pill>
       {errs && (
-        <span id={pid} role="alert" style={{ fontSize: '13px', color: s.muted }}>{errs?.m?.find(Boolean) || errs?.msg?.m || s.formPrompt}</span>
+        <span id={pid} role="alert" style={{ fontSize: '13px', color: s.muted }}>{errText}</span>
       )}
     </div>
   )

@@ -2602,7 +2602,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       title: String(r?.title ?? '').trim(),
       sub: String(r?.sub ?? '').trim(),
     }))
-  // That column's own head. A literal the view-model owns, `formPrompt`'s
+  // That column's own head. A literal the view-model owns, `formAgain`'s
   // rule, upper-cased by the renderer's display face rather than here.
   vm.formStepsLabel = 'What happens next'
   // §10.2 layout 4 outlines every box and rules every step row in one hue, and
@@ -2645,8 +2645,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     (rows, f, i) => (i % 2 ? rows[rows.length - 1].push(f) : rows.push([f]), rows), [])
   vm.formTypes = songTags(cv('types', FORM_TYPES.join(', '))).map((l) => cased(l))
   vm.formMessage = cv('message', FORM_MESSAGE)
-  // The two labels the frame prints over its controls, and the four lines the
-  // live form needs. The four lines are literals the view-model owns,
+  // The two labels the frame prints over its controls, and the three lines the
+  // live form needs. The three lines are literals the view-model owns,
   // vm.calPrompt's rule, so the section looks them up rather than writing copy
   // of its own. Both labels are the artist's: the message box's `messageLabel`
   // (JP-082) and the chip row's `typeLabel` (JP-090, user call, 2026-09-30).
@@ -2657,7 +2657,6 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // in the subject.
   vm.formTypeLabel = String(cv('typeLabel', FORM_TYPE_LABEL)).trim() || FORM_TYPE_LABEL
   vm.formMsgLabel = String(cv('messageLabel', FORM_MSG_LABEL)).trim() || FORM_MSG_LABEL
-  vm.formPrompt = 'Add the missing details and try again.'
   vm.formSentTitle = cased('Check your mail app')
   vm.formSentBody = 'Your enquiry should be open in it, ready to send. If nothing happened, write to:'
   vm.formAgain = 'Write another'
