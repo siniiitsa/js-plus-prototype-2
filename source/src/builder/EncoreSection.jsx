@@ -2418,10 +2418,10 @@ function PaperbackRing({ cx, cy, R, size, color, face, words, rot, over }) {
 // HeaderRoot's). A pale-yellow squiggle field on yellow with a rounded foot (40); a photograph on a
 // tilted keyline card (6 degrees) with tape, three sparkles, a pink initials disc and, up to 768, a
 // vinyl sticker; a tilted avatar card; the name at 138 / 86 / 55 in Bricolage ExtraBold, -0.035em, lh
-// .8, with a hand-drawn pink underline under its last word; and the tag chips. The bar is the
-// hamburger and Book Now (the header-nav rules: the frames' wordmark, inline pills and, at 768,
-// the right-hand hamburger are not drawn; the kicker and location pills and the script note
-// `Booking 2026` are not either, call 1 of session 0).
+// .8, with a hand-drawn pink underline under its last word; over the name two pills, the town and
+// the act type (JP-232); and the tag chips. The bar is the frames' (JP-230 · JP-231): the name and
+// its small line, the link pills at desktop, Book Now and the menu button on the right. The script
+// note `Booking 2026` is a field (JP-214).
 //
 // Every length is the FRAME's px through `u`, in cqw of the stage (a container as wide as the page
 // content, `s.surplus` in from the hero's edges), so the picture holds its proportions when the
@@ -2445,7 +2445,7 @@ const PAPER_HERO = {
   },
   mobile: {
     fw: 390, gut: 24, barTop: 18, foot: 43, indent: 0, titleW: 342, stroke: 4.13, under: 0.898,
-    box: [87, 376], card: { L: 203.65, w: 296.043, h: 368.409 }, tapeOut: [235.24, 108.84], avatar: [104, 443],
+    box: [87, 376], card: { L: 203.65, w: 296.043, h: 368.409 }, tapeOut: [235.24, 108.84],
   },
 }
 function PaperbackHero({ s, menu }) {
@@ -2462,6 +2462,17 @@ function PaperbackHero({ s, menu }) {
   const last = words.pop()
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const tapeRect = { width: u(118), height: u(30), background: s.onScheme[2].box3 }
+  // The avatar's card, turned -4 degrees: its box and its picture, seated twice below by width.
+  const avatarBox = {
+    width: u(160), height: u(160), boxSizing: 'border-box', border: `${u(5)} solid ${PAPER_WHITE}`,
+    borderRadius: u(24), overflow: 'hidden', transform: 'rotate(-4deg)', background: s.box1,
+  }
+  const avatar = <Photo s={s} avatar initialsSize={40} />
+  const heroPill = (bg) => ({
+    ...row('0px', { justifyContent: 'center' }), boxSizing: 'border-box', maxWidth: '100%', minHeight: u(26), padding: `0 ${u(10)}`,
+    borderRadius: s.radiusChip, background: bg, color: PAPER_WHITE, overflowWrap: 'anywhere',
+    fontFamily: s.label, fontWeight: 700, fontSize: u(13), letterSpacing: '-0.01em', lineHeight: 1.2,
+  })
   return (
     <div style={{
       position: 'relative', width: '100%', aspectRatio: `${P.fw} / 750`, maxHeight: s.heroH, overflow: 'hidden', color: ink,
@@ -2501,11 +2512,20 @@ function PaperbackHero({ s, menu }) {
           }}>{s.initials}</span>
         )}
 
-        {/* the name and the chips, anchored at the foot so a longer name grows upward */}
+        {/* the name, its two pills and the chips, anchored at the foot so a longer name grows upward; at 390 the avatar's
+            card heads the same column, as the frame stacks it (1:12157), so the name pushes it up instead of running under it */}
         <div style={{
           position: 'absolute', left: u(P.gut), right: u(P.gut), bottom: u(P.foot), ...col(u(22)),
         }}>
+          {s.mob && <div style={{ ...avatarBox, position: 'relative', flex: 'none', marginBottom: u(2) }}>{avatar}</div>}
           <div style={{ paddingLeft: u(P.indent) }}>
+            {(!!s.location || !!s.kicker) && (
+              // the town in ink, then the act type in pink, 26 tall and 8 apart, 10 over the name (1:2344; JP-232)
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: u(8), maxWidth: u(P.titleW), marginBottom: u(10) }}>
+                {!!s.location && <span style={heroPill(ink)}>{s.location}</span>}
+                {!!s.kicker && <span style={heroPill(s.ac)}>{s.kicker}</span>}
+              </div>
+            )}
             <h1 style={{
               margin: 0, maxWidth: u(P.titleW), fontFamily: s.display, fontWeight: 800, color: ink,
               fontSize: fitSz(s, u(s.mob ? 55 : s.narrow ? 86 : 138.24), s.dispXl), lineHeight: 0.8, letterSpacing: '-0.035em', ...paperOpsz(s, u(138.24)),
@@ -2535,13 +2555,8 @@ function PaperbackHero({ s, menu }) {
           )}
         </div>
 
-        {/* the avatar's card, turned -4 degrees */}
-        <div style={{
-          ...at(P.avatar[0], P.avatar[1], 160, 160), boxSizing: 'border-box', border: `${u(5)} solid ${PAPER_WHITE}`,
-          borderRadius: u(24), overflow: 'hidden', transform: 'rotate(-4deg)', background: s.box1,
-        }}>
-          <Photo s={s} avatar initialsSize={40} />
-        </div>
+        {/* the avatar's card up to 768 and over: absolute beside the name (390's is in the name's column above) */}
+        {P.avatar && <div style={{ ...at(P.avatar[0], P.avatar[1], 160, 160), ...avatarBox }}>{avatar}</div>}
 
         {badge && P.vinyl && (
           <div style={at(P.vinyl[0], P.vinyl[1], 150, 150)}>
@@ -5541,7 +5556,8 @@ function LatticeBio({ s }) {
 // Drawn: the blob, the portrait on a 411 x 600 card (6 keyline, 24 radius) turned -4 degrees with a yellow tape
 // strip at its top edge turned 3, the vinyl doodle (turned -16, its disc turning under `badgeSpin`, gone with
 // Hidden) and the three sparkles; the head; `About`; the paragraph; the black `Full bio` split pill (`bioCta`);
-// and the script role line (`vm.roleLine`, two lines at 768 and 390 as the frames break it). The script `KM bio`
+// and the script role line (`vm.paperRole`: the act type and the town alone, a space between, two lines at 768 and
+// 390 as the frames break it; JP-228). The script `KM bio`
 // (`vm.bioEyebrow`: the initials and `bio`), `that's me!` with its arrow (`vm.meNote`, 1440 alone) and the `001` and
 // `Structure · Bio_01` chips (`vm.paperRef`: at the 1440 column's foot, under the head at 768 and 390) are fields
 // since QA round 1, session 3 (JP-233 / 215 / 234, call 1 reopened 2026-12-02), each in the seat that was padding.
@@ -5637,11 +5653,15 @@ function PaperbackBio({ s }) {
       <PaperbackSparkle size={16} fill={s.chips[0].bg} ink={ink} style={place(P.spark[2], 602, 16, 16)} />
     </div>
   )
-  const role = (s.kicker || s.location) && (
+  const line = s.paperRole
+  const role = line && (
     <p style={{
       margin: 0, fontFamily: s.script, fontWeight: 700, fontSize: u(P.note), lineHeight: 0.95, letterSpacing: '-0.01em',
       color: s.text3, transform: 'rotate(-4deg)', minHeight: nar ? undefined : u(57), width: nar ? u(P.noteW) : undefined,
-    }}>{nar ? <>{s.kicker}{s.kicker && s.location && <br />}{s.location}</> : s.roleLine}</p>
+    }}>
+      {/* each half in a span of its own, so a panel field's box finds it: the About paragraph holds the town too */}
+      {line.act && <span>{line.act}</span>}{line.act && line.town && (nar ? <br /> : ' ')}{line.town && <span>{line.town}</span>}
+    </p>
   )
   const about = (
     <div style={col(u(16), { alignItems: 'flex-start' })}>

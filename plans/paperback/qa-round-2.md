@@ -119,6 +119,55 @@ and that its header prints no act type. This plan governs.
    **Paperback entry to every touched spec** (`kicker` / `location` `chars` have none, and Paperback no longer falls back to Pop);
    then `--check` and `--seeds`; `limits.mjs bio form --themes=6 --check` (hosted boxes take the tighter cap).
 
+### Session 2, result
+
+**Done 2026-12-04.** Hero text blocks read at all three widths (`1:2338` · `1:10927` · `1:12156`).
+
+- **JP-232.** Over the name: the town in an ink pill, then the act type in a pink one, 26 tall, 8 apart, 10 above the name; each
+  dropped when emptied. Pill widths are the frame's at 768 and 390 (112.8 / 91.1). At 390 the avatar's card now heads the name's
+  bottom-anchored column (24 over the pills), so a longer name pushes it up; the seeded page moves it 0.1 px.
+- **JP-228.** The bio line reads `DJ · Live act Manchester` at 1440 and sets on two lines at 768 / 390 (`vm.paperRole`, design 0
+  of the bio alone). The act-type seed is `kickerSeed(themeName)`: `DJ · Live act` under Paperback, at every layout.
+- **The bio line's focus box needed a change.** With the town alone on the line, the panel's Location box fell on the About
+  paragraph (`based in Manchester`). Each half is now a span of its own, and the finder is unchanged.
+- **Click-to-edit.** The two hero pills open Small heading and Location. The bio line opens nothing, as before this session
+  (checked on the old code first): the two fields are the header's, edited in the bio's panel.
+- **Fields.** `kicker` and `location` read at Paperback's header layout 1; their two `INLINE_OFF` rows are gone; the Location
+  hint says the bio prints the part before the first comma.
+
+**Caps** (each measured, not estimated):
+
+| Field | Cap | Binds at |
+|---|---|---|
+| header `kicker` / `location` (layout 1) | 53 | one pill on one line at 390 |
+| `IDENTITY_CHARS.bio.kicker` (layout 1) | 18, was 13 | the bio line, one line at 1440 |
+| `IDENTITY_CHARS.bio.location` (layout 1) | 18, was 17 | the same |
+| `title` 14, tag count 7, `brandTag` 14, `cta1` 16 | unchanged | the pills did not lower the name's |
+
+Probe changes: `limits.mjs` reads the name on its line boxes under Paperback's two pills (`NAME_BOX`): its em box runs into
+them where no glyph does, so Location read 19 at 768. `TOWN_SEATS` gains the bio line. `focus-probe.mjs` gains the town-only
+`DRAWN` row, and now closes a select's open list: the list was swallowing the next control's click, which then read `ok`
+untested.
+
+Calls made here:
+1. **The 1440 bio line is held to one line**, as the frame has it. Location's 18 bounds the whole string, so
+   `Newcastle upon Tyne` (19) does not fit while the page's bio is on layout 1 (the old cap there was 17). Letting the line take
+   the two lines its box already holds would put both caps in the thirties.
+2. The hero pills take 53 on their own, but the header's boxes take the bio's 18 on a page that carries it.
+3. With two long pills they stack, and at 768 under a two-line name they stand over the foot of the photo card.
+
+Checks: `npm run build` passes. `inline-probe` on the whole page (1440, 768, `--check`): PASS, 163 and 161 slots, 0 failing;
+header and bio again after the span change: PASS. `focus-probe --prime --check` on header, bio and form: PASS. `photo-probe
+--check` (1440, 768), `--blank --drop`, and the header at 390 (a scratch copy: the script takes no 390): PASS. `limits.mjs`
+`header --check`, `bio,form --check --upright`: 0 failing; `header,bio,form --seeds`: 0 over. Stress cases in the harness (pills at
+the cap, Japanese and Cyrillic, a wide two-word name, either half and both emptied): the column grows upward, nothing runs
+under the avatar; a name of fourteen `M`/`W` runs past the 390 edge, which this session did not touch. Digest, header, bio and
+form, canvas, nine templates, 378 renders against `191ed2e`: Paperback alone differs (header layout 1 and its fold, bio 1–4,
+form 1–2); at bio 2–4 and the form only the one letter and its width.
+
+**Not yet looked at** (session 3), besides session 1's list: Preview and the published tab with the pills; the `&live=1` digest;
+the canvas digest of the other nine sections.
+
 ## Session 3: sweep, docs, build, reply
 
 1. The verification below.

@@ -3620,6 +3620,11 @@ export const TESTI_HEADING_3 = 'Experiences.'
 // Retro's polaroid prints the kicker in that seat. The line is the artist's
 // copy, not the bio's `since`.
 export const CARD_LINE_3 = 'Performing since 2021'
+// The act type's seed, the header's `kicker`, which the bio, the form and the other sections that print it read through
+// `identity`. Paperback's frames spell it `Live act` (JP-232 · JP-228, QA round 2, user call, 2026-12-04). Gated on the
+// template alone, every layout, so the header's field and the lines other sections print never disagree.
+export const KICKER_SEED = 'DJ · Live Act'
+export const kickerSeed = (themeName) => (themeName === 'Paperback' ? 'DJ · Live act' : KICKER_SEED)
 // Backline's layout-1 next-stop line under the bar (JP-175, call 1 A reopened, 2026-11-27): the frame's words, a field of
 // its own, since it claims a date and a venue. It is not read off the events map: the artist types it.
 export const NEXT_STOP_BACKLINE = 'Next stop · Gorilla, Manchester · 30.08'
@@ -3997,18 +4002,22 @@ export const FIELDS = {
     // The panel still lists it there (`shared`, as every identity key is), with
     // "Not shown in this layout" while the bio prints the kicker, which the hint
     // answers, as at layout 2.
-    { k: 'kicker',    l: 'Small heading', d: 'DJ · Live Act', shared: true,
+    { k: 'kicker',    l: 'Small heading', d: KICKER_SEED, shared: true,
       // Header-nav ticket (2026-11-11): layouts 1 and 4 no longer print the act type
       // above the name, so only Retro's layout-3 polaroid and layout 6 read it. The
       // rows of the designs that stopped have no cap either: `identityCap` reads
       // this entry without asking `in`, and a cap here would still tighten the
       // bio's hosted box.
       // Backline's layout 1 is the exception (JP-176, 2026-11-27): it prints both beside the polaroid. So are Headliner's,
-      // beside its square avatar (JP-202, 2026-12-01), and Lattice's, in the line over the name (JP-239, 2026-12-03).
+      // beside its square avatar (JP-202, 2026-12-01), Lattice's, in the line over the name (JP-239, 2026-12-03), and
+      // Paperback's, in the two pills over the name (JP-232, 2026-12-04). Paperback's 53, here and for Location, is one
+      // pill on one line at 390 (limits.mjs header --themes=6 --designs=0, the name left out as a neighbour: the probe
+      // counts its tall line box, which no glyph reaches, so it read 19 for Location at 768; the column is in flow).
+      // The bio's line holds both to 18 on a page that carries it (IDENTITY_CHARS).
       // Lattice's 37, here and for Location, is one line of the text beside the square at 390 (limits.mjs header
       // --themes=5 --designs=0; 55 at 768, 107 at 1440). The two share the line and part where they don't both fit.
-      in: { Retro: [2, 5], Lattice: [0], Headliner: [0], Backline: [0], '*': [] },
-      chars: { Retro: [null, null, 17, null, null, 39], Lattice: [37], Headliner: [35], Backline: [31] },
+      in: { Retro: [2, 5], Lattice: [0], Paperback: [0], Headliner: [0], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, 17, null, null, 39], Lattice: [37], Paperback: [53], Headliner: [35], Backline: [31] },
       hint: 'Your role.' },
     // The layout-3 portrait card's line under the name (JP-061): the card's
     // own copy, so the kicker is not seeded apart there and the bio's Current
@@ -4064,10 +4073,12 @@ export const FIELDS = {
     { k: 'location',  l: 'Location',         d: 'Manchester, UK', shared: true,
       // Header-nav ticket (2026-11-11): no header layout but Retro's 6 prints it
       // any more (layouts 1–4 lost the line, layout 2 its place card and rail).
-      // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202), Lattice's ahead of it (JP-239).
-      in: { Retro: [5], Lattice: [0], Headliner: [0], Backline: [0], '*': [] },
-      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Headliner: [35], Backline: [31] },
-      hint: { '*': 'Where you are based.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.' } },
+      // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202), Lattice's ahead of it (JP-239),
+      // Paperback's in the dark pill beside it (JP-232).
+      in: { Retro: [5], Lattice: [0], Paperback: [0], Headliner: [0], Backline: [0], '*': [] },
+      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Paperback: [53], Headliner: [35], Backline: [31] },
+      hint: { '*': 'Where you are based.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.',
+        Paperback: 'Where you are based. Layout 1’s bio prints the part before the first comma.' } },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
     // from the nav's Book Now, so it is a field of its own. Emptied, no pill.
@@ -5505,7 +5516,8 @@ export const copyrightOf = (name) => `© 2026 ${name}`
 export const formHeading3 = (name) => `Book ${name} for\nyour event`
 
 // The town alone: the header's Location up to its first comma (JP-187, QA round 4, user call, 2026-12-04). Backline's
-// layout-1 calendar ticket prints `Manchester` where the field reads `Manchester, UK`; every other seat prints it whole.
+// layout-1 calendar ticket and Paperback's layout-1 bio line (JP-228) print `Manchester` where the field reads
+// `Manchester, UK`; every other seat prints it whole.
 export const townOf = (location) => String(location ?? '').split(',')[0].trim()
 
 // F1 — the artist's role and home town, as the header's Kicker and Location
@@ -5597,6 +5609,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   // Paperback's layout-1 vinyl rings the frame's words (JP-213), and the bio's script eyebrow is the initials and `bio` (JP-233), as
   // Lattice's `KM bio` is (JP-241).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Paperback' && design === 0) return BADGE_PAPERBACK
+  // The act type is the header's alone (`shared`: the gallery's `kicker` is another field).
+  if (f.k === 'kicker' && f.shared) return kickerSeed(themeName)
   if (f.k === 'eyebrow' && cat === 'bio' && (themeName === 'Paperback' || themeName === 'Lattice') && design === 0) return bioEyebrowOf(artistName)
   // The counter's word is per template: one `countLabel` entry in FIELDS, Backline's and Headliner's `d` its default.
   if (f.k === 'countLabel' && cat === 'media' && themeName === 'Paperback' && design === 0) return MEDIA_COUNT_PAPERBACK
@@ -5826,11 +5840,9 @@ export const INLINE_OFF = {
   // Retro's layout 5 (the Overlay card) is a header-only design: the body under it is layout 1's page.
   'Retro.4.header.kicker': 'not drawn: the layout-5 Overlay card prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Retro.4.header.location': 'not drawn: the layout-5 Overlay card prints no location (a shared identity key; the bio and the calendar print it)',
-  'Paperback.0.header.kicker': 'not drawn: the layout-1 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.2.header.kicker': 'not drawn: the layout-3 card prints the card line in the kicker’s seat (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.3.header.kicker': 'not drawn: the layout-4 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
-  'Paperback.0.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Paperback.1.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Paperback.2.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
   'Paperback.3.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
@@ -6018,12 +6030,15 @@ export function inlineRule(table, themeName, design, group) {
 // lengths (the frame's string fits where prose of its length may not); a
 // chip is held to twice the longest seed (a sized seat).
 export const IDENTITY_CHARS = {
+  // Paperback's layout-1 bio line prints the act type and the town alone (JP-228): 18 each is one line at 1440, the
+  // frame's (limits.mjs bio --themes=6 --designs=0 --upright, the line held to 1 at 1440 and 2 narrow; 2026-12-04).
+  // Location's cap bounds the whole string, though the line stops at its first comma.
   bio: {
     title: { Retro: [null, 55, 19, 48], Lime: [null, 49, 20, 49], Grunge: [null, 65, 18, 60],
       Editorial: [null, 37, 14, 31], Pop: [null, 37, 17, 39], Paperback: [null, 30, 17, 38] },
-    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [13, 20, 13, 47], '*': [20, 20, 13, 47] },
+    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, 20, 13, 47], '*': [20, 20, 13, 47] },
     location: { Retro: [18, 23, 15], Lime: [24, 26, 25], Grunge: [24, 23, 15], Editorial: [24, 33, 15],
-      Pop: [27, 34, 15], Lattice: [19, 34, 15], Paperback: [17, 25, 14] },
+      Pop: [27, 34, 15], Lattice: [19, 34, 15], Paperback: [18, 25, 14] },
     tags: { chars: { Retro: [null, 22, null, 22], '*': [null, 22, 22, 22] },
       count: { Retro: [null, 7, null, 7], '*': [null, 6, 8, 8] } },
     seal: { Retro: [19, null, 19], Lime: [13, null, 22], Grunge: [14, null, 14], Editorial: [16],

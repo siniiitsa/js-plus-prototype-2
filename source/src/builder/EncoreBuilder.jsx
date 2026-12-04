@@ -62,7 +62,7 @@ import {
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
-  catById, catName, navSectionsOf, themedNavLabel, townOf, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
+  catById, catName, navSectionsOf, themedNavLabel, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
   VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
@@ -964,10 +964,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The header reads its own content, so a preview of a layout the page is not
   // on still shows what that layout would. The kicker has one seed at every
   // layout, the one the bio falls back to, so the Kicker field and the bio's
-  // Current role cannot disagree (JP-061). Lime's, Grunge's and Editorial's
-  // layout-3 card line is `vm.cardLine`, below.
+  // Current role cannot disagree (JP-061); the seed is per template alone
+  // (`kickerSeed`). Lime's, Grunge's and Editorial's layout-3 card line is
+  // `vm.cardLine`, below.
   const own = cat === 'header' ? c : identity
-  vm.kicker = own.kicker !== undefined ? own.kicker : 'DJ · Live Act'
+  vm.kicker = own.kicker !== undefined ? own.kicker : kickerSeed(T.name)
   // Retro's layout 5 reads it, and Headliner's layout 1 as the hero's small line, in its frame's words (JP-199).
   vm.subtitle = cv('subtitle', cat === 'header' ? defSeed('heroSub', T.name, d) : DEFS.heroSub)
   // Headliner's layout-1 tagline (JP-199), the header's own: uncased, '' (not drawn) when emptied.
@@ -1021,6 +1022,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.calTicket = cat === 'calendar' ? frameWords(CAL_TICKET_BACKLINE) : null
   // The ticket's town is the header's Location up to its first comma (`townOf`); findFieldNode boxes it for that field.
   vm.ticketTown = townOf(vm.location)
+  // Paperback's layout-1 bio line (JP-228, QA round 2): the act type and the town alone, as its frames print it,
+  // `DJ · Live act Manchester` on one line at 1440 and one over the other narrow. A half that is empty goes.
+  vm.paperRole = null
+  if (cat === 'bio' && d === 0 && T.name === 'Paperback') {
+    const act = String(vm.kicker ?? '').trim()
+    const town = townOf(vm.location)
+    vm.paperRole = act || town ? { act, town } : null
+  }
   vm.testiRing = cat === 'testimonials' ? frameWords(RING_BACKLINE) : null
   // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
@@ -7145,7 +7154,8 @@ function findFieldNode(root, text, key) {
   for (const { sq } of all) if (stemOk(sq)) best = Math.max(best, sq.length)
   const clamped = best ? pickBy((sq) => sq.length === best && stemOk(sq)) : null
   if (clamped || key !== 'location') return clamped
-  // Backline's calendar ticket prints the town alone (`townOf`, JP-187), so a Location with a comma is looked for as its town.
+  // Backline's calendar ticket and Paperback's bio line print the town alone (`townOf`, JP-187 · JP-228), so a Location
+  // with a comma is looked for as its town.
   const town = townOf(text)
   return town && town !== String(text).trim() ? findFieldNode(root, town, key) : null
 }
