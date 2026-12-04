@@ -44,8 +44,8 @@ another `notes/` file.
   Pop's boxes are Lime's pills in a 31% white hairline on its pink half, so a refusal is a 2px
   inset ring of the half's own full white — colour and weight at once);
   errors are
-  `useState`, set on a refused submit and cleared per box as it is corrected, because there is
-  still no effect in the file. A valid submit swaps the **mustard half only** for a confirmation
+  `useState`, set on a refused submit and taken again on every keystroke after it (below, *Feedback after a
+  refusal*), because there is still no effect in the file. A valid submit swaps the **mustard half only** for a confirmation
   that prints the address in **plain text**, since a browser that opened no mail app must still
   show one; the olive half, the shell and the one sheet of grain do not move, and *Write another*
   keeps what was typed. Two more rules: the boxes are **paired two to a row in `sectionVm`**
@@ -226,7 +226,7 @@ another `notes/` file.
   when the field is emptied (trimmed, `FORM_EMAIL_LABEL`'s rule). It stays raw, and both bodies
   upper-case it in CSS. **It never reaches the mailto**: `enquiryMailto()` puts the picked chip
   in the subject (`Wedding enquiry`) and the body carries no row for it, so an edited or emptied
-  label sends the same mail. The four live lines (`formPrompt`, `formSentTitle`, `formSentBody`,
+  label sends the same mail. The three live lines (`formSentTitle`, `formSentBody`,
   `formAgain`) and layout 4's `formStepsLabel` are still literals the view-model owns.
 - **Character caps** (`plans/char-limits.md`, session 10, 2026-10-13; the table and the readout are
   there). Every text key and both repeaters' columns carry a cap per template and layout.
@@ -310,16 +310,24 @@ Now **no href exists until every box the layout shows passes `formCheck`**, whic
   the first refused control's own message: *Enter your name…*, *Enter a valid email address.*, *Enter a whole number,
   1 or more.*, the date messages, *Write a short message.*) and calls `setCustomValidity` with the current verdict,
   so `input.validity` agrees with what the page says. The message box takes the layout's refused ring (`msgBad`).
-  **An empty name reads *Enter your name.*** (2026-11-26, every template; `NAME_REQUIRED_MSG`), where it read *This box is required.*: the line stood under the button, by no box (it still does outside layout 1's five themes, below), while up to three boxes are marked, and it was the one message that
+  **An empty name reads *Enter your name.*** (2026-11-26, every template; `NAME_REQUIRED_MSG`), where it read *This box is required.*: the line stood under the button, by no box (it still does outside layout 1's five themes, below), while up to three boxes were marked, and it was the one message that
   named none. The defect was inferred from an uncaptioned QA shot of Backline's refused form; the pale button in that shot is the pointer's `a:hover` (below, *Backline*).
   A fresh callback ref each render is what keeps the custom message following the box's value.
+- **Feedback after a refusal is the live verdict** (QA, 2026-12-04; user calls the same day: every layout and
+  template, and a box stays marked until its value passes). `errs` is `null` until a refused submit; from then
+  `recheck()` in `setAt` / `setMessage` runs `formCheck` on the new values, so every box that fails now is marked
+  and the line carries the first one's message, and `errs` goes back to `null` the moment nothing fails: marks,
+  line, `aria-invalid`, `aria-describedby` and the paired rows' `alignItems` go together, with no second submit.
+  An entry spoilt after that shows nothing until the next activation (the pill has already lost its href). It
+  reverses "a mark clears on the first keystroke", which left *Add the missing details and try again.* standing
+  over a valid form; that generic prompt (`vm.formPrompt`) is gone, since every refusal `enquiryErrors` returns
+  has its own message. The calendar wizard keeps its own prompt and clearing.
 - **Where the line stands: under the first refused box, at layout 1 under Retro, Lime, Grunge, Editorial and Pop**
   (QA, 2026-12-04; user calls the same day: one line as before, at every width, and these five themes at layout 1 only).
   Below the pill it began 155–237px under the visible foot of the 390 × 844 Preview frame, and 118–201px under in the
-  published tab at 391 × 915, while the focus stood on Name. The seam's `errKey` is the first row carrying a message, else `'msg'`, else null; each of the two blocks'
+  published tab at 391 × 915, while the focus stood on Name. The seam's `errKey` is the first row carrying a message, else `'msg'`; each of the two blocks'
   `errLine(key)` draws the one `pid` line there, inset to the box's own text (none under Editorial's bare box). It moves
-  down as each box is corrected, and with all of them corrected the generic prompt stands centred under the pill, as
-  before. No scroll code: the line is under the box `focus()` brings into view. While refused, the Lime tree's paired
+  down as each box is corrected and goes with the last. No scroll code: the line is under the box `focus()` brings into view. While refused, the Lime tree's paired
   rows set `alignItems: 'start'`, or a line in one cell stretches its neighbour and drops Editorial's dashed rule off
   its box. Layouts 2–4 and Lattice, Paperback, Headliner and Backline still draw the line by the pill.
 - **Probe.** `scripts/page-check.mjs` types valid data per kind; reading the href before the form is valid now
@@ -330,7 +338,7 @@ Now **no href exists until every box the layout shows passes `formCheck`**, whic
 
 `LatticeForm` (`EncoreSection.jsx`, dispatched in `EnquiryForm` on `s.v0 && s.limeTree && s.lattice` **after** the seam, ahead of Lime's block). Frames `1:1147` · `1:9778` ·
 `1:10748` (1440 x 689 / 768 x 990 / 390 x 1230). A block of its own, not Lime's *Split context + form* nor its widenings: the inventory is Lime's, no leaf is (the verdict is in the plan's
-*Seen at planning time*). Everything the seam resolves goes over in one object `g` — `at`, `setAt`, `msg`, `setMessage`, `ti`, `setType`, `showTypes`, `errs`, `msgBad`, `sent`, `setSent`, `Pill`,
+*Seen at planning time*). Everything the seam resolves goes over in one object `g` — `at`, `setAt`, `msg`, `setMessage`, `ti`, `setType`, `showTypes`, `errs`, `errText`, `msgBad`, `sent`, `setSent`, `Pill`,
 `pillLink`, `onSubmit`, `cp`, `pid` — so the boxes, the chip, the mailto, the refusal and the sent state are the one seam in a new picture. **No `<form>`, and the chip still starts at 0** (the frame
 draws *Wedding* lit, so rule and frame agree). The block owns no hook.
 
