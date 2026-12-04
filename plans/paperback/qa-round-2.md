@@ -165,6 +165,9 @@ under the avatar; a name of fourteen `M`/`W` runs past the 390 edge, which this 
 form, canvas, nine templates, 378 renders against `191ed2e`: Paperback alone differs (header layout 1 and its fold, bio 1–4,
 form 1–2); at bio 2–4 and the form only the one letter and its width.
 
+`reach.mjs 6`: header `kicker`, `location` and `brandTag` move layout 1 alone (and 5, its fold); `who.kicker` moves bio 1–4 and
+form 1–2, `who.location` bio 1–3 and calendar 4, which is `IDENTITY_READS` as it stands.
+
 **Not yet looked at** (session 3), besides session 1's list: Preview and the published tab with the pills; the `&live=1` digest;
 the canvas digest of the other nine sections.
 
