@@ -737,10 +737,10 @@ the bio's `KM bio`, `that's me!`, `001` and `Structure · Bio_01`, the media's `
 pill, pricing's `Pricing` and badge ring, the calendar's `pick your night!` and `Your night, your playlist`, the testimonials' disc ring, and
 **the footer's *Join the guest list*** (call 2, option A reversed: a real email box and `Subscribe`, an `<a href="mailto:">` to the page's
 Enquiry Form address, drawn only while the page has one; it takes the right column, the photo returns to the middle column's centre and the
-Book pill is dropped while it stands, `notes/footer.md`). **Still not drawn, by the frames' own absence of a field**: the inline nav, the
-wordmark, `DJ LIVE` and the kicker pills (JP-230 / 231 / 232, answered *by design* in the plan's *QA reply*: the header bar is a hamburger
-and Book Now at every width, header-nav ticket, 2026-11-11). `Reviewed 6 days ago` was already the review's `when` field. The calls the user is
-asked to make about these are the plan's *Open calls* and *QA reply*.
+Book pill is dropped while it stands, `notes/footer.md`). The inline nav, the
+wordmark, `DJ LIVE` and the kicker pills (JP-230 / 231 / 232) were answered *by design* then, and **QA round 2 reopened and drew them**
+(2026-12-04, below). `Reviewed 6 days ago` was already the review's `when` field. The calls the user is
+asked to make about these are the plans' *Open calls* and *QA reply* sections.
 
 **Photography** is a seventh shoot, eleven JPEGs in `photos/paperback-*.jpg` (hero, avatar, bio, `shot-1`…`7`, `viewer`;
 959,840 bytes raw, re-encoded at 1152 px q50 and the avatar 512 px q60, about 1.28 MB inlined), seated by `PAPERBACK_PHOTOS`
@@ -789,7 +789,7 @@ Five fields, each `in: { Paperback: [0], '*': [] }`, seeded with the frames' wor
   other eight templates read nothing (`reach.mjs 6`: layout 1 at 1440 and 768, 4 of 6 renders). Cap 15 (30 with a second line, left open).
 - Hero and bio heights unchanged (hero 750 at 768 and 390, 614 on the desktop canvas; bio 681.75 / 1213 / 1211.59).
 
-**QA round 1, session 2 (JP-228; 2026-12-02; `plans/paperback/qa-fixes.md`): seeds and rest states.** Paperback resolvers, each for layout 1 alone and each the shape of `tiersSeed`, so sectionVm, the panel's resolver (`fieldSeed` / `repeaterRows`) and `limits.mjs` call one function: `tagLabelsSeed` (`Sold out`, `New release`, `All access`; reads the header's raw `tags` through `identity` for the bio too, with the section's own design), `cta1Seed` (`Book now` on the hero, which the header's menu pill shares, and `formBtnSeed`'s submit), `tracksSeed`, `priceUnitSeed`, `quotesSeed`, `formFieldsSeed`, `tiersSeed`, `footerLinksSeed` and `defSeed` (now a per-template table). `vm.mediaCue` and `vm.tierRest` name Paperback beside Backline. The gallery's `Youtube` / `Tiktok` and the footer's credit are chosen in `sectionVm` behind the flag. **The shared constants (`TAG_LABELS`, `TRACKS`, `QUOTES`, `FORM_FIELDS`, `FOOTER_LINKS`, `PRICE_UNIT`, `FOOTER_CREDIT`) did not move**, and the other eight templates digest to zero rows. Not changed, by the assumed calls: the bio's role line (`DJ · Live Act · Manchester, UK`, one `kicker` and `location` for the bio and the form) and the form's role. Frame default acts only on seeded content: an artist's own list never opens on track two, hides a package or is re-spelled.
+**QA round 1, session 2 (JP-228; 2026-12-02; `plans/paperback/qa-fixes.md`): seeds and rest states.** Paperback resolvers, each for layout 1 alone and each the shape of `tiersSeed`, so sectionVm, the panel's resolver (`fieldSeed` / `repeaterRows`) and `limits.mjs` call one function: `tagLabelsSeed` (`Sold out`, `New release`, `All access`; reads the header's raw `tags` through `identity` for the bio too, with the section's own design), `cta1Seed` (`Book now` on the hero, which the header's menu pill shares, and `formBtnSeed`'s submit), `tracksSeed`, `priceUnitSeed`, `quotesSeed`, `formFieldsSeed`, `tiersSeed`, `footerLinksSeed` and `defSeed` (now a per-template table). `vm.mediaCue` and `vm.tierRest` name Paperback beside Backline. The gallery's `Youtube` / `Tiktok` and the footer's credit are chosen in `sectionVm` behind the flag. **The shared constants (`TAG_LABELS`, `TRACKS`, `QUOTES`, `FORM_FIELDS`, `FOOTER_LINKS`, `PRICE_UNIT`, `FOOTER_CREDIT`) did not move**, and the other eight templates digest to zero rows. Not changed then, by the assumed calls: the bio's role line (`DJ · Live Act · Manchester, UK`) and the form's role; **QA round 2 changed both** (below: the line is the frame's, the act type seeds `DJ · Live act`). Frame default acts only on seeded content: an artist's own list never opens on track two, hides a package or is re-spelled.
 
 **QA round 1, session 4 (JP-217 / 218 / 219 / 220 / 233 `Top tracks` and `Repertoire` / 235; 2026-12-02): the media's and the repertoire's scripts and rings.** Five fields, each `in: { Paperback: [0], '*': [] }`,
 seeded with the frames' words, uncased and not drawn when emptied; the record is `notes/media.md` and `notes/repertoire.md` (*QA round 1, session 4*).
@@ -818,6 +818,40 @@ Seven fields (`calendar.footNote`, `calendar.tileNote`, `testimonials.ringText`,
 - **The footer's guest list** is Backline's JP-190 recipe (`PaperbackFooter` owns the state; an `<a href="mailto:">` through `vm.footMailto`, no `<form>`, a picture on the canvas): with an Enquiry Form address it takes the frame's right column and **the photo returns to the middle column's centre**, the Book pill dropped; without one the page keeps call 2's layout. `guestEmailLabel` stands in for the brief's `guestLabel`, Backline's key for its heading. The placeholder draws at the frame's `#757575` (`--ph: 0.565`).
 - **Caps** (`limits.mjs`, `--check` and `--seeds`: 0 failing, 0 over): `footNote` 17, `tileNote` 26 (**one line past the frame's two**, `EXTRA_LINES.tileNote`), `ringText` 29, `guestHeading` 23, `guestEmailLabel` 57, `guestPlaceholder` 41, `guestButton` 36. Ledger rows: `Paperback.0.testimonials.ringText` and `Paperback.0.footer.cta`.
 - Digest against `060f125`: 0 differing files for themes 0-5, 7 and 8 (the plan, *Session 6 result*).
+
+### Paperback · layout 1 · The header (QA round 2, JP-230 / 231 / 232 / 228, 2026-12-04; `plans/paperback/qa-round-2.md`)
+
+The header-nav rule (a hamburger and Book Now) no longer holds here: Paperback is the fourth exception, after Backline, Headliner and Lattice
+(frames `1:2376` · `1:10991` · `1:12183`; hero text blocks `1:2338` · `1:10927` · `1:12156`).
+
+- **The bar.** The name as a wordmark (`PaperbackWordmark`) with a small two-line `DJ LIVE` beside it; at 1440 one white pill a section
+  (`PaperbackNavPill`, nine on the seeded page where the frame draws five: user call) centred between it and Book now, and no button; at
+  768 and 390 wordmark, Book now, menu button **on the right** (`PaperbackBurger`, flush with the gutter). **390 keeps Book Now** (user
+  call; the frame draws none). On the canvas the pills carry no href (`navHref`). The map link reads `Shows` on **every** Paperback layout,
+  in bar, menu and footer (`themedNavLabel`).
+- **`brandTag`** (*Small line beside your name*, seeded `DJ Live`, capitals by CSS, `in: { Paperback: [0], '*': [] }`, cap 14, not drawn
+  when emptied) is a field of its own, not derived from the act type, and **one text node** broken by a computed box width: two spans would
+  print `Live`, a tag chip's copy, and collide in the click and focus match. Its cap is a judgement: `limits.mjs` measures 106, since the fit
+  shrinks or drops it rather than overflow.
+- **The fit** is `paperbackNavFit` → `vm.pbNav`, in frame px (`PB_NAV`, `PB_NAV_BOX`, a `FIGTREE_EM` table; the name's sum is `bricolageEms`
+  × 1.12, a wide script's character a full em, and the name's optical size is pinned to the frame's px at desktop). **Desktop:** the frame's
+  pill padding and gap → tighter → a smaller name (30 → 20) → the links behind the button. The nine links stay for every name at its cap; only
+  a name, button label and small line all near their caps in wide letters fold them. **768 / 390:** Book now's side padding 18 → 12 (the pill
+  4 from the button's box at 390) → a smaller name (to 18 / 16) → `DJ Live` goes → the name is cut with `…` (at least four printing
+  characters, so a click and the focus box still match) → the pill's label sets smaller. At 390 the seeded name sets 20.8 against the frame's 25.
+- **The open menu** at layout 1 is the right-hand arm (`RightMenuRow`, `PAPER_HERO[dev]`, top 18), its X and Book now where the bar's stand,
+  its pills on the bar's gutter. Layouts 2–4 keep the shared panel; their pills are `PaperbackNavPill` too (which adds `flex: none`).
+- **The hero's two pills** (JP-232) stand over the name: the town (the whole Location, `Manchester, UK`; only the bio line cuts it at the first comma) in an ink pill, then the act
+  type in a pink one, 26 tall, 8 apart, 10 above the name, each dropped when emptied. **At 390 the avatar's card heads the name's
+  bottom-anchored column** (24 over the pills), so a longer name pushes it up rather than run under it. `FIELDS.header.kicker` / `location`
+  read at layout 1 for Paperback, and their two `INLINE_OFF` rows are gone: the pills open Small heading and Location.
+- **The act-type seed** is `kickerSeed(themeName)`: `DJ · Live act` under Paperback, gated on the template alone, every layout, so the header's
+  field and the lines the bio and form print never disagree. `Live band` on the form's frame is not drawn (one field; the BA question JP-192 / JP-212).
+- **The bio line** (JP-228) is `notes/bio.md`'s.
+- **Caps** (measured): `kicker` / `location` 53 at layout 1 (one pill on one line at 390; a page that carries the Paperback layout-1 bio takes
+  its 18), `title` 14, tag count 7, `brandTag` 14, `cta1` 16. `limits.mjs` reads the name on its line boxes under the two pills (`NAME_BOX`).
+- **Known and unfixed:** a name of fourteen `M` / `W` runs past the hero's right edge at 768 and 390 (this round did not change the name's
+  code); two long pills stack, and at 768 under a two-line name they stand over the foot of the photo card.
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 

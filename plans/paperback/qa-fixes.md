@@ -13,6 +13,7 @@ reopened it (2026-12-02),** the way Backline's QA round 2 did (`plans/backline/q
 - **Call 1 is reopened for every frame text that has no field** (JP-213, 214, 215, 217, 218, 219, 224, 225, 226, 227, 233,
   and the `Sold out` stamp, JP-222): each becomes an editable field, **seeded with the frame's words, uncased, not drawn
   when emptied**, read at Paperback's layout 1 alone.
+- *Superseded 2026-12-04: QA round 2 ([`qa-round-2.md`](./qa-round-2.md)) reopened these three and drew them.*
 - **JP-230 / 231 / 232 are closed as by design.** The header bar is a hamburger and Book Now at every width on every
   template (header-nav ticket, 2026-11-11, `plans/header-nav.md`), and the hero prints no act type or town pill.
   Hamburger-left at 768 and 390, the Book Now at 390 and the missing wordmark and links stay. They are answered in the
@@ -401,6 +402,7 @@ The root `index.html` is not refreshed.
 *(written by session 7, 2026-12-02; QA tested `c6c61e1`, root `index.html` 16,279,126 bytes; the answers below are for the build this branch ends on)*
 
 All 24 tickets were Low. Twenty are answered in code, three (JP-230 / 231 / 232) are closed as by design, and one (JP-220) was measured and is not a regression.
+*(JP-230 / 231 / 232 and the role line of JP-228 were reopened on 2026-12-04: [`qa-round-2.md`](./qa-round-2.md).)*
 
 | Ticket | Answer |
 |---|---|

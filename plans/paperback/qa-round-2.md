@@ -99,8 +99,8 @@ when the links fall back to the button; the `&live=1` digest, **run one side at 
 
 **Owed from session 1** (session 2): the `reach.mjs 6` run, in the background (it outlasts a 600 s foreground call).
 
-**CLAUDE.md is stale until session 3:** it still says Paperback's wordmark, inline nav and kicker pills are undrawn by design
-and that its header prints no act type. This plan governs.
+**CLAUDE.md was stale until session 3** (updated there): it still said Paperback's wordmark, inline nav and kicker pills are undrawn by design
+and that its header printed no act type.
 
 ## Session 2: the hero pills and the bio line (JP-232, JP-228)
 
@@ -152,7 +152,7 @@ untested.
 The committed probe reproduces both 18s (`limits.mjs bio --themes=6 --designs=0 --keys=who.kicker,who.location --upright`,
 re-run after the span split; `--check` there: 0 failing). `inline-probe --cat header --width 390 --check`: PASS, 11 slots.
 
-Calls made here (they join the QA reply's list; **call 1 needs the user's answer**):
+Calls made here (they join the QA reply's list; call 1 was answered in session 3, *keep one line*):
 1. **The 1440 bio line is held to one line**, as the frame has it. Location's 18 bounds the whole string, so
    `Newcastle upon Tyne` (19) does not fit while the page's bio is on layout 1 (the old cap there was 17). Letting the line take
    the two lines its box already holds would put both caps in the thirties.
@@ -202,16 +202,72 @@ the canvas digest of the other nine sections.
 - `digest.mjs`, canvas and live, all nine themes against the baseline: themes 0–5, 7, 8 zero rows. Paperback: the layout-1 header
   and bio line, plus only the one-letter act-type change wherever it prints (bio, form, header) at layouts 1–4.
 
-## QA reply (to finalise in session 3)
+### Session 3, result
+
+**Done 2026-12-04.** No code changed: the sweep found nothing to fix.
+
+**Call 1 of session 2 is settled (user, 2026-12-04): keep one line.** The 1440 bio line stays on one line, and the act type and
+Location stay capped at 18 while the page's bio is on layout 1.
+
+- **Digest against `191ed2e`**, nine templates, every category, three widths, 1,296 renders a side, canvas and `&live=1` (the live
+  pair one side at a time): themes 0–5, 7 and 8, **0 differing files**. Paperback: **24 in each**, the header's layout 1 and its fold
+  and bio 1–4 and form 1–2, at three widths; the other nine sections, 0. At bio 2–4 and the form the change is the one letter
+  (`Live act`) and the widths that follow it (checked row by row at 1440 and 390 on the canvas pair).
+- **Probes**, Paperback layout 1: `inline-probe` whole page (1440, 768, `--check`): PASS, 163 and 161 slots, 0 failing, 0 dead
+  click, `header.cta1` hit (the canvas toolbar lies over part of `Book now`, which still takes the click); the header at 390: PASS, 11 slots (bio is in the whole-page run). `focus-probe --prime --check`: PASS,
+  264 controls a width, 0 failing (so testing the control after a select turned up nothing, old or new). `photo-probe --check`:
+  PASS, 17 slots a width; `--blank --drop`: PASS, 7 appended (its first run did not load the editor at 1440, a navigation timeout,
+  and passed whole on the rerun). `limits.mjs` `--seeds`, nine themes: 0 over. (`--check` was session 2's.)
+- **Preview and the published tab** (a scratch puppeteer script): the canvas pills carry no `href`; Preview's pills carry fragments
+  and the three tried (About, Shows, Reviews) land at offset 0; the published tab at 1180, 1200, 1300, 1440 and 1920 stands all nine
+  pills with no overlap and no sideways scroll, and the links tried land on their sections; at 768 and 390, in Preview and published,
+  the menu opens in flow with Book now and the X on the right, and `Shows` lands on the map (the menu closes, checked in Preview).
+- **Stress, published, at 1180, 1310, 1440, 768 and 390:** 14 `W` name, label and small line (the links go behind the button at every
+  width; the name is cut at 390), a long ordinary name, a Japanese name, emptied small line / town / act type, *Book a Free Call*,
+  Minimal (`Music` / `Gigs` / `About`): no overlap among the link pills, Book now and the menu button, none of them past the hero, no
+  sideways scroll. The script did not measure the wordmark: it was judged by eye in the 14-`W` and Japanese shots (session 1's
+  harness walk covered it). A page of header, bio and
+  footer stands one pill at 1440. The open menu behind the button at 1440 was looked at.
+- **The setup card, the template picker's card, the layout-picker thumbnail** and the open menu at layouts 2–4 (opened at three widths) were
+  looked at: layouts 2–4 keep the X on the left, their pills read `Shows`.
+- **The 14 `M` / `W` name past the hero's right edge is old:** the harness measures the same right edge on `191ed2e` and on this
+  branch (`W` 789 of 768 and 405 of 390; `M` 794 and 412).
+- **Build:** `npm run build:standalone` copied to the root `index.html` (16,353,802 bytes, +6,562 on 16,347,240) and `published.html`
+  (unchanged). The built file opened from `file://` stands the nine pills, `DJ Live`, `DJ · Live act` and the bio line, no page error.
+- **Docs:** `CLAUDE.md`, `README.md`, `notes/templates.md` (*Paperback · layout 1 · The header*), `bio.md`, `nav.md`, `footer.md`,
+  `plans/README.md`, and the reversal notes in `layout-1.md` and `qa-fixes.md`.
+
+## QA reply
+
+*(final, session 3, 2026-12-04; QA tested build `41b53f73…`, 03.12; the answers are for the build this branch ends on, root
+`index.html` 16,353,802 bytes)*
 
 | Ticket | Reply |
 |---|---|
-| JP-230 | Fixed: wordmark with `DJ Live`, inline links at 1440. Nine links, one per section, where the frame draws five. |
-| JP-231 | Fixed: menu button on the right at 768 / 390. Book now stays at 390; to fit it the name sets 20.8 against the frame's 25, and Book now's side padding is 12 against 18. |
-| JP-232 | Fixed: town and act-type pills over the name, editable. |
-| JP-216 | Unchanged, waiting on the BA (as JP-179 / JP-206): `Night Rain` is not in the list; the published player is at 00:00 until a track plays. |
-| JP-228 | Bio line now reads `DJ · Live act Manchester`; the act type is spelled `Live act`. Waiting on the BA (as JP-192 / JP-212): the form's `Live band`; one field feeds the hero, bio and form, and the frames disagree. |
+| **JP-230** header wordmark and links | **Fixed.** The wordmark with `DJ Live` (editable: *Small line beside your name*) and the links inline at 1440. **Nine links, one per section, where the frame draws five.** The map link reads `Shows`. |
+| **JP-231** menu button, 390 | **Fixed.** The menu button is on the right at 768 and 390, and the open menu's X with it. **Book now stays at 390** (the frame draws none); to fit it the name sets 20.8 against the frame's 25, and Book now's side padding is 12 against 18. |
+| **JP-232** hero pills | **Fixed.** The town and act-type pills stand over the name, both editable, each gone when emptied. |
+| **JP-228** default texts | The bio line now reads `DJ · Live act Manchester` and the act type is spelled `Live act`. **Waiting on the BA** (as JP-192 / JP-212): the form's `Live band`. One field feeds the hero, bio and form, and the frames disagree. |
+| **JP-216** player and published clock | **Unchanged, waiting on the BA** (as JP-179 / JP-206): `Night Rain` is not a track in the frame's own list, and the published player is at 00:00 until a track plays. |
+| **JP-220** repertoire height | Not in the retest's text (a screenshot is attached). **Unchanged**: the 2026-12-03 call to keep the held pager stands. |
 
-**Calls made without asking** (list in the reply for confirmation): `brandTag` is a new field; at 390 the bar tightens Book now and
-shrinks the name before dropping `DJ Live`; the 390 avatar joins the bottom-anchored column; the act-type seed is theme-wide, so
-Paperback's bio and form change one letter at layouts 2–4; the bio line prints the town up to the Location's first comma.
+**Calls made without asking (please confirm or reverse):**
+
+1. `Small line beside your name` is a new field, seeded `DJ Live`; it does not follow the act type. Its cap of 14 is a judgement (the
+   probe would allow 106, since the bar shrinks or drops the line instead).
+2. Where the narrow bar runs out of room it tightens Book now, then shrinks the name, then drops `DJ Live`, then cuts the name with
+   `…`, and last sets the button's label smaller. At 390 *Book a Free Call* drops `DJ Live` and sets the name at 18.5; a 16-`W`
+   button label cuts the seeded name to `Kai M…` and sets the label at 10 px.
+3. At 1440 the nine links stay for every name at its cap; they go behind the menu button only when name, button label and small
+   line are all near their caps in wide letters.
+4. The 390 bar's row is 46 tall (the frame's), so the 48 pill stands at 17.
+5. At 390 the avatar's card heads the name's column, so a longer name pushes it up instead of running under it.
+6. The act-type seed `DJ · Live act` is Paperback-wide, so its bio and form change one letter at layouts 2–4.
+7. The bio line prints the town up to the Location's first comma.
+8. The hero pills alone would take 53 characters, but the header's boxes take the bio's 18 on a page that carries the layout-1 bio.
+9. Two long pills stack, and at 768 under a two-line name they stand over the foot of the photo card.
+
+**Answered (user, 2026-12-04):** the 1440 bio line stays on one line, so the act type and Location cap at 18 (`Newcastle upon Tyne`,
+19, does not fit while the page's bio is on layout 1).
+
+**Known, not changed:** a name of fourteen `M` or `W` runs past the hero's right edge at 768 and 390, as it did before this round.
