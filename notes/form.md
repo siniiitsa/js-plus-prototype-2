@@ -309,8 +309,9 @@ Now **no href exists until every box the layout shows passes `formCheck`**, whic
 - **Per control.** `cp(key)` spreads `ref`, `aria-describedby` (the prompt line, which is `role="alert"` and carries
   the first refused control's own message: *Enter your name…*, *Enter a valid email address.*, *Enter a whole number,
   1 or more.*, the date messages, *Write a short message.*) and calls `setCustomValidity` with the current verdict,
-  so `input.validity` agrees with what the page says. The message box takes the layout's refused ring (`msgBad`).
-  **An empty name reads *Enter your name.*** (2026-11-26, every template; `NAME_REQUIRED_MSG`), where it read *This box is required.*: the line stood under the button, by no box (it still does outside layout 1's five themes, below), while up to three boxes were marked, and it was the one message that
+  so `input.validity` agrees with what the page says. The message box takes the layout's refused ring (`msgBad`), and its
+  `aria-invalid` comes from `cp('msg')` itself (2026-12-04: no message box on any layout carried it).
+  **An empty name reads *Enter your name.*** (2026-11-26, every template; `NAME_REQUIRED_MSG`), where it read *This box is required.*: the line stood under the button, by no box (it still does at layouts 2–4), while up to three boxes were marked, and it was the one message that
   named none. The defect was inferred from an uncaptioned QA shot of Backline's refused form; the pale button in that shot is the pointer's `a:hover` (below, *Backline*).
   A fresh callback ref each render is what keeps the custom message following the box's value.
 - **Feedback after a refusal is the live verdict** (QA, 2026-12-04; user calls the same day: every layout and
@@ -322,14 +323,19 @@ Now **no href exists until every box the layout shows passes `formCheck`**, whic
   reverses "a mark clears on the first keystroke", which left *Add the missing details and try again.* standing
   over a valid form; that generic prompt (`vm.formPrompt`) is gone, since every refusal `enquiryErrors` returns
   has its own message. The calendar wizard keeps its own prompt and clearing.
-- **Where the line stands: under the first refused box, at layout 1 under Retro, Lime, Grunge, Editorial and Pop**
-  (QA, 2026-12-04; user calls the same day: one line as before, at every width, and these five themes at layout 1 only).
+- **Where the line stands: under the first refused box, at layout 1 under every template**
+  (QA, 2026-12-04; user calls the same day: one line as before, at every width, layout 1 only; Retro, Lime, Grunge,
+  Editorial and Pop first, Lattice on its own ticket, then Paperback, Headliner and Backline).
   Below the pill it began 155–237px under the visible foot of the 390 × 844 Preview frame, and 118–201px under in the
-  published tab at 391 × 915, while the focus stood on Name. The seam's `errKey` is the first row carrying a message, else `'msg'`; each of the two blocks'
-  `errLine(key)` draws the one `pid` line there, inset to the box's own text (none under Editorial's bare box). It moves
-  down as each box is corrected and goes with the last. No scroll code: the line is under the box `focus()` brings into view. While refused, the Lime tree's paired
-  rows set `alignItems: 'start'`, or a line in one cell stretches its neighbour and drops Editorial's dashed rule off
-  its box. Layouts 2–4 and Lattice, Paperback, Headliner and Backline still draw the line by the pill.
+  published tab at 391 × 915 (Lattice 271 / 266px), while the focus stood on Name. The seam's `errKey` is the first row
+  carrying a message, else `'msg'`; each block's `errLine(key)` (the classic themes' two, and one in each of the four own-tree
+  forms) draws the one `pid` line there, inset to the box's own text (none under Editorial's bare box). It moves
+  down as each box is corrected and goes with the last. No scroll code: the line is under the box `focus()` brings into view.
+  While refused, the Lime tree's paired rows set `alignItems: 'start'`, or a line in one cell stretches its neighbour and
+  drops Editorial's dashed rule off its box. **Backline's pair stands on a shared bottom edge** (`justifyContent: 'flex-end'`,
+  so a wrapped caption does not part the underlines), which a line inside a cell would carry the other box down with; two to
+  a row, its line is a grid item of its own in a second row under the box's column, its margin turning the 20 row gap into the
+  field's 6.2, and stacked it is inside the field. Layouts 2–4 still draw the line by the pill.
 - **Probe.** `scripts/page-check.mjs` types valid data per kind; reading the href before the form is valid now
   gives nothing. All 20 template × layout pages were driven at Desktop, Tablet and Mobile with the QA cases
   (invalid blocks and focuses, valid hands off trimmed, guests / dates / spaces-only edge cases).
@@ -338,7 +344,7 @@ Now **no href exists until every box the layout shows passes `formCheck`**, whic
 
 `LatticeForm` (`EncoreSection.jsx`, dispatched in `EnquiryForm` on `s.v0 && s.limeTree && s.lattice` **after** the seam, ahead of Lime's block). Frames `1:1147` · `1:9778` ·
 `1:10748` (1440 x 689 / 768 x 990 / 390 x 1230). A block of its own, not Lime's *Split context + form* nor its widenings: the inventory is Lime's, no leaf is (the verdict is in the plan's
-*Seen at planning time*). Everything the seam resolves goes over in one object `g` — `at`, `setAt`, `msg`, `setMessage`, `ti`, `setType`, `showTypes`, `errs`, `errText`, `msgBad`, `sent`, `setSent`, `Pill`,
+*Seen at planning time*). Everything the seam resolves goes over in one object `g` — `at`, `setAt`, `msg`, `setMessage`, `ti`, `setType`, `showTypes`, `errs`, `errKey`, `errText`, `msgBad`, `sent`, `setSent`, `Pill`,
 `pillLink`, `onSubmit`, `cp`, `pid` — so the boxes, the chip, the mailto, the refusal and the sent state are the one seam in a new picture. **No `<form>`, and the chip still starts at 0** (the frame
 draws *Wedding* lit, so rule and frame agree). The block owns no hook.
 
@@ -356,7 +362,7 @@ draws *Wedding* lit, so rule and frame agree). The block owns no hook.
 - **The boxes** are 48-tall 3px boxes in a 1px ring of full ink over an orange mono label (11, 8 above); text Archivo 16. Pairs are two to a row (`vm.formRows`) with an 18 column gap at 1440 and 768,
   and stacked at 390 with 28 between everything; the rows are 16 / 18 / 28 apart. The canvas draws the placeholder as a span at the ink's 45%, which is what `::placeholder` draws live (index.css) and the
   frame's `#757575` on `#111`, so no `--ph` and no literal. **A refused box** changes colour as well as weight (the idle ring is already full ink): its ring and a 1px inset of the label's orange, 2px in
-  all, so the 48 holds. The prompt line (`role="alert"`, `id={pid}`) prints in the same orange.
+  all, so the 48 holds. The prompt line (`role="alert"`, `id={pid}`) prints in the same orange, under the first refused box (above, *Where the line stands*).
 - **The chip row**: the legend is a 26-tall box over a 13.2 line (so the chips stand 34 under its top, not 21), the chips 44-tall 3px boxes in a 1px ring with 14 padding, 6 apart, wrapping at 390 with
   the lit one filled ink. **The frames' fieldset box is 8 short of its content at 768 and 390**, so the message label stands 10 and 20 under the chips there (16 at 1440, where the box is whole); the block
   follows the render with a `-8` bottom margin narrow. The message box is 81 tall at every width (padding 14 / 16).
@@ -391,7 +397,7 @@ the block is only a new picture, and `PaperbackPill` took `as` / `tagProps` so t
   The head is fitted to its widest word by `vm.titleWordEms` (`form` joins the Paperback list) times `fit`, set on the **container's** font-size and read as `min(1em, calc(100cqi / ems))` on the h2, because a
   `cqw` inside a nested container resolves against that container. **`fit` is 1.12 at every width**: the table is read at 1000px, where the face sets narrowest; a word shrunk to 20–52px sets 7–12% wider
   (measured on five words: 1.068 at 52, 1.083 at 42, 1.096 at 34, 1.117 at 20). A per-width 1.07 / 1.078 / 1.09 broke a 34-letter word mid-word at 390.
-- **The form half**: 52-tall boxes (2px ink border, radius 8, white), pairs 16 apart at 1440 and 768, one column at 390 (28 apart). A refused box takes the pink `s.ac` border and a 2px inset pink.
+- **The form half**: 52-tall boxes (2px ink border, radius 8, white), pairs 16 apart at 1440 and 768, one column at 390 (28 apart). A refused box takes the pink `s.ac` border and a 2px inset pink; the prompt line (Figtree 700 14, ink) stands under the first one, 20 in (above, *Where the line stands*).
   The chip row is 44 tall, lit ink under white; the message box is 89 tall at radius 24; Book Now is the ink pill. **A placeholder draws at `--ph: 0.565`** (the frame's ink at that tint on white); the canvas spans use the same opacity.
 - **The chat bubble** is a yellow disc with a 3px ink ring, tilted `rotate(8deg)` (clockwise, checked on a 4× export), seated off the panel/form seam by `bubble: [disc, art, right, top]`.
 - **The sent state** holds the card's height (`sentH`, 443.39 / 443.39 / 746.97) so the page below does not jump; *Write another* keeps the typed values and the chip.
@@ -423,7 +429,7 @@ the same object as Lattice's and Paperback's; the block owns no hook and there i
   381-wide text node does, so the h2 sets `overflow-wrap: normal` against the section's `anywhere`), two lines at 768 and three at 390. It is fitted to its widest word against `room` (393.344 / 655.766 / 302, content plus
   the 1440 overhang) with `vm.titleWordEms` = `antonEms(w, -0.005)` (`form` joins the Headliner line in `sectionVm`): a longer word shrinks the type (a 37-letter word sets 19.9 / 40.5 / 18.6 px) instead of breaking.
 - **The boxes** are 50-tall 1 px `#1E1E1E` squares on cream (`O[2].bg`), padding 14, an Anton 14 label 8 above at lh 14.6875; two to a row on a 20 gap at 1440 and 768 and one column at 390, the blocks 18 apart (28 at 390).
-  **A refused box changes colour as well as weight**: the ring and a 1 px inset in the panel's maroon (2 px in all, the 50 held); the prompt line is Anton 14 in the same maroon. The event-type chips are 40-tall 1 px pills
+  **A refused box changes colour as well as weight**: the ring and a 1 px inset in the panel's maroon (2 px in all, the 50 held); the prompt line is Anton 14 in the same maroon, under the first refused box, 15 in (above, *Where the line stands*). The event-type chips are 40-tall 1 px pills
   (Anton 14, padding 16, 6 apart, wrapping: `Other` takes a second row at 390), the lit one `#1E1E1E` under sand; the message box is 90 tall; **the submit is `HeadlinerPill` with `as={Pill}` and `tagProps`**
   (new props: the seam's `<a href="mailto:">`, refusing `role="button"` or inert span, in the pill's own 46-tall box; the other callers are unchanged).
 - **The sent state** swaps the form half alone and holds its height (`sentH` 442.05 / 442.05 / 729.44, the frames' content heights; measured 585.08 against 585.02 at 1440, 1066.03 / 1309.03 narrow), an Anton head over two
@@ -459,9 +465,9 @@ over in `g`, the same object as Lattice's, Paperback's and Headliner's; the bloc
   lower-cased by CSS (call 4), split at its last space with the tail in beige (one word is all cream), 50 / 40 / 33 at lh .9, fitted to its widest word by `vm.titleWordEms` (`ttEms`); the promises
   foot-anchored at 1440, each a 2-on-1-off dashed rule over an 11 px cross (a path: TT2020 has no `✕` glyph) and TT2020 15.
 - **The form**: underlined TT2020 18 boxes, 44 tall, two to a row (one at 390), Archivo Backline 13 captions; the chips square, 40 tall, 1 px ink, the lit one ink under cream (**the chip starts at 0**);
-  the message box 109 tall with the same underline; the olive `BacklinePill` submit (the seam's `<a href="mailto:">` as `as` / `tagProps`) beside the `role="alert"` line under it.
+  the message box 109 tall with the same underline; the olive `BacklinePill` submit (the seam's `<a href="mailto:">` as `as` / `tagProps`).
   **The pill grows here** (`height: auto`, `min-height: 46`, wrapping): the kit's pill is one `nowrap` line, and a long one-word label ran out of the 390 card.
-- **A refused box** thickens its underline to 2 px and turns it olive (the palette has no red).
+- **A refused box** thickens its underline to 2 px and turns it olive (the palette has no red). The prompt line (`role="alert"`, TT2020 15, olive) stands under the first one, 2 in (above, *Where the line stands*).
 - **The sent state** swaps the form card alone with a minimum of `sentH` (449 / 449 / 663): a lower-cased TT2020 head, the body, the address in olive as typed, and *Write another*.
 - **Seeds** are the shared ones, and match the frame's words (`Book Now`; Backline is not in `limeTreeTheme`), **but for two hints** (JP-192, 2026-11-27): layout 1's boxes seed from `FORM_FIELDS_BACKLINE`, whose date and guests placeholders read `DD / MM / YYYY` and `Approx.` as the frame types them. `formFieldsSeed(themeName, design)` is what `sectionVm`, the panel's `repeaterRows` and `limits.mjs` call.
 - **Not drawn** (call 1 A: the masters print no eyebrow or foot note). The frame's `DJ · LIVE BAND` is `vm.kicker` (`DJ · Live Act` seeded). The chips' sub-half-pixel hand turns are not reproduced.

@@ -33866,7 +33866,7 @@ function Testimonials({ s }) {
 // in `g` and nothing here is a hook; there is no <form>, ever (notes/form.md). Sizes are the
 // frames' raw ones, not the ramp's.
 function LatticeForm({ s, g }) {
-  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const tab = isTablet(s)
   const desk = !s.narrow
   const k = s.narrow ? 1 : 0.82
@@ -33899,6 +33899,14 @@ function LatticeForm({ s, g }) {
     <span style={{ opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
   )
 
+  // The prompt line, under the box `errKey` names and starting at that box's own text (QA, 2026-12-04:
+  // below the bar it was off a phone's screen while the focus stood on Name).
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={mono(u(11), { color: orange, padding: `0 ${u(16)}`, overflowWrap: 'break-word' })}>
+      {errText}
+    </span>
+  )
+
   const field = (f, i) => {
     const bad = !!(errs && errs.f[i])
     return (
@@ -33917,6 +33925,7 @@ function LatticeForm({ s, g }) {
         ) : (
           <span style={box(bad, { display: 'flex', alignItems: 'center' })}>{hint(f.placeholder)}</span>
         )}
+        {errLine(i)}
       </div>
     )
   }
@@ -34033,16 +34042,12 @@ function LatticeForm({ s, g }) {
             ) : (
               <span style={box(false, { display: 'block', height: u(81), padding: `${u(14)} ${u(16)}` })}>{hint(s.formMessage)}</span>
             )}
+            {errLine('msg')}
           </div>
           <Pill {...pillLink} onClick={onSubmit} style={bar({ cursor: onSubmit ? 'pointer' : undefined })}>
             <span>{s.formBtn}</span>
             <span aria-hidden>→</span>
           </Pill>
-          {errs && (
-            <span id={pid} role="alert" style={mono(u(11), { color: orange, textAlign: 'center' })}>
-              {errText}
-            </span>
-          )}
         </>
       )}
     </div>
@@ -34086,7 +34091,7 @@ const PAPER_FORM = {
 // The frame's placeholder is #757575 on white, which is the ink (#0B0B0B) at this strength: `index.css`'s `--ph` and the canvas span draw the same.
 const PAPER_FORM_PH = 0.565
 function PaperbackForm({ s, g }) {
-  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = PAPER_FORM[dev]
   const desk = !s.narrow
@@ -34110,6 +34115,13 @@ function PaperbackForm({ s, g }) {
     <span style={{ opacity: PAPER_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
   )
 
+  // The prompt line, under the box `errKey` names and starting at that box's own text, past its 2px ring and 18 padding.
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={face(u(14), 700, { lineHeight: 1.3, color: ink, padding: `0 ${u(20)}`, overflowWrap: 'break-word' })}>
+      {errText}
+    </span>
+  )
+
   const field = (f, i) => {
     const bad = !!(errs && errs.f[i])
     return (
@@ -34128,6 +34140,7 @@ function PaperbackForm({ s, g }) {
         ) : (
           <span style={box(bad, { display: 'flex', alignItems: 'center' })}>{hint(f.placeholder)}</span>
         )}
+        {errLine(i)}
       </div>
     )
   }
@@ -34244,14 +34257,10 @@ function PaperbackForm({ s, g }) {
             ) : (
               <span style={box(false, { display: 'block', height: u(89), borderRadius: u(24), padding: `${u(14)} ${u(18)}` })}>{hint(s.formMessage)}</span>
             )}
+            {errLine('msg')}
           </div>
           <div style={col(u(P.rowGap), { alignItems: 'flex-start' })}>
             {submit()}
-            {errs && (
-              <span id={pid} role="alert" style={face(u(14), 700, { lineHeight: 1.3, color: ink })}>
-                {errText}
-              </span>
-            )}
           </div>
         </>
       )}
@@ -34284,7 +34293,7 @@ const HEADLINER_FORM = {
   mobile: { fw: 390, top: 58, side: 24, px: 20, py: 28, rowGap: 28, pair: 28, head: 38, room: 302, sentH: 729.44 },
 }
 function HeadlinerForm({ s, g }) {
-  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = HEADLINER_FORM[dev]
   const desk = dev === 'desktop'
@@ -34311,6 +34320,13 @@ function HeadlinerForm({ s, g }) {
   // The canvas draws a hint at `::placeholder`'s .45 (index.css), which is what the live box draws; the frame's #757575 is about .59 of the ink (a call, the repertoire's search).
   const hint = (t) => <span style={{ opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
 
+  // The prompt line, under the box `errKey` names and starting at that box's own text, past its 1px ring and 14 padding.
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={anton(u(14), { lineHeight: 1.3, color: maroon, padding: `0 ${u(15)}`, overflowWrap: 'break-word' })}>
+      {errText}
+    </span>
+  )
+
   const field = (f, i) => {
     const bad = !!(errs && errs.f[i])
     return (
@@ -34329,6 +34345,7 @@ function HeadlinerForm({ s, g }) {
         ) : (
           <span style={box(bad, { display: 'flex', alignItems: 'center' })}>{hint(f.placeholder)}</span>
         )}
+        {errLine(i)}
       </div>
     )
   }
@@ -34422,14 +34439,10 @@ function HeadlinerForm({ s, g }) {
             ) : (
               <span style={box(false, { display: 'block', height: u(90), padding: u(14) })}>{hint(s.formMessage)}</span>
             )}
+            {errLine('msg')}
           </div>
           <div style={col(u(P.rowGap), { alignItems: 'flex-start' })}>
             {submit()}
-            {errs && (
-              <span id={pid} role="alert" style={anton(u(14), { lineHeight: 1.3, color: maroon })}>
-                {errText}
-              </span>
-            )}
           </div>
         </>
       )}
@@ -34457,7 +34470,7 @@ const BACKLINE_FORM = {
   mobile: { fw: 390, py: 67, side: 24, px: 20, pt: 28, head: 33, headW: 302, fl: 28, fr: 20, sentH: 663, sentHead: 28 },
 }
 function BacklineForm({ s, g }) {
-  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = BACKLINE_FORM[dev]
   const desk = dev === 'desktop'
@@ -34498,6 +34511,13 @@ function BacklineForm({ s, g }) {
   // The canvas draws a hint at `::placeholder`'s .45 (index.css), which is what the live box draws.
   const hint = (t) => <span style={{ opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden' }}>{t}</span>
 
+  // The prompt line, under the box `errKey` names and starting at that box's own text (2 in; it has no side edge).
+  const errLine = (key, extra) => errs && errKey === key && (
+    <span key="err" id={pid} role="alert" style={typed(u(15), { lineHeight: 1.4, color: green, padding: `0 ${u(2)}`, minWidth: 0, overflowWrap: 'anywhere', ...extra })}>
+      {errText}
+    </span>
+  )
+
   // A row's two boxes share a baseline: the captions grow upward from it, so a label that wraps does not part the two underlines.
   const field = (f, i) => {
     const bad = !!(errs && errs.f[i])
@@ -34517,11 +34537,17 @@ function BacklineForm({ s, g }) {
         ) : (
           <span style={box(bad, { display: 'flex', alignItems: 'center' })}>{hint(f.placeholder)}</span>
         )}
+        {s.mob && errLine(i)}
       </div>
     )
   }
   const fieldRow = (fs, r) => (
-    <div key={r} style={{ display: 'grid', columnGap: u(24), rowGap: u(20), gridTemplateColumns: s.mob ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))' }}>{fs.map((f, j) => field(f, r * 2 + j))}</div>
+    <div key={r} style={{ display: 'grid', columnGap: u(24), rowGap: u(20), gridTemplateColumns: s.mob ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))' }}>
+      {fs.map((f, j) => field(f, r * 2 + j))}
+      {/* Two to a row, the line takes a grid row of its own under its box: inside the cell it would make the row taller and carry the
+          other box, which stands on the cell's foot, down with it. The margin turns the 20 row gap into the field's own 6.2. */}
+      {!s.mob && fs.map((f, j) => errLine(r * 2 + j, { gridColumn: j + 1, marginTop: u(-13.8) }))}
+    </div>
   )
 
   // The statement: its last word pale, as the frames colour `unforgettable.`; a one-word heading is all cream. It wraps by its measure, which gives each
@@ -34621,14 +34647,10 @@ function BacklineForm({ s, g }) {
         ) : (
           <span style={box(false, { display: 'block', height: u(109), padding: `${u(desk ? 6 : 5)} ${u(2)} 0`, lineHeight: u(32), overflow: 'hidden' })}><span style={{ opacity: 0.45 }}>{s.formMessage}</span></span>
         )}
+        {errLine('msg')}
       </div>
       <div style={col(u(12), { alignItems: 'flex-start' })}>
         {button(s.formBtn, Pill, { ...pillLink, onClick: onSubmit }, { cursor: onSubmit ? 'pointer' : undefined })}
-        {errs && (
-          <span id={pid} role="alert" style={typed(u(15), { lineHeight: 1.4, color: green })}>
-            {errText}
-          </span>
-        )}
       </div>
     </div>
   )
@@ -34781,14 +34803,16 @@ function EnquiryForm({ s }) {
       el.setCustomValidity(why || '')
     },
     'aria-describedby': errs ? pid : undefined,
+    // The inputs state their own `aria-invalid` after this spread; the message box, on every layout, takes it from here.
+    ...(key === 'msg' && errs?.msg?.bad ? { 'aria-invalid': true } : null),
   })
   const msgBad = !!(errs && errs.msg?.bad)
   // The one prompt line is the first refused control's own message, in page order;
-  // every refusal `enquiryErrors` returns carries one. At layout 1 under Retro,
-  // Lime, Grunge, Editorial and Pop it stands under that control (QA, 2026-12-04),
-  // `errKey` being a row's index or 'msg', so the box that takes the focus on a
-  // phone has its reason beside it, not below the pill and off the screen. One
-  // line carries `pid` at a time.
+  // every refusal `enquiryErrors` returns carries one. At layout 1, under every
+  // template, it stands under that control (QA, 2026-12-04), `errKey` being a
+  // row's index or 'msg', so the box that takes the focus on a phone has its
+  // reason beside it, not below the pill and off the screen. One line carries
+  // `pid` at a time.
   const errRow = errs ? errs.m.findIndex(Boolean) : -1
   const errKey = errRow >= 0 ? errRow : 'msg'
   const errText = errRow >= 0 ? errs.m[errRow] : errs?.msg.m
@@ -34797,16 +34821,16 @@ function EnquiryForm({ s }) {
   // seam above goes over in `g`, so the published boxes, chip, mailto, refusal and sent state are the one
   // seam in a new picture.
   if (s.v0 && s.limeTree && s.backline) {
-    return <BacklineForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+    return <BacklineForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
   if (s.v0 && s.limeTree && s.headliner) {
-    return <HeadlinerForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+    return <HeadlinerForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
   if (s.v0 && s.limeTree && s.paperback) {
-    return <PaperbackForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+    return <PaperbackForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
   if (s.v0 && s.limeTree && s.lattice) {
-    return <LatticeForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+    return <LatticeForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
 
   // Lime — the split frames 964:58596 / 986:39885 / 986:39897, as a block
