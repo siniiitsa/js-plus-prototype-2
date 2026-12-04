@@ -310,9 +310,18 @@ Now **no href exists until every box the layout shows passes `formCheck`**, whic
   the first refused control's own message: *Enter your name…*, *Enter a valid email address.*, *Enter a whole number,
   1 or more.*, the date messages, *Write a short message.*) and calls `setCustomValidity` with the current verdict,
   so `input.validity` agrees with what the page says. The message box takes the layout's refused ring (`msgBad`).
-  **An empty name reads *Enter your name.*** (2026-11-26, every template; `NAME_REQUIRED_MSG`), where it read *This box is required.*: the line stands under the button, by no box, while up to three boxes are marked, and it was the one message that
+  **An empty name reads *Enter your name.*** (2026-11-26, every template; `NAME_REQUIRED_MSG`), where it read *This box is required.*: the line stood under the button, by no box (it still does outside layout 1's five themes, below), while up to three boxes are marked, and it was the one message that
   named none. The defect was inferred from an uncaptioned QA shot of Backline's refused form; the pale button in that shot is the pointer's `a:hover` (below, *Backline*).
   A fresh callback ref each render is what keeps the custom message following the box's value.
+- **Where the line stands: under the first refused box, at layout 1 under Retro, Lime, Grunge, Editorial and Pop**
+  (QA, 2026-12-04; user calls the same day: one line as before, at every width, and these five themes at layout 1 only).
+  Below the pill it began 155–237px under the visible foot of the 390 × 844 Preview frame, and 118–201px under in the
+  published tab at 391 × 915, while the focus stood on Name. The seam's `errKey` is the first row carrying a message, else `'msg'`, else null; each of the two blocks'
+  `errLine(key)` draws the one `pid` line there, inset to the box's own text (none under Editorial's bare box). It moves
+  down as each box is corrected, and with all of them corrected the generic prompt stands centred under the pill, as
+  before. No scroll code: the line is under the box `focus()` brings into view. While refused, the Lime tree's paired
+  rows set `alignItems: 'start'`, or a line in one cell stretches its neighbour and drops Editorial's dashed rule off
+  its box. Layouts 2–4 and Lattice, Paperback, Headliner and Backline still draw the line by the pill.
 - **Probe.** `scripts/page-check.mjs` types valid data per kind; reading the href before the form is valid now
   gives nothing. All 20 template × layout pages were driven at Desktop, Tablet and Mobile with the QA cases
   (invalid blocks and focuses, valid hands off trimmed, guests / dates / spaces-only edge cases).
