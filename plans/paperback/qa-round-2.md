@@ -57,6 +57,44 @@ Width estimate at 1440: nine pills ≈ 892 (five measured in the frame, four est
 so the seeded page should fit at frame size. At 390, keeping Book now means the name sets about 21 px against the frame's 25
 (estimate; the call was asked with "about 22").
 
+### Session 1, result
+
+**Done 2026-12-04.** Frames read at all three widths (`1:2376` · `1:10991` · `1:12183`).
+
+- **JP-230.** At 1440 the bar is the wordmark, nine link pills centred between it and Book now, and Book now; no button. The
+  pills stand at the frame's padding and gap with 60 frame px clear on each side. The map link reads `Shows`.
+- **JP-231.** At 768 and 390: wordmark, Book now, menu button on the right. The open menu's Book now and X stand where the bar's
+  do (`RightMenuRow`), its pills on the bar's gutter (`PaperbackNavPill`, shared with the bar).
+- **The fit** is `paperbackNavFit` (`data.js`) → `vm.pbNav`, with a new `FIGTREE_EM` table; the name's sum is `bricolageEms`
+  × 1.12 (measured 1.09–1.11 at 25–30 px, up to 1.21 for a name of narrow letters, whose box clips), a wide script's character
+  a full em. The name's optical size is pinned to the frame's px at desktop (`paperOpsz`).
+- **`brandTag`** (`Small line beside your name`, seeded `DJ Live`), one text node broken by a computed box width. Cap **14**: a
+  judgement, since `limits.mjs` measures 106 (the fit shrinks or drops it instead of overflowing). A `reach.mjs` probe is
+  added; **the run is session 2's**.
+- **Measured against the frames** (harness): 1440 wordmark `49, 23, 180.3 × 38` (frame `48.96, 23, 179.9 × 38`), pill widths
+  within 0.1, Book now at `1233.2, 18` (`1233.1, 18`); 768 Book now `531, 18` and button `695.9, 19` (the frame's); 390 button
+  `320, 18` (the frame's), name `20.8` against 25.
+
+Calls made here:
+1. **The narrow ladder:** Book now's padding 18 → 12 (the pill 4 from the button's box at 390), then the name down to its floor
+   (30 → 20, 27 → 18, 25 → 16), then `DJ Live` goes, then the name is cut with `…`, and last the pill's label sets smaller.
+   A 14-character tag therefore drops at 390 with the seeded name at 25; a 14-character name drops it too. *Book a Free Call* at
+   390 sets the seeded name at 18.5 without the tag.
+2. **At 1440** the nine links stay for every name at its cap (a 14-`W` name sets 22.8); they go behind the button only for a
+   name, button label and small line all near their caps in wide letters.
+3. The 390 bar's row is 46 tall (the frame's), so the 48 pill stands at 17.
+
+Checks: `npm run build` passes. Stress walk in the harness, 16 content cases (long, wide, narrow, Japanese and Cyrillic names;
+long button labels; empty, long and one-word small lines; Minimal; two and no nav sections) at seven widths from 320 to 1440:
+no overlap and nothing past the row; the only clipping or cutting is the ladder's `…`. Open menu looked at, live, at 390 and
+768. `inline-probe --cat header` (1440, 768, `--check`): PASS, 10 slots a width, 0 failing. `focus-probe --prime --check` and
+`photo-probe --check` on the header: PASS. `limits.mjs header --themes=6 --check`: 0 failing; `--seeds`, nine themes: 0 over.
+Digest, header and footer, canvas, nine templates, 216 renders against `191ed2e`: 6 differ, Paperback's header layout 1 (and
+its fold, `arch` 4) at three widths.
+
+**Not yet looked at** (session 3): the editor's setup card and layout-picker thumbnail, Preview and the published tab (links
+scrolling, a 1180–1440 window).
+
 ## Session 2: the hero pills and the bio line (JP-232, JP-228)
 
 1. `PaperbackHero`: town pill (ink) then act pill (pink), 26 tall, 8 apart, 10 above the name, inside the indented block; each

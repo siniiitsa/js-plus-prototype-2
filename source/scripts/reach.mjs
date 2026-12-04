@@ -34,6 +34,8 @@ const PROBES = [
   { name: 'bio.badgeMode=hidden', cats: ['bio'], param: 'cj', value: { badgeMode: 'hidden' } },
   { name: 'bio.badgeMode=static', cats: ['bio'], param: 'cj', value: { badgeMode: 'static' } },
   { name: 'header.badgeText', cats: ['header'], param: 'cj', value: { badgeText: Z } },
+  // Paperback's small line beside the name in the layout-1 bar (JP-230).
+  { name: 'header.brandTag', cats: ['header'], param: 'cj', value: { brandTag: Z } },
   { name: 'header.align=centre', cats: ['header'], param: 'cj', value: { align: 'centre' } },
   { name: 'header.tags', cats: ['header'], param: 'cj', value: { tags: Z } },
   { name: 'header.showTags=hide', cats: ['header'], param: 'cj', value: { showTags: 'hide' } },

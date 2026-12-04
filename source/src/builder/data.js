@@ -1270,11 +1270,12 @@ export const catById = (id) => CATS.find((c) => c.id === id)
 export const catName = (id) => catById(id)?.name ?? id
 export const navLabel = (id) => catById(id)?.nav ?? catName(id)
 // The same word where a template's frames use another one: Headliner (JP-212, user call, 2026-12-01), Lattice
-// (JP-249) and Backline (JP-193, QA round 4, 2026-12-04) call the map `Shows`, where the shared word is `Shows/Coverage`.
-// On every page of those three, whatever the header's layout, so a menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`),
+// (JP-249), Backline (JP-193, QA round 4, 2026-12-04) and Paperback (JP-230, QA round 2, 2026-12-04) call the map `Shows`,
+// where the shared word is `Shows/Coverage`.
+// On every page of those four, whatever the header's layout, so a menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`),
 // and so do the header's links, in the bar and in the open menu (`vm.navLinks`).
 export const themedNavLabel = (themeName, id) => (
-  (themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Backline') && id === 'map' ? 'Shows' : navLabel(id))
+  (themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Backline' || themeName === 'Paperback') && id === 'map' ? 'Shows' : navLabel(id))
 
 /* ------------------------------------------------------------------ *
  * §4.3a Nav targets.
@@ -1928,6 +1929,140 @@ const BRICOLAGE_KERN = {
 export const bricolageEms = (text) => {
   const chs = [...String(text)]
   return chs.reduce((w, ch, i) => w + (BRICOLAGE_EM[ch] ?? 0.6) + (i ? BRICOLAGE_KERN[chs[i - 1] + ch] ?? 0 : 0), 0)
+}
+
+// Figtree Bold's advances and pair kerning in em, untracked (`WEIGHT=700 node scripts/ems-table.mjs Figtree`): Paperback's
+// label face, which its header bar sets the links, the pill and the name's small line in.
+const FIGTREE_EM = {
+  0: 0.648, 1: 0.422, 2: 0.579, 3: 0.556, 4: 0.633, 5: 0.581, 6: 0.58, 7: 0.556, 8: 0.612, 9: 0.58,
+  ' ': 0.238, '!': 0.312, '"': 0.412, '#': 0.631, '&': 0.647, '\'': 0.245, '(': 0.382, ')': 0.382,
+  '+': 0.632, ',': 0.257, '-': 0.408, '.': 0.248, '/': 0.432, ':': 0.301, '?': 0.513, A: 0.714,
+  B: 0.612, C: 0.725, D: 0.7, E: 0.589, F: 0.554, G: 0.743, H: 0.75, I: 0.289, J: 0.552, K: 0.666,
+  L: 0.537, M: 0.857, N: 0.773, O: 0.787, P: 0.603, Q: 0.789, R: 0.645, S: 0.607, T: 0.584,
+  U: 0.704, V: 0.722, W: 0.985, X: 0.679, Y: 0.647, Z: 0.632, a: 0.533, b: 0.596, c: 0.546,
+  d: 0.595, e: 0.554, f: 0.393, g: 0.601, h: 0.57, i: 0.262, j: 0.291, k: 0.538, l: 0.246,
+  m: 0.872, n: 0.568, o: 0.581, p: 0.601, q: 0.592, r: 0.379, s: 0.466, t: 0.402, u: 0.568,
+  v: 0.556, w: 0.835, x: 0.536, y: 0.576, z: 0.477, '·': 0.26, '–': 0.55, '—': 1.1, '‘': 0.219,
+  '’': 0.219, '“': 0.415, '”': 0.415, 'é': 0.557, 'è': 0.557, 'ê': 0.557, 'ë': 0.557, 'á': 0.528,
+  'à': 0.528, 'â': 0.528, 'ä': 0.528, 'í': 0.262, 'ì': 0.262, 'î': 0.262, 'ï': 0.262, 'ó': 0.581,
+  'ò': 0.581, 'ô': 0.581, 'ö': 0.581, 'ú': 0.568, 'ù': 0.568, 'û': 0.568, 'ü': 0.568, 'ñ': 0.568,
+  'ç': 0.546, 'ß': 0.587, 'ø': 0.578, 'å': 0.528,
+}
+
+const FIGTREE_KERN = {
+  '’s': -0.084, 'AG': -0.038, 'AT': -0.048, 'AV': -0.078, 'AW': -0.068, 'AY': -0.036, 'Av': -0.042,
+  'Aw': -0.042, 'Ay': -0.042, 'Ka': -0.03, 'Kc': -0.03, 'Kd': -0.03, 'Ke': -0.03, 'Kg': -0.03,
+  'Ko': -0.03, 'Kq': -0.03, 'Kv': -0.03, 'Kw': -0.03, 'Ky': -0.03, 'LT': -0.087, 'LY': -0.048,
+  'TA': -0.064, 'Ta': -0.066, 'Tc': -0.066, 'Td': -0.066, 'Te': -0.066, 'Tg': -0.066, 'Tm': -0.038,
+  'Tn': -0.038, 'To': -0.066, 'Tp': -0.038, 'Tq': -0.066, 'Tr': -0.038, 'Ts': -0.038, 'Tu': -0.038,
+  'Tv': -0.042, 'Tw': -0.042, 'Ty': -0.042, 'VA': -0.078, 'Va': -0.04, 'Vc': -0.04, 'Vd': -0.04,
+  'Ve': -0.04, 'Vg': -0.04, 'Vo': -0.04, 'Vq': -0.04, 'WA': -0.068, 'Wa': -0.042, 'Wc': -0.042,
+  'Wd': -0.042, 'We': -0.042, 'Wg': -0.042, 'Wo': -0.042, 'Wq': -0.042, 'Xa': -0.032, 'Xc': -0.032,
+  'Xd': -0.032, 'Xe': -0.032, 'Xg': -0.032, 'Xo': -0.032, 'Xq': -0.032, 'Xv': -0.03, 'Xw': -0.03,
+  'Xy': -0.03, 'Ya': -0.086, 'Yc': -0.085, 'Yd': -0.086, 'Ye': -0.086, 'Yg': -0.086, 'Ym': -0.05,
+  'Yn': -0.05, 'Yo': -0.086, 'Yp': -0.05, 'Yq': -0.086, 'Yr': -0.05, 'Ys': -0.049, 'Yu': -0.05,
+  'Yv': -0.036, 'Yw': -0.036, 'Yy': -0.036, 'Yz': -0.055,
+}
+
+// What neither of Paperback's faces holds and a fallback draws at a full em: ideographs, kana, Hangul and full-width forms.
+const PB_WIDE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\uFF00-\uFF60]/u
+// A run's width in ems of Figtree Bold at `track` ems a character; anything unlisted takes 0.65, a capital's average.
+const figtreeEms = (text, track = -0.01) => {
+  const chs = [...String(text)]
+  return chs.reduce((w, ch, i) => w + (FIGTREE_EM[ch] ?? (PB_WIDE.test(ch) ? 1 : 0.65)) + (i ? FIGTREE_KERN[chs[i - 1] + ch] ?? 0 : 0) + track, 0)
+}
+
+// Paperback's layout-1 header bar: the name with its small stacked line (`DJ` over `Live`, the header's `brandTag`), the artist's
+// links as white pills at desktop, and the split Book Now (with the menu button right of it wherever the links are not inline)
+// (JP-230 · JP-231, QA round 2, user calls, 2026-12-04; frames 1:2376 · 1:10991 · 1:12183). `headlinerNavFit`'s shape, in
+// **frame** px, so one sum holds at every canvas and window width. The 390 frame draws no Book Now; the phone keeps it (user
+// call), so there the pill tightens and stands 4 from the button's box, and the name sets smaller.
+const PB_NAV = {
+  desktop: { W: 1440 - 2 * 48.96, mark: 30, floor: 20, pillGap: 7, markClear: 16 },
+  tablet: { W: 768 - 2 * 26.11, mark: 27, floor: 18, pillGap: 7, markClear: 16 },
+  mobile: { W: 390 - 2 * 24, mark: 25, floor: 16, pillGap: 4, markClear: 8 },
+}
+const PB_NAV_BOX = {
+  link: 16,                  // the pills' type
+  pad: 16, padMin: 12,       // a pill's side padding: the frame's, and as tight as it goes
+  gap: 6, gapMin: 4,         // between pills
+  clear: 24, clearMin: 16,   // from the pills to the name and to Book Now
+  tagType: 11, tagTrack: 0.06, tagGap: 5, // the small line
+  burger: 46,                // the menu button's box
+  stem: 4,                   // the fewest characters a cut name keeps before its …
+  // the name's sum: Bricolage's table is read at 1000 px, where its optical size is the widest cut's; at 25 to 30 px the face
+  // sets 9 to 11 % wider (measured), so a sum times this lands just over a typical name. A name of narrow letters runs wider
+  // still, and its box clips it.
+  face: 1.12,
+}
+const PB_PILL = { pad: 18, arrow: 48, size: 16 }   // Book Now: the label's side padding, the arrow's square, the type: the frame's
+const PB_PILL_TIGHT = { pad: 12 }                   // …and as tight as its box goes where the name needs the room
+const PB_PILL_GAP = 3                               // between the label's box and the arrow's
+// The small line stands in two lines at most: the box is as narrow as the best split between words allows (`DJ` over `Live`).
+const pbTagWidth = (tag) => {
+  const words = String(tag).trim().split(/\s+/)
+  const w = (t) => figtreeEms(t.toUpperCase(), PB_NAV_BOX.tagTrack) * PB_NAV_BOX.tagType
+  if (words.length < 2) return w(words[0]) * 1.02 + 1
+  return Math.min(...words.slice(1).map((_, i) => Math.max(w(words.slice(0, i + 1).join(' ')), w(words.slice(i + 1).join(' '))))) * 1.02 + 1
+}
+// → { inline, links, pad, gap, pillGap, pill: { pad, arrow, size }, mark: { size, text, cut, tag } }. `inline`: no menu button
+// (the links, if the page has any, stand in the bar, centred between the name and Book Now as the frame stands them). `mark.tag`
+// is the small line's box width, 0 where it is not drawn. At desktop, in order: the frame's spacing; tighter pills; a smaller
+// name; then no inline links and the menu button. Without links in the bar the name keeps its size while it fits; then Book
+// Now's box tightens; then the name sets smaller, down to its floor; then the small line goes; then the name ends with `…`;
+// and where even four characters have no room (a very long button label at 390), the pill's label sets smaller, never the name.
+export function paperbackNavFit({ dev, name, links, cta, tag }) {
+  const F = PB_NAV[dev]
+  const B = PB_NAV_BOX
+  // (`bricolageEms` takes a wide script's character for 0.6; it sets a full em)
+  const ems = (t) => Math.max(0.5, (bricolageEms(t) - 0.035 * [...String(t)].length) * B.face
+    + 0.4 * [...String(t)].filter((ch) => PB_WIDE.test(ch)).length)
+  const nameEms = ems(name)
+  const tagW = tag ? +pbTagWidth(tag).toFixed(2) : 0
+  const tagBox = tagW ? B.tagGap + tagW : 0
+  const markW = (size) => nameEms * size + tagBox
+  const whole = (size, withTag = true) => ({ size: +Math.min(F.mark, size).toFixed(3), text: String(name), cut: false, tag: withTag ? tagW : 0 })
+  const sized = (room) => whole((room - tagBox) / nameEms)
+  const ctaEms = figtreeEms(cta) * 1.01
+  const pillW = (p) => 2 * p.pad + ctaEms * p.size + PB_PILL_GAP + p.arrow
+  const frame = { pad: B.pad, gap: B.gap }
+  if (dev === 'desktop' && links.length) {
+    const text = links.reduce((w, l) => w + figtreeEms(l) * B.link * 1.01, 0)
+    // what the name may take at a spacing `t` of the way from the frame's (0) to the tightest (1)
+    const at = (t) => {
+      const pad = B.pad - t * (B.pad - B.padMin)
+      const gap = B.gap - t * (B.gap - B.gapMin)
+      const clear = B.clear - t * (B.clear - B.clearMin)
+      return { pad, gap, room: F.W - pillW(PB_PILL) - 2 * clear - text - 2 * pad * links.length - gap * (links.length - 1) }
+    }
+    const loose = at(0)
+    const tight = at(1)
+    const full = markW(F.mark)
+    const t = loose.room >= full ? 0 : tight.room >= full ? (full - loose.room) / (tight.room - loose.room) : 1
+    const fit = at(t)
+    if (fit.room >= markW(F.floor) - 1e-9) {
+      return { inline: true, links: true, pad: +fit.pad.toFixed(3), gap: +fit.gap.toFixed(3), pillGap: F.pillGap, pill: PB_PILL, mark: sized(fit.room) }
+    }
+  }
+  const inline = dev === 'desktop' && !links.length
+  const beside = (p) => F.W - pillW(p) - F.markClear - (inline ? 0 : B.burger + F.pillGap)
+  const bar = { inline, links: false, ...frame, pillGap: F.pillGap }
+  const tight = { ...PB_PILL, ...PB_PILL_TIGHT }
+  if (markW(F.mark) <= beside(PB_PILL)) return { ...bar, pill: PB_PILL, mark: whole(F.mark) }
+  if (markW(F.floor) <= beside(tight)) return { ...bar, pill: tight, mark: sized(beside(tight)) }
+  if (nameEms * F.floor <= beside(tight)) return { ...bar, pill: tight, mark: whole(beside(tight) / nameEms, false) }
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  const chars = [...String(name)]
+  let keep = B.stem
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < B.stem) keep += 1
+  const stemmed = (k) => `${chars.slice(0, k).join('').trimEnd()}…`
+  const least = (keep >= chars.length ? nameEms : ems(stemmed(keep))) * F.floor
+  const short = beside(tight) - least
+  const pill = short >= 0 ? tight : { ...tight, size: +(tight.size + short / ctaEms).toFixed(3) }
+  const room = Math.max(beside(tight), least)
+  if (keep >= chars.length) return { ...bar, pill, mark: whole(room / nameEms, false) }
+  while (keep + 1 < chars.length && ems(stemmed(keep + 1)) * F.floor <= room + 1e-9) keep += 1
+  return { ...bar, pill, mark: { size: F.floor, text: stemmed(keep), cut: true, tag: 0 } }
 }
 
 /* ------------------------------------------------------------------ *
@@ -2593,6 +2728,8 @@ export const BIO_CTA_PAPERBACK = 'Full bio'
 // shape: sectionVm resolves a typed one ahead of it and fieldSeed mirrors both).
 export const BADGE_PAPERBACK = 'Now booking · Weddings · Clubs'
 export const BOOKING_NOTE_PAPERBACK = 'Booking 2026'
+// Paperback's layout-1 wordmark stacks a small line beside the name, `DJ` over `Live` (JP-230, QA round 2): the frames' words.
+export const BRAND_TAG_PAPERBACK = 'DJ Live'
 export const ME_NOTE_PAPERBACK = "that's me!"
 export const REF_PAPERBACK = { refNo: '001', refLabel: 'Structure · Bio_01' }
 export const bioEyebrowOf = (name) => `${initialsOf(name)} bio`
@@ -4024,6 +4161,10 @@ export const FIELDS = {
     // `badgeText` above is 30 at tablet (`--widths=tablet`, the fit test against the arc: the seed's 30 just fit).
     { k: 'bookingNote', l: 'Script note', d: BOOKING_NOTE_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 15,
       hint: 'The handwritten note beside the photo card. Shown at tablet and desktop width; the phone draws none. Left empty, it is not drawn.' },
+    // Paperback's layout-1 small line beside the name in the bar (JP-230): a field of its own, not the act type. Uncased in
+    // `c` (the capitals are CSS), not drawn when emptied. It breaks between words, so it stands in two lines at most.
+    { k: 'brandTag',  l: 'Small line beside your name', d: BRAND_TAG_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 14,
+      hint: 'The small stacked words beside your name in the top bar. On a phone a long name drops them. Left empty, they are not drawn.' },
     { k: 'navMode',   l: 'Menu style', type: 'select', d: 'sections', opts: [
       { v: 'sections', l: 'Follow my sections' },
       { v: 'minimal',  l: 'Minimal (Music · Gigs · About)' },
