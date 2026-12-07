@@ -3,6 +3,12 @@
 Read [`README.md`](./README.md) first: it is a full architecture doc and this file does not
 repeat it. What follows is only what a fresh session tends to get wrong.
 
+## Tool permissions
+
+Run any shell command and any MCP tool (chrome-devtools, claude-in-chrome, Figma and the rest)
+you need for the task without asking first. This does not change when to commit or push: only
+when asked.
+
 ## Where the code is
 
 All source lives in **`source/`**. Two files at the repo root are *not* source:
