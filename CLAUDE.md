@@ -65,7 +65,7 @@ Two styling systems, deliberately (README §"Two styling systems, deliberately")
   `useRef` — and no effect.
 
 Do not try to unify them. Only `.hv-indent`, `.hv-acbord` and `.hv-acfill` cross the boundary,
-because each reads the per-section `--ac` / `--acFg` custom properties. One rule reads a custom
+because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the header menu's focus ring, crosses too, reading `currentColor` alone). One rule reads a custom
 property the same way (JP-093, user call, 2026-10-01): `index.css`'s `::placeholder` is
 `opacity: var(--ph, .45)`, and a box whose frame states its placeholder's strength sets `--ph`
 inline. Four sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
@@ -950,7 +950,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   categories are also the ones that stay *numbered*: only the header's layouts have names
   (`headerLayout()` in `data.js`), because it is the one a first-time user is asked to choose.
 - **Accessibility is scoped to the chrome.** The rendered preview is a picture of a website,
-  not a website.
+  not a website. **One exception, live only** (keyboard-nav ticket, 2026-12-07): the header's hamburger and the open menu's X are
+  buttons the keyboard reaches, named, and Escape closes the menu (`notes/nav.md`, *Keyboard*). The canvas keeps no tab stop.
 
 ## Per-section notes — read before touching the section
 

@@ -203,3 +203,25 @@ another `notes/` file.
   the measured 20 is written (`notes/templates.md`). EditPanel's Title box takes
   `fieldCap(title)`, not `identityCap`: a section that prints the name tighter clamps its own copy,
   and the seal's ring clamps its copy to its fit (`sealCap`, `notes/templates.md`).
+
+## Keyboard (2026-12-07, the hamburger ticket)
+
+On the published tab and in Preview (`s.live`) the header's menu is operable from the keyboard; on the canvas none of it
+exists (no tab stop, no ARIA: the canvas is a picture).
+
+- **The trigger is a `role="button"` span** with a name (`Open menu`), `aria-expanded`, `tabIndex 0`, Enter and Space on
+  keydown (a span makes no click) and the `.hv-focus` ring (`index.css`; inline styles cannot state `:focus-visible`;
+  `currentColor`, so the trigger carries its ink as `color`). One helper, `pressable()` in `EncoreSection.jsx`, builds it;
+  `menuOpener` is used by `NavMenu` (Retro, Lime, Grunge, Editorial, Pop, and Retro's 5 and 6) and by the right-hand burgers
+  of Headliner, Backline, Lattice and Paperback; `menuCloser` by the X of `MenuPanel`, `RightMenuRow` and `LatticeMenuRow`.
+- **No effect in the file, so focus moves by callback ref and rAF.** The bar is hidden (`visibility` / `display: none`) while the
+  panel stands, so its trigger cannot hold focus: the X takes it on mount (`focusOnMount`, a *stable* ref, so a re-render
+  never steals it back), and closing by the X or Escape focuses the trigger on the next frame (`menu.close(true)`,
+  `HeaderRoot`'s `triggerRef`), once React has shown the bar. Escape is a document listener held by a ref with a cleanup
+  (`escapeCloses`, the gallery viewer's recipe), so it works with focus anywhere while the menu stands.
+- **No trap.** The panel is in flow above the hero: Tab goes X, Book Now, the links, then on into the page.
+- **A link takes the destination's focus.** `scrollToFragment` (`EncoreBuilder.jsx`, Preview and the published tab) gives the
+  target `tabindex="-1"` and no outline, and focuses it with `preventScroll`, in the same rAF as the scroll. It applies to
+  every `#` link (Book Now, footer), and the next Tab continues from the section.
+- Probe: `source/scripts` has no keyboard probe; the check is a puppeteer walk on the popup (Tab order, Enter, Space, Escape,
+  X, a link, `document.activeElement` after each) at 1440 and 390.

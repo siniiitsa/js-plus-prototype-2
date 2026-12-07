@@ -1032,6 +1032,34 @@ function menuColours(s) {
     : s.pop && s.v3 ? [s.mapBg, s.text3] : [s.mapBg, s.mapFg]
 }
 
+// A pressable span the keyboard can reach (JP, keyboard-nav ticket): role, name, a tab stop, Enter and Space, and the
+// `.hv-focus` ring. `act` is undefined off `s.live`, so the editor's canvas keeps no tab stop and no ARIA: it is a picture.
+// Enter and Space are handled on keydown, since a span synthesises no click. `ref` is the menu's trigger ref, when it has one.
+function pressable(label, act, extra) {
+  if (!act) return null
+  return {
+    role: 'button', tabIndex: 0, 'aria-label': label, className: 'hv-focus', ...extra,
+    onClick: act,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act() } },
+  }
+}
+// The opener: a button that says whether the menu is open.
+const menuOpener = (menu, setOpen) => pressable('Open menu', menu ? menu.toggle : setOpen,
+  { 'aria-expanded': menu ? menu.open : false, ref: menu?.triggerRef })
+// The open menu's X. Focus lands on it when the panel mounts (a stable callback ref: it runs on mount alone, so a re-render
+// never steals focus back from a link), because the bar's own trigger is hidden while the panel stands.
+const focusOnMount = (el) => { if (el) el.focus() }
+// Escape closes the open menu wherever focus is, the panel or the page a Tab has walked on to (the panel is in flow, so there
+// is no trap to leave by). A ref with a cleanup, not an effect: it listens while the panel stands. The gallery viewer's recipe.
+const escapeCloses = (menu) => (el) => {
+  if (!el || !menu.close) return undefined
+  const on = (e) => { if (e.key === 'Escape') menu.close(true) }
+  const doc = el.ownerDocument
+  doc.addEventListener('keydown', on)
+  return () => doc.removeEventListener('keydown', on)
+}
+const menuCloser = (menu) => pressable('Close menu', menu.close && (() => menu.close(true)), { ref: focusOnMount })
+
 // Layouts 1–4 (`menu` given): the glyph only. It toggles `HeaderRoot`'s state,
 // and the links are listed by `MenuPanel`, an in-flow block above the hero that
 // pushes it down, so the photograph is never covered (user call, 2026-11-11).
@@ -1039,13 +1067,15 @@ function menuColours(s) {
 // below, which is why `open` stays declared unconditionally.
 function NavMenu({ s, color, menu }) {
   const [open, setOpen] = useState(false)
+  const glyph = useRef(null)
   const c = color || s.tx
   const [ground, ink] = menuColours(s)
   return (
     <>
       <span
-        onClick={menu ? menu.toggle : s.live ? () => setOpen(true) : undefined}
-        style={col('5px', { width: '26px', flex: 'none', cursor: 'pointer' })}
+        {...menuOpener(menu, s.live ? () => setOpen(true) : undefined)}
+        {...(!menu && { ref: glyph })}
+        style={col('5px', { width: '26px', flex: 'none', cursor: 'pointer', color: c })}
       >
         {[0, 1, 2].map((i) => (
           <span key={i} style={{
@@ -1057,6 +1087,7 @@ function NavMenu({ s, color, menu }) {
       {!menu && s.live && open && (
         <div
           onClick={() => setOpen(false)}
+          onKeyDown={(e) => { if (e.key === 'Escape') { setOpen(false); requestAnimationFrame(() => glyph.current?.focus()) } }}
           style={{
             position: 'fixed', inset: 0, zIndex: 100, overflowY: 'auto',
             background: ground, color: ink,
@@ -1065,7 +1096,10 @@ function NavMenu({ s, color, menu }) {
         >
           <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
             <Wordmark s={s} logo glyph={27} color={ink} />
-            <X size={26} style={{ flex: 'none', cursor: 'pointer' }} />
+            <span {...pressable('Close menu', () => { setOpen(false); requestAnimationFrame(() => glyph.current?.focus()) }, { ref: focusOnMount })}
+                  style={{ display: 'flex' }}>
+              <X size={26} style={{ flex: 'none', cursor: 'pointer' }} />
+            </span>
           </div>
           <nav style={col('18px', { alignItems: 'flex-start' })}>
             {s.navLinks.map((l) => (
@@ -1096,7 +1130,7 @@ function MenuPanel({ s, menu }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
-    <div style={{
+    <div id="encore-menu" ref={escapeCloses(menu)} style={{
       background: ground, color: ink, position: 'relative', zIndex: 3,
       // Layouts 3 and 4 bleed their hero out of the root's padding by a negative
       // margin all round, which would pull it up under this panel by `padY`; the
@@ -1116,7 +1150,7 @@ function MenuPanel({ s, menu }) {
         : pb ? <RightMenuRow s={s} menu={menu} P={PAPER_HERO[dev]} top={s.mob ? 17 : PAPER_HERO[dev].barTop} pillGap={pb.pillGap} pill={(u) => <PaperbackPill s={s} to={s.bookTo} u={u} fit={pb.pill} />} />
         : (
         <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
-          <span onClick={menu.toggle} style={{ display: 'flex', cursor: 'pointer' }}>
+          <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
             <X size={26} style={{ flex: 'none' }} />
           </span>
           {s.paperback ? <PaperbackPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
@@ -1127,14 +1161,14 @@ function MenuPanel({ s, menu }) {
       )}
       {s.paperback ? (
         // The frames' nav pills (1:2380), 6 apart, wrapping; at layout 1 on the bar's gutter.
-        <nav onClick={menu.toggle} style={row('6px', {
+        <nav aria-label="Section links" onClick={menu.toggle} style={row('6px', {
           flexWrap: 'wrap', alignItems: 'flex-start', ...(pb && { padding: `0 ${gutter(PAPER_HERO[dev])}` }),
         })}>
           {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} />)}
         </nav>
       ) : s.backline ? (
         // The typewriter face, lower-case, as the frames set the footer's links (TT2020 17, tracked -0.045em), at 1.7 x their size (no frame draws this menu).
-        <nav onClick={menu.toggle} style={col('14px', {
+        <nav aria-label="Section links" onClick={menu.toggle} style={col('14px', {
           alignItems: 'flex-start',
           paddingLeft: bl ? gutter(BACKLINE_HERO[dev]) : undefined,
         })}>
@@ -1146,7 +1180,7 @@ function MenuPanel({ s, menu }) {
           ))}
         </nav>
       ) : (
-        <nav onClick={menu.toggle} style={col('18px', {
+        <nav aria-label="Section links" onClick={menu.toggle} style={col('18px', {
           alignItems: 'flex-start',
           ...(hl && { paddingLeft: gutter(HEADLINER_HERO[dev]) }), ...(lt && { paddingLeft: gutter(LATTICE_BAR[dev]) }),
         })}>
@@ -1164,7 +1198,15 @@ function MenuPanel({ s, menu }) {
 // published tab and Preview) can open it; the canvas draws the closed bar.
 function HeaderRoot({ s }) {
   const [open, setOpen] = useState(false)
-  const menu = { open: s.live && open, toggle: s.live ? () => setOpen((o) => !o) : undefined }
+  const triggerRef = useRef(null)
+  // `close(true)` is the X and Escape: the bar's trigger is hidden while the panel stands, so focus goes back to it on the next
+  // frame, once React has committed the close and shown the bar. (A link closes through `toggle` and leaves focus to the
+  // destination: `scrollToFragment`.)
+  const close = (back) => {
+    setOpen(false)
+    if (back) requestAnimationFrame(() => triggerRef.current?.focus())
+  }
+  const menu = { open: s.live && open, toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
   const Hero = s.v0 ? HeaderV0 : s.v1 ? HeaderV1 : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
   if (!Hero) return s.v4 ? <HeaderV4 s={s} /> : <HeaderV5 s={s} />
   return (
@@ -2068,7 +2110,7 @@ function LatticeMenuRow({ s, menu, F, nav, gutter }) {
       <LatticeBarRow s={s} F={F}>{(u) => (
         <div style={row(u(nav.pillGap), { justifyContent: 'flex-end', height: u(F.h) })}>
           <LatticeBarPill s={s} u={u} fit={nav.pill} />
-          <span onClick={menu.toggle} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
+          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
             <X style={{ width: u(26), height: u(26) }} />
           </span>
         </div>
@@ -2309,8 +2351,8 @@ function PaperbackPill({ s, label, to, ext, u, bg, fg, style, as, tagProps, fit 
 // Book Now with the box flush on the right gutter, as the 768 and 390 frames stand it (JP-231).
 function PaperbackBurger({ color, menu, u }) {
   return (
-    <span onClick={menu?.toggle} style={{
-      ...col(u(4), { alignItems: 'stretch', justifyContent: 'center' }), flex: 'none', cursor: 'pointer',
+    <span {...menuOpener(menu)} style={{
+      ...col(u(4), { alignItems: 'stretch', justifyContent: 'center' }), flex: 'none', cursor: 'pointer', color,
       width: u(46), height: u(46), padding: `0 ${u(13)}`, boxSizing: 'border-box',
     }}>
       {[0, 1, 2].map((i) => <span key={i} style={{ height: u(2), background: color }} />)}
@@ -2688,8 +2730,8 @@ function HeadlinerBarPill({ s, u, fit }) {
 // with the right gutter. Backline's and Lattice's layout 1 stand the same button there (Lattice's frames draw this very glyph).
 function HeadlinerBurger({ color, menu, u }) {
   return (
-    <span onClick={menu?.toggle} style={{
-      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46),
+    <span {...menuOpener(menu)} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), color,
     }}>
       <svg aria-hidden viewBox="0 0 26 26" fill="none" style={{ display: 'block', width: u(26), height: u(26) }}>
         <path d="M3 7H23M3 13H23M3 19H23" stroke={color} strokeWidth="2" strokeLinecap="square" />
@@ -2899,7 +2941,7 @@ function RightMenuRow({ s, menu, P, top, pillGap, pill }) {
       <div style={{ containerType: 'inline-size' }}>
         <div style={row(u(pillGap), { justifyContent: 'flex-end', padding: `${u(top)} ${u(P.gut)} 0` })}>
           {pill(u)}
-          <span onClick={menu.toggle} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
+          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
             <X style={{ width: u(26), height: u(26) }} />
           </span>
         </div>
