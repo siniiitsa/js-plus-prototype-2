@@ -276,3 +276,17 @@ Walked with 25 and 60 songs, long copy on the last song, and long copy on songs 
 **Proof**: real clicks in `preview.html?cat=repertoire&arch=0&live=1`, 13, 19, 25, 31, 37, 43, 49, 55 and 60 songs (the panel's cap) at three widths, all nine templates, by next to the end, prev back and every number: both arrows' x, y, width and height are the same on every page, no button leaves the card, and the row and root heights hold. 25 and 60 also at 360 and 414 (`&fw=`): arrows still. Two pages at 390 (7 and 12 songs, the first five templates) too, page 1 matching the canvas exactly.
 
 **The other callers** take the same markup as before. At their longest lists, repertoire layout 2 does not move and neither does map layout 1 (27 renders: 18 by the arrows; Paperback's, Headliner's and Backline's 9, which draw numbers alone, by the numbers). Map layout 2's pager does move, vertically: [map.md](./map.md), *Seen: layout 2's pager rides a short page*.
+
+## Keyboard (repertoire keyboard ticket, 2026-12-07)
+
+**Retro, Lime, Grunge, Editorial and Pop, layout 1, live only.** The canvas keeps no tab stop and no ARIA, and its markup is unchanged.
+
+- **Chips** are spans made buttons by `pressable` (the header menu's helper), with `aria-pressed`, in a group named *Filter songs by category*. Tab walks them; Enter and Space select. They are keyed by index and never remount, so focus stays on the one pressed.
+- **The pager** is `Pager`'s own work, so **repertoire layout 2's pager and every events-map pager drawn by `Pager` have it too**: *Previous page*, *Next page*, *Page N* with `aria-current`, `…` inert, in a named group (`frame.label`; layout 1 says *Song pages*). An arrow at its end keeps its tab stop and says `aria-disabled`, so focus never drops; the map's arrows-only rows have no labels to tell an end by and say nothing. **Buttons are keyed by page (`n3`) and gaps by the page before them, never by seat**: a shifting window otherwise moves focus to another page, or onto a gap.
+- **The search box** is named, and its wrapper takes `.hv-field`, since the input draws no outline. The ring shows after a click too.
+- **One hidden `role="status"` line** (`SR_ONLY`), mounted from the first paint: *5 songs in Pubs*, *…, page 2 of 2*, or the visible empty message. The category is in it so two chips with equal counts still change the text. Not debounced.
+- **The ring's ink is `--hvRing`**, set on the group, because an active chip's own ink is the ground's. Default: `s.tx` (Pop `s.ac`), a Retro-arm pager its `colour`; `frame.ring` overrides on map layout 1 and layout 3 where the default fell under 3:1. A new `Pager` caller on another ground checks its ring. It is not `--ring`, which is shadcn's.
+
+**Not done** (each its own ticket): layout 2's chips and search; Lattice's, Paperback's, Headliner's and Backline's own layout-1 chips and pagers (spans still), and those four's own map-layout-1 pagers; layout 3's set arrows and reveal; layout 4's A–Z rail. **No screen reader was run.**
+
+Proof: digests of repertoire and map, the first five templates, four layouts, three widths, canvas identical and live differing by the status line alone; a Tab / Shift+Tab / Enter / Space walk in Preview (390, 768, desktop), a 391 × 915 window and the published tab.
