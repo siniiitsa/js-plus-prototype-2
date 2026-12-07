@@ -276,3 +276,9 @@ Walked with 25 and 60 songs, long copy on the last song, and long copy on songs 
 **Proof**: real clicks in `preview.html?cat=repertoire&arch=0&live=1`, 13, 19, 25, 31, 37, 43, 49, 55 and 60 songs (the panel's cap) at three widths, all nine templates, by next to the end, prev back and every number: both arrows' x, y, width and height are the same on every page, no button leaves the card, and the row and root heights hold. 25 and 60 also at 360 and 414 (`&fw=`): arrows still. Two pages at 390 (7 and 12 songs, the first five templates) too, page 1 matching the canvas exactly.
 
 **The other callers** take the same markup as before. At their longest lists, repertoire layout 2 does not move and neither does map layout 1 (27 renders: 18 by the arrows; Paperback's, Headliner's and Backline's 9, which draw numbers alone, by the numbers). Map layout 2's pager does move, vertically: [map.md](./map.md), *Seen: layout 2's pager rides a short page*.
+
+## Focus ring (2026-12-07)
+
+The search is a bare `<input>` (no border, `outline: 'none'`) inside a drawn box, so **the box takes the ring**:
+`className="hv-search"` on each of the eight wrappers, and `index.css`'s `:has(input:focus-visible)` rule. A new search
+box needs the class. The colour is the box's ink, or `--boxRing` (`FOCUS_RING`, `data.js`: Pop's layout 1 alone, in white).
