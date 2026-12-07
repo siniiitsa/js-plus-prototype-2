@@ -219,9 +219,22 @@ exists (no tab stop, no ARIA: the canvas is a picture).
   never steals it back), and closing by the X or Escape focuses the trigger on the next frame (`menu.close(true)`,
   `HeaderRoot`'s `triggerRef`), once React has shown the bar. Escape is a document listener held by a ref with a cleanup
   (`escapeCloses`, the gallery viewer's recipe), so it works with focus anywhere while the menu stands.
-- **No trap.** The panel is in flow above the hero: Tab goes X, Book Now, the links, then on into the page.
+- **Escape stops at the menu.** Preview exits on a `window` listener, so the menu's handlers (`escapeCloses`, and the fixed
+  panel's `onKeyDown` at Retro's 5 and 6) call `stopPropagation`, or one press closes both. The next Escape exits Preview.
+- **The X says `aria-expanded="true"`** (and `aria-controls="encore-menu"` on layouts 1–4): the trigger is hidden while the
+  panel stands, so the X is the only control that can say it.
+- **The open menu's links and Book Now take the ring in the menu's ink** (`.hv-menu a:focus-visible`, `--menuInk` set on the
+  panel's root). The browser's own ring, at the base layer's 50% tint, is thin and is lost on a blue ground. Links outside
+  the menu, the desktop bar's inline ones included, keep it.
+- **Book Now in the panel's top row closes the menu**, as the links below do (a wrapper's `onClick`, acting on an `<a>` alone).
+- **Tab order is the order drawn** (user call, 2026-12-07). The X stands first: Tab goes X, Book Now, the links. Where the
+  button is on the right (Backline's, Headliner's, Lattice's and Paperback's layout 1), the closed bar is Book Now then the
+  hamburger, and the open row Book Now then the X, so Tab from the X goes to the links and Shift+Tab to Book Now. The QA
+  ticket asked for the hamburger before Book Now; it was written when Lattice drew the button on the left.
+- **No trap.** The panel is in flow above the hero: Tab walks it, then goes on into the page.
 - **A link takes the destination's focus.** `scrollToFragment` (`EncoreBuilder.jsx`, Preview and the published tab) gives the
   target `tabindex="-1"` and no outline, and focuses it with `preventScroll`, in the same rAF as the scroll. It applies to
   every `#` link (Book Now, footer), and the next Tab continues from the section.
-- Probe: `source/scripts` has no keyboard probe; the check is a puppeteer walk on the popup (Tab order, Enter, Space, Escape,
-  X, a link, `document.activeElement` after each) at 1440 and 390.
+- Probe: `source/scripts` has no keyboard probe; the check is a puppeteer walk (Tab order, Enter, Space, Escape, X, a link,
+  `document.activeElement` after each) in **Preview and the published tab**. The popup alone cannot see an Escape that also
+  exits Preview. Wait about 2.5 s after a link before measuring: the smooth scroll is still short of the heading at 1.3 s.
