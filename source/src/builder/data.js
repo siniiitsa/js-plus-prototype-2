@@ -1266,6 +1266,16 @@ export const CATS = [
   { id: 'footer', name: 'Footer', n: 1 },
 ]
 
+// The keyboard focus ring on a repertoire search or enquiry box is the box's own ink (index.css). Where that measures
+// under 3 : 1 on the card around it, the ring takes this colour instead: template, section, then design (0-based).
+export const FOCUS_RING = {
+  Retro: { form: { 0: '#141414', 1: '#141414' } },
+  Pop: { repertoire: { 0: '#FFFFFF' } },
+  Paperback: { form: { 1: '#0B0B0B' } },
+  Headliner: { form: { 1: '#1E1E1E', 3: '#1E1E1E' } },
+  Backline: { form: { 1: '#23240F', 3: '#23240F' } },
+}
+
 export const catById = (id) => CATS.find((c) => c.id === id)
 export const catName = (id) => catById(id)?.name ?? id
 export const navLabel = (id) => catById(id)?.nav ?? catName(id)

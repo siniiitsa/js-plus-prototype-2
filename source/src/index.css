@@ -254,8 +254,13 @@ input::placeholder, textarea::placeholder { color: inherit; opacity: var(--ph, .
 .hv-acfill:hover { background: var(--ac) !important; color: var(--acFg) !important; border-color: var(--ac) !important; }
 /* A pressable span's focus ring (the header menu's trigger and close button; the repertoire's chips; `Pager`). Inline styles cannot state
    :focus-visible. The ink is the control's own, unless its group names one in `--hvRing` (an active chip's ink is the ground's). Not
-   `--ring`, which is shadcn's token on :root. `.hv-field` is the same ring round a search box whose input draws no outline. */
+   `--ring`, which is shadcn's token on :root. */
 .hv-focus:focus-visible { outline: 2px solid var(--hvRing, currentColor); outline-offset: 3px; }
-.hv-field:focus-within { outline: 2px solid var(--hvRing, currentColor); outline-offset: 3px; }
 /* The open menu's links and Book Now take the same ring in the menu's ink (`--menuInk`), not their own colour: a pill's text is drawn against the pill, and the ring against the menu's ground. */
 .hv-menu a:focus-visible { outline: 2px solid var(--menuInk); outline-offset: 3px; }
+/* The published page's text boxes, in the box's own ink, or the section's `--boxRing` where that ink is too faint
+   (`FOCUS_RING` in data.js). An enquiry box takes the ring itself (`!important`, since
+   several layouts state `outline: none` inline). The repertoire search is a bare input inside a drawn box, so the
+   box takes it. */
+.hv-field:focus-visible { outline: 2px solid var(--boxRing, currentColor) !important; outline-offset: 2px !important; }
+.hv-search:has(input:focus-visible) { outline: 2px solid var(--boxRing, currentColor); outline-offset: 2px; }

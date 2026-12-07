@@ -16459,7 +16459,7 @@ function LatticeRepertoire({ s, g }) {
   const hint = 'SEARCH SONGS OR ARTISTS…'
   const hintType = mono(u(12), { textTransform: 'none' })
   const search = (
-    <div style={row(0, {
+    <div className="hv-search" style={row(0, {
       boxSizing: 'border-box', height: u(52), flex: 'none', width: s.mob ? '100%' : u(420), padding: `0 ${u(16)}`,
       border: `1px solid ${ink}`, borderRadius: s.radiusSm, overflow: 'hidden', color: ink,
       ...(!heading && !s.narrow ? { marginLeft: 'auto' } : null),
@@ -16648,7 +16648,7 @@ function PaperbackRepertoire({ s, g }) {
   const hint = 'Search songs or artists…'
   const hintType = { fontFamily: s.body, fontWeight: 600, fontSize: u(16), letterSpacing: '-0.01em' }
   const search = (
-    <div style={row(0, {
+    <div className="hv-search" style={row(0, {
       boxSizing: 'border-box', height: u(56), flex: 'none', width: P.search ? u(P.search) : '100%', maxWidth: '100%', padding: `0 ${u(24)}`,
       boxShadow: `inset 0 0 0 ${u(2)} ${ink}`, borderRadius: s.radiusChip, background: PAPER_WHITE, overflow: 'hidden', color: ink,
     })}>
@@ -16867,7 +16867,7 @@ function Repertoire({ s }) {
     const first = pageWindow(pages, 0, s.mob, keep, true).labels
     const pin = s.live && s.mob ? first.length + 2 : undefined
     // The classic trees' keyboard half (repertoire keyboard ticket, 2026-12-07; notes/repertoire.md, *Keyboard*), live only:
-    // the chips are toggle buttons in a named group, the search field shows its focus, and one hidden status line, always
+    // the chips are toggle buttons in a named group, and one hidden status line, always
     // mounted, says what a filter, a search or a page turn left. The category is in it, so two chips with equal counts differ.
     const ring = s.pop ? s.ac : s.tx
     const emptyLine = s.songs.length === 0 ? 'No songs yet.' : 'No songs match that.'
@@ -17159,9 +17159,8 @@ function Repertoire({ s }) {
                 inside, round a `sem/active` tile carrying the frame's own
                 glyph in `sem/bg`. It yields to the heading on desktop, the
                 layout-1 rule; the 768 master grows it to half the row. */}
-            <div className={s.live ? 'hv-field' : undefined} style={row(u(10), {
+            <div className="hv-search" style={row(u(10), {
               background: G.field, borderRadius: G.fieldR, height: u(61), minWidth: 0, overflow: 'hidden',
-              ...(s.live && { '--hvRing': ring }),
               ...(ed
                 ? { position: 'relative', padding: `0 0 ${u(14)}` }
                 : { boxShadow: `inset 0 0 0 1px ${G.fieldRing ?? s.stroke1}`, padding: u(10) }),
@@ -17373,8 +17372,7 @@ function Repertoire({ s }) {
           {/* Fraunces sets the heading a good deal wider than the frame's
               Soulway, so the field takes its width as a shrinkable basis: it
               gives way to the heading instead of wrapping below it. */}
-          <div className={s.live ? 'hv-field' : undefined} style={row(s.narrow ? '10px' : '8px', {
-            ...(s.live && { '--hvRing': ring }),
+          <div className="hv-search" style={row(s.narrow ? '10px' : '8px', {
             border: `${s.bw} solid ${ink}`, borderRadius: s.narrow ? '8px' : '7px',
             padding: s.narrow ? '10px' : '8px',
             width: s.mob ? '100%' : tab ? 338 : 230,
@@ -17780,7 +17778,7 @@ function Repertoire({ s }) {
                   reading. The glyph is typed in the frame, and typed here.
                   Editorial's is no box: square, unpadded at the sides, and
                   ruled along its foot alone. */}
-              <div style={row(u(8), {
+              <div className="hv-search" style={row(u(8), {
                 ...body(s.bodyMd, 1.5, { color: s.tx }),
                 background: s.box1, boxShadow: ed ? undefined : ring, borderRadius: ed ? undefined : '999px',
                 padding: ed ? 0 : `0 ${u(20)}`, height: u(36),
@@ -17940,7 +17938,7 @@ function Repertoire({ s }) {
       fontFamily: s.body, fontSize: u(desk ? 14 : 13), lineHeight: 1.5, color: ink,
     }
     const searchBox = (
-      <div style={row(u(8), {
+      <div className="hv-search" style={row(u(8), {
         border: `${bw} solid ${ink}`, borderRadius: '999px',
         // The frame's own 10px vertical padding is dropped: its 41px height
         // already leaves the 21px line less room than it needs, and the frame
@@ -19774,7 +19772,7 @@ function HeadlinerRepertoire({ s, g }) {
   const hint = 'Search songs or artists…'
   const hintType = { fontFamily: s.body, fontWeight: 400, fontSize: u(16), letterSpacing: '-0.015em', lineHeight: 'normal' }
   const search = (
-    <div style={row(0, {
+    <div className="hv-search" style={row(0, {
       boxSizing: 'border-box', height: u(52), border: `1px solid ${ink}`, padding: `0 ${u(16)}`, overflow: 'hidden', color: ink, minWidth: 0,
       ...(s.mob ? { width: '100%' } : { flex: `0 1 ${u(P.search)}` }),
     })}>
@@ -20122,7 +20120,7 @@ function BacklineRepertoire({ s, g }) {
   const hint = 'Search songs or artists…'
   const hintType = { fontFamily: s.display, fontWeight: 400, fontSize: u(17), letterSpacing: '-0.02em', lineHeight: 'normal' }
   const search = (
-    <div style={row(0, {
+    <div className="hv-search" style={row(0, {
       position: 'relative', boxSizing: 'border-box', height: u(50), overflow: 'hidden', color: cream, minWidth: 0,
       ...(s.mob ? { width: '100%' } : { flex: `0 1 ${u(P.search)}`, marginLeft: 'auto' }),
     })}>
@@ -34881,7 +34879,9 @@ function EnquiryForm({ s }) {
   // message, so `validity.valid` agrees with what the visitor would be told).
   // `key` is the row index or 'msg'. The ref is a fresh function each render,
   // so React re-runs it and the message follows the box's value.
+  // `.hv-field` is the keyboard focus ring (index.css), for every layout's boxes.
   const cp = (key) => ({
+    className: 'hv-field',
     ref: (el) => {
       if (!el) return
       ctls.current[key] = el
@@ -39364,6 +39364,7 @@ export default function EncoreSection({ s }) {
         : popVideoRule ? `inset 0 -${s.narrow ? 10 : 8.2}px 0 ${s.stroke2}` : undefined,
       transition: 'background-color .45s ease, color .45s ease',
       '--ac': s.ac, '--acFg': s.acFg,
+      ...(s.focusRing && { '--boxRing': s.focusRing }),
     }}>
       {s.hd && <HeaderRoot s={s} />}
       {s.bi && <Bio s={s} />}
