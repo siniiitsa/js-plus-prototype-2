@@ -7009,7 +7009,14 @@ function scrollToFragment(e, win) {
   // the open panel is an in-flow block above the hero. Measured before React has
   // committed that, the destination counts the panel's height (500-620px) and the
   // scroll lands that far past the heading once it unmounts.
-  const go = () => target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+  // The destination takes focus too (keyboard-nav ticket): a keyboard visitor's next Tab then continues from the section they
+  // chose, not from the link they left. A section is no control, so it is focusable by script alone (tabindex -1, out of the Tab
+  // order) and draws no ring. `preventScroll`: the smooth scroll below is the one that moves the page.
+  const go = () => {
+    if (!target.hasAttribute('tabindex')) { target.setAttribute('tabindex', '-1'); target.style.outline = 'none' }
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+  }
   if (win.requestAnimationFrame) win.requestAnimationFrame(go)
   else go()
 }

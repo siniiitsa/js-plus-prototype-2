@@ -252,3 +252,5 @@ input::placeholder, textarea::placeholder { color: inherit; opacity: var(--ph, .
 .hv-indent:hover { padding-left: 12px !important; }
 .hv-acbord:hover { border-color: var(--ac) !important; }
 .hv-acfill:hover { background: var(--ac) !important; color: var(--acFg) !important; border-color: var(--ac) !important; }
+/* The header menu's trigger and close button (the keyboard-nav ticket): a focus ring in the control's own ink. Inline styles cannot state :focus-visible. */
+.hv-focus:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
