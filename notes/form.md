@@ -483,3 +483,18 @@ over in `g`, the same object as Lattice's, Paperback's and Headliner's; the bloc
 - **Checked outside the canvas**: in the builder's Preview at a 1900 px window the surplus goes to the gutters (the grid keeps the frame's 1343 px span, centred; paper and tear reach both edges). The cards'
   shadow is the three nodes' own (`0 1px 1px` at .18, `0 14px 26px -16px` at .55). The paler button in a refused shot is the pointer's hover (.72), not the refusal.
 - **Placeholders draw at the global .45**, where the frame's `#757575` is about .57 of the ink on the card: `--ph` is the user's call.
+
+## Focus ring (2026-12-07)
+
+Every published box takes a 2px ring, 2px outside it, on `:focus-visible` (a text box matches on a click too).
+
+- **One class, set in `cp()`** (`className: 'hv-field'`), the props every layout's `<input>` and `<textarea>` spreads.
+  A new box that spreads `cp` has it; do not give a box a second `className`, which would drop the ring.
+- `index.css`'s rule is `!important`, because many layouts state `outline: 'none'` inline.
+- **The colour is the box's own ink**, or `--boxRing` where that ink measures under 3 : 1 on the card around the box:
+  `FOCUS_RING` in `data.js` (template, section, design) → `vm.focusRing` → the section root. A new palette or card
+  ground wants the ring looked at again.
+- The calendar's layout-4 wizard boxes and the footer guest-list boxes are not covered.
+- Proof: 513 live boxes in `preview.html` (nine templates; form layouts 1–4 and repertoire layouts 1–2; three widths),
+  each shot unfocused and focused: the pixels that changed had a median contrast of at least 3.19 : 1 against what stood
+  there, over at least the ring's expected area. No script is in the repo.
