@@ -542,4 +542,4 @@ Found while checking `pageWindow`'s other callers for the repertoire's pager fix
 
 ## The pager by keyboard (repertoire keyboard ticket, 2026-12-07)
 
-Every events-map pager drawn by `Pager` is keyboard-operable when live, with the repertoire's names and ring ([repertoire.md](./repertoire.md), *Keyboard*). Layout 1 passes `ring: G.onPanel` (not under Editorial, whose default reads better) and layout 3 its ground's ink, where the default ring did not read. Lattice's, Paperback's, Headliner's and Backline's own layout-1 pagers are still spans.
+Every events-map pager drawn by `Pager` is keyboard-operable when live, with the repertoire's names and ring ([repertoire.md](./repertoire.md), *Keyboard*). Layout 1 passes `ring: G.onPanel` (not under Editorial, whose default reads better) and layout 3 its ground's ink, where the default ring did not read. Lattice's, Paperback's, Headliner's and Backline's own layout-1 **map** pagers are still spans (their repertoire pagers are not).
