@@ -540,3 +540,6 @@ Walked with real clicks on every page, by the arrows and the numbers, with 10 an
 
 Found while checking `pageWindow`'s other callers for the repertoire's pager fix ([repertoire.md](./repertoire.md)), which left the map's markup unchanged. Layout 2 does not hold its tallest page (JP-172 was layout 1): with 12 gigs, published, its pager moves up about 180 to 240 px on the short last page, on all nine templates at three widths. Sideways it holds. Layouts 3 and 4 pass `Pager` no numbers (`pages: []`, two arrows) and do not call `pageWindow` for it; their arrows' movement was not walked.
 
+## The pager by keyboard (repertoire keyboard ticket, 2026-12-07)
+
+Every events-map pager drawn by `Pager` is keyboard-operable when live, with the repertoire's names and ring ([repertoire.md](./repertoire.md), *Keyboard*). Layout 1 passes `ring: G.onPanel` (not under Editorial, whose default reads better) and layout 3 its ground's ink, where the default ring did not read. Lattice's, Paperback's, Headliner's and Backline's own layout-1 pagers are still spans.

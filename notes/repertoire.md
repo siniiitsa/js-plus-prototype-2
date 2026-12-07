@@ -282,3 +282,17 @@ Walked with 25 and 60 songs, long copy on the last song, and long copy on songs 
 The search is a bare `<input>` (no border, `outline: 'none'`) inside a drawn box, so **the box takes the ring**:
 `className="hv-search"` on each of the eight wrappers, and `index.css`'s `:has(input:focus-visible)` rule. A new search
 box needs the class. The colour is the box's ink, or `--boxRing` (`FOCUS_RING`, `data.js`: Pop's layout 1 alone, in white).
+
+## Keyboard (repertoire keyboard ticket, 2026-12-07)
+
+**Retro, Lime, Grunge, Editorial and Pop, layout 1, live only.** The canvas keeps no tab stop and no ARIA, and its markup is unchanged.
+
+- **Chips** are spans made buttons by `pressable` (the header menu's helper), with `aria-pressed`, in a group named *Filter songs by category*. Tab walks them; Enter and Space select. They are keyed by index and never remount, so focus stays on the one pressed.
+- **The pager** is `Pager`'s own work, so **repertoire layout 2's pager and every events-map pager drawn by `Pager` have it too**: *Previous page*, *Next page*, *Page N* with `aria-current`, `…` inert, in a named group (`frame.label`; layout 1 says *Song pages*). An arrow at its end keeps its tab stop and says `aria-disabled`, so focus never drops; the map's arrows-only rows have no labels to tell an end by and say nothing. **Buttons are keyed by page (`n3`) and gaps by the page before them, never by seat**: a shifting window otherwise moves focus to another page, or onto a gap.
+- **The search box** is named. Its focus ring is the section above's (`.hv-search`), on all nine templates.
+- **One hidden `role="status"` line** (`SR_ONLY`), mounted from the first paint: *5 songs in Pubs*, *…, page 2 of 2*, or the visible empty message. The category is in it so two chips with equal counts still change the text. Not debounced.
+- **The ring's ink is `--hvRing`**, set on the group, because an active chip's own ink is the ground's. Default: `s.tx` (Pop `s.ac`), a Retro-arm pager its `colour`; `frame.ring` overrides on map layout 1 and layout 3 where the default fell under 3:1. A new `Pager` caller on another ground checks its ring. It is not `--ring`, which is shadcn's.
+
+**Not done** (each its own ticket): layout 2's chips and search; Lattice's, Paperback's, Headliner's and Backline's own layout-1 chips and pagers (spans still), and those four's own map-layout-1 pagers; layout 3's set arrows and reveal; layout 4's A–Z rail. **No screen reader was run.**
+
+Proof: digests of repertoire and map, the first five templates, four layouts, three widths, canvas identical and live differing by the status line alone; a Tab / Shift+Tab / Enter / Space walk in Preview (390, 768, desktop), a 391 × 915 window and the published tab.

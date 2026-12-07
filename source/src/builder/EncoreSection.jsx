@@ -16229,6 +16229,9 @@ function pageWindow(n, active, narrow, keepN, hold) {
   return { labels, at: labels.indexOf(String(page)) }
 }
 
+// Read, not drawn: out of flow, so it takes no flex gap.
+const SR_ONLY = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }
+
 // The published pager holds the tallest page (JP-172, the testimonials' grid cell): every page of a list lies in one cell, the others hidden (not drawn,
 // not read aloud), so a short page does not draw the pager up from under the pointer. `draw(p)` is page p's list. Only a published list past one page
 // calls it. Both `minmax(0, 1fr)` and the cells' `minWidth: 0` are load-bearing: without them a nowrap line on a hidden page widens the visible one.
@@ -16271,7 +16274,23 @@ function pinned(frame, gap) {
     : null
 }
 
+// **The keyboard** (repertoire keyboard ticket, 2026-12-07): with handlers, the row is a named group and each button a tab stop
+// (`pressable`), the current page `aria-current`. An arrow at its end stays focusable and says `aria-disabled`, so focus never
+// drops (an arrows-only row has no labels to tell an end by). Buttons are keyed by page, not by seat, so focus stays with its page
+// as the window shifts. `frame.label` names the group; `frame.ring` is the focus ring's ink where the default is wrong for the ground.
 function Pager({ s, colour, fill, frame = {} }) {
+  const pages = frame.pages || []
+  const here = pages[frame.active || 0]
+  const stepKeys = (dir) => frame.onStep && pressable(dir < 0 ? 'Previous page' : 'Next page', () => frame.onStep(dir),
+    { 'aria-disabled': (pages.length > 0 && here === pages[dir < 0 ? 0 : pages.length - 1]) || undefined })
+  const pageKeys = (p, on) => (frame.onPage && p !== '…' // '…' is a gap in the row, not a page.
+    ? pressable(`Page ${p}`, () => frame.onPage(p), { 'aria-current': on ? 'page' : undefined })
+    : null)
+  const keyOf = (p, i) => (p === '…' ? `gap${pages[i - 1]}` : `n${p}`)
+  const group = frame.onStep ? { role: 'group', 'aria-label': frame.label ?? 'Pages' } : null
+  const ring = frame.onStep
+    ? { '--hvRing': frame.ring ?? (s.limeTree ? (s.pop ? s.ac : s.tx) : colour || s.tx) }
+    : null
   // Lime's pager (the repertoire frames 964:58592 / 986:39881 / 986:39893) is
   // pills, not squares: two 55 × 54 arrows in a 1px `sem/stroke/1` ring with
   // no fill, round the frame's own arrow vector, and 87 × 54 page pills in
@@ -16325,15 +16344,15 @@ function Pager({ s, colour, fill, frame = {} }) {
       ? { box: s.pillBg, ring: s.stroke1, ink: s.tx, idle: s.tx, on: s.activeFg, onRing: s.tx, ...frame.lime }
       : { box: s.box2, ring: s.stroke1, ink: s.tx, idle: s.ac, glow: s.glow, ...frame.lime }
     const arrow = (back) => <LimeArrow back={back} z={z} />
-    const btn = (key, child, on, end, onClick) => (
-      <span key={key} onClick={onClick} style={{
+    const btn = (key, child, on, end, keys) => (
+      <span key={key} {...keys} style={{
         minWidth: u(end ? 55 : t.pill ?? 87), height: u(54), flex: 'none', borderRadius: '999px',
         background: end ? t.endBox ?? 'transparent' : on && t.onBox ? t.onBox : t.box,
         boxShadow: end ? `inset 0 0 0 1px ${t.ring}`
           : t.onEdge ? `inset 0 0 0 1px ${on ? t.onEdge : t.ring}`
           : on && t.onRing ? `inset 0 0 0 2px ${t.onRing}` : on && t.glow ? `inset 0 0 ${u(17)} ${t.glow}` : 'none',
         color: on && t.on ? t.on : end || on ? t.ink : t.idle,
-        cursor: onClick ? 'pointer' : undefined,
+        cursor: keys ? 'pointer' : undefined,
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         ...(pop ? labelStyle(s, u(12))
           : grunge || ed
@@ -16345,22 +16364,21 @@ function Pager({ s, colour, fill, frame = {} }) {
       }}>{child}</span>
     )
     return (
-      <div style={row(u(8), {
-        flexWrap: frame.grow ? 'nowrap' : 'wrap', justifyContent: frame.justify,
+      <div {...group} style={row(u(8), {
+        flexWrap: frame.grow ? 'nowrap' : 'wrap', justifyContent: frame.justify, ...ring,
       })}>
-        {btn('prev', arrow(true), false, true, frame.onStep && (() => frame.onStep(-1)))}
-        {(frame.pages || []).map((p, i) => btn(
-          `p${i}`, p, i === (frame.active || 0), false,
-          frame.onPage && p !== '…' ? () => frame.onPage(p) : undefined,
+        {btn('prev', arrow(true), false, true, stepKeys(-1))}
+        {pages.map((p, i) => btn(
+          keyOf(p, i), p, i === (frame.active || 0), false, pageKeys(p, i === (frame.active || 0)),
         ))}
-        {btn('next', arrow(false), false, true, frame.onStep && (() => frame.onStep(1)))}
+        {btn('next', arrow(false), false, true, stepKeys(1))}
       </div>
     )
   }
   const c = colour || s.tx
   const w = frame.size || (s.mob ? 30 : 42)
-  const btn = (key, child, on, ends, onClick) => (
-    <span key={key} onClick={onClick} style={{
+  const btn = (key, child, on, ends, keys) => (
+    <span key={key} {...keys} style={{
       minWidth: w, height: w, padding: '0 8px',
       borderRadius: frame.radius || s.radiusSm,
       border: `${frame.bw || s.bw} solid ${on ? (frame.activeEdge || s.pillBg) : c}`,
@@ -16375,7 +16393,7 @@ function Pager({ s, colour, fill, frame = {} }) {
       // that does nothing is the gallery's rule broken (it gates its own on
       // `s.live`). Reading the handler says the same thing without Pager having
       // to know about `live`.
-      cursor: onClick ? 'pointer' : undefined,
+      cursor: keys ? 'pointer' : undefined,
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
       ...(frame.font || labelStyle(s, s.eyebrow)),
       // `grow` spreads the row across the whole measure, so it comes after the
@@ -16385,16 +16403,14 @@ function Pager({ s, colour, fill, frame = {} }) {
     }}>{child}</span>
   )
   return (
-    <div style={row('8px', {
-      flexWrap: frame.grow ? 'nowrap' : 'wrap', justifyContent: frame.justify,
+    <div {...group} style={row('8px', {
+      flexWrap: frame.grow ? 'nowrap' : 'wrap', justifyContent: frame.justify, ...ring,
     })}>
-      {btn('prev', <ArrowLeft size={14} />, false, true, frame.onStep && (() => frame.onStep(-1)))}
-      {(frame.pages || []).map((p, i) => btn(
-        `p${i}`, p, i === (frame.active || 0), false,
-        // '…' is a gap in the row, not a page.
-        frame.onPage && p !== '…' ? () => frame.onPage(p) : undefined,
+      {btn('prev', <ArrowLeft size={14} />, false, true, stepKeys(-1))}
+      {pages.map((p, i) => btn(
+        keyOf(p, i), p, i === (frame.active || 0), false, pageKeys(p, i === (frame.active || 0)),
       ))}
-      {btn('next', <ArrowRight size={14} />, false, true, frame.onStep && (() => frame.onStep(1)))}
+      {btn('next', <ArrowRight size={14} />, false, true, stepKeys(1))}
     </div>
   )
 }
@@ -16850,6 +16866,20 @@ function Repertoire({ s }) {
     // Page 1's labels, which is what the canvas draws: the published pager is held to its geometry.
     const first = pageWindow(pages, 0, s.mob, keep, true).labels
     const pin = s.live && s.mob ? first.length + 2 : undefined
+    // The classic trees' keyboard half (repertoire keyboard ticket, 2026-12-07; notes/repertoire.md, *Keyboard*), live only:
+    // the chips are toggle buttons in a named group, and one hidden status line, always
+    // mounted, says what a filter, a search or a page turn left. The category is in it, so two chips with equal counts differ.
+    const ring = s.pop ? s.ac : s.tx
+    const emptyLine = s.songs.length === 0 ? 'No songs yet.' : 'No songs match that.'
+    const chipRow = s.live ? { role: 'group', 'aria-label': 'Filter songs by category' } : null
+    const chipKeys = (f, i) => pressable(f.label, s.live ? () => { setChip(i); setPage(0) } : undefined,
+      { 'aria-pressed': i === active })
+    const status = s.live && (
+      <span role="status" style={SR_ONLY}>
+        {filtered.length === 0 ? emptyLine
+          : `${filtered.length} ${filtered.length === 1 ? 'song' : 'songs'}${active ? ` in ${s.repChips[active].label}` : ''}${pages > 1 ? `, page ${pg + 1} of ${pages}` : ''}`}
+      </span>
+    )
 
     // Lime — the same component in Lime's mode (964:58592 at 1440, 986:39881 at
     // 768, 986:39893 at 390), placed after the seam as the gallery's block is:
@@ -17157,7 +17187,7 @@ function Repertoire({ s }) {
                   `G.hintOp`, which the live box sets as `--ph`. */}
               {s.live ? (
                 <input
-                  value={q} placeholder={hint}
+                  value={q} placeholder={hint} aria-label="Search songs or artists"
                   onChange={(e) => { setQ(e.target.value); setPage(0) }}
                   style={body(G.hintSize ?? s.bodyMd, G.hintLh ?? 1.5, {
                     fontFamily: G.hintFace ?? s.body,
@@ -17183,14 +17213,15 @@ function Repertoire({ s }) {
               At 390 the frame hangs it 15.67 past its own 20 inset, 4.33 short
               of the page edge; off our narrower inset that would cross the
               page, so it keeps the 4.33 from the page edge instead. */}
-          <div style={row(u(8), {
+          <div {...chipRow} style={row(u(8), {
             flexWrap: 'wrap',
+            ...(s.live && { '--hvRing': ring }),
             ...(ed && s.narrow ? { position: 'relative', paddingRight: tab ? '80.67px' : '65px' } : null),
           })}>
             {s.repChips.map((f, i) => (
               <span
                 key={i}
-                onClick={s.live ? () => { setChip(i); setPage(0) } : undefined}
+                {...chipKeys(f, i)}
                 style={body(G.chipSize, G.chipLh, {
                   fontWeight: G.chipWeight,
                   padding: `${u(5)} ${u(11)}`, borderRadius: '999px', whiteSpace: 'nowrap',
@@ -17213,7 +17244,7 @@ function Repertoire({ s }) {
               ink, the search hint's white at 50%. */}
           {shown.length === 0 ? (
             <span style={body(s.bodyMd, 1.5, pop ? { color: s.text3, opacity: 0.5 } : { color: s.muted })}>
-              {s.songs.length === 0 ? 'No songs yet.' : 'No songs match that.'}
+              {emptyLine}
             </span>
           ) : sheets ? heldPages(sheets.length, pg, (p) => songGrid(sheets[p])) : songGrid(columns)}
 
@@ -17223,6 +17254,7 @@ function Repertoire({ s }) {
             <div style={{ paddingTop: u(8) }}>
               <Pager s={s} frame={{
                 justify: tab ? 'center' : undefined, grow: s.mob, pin, pages: labels, active: at,
+                label: 'Song pages',
                 onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
                 onStep: s.live
                   ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir)))
@@ -17241,6 +17273,7 @@ function Repertoire({ s }) {
               <div style={{ height: u(54) }} />
             </div>
           )}
+          {status}
         </div>
       )
     }
@@ -17359,7 +17392,7 @@ function Repertoire({ s }) {
                 same and the field does not jump when the page is published. */}
             {s.live ? (
               <input
-                value={q} placeholder="Search songs or artists…"
+                value={q} placeholder="Search songs or artists…" aria-label="Search songs or artists"
                 onChange={(e) => { setQ(e.target.value); setPage(0) }}
                 style={{
                   fontFamily: s.display, fontSize: s.narrow ? '13px' : '11px', letterSpacing: s.dls,
@@ -17379,14 +17412,14 @@ function Repertoire({ s }) {
           </div>
         </div>
 
-        <div style={row(s.narrow ? '8px' : '7px', { flexWrap: 'wrap' })}>
+        <div {...chipRow} style={row(s.narrow ? '8px' : '7px', { flexWrap: 'wrap', ...(s.live && { '--hvRing': ring }) })}>
           {/* Built from the tags the artist typed, so the row is theirs. On the
               canvas the first chip is selected and nothing else can be, which
               is exactly the picture the frames show. */}
           {s.repChips.map((f, i) => (
             <span
               key={i}
-              onClick={s.live ? () => { setChip(i); setPage(0) } : undefined}
+              {...chipKeys(f, i)}
               style={{
                 // The selected chip carries no outline of its own, so it takes a
                 // transparent one to stand the same height as the rest.
@@ -17409,7 +17442,7 @@ function Repertoire({ s }) {
           <span style={{
             fontFamily: s.body, fontSize: s.narrow ? '14px' : '13px',
             color: s.muted, padding: '4px 0',
-          }}>{s.songs.length === 0 ? 'No songs yet.' : 'No songs match that.'}</span>
+          }}>{emptyLine}</span>
         ) : sheets ? heldPages(sheets.length, pg, (p) => songGrid(sheets[p])) : songGrid(columns)}
 
         {/* Derived from the list, so it cannot claim pages that are not there —
@@ -17425,6 +17458,7 @@ function Repertoire({ s }) {
             font: labelStyle(s, s.narrow ? '12px' : '10px'),
             justify: tab ? 'center' : undefined,
             grow: s.mob, pin, pages: labels, active: at,
+            label: 'Song pages',
             // Static on the canvas, like the search field and the chips.
             onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
             onStep: s.live
@@ -17432,6 +17466,7 @@ function Repertoire({ s }) {
               : undefined,
           }} />
         )}
+        {status}
       </div>
     )
   }
@@ -27443,7 +27478,7 @@ function EventsMap({ s }) {
           {win.labels.length > 0 && (
             <Pager s={s} frame={{
               pages: win.labels, active: win.at, justify: 'center', grow: !tab,
-              lime: G.pager,
+              lime: G.pager, ring: ed ? undefined : G.onPanel,
               onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
               onStep: s.live
                 ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir)))
@@ -29341,7 +29376,7 @@ function EventsMap({ s }) {
           {pages > 1 && (
             <div style={{ marginTop: u(10) }}>
               <Pager s={s} frame={{
-                pages: [], grow: true,
+                pages: [], grow: true, ring: G.ink,
                 lime: { ring: G.pagerInk, ink: G.pagerInk, ...(G.pagerBox ? { endBox: G.pagerBox } : null) },
                 onStep: s.live
                   ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir)))
@@ -29767,7 +29802,7 @@ function EventsMap({ s }) {
         {pages > 1 && (
           <div style={{ marginTop: u(10) }}>
             <Pager s={s} colour={hot} frame={{
-              pages: [], grow: true, size: u(54), radius: u(60), bw: '1px',
+              pages: [], grow: true, size: u(54), radius: u(60), bw: '1px', ring: ink,
               onStep: s.live
                 ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir)))
                 : undefined,
