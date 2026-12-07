@@ -1051,14 +1051,17 @@ const menuOpener = (menu, setOpen) => pressable('Open menu', menu ? menu.toggle 
 const focusOnMount = (el) => { if (el) el.focus() }
 // Escape closes the open menu wherever focus is, the panel or the page a Tab has walked on to (the panel is in flow, so there
 // is no trap to leave by). A ref with a cleanup, not an effect: it listens while the panel stands. The gallery viewer's recipe.
+// It stops the key there, or Preview's own `window` listener would exit on the same press; the next Escape is Preview's.
 const escapeCloses = (menu) => (el) => {
   if (!el || !menu.close) return undefined
-  const on = (e) => { if (e.key === 'Escape') menu.close(true) }
+  const on = (e) => { if (e.key === 'Escape') { e.stopPropagation(); menu.close(true) } }
   const doc = el.ownerDocument
   doc.addEventListener('keydown', on)
   return () => doc.removeEventListener('keydown', on)
 }
-const menuCloser = (menu) => pressable('Close menu', menu.close && (() => menu.close(true)), { ref: focusOnMount })
+// It says the menu is expanded: the trigger that would say so is hidden while the panel stands.
+const menuCloser = (menu) => pressable('Close menu', menu.close && (() => menu.close(true)),
+  { ref: focusOnMount, 'aria-expanded': true, 'aria-controls': 'encore-menu' })
 
 // Layouts 1–4 (`menu` given): the glyph only. It toggles `HeaderRoot`'s state,
 // and the links are listed by `MenuPanel`, an in-flow block above the hero that
@@ -1086,17 +1089,18 @@ function NavMenu({ s, color, menu }) {
 
       {!menu && s.live && open && (
         <div
+          className="hv-menu"
           onClick={() => setOpen(false)}
-          onKeyDown={(e) => { if (e.key === 'Escape') { setOpen(false); requestAnimationFrame(() => glyph.current?.focus()) } }}
+          onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); requestAnimationFrame(() => glyph.current?.focus()) } }}
           style={{
             position: 'fixed', inset: 0, zIndex: 100, overflowY: 'auto',
-            background: ground, color: ink,
+            background: ground, color: ink, '--menuInk': ink,
             ...col('30px', { alignItems: 'flex-start', padding: '24px' }),
           }}
         >
           <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
             <Wordmark s={s} logo glyph={27} color={ink} />
-            <span {...pressable('Close menu', () => { setOpen(false); requestAnimationFrame(() => glyph.current?.focus()) }, { ref: focusOnMount })}
+            <span {...pressable('Close menu', () => { setOpen(false); requestAnimationFrame(() => glyph.current?.focus()) }, { ref: focusOnMount, 'aria-expanded': true })}
                   style={{ display: 'flex' }}>
               <X size={26} style={{ flex: 'none', cursor: 'pointer' }} />
             </span>
@@ -1130,8 +1134,8 @@ function MenuPanel({ s, menu }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
-    <div id="encore-menu" ref={escapeCloses(menu)} style={{
-      background: ground, color: ink, position: 'relative', zIndex: 3,
+    <div id="encore-menu" className="hv-menu" ref={escapeCloses(menu)} style={{
+      background: ground, color: ink, position: 'relative', zIndex: 3, '--menuInk': ink,
       // Layouts 3 and 4 bleed their hero out of the root's padding by a negative
       // margin all round, which would pull it up under this panel by `padY`; the
       // panel bleeds the same way and leaves that much below it. Layout 2's bar
@@ -1144,21 +1148,24 @@ function MenuPanel({ s, menu }) {
         ...(right && { gap: '8px' }),
       }),
     }}>
-      {bl ? <RightMenuRow s={s} menu={menu} P={BACKLINE_HERO[dev]} top={BL_BAR_TOP} pillGap={bl.pillGap} pill={(u) => <BacklinePill s={s} to={s.bookTo} u={u} />} />
-        : hl ? <RightMenuRow s={s} menu={menu} P={HEADLINER_HERO[dev]} top={HL_BAR_TOP} pillGap={hl.pillGap} pill={(u) => <HeadlinerBarPill s={s} u={u} fit={hl.pill} />} />
-        : lt ? <LatticeMenuRow s={s} menu={menu} F={LATTICE_BAR[dev]} nav={lt} gutter={gutter(LATTICE_BAR[dev])} />
-        : pb ? <RightMenuRow s={s} menu={menu} P={PAPER_HERO[dev]} top={s.mob ? 17 : PAPER_HERO[dev].barTop} pillGap={pb.pillGap} pill={(u) => <PaperbackPill s={s} to={s.bookTo} u={u} fit={pb.pill} />} />
-        : (
-        <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
-          <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
-            <X size={26} style={{ flex: 'none' }} />
-          </span>
-          {s.paperback ? <PaperbackPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-            : s.headliner ? <HeadlinerPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-            : s.backline ? <BacklinePill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
-            : s.lattice ? <BracketButton s={s} to={s.bookTo} ink={ink} /> : <BookPill s={s} to={s.bookTo} />}
-        </div>
-      )}
+      {/* The top row. Book Now closes the menu as the links below do; the X closes by its own handler, and is no `a`. */}
+      <div style={{ alignSelf: 'stretch' }} onClick={(e) => { if (e.target.closest('a')) menu.toggle() }}>
+        {bl ? <RightMenuRow s={s} menu={menu} P={BACKLINE_HERO[dev]} top={BL_BAR_TOP} pillGap={bl.pillGap} pill={(u) => <BacklinePill s={s} to={s.bookTo} u={u} />} />
+          : hl ? <RightMenuRow s={s} menu={menu} P={HEADLINER_HERO[dev]} top={HL_BAR_TOP} pillGap={hl.pillGap} pill={(u) => <HeadlinerBarPill s={s} u={u} fit={hl.pill} />} />
+          : lt ? <LatticeMenuRow s={s} menu={menu} F={LATTICE_BAR[dev]} nav={lt} gutter={gutter(LATTICE_BAR[dev])} />
+          : pb ? <RightMenuRow s={s} menu={menu} P={PAPER_HERO[dev]} top={s.mob ? 17 : PAPER_HERO[dev].barTop} pillGap={pb.pillGap} pill={(u) => <PaperbackPill s={s} to={s.bookTo} u={u} fit={pb.pill} />} />
+          : (
+          <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
+            <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
+              <X size={26} style={{ flex: 'none' }} />
+            </span>
+            {s.paperback ? <PaperbackPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+              : s.headliner ? <HeadlinerPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+              : s.backline ? <BacklinePill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+              : s.lattice ? <BracketButton s={s} to={s.bookTo} ink={ink} /> : <BookPill s={s} to={s.bookTo} />}
+          </div>
+        )}
+      </div>
       {s.paperback ? (
         // The frames' nav pills (1:2380), 6 apart, wrapping; at layout 1 on the bar's gutter.
         <nav aria-label="Section links" onClick={menu.toggle} style={row('6px', {
