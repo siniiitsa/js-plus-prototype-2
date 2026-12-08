@@ -1,0 +1,368 @@
+# Bring back the desktop menu bar and pin it on scroll
+
+## Context
+
+Since 2026-11-11 (`18c81dc`, `plans/header-nav.md`) header layouts 1–4 draw only a burger and Book Now, even on desktop.
+Only layout 1 of Lattice, Paperback, Headliner and Backline, and Retro's layouts 5 and 6, show links.
+The goal is the Figma bar back on desktop, and a menu bar that stays at the top while scrolling and looks good there.
+`origin/main` is at `e7eeb58`, the same as local (checked 2026-12-08).
+
+## Decisions (user, this session)
+
+1. **The desktop bar matches Figma per layout.**
+   - Layouts 1 and 4: globe or mark with the name, all section links, Book Now.
+   - Layouts 2 and 3: a Music / Gigs / About capsule, a centred name, then Listen and Book Now.
+2. **The bar sticks at all widths.** Tablet and phone stay burger and Book Now. Once scrolled, the menu drops down from the bar.
+3. **Everything sticks:** all nine templates and all layouts, including the bars already inline.
+4. **It sticks in the published tab and Preview only.** The editor canvas shows the bar in the header and does not stick it.
+
+**This reverses recorded calls** (note this in the docs): the burger-only bar; no wordmark, centred name or Listen;
+no capsule ground (2026-11-13, reversed only where desktop links are drawn); and "the menu never covers the page"
+(the pinned drop-down does). Hero copy removed on 2026-11-11 (location, kicker, availability, subtitle, place card)
+**stays removed**.
+
+**No Figma frames exist** for any scrolled state, nor for layouts 2–4 of Lattice, Paperback, Headliner and Backline
+(12 bars). Both are our design and need your sign-off from screenshots.
+
+## Design
+
+Paths: `ES` = `source/src/builder/EncoreSection.jsx`, `EB` = `…/EncoreBuilder.jsx`, `data` = `…/data.js`.
+
+### A. The bars in the header (canvas, thumbnails, live)
+
+- **Port selectively** from `git show '18c81dc^:source/src/builder/EncoreSection.jsx'`; never revert.
+  - Keep today's `menu` prop, hide-while-open, keyboard and Tab-order work, and the narrow bar.
+  - Layouts 1/4: `NavBar`'s desktop arm → `ES:2019-2046` (callers 3367, 5126, 5297).
+  - Layout 2: old desktop nav and Retro `navCapsule` → `ES:3714`, `4044`.
+  - Layout 3: → `ES:4367`, `4645`.
+- **The old fitted geometry is the source.** Figma at 1440 (draw × 0.82) is the cross-check:
+
+| | Box | Ground | Links |
+|---|---|---|---|
+| L1/L4 | x56, y28, 1328 wide; gap 23 | Capsule 74 high, radius 85, padding 10/10/10/20. Retro: none, 42 high | 16–24px by template |
+| L1 fills | | Lime `#15180f`, Grunge `#000`, Editorial `#0e0e0e`, Pop white 12% + blur | |
+| L4 fills | | Lime `#15180f`, Grunge `#000`, Editorial `#f6f0e8`, Pop `#fff` | |
+| L2 | y30, 55 high | None; links capsule outlined, 34 high, padding 8/18, gap 18 | name 24px (Lime 32) |
+| L3 | in the hero card, y36 | Links capsule filled and stroked | as L2 |
+
+  Values come from theme and scheme tokens in `sectionVm`; a hex no token holds is a named literal.
+- **Newer four, layouts 2–4:** the same shapes with their own wordmarks (no Paperback `brandTag`), faces and Book Now.
+- **Fit.** Links never wrap.
+  - Classic five: port the old fit (`vm.navEms` is still computed at `EB:1249-1278`; restore `navFits` / `navNameFit` from the old code).
+  - Newer four: reuse their `*NavFit` arithmetic (`data:1422-2076`, `EB:1180-1208`).
+  - Order: tighter gaps, smaller type, smaller name, name cut with `…` (the title cap is now 80), then burger.
+  - `MenuPanel` renders only where the bar has a burger.
+- **Links.**
+  - `navModeDefault(theme, design)` (`data:1356`) returns `'minimal'` again at designs 1 and 2, now on all nine templates, so the panel's *Menu style* select tells the truth.
+  - New `vm.barLinks` follows that resolved value.
+  - `vm.navLinks` (the burger menus) follows only a **stored** `navMode`, else every section. Phone menus therefore keep the full list.
+  - Add a hint on the field saying so.
+
+### B. The pinned bar (live only)
+
+- **A separate page-level bar**, because the heroes clip and a sticky child would release at the header's end.
+- **`export function StuckBar` in ES**, reusing `BookPill`, `Wordmark`, the four template wordmarks, `ListenLink`, `navHref`, `menuColours` and the `MenuPanel` link styles. No effects.
+  - Extract each newer template's bar row into a component the hero and `StuckBar` share.
+- **A host in EB** (`PinnedNav`) owns the `IntersectionObserver`, `shown` and the drop-down's max height.
+  - Keeping that state there means a scroll never re-runs `sectionVm` for the page.
+  - The observer comes from `node.ownerDocument.defaultView`.
+- **`PublishedPage` (`EB:6736-6761`)** builds the header vm once, uses it for both, and always wraps the page in the zoom div.
+  - First child: `position: sticky; top: 0; height: 0; zIndex: 50`.
+- **Sentinel** in `HeaderRoot` (`ES:1206`), `s.live` only, including the layout 5/6 path. It ends at the hero bar's bottom, so the pinned bar appears once that bar has left the screen.
+- **Hidden state:** `visibility: hidden` and `inert`. Entrance: a short fade and slide in `index.css`, off under reduced motion. Its `nav` gets its own label.
+- **Each width mirrors the hero bar** (Retro 5/6 keep inline links at 768). Where there is a burger:
+  - An absolute drop-down under the bar.
+  - Escape closes only it (capture phase).
+  - A link or outside click closes it, and hiding the bar resets it.
+- **Look** (`vm.stuck` tokens):
+
+| Source layout | Pinned look |
+|---|---|
+| L1/L4 | The floating capsule, solid, soft shadow (Retro gets its dark menu ground; Pop drops the glass) |
+| L2/L3 | Full-width solid band in the section's ground, hairline below, same capsule, name and pill |
+| Newer four L1 | Their bar row on a solid band |
+| Retro 5/6 | As L1 |
+
+### C. Scroll offsets (live only)
+
+- `scroll-padding-top` = bar height × zoom on the popup's `<html>` and on Preview's scroller. This covers nav links and the repertoire letter jump.
+- Preview's open-on-section maths (`EB:6844`) subtracts the bar.
+- A `s.stickTop` offset for the other sticky boxes: A–Z rail (`ES:18926`, `19097`), form card (`ES:36057`, `36457`), composed cell (`EB:6995`).
+
+## Order of work
+
+One phase per session, each ending with a paste-ready prompt for the next.
+
+| # | Work | Verify |
+|---|---|---|
+| 0 | Branch off `main`; write `plans/sticky-nav.md` and its README row from this file. **Spike (gate):** sticky strip, sentinel and scroll padding | Zoomed popup at 1440 and 1920, Preview desktop and framed |
+| 1 | `barLinks`, fit, tokens; classic layouts 1 and 4 | Screenshots against Figma at 1440, 1180 and the canvas; digest shows only desktop headers moved |
+| 2 | The `navModeDefault` restore; classic layouts 2 and 3; Listen (`cta2`) | Same, plus the two *Menu style* checks (Reference, below) |
+| 3 | Newer four, layouts 2–4; extract their L1 rows | Their L1 digest unchanged; **screenshots for your sign-off** |
+| 4 | `StuckBar`, host, drop-down | 9 templates × layouts × 1440 / 768 / 390; keyboard walk in popup and Preview; reduced motion; **sign-off on the pinned look** |
+| 5 | Offsets and other sticky boxes | Every link, letter jump, open-on-section; gallery viewer above the bar |
+| 6 | `page-check.mjs`, docs, standalone build | All scripts pass |
+
+**Each of phases 1–3 closes its own ledgers:**
+
+- `in`: `cta2` becomes designs 1 and 2 on all nine, Retro also 4.
+- `INLINE_OFF` rows, including where the canvas toolbar now covers Book Now.
+- `inline-probe`, `focus-probe` and `photo-probe` on the header.
+- `limits.mjs --check` and `--seeds`, and `reach.mjs`.
+- An 80-character name, plus pages with 3 and 10 links.
+- A long-title check, since a taller bar takes hero room.
+
+**Other files:**
+
+- `scripts/page-check.mjs:131-167` expects links behind a burger.
+- `preview.jsx` gets `&stuck=1`.
+- Docs: `notes/nav.md`, the header bullet in `CLAUDE.md`, `README.md`, `plans/header-nav.md`.
+- At the end, rebuild the root `index.html` and `published.html` per `CLAUDE.md`. Commit only when asked.
+
+## Risks
+
+- Observing from the popup's window and inside framed Preview is unproven; phase 0 settles it before anything is built on it.
+- Nine links with a long name will fall back to the burger on desktop; Editorial and the seeded pages are the tight cases.
+- The sentinel must not change header geometry (check margin collapse on layout 2).
+- Keyboard users reach the pinned bar only by tabbing back to the start of the page.
+
+---
+
+# Progress
+
+Branch `sticky-nav` (off `e7eeb58`). Commit only when asked; nothing is pushed yet.
+
+## Phase 0 — spike (2026-12-08): passes in the headless shell
+
+Temporary code, measured and then removed. Phase 4 builds the real thing from this.
+
+**Mechanism that works**
+
+- `PublishedPage` returns `<div style={{ zoom: k === 1 ? undefined : k }}><PinHost />{page}</div>` (the wrapper at every width).
+- `PinHost`'s root is `position: sticky; top: 0; height: 0; zIndex: 50`, the bar absolute inside it.
+- Sentinel, in `HeaderRoot` between `MenuPanel` and the hero, `s.live` only:
+  `<div aria-hidden style={{ position: 'relative', height: 0 }}><div data-pin-sentinel style={{ position: 'absolute', top: 0, left: 0, width: 1, height: <hero bar's bottom>, pointerEvents: 'none' }} /></div>`
+- Observer, in an effect: `new el.ownerDocument.defaultView.IntersectionObserver(([e]) => setShown(!e.isIntersecting))`
+  on `el.parentElement.querySelector('[data-pin-sentinel]')`. The implicit root is enough: Preview's scroller clips it.
+- Scroll port: walk up from the pin to the first `overflow-y: auto | scroll` ancestor below `body`, else `documentElement`.
+  `scale` = port's rect width / `offsetWidth` (1 for `documentElement`).
+  `port.style.scrollPaddingTop = bar.getBoundingClientRect().height / scale + 'px'`; clear it on cleanup.
+
+**Measured** (headless shell; Lime card 1 and Retro card 2)
+
+- The pin holds at the port's top (`barTop` 0) at every scroll position: published 1440 and 1920 (zoom 1.22), 1180, 768, 390;
+  Preview desktop (zoom 1.212), framed tablet (scale .778) and framed mobile (.94).
+- A Book Now click (through `scrollToFragment`) lands the form's top one bar height down, within 0.5px, in all of them.
+- The sentinel leaves every header element's top and height unchanged: Retro, Lime, Pop, Backline × cards 1–4 × 1440 / 768 / 390.
+- No page errors.
+
+**Traps**
+
+- The observer's callback can take more than 300 ms after the first big jump (first raster of that part of the page).
+  A probe must wait about 1.5 s, or poll.
+- The spike's effect had no dependency list, so it re-subscribed on every render. The real host needs one that
+  re-runs on width, device and section changes.
+
+**Not tested**
+
+- **A hidden builder tab, which is the production case**: whoever views the published tab has the builder tab in the
+  background, and the headless shell never hides a tab. The observer's update is not a React event, so its render is
+  probably scheduled through the builder's window. **Phase 4's first step:** a real window with `chromeForTesting()`
+  (`scripts/gutter.mjs`'s recipe) and the builder tab backgrounded. If the bar lags, wrap the update in `flushSync`,
+  or toggle the bar's DOM from the callback.
+- Retro's layouts 5 and 6 (the spike placed no sentinel on `HeaderRoot`'s early return).
+- An open in-flow menu above the sentinel.
+- The always-on wrapper at 1180 / 768 / 390: only the sentinel was diffed, not the wrapper.
+- Safari and Firefox.
+
+## Phase 1 — classic layouts 1 and 4 (2026-12-08): done, committed
+
+**What landed**
+
+- `data.js`: `classicNavFit()`, the bar's fit.
+- `EB` `sectionVm`: `vm.barLinks` (follows the resolved `navMode`), `vm.navLinks` (follows only a stored one, so the
+  menus do not move in phase 2), `vm.navEms` now off `barLinks`, and `vm.navBar` (fit and colours): header only,
+  desktop, designs 0 and 3, themes 0–4. Everywhere else it is absent and the bar is today's.
+- `ES`: `DeskBar` (chosen by `NavBar` when `s.navBar.inline`), `GlassLayer`, `Wordmark`'s `fit` (the dead 390 arm
+  went), `.hv-focus` on the bar's links, and `HeaderRoot` mounts no panel while any bar is inline (the newer four's too).
+
+**The fit, in order**: tighter gaps (floor 14.76), smaller type, smaller name or two lines inside the pill's height, two
+lines ending in `…`, then the burger. The last two are decided in `sectionVm` against `pageW ?? 1180`, the rest in CSS.
+Published and Preview lay desktop out at 1180 or wider (under 1180 is tablet), so the `1180` fallback holds there.
+
+**Where it differs from the old tree** (`18c81dc^`, same widths)
+
+- Lime and Grunge: same positions. Retro: same positions at 1180.
+- Editorial and Pop: gaps tighten before the type shrinks, so the type (and Editorial's name) comes out slightly
+  larger. Editorial's layout 4 wrapped its links to two rows before; it is one now.
+- The old tablet gate (`navFits`) is not restored: tablet stays burger.
+- The name's two-line fit now applies at layout 4 as well, on all five.
+
+**Differs from Figma**
+
+- Nine links, not eight: *Availability* is a section on our page.
+- Editorial's name stands on two lines (one in the frame) and its links are about 11.6px.
+- Editorial's Book Now label is wider than the frame's (about 114px against 90). The pill is unchanged from before.
+
+**For the user**
+
+1. **Editorial shows the burger on the editor canvas in a 1440 window.** The canvas there is 1088 wide, and
+   Editorial needs about 1125 for nine links. Preview and the published tab (1180) show the links. Pop needs about 1070,
+   so it only just fits at 1088; Retro, Lime and Grunge hold down to 830–905. Options: accept it; take Editorial's
+   link floor and Book Now label down; or drop a link from the bar.
+2. **Editorial is close to the burger on the published page too**: about 57px of room at 1180 with the seeds. By the
+   fit's arithmetic, *Book Us Today* cuts the name at layout 1 and *Book Your Date* drops layout 1 to the burger.
+   A 16-character label of wide letters does that to Editorial and Pop at both layouts.
+3. A long name is cut with `…` in Editorial and Pop (80 characters, 9 links); Retro, Lime and Grunge hold two lines.
+4. **One departure from "links never wrap", my call**: the row has `flexWrap`. Until a web font arrives (or if it never
+   does: offline) the fallback face is wider, and without it the links ran over the name. Fitted widths never wrap.
+
+**Verified**
+
+- Digest, canvas and live, 1,296 renders each against `e7eeb58`: only the desktop headers of layouts 1 and 4 moved,
+  themes 0–4 (plus arch 4 on themes 1–4, which folds to layout 1). Themes 5–8 did not move.
+- Preview harness: one row and no overlap at every sampled width from each template's threshold to 1180
+  (430 renders, seeded and 80-character names). Pages with 3 and 0 links, a Cyrillic name, fonts blocked.
+  Ten links is not reachable: nine is the most a page has.
+- Bar and pill heights are what they were, so the hero and its title fit do not move.
+- Published tab, 5 × layouts 1 and 4: nine links on one row at 1180 / 1440 / 1920, burger at 768, a menu left open at
+  768 is gone back on desktop, Tab goes through the links to Book Now with a ring on each link, Preview shows them,
+  the canvas's links carry no `href`. A link clicked right as the tab opens sometimes landed short; after a 2.5s wait
+  it landed on the section's top (Grunge, 3 of 3). The early miss was **not** compared with the untouched tree.
+- Ledgers: no new `in` or `INLINE_OFF` rows. `inline-probe` and `focus-probe` PASS (header, 5 × layouts 1, 4 ×
+  1440, 768). `limits.mjs header --check` (designs 0, 3) 0 fail, `--seeds` 0 over, title cap still 80. `reach.mjs`
+  restricted to its `header.*` probes: identical on both trees.
+- The probes' window is 1440, where Editorial's canvas shows the burger. So all three were run again for Editorial,
+  layouts 1 and 4, from scratch copies with a 1600 window (canvas 1180, nine links): PASS.
+- `photo-probe`: layout 1 PASS. **Layout 4 is red on the untouched tree too** ("the dialog frames null"): the probe
+  reads the dialog before its picture is in. A scratch copy that waits passes all ten. The script is not changed.
+
+**Left for later**
+
+- Phase 2: the field hint saying *Menu style* drives the desktop bar and only a stored value drives the menus
+  (it means nothing until `minimal` is the default again at layouts 2 and 3).
+- Phase 6: `page-check.mjs`. It reports no errors on Lime card 1, but with no burger its menu step takes Book Now's
+  arrow disc for one, so its `menu` rows there are meaningless.
+- Phase 3: the newer four's layout-1 fits (`blNav`, `hlNav`, `ltNav`, `pbNav`) and their bars still read
+  `vm.navLinks`. It equals `barLinks` at their layout 1 today.
+- `inline-probe` and `photo-probe` can lose their browser on a long combined run; run one template and layout per process.
+
+## Next session
+
+Paste:
+
+> Continue `plans/sticky-nav.md` on branch `sticky-nav`: do **phase 2 only**. Read the plan, its Progress and Reference
+> sections, `notes/nav.md`, `notes/templates.md` and `plans/header-nav.md`. Phase 2 is the `navModeDefault` restore
+> (`'minimal'` at designs 1 and 2 on all nine templates), the *Menu style* hint, the classic five's desktop bar at
+> layouts 2 and 3 ported selectively from `git show '18c81dc^:source/src/builder/EncoreSection.jsx'`, and Listen
+> (`cta2`). Build on phase 1's `vm.barLinks`, `classicNavFit` / `vm.navBar` and `DeskBar`. Verify against Figma and with
+> the two *Menu style* checks, and close that phase's ledgers: only the desktop headers of layouts 2 and 3 should move
+> in the digest, besides whatever the menu-style default moves, which you name. Update Progress, give me the prompt for
+> phase 3, and stop.
+
+---
+
+# Reference (gathered 2026-12-08)
+
+## Figma, file `uFoUbPaBrDicjyuSBEbtGT` (`create_session` first)
+
+Desktop 1440 header frames. Pages: Layout 1 `964:58571`, 2 `964:58572`, 3 `964:58573`, 4 `964:58574`.
+**No scrolled or sticky nav state exists** (Components and Playground pages searched).
+
+| | Retro | Lime | Grunge | Editorial | Pop |
+|---|---|---|---|---|---|
+| L1 (750) | `964:58576` | `964:58588` | `964:58600` | `964:58612` | `964:58624` |
+| L2 | `964:64637` | `964:64580` | `964:64618` | `964:64599` | `964:64561` |
+| L3 | `964:68622` | `964:68654` | `964:68686` | `964:68718` | `964:68751` |
+| L4 (900) | `964:72511` | `964:72849` | `964:72944` | `964:73038` | `964:73128` |
+
+`get_screenshot` per node works; `node.screenshot()` in `use_figma` returned only one image per call.
+Batch 2 (`ORILFywSzuadscu6RzskCW`) holds the newer four's layout-1 frames, already matched in code.
+
+### Layouts 1 and 4 (x56, y28, 1328 wide; capsule: radius 85, padding 10 / 10 / 10 / 20, gap 30, backdrop blur 44)
+
+Links are gap 23, nine nodes in the row (eight links and the pill).
+
+| | Retro | Lime | Grunge | Editorial | Pop |
+|---|---|---|---|---|---|
+| L1 bar | no ground, h42 | h74 `#15180f` | h74 `#000000` | h74 `#0e0e0e` | h74 white 12% |
+| L1 link size / ink | 20 `#fbf6ea` | 24 `#f2ffd0` | 24 `#ffffff` | 16 `#f6f0e8` | 16 `#c6f200` |
+| L4 bar | no ground, h42 | h74 `#15180f` | h74 `#000000` | h74 `#f6f0e8` | h74 `#ffffff` |
+| L4 link size / ink | 20 `#fbf6ea` | 24 `#f2ffd0` | 20 `#ffffff` | 20 `#141414` | 16 `#6b2cff` |
+
+Left group: globe (Editorial L1: a sparkle) and name; Retro adds a short rule after the name.
+
+### Layouts 2 and 3 (links capsule: radius 999, padding 8 / 18, gap 18; right group gap 12)
+
+Book pill h35, radius 57.18, padding 4.27 / 4.27 / 4.27 / 17.92, gap 8.53; drop shadow on L2.
+Between the three groups the frames stand two 1px spacers, so the name is centred.
+
+| L2 | Retro | Lime | Grunge | Editorial | Pop |
+|---|---|---|---|---|---|
+| nav x, y, w, h | 52, 30, 1336, 55 | 52, 30, 1336, 55 | 132, 30, 1176, 55 | 132, 30, 1176, 55 | 92, 23, 1256, 129 (row at y71) |
+| section ground | `#ead7b8` | `#15180f` | `#000000` | `#f6f0e8` | `#ffffff` |
+| capsule w × h, stroke | 176×34 `#5b5e2e` | 165×36 `#afe335` | 149×34 `#ff0000` | 198×34 `#c86e52` | 219×34 `#c6f200` |
+| name size / ink | 24 `#111111` | 32 `#f2ffd0` | 24 `#ffffff` | 24 `#141414` | 24 `#ff2da0` |
+| Listen size | 16 | 18 | 16 | 16 | 16 |
+| Book pill fill, w | `#d8a227`, 120 | `#f2ffd0`, 115 | `#df262c`, 108 | `#c86e52`, 139 | `#ff2da0`, 145 |
+
+| L3 (in `hero-card` at 20, 20, 1400×860; nav 52, 36, 1336 wide, 67–70 high) | Retro | Lime | Grunge | Editorial | Pop |
+|---|---|---|---|---|---|
+| capsule fill / stroke | `#d8a227` / `#5b5e2e` | `#15180f` / `#f2ffd0` 15% | `#1a1a1a` / `#ff0000` | `#e6b6a0` / `#141414` | `#6b2cff` / `#ff2da0` |
+| name size / ink | 24 `#fbf6ea` | 32 `#f2ffd0` | 24 `#ffffff` | 24 `#f6f0e8` | 24 `#ffffff` |
+| Book pill fill | `#d8a227` | `#afe335` | `#df262c` | `#e6b6a0` | `#6b2cff` |
+
+## Code map (line numbers at `e7eeb58`; `ES` / `EB` / `data` as above)
+
+**Today**
+
+- `Wordmark` ES:914 (`fitName` / `fitBox` / `fitRow` 906-913 have no caller passing `fit`), `navHref` 979,
+  `menuColours` … `menuCloser` 1030-1064, `NavMenu` 1071 (its own fixed panel at 1096), `MenuPanel` 1124-1202
+  (per-theme link styles 1169-1199, `id="encore-menu"`), `HeaderRoot` 1206-1225, `NavLinks` 1227, `BookPill` 1277,
+  `ListenLink` 1383, `NavBar` 2019-2046.
+- `HeaderV0` 3237 (`NavBar` 3367; returns early to the newer four's heroes 3238-3241), `V1` 3598 (template branch
+  3710-3750, `display: none` while the menu is open; Retro 4044-4080), `V2` 4240 (template from 4364; Retro 4650-4676),
+  `V3` 4858 (`NavBar` 5126, 5297), `V4` 5347, `V5` 5410.
+- Newer four's L1 bars: `LatticeHero` 2171 (bar 2211-2240), `PaperbackHero` 2502 (2630-2645), `HeadlinerHero` 2754
+  (2807-2833, the only one with an opaque ground), `BacklineHero` 3114 (3159-3180). All size in `cqw` of their hero
+  stage, so `StuckBar` needs a container of the same width with the `s.surplus` inset.
+- Clipping boxes round each bar: V0 3335, Lattice 2194, Paperback 2529, Headliner 2799, Backline 3135, V2 4585 / 4788,
+  V3 5065 / 5270.
+- vm: `navMode` EB:1091, `navLinks` EB:1173-1176, the four fits called EB:1180-1208 (header, design 0 only),
+  `navFace` EB:1244-1246, `navEms` / `navCtaEms` EB:1249-1278 (computed, read nowhere), `bookTo` EB:1309,
+  `navSectionsOf` data:1334, `NAV_MINIMAL` data:1321, `navModeDefault` data:1356, `fieldSeed`'s arm data:5644,
+  `FIELDS.header` `cta2` data:4117, `navMode` data:4190, `INLINE_OFF` data:5707.
+- z-index: `MenuPanel` 3, the newer bars 4, canvas overlays 20 / 21, Retro's fixed menu ES:1096 and the gallery
+  viewer ES:21903 100. Other in-page values top out around 10.
+- Canvas inline edit and focus boxes search only inside the section root; thumbnails render `EncoreSection` alone.
+
+**Old code** (`18c81dc^`): ES `NavBar` ~1906-2071, `HeaderV1` template ~2565-2710, Retro `navCapsule` ~3022-3095,
+`HeaderV2` template ~3395-3520 and Retro ~3800-3850, `HeaderV3` 4339 and 4528; EB `navNameFit` / `navFits` ~927-1000.
+`aa13e0f` later removed the capsule grounds and the `fill` prop and added `glass`. `b991fc6`, `a6ceef0` and `2cc864f`
+(menu scroll, keyboard, Tab order) landed after and must survive.
+
+## Cautions
+
+- Do not widen `navFace`: it is null for Retro, Paperback, Headliner and Backline, and other blocks test its keys.
+- Any `requestAnimationFrame` in the pinned bar comes from the node's own window, not the builder's.
+- Never mount `NavMenu`'s fixed-panel arm inside the pinned bar (Retro 5/6 included); no `transform` or
+  `backdrop-filter` on an ancestor of a `position: fixed` box.
+- The pinned drop-down's Escape must not reach Preview's `window` listener (which exits Preview) or the hero's menu.
+- *Menu style* checks for phase 2: an unstored and a stored `minimal` look the same in the panel but give different
+  burger menus; and re-picking the value a Radix select already shows may not fire, so check `minimal` can be stored
+  from the default.
+
+## The spike's probe
+
+Run from the scratchpad (`createRequire` off `source/package.json`, `headlessShell()`), driven as `page-check.mjs`
+drives the app: picker, setup card, *Use this header*, *Preview* or *Publish* → *Open*.
+
+```js
+const portOf = () => { let p = document.querySelector('[data-pin]').parentElement
+  while (p && p !== document.body && !/auto|scroll/.test(getComputedStyle(p).overflowY)) p = p.parentElement
+  return p && p !== document.body ? p : document.documentElement }
+// read: bar.rect.top - port top (0 for documentElement), bar visibility, port.style.scrollPaddingTop,
+// #form's top relative to the port.
+// walk: scrollTop 0 -> 40 -> 2500 -> end -> 0 (wait >= 1.5 s after a jump), then
+// document.querySelector('#header a[href="#form"]').click(), wait 1.6 s, #form's top == the bar's height.
+```

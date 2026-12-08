@@ -65,7 +65,7 @@ import {
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
@@ -1170,10 +1170,15 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Minimal's Music / Gigs / About name no category, so one can resolve to
   // nothing. The footer's rule applies (§4.3a): the canvas keeps the label and
   // the published page leaves it out, before navEms below measures the row.
-  vm.navLinks = vm.navMode === 'minimal'
+  //
+  // Two lists (plans/sticky-nav.md): `barLinks` is what a bar that draws links prints, and follows the layout's resolved
+  // `navMode`; `navLinks` is the menu behind the button, and follows a *stored* one alone, else every section.
+  const linksOf = (mode) => (mode === 'minimal'
     ? minimalNav(navSections).filter((l) => !live || l.to)
     // `themedNavLabel` is `n.label` everywhere but Headliner's, Lattice's, Backline's and Paperback's map, which says `Shows` on every layout of those templates.
-    : navSections.map((n) => ({ label: themedNavLabel(T.name, n.cat), to: n.cat }))
+    : navSections.map((n) => ({ label: themedNavLabel(T.name, n.cat), to: n.cat })))
+  vm.barLinks = linksOf(vm.navMode)
+  vm.navLinks = linksOf(cat === 'header' ? c.navMode : vm.navMode)
   // Backline's layout-1 bar alone carries the name and, at desktop, those links (JP-193 · JP-194, user call, 2026-11-30):
   // `blNav` is its fit, resolved here because the section has no effect to measure with (`backlineNavFit`, data.js). A key of
   // its own, not `navEms` / `navNameEms`: the other layouts' blocks test whether those are set.
@@ -1247,8 +1252,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   const navGapEm = T.name === 'Editorial' ? (d >= 1 ? 0 : 23 / 16) : T.name === 'Pop' ? (d === 1 || d === 2 ? 0 : 23 / 16)
     : T.name === 'Grunge' && d >= 1 ? 0 : 23 / 24
   vm.navEms = navFace
-    ? Math.max(1, +((vm.navLinks.reduce((w, l) => w + navFace(l.label), 0)
-      + Math.max(0, vm.navLinks.length - 1) * navGapEm) * 1.01).toFixed(3))
+    ? Math.max(1, +((vm.barLinks.reduce((w, l) => w + navFace(l.label), 0)
+      + Math.max(0, vm.barLinks.length - 1) * navGapEm) * 1.01).toFixed(3))
     : undefined
   // What the rest of Lime's layout-2 nav spends beside those links, in the same
   // Bebas ems: the name at Label/LG, and Listen plus the pill's label at
@@ -1298,12 +1303,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM : undefined
     ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), pageW, tagRoom)
   }
-  // `navNameFit` (the nav brand's one-line / two-line / floor fit, JP-091, JP-101,
-  // JP-121) and `navFits` (the tablet header's links-or-burger sum, JP-039) are
-  // gone: the bar of layouts 1–4 is the burger and the pill alone and carries no
-  // name or links (header-nav ticket, 2026-11-11). Backline's, Headliner's and
-  // Lattice's layout 1 are the exceptions, with fits of their own above
-  // (`blNav`, `hlNav`, `ltNav`).
+  // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of the classic
+  // five's layouts 1 and 4 carries the name and the links again: `navBar`, below the chips (plans/sticky-nav.md).
   // The header's two CTAs point at a section as well: Book Now at wherever the
   // page takes a booking, Listen at wherever it plays something (§4.3a).
   vm.bookTo = firstPresent(CTA_TARGETS.book, navSections)
@@ -1345,6 +1346,30 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   const tagList = songTags(own.tags !== undefined ? own.tags : tagLabelsSeed(T.name, d))
   vm.tagChips = tagList.map((t, i) => ({ label: cased(t), ...vm.chips[i % vm.chips.length] }))
   vm.showTags = tagList.length && own.showTags !== 'hide' ? 'show' : 'hide'
+
+  // The classic five's desktop bar at header layouts 1 and 4 (plans/sticky-nav.md, phase 1): its fit (`classicNavFit`) and its
+  // colours. Where `inline` is false, or at any other width, template or layout, the bar is the menu button and Book Now.
+  // The newer four are not here: their layout 1 has fits of its own above, and their layouts 2–4 are a later phase.
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 0 || d === 3) && ['Retro', 'Lime', 'Grunge', 'Editorial', 'Pop'].includes(T.name)) {
+    const retro = T.name === 'Retro'
+    const grunge = T.name === 'Grunge'
+    const cream = '#FBF6EA'          // Retro's `sem/text/2`, one step over `paper`
+    const first = d === 0
+    // Layout 4's Editorial and Pop capsules are a Scheme 1 node inside a Scheme 3 header; Pop's layout 1 is a glass layer
+    // on Scheme 3 (no `fill`: NavBar draws it).
+    const nested = T.name === 'Editorial' || T.name === 'Pop' ? (first ? null : vm.onScheme[1]) : null
+    const ink = retro ? cream : nested ? nested.tx : !first ? vm.tx : grunge ? vm.tx : T.name === 'Pop' ? vm.onScheme[3].ac : vm.paper
+    vm.navBar = {
+      ...classicNavFit({
+        theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
+        cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm, list: vm.list,
+      }),
+      fill: retro || (T.name === 'Pop' && first) ? null : nested ? nested.bg : T.name === 'Editorial' ? vm.box3 : vm.bg,
+      ink,
+      nameInk: grunge && first ? vm.ac : ink,
+      ruleInk: retro ? vm.chips[3]?.bg || vm.ac : null,
+    }
+  }
 
   // §10.2 — the Book Now pill is accent-coloured type on a second palette hue,
   // not on the accent itself. The reference uses the palette's lightest hue

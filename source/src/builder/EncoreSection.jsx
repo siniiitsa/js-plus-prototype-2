@@ -883,34 +883,23 @@ function LogoMark({ s, size = 18, color, glyph }) {
 // `size` overrides the name's type — additive, `BookPill`'s `size` precedent,
 // and read under Lime alone: its 390 hero master is set in the Tablet device
 // mode, so the name there is the 768 ramp's 21 where `s.labelLg` is 14.
-// `fit` is the layout-1 capsule's, and Pop's layout-4 one's (JP-091, JP-127,
-// NavBar): `room` is the width its
-// links and pill leave the name, `one` / `two` the name's ems on one line and
-// on its best two (`vm.navNameFit`), `cap` the size two lines fit the capsule
-// at. The name keeps its own size while one line fits the room, shrinks on one
-// line, and below `cap` wraps between words, balanced, onto two — whichever is
-// larger. `floor` is the links' own (12; Grunge's 16, Pop's 11 at desktop,
-// JP-114 · JP-115), so a pill label long enough to leave no room, or one word
-// too long to fit it, keeps the name legible: its box grows past the room to
-// the best split's wider line, and the links wrap, as they did before.
-// Additive; every other caller passes none and keeps `nowrap`.
-// A `narrow` fit is the 390 capsule's (JP-101), whose bar may grow: no
-// one-line shrink and no `cap`, so the name keeps its size while one line
-// fits and otherwise takes two at the size the longer fits the room. Its box
-// is the room alone, so past the floor it takes a third line rather than
-// reach the pill, and its floor yields to a word too wide for the room
-// (`word`, the widest one's ems). Its row is `flex: none`: the seed already
-// runs past its half into the halves' gap, which the room counts, and a
-// shrinkable row would wrap it there. Layout 2's 390 bar (HeaderV1) passes
-// the same narrow fit to its own centred name span (JP-121).
-const fitName = (fit, base) => !fit ? base : fit.narrow
-  ? `min(${base}, max(min(${fit.floor}, calc(${fit.room} / ${fit.word})), calc(${fit.room} / ${fit.two})))`
+// `fit` is the desktop bar's (NavBar; `vm.navBar.fit`, plans/sticky-nav.md):
+// `room` is the width the links at their floor and the pill leave the name,
+// `one` / `two` the name's ems on one line and on its best two, `cap` the size
+// two lines fit the pill's height at, `floor` the links' own. The name keeps its
+// size while one line fits the room, shrinks on one line, and below `cap` wraps
+// between words, balanced, onto two — whichever is larger (JP-091's fit). With
+// `cut` not even two lines at the floor fit: they are clamped there and end
+// with `…`. Every other caller passes none and keeps `nowrap`.
+const fitName = (fit, base) => !fit ? base : fit.cut ? fit.floor
   : `min(${base}, max(${fit.floor}, calc(${fit.room} / ${fit.one}), min(${fit.cap}, calc(${fit.room} / ${fit.two}))))`
-const fitBox = (fit, size) => !fit ? null : {
+const fitBox = (fit, size) => !fit ? null : fit.cut ? {
+  whiteSpace: 'normal', overflowWrap: 'anywhere', width: `calc(${fit.room})`,
+  display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden',
+} : {
   whiteSpace: 'normal', textWrap: 'balance',
-  maxWidth: fit.narrow ? `calc(${fit.room})` : `max(calc(${fit.room}), calc(${fit.two} * ${size}))`,
+  maxWidth: `max(calc(${fit.room}), calc(${fit.two} * ${size}))`,
 }
-const fitRow = (fit) => (fit?.narrow ? { flex: 'none' } : null)
 function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit }) {
   if (s.lime || s.pop) {
     // Lime's frame: Label/LG, letterSpacing 0, 13.15 from the globe (× 0.82).
@@ -923,7 +912,7 @@ function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit
     // one before.
     const px = fitName(fit, size ?? (s.pop ? s.list : s.labelLg))
     return (
-      <span style={row(gap ?? (s.narrow ? (s.pop ? '10px' : '13px') : '11px'), fitRow(fit))}>
+      <span style={row(gap ?? (s.narrow ? (s.pop ? '10px' : '13px') : '11px'))}>
         {logo && <LogoMark s={s} color={color} glyph={glyph} />}
         <span style={labelStyle(s, px, { color: color || s.tx, letterSpacing: s.dls, ...(s.pop && { lineHeight: 1.2 }), ...fitBox(fit, px) })}>{s.brand}</span>
       </span>
@@ -949,7 +938,7 @@ function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit
       ...fitBox(fit, px),
     }
     return (
-      <span style={row(gap ?? (s.narrow ? '10px' : '11px'), fitRow(fit))}>
+      <span style={row(gap ?? (s.narrow ? '10px' : '11px'))}>
         {logo && <LogoMark s={s} color={color} glyph={glyph} />}
         <span style={clean ? name : distressed(s, name)}>{s.brand}</span>
       </span>
@@ -959,7 +948,7 @@ function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit
     <span style={row('10px')}>
       {logo && <LogoMark s={s} color={color} glyph={glyph} />}
       <span style={s.retro
-        ? labelStyle(s, s.labelMd, { color: color || s.tx })
+        ? labelStyle(s, fitName(fit, s.labelMd), { color: color || s.tx, ...fitBox(fit, fitName(fit, s.labelMd)) })
         : {
             fontFamily: s.display, fontSize: '14px', letterSpacing: s.dls,
             textTransform: 'uppercase', color: color || s.tx, whiteSpace: 'nowrap',
@@ -1213,7 +1202,9 @@ function HeaderRoot({ s }) {
     setOpen(false)
     if (back) requestAnimationFrame(() => triggerRef.current?.focus())
   }
-  const menu = { open: s.live && open, toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
+  // A bar that draws its links has no button, so no panel either: a menu opened at a narrower width stays shut here.
+  const inline = !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline)
+  const menu = { open: s.live && open && !inline, toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
   const Hero = s.v0 ? HeaderV0 : s.v1 ? HeaderV1 : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
   if (!Hero) return s.v4 ? <HeaderV4 s={s} /> : <HeaderV5 s={s} />
   return (
@@ -2016,11 +2007,71 @@ function LimePin({ s, width, height, radius, fill, ink, glyph }) {
 // `pill` is spread onto BookPill. While the menu is open the panel above the hero
 // carries its own X and Book Now, so this bar is hidden, not removed: the hero
 // keeps its geometry.
+// The desktop bar with its links (plans/sticky-nav.md, phase 1): the mark and
+// name, every link on one row, Book Now. Header layouts 1 and 4 of the classic
+// five, wherever `vm.navBar.inline`; `bar` is that key, so the fit and the
+// colours are resolved in `sectionVm`. The name sizes against the whole bar
+// (the outer query container) and the links against the room the name and the
+// pill leave them (`nav`'s own). On the canvas the links carry no href.
+function DeskBar({ s, bar, pill, glass }) {
+  const lime = s.limeTree
+  const corner = '30.35px'
+  const over = glass ? { position: 'relative' } : null
+  // A page with no section to link to keeps the box and drops the landmark.
+  const Links = s.barLinks.length ? 'nav' : 'div'
+  return (
+    <div style={row(lime ? '24.6px' : '24px', {
+      justifyContent: 'space-between', width: '100%', containerType: 'inline-size',
+      ...(lime ? { padding: '8.2px 8.2px 8.2px 16.4px', borderRadius: corner, background: bar.fill ?? undefined } : null),
+      ...over,
+    })}>
+      {glass && <GlassLayer radius={corner} blur={18} />}
+      <div style={row('16px', { flex: '0 1 auto', minWidth: 0, ...over })}>
+        <Wordmark s={s} logo glyph={bar.glyph} color={bar.nameInk} fit={bar.fit}
+                  size={lime ? bar.nameSize : undefined} clean={s.grunge && s.v3} />
+        {bar.rule && <span aria-hidden style={{ height: '2px', flex: 'none', width: bar.rule, background: bar.ruleInk }} />}
+      </div>
+      <span style={row(lime ? '19px' : '18px', { flex: '1 1 0', minWidth: 0, justifyContent: 'flex-end', ...over })}>
+        <Links aria-label={s.barLinks.length ? 'Section links' : undefined}
+               style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size' }}>
+          {/* The fit keeps these on one row in the template's own face. The wrap is for a fallback face (a web
+              font still loading, or never arriving): wider, it would otherwise run the links over the name. */}
+          <div style={{
+            display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end',
+            rowGap: '4px', columnGap: bar.gap, fontSize: bar.size,
+          }}>
+            {s.barLinks.map((l) => (
+              <a key={l.label} href={navHref(s, l.to)} className="hv-focus"
+                 style={labelStyle(s, '1em', {
+                   color: bar.ink, cursor: 'pointer', textDecoration: 'none', letterSpacing: lime ? s.dls : '0.02em',
+                   lineHeight: !lime || s.editorial || s.pop ? 1.1 : 1.2,
+                 })}>{l.label}</a>
+            ))}
+          </div>
+        </Links>
+        <BookPill s={s} to={s.bookTo} {...pill} />
+      </span>
+    </div>
+  )
+}
+
+// Pop's translucent capsule ground, on a layer of its own under the bar's
+// contents: a `backdrop-filter` makes its element the containing block of every
+// `position: fixed` descendant.
+const GlassLayer = ({ radius, blur }) => (
+  <span aria-hidden style={{
+    position: 'absolute', inset: 0, borderRadius: radius, pointerEvents: 'none',
+    background: 'rgba(255,255,255,0.12)',
+    backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)`,
+  }} />
+)
+
 function NavBar({ s, colour, pill, glass: glassOn, menu }) {
   const c = colour || s.tx
   const lime = s.limeTree
   const corner = s.narrow ? s.btnR : '30.35px'
   const glass = !!(s.pop && glassOn)
+  if (s.navBar?.inline) return <DeskBar s={s} bar={s.navBar} pill={pill} glass={glass} />
   return (
     <div style={row(s.mob ? '10px' : '24px', {
       justifyContent: 'space-between', width: '100%',
@@ -2030,11 +2081,7 @@ function NavBar({ s, colour, pill, glass: glassOn, menu }) {
       } : null),
       ...(glass ? { position: 'relative' } : null),
     })}>
-      {glass && <span aria-hidden style={{
-        position: 'absolute', inset: 0, borderRadius: corner, pointerEvents: 'none',
-        background: 'rgba(255,255,255,0.12)',
-        backdropFilter: `blur(${s.narrow ? 22 : 18}px)`, WebkitBackdropFilter: `blur(${s.narrow ? 22 : 18}px)`,
-      }} />}
+      {glass && <GlassLayer radius={corner} blur={s.narrow ? 22 : 18} />}
       <span style={row('0px', glass ? { position: 'relative' } : undefined)}>
         <NavMenu s={s} color={c} menu={menu} />
       </span>

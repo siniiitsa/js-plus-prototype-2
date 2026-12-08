@@ -1393,6 +1393,67 @@ const ANTON_EM = {
 export const antonEms = (text, track = 0.02) =>
   [...String(text).toUpperCase()].reduce((w, ch) => w + (ANTON_EM[ch] ?? 0.494) + track, 0)
 
+// The classic five's desktop bar at header layouts 1 and 4: mark, name, every link and Book Now, on one row (plans/sticky-nav.md,
+// phase 1). Canvas px. The links never wrap. They give way in this order, in CSS against the room there is (`gap` and `size`
+// below, `cqi` of the links' own box): tighter gaps, then smaller type. Then the name shrinks, or takes two lines inside the
+// pill's height (JP-091's fit, which `EncoreSection`'s Wordmark reads from `fit`). What CSS cannot decide is decided here, against
+// the page's width: `fit.cut`, where even two lines at the floor do not fit and the name ends with `…`; and `inline`, false where
+// not even four letters of it have room beside the links, so the bar is the menu button and Book Now instead.
+// `face` is the label face's width table in ems, `faceK` folded in; it measures the links, the name and the pill's label, which
+// all stand in that face. A letter no table holds (Cyrillic, say: another face draws it, and wider) counts 0.86, the figure
+// Headliner's own fit takes, so such a name does not run onto a third line.
+const NAV_BAR_GAP_MIN = 14.76   // the tightest the links stand: the newer four's 18 frame px
+const BEYOND_LATIN = /(?![\u0000-\u024F\u2000-\u206F])\p{L}/gu
+const barRun = (face) => (text) => {
+  const plain = String(text).normalize('NFD').replace(/\p{M}/gu, '')
+  return face(plain.replace(BEYOND_LATIN, '')) + (plain.match(BEYOND_LATIN)?.length ?? 0) * 0.86
+}
+export function classicNavFit({ theme, design, pageW, face, name, links, cta, labelLg, labelMd, labelSm, list }) {
+  const run = barRun(face)
+  const first = design === 0
+  const retro = theme === 'Retro'
+  const grunge = theme === 'Grunge'
+  const ed = theme === 'Editorial'
+  const pop = theme === 'Pop'
+  // Link type: the frames' token for each bar, and the floor it shrinks to (nominal px, so Grunge's 16 renders 12).
+  const max = parseFloat(retro ? labelMd : pop || (ed && first) ? labelSm : grunge && !first || ed ? labelMd : list)
+  const floor = grunge ? 16 : pop ? 11 : 12
+  // The frames' 23 between links at 1440: an em of the type where the capsule spaces them in ems, else fixed. Retro's is 18.
+  const gap = retro ? 18 : !first && (grunge || ed) ? 18.86 : max * 23 / (ed || pop ? 16 : 24)
+  const nameSize = retro ? parseFloat(labelMd) : !first ? parseFloat(labelLg) : pop ? parseFloat(list) : grunge ? 29.5 : ed ? 26.2 : parseFloat(labelLg)
+  const glyph = retro ? 24 : ed && first ? 36.84 : 29.5
+  // Everything on the row that is not type. Retro: mark and its 10, the 16 before its rule, the halves' 24, 18 before the pill,
+  // the pill's padding, gap and asterisk. The rest: mark and its 11, the halves' 24.6, 19 before the pill, and BookPill's own 82 × 0.82.
+  const fixed = retro ? glyph + 10 + 16 + 24 + 18 + 56 : glyph + 11 + 24.6 + 19 + 82 * 0.82
+  const pill = run(cta) * (retro ? (first ? 16 : 16.4) : parseFloat(list))
+  const n = links.length
+  const labels = links.reduce((w, l) => w + run(l), 0) * 1.01
+  const least = n ? labels * floor + NAV_BAR_GAP_MIN * (n - 1) : 0
+  const taken = fixed + pill + least
+  // The bar's content box: the page less the frames' gutters and the capsule's padding. The editor's canvas is under 1180 in a
+  // window under about 1540; every other desktop render lays out at 1180.
+  const content = Math.min(pageW || 1180, 1180) - 2 * (first ? 46 : 45.92) - (retro ? 0 : 24.6)
+  const room = content - taken
+  const words = String(name).split(/\s+/).filter(Boolean)
+  const one = run(name) * 1.01
+  const two = (words.length < 2 ? run(name) : Math.min(...words.slice(1).map((_, i) =>
+    Math.max(run(words.slice(0, i + 1).join(' ')), run(words.slice(i + 1).join(' ')))))) * 1.01
+  const stem = run([...String(name)].slice(0, 4).join('')) + 1   // four letters and the `…`
+  const px = (v) => `${+v.toFixed(2)}px`
+  return {
+    inline: room >= Math.min(one, stem) * floor,
+    glyph, nameSize: px(nameSize),
+    gap: n > 1 ? `clamp(${px(NAV_BAR_GAP_MIN)}, calc((100cqi - ${px(labels * max)}) / ${n - 1}), ${px(gap)})` : '0px',
+    size: n ? `clamp(${floor}px, calc((100cqi - ${px(NAV_BAR_GAP_MIN * (n - 1))}) / ${+labels.toFixed(3)}), ${px(max)})` : `${max}px`,
+    fit: {
+      cut: two * floor > room, room: `(100cqi - ${px(taken)})`, one: +one.toFixed(3), two: +two.toFixed(3),
+      cap: retro ? '15.2px' : pop ? '18.45px' : '20.1px', floor: `${floor}px`,
+    },
+    // Retro's rule after the name takes what the row leaves over, up to the frame's 123.
+    rule: retro ? `clamp(0px, calc(100cqi - ${px(fixed + pill + one * nameSize + (n ? labels * max + gap * (n - 1) : 0))}), 123px)` : null,
+  }
+}
+
 // TT2020 Base's width in ems (Backline's display and typewriter body): MONOSPACED, 0.547 em an advance, and the frames
 // track it -0.045 em at every size, so a run of n characters is n x 0.502 em (no table: the face has one advance).
 export const TT2020_ADVANCE = 0.547
