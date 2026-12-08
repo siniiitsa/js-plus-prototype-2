@@ -2109,17 +2109,18 @@ function LatticeBarPill({ s, u, fit }) {
   return <BracketButton s={s} to={s.bookTo} u={u} style={{ padding: `0 ${u(fit.pad)}`, gap: u(fit.gap), fontSize: u(fit.size) }} />
 }
 
-// The open menu's top row: Book Now and the X where the bar's pill and button stand.
+// The open menu's top row: Book Now and the X where the bar's pill and button stand. The X is first in the markup and
+// drawn last, as the bar's button is.
 function LatticeMenuRow({ s, menu, F, nav, gutter }) {
   const k = s.narrow ? 1 : 0.82
   return (
     <div style={{ alignSelf: 'stretch', padding: `${LT_BAR_TOP * k}px ${gutter} 0` }}>
       <LatticeBarRow s={s} F={F}>{(u) => (
         <div style={row(u(nav.pillGap), { justifyContent: 'flex-end', height: u(F.h) })}>
-          <LatticeBarPill s={s} u={u} fit={nav.pill} />
-          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
+          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer', order: 1 })}>
             <X style={{ width: u(26), height: u(26) }} />
           </span>
+          <LatticeBarPill s={s} u={u} fit={nav.pill} />
         </div>
       )}</LatticeBarRow>
     </div>
@@ -2231,8 +2232,8 @@ function LatticeHero({ s, menu }) {
               </nav>
             )}
             <div style={row(u(nav.pillGap), { flex: 'none' })}>
-              <LatticeBarPill s={s} u={u} fit={nav.pill} />
               {!nav.inline && <HeadlinerBurger color={ink} menu={menu} u={u} />}
+              <LatticeBarPill s={s} u={u} fit={nav.pill} />
             </div>
           </div>
         )}</LatticeBarRow>
@@ -2355,11 +2356,12 @@ function PaperbackPill({ s, label, to, ext, u, bg, fg, style, as, tagProps, fit 
 }
 
 // Paperback's hamburger (1:11001): three 2px bars 20 wide and 6 apart in a 46 x 46 button, right of
-// Book Now with the box flush on the right gutter, as the 768 and 390 frames stand it (JP-231).
+// Book Now with the box flush on the right gutter, as the 768 and 390 frames stand it (JP-231). It stands ahead of the pill
+// in the markup, so Tab reaches it first, and `order: 1` draws it after (QA 1amvuf60zdp, user call, 2026-12-08).
 function PaperbackBurger({ color, menu, u }) {
   return (
     <span {...menuOpener(menu)} style={{
-      ...col(u(4), { alignItems: 'stretch', justifyContent: 'center' }), flex: 'none', cursor: 'pointer', color,
+      ...col(u(4), { alignItems: 'stretch', justifyContent: 'center' }), flex: 'none', cursor: 'pointer', color, order: 1,
       width: u(46), height: u(46), padding: `0 ${u(13)}`, boxSizing: 'border-box',
     }}>
       {[0, 1, 2].map((i) => <span key={i} style={{ height: u(2), background: color }} />)}
@@ -2637,8 +2639,8 @@ function PaperbackHero({ s, menu }) {
             </nav>
           )}
           <div style={row(u(nav.pillGap), { flex: 'none' })}>
-            <PaperbackPill s={s} to={s.bookTo} u={u} fit={nav.pill} />
             {!nav.inline && <PaperbackBurger color={ink} menu={menu} u={u} />}
+            <PaperbackPill s={s} to={s.bookTo} u={u} fit={nav.pill} />
           </div>
         </div>
       </div>
@@ -2735,10 +2737,12 @@ function HeadlinerBarPill({ s, u, fit }) {
 
 // The hamburger (1:15273): three 2px bars 20 wide and 6 apart in a 26 glyph in a 46 button, right of Book Now, its box flush
 // with the right gutter. Backline's and Lattice's layout 1 stand the same button there (Lattice's frames draw this very glyph).
+// It stands ahead of the pill in the markup, so Tab reaches it first, and `order: 1` draws it after (QA 1amvuf60zdn, user call,
+// 2026-12-08).
 function HeadlinerBurger({ color, menu, u }) {
   return (
     <span {...menuOpener(menu)} style={{
-      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), color,
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), color, order: 1,
     }}>
       <svg aria-hidden viewBox="0 0 26 26" fill="none" style={{ display: 'block', width: u(26), height: u(26) }}>
         <path d="M3 7H23M3 13H23M3 19H23" stroke={color} strokeWidth="2" strokeLinecap="square" />
@@ -2822,8 +2826,8 @@ function HeadlinerHero({ s, menu }) {
               </nav>
             )}
             <div style={row(u(nav.pillGap), { flex: 'none' })}>
-              <HeadlinerBarPill s={s} u={u} fit={nav.pill} />
               {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} />}
+              <HeadlinerBarPill s={s} u={u} fit={nav.pill} />
             </div>
           </div>
         </div>
@@ -2941,16 +2945,17 @@ function BacklineDot({ colour }) {
 
 // The open menu's top row where the menu button stands on the right (Backline's and Headliner's layout 1, `MenuPanel`): Book Now
 // and the X where the bar's pill and button stand. Its own stage, as wide as the hero's, so `u` puts them there at any window width.
+// The X is first in the markup and drawn last (`order: 1`), as the bar's button is.
 function RightMenuRow({ s, menu, P, top, pillGap, pill }) {
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
   return (
     <div style={{ alignSelf: 'stretch', padding: `0 ${s.surplus}` }}>
       <div style={{ containerType: 'inline-size' }}>
         <div style={row(u(pillGap), { justifyContent: 'flex-end', padding: `${u(top)} ${u(P.gut)} 0` })}>
-          {pill(u)}
-          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer' })}>
+          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer', order: 1 })}>
             <X style={{ width: u(26), height: u(26) }} />
           </span>
+          {pill(u)}
         </div>
       </div>
     </div>
@@ -3169,8 +3174,8 @@ function BacklineHero({ s, menu }) {
             </nav>
           )}
           <div style={row(u(nav.pillGap), { flex: 'none', justifySelf: 'end' })}>
-            <BacklinePill s={s} to={s.bookTo} u={u} />
             {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} />}
+            <BacklinePill s={s} to={s.bookTo} u={u} />
           </div>
         </div>
         {/* the next stop (JP-175), as wide as its words, so the photograph beside it still takes a click */}

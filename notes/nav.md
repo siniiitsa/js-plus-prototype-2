@@ -227,10 +227,15 @@ exists (no tab stop, no ARIA: the canvas is a picture).
   panel's root). The browser's own ring, at the base layer's 50% tint, is thin and is lost on a blue ground. Links outside
   the menu, the desktop bar's inline ones included, keep it.
 - **Book Now in the panel's top row closes the menu**, as the links below do (a wrapper's `onClick`, acting on an `<a>` alone).
-- **Tab order is the order drawn** (user call, 2026-12-07). The X stands first: Tab goes X, Book Now, the links. Where the
-  button is on the right (Backline's, Headliner's, Lattice's and Paperback's layout 1), the closed bar is Book Now then the
-  hamburger, and the open row Book Now then the X, so Tab from the X goes to the links and Shift+Tab to Book Now. The QA
-  ticket asked for the hamburger before Book Now; it was written when Lattice drew the button on the left.
+- **The menu button comes before Book Now in the Tab order** (QA 1amvuf60zdn Lattice and 1amvuf60zdp Paperback, user
+  calls, 2026-12-08, reversing 2026-12-07's *Tab order is the order drawn*). At layouts 1–4: closed, hamburger then Book
+  Now; open, X, Book Now, the links. (Retro's 5 and 6 draw the button ahead of Book Now already; their fixed panel ends on
+  Book Now, after the links.) Where the button is drawn on the right (Backline's, Headliner's, Lattice's and
+  Paperback's layout 1) it **stays on the right** (JP-194, JP-201, JP-238, JP-231): the span stands ahead of the pill in the
+  markup and takes `order: 1` (`HeadlinerBurger`, `PaperbackBurger`, and the X of `RightMenuRow` / `LatticeMenuRow`). So on
+  those four the focus ring goes right, then left; that is accepted. Keep both halves: swapping the markup back breaks the
+  order, dropping `order` moves the button. No positive `tabIndex`, which would jump ahead of Preview's own bar. At desktop
+  the four draw their links inline and no button, so Tab goes the links, then Book Now.
 - **No trap.** The panel is in flow above the hero: Tab walks it, then goes on into the page.
 - **A link takes the destination's focus.** `scrollToFragment` (`EncoreBuilder.jsx`, Preview and the published tab) gives the
   target `tabindex="-1"` and no outline, and focuses it with `preventScroll`, in the same rAF as the scroll. It applies to
