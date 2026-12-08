@@ -65,7 +65,7 @@ import {
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
@@ -1304,7 +1304,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), pageW, tagRoom)
   }
   // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of the classic
-  // five's layouts 1 and 4 carries the name and the links again: `navBar`, below the chips (plans/sticky-nav.md).
+  // five's layouts 1 to 4 carries the name and the links again: `navBar`, below the chips (plans/sticky-nav.md).
   // The header's two CTAs point at a section as well: Book Now at wherever the
   // page takes a booking, Listen at wherever it plays something (§4.3a).
   vm.bookTo = firstPresent(CTA_TARGETS.book, navSections)
@@ -1348,7 +1348,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.showTags = tagList.length && own.showTags !== 'hide' ? 'show' : 'hide'
 
   // The classic five's desktop bar at header layouts 1 and 4 (plans/sticky-nav.md, phase 1): its fit (`classicNavFit`) and its
-  // colours. Where `inline` is false, or at any other width, template or layout, the bar is the menu button and Book Now.
+  // colours. Where `inline` is false, or at any other width or template, the bar is the menu button and Book Now.
   // The newer four are not here: their layout 1 has fits of its own above, and their layouts 2–4 are a later phase.
   if (cat === 'header' && Z.dev === 'desktop' && (d === 0 || d === 3) && ['Retro', 'Lime', 'Grunge', 'Editorial', 'Pop'].includes(T.name)) {
     const retro = T.name === 'Retro'
@@ -1369,6 +1369,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       nameInk: grunge && first ? vm.ac : ink,
       ruleInk: retro ? vm.chips[3]?.bg || vm.ac : null,
     }
+  }
+  // …and the same five at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phase 2).
+  // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && ['Retro', 'Lime', 'Grunge', 'Editorial', 'Pop'].includes(T.name)) {
+    vm.navBar = centredNavFit({
+      theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
+      listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,
+    })
   }
 
   // §10.2 — the Book Now pill is accent-coloured type on a second palette hue,
@@ -6106,13 +6114,21 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                         // and is never overwritten (header-nav ticket, 2026-11-11).
                         const opts = f.k === 'badgeMode' ? badgeOptsFor(themeName, design, sec.cat) : f.opts
                         const shown = opts.some((o) => o.v === val) ? val : val === 'hidden' ? 'hidden' : opts[0].v
+                        // *Menu style*'s default is not the same as the same value stored: only a stored one reaches the menu
+                        // button's list (`vm.navLinks`). Radix reports no change when the value shown is picked again, so
+                        // picking it stores it here. The pointer-up of the click that opened the list lands on that item and
+                        // arrives `defaultPrevented`.
+                        const again = (o) => (f.k === 'navMode' && o.v === shown ? {
+                          onPointerUp: (e) => { if (!e.defaultPrevented) set(o.v) },
+                          onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') set(o.v) },
+                        } : null)
                         return (
                           <Select value={shown} onValueChange={set}>
                             <SelectTrigger onClick={stopE} className="w-full h-auto" style={{ ...FIELD_BOX, paddingRight: '28px' }}>
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent onClick={stopE}>
-                              {opts.map((o) => <SelectItem key={o.v} value={o.v}>{o.l}</SelectItem>)}
+                              {opts.map((o) => <SelectItem key={o.v} value={o.v} {...again(o)}>{o.l}</SelectItem>)}
                             </SelectContent>
                           </Select>
                         )

@@ -247,18 +247,98 @@ Published and Preview lay desktop out at 1180 or wider (under 1180 is tablet), s
   `vm.navLinks`. It equals `barLinks` at their layout 1 today.
 - `inline-probe` and `photo-probe` can lose their browser on a long combined run; run one template and layout per process.
 
+## Phase 2 — Menu style and classic layouts 2 and 3 (2026-12-08): done, committed
+
+**What landed**
+
+- `data.js`: `navModeDefault` returns `'minimal'` at designs 1 and 2 on all nine templates; the *Menu style* hint;
+  `centredNavFit()` (beside `classicNavFit`); `cta2` is read at designs 1 and 2 of the classic five and Retro's 4
+  (the newer four join in phase 3), with a hint.
+- `EB`: `vm.navBar` for designs 1 and 2, desktop, themes 0–4. The panel's *Menu style* select stores a value that is
+  re-picked.
+- `ES`: `CentredBar` (links capsule, centred name, Listen and Book Now), used by the four layout-2 and -3 arms when
+  `s.navBar.inline`; otherwise today's burger bar. `ListenLink` takes a `className`.
+
+**The fit**: gaps and type tighten, the name shrinks or stands on two lines, then ends in `…`, then the burger. The
+name is centred while the two sides are equal; a long link row pushes it right.
+
+**What the menu-style default moves by itself**: no render (header digest, canvas and live: 0 of 162 each differ with
+the default and hint alone). It moves the panel: *Menu style* shows *Minimal* at layouts 2 and 3 on all nine
+templates, with that value's dead-link warning. The burger menus still follow only a stored value.
+
+**The two *Menu style* checks** pass. Unstored: the panel shows *Minimal*, the phone menu lists every section. Stored
+`minimal`: the same panel, a Music / Gigs / About menu. Radix did not fire on a re-pick, so `minimal` could not be
+stored from the default; `EditPanel` now handles pointer-up and Enter / Space on the shown option. Opening the select
+and leaving it stores nothing. Touch is not tested.
+
+**Differs from the old tree and my calls**
+
+- The bar's row keeps the burger bar's height, so the hero does not move (header heights unchanged).
+- Listen is weight 400 (the old Retro drew a synthetic bold). Emptied, it is not drawn.
+- With no links at all the capsule is not drawn.
+- `centredNavFit` replaces the old `navNameFit` / `navFits`; tablet stays burger.
+- Retro's layout 3 takes the frame's 13.12 links and 19.68 name, not the theme's tokens.
+- The fit counts `…` as three dots (`barRun`, shared with layouts 1 and 4: no seeded render moved).
+
+**Differs from Figma**
+
+- Retro's layout 2 sits about 7px lower (where the bar already stood), and its Book Now pill is about 15px wider
+  (today's pill).
+- Editorial's links capsule is about 14px wider (Gloock for Fisterra).
+- About 3px in x at layout 2 (our page padding against the frame's 52).
+
+**For the user**
+
+1. **With *Follow my sections* (nine links) chosen**: Editorial's layout 2 shows the burger at every desktop width.
+   Pop's layout 2 holds the links at 1180 (Preview, published) but not on a 1088 canvas. Editorial's and Pop's layout 3
+   hold from 1088. Retro, Lime and Grunge hold at both layouts. The name is no longer centred, and Grunge's links are
+   about 9px.
+2. Retro's layout 3 caps the name at 14 characters (the polaroid's caption), so a long name is cut there although the
+   bar has room. That cap predates this branch.
+3. **Listen does nothing on a page with no media player**: it is drawn, with a pointer cursor and no link. Retro's
+   layout 5, the bio's Listen and the old bar behave the same. Option: drop it from the live page there.
+4. Because of the re-pick fix, choosing *Follow my sections* at layout 1, where it is already shown, now stores it. A
+   later switch to layout 2 or 3 then draws nine links, which on Editorial's layout 2 means the burger.
+
+**Verified**
+
+- Digest, canvas and live, 1,296 each against `64f3df2`: 14 differ in each, the desktop headers of layouts 2 and 3 on
+  themes 0–4 plus arch 5 on themes 1–4 (folds to layout 2). Inside them only the bar's own band changed. Themes 5–8
+  did not move.
+- Harness sweep, 5 × layouts 2, 3 × 12 states × 9 widths (820–1180): 80-character, one-word and Cyrillic names; 9, 3
+  and 0 links; Listen emptied; widest 14- and 12-letter buttons. The only misses are extremes: Lime with both widest
+  buttons and nine links runs 1.8px past the row, and four long-name cases run 2–3px past the name's box. With web
+  fonts blocked nothing overlaps; with nine links Retro, Lime and Grunge wrap them onto two rows (the `flexWrap`
+  fallback, as on layouts 1 and 4).
+- Preview, 10 pages: every link, Listen and Book Now scroll to their section, Tab goes in order with a ring, and the
+  canvas's links carry no `href`. Published tab (4 pages): a menu open at 768 is gone at desktop.
+- Ledgers: no new `INLINE_OFF` rows (the toolbar covers neither). `inline-probe` PASS and `focus-probe --prime` PASS
+  (header, 5 × layouts 2, 3 × 1440, 768). `limits.mjs header --check` (designs 1, 2) 0 fail, `--seeds` 0 over. `cta2`'s
+  reach measured on all nine matches its `in`.
+- `photo-probe` PASS but for Retro's layout 3 ("the dialog frames null"). With the script's 160ms wait, `64f3df2` failed
+  at 1440 and passed 768 in 4 of 4 runs; this tree failed 1440 too, and 768 in 4 of 5 runs. A scratch copy
+  that waits 900ms passes 3 of 3 at both widths on both trees, and the tablet header does not move in the digest, so
+  I take it for timing. The script is not changed.
+
+**Left for later**
+
+- Phase 3: the *Menu style* hint speaks of a desktop bar that the newer four's layouts 2–4 do not draw yet.
+- `vm.navEms` / `vm.navCtaEms`: check whether anything still reads them (phase 6 tidy-up).
+- Phase 6: docs and `page-check.mjs`, as before.
+
 ## Next session
 
 Paste:
 
-> Continue `plans/sticky-nav.md` on branch `sticky-nav`: do **phase 2 only**. Read the plan, its Progress and Reference
-> sections, `notes/nav.md`, `notes/templates.md` and `plans/header-nav.md`. Phase 2 is the `navModeDefault` restore
-> (`'minimal'` at designs 1 and 2 on all nine templates), the *Menu style* hint, the classic five's desktop bar at
-> layouts 2 and 3 ported selectively from `git show '18c81dc^:source/src/builder/EncoreSection.jsx'`, and Listen
-> (`cta2`). Build on phase 1's `vm.barLinks`, `classicNavFit` / `vm.navBar` and `DeskBar`. Verify against Figma and with
-> the two *Menu style* checks, and close that phase's ledgers: only the desktop headers of layouts 2 and 3 should move
-> in the digest, besides whatever the menu-style default moves, which you name. Update Progress, give me the prompt for
-> phase 3, and stop.
+> Continue `plans/sticky-nav.md` on branch `sticky-nav`: do **phase 3 only**. Read the plan, its Progress and Reference
+> sections, `notes/nav.md`, `notes/templates.md` and `plans/header-nav.md`. Phase 3 is the desktop bar at layouts 2–4
+> of Lattice, Paperback, Headliner and Backline, in the classic shapes with each template's own wordmark (no Paperback
+> `brandTag`), faces and Book Now, and extracting their layout-1 bar rows into components phase 4's pinned bar can
+> share. They render the same Lime-tree `HeaderV1` / `V2` / `V3` blocks as the classic five, so gate on `vm.navBar` and
+> build on `classicNavFit` / `DeskBar` and `centredNavFit` / `CentredBar`. Point their layout-1 fits (`blNav`, `hlNav`,
+> `ltNav`, `pbNav`) at `vm.barLinks`, and add the four to `cta2`'s `in` at designs 1 and 2. Close the phase's ledgers:
+> their layout-1 digest unchanged, the classic five unmoved. No Figma frames exist for these 12 bars, so give me
+> screenshots to sign off. Update Progress, give me the prompt for phase 4, and stop.
 
 ---
 

@@ -1371,11 +1371,11 @@ function BookPill({ s, label, bg, fg, shadow, full = false, to, ext, glyph = 'st
 // the four callers written before it are a `{undefined}` no-op. The bio's
 // layout 4 needs it: its frame writes the link as "Listen ↗", and an arrow
 // rendered as a sibling would sit outside the anchor.
-function ListenLink({ s, color, to, style, after }) {
+function ListenLink({ s, color, to, style, after, className }) {
   const Tag = s.live && to ? 'a' : 'span'
   const link = s.live && to ? { href: `#${to}` } : null
   return (
-    <Tag {...link} style={{
+    <Tag {...link} className={className} style={{
       fontSize: '10px', fontWeight: 700, letterSpacing: '1.2px',
       textTransform: 'uppercase', color: color || s.tx, cursor: 'pointer', whiteSpace: 'nowrap',
       ...style,
@@ -2051,6 +2051,46 @@ function DeskBar({ s, bar, pill, glass }) {
         </Links>
         <BookPill s={s} to={s.bookTo} {...pill} />
       </span>
+    </div>
+  )
+}
+
+// The desktop bar of header layouts 2 and 3, classic five (plans/sticky-nav.md,
+// phase 2), wherever `vm.navBar.inline`: the links in the frame's capsule, the
+// name centred, then Listen and Book Now. The caller passes its own capsule,
+// inks, pill and row box, the ones its menu-button bar wears. Two arrangements
+// round the name, as each tree drew them: two equal halves, so the name is
+// centred on the bar until the links outgrow theirs (the Lime tree), or two
+// spacers, so it is centred between the groups (Retro, `spacers`). A page with
+// nothing to link to draws no capsule; an emptied Listen draws no link.
+function CentredBar({ s, bar, capsule, linkInk, nameInk, listenStyle, name, pill, spacers, gap, pillGap, style }) {
+  const px = fitName(bar.fit, bar.nameSize)
+  const links = s.barLinks.length ? (
+    <nav aria-label="Section links" style={{
+      ...capsule, maxWidth: '100%', minWidth: 0,
+      // The fit keeps these on one row in the template's own face; the wrap is a fallback face's (DeskBar's rule).
+      display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: `4px ${bar.gap}`, fontSize: bar.size,
+    }}>
+      {s.barLinks.map((l) => (
+        <a key={l.label} href={navHref(s, l.to)} className="hv-focus"
+           style={labelStyle(s, '1em', { color: linkInk, cursor: 'pointer', textDecoration: 'none' })}>{l.label}</a>
+      ))}
+    </nav>
+  ) : null
+  const spacer = <span style={{ flex: '1 1 0' }} />
+  return (
+    <div style={row(gap, { containerType: 'inline-size', ...style })}>
+      {spacers
+        ? <>{links ?? <span />}{spacer}</>
+        : <div style={{ flex: '1 1 0', display: 'flex', minWidth: bar.cell }}>{links}</div>}
+      <span style={labelStyle(s, px, {
+        color: nameInk, flex: 'none', textAlign: 'center', ...fitBox(bar.fit, px),
+      })}>{name}</span>
+      {spacers && spacer}
+      <div style={row(pillGap, spacers ? { flex: 'none' } : { flex: '1 1 0', justifyContent: 'flex-end' })}>
+        {bar.listen && <ListenLink s={s} to={s.listenTo} className="hv-focus" style={listenStyle} />}
+        {pill}
+      </div>
     </div>
   )
 }
@@ -3750,55 +3790,71 @@ function HeaderV1({ s, menu }) {
     const capsule = {
       background: s.bg, boxShadow: ring(s.stroke2), padding: `${u(8)} ${u(18)}`,
     }
-    // The bar is the burger's capsule on the left and the pill on the right and
-    // nothing between them (header-nav ticket, 2026-11-11): no links capsule, no
-    // centred name, no Listen. The links are `MenuPanel`'s, above the hero, and
-    // the bar hides while that is open.
-    const nav = (
+    // Below desktop, and where the desktop fit refuses, the bar is the burger's
+    // capsule on the left and the pill on the right and nothing between them
+    // (header-nav ticket, 2026-11-11): the links are `MenuPanel`'s, above the
+    // hero, and the bar hides while that is open. Desktop draws `CentredBar`.
+    // Scheme 4's pale pill. Its DROP_SHADOW 5 / 5 is `#15180F` on the
+    // `#15180F` page, so it draws nothing (sampled) and is not drawn.
+    //
+    // Grunge's is the Scheme-3 node at 1440 and 768 — red under black
+    // type, a black disc round a red arrow, BookPill's own Grunge
+    // defaults — whose black 5 / 5 block draws nothing on the black
+    // page either (sampled). Its 390 node is Scheme 4 and turned
+    // round: black under red type, a red disc round a black arrow, and
+    // a *red* 3.77 / 3.77 block that does show, drawn through `style`
+    // (Lime 2's route 1, BookPill untouched). That node is also the
+    // one on the page set in Anton itself — Retro's component default
+    // leaking, 12.07 = 16 × 0.7547 — so its label is taken at that
+    // size undivided: `faced` divides out a face that is not there.
+    //
+    // Editorial's is its Scheme 4 node at all three widths — fill
+    // `sem/bg`, label and disc `text/1`, arrow `sem/bg`, which Scheme 4
+    // resolves to terracotta under paper — so it reads `s.onScheme[4]`,
+    // the one key that holds another scheme's pair. Its paper 5 / 5
+    // block (3.77 at 390) draws nothing on the paper page and is not
+    // drawn. Its 390 label is the same Anton 12.07 leak, and Lime's
+    // `s.labelSm` stands in: its 12 is the leak's 16 × 0.7547 to within
+    // 0.6%, faced to 11.6 in Gloock as every label is.
+    //
+    // Pop's is two nodes on two schemes: Scheme 3 at 1440 and 768 —
+    // `sem/bg` pink under a `text/1` lime label and disc — and Scheme 4
+    // at 390, blue under teal (Editorial's calendar band is the
+    // precedent for a scheme picked by width). Each throws its
+    // `Retro/Poster` block in its own `text/1`, which shows on the
+    // white page: lime 5 / 5, and teal 3.77 at 390, the same block ×
+    // the hand-scale. The 390 label is the Anton 12.07 leak, 16 ×
+    // 0.7547, set in Pop's label face at that size (decision 2).
+    const pill = (
+      <BookPill s={s} to={s.bookTo} size={pop && s.mob ? '12.07px' : s.labelSm} disc={27.6 * pk}
+                bg={pop ? navPill.bg : ed ? s.onScheme[4].bg : grunge ? (s.mob ? s.bg : s.pillBg) : s.tx}
+                fg={pop ? navPill.ac : ed ? s.onScheme[4].ac : grunge && s.mob ? s.ac : s.bg}
+                style={{
+                  padding: `${pp(4.27)} ${pp(4.27)} ${pp(4.27)} ${pp(17.92)}`,
+                  gap: pp(8.53), lineHeight: 1.1,
+                  ...(grunge && s.mob ? { boxShadow: `3.77px 3.77px 0 ${s.ac}`, fontSize: '12.07px' } : null),
+                  ...(pop ? { boxShadow: `${pp(5)} ${pp(5)} 0 ${navPill.ac}` } : null),
+                }} />
+    )
+    const bar = {
+      minHeight: u(navH), margin: `calc(${u(navTop)} - ${s.padY}) ${navInset} 0`,
+    }
+    // Pop's name and Listen are `sem/text/1`, pink, here. The row keeps the
+    // menu-button bar's own height (the capsule's 30.6), so the spread below
+    // stands where it stood.
+    const nav = s.navBar?.inline ? (
+      <CentredBar s={s} bar={s.navBar} name={s.brand} pill={pill} gap={u(16)} pillGap={u(12)}
+                  capsule={{ ...capsule, borderRadius: u(18) }} linkInk={s.ac} nameInk={pop ? s.ac : s.tx}
+                  listenStyle={labelStyle(s, s.labelSm, { color: pop ? s.ac : s.tx, fontWeight: 400 })}
+                  style={{ ...bar, minHeight: '30.6px' }} />
+    ) : (
       <div style={row(u(16), {
-        minHeight: u(navH), margin: `calc(${u(navTop)} - ${s.padY}) ${navInset} 0`,
-        justifyContent: 'space-between', ...(menu?.open ? { display: 'none' } : null),
+        ...bar, justifyContent: 'space-between', ...(menu?.open ? { display: 'none' } : null),
       })}>
         <span style={{ ...capsule, borderRadius: s.btnR, display: 'flex', flex: 'none' }}>
           <NavMenu s={s} color={s.tx} menu={menu} />
         </span>
-          {/* Scheme 4's pale pill. Its DROP_SHADOW 5 / 5 is `#15180F` on the
-              `#15180F` page, so it draws nothing (sampled) and is not drawn. */}
-          {/* Grunge's is the Scheme-3 node at 1440 and 768 — red under black
-              type, a black disc round a red arrow, BookPill's own Grunge
-              defaults — whose black 5 / 5 block draws nothing on the black
-              page either (sampled). Its 390 node is Scheme 4 and turned
-              round: black under red type, a red disc round a black arrow, and
-              a *red* 3.77 / 3.77 block that does show, drawn through `style`
-              (Lime 2's route 1, BookPill untouched). That node is also the
-              one on the page set in Anton itself — Retro's component default
-              leaking, 12.07 = 16 × 0.7547 — so its label is taken at that
-              size undivided: `faced` divides out a face that is not there. */}
-          {/* Editorial's is its Scheme 4 node at all three widths — fill
-              `sem/bg`, label and disc `text/1`, arrow `sem/bg`, which Scheme 4
-              resolves to terracotta under paper — so it reads `s.onScheme[4]`,
-              the one key that holds another scheme's pair. Its paper 5 / 5
-              block (3.77 at 390) draws nothing on the paper page and is not
-              drawn. Its 390 label is the same Anton 12.07 leak, and Lime's
-              `s.labelSm` stands in: its 12 is the leak's 16 × 0.7547 to within
-              0.6%, faced to 11.6 in Gloock as every label is. */}
-          {/* Pop's is two nodes on two schemes: Scheme 3 at 1440 and 768 —
-              `sem/bg` pink under a `text/1` lime label and disc — and Scheme 4
-              at 390, blue under teal (Editorial's calendar band is the
-              precedent for a scheme picked by width). Each throws its
-              `Retro/Poster` block in its own `text/1`, which shows on the
-              white page: lime 5 / 5, and teal 3.77 at 390, the same block ×
-              the hand-scale. The 390 label is the Anton 12.07 leak, 16 ×
-              0.7547, set in Pop's label face at that size (decision 2). */}
-          <BookPill s={s} to={s.bookTo} size={pop && s.mob ? '12.07px' : s.labelSm} disc={27.6 * pk}
-                    bg={pop ? navPill.bg : ed ? s.onScheme[4].bg : grunge ? (s.mob ? s.bg : s.pillBg) : s.tx}
-                    fg={pop ? navPill.ac : ed ? s.onScheme[4].ac : grunge && s.mob ? s.ac : s.bg}
-                    style={{
-                      padding: `${pp(4.27)} ${pp(4.27)} ${pp(4.27)} ${pp(17.92)}`,
-                      gap: pp(8.53), lineHeight: 1.1,
-                      ...(grunge && s.mob ? { boxShadow: `3.77px 3.77px 0 ${s.ac}`, fontSize: '12.07px' } : null),
-                      ...(pop ? { boxShadow: `${pp(5)} ${pp(5)} 0 ${navPill.ac}` } : null),
-                    }} />
+        {pill}
       </div>
     )
 
@@ -4098,27 +4154,39 @@ function HeaderV1({ s, menu }) {
     }}>{kids}</nav>
   )
 
-  // Hamburger left, Book Now right, nothing between (header-nav ticket,
-  // 2026-11-11): no centred name, no Listen, no links capsule. The bar hides
-  // while `MenuPanel` is open above the hero.
-  const nav = (
-    // The frame floats its nav 30px from the frame's own top, well above the
-    // 144px inset the spread starts at — and the root's padding is the only
-    // thing standing there for us, so the bar rises out of it rather than
-    // sitting on it. `padY` is a string, so this reads 38 − 80 = −42 on the
-    // 1180 canvas. The two narrow masters float it at 20 + their own 16 / 10 of
-    // padding, which is 36 at 768 — the same 38 within rounding — and 18 at
-    // 390, where the whole bar sits much higher up the page.
+  // Below desktop, and where the desktop fit refuses: hamburger left, Book Now
+  // right, nothing between (header-nav ticket, 2026-11-11), hidden while
+  // `MenuPanel` is open above the hero. Desktop draws `CentredBar`.
+  //
+  // The frame floats its nav 30px from the frame's own top, well above the
+  // 144px inset the spread starts at — and the root's padding is the only
+  // thing standing there for us, so the bar rises out of it rather than
+  // sitting on it. `padY` is a string, so this reads 38 − 80 = −42 on the
+  // 1180 canvas. The two narrow masters float it at 20 + their own 16 / 10 of
+  // padding, which is 36 at 768 — the same 38 within rounding — and 18 at
+  // 390, where the whole bar sits much higher up the page.
+  const marginTop = `calc(${s.mob ? '18px' : '38px'} - ${s.padY})`
+  // 768 takes BookPill's own tablet scale; 390's master draws it at × 0.75 of
+  // that, where the `small` scale — cut for the *layout-1* 390 header — is
+  // × 0.62, so only the disc has to be named.
+  const pill = (
+    <BookPill s={s} to={s.bookTo} glyph="arrow"
+              size={tab ? '16px' : undefined} disc={s.mob ? 21 : undefined} />
+  )
+  // The row keeps the menu-button bar's own height (33.5), so the spread stands
+  // where it stood.
+  const nav = s.navBar?.inline ? (
+    <CentredBar s={s} bar={s.navBar} name={s.brand} pill={pill} spacers gap="13px" pillGap="10px"
+                capsule={{ background: s.bg, border: `1px solid ${olive}`, borderRadius: '999px', padding: '7px 15px' }}
+                linkInk={s.ac} nameInk={ink} listenStyle={labelStyle(s, '13px', { color: ink, fontWeight: 400 })}
+                style={{ width: '100%', marginTop, minHeight: '33.5px' }} />
+  ) : (
     <div style={row(nar ? '16px' : '13px', {
-      width: '100%', marginTop: `calc(${s.mob ? '18px' : '38px'} - ${s.padY})`,
+      width: '100%', marginTop,
       justifyContent: 'space-between', ...(menu?.open ? { display: 'none' } : null),
     })}>
       {navCapsule(<NavMenu s={s} color={ink} menu={menu} />)}
-      {/* 768 takes BookPill's own tablet scale; 390's master draws it at
-          × 0.75 of that, where the `small` scale — cut for the *layout-1*
-          390 header — is × 0.62, so only the disc has to be named. */}
-      <BookPill s={s} to={s.bookTo} glyph="arrow"
-                size={tab ? '16px' : undefined} disc={s.mob ? 21 : undefined} />
+      {pill}
     </div>
   )
 
@@ -4398,43 +4466,55 @@ function HeaderV2({ s, menu }) {
     // `stroke/1`, the links its lime `text/1` — Lime's own keys under the
     // seat. The name and Listen are `text/3`, white; the burger's bars
     // `text/2`, the seat's pink `s.tx`.
-    // Hamburger in its capsule on the left, the pill on the right, nothing
-    // between (header-nav ticket, 2026-11-11): no links capsule, no centred
-    // name, no Listen, at every width. The links are `MenuPanel`'s, above the
-    // hero, and this bar hides while that is open.
+    // Below desktop, and where the desktop fit refuses: the hamburger in its
+    // capsule on the left, the pill on the right, nothing between (header-nav
+    // ticket, 2026-11-11). The links are `MenuPanel`'s, above the hero, and
+    // this bar hides while that is open. Desktop draws `CentredBar`.
     const capsule = {
       background: ed ? s.onScheme[5].bg : grunge ? s.box1 : s.bg,
       boxShadow: ring('1px', ed || pop ? s.onScheme[1].stroke1 : grunge ? s.stroke2 : s.stroke1),
       padding: `${u(8)} ${u(18)}`,
     }
-    const nav = (
+    // Scheme 3's pill is BookPill's Lime defaults — lime, lettered and
+    // disced in `sem/bg` round a lime arrow — at the frame's small box,
+    // which is the same 34.93 at all three widths (only Label/SM ramps),
+    // so the bio's layout-2 recipe and not HeaderV1's hand-shrunk one.
+    // Grunge's is its Scheme 1 `active` pair: red under the mode's
+    // leaked `#15180F` (`sem/active/text`, `pillFg`), which is followed;
+    // its `#0E0E0E` disc takes the label's ink, BookPill's own rule.
+    // Editorial's is Scheme 5's: blush `sem/bg` lettered and disced in
+    // its ink `text/1`, round a blush arrow — the same box at all three
+    // widths, 139.32 / 124.32 / 119.32 with its label. Pop's is the
+    // seat's own violet `sem/bg` on the violet card, lettered and
+    // disced in its lime `text/1` round a violet arrow, with no block:
+    // the frame outlines it with nothing, and so does this.
+    const pill = (
+      <BookPill s={s} to={s.bookTo} size={s.labelSm} disc={27.6 * z}
+                bg={pop ? s.bg : ed ? s.onScheme[5].bg : undefined}
+                fg={pop ? s.ac : ed ? s.onScheme[5].ac : grunge ? s.pillFg : undefined}
+                style={{
+                  padding: `${u(4.27)} ${u(4.27)} ${u(4.27)} ${u(17.92)}`,
+                  gap: u(8.53), lineHeight: 1.1,
+                }} />
+    )
+    const bar = { width: '100%', padding: `${s.mob ? '10px' : u(16)} 0` }
+    // Grunge's name is two-tone (`brand`) and its links are `text/1`; Editorial's
+    // links are Scheme 5's ink. Pop's name and Listen are `text/3`, white. The
+    // row keeps the menu-button bar's own height (56.82).
+    const nav = s.navBar?.inline ? (
+      <CentredBar s={s} bar={s.navBar} name={brand()} pill={pill} gap={u(16)} pillGap={u(12)}
+                  capsule={{ ...capsule, borderRadius: u(18) }} linkInk={ed ? s.onScheme[5].ac : grunge ? s.tx : s.ac}
+                  nameInk={pop ? s.text3 : s.tx}
+                  listenStyle={labelStyle(s, s.labelSm, { color: pop ? s.text3 : s.tx, fontWeight: 400 })}
+                  style={{ ...bar, minHeight: '56.82px' }} />
+    ) : (
       <div style={row(u(16), {
-        width: '100%', padding: `${s.mob ? '10px' : u(16)} 0`,
-        justifyContent: 'space-between', visibility: menu?.open ? 'hidden' : undefined,
+        ...bar, justifyContent: 'space-between', visibility: menu?.open ? 'hidden' : undefined,
       })}>
         <span style={{ ...capsule, borderRadius: s.btnR, display: 'flex', flex: 'none' }}>
           <NavMenu s={s} color={s.tx} menu={menu} />
         </span>
-          {/* Scheme 3's pill is BookPill's Lime defaults — lime, lettered and
-              disced in `sem/bg` round a lime arrow — at the frame's small box,
-              which is the same 34.93 at all three widths (only Label/SM ramps),
-              so the bio's layout-2 recipe and not HeaderV1's hand-shrunk one.
-              Grunge's is its Scheme 1 `active` pair: red under the mode's
-              leaked `#15180F` (`sem/active/text`, `pillFg`), which is followed;
-              its `#0E0E0E` disc takes the label's ink, BookPill's own rule.
-              Editorial's is Scheme 5's: blush `sem/bg` lettered and disced in
-              its ink `text/1`, round a blush arrow — the same box at all three
-              widths, 139.32 / 124.32 / 119.32 with its label. Pop's is the
-              seat's own violet `sem/bg` on the violet card, lettered and
-              disced in its lime `text/1` round a violet arrow, with no block:
-              the frame outlines it with nothing, and so does this. */}
-          <BookPill s={s} to={s.bookTo} size={s.labelSm} disc={27.6 * z}
-                    bg={pop ? s.bg : ed ? s.onScheme[5].bg : undefined}
-                    fg={pop ? s.ac : ed ? s.onScheme[5].ac : grunge ? s.pillFg : undefined}
-                    style={{
-                      padding: `${u(4.27)} ${u(4.27)} ${u(4.27)} ${u(17.92)}`,
-                      gap: u(8.53), lineHeight: 1.1,
-                    }} />
+        {pill}
       </div>
     )
 
@@ -4688,37 +4768,45 @@ function HeaderV2({ s, menu }) {
     chip: desk ? u(12) : '11px',                      // the polaroid's sub
   }
 
-  // The burger in its bordered capsule on the left, the pill on the right
-  // (header-nav ticket, 2026-11-11): no links, no centred name, no Listen, at
-  // every width. The links are `MenuPanel`'s, above the hero; this bar hides
-  // while it is open.
+  // Below desktop, and where the desktop fit refuses: the burger in its
+  // bordered capsule on the left, the pill on the right (header-nav ticket,
+  // 2026-11-11). The links are `MenuPanel`'s, above the hero; this bar hides
+  // while it is open. Desktop draws `CentredBar`, in the same capsule.
+  const capsuleBox = {
+    // This rule is *not* inside its padding, where the card's 5px one is: the
+    // 1440 render puts the pill's outer edge at 51.5 against a content top of
+    // 52 and its height at 35.5 against a 33.6 inset box. Two nodes, two
+    // stroke alignments — measure the box rather than carrying the rule down.
+    background: mustard, border: `${u(1)} solid ${olive}`, borderRadius: '999px',
+    padding: `${u(8)} ${u(18)}`, minWidth: 0,
+    ...row(u(18), { flexWrap: 'wrap', alignItems: 'flex-start' }),
+  }
   const capsule = (
-    <nav style={{
-      // This rule is *not* inside its padding, where the card's 5px one is: the
-      // 1440 render puts the pill's outer edge at 51.5 against a content top of
-      // 52 and its height at 35.5 against a 33.6 inset box. Two nodes, two
-      // stroke alignments — measure the box rather than carrying the rule down.
-      background: mustard, border: `${u(1)} solid ${olive}`, borderRadius: '999px',
-      padding: `${u(8)} ${u(18)}`, minWidth: 0,
-      ...row(u(18), { flexWrap: 'wrap', alignItems: 'flex-start' }),
-    }}>
+    <nav style={capsuleBox}>
       <NavMenu s={s} color={cream} menu={menu} />
     </nav>
   )
 
-  const nav = (
+  // The frame's pill is BookPill's own full-scale box at all three widths —
+  // 4.267/17.921 padding, a 27.6 disc — which is the `full` scale to within a
+  // rounding, so only 390 has to opt back up to it (the pricing and calendar
+  // frames' case). Desktop takes `mid`, which is that box × 0.82. Its label is
+  // `size/label-sm`, where the automatic pick would draw 20px at 768 against
+  // the master's 13.
+  const pill = <BookPill s={s} to={s.bookTo} glyph="arrow" full={s.mob} size={T.labelSm} />
+  const barBox = { width: '100%', padding: `${desk || tab ? u(16) : '10px'} 0`, position: 'relative' }
+  // The row keeps the menu-button bar's own height (58.82).
+  const nav = s.navBar?.inline ? (
+    <CentredBar s={s} bar={s.navBar} name={s.brand} pill={pill} spacers gap={u(16)} pillGap={u(12)}
+                capsule={capsuleBox} linkInk={s.ac} nameInk={cream}
+                listenStyle={labelStyle(s, T.labelSm, { color: cream, fontWeight: 400 })}
+                style={{ ...barBox, minHeight: '58.82px' }} />
+  ) : (
     <div style={row(u(16), {
-      width: '100%', padding: `${desk || tab ? u(16) : '10px'} 0`, position: 'relative',
-      justifyContent: 'space-between', visibility: menu?.open ? 'hidden' : undefined,
+      ...barBox, justifyContent: 'space-between', visibility: menu?.open ? 'hidden' : undefined,
     })}>
       <div style={row(0, { flex: 'none' })}>{capsule}</div>
-        {/* The frame's pill is BookPill's own full-scale box at all three widths
-            — 4.267/17.921 padding, a 27.6 disc — which is the `full` scale to
-            within a rounding, so only 390 has to opt back up to it (the pricing
-            and calendar frames' case). Desktop takes `mid`, which is that box
-            × 0.82. Its label is `size/label-sm`, where the automatic pick would
-            draw 20px at 768 against the master's 13. */}
-        <BookPill s={s} to={s.bookTo} glyph="arrow" full={s.mob} size={T.labelSm} />
+      {pill}
     </div>
   )
 

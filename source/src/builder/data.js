@@ -1341,19 +1341,13 @@ export const firstPresent = (prefs, navSections) =>
 export const minimalNav = (navSections) =>
   NAV_MINIMAL.map(([label, prefs]) => ({ label, to: firstPresent(prefs, navSections) }))
 
-// The header's navigation mode when the artist has not chosen one (JP-039,
-// reopened; user call, 2026-09-23). Layouts 2 and 3 of Retro, Lime and Grunge
-// draw Music / Gigs / About at every width (986:11848, 984:34438,
-// 984:10740, 977:22532), so there the seeded header is Minimal and its frame's
-// picture — at 768 the three fit the bar where the seeded nine fold to the
-// burger. Everywhere else it follows the sections. `d` is the design index,
-// `arch % designCount`. A stored value always wins, so a header moved back
-// to layout 1 returns to its sections unless the artist picked Minimal.
-// Editorial's layouts 2 and 3 draw the three too (964:64599, 986:15658;
-// 964:68718, 984:16812), so it joins them. Pop's layout 2 does (964:64561,
-// 986:17563), so it joins at `d === 1`, and its layout 3 does (964:68751,
-// 984:15356), so at `d === 2` too.
-export const navModeDefault = () => 'sections'
+// The header's navigation mode when the artist has not chosen one: Minimal at layouts 2 and 3, whose frames draw Music / Gigs /
+// About (JP-039, user call, 2026-09-23; Pop's own frames draw it too), and *Follow my sections* everywhere else. The header-nav
+// ticket made it 'sections' everywhere (2026-11-11); the desktop bar's return brought Minimal back, now on all nine templates
+// (plans/sticky-nav.md, phase 2). `d` is the design index, `arch % designCount`. It sets what a bar that draws links prints
+// (`vm.barLinks`) and what the panel's *Menu style* select shows; the menu button's list follows a *stored* value alone
+// (`vm.navLinks`). A stored value always wins.
+export const navModeDefault = (_themeName, d) => (d === 1 || d === 2 ? 'minimal' : 'sections')
 
 // Bebas Neue's advance widths in em, capitals only — Lime's label face, which
 // sets every nav label in caps — read off the loaded face with canvas
@@ -1405,7 +1399,8 @@ export const antonEms = (text, track = 0.02) =>
 const NAV_BAR_GAP_MIN = 14.76   // the tightest the links stand: the newer four's 18 frame px
 const BEYOND_LATIN = /(?![\u0000-\u024F\u2000-\u206F])\p{L}/gu
 const barRun = (face) => (text) => {
-  const plain = String(text).normalize('NFD').replace(/\p{M}/gu, '')
+  // A `…` (a clamped name ends in one) is wider than the tables' fallback advance: it counts as its three dots.
+  const plain = String(text).normalize('NFD').replace(/\p{M}/gu, '').replace(/\u2026/g, '...')
   return face(plain.replace(BEYOND_LATIN, '')) + (plain.match(BEYOND_LATIN)?.length ?? 0) * 0.86
 }
 export function classicNavFit({ theme, design, pageW, face, name, links, cta, labelLg, labelMd, labelSm, list }) {
@@ -1451,6 +1446,66 @@ export function classicNavFit({ theme, design, pageW, face, name, links, cta, la
     },
     // Retro's rule after the name takes what the row leaves over, up to the frame's 123.
     rule: retro ? `clamp(0px, calc(100cqi - ${px(fixed + pill + one * nameSize + (n ? labels * max + gap * (n - 1) : 0))}), 123px)` : null,
+  }
+}
+
+// The desktop bar of header layouts 2 and 3, classic five (plans/sticky-nav.md, phase 2): the links in a capsule, the name
+// centred, then Listen and Book Now. The same order of giving way as `classicNavFit`: the links shrink from the frames' size
+// (their gaps are already the frames' tightest), then the name shrinks or takes two lines inside the pill's height, then two
+// lines ending in `…`, then `inline: false`, which is the menu button and Book Now. CSS does the first two against the row
+// (`100cqi`); the last two are decided here against the page's width. `margin` is what the page keeps from the row at each
+// layout (its padding, and the narrower nav box Grunge, Editorial and Pop draw at layout 2), `box` the fixed widths: the
+// capsule's padding, the row's gaps, the gap beside Listen, and the pill less its label.
+const CENTRED_BAR = {
+  Retro: { margin: [91.81, 85.03], capsule: [32, 31.52], gaps: [52, 52.48], listenGap: [10, 9.84], pill: [48.5, 48.5] },
+  Lime: { margin: [91.81, 85.25] },
+  Grunge: { margin: [216.44, 85.25] },
+  Editorial: { margin: [216.44, 85.25] },
+  Pop: { margin: [150.84, 85.25] },
+}
+const CENTRED_BOX = { capsule: [29.52, 29.52], gaps: [26.24, 26.24], listenGap: [9.84, 9.84], pill: [47.82, 47.82] }
+export function centredNavFit({ theme, design, pageW, face, name, links, listen, cta, labelLg, labelMd, labelSm }) {
+  const run = barRun(face)
+  const l = design - 1             // 0 for layout 2, 1 for layout 3
+  const retro = theme === 'Retro'
+  const box = { ...CENTRED_BOX, ...CENTRED_BAR[theme] }
+  // Retro draws each layout at its frame's own numbers, not the theme's tokens: 13 and 20 at layout 2, 13.12 and 19.68 at 3.
+  const small = retro ? [13, 13.12][l] : parseFloat(labelSm)
+  const max = theme === 'Grunge' && l === 1 ? parseFloat(labelMd) : small
+  const floor = 12
+  const nameSize = retro ? [20, 19.68][l] : parseFloat(labelLg)
+  const ctaSize = retro && l === 0 ? parseFloat(labelMd) : small
+  // Lime's capsule gaps its links in ems of their type; the others a fixed 18 frame px (Retro's layout 2, 15 as drawn).
+  const em = theme === 'Lime' ? 23 / 24 : 0
+  const gap = em ? 0 : retro && l === 0 ? 15 : 14.76
+  const n = links.length
+  const ems = links.reduce((w, label) => w + run(label), 0) * 1.01 + Math.max(0, n - 1) * em
+  const gapsW = Math.max(0, n - 1) * gap
+  const capsule = n ? box.capsule[l] + gapsW : 0
+  const word = String(listen).trim()
+  // Everything on the row but the links' type and the name.
+  const rest = capsule + box.gaps[l] + box.pill[l] + run(cta) * ctaSize + (word ? box.listenGap[l] + run(word) * small : 0)
+  const taken = rest + (n ? ems * floor : 0)
+  const room = Math.min(pageW || 1180, 1180) - box.margin[l] - taken
+  const words = String(name).split(/\s+/).filter(Boolean)
+  const one = run(name) * 1.01
+  const two = (words.length < 2 ? run(name) : Math.min(...words.slice(1).map((_, i) =>
+    Math.max(run(words.slice(0, i + 1).join(' ')), run(words.slice(i + 1).join(' ')))))) * 1.01
+  const stem = run([...String(name)].slice(0, 4).join('')) + 1   // four letters and the `…`
+  const least = Math.min(one, stem) * floor
+  const px = (v) => `${+v.toFixed(2)}px`
+  const size = n ? `clamp(${floor}px, calc((100cqi - ${px(rest + one * nameSize)}) / ${+ems.toFixed(3)}), ${px(max)})` : px(max)
+  return {
+    inline: room >= least,
+    nameSize: px(nameSize),
+    size, gap: em ? `${+em.toFixed(4)}em` : px(gap),
+    // The links' cell is never narrower than their one row (the name slides off centre first), nor wider than the row can spare.
+    cell: n ? `min(calc(${+ems.toFixed(3)} * ${size} + ${px(capsule)}), calc(100cqi - ${px(rest - capsule + least)}))` : '0px',
+    listen: !!word,
+    fit: {
+      cut: two * floor > room, room: `(100cqi - ${px(taken)})`, one: +one.toFixed(3), two: +two.toFixed(3),
+      cap: '13px', floor: `${floor}px`,
+    },
   }
 }
 
@@ -4175,8 +4230,14 @@ export const FIELDS = {
     // Named `cta2` on the bio's own content too, which FIELDS.bio.cta2 edits
     // (JP-082): bio layout 4's Listen prints that, not this (JP-059's census).
     // `in` speaks for the header.
+    // The classic five draw it beside Book Now in the desktop bar of layouts 2 and 3, and Retro's layout 5 at every width.
+    // Emptied, the bar draws no link. The other four templates' bars at those layouts are plans/sticky-nav.md's phase 3.
     { k: 'cta2',      l: 'Secondary button', d: 'Listen',
-      in: { Retro: [4], '*': [] }, chars: 14 },
+      in: { Retro: [1, 2, 4], Lime: [1, 2], Grunge: [1, 2], Editorial: [1, 2], Pop: [1, 2], '*': [] }, chars: 14,
+      hint: {
+        Retro: 'The link to your music: beside Book Now on a desktop at layouts 2 and 3, and in the top bar of layout 5.',
+        '*': 'The link to your music beside Book Now in the top bar, on a desktop. Left empty, it is not drawn.',
+      } },
     // The chips are the header's the way Kicker and Location are (JP-037,
     // headerIdentity): the bio prints the same list and honours the same
     // Show / Hide. An emptied list hides the row, as Hide does. The bio's
@@ -4251,7 +4312,9 @@ export const FIELDS = {
     { k: 'navMode',   l: 'Menu style', type: 'select', d: 'sections', opts: [
       { v: 'sections', l: 'Follow my sections' },
       { v: 'minimal',  l: 'Minimal (Music · Gigs · About)' },
-    ] },
+    ],
+      hint: 'The links in the top bar on a desktop; layouts 2 and 3 start on Minimal. The menu button’s list shows every section '
+        + 'until you choose a style here.' },
     { k: 'align',     l: 'Page alignment',        type: 'select', d: 'left', in: { Retro: [0], Lime: [0], Grunge: [0], Editorial: [0], Pop: [0], Lattice: [0], Paperback: [], Headliner: [], Backline: [] }, opts: [
       { v: 'left',   l: 'Left' },
       { v: 'centre', l: 'Centre' },
