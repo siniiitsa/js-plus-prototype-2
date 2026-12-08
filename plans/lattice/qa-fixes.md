@@ -27,7 +27,7 @@ ruling of 27.11 that the design comes before the earlier client subtasks (`1amvu
 - **The gallery's `· Club night` gets a new caption field** for the resting photo's slot alone (session 2 has the rule).
 - **The role stays `DJ · Live Act`** (Headliner's user call): the form frame's `DJ · Live Band` comes from the same field.
 - **The bio's foot keeps `Manchester, UK`**: one header `location` feeds the hero line (`MANCHESTER, UK`, JP-239), the
-  bio's vertical rail (the same) and the foot, where the frame alone drops `, UK`.
+  bio's vertical rail (the same) and the foot, where the frame alone drops `, UK`. *[Reversed 2026-12-08, user call: the foot prints the town (*Retest*, below).]*
 - **JP-248 reverses the recorded JP-089 answer** (no chip lit at rest) for Lattice, as Backline's, Headliner's and
   Paperback's did.
 
@@ -41,7 +41,7 @@ this plan and its row in `plans/README.md`. One commit or more per session. Push
 
 | Ticket | What | Kind | Session |
 |---|---|---|---|
-| JP-249 | Default texts: map dot, `/ event`, form placeholders, curly quotes, footer `Shows` (role and bio foot: not changed) | Seeds | 1 |
+| JP-249 | Default texts: map dot, `/ event`, form placeholders, curly quotes, footer `Shows` (role and bio foot: not changed; the foot reversed 2026-12-08) | Seeds | 1 |
 | JP-248 | Pricing: `Solo` lit at rest | Rest state | 1 |
 | JP-245 | Media rests on track 02, clock and progress | Rest state | 2 |
 | JP-246 | Gallery rests on `IMG_02 · Club night` | Rest state + caption | 2 |
@@ -96,7 +96,7 @@ this plan and its row in `plans/README.md`. One commit or more per session. Push
 | Review quotes | curly `“ ”` | `quotesSeed` (`QUOTES_BACKLINE`). Re-check line counts and the quote's fit (`quotes[].wordEms`) |
 | `Shows` | `Shows/Coverage` → `Shows` | `themedNavLabel` and `footerLinksSeed` (generalise `FOOTER_LINKS_HEADLINER`). Moves the Lattice header menu on every layout |
 | Role `DJ · Live Band` | **not changed** | reply only |
-| Bio foot without `, UK` | **not changed** | reply only |
+| Bio foot without `, UK` | **not changed** *[reversed 2026-12-08]* | reply only |
 
 **JP-248:** widen `tiersSeed` (`TIERS_BACKLINE`) and `vm.tierRest` to Lattice's layout 1. Check `LatticePricing` reads the
 resting tab, the lit tab is the frame's teal, a second press clears it, the cards keep their seats, and the longer tag
@@ -118,7 +118,7 @@ testimonials `1:1222` · `1:9851` · `1:10821`, footer `1:1251` · `1:9880` · `
   unchanged; the width table already carries both marks.
 - **JP-249, `Shows`.** `themedNavLabel` names Lattice, and the footer seeds `FOOTER_LINKS_LATTICE`. The menu says `Shows`
   (to `#map`) on all four Lattice header layouts.
-- **JP-249, not changed** (reply only): the role `DJ · Live Band` and the bio foot without `, UK`.
+- **JP-249, not changed** (reply only): the role `DJ · Live Band` and the bio foot without `, UK`. *[The foot reversed 2026-12-08.]*
 - **JP-248.** `tiersSeed` and `vm.tierRest` cover Lattice's layout 1. At rest *Solo* is lit (teal under `#111`) over all
   three cards, canvas and live; a press on it clears it and it stays cleared; *Trio* filters to two cards that keep
   their numbers and grounds; a list where one package lacks `Solo` rests on none. `LatticePricing` needed no code.
@@ -620,7 +620,7 @@ Open for the user:
 | JP-246 | Fixed for the sample photos. The caption is a new field, *Opening photo caption*; it goes if the photo is replaced, unless you typed your own. The counter shows the photos on the page (02 — 07), not the frame's 15. |
 | JP-247 | Fixed: a per-gig *Sold out* setting, on for the first sample gig. |
 | JP-248 | Fixed for the sample packages: *Solo* is lit at rest. |
-| JP-249 | Fixed: the map label (it follows the map's town, with no box of its own), "/ event", the form placeholders, curly quotes and *Shows* in the footer and menu. Not changed: the role stays *DJ · Live Act* (the form frame says *Live Band*, and one field feeds both), and the bio's foot keeps ", UK" (the same location field feeds the header). |
+| JP-249 | Fixed: the map label (it follows the map's town, with no box of its own), "/ event", the form placeholders, curly quotes and *Shows* in the footer and menu. Not changed: the role stays *DJ · Live Act* (the form frame says *Live Band*, and one field feeds both), and the bio's foot keeps ", UK" (the same location field feeds the header). *[The foot reversed 2026-12-08.]* |
 
 **Where the build differs from the frames, beyond the above**
 - Media: row 02's thumbnail uses the same picture as the player's cover, as the frame's cover does, so rows 01–03 show
@@ -652,3 +652,38 @@ Open for the user:
 All of this is Lattice layout 1 only, with three exceptions: the footer has one design (its part of JP-249), *Shows*
 reads in the menu on every Lattice header layout, and JP-245 and JP-246 moved sample pictures, which the media and
 gallery layouts 2–4 also show.
+
+## Retest, 2026-12-08
+
+QA retested build `9ae3ea8` and reported eight tickets as partly fixed, across Backline, Paperback and Lattice.
+Branch `lattice-bio-town`, off `main` at `2cc864f`.
+
+**User calls**
+- The 1440 headers **keep all nine links** (JP-193, 230, 237).
+- 390 **keeps Book Now** (JP-231, 238).
+- Lattice's bio foot prints **the town only** (JP-249). This replaces the planning assumption above (*The bio's foot
+  keeps `Manchester, UK`*), which was never asked.
+- The form's `Live band` (JP-228, 249) and the player at rest (JP-245) are **still waiting on the BA**.
+
+**Done:** `vm.roleLine` is overridden for Lattice's layout-1 bio (`townOf`), with a Location hint and the `TOWN_SEATS`
+row. The root `index.html` is rebuilt.
+
+**Checks:** build passes. Digest of the bio, nine templates, 108 renders against `2cc864f`: three differ, Lattice's
+layout 1 at each width. `limits.mjs bio --themes=5 --designs=0 --check` 0 failing (Location stays 19), `--seeds` 0
+over. `inline-probe` and `focus-probe --prime` on the bio (1440, 768): PASS. Live renders at three widths: seeded,
+emptied, no comma and `, UK` read right, the rail keeps the whole value. The built file's Preview shows the new line.
+The rule above the foot is solid 1px ink, as in the 1440 frame (`1:386`, compared by eye); the faint one in QA's screenshot
+is not what the page draws here.
+
+### QA reply
+
+| Ticket | Reply |
+|---|---|
+| JP-193 | By design (product owner's call, confirmed 08.12): nine links, one per section on the page, where the frame draws six. A cut section would have no link in the desktop header. |
+| JP-230 | By design (confirmed 08.12): nine pills, one per section, where the frame draws five, for the same reason. |
+| JP-237 | By design (confirmed 08.12): nine links, where the frame draws eight, for the same reason. |
+| JP-231 | By design (confirmed 08.12): Book now stays at 390. It is the phone header's booking button without opening the menu. |
+| JP-238 | By design (confirmed 08.12): Book Now stays at 390, for the same reason. |
+| JP-228 | Waiting on the BA: the form frame says *Live band*, other frames say *Live act*, and one field feeds them all. Which word? |
+| JP-245 | Waiting on the BA: *Night Rain* is not in the frame's own track list, and nothing has played on a freshly published page. Should it still show the frame's title, time and progress? |
+| JP-249 | Bio foot fixed: it prints the town. The form role waits on the BA, as JP-228. |

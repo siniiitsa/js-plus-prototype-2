@@ -1032,6 +1032,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const town = townOf(vm.location)
     vm.paperRole = act || town ? { act, town } : null
   }
+  // Lattice's layout-1 bio foot too (JP-249, QA retest, user call, 2026-12-08): `DJ · Live Act · Manchester`, its frames'
+  // line, where the vertical rail beside the portrait keeps the whole Location.
+  if (cat === 'bio' && d === 0 && T.name === 'Lattice') {
+    vm.roleLine = [vm.kicker, townOf(vm.location)].filter(Boolean).join(' · ')
+  }
   vm.testiRing = cat === 'testimonials' ? frameWords(RING_BACKLINE) : null
   // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
@@ -7162,8 +7167,8 @@ function findFieldNode(root, text, key) {
   for (const { sq } of all) if (stemOk(sq)) best = Math.max(best, sq.length)
   const clamped = best ? pickBy((sq) => sq.length === best && stemOk(sq)) : null
   if (clamped || key !== 'location') return clamped
-  // Backline's calendar ticket and Paperback's bio line print the town alone (`townOf`, JP-187 · JP-228), so a Location
-  // with a comma is looked for as its town.
+  // Backline's calendar ticket, Paperback's bio line and Lattice's bio foot print the town alone (`townOf`, JP-187 ·
+  // JP-228 · JP-249), so a Location with a comma that no node prints whole is looked for as its town.
   const town = townOf(text)
   return town && town !== String(text).trim() ? findFieldNode(root, town, key) : null
 }

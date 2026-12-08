@@ -696,7 +696,7 @@ Lattice at design 0). Every number is the frame's (desktop x 0.82 through `u`; 7
   frame's 189.5 top and 469 for the line at 657 tall. An emptied town drops the text; the square and line keep their seats.
 - **About column**: `About` (12 mono caps) and the paragraph (16 Archivo, line 1.2, `pre-line`) 16 apart at 1440 and 768 and 6 apart at
   390, where the frame leaves 9.96 empty under the paragraph (kept as a gap), and a foot of a 1px rule, 14 down, the `roleLine` (`DJ · LIVE
-  ACT · MANCHESTER, UK`) in 12 mono caps, 33 tall, pinned to the column's foot at 1440 and 768.
+  ACT · MANCHESTER, UK`) in 12 mono caps, 33 tall, pinned to the column's foot at 1440 and 768. *[Reversed 2026-12-08: the town alone, `MANCHESTER` (JP-249 retest).]*
 - **Sizes are raw, not the ramp.** The ramp rounds the frame's 12 / 11 / 16 x 0.82 to 10 / 9 / 13 at 1440, and the paragraph then wraps
   3 lines where the frame wraps 4. The block sets `u(12)` / `u(11)` / `u(16)`. The heading is a raw 77.76 / 48 / 38 (no token: the ramp's
   `dispLg` is 95.04 at 1440, 59 at 768), `Archivo Lattice`, 500, line 1, tracking +0.004em as the header's, uppercase; its ink is

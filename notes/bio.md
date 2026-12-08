@@ -80,6 +80,7 @@ QA ticket, all five templates. User calls in the session that built it.
 - **The disc is desktop alone** (the narrow masters clip it away), a white mask in `mix-blend-mode: difference`. So `badgeMode: hidden` changes nothing at 768 and 390; `badgeOptsFor` offers Visible / Hidden.
 - **The dot field is the root's own `background-image`** (`vm.bioDots`), never a node: `scripts/limits.mjs` counts a `url()` background as a picture and read a long paragraph entering its box as an overlap (`para1` came back 237 at 768 until it moved).
 - Caps: `IDENTITY_CHARS.bio.location` `Lattice: [19, 34, 15]` (the vertical rail is the tightest), `kicker` 20 off `'*'`, `para1` 390 holds (open at 400).
+- **The foot's role line prints the town alone** (JP-249, QA retest, user call, 2026-12-08): `DJ · Live Act · Manchester`, the Location up to its first comma (`townOf`), as the frames have it. `sectionVm` overrides `vm.roleLine` for this bio at design 0 only. The vertical rail keeps the whole Location, so the cap above did not move. `limits.mjs`'s `TOWN_SEATS` names the seat.
 
 ### Lattice · layout 1 · `KM bio` and the numbered line (JP-241, 2026-12-03)
 

@@ -4088,6 +4088,7 @@ export const FIELDS = {
       in: { Retro: [5], Lattice: [0], Paperback: [0], Headliner: [0], Backline: [0], '*': [] },
       chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Paperback: [53], Headliner: [35], Backline: [31] },
       hint: { '*': 'Where you are based.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.',
+        Lattice: 'Where you are based. Layout 1’s bio foot prints the part before the first comma.',
         Paperback: 'Where you are based. Layout 1’s bio prints the part before the first comma.' } },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
@@ -5526,8 +5527,8 @@ export const copyrightOf = (name) => `© 2026 ${name}`
 export const formHeading3 = (name) => `Book ${name} for\nyour event`
 
 // The town alone: the header's Location up to its first comma (JP-187, QA round 4, user call, 2026-12-04). Backline's
-// layout-1 calendar ticket and Paperback's layout-1 bio line (JP-228) print `Manchester` where the field reads
-// `Manchester, UK`; every other seat prints it whole.
+// layout-1 calendar ticket, Paperback's layout-1 bio line (JP-228) and Lattice's layout-1 bio foot (JP-249, user call,
+// 2026-12-08) print `Manchester` where the field reads `Manchester, UK`; every other seat prints it whole.
 export const townOf = (location) => String(location ?? '').split(',')[0].trim()
 
 // F1 — the artist's role and home town, as the header's Kicker and Location

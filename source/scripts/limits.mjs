@@ -350,9 +350,10 @@ function twinsOf(p, themeName, design) {
   }
   return out
 }
-// A seat that prints the part before the first comma: Backline's calendar ticket and its town (JP-187), and Paperback's
-// bio line (JP-228). Its samples are read without commas, or the text past one would be missing from the seat.
-const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0] } }
+// A seat that prints the part before the first comma: Backline's calendar ticket and its town (JP-187), Paperback's
+// bio line (JP-228) and Lattice's bio foot (JP-249). Its samples are read without commas, or the text past one would be
+// missing from the seat.
+const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0], Lattice: [0] } }
 const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
 // The value at length n: the text, a list whose item 0 is the text, or a list
 // of n items cut from the seed's own (cycled).
