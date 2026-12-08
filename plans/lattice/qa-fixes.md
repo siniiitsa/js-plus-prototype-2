@@ -687,3 +687,15 @@ is not what the page draws here.
 | JP-228 | Waiting on the BA: the form frame says *Live band*, other frames say *Live act*, and one field feeds them all. Which word? |
 | JP-245 | Waiting on the BA: *Night Rain* is not in the frame's own track list, and nothing has played on a freshly published page. Should it still show the frame's title, time and progress? |
 | JP-249 | Bio foot fixed: it prints the town. The form role waits on the BA, as JP-228. |
+
+### Second retest, 2026-12-08
+
+QA answered the table above and reported no new defect.
+- **Confirmed:** JP-249's bio foot at 1440, 768 and 390, including the Location checks (a longer value with a comma, a
+  town alone, empty).
+- **Unchanged:** QA still lists JP-193, 230, 231, 237 and 238 as not fixed, quoting the *By design* replies. The user
+  calls stand.
+- **Still waiting on the BA** (no answer as of 2026-12-08): the form's `Live band` (JP-228, 249) and the player at rest
+  (JP-245).
+
+No source change and no rebuild.
