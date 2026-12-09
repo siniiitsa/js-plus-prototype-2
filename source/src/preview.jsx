@@ -6,7 +6,7 @@
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { sectionVm } from './builder/EncoreBuilder.jsx'
-import EncoreSection from './builder/EncoreSection.jsx'
+import EncoreSection, { StuckBar } from './builder/EncoreSection.jsx'
 import { EXAMPLE_PAGE, navSectionsOf, pageTiers, pageEmail } from './builder/data.js'
 
 // A hand copy of EncoreBuilder's SIZES + RAMP + RAMP_REST + WIDE. Theme ramps
@@ -270,6 +270,8 @@ const s = sectionVm({
 
 createRoot(document.getElementById('root')).render(
   <div style={{ width: column ? s.contentW : q.get('fw') ? `${q.get('fw')}px` : Z[device].canvasW, margin: '0 auto' }}>
+    {/* &stuck=1 (or =open, its drop-down) stands the header's pinned bar over the section, shown. */}
+    {q.get('stuck') && s.stuck && <StuckBar s={s} menu={{ open: q.get('stuck') === 'open', toggle: () => {}, close: () => {} }} />}
     <EncoreSection s={s} />
   </div>,
 )

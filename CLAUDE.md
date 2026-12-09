@@ -13,7 +13,7 @@ when asked.
 
 All source lives in **`source/`**. Two files at the repo root are *not* source:
 
-- **`index.html`** (~16.4 MB — most of it the inlined photography of all nine templates; 16,358,051 bytes after Lattice's bio foot printed the town alone, 2026-12-08, 199 more than the 16,357,852 the menu button's Tab-order fix of that day left, itself 32 more than the 16,357,820 the repertoire keyboard fix's second pass of 2026-12-07 (Lattice, Paperback, Headliner, Backline and layout 2) left, itself 800 more than the 16,357,020 its first pass left, itself 895 more than the 16,356,125 the focus ring on the enquiry and repertoire-search boxes of the same day left, itself 672 more than the 16,355,453 the header menu's keyboard fixes of that day left, itself 1,531 more than the 16,353,922 the enquiry-line fix for Paperback, Headliner and Backline of 2026-12-04 left, itself 438 more than the 16,353,484 Lattice's enquiry-line fix of the same day left, itself 78 more than the 16,353,406 the enquiry form's stale-prompt fix of the same day left, itself 606 fewer than the 16,354,012 the classic themes' enquiry-line fix of that day left, itself 210 more than the 16,353,802 Paperback's QA round 2 of the same day left, itself 6,562 more than the 16,347,240 Backline's QA round 4 of the same day left, itself 32,022 more than the 16,315,218 Lattice's QA fixes of 2026-12-03 left, itself 9,876 more than the 16,305,342 Paperback's QA round 1 merged with Headliner's and Backline's QA on `main` that day left, itself 20,182 more than the 16,285,160 Headliner's QA fixes of 2026-12-01 left, itself 4,812 fewer than the 16,289,972 Backline's QA round 3 of the same day left (the deleted `headliner-shot-2.jpg` outweighs the new code), itself 10,846 more than the 16,279,126 Backline's QA round 2 of 2026-11-30 left, itself 26,671 more than the 16,252,455 Backline's release ticket of 2026-11-27 left, itself 3,687 more than the 16,248,768 the header background fix of that day left, 1,634 more than the 16,247,134 the layout-1 repertoire pager fix left, itself 673 more than the 16,246,461 JP-172's held pager on the other eight templates left, itself 936 more than the 16,245,525 the Backline QA fixes of 2026-11-26 left, itself 841 more than the 16,244,684 JP-173 left, itself 240 more than the 16,244,444 JP-171 left, itself 32 more than the 16,244,412 Backline's tear and grain fixes left, itself 756 more than the 16,243,656 its pass left, which was +0.94 MB on the 15.31 MB the Headliner pass left, itself +0.72 MB on the 14.59 MB before it, which was +1.56 MB after the Paperback pass, on the 13.03 MB the Lattice pass left, +1.10 MB) is the generated
+- **`index.html`** (~16.4 MB — most of it the inlined photography of all nine templates; 16,379,723 bytes after the sticky-nav ticket's desktop bar and pinned bar, 2026-12-09, 21,672 more than the 16,358,051 Lattice's bio foot printed the town alone left, 2026-12-08, itself 199 more than the 16,357,852 the menu button's Tab-order fix of that day left, itself 32 more than the 16,357,820 the repertoire keyboard fix's second pass of 2026-12-07 (Lattice, Paperback, Headliner, Backline and layout 2) left, itself 800 more than the 16,357,020 its first pass left, itself 895 more than the 16,356,125 the focus ring on the enquiry and repertoire-search boxes of the same day left, itself 672 more than the 16,355,453 the header menu's keyboard fixes of that day left, itself 1,531 more than the 16,353,922 the enquiry-line fix for Paperback, Headliner and Backline of 2026-12-04 left, itself 438 more than the 16,353,484 Lattice's enquiry-line fix of the same day left, itself 78 more than the 16,353,406 the enquiry form's stale-prompt fix of the same day left, itself 606 fewer than the 16,354,012 the classic themes' enquiry-line fix of that day left, itself 210 more than the 16,353,802 Paperback's QA round 2 of the same day left, itself 6,562 more than the 16,347,240 Backline's QA round 4 of the same day left, itself 32,022 more than the 16,315,218 Lattice's QA fixes of 2026-12-03 left, itself 9,876 more than the 16,305,342 Paperback's QA round 1 merged with Headliner's and Backline's QA on `main` that day left, itself 20,182 more than the 16,285,160 Headliner's QA fixes of 2026-12-01 left, itself 4,812 fewer than the 16,289,972 Backline's QA round 3 of the same day left (the deleted `headliner-shot-2.jpg` outweighs the new code), itself 10,846 more than the 16,279,126 Backline's QA round 2 of 2026-11-30 left, itself 26,671 more than the 16,252,455 Backline's release ticket of 2026-11-27 left, itself 3,687 more than the 16,248,768 the header background fix of that day left, 1,634 more than the 16,247,134 the layout-1 repertoire pager fix left, itself 673 more than the 16,246,461 JP-172's held pager on the other eight templates left, itself 936 more than the 16,245,525 the Backline QA fixes of 2026-11-26 left, itself 841 more than the 16,244,684 JP-173 left, itself 240 more than the 16,244,444 JP-171 left, itself 32 more than the 16,244,412 Backline's tear and grain fixes left, itself 756 more than the 16,243,656 its pass left, which was +0.94 MB on the 15.31 MB the Headliner pass left, itself +0.72 MB on the 14.59 MB before it, which was +1.56 MB after the Paperback pass, on the 13.03 MB the Lattice pass left, +1.10 MB) is the generated
   single-file build, committed so the demo is
   double-clickable. Never hand-edit it.
 - **`mock-template.html`** (~12 MB, untracked) is a reference artefact.
@@ -164,7 +164,28 @@ mutated through a single `patch()` helper.
   yet. The editor opens with the header `selectedId` so the sidebar
   lands on its edit panel; the mobile edit drawer stays shut, or it would cover the page before
   it has been seen.
-- **The header bar is a hamburger and Book Now, and nothing else** (header-nav ticket, user calls,
+- **Sticky-nav ticket (2026-12-08 / 09; `plans/sticky-nav.md`, `notes/nav.md` *The desktop bar and the pinned bar*)
+  reverses the next bullet at desktop, and adds a pinned bar.** At **desktop** (1180 and up on the published tab and
+  Preview; the editor canvas draws it from 830–1125 by template, so Editorial shows the burger on a 1440 window's 1088
+  canvas) layouts 1–4 of **all nine templates** draw the Figma bar again, a **reversal** of these header-nav calls: no
+  inline links, no wordmark or globe, no centred name, no Listen, no links capsule (and 2026-11-13's *no capsule ground*,
+  where the links are drawn). Layouts 1 and 4: mark and name, every section link, Book Now, on the classic five's capsule (Retro none).
+  Layouts 2 and 3: a Music / Gigs / About capsule, the name centred, Listen (`cta2`), Book Now. The newer four draw the same shapes in their
+  own wordmarks, faces and pills (no frames for their layouts 2–4: our design, awaiting sign-off). **Tablet and phone are untouched: burger and
+  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all nine (so *Menu style* tells the truth), and **two
+  lists now exist**: `vm.barLinks` (the desktop bar, follows the resolved `navMode`) and `vm.navLinks` (the burger menus,
+  follow only a **stored** `navMode`, else every section). Each fit is arithmetic in `data.js` (`classicNavFit`, `centredNavFit`,
+  `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer four's `*NavFit` for layout 1), carried as `vm.navBar`; the burger takes
+  over where the links do not fit. **"The menu never covers the page" no longer holds on a scrolled page**: the **pinned bar**
+  (`StuckBar`, exported from `EncoreSection.jsx`; its host `PinnedNav` and `scrollPortOf` in `EncoreBuilder.jsx`, `vm.stuck`) is a
+  separate page-level `position: sticky` bar at **every width, published tab and Preview only** (the canvas never sticks it), shown
+  when an `IntersectionObserver` says the hero's bar (`HeaderRoot`'s `data-pin-sentinel`, live only) has left the screen, hidden
+  and `inert` otherwise. Where it has a burger, its drop-down covers the page under the bar. The hero copy removed on 2026-11-11
+  (location, kicker, availability, subtitle, place card) **stays removed**. **Offsets:** `PinnedNav` sets `scroll-padding-top` on the
+  scroll port and `--pin-top` on the page's wrapper, and `vm.stickTop` (`var(--pin-top, 0px)` when live, `0` elsewhere) is what
+  the A–Z rail, the form's card and the composed cell stick at, so a link or letter lands under the bar and no sticky box
+  hides behind it. Never put a `transform` or `backdrop-filter` on an ancestor of a `position: fixed` box in the pinned bar.
+- **The header bar is a hamburger and Book Now, and nothing else — below desktop since 2026-12-08** (header-nav ticket, user calls,
   2026-11-11; `plans/header-nav.md`). At layouts 1–4 of every template the bar is the hamburger on the
   left and `BookPill` on the right at every width: no strip or capsule behind the two (QA ticket, 2026-11-13; Pop layout 1's glass layer excepted), no wordmark, no globe, no inline links, no centred
   name, no Listen, no links capsule. The links are behind the hamburger. **The menu opens in flow and
@@ -857,7 +878,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   only width past 1440 goes into the gutters (`padX`, as before). Tablet and mobile never zoom,
   and nothing in `EncoreSection` knows; it has no vw / vh unit for the zoom to disagree with.
 - **`s.live` is false everywhere except the published tab.** It is the seam for making a control
-  real, and **nineteen things read it**: `Repertoire` — its search field, its filter chips and
+  real, and **twenty things read it**: `Repertoire` — its search field, its filter chips and
   its pager, and in layout 3 the set cards' *View full set* reveal, which is the one control
   in the file that is a **reveal rather than a toggle**: the frame draws four song rows and a
   link, so the link is what reaches the fifth song and there is no way back, and in layout 4
@@ -896,6 +917,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   **the video's players** (every template): layout 2's stage and rows, and layout 4's picture and its two skip discs, which step
   through the same list, so a click mounts a YouTube embed, or links out to YouTube where the tab has no http(s) origin (`notes/video.md`,
   *YouTube links* and *Layout 4 plays the list*; its panel's title lookup is the builder's first network request, the events map's Photon town lookup its second),
+  **the pinned bar** (`StuckBar`, `HeaderRoot`'s sentinel and `vm.stickTop`: sticky-nav ticket; the host that observes the sentinel and
+  measures the bar is `PinnedNav` in `EncoreBuilder`, so `EncoreSection` still holds no effect; it is `PublishedPage`'s alone, never the canvas's),
   and the four sets of outbound links — the **media player's
   Soundcloud button**, the **gallery's YouTube / Instagram / TikTok rows**, the
   **events map's per-gig tickets link** and the **footer's web-address rows** (Backline's and Headliner's Social names among them, JP-189, JP-210)

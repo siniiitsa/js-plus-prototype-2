@@ -1032,9 +1032,13 @@ function pressable(label, act, extra) {
     onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act() } },
   }
 }
-// The opener: a button that says whether the menu is open.
-const menuOpener = (menu, setOpen) => pressable('Open menu', menu ? menu.toggle : setOpen,
-  { 'aria-expanded': menu ? menu.open : false, ref: menu?.triggerRef })
+// The opener: a button that says whether the menu is open. The pinned bar's (`menu.pinned`, `StuckBar`) stays on screen while
+// its list is open, so it is the closer there too, and draws the X.
+const PIN_MENU = 'encore-pin-menu'
+const PIN_NAV = 'Pinned section links'
+const pinnedOpen = (menu) => !!(menu?.pinned && menu.open)
+const menuOpener = (menu, setOpen) => pressable(pinnedOpen(menu) ? 'Close menu' : 'Open menu', menu ? menu.toggle : setOpen,
+  { 'aria-expanded': menu ? menu.open : false, 'aria-controls': pinnedOpen(menu) ? PIN_MENU : undefined, ref: menu?.triggerRef })
 // The open menu's X. Focus lands on it when the panel mounts (a stable callback ref: it runs on mount alone, so a re-render
 // never steals focus back from a link), because the bar's own trigger is hidden while the panel stands.
 const focusOnMount = (el) => { if (el) el.focus() }
@@ -1069,7 +1073,10 @@ function NavMenu({ s, color, menu }) {
         {...(!menu && { ref: glyph })}
         style={col('5px', { width: '26px', flex: 'none', cursor: 'pointer', color: c })}
       >
-        {[0, 1, 2].map((i) => (
+        {pinnedOpen(menu) ? (
+          // The X in the glyph's own 26 x 17.5 box, so the bar does not move.
+          <span style={{ position: 'relative', height: '17.5px' }}><X size={26} style={{ position: 'absolute', top: '-4.25px', left: 0 }} /></span>
+        ) : [0, 1, 2].map((i) => (
           <span key={i} style={{
             height: '2.5px', width: '100%', background: c, borderRadius: '2px',
           }} />
@@ -1155,38 +1162,45 @@ function MenuPanel({ s, menu }) {
           </div>
         )}
       </div>
-      {s.paperback ? (
-        // The frames' nav pills (1:2380), 6 apart, wrapping; at layout 1 on the bar's gutter.
-        <nav aria-label="Section links" onClick={menu.toggle} style={row('6px', {
-          flexWrap: 'wrap', alignItems: 'flex-start', ...(pb && { padding: `0 ${gutter(PAPER_HERO[dev])}` }),
-        })}>
-          {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} />)}
-        </nav>
-      ) : s.backline ? (
-        // The typewriter face, lower-case, as the frames set the footer's links (TT2020 17, tracked -0.045em), at 1.7 x their size (no frame draws this menu).
-        <nav aria-label="Section links" onClick={menu.toggle} style={col('14px', {
-          alignItems: 'flex-start',
-          paddingLeft: bl ? gutter(BACKLINE_HERO[dev]) : undefined,
-        })}>
-          {s.navLinks.map((l) => (
-            <a key={l.label} href={navHref(s, l.to)} style={{
-              color: ink, cursor: 'pointer', textDecoration: 'none', fontFamily: s.display, fontWeight: 400, fontSize: `calc(${s.bodyLg} * 1.7)`,
-              lineHeight: 1.1, letterSpacing: '-0.045em', textTransform: 'lowercase', whiteSpace: 'nowrap',
-            }}>{l.label}</a>
-          ))}
-        </nav>
-      ) : (
-        <nav aria-label="Section links" onClick={menu.toggle} style={col('18px', {
-          alignItems: 'flex-start',
-          ...(hl && { paddingLeft: gutter(HEADLINER_HERO[dev]) }), ...(lt && { paddingLeft: gutter(LATTICE_BAR[dev]) }),
-        })}>
-          {s.navLinks.map((l) => (
-            <a key={l.label} href={navHref(s, l.to)}
-               style={labelStyle(s, s.lattice ? s.labelLg : s.dispSm, { color: ink, cursor: 'pointer' })}>{l.label}</a>
-          ))}
-        </nav>
-      )}
+      <MenuLinks s={s} ink={ink} onClick={menu.toggle} style={
+        pb ? { padding: `0 ${gutter(PAPER_HERO[dev])}` } : bl ? { paddingLeft: gutter(BACKLINE_HERO[dev]) }
+          : hl ? { paddingLeft: gutter(HEADLINER_HERO[dev]) } : lt ? { paddingLeft: gutter(LATTICE_BAR[dev]) } : undefined
+      } />
     </div>
+  )
+}
+
+// The menu's links, in each template's own style: the open panel's (above) and the pinned bar's drop-down's (`StuckBar`).
+// `style` is the caller's gutter.
+function MenuLinks({ s, ink, onClick, label = 'Section links', style }) {
+  if (s.paperback) {
+    // The frames' nav pills (1:2380), 6 apart, wrapping; at layout 1 on the bar's gutter.
+    return (
+      <nav aria-label={label} onClick={onClick} style={row('6px', { flexWrap: 'wrap', alignItems: 'flex-start', ...style })}>
+        {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} />)}
+      </nav>
+    )
+  }
+  if (s.backline) {
+    // The typewriter face, lower-case, as the frames set the footer's links (TT2020 17, tracked -0.045em), at 1.7 x their size (no frame draws this menu).
+    return (
+      <nav aria-label={label} onClick={onClick} style={col('14px', { alignItems: 'flex-start', ...style })}>
+        {s.navLinks.map((l) => (
+          <a key={l.label} href={navHref(s, l.to)} style={{
+            color: ink, cursor: 'pointer', textDecoration: 'none', fontFamily: s.display, fontWeight: 400, fontSize: `calc(${s.bodyLg} * 1.7)`,
+            lineHeight: 1.1, letterSpacing: '-0.045em', textTransform: 'lowercase', whiteSpace: 'nowrap',
+          }}>{l.label}</a>
+        ))}
+      </nav>
+    )
+  }
+  return (
+    <nav aria-label={label} onClick={onClick} style={col('18px', { alignItems: 'flex-start', ...style })}>
+      {s.navLinks.map((l) => (
+        <a key={l.label} href={navHref(s, l.to)}
+           style={labelStyle(s, s.lattice ? s.labelLg : s.dispSm, { color: ink, cursor: 'pointer' })}>{l.label}</a>
+      ))}
+    </nav>
   )
 }
 
@@ -1203,29 +1217,54 @@ function HeaderRoot({ s }) {
     if (back) requestAnimationFrame(() => triggerRef.current?.focus())
   }
   // A bar that draws its links has no button, so no panel either: a menu opened at a narrower width stays shut here.
-  const inline = !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline)
-  const menu = { open: s.live && open && !inline, toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
+  const menu = { open: s.live && open && !barIsInline(s), toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
   const Hero = s.v0 ? HeaderV0 : s.v1 ? HeaderV1 : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
-  if (!Hero) return s.v4 ? <HeaderV4 s={s} /> : <HeaderV5 s={s} />
+  // What the page-level bar watches (`PinnedNav`, EncoreBuilder): a box from the hero's top to the foot of the bar in it, so
+  // the pinned bar appears once that bar has left the screen. It stands under the open panel, which is in flow, and out of the
+  // root's padding, which every header but a full-bleed layout 1 stands in. It takes no room.
+  const sentinel = s.live && (
+    <div aria-hidden style={{ position: 'relative', height: 0 }}>
+      <div data-pin-sentinel="" style={{
+        position: 'absolute', left: 0, width: 1, pointerEvents: 'none',
+        top: s.v0 && s.designed ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
+      }} />
+    </div>
+  )
+  if (!Hero) {
+    return (
+      <>
+        {sentinel}
+        {s.v4 ? <HeaderV4 s={s} /> : <HeaderV5 s={s} />}
+      </>
+    )
+  }
   return (
     <>
       {menu.open && <MenuPanel s={s} menu={menu} />}
+      {sentinel}
       <Hero s={s} menu={menu} />
     </>
   )
 }
 
-function NavLinks({ s, color, pills = false }) {
+const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline)
+
+// Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
+// templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
+const PIN_AFTER = [[76, 104, 77], [96, 83, 72], [88, 87, 70], [76, 104, 88], [180, 196, 98], [178, 186, 98]]
+const pinAfter = (s) => PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)]?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
+
+function NavLinks({ s, color, pills = false, menu, label }) {
   // The 390 frames drop the link row; it becomes the burger instead of nothing,
   // which is what left a published phone with no navigation at all.
-  if (s.mob) return <NavMenu s={s} color={color} />
+  if (s.mob) return <NavMenu s={s} color={color} menu={menu} />
   const base = {
     fontSize: '10px', fontWeight: 600, letterSpacing: '1.2px',
     textTransform: 'uppercase', color: color || s.tx, opacity: pills ? 1 : 0.8,
     whiteSpace: 'nowrap', cursor: 'pointer',
   }
   return (
-    <nav style={{ display: 'flex', alignItems: 'center', gap: pills ? '8px' : '18px', flexWrap: 'wrap' }}>
+    <nav aria-label={label} style={{ display: 'flex', alignItems: 'center', gap: pills ? '8px' : '18px', flexWrap: 'wrap' }}>
       {s.navLinks.map((l) => (
         <a key={l.label} href={navHref(s, l.to)} style={pills
           ? { ...base, border: '1px solid rgba(255,255,255,.35)', borderRadius: s.btnR, padding: '5px 12px' }
@@ -2054,7 +2093,7 @@ function OwnPill({ s }) {
 // colours are resolved in `sectionVm`. The name sizes against the whole bar
 // (the outer query container) and the links against the room the name and the
 // pill leave them (`nav`'s own). On the canvas the links carry no href.
-function DeskBar({ s, bar, pill, glass }) {
+function DeskBar({ s, bar, pill, glass, label = 'Section links' }) {
   const lime = s.limeTree
   // The newer four's capsule: the classic one's height, in their own corner.
   const own = !!bar.mark
@@ -2079,7 +2118,7 @@ function DeskBar({ s, bar, pill, glass }) {
         {!own && bar.rule && <span aria-hidden style={{ height: '2px', flex: 'none', width: bar.rule, background: bar.ruleInk }} />}
       </div>
       <span style={row(lime ? '19px' : '18px', { flex: '1 1 0', minWidth: 0, justifyContent: 'flex-end', ...over })}>
-        <Links aria-label={s.barLinks.length ? 'Section links' : undefined}
+        <Links aria-label={s.barLinks.length ? label : undefined}
                style={{ flex: '1 1 0', minWidth: 0, containerType: 'inline-size' }}>
           {/* The fit keeps these on one row in the template's own face. The wrap is for a fallback face (a web
               font still loading, or never arriving): wider, it would otherwise run the links over the name. */}
@@ -2110,7 +2149,7 @@ function DeskBar({ s, bar, pill, glass }) {
 // centred on the bar until the links outgrow theirs (the Lime tree), or two
 // spacers, so it is centred between the groups (Retro, `spacers`). A page with
 // nothing to link to draws no capsule; an emptied Listen draws no link.
-function CentredBar({ s, bar, capsule, linkInk, nameInk, listenStyle, name, pill, spacers, gap, pillGap, style }) {
+function CentredBar({ s, bar, capsule, linkInk, nameInk, listenStyle, name, pill, spacers, gap, pillGap, style, label = 'Section links' }) {
   // The newer four: their own pieces, the links and Listen in the name's ink (as their layout-1 bars set them), the capsule in
   // their own corner. Their wordmark and pill stand taller than the row, which keeps the burger bar's height: each gives up 6px
   // above and below to it.
@@ -2118,7 +2157,7 @@ function CentredBar({ s, bar, capsule, linkInk, nameInk, listenStyle, name, pill
   const spill = { display: 'flex', flex: 'none', margin: '-6px 0' }
   const px = own ? null : fitName(bar.fit, bar.nameSize)
   const links = s.barLinks.length ? (
-    <nav aria-label="Section links" style={{
+    <nav aria-label={label} style={{
       ...capsule, ...(own ? { borderRadius: s.btnR } : null),
       // Headliner's stroke tokens do not show on its own ground: its layout-1 bar's hairline stands in.
       ...(own && s.headliner ? { boxShadow: `inset 0 0 0 1px ${HL_HAIR}` } : null),
@@ -2164,6 +2203,26 @@ const GlassLayer = ({ radius, blur }) => (
   }} />
 )
 
+// Static Youth's Scheme 2 ground, which Grunge's layout-1 Book Now is lettered in.
+const GRUNGE_2_BG = '#171716'
+// What the `NavBar` layouts (1 and 4) dress their Book Now with, shared with the pinned bar. Layout 4's 390 pill is the
+// desktop one hand-scaled; Retro's is ink on the photograph over a mustard block, its label `size/label-sm`.
+function navBarPill(s) {
+  if (s.v0) return s.grunge ? { fg: GRUNGE_2_BG } : s.pop ? { bg: s.onScheme[3].activeBg, fg: s.onScheme[3].bg } : undefined
+  if (s.limeTree) {
+    const nested = s.editorial || s.pop ? s.onScheme[1] : null
+    return s.mob || nested ? {
+      ...(nested ? { bg: nested.pillBg, fg: nested.bg } : null),
+      ...(s.pop ? { discFg: nested.ac } : null),
+      ...(s.mob ? { size: '11.39px', disc: 32.75, style: { padding: '3.56px 3.56px 3.56px 14.95px', gap: '7.12px' } } : null),
+    } : undefined
+  }
+  return {
+    size: !s.narrow ? '16.4px' : isTablet(s) ? '14px' : '14.24px',
+    ...(s.retro ? { bg: '#111111', fg: '#FBF6EA', shadow: s.pillBg } : null),
+  }
+}
+
 function NavBar({ s, colour, pill, glass: glassOn, menu }) {
   const c = colour || s.tx
   const lime = s.limeTree
@@ -2173,7 +2232,7 @@ function NavBar({ s, colour, pill, glass: glassOn, menu }) {
   return (
     <div style={row(s.mob ? '10px' : '24px', {
       justifyContent: 'space-between', width: '100%',
-      visibility: menu?.open ? 'hidden' : undefined,
+      visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
       ...(lime ? {
         padding: s.narrow ? '10px 20px' : '8.2px 8.2px 8.2px 16.4px',
       } : null),
@@ -2314,7 +2373,7 @@ function LatticeBar({ s, menu, F, ink }) {
           rule={nav.mark.rule > 0 ? { flex: '0 1000 auto', width: u(nav.mark.rule), minWidth: 0 } : null}
         />
         {nav.links && (
-          <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
+          <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
             {s.barLinks.map((l) => (
               <a key={l.label} href={navHref(s, l.to)} style={latticeMono(s, u(12), {
                 flex: 'none', display: 'flex', alignItems: 'center', height: u(44), lineHeight: 'normal', color: ink,
@@ -2511,12 +2570,15 @@ function PaperbackPill({ s, label, to, ext, u, bg, fg, style, as, tagProps, fit 
 // Book Now with the box flush on the right gutter, as the 768 and 390 frames stand it (JP-231). It stands ahead of the pill
 // in the markup, so Tab reaches it first, and `order: 1` draws it after (QA 1amvuf60zdp, user call, 2026-12-08).
 function PaperbackBurger({ color, menu, u }) {
+  // On the pinned bar the button stays while its list is open: the outer bars cross and the middle one goes.
+  const x = pinnedOpen(menu)
+  const cross = (i) => (i === 1 ? { opacity: 0 } : { transform: `translateY(${u(i ? -6 : 6)}) rotate(${i ? -45 : 45}deg)` })
   return (
     <span {...menuOpener(menu)} style={{
       ...col(u(4), { alignItems: 'stretch', justifyContent: 'center' }), flex: 'none', cursor: 'pointer', color, order: 1,
       width: u(46), height: u(46), padding: `0 ${u(13)}`, boxSizing: 'border-box',
     }}>
-      {[0, 1, 2].map((i) => <span key={i} style={{ height: u(2), background: color }} />)}
+      {[0, 1, 2].map((i) => <span key={i} style={{ height: u(2), background: color, ...(x ? cross(i) : null) }} />)}
     </span>
   )
 }
@@ -2567,12 +2629,12 @@ function PaperbackBar({ s, menu, u, ink, style }) {
   return (
     <div style={{
       ...style, height: u(s.mob ? 46 : 48),
-      ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open ? 'hidden' : undefined,
+      ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
     }}>
       <PaperbackWordmark s={s} fit={nav.mark} u={u} ink={ink} />
       {nav.links && (
         // it takes the free space and never shrinks, with 8 clear each side (the fit leaves 16 or more)
-        <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(8)}`, justifyContent: 'center' })}>
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(8)}`, justifyContent: 'center' })}>
           {s.barLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={u} ink={ink} pad={nav.pad} />)}
         </nav>
       )}
@@ -2905,7 +2967,7 @@ function HeadlinerBurger({ color, menu, u }) {
       ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46), height: u(46), color, order: 1,
     }}>
       <svg aria-hidden viewBox="0 0 26 26" fill="none" style={{ display: 'block', width: u(26), height: u(26) }}>
-        <path d="M3 7H23M3 13H23M3 19H23" stroke={color} strokeWidth="2" strokeLinecap="square" />
+        <path d={pinnedOpen(menu) ? 'M6 6L20 20M20 6L6 20' : 'M3 7H23M3 13H23M3 19H23'} stroke={color} strokeWidth="2" strokeLinecap="square" />
       </svg>
     </span>
   )
@@ -2919,13 +2981,13 @@ function HeadlinerBar({ s, menu, u, ink, style }) {
   return (
     <div style={{
       ...style, height: u(46),
-      ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open ? 'hidden' : undefined,
+      ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
     }}>
       <HeadlinerWordmark s={s} fit={nav.mark} u={u} ink={ink} />
       {nav.links && (
         // it takes the free space and never shrinks, with 16 clear each side (the fit leaves 24 or more): a name set wider
         // than the fit's sum, as in a script Anton lacks, clips in its own box instead of running under the links
-        <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
           {s.barLinks.map((l) => (
             <a key={l.label} href={navHref(s, l.to)} style={{
               flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 400, fontSize: u(16), lineHeight: 'normal',
@@ -3291,11 +3353,11 @@ function BacklineBar({ s, menu, u, ink, dot, style }) {
       ...style, height: u(46),
       ...(nav.centre ? { display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }
         : row('0px', { justifyContent: 'space-between' })),
-      visibility: menu?.open ? 'hidden' : undefined,
+      visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
     }}>
       <BacklineWordmark s={s} fit={nav.mark} u={u} dot={dot} ink={ink} />
       {nav.links && (
-        <nav style={row(u(nav.gap), nav.centre ? undefined : { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), nav.centre ? undefined : { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
           {s.barLinks.map((l) => (
             <a key={l.label} href={navHref(s, l.to)} style={{
               flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 700, fontSize: u(14), lineHeight: 'normal',
@@ -3457,7 +3519,7 @@ function HeaderV0({ s, menu }) {
   const pop = s.pop
   const lime = s.limeTree
   const S3 = pop ? s.onScheme[3] : null                 // Pop, the capsule's Scheme 3
-  const G2 = { bg: '#171716', box3: '#353535' }         // Static Youth, Scheme 2
+  const G2 = { bg: GRUNGE_2_BG, box3: '#353535' }       // Static Youth, Scheme 2
   // Lime's 390 master (986:39889) is the one instance on its 390 page set to
   // the Tablet device mode, so its type is the 768 ramp's — a two-line 120px
   // title where `s.dispXl` is 72. Every other key reads the page's own ramp.
@@ -3542,8 +3604,7 @@ function HeaderV0({ s, menu }) {
              style={grunge ? { maskImage: `linear-gradient(0deg, transparent 0%, #000 ${s.narrow ? 16.3 : 31.4}%)` } : undefined} />
 
       <div style={{ position: 'relative' }}>
-        <NavBar s={s} menu={menu} colour={pop ? S3.ac : ink} glass
-                pill={grunge ? { fg: G2.bg } : pop ? { bg: S3.activeBg, fg: S3.bg } : undefined} />
+        <NavBar s={s} menu={menu} colour={pop ? S3.ac : ink} glass pill={navBarPill(s)} />
       </div>
 
       <div style={{ position: 'relative', ...(pop && { zIndex: 0 }), ...col(s.mob || tab ? '40px' : '33px') }}>
@@ -3773,7 +3834,9 @@ function HeaderV0({ s, menu }) {
 // (`984:34636`) masters lead with the photograph instead of the identity block,
 // and both hand the links to NavMenu — the way every Retro header collapses
 // below desktop, and for the reason the nav's own comment gives.
-function HeaderV1({ s, menu }) {
+// `render` (V1 and V2, `StuckBar`'s): the bar's own pieces instead of the hero — what `CentredBar` takes, and the menu button
+// in its capsule — so the pinned bar wears this layout's capsule, inks and pill without a second copy of them.
+function HeaderV1({ s, menu, render }) {
   if (s.limeTree) {
     // Lime's Feature spread (964:64580 at 1440, 986:11848 at 768, 986:11867 at
     // 390). The same skeleton as Retro's frame — a nav over two columns, the
@@ -3933,18 +3996,24 @@ function HeaderV1({ s, menu }) {
     // Pop's name and Listen are `sem/text/1`, pink, here. The row keeps the
     // menu-button bar's own height (the capsule's 30.6), so the spread below
     // stands where it stood.
+    const centred = {
+      name: s.brand, pill, gap: u(16), pillGap: u(12),
+      capsule: { ...capsule, borderRadius: u(18) }, linkInk: s.ac, nameInk: pop ? s.ac : s.tx,
+      listenStyle: labelStyle(s, s.labelSm, { color: pop ? s.ac : s.tx, fontWeight: 400 }),
+    }
+    const burger = (
+      <span style={{ ...capsule, borderRadius: s.btnR, display: 'flex', flex: 'none' }}>
+        <NavMenu s={s} color={s.tx} menu={menu} />
+      </span>
+    )
+    if (render) return render(centred, burger)
     const nav = s.navBar?.inline ? (
-      <CentredBar s={s} bar={s.navBar} name={s.brand} pill={pill} gap={u(16)} pillGap={u(12)}
-                  capsule={{ ...capsule, borderRadius: u(18) }} linkInk={s.ac} nameInk={pop ? s.ac : s.tx}
-                  listenStyle={labelStyle(s, s.labelSm, { color: pop ? s.ac : s.tx, fontWeight: 400 })}
-                  style={{ ...bar, minHeight: '30.6px' }} />
+      <CentredBar s={s} bar={s.navBar} {...centred} style={{ ...bar, minHeight: '30.6px' }} />
     ) : (
       <div style={row(u(16), {
         ...bar, justifyContent: 'space-between', ...(menu?.open ? { display: 'none' } : null),
       })}>
-        <span style={{ ...capsule, borderRadius: s.btnR, display: 'flex', flex: 'none' }}>
-          <NavMenu s={s} color={s.tx} menu={menu} />
-        </span>
+        {burger}
         {pill}
       </div>
     )
@@ -4266,17 +4335,21 @@ function HeaderV1({ s, menu }) {
   )
   // The row keeps the menu-button bar's own height (33.5), so the spread stands
   // where it stood.
+  const centred = {
+    name: s.brand, pill, spacers: true, gap: '13px', pillGap: '10px',
+    capsule: { background: s.bg, border: `1px solid ${olive}`, borderRadius: '999px', padding: '7px 15px' },
+    linkInk: s.ac, nameInk: ink, listenStyle: labelStyle(s, '13px', { color: ink, fontWeight: 400 }),
+  }
+  const burger = navCapsule(<NavMenu s={s} color={ink} menu={menu} />)
+  if (render) return render(centred, burger)
   const nav = s.navBar?.inline ? (
-    <CentredBar s={s} bar={s.navBar} name={s.brand} pill={pill} spacers gap="13px" pillGap="10px"
-                capsule={{ background: s.bg, border: `1px solid ${olive}`, borderRadius: '999px', padding: '7px 15px' }}
-                linkInk={s.ac} nameInk={ink} listenStyle={labelStyle(s, '13px', { color: ink, fontWeight: 400 })}
-                style={{ width: '100%', marginTop, minHeight: '33.5px' }} />
+    <CentredBar s={s} bar={s.navBar} {...centred} style={{ width: '100%', marginTop, minHeight: '33.5px' }} />
   ) : (
     <div style={row(nar ? '16px' : '13px', {
       width: '100%', marginTop,
       justifyContent: 'space-between', ...(menu?.open ? { display: 'none' } : null),
     })}>
-      {navCapsule(<NavMenu s={s} color={ink} menu={menu} />)}
+      {burger}
       {pill}
     </div>
   )
@@ -4443,7 +4516,7 @@ function HeaderV1({ s, menu }) {
 // ramped, the header's own layout-2 lesson holding for a third master. **Only
 // 390 reflows**: the polaroid leaves the corner for a centred row under the
 // checker, Listen is dropped, and the card's radius halves.
-function HeaderV2({ s, menu }) {
+function HeaderV2({ s, menu, render }) {
   const desk = !s.narrow
   const tab = isTablet(s)
   const z = desk ? 0.82 : 1
@@ -4592,19 +4665,25 @@ function HeaderV2({ s, menu }) {
     // Grunge's name is two-tone (`brand`) and its links are `text/1`; Editorial's
     // links are Scheme 5's ink. Pop's name and Listen are `text/3`, white. The
     // row keeps the menu-button bar's own height (56.82).
+    const centred = {
+      name: brand(), pill, gap: u(16), pillGap: u(12),
+      capsule: { ...capsule, borderRadius: u(18) }, linkInk: ed ? s.onScheme[5].ac : grunge ? s.tx : s.ac,
+      nameInk: pop ? s.text3 : s.tx,
+      listenStyle: labelStyle(s, s.labelSm, { color: pop ? s.text3 : s.tx, fontWeight: 400 }),
+    }
+    const burger = (
+      <span style={{ ...capsule, borderRadius: s.btnR, display: 'flex', flex: 'none' }}>
+        <NavMenu s={s} color={s.tx} menu={menu} />
+      </span>
+    )
+    if (render) return render(centred, burger)
     const nav = s.navBar?.inline ? (
-      <CentredBar s={s} bar={s.navBar} name={brand()} pill={pill} gap={u(16)} pillGap={u(12)}
-                  capsule={{ ...capsule, borderRadius: u(18) }} linkInk={ed ? s.onScheme[5].ac : grunge ? s.tx : s.ac}
-                  nameInk={pop ? s.text3 : s.tx}
-                  listenStyle={labelStyle(s, s.labelSm, { color: pop ? s.text3 : s.tx, fontWeight: 400 })}
-                  style={{ ...bar, minHeight: '56.82px' }} />
+      <CentredBar s={s} bar={s.navBar} {...centred} style={{ ...bar, minHeight: '56.82px' }} />
     ) : (
       <div style={row(u(16), {
         ...bar, justifyContent: 'space-between', visibility: menu?.open ? 'hidden' : undefined,
       })}>
-        <span style={{ ...capsule, borderRadius: s.btnR, display: 'flex', flex: 'none' }}>
-          <NavMenu s={s} color={s.tx} menu={menu} />
-        </span>
+        {burger}
         {pill}
       </div>
     )
@@ -4895,16 +4974,19 @@ function HeaderV2({ s, menu }) {
   const pill = <BookPill s={s} to={s.bookTo} glyph="arrow" full={s.mob} size={T.labelSm} />
   const barBox = { width: '100%', padding: `${desk || tab ? u(16) : '10px'} 0`, position: 'relative' }
   // The row keeps the menu-button bar's own height (58.82).
+  const centred = {
+    name: s.brand, pill, spacers: true, gap: u(16), pillGap: u(12), capsule: capsuleBox, linkInk: s.ac, nameInk: cream,
+    listenStyle: labelStyle(s, T.labelSm, { color: cream, fontWeight: 400 }),
+  }
+  const burger = <div style={row(0, { flex: 'none' })}>{capsule}</div>
+  if (render) return render(centred, burger)
   const nav = s.navBar?.inline ? (
-    <CentredBar s={s} bar={s.navBar} name={s.brand} pill={pill} spacers gap={u(16)} pillGap={u(12)}
-                capsule={capsuleBox} linkInk={s.ac} nameInk={cream}
-                listenStyle={labelStyle(s, T.labelSm, { color: cream, fontWeight: 400 })}
-                style={{ ...barBox, minHeight: '58.82px' }} />
+    <CentredBar s={s} bar={s.navBar} {...centred} style={{ ...barBox, minHeight: '58.82px' }} />
   ) : (
     <div style={row(u(16), {
       ...barBox, justifyContent: 'space-between', visibility: menu?.open ? 'hidden' : undefined,
     })}>
-      <div style={row(0, { flex: 'none' })}>{capsule}</div>
+      {burger}
       {pill}
     </div>
   )
@@ -5357,15 +5439,7 @@ function HeaderV3({ s, menu }) {
               a fixed 23 apart, which is NavBar's own em reading at the cap
               (`23 / 16` em of `s.labelSm`, `navGapEm`'s Pop arm), so it
               passes no `links`. */}
-          <NavBar s={s} menu={menu} colour={ed || pop ? s.onScheme[1].bg : s.tx}
-                  pill={s.mob || ed || pop ? {
-                    ...(ed || pop ? { bg: s.onScheme[1].pillBg, fg: s.onScheme[1].bg } : null),
-                    ...(pop ? { discFg: s.onScheme[1].ac } : null),
-                    ...(s.mob ? {
-                      size: '11.39px', disc: 32.75,
-                      style: { padding: '3.56px 3.56px 3.56px 14.95px', gap: '7.12px' },
-                    } : null),
-                  } : undefined} />
+          <NavBar s={s} menu={menu} colour={ed || pop ? s.onScheme[1].bg : s.tx} pill={navBarPill(s)} />
         </div>
 
         <div style={{
@@ -5441,7 +5515,6 @@ function HeaderV3({ s, menu }) {
     // states a **raw** 14.238 rather than that width's own label-md 13: its
     // whole pill is the desktop one at × 0.712, against BookPill's `small`
     // × 0.62, so the frame's own number is what keeps the pill its drawn size.
-    pill: desk ? u(20) : tab ? '14px' : '14.24px',
   }
   // The frames' page inset, which stops being one number at 390: the nav is
   // given the full 370 there and the block below it 350 (the repertoire's
@@ -5528,8 +5601,7 @@ function HeaderV3({ s, menu }) {
       <Grain s={s} exact blend="lighten" opacity={0.29} />
 
       <div style={{ position: 'relative', padding: `0 ${navPad}` }}>
-        <NavBar s={s} menu={menu} colour={cream}
-                pill={{ size: T.pill, ...(s.retro ? { bg: ink, fg: cream, shadow: mustard } : null) }} />
+        <NavBar s={s} menu={menu} colour={cream} pill={navBarPill(s)} />
       </div>
 
       <div style={{
@@ -5572,6 +5644,31 @@ function HeaderV3({ s, menu }) {
   )
 }
 
+// Layouts 5 and 6's bar rows, apart from their heroes so the pinned bar stands the same ones (`menu` and `label` are its).
+function HeaderV4Bar({ s, menu, label, style }) {
+  return (
+    <div style={row('16px', { justifyContent: 'space-between', flexWrap: 'wrap', ...style })}>
+      <NavLinks s={s} color="#FFFFFF" pills menu={menu} label={label} />
+      <Wordmark s={s} color="#FFFFFF" />
+      <span style={row('14px')}>
+        <ListenLink s={s} color="#FFFFFF" to={s.listenTo} />
+        <BookPill s={s} to={s.bookTo} />
+      </span>
+    </div>
+  )
+}
+function HeaderV5Bar({ s, menu, label, style }) {
+  return (
+    <div style={row('16px', { justifyContent: 'space-between', flexWrap: 'wrap', ...style })}>
+      <Wordmark s={s} logo color="#FFFFFF" />
+      <span style={row('18px')}>
+        <NavLinks s={s} color="#FFFFFF" menu={menu} label={label} />
+        <BookPill s={s} to={s.bookTo} />
+      </span>
+    </div>
+  )
+}
+
 // v4 — Header layout 5 · Overlay card
 // Layouts 5 and 6 have no Figma page, so their ratio is a floor, not a frame
 // (JP-138..140). `overflow: clip` paints the radius but is no scroll container,
@@ -5594,14 +5691,7 @@ function HeaderV4({ s }) {
     }}>
       <div style={{ position: 'absolute', inset: 0 }}><Photo s={s} initialsSize={72} /></div>
       <div style={{ position: 'absolute', inset: 0, background: SCRIM.v1 }} />
-      <div style={row('16px', { justifyContent: 'space-between', flexWrap: 'wrap', alignSelf: 'start', position: 'relative' })}>
-        <NavLinks s={s} color="#FFFFFF" pills />
-        <Wordmark s={s} color="#FFFFFF" />
-        <span style={row('14px')}>
-          <ListenLink s={s} color="#FFFFFF" to={s.listenTo} />
-          <BookPill s={s} to={s.bookTo} />
-        </span>
-      </div>
+      <HeaderV4Bar s={s} style={{ alignSelf: 'start', position: 'relative' }} />
       <div style={{
         gridRow: 2, margin: s.mob ? '12px 0' : '12px 0 12px 12px', maxWidth: '380px',
         background: s.ac, color: s.acFg, borderRadius: s.radius, padding: '24px',
@@ -5653,13 +5743,7 @@ function HeaderV5({ s }) {
         position: 'relative', flex: 1, display: 'flex', flexDirection: 'column',
         justifyContent: 'space-between', gap: '20px', padding: s.mob ? '18px' : '24px', color: '#FFFFFF',
       }}>
-        <div style={row('16px', { justifyContent: 'space-between', flexWrap: 'wrap', paddingRight: sealGap(s) })}>
-          <Wordmark s={s} logo color="#FFFFFF" />
-          <span style={row('18px')}>
-            <NavLinks s={s} color="#FFFFFF" />
-            <BookPill s={s} to={s.bookTo} />
-          </span>
-        </div>
+        <HeaderV5Bar s={s} style={{ paddingRight: sealGap(s) }} />
         <div style={row('20px', { justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap' })}>
           <div style={col('12px', { alignItems: 'flex-start' })}>
             <InsetCard s={s} thumb={48} />
@@ -19157,7 +19241,7 @@ function Repertoire({ s }) {
           // across 608 and seven across 310 fall out of the widths, and the
           // `sticky` is desktop's alone for Retro's reason.
           ...(desk
-            ? { flex: 'none', width: u(232), paddingTop: u(50), position: 'sticky', top: 0 }
+            ? { flex: 'none', width: u(232), paddingTop: u(50), position: 'sticky', top: s.stickTop }
             : { width: '100%' }),
         }}>
           {s.repRail.map(railCell)}
@@ -19328,7 +19412,7 @@ function Repertoire({ s }) {
         // The canvas sticks as the published tab does: its card clips with
         // `overflow: clip`, so the canvas's scroller is the rail's (JP-072).
         ...(desk
-          ? { flex: 'none', width: u(232), paddingTop: u(50), position: 'sticky', top: 0 }
+          ? { flex: 'none', width: u(232), paddingTop: u(50), position: 'sticky', top: s.stickTop }
           : { width: '100%' }),
       }}>
         {s.repRail.map(railCell)}
@@ -36288,7 +36372,7 @@ function EnquiryForm({ s }) {
             background: mist, color: cardInk, borderRadius: G.r,
             boxShadow: ed ? undefined : `inset 0 0 0 1px ${hair}`,
             padding: `${u(28)} ${u(24)}`, boxSizing: 'border-box',
-            position: 'sticky', top: 0,
+            position: 'sticky', top: s.stickTop,
           })}>
             {/* Editorial's 10, 10 dash round the card, in `stroke/2`: sticky
                 is positioned, so the overlay needs no wrapper. */}
@@ -36688,7 +36772,7 @@ function EnquiryForm({ s }) {
             // The frame's own name for this option. Nothing between here and
             // the sheet clips, so it engages on a page whose left column runs
             // longer than the card — which is what a long field list does.
-            position: 'sticky', top: 0,
+            position: 'sticky', top: s.stickTop,
           })}>
             {priceRow}
             {bookingsLine}
@@ -39492,6 +39576,145 @@ function Footer({ s }) {
 /* ------------------------------------------------------------------ *
  * Root
  * ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ *
+ * The pinned bar (plans/sticky-nav.md, phase 4; no frame draws a scrolled state)
+ *
+ * A second, page-level bar, because the heroes clip and a sticky child would let
+ * go at the header's end. `PinnedNav` (EncoreBuilder) places it, says when it
+ * shows and holds the drop-down's state; this draws it, from the header's own
+ * view-model and the hero bar's own pieces, so each width mirrors that bar:
+ * links where it has links, the menu button where it has one. `vm.stuck` is its
+ * ground. Layouts 1, 4, 5 and 6 float as a capsule; layouts 2 and 3, and the
+ * newer four's layout 1, are a full-width band.
+ * ------------------------------------------------------------------ */
+const PIN_SHADOW = '0 10px 28px rgba(0,0,0,.24)'
+
+// Escape closes the drop-down alone — heard in the capture phase and stopped, so neither the hero's open menu nor Preview's
+// `window` listener has it too — and so does a press outside the bar. A ref with a cleanup, `escapeCloses`'s shape.
+const pinDismisses = (menu) => (el) => {
+  if (!el) return undefined
+  const doc = el.ownerDocument
+  const bar = el.parentElement
+  const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); menu.close(true) } }
+  const onPress = (e) => { if (!bar.contains(e.target)) menu.close(false) }
+  doc.addEventListener('keydown', onKey, true)
+  doc.addEventListener('pointerdown', onPress, true)
+  return () => {
+    doc.removeEventListener('keydown', onKey, true)
+    doc.removeEventListener('pointerdown', onPress, true)
+  }
+}
+
+// The floating capsule's box: its padding (the Lime tree's two bars bring their own), its corner and its side insets, which
+// leave the row inside as wide as the hero bar's or wider, so that bar's fit holds.
+function pinCapsuleBox(s) {
+  const wide = s.v4 || s.v5
+  const [pt, pr, pb, pl] = wide ? (s.mob ? [10, 14, 10, 14] : [10, 14, 10, 18]) : s.limeTree ? [0, 0, 0, 0] : [8, 8, 8, 16]
+  // Retro's desktop bar has no box of its own, so its capsule reaches out past the page's column by its own padding.
+  const out = !wide && !s.limeTree && !s.narrow
+  const radius = wide || s.retro ? '30.35px' : s.lattice || s.headliner || s.backline ? s.btnR
+    : s.paperback ? (s.narrow ? s.btnR : '19px') : s.narrow ? s.btnR : '30.35px'
+  return {
+    padding: `${pt}px ${pr}px ${pb}px ${pl}px`, radius,
+    left: out ? `calc(${s.padX} - ${pl}px)` : s.padX,
+    right: out ? `calc(${s.padX} - ${pr}px)` : s.padX,
+  }
+}
+
+// The newer four's layout-1 row on its band: their bars size in cqw of their hero's stage, so each gets a container that
+// wide, inset by the published tab's surplus as the stage is. Lattice's bar brings its own and takes the frame's gutter.
+function PinnedOwnRow({ s, menu }) {
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  if (s.lattice) {
+    const F = LATTICE_BAR[dev]
+    const k = s.narrow ? 1 : 0.82
+    return (
+      <div style={{ padding: `${(17 * k).toFixed(2)}px calc(${s.surplus} + ${(F.gut * k).toFixed(2)}px)` }}>
+        <LatticeBar s={s} menu={menu} F={F} ink={s.tx} />
+      </div>
+    )
+  }
+  const P = (s.paperback ? PAPER_HERO : s.headliner ? HEADLINER_HERO : BACKLINE_HERO)[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  return (
+    <div style={{ padding: `0 ${s.surplus}` }}>
+      <div style={{ containerType: 'inline-size' }}>
+        <div style={{ padding: `${u(16)} ${u(P.gut)}` }}>
+          {s.paperback ? <PaperbackBar s={s} menu={menu} u={u} ink={s.tx} />
+            : s.headliner ? <HeadlinerBar s={s} menu={menu} u={u} ink={s.onScheme[1].bg} />
+              // The dot is the mustard of the narrow frames: the desktop hero's olive would not show on the olive band.
+              : <BacklineBar s={s} menu={menu} u={u} ink={s.tx} dot={s.onScheme[2].activeBg} />}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Layouts 2 and 3 on their band: the pieces come from the hero itself (`render`), the name's and Listen's ink from
+// `vm.stuck` where the hero's was chosen for the photograph and would not read on the ground.
+function PinnedCentred({ s, menu }) {
+  const Hero = s.v1 ? HeaderV1 : HeaderV2
+  const nameInk = s.stuck.nameInk
+  return (
+    <div style={{ padding: `10px ${s.padX}` }}>
+      <Hero s={s} menu={menu} render={(centred, burger) => (s.navBar?.inline ? (
+        <CentredBar s={s} bar={s.navBar} {...centred} label={PIN_NAV}
+                    {...(nameInk ? { nameInk, listenStyle: { ...centred.listenStyle, color: nameInk } } : null)} />
+      ) : (
+        <div style={row('16px', { justifyContent: 'space-between' })}>
+          {burger}
+          {centred.pill}
+        </div>
+      ))} />
+    </div>
+  )
+}
+
+export function StuckBar({ s, menu: host, maxH }) {
+  const t = s.stuck
+  const menu = { ...host, pinned: true, open: host.open && !barIsInline(s) }
+  const [ground, ink] = menuColours(s)
+  const box = t.band ? null : pinCapsuleBox(s)
+  return (
+    <div
+      // Any link in the bar or its list closes the list, as the hero's panel closes.
+      onClick={(e) => { if (menu.open && e.target.closest('a')) menu.close(false) }}
+      style={{ position: 'relative', color: s.tx, fontFamily: s.body, '--ac': s.ac, '--acFg': s.acFg }}
+    >
+      {t.band ? (
+        <div data-pin-face="" style={{
+          pointerEvents: 'auto', background: t.fill, borderBottom: `1px solid ${t.line}`, boxShadow: PIN_SHADOW,
+        }}>
+          {s.v0 ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
+        </div>
+      ) : (
+        <div style={{ padding: `8px ${box.right} 0 ${box.left}` }}>
+          <div data-pin-face="" style={{
+            pointerEvents: 'auto', background: t.fill, borderRadius: box.radius, padding: box.padding, boxShadow: PIN_SHADOW,
+          }}>
+            {s.v4 ? <HeaderV4Bar s={s} menu={menu} label={PIN_NAV} />
+              : s.v5 ? <HeaderV5Bar s={s} menu={menu} label={PIN_NAV} />
+                // The capsule paints the ground, so the desktop bar paints none of its own.
+                : s.navBar?.inline ? <DeskBar s={s} bar={{ ...s.navBar, fill: null }} pill={navBarPill(s)} label={PIN_NAV} />
+                  : <NavBar s={s} menu={menu} colour={t.ink} pill={navBarPill(s)} />}
+          </div>
+        </div>
+      )}
+      {menu.open && (
+        <div id={PIN_MENU} className="hv-menu" ref={pinDismisses(menu)} style={{
+          position: 'absolute', top: '100%', left: box ? box.left : 0, right: box ? box.right : 0,
+          marginTop: box ? '8px' : 0, boxSizing: 'border-box', maxHeight: maxH, overflowY: 'auto', overscrollBehavior: 'contain',
+          pointerEvents: 'auto', background: ground, color: ink, '--menuInk': ink, boxShadow: PIN_SHADOW,
+          borderRadius: box ? (s.btnR === '999px' || s.retro ? '24px' : s.btnR) : 0,
+          padding: box ? '24px' : `22px ${s.padX} 28px`,
+        }}>
+          <MenuLinks s={s} ink={ink} label={PIN_NAV} />
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function EncoreSection({ s }) {
   // §10.2 — the hero is the one full-bleed composition: the photograph runs to

@@ -284,11 +284,17 @@ That distinction is the whole design, and it buys two things:
   *Minimal* triple resolves Music / Gigs / About to the nearest section the page actually carries.
   A label with no such section stays on the canvas, is named in a hint above the Navigation links select,
   and is left out of the published nav, the footer's rule.
-  At layouts 1–4 the bar is the hamburger and Book Now at every width, and the hamburger opens a
-  menu in flow above the hero (the photograph is pushed down, never covered). Backline's, Headliner's,
-  Lattice's and Paperback's layout 1 are the exceptions: the name as a wordmark, the links inline at desktop, and the hamburger on
-  the right where they are not. Retro's layouts 5 and 6
-  still collapse their links to a hamburger below the desktop frame, which opens a full-screen menu.
+  **At desktop (1180 and up) layouts 1–4 of all nine templates draw the Figma bar** (sticky-nav ticket, 2026-12-08 / 09,
+  `plans/sticky-nav.md`, reversing the header-nav ticket's burger-only bar): layouts 1 and 4 the mark, the name, every section link
+  and Book Now; layouts 2 and 3 a Music / Gigs / About capsule, the name centred, Listen and Book Now. The burger takes over where
+  the links do not fit. **At tablet and phone the bar is the hamburger and Book Now**, and the hamburger opens a menu in flow
+  above the hero (the photograph is pushed down, never covered). Backline's, Headliner's, Lattice's and Paperback's layout 1 put
+  the hamburger on the right. Retro's layouts 5 and 6 still collapse their links to a hamburger below the desktop frame, which
+  opens a full-screen menu.
+  **On the published tab and in Preview the bar is also pinned** while scrolling, at every width (`StuckBar`, hosted by
+  `PinnedNav`): it appears once the hero's bar has left the screen, and where it has a burger its drop-down covers the page under it.
+  A link, Book Now or the repertoire's letter jump lands under the bar (`scroll-padding-top`), and the A–Z rail and the form's card
+  stick below it (`vm.stickTop`). The editor canvas never pins it. `notes/nav.md`, *The desktop bar and the pinned bar*.
   The panels are deliberately thin — no Escape key, no scroll lock, no focus trap — because each of
   those wants an effect, and `EncoreSection` has no effects.
 

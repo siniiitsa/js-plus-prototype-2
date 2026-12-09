@@ -130,7 +130,7 @@ One phase per session, each ending with a paste-ready prompt for the next.
 
 # Progress
 
-Branch `sticky-nav` (off `e7eeb58`). Commit only when asked; nothing is pushed yet.
+Branch `sticky-nav` (off `e7eeb58`). Phases 0 to 6 done; phases 4 to 6 are uncommitted. Commit only when asked; nothing is pushed yet.
 
 ## Phase 0 — spike (2026-12-08): passes in the headless shell
 
@@ -393,20 +393,182 @@ the name. The name stays on one line: it shrinks, then ends in `…`, then the b
   and Backline (the card is not touched here).
 - Phase 6: docs (`notes/nav.md`, `notes/templates.md`, `CLAUDE.md`'s header bullet) and `page-check.mjs`, as before.
 
+## Phase 4 — the pinned bar (2026-12-09): built, not committed, awaiting sign-off
+
+**Until phase 5, a section jumped to from a link lands under the bar, and the repertoire's A–Z rail and the form's
+layout-2 card stick behind it.**
+
+**The gate: no `flushSync` or DOM toggle needed.** The built app served by `vite preview` (no hot reload), Chrome for
+Testing with throttling left on, the builder tab hidden for 5.5 minutes: all 8 scrolls after that were right, headless
+and in a visible window, with the popup drawing throughout. Shortly after hiding, the bar shows in about 30 ms. Three
+earlier long runs on a synthetic root showed stalls: source edits were made under the dev server during them (the
+builder realm probably reloaded), and in one the popup stopped drawing altogether, which I have **not** explained. To
+rerun such a test, point it at a server nobody is editing.
+
+**What landed**
+
+- `ES`: `StuckBar` (exported), `pinDismisses`, `pinCapsuleBox`, `PinnedOwnRow`, `PinnedCentred`; the sentinel in
+  `HeaderRoot` (`PIN_AFTER`, `s.live` only); shared with the heroes: `MenuLinks`, `HeaderV4Bar` / `HeaderV5Bar`,
+  `navBarPill`, and `HeaderV1` / `V2`'s `render` prop, which hands the pinned bar their pieces. Each burger glyph turns
+  to an X on the pinned bar while its list is open.
+- `EB`: `PinnedNav` and `scrollPortOf`; `vm.stuck` (header only); the classic capsule colours are now resolved at every
+  width; `PublishedPage` builds the view-models once and always wraps the page.
+- **The observer re-subscribes each time the page is rendered** (`[s]`). Subscribing on mount alone left it watching a
+  detached sentinel after publishing Retro's layout 5 or 6, switching theme away and back, and republishing into the open
+  tab: the bar then stood over the top of the page.
+- **The wrapper is keyed `flat` / `zoomed`.** Without that, a desktop-to-narrow resize restyled the sections in place
+  instead of remounting them, and Pop's layout-4 calendar came out 66px taller at 390 (*Next Step* on a second row).
+- `index.css`: `.pin-in`, off under reduced motion. `preview.jsx`: `&stuck=1`, `&stuck=open`.
+
+**My calls (for sign-off)**
+
+1. Capsule grounds: Retro and its layouts 5, 6 take the menu's dark; Lime and Grunge the section's; Editorial's layout 1
+   its dark box and layout 4 its paper; Pop violet with lime links at layout 1, white at 4; the newer four their own.
+2. Retro's layout-3 band sets the name and Listen in ink: the hero's cream would not read on paper.
+3. Backline's layout-1 band takes the mustard dot of the narrow frames.
+4. The drop-down is a rounded card under a capsule and a full-width sheet under a band, in the hero menu's colours and
+   link styles, and lists what the hero's menu lists. It scrolls inside the screen if it is too tall.
+   The bands carry a soft drop shadow as well as the plan's hairline.
+5. The sentinel's heights are a measured table, not read off the bar. With the seeds the bar appears 1–52px after the
+   hero's has left (median 12). Retro's layouts 5 and 6 wrap with the content, so there it can be early or late.
+
+**For the user**
+
+1. **Retro's layout 5 pins two rows** (117px at 1440, 140 at 768), and layout 6 108px at 768. Their heroes wrap the same
+   way. Option: a burger there, or drop the name and Listen from the pinned bar.
+2. Retro's layout 4 keeps the hero's black Book Now on the dark capsule.
+3. Faint menu buttons, the same as their heroes': Editorial's layout 3 (cream on peach, about 1.6:1), Pop's layout 3
+   (pink on violet, about 1.8:1).
+4. A capsule in a dark section's own ground is parted from a dark page by its shadow alone (Lime, Grunge, Lattice,
+   Headliner, Backline). Option: a hairline.
+5. **A bug older than this branch:** Escape on the hero's own menu drops focus to `<body>` in the published tab
+   whenever the builder tab is hidden, which is every real visit (same on `bcf89c5`). `HeaderRoot` and `NavMenu` wait on
+   the builder window's `requestAnimationFrame`, which does not run there. The node's own window's would. Not changed.
+
+**Verified**
+
+- Published tab, 9 templates × layouts (Retro 6) × 1440 / 768 / 390, 114 cells: hidden and `inert` at the top, not shown
+  while the hero bar is on screen, held at the top, same links or burger as the hero, nothing outside the bar, drop-down
+  on screen, Escape closes it and returns focus. Layouts 1–4 also at 1180 and 1920 (72 cells).
+- Keyboard walk, popup (1440, 390) and Preview (desktop, mobile frame): Lime, Paperback, Backline layout 1; Retro 5;
+  Editorial 2; Pop 3. Tab order, rings, Enter and Space, Escape in turn with the hero's menu and Preview, outside press,
+  link to section. Reduced motion (Lime, popup): no animation.
+- Resizing while scrolled across 1440 / 1180 / 1181 / 768 / 390 keeps one bar, in the right state.
+- Republish into the open tab after a theme switch and back, six pairs: the bar still follows the hero.
+- Drop-down taller than the room (390×480, 768×420, 844×390; Editorial's desktop burger under zoom at 1180, 1440 and
+  1920; Preview desktop): it ends inside the screen, scrolls, and its last link can be reached.
+- React console warnings, 36 pages against `bcf89c5`: no style warning differs.
+- Harness, `&stuck=1`, 912 renders (80-character, one-word and Cyrillic names, 3 and 0 links, 1180 / 1088 / 768 / 390):
+  nothing outside the bar or overlapping.
+- Against `bcf89c5`: header and footer digest, canvas 0 of 216; live, only the two sentinel elements in each of the 162
+  header renders. The hero's open menu, 106 pages: identical. Published section boxes, 8 pages × 5 widths: identical.
+- React's "conflicting style property" warning on Lattice's layout-3 card shows on `bcf89c5` too.
+- `npm run build` passes.
+
+**Not tested:** Safari, Firefox, a real touch device, a screen reader, Preview's tablet frame, fonts blocked.
+`inline-probe`, `focus-probe` and `photo-probe` were not rerun (the canvas digest did not move).
+
+**Left for later**
+
+- Phase 6: docs (`notes/nav.md`, `notes/templates.md`, `CLAUDE.md`'s header bullet and its `s.live` list, `README.md`,
+  `plans/header-nav.md`), `page-check.mjs`, the root `index.html` and `published.html`.
+
+## Phase 5 — offsets (2026-12-09): done, not committed (phase 4 and 5 both in the working tree)
+
+**What landed**
+
+- `EB` `PinnedNav` (`zoom` prop, `k` from `PublishedPage`): a layout effect measures the bar's own box (`firstElementChild`,
+  so the entrance slide does not move it), hidden or shown, and sets `scroll-padding-top` on the scroll port (`scrollPortOf`,
+  else `<html>`) in the port's px (rect width / `offsetWidth` for a scaled Preview frame), and `--pin-top` on the page's
+  wrapper: `(height + PIN_GAP 12) / zoom`, so a sticky box inside the desktop zoom draws 12px under the bar. A
+  `ResizeObserver` on the bar and the window's `resize` re-measure; `[s, zoom]` re-run it on a new width, device or layout;
+  the cleanup clears both.
+- `EB` `sectionVm`: `vm.stickTop` = `var(--pin-top, 0px)` when live, `0` on the canvas, thumbnails and harness. `ES` reads it at
+  the four sticky boxes (the repertoire's A–Z rail, both bodies; the form's layout-2 and layout-3 card sites).
+  `arrangeRows` takes `stickTop` (the composed cell, dormant; `PublishedPage` passes the var, the canvas nothing).
+- `EB` `PreviewOverlay`'s open-on-section subtracts the scroller's `scroll-padding-top`.
+- The capsule's float counts: the bar's box includes its 8px top inset, so the padding is the capsule's foot.
+
+**Why a custom property for the sticky boxes**: the bar's height is measured, and a vm key would rebuild the page's view-models
+on every font arrival or resize. `--pin-top` has no readers but `stickTop`, and with no header (no `PinnedNav`) it falls back to 0.
+
+**Verified** (production build served by `vite preview`; puppeteer on the headless shell; every landing is the section's top
+against the port's `scroll-padding-top`, 1.9s after the click)
+
+- Links, published tab, 1440 / 768 / 390: Lime 0, Retro 0 (also 1180), Editorial 3, Pop 0, Grunge 2, Paperback 1, Backline 0,
+  Headliner 0, Lattice 0 (Editorial 0 also at 1920 and 1180): every link in the hero bar, in the hero's menu and in the pinned
+  bar (its burger list where it has one), and Book Now: all land within 0.5px (max |d| 0.50), none bad.
+- Preview: Lime 0 at tablet and mobile frames (18 ok each; the frame is scaled .778 / .94 and the padding follows),
+  Backline 0 mobile, Retro 1 tablet: within 0.5px.
+- Letter jump (layout 4's A–Z rail): Lime 3 and Editorial 3 at 1440, Lime 3 in Preview: the rail stands 12px under the bar
+  (95.75 against 95.77) and the jumped-to song heading lands at the bar's foot (|d| ≤ 0.4). At 768 and 390 the rail is not
+  sticky, by design.
+- Form card (layout 2): Lime 1, popup at 1440 / 768 (73.55 against 73.55; 67.91 / 67.92), Preview desktop and the tablet frame
+  (52.82 / 52.83). At 390 the card is not sticky (the columns stack), as before this branch.
+- Open-on-section: Lime 1 in Preview with the repertoire and then the calendar selected, desktop, tablet frame and mobile
+  frame: the section's top is within 0.6px of the bar's foot.
+- Gallery viewer (layout 3): in Preview the fixed viewer covers the bar (hit test at the bar's centre lands in the viewer),
+  desktop, tablet, mobile. In the published tab the viewer's `overflow: hidden` on `<body>` makes `<body>` the sticky box's scroll
+  container, so the bar is released and scrolls off screen while the viewer is open (it is under the full-window scrim in any
+  case) and comes back on close. Not new: it follows from the viewer's lock, which this branch did not touch.
+- `npm run build` passes. No page errors in any run.
+
+**Probe traps** (the script lived in the scratchpad and is not kept): at a scaled Preview frame, scroll offsets and rects
+differ by the scale; the burger is about 20px wide there, so a 25px floor misses it; the Preview's device buttons must be
+picked inside the dialog (the editor has its own); layout 2's bar draws three links, so most sections have no bar link there
+(the walk skips them: that is the "skipped" count).
+
+**Not tested**: Safari, Firefox, a real touch device, a hidden builder tab with the offsets (phase 4's gate covers the observer;
+the padding does not depend on it), the composed cell (dormant), Preview opened with the header selected.
+
+**Left for phase 6**
+
+- Docs: `notes/nav.md`, `notes/templates.md`, `CLAUDE.md`'s header bullet and its `s.live` list (`stickTop`, `scroll-padding-top`),
+  `README.md`, `plans/header-nav.md`, `notes/repertoire.md` / `notes/form.md` (the sticky boxes' offset).
+- `scripts/page-check.mjs` (the burger step) and its report; a Lime / Preview pass.
+- The root `index.html` and `published.html` per `CLAUDE.md`.
+- Phase 4's open "For the user" calls stand.
+
+## Phase 6 — page-check, docs, standalone build (2026-12-09): done, not committed (phases 4 to 6 in the working tree)
+
+**What landed**
+
+- `scripts/page-check.mjs`: the burger is `#header [role="button"][aria-label="Open menu"]` (`BURGER`, `burgerPoint`), found by role and
+  name, so Book Now's arrow disc is no longer taken for one. The menu's panel is `#header #encore-menu, #header .hv-menu`
+  (`PANEL_LINKS`), so a desktop bar's own `<nav>` of links is never read as the panel. The report has `bar` (`links`, `burger`
+  at 1440): a bar that draws links is walked link by link (each from the top, after the smooth scroll has settled), and the menu walk
+  runs only where there is a burger. The anchors walk skips `[data-pin]`. The 390 step opens the burger, counts the panel's links
+  and now **walks every one** (scrolled, closed after), reported as `burger.walk`.
+- Docs: `notes/nav.md` (a banner and *The desktop bar and the pinned bar*), `notes/templates.md` (the same for the nine templates),
+  `notes/repertoire.md` and `notes/form.md` (the sticky boxes' offset), `CLAUDE.md` (a leading bullet that reverses the header bullet
+  at desktop, the header bullet retitled, the `s.live` list now twenty things, the root file's byte count), `README.md`'s
+  navigation paragraph, `plans/header-nav.md` (a closing entry listing every reversed call) and the `plans/README.md` rows. The reversed calls are
+  named in each: the burger-only bar, no wordmark / centred name / Listen / links capsule, no capsule ground (2026-11-13), the
+  menu never covering the page, and *Follow my sections everywhere*.
+- Root `index.html` rebuilt from `build:standalone` (16,379,723 bytes, 21,672 more than 16,358,051; it carries the sentinel and the bar).
+  `published.html` copied: byte-identical, git shows no change.
+
+**Verified**
+
+- `page-check.mjs` on Lime, Retro and Backline (cards 0–3, dev server, 1440 / 768 / 390): no console error or page error on any card; at
+  1440 the bar has 10 `#header` links (nine and Book Now) and no burger, every one scrolls to its section; 4–5 anchors, the media
+  player (plays), the form (mailto), 8–9 footer links: all scrolled; 390 overflow 0; the 390 panel lists 10 links. Resize warnings:
+  Lime 4, Retro 4, Backline 0 (React's style-collision warnings that the script reports as before; not compared with `bcf89c5`).
+- The burger walk on Lime card 0 at 390: all 10 panel links scroll to their section and the menu closes after each.
+- `npm run build` passes (only the chunk-size warning). `build:standalone` passes.
+
+**Not done / notes**
+
+- The burger walk at **1440** never ran in these three: all nine links fit. A template whose bar takes the burger at desktop (Editorial,
+  with long labels) would run it; none was run. The 390 walk covers the panel.
+- The pinned bar is not walked by `page-check` (its probes are the phase 4 and 5 ones, kept in the scratchpad, not in the repo).
+- Not rerun: `inline-probe`, `focus-probe`, `photo-probe`, `limits.mjs`, `reach.mjs`; nothing in this phase touches source.
+- Nothing is committed. Still open from phase 4: the pinned look's sign-off, and the newer four's layouts 2–4 bars.
+
 ## Next session
 
-Paste:
-
-> Continue `plans/sticky-nav.md` on branch `sticky-nav`: do **phase 4 only**. Read the plan (Design B, Progress and
-> Reference), `notes/nav.md` and `notes/templates.md`. First step, before building on it: with a real window
-> (`chromeForTesting()`, `scripts/gutter.mjs`'s recipe) and the builder tab in the background, check that the published
-> tab's `IntersectionObserver` update renders; if it lags, use `flushSync` or toggle the DOM from the callback. Then
-> build `StuckBar` (in `EncoreSection`), the `PinnedNav` host, the sentinel and the drop-down from phase 0's mechanism.
-> Reuse `DeskBar` / `CentredBar` and the newer four's `LatticeBar` / `PaperbackBar` / `HeadlinerBar` / `BacklineBar`
-> (these size in `cqw` of their hero stage, so give them a container of that width with the `s.surplus` inset). Verify
-> 9 templates × layouts × 1440 / 768 / 390, a keyboard walk in the popup and Preview, and reduced motion. Offsets are
-> phase 5. Give me screenshots of the pinned look to sign off, update Progress, give me the prompt for phase 5, and
-> stop.
+Phases 0 to 6 are done and nothing is committed. Remaining: the user's sign-off from screenshots on the pinned look and the newer four's
+layouts 2–4 bars (the *For the user* lists of phases 1, 2 and 4), then commit and PR when asked (the working tree holds phases 4 to 6).
 
 ---
 

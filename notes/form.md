@@ -498,3 +498,12 @@ Every published box takes a 2px ring, 2px outside it, on `:focus-visible` (a tex
 - Proof: 513 live boxes in `preview.html` (nine templates; form layouts 1–4 and repertoire layouts 1–2; three widths),
   each shot unfocused and focused: the pixels that changed had a median contrast of at least 3.19 : 1 against what stood
   there, over at least the ring's expected area. No script is in the repo.
+
+## The sticky card sticks under the pinned bar (sticky-nav ticket, 2026-12-09; `notes/nav.md`, *Offsets*)
+
+Layout 2's card (desktop and 768) and layout 3's sticky card stick at **`s.stickTop`** (`vm.stickTop`: `var(--pin-top, 0px)` on the
+published tab and in Preview, `0` on the canvas, the thumbnails and the harness), so on a scrolled page they stand 12px under the
+pinned bar instead of behind it. Book Now and every other link to `#form` land the form's top at the scroll port's
+`scroll-padding-top` (the bar's foot). Measured on Lime's layout 2: the card at 73.55 against 73.55 (1440), 67.91 / 67.92 (768),
+52.82 / 52.83 (Preview's tablet frame); at 390 the columns stack and the card is not sticky, as before. The card's box on the canvas
+is unchanged (the canvas never pins a bar).

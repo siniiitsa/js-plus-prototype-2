@@ -298,3 +298,13 @@ box needs the class. The colour is the box's ink, or `--boxRing` (`FOCUS_RING`, 
 Proof: digests of repertoire and map, the first five templates, four layouts, three widths, canvas identical and live differing by the status line alone; a Tab / Shift+Tab / Enter / Space walk in Preview (390, 768, desktop), a 391 × 915 window and the published tab.
 
 **Proof of the second pass**: canvas HTML, live geometry and live pixels identical before and after (repertoire layouts 1 and 2 with 12 and 37 songs, map layouts 1 and 2, nine templates, three widths), and a walk with real keys over nine templates × layouts 1 and 2 × three widths in the harness: Tab and Shift+Tab order, Enter and Space, one pressed chip, focus kept, the drawn songs per category across pages, search, and the pager over 120 songs to both ends.
+
+## The A–Z rail sticks under the pinned bar (sticky-nav ticket, 2026-12-09; `notes/nav.md`, *Offsets*)
+
+Layout 4's A–Z rail (both bodies; sticky at desktop only, so at 768 and 390 it is not) sticks at **`s.stickTop`** (`vm.stickTop`), not at
+its old top. On the published tab and in Preview that is `var(--pin-top, 0px)`: the pinned bar's measured height plus 12px, divided
+by the page's zoom, set by `PinnedNav` on the page's wrapper; on the canvas, the thumbnails and the harness it is `0`, as before.
+The letter jump scrolls the song's heading to the scroll port's `scroll-padding-top` (the bar's foot), so the jumped-to heading is
+not under the bar. Measured (production build, headless shell): the rail stands 12px under the bar (95.75 against 95.77) and the
+heading lands at the bar's foot (|d| ≤ 0.4) at Lime and Editorial 1440 and Lime in Preview. A page with no header has no `--pin-top`
+and the rail sticks at 0. Cause for a custom property rather than a vm key: `notes/nav.md`, *Offsets*.

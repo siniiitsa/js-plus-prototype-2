@@ -33,7 +33,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
-import EncoreSection from './EncoreSection.jsx'
+import EncoreSection, { StuckBar } from './EncoreSection.jsx'
 import { ImageEditorHost, editImages, editorBusy } from './ImageEditor.jsx'
 import { imageProblem, readImage, vetImages } from './imageFiles.js'
 import {
@@ -502,6 +502,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // pill; and the four sets of outbound links (Soundcloud, the gallery's
     // socials, the gigs' tickets, the footer's web-address rows).
     live: !!live,
+    // Where a sticky box (the repertoire's A–Z rail, the form's layout-2 card) stops under the pinned bar: `PinnedNav` sets
+    // `--pin-top` on the page's wrapper, the bar's height and a gap in this page's own px. The canvas has no bar to clear.
+    stickTop: live ? 'var(--pin-top, 0px)' : 0,
     // Whether the document this renders into can play a YouTube embed: one
     // with an http(s) origin, which sends the Referer YouTube requires.
     // PublishedPage reads it off its window; a published tab opened on
@@ -1348,8 +1351,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.showTags = tagList.length && own.showTags !== 'hide' ? 'show' : 'hide'
 
   // The classic five's desktop bar at header layouts 1 and 4 (plans/sticky-nav.md, phase 1): its fit (`classicNavFit`) and its
-  // colours. Where `inline` is false, or at any other width, the bar is the menu button and Book Now.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 0 || d === 3) && ['Retro', 'Lime', 'Grunge', 'Editorial', 'Pop'].includes(T.name)) {
+  // colours. Where `inline` is false, or at any other width, the bar is the menu button and Book Now. The colours are resolved
+  // at every width, for the pinned capsule (`vm.stuck`, phase 4), which stands on them where the hero bar had no ground:
+  // Retro's takes its menu's dark one, and Pop's layout-1 glass turns solid violet under the same lime.
+  if (cat === 'header' && (d === 0 || d === 3) && ['Retro', 'Lime', 'Grunge', 'Editorial', 'Pop'].includes(T.name)) {
     const retro = T.name === 'Retro'
     const grunge = T.name === 'Grunge'
     const cream = '#FBF6EA'          // Retro's `sem/text/2`, one step over `paper`
@@ -1358,15 +1363,19 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // on Scheme 3 (no `fill`: NavBar draws it).
     const nested = T.name === 'Editorial' || T.name === 'Pop' ? (first ? null : vm.onScheme[1]) : null
     const ink = retro ? cream : nested ? nested.tx : !first ? vm.tx : grunge ? vm.tx : T.name === 'Pop' ? vm.onScheme[3].ac : vm.paper
-    vm.navBar = {
-      ...classicNavFit({
-        theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
-        cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm, list: vm.list,
-      }),
-      fill: retro || (T.name === 'Pop' && first) ? null : nested ? nested.bg : T.name === 'Editorial' ? vm.box3 : vm.bg,
-      ink,
-      nameInk: grunge && first ? vm.ac : ink,
-      ruleInk: retro ? vm.chips[3]?.bg || vm.ac : null,
+    const fill = retro || (T.name === 'Pop' && first) ? null : nested ? nested.bg : T.name === 'Editorial' ? vm.box3 : vm.bg
+    vm.stuck = { fill: fill ?? (retro ? vm.mapBg : vm.tx), ink }
+    if (Z.dev === 'desktop') {
+      vm.navBar = {
+        ...classicNavFit({
+          theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
+          cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm, list: vm.list,
+        }),
+        fill,
+        ink,
+        nameInk: grunge && first ? vm.ac : ink,
+        ruleInk: retro ? vm.chips[3]?.bg || vm.ac : null,
+      }
     }
   }
   // …and the newer four's layout 4 in the same shape (phase 3), on the header's own ground and ink. Their layout 1 takes no
@@ -1389,6 +1398,16 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,
       logo: vm.monogram?.length > 0,
     })
+  }
+  // The pinned bar's ground where the classic capsule above does not set it (`StuckBar`). Layouts 2 and 3, and the newer
+  // four's layout 1, are a band in the section's own ground over a hairline; Retro's layout 3 sets its name in cream on the
+  // photograph, so its band takes the ink. The newer four's layout 4 is a capsule on their ground, and Retro's layouts 5 and
+  // 6, whose bars are white on the photograph, one on its menu's dark ground.
+  if (cat === 'header') {
+    if (d === 1 || d === 2 || (d === 0 && ownBar)) {
+      vm.stuck = { band: true, fill: vm.bg, line: vm.line, nameInk: T.name === 'Retro' && d === 2 ? '#111111' : null }
+    } else if (d === 3 && ownBar) vm.stuck = { fill: vm.bg, ink: vm.tx }
+    else if (d >= 4) vm.stuck = { fill: vm.mapBg, ink: '#FBF6EA' }
   }
 
   // §10.2 — the Book Now pill is accent-coloured type on a second palette hue,
@@ -6720,6 +6739,111 @@ function HeaderChoices({ themeIdx, artistName, sel, onSelect }) {
  * one tab further, not a new limit.
  * ------------------------------------------------------------------ */
 
+// The first scroll port round a node: Preview's scroller, or null for the published tab, where the window scrolls.
+function scrollPortOf(el) {
+  const doc = el.ownerDocument
+  for (let p = el.parentElement; p && p !== doc.body && p !== doc.documentElement; p = p.parentElement) {
+    if (/auto|scroll/.test(doc.defaultView.getComputedStyle(p).overflowY)) return p
+  }
+  return null
+}
+
+// The air a sticky box keeps under the pinned bar, in its px.
+const PIN_GAP = 12
+
+// The page-level bar that stays at the top once the hero's has left the screen (plans/sticky-nav.md, phase 4). A sticky box
+// of no height holds `StuckBar` over the page; an observer on the header's sentinel says when it shows. The state is here so
+// that a scroll never rebuilds the page's view-models. Hidden, it is `visibility: hidden` and `inert`. Everything it asks of
+// a window it asks of its own node's, which in the published tab is not the builder's.
+function PinnedNav({ s, zoom = 1 }) {
+  const ref = useRef(null)
+  const triggerRef = useRef(null)
+  const [shown, setShown] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [maxH, setMaxH] = useState()
+
+  // What the page must stay clear of: the bar's height, with `scroll-padding-top` on the scroll port (the published tab's
+  // <html>, Preview's scroller) so a link or `scrollIntoView` lands under it, and `--pin-top` on the wrapper for the sticky
+  // boxes. Measured while the bar is hidden too, since a jump from the top begins before it shows. The height is the
+  // bar's own box (its entrance slide moves it, not its size), in the port's px: a scaled Preview frame draws them smaller,
+  // and the sticky boxes sit under the desktop zoom as well.
+  useLayoutEffect(() => {
+    const el = ref.current
+    const bar = el.firstElementChild
+    const view = el.ownerDocument.defaultView
+    const port = scrollPortOf(el)
+    const root = port ?? el.ownerDocument.documentElement
+    const wrap = el.parentElement
+    const measure = () => {
+      const scale = port ? port.getBoundingClientRect().width / port.offsetWidth || 1 : 1
+      const h = bar.getBoundingClientRect().height / scale
+      root.style.scrollPaddingTop = `${h.toFixed(2)}px`
+      wrap.style.setProperty('--pin-top', `${((h + PIN_GAP) / zoom).toFixed(2)}px`)
+    }
+    measure()
+    const ro = new view.ResizeObserver(measure)
+    ro.observe(bar)
+    view.addEventListener('resize', measure)
+    return () => {
+      ro.disconnect()
+      view.removeEventListener('resize', measure)
+      root.style.scrollPaddingTop = ''
+      wrap.style.removeProperty('--pin-top')
+    }
+    // The bar's size changes by itself (the fit, a font arriving, a menu) and the observer hears it; a new width, device or
+    // layout is a new `s` or `zoom`, and a theme or layout change can stand another face under the same bar node.
+  }, [s, zoom])
+
+  useEffect(() => {
+    const el = ref.current
+    const mark = el.parentElement.querySelector('[data-pin-sentinel]')
+    if (!mark) return undefined
+    const io = new el.ownerDocument.defaultView.IntersectionObserver(([entry]) => {
+      setShown(!entry.isIntersecting)
+      if (entry.isIntersecting) setOpen(false)
+    })
+    io.observe(mark)
+    return () => io.disconnect()
+    // `s` is new each time the page is rendered, and a republish can stand a new sentinel (a theme change moves Retro's
+    // layouts 5 and 6 to another header tree). The bar's own state changes leave it as it was.
+  }, [s])
+
+  // The drop-down ends 12 short of the screen's foot and scrolls inside that. Its own px are not the screen's under the
+  // desktop zoom or a scaled Preview frame, so the room is divided by its drawn scale.
+  useLayoutEffect(() => {
+    if (!open) return undefined
+    const el = ref.current
+    const view = el.ownerDocument.defaultView
+    const measure = () => {
+      const list = el.querySelector('#encore-pin-menu')
+      if (!list) return
+      const r = list.getBoundingClientRect()
+      const floor = scrollPortOf(el)?.getBoundingClientRect().bottom ?? el.ownerDocument.documentElement.clientHeight
+      setMaxH(Math.max(120, Math.floor((floor - r.top) / (r.width / list.offsetWidth) - 12)))
+    }
+    measure()
+    view.addEventListener('resize', measure)
+    return () => view.removeEventListener('resize', measure)
+  }, [open])
+
+  const menu = {
+    open,
+    toggle: () => setOpen((o) => !o),
+    // `back` is Escape: focus returns to the button, which stays on screen.
+    close: (back) => { setOpen(false); if (back) triggerRef.current?.focus() },
+    triggerRef,
+  }
+  return (
+    <div ref={ref} data-pin="" style={{ position: 'sticky', top: 0, height: 0, zIndex: 50 }}>
+      <div className={shown ? 'pin-in' : undefined} inert={!shown} style={{
+        position: 'absolute', top: 0, left: 0, right: 0, pointerEvents: 'none', visibility: shown ? undefined : 'hidden',
+      }}>
+        <StuckBar s={s} menu={menu} maxH={maxH} />
+      </div>
+    </div>
+  )
+}
+
 // Everything the page needs and nothing the editor adds. Deliberately not
 // makeVm(), which layers on selection, hover, dim and the header's hover
 // preview — none of which a published site has.
@@ -6801,17 +6925,27 @@ function PublishedPage({ themeIdx, sections: all, artistName, win, frameW }) {
   const rows = pageRows(sections, T.name, key === 'desktop')
   const inColumns = columnSides(rows)
 
-  const page = arrangeRows(rows, { gutter: Z.padX, bg: pageGroundOf(T) }, sections.map((sec, i) => (
-    <EncoreSection key={sec.id} s={sectionVm({
-      themeIdx, cat: sec.cat, arch: sec.arch, c: sec.c,
-      artistName, identity, tiers, email, Z, mob: key === 'mobile', live: true, embeds, navSections,
-      column: inColumns.get(i), realMap: true, today, page: pageDesignOf(sections, T.name),
-      above: sections[i - 1]?.cat, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
-      // a phone narrower than the 390 frame (plans/header-fit.md)
-      pageW: key !== 'desktop' && w < canvasW ? w : undefined,
-    })} />
+  const vms = sections.map((sec, i) => sectionVm({
+    themeIdx, cat: sec.cat, arch: sec.arch, c: sec.c,
+    artistName, identity, tiers, email, Z, mob: key === 'mobile', live: true, embeds, navSections,
+    column: inColumns.get(i), realMap: true, today, page: pageDesignOf(sections, T.name),
+    above: sections[i - 1]?.cat, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
+    // a phone narrower than the 390 frame (plans/header-fit.md)
+    pageW: key !== 'desktop' && w < canvasW ? w : undefined,
+  }))
+  const page = arrangeRows(rows, { gutter: Z.padX, bg: pageGroundOf(T), stickTop: 'var(--pin-top, 0px)' }, sections.map((sec, i) => (
+    <EncoreSection key={sec.id} s={vms[i]} />
   )))
-  return k === 1 ? page : <div style={{ zoom: k }}>{page}</div>
+  // The wrapper stands at every width: it is what the pinned bar sticks within. Its key remounts the page where the zoom
+  // starts or stops, as the wrapper's coming and going did: a section restyled in place across that edge can keep a stale
+  // longhand (the calendar's layout-4 wizard did).
+  const head = sections.findIndex((sec) => sec.cat === 'header')
+  return (
+    <div key={k === 1 ? 'flat' : 'zoomed'} style={{ zoom: k === 1 ? undefined : k }}>
+      {head >= 0 && <PinnedNav s={vms[head]} zoom={k} />}
+      {page}
+    </div>
+  )
 }
 
 /* ------------------------------------------------------------------ *
@@ -6899,8 +7033,12 @@ function PreviewOverlay({
     seated.current = device
     const sc = scrollRef.current
     const el = focusCat && sc?.querySelector(`#${CSS.escape(focusCat)}`)
-    // The frame may be drawn smaller than it is: distances come back scaled.
-    if (el) sc.scrollTop += (el.getBoundingClientRect().top - sc.getBoundingClientRect().top) / scaleRef.current
+    // The frame may be drawn smaller than it is: distances come back scaled. The section's top stands under the pinned bar
+    // (`PinnedNav` has set the scroller's `scroll-padding-top` by now), as a link to it would leave it.
+    if (el) {
+      const bar = parseFloat(sc.style.scrollPaddingTop) || 0
+      sc.scrollTop += (el.getBoundingClientRect().top - sc.getBoundingClientRect().top) / scaleRef.current - bar
+    }
   }, [frameW, area.h, device, focusCat])
 
   const bar = isMobile ? '52px' : '56px'
@@ -7036,7 +7174,7 @@ function contentWidth(dev, column) {
   return Math.round((full - Math.round(gap * 0.82)) * (column === 'left' ? left : right) / (left + right))
 }
 
-function arrangeRows(rows, { gutter, bg }, els) {
+function arrangeRows(rows, { gutter, bg, stickTop = 0 }, els) {
   return rows.map((row) => (row.left ? (
     <div key={`columns-${els[row.right].key}`} style={{
       display: 'grid', alignItems: 'start', background: bg, padding: `0 ${gutter}`,
@@ -7045,7 +7183,7 @@ function arrangeRows(rows, { gutter, bg }, els) {
       transition: 'background-color .45s ease',
     }}>
       <div style={{ minWidth: 0 }}>{row.left.map((i) => els[i])}</div>
-      <div style={{ minWidth: 0, position: 'sticky', top: 0, alignSelf: 'start' }}>{els[row.right]}</div>
+      <div style={{ minWidth: 0, position: 'sticky', top: stickTop, alignSelf: 'start' }}>{els[row.right]}</div>
     </div>
   ) : els[row.i]))
 }
