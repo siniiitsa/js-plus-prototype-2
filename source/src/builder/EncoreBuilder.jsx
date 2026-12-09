@@ -1183,7 +1183,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `blNav` is its fit, resolved here because the section has no effect to measure with (`backlineNavFit`, data.js). A key of
   // its own, not `navEms` / `navNameEms`: the other layouts' blocks test whether those are set.
   if (cat === 'header' && d === 0 && T.name === 'Backline') {
-    vm.blNav = backlineNavFit({ dev: Z.dev, name: vm.brand, links: vm.navLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+    vm.blNav = backlineNavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
   // Headliner's layout 1 draws a red square beside the name in its header and its footer, the frames' `KAI` over `MER` (1:4485 ·
   // 1:5485): the first three letters of the name's first and last word, upper-case. A one-word name stands alone; a clamp's `…`
@@ -1196,19 +1196,19 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // …and its header bar is that square, the name, the links and Book Now (JP-200 · JP-201): `hlNav` is the fit (`headlinerNavFit`).
   if (cat === 'header' && d === 0 && T.name === 'Headliner') {
     vm.hlNav = headlinerNavFit({
-      dev: Z.dev, name: vm.brand, links: vm.navLinks.map((l) => l.label), cta: String(vm.cta1 ?? ''), logo: vm.monogram.length > 0,
+      dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? ''), logo: vm.monogram.length > 0,
     })
   }
   // …and Lattice's (JP-237 · JP-238, user call, 2026-12-03): the wordmark, the links at desktop, Book Now and the menu button.
   if (cat === 'header' && d === 0 && T.name === 'Lattice') {
-    vm.ltNav = latticeNavFit({ dev: Z.dev, name: vm.brand, links: vm.navLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+    vm.ltNav = latticeNavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
   // …and Paperback's (JP-230 · JP-231, QA round 2, user call, 2026-12-04): the name and its small line, the link pills at
   // desktop, Book Now and the menu button (`paperbackNavFit`).
   if (cat === 'header' && d === 0 && T.name === 'Paperback') {
     vm.brandTag = String(cv('brandTag', BRAND_TAG_PAPERBACK)).trim()
     vm.pbNav = paperbackNavFit({
-      dev: Z.dev, name: vm.brand, links: vm.navLinks.map((l) => l.label), cta: String(vm.cta1 ?? ''), tag: vm.brandTag,
+      dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? ''), tag: vm.brandTag,
     })
   }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
@@ -1303,8 +1303,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM : undefined
     ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), pageW, tagRoom)
   }
-  // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of the classic
-  // five's layouts 1 to 4 carries the name and the links again: `navBar`, below the chips (plans/sticky-nav.md).
+  // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of layouts 1 to 4
+  // carries the name and the links again: `navBar`, below the chips, and the newer four's layout-1 fits above (plans/sticky-nav.md).
   // The header's two CTAs point at a section as well: Book Now at wherever the
   // page takes a booking, Listen at wherever it plays something (§4.3a).
   vm.bookTo = firstPresent(CTA_TARGETS.book, navSections)
@@ -1348,8 +1348,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.showTags = tagList.length && own.showTags !== 'hide' ? 'show' : 'hide'
 
   // The classic five's desktop bar at header layouts 1 and 4 (plans/sticky-nav.md, phase 1): its fit (`classicNavFit`) and its
-  // colours. Where `inline` is false, or at any other width or template, the bar is the menu button and Book Now.
-  // The newer four are not here: their layout 1 has fits of its own above, and their layouts 2–4 are a later phase.
+  // colours. Where `inline` is false, or at any other width, the bar is the menu button and Book Now.
   if (cat === 'header' && Z.dev === 'desktop' && (d === 0 || d === 3) && ['Retro', 'Lime', 'Grunge', 'Editorial', 'Pop'].includes(T.name)) {
     const retro = T.name === 'Retro'
     const grunge = T.name === 'Grunge'
@@ -1370,12 +1369,25 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       ruleInk: retro ? vm.chips[3]?.bg || vm.ac : null,
     }
   }
-  // …and the same five at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phase 2).
+  // …and the newer four's layout 4 in the same shape (phase 3), on the header's own ground and ink. Their layout 1 takes no
+  // `navBar`: it has the fits of its own above. `classicNavFit` measures these four in their own faces.
+  const ownBar = ['Lattice', 'Paperback', 'Headliner', 'Backline'].includes(T.name)
+  if (cat === 'header' && Z.dev === 'desktop' && d === 3 && ownBar) {
+    vm.navBar = {
+      ...classicNavFit({
+        theme: T.name, pageW, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? ''),
+        logo: vm.monogram?.length > 0,
+      }),
+      fill: vm.bg, ink: vm.tx, nameInk: vm.tx,
+    }
+  }
+  // …and all nine at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && ['Retro', 'Lime', 'Grunge', 'Editorial', 'Pop'].includes(T.name)) {
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2)) {
     vm.navBar = centredNavFit({
       theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,
+      logo: vm.monogram?.length > 0,
     })
   }
 

@@ -2007,6 +2007,47 @@ function LimePin({ s, width, height, radius, fill, ink, glyph }) {
 // `pill` is spread onto BookPill. While the menu is open the panel above the hero
 // carries its own X and Book Now, so this bar is hidden, not removed: the hero
 // keeps its geometry.
+// The newer four's pieces of those two bars at header layouts 2 to 4 (plans/sticky-nav.md, phase 3), wherever the fit
+// returns `mark`: their layout-1 wordmark, link face and Book Now, in canvas px at the frames' x 0.82 (`data.js`'s `OWN_BAR_K`;
+// no cqw, since both bars are query containers of their own). Paperback's wordmark goes without its small line (`mark.tag` is 0).
+const ownU = (v) => `${+(v * 0.82).toFixed(3)}px`
+const ownLinkStyle = (s, size, color) => {
+  // 1.2, not the faces' own: Anton's `normal` made the capsule taller than the row it stands in.
+  const base = { color, fontSize: size, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer', lineHeight: 1.2 }
+  if (s.lattice) return latticeMono(s, size, { ...base, fontWeight: 400 })
+  const face = { ...base, fontFamily: s.label }
+  if (s.paperback) return { ...face, fontWeight: 700, letterSpacing: '-0.01em', textTransform: 'none' }
+  return { ...face, fontWeight: s.headliner ? 400 : 700, letterSpacing: s.headliner ? '0.02em' : '0.06em', textTransform: 'uppercase' }
+}
+function OwnMark({ s, bar, ink }) {
+  const { mark } = bar
+  if (s.lattice) {
+    return (
+      <LatticeWordmark
+        u={ownU} ink={ink} name={mark.cut ? mark.text : s.brand}
+        style={{ flex: '0 1 auto' }} group={{ flex: '0 1 auto', minWidth: 0 }}
+        nameStyle={latticeMono(s, ownU(mark.size), {
+          minWidth: 0, color: ink, lineHeight: 1.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+        })}
+        rule={bar.rule > 0 ? { flex: '0 1000 auto', width: ownU(bar.rule), minWidth: 0 } : null}
+      />
+    )
+  }
+  // Paperback's name box carries 8 under it for descenders, which its layout-1 row stands at its head: as much goes over it
+  // here, so the name centres on the row.
+  if (s.paperback) {
+    return <span style={{ display: 'flex', minWidth: 0, paddingTop: ownU(8) }}><PaperbackWordmark s={s} fit={mark} u={ownU} ink={ink} /></span>
+  }
+  if (s.headliner) return <HeadlinerWordmark s={s} fit={mark} u={ownU} ink={ink} />
+  // The dot is the mustard of the narrow frames: the desktop hero's olive would not show on these grounds.
+  return <BacklineWordmark s={s} fit={mark} u={ownU} ink={ink} dot={s.onScheme[2].activeBg} />
+}
+function OwnPill({ s }) {
+  if (s.lattice) return <BracketButton s={s} to={s.bookTo} u={ownU} style={{ fontSize: ownU(12) }} />
+  const Pill = s.paperback ? PaperbackPill : s.headliner ? HeadlinerPill : BacklinePill
+  return <Pill s={s} to={s.bookTo} u={ownU} />
+}
+
 // The desktop bar with its links (plans/sticky-nav.md, phase 1): the mark and
 // name, every link on one row, Book Now. Header layouts 1 and 4 of the classic
 // five, wherever `vm.navBar.inline`; `bar` is that key, so the fit and the
@@ -2015,7 +2056,9 @@ function LimePin({ s, width, height, radius, fill, ink, glyph }) {
 // pill leave them (`nav`'s own). On the canvas the links carry no href.
 function DeskBar({ s, bar, pill, glass }) {
   const lime = s.limeTree
-  const corner = '30.35px'
+  // The newer four's capsule: the classic one's height, in their own corner.
+  const own = !!bar.mark
+  const corner = own ? (s.paperback ? '19px' : s.btnR) : '30.35px'
   const over = glass ? { position: 'relative' } : null
   // A page with no section to link to keeps the box and drops the landmark.
   const Links = s.barLinks.length ? 'nav' : 'div'
@@ -2023,13 +2066,17 @@ function DeskBar({ s, bar, pill, glass }) {
     <div style={row(lime ? '24.6px' : '24px', {
       justifyContent: 'space-between', width: '100%', containerType: 'inline-size',
       ...(lime ? { padding: '8.2px 8.2px 8.2px 16.4px', borderRadius: corner, background: bar.fill ?? undefined } : null),
+      ...(own ? { minHeight: '60.68px', boxSizing: 'border-box', padding: `0 ${bar.end} 0 16.4px` } : null),
       ...over,
     })}>
       {glass && <GlassLayer radius={corner} blur={18} />}
       <div style={row('16px', { flex: '0 1 auto', minWidth: 0, ...over })}>
-        <Wordmark s={s} logo glyph={bar.glyph} color={bar.nameInk} fit={bar.fit}
-                  size={lime ? bar.nameSize : undefined} clean={s.grunge && s.v3} />
-        {bar.rule && <span aria-hidden style={{ height: '2px', flex: 'none', width: bar.rule, background: bar.ruleInk }} />}
+        {own ? <OwnMark s={s} bar={bar} ink={bar.nameInk} /> : (
+          <Wordmark s={s} logo glyph={bar.glyph} color={bar.nameInk} fit={bar.fit}
+                    size={lime ? bar.nameSize : undefined} clean={s.grunge && s.v3} />
+        )}
+        {/* Retro's rule; the newer four's `rule` is Lattice's number, drawn by its wordmark. */}
+        {!own && bar.rule && <span aria-hidden style={{ height: '2px', flex: 'none', width: bar.rule, background: bar.ruleInk }} />}
       </div>
       <span style={row(lime ? '19px' : '18px', { flex: '1 1 0', minWidth: 0, justifyContent: 'flex-end', ...over })}>
         <Links aria-label={s.barLinks.length ? 'Section links' : undefined}
@@ -2042,14 +2089,14 @@ function DeskBar({ s, bar, pill, glass }) {
           }}>
             {s.barLinks.map((l) => (
               <a key={l.label} href={navHref(s, l.to)} className="hv-focus"
-                 style={labelStyle(s, '1em', {
+                 style={own ? ownLinkStyle(s, '1em', bar.ink) : labelStyle(s, '1em', {
                    color: bar.ink, cursor: 'pointer', textDecoration: 'none', letterSpacing: lime ? s.dls : '0.02em',
                    lineHeight: !lime || s.editorial || s.pop ? 1.1 : 1.2,
                  })}>{l.label}</a>
             ))}
           </div>
         </Links>
-        <BookPill s={s} to={s.bookTo} {...pill} />
+        {own ? <OwnPill s={s} /> : <BookPill s={s} to={s.bookTo} {...pill} />}
       </span>
     </div>
   )
@@ -2064,16 +2111,24 @@ function DeskBar({ s, bar, pill, glass }) {
 // spacers, so it is centred between the groups (Retro, `spacers`). A page with
 // nothing to link to draws no capsule; an emptied Listen draws no link.
 function CentredBar({ s, bar, capsule, linkInk, nameInk, listenStyle, name, pill, spacers, gap, pillGap, style }) {
-  const px = fitName(bar.fit, bar.nameSize)
+  // The newer four: their own pieces, the links and Listen in the name's ink (as their layout-1 bars set them), the capsule in
+  // their own corner. Their wordmark and pill stand taller than the row, which keeps the burger bar's height: each gives up 6px
+  // above and below to it.
+  const own = !!bar.mark
+  const spill = { display: 'flex', flex: 'none', margin: '-6px 0' }
+  const px = own ? null : fitName(bar.fit, bar.nameSize)
   const links = s.barLinks.length ? (
     <nav aria-label="Section links" style={{
-      ...capsule, maxWidth: '100%', minWidth: 0,
+      ...capsule, ...(own ? { borderRadius: s.btnR } : null),
+      // Headliner's stroke tokens do not show on its own ground: its layout-1 bar's hairline stands in.
+      ...(own && s.headliner ? { boxShadow: `inset 0 0 0 1px ${HL_HAIR}` } : null),
+      maxWidth: '100%', minWidth: 0,
       // The fit keeps these on one row in the template's own face; the wrap is a fallback face's (DeskBar's rule).
       display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: `4px ${bar.gap}`, fontSize: bar.size,
     }}>
       {s.barLinks.map((l) => (
         <a key={l.label} href={navHref(s, l.to)} className="hv-focus"
-           style={labelStyle(s, '1em', { color: linkInk, cursor: 'pointer', textDecoration: 'none' })}>{l.label}</a>
+           style={own ? ownLinkStyle(s, '1em', nameInk) : labelStyle(s, '1em', { color: linkInk, cursor: 'pointer', textDecoration: 'none' })}>{l.label}</a>
       ))}
     </nav>
   ) : null
@@ -2083,13 +2138,16 @@ function CentredBar({ s, bar, capsule, linkInk, nameInk, listenStyle, name, pill
       {spacers
         ? <>{links ?? <span />}{spacer}</>
         : <div style={{ flex: '1 1 0', display: 'flex', minWidth: bar.cell }}>{links}</div>}
-      <span style={labelStyle(s, px, {
-        color: nameInk, flex: 'none', textAlign: 'center', ...fitBox(bar.fit, px),
-      })}>{name}</span>
+      {/* The wordmark may shrink and clip, so a name in a face the sum does not know cannot push the pill off the row. */}
+      {own ? <span style={{ ...spill, flex: '0 1 auto', minWidth: 0 }}><OwnMark s={s} bar={bar} ink={nameInk} /></span> : (
+        <span style={labelStyle(s, px, {
+          color: nameInk, flex: 'none', textAlign: 'center', ...fitBox(bar.fit, px),
+        })}>{name}</span>
+      )}
       {spacers && spacer}
       <div style={row(pillGap, spacers ? { flex: 'none' } : { flex: '1 1 0', justifyContent: 'flex-end' })}>
-        {bar.listen && <ListenLink s={s} to={s.listenTo} className="hv-focus" style={listenStyle} />}
-        {pill}
+        {bar.listen && <ListenLink s={s} to={s.listenTo} className="hv-focus" style={own ? ownLinkStyle(s, bar.listenSize, nameInk) : listenStyle} />}
+        {own ? <span style={spill}><OwnPill s={s} /></span> : pill}
       </div>
     </div>
   )
@@ -2237,6 +2295,43 @@ function LatticeWordmark({ u, ink, name, style, group, nameStyle, rule }) {
   )
 }
 
+// The bar's row (JP-237 · JP-238), apart from the hero that places and hides it, so a second bar can stand the same one
+// (plans/sticky-nav.md): the wordmark, the links at desktop, centred between it and the pill as the frame stands them, Book
+// Now, and the menu button on the right wherever the links are not inline. `vm.ltNav` is the whole fit (`latticeNavFit`).
+function LatticeBar({ s, menu, F, ink }) {
+  const nav = s.ltNav
+  return (
+    <LatticeBarRow s={s} F={F}>{(u) => (
+      <div style={row('0px', { justifyContent: 'space-between', height: u(F.h) })}>
+        <LatticeWordmark
+          u={u} ink={ink} name={nav.mark.cut ? nav.mark.text : s.brand}
+          style={{ flex: '0 1 auto' }} group={{ flex: '0 1 auto', minWidth: 0 }}
+          // the cut is the fit's; the box's own ellipsis is for a face the sum does not know
+          nameStyle={latticeMono(s, u(nav.mark.size), {
+            minWidth: 0, color: ink, lineHeight: 1.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+          })}
+          // a width, not a basis, so the wordmark is sized with it; it gives way ahead of the name
+          rule={nav.mark.rule > 0 ? { flex: '0 1000 auto', width: u(nav.mark.rule), minWidth: 0 } : null}
+        />
+        {nav.links && (
+          <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
+            {s.barLinks.map((l) => (
+              <a key={l.label} href={navHref(s, l.to)} style={latticeMono(s, u(12), {
+                flex: 'none', display: 'flex', alignItems: 'center', height: u(44), lineHeight: 'normal', color: ink,
+                textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+              })}>{l.label}</a>
+            ))}
+          </nav>
+        )}
+        <div style={row(u(nav.pillGap), { flex: 'none' })}>
+          {!nav.inline && <HeadlinerBurger color={ink} menu={menu} u={u} />}
+          <LatticeBarPill s={s} u={u} fit={nav.pill} />
+        </div>
+      </div>
+    )}</LatticeBarRow>
+  )
+}
+
 // Lattice's hero (Batch 2 file, 1:308 · 1:8955 · 1:9936: 1440 / 768 / 390, all 750
 // tall; desktop numbers x 0.82). A new composition under HeaderV0's skeleton, so a
 // block of its own and no other template reads it: a #111 ground with a warm glow
@@ -2257,7 +2352,6 @@ function LatticeWordmark({ u, ink, name, style, group, nameStyle, rule }) {
 // the frame's.
 function LatticeHero({ s, menu }) {
   const F = LATTICE_BAR[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
-  const nav = s.ltNav
   const tab = isTablet(s)
   const k = s.narrow ? 1 : 0.82
   const px = (v) => `${Math.round(v * k * 100) / 100}px`
@@ -2292,38 +2386,9 @@ function LatticeHero({ s, menu }) {
         backgroundImage: `url("${s.dotField}")`, backgroundSize: '100% 100%',
       }} />
 
-      {/* the bar (JP-237 · JP-238): the wordmark, the links at desktop, centred between it and the pill as the frame stands
-          them, Book Now, and the menu button on the right wherever the links are not inline. `vm.ltNav` is the whole fit
-          (`latticeNavFit`, data.js). */}
+      {/* the bar (JP-237 · JP-238): `LatticeBar`. */}
       <div style={{ position: 'relative', visibility: menu?.open ? 'hidden' : undefined }}>
-        <LatticeBarRow s={s} F={F}>{(u) => (
-          <div style={row('0px', { justifyContent: 'space-between', height: u(F.h) })}>
-            <LatticeWordmark
-              u={u} ink={ink} name={nav.mark.cut ? nav.mark.text : s.brand}
-              style={{ flex: '0 1 auto' }} group={{ flex: '0 1 auto', minWidth: 0 }}
-              // the cut is the fit's; the box's own ellipsis is for a face the sum does not know
-              nameStyle={latticeMono(s, u(nav.mark.size), {
-                minWidth: 0, color: ink, lineHeight: 1.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-              })}
-              // a width, not a basis, so the wordmark is sized with it; it gives way ahead of the name
-              rule={nav.mark.rule > 0 ? { flex: '0 1000 auto', width: u(nav.mark.rule), minWidth: 0 } : null}
-            />
-            {nav.links && (
-              <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
-                {s.navLinks.map((l) => (
-                  <a key={l.label} href={navHref(s, l.to)} style={latticeMono(s, u(12), {
-                    flex: 'none', display: 'flex', alignItems: 'center', height: u(44), lineHeight: 'normal', color: ink,
-                    textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
-                  })}>{l.label}</a>
-                ))}
-              </nav>
-            )}
-            <div style={row(u(nav.pillGap), { flex: 'none' })}>
-              {!nav.inline && <HeadlinerBurger color={ink} menu={menu} u={u} />}
-              <LatticeBarPill s={s} u={u} fit={nav.pill} />
-            </div>
-          </div>
-        )}</LatticeBarRow>
+        <LatticeBar s={s} menu={menu} F={F} ink={ink} />
       </div>
 
       {s.showBadge === 'show' && s.latticeDisc && (
@@ -2493,6 +2558,32 @@ function PaperbackWordmark({ s, fit, u, ink }) {
   )
 }
 
+// The bar's row (JP-230 · JP-231), apart from the hero that places it, so a second bar can stand the same one
+// (plans/sticky-nav.md): the name and its small line, the link pills at desktop, centred between the name and Book Now, Book Now
+// (kept at 390, where the frame draws none) and, wherever the links are not inline, the menu button on the right. `vm.pbNav` is
+// the whole fit (`paperbackNavFit`).
+function PaperbackBar({ s, menu, u, ink, style }) {
+  const nav = s.pbNav
+  return (
+    <div style={{
+      ...style, height: u(s.mob ? 46 : 48),
+      ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open ? 'hidden' : undefined,
+    }}>
+      <PaperbackWordmark s={s} fit={nav.mark} u={u} ink={ink} />
+      {nav.links && (
+        // it takes the free space and never shrinks, with 8 clear each side (the fit leaves 16 or more)
+        <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(8)}`, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={u} ink={ink} pad={nav.pad} />)}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none' })}>
+        {!nav.inline && <PaperbackBurger color={ink} menu={menu} u={u} />}
+        <PaperbackPill s={s} to={s.bookTo} u={u} fit={nav.pill} />
+      </div>
+    </div>
+  )
+}
+
 // The hero's vinyl sticker (1:2366 · 1:10955): a 150 box turned -8 degrees holding a white disc
 // (147.75, 2.25 ring), a ring (77.25) and the 39px vinyl. At 768 alone the frame sets words round the band between
 // them (12.75 Figtree Bold, capitals, tracked .3em, `NOW BOOKING • WEDDINGS • CLUBS •`: the Corner badge text field,
@@ -2589,7 +2680,6 @@ const PAPER_HERO = {
 function PaperbackHero({ s, menu }) {
   const P = PAPER_HERO[s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop']
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
-  const nav = s.pbNav
   const ink = s.tx
   const badge = s.showBadge === 'show' && !s.mob
   const [bx, by] = P.box
@@ -2711,25 +2801,8 @@ function PaperbackHero({ s, menu }) {
           }}>{s.bookingNote}</p>
         )}
 
-        {/* the bar (JP-230 · JP-231): the name and its small line, the link pills at desktop, centred between the name and
-            Book Now, Book Now (kept at 390, where the frame draws none) and, wherever the links are not inline, the menu
-            button on the right. `vm.pbNav` is the whole fit (`paperbackNavFit`). */}
-        <div style={{
-          position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(P.barTop), height: u(s.mob ? 46 : 48),
-          ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open ? 'hidden' : undefined,
-        }}>
-          <PaperbackWordmark s={s} fit={nav.mark} u={u} ink={ink} />
-          {nav.links && (
-            // it takes the free space and never shrinks, with 8 clear each side (the fit leaves 16 or more)
-            <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(8)}`, justifyContent: 'center' })}>
-              {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={u} ink={ink} pad={nav.pad} />)}
-            </nav>
-          )}
-          <div style={row(u(nav.pillGap), { flex: 'none' })}>
-            {!nav.inline && <PaperbackBurger color={ink} menu={menu} u={u} />}
-            <PaperbackPill s={s} to={s.bookTo} u={u} fit={nav.pill} />
-          </div>
-        </div>
+        {/* the bar (JP-230 · JP-231): `PaperbackBar`. */}
+        <PaperbackBar s={s} menu={menu} u={u} ink={ink} style={{ position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(P.barTop) }} />
       </div>
     </div>
   )
@@ -2838,6 +2911,37 @@ function HeadlinerBurger({ color, menu, u }) {
   )
 }
 
+// The bar's row (JP-200 · JP-201), apart from the band that grounds and places it, so a second bar can stand the same one
+// (plans/sticky-nav.md): the square and the name, the links at desktop, centred between the name and the pill, Book Now, and the
+// menu button on the right wherever the links are not inline. `vm.hlNav` is the whole fit (`headlinerNavFit`).
+function HeadlinerBar({ s, menu, u, ink, style }) {
+  const nav = s.hlNav
+  return (
+    <div style={{
+      ...style, height: u(46),
+      ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open ? 'hidden' : undefined,
+    }}>
+      <HeadlinerWordmark s={s} fit={nav.mark} u={u} ink={ink} />
+      {nav.links && (
+        // it takes the free space and never shrinks, with 16 clear each side (the fit leaves 24 or more): a name set wider
+        // than the fit's sum, as in a script Anton lacks, clips in its own box instead of running under the links
+        <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => (
+            <a key={l.label} href={navHref(s, l.to)} style={{
+              flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 400, fontSize: u(16), lineHeight: 'normal',
+              letterSpacing: '0.02em', textTransform: 'uppercase', color: ink, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+            }}>{l.label}</a>
+          ))}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none' })}>
+        {!nav.inline && <HeadlinerBurger color={ink} menu={menu} u={u} />}
+        <HeadlinerBarPill s={s} u={u} fit={nav.pill} />
+      </div>
+    </div>
+  )
+}
+
 function HeadlinerHero({ s, menu }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = HEADLINER_HERO[dev]
@@ -2846,7 +2950,6 @@ function HeadlinerHero({ s, menu }) {
   const orange = tok.activeBg
   const cream = tok.bg
   const black = tok.activeFg
-  const nav = s.hlNav
   const [l0, l1] = P.L
   const [r0, r1] = P.R
   const pct = (f) => `${(f * 100).toFixed(3)}%`
@@ -2889,34 +2992,13 @@ function HeadlinerHero({ s, menu }) {
       {/* a published window wider than the stage: the orange field runs on to the edge, the maroon already does */}
       {P.orange && <div aria-hidden style={{ position: 'absolute', right: 0, width: s.surplus, top: `${(HL_BAR / 900) * 100}%`, bottom: 0, background: orange }} />}
       <div style={{ position: 'absolute', top: 0, bottom: 0, left: s.surplus, right: s.surplus, containerType: 'inline-size' }}>
-        {/* the bar (JP-200 · JP-201): the square and the name, the links at desktop, centred between the name and the pill, Book Now,
-            and the menu button on the right wherever the links are not inline. `vm.hlNav` is the whole fit (`headlinerNavFit`). */}
+        {/* the bar (JP-200 · JP-201): its ground and hairline here, the row in `HeadlinerBar`. */}
         <div style={{
           position: 'absolute', left: 0, right: 0, top: 0, height: u(HL_BAR), boxSizing: 'border-box', borderBottom: `1px solid ${HL_HAIR}`,
           background: s.bg, zIndex: 4,
         }}>
-          <div style={{
-            position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(HL_BAR_TOP), height: u(46),
-            ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open ? 'hidden' : undefined,
-          }}>
-            <HeadlinerWordmark s={s} fit={nav.mark} u={u} ink={cream} />
-            {nav.links && (
-              // it takes the free space and never shrinks, with 16 clear each side (the fit leaves 24 or more): a name set wider
-              // than the fit's sum, as in a script Anton lacks, clips in its own box instead of running under the links
-              <nav style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
-                {s.navLinks.map((l) => (
-                  <a key={l.label} href={navHref(s, l.to)} style={{
-                    flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 400, fontSize: u(16), lineHeight: 'normal',
-                    letterSpacing: '0.02em', textTransform: 'uppercase', color: cream, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
-                  }}>{l.label}</a>
-                ))}
-              </nav>
-            )}
-            <div style={row(u(nav.pillGap), { flex: 'none' })}>
-              {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} />}
-              <HeadlinerBarPill s={s} u={u} fit={nav.pill} />
-            </div>
-          </div>
+          <HeadlinerBar s={s} menu={menu} u={u} ink={cream}
+                        style={{ position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(HL_BAR_TOP) }} />
         </div>
 
         {/* the stage */}
@@ -3198,6 +3280,38 @@ function BacklineFace({ s, u }) {
   )
 }
 
+// The bar's row (QA round 3, JP-193 · JP-194), apart from the hero that places it, so a second bar can stand the same one
+// (plans/sticky-nav.md): the name, the links at desktop, Book Now, and the menu button on the right wherever the links are not
+// inline. `vm.blNav` is the whole fit (`backlineNavFit`, data.js). Links centred on the page take a `1fr auto 1fr` grid; else
+// they take the middle of what the name and the pill leave.
+function BacklineBar({ s, menu, u, ink, dot, style }) {
+  const nav = s.blNav
+  return (
+    <div style={{
+      ...style, height: u(46),
+      ...(nav.centre ? { display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }
+        : row('0px', { justifyContent: 'space-between' })),
+      visibility: menu?.open ? 'hidden' : undefined,
+    }}>
+      <BacklineWordmark s={s} fit={nav.mark} u={u} dot={dot} ink={ink} />
+      {nav.links && (
+        <nav style={row(u(nav.gap), nav.centre ? undefined : { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => (
+            <a key={l.label} href={navHref(s, l.to)} style={{
+              flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 700, fontSize: u(14), lineHeight: 'normal',
+              letterSpacing: '0.06em', textTransform: 'uppercase', color: ink, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+            }}>{l.label}</a>
+          ))}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none', justifySelf: 'end' })}>
+        {!nav.inline && <HeadlinerBurger color={ink} menu={menu} u={u} />}
+        <BacklinePill s={s} to={s.bookTo} u={u} />
+      </div>
+    </div>
+  )
+}
+
 function BacklineHero({ s, menu }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const P = BACKLINE_HERO[dev]
@@ -3211,7 +3325,6 @@ function BacklineHero({ s, menu }) {
   const title = s.heroTitle || ''
   const cut = title.lastIndexOf(' ') + 1   // the last word stands with the dot, in one nowrap run (a break may not strand the dot)
   const dot = dev === 'desktop' ? tok.bg : tok.activeBg
-  const nav = s.blNav
   const nameStyle = {
     margin: 0, fontFamily: s.display, fontWeight: 400, color: cream, textTransform: 'lowercase',
     fontSize: fitSz(s, u(P.name), s.dispXl), lineHeight: BL_NAME_LH, letterSpacing: BL_TRACK,
@@ -3240,31 +3353,9 @@ function BacklineHero({ s, menu }) {
             style={dev === 'desktop' ? undefined : { width: u(1440), maxWidth: 'none' }}
           />
         </div>
-        {/* the bar (QA round 3, JP-193 · JP-194): the name, the links at desktop, Book Now, and the menu button on the right wherever
-            the links are not inline. `vm.blNav` is the whole fit (`backlineNavFit`, data.js). Links centred on the page take a
-            `1fr auto 1fr` grid; else they take the middle of what the name and the pill leave. */}
-        <div style={{
-          position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(BL_BAR_TOP), height: u(46),
-          ...(nav.centre ? { display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }
-            : row('0px', { justifyContent: 'space-between' })),
-          visibility: menu?.open ? 'hidden' : undefined, zIndex: 4,
-        }}>
-          <BacklineWordmark s={s} fit={nav.mark} u={u} dot={dot} ink={cream} />
-          {nav.links && (
-            <nav style={row(u(nav.gap), nav.centre ? undefined : { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
-              {s.navLinks.map((l) => (
-                <a key={l.label} href={navHref(s, l.to)} style={{
-                  flex: 'none', padding: `${u(12)} 0`, fontFamily: s.label, fontWeight: 700, fontSize: u(14), lineHeight: 'normal',
-                  letterSpacing: '0.06em', textTransform: 'uppercase', color: cream, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
-                }}>{l.label}</a>
-              ))}
-            </nav>
-          )}
-          <div style={row(u(nav.pillGap), { flex: 'none', justifySelf: 'end' })}>
-            {!nav.inline && <HeadlinerBurger color={cream} menu={menu} u={u} />}
-            <BacklinePill s={s} to={s.bookTo} u={u} />
-          </div>
-        </div>
+        {/* the bar (QA round 3, JP-193 · JP-194): `BacklineBar`. */}
+        <BacklineBar s={s} menu={menu} u={u} ink={cream} dot={dot}
+                     style={{ position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(BL_BAR_TOP), zIndex: 4 }} />
         {/* the next stop (JP-175), as wide as its words, so the photograph beside it still takes a click */}
         {s.nextStop && (
           <div style={{ position: 'absolute', left: u(P.gut), top: u(108), width: 'max-content', maxWidth: u(P.fw - 2 * P.gut), display: 'flex', alignItems: 'flex-start', gap: u(8) }}>
@@ -4736,6 +4827,14 @@ function HeaderV2({ s, menu }) {
               <Grain s={s} exact grunge blend="lighten" opacity={0.29}
                      style={{ inset: `${u(grain[0])} auto auto 0`, width: u(grain[1]), height: u(grain[2]) }} />
             </>
+          )}
+          {/* The newer four's desktop bar sets its name and Listen straight on the photograph, in inks chosen for their
+              own ground (Paperback's is near black): the card's head fades from that ground (plans/sticky-nav.md, phase 3). */}
+          {s.navBar?.inline && s.navBar.mark && (
+            <div aria-hidden style={{
+              position: 'absolute', left: 0, right: 0, top: 0, height: u(190), pointerEvents: 'none',
+              background: `linear-gradient(to bottom, ${s.bg}F2 0%, ${s.bg}CC 45%, ${s.bg}00 100%)`,
+            }} />
           )}
           <span aria-hidden style={{
             position: 'absolute', inset: 0, borderRadius: 'inherit',

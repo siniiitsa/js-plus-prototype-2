@@ -1403,7 +1403,9 @@ const barRun = (face) => (text) => {
   const plain = String(text).normalize('NFD').replace(/\p{M}/gu, '').replace(/\u2026/g, '...')
   return face(plain.replace(BEYOND_LATIN, '')) + (plain.match(BEYOND_LATIN)?.length ?? 0) * 0.86
 }
-export function classicNavFit({ theme, design, pageW, face, name, links, cta, labelLg, labelMd, labelSm, list }) {
+export function classicNavFit(args) {
+  if (OWN_BAR[args.theme]) return ownDeskFit(args)
+  const { theme, design, pageW, face, name, links, cta, labelLg, labelMd, labelSm, list } = args
   const run = barRun(face)
   const first = design === 0
   const retro = theme === 'Retro'
@@ -1464,7 +1466,9 @@ const CENTRED_BAR = {
   Pop: { margin: [150.84, 85.25] },
 }
 const CENTRED_BOX = { capsule: [29.52, 29.52], gaps: [26.24, 26.24], listenGap: [9.84, 9.84], pill: [47.82, 47.82] }
-export function centredNavFit({ theme, design, pageW, face, name, links, listen, cta, labelLg, labelMd, labelSm }) {
+export function centredNavFit(args) {
+  if (OWN_BAR[args.theme]) return ownCentredFit(args)
+  const { theme, design, pageW, face, name, links, listen, cta, labelLg, labelMd, labelSm } = args
   const run = barRun(face)
   const l = design - 1             // 0 for layout 2, 1 for layout 3
   const retro = theme === 'Retro'
@@ -2131,6 +2135,9 @@ const pbTagWidth = (tag) => {
   if (words.length < 2) return w(words[0]) * 1.02 + 1
   return Math.min(...words.slice(1).map((_, i) => Math.max(w(words.slice(0, i + 1).join(' ')), w(words.slice(i + 1).join(' '))))) * 1.02 + 1
 }
+// The bar's name in ems (`bricolageEms` takes a wide script's character for 0.6; it sets a full em).
+const pbNameEms = (t) => Math.max(0.5, (bricolageEms(t) - 0.035 * [...String(t)].length) * PB_NAV_BOX.face
+  + 0.4 * [...String(t)].filter((ch) => PB_WIDE.test(ch)).length)
 // → { inline, links, pad, gap, pillGap, pill: { pad, arrow, size }, mark: { size, text, cut, tag } }. `inline`: no menu button
 // (the links, if the page has any, stand in the bar, centred between the name and Book Now as the frame stands them). `mark.tag`
 // is the small line's box width, 0 where it is not drawn. At desktop, in order: the frame's spacing; tighter pills; a smaller
@@ -2140,9 +2147,7 @@ const pbTagWidth = (tag) => {
 export function paperbackNavFit({ dev, name, links, cta, tag }) {
   const F = PB_NAV[dev]
   const B = PB_NAV_BOX
-  // (`bricolageEms` takes a wide script's character for 0.6; it sets a full em)
-  const ems = (t) => Math.max(0.5, (bricolageEms(t) - 0.035 * [...String(t)].length) * B.face
-    + 0.4 * [...String(t)].filter((ch) => PB_WIDE.test(ch)).length)
+  const ems = pbNameEms
   const nameEms = ems(name)
   const tagW = tag ? +pbTagWidth(tag).toFixed(2) : 0
   const tagBox = tagW ? B.tagGap + tagW : 0
@@ -2189,6 +2194,109 @@ export function paperbackNavFit({ dev, name, links, cta, tag }) {
   if (keep >= chars.length) return { ...bar, pill, mark: whole(room / nameEms, false) }
   while (keep + 1 < chars.length && ems(stemmed(keep + 1)) * F.floor <= room + 1e-9) keep += 1
   return { ...bar, pill, mark: { size: F.floor, text: stemmed(keep), cut: true, tag: 0 } }
+}
+
+// Lattice's, Paperback's, Headliner's and Backline's desktop bar at header layouts 2 to 4 (plans/sticky-nav.md, phase 3): the
+// classic five's two shapes, with their own wordmarks, faces and Book Now. `classicNavFit` and `centredNavFit` hand these four
+// over to the two functions below, which return what `DeskBar` and `CentredBar` read, plus `mark`. No frame draws these bars.
+// Every measure here is the template's layout-1 bar's, in frame px, and is drawn at x 0.82 (`OWN_BAR_K`; EncoreSection's `ownU`):
+// `link` / `linkFloor` the links' and Listen's type, `gap` the layout-4 links' spacing, `name` / `nameFloor` the wordmark's,
+// `mark` its width beside the name, `dot` what Backline's dot adds to a whole name (in ems), `pillH` Book Now's height, and the
+// three sums: `links` and `nameEms` in ems, 1% over, and `cta`, Book Now's width. The name never takes a second line: it shrinks
+// to its floor, then ends with `…`, and where four letters have no room the bar is the menu button.
+const OWN_BAR_K = 0.82
+// Kept free in both shapes: the sums run a few px short on some names.
+const OWN_SLACK = 6
+// What a fallback face draws wider than Anton's or TT2020's own advance: an ideograph at a full em, and (TT2020 only) Cyrillic.
+const wideCount = (t) => [...String(t)].filter((ch) => PB_WIDE.test(ch)).length
+const cyrCount = (t) => String(t).match(/\p{Script=Cyrillic}/gu)?.length ?? 0
+const OWN_BAR = {
+  Lattice: {
+    link: 12, linkFloor: 12, gap: 24, name: 12, nameFloor: 10, mark: () => LT_NAV_BOX.mark, dot: 0, pillH: 44,
+    links: (t) => monoEms(t) * 1.01, nameEms: (t) => monoEms(t) || 0.69,
+    cta: (t) => 2 * LT_PILL.pad + LT_PILL.gap + (monoEms(t) + monoEms('→')) * LT_PILL.size,
+  },
+  Paperback: {
+    link: 16, linkFloor: 14.64, gap: 28, name: 30, nameFloor: 20, mark: () => 0, dot: 0, pillH: 48,
+    links: (t) => figtreeEms(t) * 1.01, nameEms: (t) => pbNameEms(t) * 1.02,
+    cta: (t) => 2 * PB_PILL.pad + figtreeEms(t) * 1.01 * PB_PILL.size + PB_PILL_GAP + PB_PILL.arrow,
+  },
+  Headliner: {
+    link: 16, linkFloor: 14.64, gap: 26, name: 24, nameFloor: 18, mark: (logo) => (logo ? HL_NAV_BOX.logo : 0), dot: 0, pillH: 46,
+    links: (t) => antonRunEms(t, 0.02) * 1.01, nameEms: (t) => antonRunEms(t, -0.005) * 1.01 + wideCount(t) * 0.5,
+    cta: (t) => 2 * HL_PILL.pad + HL_PILL.gap + HL_PILL_FIXED + antonRunEms(t, 0.02) * 1.01 * HL_PILL.size,
+  },
+  Backline: {
+    link: 14, linkFloor: 14, gap: 32, name: 30, nameFloor: 18, mark: () => 0, dot: TT2020_ADVANCE - 0.045, pillH: 46,
+    links: (t) => archivoBlEms(t) * 1.01, nameEms: (t) => ttEms(t) + wideCount(t) * 0.5 + cyrCount(t) * 0.1,
+    cta: (t) => archivoBlEms(t) * BL_NAV_BOX.link * 1.01 + BL_NAV_BOX.pill,
+  },
+}
+// The wordmark's name in `room` canvas px: `size` in frame px, `width` in canvas px, or null where not even a stem has room.
+function ownMark(O, name, room) {
+  const floor = O.nameFloor * OWN_BAR_K
+  const out = (size, text, cut, ems) => ({ size: +(size / OWN_BAR_K).toFixed(3), text, cut, tag: 0, width: ems * size })
+  const whole = O.nameEms(name) + O.dot
+  const size = Math.min(O.name * OWN_BAR_K, room / whole)
+  if (size >= floor - 1e-9) return out(size, String(name), false, whole)
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  const chars = [...String(name)]
+  let keep = 4
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < 4) keep += 1
+  const stemmed = (k) => `${chars.slice(0, k).join('').trimEnd()}…`
+  if (keep >= chars.length || O.nameEms(stemmed(keep)) * floor > room) return null
+  while (keep + 1 < chars.length && O.nameEms(stemmed(keep + 1)) * floor <= room) keep += 1
+  return out(floor, stemmed(keep), true, O.nameEms(stemmed(keep)))
+}
+const ownPx = (v) => `${+v.toFixed(2)}px`
+// Layout 4: the wordmark, the links and Book Now in a capsule 60.68 high, the classic one's height, inset from the pill's end by
+// what the pill leaves of it above and below.
+function ownDeskFit({ theme, pageW, name, links, cta, logo }) {
+  const O = OWN_BAR[theme]
+  const k = OWN_BAR_K
+  const [max, floor, gap, mark, pillH] = [O.link * k, O.linkFloor * k, O.gap * k, O.mark(logo) * k, O.pillH * k]
+  const n = links.length
+  const labels = links.reduce((w, l) => w + O.links(l), 0)
+  const end = (60.68 - pillH) / 2
+  const content = Math.min(pageW || 1180, 1180) - 2 * 45.92 - 16.4 - end
+  // the halves' 24.6 and the 19 before the pill
+  const room = content - OWN_SLACK - mark - 24.6 - 19 - O.cta(cta) * k - (n ? labels * floor + NAV_BAR_GAP_MIN * (n - 1) : 0)
+  const m = ownMark(O, name, room)
+  // Lattice's rule after the name takes what the row leaves over at the frame's spacing, up to its 64.
+  const spare = m ? room - m.width - (n ? labels * (max - floor) + (gap - NAV_BAR_GAP_MIN) * (n - 1) : 0) - LT_NAV_BOX.ruleGap * k : 0
+  return {
+    inline: !!m,
+    gap: n > 1 ? `clamp(${ownPx(NAV_BAR_GAP_MIN)}, calc((100cqi - ${ownPx(labels * max)}) / ${n - 1}), ${ownPx(gap)})` : '0px',
+    size: n ? `clamp(${ownPx(floor)}, calc((100cqi - ${ownPx(NAV_BAR_GAP_MIN * (n - 1))}) / ${+labels.toFixed(3)}), ${ownPx(max)})` : ownPx(max),
+    mark: m ?? { size: O.name, text: String(name), cut: false, tag: 0 },
+    rule: theme === 'Lattice' && spare >= LT_NAV_BOX.ruleMin * k ? +Math.min(LT_NAV_BOX.rule, spare / k).toFixed(2) : 0,
+    end: ownPx(end),
+  }
+}
+// Layouts 2 and 3: the links' capsule, the wordmark centred, Listen and Book Now. The boxes beside the type are `CentredBar`'s:
+// the capsule's padding and its fixed 14.76 between links, the row's two gaps, and the gap beside Listen.
+function ownCentredFit({ theme, design, pageW, name, links, listen, cta, logo }) {
+  const O = OWN_BAR[theme]
+  const k = OWN_BAR_K
+  const l = design - 1
+  const [max, floor, mark] = [O.link * k, O.linkFloor * k, O.mark(logo) * k]
+  const n = links.length
+  const ems = links.reduce((w, label) => w + O.links(label), 0)
+  const capsule = n ? CENTRED_BOX.capsule[l] + Math.max(0, n - 1) * NAV_BAR_GAP_MIN : 0
+  const word = String(listen).trim()
+  const rest = capsule + CENTRED_BOX.gaps[l] + O.cta(cta) * k + (word ? CENTRED_BOX.listenGap[l] + O.links(word) * max : 0)
+  const room = Math.min(pageW || 1180, 1180) - [91.81, 85.25][l] - OWN_SLACK - rest - (n ? ems * floor : 0) - mark
+  const m = ownMark(O, name, room)
+  const markW = mark + (m?.width ?? 0)
+  const size = n ? `clamp(${ownPx(floor)}, calc((100cqi - ${ownPx(rest + markW)}) / ${+ems.toFixed(3)}), ${ownPx(max)})` : ownPx(max)
+  return {
+    inline: !!m,
+    size, gap: ownPx(NAV_BAR_GAP_MIN),
+    cell: n ? `min(calc(${+ems.toFixed(3)} * ${size} + ${ownPx(capsule)}), calc(100cqi - ${ownPx(rest - capsule + markW)}))` : '0px',
+    listen: !!word, listenSize: ownPx(max),
+    mark: m ?? { size: O.name, text: String(name), cut: false, tag: 0 },
+    rule: 0,
+  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -4230,10 +4338,10 @@ export const FIELDS = {
     // Named `cta2` on the bio's own content too, which FIELDS.bio.cta2 edits
     // (JP-082): bio layout 4's Listen prints that, not this (JP-059's census).
     // `in` speaks for the header.
-    // The classic five draw it beside Book Now in the desktop bar of layouts 2 and 3, and Retro's layout 5 at every width.
-    // Emptied, the bar draws no link. The other four templates' bars at those layouts are plans/sticky-nav.md's phase 3.
+    // Every template draws it beside Book Now in the desktop bar of layouts 2 and 3, and Retro in layout 5 at every width.
+    // Emptied, the bar draws no link.
     { k: 'cta2',      l: 'Secondary button', d: 'Listen',
-      in: { Retro: [1, 2, 4], Lime: [1, 2], Grunge: [1, 2], Editorial: [1, 2], Pop: [1, 2], '*': [] }, chars: 14,
+      in: { Retro: [1, 2, 4], '*': [1, 2] }, chars: 14,
       hint: {
         Retro: 'The link to your music: beside Book Now on a desktop at layouts 2 and 3, and in the top bar of layout 5.',
         '*': 'The link to your music beside Book Now in the top bar, on a desktop. Left empty, it is not drawn.',

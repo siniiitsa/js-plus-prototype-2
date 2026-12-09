@@ -326,19 +326,87 @@ and leaving it stores nothing. Touch is not tested.
 - `vm.navEms` / `vm.navCtaEms`: check whether anything still reads them (phase 6 tidy-up).
 - Phase 6: docs and `page-check.mjs`, as before.
 
+## Phase 3 — the newer four, layouts 2–4 (2026-12-09): done, committed, awaiting sign-off
+
+**What landed**
+
+- `data.js`: `classicNavFit` and `centredNavFit` hand Lattice, Paperback, Headliner and Backline to `ownDeskFit` /
+  `ownCentredFit` (table `OWN_BAR`: each template's layout-1 measures and faces); `pbNameEms` factored out of
+  `paperbackNavFit`; `cta2` is read at designs 1 and 2 on all nine (Retro also 4).
+- `EB`: `vm.navBar` at designs 1, 2 (all nine) and design 3 (the four join the shape; the classic gate is unchanged);
+  `blNav`, `hlNav`, `ltNav`, `pbNav` read `vm.barLinks`. Their design 0 takes no `navBar`.
+- `ES`: the layout-1 bar rows are `LatticeBar`, `PaperbackBar`, `HeadlinerBar`, `BacklineBar` (each reads
+  `s.barLinks`). `OwnMark`, `OwnPill`, `ownLinkStyle`; `DeskBar` and `CentredBar` use them when `bar.mark` is set.
+  A head fade on layout 3's card, for these four only, while the bar is inline.
+
+**The fit**: layout 4 tightens gaps, then type (Paperback, Headliner), then the name; layouts 2 and 3 tighten type, then
+the name. The name stays on one line: it shrinks, then ends in `…`, then the burger. 6px is kept free for the sums.
+
+**My calls (no frames; for sign-off)**
+
+1. Links and Listen take the name's ink, not the accent.
+2. The capsule stands on the header's own ground. Corners: Lattice 3px, Paperback 19px (layout 4), Headliner and
+   Backline square. Headliner's links capsule is ringed in its hairline; Backline's dot is mustard.
+3. Layout 3's head fade: without it the names are unreadable on a pale photograph.
+4. Lattice's and Backline's link type does not shrink. Lattice draws at its layout-1 size, so it reads small (9.84px),
+   and its name goes to 8.2px before it is cut.
+5. The templates' pills are taller than the 30.6px row of layouts 2 and 3 and spill it evenly, so the hero stays put.
+6. Nine links, a name of up to 80 characters, and the menu button where they do not fit (tablet and phone unchanged).
+7. **Fonts blocked or not yet loaded** (phases 1 and 2 had no overlap): the wordmark may shrink and clip, so that it
+   cannot push Book Now off the row. With nine links at layouts 2 and 3, Backline's seeded name is then clipped and
+   meets Listen by about 3px; Headliner and Backline overlap by up to 17px in the extreme states.
+
+**Where the bar gives way to the burger** (harness, 820–1180)
+
+- Seeds: layout 4 at 820 on all four (Lattice also 900). Layouts 2 and 3 hold at every width.
+- *Follow my sections* (nine links) at layouts 2 and 3: holds from Lattice 1000, Paperback and Backline 960,
+  Headliner 900 (the widths sampled).
+- Widest 16- and 14-letter buttons with nine links: Paperback's layouts 2 and 3 take the burger at every desktop width;
+  the others up to 1040–1088.
+
+**Verified**
+
+- Digest, canvas and live, 1,296 each against `21692b7`: 16 differ in each, the desktop headers of arch 1, 2, 3 and 5
+  (folds to design 1) on themes 5–8. No root height changed. Layout 1 and the classic five did not move.
+- Harness sweep, 4 × layouts 2–4 × 14 states × 9 widths (1,512): 26 misses, all Headliner with a Japanese name (its
+  initials square clips 2px; at 820 the name clips too). With web fonts blocked:
+  links wrap onto two rows (Paperback's and Headliner's seeded layout 4 too), and the overlaps of call 7.
+- Preview and published tab, 4 × layouts 2–4: every link, Listen and Book Now scroll to their section; one row at
+  1180 / 1440 / 1920; Tab goes in order with a ring; canvas links carry no `href`; a menu open at 768 is gone at
+  desktop. Layout 1's links, Tab walk and menu are identical to `21692b7`.
+- Ledgers: no new `INLINE_OFF` or `PHOTO_OFF` rows. `cta2`'s reach matches its `in`; `limits.mjs header --check`
+  (`title`, `cta1`, `cta2`, desktop) 0 fail, `--seeds` 0 over. `focus-probe --prime` PASS (header, 4 × layouts 2–4 ×
+  1440, 768).
+- `inline-probe` (same pages): 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, Listen now a hit. Its verdict is
+  FAIL on UNLEDGERED `kicker` / `location` / `tags` rows that are line for line the same on `21692b7`.
+- `photo-probe`: the script as it is fails several layout-3 and -4 hero pages ("the dialog frames null", the symptom
+  phases 1 and 2 traced to timing; not run on `21692b7` for these four). A scratch copy that waits 900ms instead of
+  160 passes all 12 pages at both widths. The script is not changed.
+- An 80-character name, 4 × layouts 2–4 × 1180 and 1088: header heights equal `21692b7`'s and no hero text or small
+  picture starts above the bar's foot. The tightest is Headliner's layout 4, its portrait 2px under the bar.
+
+**Left for later**
+
+- Older than this branch: the UNLEDGERED rows above (the newer four's layouts 2–4, which draw no kicker or location),
+  and React's "conflicting style property" warnings on Lattice's published pages (13 on `21692b7`, 12 here).
+- Outside the bar, seen with the 80-character name: layout 3's portrait card clips long words on Paperback, Headliner
+  and Backline (the card is not touched here).
+- Phase 6: docs (`notes/nav.md`, `notes/templates.md`, `CLAUDE.md`'s header bullet) and `page-check.mjs`, as before.
+
 ## Next session
 
 Paste:
 
-> Continue `plans/sticky-nav.md` on branch `sticky-nav`: do **phase 3 only**. Read the plan, its Progress and Reference
-> sections, `notes/nav.md`, `notes/templates.md` and `plans/header-nav.md`. Phase 3 is the desktop bar at layouts 2–4
-> of Lattice, Paperback, Headliner and Backline, in the classic shapes with each template's own wordmark (no Paperback
-> `brandTag`), faces and Book Now, and extracting their layout-1 bar rows into components phase 4's pinned bar can
-> share. They render the same Lime-tree `HeaderV1` / `V2` / `V3` blocks as the classic five, so gate on `vm.navBar` and
-> build on `classicNavFit` / `DeskBar` and `centredNavFit` / `CentredBar`. Point their layout-1 fits (`blNav`, `hlNav`,
-> `ltNav`, `pbNav`) at `vm.barLinks`, and add the four to `cta2`'s `in` at designs 1 and 2. Close the phase's ledgers:
-> their layout-1 digest unchanged, the classic five unmoved. No Figma frames exist for these 12 bars, so give me
-> screenshots to sign off. Update Progress, give me the prompt for phase 4, and stop.
+> Continue `plans/sticky-nav.md` on branch `sticky-nav`: do **phase 4 only**. Read the plan (Design B, Progress and
+> Reference), `notes/nav.md` and `notes/templates.md`. First step, before building on it: with a real window
+> (`chromeForTesting()`, `scripts/gutter.mjs`'s recipe) and the builder tab in the background, check that the published
+> tab's `IntersectionObserver` update renders; if it lags, use `flushSync` or toggle the DOM from the callback. Then
+> build `StuckBar` (in `EncoreSection`), the `PinnedNav` host, the sentinel and the drop-down from phase 0's mechanism.
+> Reuse `DeskBar` / `CentredBar` and the newer four's `LatticeBar` / `PaperbackBar` / `HeadlinerBar` / `BacklineBar`
+> (these size in `cqw` of their hero stage, so give them a container of that width with the `s.surplus` inset). Verify
+> 9 templates × layouts × 1440 / 768 / 390, a keyboard walk in the popup and Preview, and reduced motion. Offsets are
+> phase 5. Give me screenshots of the pinned look to sign off, update Progress, give me the prompt for phase 5, and
+> stop.
 
 ---
 
