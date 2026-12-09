@@ -1886,14 +1886,20 @@ function Checkerboard({ s, style, cell = 14, colour }) {
 // plans/photo-edit.md): `image`, `avatar`, `photo`, `images:<i>`, `tracks:<row>`. Text cannot say which field a photo is — a
 // seed is shared by several, an empty slot draws another's fallback, a placeholder is no <img> — so every arm carries it.
 // A caller that passes its own `src` also passes `slot`; the other two derive theirs.
-function Photo({ s, style, initialsSize = 44, backdrop = false, avatar = false, src, ink, slot }) {
+// `ghost` draws the picture and nothing else: no `data-photo`, `aria-hidden`, no pointer, and nothing when there is no URL.
+// It is for a copy of the picture that is decoration (`WideBackdrop`'s mirrors), which must never be a click or a drop target
+// for the canvas editor, and which takes the same `objectPosition` as the real one so it continues the crop an upload was placed at.
+function Photo({ s, style, initialsSize = 44, backdrop = false, avatar = false, src, ink, slot, ghost = false }) {
   const url = avatar ? s.avatar : (src === undefined ? s.image : src)
   const mark = slot ?? (avatar ? 'avatar' : src === undefined ? 'image' : undefined)
+  if (ghost && !url) return null
   if (url) {
     // An uploaded header background sits where it was placed, over any crop a layout
     // fitted to its seed (`headerFocus`, photos.js); undefined everywhere else.
     const placed = mark === 'image' && s.imageFocus
-    return <img data-photo={mark} src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', ...style, ...(placed ? { objectPosition: placed } : null) }} />
+    const pic = { width: '100%', height: '100%', objectFit: 'cover', display: 'block', ...style, ...(placed ? { objectPosition: placed } : null) }
+    if (ghost) return <img aria-hidden src={url} alt="" style={{ ...pic, pointerEvents: 'none' }} />
+    return <img data-photo={mark} src={url} alt="" style={pic} />
   }
   if (backdrop) {
     return (
@@ -1914,6 +1920,55 @@ function Photo({ s, style, initialsSize = 44, backdrop = false, avatar = false, 
       <span style={{ fontFamily: s.display, fontSize: `${initialsSize}px`, color: ink ?? s.muted, letterSpacing: s.dls }}>
         {s.initials}
       </span>
+    </div>
+  )
+}
+
+// A header photograph on a window wider than the canvas (plans/header-wide-photo.md, user call 2026-12-09: option C, "ambient
+// fill"). The hero stays the band the clamp makes it (`s.heroH`), so past the frame the photograph used to be scaled up to cover the
+// width and cropped to a thin top slice. Now the photograph keeps the frame's own width, whole, between `s.surplus` gutters, with
+// its two edges feathered, and each side is a blurred, darkened, mirrored copy of the same picture, so the seam is continuous for
+// any upload. `s.surplus` is '0px' everywhere but the published tab and Preview past 1440, so the gate is false in the editor, in
+// every thumbnail and below 1440, and the caller draws exactly what it drew before. Desktop only: a tablet frame in a wide window
+// has a surplus too, but its 3 / 4 hero is no strip. The numbers are the design's (blur 28, bleed 80) over the page's 1.22 zoom.
+// `wide` is the site's own opt-in, passed by the caller (`wideBackdrop(s, s.retro)`), because a site is only in once it has been
+// looked at (plans/header-wide-photo.md, decision 1): the helper knows no template. Nothing here reads `s.retro`.
+// `WideBackdrop`'s props: `style` is the photograph's own (its `objectPosition`, a flip), shared by the sharp layer and every blurred
+// copy; `ground` is the colour the mirrors meet where they run out, the site's scrim floor, and has no default on purpose (decision 2:
+// it is the template's, not `#111`); `stage` is the sharp layer's box inside the root (default `left` / `right: s.surplus`, the page
+// gutters; a framed card passes its own); `blur` and `brightness` default to Retro's numbers (decision 3: a per-site call). The
+// bleed is fixed at 66, which clears the default blur's reach; a site that blurs harder checks it.
+export const wideBackdrop = (s, wide) => !!(wide && !s.narrow && s.image && parseFloat(s.surplus) > 0)
+const WIDE_BLEED = 66
+const WIDE_EDGE = 'linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%)'
+function WideBackdrop({ s, style, ground, stage = { left: s.surplus, right: s.surplus }, blur = 23, brightness = 0.6 }) {
+  // A mirror is as wide as the stage and stands against its edge. It is drawn WIDE_BLEED larger on every side, so the blur does
+  // not fade out at the box's own edge, and the box clips it.
+  const blurred = (box, flip) => (
+    <div aria-hidden style={{ position: 'absolute', top: 0, bottom: 0, ...box, overflow: 'hidden', pointerEvents: 'none' }}>
+      <div style={{
+        position: 'absolute', inset: -WIDE_BLEED, transform: flip ? 'scaleX(-1)' : undefined,
+        filter: `blur(${blur}px) brightness(${brightness}) saturate(1.1)`,
+      }}>
+        <Photo s={s} ghost style={style} />
+      </div>
+    </div>
+  )
+  const mirror = (side) => blurred({ [side]: '100%', width: '100%' }, true)
+  // The ground is the scrim's own floor, so a window wider than the mirrors reach (past ~4300px) shows it, not the page.
+  return (
+    <div style={{ position: 'absolute', inset: 0, background: ground }}>
+      <div style={{ position: 'absolute', top: 0, bottom: 0, ...stage }}>
+        {mirror('right')}
+        {mirror('left')}
+        {/* The same blurred copy, not flipped, under the sharp layer: the feather fades into it, and each mirror is its reflection
+            at the stage's edge, so the seam is continuous (without it the feather faded into the flat ground, a dark band). */}
+        {blurred({ left: 0, right: 0 }, false)}
+        {/* The mask is on the sharp layer alone: on the stage it would fade the mirrors with it. */}
+        <div style={{ position: 'absolute', inset: 0, maskImage: WIDE_EDGE }}>
+          <Photo s={s} backdrop style={style} />
+        </div>
+      </div>
     </div>
   )
 }
@@ -2437,7 +2492,11 @@ function LatticeHero({ s, menu }) {
       background: `radial-gradient(ellipse 60% 55% at 80% 85%, ${orange}24 0%, ${orange}00 70%), ${s.bg}`,
     }}>
       <div aria-hidden style={{ position: 'absolute', inset: 0, opacity: 0.55 }}>
-        <Photo s={s} backdrop style={{ objectPosition: (s.narrow && s.imagePos) || undefined }} />
+        {/* Past 1440 the photograph stands on the frame's own width with a blurred mirror each side (`WideBackdrop`, in this wrapper, so
+            the stage and the mirrors take the same .55). The ground is the band's own #111, the scrim's floor. */}
+        {wideBackdrop(s, s.lattice)
+          ? <WideBackdrop s={s} style={{ objectPosition: '50% 50%' }} ground={s.bg} />
+          : <Photo s={s} backdrop style={{ objectPosition: (s.narrow && s.imagePos) || undefined }} />}
       </div>
       <div aria-hidden style={{ position: 'absolute', inset: 0, background: SCRIM.lattice, pointerEvents: 'none' }} />
       <div aria-hidden style={{
@@ -3399,7 +3458,12 @@ function BacklineHero({ s, menu }) {
     }}>
       {/* the photograph, the wash (the frame's COLOR-blend layer: the olive at 55 %) and the scrim (two gradients, ink at .82 / .25 / .55 across and .9 up the foot) */}
       <div style={{ position: 'absolute', inset: 0 }}>
-        <Photo s={s} initialsSize={96} />
+        {/* Past 1440 the photograph stands on the frame's own width with a blurred mirror each side (`WideBackdrop`); the wash, the scrim
+            and the torn foot below are siblings, so they still span the whole root and lie over the stage and the mirrors alike. The
+            ground is the band's own olive. */}
+        {wideBackdrop(s, s.backline)
+          ? <WideBackdrop s={s} style={{ objectPosition: '50% 50%' }} ground={s.bg} />
+          : <Photo s={s} initialsSize={96} />}
       </div>
       <div aria-hidden style={{ position: 'absolute', inset: 0, background: tok.bg, mixBlendMode: 'color', opacity: 0.55, pointerEvents: 'none' }} />
       <div aria-hidden style={{
@@ -3520,6 +3584,14 @@ function HeaderV0({ s, menu }) {
   const lime = s.limeTree
   const S3 = pop ? s.onScheme[3] : null                 // Pop, the capsule's Scheme 3
   const G2 = { bg: GRUNGE_2_BG, box3: '#353535' }       // Static Youth, Scheme 2
+  // The wide-window photograph's opt-in and its numbers, per template (a template not named here draws the old tree).
+  const wideV0 = s.retro ? { ground: '#111111', pos: '50% 0%' }
+    : s.lime ? { ground: '#15180F', pos: '50% 50%' }     // SCRIM.lime's floor
+    : s.grunge ? { ground: '#000000', pos: '50% 50%' }   // SCRIM.grunge's floor
+    : s.editorial ? { ground: '#141414', pos: '50% 50%' } // SCRIM.editorial's floor
+    // Pop's scrim is black at .74 over a white root, so its floor is the scrim's own black, never the page's white.
+    : s.pop ? { ground: '#000000', pos: '50% 50%' }
+    : null
   // Lime's 390 master (986:39889) is the one instance on its 390 page set to
   // the Tablet device mode, so its type is the 768 ramp's — a two-line 120px
   // title where `s.dispXl` is 72. Every other key reads the page's own ramp.
@@ -3588,9 +3660,17 @@ function HeaderV0({ s, menu }) {
           a seed takes its own focus, whose x is all a side crop reads: the
           centred cut put Lime's DJ half off the left edge and Editorial's
           singer off the right (JP-132). An upload keeps the anchor. */}
-      <div style={{ position: 'absolute', inset: 0 }}>
-        <Photo s={s} backdrop style={{ objectPosition: (s.narrow && s.imagePos) || (lime ? undefined : '50% 0%') }} />
-      </div>
+      {/* On a window wider than the canvas the photograph stands on its own frame width with a blurred mirror of itself
+          each side (`WideBackdrop`); the scrim, the grain and the ribbon still bleed. A template is in only once its
+          layout 1 has been looked at (plans/header-wide-photo.md, Phase 2): its `ground` is its scrim's floor, and
+          `objectPosition` the anchor its photograph is cropped at (Retro `50% 0%`, the capsule templates centred). */}
+      {wideBackdrop(s, wideV0)
+        ? <WideBackdrop s={s} style={{ objectPosition: wideV0.pos }} ground={wideV0.ground} />
+        : (
+          <div style={{ position: 'absolute', inset: 0 }}>
+            <Photo s={s} backdrop style={{ objectPosition: (s.narrow && s.imagePos) || (lime ? undefined : '50% 0%') }} />
+          </div>
+        )}
       <div style={{ position: 'absolute', inset: 0, background: grunge ? SCRIM.grunge : ed ? SCRIM.editorial : pop ? SCRIM.pop : lime ? SCRIM.lime : SCRIM.hero }} />
       {/* Grunge lays Retro's sheet the same way — `image 1`, lighten at .5 —
           over the photograph alone: its portrait card carries none. The
@@ -4873,6 +4953,13 @@ function HeaderV2({ s, menu, render }) {
     // ring naming Scheme 1's lime `stroke/2`, 8 / 8 / 2 — the narrowest 390
     // ring of any template's hero. The frame round it is the page's white at
     // 1440 (the root's `vm.pageBg`) and the seat's violet narrow.
+    // The fade's floor, which is also the ground the wide-window mirrors meet (plans/header-wide-photo.md, Phase 5). One name,
+    // read by the scrim below and by `ground`, so the two cannot drift. Every template on this tree is in (the opt-in is the
+    // site's, and each was looked at): `wideV2` is `{ ground, brightness }`, no style, since the old tree drew the seed centred.
+    // The mirrors keep the helper's .6 except Paperback's: its floor is a pale #FFF6C2, where a mirror darkened to .6 stood as a
+    // grey-yellow band beside a light card, so Paperback's is .85 (user call, 2026-12-09; seen at 2560 on the seed and a near-white upload).
+    const floor = ed ? s.bg : pop ? s.box3 : s.box1
+    const wideV2 = { ground: floor, brightness: s.paperback ? 0.85 : undefined }
     return (
       <div style={{
         background: pop && desk ? s.pageBg : s.bg, padding: u(inset),
@@ -4890,12 +4977,18 @@ function HeaderV2({ s, menu, render }) {
           {/* A centred cover. The frame's imageTransform carries a flip, but
               the fill is FILL, which ignores it: the render is unflipped. */}
           <div aria-hidden style={{ position: 'absolute', inset: 0 }}>
-            <Photo s={s} backdrop />
+            {/* On a window wider than the canvas the card is wider than its 1440 self by `s.surplus` a side, and the photograph
+                stands on that 1440 width (`WideBackdrop`'s default stage: the card's own box less the surplus) with a blurred
+                mirror each side. The mirrors live inside the card, so its overflow and rounded corners clip them, and the
+                scrims, the ring and the head fade below still lie over the stage and the mirrors alike (Phase 5). */}
+            {wideBackdrop(s, wideV2)
+              ? <WideBackdrop s={s} ground={wideV2.ground} brightness={wideV2.brightness} />
+              : <Photo s={s} backdrop />}
           </div>
           <div aria-hidden style={{
             position: 'absolute', inset: 0, // `sem/media` off the floor to `sem/bg` at 0 — a transparent stop in the
             // page's own hue, so the fade does not grey on its way out.
-            background: `linear-gradient(to top, ${ed ? s.bg : pop ? s.box3 : s.box1}, #15180F00)`,
+            background: `linear-gradient(to top, ${floor}, #15180F00)`,
           }} />
           {grunge && (
             <>
@@ -5117,7 +5210,11 @@ function HeaderV2({ s, menu, render }) {
             1147 × 705 — taller than the photograph, so the sides crop and the
             anchor is inert. */}
         <div aria-hidden style={{ position: 'absolute', inset: 0 }}>
-          <Photo s={s} backdrop style={{ objectPosition: '50% 0%' }} />
+          {/* Past 1440 the photograph stands on the card's 1440 width with a blurred mirror each side (`WideBackdrop`, Phase 5);
+              `#111111` is `SCRIM.hero`'s floor, and the card's overflow and radius clip the mirrors. */}
+          {wideBackdrop(s, s.retro)
+            ? <WideBackdrop s={s} style={{ objectPosition: '50% 0%' }} ground="#111111" />
+            : <Photo s={s} backdrop style={{ objectPosition: '50% 0%' }} />}
         </div>
         <div aria-hidden style={{ position: 'absolute', inset: 0, background: SCRIM.hero }} />
         {nav}
@@ -5258,6 +5355,14 @@ function HeaderV3({ s, menu }) {
     const pop = s.pop
     const lime3 = ed || pop ? s.box1 : grunge ? '#9E1F17' : '#CCFA61'
     const lift = pop ? s.ac : ed ? s.box2 : grunge ? '#F52E34' : '#D9FF7F'
+    // The fade's floor, which is also the ground the wide-window mirrors meet (plans/header-wide-photo.md, Phase 4).
+    const floor = ed || pop || s.lattice ? s.bg : s.ac
+    // The wide-window photograph's opt-in, per template (Phase 4): every template on this tree is in, each with its own floor.
+    // Lime's desktop flip (the seed alone, as below) goes into the style the sharp layer and every blurred copy share, so the
+    // mirrors continue the flipped picture; the other seven draw the seed unflipped, centred.
+    const wideV3 = s.lime ? { ground: floor, style: s.imageFocus ? undefined : { transform: 'scaleX(-1)' } }
+      : grunge || ed || pop || s.lattice || s.paperback || s.headliner || s.backline ? { ground: floor, style: undefined }
+      : null
     const kicker = pop ? (desk ? u(28) : tab ? '22px' : '20px')
       : ed ? (desk ? u(32) : tab ? '25px' : '23px') : desk ? u(36) : tab ? '28px' : '26px'
     // The frames' page inset — 56 / 30 / 10 round the nav, 56 / 30 / 20 round
@@ -5401,7 +5506,11 @@ function HeaderV3({ s, menu }) {
             takes its own focus, HeaderV0's (JP-133); desktop stays centred,
             where Lime's flip would mirror any x. */}
         <div aria-hidden style={{ position: 'absolute', inset: 0 }}>
-          <Photo s={s} backdrop style={desk ? (s.lime && !s.imageFocus ? { transform: 'scaleX(-1)' } : undefined) : { objectPosition: s.imagePos }} />
+          {/* On a window wider than the canvas the photograph stands on its own frame width with a blurred mirror of itself each
+              side (`WideBackdrop`, Phase 4); the fade below still bleeds over the stage and the mirrors alike. */}
+          {wideBackdrop(s, wideV3)
+            ? <WideBackdrop s={s} style={wideV3.style} ground={wideV3.ground} />
+            : <Photo s={s} backdrop style={desk ? (s.lime && !s.imageFocus ? { transform: 'scaleX(-1)' } : undefined) : { objectPosition: s.imagePos }} />}
         </div>
         {/* Scheme 3's `sem/bg` — `s.ac` — off the floor to a transparent stop
             in Scheme 1's `sem/bg` at the top, the frame's own two stops.
@@ -5410,7 +5519,7 @@ function HeaderV3({ s, menu }) {
             since its `s.ac` is the pale ink. */}
         <div aria-hidden style={{
           position: 'absolute', inset: 0,
-          background: `linear-gradient(0deg, ${ed || pop || s.lattice ? s.bg : s.ac} 0%, #15180F00 100%)`,
+          background: `linear-gradient(0deg, ${floor} 0%, #15180F00 100%)`,
         }} />
 
         {/* NavBar's Lime capsule is this frame's `Frame 49` — the same Figma
@@ -5592,7 +5701,13 @@ function HeaderV3({ s, menu }) {
           past ~1420 it is wider than hero.jpg's 1.92 and a centred cover crop
           took the singer's head off. At the canvas it is 1180 × 738 — taller
           than the photograph, so the sides crop and the anchor is inert. */}
-      <div aria-hidden style={{ position: 'absolute', inset: 0 }}><Photo s={s} backdrop style={{ objectPosition: '50% 0%' }} /></div>
+      <div aria-hidden style={{ position: 'absolute', inset: 0 }}>
+        {/* Phase 4: past 1440 the photograph stands on the frame's width with a blurred mirror each side; the fade's floor,
+            the next band's olive (`SCRIM.stack`), is the ground. */}
+        {wideBackdrop(s, s.retro)
+          ? <WideBackdrop s={s} style={{ objectPosition: '50% 0%' }} ground="#5B5E2E" />
+          : <Photo s={s} backdrop style={{ objectPosition: '50% 0%' }} />}
+      </div>
       <div aria-hidden style={{
         position: 'absolute', inset: 0, background: s.retro ? SCRIM.stack : SCRIM.hero,
       }} />
