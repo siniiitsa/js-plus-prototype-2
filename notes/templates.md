@@ -532,7 +532,21 @@ changed here.
 - **`navFace` stays null** for Retro, Paperback, Headliner and Backline (other blocks test its keys); the bar fits through its own
   tables.
 
-## The wide-window header photograph (plans/header-wide-photo.md, 2026-12-09; layout 1 under Retro, Lime, Grunge, Editorial, Pop, Lattice and Backline, and layout 4 under all nine, so far)
+## The wide-window header photograph (plans/header-wide-photo.md, 2026-12-09; layout 1 under Retro, Lime, Grunge, Editorial, Pop, Lattice and Backline, and layouts 3 and 4 under all nine, so far)
+
+**Phase 5 (2026-12-09): layout 3, `HeaderV2`, all nine templates, the stage being the card.** The photograph is a rounded card (the window wide less 20 px a side, Retro 25) at a fixed
+height, wider than its 1440 self by `s.surplus` a side, and its content is padded in by that surplus. So **`WideBackdrop`'s default stage is already the card's own box**
+(the card less the surplus each side, 1390 drawn, centred): no `stage` prop is passed. The mirrors live inside the card, so the card's `overflow: hidden` and radius clip them (seen at the
+four corners at 1920, 2560 and 3440, on the seed and both uploads), and the card's ring or border (Retro's 5 px border, Pop's 8 px ring, Paperback's and Lattice's hairlines) and its
+scrims stand over stage and mirrors alike. The Lime tree (Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner, Backline) builds `wideV2 = { ground: floor, brightness }`, `floor` being
+one name read by the scrim **and** by `ground` (`ed ? s.bg : pop ? s.box3 : s.box1`: Lime `#2E3928`, Grunge `#1A1A1A`, Editorial `#141414`, Pop `#4612BE`, Lattice `#1B1B1B`, Paperback `#FFF6C2`,
+Headliner `#8A0F0F`, Backline `#5C5E36`); no style, since the old tree drew the seed centred. Retro's own arm calls `wideBackdrop(s, s.retro)` with `objectPosition: '50% 0%'` and `ground="#111111"`
+(`SCRIM.hero`'s floor). **Paperback's mirror is .85, the other eight .6** (user call, 2026-12-09: its floor is a pale `#FFF6C2`, where .6 stood as a grey-yellow band beside a light card,
+clearest on a near-white upload; the options rendered were .6, .75, .85, 1.0 and a flat floor with a 3 % feather; .85 closes most of the step and keeps a hint of depth). Below 1440, on
+the canvas and on tablet the old `Photo` is drawn. The stage restores each seed's 1440 share of its height (Retro, Grunge, Headliner 1.00; Lime, Editorial, Lattice, Paperback .92; Backline .91;
+Pop .79) where the unfixed card fell to .33 to .48 at 3440 (.44 to .65 at 2560). **Seen, not changed:** Grunge's grain (`Grain`, 1148 layout px wide from the card's left) ends in a visible vertical edge on a wide
+card; it did before this phase too (the unfixed card at 2560 shows it). `data.js` gained four `INLINE_OFF` rows (`Headliner.2.header.kicker` / `.location`, `Backline.2.header.kicker` / `.location`), the layout-3 inline probe's only failure.
+
 
 **Phase 4 (2026-12-09): layout 4, `HeaderV3`, all nine templates, at its two photograph sites.** The Lime tree (Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner,
 Backline) builds `wideV3 = { ground: floor, style }` by template flag and draws `WideBackdrop` in place of its `Photo` while `wideBackdrop(s, wideV3)`; Retro's own arm

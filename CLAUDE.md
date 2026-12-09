@@ -877,9 +877,9 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `min(w, 1440) / 1180` and lays them out at `w / k` — a 1440 window is the frame at 1:1 — and
   only width past 1440 goes into the gutters (`padX`, as before). Tablet and mobile never zoom,
   and nothing in `EncoreSection` knows; it has no vw / vh unit for the zoom to disagree with.
-  **The layout-1 header photograph of Retro, Lime, Grunge, Editorial, Pop, Lattice and Backline, and the layout-4 header photograph of all nine, stand on that surplus as a stage** (2026-12-09,
+  **The layout-1 header photograph of Retro, Lime, Grunge, Editorial, Pop, Lattice and Backline, and the layout-3 and layout-4 header photographs of all nine, stand on that surplus as a stage** (2026-12-09,
   `plans/header-wide-photo.md`): past 1440 it keeps the frame's own width with a blurred mirror of itself each side
-  (`WideBackdrop`, opted in per template in `HeaderV0`'s `wideV0`, in `HeaderV3`'s `wideV3` and Retro's arm, and in `LatticeHero` and `BacklineHero` at their own call sites, `notes/templates.md`) instead of a cropped, upscaled strip; no other header photograph does yet.
+  (`WideBackdrop`, opted in per template in `HeaderV0`'s `wideV0`, in `HeaderV2`'s `wideV2` and `HeaderV3`'s `wideV3` and Retro's arms of both, and in `LatticeHero` and `BacklineHero` at their own call sites, `notes/templates.md`) instead of a cropped, upscaled strip; layout 3's photograph is the rounded card, so its mirrors sit inside the card and its overflow and radius clip them. The other header photographs do not strip (plan, Phase 0).
 - **`s.live` is false everywhere except the published tab.** It is the seam for making a control
   real, and **twenty things read it**: `Repertoire` — its search field, its filter chips and
   its pager, and in layout 3 the set cards' *View full set* reveal, which is the one control

@@ -71,10 +71,10 @@ tile (`backline-grain.webp`, 27,632 bytes), which is art (`BACKLINE_ART`), not a
   then `FIELDS.header.avatar` has no `in`: every layout reads it. A removed polaroid keeps its card with the initials, and
   that slot states its own ink and ground, because `Photo`'s placeholder tints are the dark ground's and vanish on a
   near-white card. `photo-probe` passed over that blank card: it reads which key a write lands on, not what the slot draws.
-- **A header photograph on a wide window has ghost copies** (`HeaderV0` layout 1 under Retro, Lime, Grunge, Editorial and Pop, `LatticeHero` and `BacklineHero`, and `HeaderV3` layout 4 under all nine, 2026-12-09; `WideBackdrop`, `notes/templates.md`).
+- **A header photograph on a wide window has ghost copies** (`HeaderV0` layout 1 under Retro, Lime, Grunge, Editorial and Pop, `LatticeHero` and `BacklineHero`, and `HeaderV2` layout 3 and `HeaderV3` layout 4 under all nine, 2026-12-09; `WideBackdrop`, `notes/templates.md`).
   Past 1440 the published page and Preview stand the real `data-photo="image"` picture on the frame's own width and draw two
   blurred mirrors of it beside it. The mirrors are `Photo ghost`, which carries no `data-photo`, so `photoFieldAt`, the hover box,
-  the drop and `photo-probe` see the one picture, and they take the upload's `headerFocus` crop, so `keepsWhole` is unaffected. Lime's layout-4 flip rides the shared `style`, so the copies carry it.
+  the drop and `photo-probe` see the one picture, and they take the upload's `headerFocus` crop, so `keepsWhole` is unaffected. Lime's layout-4 flip rides the shared `style`, so the copies carry it. Layout 3's mirrors sit inside the card (its `overflow: hidden` and radius clip them), so the card's ring and border stand over them.
 - **The player's cover is track two's art** (JP-180, 2026-11-27). The player has no cover field of its own, it shows the
   cued track's art, and layout 1 cues track two while the sample list stands. So `BACKLINE_COVER` is
   `BACKLINE_TRACK_ART[1]`, row two's thumbnail is the cover's centre crop, `backline-track-1.jpg` (restored) is row one's

@@ -1,8 +1,8 @@
 # The header photograph on wide windows (2026-12-09)
 
 Status: **Retro layout 1 done, the helper generalised (Phase 1), `HeaderV0` layout 1 done under Lime, Grunge, Editorial and Pop
-(Phase 2), `LatticeHero` / `BacklineHero` layout 1 done (Phase 3) and `HeaderV3` layout 4 done on all nine templates (Phase 4), all 2026-12-09**;
-every template's layout 1 that strips and every layout 4 is now done. The rest is the checklist below, in the user's confirmed order (Phase 5 next).
+(Phase 2), `LatticeHero` / `BacklineHero` layout 1 done (Phase 3), `HeaderV3` layout 4 done on all nine templates (Phase 4) and `HeaderV2` layout 3 done on all nine (Phase 5), all 2026-12-09**;
+every site that strips is now done. The rest is Phase 6 (cross-cutting) and Phase 7 (close), below.
 Decision record: `notes/templates.md`, *The wide-window header photograph*.
 
 ## Problem
@@ -222,10 +222,66 @@ and the mirrors alike and the band's foot is the accent edge to edge, meeting th
 
 **Not done, by scope:** layout 3 (Phase 5), layouts 1 of Headliner and Paperback, layout 2, tablet, the real published tab at 2560 (Phase 6; Preview renders the same `PublishedPage`). The root `index.html` is not refreshed.
 
+## Phase 5: `HeaderV2` layout 3, all nine templates (2026-12-09)
+
+**The call sites.** `HeaderV2` has two photograph sites. The Lime tree (Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner, Backline) builds
+`wideV2 = { ground: floor, brightness }` and draws `WideBackdrop` in place of its `Photo` while `wideBackdrop(s, wideV2)`; Retro's own arm does the same with
+`wideBackdrop(s, s.retro)`, `objectPosition: '50% 0%'` and `ground="#111111"`. As in Phase 4 the fade's floor is one name, `floor = ed ? s.bg : pop ? s.box3 : s.box1`,
+read by the scrim **and** by `ground`, so the two cannot drift. No style is passed on the Lime tree (the old tree drew the seed centred).
+
+**The stage is the card, and needed no `stage` prop.** The brief expected to pass the card's own box. It is already the default: the card is `s.surplus` wider each side than
+its 1440 self (its content is padded in by `calc(padX + s.surplus)`), and the helper's default stage is `left` / `right: s.surplus` inside the photograph wrapper, which is the card's
+padding box. Measured, the stage is 1389 to 1401 px wide at 1920 to 3440 (the 1440 card is 1390.3; Retro 1382.3 to 1390.9) and centred on the window (x 255.5 at 1920). The mirrors
+live inside the card, so **its `overflow: hidden` and radius clip them**: the four corners at 1920, 2560 and 3440 (crops, seed, near-white and portrait; Retro, Lime, Grunge, Editorial, Pop,
+Lattice, Paperback, Headliner) are clean, and Retro's 5 px border, Pop's 8 px ring and Paperback's and Lattice's hairlines stand over stage and mirrors alike. The card has no outer
+shadow; its ring is a later sibling span, and the scrim, Grunge's head fade and the nav's head fade are later siblings too, so they still land.
+
+| Template | `ground` (the floor, checked in the DOM) | mirror |
+|---|---|---|
+| Retro | `#111111` | .6 |
+| Lime | `#2E3928` | .6 |
+| Grunge | `#1A1A1A` | .6 |
+| Editorial | `#141414` | .6 |
+| Pop | `#4612BE` | .6 |
+| Lattice | `#1B1B1B` | .6 |
+| Paperback | `#FFF6C2` | **.85** |
+| Headliner | `#8A0F0F` | .6 |
+| Backline | `#5C5E36` | .6 |
+
+**The open call, put to the user and answered (2026-12-09): Paperback .85, the others .6.** Paperback's floor is a light cream, where a mirror darkened to .6 stands as a grey-yellow
+band beside a pale card (clearest on a near-white upload; the seed is milder). Rendered at 2560 under Paperback, Pop and Lime, on the seed and a near-white upload: mirror .6, .75, .85, 1.0 and a
+flat floor with a 3 % feather. .6 left the step; 1.0 was seamless but carries no depth; the flat floor reads as a haloed panel on a cream wall and is no longer full-bleed. The user chose **.85
+on Paperback alone**. One `brightness` prop on that site, via `wideV2.brightness` (`undefined` for the other eight, so the helper's .6 applies). The screenshots were
+`mt-<Theme>-seed|white.png` in the scratchpad (not durable).
+
+**Proved** (dev server on 5199, scratchpad scripts, before = the working tree at the start of the session):
+- `digest.mjs` themes 0 to 8, `WIDTHS=desktop`, all categories x layouts: 432 renders before, 48 per theme after, **0 differ** for every theme.
+- `sweep.mjs all 1440,1920,2560,3440 3` (Preview, window 1440 tall), before and after: the hero's box is identical at every window on all nine (1430 x 894.3 at 1440, 900.6 tall past it);
+  **no ghost `<img>` at 1440 and the header's `outerHTML` (data URIs elided) byte-identical to before there**; 3 ghost `<img>` at 1920 and up; the stage as above. The photograph's visible share
+  of its height is restored to its 1440 value at every window: Retro, Grunge and Headliner 1.00 (unfixed .878 / .653 / .483 for Retro), Lime, Editorial, Lattice and Paperback .92, Backline .91, Pop .79 (unfixed .44 and .33 at 2560
+  and 3440). Mirrors read `brightness(0.6)` on eight templates and `0.85` on Paperback.
+- **Tablet unchanged:** Preview's Tablet tab at 1440 and 2560 on all nine: a 768 x 1024 frame at both, 0 ghost layers, 2 images. The editor canvas is the digest's `surplus: 0px` path.
+- The seed, a near-white landscape and a portrait upload at 2560 under all nine (a generated JPEG written to the header's `c.image`): the seam blends on all 27, the scrim and the card's foot land on stage
+  and mirrors, nav, name, chips and polaroid where they were. **Weak case, as in earlier phases, flagged and not changed:** on the near-white landscape the dark-floored templates (Retro, Editorial, Lattice,
+  Grunge) show a lit stage against sides darkened to .6, a soft panel. **Seen, not changed:** Grunge's grain patch (`Grain`, 1148 layout px wide from the card's left) ends in a vertical edge on a wide
+  card; the unfixed card shows it too.
+- `photo-probe --theme T --layout 3 --width 1440,768`: `--check --blank` and `--check --drop` end `photo-probe: PASS` for all nine (`--blank` 7 appended; 15 to 16 slots hit a width, 0 WRONG / NOT-RESTORED /
+  MISSING / dead spot). **`--check` alone is the Phase 4 trap** (`the dialog frames null`, the probe reads the crop dialog 160 ms after the click; it fails at HEAD too) and was not run as such: the scratchpad
+  copy with a 700 ms wait ends `photo-probe: PASS` for all nine (Retro 16 slots hit at both widths; Lattice, Headliner and Backline 15; the rest 16). `scripts/photo-probe.mjs` was not edited.
+- `inline-probe --theme T --layout 3 --width 1440,768 --cat header --check`: PASS for all nine. **Headliner and Backline failed it first, and that predates this change:** exactly
+  `UNLEDGERED header.kicker / header.location`, because `INLINE_OFF` had no `Headliner.2.` or `Backline.2.` row. **Four ledger rows were added in `data.js`** (`Headliner.2.header.kicker`, `.location`,
+  `Backline.2.header.kicker`, `.location`; Lattice's reasons) and both re-run end PASS (8 and 9 slots hit at 768, 0 failing, 2 off). **The `*.1.` rows are still not written**: layout 2 is
+  not in scope and nothing has measured it.
+- **Layouts 1 and 4 did not move:** the header `outerHTML` of Retro's and Backline's layout 1 is byte-identical to Phase 3's at all four windows, and layout 4 of all nine is byte-identical to Phase 4's at
+  all four windows (44 files compared, 0 differ).
+- `npx vite build`: passes.
+
+**Not done, by scope:** layout 2 (no strip), Retro 5 and 6, Headliner 1, Paperback 1, tablet, the real published tab at 2560 (Phase 6; Preview renders the same `PublishedPage`). The root `index.html` is not refreshed.
+
 ## Rollout plan (other templates and layouts)
 
-Status: **Retro layout 1, `HeaderV0` under Lime, Grunge, Editorial and Pop, Lattice and Backline layout 1, and `HeaderV3` layout 4 on all nine done (Phases 1 to 4, 2026-12-09); scope confirmed by the user,
-in the order of the numbered list under *The sites really in scope*. Phase 5 is next.** One phase is one session and ends in a hand-off prompt. Every phase
+Status: **Retro layout 1, `HeaderV0` under Lime, Grunge, Editorial and Pop, Lattice and Backline layout 1, and `HeaderV3` layout 4 and `HeaderV2` layout 3 on all nine done (Phases 1 to 5, 2026-12-09); scope confirmed by the user,
+in the order of the numbered list under *The sites really in scope*. Phase 6 is next.** One phase is one session and ends in a hand-off prompt. Every phase
 keeps the standing rules: nothing under 1440 and nothing on the editor canvas changes, no commit or push unless asked, the root
 `index.html` is not refreshed, and a one-off probe or script lives in the scratchpad, not `source/scripts/` (a new file there reloads Vite).
 
@@ -297,8 +353,8 @@ band that is the same shape as `HeaderV0`, then the card, which has the most to 
    With 2, every template's layout 1 is done (Headliner and Paperback need nothing).
 4. **Phase 4 (done 2026-12-09):** `HeaderV3` layout 4, nine templates, Lime's flip carried into the mirrors. Open, settled (the dark mirror stands): the floors are bright accents
    (lime, red, pink, amber, mustard), so a darkened mirror beside them is a user call, not a default.
-5. **Phase 5:** `HeaderV2` layout 3, nine templates, the stage being the card. Open: Paperback's floor is a light `#FFF6C2`, where
-   Retro's brightness .6 is wrong; the rounded corners and the shadow must clip the mirrors.
+5. **Phase 5 (done 2026-12-09):** `HeaderV2` layout 3, nine templates, the stage being the card. Open, settled (Paperback's mirror is .85, the other eight .6): Paperback's floor is a light `#FFF6C2`, where
+   Retro's brightness .6 is wrong; the rounded corners clip the mirrors, and the ring and scrims stand over them.
 
 **Out of scope** (no strip): layout 2 on all nine, Retro 5 and 6, Headliner 1, Paperback 1, tablet. Phase 6 (upload weight, the published tab at 2560) and Phase 7 are unchanged.
 
@@ -335,8 +391,7 @@ inherit whatever `HeaderV2` / `HeaderV3` get, with that template's own ground. T
   foot are the risk. With Phase 2, every template's layout 1 is done (Headliner and Paperback need nothing).
 - **Phase 4, `HeaderV3` (layout 4), all nine templates. Done 2026-12-09 (the section above).** Lime's desktop flip is carried into the copies (the only flip). The floors are
   accent colours; the user chose the dark mirror (.6) with the accent as ground, so no per-template brightness was added.
-- **Phase 5, `HeaderV2` (layout 3), all nine templates.** The stage is the card (pass `stage`); check the rounded corners and the shadow
-  against the mirrors, and Paperback's light floor, where brightness .6 is wrong. Layouts 2 to 4 of the newer four are Lime's / Pop's
+- **Phase 5, `HeaderV2` (layout 3), all nine templates. Done 2026-12-09 (the section above).** The stage is the card (the default stage already is: no `stage` prop); the rounded corners clip the mirrors, and Paperback's light floor takes .85. Layouts 2 to 4 of the newer four are Lime's / Pop's
   trees in their tokens, so Phases 4 and 5 give them the template's own ground.
 - **Phase 6, cross-cutting.** The upload weight (decision 4), tablet if needed, the published tab at 2560 (Publish, not only Preview),
   and the light-upload brightness call across templates.

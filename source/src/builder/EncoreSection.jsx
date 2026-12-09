@@ -4953,6 +4953,13 @@ function HeaderV2({ s, menu, render }) {
     // ring naming Scheme 1's lime `stroke/2`, 8 / 8 / 2 — the narrowest 390
     // ring of any template's hero. The frame round it is the page's white at
     // 1440 (the root's `vm.pageBg`) and the seat's violet narrow.
+    // The fade's floor, which is also the ground the wide-window mirrors meet (plans/header-wide-photo.md, Phase 5). One name,
+    // read by the scrim below and by `ground`, so the two cannot drift. Every template on this tree is in (the opt-in is the
+    // site's, and each was looked at): `wideV2` is `{ ground, brightness }`, no style, since the old tree drew the seed centred.
+    // The mirrors keep the helper's .6 except Paperback's: its floor is a pale #FFF6C2, where a mirror darkened to .6 stood as a
+    // grey-yellow band beside a light card, so Paperback's is .85 (user call, 2026-12-09; seen at 2560 on the seed and a near-white upload).
+    const floor = ed ? s.bg : pop ? s.box3 : s.box1
+    const wideV2 = { ground: floor, brightness: s.paperback ? 0.85 : undefined }
     return (
       <div style={{
         background: pop && desk ? s.pageBg : s.bg, padding: u(inset),
@@ -4970,12 +4977,18 @@ function HeaderV2({ s, menu, render }) {
           {/* A centred cover. The frame's imageTransform carries a flip, but
               the fill is FILL, which ignores it: the render is unflipped. */}
           <div aria-hidden style={{ position: 'absolute', inset: 0 }}>
-            <Photo s={s} backdrop />
+            {/* On a window wider than the canvas the card is wider than its 1440 self by `s.surplus` a side, and the photograph
+                stands on that 1440 width (`WideBackdrop`'s default stage: the card's own box less the surplus) with a blurred
+                mirror each side. The mirrors live inside the card, so its overflow and rounded corners clip them, and the
+                scrims, the ring and the head fade below still lie over the stage and the mirrors alike (Phase 5). */}
+            {wideBackdrop(s, wideV2)
+              ? <WideBackdrop s={s} ground={wideV2.ground} brightness={wideV2.brightness} />
+              : <Photo s={s} backdrop />}
           </div>
           <div aria-hidden style={{
             position: 'absolute', inset: 0, // `sem/media` off the floor to `sem/bg` at 0 — a transparent stop in the
             // page's own hue, so the fade does not grey on its way out.
-            background: `linear-gradient(to top, ${ed ? s.bg : pop ? s.box3 : s.box1}, #15180F00)`,
+            background: `linear-gradient(to top, ${floor}, #15180F00)`,
           }} />
           {grunge && (
             <>
@@ -5197,7 +5210,11 @@ function HeaderV2({ s, menu, render }) {
             1147 × 705 — taller than the photograph, so the sides crop and the
             anchor is inert. */}
         <div aria-hidden style={{ position: 'absolute', inset: 0 }}>
-          <Photo s={s} backdrop style={{ objectPosition: '50% 0%' }} />
+          {/* Past 1440 the photograph stands on the card's 1440 width with a blurred mirror each side (`WideBackdrop`, Phase 5);
+              `#111111` is `SCRIM.hero`'s floor, and the card's overflow and radius clip the mirrors. */}
+          {wideBackdrop(s, s.retro)
+            ? <WideBackdrop s={s} style={{ objectPosition: '50% 0%' }} ground="#111111" />
+            : <Photo s={s} backdrop style={{ objectPosition: '50% 0%' }} />}
         </div>
         <div aria-hidden style={{ position: 'absolute', inset: 0, background: SCRIM.hero }} />
         {nav}
