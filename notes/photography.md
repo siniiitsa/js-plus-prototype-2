@@ -72,9 +72,13 @@ tile (`backline-grain.webp`, 27,632 bytes), which is art (`BACKLINE_ART`), not a
   that slot states its own ink and ground, because `Photo`'s placeholder tints are the dark ground's and vanish on a
   near-white card. `photo-probe` passed over that blank card: it reads which key a write lands on, not what the slot draws.
 - **A header photograph on a wide window has ghost copies** (`HeaderV0` layout 1 under Retro, Lime, Grunge, Editorial and Pop, `LatticeHero` and `BacklineHero`, and `HeaderV2` layout 3 and `HeaderV3` layout 4 under all nine, 2026-12-09; `WideBackdrop`, `notes/templates.md`).
-  Past 1440 the published page and Preview stand the real `data-photo="image"` picture on the frame's own width and draw two
-  blurred mirrors of it beside it. The mirrors are `Photo ghost`, which carries no `data-photo`, so `photoFieldAt`, the hover box,
-  the drop and `photo-probe` see the one picture, and they take the upload's `headerFocus` crop, so `keepsWhole` is unaffected. Lime's layout-4 flip rides the shared `style`, so the copies carry it. Layout 3's mirrors sit inside the card (its `overflow: hidden` and radius clip them), so the card's ring and border stand over them.
+  Past 1440 the published page and Preview stand the real `data-photo="image"` picture on the frame's own width and draw three
+  blurred copies of it round it: a mirror each side and an unflipped underlay beneath it. The copies are `Photo ghost`, which carries no `data-photo`, so `photoFieldAt`, the hover box,
+  the drop and `photo-probe` see the one picture, and they take the upload's `headerFocus` crop (`Photo` derives the mark `image` for a ghost too), so `keepsWhole` is unaffected. Lime's layout-4 flip rides the shared `style`, so the copies carry it. Layout 3's mirrors sit inside the card (its `overflow: hidden` and radius clip them), so the card's ring and border stand over them.
+  **Weight (Phase 6, 2026-12-10, left as built by user call):** an upload (a data URI) is four `src` attributes there (sharp layer, two mirrors, underlay), so the header's markup holds it four times
+  (1.7 MB JPEG: 6.6 MB; 10 MB PNG: 41 MB; the JS heap does not move, renderer RSS rises +60 / +150 MB over the 1440 page). A shared blob URL measured no better for a typical JPEG upload (and saved ~120 MB of renderer RSS on the 10 MB PNG), so none is made.
+  The editor's Apply caps a header photograph at 2400 px (`WHOLE_MAX_EDGE`) at JPEG .9, so a real upload is ~0.5 to 2 MB; a **PNG** stays PNG through `bake` and is the heavy case (re-encoding a header
+  PNG as JPEG at the source is the follow-up, not done), as is the original `finish(original)` returns when baking throws.
 - **The player's cover is track two's art** (JP-180, 2026-11-27). The player has no cover field of its own, it shows the
   cued track's art, and layout 1 cues track two while the sample list stands. So `BACKLINE_COVER` is
   `BACKLINE_TRACK_ART[1]`, row two's thumbnail is the cover's centre crop, `backline-track-1.jpg` (restored) is row one's

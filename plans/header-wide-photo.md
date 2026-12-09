@@ -1,9 +1,10 @@
 # The header photograph on wide windows (2026-12-09)
 
-Status: **Retro layout 1 done, the helper generalised (Phase 1), `HeaderV0` layout 1 done under Lime, Grunge, Editorial and Pop
-(Phase 2), `LatticeHero` / `BacklineHero` layout 1 done (Phase 3), `HeaderV3` layout 4 done on all nine templates (Phase 4) and `HeaderV2` layout 3 done on all nine (Phase 5), all 2026-12-09**;
-every site that strips is now done. The rest is Phase 6 (cross-cutting) and Phase 7 (close), below.
-Decision record: `notes/templates.md`, *The wide-window header photograph*.
+Status: **DONE (2026-12-10). Retro layout 1 and the helper (Phase 1), `HeaderV0` layout 1 under Lime, Grunge, Editorial and Pop (Phase 2), `LatticeHero` / `BacklineHero` layout 1 (Phase 3), `HeaderV3` layout 4 on all nine
+(Phase 4) and `HeaderV2` layout 3 on all nine (Phase 5), all 2026-12-09; Phase 6, the cross-cutting checks, and Phase 7, the close (the notes made one description per template, no behaviour change), 2026-12-10.**
+Every site that strips is done; nothing else strips. Committed code is `EncoreSection.jsx` and eight `INLINE_OFF` rows in `data.js`. **Not done, on purpose:** the root `index.html` and `published.html` are not refreshed (a separate step
+the user asks for), and re-encoding a header PNG as JPEG at `ImageEditor`'s bake is a recorded follow-up outside this plan. Decision record: `notes/templates.md`, *The wide-window header photograph* (one description, a per-template table);
+the ghost copies' weight: `notes/photography.md`.
 
 ## Problem
 
@@ -278,10 +279,64 @@ on Paperback alone**. One `brightness` prop on that site, via `wideV2.brightness
 
 **Not done, by scope:** layout 2 (no strip), Retro 5 and 6, Headliner 1, Paperback 1, tablet, the real published tab at 2560 (Phase 6; Preview renders the same `PublishedPage`). The root `index.html` is not refreshed.
 
+## Phase 6: cross-cutting, nothing new strips (2026-12-10)
+
+**No code changed.** Both open calls were put to the user with numbers and screenshots and both came back *leave it*; `git status` is clean, so no digest, probe or build was
+re-run (there is nothing for them to prove). What the phase produced is the measurements below, which Phase 7 copies into the notes.
+
+**1. Upload weight (decision 4): the user chose to leave it (2026-12-10).** `WideBackdrop` draws four `<img>` of one source (sharp layer, two mirrors, underlay), so an upload
+(a data URI) is four `src` attributes past 1440. Measured in Preview at 2560 on Retro layouts 1, 3 and 4 (the three sites on one page are not possible, so one at a time; the
+numbers are the same at all three to the tenth of a MB), one fresh headless Chrome per case, a generated photograph-like picture written to the header's `c.image`:
+
+| Upload | Data URI | Header `src` bytes at 1440 | at 2560 (data URI) | at 2560 (one blob URL) |
+|---|---|---|---|---|
+| JPEG 2400 x 1600 | 1.73 MB | 1.65 MB | 6.61 MB | 0 (four short blob URLs) |
+| PNG 2400 x 1600 | 10.3 MB | 10.26 MB | 41.0 MB | 0 |
+| JPEG 6000 x 4000 | 10.0 MB | 10.0 MB | 40.0 MB | 0 |
+
+JS heap is **flat** (46 to 48 MB in every case, so V8 shares the string; the cost is the DOM attribute and what Blink holds). Whole-process RSS swung by hundreds of MB between
+identical runs and decided nothing; **renderer RSS, median of three** (`ps` by `--type=renderer`, after three GCs) did:
+
+| Upload | 1440 | 2560, data URI | 2560, blob URL |
+|---|---|---|---|
+| JPEG 2400 (1.7 MB) | 694 MB | 754 MB (+60) | 767 MB (+73, no gain) |
+| PNG 2400 (10.3 MB) | 907 MB | 1059 MB (+150) | 933 to 940 MB (+30; one run read 651) |
+
+**What the numbers say.** A blob URL helps only a large upload. **The editor's Apply bakes a header photograph to a data URI capped at 2400 px (`WHOLE_MAX_EDGE`, JPEG at .9), so a
+real upload is a ~0.5 to 2 MB JPEG and the blob saves nothing measurable there.** The heavy cases are a **PNG** (`bake` keeps `image/png`; 10 MB at 2400 px of a photograph) and
+the `finish(original)` fallback when baking throws (an uncapped original). Options put to the user: leave it; a blob URL always (memoised per data URI in `PublishedPage`, revoked on unmount);
+a blob only over ~3 MB; leave it and re-encode a header PNG as JPEG at the source. **Chosen: leave it**, and the PNG re-encode is recorded as a follow-up, not done (it is `ImageEditor`'s bake,
+outside this plan). A blob would also need an effect and revoke bookkeeping in `PublishedPage` and risks a revoked URL on republish into the open tab. The editor tree under Preview
+holds the same data URI too (the document read 10.4 MB against the header's 6.6 for the JPEG), so a blob in the published tree alone would not have halved the page.
+
+**2. The real published tab at 2560 (Publish, then the dialog's Open), against Preview.** Twelve pages, one template per site: Retro 1 / 3 / 4, Lime 1 / 3 / 4, Backline 1 / 3, Paperback 3 / 4,
+Headliner 3 / 4, at 1440 and 2560, window 1440 tall (the popup driven as a `Page`, `popup.setViewport` plus a dispatched `resize`). **All 24 renders agree with Preview:** 0 ghost `<img>` at
+1440 and 3 at 2560 in both; the hero is 749.3 / 900.6 / 975.3 to 976 tall in both; the sharp photograph's box matches within the scrollbar (the tab's classic-scrollbar-free window is 1440 and
+2560 wide where Preview's scroller is 10 px narrower: stage 1439.8 against 1439.5 at 2560, the card 1399.8 against 1399.5); the photograph's visible share of its height is identical to the third
+decimal (Retro 1 .999, Retro 3 / 4 1.00, Lime 1 .781, Lime 3 .922, Lime 4 .938, Backline 1 1.00, Backline 3 .907, Paperback 3 .922, Paperback 4 .938, Headliner 3 / 4 1.00); the page zoom is
+1.2203 in the tab at both windows (Preview reads 1.2119 at 1440 for the same reason, 1.2203 at 2560). 0 page errors. Seen by eye on Backline 1 and Paperback 3 in the tab: the tear and the card's
+ring run unbroken over stage and mirrors. **Preview and the real tab render the same `PublishedPage`, and this is now measured on all five site shapes, not read.**
+
+**3. Tablet: the real tab adds something Preview's Tablet tab does not, and is clean.** Preview's Tablet tab is a fixed 768 frame (surplus 0), so it cannot show a surplus. The real published tab
+picks its layout by window width alone (`w < 1180` is tablet), and **a tablet-width window does carry a surplus** (the tablet canvas is 768, so a 1000 px window has 116 px a side), which is the
+case the `!s.narrow` gate exists for. Measured in the real tab at **800, 1000 and 1179 wide**, layouts 1, 3 and 4 of all nine templates: **81 renders, 0 ghost layers, 2 `<img>` each, the photograph
+at its full height (visible share 1.00; Lattice 1 at 1179 .954, the number Phase 0 recorded)**, no page error. Preview's Tablet tab at 1440 and 2560 was already clean in Phases 4 and 5. Nothing strips
+at tablet.
+
+**4. The light-upload brightness call: the user chose to keep .6 (2026-12-10); Paperback layout 3 stays .85.** A near-white landscape (the generated JPEG of the earlier phases) at 2560 under
+Retro, Editorial, Lattice and Grunge at layouts 1, 3 and 4, mirror **.6 against .8** (the filter edited in the DOM, `var.mjs`, since no `brightness` is passed): on all twelve the lit stage shows
+as a soft panel against the darkened sides at .6, and **.8 roughly halves the step without removing it**; on the seed photographs the two are nearly indistinguishable (.8 a touch more ambient
+fill). Grunge 1 and 3 are the least affected (the black scrim hides most of the step). Not seen in either: a hard seam, a covered nav,
+name or chip. **Also seen, not changed (not the mirror's doing):** on a near-white landscape the top-row nav copy that is white on the scrim's thin head (Retro 1 and 4's links, Lattice's)
+is low-contrast, at 1440 too. Options put to the user: keep .6; .8 on the four dark-floored templates; .8 as the helper's default; an automatic per-upload luminance read. **Chosen: keep .6**,
+so no `brightness` prop was added anywhere and the helper's default stands. The screenshots were `mtv-<Theme>.png` (near-white) and `mts-<Theme>.png` (seed) in the scratchpad (not durable).
+
+**Not done, by scope:** nothing new strips (layout 2, Retro 5 and 6, Headliner 1 and Paperback 1 stay out); the PNG re-encode (above); the root `index.html` is not refreshed. Phase 7 closes.
+
 ## Rollout plan (other templates and layouts)
 
-Status: **Retro layout 1, `HeaderV0` under Lime, Grunge, Editorial and Pop, Lattice and Backline layout 1, and `HeaderV3` layout 4 and `HeaderV2` layout 3 on all nine done (Phases 1 to 5, 2026-12-09); scope confirmed by the user,
-in the order of the numbered list under *The sites really in scope*. Phase 6 is next.** One phase is one session and ends in a hand-off prompt. Every phase
+Status: **all phases done. Retro layout 1, `HeaderV0` under Lime, Grunge, Editorial and Pop, Lattice and Backline layout 1, and `HeaderV3` layout 4 and `HeaderV2` layout 3 on all nine (Phases 1 to 5, 2026-12-09); Phase 6, the cross-cutting checks, and Phase 7, the close, 2026-12-10, neither with a behaviour change; scope confirmed by the user,
+in the order of the numbered list under *The sites really in scope*.** One phase is one session and ends in a hand-off prompt. Every phase
 keeps the standing rules: nothing under 1440 and nothing on the editor canvas changes, no commit or push unless asked, the root
 `index.html` is not refreshed, and a one-off probe or script lives in the scratchpad, not `source/scripts/` (a new file there reloads Vite).
 
@@ -393,10 +448,12 @@ inherit whatever `HeaderV2` / `HeaderV3` get, with that template's own ground. T
   accent colours; the user chose the dark mirror (.6) with the accent as ground, so no per-template brightness was added.
 - **Phase 5, `HeaderV2` (layout 3), all nine templates. Done 2026-12-09 (the section above).** The stage is the card (the default stage already is: no `stage` prop); the rounded corners clip the mirrors, and Paperback's light floor takes .85. Layouts 2 to 4 of the newer four are Lime's / Pop's
   trees in their tokens, so Phases 4 and 5 give them the template's own ground.
-- **Phase 6, cross-cutting.** The upload weight (decision 4), tablet if needed, the published tab at 2560 (Publish, not only Preview),
-  and the light-upload brightness call across templates.
-- **Phase 7, close.** `notes/templates.md` per template, `notes/photography.md`, `CLAUDE.md`'s one sentence widened from Retro to the list,
-  this plan's status line, `npm run build`. Refreshing the root `index.html` stays a separate step the user asks for.
+- **Phase 6, cross-cutting. Done 2026-12-10, no code change (the section above).** The upload weight (decision 4: left, the numbers recorded), the real published tab at 2560 (12 pages, agrees with Preview),
+  tablet (the real tab at 800 / 1000 / 1179, 81 renders, no strip) and the light-upload brightness call (.6 kept, Paperback layout 3 .85).
+- **Phase 7, close. Done 2026-12-10, no behaviour change.** `notes/templates.md`'s section rewritten as one description (the gate and helper, a per-template table of ground, mirror brightness, flips and positions, the per-site notes, the weak case,
+  Phase 6's weight and brightness, the proof and the probes' traps) in place of the per-phase paragraphs; `notes/photography.md`'s ghost-copy bullet checked against the code (it said two mirrors and omitted the unflipped underlay: corrected; the weight note's
+  figures match Phase 6's and `WHOLE_MAX_EDGE` / `bake` / `finish(original)` exist as named); `CLAUDE.md`'s one sentence was already widened to the shipped scope by the layout-3 commit (Retro, Lime, Grunge, Editorial, Pop, Lattice and Backline layout 1, layouts 3 and 4
+  of all nine), so it was left alone; `plans/README.md`'s index line brought up to date; `npm run build` from `source/` passes. Refreshing the root `index.html` and `published.html` stays a separate step the user asks for.
 
 ### Proof every phase repeats
 
