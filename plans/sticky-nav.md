@@ -565,10 +565,15 @@ the padding does not depend on it), the composed cell (dormant), Preview opened 
 - Not rerun: `inline-probe`, `focus-probe`, `photo-probe`, `limits.mjs`, `reach.mjs`; nothing in this phase touches source.
 - Nothing is committed. Still open from phase 4: the pinned look's sign-off, and the newer four's layouts 2–4 bars.
 
+## Sign-off (2026-12-09)
+
+The user tested the branch in the browser and accepted every call made in phases 1 to 4: the pinned look, the newer four's layouts 2–4
+bars, and the open *For the user* items (Editorial's burger on the 1088px canvas and its narrow margin at 1180, Retro's two-row layout 5,
+the faint menu buttons on Editorial's and Pop's layout 3, shadow-only dark capsules, Listen with no media player). All stand as built.
+
 ## Next session
 
-Phases 0 to 6 are done and nothing is committed. Remaining: the user's sign-off from screenshots on the pinned look and the newer four's
-layouts 2–4 bars (the *For the user* lists of phases 1, 2 and 4), then commit and PR when asked (the working tree holds phases 4 to 6).
+Phases 0 to 6 are done and signed off. Remaining: push `sticky-nav` and open the PR when asked (not pushed yet).
 
 ---
 
