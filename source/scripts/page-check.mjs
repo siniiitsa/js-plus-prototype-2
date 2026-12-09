@@ -10,7 +10,11 @@
 // the media player, a generic control probe per section, the enquiry form's
 // refused and filled submits, the footer, a tablet ↔ mobile resize walk, the
 // burger at 390, and a 180px seam clip on the top of every section at 1440
-// and 390. The other cards are only proved to render and publish: section
+// and 390. The bar at 1440 is read first (sticky-nav ticket, 2026-12-09): a
+// desktop bar that draws links is walked link by link, and the burger walk
+// (every link of the menu, closing after each click) runs where the bar has a
+// burger, at 1440 or at 390. The pinned bar (`[data-pin]`, outside `#header`) is
+// kept out of every walk that clicks a link, since it is hidden at the top. The other cards are only proved to render and publish: section
 // ids, console errors and one full-page picture. Console warnings are kept
 // apart from errors, unfiltered — React's text is a `%s` format string, so a
 // filter on a word finds nothing (plans/grunge/layout-2.md, open question 1). Writes $OUT/<template>/ and prints a JSON
@@ -27,6 +31,21 @@ const base = process.env.BASE || 'http://localhost:5173'
 const dir = path.join(process.env.OUT || path.join(os.tmpdir(), 'encore-page-check'), template)
 fs.mkdirSync(dir, { recursive: true })
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+
+// The burger is the header's one `role=button` named "Open menu" (the keyboard-nav ticket, live only): a 26px span of three
+// bars, Lattice's 46px box, Headliner's svg. Book Now's arrow disc is a span with one svg too, so the old size-and-glyph
+// guess took it for a burger once the bar drew links; the role and name cannot. The pinned bar's own burger lives outside
+// `#header`, hidden at the top, so the scope keeps it out.
+const BURGER = '#header [role="button"][aria-label="Open menu"]'
+// The open menu's panel: layouts 1–4's in-flow `MenuPanel` (`#encore-menu`) or Retro 5 / 6's fixed `NavMenu` (`.hv-menu`).
+// A desktop bar's own `<nav>` of links is not it, so the walk reads the panel and never the bar.
+const PANEL_LINKS = '#header #encore-menu a[href^="#"], #header .hv-menu a[href^="#"]'
+const burgerPoint = (popup) => popup.$$eval(BURGER, (els) => {
+  const el = els.find((el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 })
+  if (!el) return null
+  const b = el.getBoundingClientRect()
+  return { x: b.x + b.width / 2, y: b.y + b.height / 2 }
+})
 
 const browser = await puppeteer.launch({
   executablePath: headlessShell(), headless: 'shell',
@@ -128,53 +147,55 @@ for (const card of cardList) {
 
   r.sections1440 = await seams(popup, 1440)
 
-  // The header's bar is the hamburger and Book Now (header-nav ticket,
-  // 2026-11-11): the Book pill first, with the menu shut, then every link in
-  // the menu, which closes after each click and is opened again for the next.
-  const openMenu = async () => {
-    // The previous link's smooth scroll is still in flight: let it settle, then jump.
+  // The header's bar (sticky-nav ticket, 2026-12-09): at 1440 it draws the links and Book Now, or a burger and Book Now where
+  // they do not fit; at 768 and 390 always the burger. Each link of a drawn bar is clicked from the top, then, where
+  // there is a burger, every link of its menu, which closes after each click and is opened again for the next.
+  const toTop = async () => {
+    // The previous link's smooth scroll is still in flight: let it settle, then jump. The pinned bar hides again once the
+    // hero's bar is back on screen, and a click through it would land on the bar.
     await wait(1200)
-    await popup.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(300)
-    const pt = await popup.$$eval('#header span', (els) => {
-      // 26px (Lattice 46; Headliner's 46px box holds one svg of three bars), or its zoomed width: the published 1440 page runs under a CSS zoom.
-      const el = els.find((el) => getComputedStyle(el).cursor === 'pointer' && (el.children.length === 3 || el.querySelector(':scope > svg'))
-        && el.getBoundingClientRect().width >= 25 && el.getBoundingClientRect().width <= 50)
-      if (!el) return null
-      const b = el.getBoundingClientRect()
-      return { x: b.x + b.width / 2, y: b.y + b.height / 2 }
-    })
+    await popup.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(400)
+  }
+  const openMenu = async () => {
+    await toTop()
+    const pt = await burgerPoint(popup)
     if (!pt) return false
     await popup.mouse.click(pt.x, pt.y); await wait(250)
     return true
   }
   r.nav = []
-  const n = await popup.$$eval('#header a[href^="#"]', (as) => as.length)
+  r.bar = await popup.$eval('#header', (h) => ({
+    links: h.querySelectorAll('a[href^="#"]').length,
+    burger: [...h.querySelectorAll('[role="button"][aria-label="Open menu"]')].some((el) => el.getBoundingClientRect().width > 0),
+  }))
+  const n = r.bar.links
   for (let i = 0; i < n; i++) {
+    await toTop()
     const a = (await popup.$$('#header a[href^="#"]'))[i]
     const label = await a.evaluate((el) => `${el.textContent.trim()} → ${el.getAttribute('href')}`)
     await a.click(); await wait(150)
     r.nav.push({ label, scrolled: await scrolled() })
   }
-  r.menu = { opened: await openMenu() }
+  r.menu = { burger: r.bar.burger, opened: r.bar.burger ? await openMenu() : false }
   if (r.menu.opened) {
-    const links = await popup.$$eval('#header nav a[href^="#"]', (as) => as.map((a) => `${a.textContent.trim()} → ${a.getAttribute('href')}`))
+    const links = await popup.$$eval(PANEL_LINKS, (as) => as.map((a) => `${a.textContent.trim()} → ${a.getAttribute('href')}`))
     r.menu.links = links.length
     for (let i = 0; i < links.length; i++) {
-      if (i > 0 && !(await popup.$('#header nav a[href^="#"]'))) await openMenu()
-      const a = (await popup.$$('#header nav a[href^="#"]'))[i]
+      if (i > 0 && !(await popup.$(PANEL_LINKS))) await openMenu()
+      const a = (await popup.$$(PANEL_LINKS))[i]
       if (!a) { r.nav.push({ label: links[i], scrolled: 'link missing' }); continue }
       await a.click(); await wait(250)
-      r.nav.push({ label: `menu: ${links[i]}`, scrolled: await scrolled(), closedAfter: !(await popup.$('#header nav a[href^="#"]')) })
+      r.nav.push({ label: `menu: ${links[i]}`, scrolled: await scrolled(), closedAfter: !(await popup.$(PANEL_LINKS)) })
     }
   }
 
   // Every other fragment link on the page: the section pills, the calendar's
   // flow. Each should scroll to its id.
   r.anchors = []
-  const an = await popup.$$eval('a[href^="#"]', (as) => as.filter((a) => !a.closest('#header, #footer')).length)
+  const an = await popup.$$eval('a[href^="#"]', (as) => as.filter((a) => !a.closest('#header, #footer, [data-pin]')).length)
   for (let i = 0; i < an; i++) {
     const a = (await popup.$$('a[href^="#"]')).filter(Boolean)
-    const h = (await Promise.all(a.map((el) => el.evaluate((x) => !x.closest('#header, #footer'))))).map((ok, k) => ok ? a[k] : null).filter(Boolean)[i]
+    const h = (await Promise.all(a.map((el) => el.evaluate((x) => !x.closest('#header, #footer, [data-pin]'))))).map((ok, k) => ok ? a[k] : null).filter(Boolean)[i]
     const label = await h.evaluate((el) => `${el.closest('[id]')?.id}: ${el.textContent.trim().slice(0, 24)} → ${el.getAttribute('href')}`)
     await h.evaluate((el) => el.scrollIntoView({ block: 'center' })); await scrolled()
     await h.click(); await wait(150)
@@ -288,20 +309,36 @@ for (const card of cardList) {
   r.sections390 = await seams(m.popup, 390)
   r.overflow390 = await m.popup.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   r.burger = await (async () => {
+    // At 390 the bar is a burger and Book Now at every template. Count the links the bar itself draws, open the burger, and
+    // count the panel's (the bar's own `<nav>` is not the panel's).
     const before = await m.popup.$$eval('#header a[href^="#"]', (as) => as.length)
-    // NavMenu's burger is a 26px span of three bars, not a button (Lattice's is the frame's 46px box of three).
-    await m.popup.evaluate(() => scrollTo(0, 0))
-    const pt = await m.popup.$$eval('#header span', (els) => {
-      const el = els.find((el) => getComputedStyle(el).cursor === 'pointer' && (el.children.length === 3 || el.querySelector(':scope > svg')) && el.getBoundingClientRect().width >= 25 && el.getBoundingClientRect().width <= 50)
-      if (!el) return null
-      const b = el.getBoundingClientRect()
-      return { x: b.x + b.width / 2, y: b.y + b.height / 2 }
-    })
+    await m.popup.evaluate(() => scrollTo(0, 0)); await wait(300)
+    const pt = await burgerPoint(m.popup)
     if (!pt) return { before, note: 'no burger' }
     await m.popup.mouse.click(pt.x, pt.y); await wait(300)
-    const after = await m.popup.$$eval('#header a[href^="#"]', (as) => as.length)
+    const after = await m.popup.$$eval(PANEL_LINKS, (as) => as.length)
     await m.popup.screenshot({ path: path.join(dir, 'burger_390.jpg'), type: 'jpeg', quality: 70 })
-    return { before, after }
+    // Every link of the panel: it scrolls to its section and the menu closes (the pinned bar's burger is not walked here).
+    await m.popup.evaluate(() => {
+      window.__scrolled = []
+      const orig = Element.prototype.scrollIntoView
+      Element.prototype.scrollIntoView = function (...a) { window.__scrolled.push(this.id || this.tagName); return orig.apply(this, a) }
+    })
+    const walk = []
+    for (let i = 0; i < after; i++) {
+      if (i > 0) {
+        await wait(1200); await m.popup.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await wait(400)
+        const p2 = await burgerPoint(m.popup)
+        if (!p2) { walk.push({ i, note: 'no burger to reopen' }); continue }
+        await m.popup.mouse.click(p2.x, p2.y); await wait(300)
+      }
+      const a = (await m.popup.$$(PANEL_LINKS))[i]
+      if (!a) { walk.push({ i, note: 'link missing' }); continue }
+      const label = await a.evaluate((el) => `${el.textContent.trim()} → ${el.getAttribute('href')}`)
+      await a.click(); await wait(250)
+      walk.push({ label, scrolled: await m.popup.evaluate(() => window.__scrolled.splice(0)), closedAfter: !(await m.popup.$(PANEL_LINKS)) })
+    }
+    return { before, after, walk }
   })()
   await m.popup.close(); await m.page.close()
 }

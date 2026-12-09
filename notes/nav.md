@@ -1,5 +1,14 @@
 # The header's navigation — working notes
 
+> **Reopened at desktop (sticky-nav ticket, 2026-12-08 / 09; `plans/sticky-nav.md`; the section *The desktop bar and the
+> pinned bar* at the foot of this file).** Since then layouts 1–4 of all nine templates draw the Figma bar at desktop again:
+> the links inline, the wordmark or globe, the centred name and Listen at layouts 2 and 3, the links capsule, and `navMode`'s
+> default is *Minimal* at designs 1 and 2 again. **That reverses the superseding note below** wherever it says the bar is the
+> hamburger and Book Now "at every width", and reverses its "no wordmark, no globe, no inline links, no centred name, no Listen,
+> no links capsule" and the *no capsule ground* of 2026-11-13 (where the links are drawn). Tablet and phone keep the burger
+> bar. The fits named below as **history** (`navFits`, `navNameFit`, JP-091, JP-101, JP-121) stay history: the new fits are new
+> rules (`classicNavFit`, `centredNavFit`, `ownDeskFit`, `ownCentredFit`), not a revival.
+
 > **Superseded in part (header-nav ticket, 2026-11-11; `plans/header-nav.md`).** Layouts 1–4 of every
 > template no longer draw links, a wordmark or Listen in the bar: it is the hamburger and Book Now at
 > every width, and the menu opens in flow above the hero (`HeaderRoot` / `MenuPanel`). So `navFits`,
@@ -243,3 +252,92 @@ exists (no tab stop, no ARIA: the canvas is a picture).
 - Probe: `source/scripts` has no keyboard probe; the check is a puppeteer walk (Tab order, Enter, Space, Escape, X, a link,
   `document.activeElement` after each) in **Preview and the published tab**. The popup alone cannot see an Escape that also
   exits Preview. Wait about 2.5 s after a link before measuring: the smooth scroll is still short of the heading at 1.3 s.
+
+## The desktop bar and the pinned bar (sticky-nav ticket, 2026-12-08 / 09; `plans/sticky-nav.md`)
+
+User calls, 2026-12-08: the desktop bar matches Figma per layout; the bar sticks at all widths; everything sticks, all nine
+templates and all layouts (Retro's 5 and 6 included); it sticks in the published tab and Preview only, never on the canvas.
+**Reversed calls** (recorded here and in `plans/header-nav.md`): the burger-only bar; no wordmark, centred name or Listen; no
+capsule ground (2026-11-13); and "the menu never covers the page" (the pinned drop-down does). The hero copy removed on
+2026-11-11 (location, kicker, availability, subtitle, place card) **stays removed**. No Figma frame exists for any scrolled
+state, nor for layouts 2–4 of Lattice, Paperback, Headliner and Backline (their 12 bars are our design: `plans/sticky-nav.md`,
+phases 3 and 4, *My calls*, still awaiting sign-off).
+
+### The desktop bar
+
+- **Where.** Desktop means the published tab and Preview at 1180 and up, and the canvas at its desktop width (a 1440 window's
+  canvas is 1088, so Editorial draws the burger there; Pop's layout 2 too with nine links). Tablet and phone: burger and Book Now.
+- **Two lists.** `vm.barLinks` is what the desktop bar draws and follows the *resolved* `navMode` (so `navModeDefault`'s
+  *Minimal* at designs 1 and 2 on all nine templates is what the panel's *Menu style* select tells and what the bar draws).
+  `vm.navLinks` is what the burger menus list and follows only a **stored** `navMode`, else every section: a phone menu keeps the
+  full list on a page whose desktop bar is Music / Gigs / About. An unstored and a stored `minimal` look the same in the panel and
+  differ in the burger menus. The *Menu style* hint says so. `EditPanel` stores a re-picked value (pointer-up and Enter / Space
+  on the shown option), because Radix does not fire on re-picking the value it already shows.
+- **`vm.navBar`** carries the fit and colours: header only, desktop, designs 0–3 (the newer four join at 1–3; their design 0 keeps
+  `blNav` / `hlNav` / `ltNav` / `pbNav`, which now read `barLinks`). Everywhere else it is absent and the bar is the burger bar.
+  Classic five: `classicNavFit` (layouts 1 and 4) and `centredNavFit` (2 and 3). Newer four: both hand over to `ownDeskFit` /
+  `ownCentredFit` (table `OWN_BAR`: each template's layout-1 measures and faces). `DeskBar` and `CentredBar` draw them; the newer four's
+  rows are `LatticeBar`, `PaperbackBar`, `HeadlinerBar` and `BacklineBar`, shared with the pinned bar.
+- **The fit.** Links never wrap (Retro, Lime and Grunge hold two rows only while the web font is not in: `flexWrap` is a fallback).
+  Layouts 1 and 4: gaps tighten (floor 14.76), then type, then the name shrinks or takes two lines inside the pill's height, then
+  ends in `…`, then the burger. Layouts 2 and 3: type, then the name, then the burger; the name is centred while the two sides are
+  equal. The last steps are decided in `sectionVm` against `pageW ?? 1180`, the rest in CSS. Nine links with a long name fall back
+  to the burger (Editorial's the tight case: about 57px of room at 1180 on its layout 1).
+- **Listen** is `cta2`, read at designs 1 and 2 of all nine templates and Retro's 4; emptied, it is not drawn. It does nothing on a
+  page with no media player (as the bio's Listen).
+- **The menu does not mount while the bar draws links.** `HeaderRoot` mounts no `MenuPanel` while any bar is inline; the burger
+  and its panel are the narrow bar's and the fallback's. A menu left open at 768 is gone when the window goes back to desktop.
+
+### The pinned bar
+
+- **`StuckBar`** (exported from `EncoreSection.jsx`; `PinnedOwnRow`, `PinnedCentred`, `pinCapsuleBox`, `pinDismisses`, the heroes'
+  `HeaderV4Bar` / `HeaderV5Bar`, `MenuLinks` and `navBarPill` are shared with the hero bars) is a **separate page-level bar**, not a
+  sticky child of the header, because the heroes clip and a sticky child would release at the header's end. It reuses
+  `BookPill`, the wordmarks, `ListenLink`, `navHref` and the menu's colours and link styles. **No effect in the file.**
+- **`PinnedNav`** (`EncoreBuilder.jsx`) is the host: `PublishedPage`'s first child, `position: sticky; top: 0; height: 0;
+  zIndex: 50`, the bar absolute inside it; `data-pin`. It owns the `IntersectionObserver`, `shown` and the drop-down's max height.
+  Keeping that state there means a scroll never re-runs `sectionVm` for the page. `PublishedPage` builds the header's view-model
+  once for both bars and **always wraps the page in a div keyed `flat` / `zoomed`** (the key remounts on a width change; without
+  it a desktop-to-narrow resize restyled the sections in place and Pop's layout-4 calendar came out 66px taller at 390).
+- **The sentinel** is `HeaderRoot`'s `data-pin-sentinel` (`PIN_AFTER`, `s.live` only, including Retro's layouts 5 and 6): a
+  zero-height relative box with an absolute child as tall as the hero's bar's foot. Its heights are a measured table, not read off
+  the bar: with the seeds the bar appears 1–52px after the hero's has left (median 12); Retro's 5 and 6 wrap with the content, so
+  there it can be early or late. It does not change any header element's top or height.
+- **The observer** comes from the sentinel's own window (`ownerDocument.defaultView`), not the builder's: the published tab is a
+  popup. **It re-subscribes each time the page renders** (`[s]`); subscribing on mount alone left it watching a detached sentinel
+  after republishing Retro's 5 or 6, or switching theme away and back. A hidden builder tab needs neither `flushSync` nor a DOM
+  toggle (measured, 5.5 minutes hidden, Chrome for Testing).
+- **Hidden state:** `visibility: hidden` and `inert`; shown it fades and slides in (`.pin-in`, `index.css`, off under reduced
+  motion). Its `<nav>` is labelled `Pinned section links`. Keyboard users reach it only by tabbing back to the start of the page.
+- **Each width mirrors the hero bar** (Retro 5 and 6 keep inline links at 768; Retro's layout 5 pins two rows, 117px at 1440).
+  Looks (`vm.stuck`): layouts 1 and 4 the floating capsule, solid with a soft shadow (Retro takes the menu's dark; Pop drops the
+  glass); layouts 2 and 3 a full-width solid band in the section's ground, hairline and shadow below, the same capsule, name and pill;
+  the newer four's layout 1 their own bar row on a solid band. Where there is a burger the drop-down is absolute under the bar, a
+  rounded card under a capsule and a full-width sheet under a band, in the hero menu's colours, scrolling inside the screen when too
+  tall; the burger glyph turns to an X while it is open. **Escape closes only it** (capture phase, `stopPropagation`: Preview's
+  `window` listener exits Preview, and the hero's menu is separate); a link or an outside press closes it, and hiding the bar resets it.
+- **Never mount `NavMenu`'s fixed-panel arm inside the pinned bar**, and no `transform` or `backdrop-filter` on an ancestor of a
+  `position: fixed` box. The gallery's layout-3 viewer (fixed, z 100) covers the bar in Preview; in the published tab its
+  `overflow: hidden` on `<body>` releases the bar while it is open (it is under the scrim anyway).
+- **Any `requestAnimationFrame` in the pinned bar comes from the node's own window.** The hero menu's `HeaderRoot` and
+  `NavMenu` still wait on the builder window's: **a bug older than this branch**, Escape on the hero's own menu drops focus to
+  `<body>` in the published tab whenever the builder tab is hidden. Not changed.
+
+### Offsets
+
+`PinnedNav` measures the bar's own box (its first element child, so the entrance slide does not move it), hidden or shown, and sets
+`scroll-padding-top` on the **scroll port** (`scrollPortOf`: the first `overflow-y: auto | scroll` ancestor below `body`, else
+`<html>`), in the port's px (rect width / `offsetWidth` for Preview's scaled tablet and mobile frames), and `--pin-top` on the
+page's wrapper: `(height + PIN_GAP 12) / zoom`. A link, Book Now, the footer's links and the repertoire's letter jump therefore land
+under the bar, and `PreviewOverlay`'s open-on-section subtracts the scroller's `scroll-padding-top`. **`vm.stickTop`** is
+`var(--pin-top, 0px)` when live and `0` on the canvas, the thumbnails and the harness; `EncoreSection` reads it at the four sticky
+boxes (the A–Z rail, both bodies; the form's layout-2 and layout-3 cards) and `arrangeRows` at the composed cell (dormant). It is a
+custom property, not a vm key, because the bar's height is measured and a vm key would rebuild the page's view-models on every font
+arrival or resize; with no header it falls back to 0. The capsule's 8px top inset counts, so the padding is the capsule's foot.
+
+### Verifying
+
+`scripts/page-check.mjs` finds the burger by `role="button"` named *Open menu*, inside `#header`; the pinned bar sits
+outside `#header` in `[data-pin]`. Preview's harness page takes `&stuck=1` (the pinned bar, shown) and `&stuck=open` (its drop-down open).
+Probe traps: observer callbacks can take over a second after a big jump; wait about 1.5 s, or poll. At a scaled Preview frame scroll
+offsets and rects differ by the scale. Not tested: Safari, Firefox, a real touch device, a screen reader.

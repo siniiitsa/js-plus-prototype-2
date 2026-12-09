@@ -235,8 +235,16 @@ input::placeholder, textarea::placeholder { color: inherit; opacity: var(--ph, .
 
 .seal-spin { animation: seal 14s linear infinite; }
 
+/* The pinned header bar's entrance (`PinnedNav`). No fill mode, so no transform lingers once it has run. */
+@keyframes pinIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+.pin-in { animation: pinIn .2s ease-out; }
+
 @media (prefers-reduced-motion: reduce) {
   .seal-spin { animation: none !important; }
+  .pin-in { animation: none; }
 }
 
 /* ------------------------------------------------------------------ *

@@ -504,6 +504,34 @@ Form panels where the box is hosted (`hostedL`); QA 2026-11-17 made it *Small he
 Map own a `kicker` and read *Small heading* outright. The header's `showTags` select is now labelled *Tags*, like the
 list input beside it, so its options read *Show tags* / *Hide tags* (`SHOW_HIDE_TAGS`; stored values stay `show` / `hide`).
 
+## The desktop bar and the pinned bar (sticky-nav ticket, 2026-12-08 / 09; `plans/sticky-nav.md`, `notes/nav.md`)
+
+**This reverses the header-nav calls for every template at desktop** (a hamburger and Book Now at layouts 1–4; no wordmark, globe,
+centred name, Listen or links capsule; no capsule ground, 2026-11-13) **and "the menu never covers the page"**, which the pinned
+drop-down breaks. Tablet and phone keep the burger bar. Hero copy removed on 2026-11-11 stays removed. The newer four's own
+*The header* subsections below describe their **layout 1**, which still stands (and stands on `vm.barLinks` now); their layouts 2–4
+changed here.
+
+- **Classic five, layouts 1 and 4** (`DeskBar`, `classicNavFit`): globe or mark (Editorial's layout 1 a sparkle) and the name, every
+  section link, Book Now; a capsule 74 high, radius 85 (Lime `#15180f`, Grunge `#000`, Editorial `#0e0e0e` at layout 1 and paper
+  `#f6f0e8` at 4, Pop white 12% with a blur layer at 1 (`GlassLayer`) and white at 4); Retro has no ground and is 42 high. Links 16–24px
+  by template. Layouts 2 and 3 (`CentredBar`, `centredNavFit`): the Music / Gigs / About capsule (outlined at 2, filled at 3, in the
+  hero card), the name centred, Listen and Book Now. Retro's layout 3 takes the frame's 13.12px links and 19.68px name, and its name
+  caps at 14 characters (the polaroid's caption; older than this branch).
+- **Newer four, layouts 2–4** have no frames: the same shapes in their own wordmarks (no Paperback `brandTag`), faces and pills
+  (`OwnMark`, `OwnPill`, `ownLinkStyle`; fits `ownDeskFit` / `ownCentredFit` over `OWN_BAR`). Links and Listen take the name's ink, the capsule
+  stands on the header's own ground (corners: Lattice 3px, Paperback 19px at layout 4, Headliner and Backline square; Headliner's
+  links capsule is ringed in its hairline; Backline's dot is mustard), layout 3's card has a head fade while the bar is inline, and
+  the pills spill the 30.6px row evenly so the hero stays put. Awaiting the user's sign-off from screenshots.
+- **The pinned bar** per source layout: layouts 1 and 4 a solid floating capsule (Retro, and its layouts 5 and 6, take the menu's dark;
+  Lime and Grunge the section's ground; Editorial's layout 1 its dark box, layout 4 its paper; Pop violet with lime links at layout 1
+  and white at 4; the newer four their own); layouts 2 and 3 a full-width band in the section's ground (Retro's layout-3 band sets the
+  name and Listen in ink); Backline's layout 1 takes the narrow frames' mustard dot; the newer four's layout 1 their bar row on a solid
+  band. Faint menu buttons the heroes share: Editorial's layout 3 (cream on peach, about 1.6:1) and Pop's layout 3 (pink on violet,
+  about 1.8:1). Open calls are *For the user* in `plans/sticky-nav.md` (phases 1, 2 and 4).
+- **`navFace` stays null** for Retro, Paperback, Headliner and Backline (other blocks test its keys); the bar fits through its own
+  tables.
+
 ## The header title's fit (plans/header-fit.md, 2026-11-18)
 
 A long name shrinks the header's title instead of filling the header. `sectionVm` sets `vm.titleK`

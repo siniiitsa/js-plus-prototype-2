@@ -38,3 +38,16 @@ As Backline's: a red square of initials and the name on the left, the links inli
 at 768 and 390 after Book Now (kept at 390, user call, where the frame draws none), and the open menu's X on the right. All nine
 links stay (JP-033), where the frame draws six. Header layouts 2–4 change in one word: the map's link says `Shows`. Record:
 `notes/templates.md`, *Headliner*, *The header*; `headliner/qa-fixes.md`, session 2.
+
+## 2026-12-08 / 09 — reopened at desktop by the sticky-nav ticket (`plans/sticky-nav.md`, `notes/nav.md`)
+User calls: the desktop bar matches Figma per layout at layouts 1–4 of all nine templates, and a bar is pinned on scroll. **Reversed
+here**: call 1 (the bar is the hamburger and Book Now at every width: now at desktop it draws the links, and the wordmark or globe, the
+centred name, Listen and the links capsule are back, **at desktop only**); 2026-11-13's *no bar between the two controls* (the capsule
+grounds return where the links are drawn); call 2's "the menu never covers the page" (on a scrolled page the pinned bar's drop-down
+covers it; the hero's own menu still pushes the hero down); call 6's *Follow my sections everywhere* (`navModeDefault` is *Minimal*
+again at layouts 2 and 3 (designs 1 and 2) on all nine; the burger menus follow only a *stored* `navMode`). **Kept**:
+tablet and phone (burger and Book Now), call 3's scope for the hero's menu, call 4's removals (location, kicker, availability,
+subtitle, place card stay removed), call 5's badge states, and every newer-four layout-1 exception above. Where the Backline /
+Headliner / Lattice / Paperback exceptions above say the links are inline "at desktop" and the button stands on the right below it,
+that is now the rule for every template at desktop; their layouts 2–4 gained a bar of their own (no frames: our design).
+
