@@ -532,6 +532,73 @@ changed here.
 - **`navFace` stays null** for Retro, Paperback, Headliner and Backline (other blocks test its keys); the bar fits through its own
   tables.
 
+## The wide-window header photograph (plans/header-wide-photo.md, 2026-12-09; layout 1 under Retro, Lime, Grunge, Editorial, Pop, Lattice and Backline, and layout 4 under all nine, so far)
+
+**Phase 4 (2026-12-09): layout 4, `HeaderV3`, all nine templates, at its two photograph sites.** The Lime tree (Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner,
+Backline) builds `wideV3 = { ground: floor, style }` by template flag and draws `WideBackdrop` in place of its `Photo` while `wideBackdrop(s, wideV3)`; Retro's own arm
+calls `wideBackdrop(s, s.retro)` with `objectPosition: '50% 0%'` and `ground="#5B5E2E"`. The old `aria-hidden` wrapper stays round either, so the markup below 1440 is the old
+markup. `floor` (`ed || pop || s.lattice ? s.bg : s.ac`) is one name read by the fade **and** by `ground`: the accents are Lime `#AFE335`, Grunge `#DF262C`, Editorial `#141414`,
+Pop `#FF2DA0`, Lattice `#111`, Paperback `#F8158F`, Headliner `#F8A351`, Backline `#D4BE1E`, Retro `#5B5E2E` (`SCRIM.stack`). **Lime's flip** (`scaleX(-1)`, the seed alone, so
+`s.imageFocus` drops it) is in `style`, so the sharp layer and every blurred copy carry it and each mirror continues the flipped picture. **The dark mirror stands on every
+floor** (user call, 2026-12-09, three looks rendered at 2560: mirror .6 with the accent as ground; .85 on the bright six; no mirror and a flat accent with a short feather, a
+haloed panel): no `brightness` or `blur` is passed at either site, so the helper's .6 / 23 apply, and a lighter mirror on the bright six is one prop per call. The fade is a later
+sibling over the whole band, so it lies over the stage and the mirrors and the band's foot is the accent edge to edge. The stage restores each seed's 1440 share of its height
+(Retro, Grunge, Headliner 1.00; Lime, Editorial, Lattice, Paperback .94; Backline .92; Pop .80) where the unfixed band fell to .45 to .68 at 2560. Tablet, phone and the canvas draw the old tree.
+`photo-probe --check` alone ends FAIL at layout 4 on every template (`the dialog frames null`: the probe reads the crop dialog 160 ms after the click and its `<img>` has not mounted), **and so
+does the unmodified HEAD** (control on a second server); a copy with 700 ms passes. `--blank`, `--drop` and `inline-probe` pass; Headliner and Backline needed four `INLINE_OFF` rows
+(`*.3.header.kicker` / `.location`) first, the only `data.js` change of the phase (the plan's Phase 4 section).
+
+
+**Phase 3 (2026-12-09): Lattice and Backline, each at its own call site** (own-tree heroes, not `HeaderV0`, so each calls `wideBackdrop(s, s.lattice)` /
+`wideBackdrop(s, s.backline)` and draws `WideBackdrop` in place of its `Photo`, `objectPosition: '50% 50%'`, the crop the old tree drew; brightness .6 and blur 23 stand).
+**`LatticeHero`**: the photograph is the child of an `opacity: .55` wrapper over `#111` and an orange radial, so the stage and the mirrors both live inside it
+and take the same .55; `ground` is `s.bg` (`#111`, the scrim's floor); the scrim, the dot field and the disc stay full-root siblings over both. The dot field
+(`backgroundSize: 100% 100%`) still stretches across the whole window past 1440, as it did before; it is the dots, not the photograph, and was not moved.
+**`BacklineHero`**: the photograph sits in a plain `inset: 0` wrapper; `ground` is `s.bg` (the band's olive `#4C4E29`). The `color`-blend wash (olive at .55), the two-gradient
+scrim (a 90deg `.82 / .25 / .55` run and a 0deg foot, **both spanning the whole window, not the stage**, as before) and the torn foot are siblings after it, so they lie over the
+stage and the mirrors alike: **the tear's fringe, shadow and paper grain run unbroken across both stage edges at 1920, 2560 and 3440** (the tear is `left` / `right: -surplus`, a sibling, so
+no mirror box clips it). Because the 90deg scrim is window-wide, the stage's left edge sits on a lighter point of it at 2560 than at 1440 (about .59 at the name's left, against .82 in
+the frame); that was true of the old strip and is not changed. Restored shares of the seed's height: Lattice .78 at every window (as at 1440), Backline 1.00 (it was .75 / .57 / .42).
+The near-white landscape is the weak case on both, softer on Lattice (the .55 wrapper) and a clearer lit stage on Backline, whose seed is not dimmed; flagged to the user, not changed.
+
+
+**Phase 2 (2026-12-09): the opt-in is per template, in `HeaderV0`.** `wideV0` is `{ ground, pos }` by template flag (`s.retro`, `s.lime`,
+`s.grunge`, `s.editorial`, `s.pop`; anything else is `null` and draws the old tree), passed to `wideBackdrop(s, wideV0)` and
+`WideBackdrop`. `ground` is the template's scrim floor: Retro `#111111`, Lime `#15180F`, Grunge `#000000`, Editorial `#141414`, and **Pop `#000000`**
+(its scrim is black at .74 over a white root, so the floor is the scrim's own black, never the page's white; it only shows past ~4300 px, where a
+flat band about 140 px a side meets the mirrors at 4600; a user call, flagged in the plan). `pos` is Retro `50% 0%` and `50% 50%` for the four
+capsule templates, the crop the old tree drew. Brightness .6 and blur 23 stand for all five; a near-white upload is the weak case on each, as on Retro.
+`s.lime` is Lime alone, so Paperback and Headliner (own layout-1 heroes that do not strip) are not in; Lattice and Backline are in at their own call sites (Phase 3, above), not by a line in `wideV0`.
+
+**The helper's signature (Phase 1, 2026-12-09; Retro's pixels unchanged, proved in the plan).** `wideBackdrop(s, wide)` is the gate;
+`WideBackdrop({ s, style, ground, stage, blur, brightness })` is the picture. `style` is the photograph's own style (its `objectPosition`,
+a flip) and goes to the sharp layer and every blurred copy alike. **`ground` has no default**: it is the site's scrim floor, so each
+opting-in site names it (Retro `#111111`), and the mirrors that run out on a very wide window meet it. `stage` is the sharp layer's box
+inside the root, default `{ left: s.surplus, right: s.surplus }` (the page gutters); a framed card passes its own. `blur` (23) and
+`brightness` (.6) default to Retro's numbers and are a per-site call (decision 3); `saturate(1.1)`, the 66 px bleed and the 9 % feather
+are constants. A new site opts in by passing its own `wide` flag and `ground`, nothing else in the helper changes.
+
+The hero is capped at `s.heroH` (614 layout px, about 750 once the published page's zoom is applied), so on a window past 1440 the
+old tree scaled the photograph to cover the width and cropped it to a thin top slice: 75 % of its height at 1920, 56 % at 2560,
+42 % at 3440, a band of 2.6:1, 3.4:1 and 4.6:1 (user call 2026-12-09, from four options on a design canvas: **C, ambient fill**).
+**`HeaderV0` stands the photograph on `WideBackdrop` instead** while `wideBackdrop(s, wide)` is true (`wide` is the **call site's own
+opt-in**, `HeaderV0` passing `s.retro`; the helper itself reads no template. The rest of the gate: not `s.narrow`, an image present,
+`s.surplus` above zero): a stage between `s.surplus` gutters, which is the frame's own 1180 layout px (1440 drawn), showing
+the photograph whole and feathered 9 % at each edge by `maskImage` on the sharp layer alone, and on each side a **mirror**, a
+`scaleX(-1)` copy as wide as the stage with `blur(23px) brightness(.6) saturate(1.1)` and a 66 px bleed, so the seam is
+continuous for any crop. **Under the sharp layer stands a third copy, the same blur and bleed and not flipped**: the feather
+fades into it, and each mirror is its reflection at the stage's edge. Without it the feather faded into the flat `#111` ground
+while the mirror began at full strength at the edge, a hard line with a dark band inside it (seen on a portrait and a light upload
+at 2560; the dark seed hid it). The band stays the height the clamp makes it, so "a band, not a wall" (the clamp's comment) still holds.
+`s.surplus` is `'0px'` on the canvas, in every thumbnail and in any window up to 1440, so the gate is false there and **the old
+tree is drawn as before (`Photo`'s `pic` is the old inline style object, key for key)**; the scrim, the grain and the checker ribbon still bleed over both. The blurred copies are `Photo ghost`:
+no `data-photo`, `aria-hidden`, `pointer-events: none`, the same `objectPosition` as the real one, so an upload's focus
+(`headerFocus`) carries into them and the canvas's photo click and drop never see them. Seen: the seed at 1440, 1920, 2560 and
+3440; a portrait upload (cropped to the stage as at 1440, the mirrors continue its gradient); a near-white landscape upload is the
+weak case: the seam blends, but the stage is full strength beside sides darkened to .6, so it reads as a bright panel between
+darker bands (a lighter `brightness` softens it; the page's own scrim and the nav's light type on a light photograph are as before). Not yet done: the other layouts and templates (the plan's checklist), and tablet, whose wide window has a surplus but
+no strip. Each blurred copy is one more `<img>` of the same source, and an upload is a data URI, so a wide page holds it four times.
+
 ## The header title's fit (plans/header-fit.md, 2026-11-18)
 
 A long name shrinks the header's title instead of filling the header. `sectionVm` sets `vm.titleK`
