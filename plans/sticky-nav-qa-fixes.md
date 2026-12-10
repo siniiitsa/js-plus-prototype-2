@@ -32,7 +32,7 @@ the code on 2026-12-10. Base: `origin/main` (`acf757c`, PR #112 merged). Branch:
 |---|---|---|---|
 | JP-252 | `PinnedNav` sets `scroll-padding-top` on the scroll port. The bar's own links sit inside that band and, being sticky, never leave it, so Chrome re-centres on each focus | Bug. Reproduced in the app with real Tab presses (1000 → 600 → 200 → 0, published tab and Preview) | done (2026-12-10) |
 | JP-251 | `DeskBar` draws `Wordmark logo` at layouts 1 and 4 | Bug. Frame `964:72511` does hold the globe (`Group 6`), in `#111111` on the dark photograph (recorded in `plans/retro/layout-4.md`), so it cannot be seen; its seat stays and the name starts at x≈93 | done (2026-12-10). Name and rule did not move: the build has the name at x=97.5 (its globe and gap are drawn larger than the frame's), left so |
-| JP-250 | `NavLinks` switches to the burger on `s.mob` only (`EncoreSection.jsx` ~1262) | Bug (user call, 2026-12-10), reversing the 2026-12-09 sign-off of the wrapped bars **for tablet only** | open |
+| JP-250 | `NavLinks` switches to the burger on `s.mob` only (`EncoreSection.jsx` ~1262) | Bug (user call, 2026-12-10), reversing the 2026-12-09 sign-off of the wrapped bars **for tablet only** | done (2026-12-10). Reproduced: pinned bar 148px (L5) and 116px (L6) at 768–1179; now 70px, one row |
 
 ## Calls (2026-12-10)
 
@@ -122,6 +122,14 @@ unchanged.
    dated line under *Sign-off* in `plans/sticky-nav.md`.
 4. `npm run build:standalone`, copy `index.html` and `published.html` to the root, spot-check the committed build, and write
    the QA replies for the three tickets in Ukrainian.
+
+## Session 2 results (2026-12-10)
+
+- **Fix:** `NavLinks` on `s.narrow`; `PIN_AFTER`'s tablet column for v4 and v5 is 132 (the bar's foot is 122 at 768–1179).
+- **Checked** on Retro 5 and 6: 390 and 1180 / 1440 read as before; 768–1179 one row. Hero menu (Escape, X, Enter, a link),
+  pinned drop-down (Tab and Shift+Tab hold the page), Preview at tablet, the tablet canvas, a name at the cap (56 / 39).
+- `inline-probe` Retro layouts 5 and 6 at 1440 and 768: PASS (one dead click each, the gallery's `Gallery` wordmark).
+  `limits.mjs header --themes=0 --designs=4,5 --check`: 0 fail.
 
 ## Not done / out of scope
 

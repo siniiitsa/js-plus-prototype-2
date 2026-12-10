@@ -482,7 +482,7 @@ another `notes/` file.
   no Figma page, so their `aspectRatio` is a floor, not a frame. Each root is `overflow: clip` (the
   radius, but no scroll container, so `min-height: auto` follows the in-flow content) and its content
   is in flow. Where it fits, the hero is the ratio's box to the pixel (layout 6 at desktop and 390 digest
-  to zero); where it does not (768's wrapped link row, a name that takes three lines) the hero takes the
+  to zero); where it does not (the overlay card, a name that takes three lines) the hero takes the
   height. **`HeaderV4` is the grid itself** (rows `minmax(auto,1fr) auto minmax(auto,1fr)`, padding
   24 / 18): the nav row, the card in the middle row with a 12px margin, the photo, scrim and seal
   absolute. A wrapper between the ratio box and the grid made the fr rows indefinite and the hero

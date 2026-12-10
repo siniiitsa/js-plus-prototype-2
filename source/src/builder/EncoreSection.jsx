@@ -1255,13 +1255,14 @@ const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.in
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
-const PIN_AFTER = [[76, 104, 77], [96, 83, 72], [88, 87, 70], [76, 104, 88], [180, 196, 98], [178, 186, 98]]
+const PIN_AFTER = [[76, 104, 77], [96, 83, 72], [88, 87, 70], [76, 104, 88], [180, 132, 98], [178, 132, 98]]
 const pinAfter = (s) => PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)]?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
 
 function NavLinks({ s, color, pills = false, menu, label }) {
-  // The 390 frames drop the link row; it becomes the burger instead of nothing,
-  // which is what left a published phone with no navigation at all.
-  if (s.mob) return <NavMenu s={s} color={color} menu={menu} />
+  // Below desktop the link row becomes the burger: on a tablet nine links wrapped
+  // to two or three rows (JP-250), and the phone has had it so that a published
+  // page keeps its navigation at all.
+  if (s.narrow) return <NavMenu s={s} color={color} menu={menu} />
   const base = {
     fontSize: '10px', fontWeight: 600, letterSpacing: '1.2px',
     textTransform: 'uppercase', color: color || s.tx, opacity: pills ? 1 : 0.8,
@@ -5842,7 +5843,7 @@ function HeaderV5Bar({ s, menu, label, style }) {
 // (JP-138..140). `overflow: clip` paints the radius but is no scroll container,
 // so the box's automatic minimum height follows its in-flow content: where the
 // content fits, the hero is the ratio's box and nothing moves; where it does
-// not (768's wrapped nav, a long name) the hero grows instead of clipping.
+// not (a long name, a narrow phone's stack) the hero grows instead of clipping.
 function HeaderV4({ s }) {
   return (
     // The hero itself is the grid, so its ratio height is definite and the two
