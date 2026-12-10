@@ -4354,12 +4354,16 @@ function HeaderV1({ s, menu, render }) {
     overflow: 'hidden',
     ...(nar
       ? {
-          width: '100%', borderRadius: '30px', padding: '28px 26px',
-          border: `3px solid ${olive}`, ...row('20px'),
+          // At 768 the card is half the row, and the 144 portrait leaves its text
+          // 102px at the frame's 26 and 20, so the tablet takes 16 and 14 of them.
+          width: '100%', borderRadius: '30px', padding: tab ? '28px 16px' : '28px 26px',
+          border: `3px solid ${olive}`, ...row(tab ? '14px' : '20px'),
         }
       : {
+          // The portrait stands left of its text here too (user call, 2026-12-10);
+          // the frame stacks them.
           flex: 1, minWidth: 0, borderRadius: '25px', padding: '23px 21px',
-          border: `2.5px solid ${olive}`, ...col('14px', { justifyContent: 'space-between' }),
+          border: `2.5px solid ${olive}`, ...row('20px'),
         }),
   }
   // The cards' copy is the artist's (JP-059): each line drops when emptied,
@@ -4373,11 +4377,11 @@ function HeaderV1({ s, menu, render }) {
   const cardBody = (t, colour) => t && (
     <span style={{ fontFamily: s.body, fontSize: nar ? '12px' : '10px', lineHeight: 1.4, color: colour }}>{t}</span>
   )
-  // The text column is a flex child only in the narrow card, where it shares a
-  // row with the photograph; stacked, it is the whole width already.
+  // The text column is a flex child at every width: it shares a row with the
+  // photograph and takes what is left of it.
   const cardText = (a, b) => (a || b) && (
     <div style={col(nar ? '8px' : '7px', {
-      alignItems: 'flex-start', ...(nar ? { flex: 1, minWidth: 0 } : null),
+      alignItems: 'flex-start', flex: 1, minWidth: 0,
     })}>{a}{b}</div>
   )
 
@@ -4484,13 +4488,19 @@ function HeaderV1({ s, menu, render }) {
     </div>
   )
 
+  const faceSz = s.mob ? 140 : tab ? 144 : 158
   const faceCard = (
     <div style={{ ...card, background: cream }}>
+      {/* The portrait is well past the frame's 88 (user calls, 2026-12-10: 1.5×,
+          then "a little bigger", to the size layout 1's portrait card draws:
+          158 / 144 on the canvas, 140 at 390 where layout 1's 96 is smaller
+          than the card's own text row wants), the corner radius going with it. */}
       <div style={{
-        width: '88px', height: '88px', flex: 'none', borderRadius: nar ? '20px' : '16px',
+        width: `${faceSz}px`, height: `${faceSz}px`, flex: 'none',
+        borderRadius: `${Math.round(faceSz * (nar ? 0.227 : 0.18))}px`,
         border: `${nar ? '3px' : '2.5px'} solid ${olive}`, overflow: 'hidden',
       }}>
-        <Photo s={s} avatar initialsSize={34} />
+        <Photo s={s} avatar initialsSize={Math.round(faceSz * 0.386)} />
       </div>
       {cardText(
         cardTitle(s.faceTitle, mustard),
@@ -4498,8 +4508,8 @@ function HeaderV1({ s, menu, render }) {
       )}
     </div>
   )
-  // Side by side on the 1180 canvas, stacked on both narrow ones — where each
-  // card has turned on its side, so the pair reads as two rows either way.
+  // One card, the portrait beside its text, at every width: full width under
+  // the name on both narrow ones, the right column's foot on the 1180 canvas.
   const subCards = nar ? (
     <div style={col('16px', { width: '100%' })}>{faceCard}</div>
   ) : (
@@ -4531,7 +4541,9 @@ function HeaderV1({ s, menu, render }) {
         // through ninety degrees rather than narrowed.
         <div style={col('56px')}>
           <div style={{ height: '450px', display: 'flex' }}>{photoCard}</div>
-          <div style={row('60px', { alignItems: 'center' })}>
+          {/* The frame's 60 gap is 44 here: the bigger portrait (above) takes the
+              card's text its room, and each half of the row gains 8. */}
+          <div style={row('44px', { alignItems: 'center' })}>
             <div style={{ flex: 1, minWidth: 0 }}>{identity}</div>
             <div style={{ flex: 1, minWidth: 0 }}>{subCards}</div>
           </div>

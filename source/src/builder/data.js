@@ -2464,7 +2464,7 @@ const TS = (b, lh, il, W, R, room, bs) => ({ b, lh, il, W, R, room, bs })
 export const TITLE_SITES = {
   Retro: [
     TS([105, 77, 77], 0.75, [1, 1, 0], [1088, 708, 370], [614, 1024, 844], [223.8, 640, 514], [897, 540, 0]),
-    TS([79, 60, 40], 0.89, [1, 1, 1], [521, 324, 370], [740, 870, 660], [214]),
+    TS([79, 60, 40], 0.89, [1, 1, 1], [521, 332, 370], [740, 870, 660], [214]),
     TS([78.72, 60, 40], 0.89, [1, 1, 1], [876.6, 417.7, 350], [738, 1024, 844]),
     TS([104.96, 77, 48], 0.75, [0, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
     TS([46, 36, 29], 0.92, [0, 0, 0], [284, 284, 284], [738, 668, 588]),
@@ -4329,7 +4329,7 @@ export const FIELDS = {
     // Performing since is another field, which the hint says.
     { k: 'faceTitle', l: 'Portrait caption title',  d: FACE_TITLE,
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1] },
-      chars: { Retro: [null, 22], Lime: [null, 24], Grunge: [null, 29], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 20], Paperback: [null, 19] },
+      chars: { Retro: [null, 19], Lime: [null, 24], Grunge: [null, 29], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 20], Paperback: [null, 19] },
       hint: 'The card beside your portrait, under the photograph. Left empty, it is not drawn.' },
     { k: 'faceBody',  l: 'Portrait caption text',   type: 'area', d: FACE_BODY,
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1] }, chars: [null, 180],
