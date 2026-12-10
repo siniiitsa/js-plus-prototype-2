@@ -1932,38 +1932,49 @@ function Photo({ s, style, initialsSize = 44, backdrop = false, avatar = false, 
 // A header photograph on a window wider than the canvas (plans/header-wide-photo.md, user call 2026-12-09: option C, "ambient
 // fill"). The hero stays the band the clamp makes it (`s.heroH`), so past the frame the photograph used to be scaled up to cover the
 // width and cropped to a thin top slice. Now the photograph keeps the frame's own width, whole, between `s.surplus` gutters, with
-// its two edges feathered, and each side is a blurred, darkened, mirrored copy of the same picture, so the seam is continuous for
-// any upload. `s.surplus` is '0px' everywhere but the published tab and Preview past 1440, so the gate is false in the editor, in
-// every thumbnail and below 1440, and the caller draws exactly what it drew before. Desktop only: a tablet frame in a wide window
+// its two edges feathered, and each side is a blurred, mirrored copy of the same picture that darkens away from the seam, so the
+// seam is continuous for any upload. `s.surplus` is '0px' everywhere but the published tab and Preview past 1440, so the gate is
+// false in the editor, in every thumbnail and below 1440, and the caller draws exactly what it drew before. Desktop only: a tablet frame in a wide window
 // has a surplus too, but its 3 / 4 hero is no strip. The numbers are the design's (blur 28, bleed 80) over the page's 1.22 zoom.
 // `wide` is the site's own opt-in, passed by the caller (`wideBackdrop(s, s.retro)`), because a site is only in once it has been
 // looked at (plans/header-wide-photo.md, decision 1): the helper knows no template. Nothing here reads `s.retro`.
 // `WideBackdrop`'s props: `style` is the photograph's own (its `objectPosition`, a flip), shared by the sharp layer and every blurred
 // copy; `ground` is the colour under the copies, the site's scrim floor, and has no default on purpose (decision 2:
 // it is the template's, not `#111`); `stage` is the sharp layer's box inside the root (default `left` / `right: s.surplus`, the page
-// gutters; a framed card passes its own); `blur` and `brightness` default to Retro's numbers (decision 3: a per-site call). The
-// bleed is fixed at 66, which clears the default blur's reach; a site that blurs harder checks it.
+// gutters; a framed card passes its own); `blur` and `brightness` default to Retro's numbers (decision 3: a per-site call), and
+// `brightness` is the level a mirror reaches WIDE_RAMP out from the seam: the copies themselves are drawn at full brightness
+// under a black gradient that starts at nothing on the seam, so a light upload is not a bright panel between dark sides (JP-253,
+// user call 2026-12-10). The underlay is not darkened at all. The bleed is fixed at 66, which clears the default blur's reach; a
+// site that blurs harder checks it.
 export const wideBackdrop = (s, wide) => !!(wide && !s.narrow && s.image && parseFloat(s.surplus) > 0)
 const WIDE_BLEED = 66
+const WIDE_RAMP = 260
 const WIDE_EDGE = 'linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%)'
 function WideBackdrop({ s, style, ground, stage = { left: s.surplus, right: s.surplus }, blur = 23, brightness = 0.6 }) {
   // A mirror is as wide as the stage and stands against its edge. It is drawn WIDE_BLEED larger on every side, so the blur does
   // not fade out at the box's own edge, and the box clips it.
-  const blurred = (box, flip) => (
+  // `shade` is a mirror's darkening: a layer over the copy, inside the box that clips it.
+  const blurred = (box, flip, shade) => (
     <div aria-hidden style={{ position: 'absolute', top: 0, bottom: 0, ...box, overflow: 'hidden', pointerEvents: 'none' }}>
       <div style={{
         position: 'absolute', inset: -WIDE_BLEED, transform: flip ? 'scaleX(-1)' : undefined,
-        filter: `blur(${blur}px) brightness(${brightness}) saturate(1.1)`,
+        filter: `blur(${blur}px) saturate(1.1)`,
       }}>
         <Photo s={s} ghost style={style} />
       </div>
+      {shade && <div style={{ position: 'absolute', inset: 0, background: shade }} />}
     </div>
   )
   // A mirror covers one stage width, at least 1100 layout px here (the narrowest, Retro's framed card, is 1139). A wider
   // surplus (a window past about 4100) stretches both mirrors out from their seam edge to cover it (JP-257), so the seam
-  // column stays put and no further copy is drawn.
+  // column stays put and no further copy is drawn; the ramp is inside the box, so it stretches with it.
   const stretch = parseFloat(s.surplus) / 1100
-  const mirror = (side) => blurred({ [side]: '100%', width: '100%', ...(stretch > 1 && { transform: `scaleX(${stretch})`, transformOrigin: side }) }, true)
+  // The box stands beside the stage (`right: 100%` is the one on the LEFT), so its seam edge is the one `side` names and the
+  // ramp runs away from it.
+  const dark = +(1 - brightness).toFixed(2)
+  const mirror = (side) => blurred(
+    { [side]: '100%', width: '100%', ...(stretch > 1 && { transform: `scaleX(${stretch})`, transformOrigin: side }) }, true,
+    `linear-gradient(to ${side === 'right' ? 'left' : 'right'}, rgba(0,0,0,0) 0, rgba(0,0,0,${dark}) ${WIDE_RAMP}px)`)
   // The ground is the scrim's own floor: whatever the copies leave bare shows it, not the page.
   return (
     <div style={{ position: 'absolute', inset: 0, background: ground }}>
