@@ -420,13 +420,14 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   panel therefore has no Kicker box; the bio's panel does (2026-11-09, `IDENTITY_READS`), as at layout 2.
   **That card's name and line wrap** (JP-062, user call, 2026-09-28). They wrap at the content box
   plus half the padding on each side. That is `100cqi` of the card, which is the container, plus
-  one padding when the card is upright, and the room beside the portrait plus 10 at 390. The
+  one padding when the card is upright, and the room beside the portrait plus half the right padding (7) at 390. The
   measure is not the content box, because Editorial's frame sets its own name 8.5 into the
-  padding and Lime's seeded line already runs past it. It is not the whole padding either,
+  padding and Lime's seeded line ran past it. It is not the whole padding either,
   because that let the tester's 768 name run to the ring. The name wraps between words and
   shrinks only when its widest word would outrun the measure (`vm.cardNameEms`, `titleWordEms`'
   rule, taken in `navFace`, so `faced()` stays outside the fit). The line breaks inside such a
-  word instead (`overflowWrap: 'anywhere'`), since no body face has an ems table. Retro's
+  word instead (`overflowWrap: 'anywhere'`), since no body face has an ems table; the name does the same where its display face has none
+  (Paperback, Headliner, Backline). Retro's
   `nowrap` polaroid is unchanged.
   **The tag chips are the header's as well**
   (JP-037): `FIELDS.header.tags` is a comma list seeded with `TAG_LABELS` (six, as the header

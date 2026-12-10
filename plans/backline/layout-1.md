@@ -1469,3 +1469,9 @@ two layers; turns by the item's place in the whole list; the walk of the artist'
 transparent box; an arrow beside capped copy walked as well as probed; `data-seam` / `data-underprint`; printing a seat's
 inks before placing type; a frame literal with no field left undrawn; a texture judged by a crop; a self-hosted face's
 licence, subset and fit; a flag-dependent cap probe re-run with its flags.
+
+## Addendum, 2026-12-10 — the portrait on the header’s placeholder layouts 2 and 3
+
+No frames draw these layouts for this template yet. User call: the header’s portrait (`header.avatar`) is 144 / 144 / 140 on layouts 2 and 3,
+as on the other templates (layout 2 had 88, layout 3 had 71–87). A layout-2 or -3 pass starts from these sizes, not from the twins’ frames.
+See `notes/templates.md`, *The header’s portrait sizes*.

@@ -2473,36 +2473,37 @@ export const TITLE_SITES = {
   Lime: [
     TS([164, 120, 120], 0.75, [1, 1, 0], [1088, 708, 370], [614, 1024, 844], [234.4, 624, 503], [880.3, 540, 0]),
     TS([107, 81, 54], 0.89, [1, 1, 1], [521, 332, 370], [739, 923, 694], [266, 276, 276]),
-    TS([107, 81, 54], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 606]),
+    TS([107, 81, 54], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 647]),
     TS([164, 120, 72], 0.75, [0, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
   ],
   Grunge: [
     TS([162, 95, 95], 0.75, [1, 1, 1], [1088, 708, 370], [614, 1024, 844], [234.4, 624, 503], [880.3, 540, 0]),
     TS([107, 81, 46], 0.89, [1, 1, 1], [521, 332, 370], [740, 911, 694], [279, 291, 291]),
-    TS([107, 81, 46], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 606]),
+    TS([107, 81, 46], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 647]),
     TS([162, 95, 52], 0.75, [1, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
   ],
   Editorial: [
     TS([147, 107, 107], 0.75, [1, 1, 1], [880.3, 540, 370], [614, 1024, 844], [428, 792, 380]),
     TS([97, 73, 48], 0.89, [1, 1, 1], [521, 332, 370], [740, 913, 664], [282, 309, 309]),
-    TS([97, 73, 48], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 663]),
+    TS([97, 73, 48], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 695]),
     TS([147, 107, 64], 0.75, [0, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
   ],
   Pop: [
     TS([103, 75, 75], 0.75, [1, 1, 1], [880.3, 540, 370], [614, 1024, 844], [428, 792, 503]),
     TS([67, 51, 36], 0.89, [1, 1, 1], [521, 332, 370], [800, 868, 733]),
-    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 606]),
+    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 647]),
     TS([103, 75, 46], 0.75, [0, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
   ],
   // Lattice's layout-1 header (HeaderV0): one wrapping run at 105 / 79 / 51 at lh 0.86 in the
   // frame's own column (915.72 x 0.82 at 1440, then the whole row beside the card at 768 and the
   // whole row under it at 390), in a hero that is 750 at the two narrow widths. The seed is one
   // line at 1440 and two at 768 and 390; the name never drops under the card, so there is no
-  // `bs` and no `room`. Layouts 2-4 are placeholders and copy Pop's rows.
+  // `bs` and no `room`. Layouts 2-4 are placeholders and copy Pop's rows, but design 1's `W`, `R` and `room` and design 2's `R`
+  // follow their own cards' large portraits (2026-12-10); design 1's `b` is still Pop's.
   Lattice: [
     TS([105, 79, 51], 0.86, [1, 1, 1], [751, 489.8, 342], [614, 750, 750]),
-    TS([67, 51, 36], 0.89, [1, 1, 1], [521, 324, 370], [800, 811, 682]),
-    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 606]),
+    TS([67, 51, 36], 0.89, [1, 1, 1], [521, 332, 370], [773, 925, 714], [266, Infinity, Infinity]),
+    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 647]),
     TS([103, 75, 46], 0.75, [0, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
   ],
   // Paperback's layout-1 header (HeaderV0): one wrapping run at 113 / 86 / 55 (the frame's 138.24 x
@@ -2511,23 +2512,23 @@ export const TITLE_SITES = {
   // its 623 px seed overruns by 5, so the exact column would wrap the seed) stops short of the photo
   // card's foot corner at x 884; at 768 the row between the avatar's 184 and the right gutter; at 390
   // the stage. The hero is 750 at the two narrow widths, so R is 750 there. The name grows upward (its
-  // column is anchored at the foot), so there is no `room` and no `bs`. Layouts 2-4 copy Pop's rows.
+  // column is anchored at the foot), so there is no `room` and no `bs`. Layouts 2-4 copy Pop's rows (as Lattice's, its own `W` / `R` / `room` aside).
   Paperback: [
     TS([113, 86, 55], 0.8, [1, 1, 1], [524.8, 531.7, 342], [614, 750, 750]),
-    TS([67, 51, 36], 0.89, [1, 1, 1], [521, 324, 370], [800, 811, 682]),
-    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 606]),
+    TS([67, 51, 36], 0.89, [1, 1, 1], [521, 332, 370], [773, 919, 714], [266, Infinity, Infinity]),
+    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 647]),
     TS([103, 75, 46], 0.75, [0, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
   ],
   // Headliner's layout-1 header (HeadlinerHero): one wrapping run in Anton at 267.84 / 156 / 58 frame px (x 0.82 at
   // 1440 = 219.63), lh 0.98, set -0.005em, anchored by its foot so a longer name grows upward. W is the room between
   // the gutters (the frame's own text box: 1342.08 x 0.82 at 1440, 715.77 at 768, 342 at 390) and the hero is 738 /
   // 900 / 900 tall. The seed ("KAI MERCER", 4.37em) is one line at every width; the ring and the block arrow stand
-  // right of x 1241 x 0.82, past W, so there is no `room` and no `bs`. Layouts 2-4 copy Pop's rows. The desktop name has a
+  // right of x 1241 x 0.82, past W, so there is no `room` and no `bs`. Layouts 2-4 copy Pop's rows (as Lattice's, its own `W` / `R` / `room` aside). The desktop name has a
   // room of its own while the tagline stands over it (HEADLINER_TAG_ROOM, JP-199).
   Headliner: [
     TS([219.63, 156, 58], 0.98, [1, 1, 1], [1100.5, 715.8, 342], [738, 900, 900]),
-    TS([67, 51, 36], 0.89, [1, 1, 1], [521, 324, 370], [800, 811, 682]),
-    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 606]),
+    TS([67, 51, 36], 0.89, [1, 1, 1], [521, 332, 370], [773, 961, 733], [266, Infinity, Infinity]),
+    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 647]),
     TS([103, 75, 46], 0.75, [0, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
   ],
 }
@@ -2537,10 +2538,11 @@ export const TITLE_SITES = {
 // 390) and the hero is 975.30 x 0.82 = 799.74 / 914.44 / 880 tall. The seed ("kai mercer" and its dot, 11 cells of 0.502
 // em) is one line at every width (the tablet's 5.52em of 5.73, the phone's 5.52em of 5.61: the dot counts, `ttEms`
 // callers add it to the last word). The photograph, the bar and the chips stand clear of it, so no `room` and no `bs`.
-// Layouts 2-4 copy Headliner's rows, which are Pop's (the placeholders).
+// Layouts 2-4 are the placeholders: design 1 is its own (its card is taller than Headliner's), 2 and 3 copy Headliner's.
 TITLE_SITES.Backline = [
   TS([165.31, 125, 61], 0.82, [1, 1, 1], [1100.5, 715.77, 342], [799.74, 914.44, 880]),
-  ...TITLE_SITES.Headliner.slice(1),
+  TS([67, 51, 36], 0.89, [1, 1, 1], [521, 332, 370], [773, 959, 725], [266, Infinity, Infinity]),
+  ...TITLE_SITES.Headliner.slice(2),
 ]
 
 // The lines a name takes set at size `s` in a column `W` wide: greedy word wrap
@@ -4262,7 +4264,7 @@ export const FIELDS = {
     // is the name alone.
     { k: 'cardLine',  l: 'Line under your name', d: CARD_LINE_3,
       in: { Lime: [2], Grunge: [2], Editorial: [2], Pop: [2], Lattice: [2], Paperback: [2], Backline: [2], '*': [] },
-      chars: { Lime: [null, null, 22], Grunge: [null, null, 23], Editorial: [null, null, 23], Pop: [null, null, 29], Lattice: [null, null, 23], Paperback: [null, null, 22] },
+      chars: { Lime: [null, null, 22], Grunge: [null, null, 23], Editorial: [null, null, 23], Pop: [null, null, 28], Lattice: [null, null, 23], Paperback: [null, null, 22], Backline: [null, null, 24] },
       hint: 'The line under your name on the portrait card. The bio’s Performing since is a separate '
           + 'field, so change both if you name a year here. Left empty, it is not drawn.' },
     // The artist's name, page-wide and required (NameInput) — special-cased.
@@ -4329,8 +4331,7 @@ export const FIELDS = {
     // Performing since is another field, which the hint says.
     { k: 'faceTitle', l: 'Portrait caption title',  d: FACE_TITLE,
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1] },
-      // Headliner's row holds the number it read off Grunge's until Grunge's card changed (2026-12-10).
-      chars: { Retro: [null, 19], Lime: [null, 20], Grunge: [null, 23], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 20], Paperback: [null, 19], Headliner: [null, 29] },
+      chars: { Retro: [null, 19], Lime: [null, 20], Grunge: [null, 23], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 19], Paperback: [null, 19], Headliner: [null, 24] },
       hint: 'The card beside your portrait, under the photograph. Left empty, it is not drawn.' },
     { k: 'faceBody',  l: 'Portrait caption text',   type: 'area', d: FACE_BODY,
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1] }, chars: [null, 180],

@@ -2827,3 +2827,9 @@ other answer is a one-line change. Layouts 1's and 2's notes still stand.)*
    draw layout 1's pink; the 1440 instance also draws no type in Figma (its 13 text nodes report
    a missing Chunko style). `Frame 299`, the composed region's wrapper, sets Scheme 3 with no fill
    and nothing reads it — worth a line only if the column was meant to be pink. *(6, 7)*
+
+## Addendum, 2026-12-10 — the header’s portrait is much larger than the frame’s
+
+User call: the portrait on the header’s card (`header.avatar`) read too small. It is now 144 x 144 / 144 x 144 / 140 x 140 (from 71 / 87 / 87), the corner radius scaled with it
+and the rings not. The card keeps its width and re-pads: 22 frame px at the head and sides at 1180, 38 at the sides at 768, 14 round with a 14
+gap at 390; the name and line wrap at the content box plus one side padding. See `notes/templates.md`, *The header’s portrait sizes*.

@@ -1063,3 +1063,9 @@ renders at theme 6 (45 renders, 0 bad). Digest of every category at three widths
    planning time, not by layer name. Each section session checks its narrow screenshots before measuring.
 6. **`video`** has no Paperback frame. It renders in Paperback's tokens when a user adds it, as on every template
    with cards 1 and 3.
+
+## Addendum, 2026-12-10 — the portrait on the header’s placeholder layouts 2 and 3
+
+No frames draw these layouts for this template yet. User call: the header’s portrait (`header.avatar`) is 144 / 144 / 140 on layouts 2 and 3,
+as on the other templates (layout 2 had 88, layout 3 had 71–87). A layout-2 or -3 pass starts from these sizes, not from the twins’ frames.
+See `notes/templates.md`, *The header’s portrait sizes*.
