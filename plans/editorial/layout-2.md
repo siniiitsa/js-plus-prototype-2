@@ -2239,3 +2239,14 @@ other answer is a one-line change. Layout 1's nine notes — the stand-in face f
    marker's own ink disc and paper ring); and the map's EXPAND VIEW arrow is taupe on the taupe
    card, faint but followed — one line to turn it terracotta.
 
+
+## Addendum, 2026-12-10 — the header’s portrait is much larger than the frame’s
+
+User call: the artist’s portrait in the header’s face card (`header.avatar`) read too small, as Retro’s did. It is now 144 x 144 / 144 x 144 / 140 x 140 (from 73 / 89 / 89), still square. The text stands beside the portrait at 1180 too (the frame stacks them), as on Retro.
+At 768 the card takes 16 of side padding and a 14 gap and the row’s gap is 44 (the frame’s 60), or the text column is too narrow; Tile and text stand 14 apart at 1180 (where the text is beside) and 390 too. The initials are 0.386 of the tile, as on Retro.
+The edit is in `HeaderV1`’s `limeTree` arm behind `bigFace`, so the four placeholder templates that share it keep the frames’ numbers.
+
+- `faceTitle` cap stays 19, the seed’s own length (at 390 a 19-character prose sample wraps, so `limits` reports it as the floor; the seed sets one line).
+- `TITLE_SITES.Editorial[1]`: tablet `W` 324 -> 332, tablet and mobile `R` raised by the growth of the seeded root, and the desktop `room` 282 (written `[desktop, tablet, mobile]`, the narrow two unchanged) for the taller card.
+- Probes at layout 2: `photo-aspect`, `photo-probe --check` and `inline-probe --cat header --check` (1440 and 768) PASS; `limits --check` passes for Editorial and `--seeds` is 0 over; a header digest of all nine templates moves layout 2 of Lime, Grunge, Editorial and Pop alone (24 of 162 renders, layout 6 folding onto 2).
+- Known edge: with an 80-character name at 1180 the title is already at its 50 % floor and the card ends 20px below the photograph, inside the section’s padding (it ended on the foot before). Not fixed.

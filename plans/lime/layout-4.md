@@ -1680,3 +1680,14 @@ Learned on the end-of-pass sweep (`047d915` and `2cd0e41`):
    rule) is the gallery session's call after reading the render's edge; a 5-in-255 difference
    on a 44px arc is unlikely to show either way, and the lens (question 1) is the place it
    could.
+
+
+## Addendum, 2026-12-10 — layout 4's portrait is much larger than the frame's
+
+User call: the artist's portrait in the Stacked header (`HeaderV3`, `header.avatar`) read too small, as layout 2's did the same day. It is now
+**144 wide at the 1180 canvas and 768 and 140 at 390** (from 92 / 113 / 116), the Lime arm's rounded square (144 x 152 / 144 x 152 / 140 x 144, radius 26.95 scaled), drawn by `av()` in the arm's `avK` scale (width, height and
+corner radius scaled together, the frame's 3.04 stroke and ring unchanged). The portrait stands alone over the name in this layout, so no text
+column was narrowed and no cap moved (`limits.mjs header --designs=3 --check`, `--seeds`: unchanged); the band's height is a floor and long copy
+(a 38-letter name over eight chips, a 24-letter single word, no chips or seal) leaves it at 738 / 1024 / 844 with no overflow and the seal clear of the
+portrait. `photo-aspect` and `inline-probe --cat header --check` pass; `photo-probe` hits `header.avatar` (all 140 sample points open it, the write lands on it) but exits FAIL on `header.image` ("the dialog frames null"), which fails identically on the previous code, as do the same message on `bio.image` and `media.tracks:0` in a whole-page run: not this change. See `notes/templates.md`,
+*The header's portrait sizes*.

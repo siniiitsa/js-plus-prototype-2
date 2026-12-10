@@ -1118,3 +1118,13 @@ Learned on the end-of-pass sweep (`ebc7f87` and `82612bd`):
 4. **The footer is shared with layout 1**, and that is structural rather than a Lime decision
    (`NVAR.footer` is 1). If a later Lime page draws a different footer, it will need an `NVAR` bump
    first.
+
+## Addendum, 2026-12-10 — the header’s portrait is much larger than the frame’s
+
+User call: the artist’s portrait in the header’s face card (`header.avatar`) read too small, as Retro’s did. It is now 144 x 144 / 144 x 144 / 140 x 140 (from 88 at all three), the corner radius scaled with it (frame 20). The text stands beside the portrait at 1180 too (the frame stacks them), as on Retro.
+At 768 the card takes 16 of side padding and a 14 gap and the row’s gap is 44 (the frame’s 60), or the text column is too narrow; Tile and text stand 14 apart at 1180 (where the text is beside) and 390 too. The initials are 0.386 of the tile, as on Retro.
+The edit is in `HeaderV1`’s `limeTree` arm behind `bigFace`, so the four placeholder templates that share it keep the frames’ numbers.
+
+- `faceTitle` cap 24 -> 20 (binds at 768, where the column is 142).
+- `TITLE_SITES.Lime[1]`: tablet `W` 324 -> 332, tablet and mobile `R` raised by the growth of the seeded root, and the desktop `room` 266 (written `[desktop, tablet, mobile]`, the narrow two unchanged) for the taller card.
+- Probes at layout 2: `photo-aspect`, `photo-probe --check` and `inline-probe --cat header --check` (1440 and 768) PASS; `limits --check` passes for Lime and `--seeds` is 0 over; a header digest of all nine templates moves layout 2 of Lime, Grunge, Editorial and Pop alone (24 of 162 renders, layout 6 folding onto 2).

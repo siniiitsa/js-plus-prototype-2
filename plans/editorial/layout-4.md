@@ -2570,3 +2570,14 @@ described; where it says "one line", the other answer is a one-line change. Layo
    title, which in Noto left a 390 title 18 wide beside "Christopher Featherstonehaugh". The page
    stops the artist at 60% of the row under Editorial; Lime's and Grunge's rows still give a very
    long artist the whole row. Worth a call on whether every template should cap it.
+
+
+## Addendum, 2026-12-10 — layout 4's portrait is much larger than the frame's
+
+User call: the artist's portrait in the Stacked header (`HeaderV3`, `header.avatar`) read too small, as layout 2's did the same day. It is now
+**144 wide at the 1180 canvas and 768 and 140 at 390** (from 92 / 113 / 116), the Lime arm's arch, **144 x 185 at desktop** (the frame's 113 x 145), its narrow arches (the frame's 113 x 119 and 116 x 119) grown to 144 x 152 and 140 x 144, drawn by `av()` in the arm's `avK` scale (width, height and
+corner radius scaled together, the frame's 3.04 stroke and ring unchanged). Its ring is the frame's 3.04 blush overlay. The portrait stands alone over the name in this layout, so no text
+column was narrowed and no cap moved (`limits.mjs header --designs=3 --check`, `--seeds`: unchanged); the band's height is a floor and long copy
+(a 38-letter name over eight chips, a 24-letter single word, no chips or seal) leaves it at 738 / 1024 / 844 with no overflow and the seal clear of the
+portrait. `photo-aspect` and `inline-probe --cat header --check` pass; `photo-probe` hits `header.avatar` (all 140 sample points open it, the write lands on it) but exits FAIL on `header.image` ("the dialog frames null"), which fails identically on the previous code, as do the same message on `bio.image` and `media.tracks:0` in a whole-page run: not this change. See `notes/templates.md`,
+*The header's portrait sizes*.

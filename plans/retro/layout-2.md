@@ -1563,3 +1563,25 @@ Reversals and fixes after QA compared the built page with the layout-2 frames:
 - **Media player:** the transport is span-drawn at the frame's vector geometry; the bar title
   ramps 24/19/18.
 - **Bio:** the name card's pill glyph is the frame's text `⏵⏵`; the name is not uppercased.
+
+## Addendum, 2026-12-10 — the header's portrait is much larger than the frame's
+
+User calls: the artist's portrait in the header's cream face card (`header.avatar`, not the large
+tilted mount photo) read too small. First 1.5× the frame's 88 (132), then, a little bigger still,
+**the size layout 1's portrait card draws**: Retro's layout 2 now draws it at **158 at desktop,
+144 at 768 and 140 at 390** (`faceSz`; layout 1's are 158 / 144 / 96, and 390 keeps the portrait
+beside its text, so it is bigger than layout 1's there). Corner radius 18 % (desktop) / 22.7 % (narrow)
+of the edge, initials 0.386 of it, border unchanged. The edit is in `HeaderV1`'s Retro arm alone, so the
+other eight templates' layout 2 are untouched.
+
+- **Desktop**: the frame stacks the portrait over its text; a second call the same day put **the text to the
+  right of the portrait** at desktop too (a row at every width, `cardText` `flex: 1` throughout), so the card is
+  ≈208 tall, seated at the foot of the 540 row, with the same 20 gap and desktop type (title 20, body 10).
+- **768**: the card is half the row, so the text beside a 144 portrait had 102 px at the frame's 26
+  padding and 20 gap. The tablet card takes **16 padding and a 14 gap**, and the row's gap is **44, not
+  the frame's 60** (each half gains 8; `TITLE_SITES.Retro[1]` tablet `W` 324 → 332). Phone keeps the frame's 26 / 20.
+- **`faceTitle` cap, Retro: 22 → 19** (`limits.mjs header --themes=0 --designs=1 --keys=faceTitle`: desktop
+  22, tablet 19, mobile 22; the seed is 19). `faceBody` stays 180, the name's 80. `--check` and `--seeds` pass.
+- Probes: `photo-aspect` (avatar 1.00 at all three widths), `photo-probe --check` and
+  `inline-probe --check` at 1440 and 768 all PASS; maximum copy, an emptied title or body and a
+  long name overflow nowhere at any width.

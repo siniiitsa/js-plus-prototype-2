@@ -1687,3 +1687,13 @@ Conventions, with the plan it came from — layout 1's running list, kept for th
    Nothing doubles anywhere; the page walk's child list is what settled it, not a sample.
 6. **The footer is shared with layout 1** (`NVAR.footer` is 1), which is structural; section 1's
    comparison against Grunge's own layout-1 footer is what closes the row.
+
+## Addendum, 2026-12-10 — the header’s portrait is much larger than the frame’s
+
+User call: the artist’s portrait in the header’s face card (`header.avatar`) read too small, as Retro’s did. It is now 144 x 144 / 144 x 144 / 140 x 140 (from 88 at all three), the corner radius scaled with it (frame 6). The text stands beside the portrait at 1180 too (the frame stacks them), as on Retro.
+At 768 the card takes 16 of side padding and a 14 gap and the row’s gap is 44 (the frame’s 60), or the text column is too narrow; Tile and text stand 14 apart at 1180 (where the text is beside) and 390 too. The initials are 0.386 of the tile, as on Retro.
+The edit is in `HeaderV1`’s `limeTree` arm behind `bigFace`, so the four placeholder templates that share it keep the frames’ numbers.
+
+- `faceTitle` cap 29 -> 23 (binds at 768); Headliner has no row and read Grunge’s, so it now has its own `[null, 29]`. The hero’s grain sheet is tagged `data-underprint` (`Grain`’s `underprint`): it is clipped by the photograph, but its unclipped box reached the longer body text at 390 and `limits` read an overlap. `faceBody` stays 180.
+- `TITLE_SITES.Grunge[1]`: tablet `W` 324 -> 332, tablet and mobile `R` raised by the growth of the seeded root, and the desktop `room` 279 (written `[desktop, tablet, mobile]`, the narrow two unchanged) for the taller card.
+- Probes at layout 2: `photo-aspect`, `photo-probe --check` and `inline-probe --cat header --check` (1440 and 768) PASS; `limits --check` passes for Grunge and `--seeds` is 0 over; a header digest of all nine templates moves layout 2 of Lime, Grunge, Editorial and Pop alone (24 of 162 renders, layout 6 folding onto 2).
