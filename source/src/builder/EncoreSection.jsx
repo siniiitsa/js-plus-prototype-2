@@ -1932,35 +1932,53 @@ function Photo({ s, style, initialsSize = 44, backdrop = false, avatar = false, 
 // A header photograph on a window wider than the canvas (plans/header-wide-photo.md, user call 2026-12-09: option C, "ambient
 // fill"). The hero stays the band the clamp makes it (`s.heroH`), so past the frame the photograph used to be scaled up to cover the
 // width and cropped to a thin top slice. Now the photograph keeps the frame's own width, whole, between `s.surplus` gutters, with
-// its two edges feathered, and each side is a blurred, darkened, mirrored copy of the same picture, so the seam is continuous for
-// any upload. `s.surplus` is '0px' everywhere but the published tab and Preview past 1440, so the gate is false in the editor, in
-// every thumbnail and below 1440, and the caller draws exactly what it drew before. Desktop only: a tablet frame in a wide window
+// its two edges feathered, and each side is a blurred, mirrored copy of the same picture that darkens away from the seam, so the
+// seam is continuous for any upload. `s.surplus` is '0px' everywhere but the published tab and Preview past 1440, so the gate is
+// false in the editor, in every thumbnail and below 1440, and the caller draws exactly what it drew before. Desktop only: a tablet frame in a wide window
 // has a surplus too, but its 3 / 4 hero is no strip. The numbers are the design's (blur 28, bleed 80) over the page's 1.22 zoom.
 // `wide` is the site's own opt-in, passed by the caller (`wideBackdrop(s, s.retro)`), because a site is only in once it has been
 // looked at (plans/header-wide-photo.md, decision 1): the helper knows no template. Nothing here reads `s.retro`.
 // `WideBackdrop`'s props: `style` is the photograph's own (its `objectPosition`, a flip), shared by the sharp layer and every blurred
-// copy; `ground` is the colour the mirrors meet where they run out, the site's scrim floor, and has no default on purpose (decision 2:
+// copy; `ground` is the colour under the copies, the site's scrim floor, and has no default on purpose (decision 2:
 // it is the template's, not `#111`); `stage` is the sharp layer's box inside the root (default `left` / `right: s.surplus`, the page
-// gutters; a framed card passes its own); `blur` and `brightness` default to Retro's numbers (decision 3: a per-site call). The
-// bleed is fixed at 66, which clears the default blur's reach; a site that blurs harder checks it.
+// gutters; a framed card passes its own); `blur` and `brightness` default to Retro's numbers (decision 3: a per-site call), and
+// `brightness` is the level a mirror reaches WIDE_RAMP out from the seam: the copies themselves are drawn at full brightness
+// under a black gradient that starts at nothing on the seam, so a light upload is not a bright panel between dark sides (JP-253,
+// user call 2026-12-10). The underlay is not darkened at all. The bleed is fixed at 66, which clears the default blur's reach; a
+// site that blurs harder checks it.
 export const wideBackdrop = (s, wide) => !!(wide && !s.narrow && s.image && parseFloat(s.surplus) > 0)
 const WIDE_BLEED = 66
+const WIDE_RAMP = 260
 const WIDE_EDGE = 'linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%)'
 function WideBackdrop({ s, style, ground, stage = { left: s.surplus, right: s.surplus }, blur = 23, brightness = 0.6 }) {
   // A mirror is as wide as the stage and stands against its edge. It is drawn WIDE_BLEED larger on every side, so the blur does
   // not fade out at the box's own edge, and the box clips it.
-  const blurred = (box, flip) => (
+  // `shade` is a mirror's darkening: a layer over the copy, inside the box that clips it.
+  const blurred = (box, flip, shade) => (
     <div aria-hidden style={{ position: 'absolute', top: 0, bottom: 0, ...box, overflow: 'hidden', pointerEvents: 'none' }}>
       <div style={{
         position: 'absolute', inset: -WIDE_BLEED, transform: flip ? 'scaleX(-1)' : undefined,
-        filter: `blur(${blur}px) brightness(${brightness}) saturate(1.1)`,
+        filter: `blur(${blur}px) saturate(1.1)`,
       }}>
         <Photo s={s} ghost style={style} />
       </div>
+      {shade && <div style={{ position: 'absolute', inset: 0, background: shade }} />}
     </div>
   )
-  const mirror = (side) => blurred({ [side]: '100%', width: '100%' }, true)
-  // The ground is the scrim's own floor, so a window wider than the mirrors reach (past ~4300px) shows it, not the page.
+  // A mirror covers one stage width, at least 1100 layout px here (the narrowest, Retro's framed card, is 1139). A wider
+  // surplus (a window past about 4100) stretches both mirrors out from their seam edge to cover it (JP-257), so the seam
+  // column stays put and no further copy is drawn; the ramp is inside the box, so it stretches with it. A stretched box also
+  // reaches 1px under the underlay: met edge to edge, a scaled box and the stage leave a dark hairline at some widths.
+  const stretch = parseFloat(s.surplus) / 1100
+  // The box stands beside the stage (`right: 100%` is the one on the LEFT), so its seam edge is the one `side` names and the
+  // ramp runs away from it.
+  const dark = +(1 - brightness).toFixed(2)
+  const mirror = (side) => blurred(
+    stretch > 1
+      ? { [side]: 'calc(100% - 1px)', width: '100%', transform: `scaleX(${stretch})`, transformOrigin: side }
+      : { [side]: '100%', width: '100%' }, true,
+    `linear-gradient(to ${side === 'right' ? 'left' : 'right'}, rgba(0,0,0,0) 0, rgba(0,0,0,${dark}) ${WIDE_RAMP}px)`)
+  // The ground is the scrim's own floor: whatever the copies leave bare shows it, not the page.
   return (
     <div style={{ position: 'absolute', inset: 0, background: ground }}>
       <div style={{ position: 'absolute', top: 0, bottom: 0, ...stage }}>
@@ -2504,9 +2522,14 @@ function LatticeHero({ s, menu }) {
           : <Photo s={s} backdrop style={{ objectPosition: (s.narrow && s.imagePos) || undefined }} />}
       </div>
       <div aria-hidden style={{ position: 'absolute', inset: 0, background: SCRIM.lattice, pointerEvents: 'none' }} />
+      {/* The field is the frame's own width. Past it, stretched to the window, its dots grew and thinned (JP-256): the tile
+          keeps the stage's width, `s.surplus` in from the left, and repeats outward. */}
       <div aria-hidden style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        backgroundImage: `url("${s.dotField}")`, backgroundSize: '100% 100%',
+        backgroundImage: `url("${s.dotField}")`,
+        ...(parseFloat(s.surplus) > 0
+          ? { backgroundSize: `calc(100% - 2 * ${s.surplus}) 100%`, backgroundPosition: `${s.surplus} 0`, backgroundRepeat: 'repeat-x' }
+          : { backgroundSize: '100% 100%' }),
       }} />
 
       {/* the bar (JP-237 · JP-238): `LatticeBar`. */}
@@ -5041,8 +5064,13 @@ function HeaderV2({ s, menu, render }) {
                 position: 'absolute', inset: 0,
                 background: `linear-gradient(to bottom, ${s.box1} 8.14%, #15180F00 22.51%)`,
               }} />
-              <Grain s={s} exact grunge blend="lighten" opacity={0.29}
-                     style={{ inset: `${u(grain[0])} auto auto 0`, width: u(grain[1]), height: u(grain[2]) }} />
+              {/* The frames' box spans the card's 1440 width. Past it the card grows by `s.surplus` a side, so the box does
+                  too (JP-255: it ended mid-card in a vertical edge). A tablet or phone window past its frame counts as well. */}
+              <Grain s={s} exact grunge blend="lighten" opacity={0.29} style={{
+                inset: `${u(grain[0])} auto auto 0`,
+                width: parseFloat(s.surplus) > 0 ? `calc(${u(grain[1])} + 2 * ${s.surplus})` : u(grain[1]),
+                height: u(grain[2]),
+              }} />
             </>
           )}
           {/* The newer four's desktop bar sets its name and Listen straight on the photograph, in inks chosen for their
@@ -39986,9 +40014,11 @@ export default function EncoreSection({ s }) {
       position: 'relative', overflowX: popClip || popFootClip ? 'clip' : undefined, overflowY: popFootClip ? 'clip' : undefined,
       // Lattice's layout-1 bio hangs its dot field off the root's foot as the root's own
       // background, under everything and in no node of its own (LatticeBio).
+      // Past the frame's width it keeps its own pitch and repeats, as the hero's does (JP-256).
       ...(s.bi && s.v0 && s.lattice && s.bioDots && {
-        backgroundImage: `url("${s.bioDots.uri}")`, backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'left bottom', backgroundSize: `100% ${s.bioDots.h}px`,
+        backgroundImage: `url("${s.bioDots.uri}")`, backgroundRepeat: parseFloat(s.surplus) > 0 ? 'repeat-x' : 'no-repeat',
+        backgroundPosition: parseFloat(s.surplus) > 0 ? `left ${s.surplus} bottom` : 'left bottom',
+        backgroundSize: `${parseFloat(s.surplus) > 0 ? `calc(100% - 2 * ${s.surplus})` : '100%'} ${s.bioDots.h}px`,
       }),
       // Lattice's layout-1 media stands on a teal glow (the frames' one radial gradient, the same
       // 42% x 38.5% ellipse at 85% / 60% of the section at all three widths), the root's own.
@@ -40007,9 +40037,11 @@ export default function EncoreSection({ s }) {
       }),
       // Lattice's layout-1 testimonials lay their dot canvas over the whole section: 730 tall, tiled down a
       // taller section from its middle, the root's own background (LatticeTestimonials draws the card over it).
+      // Past the frame's width it keeps its own pitch and repeats, as the hero's and the bio's do (JP-256).
       ...(s.te && s.v0 && s.lattice && s.testiDots && {
-        backgroundImage: `url("${s.testiDots.uri}")`, backgroundRepeat: 'repeat-y',
-        backgroundPosition: 'left center', backgroundSize: `100% ${s.testiDots.h}px`,
+        backgroundImage: `url("${s.testiDots.uri}")`, backgroundRepeat: parseFloat(s.surplus) > 0 ? 'repeat' : 'repeat-y',
+        backgroundPosition: parseFloat(s.surplus) > 0 ? `left ${s.surplus} center` : 'left center',
+        backgroundSize: `${parseFloat(s.surplus) > 0 ? `calc(100% - 2 * ${s.surplus})` : '100%'} ${s.testiDots.h}px`,
       }),
       // …and the footer's teal glow: the frames' one radial gradient, 60% x 55% of the section at 85% / 40%,
       // teal at 14% to nothing at 70%, the same at all three widths (the root's own; the footer draws no dot field).
