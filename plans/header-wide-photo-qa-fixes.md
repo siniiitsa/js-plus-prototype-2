@@ -124,12 +124,40 @@ User calls: **JP-253 ramp**, and **fix the testimonials' dot field too**. Three 
 
 - **JP-253.** `WideBackdrop`: underlay and mirrors at full brightness, each mirror under a black gradient from 0 at the seam to alpha `1 - brightness` at 260 layout px (`WIDE_RAMP`). No extra copy of the photo. Further than the ramp from the
   seam the render matches the old one (largest pixel difference 1 of 255, 3 on Paperback), and the photo's middle is unchanged.
-- **JP-257, found while checking the ramp.** Past about 4100 the scaled mirror met the stage with a dark column at the **left** seam at some widths (4400, 4555, 4777, 5120; none at 4210, 5000, 5333): down to 22 of 255 on a 2x screen before
-  the ramp, 36 with it. The right seam never showed it. A stretched mirror now reaches 1px under the underlay; at 15 widths from 1500 to 5333, 1x and 2x, no seam column differs from its neighbours by more than 0.7 (Pop 1, Lattice 1, Backline 1,
+- **JP-257, found while checking the ramp.** Past about 4100 the scaled mirror met the stage with a dark column at the **left** seam at some widths (4400, 4555, 4777, 5120; none at 4210, 5000, 5333): on a 2x screen a column up to 22 levels of 255 darker than its neighbours
+  before the ramp, 36 with it. The right seam never showed it. A stretched mirror now reaches 1px under the underlay; at 15 widths from 1500 to 5333, 1x and 2x, no seam column differs from its neighbours by more than 0.7 (Pop 1, Lattice 1, Backline 1,
   Retro 3). Session 1 checked JP-257 for coverage and overflow, not for the seam column.
 - **JP-256 (testimonials).** The same gate as the other two fields, with `repeat` (this one tiles both ways). At each stage edge the rows step slightly, as on the hero and bio.
 - **JP-259, on the build** (Editorial L3, 2560, mean of three row bands): seam 13.0 to 17.7, inside (-100) 18.1 to 20.0, outside (+96) 18.7 to 24.7.
 
 **Proof.** Preview, all 38 pages at 1440 / 1920 / 2560 / 3440 / 4400 / 5120, `#header`, `#bio` and `#testimonials` `outerHTML` against the session's start: 1440 identical on all 38; above it only the 25 strip headers and Lattice 1's
-testimonials differ. `digest.mjs`, nine themes at three widths against a copy of the start: 1296 renders, 0 differ (after normalising the dev server's port in `url()` values). `vite build` passes. `photo-probe` not run: the canvas never mounts
+testimonials differ. In the real published tab of the committed build, Lattice 1's testimonials keep their pitch at 1000 and 1179 as well. `digest.mjs`, nine themes at three widths against a copy of the start: 1296 renders, 0 differ (after normalising the dev server's port in `url()` values). `vite build` passes. `photo-probe` not run: the canvas never mounts
 the backdrop. **A trap:** three probe pages in parallel once left both Lattice 1 and 2 with no surplus at all (a background tab's missed resize); the Lattice pages were re-run one at a time.
+
+## QA replies (send once deployed)
+
+**JP-253.** Виправлено (пом'якшено). Тепер бічні копії темнішають поступово: біля шва вони такої ж яскравості, як фото, і
+приблизно за 320 px доходять до того самого затемнення, що й раніше. Чіткої межі «світла панель між темними боками» більше
+немає. Далі від шва боки лишаються затемненими, тож на майже білому фото середина все одно світліша за краї, це задумано.
+Перевірити: Retro, Full photo, світле фото, 2560.
+
+**JP-254.** Залишаємо без змін. Читабельність залежить від завантаженого фото й однакова на 1440 і ширших екранах, тобто це
+не наслідок роботи з широкими екранами. Можливе окреме покращення: легке затінення під шапкою для завантажених фото.
+
+**JP-255.** Виправлено. Зернистість тепер покриває всю картку на широких екранах (Grunge, Framed photo; перевірити на 2560).
+Окремо: на планшетній ширині біля верхнього й нижнього країв картки лишаються тонкі смужки без зерна. Ми це бачили й не
+змінювали.
+
+**JP-256.** Виправлено. Крок крапок однаковий на 1440 і ширше: у шапці, у блоці біографії та у відгуках (там був той самий
+дефект). Там, де поле повторюється (на краях центральної колонки), ряди крапок трохи зсуваються. Це очікувано, бо малюнок
+не є безшовним.
+
+**JP-257.** Виправлено. На 4400 і 5120 px бічні копії фото доходять до країв вікна. Також прибрали тонку темну вертикальну
+лінію біля лівого переходу, яка з'являлася на деяких ширинах понад 4100 px.
+
+**JP-258.** Залишаємо без змін, це свідоме рішення. Фото справді чотири рази присутнє в розмітці понад 1440 px, але
+уповільнення чи збоїв ми не виявили.
+
+**JP-259.** Пом'якшено, але не прибрано повністю. Editorial, Framed photo, 2560, праворуч: яскравість на самому шві зросла
+з 13 до 17,7 (з 255) при 20 всередині та 24,7 зовні. Залишок дає темний край самого фото в розмитій підкладці. Чіткої лінії
+немає, тому залишаємо так.
