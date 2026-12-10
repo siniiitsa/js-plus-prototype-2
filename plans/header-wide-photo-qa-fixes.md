@@ -41,7 +41,7 @@ were read off the code on 2026-12-10, **none reproduced yet**. Base: `origin/mai
 
 | Ticket | Cause | Verdict | Status |
 |---|---|---|---|
-| JP-255 | Grunge's `Grain` in `HeaderV2` is a fixed `u(1400)` box on a card that grows by `s.surplus` each side | Fix | |
+| JP-255 | Grunge's `Grain` in `HeaderV2` is a fixed `u(1400)` box on a card that grows by `s.surplus` each side | Fix | fixed, session 1 (2026-12-10) |
 | JP-256 | The dot layer is `backgroundSize: 100% 100%` over the whole window (`LatticeHero`; the bio's `s.bioDots` the same shape) | Fix. Older than the feature, but cheap | |
 | JP-257 | `WideBackdrop` reaches three stage widths (~4300 px) | Fix. 5120-wide screens exist, and stretching the mirrors costs no extra copy of the photo | |
 | JP-253 | The mirrors and the underlay are darkened to a flat .6 | Decide on renders (session 1). .6 was the user's call, but only flat levels were compared, not a gradual ramp | |

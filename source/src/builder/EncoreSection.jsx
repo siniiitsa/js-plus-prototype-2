@@ -5041,8 +5041,13 @@ function HeaderV2({ s, menu, render }) {
                 position: 'absolute', inset: 0,
                 background: `linear-gradient(to bottom, ${s.box1} 8.14%, #15180F00 22.51%)`,
               }} />
-              <Grain s={s} exact grunge blend="lighten" opacity={0.29}
-                     style={{ inset: `${u(grain[0])} auto auto 0`, width: u(grain[1]), height: u(grain[2]) }} />
+              {/* The frames' box spans the card's 1440 width. Past it the card grows by `s.surplus` a side, so the box does
+                  too (JP-255: it ended mid-card in a vertical edge). A tablet or phone window past its frame counts as well. */}
+              <Grain s={s} exact grunge blend="lighten" opacity={0.29} style={{
+                inset: `${u(grain[0])} auto auto 0`,
+                width: parseFloat(s.surplus) > 0 ? `calc(${u(grain[1])} + 2 * ${s.surplus})` : u(grain[1]),
+                height: u(grain[2]),
+              }} />
             </>
           )}
           {/* The newer four's desktop bar sets its name and Listen straight on the photograph, in inks chosen for their
