@@ -1967,13 +1967,16 @@ function WideBackdrop({ s, style, ground, stage = { left: s.surplus, right: s.su
   )
   // A mirror covers one stage width, at least 1100 layout px here (the narrowest, Retro's framed card, is 1139). A wider
   // surplus (a window past about 4100) stretches both mirrors out from their seam edge to cover it (JP-257), so the seam
-  // column stays put and no further copy is drawn; the ramp is inside the box, so it stretches with it.
+  // column stays put and no further copy is drawn; the ramp is inside the box, so it stretches with it. A stretched box also
+  // reaches 1px under the underlay: met edge to edge, a scaled box and the stage leave a dark hairline at some widths.
   const stretch = parseFloat(s.surplus) / 1100
   // The box stands beside the stage (`right: 100%` is the one on the LEFT), so its seam edge is the one `side` names and the
   // ramp runs away from it.
   const dark = +(1 - brightness).toFixed(2)
   const mirror = (side) => blurred(
-    { [side]: '100%', width: '100%', ...(stretch > 1 && { transform: `scaleX(${stretch})`, transformOrigin: side }) }, true,
+    stretch > 1
+      ? { [side]: 'calc(100% - 1px)', width: '100%', transform: `scaleX(${stretch})`, transformOrigin: side }
+      : { [side]: '100%', width: '100%' }, true,
     `linear-gradient(to ${side === 'right' ? 'left' : 'right'}, rgba(0,0,0,0) 0, rgba(0,0,0,${dark}) ${WIDE_RAMP}px)`)
   // The ground is the scrim's own floor: whatever the copies leave bare shows it, not the page.
   return (
