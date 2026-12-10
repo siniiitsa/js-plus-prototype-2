@@ -1939,7 +1939,7 @@ function Photo({ s, style, initialsSize = 44, backdrop = false, avatar = false, 
 // `wide` is the site's own opt-in, passed by the caller (`wideBackdrop(s, s.retro)`), because a site is only in once it has been
 // looked at (plans/header-wide-photo.md, decision 1): the helper knows no template. Nothing here reads `s.retro`.
 // `WideBackdrop`'s props: `style` is the photograph's own (its `objectPosition`, a flip), shared by the sharp layer and every blurred
-// copy; `ground` is the colour the mirrors meet where they run out, the site's scrim floor, and has no default on purpose (decision 2:
+// copy; `ground` is the colour under the copies, the site's scrim floor, and has no default on purpose (decision 2:
 // it is the template's, not `#111`); `stage` is the sharp layer's box inside the root (default `left` / `right: s.surplus`, the page
 // gutters; a framed card passes its own); `blur` and `brightness` default to Retro's numbers (decision 3: a per-site call). The
 // bleed is fixed at 66, which clears the default blur's reach; a site that blurs harder checks it.
@@ -1959,8 +1959,12 @@ function WideBackdrop({ s, style, ground, stage = { left: s.surplus, right: s.su
       </div>
     </div>
   )
-  const mirror = (side) => blurred({ [side]: '100%', width: '100%' }, true)
-  // The ground is the scrim's own floor, so a window wider than the mirrors reach (past ~4300px) shows it, not the page.
+  // A mirror covers one stage width, at least 1100 layout px here (the narrowest, Retro's framed card, is 1139). A wider
+  // surplus (a window past about 4100) stretches both mirrors out from their seam edge to cover it (JP-257), so the seam
+  // column stays put and no further copy is drawn.
+  const stretch = parseFloat(s.surplus) / 1100
+  const mirror = (side) => blurred({ [side]: '100%', width: '100%', ...(stretch > 1 && { transform: `scaleX(${stretch})`, transformOrigin: side }) }, true)
+  // The ground is the scrim's own floor: whatever the copies leave bare shows it, not the page.
   return (
     <div style={{ position: 'absolute', inset: 0, background: ground }}>
       <div style={{ position: 'absolute', top: 0, bottom: 0, ...stage }}>
