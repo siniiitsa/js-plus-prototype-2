@@ -40037,9 +40037,11 @@ export default function EncoreSection({ s }) {
       }),
       // Lattice's layout-1 testimonials lay their dot canvas over the whole section: 730 tall, tiled down a
       // taller section from its middle, the root's own background (LatticeTestimonials draws the card over it).
+      // Past the frame's width it keeps its own pitch and repeats, as the hero's and the bio's do (JP-256).
       ...(s.te && s.v0 && s.lattice && s.testiDots && {
-        backgroundImage: `url("${s.testiDots.uri}")`, backgroundRepeat: 'repeat-y',
-        backgroundPosition: 'left center', backgroundSize: `100% ${s.testiDots.h}px`,
+        backgroundImage: `url("${s.testiDots.uri}")`, backgroundRepeat: parseFloat(s.surplus) > 0 ? 'repeat' : 'repeat-y',
+        backgroundPosition: parseFloat(s.surplus) > 0 ? `left ${s.surplus} center` : 'left center',
+        backgroundSize: `${parseFloat(s.surplus) > 0 ? `calc(100% - 2 * ${s.surplus})` : '100%'} ${s.testiDots.h}px`,
       }),
       // …and the footer's teal glow: the frames' one radial gradient, 60% x 55% of the section at 85% / 40%,
       // teal at 14% to nothing at 70%, the same at all three widths (the root's own; the footer draws no dot field).
