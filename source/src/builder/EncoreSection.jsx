@@ -5382,7 +5382,12 @@ function HeaderV3({ s, menu }) {
     // masters; the sheet bleeds past the canvas, so each child pads itself.
     const navPad = `calc(${s.surplus} + ${desk ? u(56) : tab ? '30px' : '10px'})`
     const bodyPad = `calc(${s.surplus} + ${desk ? u(56) : tab ? '30px' : '20px'})`
-    const avW = desk ? u(ed || pop ? 113 : 112.6) : tab ? '113px' : '116px'
+    // The portrait is drawn at 144 wide at the 1180 canvas and 768 and 140 at 390 (user call, 2026-12-10: the frames'
+    // 113 / 116 read too small, as layout 2's did), each template keeping its own shape and aspect: `av` scales the
+    // frame's numbers (width, height, corner radius) by target / frame width. The stroke and ring stay the frame's.
+    const avK = (desk || tab ? 144 : 140) / (desk ? (ed || pop ? 113 : 112.6) : tab ? 113 : 116)
+    const av = (n) => `${+(n * avK).toFixed(2)}px`
+    const avW = av(desk ? (ed || pop ? 113 : 112.6) : tab ? 113 : 116)
 
     // The tile: `sem/box/1` under the photograph in a 3.04 inside stroke of
     // `sem/state/inactive/border` — both `lime3` at 1440 and 768 — and at 390
@@ -5393,10 +5398,10 @@ function HeaderV3({ s, menu }) {
     // a stadium, 180 tall at every width, ringed the same way in lime.
     const avatar = (
       <div style={{
-        width: avW, height: pop ? u(180) : desk ? u(ed ? 145 : 118.68) : '119px', flex: 'none',
+        width: avW, height: av(pop ? 180 : desk ? (ed ? 145 : 118.68) : 119), flex: 'none',
         position: 'relative', overflow: 'hidden', background: lime3,
         border: grunge || ed || pop ? undefined : `${u(3.04)} solid ${s.mob ? s.bg : lime3}`,
-        borderRadius: pop ? u(96.95) : ed ? `${u(76.95)} ${u(76.95)} 0 0` : u(grunge ? 12 : 26.95),
+        borderRadius: pop ? av(96.95) : ed ? `${av(76.95)} ${av(76.95)} 0 0` : av(grunge ? 12 : 26.95),
       }}>
         <Photo s={s} avatar initialsSize={Math.round(parseFloat(avW) * 0.3)} ink={grunge || ed || pop ? s.tx : s.bg} />
         {/* Grunge's ring is 1px inside, over the photograph: an overlay. */}
@@ -5643,7 +5648,11 @@ function HeaderV3({ s, menu }) {
   // and each adds `s.surplus`, since the sheet below bleeds past the canvas.
   const navPad = `calc(${s.surplus} + ${desk ? u(56) : tab ? '30px' : '10px'})`
   const bodyPad = `calc(${s.surplus} + ${desk ? u(56) : tab ? '30px' : '20px'})`
-  const avW = desk ? u(112.6) : tab ? '113px' : '116px'
+  // 144 wide at the 1180 canvas and 768, 140 at 390 (user call, 2026-12-10; see the Lime tree's `av` above): the frame's
+  // 112.6 / 113 / 116 scaled, its aspect and corner radius with it, the mustard stroke the frame's own.
+  const avK = (desk || tab ? 144 : 140) / (desk ? 112.6 : tab ? 113 : 116)
+  const av = (n) => `${+(n * avK).toFixed(2)}px`
+  const avW = av(desk ? 112.6 : tab ? 113 : 116)
 
   // The one place `avatar` reaches this layout, and the header's own
   // `image`/`avatar` split: the card is the artist where the sheet behind it
@@ -5653,9 +5662,9 @@ function HeaderV3({ s, menu }) {
   // `soft2` rather than a literal.
   const avatar = (
     <div style={{
-      width: avW, height: desk ? u(118.68) : '119px', flex: 'none',
+      width: avW, height: av(desk ? 118.68 : 119), flex: 'none',
       position: 'relative', overflow: 'hidden', background: s.soft2,
-      border: `${u(3.04)} solid ${mustard}`, borderRadius: u(26.95),
+      border: `${u(3.04)} solid ${mustard}`, borderRadius: av(26.95),
     }}>
       {/* An invented ramp, only ever seen on the flat four or mid-edit: the
           frame is a photograph and Retro seeds one (the gallery's rule). */}

@@ -1643,3 +1643,14 @@ Conventions, or Lime's, with the plan it came from — the running list for the 
    `#F52E34` panel, the gallery's 3px black thumb ring on the red wrapper, the map's lit ticker and
    zoom squares on `#F52E34`, and a refused wizard box on the `#1A1A1A` card. Each session samples
    its own at `theme=2&live=1`.
+
+
+## Addendum, 2026-12-10 — layout 4's portrait is much larger than the frame's
+
+User call: the artist's portrait in the Stacked header (`HeaderV3`, `header.avatar`) read too small, as layout 2's did the same day. It is now
+**144 wide at the 1180 canvas and 768 and 140 at 390** (from 92 / 113 / 116), the Lime arm's square-cornered tile (radius 12 scaled, 144 x 152 / 144 x 152 / 140 x 144) with its white inner ring, drawn by `av()` in the arm's `avK` scale (width, height and
+corner radius scaled together, the frame's 3.04 stroke and ring unchanged). The portrait stands alone over the name in this layout, so no text
+column was narrowed and no cap moved (`limits.mjs header --designs=3 --check`, `--seeds`: unchanged); the band's height is a floor and long copy
+(a 38-letter name over eight chips, a 24-letter single word, no chips or seal) leaves it at 738 / 1024 / 844 with no overflow and the seal clear of the
+portrait. `photo-aspect` and `inline-probe --cat header --check` pass; `photo-probe` hits `header.avatar` (all 140 sample points open it, the write lands on it) but exits FAIL on `header.image` ("the dialog frames null"), which fails identically on the previous code, as do the same message on `bio.image` and `media.tracks:0` in a whole-page run: not this change. See `notes/templates.md`,
+*The header's portrait sizes*.

@@ -2996,3 +2996,14 @@ answer is a one-line change. Layouts 1's, 2's and 3's notes still stand.)*
    repertoire title — the page stops the artist at 60% of its row, as Editorial's does; Lime's
    and Grunge's rows give it the whole row. The pricing pill still reads "Star Enquiry", where the
    page says "Start Enquiry". *(13, 17)*
+
+
+## Addendum, 2026-12-10 — layout 4's portrait is much larger than the frame's
+
+User call: the artist's portrait in the Stacked header (`HeaderV3`, `header.avatar`) read too small, as layout 2's did the same day. It is now
+**144 wide at the 1180 canvas and 768 and 140 at 390** (from 92 / 113 / 116), the Lime arm's stadium, **144 x 229 / 144 x 229 / 140 x 217** (the frame's 113 x 180 and 116 x 180, aspect kept), drawn by `av()` in the arm's `avK` scale (width, height and
+corner radius scaled together, the frame's 3.04 stroke and ring unchanged). Its lime ring is the frame's 3.04. The portrait stands alone over the name in this layout, so no text
+column was narrowed and no cap moved (`limits.mjs header --designs=3 --check`, `--seeds`: unchanged); the band's height is a floor and long copy
+(a 38-letter name over eight chips, a 24-letter single word, no chips or seal) leaves it at 738 / 1024 / 844 with no overflow and the seal clear of the
+portrait. `photo-aspect` and `inline-probe --cat header --check` pass; `photo-probe` hits `header.avatar` (all 140 sample points open it, the write lands on it) but exits FAIL on `header.image` ("the dialog frames null"), which fails identically on the previous code, as do the same message on `bio.image` and `media.tracks:0` in a whole-page run: not this change. See `notes/templates.md`,
+*The header's portrait sizes*.
