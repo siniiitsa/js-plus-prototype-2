@@ -1206,3 +1206,9 @@ Learned on the end-of-pass sweep (`ddca596` and `abd85c8`):
 5. *Settled in section 3 — the literal.* **The now-playing card's `#263020`** (Scheme 2 `box/3`) has no key on `THEMES[1].sem`. A
    local literal in the media block is layout 2's `lime3` precedent; a `sem` key would be
    session 0's shape and reaches nothing else on this page. Default is the literal.
+
+## Addendum, 2026-12-10 — the header’s portrait is much larger than the frame’s
+
+User call: the portrait on the header’s card (`header.avatar`) read too small. It is now 144 x 144 / 144 x 144 / 140 x 140 (from 71 / 87 / 87), the corner radius scaled with it
+and the rings not. The card keeps its width and re-pads: 22 frame px at the head and sides at 1180, 38 at the sides at 768, 14 round with a 14
+gap at 390; the name and line wrap at the content box plus one side padding. See `notes/templates.md`, *The header’s portrait sizes*.

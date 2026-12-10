@@ -1068,3 +1068,9 @@ record, and its own calls *For the user*.)*
    `Section`; heights repeat across widths for the testimonials (730)).
 5. **Whether the hero's title at 390 is one line** (it is, at ~ 60 px) **or the tablet's 200 px wraps** — read the
    frames; `header-fit.md`'s rule (a 50 % floor, then a character cap) is what the builder does for a long name.
+
+## Addendum, 2026-12-10 — the portrait on the header’s placeholder layouts 2 and 3
+
+No frames draw these layouts for this template yet. User call: the header’s portrait (`header.avatar`) is 144 / 144 / 140 on layouts 2 and 3,
+as on the other templates (layout 2 had 88, layout 3 had 71–87). A layout-2 or -3 pass starts from these sizes, not from the twins’ frames.
+See `notes/templates.md`, *The header’s portrait sizes*.

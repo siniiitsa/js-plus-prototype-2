@@ -4229,28 +4229,26 @@ function HeaderV1({ s, menu, render }) {
     // and foot as well, `py`); narrow a row centred across, 28 between,
     // padded 16 / 10, hugging its 165-tall tile.
     //
-    // Lime, Grunge, Editorial and Pop draw the portrait much larger than the
+    // Every template on this tree draws the portrait much larger than the
     // frames (user call, 2026-12-10): 144 wide at the 1180 canvas and 768, 140
     // at 390, each keeping its tile's own shape. At desktop the text then stands
     // beside it, as on Retro, except on Pop, whose stretched stadium keeps the
-    // stack. Tile and text stand 14 apart at every width; at 768 the card also
-    // takes 16 sideways and the row's gap is 44, or the text column is too
-    // narrow. The four placeholders that share this tree keep the frames' numbers.
-    const bigFace = s.lime || grunge || ed || pop
-    const beside = bigFace && !nar && !pop
-    const gapNar = bigFace && nar ? '14px' : null
-    const deskStack = beside ? row('14px') : col('0', { alignItems: 'flex-start', justifyContent: 'space-between' })
+    // stack. Tile and text stand 14 apart at every width but Pop's stack; at
+    // 768 the card also takes 16 sideways and the row's gap is 44, or the text
+    // column is too narrow.
+    const beside = !nar && !pop
+    const deskStack = row('14px')
     const card = (fill, line, py) => (ed
       ? {
           position: 'relative', background: fill, overflow: 'hidden',
           ...(nar
-            ? { width: '100%', minHeight: '148.5px', padding: tab ? '18px 16px' : '8px 10px', ...row(gapNar ?? '20px') }
+            ? { width: '100%', minHeight: '148.5px', padding: tab ? '18px 16px' : '8px 10px', ...row('14px') }
             : { flex: '1 1 0', minWidth: 0, padding: `${u(18)} ${u(16)}`, ...deskStack }),
         }
       : pop ? {
           background: fill, boxShadow: `inset 0 0 0 ${u(2)} ${line}`, overflow: 'hidden',
           ...(nar
-            ? { width: '100%', borderRadius: '60px', padding: tab ? '16px' : '10px', ...row(gapNar ?? '28px') }
+            ? { width: '100%', borderRadius: '60px', padding: tab ? '16px' : '10px', ...row('14px') }
             : {
                 flex: '1 1 0', minWidth: 0, borderRadius: s.btnR, padding: `${u(py ?? 0)} ${u(36)}`,
                 ...col(u(28), { alignItems: 'center', justifyContent: 'center' }),
@@ -4261,8 +4259,8 @@ function HeaderV1({ s, menu, render }) {
           ...(nar
             ? {
                 width: '100%', borderRadius: grunge ? '15px' : '30px',
-                padding: grunge ? (tab ? (bigFace ? '20px 16px' : '20px') : '10px') : tab ? (bigFace ? '26px 16px' : '26px') : '16px',
-                ...row(gapNar ?? '20px'),
+                padding: grunge ? (tab ? '20px 16px' : '10px') : tab ? '26px 16px' : '16px',
+                ...row('14px'),
               }
             : {
                 flex: '1 1 0', minWidth: 0, borderRadius: u(grunge ? 15 : 50), padding: grunge ? u(20) : `${u(28)} ${u(26)}`,
@@ -4272,9 +4270,9 @@ function HeaderV1({ s, menu, render }) {
     const dashed = ed && <DashRule side="all" dash={10 * z} colour={s.ac} />
     const tile = ed ? 89 : nar ? 88 : 107
     // `av` scales the frame's tile (width, height, corner radius) to the width
-    // above; on a placeholder it is `u`.
-    const avK = bigFace ? (s.mob ? 140 : 144) / ((pop ? 107 : tile) * z) : 1
-    const av = (v) => (bigFace ? `${+(v * z * avK).toFixed(2)}px` : u(v))
+    // above.
+    const faceW = s.mob ? 140 : 144
+    const av = (v) => `${+(v * faceW / (pop ? 107 : tile)).toFixed(2)}px`
     // The title is a direct `s.display` site, so it is `faced` (identity on
     // Lime) and uppercase under Grunge, Stones Crush being all capitals —
     // under Editorial, Gloock standing in for the caps-only Fisterra Fora,
@@ -4306,7 +4304,7 @@ function HeaderV1({ s, menu, render }) {
           position: 'relative', width: av(pop ? 107 : tile), height: av(pop ? 165 : tile), flex: 'none',
           borderRadius: ed ? 0 : av(pop ? 110 : grunge ? 6 : 20), overflow: 'hidden', background: s.box2,
         }}>
-          <Photo s={s} avatar initialsSize={bigFace ? Math.round((s.mob ? 140 : 144) * 0.386) : 34} />
+          <Photo s={s} avatar initialsSize={Math.round(faceW * 0.386)} />
           <span style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: ring(s.stroke2) }} />
         </div>
         {cardText(s.faceTitle, s.faceBody, s.tx, s.ac)}
@@ -4332,7 +4330,7 @@ function HeaderV1({ s, menu, render }) {
             {hero}
             {/* Editorial's 768 row tops its two halves (`MIN`) where the
                 twins' centre them. */}
-            <div style={row(bigFace ? '44px' : '60px', ed ? { alignItems: 'flex-start' } : undefined)}>
+            <div style={row('44px', ed ? { alignItems: 'flex-start' } : undefined)}>
               <div style={{ flex: '1 1 0', minWidth: 0 }}>{identity}</div>
               <div style={col('16px', { flex: '1 1 0', minWidth: 0 })}>{faceCard}</div>
             </div>
@@ -4870,8 +4868,9 @@ function HeaderV2({ s, menu, render }) {
 
     // The glass card: `sem/box/1` at 1%, which paints nothing, inside a 1px
     // `sem/stroke/2` ring and an INNER_SHADOW 19 in `sem/glow` (#A6E22E, not
-    // the accent) — ring first, as Figma strokes over the effect. Its padding
-    // clears the glow, so both sit on the card itself. The portrait's ring is
+    // the accent) — ring first, as Figma strokes over the effect. Both sit on
+    // the card itself; at 390 the glow's inner edge passes under the portrait,
+    // whose pad is 14. The portrait's ring is
     // an overlay, since the photograph would paint over a shadow on its box.
     // Its two lines are `brand` and `cardLine`, the card's own field (JP-061).
     // Retro's polaroid reads `kicker` in this slot, but here the bio's Current
@@ -4891,10 +4890,17 @@ function HeaderV2({ s, menu, render }) {
     // taller than the twins' square: 136 × 128, 136 × 135 at 768, 96 × 96 at
     // 390. The name is Display/Title at Sienna Vale's 32 / 25 / 23.
     //
+    // All of these draw the portrait much larger than the frames (user call,
+    // 2026-12-10): 144 wide at the 1180 canvas and 768, 140 at 390, each
+    // keeping the shape of its frame's tile, the corner radius scaled with it
+    // (`av`, from the frame's width) and the rings not. The upright card keeps
+    // its 220 and takes `pad` at the sides to hold it: 22 at desktop (the head
+    // too, the foot stays 40), 38 at 768; 390 takes 14 round and a 14 gap.
+    //
     // The name and the line wrap at the content box plus half the padding
     // each side (JP-062, user call, 2026-09-28): Editorial's 1440 frame sets
     // its own name 157 wide in the 140 content box, 8.5 into the padding
-    // each side, and Lime's seeded line already runs 0.9 past ours, so the
+    // each side, and Lime's seeded line already ran 0.9 past ours, so the
     // content box would break both seeds; the whole padding would let a name
     // run to the ring, the tester's 768 report. Upright that is `100cqi` of
     // the card plus one padding; on its side at 390, the room beside the
@@ -4904,18 +4910,20 @@ function HeaderV2({ s, menu, render }) {
     // The name wraps between words and shrinks only when its widest word
     // (`s.cardNameEms`) would outrun the measure; the line breaks inside such
     // a word instead, body copy having no ems table. In Gloock the seeded
-    // KAI MERCER needs ~158 in the 147.6 measure at 1440, so it sets two
-    // lines there where the frame's SIENNA VALE holds one (accepted,
-    // display-face.md step 4, layout 3); 768 and 390 hold one.
+    // KAI MERCER needs ~158 and holds one line at every width, the measure
+    // being 162 at 1440 since the card re-padded.
     //
     // Pop's card is the seat's lime `text/1` in a 4px ring naming Scheme 1's
     // pink `stroke/1`, radius 27 (21 on its side at 390), no effect; the
-    // portrait is the twins' 87 on `sem/box/1` in a 4px ring of the seat's
+    // portrait is the twins' on `sem/box/1` in a 4px ring of the seat's
     // pink `stroke/2`; the name is `sem/bg` violet at Display/Title 28 / 22 /
     // 20, uppercased, and the line `text/2` pink.
-    const pw =ed ? (s.mob ? '96px' : u(136)) : u(87)
-    const ph = ed ? (desk ? u(128) : tab ? '135px' : '96px') : u(87)
-    const measure = s.mob ? `(100cqi - ${pw} - 21px + 10px)` : `(100cqi + ${u(40)})`
+    const faceW = s.mob ? 140 : 144
+    const frameW = ed ? (s.mob ? 96 : 136) : 87
+    const frameH = ed ? (s.mob ? 96 : desk ? 128 : 135) : 87
+    const av = (v) => `${+(v * faceW / frameW).toFixed(2)}px`
+    const pad = s.mob ? '14px' : u(desk ? 22 : 38)
+    const measure = s.mob ? `(100cqi - ${faceW}px - 14px + 7px)` : `(100cqi + ${pad})`
     const nameSize = ed ? (desk ? u(32) : tab ? '25px' : '23px') : pop ? (desk ? u(28) : tab ? '22px' : '20px')
       : desk ? u(36) : tab ? '28px' : '26px'
     const card = (
@@ -4926,17 +4934,16 @@ function HeaderV2({ s, menu, render }) {
           : grunge ? ring('1px', s.stroke2) : `${ring('1px', s.ac)}, inset 0 0 ${u(19)} ${s.glow}`,
         borderRadius: ed ? (s.mob ? '70px 70px 0 0' : `${u(145)} ${u(145)} 0 0`)
           : pop ? u(s.mob ? 21 : 27) : grunge ? u(15) : s.mob ? '12px' : u(45),
-        padding: s.mob ? '20px' : u(40), flex: 'none',
-        // Every twin's upright card centres its portrait (`counterAxisAlignItems`
-        // CENTER, 66.5 in); this column stretches it to the left edge, 26.5
-        // short, under Lime and Grunge. Pop's is centred; the twins' is theirs.
-        ...(s.mob ? row('21px', { width: '100%' }) : col(u(21), { width: u(220), alignItems: pop ? 'center' : undefined })),
+        padding: s.mob ? pad : `${desk ? pad : u(40)} ${pad} ${u(40)}`, flex: 'none',
+        // The upright portrait fills the content width, so only Pop states the
+        // centring its column's overflowing name takes.
+        ...(s.mob ? row('14px', { width: '100%' }) : col(u(21), { width: u(220), alignItems: pop ? 'center' : undefined })),
       }}>
         <div style={{
-          position: 'relative', width: pw, height: ph, flex: 'none',
-          borderRadius: ed ? `${u(81)} ${u(81)} 0 0` : u(grunge ? 10 : 21), overflow: 'hidden', background: s.box1,
+          position: 'relative', width: av(frameW), height: av(frameH), flex: 'none',
+          borderRadius: ed ? `${av(81)} ${av(81)} 0 0` : av(grunge ? 10 : 21), overflow: 'hidden', background: s.box1,
         }}>
-          <Photo s={s} avatar initialsSize={Math.round(34 * z)} ink={s.tx} />
+          <Photo s={s} avatar initialsSize={Math.round(faceW * 0.386)} ink={s.tx} />
           <span style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: ring(pop ? u(4) : '1px', grunge || ed || pop ? s.stroke2 : s.ac) }} />
         </div>
         <div style={col(u(4), {
@@ -4944,6 +4951,8 @@ function HeaderV2({ s, menu, render }) {
         })}>
           <span style={distressed(s, {
             width: 'max-content', maxWidth: `calc${measure}`, fontFamily: s.display,
+            // No ems table, no fit: such a name breaks inside the word, as the line below does, rather than leave the card.
+            overflowWrap: s.cardNameEms ? undefined : 'anywhere',
             fontSize: faced(s, s.cardNameEms ? `min(${nameSize}, calc(${measure} / ${s.cardNameEms}))` : nameSize),
             lineHeight: facedLh(s, 1.1), letterSpacing: s.dls, color: pop ? s.bg : s.tx,
             textTransform: grunge || ed || pop ? 'uppercase' : undefined,

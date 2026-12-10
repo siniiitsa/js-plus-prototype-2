@@ -1733,3 +1733,9 @@ Lime's Conventions, with the plan it came from — the running list for the swee
    view arrow** (`#DF262C` on the container's `#9E1F17`) — the lit pin turned out to stand on
    the raster plate, not on the panel, so it was never one of them. Every one of the four is the
    frame's own call and nothing is overridden.
+
+## Addendum, 2026-12-10 — the header’s portrait is much larger than the frame’s
+
+User call: the portrait on the header’s card (`header.avatar`) read too small. It is now 144 x 144 / 144 x 144 / 140 x 140 (from 71 / 87 / 87), the corner radius scaled with it
+and the rings not. The card keeps its width and re-pads: 22 frame px at the head and sides at 1180, 38 at the sides at 768, 14 round with a 14
+gap at 390; the name and line wrap at the content box plus one side padding. See `notes/templates.md`, *The header’s portrait sizes*.

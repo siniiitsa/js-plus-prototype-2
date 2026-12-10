@@ -607,16 +607,24 @@ the crop dialog 160 ms after the click and its `<img>` has not mounted on this m
 it is touched). **`INLINE_OFF`**: `data.js` gained eight rows over the work, the only code outside `EncoreSection.jsx`: `Headliner.3.` and `Backline.3.header.kicker` / `.location` (layout 4) and `Headliner.2.` / `Backline.2.` the same (layout 3), Lattice's reasons, each
 the one failure of that layout's inline probe. The `*.1.` rows (layout 2) are **not written**: layout 2 is out of scope and nothing has measured it.
 
-## The header's portrait sizes (user calls, 2026-12-10; `plans/retro/layout-2.md`, `plans/<template>/layout-2.md` and `layout-4.md`)
+## The header's portrait sizes (user calls, 2026-12-10; `plans/retro/layout-2.md`, `plans/<template>/layout-1.md` … `layout-4.md`)
 
-The artist's portrait (`header.avatar`) is drawn well past the frames' numbers in two layouts, because the frames' read too small. **Layout 2**
-(the face card, `HeaderV1`): Retro 158 / 144 / 140; **Lime, Grunge, Editorial and Pop 144 / 144 / 140**, each keeping its tile's shape (Pop's arch
-144 x 222 / 140 x 216). The four placeholders (Lattice, Paperback, Headliner, Backline) share that arm and keep the frames' numbers (`bigFace`).
+The artist's portrait (`header.avatar`) is drawn well past the frames' numbers in three layouts, because the frames' read too small. **Layout 2**
+(the face card, `HeaderV1`): Retro 158 / 144 / 140; **the other eight templates 144 / 144 / 140**, each keeping its tile's shape (Pop's arch
+144 x 222 / 140 x 216). The four placeholders (Lattice, Paperback, Headliner, Backline) share that arm and take the same numbers.
 At 1180 the text stands beside the portrait, except on Pop, whose stretched stadium keeps the stack with its copy held to 380 frame px (past
 that, a long body meets the curve, which `limits.mjs` does not see: it measures boxes). Tile and text stand 14 apart at every width (Pop's 1180
 stack keeps the frame's 28); at 768 the card also takes 16 sideways and the row's gap is 44. The initials are 0.386 of the tile, as on Retro.
 Grunge's hero grain is tagged `data-underprint` (`Grain`'s `underprint`), because its clipped sheet's box reached the longer body text.
 `TITLE_SITES[...][1]` moved with it (`W` 332, `R`, and `room` as a desktop / tablet / mobile triple).
+**Layout 3 (Framed photo, `HeaderV2`'s card)**, **the eight non-Retro templates: 144 / 144 / 140**, from 71–136. Editorial keeps its arch's
+aspect (144 x 135.5 / 144 x 143 / 140 x 140); the others are square. The corner radius scales with the tile (`av`, from the frame's width), the
+rings do not. **The card does not widen** (user call): the upright 220 re-pads to hold the portrait, 22 frame px at the head and sides at 1180
+(the foot stays 40) and 38 at the sides at 768; the 390 row takes 14 round and a 14 gap. One `pad` drives the padding and the name's `measure`
+(content plus one side pad upright, about 162 / 182; the room beside the portrait plus half the right pad at 390, about 175, from 212). The card
+grows about 58 / 57 / 41 taller (Editorial's seeded one by -13 / 8 / 32, since its name now holds one line at 1180); only the 390 root moves (606 → 647, Editorial 663 → 695; `TITLE_SITES[...][2]` follows, though no fit reads a
+design-2 `R`). Initials are 0.386 of the tile. **A name with no ems table now breaks inside a word** (`overflowWrap: 'anywhere'` while
+`cardNameEms` is undefined: Paperback, Headliner, Backline): the narrower 390 column would have clipped a 12-letter surname.
 **Layout 4 (Stacked, `HeaderV3`)**, **every template and both arms** (Retro's own, and the Lime tree's for
 Lime, Grunge, Editorial, Pop and the four placeholders): **144 wide at the 1180 canvas and 768, 140 at 390**, from 92 / 113 / 116. Each template keeps its own
 shape and aspect: `av(n)` scales the frame's numbers by `target / frame width` (112.6, 113 and 116; Editorial's and Pop's desktop 113), so Retro, Lime and
@@ -630,6 +638,15 @@ overflows, the seal never meets the portrait, every root stays at its floor heig
 0.78 / 0.63 by arm); `photo-probe` writes `header.avatar` with all 140 sample points opening it (its `header.image` WRONG, "dialog frames null", predates
 the change and is identical on the previous code); `inline-probe --cat header --check` PASS at 1440 and 768 on all nine. A header digest of the nine
 templates before and after differs in the 27 layout-4 renders alone; layouts 1, 2, 3, 5 and 6 are byte-identical.
+
+**Layout 3 and the placeholders' layout 2, probed** (2026-12-10): a header digest of the nine templates moves exactly 48 renders (layouts 2 and 6
+of Lattice, Paperback, Headliner and Backline, layout 3 of the eight) and nothing of Retro's; no card copy leaves its card or crosses the
+portrait, glyph box by glyph box against the card's curve, with the seed, copy at the caps, every optional field emptied and a 52-letter name.
+Caps that no longer fit came down: `cardLine` Pop 29 → 28, Backline (which read Pop's) 24; `faceTitle` Lattice 20 → 19, Headliner 29 → 24.
+`faceTitle` stays at the seed's 19 for Lattice and Paperback although 768 measures 18. The seeded title takes one line more on Headliner (768) and Backline (768
+and 390). `limits.mjs header --designs=1,2 --check` fails two `heroCta` rows (Headliner and Lattice, layout 2), as it did before.
+**Left as found:** the placeholders' `TITLE_SITES[...][1]` still states Pop's base size (67 / 51 / 36) where their titles draw at 78–123, so a very
+long surname runs past the title column on layouts 2 and 3; and `FIELDS.header.cardLine.in` names no Headliner, though its card prints the line.
 
 ## The header title's fit (plans/header-fit.md, 2026-11-18)
 

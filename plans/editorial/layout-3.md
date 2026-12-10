@@ -2613,3 +2613,9 @@ other answer is a one-line change. Layouts 1's and 2's notes still stand.)*
    is two typed lines that the demo face sets on three at 118 in the 634 box (BOOK KAI / FOR /
    YOUR EVENT). The page fits the form's head to its widest word in the half column instead —
    70px on three lines at 1440 for the seeded head — and never breaks a word. *(7, 10)*
+
+## Addendum, 2026-12-10 — the header’s portrait is much larger than the frame’s
+
+User call: the portrait on the header’s card (`header.avatar`) read too small. It is now the arch at 144 x 135.5 / 144 x 143 / 140 x 140 (from 111.5 x 105 / 136 x 135 / 96 x 96), the corner radius scaled with it
+and the rings not. The card keeps its width and re-pads: 22 frame px at the head and sides at 1180, 38 at the sides at 768, 14 round with a 14
+gap at 390; the name and line wrap at the content box plus one side padding. See `notes/templates.md`, *The header’s portrait sizes*.
