@@ -1375,6 +1375,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         ink,
         nameInk: grunge && first ? vm.ac : ink,
         ruleInk: retro ? vm.chips[3]?.bg || vm.ac : null,
+        // Retro's layout-4 frame (964:72511) shows no globe before the name: its own is drawn #111111 on the dark
+        // photograph. The hero keeps its seat, so the name stays where the frame has it (JP-251).
+        globe: retro && !first ? 'hidden' : null,
       }
     }
   }

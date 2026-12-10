@@ -902,7 +902,7 @@ const fitBox = (fit, size) => !fit ? null : fit.cut ? {
   whiteSpace: 'normal', textWrap: 'balance',
   maxWidth: `max(calc(${fit.room}), calc(${fit.two} * ${size}))`,
 }
-function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit }) {
+function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit, ghost = false }) {
   if (s.lime || s.pop) {
     // Lime's frame: Label/LG, letterSpacing 0, 13.15 from the globe (× 0.82).
     // Pop's (964:58624 "Frame 176") is the same node in Display/List — 20 ×
@@ -946,9 +946,11 @@ function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit
       </span>
     )
   }
+  // `ghost` (Retro's, JP-251) keeps the mark's seat and does not show it.
+  const mark = logo && <LogoMark s={s} color={color} glyph={glyph} />
   return (
     <span style={row('10px')}>
-      {logo && <LogoMark s={s} color={color} glyph={glyph} />}
+      {ghost ? <span aria-hidden style={{ display: 'flex', visibility: 'hidden' }}>{mark}</span> : mark}
       <span style={s.retro
         ? labelStyle(s, fitName(fit, s.labelMd), { color: color || s.tx, ...fitBox(fit, fitName(fit, s.labelMd)) })
         : {
@@ -2168,8 +2170,8 @@ function DeskBar({ s, bar, pill, glass, label = 'Section links' }) {
       {glass && <GlassLayer radius={corner} blur={18} />}
       <div style={row('16px', { flex: '0 1 auto', minWidth: 0, ...over })}>
         {own ? <OwnMark s={s} bar={bar} ink={bar.nameInk} /> : (
-          <Wordmark s={s} logo glyph={bar.glyph} color={bar.nameInk} fit={bar.fit}
-                    size={lime ? bar.nameSize : undefined} clean={s.grunge && s.v3} />
+          <Wordmark s={s} logo={bar.globe !== 'none'} ghost={bar.globe === 'hidden'} glyph={bar.glyph} color={bar.nameInk}
+                    fit={bar.fit} size={lime ? bar.nameSize : undefined} clean={s.grunge && s.v3} />
         )}
         {/* Retro's rule; the newer four's `rule` is Lattice's number, drawn by its wordmark. */}
         {!own && bar.rule && <span aria-hidden style={{ height: '2px', flex: 'none', width: bar.rule, background: bar.ruleInk }} />}
@@ -39862,7 +39864,9 @@ export function StuckBar({ s, menu: host, maxH }) {
             {s.v4 ? <HeaderV4Bar s={s} menu={menu} label={PIN_NAV} />
               : s.v5 ? <HeaderV5Bar s={s} menu={menu} label={PIN_NAV} />
                 // The capsule paints the ground, so the desktop bar paints none of its own.
-                : s.navBar?.inline ? <DeskBar s={s} bar={{ ...s.navBar, fill: null }} pill={navBarPill(s)} label={PIN_NAV} />
+                // A globe the hero only holds a seat for (`globe`) has no seat on the capsule.
+                : s.navBar?.inline ? <DeskBar s={s} bar={{ ...s.navBar, fill: null, globe: s.navBar.globe && 'none' }}
+                                              pill={navBarPill(s)} label={PIN_NAV} />
                   : <NavBar s={s} menu={menu} colour={t.ink} pill={navBarPill(s)} />}
           </div>
         </div>

@@ -31,7 +31,7 @@ the code on 2026-12-10. Base: `origin/main` (`acf757c`, PR #112 merged). Branch:
 | Ticket | Cause | Verdict | Status |
 |---|---|---|---|
 | JP-252 | `PinnedNav` sets `scroll-padding-top` on the scroll port. The bar's own links sit inside that band and, being sticky, never leave it, so Chrome re-centres on each focus | Bug. Reproduced in the app with real Tab presses (1000 → 600 → 200 → 0, published tab and Preview) | done (2026-12-10) |
-| JP-251 | `DeskBar` draws `Wordmark logo` at layouts 1 and 4 | Bug. Frame `964:72511` does hold the globe (`Group 6`), in `#111111` on the dark photograph (recorded in `plans/retro/layout-4.md`), so it cannot be seen; its seat stays and the name starts at x≈93 | open |
+| JP-251 | `DeskBar` draws `Wordmark logo` at layouts 1 and 4 | Bug. Frame `964:72511` does hold the globe (`Group 6`), in `#111111` on the dark photograph (recorded in `plans/retro/layout-4.md`), so it cannot be seen; its seat stays and the name starts at x≈93 | done (2026-12-10). Name and rule did not move: the build has the name at x=97.5 (its globe and gap are drawn larger than the frame's), left so |
 | JP-250 | `NavLinks` switches to the burger on `s.mob` only (`EncoreSection.jsx` ~1262) | Bug (user call, 2026-12-10), reversing the 2026-12-09 sign-off of the wrapped bars **for tablet only** | open |
 
 ## Calls (2026-12-10)
