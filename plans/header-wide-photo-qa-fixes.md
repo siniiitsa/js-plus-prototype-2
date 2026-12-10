@@ -44,8 +44,8 @@ were read off the code on 2026-12-10, **none reproduced yet**. Base: `origin/mai
 | JP-255 | Grunge's `Grain` in `HeaderV2` is a fixed `u(1400)` box on a card that grows by `s.surplus` each side | Fix | fixed, session 1 (2026-12-10) |
 | JP-256 | The dot layer is `backgroundSize: 100% 100%` over the whole window (`LatticeHero`; the bio's `s.bioDots` the same shape) | Fix. Older than the feature, but cheap | fixed, session 1: a plain `repeat-x` (flipped copies doubled dots on both seams). Testimonials below |
 | JP-257 | `WideBackdrop` reaches three stage widths (~4300 px) | Fix. 5120-wide screens exist, and stretching the mirrors costs no extra copy of the photo | fixed, session 1 (checked to 5120) |
-| JP-253 | The mirrors and the underlay are darkened to a flat .6 | Decide on renders (session 1). .6 was the user's call, but only flat levels were compared, not a gradual ramp | |
-| JP-259 | Perhaps the .6 underlay under the 9 % feather, perhaps the photo's own content | Measure first; JP-253's change would probably cover it. Otherwise accept: no hard line, 1 seam of 9 | |
+| JP-253 | The mirrors and the underlay are darkened to a flat .6 | Decide on renders (session 1). .6 was the user's call, but only flat levels were compared, not a gradual ramp | candidate rendered, session 1; the user's call below |
+| JP-259 | Perhaps the .6 underlay under the 9 % feather, perhaps the photo's own content | Measure first; JP-253's change would probably cover it. Otherwise accept: no hard line, 1 seam of 9 | measured, session 1: mostly the darkening (below) |
 | JP-254 | Upload-dependent contrast; not from this feature | Leave. A possible follow-up: a head shade behind Retro's capsule-less bar, for uploads only | left |
 | JP-258 | Four `<img>` of one data URI | Leave: the user's call of 2026-12-10 on the same numbers (`header-wide-photo.md`, Phase 6) | left |
 
@@ -91,3 +91,28 @@ One session per row; git and this file are the memory.
   seam. JP-257: Pop L1 at 4400 and 5120, no flat band, no horizontal scrollbar.
 - If `WideBackdrop`'s markup changes: `photo-probe --check / --blank / --drop` (layouts 3 and 4 need a scratchpad copy with a
   700 ms wait) and `npx vite build`.
+
+## Session 1 (2026-12-10)
+
+JP-255, JP-256 and JP-257 reproduced as filed and are fixed, one commit each; none of the three causes differed. No
+`index.html` refresh, no push.
+
+**Proof.** Preview, all 38 template x header-layout pages at 1440 / 1920 / 2560 / 3440 / 4400 / 5120, header and bio
+`outerHTML` (data URIs elided) against `origin/main`: 1440 identical on all 38; 1920 to 3440 differ only on Grunge L3 (the
+grain) and Lattice L1 (the dots); 4400 and 5120 also differ on the 25 strip pages, by the mirrors' `transform` alone. No
+mirrored render is short of the hero's edges or has moved off the stage, and none scrolls sideways. `digest.mjs`, all nine
+themes at three widths: 1296 renders, 0 differ. `vite build` passes. Real published tab: Grunge L3 grain and Lattice L1 dots at
+600 / 1000 / 1179 / 1440 / 2560, Pop L1 width at 4400 / 5120. `photo-probe` not run: the canvas markup is unchanged.
+
+- **JP-255.** The other Grunge sections have no such layer: every full-width grain reaches both window edges on all four
+  layouts at 2560. Seen, not changed: on tablet the frame's own box (20 down, 964 tall in a 1004 card) leaves thin strips with
+  no grain at the card's head and foot.
+- **JP-256.** Plain repeat against flipped copies, rendered at 2560: at real strength the repeat's row step (up to about
+  15 px at each stage edge) did not read, and the flipped copies' doubled dots did.
+- **JP-259.** Editorial L3, 2560, mean luminance of three row bands against the right stage edge (x 1975): today about 13 at
+  the seam, 19 inside (-100), 19 outside (+96). With the candidate: 17.4, 21.5, 24.7. The unfeathered photograph is brighter
+  at its edge (about 30), so the trough is the darkened blurred copies, not the picture's content. The ramp mostly covers it.
+- **JP-253 candidate** (DOM injection, not in the tree): underlay brightness 1; each mirror brightness 1 under a black
+  gradient from 0 at the seam to alpha `1 - brightness` (.4, Paperback .15) at 260 layout px. Rendered at 2560 against today
+  on Retro L1, Lime L4 and Backline L1 (near-white upload) and the Editorial L3 seed: softer on the three uploads, nearly
+  the same on the seed. If built, the gradient sits inside the mirror's box, so past 4100 it stretches with JP-257.
