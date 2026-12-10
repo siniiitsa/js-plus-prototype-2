@@ -1,7 +1,7 @@
 # Wide header photograph: QA fixes (JP-253 … JP-259)
 
 QA's pass over the wide-window header work ([`header-wide-photo.md`](./header-wide-photo.md), windows past 1440). All causes
-were read off the code on 2026-12-10, **none reproduced yet**. Base: `origin/main` (PR #113 merged). Branch:
+were read off the code on 2026-12-10, before any was reproduced. Base: `origin/main` (PR #113 merged). Branch:
 `header-wide-qa-fixes`.
 
 ## The batch, as filed
@@ -43,14 +43,13 @@ were read off the code on 2026-12-10, **none reproduced yet**. Base: `origin/mai
 |---|---|---|---|
 | JP-255 | Grunge's `Grain` in `HeaderV2` is a fixed `u(1400)` box on a card that grows by `s.surplus` each side | Fix | fixed, session 1 (2026-12-10) |
 | JP-256 | The dot layer is `backgroundSize: 100% 100%` over the whole window (`LatticeHero`; the bio's `s.bioDots` the same shape) | Fix. Older than the feature, but cheap | fixed, session 1: a plain `repeat-x` (flipped copies doubled dots on both seams). Testimonials below |
-| JP-257 | `WideBackdrop` reaches three stage widths (~4300 px) | Fix. 5120-wide screens exist, and stretching the mirrors costs no extra copy of the photo | fixed, session 1 (checked to 5120) |
-| JP-253 | The mirrors and the underlay are darkened to a flat .6 | Decide on renders (session 1). .6 was the user's call, but only flat levels were compared, not a gradual ramp | candidate rendered, session 1; the user's call below |
-| JP-259 | Perhaps the .6 underlay under the 9 % feather, perhaps the photo's own content | Measure first; JP-253's change would probably cover it. Otherwise accept: no hard line, 1 seam of 9 | measured, session 1: the ramp lifts the seam but a dip stays (below) |
+| JP-257 | `WideBackdrop` reaches three stage widths (~4300 px) | Fix. 5120-wide screens exist, and stretching the mirrors costs no extra copy of the photo | fixed, session 1; its left-seam hairline fixed, session 2 |
+| JP-253 | The mirrors and the underlay are darkened to a flat .6 | Decide on renders (session 1). .6 was the user's call, but only flat levels were compared, not a gradual ramp | fixed, session 2: the ramp (user call, 2026-12-10) |
+| JP-259 | Perhaps the .6 underlay under the 9 % feather, perhaps the photo's own content | Measure first; JP-253's change would probably cover it. Otherwise accept: no hard line, 1 seam of 9 | accepted: the ramp softens the dip, which stays (session 2) |
 | JP-254 | Upload-dependent contrast; not from this feature | Leave. A possible follow-up: a head shade behind Retro's capsule-less bar, for uploads only | left |
 | JP-258 | Four `<img>` of one data URI | Leave: the user's call of 2026-12-10 on the same numbers (`header-wide-photo.md`, Phase 6) | left |
 
-**Seen in session 1, not fixed:** Lattice's testimonials have a third dot field (`latticeTestiDots`, `backgroundSize: 100% …`) that stretches
-with the window the same way (598.6px tall at a 2550-wide root). The same three-line gate would hold its pitch; it needs the user's yes.
+**Also seen in session 1:** Lattice's testimonials have a third dot field (`latticeTestiDots`) that stretched with the window the same way. Fixed in session 2 (user call).
 
 ## Fixes (all in `source/src/builder/EncoreSection.jsx`)
 
@@ -65,7 +64,7 @@ byte-identical. A changed string such as `calc(1148px + 0px)` would break that p
   a render, and take the one with no visible seam.
 - **JP-257**, `WideBackdrop`'s `mirror(side)`: `k = max(1, surplus / 1100)`; when `k > 1`, `scaleX(k)` with
   `transformOrigin: side`. The seam column stays exact, no new `<img>`, nothing changes up to about a 4100 window.
-- **JP-253 / JP-259 candidate** (only if approved): the underlay under the sharp layer at brightness 1, and each mirror's
+- **JP-253 / JP-259** (approved, session 2): the underlay under the sharp layer at brightness 1, and each mirror's
   darkening ramping from none at the seam to today's level further out (a gradient overlay, no extra copy; Paperback ends at
   .85).
 
@@ -118,3 +117,19 @@ themes at three widths: 1296 renders, 0 differ. `vite build` passes. Real publis
   gradient from 0 at the seam to alpha `1 - brightness` (.4, Paperback .15) at 260 layout px. Rendered at 2560 against today
   on Retro L1, Lime L4 and Backline L1 (near-white upload) and the Editorial L3 seed: softer on the three uploads, nearly
   the same on the seed. If built, the gradient sits inside the mirror's box, so past 4100 it stretches with JP-257.
+
+## Session 2 (2026-12-10)
+
+User calls: **JP-253 ramp**, and **fix the testimonials' dot field too**. Three commits, one each for JP-253, JP-257 and JP-256.
+
+- **JP-253.** `WideBackdrop`: underlay and mirrors at full brightness, each mirror under a black gradient from 0 at the seam to alpha `1 - brightness` at 260 layout px (`WIDE_RAMP`). No extra copy of the photo. Further than the ramp from the
+  seam the render matches the old one (largest pixel difference 1 of 255, 3 on Paperback), and the photo's middle is unchanged.
+- **JP-257, found while checking the ramp.** Past about 4100 the scaled mirror met the stage with a dark column at the **left** seam at some widths (4400, 4555, 4777, 5120; none at 4210, 5000, 5333): down to 22 of 255 on a 2x screen before
+  the ramp, 36 with it. The right seam never showed it. A stretched mirror now reaches 1px under the underlay; at 15 widths from 1500 to 5333, 1x and 2x, no seam column differs from its neighbours by more than 0.7 (Pop 1, Lattice 1, Backline 1,
+  Retro 3). Session 1 checked JP-257 for coverage and overflow, not for the seam column.
+- **JP-256 (testimonials).** The same gate as the other two fields, with `repeat` (this one tiles both ways). At each stage edge the rows step slightly, as on the hero and bio.
+- **JP-259, on the build** (Editorial L3, 2560, mean of three row bands): seam 13.0 to 17.7, inside (-100) 18.1 to 20.0, outside (+96) 18.7 to 24.7.
+
+**Proof.** Preview, all 38 pages at 1440 / 1920 / 2560 / 3440 / 4400 / 5120, `#header`, `#bio` and `#testimonials` `outerHTML` against the session's start: 1440 identical on all 38; above it only the 25 strip headers and Lattice 1's
+testimonials differ. `digest.mjs`, nine themes at three widths against a copy of the start: 1296 renders, 0 differ (after normalising the dev server's port in `url()` values). `vite build` passes. `photo-probe` not run: the canvas never mounts
+the backdrop. **A trap:** three probe pages in parallel once left both Lattice 1 and 2 with no surplus at all (a background tab's missed resize); the Lattice pages were re-run one at a time.
