@@ -242,6 +242,11 @@ input::placeholder, textarea::placeholder { color: inherit; opacity: var(--ph, .
 }
 .pin-in { animation: pinIn .2s ease-out; }
 
+/* The pinned bar's own controls cancel the scroll port's `scroll-padding-top`, which is that bar's height: they stand
+   inside the padded band and, being sticky, never leave it, so the browser would scroll the page on each focus (JP-252).
+   `--pin-h` is `PinnedNav`'s, in the page's own px. */
+[data-pin-face] * { scroll-margin-top: calc(-1 * var(--pin-h, 0px)); scroll-margin-bottom: var(--pin-h, 0px); }
+
 @media (prefers-reduced-motion: reduce) {
   .seal-spin { animation: none !important; }
   .pin-in { animation: none; }

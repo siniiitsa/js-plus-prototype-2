@@ -30,7 +30,7 @@ the code on 2026-12-10. Base: `origin/main` (`acf757c`, PR #112 merged). Branch:
 
 | Ticket | Cause | Verdict | Status |
 |---|---|---|---|
-| JP-252 | `PinnedNav` sets `scroll-padding-top` on the scroll port. The bar's own links sit inside that band and, being sticky, never leave it, so Chrome re-centres on each focus | Bug. Reproduced in a blank-page model of the bar (1000 → 549 on one Tab), not yet in the app | open |
+| JP-252 | `PinnedNav` sets `scroll-padding-top` on the scroll port. The bar's own links sit inside that band and, being sticky, never leave it, so Chrome re-centres on each focus | Bug. Reproduced in the app with real Tab presses (1000 → 600 → 200 → 0, published tab and Preview) | done (2026-12-10) |
 | JP-251 | `DeskBar` draws `Wordmark logo` at layouts 1 and 4 | Bug. Frame `964:72511` does hold the globe (`Group 6`), in `#111111` on the dark photograph (recorded in `plans/retro/layout-4.md`), so it cannot be seen; its seat stays and the name starts at x≈93 | open |
 | JP-250 | `NavLinks` switches to the burger on `s.mob` only (`EncoreSection.jsx` ~1262) | Bug (user call, 2026-12-10), reversing the 2026-12-09 sign-off of the wrapped bars **for tablet only** | open |
 
@@ -41,12 +41,11 @@ the code on 2026-12-10. Base: `origin/main` (`acf757c`, PR #112 merged). Branch:
 - **Desktop stays** (user): layout 5's two-row pinned bar at 1440 (117px) is not part of this round.
 - **JP-251's pinned bar** (mine, for sign-off): no globe and no seat for it. It has no frame, and a 37px blank at the head of
   a capsule would read as a fault.
-- **Open, for the user (JP-252): the Tab after the pinned bar's last control.** The pinned bar is the page's first node, so
-  Tab goes on to the hero's bar at the top and the page scrolls there. On a burger bar (390; the newer fit-less cases; 768)
-  that is the **third** Tab: burger, Book Now, then the hero's burger, which reads like QA's third symptom. This is read off
-  the DOM order, **not measured**: session 1 measures it. The choice is to accept it as ordinary document order and say so
-  to QA, or to handle focus by hand (taking the hero's bar out of the Tab order alone would only move the jump to the next
-  control down the page).
+- **The Tab after the pinned bar's last control is accepted** (user, 2026-12-10). The pinned bar is the page's first node, so
+  Tab goes on to the hero's bar at the top and the page scrolls there. Measured: on a burger bar (390, 768) that is the
+  **third** Tab (burger, Book Now, the hero's burger, `scrollY` 0, the pinned bar hidden), and it happens after the pinned
+  drop-down's last link and after the desktop bar's last control too. Ordinary document order: say so to QA; no focus is
+  moved by hand.
 
 ## Fixes
 
