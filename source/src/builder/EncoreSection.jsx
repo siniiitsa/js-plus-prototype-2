@@ -2504,9 +2504,14 @@ function LatticeHero({ s, menu }) {
           : <Photo s={s} backdrop style={{ objectPosition: (s.narrow && s.imagePos) || undefined }} />}
       </div>
       <div aria-hidden style={{ position: 'absolute', inset: 0, background: SCRIM.lattice, pointerEvents: 'none' }} />
+      {/* The field is the frame's own width. Past it, stretched to the window, its dots grew and thinned (JP-256): the tile
+          keeps the stage's width, `s.surplus` in from the left, and repeats outward. */}
       <div aria-hidden style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        backgroundImage: `url("${s.dotField}")`, backgroundSize: '100% 100%',
+        backgroundImage: `url("${s.dotField}")`,
+        ...(parseFloat(s.surplus) > 0
+          ? { backgroundSize: `calc(100% - 2 * ${s.surplus}) 100%`, backgroundPosition: `${s.surplus} 0`, backgroundRepeat: 'repeat-x' }
+          : { backgroundSize: '100% 100%' }),
       }} />
 
       {/* the bar (JP-237 · JP-238): `LatticeBar`. */}
@@ -39991,9 +39996,11 @@ export default function EncoreSection({ s }) {
       position: 'relative', overflowX: popClip || popFootClip ? 'clip' : undefined, overflowY: popFootClip ? 'clip' : undefined,
       // Lattice's layout-1 bio hangs its dot field off the root's foot as the root's own
       // background, under everything and in no node of its own (LatticeBio).
+      // Past the frame's width it keeps its own pitch and repeats, as the hero's does (JP-256).
       ...(s.bi && s.v0 && s.lattice && s.bioDots && {
-        backgroundImage: `url("${s.bioDots.uri}")`, backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'left bottom', backgroundSize: `100% ${s.bioDots.h}px`,
+        backgroundImage: `url("${s.bioDots.uri}")`, backgroundRepeat: parseFloat(s.surplus) > 0 ? 'repeat-x' : 'no-repeat',
+        backgroundPosition: parseFloat(s.surplus) > 0 ? `left ${s.surplus} bottom` : 'left bottom',
+        backgroundSize: `${parseFloat(s.surplus) > 0 ? `calc(100% - 2 * ${s.surplus})` : '100%'} ${s.bioDots.h}px`,
       }),
       // Lattice's layout-1 media stands on a teal glow (the frames' one radial gradient, the same
       // 42% x 38.5% ellipse at 85% / 60% of the section at all three widths), the root's own.

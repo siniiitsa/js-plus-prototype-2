@@ -42,12 +42,15 @@ were read off the code on 2026-12-10, **none reproduced yet**. Base: `origin/mai
 | Ticket | Cause | Verdict | Status |
 |---|---|---|---|
 | JP-255 | Grunge's `Grain` in `HeaderV2` is a fixed `u(1400)` box on a card that grows by `s.surplus` each side | Fix | fixed, session 1 (2026-12-10) |
-| JP-256 | The dot layer is `backgroundSize: 100% 100%` over the whole window (`LatticeHero`; the bio's `s.bioDots` the same shape) | Fix. Older than the feature, but cheap | |
+| JP-256 | The dot layer is `backgroundSize: 100% 100%` over the whole window (`LatticeHero`; the bio's `s.bioDots` the same shape) | Fix. Older than the feature, but cheap | fixed, session 1: a plain `repeat-x` (flipped copies doubled dots on both seams). Testimonials below |
 | JP-257 | `WideBackdrop` reaches three stage widths (~4300 px) | Fix. 5120-wide screens exist, and stretching the mirrors costs no extra copy of the photo | |
 | JP-253 | The mirrors and the underlay are darkened to a flat .6 | Decide on renders (session 1). .6 was the user's call, but only flat levels were compared, not a gradual ramp | |
 | JP-259 | Perhaps the .6 underlay under the 9 % feather, perhaps the photo's own content | Measure first; JP-253's change would probably cover it. Otherwise accept: no hard line, 1 seam of 9 | |
 | JP-254 | Upload-dependent contrast; not from this feature | Leave. A possible follow-up: a head shade behind Retro's capsule-less bar, for uploads only | left |
 | JP-258 | Four `<img>` of one data URI | Leave: the user's call of 2026-12-10 on the same numbers (`header-wide-photo.md`, Phase 6) | left |
+
+**Seen in session 1, not fixed:** Lattice's testimonials have a third dot field (`latticeTestiDots`, `backgroundSize: 100% …`) that stretches
+with the window the same way (598.6px tall at a 2550-wide root). The same three-line gate would hold its pitch; it needs the user's yes.
 
 ## Fixes (all in `source/src/builder/EncoreSection.jsx`)
 
