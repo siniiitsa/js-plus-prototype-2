@@ -1,0 +1,90 @@
+# Wide header photograph: QA fixes (JP-253 … JP-259)
+
+QA's pass over the wide-window header work ([`header-wide-photo.md`](./header-wide-photo.md), windows past 1440). All causes
+were read off the code on 2026-12-10, **none reproduced yet**. Base: `origin/main` (PR #113 merged). Branch:
+`header-wide-qa-fixes`.
+
+## The batch, as filed
+
+(Translated from the tester's Ukrainian. All seven are Low, proposed.)
+
+> **JP-253** · A light uploaded photo reads as a bright panel in the middle, between darker sides. Retro, Full photo; upload
+> a near-white landscape; publish, open at 2560. Actual: the sharp 1440-wide photo glows as its own panel between sides
+> darkened to 0.6; the transition is soft but the boundary shows. Expected: the brief asks for "no hard vertical line or
+> dark band"; the developer listed this effect as known and accepted. Seen: Retro L1, Lime L4, Backline L1 (strongest),
+> softer on Paperback L3 (0.85).
+
+> **JP-254** · Light navigation and name are hardly readable on a light photo (so before the feature too). Same steps, open
+> at 1440. Actual: Retro L1's nav links and KAI MERCER are white on near-white; Lime L4 at 2560 sets a pale lime name on a
+> light photo. Expected: header text reads on any uploaded photo. Other templates not checked. Same at 1440.
+
+> **JP-255** · Grunge L3: the grain ends in a vertical edge on a wide card. Grunge, Framed photo; publish, open at 2560.
+> Actual: the grain covers 1148 layout px from the card's left, then stops, about mid-window. Expected: grain over the whole
+> card. Seen above 1440. (The developer's notes say the card has the same edge without the feature; not checked by QA.)
+
+> **JP-256** · Lattice L1: the dot field stretches with the window. Full photo; publish, open at 1440 and 2560. Actual: at
+> 2560 the dots are sparser and bigger (the field is stretched to 100% of the width). Expected: the same pitch at any width.
+> (Noted as older behaviour.)
+
+> **JP-257** · Past ~4300 px, flat bands at the header's edges. Pop, Full photo; publish, open at 4400. Actual: black bands
+> with no photo at both edges. Expected: the side copies fill to the edges. Seen on Pop L1; others not checked above 3440.
+
+> **JP-258** · Past 1440 an uploaded photo is on the published page 4 times. Retro, Full photo; upload 3.26 MB (3240×2430);
+> publish, open at 1440 then 2560. Actual: its data: URL is in the DOM once at 1440 (9.62 MB of markup), 4 times at 2560
+> (17.90 MB). Expected: once, with the copies referring to it. No slowness or fault seen; slow devices not checked.
+
+> **JP-259** · A dark seed photo: a slight darker trough by the seam. Editorial, Framed photo; publish, open at 2560, right
+> seam (x 1980) at full size. Actual: a band in the feather darker than both sides (about 12 against 22 of 255); no hard
+> line. Expected: no dark band where the sharp photo meets the sides. 9 of 54 seams viewed; clear only here.
+
+## Triage
+
+| Ticket | Cause | Verdict | Status |
+|---|---|---|---|
+| JP-255 | Grunge's `Grain` in `HeaderV2` is a fixed `u(1400)` box on a card that grows by `s.surplus` each side | Fix | |
+| JP-256 | The dot layer is `backgroundSize: 100% 100%` over the whole window (`LatticeHero`; the bio's `s.bioDots` the same shape) | Fix. Older than the feature, but cheap | |
+| JP-257 | `WideBackdrop` reaches three stage widths (~4300 px) | Fix. 5120-wide screens exist, and stretching the mirrors costs no extra copy of the photo | |
+| JP-253 | The mirrors and the underlay are darkened to a flat .6 | Decide on renders (session 1). .6 was the user's call, but only flat levels were compared, not a gradual ramp | |
+| JP-259 | Perhaps the .6 underlay under the 9 % feather, perhaps the photo's own content | Measure first; JP-253's change would probably cover it. Otherwise accept: no hard line, 1 seam of 9 | |
+| JP-254 | Upload-dependent contrast; not from this feature | Leave. A possible follow-up: a head shade behind Retro's capsule-less bar, for uploads only | left |
+| JP-258 | Four `<img>` of one data URI | Leave: the user's call of 2026-12-10 on the same numbers (`header-wide-photo.md`, Phase 6) | left |
+
+## Fixes (all in `source/src/builder/EncoreSection.jsx`)
+
+Every change is gated on `parseFloat(s.surplus) > 0`, with no new style keys otherwise, so the canvas and 1440 stay
+byte-identical. A changed string such as `calc(1148px + 0px)` would break that proof.
+
+- **JP-255**, `HeaderV2`'s Grunge `Grain`: width `u(grain[1])` becomes `calc(u(grain[1]) + 2 * s.surplus)`. This also
+  covers tablet-width windows (800–1179), where the card grows too. Spot-check Grunge's body sections at 2560 for the same
+  defect and report it, without widening the fix unasked.
+- **JP-256**, `LatticeHero`'s dot layer and the bio's `s.bioDots` background: keep the stage width's pitch (`s.surplus` in
+  from each side) and continue it outward. The field is not periodic, so judge a plain `repeat-x` against flipped copies on
+  a render, and take the one with no visible seam.
+- **JP-257**, `WideBackdrop`'s `mirror(side)`: `k = max(1, surplus / 1100)`; when `k > 1`, `scaleX(k)` with
+  `transformOrigin: side`. The seam column stays exact, no new `<img>`, nothing changes up to about a 4100 window.
+- **JP-253 / JP-259 candidate** (only if approved): the underlay under the sharp layer at brightness 1, and each mirror's
+  darkening ramping from none at the seam to today's level further out (a gradient overlay, no extra copy; Paperback ends at
+  .85).
+
+## Sessions
+
+One session per row; git and this file are the memory.
+
+1. Branch, commit this plan; JP-255, JP-256, JP-257, one commit each (reproduce first, correct the triage if the cause
+   differs); measure JP-259 (luminance at x≈1980, Editorial L3, 2560); render the JP-253 candidate beside today's on a
+   near-white upload (Retro L1, Lime L4, Backline L1) and on the Editorial L3 seed; ask one question: ramp or keep. No
+   `index.html` refresh, no push.
+2. The ramp if approved; `notes/templates.md`, *The wide-window header photograph* (its "Seen, not changed" grain line, the
+   stretched-dots line, the ~4300 reach); `npm run build:standalone` and copy `index.html` and `published.html` to the root;
+   QA replies in Ukrainian for all seven.
+
+## Verification
+
+- `node scripts/digest.mjs` before and after for the templates touched: 0 differ.
+- Preview sweep at 1440 / 1920 / 2560 / 3440: header `outerHTML` unchanged at 1440. Reuse `sweep.mjs` from
+  `/private/tmp/claude-501/s/339760918499/scratchpad/` (not durable; else rebuild it in the session's scratchpad, never in
+  `source/scripts/`).
+- JP-255: Grunge L3 at 1000, 2560, 3440, no edge. JP-256: Lattice L1 hero and bio at 1440 against 2560, same pitch, no
+  seam. JP-257: Pop L1 at 4400 and 5120, no flat band, no horizontal scrollbar.
+- If `WideBackdrop`'s markup changes: `photo-probe --check / --blank / --drop` (layouts 3 and 4 need a scratchpad copy with a
+  700 ms wait) and `npx vite build`.
