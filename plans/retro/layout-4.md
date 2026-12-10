@@ -423,6 +423,9 @@ Learned on the header (section 1):
   the frame sets #111111 (invisible on the photograph either way), and the rule in `T.tags[3]`
   against the frame's `sem/box/1`. Both were HeaderV0's calls, so taking them keeps one nav on
   the page rather than two that disagree.
+  **Reversed for the globe (JP-251, 2026-12-10):** a cream globe is not invisible on the photograph, and QA saw one the
+  frame (`964:72511`) does not show. At desktop the hero's bar holds the globe's seat and draws nothing in it, and the
+  pinned bar has neither globe nor seat (`vm.navBar.globe`; `plans/sticky-nav-qa-fixes.md`).
 - **`BookPill`'s automatic scale draws 20px type at 768 and needs `size` at every width — fourth
   sighting.** The events map, the booking calendar and the testimonials all wrote this down; here
   the 390 master adds a wrinkle, stating a **raw** 14.238 rather than that width's own

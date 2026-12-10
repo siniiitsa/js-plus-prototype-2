@@ -94,7 +94,7 @@ another `notes/` file.
   Label/SM where Grunge's are Label/MD, against 684; Pop's layout 2 takes it too, in `titanEms` × 0.98, against **656**, the frame's bar, inset 26 inside the 708 spread, and its layout 3 against layout 3's 684, Editorial's layout-3 bar box for box). It is set at tablet only — desktop never reads it and always draws
   the links — and is undefined, so the burger, at 390, on an empty nav and in layouts 1 and 4;
   layouts 5 and 6 draw `NavLinks`, which
-  keeps the (wrapping) link row at 768 and collapses only at 390 (measured in JP-033's digest).
+  collapses to the burger below desktop (JP-250, 2026-12-10; before it the link row wrapped at 768).
   The harness takes `&nav=<n>` to shorten the page and walk the flip.
 - **At desktop, layout 1's capsule gives the name away before the links** (JP-091, user call,
   2026-10-01, reversing "below the floor it wraps"). Under Lime, Grunge, Editorial and Pop the links
@@ -288,6 +288,17 @@ phases 3 and 4, *My calls*, still awaiting sign-off).
 - **The menu does not mount while the bar draws links.** `HeaderRoot` mounts no `MenuPanel` while any bar is inline; the burger
   and its panel are the narrow bar's and the fallback's. A menu left open at 768 is gone when the window goes back to desktop.
 
+- **Retro's layouts 5 and 6 draw their links at desktop alone** (JP-250, user call, 2026-12-10, reversing the 2026-12-09
+  sign-off of the wrapped bars **for tablet only**). Nine links took two or three rows at 768–1179 and made a pinned bar of
+  147px (layout 5) and 116px (layout 6). `NavLinks` now returns `NavMenu` on `s.narrow`, not `s.mob`: layout 5's bar is burger,
+  name, Listen, Book Now; layout 6's is name, burger, Book Now (it has never drawn a Listen). The hero opens `NavMenu`'s fixed
+  panel and the pinned bar its drop-down, as at 390, and the tablet canvas changes with them. Layout 5's two-row desktop bar
+  stays, by the same call.
+- **No globe on Retro's layout 4** (JP-251, 2026-12-10). Frame `964:72511` holds one in `#111111` on the dark photograph,
+  so none shows (`plans/retro/layout-4.md`). `vm.navBar.globe` is `'hidden'` there alone: `DeskBar` passes `ghost` to
+  `Wordmark`, which keeps the mark's seat with `visibility: hidden`, so the name and rule stay where the frame has them.
+  `StuckBar` turns it into `'none'`, no mark and no seat. Layout 1's frame draws its globe, and keeps it.
+
 ### The pinned bar
 
 - **`StuckBar`** (exported from `EncoreSection.jsx`; `PinnedOwnRow`, `PinnedCentred`, `pinCapsuleBox`, `pinDismisses`, the heroes'
@@ -301,15 +312,16 @@ phases 3 and 4, *My calls*, still awaiting sign-off).
   it a desktop-to-narrow resize restyled the sections in place and Pop's layout-4 calendar came out 66px taller at 390).
 - **The sentinel** is `HeaderRoot`'s `data-pin-sentinel` (`PIN_AFTER`, `s.live` only, including Retro's layouts 5 and 6): a
   zero-height relative box with an absolute child as tall as the hero's bar's foot. Its heights are a measured table, not read off
-  the bar: with the seeds the bar appears 1–52px after the hero's has left (median 12); Retro's 5 and 6 wrap with the content, so
-  there it can be early or late. It does not change any header element's top or height.
+  the bar: with the seeds the bar appears 1–52px after the hero's has left (median 12); Retro's 5 and 6 wrap with the content
+  (at desktop, and at 390 under a long name), so there it can be early or late. Their tablet figure is the burger bar's (122
+  measured, 132 written, JP-250). It does not change any header element's top or height.
 - **The observer** comes from the sentinel's own window (`ownerDocument.defaultView`), not the builder's: the published tab is a
   popup. **It re-subscribes each time the page renders** (`[s]`); subscribing on mount alone left it watching a detached sentinel
   after republishing Retro's 5 or 6, or switching theme away and back. A hidden builder tab needs neither `flushSync` nor a DOM
   toggle (measured, 5.5 minutes hidden, Chrome for Testing).
 - **Hidden state:** `visibility: hidden` and `inert`; shown it fades and slides in (`.pin-in`, `index.css`, off under reduced
   motion). Its `<nav>` is labelled `Pinned section links`. Keyboard users reach it only by tabbing back to the start of the page.
-- **Each width mirrors the hero bar** (Retro 5 and 6 keep inline links at 768; Retro's layout 5 pins two rows, 117px at 1440).
+- **Each width mirrors the hero bar** (Retro's layout 5 pins two rows, 117px, at 1440; below desktop 5 and 6 pin a burger bar).
   Looks (`vm.stuck`): layouts 1 and 4 the floating capsule, solid with a soft shadow (Retro takes the menu's dark; Pop drops the
   glass); layouts 2 and 3 a full-width solid band in the section's ground, hairline and shadow below, the same capsule, name and pill;
   the newer four's layout 1 their own bar row on a solid band. Where there is a burger the drop-down is absolute under the bar, a
@@ -334,6 +346,16 @@ under the bar, and `PreviewOverlay`'s open-on-section subtracts the scroller's `
 boxes (the A–Z rail, both bodies; the form's layout-2 and layout-3 cards) and `arrangeRows` at the composed cell (dormant). It is a
 custom property, not a vm key, because the bar's height is measured and a vm key would rebuild the page's view-models on every font
 arrival or resize; with no header it falls back to 0. The capsule's 8px top inset counts, so the padding is the capsule's foot.
+
+**The bar's own controls cancel that padding** (JP-252, 2026-12-10). They stand inside the padded band and, being sticky, never
+leave it, so Chrome re-centred the page on every Tab (`scrollY` 1000 → 600 → 200 → 0, published tab and Preview). `PinnedNav`
+also sets `--pin-h` (the bar's height / `zoom`) on the page's wrapper, and `index.css` gives `[data-pin-face] *` a
+`scroll-margin-top` of minus that and a `scroll-margin-bottom` of it. The padding stays, so link landing, the A–Z rail, Preview's
+open-on-section and the form's first-error focus are unchanged. Removing the padding on `focusin` instead does not work: Chrome
+scrolls first. The drop-down stands below the face, outside the rule, and needs none (Tab and Shift+Tab through it hold the page
+at 768 and 1179). **Tab past the bar's last control goes to the hero's bar at the top of the page**, the pinned bar being the
+page's first node: accepted (user, 2026-12-10); on a burger bar of two controls that is the third Tab. Safari and Firefox are
+not tested.
 
 ### Verifying
 

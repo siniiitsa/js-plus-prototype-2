@@ -1375,6 +1375,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         ink,
         nameInk: grunge && first ? vm.ac : ink,
         ruleInk: retro ? vm.chips[3]?.bg || vm.ac : null,
+        // Retro's layout-4 frame (964:72511) shows no globe before the name: its own is drawn #111111 on the dark
+        // photograph. The hero keeps its seat, so the name stays where the frame has it (JP-251).
+        globe: retro && !first ? 'hidden' : null,
       }
     }
   }
@@ -6779,6 +6782,9 @@ function PinnedNav({ s, zoom = 1 }) {
       const h = bar.getBoundingClientRect().height / scale
       root.style.scrollPaddingTop = `${h.toFixed(2)}px`
       wrap.style.setProperty('--pin-top', `${((h + PIN_GAP) / zoom).toFixed(2)}px`)
+      // The bar's own controls cancel that padding (`index.css`): they sit inside it and never leave, so focusing one
+      // would scroll the page to get it out (JP-252).
+      wrap.style.setProperty('--pin-h', `${(h / zoom).toFixed(2)}px`)
     }
     measure()
     const ro = new view.ResizeObserver(measure)
@@ -6789,6 +6795,7 @@ function PinnedNav({ s, zoom = 1 }) {
       view.removeEventListener('resize', measure)
       root.style.scrollPaddingTop = ''
       wrap.style.removeProperty('--pin-top')
+      wrap.style.removeProperty('--pin-h')
     }
     // The bar's size changes by itself (the fit, a font arriving, a menu) and the observer hears it; a new width, device or
     // layout is a new `s` or `zoom`, and a theme or layout change can stand another face under the same bar node.

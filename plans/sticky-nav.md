@@ -571,6 +571,9 @@ The user tested the branch in the browser and accepted every call made in phases
 bars, and the open *For the user* items (Editorial's burger on the 1088px canvas and its narrow margin at 1180, Retro's two-row layout 5,
 the faint menu buttons on Editorial's and Pop's layout 3, shadow-only dark capsules, Listen with no media player). All stand as built.
 
+**2026-12-10, QA** ([`sticky-nav-qa-fixes.md`](./sticky-nav-qa-fixes.md), JP-250): the acceptance of Retro's wrapped bars is
+reversed **for tablet only**: layouts 5 and 6 draw the burger below 1180. Layout 5's two-row desktop bar stands.
+
 ## Next session
 
 Phases 0 to 6 are done and signed off. Remaining: push `sticky-nav` and open the PR when asked (not pushed yet).

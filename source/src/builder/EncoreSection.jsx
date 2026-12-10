@@ -902,7 +902,7 @@ const fitBox = (fit, size) => !fit ? null : fit.cut ? {
   whiteSpace: 'normal', textWrap: 'balance',
   maxWidth: `max(calc(${fit.room}), calc(${fit.two} * ${size}))`,
 }
-function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit }) {
+function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit, ghost = false }) {
   if (s.lime || s.pop) {
     // Lime's frame: Label/LG, letterSpacing 0, 13.15 from the globe (× 0.82).
     // Pop's (964:58624 "Frame 176") is the same node in Display/List — 20 ×
@@ -946,9 +946,11 @@ function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit
       </span>
     )
   }
+  // `ghost` (Retro's, JP-251) keeps the mark's seat and does not show it.
+  const mark = logo && <LogoMark s={s} color={color} glyph={glyph} />
   return (
     <span style={row('10px')}>
-      {logo && <LogoMark s={s} color={color} glyph={glyph} />}
+      {ghost ? <span aria-hidden style={{ display: 'flex', visibility: 'hidden' }}>{mark}</span> : mark}
       <span style={s.retro
         ? labelStyle(s, fitName(fit, s.labelMd), { color: color || s.tx, ...fitBox(fit, fitName(fit, s.labelMd)) })
         : {
@@ -1253,13 +1255,14 @@ const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.in
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
-const PIN_AFTER = [[76, 104, 77], [96, 83, 72], [88, 87, 70], [76, 104, 88], [180, 196, 98], [178, 186, 98]]
+const PIN_AFTER = [[76, 104, 77], [96, 83, 72], [88, 87, 70], [76, 104, 88], [180, 132, 98], [178, 132, 98]]
 const pinAfter = (s) => PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)]?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
 
 function NavLinks({ s, color, pills = false, menu, label }) {
-  // The 390 frames drop the link row; it becomes the burger instead of nothing,
-  // which is what left a published phone with no navigation at all.
-  if (s.mob) return <NavMenu s={s} color={color} menu={menu} />
+  // Below desktop the link row becomes the burger: on a tablet nine links wrapped
+  // to two or three rows (JP-250), and the phone has had it so that a published
+  // page keeps its navigation at all.
+  if (s.narrow) return <NavMenu s={s} color={color} menu={menu} />
   const base = {
     fontSize: '10px', fontWeight: 600, letterSpacing: '1.2px',
     textTransform: 'uppercase', color: color || s.tx, opacity: pills ? 1 : 0.8,
@@ -2168,8 +2171,8 @@ function DeskBar({ s, bar, pill, glass, label = 'Section links' }) {
       {glass && <GlassLayer radius={corner} blur={18} />}
       <div style={row('16px', { flex: '0 1 auto', minWidth: 0, ...over })}>
         {own ? <OwnMark s={s} bar={bar} ink={bar.nameInk} /> : (
-          <Wordmark s={s} logo glyph={bar.glyph} color={bar.nameInk} fit={bar.fit}
-                    size={lime ? bar.nameSize : undefined} clean={s.grunge && s.v3} />
+          <Wordmark s={s} logo={bar.globe !== 'none'} ghost={bar.globe === 'hidden'} glyph={bar.glyph} color={bar.nameInk}
+                    fit={bar.fit} size={lime ? bar.nameSize : undefined} clean={s.grunge && s.v3} />
         )}
         {/* Retro's rule; the newer four's `rule` is Lattice's number, drawn by its wordmark. */}
         {!own && bar.rule && <span aria-hidden style={{ height: '2px', flex: 'none', width: bar.rule, background: bar.ruleInk }} />}
@@ -5840,7 +5843,7 @@ function HeaderV5Bar({ s, menu, label, style }) {
 // (JP-138..140). `overflow: clip` paints the radius but is no scroll container,
 // so the box's automatic minimum height follows its in-flow content: where the
 // content fits, the hero is the ratio's box and nothing moves; where it does
-// not (768's wrapped nav, a long name) the hero grows instead of clipping.
+// not (a long name, a narrow phone's stack) the hero grows instead of clipping.
 function HeaderV4({ s }) {
   return (
     // The hero itself is the grid, so its ratio height is definite and the two
@@ -39862,7 +39865,9 @@ export function StuckBar({ s, menu: host, maxH }) {
             {s.v4 ? <HeaderV4Bar s={s} menu={menu} label={PIN_NAV} />
               : s.v5 ? <HeaderV5Bar s={s} menu={menu} label={PIN_NAV} />
                 // The capsule paints the ground, so the desktop bar paints none of its own.
-                : s.navBar?.inline ? <DeskBar s={s} bar={{ ...s.navBar, fill: null }} pill={navBarPill(s)} label={PIN_NAV} />
+                // A globe the hero only holds a seat for (`globe`) has no seat on the capsule.
+                : s.navBar?.inline ? <DeskBar s={s} bar={{ ...s.navBar, fill: null, globe: s.navBar.globe && 'none' }}
+                                              pill={navBarPill(s)} label={PIN_NAV} />
                   : <NavBar s={s} menu={menu} colour={t.ink} pill={navBarPill(s)} />}
           </div>
         </div>

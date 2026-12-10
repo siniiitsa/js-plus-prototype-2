@@ -184,7 +184,8 @@ mutated through a single `patch()` helper.
   (location, kicker, availability, subtitle, place card) **stays removed**. **Offsets:** `PinnedNav` sets `scroll-padding-top` on the
   scroll port and `--pin-top` on the page's wrapper, and `vm.stickTop` (`var(--pin-top, 0px)` when live, `0` elsewhere) is what
   the A–Z rail, the form's card and the composed cell stick at, so a link or letter lands under the bar and no sticky box
-  hides behind it. Never put a `transform` or `backdrop-filter` on an ancestor of a `position: fixed` box in the pinned bar.
+  hides behind it. The bar's own controls cancel that padding (`--pin-h` and `index.css`'s `[data-pin-face] *`), or
+  each Tab through them scrolls the page (JP-252). Never put a `transform` or `backdrop-filter` on an ancestor of a `position: fixed` box in the pinned bar.
 - **The header bar is a hamburger and Book Now, and nothing else — below desktop since 2026-12-08** (header-nav ticket, user calls,
   2026-11-11; `plans/header-nav.md`). At layouts 1–4 of every template the bar is the hamburger on the
   left and `BookPill` on the right at every width: no strip or capsule behind the two (QA ticket, 2026-11-13; Pop layout 1's glass layer excepted), no wordmark, no globe, no inline links, no centred
@@ -195,8 +196,8 @@ mutated through a single `patch()` helper.
   hero (its own X and Book Now row, then `s.navLinks`) and hides the hero's bar (`visibility: hidden`;
   layout 2's is `display: none`, since its negative margin would pull the spread under the panel; layouts
   3 and 4 bleed the panel past the root padding the way their hero does). Only `s.live` opens it. Retro's
-  layouts 5 and 6 (`NavLinks`) are out of scope and keep their inline row and `NavMenu`'s full-viewport
-  fixed panel. **Copy removed from the header** (stored values stay in `c` and keep feeding the other
+  layouts 5 and 6 (`NavLinks`) were out of scope: they draw their inline row at desktop alone (JP-250,
+  2026-12-10), and below it a burger that opens `NavMenu`'s full-viewport fixed panel. **Copy removed from the header** (stored values stay in `c` and keep feeding the other
   sections): layouts 1 and 4 print no act type (kicker) or location; layout 2 no availability pill
   (`availability` and `placeBody` are deleted from `FIELDS`), subtitle, place card or, in Retro, the photo
   rail; layout 3 no location. `FIELDS.header` `kicker` / `location` / `subtitle` / `cta2` therefore read
