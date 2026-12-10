@@ -45,7 +45,7 @@ were read off the code on 2026-12-10, **none reproduced yet**. Base: `origin/mai
 | JP-256 | The dot layer is `backgroundSize: 100% 100%` over the whole window (`LatticeHero`; the bio's `s.bioDots` the same shape) | Fix. Older than the feature, but cheap | fixed, session 1: a plain `repeat-x` (flipped copies doubled dots on both seams). Testimonials below |
 | JP-257 | `WideBackdrop` reaches three stage widths (~4300 px) | Fix. 5120-wide screens exist, and stretching the mirrors costs no extra copy of the photo | fixed, session 1 (checked to 5120) |
 | JP-253 | The mirrors and the underlay are darkened to a flat .6 | Decide on renders (session 1). .6 was the user's call, but only flat levels were compared, not a gradual ramp | candidate rendered, session 1; the user's call below |
-| JP-259 | Perhaps the .6 underlay under the 9 % feather, perhaps the photo's own content | Measure first; JP-253's change would probably cover it. Otherwise accept: no hard line, 1 seam of 9 | measured, session 1: mostly the darkening (below) |
+| JP-259 | Perhaps the .6 underlay under the 9 % feather, perhaps the photo's own content | Measure first; JP-253's change would probably cover it. Otherwise accept: no hard line, 1 seam of 9 | measured, session 1: the ramp lifts the seam but a dip stays (below) |
 | JP-254 | Upload-dependent contrast; not from this feature | Leave. A possible follow-up: a head shade behind Retro's capsule-less bar, for uploads only | left |
 | JP-258 | Four `<img>` of one data URI | Leave: the user's call of 2026-12-10 on the same numbers (`header-wide-photo.md`, Phase 6) | left |
 
@@ -111,7 +111,9 @@ themes at three widths: 1296 renders, 0 differ. `vite build` passes. Real publis
   15 px at each stage edge) did not read, and the flipped copies' doubled dots did.
 - **JP-259.** Editorial L3, 2560, mean luminance of three row bands against the right stage edge (x 1975): today about 13 at
   the seam, 19 inside (-100), 19 outside (+96). With the candidate: 17.4, 21.5, 24.7. The unfeathered photograph is brighter
-  at its edge (about 30), so the trough is the darkened blurred copies, not the picture's content. The ramp mostly covers it.
+  at its edge (about 30). So the .6 darkening is part of the trough, and the rest stays under the candidate (17 against 21.5
+  inside, 25 outside): that is the blurred copy of the photo's own right side at full brightness. The ramp lifts the seam but
+  does not remove the dip.
 - **JP-253 candidate** (DOM injection, not in the tree): underlay brightness 1; each mirror brightness 1 under a black
   gradient from 0 at the seam to alpha `1 - brightness` (.4, Paperback .15) at 260 layout px. Rendered at 2560 against today
   on Retro L1, Lime L4 and Backline L1 (near-white upload) and the Editorial L3 seed: softer on the three uploads, nearly
