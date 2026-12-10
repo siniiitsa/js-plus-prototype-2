@@ -2198,3 +2198,13 @@ gallery strip, the 390 pricing rings, the lime head on white — still stand.)*
    mixed case, the only display string on the page not typed in capitals (the page sets it in
    capitals, as the 1440 master does); and the calendar pill reads "Star Enquiry", the twins'
    typo (the page says "Start Enquiry").
+
+## Addendum, 2026-12-10 — the header’s portrait is much larger than the frame’s
+
+User call: the artist’s portrait in the header’s face card (`header.avatar`) read too small, as Retro’s did. It is now the 107:165 arch at 144 x 222 / 144 x 222 / 140 x 216 (from 88 x 135 / 107 x 165 / 107 x 165). The text stands still stacked and centred under the portrait at 1180 (user call: it keeps the stadium’s own shape), the copy now held to 380 frame px: the taller arch pushes it down to where the stadium narrows, and a 180-character body ran into the curve (checked glyph box by glyph box, up to an 80-character name, which leaves the card 338 tall).
+At 768 the card takes 16 of side padding and a 14 gap and the row’s gap is 44 (the frame’s 60), or the text column is too narrow; Tile and text stand 14 apart at 1180 (where the text is beside) and 390 too. The initials are 0.386 of the tile, as on Retro.
+The edit is in `HeaderV1`’s `limeTree` arm behind `bigFace`, so the four placeholder templates that share it keep the frames’ numbers.
+
+- caps unchanged (20 / 180).
+- `TITLE_SITES.Pop[1]`: tablet `W` 324 -> 332, tablet and mobile `R` raised by the growth of the seeded root.
+- Probes at layout 2: `photo-aspect`, `photo-probe --check` and `inline-probe --cat header --check` (1440 and 768) PASS; `limits --check` passes for Pop and `--seeds` is 0 over; a header digest of all nine templates moves layout 2 of Lime, Grunge, Editorial and Pop alone (24 of 162 renders, layout 6 folding onto 2).

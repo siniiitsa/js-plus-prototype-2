@@ -607,10 +607,17 @@ the crop dialog 160 ms after the click and its `<img>` has not mounted on this m
 it is touched). **`INLINE_OFF`**: `data.js` gained eight rows over the work, the only code outside `EncoreSection.jsx`: `Headliner.3.` and `Backline.3.header.kicker` / `.location` (layout 4) and `Headliner.2.` / `Backline.2.` the same (layout 3), Lattice's reasons, each
 the one failure of that layout's inline probe. The `*.1.` rows (layout 2) are **not written**: layout 2 is out of scope and nothing has measured it.
 
-## The header's portrait sizes (user calls, 2026-12-10; `plans/retro/layout-2.md`, `plans/<template>/layout-4.md`)
+## The header's portrait sizes (user calls, 2026-12-10; `plans/retro/layout-2.md`, `plans/<template>/layout-2.md` and `layout-4.md`)
 
 The artist's portrait (`header.avatar`) is drawn well past the frames' numbers in two layouts, because the frames' read too small. **Layout 2**
-(Retro's face card, `HeaderV1`): 158 / 144 / 140. **Layout 4 (Stacked, `HeaderV3`)**, **every template and both arms** (Retro's own, and the Lime tree's for
+(the face card, `HeaderV1`): Retro 158 / 144 / 140; **Lime, Grunge, Editorial and Pop 144 / 144 / 140**, each keeping its tile's shape (Pop's arch
+144 x 222 / 140 x 216). The four placeholders (Lattice, Paperback, Headliner, Backline) share that arm and keep the frames' numbers (`bigFace`).
+At 1180 the text stands beside the portrait, except on Pop, whose stretched stadium keeps the stack with its copy held to 380 frame px (past
+that, a long body meets the curve, which `limits.mjs` does not see: it measures boxes). Tile and text stand 14 apart at every width (Pop's 1180
+stack keeps the frame's 28); at 768 the card also takes 16 sideways and the row's gap is 44. The initials are 0.386 of the tile, as on Retro.
+Grunge's hero grain is tagged `data-underprint` (`Grain`'s `underprint`), because its clipped sheet's box reached the longer body text.
+`TITLE_SITES[...][1]` moved with it (`W` 332, `R`, and `room` as a desktop / tablet / mobile triple).
+**Layout 4 (Stacked, `HeaderV3`)**, **every template and both arms** (Retro's own, and the Lime tree's for
 Lime, Grunge, Editorial, Pop and the four placeholders): **144 wide at the 1180 canvas and 768, 140 at 390**, from 92 / 113 / 116. Each template keeps its own
 shape and aspect: `av(n)` scales the frame's numbers by `target / frame width` (112.6, 113 and 116; Editorial's and Pop's desktop 113), so Retro, Lime and
 Grunge's rounded square is 144 x 152 / 144 x 152 / 140 x 144, Editorial's arch 144 x 185 at desktop (its narrow arches are the frame's 119 tall, so 144 x 152 and

@@ -146,13 +146,15 @@ const GRAIN_URL =
 // precedent. Static Youth lays the same raster (`s.grainSrc` is widened), but
 // only over the layers its own frames carry it on, so a blanket `s.grunge`
 // here would paint Retro's grain on every band Retro calls this from.
-function Grain({ s, opacity = 0.16, blend = 'overlay', radius, style, exact = false, grunge = false }) {
+// `underprint` tags a sheet the copy may cross by design, which `limits.mjs`'s overlap test reads: one clipped by its own
+// box still has an unclipped rectangle there.
+function Grain({ s, opacity = 0.16, blend = 'overlay', radius, style, exact = false, grunge = false, underprint = false }) {
   if (!s.retro && !(grunge && s.grunge)) return null
   // The Figma texture is a single scratched sheet stretched over the element,
   // not a repeating tile — cover it rather than tiling, or the seams show.
   const raster = !!s.grainSrc
   return (
-    <div aria-hidden style={{
+    <div aria-hidden data-underprint={underprint ? '' : undefined} style={{
       position: 'absolute', inset: 0,
       backgroundImage: raster ? `url(${s.grainSrc})` : GRAIN_URL,
       backgroundSize: raster ? 'cover' : '160px 160px',
@@ -4134,7 +4136,7 @@ function HeaderV1({ s, menu, render }) {
       }}>
         <Photo s={s} initialsSize={72} style={nar || grunge || pop ? undefined : { objectPosition: ed ? '95% 50%' : '22% 50%' }} />
         {grunge && (
-          <Grain s={s} exact grunge blend="lighten" opacity={0.29}
+          <Grain s={s} exact grunge underprint blend="lighten" opacity={0.29}
                  style={{ inset: `${u(grainAt[0])} auto auto ${u(grainAt[1])}`, width: u(733.18), height: u(733.18) }} />
         )}
         <span style={{
@@ -4226,20 +4228,29 @@ function HeaderV1({ s, menu, render }) {
     // between the tile and the copy, padded 36 a side (the place card 18 top
     // and foot as well, `py`); narrow a row centred across, 28 between,
     // padded 16 / 10, hugging its 165-tall tile.
+    //
+    // Lime, Grunge, Editorial and Pop draw the portrait much larger than the
+    // frames (user call, 2026-12-10): 144 wide at the 1180 canvas and 768, 140
+    // at 390, each keeping its tile's own shape. At desktop the text then stands
+    // beside it, as on Retro, except on Pop, whose stretched stadium keeps the
+    // stack. Tile and text stand 14 apart at every width; at 768 the card also
+    // takes 16 sideways and the row's gap is 44, or the text column is too
+    // narrow. The four placeholders that share this tree keep the frames' numbers.
+    const bigFace = s.lime || grunge || ed || pop
+    const beside = bigFace && !nar && !pop
+    const gapNar = bigFace && nar ? '14px' : null
+    const deskStack = beside ? row('14px') : col('0', { alignItems: 'flex-start', justifyContent: 'space-between' })
     const card = (fill, line, py) => (ed
       ? {
           position: 'relative', background: fill, overflow: 'hidden',
           ...(nar
-            ? { width: '100%', minHeight: '148.5px', padding: tab ? '18px 16px' : '8px 10px', ...row('20px') }
-            : {
-                flex: '1 1 0', minWidth: 0, padding: `${u(18)} ${u(16)}`,
-                ...col('0', { alignItems: 'flex-start', justifyContent: 'space-between' }),
-              }),
+            ? { width: '100%', minHeight: '148.5px', padding: tab ? '18px 16px' : '8px 10px', ...row(gapNar ?? '20px') }
+            : { flex: '1 1 0', minWidth: 0, padding: `${u(18)} ${u(16)}`, ...deskStack }),
         }
       : pop ? {
           background: fill, boxShadow: `inset 0 0 0 ${u(2)} ${line}`, overflow: 'hidden',
           ...(nar
-            ? { width: '100%', borderRadius: '60px', padding: tab ? '16px' : '10px', ...row('28px') }
+            ? { width: '100%', borderRadius: '60px', padding: tab ? '16px' : '10px', ...row(gapNar ?? '28px') }
             : {
                 flex: '1 1 0', minWidth: 0, borderRadius: s.btnR, padding: `${u(py ?? 0)} ${u(36)}`,
                 ...col(u(28), { alignItems: 'center', justifyContent: 'center' }),
@@ -4248,14 +4259,22 @@ function HeaderV1({ s, menu, render }) {
       : {
           background: fill, boxShadow: ring(line), overflow: 'hidden',
           ...(nar
-            ? { width: '100%', borderRadius: grunge ? '15px' : '30px', padding: grunge ? (tab ? '20px' : '10px') : tab ? '26px' : '16px', ...row('20px') }
+            ? {
+                width: '100%', borderRadius: grunge ? '15px' : '30px',
+                padding: grunge ? (tab ? (bigFace ? '20px 16px' : '20px') : '10px') : tab ? (bigFace ? '26px 16px' : '26px') : '16px',
+                ...row(gapNar ?? '20px'),
+              }
             : {
                 flex: '1 1 0', minWidth: 0, borderRadius: u(grunge ? 15 : 50), padding: grunge ? u(20) : `${u(28)} ${u(26)}`,
-                ...col('0', { alignItems: 'flex-start', justifyContent: 'space-between' }),
+                ...deskStack,
               }),
         })
     const dashed = ed && <DashRule side="all" dash={10 * z} colour={s.ac} />
     const tile = ed ? 89 : nar ? 88 : 107
+    // `av` scales the frame's tile (width, height, corner radius) to the width
+    // above; on a placeholder it is `u`.
+    const avK = bigFace ? (s.mob ? 140 : 144) / ((pop ? 107 : tile) * z) : 1
+    const av = (v) => (bigFace ? `${+(v * z * avK).toFixed(2)}px` : u(v))
     // The title is a direct `s.display` site, so it is `faced` (identity on
     // Lime) and uppercase under Grunge, Stones Crush being all capitals —
     // under Editorial, Gloock standing in for the caps-only Fisterra Fora,
@@ -4267,8 +4286,10 @@ function HeaderV1({ s, menu, render }) {
     // and the column with both; the card keeps its tile.
     const cardText = (title, body, ink, bodyInk) => (title || body) && (
       <div style={col(u(8), {
-        alignItems: pop && !nar ? 'center' : 'flex-start', ...(nar ? { flex: 1, minWidth: 0 } : { width: '100%' }),
-        ...(pop && !nar ? { textAlign: 'center' } : null),
+        alignItems: pop && !nar ? 'center' : 'flex-start', ...(nar || beside ? { flex: 1, minWidth: 0 } : { width: '100%' }),
+        // Pop's taller tile pushes the copy down to where the stadium narrows,
+        // so it wraps well inside the card.
+        ...(pop && !nar ? { textAlign: 'center', maxWidth: u(380) } : null),
       })}>
         {title && <span style={{
           fontFamily: s.display, fontSize: faced(s, s.list), lineHeight: facedLh(s, 1.2), letterSpacing: s.dls, color: ink,
@@ -4282,10 +4303,10 @@ function HeaderV1({ s, menu, render }) {
     const faceCard = (
       <div style={card(s.box1, pop ? s.stroke1 : s.stroke2)}>
         <div style={{
-          position: 'relative', width: u(pop ? 107 : tile), height: u(pop ? 165 : tile), flex: 'none',
-          borderRadius: ed ? 0 : u(pop ? 110 : grunge ? 6 : 20), overflow: 'hidden', background: s.box2,
+          position: 'relative', width: av(pop ? 107 : tile), height: av(pop ? 165 : tile), flex: 'none',
+          borderRadius: ed ? 0 : av(pop ? 110 : grunge ? 6 : 20), overflow: 'hidden', background: s.box2,
         }}>
-          <Photo s={s} avatar initialsSize={34} />
+          <Photo s={s} avatar initialsSize={bigFace ? Math.round((s.mob ? 140 : 144) * 0.386) : 34} />
           <span style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: ring(s.stroke2) }} />
         </div>
         {cardText(s.faceTitle, s.faceBody, s.tx, s.ac)}
@@ -4311,7 +4332,7 @@ function HeaderV1({ s, menu, render }) {
             {hero}
             {/* Editorial's 768 row tops its two halves (`MIN`) where the
                 twins' centre them. */}
-            <div style={row('60px', ed ? { alignItems: 'flex-start' } : undefined)}>
+            <div style={row(bigFace ? '44px' : '60px', ed ? { alignItems: 'flex-start' } : undefined)}>
               <div style={{ flex: '1 1 0', minWidth: 0 }}>{identity}</div>
               <div style={col('16px', { flex: '1 1 0', minWidth: 0 })}>{faceCard}</div>
             </div>
