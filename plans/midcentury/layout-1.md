@@ -198,6 +198,10 @@ a section** (nine, where the frame draws six), and **`Shows`** for the map's lin
   section, and it repeats four QA rounds.
 - **C: by item.** The user names the items.
 
+*settled (2026-12-11, user call): **A**, the post-QA rule from the start. Every text in* The frame's copy, mapped *is drawn
+through its key, seeded, uncased, read at layout 1 alone, dropped when emptied; Book Now kept at 390, one nav link a section,
+`Shows` for the map.*
+
 ### 2. The hero's height, and the 390 hero's scale
 
 The frame's hero is **900 / 1024 / 844.4** (1440 / 768 / 390), the 76 bar included. The 390 one is **the 513-wide
@@ -211,6 +215,9 @@ layout scaled by 0.760** (*The Figma source*, item 4 in the head).
   **B: re-lay the 390 hero at the 513 layout's sizes** (a 76 bar, 13–15 px labels, the cells re-flowed and taller),
   which is our design, not the frame's, and matches the other 390 sections' type. Either way **the pinned bar at 390**
   (`StuckBar`) must agree with the hero's bar height or say why not.
+
+*settled (2026-12-11, user call): height **A** (`vm.heroH` 1024 at 768 and 844.4 at 390 behind `midcentury`; desktop at its
+aspect, 738 on the canvas; section 1 writes it) and the 390 scale **A** (the 390 frame drawn as it stands, its own numbers).*
 
 ### 3. The faces: League Spartan, and Space Mono's italic
 
@@ -233,11 +240,19 @@ Both are free Google Fonts (`load-figma-fonts`: load the frame's face, never sta
   - **B (if the grep finds none): a second entry, `family=Space+Mono:ital,wght@1,400`**, and a pixel check of one Retro
     and one Pop italic-free page to prove it.
 
+*settled (2026-12-11, user calls): League Spartan **A** (a Google Fonts entry `League+Spartan:wght@700` in `index.html` and
+`preview.html`, an ems table, a measured `faceK`). Space Mono Italic **B**: the grep found **no italic of any kind** in `src/`
+outside `components/ui` (no `fontStyle` / `font-style: italic`, no `<em>` / `<i>` / `<cite>` / `<address>` / `<var>` /
+`<dfn>`; the inline editor's textarea copies a computed `fontStyle`, which is upright on every template 0–8), so the italic
+is loaded beside the upright faces and a Retro and a Pop page are pixel-checked.*
+
 ### 4. Casing
 
 **A (recommended):** `casing: 'title'`, `textTransform: 'uppercase'` per display site (League Spartan), Space Mono as
 typed; a stored `Kai Mercer` renders `KAI MERCER` in the heads and `Kai Mercer` in the mono lines, as the frame does.
 **B:** `casing: 'upper'`, which would also upper-case the Space Mono copy the frame sets mixed.
+
+*settled (2026-12-11, user call): **A**, `casing: 'title'` and a per-site `textTransform: 'uppercase'` on League Spartan.*
 
 ### 5. The art
 
@@ -263,6 +278,9 @@ Structured*, *Backline Evolved*). **Recommended: `Midcentury`** — `THEMES[9].n
 are the places a tenth template needs a row or falls through; `specAt` gives a template with no row **Pop's**, and an
 `in` object that names neither it nor `'*'` *reads* the field; `INLINE_OFF` / `PHOTO_OFF` have no fallback. Write the
 list under *Settled in session 0*.
+
+*settled (2026-12-11, user call): **`Midcentury`** — `THEMES[9].name`, flag `s.midcentury`, `Midcentury*`, `plans/midcentury/`,
+sub *League Spartan · clay & navy*.*
 
 ### 7. Photography  *(session 0's step 6)*
 
