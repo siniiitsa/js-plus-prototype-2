@@ -1434,6 +1434,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       vm.stuck = { band: true, fill: vm.bg, line: vm.line, nameInk: T.name === 'Retro' && d === 2 ? '#111111' : null }
     } else if (d === 3 && ownBar) vm.stuck = { fill: vm.bg, ink: vm.tx }
     else if (d >= 4) vm.stuck = { fill: vm.mapBg, ink: '#FBF6EA' }
+    // A template none of the above seats (Midcentury, until its header session puts it in `ownBar`): the capsule on its
+    // header's own ground, the menu button and Book Now, as the newer four's layout 4. Without it `StuckBar` reads `band` of
+    // undefined and the published page mounts nothing. Every template above has one already, so this reaches no other.
+    else if (!vm.stuck) vm.stuck = { fill: vm.bg, ink: vm.tx }
   }
 
   // §10.2 — the Book Now pill is accent-coloured type on a second palette hue,

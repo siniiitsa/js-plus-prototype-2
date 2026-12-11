@@ -477,15 +477,33 @@ digest and theme 9 non-zero, and these additions:
 1. **Layouts 2–4.** The frames are named *Layout 1 · Midcentury Clay*, unlike the earlier Batch 2 frames: the file may
    hold Midcentury layouts 2–4. Session 0 lists the page (`page.query('[name*=Midcentury]')`) and, if they exist, says
    so here; this pass still fits layout 1 alone.
+   *Answered in session 0 (2026-12-11): **yes.** Page 1 (`0:1`, 88 top-level frames) holds Midcentury Clay layouts 2
+   (`208:22858` · `208:3419` · `208:6449`), 3 (`208:10413` · `208:17858` · `208:26433`) and 4 (`208:37720` · `208:15137`
+   · `208:22027`) at all three widths, and a *Layout A · Marquee — Midcentury Clay* set (`208:70259` · `208:70915` ·
+   `208:71532`). The same file now holds layouts 2–4 for Lattice, Paperback, Headliner and Backline too (CLAUDE.md still
+   says they have none). This pass fits layout 1 alone; the four header cards 2–4 stay Lime's / Pop's placeholders.*
 2. **The 390 hero's scale** (call 2): is the 0.760 the designer's intent or the import's? If the designer can answer,
    the call is easy.
 3. **`JP Typography = Retro`** on all three masters: do any of this page's text styles resolve a size or face through
    that collection, so that a `get_variable_defs` answer is Retro's ramp, not Midcentury's? Session 0 reads one node's
    `fontSize` against its style's bound value.
+   *Answered in session 0: **no size or face resolves through it** (0 bindings to `JP Typography` at all three widths).
+   Sizes bind `0 · Device::size/*` or `1 · Primitives::size/step/*`, faces `font/label` / `font/body`. **The trap is the
+   text styles' stored values, which are another mode's**: the wordmark's style says 30 where the node sets 26, `Booking`
+   12 for 14, `2026` 40 for 52, and the faces Azeret Mono / Archivo where the node is Space Mono. **Read every size off
+   the node**, never its style or `get_variable_defs`.*
 4. **The diamonds' overlap** (bio, repertoire): a blend mode, an opacity or a third shape? Read the node.
+   *Answered in session 0: **a blend, and only in the repertoire.** The repertoire's lower rhombus (rust) is
+   `MULTIPLY`; the bio's (navy) is `PASS_THROUGH` over clay, so it simply covers. `McDiamonds`' `blend` prop.*
 5. **The testimonials' stripe**: does its first 480 bar paint navy on the navy band (a spacer) or another ink? Read the
    fills; at 768 it is two rows of two, and at 390 it is gone.
+   *Answered in session 0 (desktop): four `GRID` cells, `#1E3348` 480, `#DDA28C` 240, `#D2541E` 600, `#A7BFCB` 120: the
+   first is navy on the navy band, so it reads as a spacer (`McStripe`, `MC_STRIPE`). The 768 and 390 reads are section
+   10's.*
 6. **Track covers**: are rows 01, 03, 04 and 05 one picture (as the screenshots look), so the seed set is smaller?
+   *Answered in session 0: at **1440** rows 01, 04 and 05 are one picture (`1b3f404e`), row 03 another (`6c4ea678`) and
+   row 02 a third (`79b70f8f`, a street shot); at 768 and 390 row 03 is row 01's again. Seeded as the frame's desktop
+   rows, with row 02 the player's cover (Headliner's and Backline's rule; *Photography* below).*
 7. **The hero's chips at 768** wrap to two rows of three and at 390 to rows of five and one: a fixed break or a wrap?
    Section 1 reads it.
 
@@ -529,3 +547,129 @@ measurement**; each section's session re-reads its three nodes before trusting a
   32 / 40; the box is `min-height: 50`, `padding: 0 16`, 2 px `sem/state/inactive/border`; `Subscribe` with a 16 × 12
   arrow, gap 10; the mark is a 120 × 40 SVG; the name is League Spartan 40 / 0.9, tracked 0.2 px, right-aligned in two
   lines; the foot row's two cells span 6 each, padded 32 / 18, Space Mono 13 / 1.25 tracked −0.39 px.
+
+### Settled in session 0 — the foundation
+
+Session 0, 2026-12-11. Commits `27c06f7` (the calls), `f4e3030` (theme, seats, ramp, fonts, flag and gates), `7cbdfc9`
+(ems table), `6eb0022` (photography), `a9bc014` (art), `e758172` (scripts).
+
+**The calls** (all user calls, all as recommended): 1 A (the post-QA rule from the start), 2 A / A (the hero 1024 at 768
+and 844.4 at 390, desktop at its aspect; the 390 frame drawn as it stands), 3 A + B (League Spartan from Google Fonts
+with an ems table; Space Mono Italic added to the link), 4 A (`casing: 'title'` and a per-site upper-case), 6
+(`Midcentury`). **Call 5 was taken as recommended without asking** (A: `midcenturyArt.jsx`, pure SVG in palette colours;
+the session prompt asked only 1, 2, 3, 4 and 6); **call 7 is not a choice** (the photography is seeded as the frame's).
+Reopen 5 with the user if they would rather have the frame's SVG exports.
+
+**The masters' modes.** Scheme 1, Device Desktop / Tablet / Mobile, `1 · Primitives` = **Midcentury Clay**, `JP Typography`
+= Retro (inert: open question 3), and at 1440 `Color` = SDS Dark. **No section carries an explicit mode**: every
+section's scheme is read off its bound names (`1 · Primitives::scheme/N/*`, 1,561 bindings at 1440; `2 · Scheme::sem/*`
+114; `3 · Tokens` 446; `0 · Device` 80) and its own `fills`.
+
+**The schemes** (Primitives' `scheme/N/*` in the Midcentury Clay mode, read whole; `$CLAUDE_JOB_DIR/tmp/schemes.json`
+was the dump):
+
+| Scheme | bg | text1 | text2 | text3 | active bg / fg | box1 / 2 / 3 | stroke1 / 2 | hl |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `#ECE0CC` sand | `#1E3348` | `#1E3348` | `#AA4418` | `#D2541E` / `#FFFFFF` | `#FBF6EC` / `#E6D7BD` / `#DECAA6` | `#1E3348` / `#1E3348` | `#15263A` |
+| 2 | `#F2EADC` cream | `#1E3348` | `#1E3348` | `#AA4418` | `#D2541E` / `#FFFFFF` | `#FBF6EC` / `#EDE2CF` / `#E9DBC2` | `#1E3348` | `#1E3348` |
+| 3 | `#1E3348` navy | `#FFFFFF` | `#F2EADC` | `#FFFFFF` | `#DDA28C` / `#15263A` | `#2B4967` / `#162534` / `#0D161E` | `#1E3348` / `#DDA28C` | — |
+| 4 | `#DDA28C` clay | `#15263A` | `#15263A` | — | `#D2541E` | `#E8C0B1` / `#D58C71` / `#CD7858` | — | — |
+| 5 | `#D2541E` rust | `#FFFFFF` | `#FFFFFF` | — | `#DDA28C` | `#E36E3C` / `#AA4418` / `#813312` | — | — |
+| 6 | `#6E4A2E` brown | — | — | — | `#A7BFCB` | — | — | — |
+| 7 | `#A7BFCB` pale blue | — | — | — | `#6E4A2E` | — | — | — |
+| 8 | `#1E3348` navy | `#DDA28C` | `#F2EADC` | — | `#DDA28C` | `#26405A` / … | `#F2EADC` / `#DDA28C` | — |
+| 9 | ≈ Scheme 1, `glow` `#D2541E` | | | | | | | |
+
+**The numbering is Figma's, 1:1** (the mapping session 0 owed): `THEMES[9]`'s own palette and `sem` are Figma's Scheme 1
+(sand, which no section paints), `schemes` holds 2–9, and `s.onScheme[n]` is Figma's `scheme/n`. **`SCHEMES_OF.Midcentury`
+seats every category** (rows 0–3 identical): the map and the testimonials on **8** (navy; their narrow masters bind the
+same navy through `sem/tag/4/bg` and `sem/tag/6/bg`), everything else on **2** (cream), the video included. `pageGround`
+is cream `#F2EADC`. **Scheme 3 and Scheme 8 are both navy**: 3's `text1` is white and its active pill clay on `#15263A`,
+8's `text1` clay. A navy band is 8; a navy cell on a cream card names 3 where its type is white (the form's panel, the
+calendar's), which each section reads off its node. `palette` is `[bg, active/bg, text2]`, `hl` the file's
+`hl3/text`, `inactiveLine` its `inactive/border`, `glow` the scheme's own (Scheme 9 alone) or else its active ground. The
+seven tag seats are the hero chips' order (Default, Sold out, New release, Archive, Live, All access, then a seventh):
+Figma's tags 4, 2, 3, 6, 5, 1, 7.
+
+**Primitives' other tokens** (Midcentury Clay): `font/display` League Spartan, `font/label` and `font/body` Space Mono;
+`grid/line` `#D9C4A8` (the hairline grid's colour, a literal no scheme holds); `color/neutral/550` `#757575`;
+`border/hairline` 1, `border/thin` 2 (the inputs', the search box's and Book now's rust outlines), `border/default` 2,
+`border/heavy` 4; every radius 0 (`radius/full` 999 is bound to no box). The faces track **League Spartan +0.5 %** and
+**Space Mono −3 %**, stated per site (`dls: '0px'`).
+
+**The ramp** (`THEME_RAMP.Midcentury`; node sizes, 1440 / 768 / 390; LS League Spartan Bold, SM Space Mono, SMi its
+Italic; desktop keys are the frame × 0.82, 768 and 390 verbatim; every other template's ramp byte-identical):
+
+| Section | Sizes |
+|---|---|
+| header | LS wordmark 26 / 26 / 18; SM location line 15 / 15 / 11; SM chips 13 / 13 / 10; **LS name 135 / 84 / 41** (lh 80 %); SM `Booking` 14 / 14 / 11; LS `2026` 52 / 32 / 26; SM `Weddings · Clubs` 13 / 13 / 10 |
+| bio | LS head 101 / 57 / 40 (88 %); SM `KM bio` 15; SM chip 13; SMi `About` 16; SM body 16 / 160 % |
+| media | LS head 95 / 59 / 38 (90 %); SM eyebrow 15, count 14, number 15; LS titles 28 / 25 / 18; SM sub 13; LS player title 44 / 35 / 29 |
+| gallery | LS head 95 / 59 / 38; LS row 32 / 29 / 26; SM × 20; SM back 15; SMi credit 14 |
+| repertoire | LS head 106 / 66 / 43; LS titles 24 / 24 / 22 (the tablet also 19 and 16); SM number 14, artist 13 |
+| map | LS head 121 / 75 / 48; LS `Based in` 28 / 25 / 23; SM 14 / 16 / 13; LS day 30 / 26 / 24; LS venue 24 / 24 / 18 |
+| pricing | LS head 72 / 48 / 38; LS price 76 / 48 / 38 (85 %); SM name 16; SM blurb 15 / 150 %; SMi foot 14 |
+| calendar | LS month 52 / 42 / 34; SMi day names 13; SM 16; button 15 |
+| form | LS head 46 / 36 / 30 (92 %); SM 15 / 13; SMi labels 14 |
+| testimonials | LS quote 78 / 48 / 38 (92 %); SM 15 / 13 |
+| footer | SMi heads 15; SM links 15; LS name 40 / 32 / 26; SM 13 |
+
+The keys: dispXl the header's name, dispLg the repertoire's head, dispMd the prices, dispSm the form's head, title the
+player's name, list a track's name, labelLg the map card's foot; the Space Mono keys one size at every width. The heads
+between keys (bio, media, gallery, map, pricing's head, the month, the quote, the footer's name) are their sessions'.
+
+**Faces.** `display` `'League Spartan', sans-serif`; `label` / `ui` / `body` / `mono` `'Space Mono', monospace`. The link
+in `index.html` and `preview.html` gains `family=League+Spartan:wght@700` and turns Space Mono's entry into
+`ital,wght@0,400;0,700;1,400` (the upright files' URLs are unchanged, so Retro's and every other Space Mono site load the
+same bytes; `published.html` loads none). **No site under themes 0–8 sets italic** (grepped: no `fontStyle`, `font-style`,
+`<em>`, `<i>`, `<cite>`; the inline editor only copies the computed style), so the italic file is Midcentury's alone.
+**`spartanEms`** (`LEAGUE_SPARTAN_EM` / `_KERN`, `WEIGHT=700 node scripts/ems-table.mjs "League Spartan" --check`: within
+0.8 % of the DOM, `Kai Mercer` 0.77 % over), and **`faceK` 1** (`NIGHT RAIN` at 44, tracked +0.5 %, sums 237.9 to the
+frame's 238; `TIKTOK` at 32, 103.1 to 103). The frames upper-case by CSS, so a caller sums the text in the case it draws.
+
+**The flag and the gates** (`f4e3030`): `midcentury: T.name === 'Midcentury'` in `sectionVm`, with `designed` and
+`limeTree` widened to it (so until a section has its own tree, Lime's block stands in Midcentury's tokens);
+`headerFamily` → `'midcentury'`, `HEADER_COUNT.midcentury` 4, `HEADER_NAMES.midcentury` the photographic four; the eight
+header `in` rows that name every template (`heroCta`, `faceTitle`, `faceBody`, `tags`, `showTags`, `badgeMode`,
+`badgeText`, `align`) copy Lime's values; `themedNavLabel` → `Shows`; `kickerSeed` → `DJ · Live act`;
+`EYEBROWS.Midcentury`, Headliner's unnumbered shape (bio `KM bio`, media `Top tracks`, gallery `Media`, repertoire
+`Repertoire`, map `Shows / coverage`, pricing `Pricing`; inert until an own tree reads `vm.secEyebrow`). **`specAt`
+reads Midcentury as Headliner, then Grunge, then Pop**: a bold, wide display in square frames is Headliner's case, and
+every cap that reaches it is provisional until its section measures it. **`CENTRED_BAR.Midcentury`** is Lime's margins:
+without a row, header cards 2 and 3 threw at desktop (`margin[l]` of undefined; the theme-9 sweep found it).
+
+**Owed by the sections, not written here** (each gets a `Midcentury` row, or falls through, when its section draws it):
+the `Midcentury: [0]` `in` rows and their seeds (call 1 A's copy, *The frame's copy, mapped*), the seed resolvers shared
+by `sectionVm` and `fieldSeed`, `mediaCue` and `tierRest` (the resting states), `SELLS_OUT` / `gigSoldOut`, `FOCUS_RING`,
+`FOCUS` (photo crops), `INLINE_OFF` / `INLINE_PART` / `PHOTO_OFF` rows (no fallback: `Midcentury.0.…`), `IDENTITY_CHARS`
+and every cap (from Headliner's rows, `limits.mjs --themes=9 --designs=0`), `TITLE_SITES.Midcentury`, `vm.heroH` (call
+2: 1024 / 844.4, section 1), `FLOOR_AT` rows in `limits.mjs`, and **section 1 owes `OWN_BAR.Midcentury` and the
+`ownBar` list** (`EncoreBuilder.jsx`) **with Midcentury arms in `OwnMark`, `OwnPill` and `ownLinkStyle`**
+(`EncoreSection.jsx`), on its own wordmark (`McMark` + the name) and Book now pill, and **`midcenturyNavFit`** →
+`vm.mcNav` for layout 1's bar (`backlineNavFit`'s shape). Until then cards 2–4 draw the classic bar.
+
+**Photography** (`6eb0022`; call 7): a tenth shoot, one man with an acoustic guitar (on stage, in an armchair, on a
+sofa, in a vocal booth, on a street), **fifteen JPEGs, 500,529 bytes raw** (Headliner's eleven 470,005, Backline's
+sixteen 542,077), so the inlined build should grow by about 0.67 MB. Every fill is the frame's image as the file holds it,
+near its box's 1x (an HTML-to-Figma import: the hero 447 × 574, the bio 447 × 558, the viewer 654 × 492, the cover 366,
+the avatar 266, the thumbnails 186, the row covers 130, the form's 106), re-encoded with `sips` q80. Every fill is `FILL`
+but the 768 hero's `CROP` (`[[0.437, 0, 0.281], [0, 1, 0]]`: 43.7 % of the width from 28.1 %, upscaled about 1.2x;
+section 1 fits it). `SEEDS.Midcentury`: `MIDCENTURY_PHOTOS` (header the hero, bio, video the hero, form the 52 px avatar,
+gallery the frame's seven thumbnails in order, pricing the shared reviewers), `MIDCENTURY_COVER` (the sofa picture of the
+player), `MIDCENTURY_TRACK_ART` (rows 1, 4, 5 one picture, row 3 its own, row 2 the cover: the player shows the cued
+track's art and layout 1 cues track two), `MIDCENTURY_VIEWER` (singing at a microphone, none of the seven). **No
+thumbnail is ringed in the frame**, so which slot the viewer opens on is section 4's call; the narrow frames repeat the
+first thumbnail seven times (an import leak, not a design). The form's avatar differs at each width (three crops); the
+desktop one is seeded. The footer draws no photograph.
+
+**The art** (`a9bc014`; `midcenturyArt.jsx`, pure SVG, colours as props, the frame's literals the defaults): `McQuarter`,
+`McArch`, `McDome`, `McCircle`, `McTriangle`, `McDiamonds` (`blend`), `McDots`, `McTarget` (rings 2 and 4 dashed 6.07 /
+8.09, the frame's `dashPattern`; a 1 px crosshair; the centre square), `McStripe` / `MC_STRIPE`, `McMark` (the logo,
+120 × 40; the header's 78 × 26 is it at 0.65), `McArrow` (the 16 × 12 line arrow, stroke 1.5) and `McPlay`. Each was
+checked against its node's screenshot. **The hairline grid is CSS** (a `grid/line` ground, `gap: 1px`, cream cells), not
+art.
+
+**The scripts** (`e758172`): nothing caps at nine (the probes pick a template by name, the census reads `D.THEMES`,
+`build-digest` and `page-check` walk the picker's cards until they run out); `limits.mjs --themes`'s default and
+`photo-aspect.mjs`'s list gain `9` / `Midcentury`, and the usage lines of `digest`, `focus-probe`, `inline-probe`,
+`photo-probe` and `reach` name it. `FLOOR_AT` has no Midcentury row yet (a section adds one where its head shrinks).
