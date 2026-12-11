@@ -753,18 +753,26 @@ branch draws a hairlined grid of cells. The three masters read (2026-12-11, `208
 - **Caps** (`limits.mjs header --themes=9 --designs=0`, then `--check`, `--seeds`): title `[64, 80, 80, 80]`; kicker 61
   and location 55 (two lines at 768 with `--extra-lines`; the cells grow); `badgeText` 4 (a year; the seed fills the 768
   card); `cardKicker` 17 and `cardFoot` 23 (two lines of the 768 card, one at 390); chips 22 a chip and 8 chips (the shared
-  numbers hold); `cta1` 16 (the shared). `--check`: 0 capped fields fail at their cap. `--seeds`: 0 over.
+  numbers hold); `cta1` 16 (the shared). `--check`: 0 capped fields fail at their cap **with
+  `--extra-lines=kicker,location,cardKicker,cardFoot,tags#`** (those lines wrap by design: a plain `--check` fails them,
+  as Headliner's header needs `--extra-lines=tagline`). `--seeds`: 0 over. **Card 2's `title` at desktop fails at 80**
+  (`--designs=1 --keys=title --check`), the same on `7dd6630`: the placeholder card has no `TITLE_SITES.Midcentury` row,
+  so the name never shrinks there; Headliner's and Backline's placeholder cards pass. Left for the layout-2 pass.
 - **No ledger row**: the probes found nothing for `INLINE_OFF`, `INLINE_PART` or `PHOTO_OFF` to name.
 
 **The proofs** (2026-12-11):
 - **Two-server digest, themes 0–8:** `7dd6630` on one Vite port against the branch on another, every category × layout ×
   width, the footer once more at `page=2`. **0 of 1,296 files differ** (81,764 rows; no file empty). The `&live=1` header
-  pair, run one side at a time: **0 of 162 differ**.
+  pair, run one side at a time: **0 of 162 differ**. **Theme 9 itself, every category × layout × width** (144 renders a
+  side): the header's (layout 1 at three widths, cards 2–6's desktop bars and card 5's three widths) and **the form's
+  layout 1 at three widths**, whose submit seed reads `Book now` where it read `Book Now` (`formBtnSeed` falls to
+  `cta1Seed` outside the Lime tree, and `cta1Seed` now gives Midcentury's layout 1 Paperback's spelling). That is the form
+  frame's own `Book now →`, so section 9 inherits it. No other category moves.
 - **`inline-probe --theme Midcentury --layout 1 --cat header --width 1440,768 --check`**: 13 slots hit at each width,
   0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, PASS (the unhit nodes are the bar's nav labels and
   the `·`). **`focus-probe … --prime --check`**: 16 controls a width, 0 failing, PASS. **`photo-probe … --check`**,
   **`--blank`** and **`--drop`**: 2 slots a width, PASS.
-- **`page-check Midcentury 0,1,2,3`**: 0 errors on every card. At 1440 the bar's ten links each land, as does every
+- **`page-check Midcentury 0,1,2,3`** (re-run on the committed tree): 0 errors on every card. At 1440 the bar's ten links each land, as does every
   burger link at 390 (the menu closes after each). The header is 900 tall at 1440 and 844 at 390, with no sideways
   overflow at 390. **`page-check Headliner 0,3`** is unchanged (the shared menu and pinned-bar code). The published tab
   at 1920, 1440, 768 and 390 shows the hero and, scrolled, the pinned bar.
