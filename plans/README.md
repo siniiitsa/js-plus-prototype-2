@@ -79,6 +79,8 @@ plans/
     qa-fixes.md   ← QA round 2, JP-174 … JP-192 (2026-11-27 to 11-30)
     qa-round-3.md
     qa-round-4.md ← the retest: JP-177 (two typewriter faces), JP-193, JP-187 (2026-12-04)
+  midcentury/
+    layout-1.md   ← a tenth template, "Midcentury Clay" (flat Bauhaus cell grid, League Spartan over Space Mono), from the same Batch 2 file (planned 2026-12-11)
   paperback/
     layout-1.md   ← a seventh template, "Paperback Playful", from the same Batch 2 file (closed 2026-11-23)
     qa-fixes.md   ← QA round 1: JP-213 … JP-236 (the call-1 texts reopened as fields, rest states, the heads' width; planned 2026-12-02)
@@ -286,6 +288,18 @@ The header session also reads `header-nav.md` and `header-fit.md`.
 procedure* and *Inherited and used*, Paperback layout 1 (the stage pattern), [`CONVENTIONS.md`](./CONVENTIONS.md) groups A, B, C, D1, F, G and H, Grunge layout 1's *Settled*
 bullets (torn seams, grain, tape), the section's `notes/` file, and Lime layout 1's *Per-session procedure*.
 The header session also reads `header-nav.md` and `header-fit.md`.
+
+## Midcentury
+
+| Pass | Plan | Branch | Fitted |
+|---|---|---|---|
+| Layout 1 | [`midcentury/layout-1.md`](./midcentury/layout-1.md) | `midcentury-layout-1`, to fork from `main` (planned 2026-12-11; nothing in `source/` yet) | A tenth template from the *JustPay — Batch 2* file (`ORILFywSzuadscu6RzskCW`, frames *Layout 1 · Midcentury Clay*, desktop `208:35712`, tablet `208:39598`, mobile `208:41715`). The same eleven sections in Retro's order on a cream page with two navy bands, each block a hairlined cell grid of flat Bauhaus shapes (quarter-circles, arches, dots, diamonds, target rings), square and shadowless, set in League Spartan Bold over Space Mono Regular and Italic. Variables are bound by name; the masters carry modes (Device, Primitives = Midcentury Clay, a stray JP Typography = Retro), the sections none. The 390 hero is a 513-wide layout scaled by 0.760. Session 0 opens on calls 1–4 and 6 (frame copy as seeded fields from the start, recommended after four QA rounds reopened it; the hero's height and 390 scale; the two faces; casing; the name), then sections 1–11 one per session, session 12's proofs and the sweep. Layouts 2–4 and setup cards 2–4 are placeholders. |
+
+**Reading order in a Midcentury session:** `CLAUDE.md`, then the plan, then Headliner layout 1's *Session 0*, *Per-session
+procedure*, *visual language* and *Inherited and used*, Backline layout 1 (the latest whole shape and its session-12 and sweep
+records), the QA plan whose key a section reuses, [`CONVENTIONS.md`](./CONVENTIONS.md) groups A, B, F, G and H, the section's
+`notes/` file, and Lime layout 1's *Per-session procedure*. The header session also reads `sticky-nav.md`, `header-nav.md`,
+`header-fit.md` and `header-wide-photo.md`.
 
 ## Every template
 

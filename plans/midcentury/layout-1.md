@@ -1,0 +1,513 @@
+# Midcentury layout 1 — section-by-section plan
+
+This is the working checklist for bringing a **tenth template, Midcentury**, to the builder at **layout 1**, from the
+Figma file *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames named **"Layout 1 · Midcentury Clay · … — Claude
+Design 26 Nov"**. It runs one unit per session, clearing context between units; git and this file are the memory.
+Written 2026-12-11 from a planning read of all three masters: a screenshot of every desktop section and of five narrow
+ones (both narrow heroes, the 768 media, the 390 bio and footer), the full `get_metadata` of all three masters (every
+text string at every width), `get_variable_defs` on the desktop master, `get_design_context` on the footer, and two
+`use_figma` reads (every section's fill, padding and `explicitVariableModes`; the masters' modes; the hero's font
+sizes at three widths). Nothing in `source/` has been touched.
+
+**This is the pass Backline's, Headliner's, Paperback's and Lattice's layout 1 were** — the same file, the same eleven
+categories, the same builder. It leans on [`../headliner/layout-1.md`](../headliner/layout-1.md) and
+[`../backline/layout-1.md`](../backline/layout-1.md) for procedure and for everything the builder grew after Pop (caps,
+ledgers, the sweep, the stage pattern), and on their QA plans for what QA made the frames' copy into. It does not
+repeat them. What is written here is what differs:
+
+1. **Same file, same HTML-to-Figma import** (`Section` / `Container` / `Link` / `Text` / `Icon` layers, no component
+   sets, no `Theme=` variants): a section's twin is decided by composition and geometry. Variables are **bound by name**
+   (`scheme/2/bg`, `scheme/8/bg`, `comp/tag/bg`, `grid/line`, …). **The masters carry explicit modes**
+   (`2 · Scheme = Scheme 1`, `0 · Device = Desktop / Tablet / Mobile`, **`1 · Primitives = Midcentury Clay`**, and
+   **`JP Typography = Retro`**, the last one another template's), **but no section does** (an empty
+   `explicitVariableModes` on all 33 section nodes; the collections are a library's, so
+   `getLocalVariableCollectionsAsync()` returns none and `getVariableCollectionByIdAsync` resolves them). So a section's
+   scheme is read off the bound *names* and the node's own `fills` (Headliner's way), with Primitives in Midcentury
+   Clay's own mode (Paperback's group-G rule); the `JP Typography = Retro` mode is a trap for any size read off a text
+   style rather than the node.
+2. **The look is mid-century modern / Bauhaus: flat, square, hairlined, and geometric.** A cream page (`#F2EADC`) with
+   **two navy bands** (the map and the testimonials) and **one navy head strip** (the media's), every block drawn as a
+   **grid of cells separated by 1 px `grid/line` (`#D9C4A8`) hairlines**, and decoration that is **pure flat geometry
+   in five colours**: quarter-circles, arches, semicircles, circles, a 4 × 4 dot grid, two stacked diamonds, a
+   triangle, target rings with a rust quadrant, and a four-colour stripe. **No tilt, no tape, no grain, no tear, no
+   shadow, no radius** (the photographs are square too). It is **Headliner's flat square look** (group H) with
+   **Lattice's cell grid** (group F), not Backline's or Paperback's collage.
+3. **Faces: League Spartan Bold (display, upper-case by style) and Space Mono Regular and Italic (labels, body, UI).**
+   Both are free Google Fonts, but **League Spartan is not loaded today** and **Space Mono is loaded at `wght@400;700`
+   with no italic**, while the frame sets every label, field name and column head in *Space Mono Italic* (call 3).
+4. **The 390 hero is a scaled drawing.** Its frame `208:41716` is 390 × 1111, but its real section is
+   `208:41719`, **389.9 × 844.4**, inside a 513-wide, 1111-tall `Content` box: the 390 hero is the import of a
+   **513-wide layout scaled by 0.760**. **Its numbers are already in 390 space** (read on the nodes: the bar is 57.8
+   tall, not 76; the wordmark 18 where 768 and 1440 set 26; the location line 11 where they set 15; the chips 10 where
+   they set 13; the name 41; the booking card's `2026` 26 — the import rounded each size), so they are read as they
+   stand, and **the 390 hero's type is markedly smaller than any other 390 section's**. The bio's `Section` then sits at
+   `y −266.53` inside its 1302 frame (1111 − 844.4 = 266.6), so the 390 page is continuous. **Measure `208:41719` and
+   `208:41807`, never the 1111 / 1302 wrappers** (call 2).
+5. **What QA reopened four times is the starting point here.** Every earlier Batch 2 template opened on "the standing
+   copy removals hold" and **every one was reopened by QA** (JP-174 … JP-198, JP-199 … JP-212, JP-213 … JP-236,
+   JP-237 … JP-249): the frames' labels, eyebrows, counters, resting states, header wordmark and links, town and act
+   type, footer columns and guest list all came back as seeded fields. **Call 1 recommends that end state from the
+   start**, and most of the keys it needs already exist (*The frame's copy, mapped*, below).
+6. **Four cross-cutting tickets landed after Backline's plan** and a tenth template owes each its row: the **sticky
+   nav** (the desktop bar per Figma and the pinned bar at every width: `plans/sticky-nav.md`, `notes/nav.md`), the
+   **wide header photograph** (`plans/header-wide-photo.md`), the **keyboard** focus rings (`notes/nav.md`
+   *Keyboard*, `notes/form.md`, `notes/repertoire.md`), and the header's **portrait sizes** on placeholder layouts
+   2 and 3 (`notes/templates.md`, *The header's portrait sizes*).
+7. **A new template owes** the character caps, the inline-edit ledger, the photo-edit ledger and the per-template `in`
+   rows: *proofs*, run per section and again whole-page as session 12.
+
+**Read first, every session:** [`CLAUDE.md`](../../CLAUDE.md), then this file, then
+- [`../headliner/layout-1.md`](../headliner/layout-1.md) — *Session 0*, *Per-session procedure*, *Session 12*, *The
+  end-of-pass sweep*, *Headliner's visual language*, and its **Conventions → Settled in session 0** and *Inherited and
+  used*. **Headliner is the nearest relative** (flat, square, hairlined bands; Anton-scale heads fitted by an ems
+  table; the 96 / 77 / 58 section insets this frame shares).
+- [`../backline/layout-1.md`](../backline/layout-1.md) — the latest example of the whole shape, including what
+  `grep -n -i "Backline"` finds in `data.js` (355 hits), `EncoreSection.jsx` (225), `EncoreBuilder.jsx` (112),
+  `photos.js` (43), `index.css` (1) and eight scripts; its *Session 12 — the record* and *The sweep — the record*.
+- The QA plans that turned frame copy into fields: [`../headliner/qa-fixes.md`](../headliner/qa-fixes.md),
+  [`../backline/qa-fixes.md`](../backline/qa-fixes.md) and [`../backline/qa-round-3.md`](../backline/qa-round-3.md),
+  [`../lattice/qa-fixes.md`](../lattice/qa-fixes.md), [`../paperback/qa-fixes.md`](../paperback/qa-fixes.md) and
+  [`../paperback/qa-round-2.md`](../paperback/qa-round-2.md) — read the one whose key a section reuses.
+- [`../CONVENTIONS.md`](../CONVENTIONS.md), groups **A, B, F, G and H** (I's rows on dashed rules, walking the
+  artist's longest content, printing a seat's inks and the probe flags too).
+- `notes/templates.md` (the Lattice, Headliner and Backline sections), the section's `notes/<section>.md`, and for the
+  header session `plans/sticky-nav.md`, `plans/header-nav.md`, `plans/header-fit.md` and
+  `plans/header-wide-photo.md`.
+
+Then the memory notes `figma-frame-reading`, `verifying-the-published-tab`, `browser-tool-choice`, `load-figma-fonts`,
+`digest-two-servers`, `ask-question-option-cap` and `handoff-prompt-on-finishing`. `SPEC.md` lives in git history:
+`git show 8fa8ff4:SPEC.md`.
+
+Branch: **`midcentury-layout-1`**, forked from `main` (fetch first: `fetch-before-ticket-work`).
+
+## What the pass must deliver
+
+1. **Every section works in the published tab under Midcentury** — every control CLAUDE.md lists under *`s.live` is
+   false everywhere except the published tab*, the pinned bar and the keyboard rings included.
+2. **Every section looks as close to its Figma frame as possible**, at 1440 (× 0.82 onto the 1180 canvas), 768 and 390.
+3. **Midcentury's template card** on the picker — big preview and filmstrip thumbnail — is a live `HeaderV0`.
+4. **The setup modal shows four Midcentury cards.** Card 1 is the fitted Hero; cards 2–4 only need to render, publish
+   and read legibly in Midcentury's tokens, including its `OWN_BAR` desktop bar (every earlier template's rule).
+5. **The other nine templates do not move.** `theme=0…8` digest to zero rows across every category and width.
+
+## The Figma source
+
+File `ORILFywSzuadscu6RzskCW` (*JustPay — Batch 2*), the page that holds the earlier Batch 2 frames. The Figma tools
+need `create_session` first.
+
+| Canvas | Frame | Node | Size |
+|---|---|---|---|
+| Desktop | Layout 1 · Midcentury Clay · Desktop — Claude Design 26 Nov | `208:35712` | 1440 × 9473.73 |
+| Tablet | … · Tablet — … | `208:39598` | 768 × 12761.39 |
+| Mobile | … · Mobile — … | `208:41715` | 390 × 14168 (its sections end at 14057.6; the 1111 hero frame holds an 844.4 section) |
+
+- Desktop: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-35712&m=dev>
+- Tablet: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-39598&m=dev>
+- Mobile: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-41715&m=dev>
+
+**Each master's children are the eleven `Section`s directly** (no `Body`, no `Main Content`). `get_metadata` on a whole
+master is ~125 KB and overflows the tool: it is saved to a file, and `jq -r '.[].text'` plus a small Python walk (strip
+the trailing advice paragraph before parsing the mobile one) lists every section and text. Screenshot **per section
+node**, `maxDimension` 1440 at desktop, then `curl` the short-lived URL in the next call. **At 390, screenshot and
+measure `208:41719` (the hero's real section) and `208:41807` (the bio's), not their `…:margin` wrappers.**
+
+## The sections
+
+Session 0 first, then eleven sections in the page's order. **The page has exactly Retro's eleven categories in Retro's
+order, and the masters pair 1:1 by order and by copy** (checked at planning: the same strings in the same order at all
+three widths, but for the header's links and Book now, below). Heights are the section nodes'; the 390 hero and bio are
+their real sections, not the frames.
+
+| # | Cat | Desktop node | Size | Tablet node | Size | Mobile node | Size | Composition (from the pictures) · predicted twin | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | *foundation* | `208:35712` | — | `208:39598` | — | `208:41715` | — | `THEMES[9]`, ramp, faces, photos, the flag, `midcenturyArt.jsx` | |
+| 1 | `header` | `208:35713` | 1440 × 900 | `208:39599` | 768 × 1024 | `208:41719` (in `208:41716`) | 389.9 × 844.4 (×0.760) | **Cream. A 76 bar** (a hairline under it): the **logo mark** (three flat shapes: a clay quarter-circle, a navy arch, a rust circle) + `KAI MERCER` (League Spartan, navy), **six inline links** centred at 1440 (`About · Top Tracks · Media · Repertoire · Shows · Pricing`, Space Mono 15, rust), a **rust-outlined `Book now →`**; at 768 the links go and a **burger stands right of Book now**; at 390 **the bar is the mark, the name and the burger alone** (no Book now). **Under it a hairlined 12-column grid** (inset 48.96 a side): a wide cell with `■ DJ · Live act · Manchester, UK` (rust square, Space Mono, rust) and **six square chips** (`Default` navy, `Sold out` rust, `New release` clay, `Archive` navy, `Live` pale blue, `All access` brown); shape cells (a rust quarter-circle; a navy quarter-circle; a 4 × 4 rust dot grid; a rust circle; a clay cell with a navy semicircle); the **photograph** in a tall right cell; a foot row: **a square avatar** + **`KAI MERCER` at 135 px** (League Spartan Bold, navy, one line at 1440, two at 768) and a **navy card `Booking` / `2026` / `Weddings · Clubs`**. 390 re-lays it as one column of cells (chips cell; a 2-column grid of the shapes and the photograph; avatar over the name; the booking card beside a clay cell) · **own tree `MidcenturyHero`** (no shared branch draws a cell grid of shapes) | |
+| 2 | `bio` | `208:35813` | 1440 × 769 | `208:39693` | 768 × 769 | `208:41807` (in `208:41806`) | 390 × 1568.8 | **Cream; one hairlined card of five cells**: `■ KM bio` (rust), **`READS THE ROOM.`** (League Spartan ~95, three lines at 1440, two at 390), a navy `001` chip + an outlined `Structure · Bio_01`; the **photograph** filling the middle cell; `About` (Space Mono Italic) + the paragraph (Space Mono 16 / 1.6); two shape cells (a rust **arch**, **two stacked diamonds** clay over navy). 390 stacks every cell · **own tree `MidcenturyBio`** | |
+| 3 | `media` | `208:35847` | 1440 × 1056 | `208:39726` | 768 × 1552.2 | `208:41840` | 390 × 1617.4 | **A navy head strip** (196 tall at 1440) holding **`FIVE WORTH YOUR EAR`** (one line at 1440, two at 768 and 390, cream) and, right, `■ Top tracks` (clay) + `5 / 5 featured`; then **cream**: five hairlined rows (rust `01`, a square cover, the title in League Spartan 28 upper, the sub in Space Mono, the time, an **outlined square play**), **row 02 lit navy with a clay-filled play**; a rust-outlined `Soundcloud →`; right a **navy player card** (a clay disc overlapping the photo's top-left corner, the photo, `NIGHT RAIN`, `Kai Mercer`, three square transport buttons with a clay play, `02:28 ▬ 04:22` in clay over cream). 768 and 390: the player under the list and Soundcloud · **own tree `MidcenturyMedia`** (Headliner's list + player is the inventory) | |
+| 4 | `gallery` | `208:35970` | 1440 × 863.6 | `208:39850` | 768 × 1331.9 | `208:41964` | 390 × 962.4 | **Cream.** Left: `■ Media` (the gallery's `kicker`), **`SEE US IN ACTION`** in two lines, **four accordion rows** (`GALLERY` open as a **navy bar** with an outlined `×` square; `YOUTUBE`, `INSTAGRAM`, `TIKTOK` cream with outlined `+` squares). Right: a navy-outlined `Back to beginning ←`, the italic credit `Kai Mercer · gallery`, the **viewer photograph** with two square arrows in its foot-right (navy `←`, clay `→`), and **a strip of seven thumbnails** · **Lime's *Photo viewer* inventory, own tree `MidcenturyGallery`** | |
+| 5 | `repertoire` | `208:36040` | 1440 × 1067 | `208:39920` | 768 × 1067 | `208:42033` | 390 × 1733.1 | **Cream.** `■ Repertoire`, **`240 SONGS`** (~101), **two stacked diamonds** (clay over rust, their overlap a darker rust: read whether it is a blend or a third shape), a **rust-outlined search box** right; four square chips (`All` navy filled; `Weddings`, `Pubs`, `Birthdays` outlined); **two columns of six hairlined rows** (rust number, League Spartan title, an **outlined artist tag** right); a pager of square buttons (`← 1 2 3 … 20 →`, `1` navy). 390: **one column of twelve** (the texts run 01…12 in order) · **own tree `MidcenturyRepertoire`** | |
+| 6 | `map` | `208:36167` | 1440 × 985.3 | `208:40051` | 768 × 1509.2 | `208:42166` | 390 × 1395 | **Navy band.** `■ Shows / coverage` (clay), **`MANCHESTER`** at ~135 (cream), a **clay `120 mile radius` tag** right; left **a clay card** with **target rings** (two solid, two dashed, a crosshair, **a rust quadrant**, a navy square centre) over a cream foot `BASED IN MANCHESTER` + `120 mi standard · further on request`; right `Upcoming gigs` / `05 of 12`, **five cream rows** with **coloured date blocks** (clay, rust, navy, brown, navy: `Jul 12`), the venue in League Spartan, `Manchester · 22:00`, a **rust `Sold out` tag** or an outlined `Tickets`; a pager (outlined `←`, `1` clay-filled `2 3`, a clay-filled `→`) · **own tree `MidcenturyMap`** (Headliner's / Backline's rings card + gig list) | |
+| 7 | `pricing` | `208:36282` | 1440 × 1116.6 | `208:40167` | 768 × 2112.5 | `208:42282` | 390 × 2203 | **Cream.** `■ Pricing`, a three-line head `CHOOSE THE SET THAT'S RIGHT FOR YOUR NIGHT`, a **segmented `Solo / Trio / Band`** right (`Solo` navy); **three cards in one hairlined grid**, each a **coloured head** (navy / rust / clay) holding the plan name (Space Mono), **a shape** (a clay circle / a cream semicircle / a navy triangle) and the **price** (League Spartan ~76, cream / cream / navy), over a cream body: the blurb + a grey `/ event`, four or five hairlined features led by **square bullets** (navy / rust / navy), a **filled `Book this set →`** (navy / rust / navy); an italic foot `Prices may vary by date, location and length of set.` 768 and 390: the cards stacked · **own tree `MidcenturyPricing`** | |
+| 8 | `calendar` | `208:36416` | 1440 × 835 | `208:40304` | 768 × 835 | `208:42419` | 390 × 681 | **Cream; one hairlined card**: left the **month** (`JUNE 2025` in League Spartan between two outlined arrow squares; italic `Sun…Sat`; a hairlined day grid; **`12` picked as a rust-filled cell**); **a navy panel with a clay circle**; **a cream panel with a 4 × 4 navy dot grid and a rust semicircle at its foot**; a foot row `Enquiry for Thursday, June 12 at 9:00pm` + a **rust `Continue →`**. **No eyebrow and no heading** (the month is the head). **At 390 the two decorative panels are not drawn** (the month cell and the foot row only) · **own tree `MidcenturyCalendar`** | |
+| 9 | `form` | `208:36578` | 1440 × 739.5 | `208:40443` | 768 × 1078.5 | `208:42551` | 390 × 1339.5 | **Cream; one hairlined card of two cells**: a **navy panel** (a square avatar + `Kai Mercer` / `DJ · Live band`; **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** with the last word clay and the `.` cream; three promises led by clay squares; a rust semicircle at its foot) beside a **cream form**: italic labels, **2 px rust-outlined boxes** (`Name`, `Email`, `Event date`, `Guests`), five square event-type chips (`Wedding` navy), `Message`, a **rust `Book now →`** · **own tree `MidcenturyForm`** | |
+| 10 | `testimonials` | `208:36656` | 1440 × 730 | `208:40519` | 768 × 730 | `208:42631` | 390 × 730 | **Navy band, 730 at every width.** `■ Reviewed 6 days ago` (clay: the review's `when`), the quote centred at ~76 cream upper with **the last word clay and a cream `.`**, two square tags (`Hannah L.` rust, `Private host` clay), **two square arrows at the edges** (cream-outlined `←`, clay-filled `→`); **a four-colour stripe at the foot** (14 tall at 1440: navy 480 · clay 240 · rust 600 · pale blue 120; at 768 two rows of two, 384 × 7 each; **not drawn at 390**) · **own tree `MidcenturyTestimonials`** | |
+| 11 | `footer` | `208:36681` | 1440 × 411.75 | `208:40544` | 768 × 752.1 | `208:42651` | 390 × 983 | **Cream; one hairlined 12-column grid** (read in full: `get_design_context`): **three link columns** `About` / `Connect` / `Region` (Space Mono Italic 15 navy heads; Space Mono 15 rust links on a 14 gap: `The Story · Repertoire · Pricing · FAQ`, `Instagram · Soundcloud · TikTok · YouTube`, `Manchester · North West · 120 mi radius`); **a guest-list cell** (`Join the guest list` italic, a 2 px rust-outlined `Your email *` box, a rust text link `Subscribe →`); **the logo mark + `KAI MERCER`** (League Spartan 40, two lines, right); a foot row `© 2026 Kai Mercer` · `A JustPay product` (Space Mono 13, rust). 390 stacks the cells · **own tree `MidcenturyFooter`** | |
+| — | `video` | *none* | — | — | — | — | — | not on this page: it takes session 0's tokens and nothing else (the frames draw it at layouts 2 and 4 only) | — |
+
+**The ground sequence**, read off each section node's own `fills` at all three widths: **cream `#F2EADC`** everywhere
+but **the map and the testimonials, navy `#1E3348`**; the media's head strip is its first child's navy fill. Every
+seam is **straight** (no tear, arc or wave). The cards (bio, pricing, calendar, form, footer) are **hairlined cells on
+the cream page**, not cards on another scheme: a cell's ground is a nested node (`s.onScheme[n]`), the section's seat
+is the page's. **The section insets are Headliner's**: top and foot **96 / 77 / 58** (1440 / 768 / 390) on every
+section but the hero (0 top, 48 foot at 1440 and 768) and the footer (48 / 64, 48 / 51, 48 / 38); the media's head strip
+starts at 0. **Re-measure every ground and height from the frame; these are reads of the pictures and one `fills`
+walk.**
+
+**Re-measure from the Midcentury frame; never reuse a twin's block sizes.** A section whose composition turns out to
+differ from its prediction is the exception: **stop, and record it under *Conventions* before writing code.** Expect
+**own-tree for every section**, as Lattice's, Paperback's, Headliner's and Backline's all came back.
+
+## The tokens read at planning time
+
+`get_variable_defs` on the desktop master (`208:35712`) and `get_design_context` on the footer (`208:36681`). **The
+bound set is node-dependent and answers wrongly at least once**: the master answers `sem/bg` **rust `#D2541E`**, which
+no section paints (every one is cream or navy by its own `fills`), and the footer uses `sem/bg` as an *ink* (`© 2026 …`)
+and `comp/tag/bg` for its links.
+
+- **Faces.** Display **League Spartan Bold 700**, upper-case, tracked **+0.5 %** (`ls0.5`: `0.2px` at 40), line-height
+  0.80–1.00 by size (`135 · 80.2`, `101 · 87.8`, `95 · 90 / 88`, `76 · 85`, `72 · 88`, `52 · 90`, `46 · 92`, `40 · 90`,
+  `28 · 95`, `24 · 100`). Labels and body **Space Mono 400**, Regular and **Italic**, tracked **−3 %** (`ls-3`:
+  `-0.45px` at 15), line-height 1.25 (labels) and 1.6 (body). `font/label` = `font/body` = Space Mono.
+- **Ramp** (desktop, the master's answer; measure each head per section): `step/135`, `121`, `106`, `101`, `95`, `78`,
+  `76`, `72`, `52` (`display-sm`), `46`, `44`, `40`, `32`, `30`, `list 28`, `title 26`, `step/24`, `body-lg 20`,
+  `body-md 16`, `step/15`, `eyebrow 14`, `step/13`. `border/hairline 1`, `border/fine 1.5`, **`border/thin 2`** (the
+  form's, the search box's and the footer box's rust outlines), `radius/full 999` (bound, **not seen on any box**: the
+  dots and circles are shapes). Narrow ramps are read per node. **The hero's sizes, read on the nodes** (1440 / 768 /
+  390): the name 135 / 84 / 41, the wordmark 26 / 26 / 18, the location line 15 / 15 / 11, the chips 13 / 13 / 10,
+  `Booking` 14 / 14 / 11, `2026` 52 / 32 / 26.
+- **Palette** (named tokens; confirm per section): **cream** `scheme/2/bg #F2EADC` with **navy** ink
+  `scheme/2/text2 #1E3348`; **navy** `scheme/8/bg #1E3348` with cream `scheme/3/text2 #F2EADC`; a lighter navy
+  `scheme/3/box1 #2B4967`; **clay** `scheme/4/bg #DDA28C` (`sem/tag/2/bg`, `sem/tag/3/bg`) with ink `#15263A` and a
+  darker clay `scheme/4/box3 #CD7858`; **rust** `scheme/5/bg #D2541E` (`comp/tag/bg`, `sem/active/bg`,
+  `sem/inactive/bg`, `sem/state/inactive/border`) with white `#FFFFFF`; **brown** `scheme/6/bg #6E4A2E`; **pale blue**
+  `scheme/7/bg #A7BFCB`; the **hairline** `grid/line #D9C4A8`; a card cream `comp/card/bg #FBF6EC`; the placeholder
+  `color/neutral/550 #757575`. **The tags**: `Default` navy, `Sold out` rust, `New release` clay, `Archive` navy, `Live`
+  pale blue, `All access` brown (six seats, two the same navy).
+- **Casing.** League Spartan is upper-cased **by its text style** (`… · upper`) over mixed-case source text
+  (`Kai Mercer`, `Reads the room.`); Space Mono is as typed. So `casing: 'title'` and a per-site
+  `textTransform: 'uppercase'` on every display site (call 4).
+
+## The decisions this plan hands over
+
+Each is settled by the user at the head of the session that needs it, with the plan's recommendation as the default,
+and written back here as *settled: …*. (`AskUserQuestion` takes four options a question and four questions a call:
+split by lever.) **Session 0 opens on calls 1 to 4 and 6; call 5 at its art step; calls 7 and 8 at their sections.**
+
+### 1. The frame's copy: drawn as seeded fields from the start, or the standing removals first?  *(session 0 opens on this)*
+
+Every earlier Batch 2 template took "the standing removals hold" at session 0, and QA reopened every one, ending at the
+same rule: **a frame text is a seeded, uncased field, read at that template's layout 1 alone, not drawn when emptied;
+a number that changes is computed; the frames' resting states (a cued track, a lit tab, a sold-out gig) act only on
+seeded content**. The exceptions QA settled stand: **Book Now kept at 390** (the 390 frame draws none), **one nav link
+a section** (nine, where the frame draws six), and **`Shows`** for the map's link in bar, menu and footer.
+
+- **A (recommended): the post-QA rule from the start.** Every text in *The frame's copy, mapped* (below) is drawn, each
+  through the key named there. Each section session then writes its `in` rows, caps, `INLINE_OFF` rows and focus rules
+  for those keys as it goes, which is what QA's rounds did after the fact.
+- **B: the standing removals first**, as the four earlier passes did; QA then reopens what it reports. Cheaper per
+  section, and it repeats four QA rounds.
+- **C: by item.** The user names the items.
+
+### 2. The hero's height, and the 390 hero's scale
+
+The frame's hero is **900 / 1024 / 844.4** (1440 / 768 / 390), the 76 bar included. The 390 one is **the 513-wide
+layout scaled by 0.760** (*The Figma source*, item 4 in the head).
+
+- **Height, A (recommended):** `vm.heroH` is **1024 at 768 and 844.4 at 390** behind `midcentury`, desktop at its frame
+  aspect (900 × 0.82 = **738 on the canvas**, Headliner's number), so the picker's aspect, the setup cards and the other
+  nine stay byte-identical. **B:** the frame's height at every canvas, the picker following it for this template alone.
+- **The 390 scale, A (recommended): draw the 390 frame as it stands** — the ordinary stage pattern at 390, the frame's
+  own numbers in (a 57.8 bar, an 18 wordmark, 10–11 px labels, a 41 name): the frame is the spec, however it was made.
+  **B: re-lay the 390 hero at the 513 layout's sizes** (a 76 bar, 13–15 px labels, the cells re-flowed and taller),
+  which is our design, not the frame's, and matches the other 390 sections' type. Either way **the pinned bar at 390**
+  (`StuckBar`) must agree with the hero's bar height or say why not.
+
+### 3. The faces: League Spartan, and Space Mono's italic
+
+Both are free Google Fonts (`load-figma-fonts`: load the frame's face, never stand one in).
+
+- **League Spartan, A (recommended):** a new combined entry `family=League+Spartan:wght@700` in `index.html` **and**
+  `preview.html` (`published.html` loads none; the cloned head carries it), and an ems table from
+  `WEIGHT=700 node scripts/ems-table.mjs` for every fitted head (`header-fit.md`; Headliner's `antonEms`, Paperback's
+  `bricolageEms`). Measure a **`faceK`** against `absoluteRenderBounds` on a handful of strings (expected 1: it is the
+  frame's own face).
+- **Space Mono Italic.** The loaded entry is `Space+Mono:wght@400;700` (Retro's and Pop's mono); the frame sets every
+  label, field name, column head and day name in its **Italic**. **A real italic would change any existing site that
+  sets `fontStyle: 'italic'` on Space Mono today (Blink synthesises one now), and a monospaced face keeps its advances,
+  so the zero-row digest would not see it.** Session 0 greps every `italic` site that resolves to `s.mono` or names
+  Space Mono under themes 0–8 first.
+  - **A (recommended if the grep finds any): an alias family, `Space Mono Midcentury`**, `@font-face` rules in
+    `index.css` declaring **both its Regular (`font-style: normal`) and its Italic (`font-style: italic`)** from the files
+    Google serves (`Fraunces Headliner`'s and `Archivo Backline`'s shape; a family holding only an italic face would set
+    upright copy in italic), with **no change to the existing `<link>`**, so no other template meets a real italic.
+  - **B (if the grep finds none): a second entry, `family=Space+Mono:ital,wght@1,400`**, and a pixel check of one Retro
+    and one Pop italic-free page to prove it.
+
+### 4. Casing
+
+**A (recommended):** `casing: 'title'`, `textTransform: 'uppercase'` per display site (League Spartan), Space Mono as
+typed; a stored `Kai Mercer` renders `KAI MERCER` in the heads and `Kai Mercer` in the mono lines, as the frame does.
+**B:** `casing: 'upper'`, which would also upper-case the Space Mono copy the frame sets mixed.
+
+### 5. The art
+
+Everything is flat geometry in the palette: no raster but the photographs.
+
+- **A (recommended): `midcenturyArt.jsx`**, pure SVG functions (no hook, no library; `headlinerArt.jsx`'s shape): the
+  logo mark (quarter-circle, arch, circle, its colours seated), the quarter-circles, arch, semicircles, circle, the 4 ×
+  4 dot grid, the two diamonds (read whether the overlap is a blend or a third shape), the triangle, the target rings
+  with their quadrant and centre square, and the four-colour stripe. Read each off its `Icon` / `Shapes` node (the
+  footer's mark is `208:36730`, a 120 × 40 SVG asset) and draw it in palette colours, so a scheme can recolour it.
+- **The hairline grid is CSS, not art**: the frame builds it the CSS way already — a grid whose ground is
+  `grid/line`, `gap: 1px`, each cell painting cream (the footer's design context shows it). 1 px is unscaled on the
+  canvas (group H's row): measure in frame px.
+- **B: export the frame's SVG assets** as they are: exact, but fixed colours and more bytes.
+
+### 6. The template's name and the flag
+
+The frames are *Midcentury Clay*. Earlier folders took the frame name's first word (*Paperback Playful*, *Headliner
+Structured*, *Backline Evolved*). **Recommended: `Midcentury`** — `THEMES[9].name`, `plans/midcentury/`, the flag
+`s.midcentury`, the functions `Midcentury*`, the picker's `sub` *League Spartan · clay & navy*. **Alternative:
+`Clay`** (shorter; the folder, flag and functions follow). Then **the name inventory**:
+`grep -n -i "backline" source/src/builder/*.js* source/src/index.css` and `grep -l -i "backline" source/scripts/*.mjs`
+are the places a tenth template needs a row or falls through; `specAt` gives a template with no row **Pop's**, and an
+`in` object that names neither it nor `'*'` *reads* the field; `INLINE_OFF` / `PHOTO_OFF` have no fallback. Write the
+list under *Settled in session 0*.
+
+### 7. Photography  *(session 0's step 6)*
+
+The frames' photographs are **one man with an acoustic guitar, on stage, in a studio armchair and on a sofa**:
+**a tenth shoot**. Count at planning (to confirm on the image fills): the hero (on stage), the avatar and the bio
+(armchair), five track covers (one picture for 01 / 03 / 04 / 05, another for 02, as the screenshots show: read the
+hashes), the player (sofa), the viewer and seven thumbnails (seven pictures), the form's avatar. Seed them as
+`SEEDS.Midcentury` in `photos.js` (the only module that imports `src/builder/photos/`), JPEG-compressed at Headliner's
+or Backline's settings (Headliner's eleven: 470,005 bytes; Backline's sixteen: 542,077), **budget the set before adding
+it and say what the build grew by** (the root `index.html` is 16,379,723 bytes). Read each fill's `scaleMode` before
+its `imageTransform` (group A).
+
+### 8. Three texts with no key yet  *(asked at their sections: 1, 11)*
+
+The rest of the frame's copy maps onto keys QA built (*The frame's copy, mapped*); these three do not.
+
+- **The hero's booking card** (`Booking` / `2026` / `Weddings · Clubs`, section 1). Paperback seeds two of the words
+  already (`BOOKING_NOTE_PAPERBACK` `Booking 2026`, `BADGE_PAPERBACK` `Now booking · Weddings · Clubs`), and
+  Headliner's hero numeral is `badgeText` seeded `26` (JP-212). **A field's label `l` is one string for every template**
+  (no `FIELDS` row varies it; only `hint` takes a per-template object), so reusing `bookingNote` (*Script note*) or
+  `brandTag` (*Small line beside your name*) would mislabel the panel. **Recommended:** `badgeText` for `2026` (its
+  label *Corner badge text* is generic; Visible / Hidden through `badgeMode`, Headliner's precedent), and **two new
+  Midcentury-only fields** for `Booking` and `Weddings · Clubs` (e.g. `cardKicker` / `cardFoot`, labelled for the card),
+  each with a `[0]` row; **alternative:** reuse the Paperback keys and teach `l` a per-template object, as `hint` reads.
+- **The footer's `Region` column** (`Manchester · North West · 120 mi radius`, section 11). **Recommended:** a
+  heading field and a comma list field, Midcentury's alone (`regionLabel` / `region`), seeded with the frame's words;
+  **alternative:** derived from the town and the map's radius (`North West` cannot be derived, so it would be dropped).
+- **Pricing's foot line** (`Prices may vary by date, location and length of set.`, section 7): look for an existing
+  small-print key first (Backline's pricing drew one); else a seeded field.
+
+## The frame's copy, mapped
+
+Call 1 A's work list: each frame text, the key it reads, and the template whose QA built it. **Re-read each `FIELDS`
+row before using it** (label, `in`, seed, caps): a reused key gets a `Midcentury: [0]` `in` row, a Midcentury cap, and
+its seed through the resolver `sectionVm` **and** `fieldSeed` share where the frame's words differ.
+
+| Section | Frame text | Key (precedent) |
+|---|---|---|
+| header | `KAI MERCER` wordmark, six links, `Book now` | the name; `vm.barLinks` / `vm.navLinks`; `cta1` (Backline / Headliner / Lattice / Paperback bars) |
+| header | `DJ · Live act · Manchester, UK` | `kicker` + `location`, a `[0]` row each (JP-176, JP-202, JP-232, JP-239); the seed is `kickerSeed`'s `DJ · Live act` (Paperback's spelling, JP-228) |
+| header | the six chips | `tags` on `vm.tagChips`; the frame's labels are Backline's frame's (`Default / Sold out / New release / Archive / Live / All access`): read how Backline seeded them |
+| header | the avatar | `avatar` (Backline's, JP-175) |
+| header | `Booking` / `2026` / `Weddings · Clubs` | call 8 (`badgeText` for `2026`; two new fields) |
+| bio | `KM bio` | `eyebrow` (`EYEBROWS`, the initials' seed) |
+| bio | `001` · `Structure · Bio_01` | `refNo` / `refNote` (Backline's and Headliner's) |
+| bio | `About` + paragraph | the bio's existing `aboutLabel`-family and body (check which key layout 1 prints) |
+| media | `Top tracks`, `5 / 5 featured` | `eyebrow`, `countLabel` (the numbers are the tracks drawn, JP-198 · JP-205) |
+| media | row 02 lit, `Night Rain` in the player | `mediaCue` (Backline's / Headliner's resting state) |
+| gallery | `Media`, `Back to beginning`, `Kai Mercer · gallery` | `kicker`, `backLabel`, `railLabel` (the credit, as Lattice's and Paperback's) |
+| repertoire | `Repertoire`, `Search songs or artists…` | `eyebrow`; the search placeholder (a literal by CLAUDE.md's list: check) |
+| map | `Shows / coverage`, `120 mile radius`, `Based in Manchester`, `120 mi standard · further on request`, `05 of 12`, `Sold out`, `Tickets` | `eyebrow`; `vm.mapRadius`; the travel line's existing keys (`notes/map.md`); `soldLabel` and `gigSoldOut`'s first sample gig; the count computed |
+| pricing | `Pricing`, the head, `Solo` lit, `/ event`, `Book this set`, the foot line | `eyebrow`, `heading`, `tierRest`, `unit` (Lattice's `/ event` seed), the plan button's seed, call 8 |
+| calendar | `June 2025`, the picked `12`, `Enquiry for …`, `Continue` | computed; the calendar's own prompt and button seeds (`notes/calendar.md`) |
+| form | `Kai Mercer` / `DJ · Live band`, the head, the promises, labels and placeholders (`DD / MM / YYYY`, `Approx.`) | derived credit (`identity`); `heading`; the promise rows; Lattice's placeholder seeds |
+| testimonials | `Reviewed 6 days ago`, `Hannah L.`, `Private host` | the review's `when`, `who`, `role` columns (Lattice and Headliner draw `when`) |
+| footer | `About` / `Connect` heads, links, socials | `exploreLabel`, `socialLabel`, `links`, `socials` (JP-189, JP-210) |
+| footer | `Join the guest list`, `Your email *`, `Subscribe` | Backline's and Headliner's family: `guestLabel`, `guestPlaceholder`, `guestCta` (JP-190, JP-211) |
+| footer | `Region` + three lines | call 8 |
+| footer | `© 2026 Kai Mercer`, `A JustPay product` | `copyrightOf()`; the literal |
+
+## Session 0 — the foundation
+
+This session touches no section's layout code. Its job is to make every later session decoration and measurement.
+**Headliner's *Session 0*, items 1 to 9, with `THEMES[9]`, theme index 9 and these differences:**
+
+1. **Tokens and seats.** No section carries a mode, so **read each section's scheme off the bound names and the node's
+   own `fills`** (group H's first row), resolving the library collections through a bound variable
+   (`getVariableCollectionByIdAsync`) with Primitives in `Midcentury Clay`. **Scheme 1 was never read at planning, and
+   Scheme 3's ground is unknown** (only its `box1` and `text2` were bound): read both. Write the palette, the ramp at
+   three widths and the literals no variable holds under *Conventions*.
+2. **`THEMES[9]`**, appended (`st.theme` is an index: **never reorder**): `display` League Spartan, `label` / `ui` /
+   `body` Space Mono (and the italic, call 3), `casing` (call 4), `dls` (+0.5 % display, −3 % mono), `radius 0`,
+   `btnR 0`, `bw 1`, `palette`, `tags` (the six seats), `sem`, `schemes`, `SCHEMES_OF.Midcentury` (rows 0–3 identical;
+   the map and testimonials on navy, the rest on cream) and `pageGround` cream. **How the theme's own palette (its
+   Scheme 1 in `THEMES`' numbering) maps to Figma's numbering is session 0's decision**: the page's cream is Figma's
+   `scheme/2`, navy `scheme/8`, clay `4`, rust `5`, brown `6`, pale blue `7`, and Figma's Schemes 1 and 3 are unread;
+   write the mapping down so `s.onScheme[n]` reads one numbering.
+3. **The ramp** (`RAMP` / `THEME_RAMP`, layered; `preview.jsx`'s `Z`): every other template's stays byte-identical.
+4. **Fonts** (call 3), `faceK`, and the League Spartan ems table.
+5. **The flag and the name inventory** (call 6): `headerFamily` → a `midcentury` family of four (`HEADER_COUNT`,
+   `HEADER_NAMES`), `IDENTITY_CHARS`, `FIELDS[].in`, `chars` / `count` / `num` (**seed Midcentury's from Headliner's,
+   not Pop's**, until each section measures: a bold, wide display in square frames is Headliner's case; write that
+   choice down), `FOCUS`, `INLINE_OFF` (`Midcentury.0.…`), `PHOTO_OFF`, `EYEBROWS.Midcentury` (**unnumbered**,
+   Headliner's shape: bio, media, gallery, repertoire, map, pricing; the calendar draws none, the testimonials' line is
+   `when`), `themedNavLabel` (`Shows`), `kickerSeed` (`DJ · Live act`), `OWN_BAR.Midcentury` (layouts 2–4's desktop
+   bar, `plans/sticky-nav.md`), and the nav-fit function for layout 1 (`midcenturyNavFit`, `backlineNavFit`'s shape;
+   section 1 writes its numbers).
+6. **Photography** (call 7) and **the art** (call 5).
+7. **The tooling accepts a tenth theme — check, do not assume:** `digest.mjs`, `focus-probe.mjs`, `inline-probe.mjs`,
+   `limits.mjs` (`--themes=`, `FLOOR_AT`), `photo-aspect.mjs`, `photo-probe.mjs`, `reach.mjs`, and `build-digest.mjs` /
+   `shots.mjs` / `page-check.mjs`. Fix what hard-codes nine in one commit named for the scripts; prove each runs once
+   at `theme=9`.
+8. **The template card** (`TemplatePreview`, the filmstrip): the picker offers ten templates; check its grid with ten
+   entries, and whether the hero needs `fit` (Headliner and Backline pass it).
+9. **`pageGroundOf()`** cream; the published `documentElement` and the preview's scroller follow.
+
+**Verification for session 0:** Headliner's, with themes **0–8** as the exit criterion (zero rows, `.seal-spin`
+skipped), the eleven Midcentury sections screenshotted at `theme=9` before and after (the pass's "before" pictures),
+and the builder opening with ten templates, picking Midcentury without a throw, every section rendering at three widths.
+
+## The header, and the four cards
+
+Section 1 follows calls 1, 2 and 8. Whichever way they go:
+
+- **The bar is the frame's at desktop** (the sticky-nav ticket's rule for layout 1 of every template): mark, wordmark,
+  the links (call 1: nine, `Shows`), the outlined `Book now →`; **the burger takes over where the links do not fit**,
+  by `midcenturyNavFit` (arithmetic in `data.js`, carried as `vm.navBar` / the template's own key), **on the right
+  after Book now** at 768 and 390, its open menu's X on the right too (Backline's, Headliner's, Lattice's and
+  Paperback's call). Book now stays at 390 (call 1). The menu opens in flow (`MenuPanel`), and **the pinned bar**
+  (`StuckBar`, `vm.stuck`, `vm.stickTop`) gets a Midcentury arm at every width: the bar's ground, hairline and height
+  are this frame's.
+- **Keyboard:** the burger and the menu's X are named buttons, the open menu's links take `.hv-menu` (`--menuInk`), and
+  every pressable span `.hv-focus` (`--hvRing`); the canvas keeps no tab stop.
+- **The name is one line at 1440 and two at 768** (`KAI MERCER` at 135): it follows the artist's name at any length
+  (`header-fit.md`: a 50 % floor, then a cap) with the League Spartan table, `vm.titleWordEms`.
+- **The photograph is a cell, not the hero's ground**, so **it does not strip past 1440** (`header-wide-photo.md`,
+  Phase 0: only full-bleed layout-1 photographs take `WideBackdrop`). Confirm at a 1920 window, and write it down.
+- **The chips** print `vm.tagChips` on six seats; **the badge** is the booking card's `2026` (call 8: Visible / Hidden,
+  no spin); **the avatar** is `avatar` at its cell's square.
+- **The four setup cards** (2–4): render, publish and read legibly in Midcentury's tokens, with the `OWN_BAR` desktop
+  bar; the header's portrait on placeholder layouts 2 and 3 is **144 / 144 / 140** (`notes/templates.md`).
+
+## Midcentury's visual language
+
+What every section session may use, so the sections agree:
+
+- **Square and flat.** `border-radius: 0` on every box, button, field, chip, card, photo and tile; round only in the
+  art (circles, arches, semicircles, dots, rings). **No shadow, no gradient, no blur, no grain, no tilt** (confirm each
+  section's `effects` are empty).
+- **The cell grid.** Cards are 12-column grids of cells split by **1 px `grid/line` hairlines** (`gap: 1px` on a line
+  ground); rows of lists (media, repertoire, pricing features, map gigs) are hairlined too. Outlines on controls are
+  **2 px** (`border/thin`): rust for inputs and the bar's Book now, navy for arrows, chips and pager squares.
+- **Two faces, two jobs.** League Spartan Bold upper-case for every head, title, price and the wordmark; Space Mono
+  for everything else, **Italic for labels** (`About`, field names, column heads, day names, the gallery credit, the
+  pricing foot).
+- **The `■` eyebrow**: a small square in the eyebrow's colour (rust on cream, clay on navy) before Space Mono 14.
+- **Five colours, used as blocks**: cream ground, navy ink and bands, rust for action (Book now, Continue, the picked
+  day, `Sold out`), clay for accents (the lit play, the next arrow, the radius tag), and brown / pale blue only in the
+  chips, date blocks and stripe.
+- **Square buttons in two inks**: outlined (2 px, ink on ground) and filled (navy, rust or clay); arrows are thin
+  line arrows.
+- **Art is flat shapes** (call 5): never words.
+
+## Per-session procedure
+
+Headliner's, verbatim — [`../headliner/layout-1.md`](../headliner/layout-1.md) *Per-session procedure* (which is
+Paperback's, Lattice's and Lime's) — with `s.headliner` read as `s.midcentury`, `theme=7` as `theme=9`, and these
+changes:
+
+1. Read the files above, the section's row in *The frame's copy, mapped*, and the `FIELDS` rows it names.
+2. `get_metadata` on **the section's three nodes** (at 390 the real section, not the `…:margin` wrapper); screenshot
+   each; run `get_design_context` (load `figma-design-to-code` first) and `get_variable_defs` on all three, and read
+   the doubtful fills off the nodes (`use_figma`, load `figma-use` first). Write the verdict under *Seen at planning
+   time* before code.
+3. Implement in a `Midcentury*` tree *after* the section's hooks and seam (the hero, bio and footer at the head, since
+   `Hero`, `Bio` and `Footer` own no hook; **`MidcenturyFooter` holds the guest list's state itself**, as
+   `HeadlinerFooter` and `BacklineFooter` do), the **stage pattern** (`MIDCENTURY_<CAT>` table, `containerType: inline-size`, `u(v)` in `cqw`, the frame's
+   numbers at all three widths, insets in a child, `vm.pad = '0px <surplus>'`); set the keyboard rings' custom
+   properties on every live control.
+4. **Verify**: the preview harness at `theme=9` (`preview.html?cat=…&arch=0&theme=9&w=desktop|tablet|mobile`), numbers
+   by `getBoundingClientRect()`, `&live=1` with every control in its active, idle and refused states, the artist's
+   longest content (group I), and **the probe recipe** (group H's last-but-two row: `reach.mjs 9`, `limits.mjs <cat>
+   --themes=9 --designs=0` then `--check` and `--seeds`, the three probes with `--cat <cat> --width 1440,768`, the
+   two-server digest, themes **0–8** zero rows).
+5. Commit with the section named in the subject; set the row's Status to `done <sha>`; add what the next unit needs to
+   *Conventions*; commit that.
+6. **Stop and hand off** (`handoff-prompt-on-finishing`).
+
+Do **not** refresh the root `index.html` per section.
+
+## Session 12 — the proofs
+
+Headliner's and Backline's session 12, on the whole page at theme 9, layout 1, one probe at a time, each its own commit:
+`reach.mjs 9`; `limits.mjs --themes=9 --designs=0` with each section's recorded flags, `--check`, `--seeds`; a count of
+the specs that still reach Pop's fallback in `specAt` (report it); `inline-probe --theme Midcentury --layout 1 --width
+1440,768 --check`; `focus-probe --width 1440,768 --prime --check`; `photo-probe` `--check`, `--blank` and `--drop`.
+**The 390 hero is the hard case** if call 2 takes A: a 0.760 stage under the pointer, and the inline box over scaled
+type.
+
+## The end-of-pass sweep
+
+Backline's list (*The end-of-pass sweep*), with *nine templates* for *eight*, themes **0–8** zero rows in the two-build
+digest and theme 9 non-zero, and these additions:
+
+- **The pinned bar and the keyboard** in the whole-page published check: scroll the hero's bar away at 1440, 768 and
+  390, use the pinned bar's links and burger, and Tab through the bar, the menu, the form, the repertoire search, chips
+  and pager.
+- **A window past 1440** (1920): the hero's photograph cell holds its frame width and no section strips.
+- **`plans/CONVENTIONS.md`**: fold the *Inherited and used* list in as group **J**.
+- **Refresh the root `index.html` and `published.html`** and say what the file grew by (from 16,379,723 bytes).
+
+## Open questions
+
+1. **Layouts 2–4.** The frames are named *Layout 1 · Midcentury Clay*, unlike the earlier Batch 2 frames: the file may
+   hold Midcentury layouts 2–4. Session 0 lists the page (`page.query('[name*=Midcentury]')`) and, if they exist, says
+   so here; this pass still fits layout 1 alone.
+2. **The 390 hero's scale** (call 2): is the 0.760 the designer's intent or the import's? If the designer can answer,
+   the call is easy.
+3. **`JP Typography = Retro`** on all three masters: do any of this page's text styles resolve a size or face through
+   that collection, so that a `get_variable_defs` answer is Retro's ramp, not Midcentury's? Session 0 reads one node's
+   `fontSize` against its style's bound value.
+4. **The diamonds' overlap** (bio, repertoire): a blend mode, an opacity or a third shape? Read the node.
+5. **The testimonials' stripe**: does its first 480 bar paint navy on the navy band (a spacer) or another ink? Read the
+   fills; at 768 it is two rows of two, and at 390 it is gone.
+6. **Track covers**: are rows 01, 03, 04 and 05 one picture (as the screenshots look), so the seed set is smaller?
+7. **The hero's chips at 768** wrap to two rows of three and at 390 to rows of five and one: a fixed break or a wrap?
+   Section 1 reads it.
+
+## Conventions
+
+*(Filled in as the pass goes: **Seen at planning time, per section**; **Settled in session 0 — the foundation**;
+**Settled in sections 1–11**; **Conventions section N inherits**; **For the user**; **Inherited and used**; **Open
+calls**. Headliner's and Backline's files are the shape.)*
+
+### Seen at planning time, per section
+
+What the pictures and the metadata show that the table's one line cannot hold. **All of it is a read, not a
+measurement**; each section's session re-reads its three nodes before trusting a number.
+
+- **header (1).** At 1440 the bar's three children are the home link (235.6 × 30 at x 48.96, y 22.5), `Navigation -
+  Primary` (504.8 × 46) and the Book now link (139.8 × 48); the grid below is `208:35740` (1440 × 776 at y 76, its
+  inner 1342 wide). At 768 the bar's right group is `Frame 5` (195.8 × 48: Book now + burger) and the grid 900 tall; at
+  390 the real section `208:41719` holds `Header` (389.9 × 57.8) and `Container` (389.9 × 750.1). The texts at 768 lose
+  the six links; at 390 they lose Book now too.
+- **bio (2).** One card (`208:35814`, 1440 × 559.3 at y 104.8, 1342 inner). At 768 the card is 545.75 tall and the
+  section the same 769; at 390 the section is 1568.8 (all five cells stacked). The two shape cells are the arch and
+  the diamonds.
+- **media (3).** The head strip is the section's first child, **navy, from y 0**: the section's top inset is 0 and its
+  foot 96 / 77 / 58. At 390 the head (`Heading 2:translate`, 246 × 68) breaks after `FIVE WORTH`, the list is five
+  rows of 120 (`Numbered List` 342 wide), `Soundcloud` 157 × 48, and the player 342 × 544 (its photo 310 square).
+- **gallery (4).** At 768 the section is 1331.9 (the viewer under the rows); at 390 962.4. The accordion's open row is
+  the gallery's source; the `+` rows are YouTube, Instagram and TikTok.
+- **repertoire (5).** 1067 at 1440 and 768 (two columns of six at both); 1733.1 at 390 (one column of twelve).
+- **map (6).** Navy at every width; the rings card and the gig list sit side by side at 1440 and stack narrow.
+- **pricing (7).** 1116.6 / 2112.5 / 2203: the cards stack at 768 and 390. Each card's colour is its place in the
+  stored list (group G's row), not the theme's.
+- **calendar (8).** At 1440 the card is `208:36416`'s 1342 × 643: the month cell 670 × 560, two 334 × 560 panels (navy
+  with the 207 circle; cream with the 187 × 168 dot grid and a 334 × 280 semicircle cell), and the 1340 × 80 foot row.
+  **At 390 the card is the month cell (340 × 471) and the foot row (340 × 92) alone.**
+- **form (9).** Two cells, navy and cream, in one hairlined card; the inputs are 50 tall with 2 px rust outlines.
+- **testimonials (10).** 730 at every width; the quote figure is 1000 × 315 at 1440, 539.8 × 231 at 768 and 342 × 239
+  at 390, the arrows 48 square (beside the figure at 1440 and 768, under it at 390); the stripe `Container` is
+  1440 × 14 (four `Text` bars) at 1440, 768 × 14 (2 × 2 bars of 384 × 7) at 768, and absent at 390.
+- **footer (11).** Read in full (`get_design_context`): the grid is 12 columns, rows 242.75 and 54; the link columns
+  span 6 (an inner 3-column grid, gap 24, each column `gap: 14`), the guest list 3, the mark and name 3; cells pad
+  32 / 40; the box is `min-height: 50`, `padding: 0 16`, 2 px `sem/state/inactive/border`; `Subscribe` with a 16 × 12
+  arrow, gap 10; the mark is a 120 × 40 SVG; the name is League Spartan 40 / 0.9, tracked 0.2 px, right-aligned in two
+  lines; the foot row's two cells span 6 each, padded 32 / 18, Space Mono 13 / 1.25 tracked −0.39 px.
