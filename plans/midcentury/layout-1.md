@@ -120,7 +120,7 @@ their real sections, not the frames.
 
 | # | Cat | Desktop node | Size | Tablet node | Size | Mobile node | Size | Composition (from the pictures) · predicted twin | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | *foundation* | `208:35712` | — | `208:39598` | — | `208:41715` | — | `THEMES[9]`, ramp, faces, photos, the flag, `midcenturyArt.jsx` | |
+| 0 | *foundation* | `208:35712` | — | `208:39598` | — | `208:41715` | — | `THEMES[9]`, ramp, faces, photos, the flag, `midcenturyArt.jsx` || done 0012df7 |
 | 1 | `header` | `208:35713` | 1440 × 900 | `208:39599` | 768 × 1024 | `208:41719` (in `208:41716`) | 389.9 × 844.4 (×0.760) | **Cream. A 76 bar** (a hairline under it): the **logo mark** (three flat shapes: a clay quarter-circle, a navy arch, a rust circle) + `KAI MERCER` (League Spartan, navy), **six inline links** centred at 1440 (`About · Top Tracks · Media · Repertoire · Shows · Pricing`, Space Mono 15, rust), a **rust-outlined `Book now →`**; at 768 the links go and a **burger stands right of Book now**; at 390 **the bar is the mark, the name and the burger alone** (no Book now). **Under it a hairlined 12-column grid** (inset 48.96 a side): a wide cell with `■ DJ · Live act · Manchester, UK` (rust square, Space Mono, rust) and **six square chips** (`Default` navy, `Sold out` rust, `New release` clay, `Archive` navy, `Live` pale blue, `All access` brown); shape cells (a rust quarter-circle; a navy quarter-circle; a 4 × 4 rust dot grid; a rust circle; a clay cell with a navy semicircle); the **photograph** in a tall right cell; a foot row: **a square avatar** + **`KAI MERCER` at 135 px** (League Spartan Bold, navy, one line at 1440, two at 768) and a **navy card `Booking` / `2026` / `Weddings · Clubs`**. 390 re-lays it as one column of cells (chips cell; a 2-column grid of the shapes and the photograph; avatar over the name; the booking card beside a clay cell) · **own tree `MidcenturyHero`** (no shared branch draws a cell grid of shapes) | |
 | 2 | `bio` | `208:35813` | 1440 × 769 | `208:39693` | 768 × 769 | `208:41807` (in `208:41806`) | 390 × 1568.8 | **Cream; one hairlined card of five cells**: `■ KM bio` (rust), **`READS THE ROOM.`** (League Spartan ~95, three lines at 1440, two at 390), a navy `001` chip + an outlined `Structure · Bio_01`; the **photograph** filling the middle cell; `About` (Space Mono Italic) + the paragraph (Space Mono 16 / 1.6); two shape cells (a rust **arch**, **two stacked diamonds** clay over navy). 390 stacks every cell · **own tree `MidcenturyBio`** | |
 | 3 | `media` | `208:35847` | 1440 × 1056 | `208:39726` | 768 × 1552.2 | `208:41840` | 390 × 1617.4 | **A navy head strip** (196 tall at 1440) holding **`FIVE WORTH YOUR EAR`** (one line at 1440, two at 768 and 390, cream) and, right, `■ Top tracks` (clay) + `5 / 5 featured`; then **cream**: five hairlined rows (rust `01`, a square cover, the title in League Spartan 28 upper, the sub in Space Mono, the time, an **outlined square play**), **row 02 lit navy with a clay-filled play**; a rust-outlined `Soundcloud →`; right a **navy player card** (a clay disc overlapping the photo's top-left corner, the photo, `NIGHT RAIN`, `Kai Mercer`, three square transport buttons with a clay play, `02:28 ▬ 04:22` in clay over cream). 768 and 390: the player under the list and Soundcloud · **own tree `MidcenturyMedia`** (Headliner's list + player is the inventory) | |
@@ -673,3 +673,25 @@ art.
 `build-digest` and `page-check` walk the picker's cards until they run out); `limits.mjs --themes`'s default and
 `photo-aspect.mjs`'s list gain `9` / `Midcentury`, and the usage lines of `digest`, `focus-probe`, `inline-probe`,
 `photo-probe` and `reach` name it. `FLOOR_AT` has no Midcentury row yet (a section adds one where its head shrinks).
+
+**One fix the proofs found** (`0012df7`): `page-check` at theme 9 found the published tab blank. `StuckBar` read
+`vm.stuck.band` of undefined, since Midcentury is in neither the classic five nor `ownBar` yet. `sectionVm` now seats a
+template that no branch seats on the capsule (`{ fill: vm.bg, ink: vm.tx }`, the menu button and Book Now, as the newer
+four's layout 4); every template already seated keeps its own, so it reaches Midcentury alone. **Section 1 replaces it**
+when it puts Midcentury in `ownBar` (its layout-1 band and layout-4 capsule), and **also owes `TemplatePreview`'s `fit`
+check** once its real hero stands (the placeholder fits the card; Headliner's and Backline's heroes did not).
+
+**The proofs** (2026-12-11):
+- **Two-server digest, themes 0–8:** `27c06f7` (the plan, before any code) on one Vite port against the branch on
+  another, every category × layout × width, the footer once more at `page=2`. **0 of 1,296 files differ** after the port /
+  `?t=` / `?|` normalisation (81,764 rows; no file empty).
+- **Theme 9:** the harness at every category × layout × width, canvas and `&live=1`, 282 renders, 0 page errors, 0 empty
+  roots. Each script ran once: `digest` (30 renders), `limits --seeds` (0 seeds over their caps), `photo-aspect` (PASS),
+  `reach 9` (9,300 renders), `focus-probe` header and footer (32 controls, 0 failing, PASS), `inline-probe` header and
+  footer at 1440 (19 hit, 0 failing, PASS), `photo-probe` header and bio at 1440 (3 hit, PASS), `page-check Midcentury`
+  with each of the four cards first (0 errors on each).
+- **The "before" pictures:** `shots.mjs` at theme 9, layout 1, all twelve categories at 1440, 768 and 390 (in the
+  session's scratchpad: Lime's blocks in Midcentury's tokens, the expected state).
+- **The picker** offers ten templates (`Retro` … `Backline`, `Midcentury`) and opens Midcentury's card without an error.
+- **`npm run build`** and **`build:standalone`** pass; the standalone file is 16,936,013 bytes (the committed root
+  `index.html`, not refreshed here, is 16,384,722).
