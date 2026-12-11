@@ -222,6 +222,23 @@ const THEME_RAMP = {
     tablet:  { dispXl: '125px', dispLg: '77px', dispMd: '48px', dispSm: '40px', title: '32px', list: '27px', labelLg: '22px', labelMd: '14px', labelSm: '13px', labelXs: '12px', bodyLg: '17px', bodyMd: '15px', bodySm: '14px', chip: '11px', eyebrow: '10px' },
     desktop: { dispXl: '165px', dispLg: '102px', dispMd: '64px', dispSm: '41px', title: '30px', list: '25px', labelLg: '18px', labelMd: '11px', labelSm: '11px', labelXs: '10px', bodyLg: '14px', bodyMd: '12px', bodySm: '11px', chip: '9px', eyebrow: '8px' },
   },
+  // Midcentury's mode, read off the three masters' text nodes (2026-12-11; plans/midcentury/layout-1.md, *Settled in session 0*).
+  // Read the NODE, never its text style: the styles' stored values are another mode's (the wordmark's says 30 where the node sets
+  // 26, `2026` 40 for 52, the faces Azeret Mono and Archivo), and no size binds through the masters' `JP Typography = Retro`. The
+  // display strings are fluid values of the frames' own, so each key is a section's head, as the four before it: dispXl the
+  // header's name (135 / 84 / 41: the 390 hero is a 513-wide drawing at 0.760, its numbers already in 390 space, call 2),
+  // dispLg the repertoire's head (106 / 66 / 43), dispMd the pricing's prices (76 / 48 / 38), dispSm the form's head
+  // (46 / 36 / 30), title the now-playing name (44 / 35 / 29), list a track's name (28 / 25 / 18), labelLg the map card's foot
+  // (League Spartan 28 / 25 / 23); the Space Mono runs are one size at every width: labelMd 16 (`Upcoming gigs`, the italic
+  // `About`), labelSm 15 (the eyebrows and links), labelXs 13 (the chips and tags), bodyLg the 16 paragraph, bodyMd 15, bodySm 14,
+  // chip 13 and eyebrow 15. The bio's (101 / 57 / 40), media's and gallery's (95 / 59 / 38), map's (121 / 75 / 48), pricing's head
+  // (72 / 48 / 38), the calendar's month (52 / 42 / 34), the quote (78 / 48 / 38) and the footer's name (40 / 32 / 26) sit between
+  // keys; their sessions write them. Desktop is the frame x 0.82 rounded, 768 and 390 verbatim.
+  Midcentury: {
+    mobile:  { dispXl: '41px',  dispLg: '43px', dispMd: '38px', dispSm: '30px', title: '29px', list: '18px', labelLg: '23px', labelMd: '16px', labelSm: '15px', labelXs: '13px', bodyLg: '16px', bodyMd: '15px', bodySm: '14px', chip: '13px', eyebrow: '15px' },
+    tablet:  { dispXl: '84px',  dispLg: '66px', dispMd: '48px', dispSm: '36px', title: '35px', list: '25px', labelLg: '25px', labelMd: '16px', labelSm: '15px', labelXs: '13px', bodyLg: '16px', bodyMd: '15px', bodySm: '14px', chip: '13px', eyebrow: '15px' },
+    desktop: { dispXl: '111px', dispLg: '87px', dispMd: '62px', dispSm: '38px', title: '36px', list: '23px', labelLg: '23px', labelMd: '13px', labelSm: '12px', labelXs: '11px', bodyLg: '13px', bodyMd: '12px', bodySm: '11px', chip: '11px', eyebrow: '12px' },
+  },
 }
 
 // The two keys that only matter once a window is wider than the canvas its
@@ -542,7 +559,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // template is designed since Pop's layout-1 pass, so it is true for all
     // five; TagChips' undesigned chip went with the flat family. A site only
     // some of them share stays a named pair, widened per site from the frame.
-    designed: T.name === 'Retro' || T.name === 'Lime' || T.name === 'Grunge' || T.name === 'Editorial' || T.name === 'Pop' || T.name === 'Lattice' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline',
+    designed: T.name === 'Retro' || T.name === 'Lime' || T.name === 'Grunge' || T.name === 'Editorial' || T.name === 'Pop' || T.name === 'Lattice' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Midcentury',
     // Grunge's four layout pages are the same components in a third mode,
     // Static Youth, so its decoration — at layout 1 torn black seams round its
     // textured bands, grain and the red seal, at layouts 2, 3 and 4 rings where
@@ -588,6 +605,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // `limeTree` (widened to Backline in this foundation commit, as Headliner's was) stands the Lime block in Backline's
     // tokens, or a layout-1 media falls through to Pop's branch and reads `S3.activeBg` of null.
     backline: T.name === 'Backline',
+    // Midcentury's layout-1 page (plans/midcentury/layout-1.md) is the tenth mode: mid-century modern, a cream page of hairlined
+    // cells with two navy bands, flat geometric art in five colours, League Spartan display and Space Mono labels (Italic for the
+    // labels). The rule of the four before it: every section gets its own `Midcentury*` tree, standing on this flag after the
+    // section's hooks and seam (the hookless hero, bio and footer at the head). Until a section has one, `limeTree` (widened to
+    // Midcentury in this foundation commit, as Backline's was) stands the Lime block in Midcentury's tokens.
+    midcentury: T.name === 'Midcentury',
     // The templates whose pages are Lime's component trees — the four that widen
     // its blocks, and Lattice, whose own trees stand on the same gate — so a Lime block a twin's frame shares is gated on this rather
     // than on a name at every site. Widened per site, from the frame, as each
@@ -596,7 +619,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // site the others do not share keeps `(s.lime || s.grunge)`, and one is
     // left (layout 2's gallery caption). Pop's layout-1 media steps out of it
     // (`&& !s.pop`), being Retro's body dressed.
-    limeTree: T.name === 'Lime' || T.name === 'Grunge' || T.name === 'Editorial' || T.name === 'Pop' || T.name === 'Lattice' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline',
+    limeTree: T.name === 'Lime' || T.name === 'Grunge' || T.name === 'Editorial' || T.name === 'Pop' || T.name === 'Lattice' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Midcentury',
     // Lime layout 3's footer (964:68684 · 984:10769 · 984:10800) stands on
     // Scheme 2's `sem/bg`, the olive `box1`, where layout 1's is the page
     // ground; its seal's disc and the Book pill's label and disc follow, each

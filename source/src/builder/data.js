@@ -1099,6 +1099,154 @@ export const THEMES = [
       },
     },
   },
+  // Midcentury — the tenth template, from the same Batch 2 file (JustPay — Batch 2, ORILFywSzuadscu6RzskCW; frames "Layout 1 ·
+  // Midcentury Clay · … — Claude Design 26 Nov", desktop 208:35712, tablet 208:39598, mobile 208:41715; plans/midcentury/layout-1.md).
+  // The look is mid-century modern: a cream page with two navy bands (the map, the testimonials) and the media's navy head strip,
+  // every block a grid of cells on 1 px `grid/line` hairlines, decoration flat geometry in five colours, no tilt, grain, tear,
+  // shadow or radius. The frames bind `1 · Primitives::scheme/N/*` BY NAME (1,561 bindings at 1440; `2 · Scheme::sem/*` 114, and
+  // `JP Typography` none, although the masters sit in its Retro mode), so every scheme below is Primitives' `scheme/N/*` in its
+  // `Midcentury Clay` mode, read whole (session 0, 2026-12-11): nothing is inferred but `glow` (only Scheme 9 holds one; the
+  // active ground elsewhere). THE NUMBERING IS FIGMA'S, 1:1: this theme's own palette is Figma's Scheme 1 (#ECE0CC, a sand no
+  // section paints), the page is Scheme 2 (cream #F2EADC, `pageGround`), and the map and the testimonials stand on Scheme 8 (navy)
+  // — SCHEMES_OF.Midcentury seats every category, so no section stands on Scheme 1. `palette` is [bg, active/bg, text2]; `hl` is
+  // the file's `hl3/text`; `inactiveLine` its `inactive/border`. The tag seats are in the hero chips' order (Default, Sold out,
+  // New release, Archive, Live, All access, then a seventh): Figma's tags 4, 2, 3, 6, 5, 1, 7, which under Scheme 2 are the frame's
+  // navy, rust, clay, navy, pale blue and brown chips.
+  //
+  // The faces: League Spartan Bold (font/display; upper-case by its text style over mixed-case text, so casing is 'title' and a
+  // display site transforms, call 4; tracked +0.5 %) and Space Mono (font/label and font/body, Regular and Italic: every label,
+  // field name and column head is the Italic; tracked -3 %), both free Google Fonts (index.html, preview.html). The tracking is
+  // stated per site, so `dls` is 0.
+  {
+    name: 'Midcentury',
+    sub: 'League Spartan · clay & navy',
+    // The page's own ground: Scheme 2's cream, which every band but the map's and the testimonials' paints.
+    pageGround: '#F2EADC',
+    display: "'League Spartan', sans-serif",
+    label: "'Space Mono', monospace",
+    ui: "'Space Mono', monospace",
+    body: "'Space Mono', monospace",
+    mono: "'Space Mono', monospace",
+    casing: 'title',
+    dls: '0px',
+    // radius/sharp, chip, control and card all 0 (radius/full 999 is bound to no box); border/hairline 1, border/thin 2 (the
+    // rust outlines of the inputs, the search box and Book now).
+    radius: '0px',
+    radiusSm: '0px',
+    btnR: '0px',
+    bw: '1px',
+    radiusChip: '0px',
+    // Scheme 1's bg / active/bg / text2.
+    palette: ['#ECE0CC', '#D2541E', '#1E3348'],
+    tags: ['#1E3348', '#D2541E', '#DDA28C', '#1E3348', '#A7BFCB', '#6E4A2E', '#1E3348'],
+    sem: {
+      box1: '#FBF6EC', box2: '#E6D7BD', box3: '#DECAA6', glow: '#D2541E',
+      activeBg: '#D2541E', activeFg: '#FFFFFF',
+      inactiveBg: '#D2541E', inactiveFg: '#FFFFFF', inactiveLine: '#D2541E',
+      stroke1: '#1E3348', stroke2: '#1E3348', hl: '#15263A', text1: '#1E3348', text3: '#AA4418',
+      tagFg: ['#F2EADC', '#FFFFFF', '#1E3348', '#F2EADC', '#15263A', '#FFFFFF', '#F2EADC'],
+    },
+    // Schemes 2–9 of Primitives' Midcentury Clay mode, in Scheme 1's shape. A section is seated on one through
+    // SCHEMES_OF.Midcentury and a nested node reads `s.onScheme[n]` (the frames name 2, 3, 4, 5, 6, 7 and 8 at 1440; 9 at 390).
+    schemes: {
+      // Scheme 2, #F2EADC — cream — the page: every section but the map and the testimonials.
+      2: {
+        palette: ['#F2EADC', '#D2541E', '#1E3348'],
+        tags: ['#1E3348', '#D2541E', '#DDA28C', '#1E3348', '#A7BFCB', '#6E4A2E', '#1E3348'],
+        sem: {
+          box1: '#FBF6EC', box2: '#EDE2CF', box3: '#E9DBC2', glow: '#D2541E',
+          activeBg: '#D2541E', activeFg: '#FFFFFF',
+          inactiveBg: '#D2541E', inactiveFg: '#FFFFFF', inactiveLine: '#D2541E',
+          stroke1: '#1E3348', stroke2: '#1E3348', hl: '#1E3348', text1: '#1E3348', text3: '#AA4418',
+          tagFg: ['#F2EADC', '#FFFFFF', '#1E3348', '#F2EADC', '#15263A', '#FFFFFF', '#F2EADC'],
+        },
+      },
+      // Scheme 3, #1E3348 — navy, box1 #2B4967 — nested (the map's cards).
+      3: {
+        palette: ['#1E3348', '#DDA28C', '#F2EADC'],
+        tags: ['#F2EADC', '#D2541E', '#DDA28C', '#1E3348', '#A7BFCB', '#6E4A2E', '#1E3348'],
+        sem: {
+          box1: '#2B4967', box2: '#162534', box3: '#0D161E', glow: '#DDA28C',
+          activeBg: '#DDA28C', activeFg: '#15263A',
+          inactiveBg: '#DDA28C', inactiveFg: '#15263A', inactiveLine: '#DDA28C',
+          stroke1: '#1E3348', stroke2: '#DDA28C', hl: '#F2EADC', text1: '#FFFFFF', text3: '#FFFFFF',
+          tagFg: ['#1E3348', '#FFFFFF', '#1E3348', '#F2EADC', '#15263A', '#FFFFFF', '#F2EADC'],
+        },
+      },
+      // Scheme 4, #DDA28C — clay — nested (accents, the map's rings card, a pricing head).
+      4: {
+        palette: ['#DDA28C', '#D2541E', '#15263A'],
+        tags: ['#1E3348', '#D2541E', '#F2EADC', '#1E3348', '#A7BFCB', '#6E4A2E', '#1E3348'],
+        sem: {
+          box1: '#E8C0B1', box2: '#D58C71', box3: '#CD7858', glow: '#D2541E',
+          activeBg: '#D2541E', activeFg: '#FFFFFF',
+          inactiveBg: '#D2541E', inactiveFg: '#FFFFFF', inactiveLine: '#D2541E',
+          stroke1: '#1E3348', stroke2: '#1E3348', hl: '#15263A', text1: '#15263A', text3: '#1E3348',
+          tagFg: ['#F2EADC', '#FFFFFF', '#1E3348', '#F2EADC', '#15263A', '#FFFFFF', '#F2EADC'],
+        },
+      },
+      // Scheme 5, #D2541E — rust — nested (actions, a pricing head).
+      5: {
+        palette: ['#D2541E', '#DDA28C', '#FFFFFF'],
+        tags: ['#1E3348', '#F2EADC', '#DDA28C', '#1E3348', '#A7BFCB', '#6E4A2E', '#1E3348'],
+        sem: {
+          box1: '#E36E3C', box2: '#AA4418', box3: '#813312', glow: '#DDA28C',
+          activeBg: '#DDA28C', activeFg: '#15263A',
+          inactiveBg: '#DDA28C', inactiveFg: '#15263A', inactiveLine: '#DDA28C',
+          stroke1: '#1E3348', stroke2: '#DDA28C', hl: '#FFFFFF', text1: '#FFFFFF', text3: '#FFFFFF',
+          tagFg: ['#F2EADC', '#1E3348', '#1E3348', '#F2EADC', '#15263A', '#FFFFFF', '#F2EADC'],
+        },
+      },
+      // Scheme 6, #6E4A2E — brown — nested (a chip, a date block).
+      6: {
+        palette: ['#6E4A2E', '#A7BFCB', '#FFFFFF'],
+        tags: ['#1E3348', '#D2541E', '#DDA28C', '#1E3348', '#A7BFCB', '#F2EADC', '#1E3348'],
+        sem: {
+          box1: '#8E5F3B', box2: '#65442A', box3: '#553923', glow: '#A7BFCB',
+          activeBg: '#A7BFCB', activeFg: '#15263A',
+          inactiveBg: '#A7BFCB', inactiveFg: '#15263A', inactiveLine: '#A7BFCB',
+          stroke1: '#1E3348', stroke2: '#A7BFCB', hl: '#FFFFFF', text1: '#FFFFFF', text3: '#FFFFFF',
+          tagFg: ['#F2EADC', '#FFFFFF', '#1E3348', '#F2EADC', '#15263A', '#1E3348', '#F2EADC'],
+        },
+      },
+      // Scheme 7, #A7BFCB — pale blue — nested (a chip, the stripe).
+      7: {
+        palette: ['#A7BFCB', '#6E4A2E', '#15263A'],
+        tags: ['#1E3348', '#D2541E', '#DDA28C', '#1E3348', '#F2EADC', '#6E4A2E', '#1E3348'],
+        sem: {
+          box1: '#BACDD6', box2: '#94B1BF', box3: '#7EA1B2', glow: '#6E4A2E',
+          activeBg: '#6E4A2E', activeFg: '#FFFFFF',
+          inactiveBg: '#6E4A2E', inactiveFg: '#FFFFFF', inactiveLine: '#6E4A2E',
+          stroke1: '#1E3348', stroke2: '#F2EADC', hl: '#15263A', text1: '#15263A', text3: '#1E3348',
+          tagFg: ['#F2EADC', '#FFFFFF', '#1E3348', '#F2EADC', '#1E3348', '#FFFFFF', '#F2EADC'],
+        },
+      },
+      // Scheme 8, #1E3348 — navy, clay text1 — the map and the testimonials.
+      8: {
+        palette: ['#1E3348', '#DDA28C', '#F2EADC'],
+        tags: ['#1E3348', '#D2541E', '#DDA28C', '#F2EADC', '#A7BFCB', '#6E4A2E', '#F2EADC'],
+        sem: {
+          box1: '#26405A', box2: '#162636', box3: '#15263A', glow: '#DDA28C',
+          activeBg: '#DDA28C', activeFg: '#15263A',
+          inactiveBg: '#DDA28C', inactiveFg: '#15263A', inactiveLine: '#DDA28C',
+          stroke1: '#F2EADC', stroke2: '#DDA28C', hl: '#F2EADC', text1: '#DDA28C', text3: '#FFFFFF',
+          tagFg: ['#F2EADC', '#FFFFFF', '#1E3348', '#1E3348', '#15263A', '#FFFFFF', '#1E3348'],
+        },
+      },
+      // Scheme 9, #ECE0CC — Scheme 1 again with a glow — seats nothing.
+      9: {
+        palette: ['#ECE0CC', '#D2541E', '#1E3348'],
+        tags: ['#1E3348', '#D2541E', '#DDA28C', '#1E3348', '#A7BFCB', '#6E4A2E', '#1E3348'],
+        sem: {
+          box1: '#FBF6EC', box2: '#E6D7BD', box3: '#DECAA6', glow: '#D2541E',
+          activeBg: '#D2541E', activeFg: '#FFFFFF',
+          inactiveBg: '#D2541E', inactiveFg: '#FFFFFF', inactiveLine: '#D2541E',
+          stroke1: '#1E3348', stroke2: '#1E3348', hl: '#15263A', text1: '#1E3348', text3: '#AA4418',
+          tagFg: ['#F2EADC', '#FFFFFF', '#1E3348', '#F2EADC', '#15263A', '#FFFFFF', '#F2EADC'],
+        },
+      },
+    },
+  },
 ]
 
 // Which Figma colour scheme a section stands on, where its frames stand it on
@@ -1229,6 +1377,16 @@ export const SCHEMES_OF = {
     2: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
     3: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
   },
+  // Midcentury's layout-1 page (208:35712 · 208:39598 · 208:41715), read off each section's own bound fill: no section carries a
+  // mode, the grounds bind `scheme/2/bg` (cream) and `scheme/8/bg` (navy; the narrow masters bind the navy through `sem/tag/4/bg`
+  // and `sem/tag/6/bg`, which resolve the same). The theme's own Scheme 1 (#ECE0CC) is no section's ground, so every category is
+  // seated, the video (no frame) on the page's cream. The same at all three widths; rows 1–3 copy row 0 (the placeholders).
+  Midcentury: {
+    0: { header: 2, bio: 2, media: 2, video: 2, gallery: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, footer: 2, map: 8, testimonials: 8 },
+    1: { header: 2, bio: 2, media: 2, video: 2, gallery: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, footer: 2, map: 8, testimonials: 8 },
+    2: { header: 2, bio: 2, media: 2, video: 2, gallery: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, footer: 2, map: 8, testimonials: 8 },
+    3: { header: 2, bio: 2, media: 2, video: 2, gallery: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, footer: 2, map: 8, testimonials: 8 },
+  },
 }
 
 /* ------------------------------------------------------------------ *
@@ -1285,7 +1443,7 @@ export const navLabel = (id) => catById(id)?.nav ?? catName(id)
 // On every page of those four, whatever the header's layout, so a menu and the footer under it say one word. The footer's seeded links read it (`footerLinksSeed`),
 // and so do the header's links, in the bar and in the open menu (`vm.navLinks`).
 export const themedNavLabel = (themeName, id) => (
-  (themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Backline' || themeName === 'Paperback') && id === 'map' ? 'Shows' : navLabel(id))
+  (themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Backline' || themeName === 'Paperback' || themeName === 'Midcentury') && id === 'map' ? 'Shows' : navLabel(id))
 
 /* ------------------------------------------------------------------ *
  * §4.3a Nav targets.
@@ -1464,6 +1622,10 @@ const CENTRED_BAR = {
   Grunge: { margin: [216.44, 85.25] },
   Editorial: { margin: [216.44, 85.25] },
   Pop: { margin: [150.84, 85.25] },
+  // Midcentury's cards 2 and 3 are Lime's blocks in its tokens until its header session gives it an own bar
+  // (`OWN_BAR.Midcentury`, with its arms in EncoreSection's `OwnMark` / `OwnPill`), so Lime's margins stand here meanwhile:
+  // without a row the classic fit reads `margin[l]` of undefined and the card throws.
+  Midcentury: { margin: [91.81, 85.25] },
 }
 const CENTRED_BOX = { capsule: [29.52, 29.52], gaps: [26.24, 26.24], listenGap: [9.84, 9.84], pill: [47.82, 47.82] }
 export function centredNavFit(args) {
@@ -2681,9 +2843,10 @@ export const NVAR = {
 export const headerFamily = (themeName) =>
   themeName === 'Lime' ? 'lime' : themeName === 'Grunge' ? 'grunge'
     : themeName === 'Editorial' ? 'editorial' : themeName === 'Pop' ? 'pop'
-      : themeName === 'Lattice' ? 'lattice' : themeName === 'Paperback' ? 'paperback' : themeName === 'Headliner' ? 'headliner' : themeName === 'Backline' ? 'backline' : 'photographic'
+      : themeName === 'Lattice' ? 'lattice' : themeName === 'Paperback' ? 'paperback' : themeName === 'Headliner' ? 'headliner' : themeName === 'Backline' ? 'backline'
+        : themeName === 'Midcentury' ? 'midcentury' : 'photographic'
 
-const HEADER_COUNT = { photographic: 6, lime: 4, grunge: 4, editorial: 4, pop: 4, lattice: 4, paperback: 4, headliner: 4, backline: 4 }
+const HEADER_COUNT = { photographic: 6, lime: 4, grunge: 4, editorial: 4, pop: 4, lattice: 4, paperback: 4, headliner: 4, backline: 4, midcentury: 4 }
 
 export const headerVariants = (themeName) => HEADER_COUNT[headerFamily(themeName)]
 
@@ -2785,6 +2948,7 @@ const HEADER_NAMES = {
   paperback: PHOTOGRAPHIC_NAMES.slice(0, HEADER_COUNT.paperback),
   headliner: PHOTOGRAPHIC_NAMES.slice(0, HEADER_COUNT.headliner),
   backline: PHOTOGRAPHIC_NAMES.slice(0, HEADER_COUNT.backline),
+  midcentury: PHOTOGRAPHIC_NAMES.slice(0, HEADER_COUNT.midcentury),
 }
 
 export const headerLayout = (themeName, i) =>
@@ -3129,6 +3293,17 @@ export const EYEBROWS = {
     calendar: { k: 'eyebrow', no: 7, seed: () => 'Booking' },
   },
   Headliner: {
+    bio: { k: 'eyebrow', seed: (name) => `${initialsOf(name)} bio` },
+    media: { k: 'eyebrow', seed: () => 'Top tracks' },
+    gallery: { k: 'kicker', seed: () => 'Media' },
+    repertoire: { k: 'eyebrow', seed: () => 'Repertoire' },
+    map: { k: 'eyebrow', seed: () => 'Shows / coverage' },
+    pricing: { k: 'eyebrow', seed: () => 'Pricing' },
+  },
+  // Midcentury's (plans/midcentury/layout-1.md, call 1 A) are `■ WORDS`, a square and the words, unnumbered: Headliner's shape.
+  // The calendar draws none (its month is the head) and the testimonials' line is the review's `when`. Inert until a section's
+  // own tree reads `vm.secEyebrow` (only own trees do); each section writes its field's `in` row.
+  Midcentury: {
     bio: { k: 'eyebrow', seed: (name) => `${initialsOf(name)} bio` },
     media: { k: 'eyebrow', seed: () => 'Top tracks' },
     gallery: { k: 'kicker', seed: () => 'Media' },
@@ -3860,7 +4035,8 @@ export const CARD_LINE_3 = 'Performing since 2021'
 // `identity`. Paperback's frames spell it `Live act` (JP-232 · JP-228, QA round 2, user call, 2026-12-04). Gated on the
 // template alone, every layout, so the header's field and the lines other sections print never disagree.
 export const KICKER_SEED = 'DJ · Live Act'
-export const kickerSeed = (themeName) => (themeName === 'Paperback' ? 'DJ · Live act' : KICKER_SEED)
+// Midcentury's frames spell it the same way (`DJ · Live act · Manchester, UK`, the hero's line).
+export const kickerSeed = (themeName) => (themeName === 'Paperback' || themeName === 'Midcentury' ? 'DJ · Live act' : KICKER_SEED)
 // Backline's layout-1 next-stop line under the bar (JP-175, call 1 A reopened, 2026-11-27): the frame's words, a field of
 // its own, since it claims a date and a venue. It is not read off the events map: the artist types it.
 export const NEXT_STOP_BACKLINE = 'Next stop · Gorilla, Manchester · 30.08'
@@ -4320,7 +4496,7 @@ export const FIELDS = {
     // Layout 2's pill under the subtitle (JP-037). Its frame words it apart
     // from the nav's Book Now, so it is a field of its own. Emptied, no pill.
     { k: 'heroCta',   l: 'Button under subtitle',      d: HERO_CTA,
-      in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1] },
+      in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1] },
       chars: { Retro: [null, 34], Lime: [null, 35], Grunge: [null, 40], Editorial: [null, 21], Pop: [null, 25], Lattice: [null, 25], Paperback: [null, 25] },
       hint: 'The button under your name. Left empty, it is not drawn.' },
     // The rest of layout 2's copy (JP-059, reversing Lime's fit, which kept
@@ -4330,11 +4506,11 @@ export const FIELDS = {
     // card's "Performing since 2021" is the artist's copy — the bio's own
     // Performing since is another field, which the hint says.
     { k: 'faceTitle', l: 'Portrait caption title',  d: FACE_TITLE,
-      in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1] },
+      in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1] },
       chars: { Retro: [null, 19], Lime: [null, 20], Grunge: [null, 23], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 19], Paperback: [null, 19], Headliner: [null, 24] },
       hint: 'The card beside your portrait, under the photograph. Left empty, it is not drawn.' },
     { k: 'faceBody',  l: 'Portrait caption text',   type: 'area', d: FACE_BODY,
-      in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1] }, chars: [null, 180],
+      in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1] }, chars: [null, 180],
       hint: 'The line under the portrait caption title. The bio’s Performing since is a separate field, '
           + 'so change both if you name a year here. Left empty, it is not drawn.' },
     // Named `cta2` on the bio's own content too, which FIELDS.bio.cta2 edits
@@ -4356,14 +4532,14 @@ export const FIELDS = {
     // Its cap is per chip (`chars`) and chips (`count`), the bio's besides
     // (IDENTITY_CHARS), each chip a sized seat held to twice the longest seed.
     { k: 'tags',      l: 'Tags',             type: 'area', d: TAG_LABELS, shared: true, list: ',',
-      in: { Retro: [0, 2, 3, 4, 5], Lime: [0, 2, 3], Grunge: [0, 2, 3], Editorial: [0, 2, 3], Pop: [0, 2, 3], Lattice: [0, 2, 3], Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3] },
+      in: { Retro: [0, 2, 3, 4, 5], Lime: [0, 2, 3], Grunge: [0, 2, 3], Editorial: [0, 2, 3], Pop: [0, 2, 3], Lattice: [0, 2, 3], Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Midcentury: [0, 2, 3] },
       chars: { Retro: [22, null, 22, 22, 15, 22], '*': [22, null, 22, 22] },
       // Paperback layout 1: 7 (was the shared 8). An eighth chip at 768 runs into the script note `Booking 2026` right of the name (JP-214, session 3).
       count: { Retro: [8, null, 7, 7, 6, 6], Pop: [6, null, 6, 6], Lattice: [6, null, 6, 6], Paperback: [7, null, 6, 6], '*': [8, null, 6, 6] },
       rows: { placeholder: 'Tag', add: 'Add tag' },
       hint: 'Your genre chips. One per row; a comma starts a new row.' },
     { k: 'showTags',  l: 'Tags',        type: 'select', d: 'show', opts: SHOW_HIDE_TAGS, shared: true,
-      in: { Retro: [0, 2, 3, 4, 5], Lime: [0, 2, 3], Grunge: [0, 2, 3], Editorial: [0, 2, 3], Pop: [0, 2, 3], Lattice: [0, 2, 3], Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3] },
+      in: { Retro: [0, 2, 3, 4, 5], Lime: [0, 2, 3], Grunge: [0, 2, 3], Editorial: [0, 2, 3], Pop: [0, 2, 3], Lattice: [0, 2, 3], Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Midcentury: [0, 2, 3] },
       hint: 'Show or hide the tag chips wherever they are printed.' },
     // Backline's layout-1 next-stop line (NEXT_STOP_BACKLINE). Emptied, neither it nor its pin is drawn. Its cap, and the kicker's
     // and location's 31 beside the polaroid: `limits.mjs header --themes=8 --designs=0 --upright --extra-lines=releaseTitle`
@@ -4390,12 +4566,12 @@ export const FIELDS = {
     // Editorial's layout-1 artwork (a reticle, a star) has no ring to turn, so
     // EditPanel offers those two Show / Hide alone (`badgeOptsFor`).
     { k: 'badgeMode', l: 'Corner badge',     type: 'select', d: 'rotating', opts: BADGE_MODES,
-      in: { Retro: [0, 1, 3, 4, 5], Lime: [0, 3], Grunge: [0, 3], Editorial: [0, 3], Pop: [0, 3], Lattice: [0, 3], Paperback: [0, 3], Headliner: [0, 3], Backline: [3] } },
+      in: { Retro: [0, 1, 3, 4, 5], Lime: [0, 3], Grunge: [0, 3], Editorial: [0, 3], Pop: [0, 3], Lattice: [0, 3], Paperback: [0, 3], Headliner: [0, 3], Backline: [3], Midcentury: [0, 3] } },
     // The seal's ring sets it twice round a circle, so its cap is the ring's
     // fit (scripts/limits.mjs's ring test). Left empty, the ring prints the
     // artist's name, clamped to the same fit (sealCap).
     { k: 'badgeText', l: 'Corner badge text',                    // defaults to the artist's name — special-cased
-      in: { Retro: [0, 1, 3, 4, 5], Lime: [3], Grunge: [0, 3], Editorial: [3], Pop: [0, 3], Lattice: [3], Paperback: [0, 3], Headliner: [0, 3], Backline: [3] },
+      in: { Retro: [0, 1, 3, 4, 5], Lime: [3], Grunge: [0, 3], Editorial: [3], Pop: [0, 3], Lattice: [3], Paperback: [0, 3], Headliner: [0, 3], Backline: [3], Midcentury: [3] },
       // Paperback's layout-1 ring is seeded with the frame's words, not the name (JP-213), and is drawn at tablet width alone (the
       // frame's 1440 vinyl is a plain disc and its 390 frame draws none), so the hint says so (`railLabel`'s precedent, JP-098).
       // `stamp: 'fit'`: where the ring's svg states a `data-fit` (that ring), limits.mjs takes the fit test alone, as for a stamp.
@@ -4425,7 +4601,7 @@ export const FIELDS = {
     ],
       hint: 'The links in the top bar on a desktop; layouts 2 and 3 start on Minimal. The menu button’s list shows every section '
         + 'until you choose a style here.' },
-    { k: 'align',     l: 'Page alignment',        type: 'select', d: 'left', in: { Retro: [0], Lime: [0], Grunge: [0], Editorial: [0], Pop: [0], Lattice: [0], Paperback: [], Headliner: [], Backline: [] }, opts: [
+    { k: 'align',     l: 'Page alignment',        type: 'select', d: 'left', in: { Retro: [0], Lime: [0], Grunge: [0], Editorial: [0], Pop: [0], Lattice: [0], Paperback: [], Headliner: [], Backline: [], Midcentury: [0] }, opts: [
       { v: 'left',   l: 'Left' },
       { v: 'centre', l: 'Centre' },
     ] },
@@ -6382,7 +6558,12 @@ const specAt = (spec, themeName, design) => {
   // Every cap it reaches this way is provisional until its own pass measures it (`limits.mjs --themes=7`).
   // Backline reads POP's row where a spec names neither it nor '*' (session 0, plans/backline/layout-1.md:
   // TT2020 sets wide, so expect every cap to come in under Pop's; session 12 measures them, `--themes=8`).
-  return specAt(spec[themeName] ?? spec['*'] ?? (themeName === 'Lattice' || themeName === 'Paperback' || themeName === 'Backline' ? spec.Pop : themeName === 'Headliner' ? (spec.Grunge ?? spec.Pop) : undefined), themeName, design)
+  // Midcentury reads HEADLINER's row, then Grunge's, then Pop's (plans/midcentury/layout-1.md, *Settled in session 0*): a bold,
+  // wide display (League Spartan) in square frames is Headliner's case. Every cap it reaches this way is provisional until its
+  // section measures it (`limits.mjs <cat> --themes=9 --designs=0`).
+  return specAt(spec[themeName] ?? spec['*'] ?? (themeName === 'Lattice' || themeName === 'Paperback' || themeName === 'Backline' ? spec.Pop
+    : themeName === 'Headliner' ? (spec.Grunge ?? spec.Pop)
+      : themeName === 'Midcentury' ? (spec.Headliner ?? spec.Grunge ?? spec.Pop) : undefined), themeName, design)
 }
 const isColObj = (spec) => spec != null && typeof spec === 'object' && !Array.isArray(spec) && 'chars' in spec
 // The resolved cap of a field or column: { chars, count, list } or null.
