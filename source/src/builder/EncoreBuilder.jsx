@@ -67,6 +67,7 @@ import {
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
   VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
+  midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -1067,6 +1068,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
   vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
+  // Midcentury's layout-1 booking card (call 8): the lines over and under the year, the same shape.
+  vm.bookCard = cat === 'header' ? frameWords(CARD_MIDCENTURY) : null
   // Lattice's `KM bio` (JP-241) composes from the name as typed, as `fieldSeed` does.
   vm.bioEyebrow = cat === 'bio' ? String(cv('eyebrow', bioEyebrowOf(T.name === 'Lattice' ? typedName : artistName))).trim() : ''
   // Lattice's frames stand its last word on a line of its own at 1440 and 768, and set it all on one line at 390: the words
@@ -1113,6 +1116,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     : T.name === 'Headliner' && cat === 'header' && d === 0 ? HERO_NUMERAL_HEADLINER
     // Paperback's layout-1 vinyl rings the frame's words, not the name (JP-213; fieldSeed mirrors it).
     : T.name === 'Paperback' && cat === 'header' && d === 0 ? BADGE_PAPERBACK
+    // Midcentury's layout-1 booking card sets the frame's year there (call 8; fieldSeed mirrors it).
+    : T.name === 'Midcentury' && cat === 'header' && d === 0 ? HERO_YEAR_MIDCENTURY
     : clamp ? clampCapped(name, sealCap(cat, theme.name, d)) : name
   vm.navMode = cv('navMode', cat === 'header' ? navModeDefault(T.name, d) : 'sections')
   vm.align = cv('align', 'left')
@@ -1183,6 +1188,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Backline's is 914.44 at 768 and 880 at 390 (call 2 of session 0: two frame numbers, not one); its desktop stays at the
   // frame's aspect, 975.30 x .82 = 799.74, which BacklineHero computes itself (`WIDE.heroH`, 614, is the other templates').
   if (T.name === 'Backline' && cat === 'header' && d === 0 && Z.dev !== 'desktop') vm.heroH = Z.dev === 'tablet' ? 914.44 : 880
+  // Midcentury's is 1024 at 768 and 844.4 at 390 (call 2 of session 0: the frames' own, the 390 one the 513 drawing at 0.76); its
+  // desktop stays at the frame's aspect, 900 x .82 = 738, which MidcenturyHero draws itself (its rows are frame px in cqw).
+  if (T.name === 'Midcentury' && cat === 'header' && d === 0 && Z.dev !== 'desktop') vm.heroH = Z.dev === 'tablet' ? 1024 : 844.4
 
   // §4.8 — `navSections` is `{ cat, label }`, the label being the visitor's
   // word for the section (`navLabel()`, §4.3a) and never the sidebar's, and a
@@ -1236,6 +1244,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     vm.pbNav = paperbackNavFit({
       dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? ''), tag: vm.brandTag,
     })
+  }
+  // …and Midcentury's (section 1, 2026-12-11): the mark and the name, the links at desktop, Book now and the menu button.
+  if (cat === 'header' && d === 0 && T.name === 'Midcentury') {
+    vm.mcNav = midcenturyNavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
@@ -1321,13 +1333,19 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // no Headliner site reads, and no 0.75 (that is Grunge's stand-in for Stones Crush).
       : T.name === 'Headliner' ? (x) => antonEms(x, -0.005)
       // Backline's is TT2020, monospaced: 0.502 em a character (0.547 less the frames' -0.045em), no table.
-      : T.name === 'Backline' ? ttEms : (navFace ?? frauncesEms)
+      : T.name === 'Backline' ? ttEms
+      // Midcentury's is League Spartan Bold, upper-cased by CSS and tracked +0.005em, which its table (read at none) lacks.
+      : T.name === 'Midcentury' ? (x) => spartanEms(x.toUpperCase()) + 0.005 * [...x].length : (navFace ?? frauncesEms)
     const words = vm.brand.split(/\s+/).filter(Boolean).map((w) => face(w))
     // Layout 1's name ends in the template's dot (a cell of its own, BacklineHero), which stays with the last word.
     if (T.name === 'Backline' && d === 0 && words.length) words[words.length - 1] += ttEms('.')
     // Headliner's desktop name leaves the tagline over it its room (JP-199).
-    const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM : undefined
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), pageW, tagRoom)
+    // Midcentury's name stands in a fixed cell, which holds it to one line at 1440 and 390 and two at 768 (MIDCENTURY_NAME_ROOM).
+    const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM
+      : T.name === 'Midcentury' && d === 0 ? MIDCENTURY_NAME_ROOM[Z.dev] : undefined
+    // Midcentury's hero is a stage whose every length is a share of its width (MidcenturyHero sets the name in `cqw` too), so its
+    // fit is read at the frame's own width: a narrower canvas shrinks the cell and the name together.
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' ? undefined : pageW, tagRoom)
   }
   // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of layouts 1 to 4
   // carries the name and the links again: `navBar`, below the chips, and the newer four's layout-1 fits above (plans/sticky-nav.md).
@@ -1406,7 +1424,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // …and the newer four's layout 4 in the same shape (phase 3), on the header's own ground and ink. Their layout 1 takes no
   // `navBar`: it has the fits of its own above. `classicNavFit` measures these four in their own faces.
-  const ownBar = ['Lattice', 'Paperback', 'Headliner', 'Backline'].includes(T.name)
+  const ownBar = ['Lattice', 'Paperback', 'Headliner', 'Backline', 'Midcentury'].includes(T.name)
   if (cat === 'header' && Z.dev === 'desktop' && d === 3 && ownBar) {
     vm.navBar = {
       ...classicNavFit({
@@ -1432,12 +1450,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (cat === 'header') {
     if (d === 1 || d === 2 || (d === 0 && ownBar)) {
       vm.stuck = { band: true, fill: vm.bg, line: vm.line, nameInk: T.name === 'Retro' && d === 2 ? '#111111' : null }
+      // Midcentury's layout-1 band takes its hero bar's own hairline, which each master binds apart: `grid/line` at 1440, the
+      // clay `sem/tag/3/bg` at 768 and 390 (MC_HAIR, EncoreSection).
+      if (T.name === 'Midcentury' && d === 0) vm.stuck.line = Z.dev === 'desktop' ? '#D9C4A8' : vm.onScheme[4].bg
     } else if (d === 3 && ownBar) vm.stuck = { fill: vm.bg, ink: vm.tx }
     else if (d >= 4) vm.stuck = { fill: vm.mapBg, ink: '#FBF6EA' }
-    // A template none of the above seats (Midcentury, until its header session puts it in `ownBar`): the capsule on its
-    // header's own ground, the menu button and Book Now, as the newer four's layout 4. Without it `StuckBar` reads `band` of
-    // undefined and the published page mounts nothing. Every template above has one already, so this reaches no other.
-    else if (!vm.stuck) vm.stuck = { fill: vm.bg, ink: vm.tx }
   }
 
   // §10.2 — the Book Now pill is accent-coloured type on a second palette hue,
@@ -6486,7 +6503,8 @@ function TemplatePreview({ themeIdx, artistName }) {
       // Headliner's hero is 738 tall at the 1180 canvas (the frame's 900 x .82), taller than the 614 every picker frame is
       // cut to, so its card would crop the bar and the name's foot: it alone is scaled to fit (user call, 2026-11-23). Backline's is
       // 799.74 (975.30 x .82), the same cause, and the same answer (user call, 2026-11-24: "Fit, Backline only").
-      fit={THEMES[themeIdx].name === 'Headliner' || THEMES[themeIdx].name === 'Backline'}
+      // Midcentury's is 738 too (the frame's 900 x .82, section 1).
+      fit={THEMES[themeIdx].name === 'Headliner' || THEMES[themeIdx].name === 'Backline' || THEMES[themeIdx].name === 'Midcentury'}
       vm={sectionVm({
         themeIdx, cat: 'header', arch: 0, c: {}, artistName,
         Z: SIZES.desktop, mob: false, navSections: previewNav(0),

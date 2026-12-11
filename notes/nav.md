@@ -20,7 +20,8 @@
 > **Four exceptions: Backline's layout 1** (JP-193 · JP-194, 2026-11-30)**, Headliner's** (JP-200 · JP-201, 2026-12-01)**,
 > Lattice's** (JP-237 · JP-238, 2026-12-03) **and Paperback's** (JP-230 · JP-231, 2026-12-04) draw the
 > name's wordmark and, at desktop, the links inline again, with the menu button on the right wherever they are not. Their fits are
-> `backlineNavFit` / `vm.blNav`, `headlinerNavFit` / `vm.hlNav`, `latticeNavFit` / `vm.ltNav` and `paperbackNavFit` / `vm.pbNav`, new rules, not a revival of
+> `backlineNavFit` / `vm.blNav`, `headlinerNavFit` / `vm.hlNav`, `latticeNavFit` / `vm.ltNav` and `paperbackNavFit` / `vm.pbNav` (and **Midcentury's**, built so from its
+> first session, 2026-12-11: `midcenturyNavFit` / `vm.mcNav`, the menu button right of Book now at 768 and 390, Book now kept at 390), new rules, not a revival of
 > `navFits` (`notes/templates.md`, *Backline*, *Headliner*, *Lattice* and *Paperback*, *The header*). Their links go through `navHref()` and the same delegated listener as every other nav
 > link. **Headliner's say `Shows`** for the map, in bar and menu on all its header layouts, **and so do Lattice's menu** (JP-249,
 > 2026-12-03) **and Backline's bar and menu** (JP-193, QA round 4, 2026-12-04; its nine links all stay, user call) **and Paperback's, on every layout** (JP-230, 2026-12-04; nine links at 1440 where the frame
@@ -273,11 +274,11 @@ phases 3 and 4, *My calls*, still awaiting sign-off).
   full list on a page whose desktop bar is Music / Gigs / About. An unstored and a stored `minimal` look the same in the panel and
   differ in the burger menus. The *Menu style* hint says so. `EditPanel` stores a re-picked value (pointer-up and Enter / Space
   on the shown option), because Radix does not fire on re-picking the value it already shows.
-- **`vm.navBar`** carries the fit and colours: header only, desktop, designs 0–3 (the newer four join at 1–3; their design 0 keeps
-  `blNav` / `hlNav` / `ltNav` / `pbNav`, which now read `barLinks`). Everywhere else it is absent and the bar is the burger bar.
+- **`vm.navBar`** carries the fit and colours: header only, desktop, designs 0–3 (the newer four, and Midcentury, join at 1–3; their design 0 keeps
+  `blNav` / `hlNav` / `ltNav` / `pbNav` / `mcNav`, which now read `barLinks`). Everywhere else it is absent and the bar is the burger bar.
   Classic five: `classicNavFit` (layouts 1 and 4) and `centredNavFit` (2 and 3). Newer four: both hand over to `ownDeskFit` /
   `ownCentredFit` (table `OWN_BAR`: each template's layout-1 measures and faces). `DeskBar` and `CentredBar` draw them; the newer four's
-  rows are `LatticeBar`, `PaperbackBar`, `HeadlinerBar` and `BacklineBar`, shared with the pinned bar.
+  rows are `LatticeBar`, `PaperbackBar`, `HeadlinerBar`, `BacklineBar` and `MidcenturyBar`, shared with the pinned bar.
 - **The fit.** Links never wrap (Retro, Lime and Grunge hold two rows only while the web font is not in: `flexWrap` is a fallback).
   Layouts 1 and 4: gaps tighten (floor 14.76), then type, then the name shrinks or takes two lines inside the pill's height, then
   ends in `…`, then the burger. Layouts 2 and 3: type, then the name, then the burger; the name is centred while the two sides are

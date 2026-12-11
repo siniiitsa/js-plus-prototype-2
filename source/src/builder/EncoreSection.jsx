@@ -32,6 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -1021,7 +1022,7 @@ const clock = (sec) => {
 // The ground and ink the menu opens on (below). Shared by `HeaderRoot`'s in-flow
 // panel and the fixed one Retro's layouts 5 and 6 still open.
 function menuColours(s) {
-  return s.lattice || s.paperback || s.headliner || s.backline ? [s.bg, s.tx] : s.editorial ? [s.box3, s.paper] : s.pop && s.v2 ? [s.bg, s.text3]
+  return s.lattice || s.paperback || s.headliner || s.backline || s.midcentury ? [s.bg, s.tx] : s.editorial ? [s.box3, s.paper] : s.pop && s.v2 ? [s.bg, s.text3]
     : s.pop && s.v3 ? [s.mapBg, s.text3] : [s.mapBg, s.mapFg]
 }
 
@@ -1130,7 +1131,8 @@ function MenuPanel({ s, menu }) {
   const hl = s.headliner && s.v0 ? s.hlNav : null
   const lt = s.lattice && s.v0 ? s.ltNav : null
   const pb = s.paperback && s.v0 ? s.pbNav : null
-  const right = bl || hl || lt || pb
+  const mc = s.midcentury && s.v0 ? s.mcNav : null
+  const right = bl || hl || lt || pb || mc
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
@@ -1154,12 +1156,16 @@ function MenuPanel({ s, menu }) {
           : hl ? <RightMenuRow s={s} menu={menu} P={HEADLINER_HERO[dev]} top={HL_BAR_TOP} pillGap={hl.pillGap} pill={(u) => <HeadlinerBarPill s={s} u={u} fit={hl.pill} />} />
           : lt ? <LatticeMenuRow s={s} menu={menu} F={LATTICE_BAR[dev]} nav={lt} gutter={gutter(LATTICE_BAR[dev])} />
           : pb ? <RightMenuRow s={s} menu={menu} P={PAPER_HERO[dev]} top={s.mob ? 17 : PAPER_HERO[dev].barTop} pillGap={pb.pillGap} pill={(u) => <PaperbackPill s={s} to={s.bookTo} u={u} fit={pb.pill} />} />
+          // Midcentury's row stands where its bar's does: the 48 pill centred on the 76 bar (36.48 on the 57.76 one at 390).
+          : mc ? <RightMenuRow s={s} menu={menu} P={MIDCENTURY_HERO[dev]} top={(MIDCENTURY_HERO[dev].bar - 48 * mc.k) / 2} pillGap={mc.pillGap} k={mc.k}
+                               pill={(u) => <MidcenturyPill s={s} u={u} k={mc.k} to={s.bookTo} />} />
           : (
           <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
             <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
               <X size={26} style={{ flex: 'none' }} />
             </span>
             {s.paperback ? <PaperbackPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
+              : s.midcentury ? <MidcenturyPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
               : s.headliner ? <HeadlinerPill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
               : s.backline ? <BacklinePill s={s} to={s.bookTo} u={(v) => `${v * (s.narrow ? 1 : 0.82)}px`} />
               : s.lattice ? <BracketButton s={s} to={s.bookTo} ink={ink} /> : <BookPill s={s} to={s.bookTo} />}
@@ -1168,6 +1174,7 @@ function MenuPanel({ s, menu }) {
       </div>
       <MenuLinks s={s} ink={ink} onClick={menu.toggle} style={
         pb ? { padding: `0 ${gutter(PAPER_HERO[dev])}` } : bl ? { paddingLeft: gutter(BACKLINE_HERO[dev]) }
+          : mc ? { paddingLeft: gutter(MIDCENTURY_HERO[dev]) }
           : hl ? { paddingLeft: gutter(HEADLINER_HERO[dev]) } : lt ? { paddingLeft: gutter(LATTICE_BAR[dev]) } : undefined
       } />
     </div>
@@ -1182,6 +1189,19 @@ function MenuLinks({ s, ink, onClick, label = 'Section links', style }) {
     return (
       <nav aria-label={label} onClick={onClick} style={row('6px', { flexWrap: 'wrap', alignItems: 'flex-start', ...style })}>
         {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} />)}
+      </nav>
+    )
+  }
+  if (s.midcentury) {
+    // No frame draws this menu: the display face, upper-case, at the now-playing name's size (36 / 35 / 29).
+    return (
+      <nav aria-label={label} onClick={onClick} style={col('16px', { alignItems: 'flex-start', ...style })}>
+        {s.navLinks.map((l) => (
+          <a key={l.label} href={navHref(s, l.to)} style={{
+            color: ink, cursor: 'pointer', textDecoration: 'none', fontFamily: s.display, fontWeight: 700, fontSize: s.title,
+            lineHeight: 1.05, letterSpacing: '0.005em', textTransform: 'uppercase',
+          }}>{l.label}</a>
+        ))}
       </nav>
     )
   }
@@ -1251,7 +1271,7 @@ function HeaderRoot({ s }) {
   )
 }
 
-const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline)
+const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline)
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
@@ -2134,6 +2154,8 @@ const ownLinkStyle = (s, size, color) => {
   if (s.lattice) return latticeMono(s, size, { ...base, fontWeight: 400 })
   const face = { ...base, fontFamily: s.label }
   if (s.paperback) return { ...face, fontWeight: 700, letterSpacing: '-0.01em', textTransform: 'none' }
+  // Midcentury's: Space Mono as its layout-1 bar sets it, tracked -3 %, as typed.
+  if (s.midcentury) return { ...face, fontWeight: 400, letterSpacing: '-0.03em', textTransform: 'none' }
   return { ...face, fontWeight: s.headliner ? 400 : 700, letterSpacing: s.headliner ? '0.02em' : '0.06em', textTransform: 'uppercase' }
 }
 function OwnMark({ s, bar, ink }) {
@@ -2156,11 +2178,13 @@ function OwnMark({ s, bar, ink }) {
     return <span style={{ display: 'flex', minWidth: 0, paddingTop: ownU(8) }}><PaperbackWordmark s={s} fit={mark} u={ownU} ink={ink} /></span>
   }
   if (s.headliner) return <HeadlinerWordmark s={s} fit={mark} u={ownU} ink={ink} />
+  if (s.midcentury) return <MidcenturyWordmark s={s} fit={mark} u={ownU} ink={ink} />
   // The dot is the mustard of the narrow frames: the desktop hero's olive would not show on these grounds.
   return <BacklineWordmark s={s} fit={mark} u={ownU} ink={ink} dot={s.onScheme[2].activeBg} />
 }
 function OwnPill({ s }) {
   if (s.lattice) return <BracketButton s={s} to={s.bookTo} u={ownU} style={{ fontSize: ownU(12) }} />
+  if (s.midcentury) return <MidcenturyPill s={s} u={ownU} to={s.bookTo} />
   const Pill = s.paperback ? PaperbackPill : s.headliner ? HeadlinerPill : BacklinePill
   return <Pill s={s} to={s.bookTo} u={ownU} />
 }
@@ -3261,17 +3285,282 @@ function BacklineDot({ colour }) {
   )
 }
 
+// Midcentury · layout 1 (plans/midcentury/layout-1.md, section 1; frames 208:35713 · 208:39599 · 208:41719, 900 / 1024 / 844.36
+// tall): an own tree, hookless, so it stands at `HeaderV0`'s head. A cream page: the bar (the mark and the name, the links inline at
+// desktop, the outlined Book now, the menu button right of it at 768 and 390) on a hairline, then a grid of cells on 1 px hairlines:
+// the act type and town over the chips, a clay quarter disc, the photograph two cells high, four cells of flat geometry, the
+// avatar and the name across the foot, and the navy booking card (call 8: `cardKicker`, the year as `badgeText`, `cardFoot`).
+// The stage pattern, with the root as the stage: a `containerType: inline-size` box padded by the published tab's surplus, so `u`'s
+// cqw is the frame's width and a wider window only widens the cream (and the bar's hairline) round it. Its height is the frame's
+// aspect of that width: 738 on the 1180 canvas, 1024 at 768, 844.36 at 390 (`vm.heroH`'s two narrow numbers). The 390 frame is a
+// 513-wide drawing at 0.76, so its numbers below are already in 390 space (session 0, call 2). Each master is followed where they
+// differ: the hairlines are `grid/line` #D9C4A8 at 1440 and the clay `sem/tag/3/bg` at 768 and 390, and the quarter disc the clay's
+// `box3` #CD7858 at 1440 and rust narrow (plans, *For the user (section 1)*).
+const MIDCENTURY_HERO = {
+  desktop: {
+    fw: 1440, fh: 900, k: 1, bar: 76, hair: 1, gut: 48.96, gridH: 776, cols: 6, rows: [286, 286, 200],
+    areas: ['a a a b c c', 'd e f g c c', 'h h h h h i'],
+    aPad: [32, 36], sq: 10, sqGap: 10, loc: 15, chipH: 28, chipPad: 10, chipGap: [6, 6], chip: 13, aGap: 0,
+    quarter: 286, ring: 267, dots: [33.375, 11.215], disc: 142.42, dome: 222.51,
+    hPad: [28, 36, 28], av: 132, nameGap: 28, name: 135, nameDrop: 0.0676, stack: false,
+    iPad: 22, card: [14, 52, 13], cardLh: [1.25, 0.9, 1.25], cardW: 178.51,
+  },
+  tablet: {
+    fw: 768, fh: 1024, k: 1, bar: 76, hair: 1, gut: 26.11, gridH: 900, cols: 6, rows: [348, 348, 200],
+    areas: ['a a a b c c', 'd e f g c c', 'h h h h h i'],
+    aPad: [32, 27], sq: 10, sqGap: 10, loc: 15, chipH: 28, chipPad: 10, chipGap: [6, 6], chip: 13, aGap: 0,
+    quarter: 348, ring: 142, dots: [17.72, 5.95], disc: 75.63, dome: 118.13,
+    hPad: [28, 27, 28], av: 132, nameGap: 28, name: 84, nameDrop: 0.0719, stack: false,
+    iPad: 22, card: [14, 32, 13], cardLh: [1.25, 0.9, 1.25], cardW: 74.14,
+  },
+  mobile: {
+    fw: 390, fh: 844.36, k: 0.76, bar: 57.76, hair: 0.76, gut: 18.24, gridH: 750.12, cols: 2, rows: [123.88, 142.12, 92.72, 92.72, 199.12, 92.72],
+    areas: ['a a', 'b c', 'd e', 'f g', 'h h', 'i .'],
+    aPad: [24.32, 13.68], sq: 7.6, sqGap: 7.6, loc: 11, chipH: 21.28, chipPad: 7.6, chipGap: [4.56, 4.36], chip: 10, aGap: 15.2,
+    quarter: 175.57, ring: 111.72, dots: [14, 4.7], disc: 59.6, dome: 93,
+    hPad: [22.35, 13.68, 18.73], av: 100.24, nameGap: 24.8, name: 41, nameDrop: 0, stack: true,
+    iPad: 16.72, card: [11, 26, 10], cardLh: [1.209, 0.894, 1.235], cardW: 142.13,
+  },
+}
+const MC_HAIR = '#D9C4A8'   // `grid/line` (208:35714's and 208:35741's stroke at 1440): no scheme holds it
+
+// The mark (208:35716, the footer's logo at 0.65) and the header's Title again, League Spartan Bold at 26 / 26 / 18, upper-cased and
+// tracked +0.5 %, its box 4 under the mark's top (3.04 at 390). The size and a long name's cut are the vm's (`mcNav.mark`); the box
+// may shrink and clips, so a name in a face the sum does not know cannot run under the pill.
+function MidcenturyWordmark({ s, fit, u, ink, k = 1 }) {
+  const t = s.onScheme[4]
+  return (
+    <div style={row(u(14 * k), { flex: '0 1 auto', minWidth: 0 })}>
+      <McMark height={26 * k} quarter={t.bg} arch={s.tx} circle={s.ac} style={{ flex: 'none', width: u(78 * k), height: u(26 * k) }} />
+      <span style={{
+        minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', paddingTop: u(4 * k), fontFamily: s.display, fontWeight: 700,
+        fontSize: u(fit.size), lineHeight: 1, letterSpacing: '0.005em', textTransform: 'uppercase', color: ink,
+      }}>{fit.cut ? fit.text : s.brand}</span>
+    </div>
+  )
+}
+
+// Book now (208:35736): a 2 px rust outline, Space Mono 15 tracked -3 %, the line arrow 14 after it, 48 tall; `k` scales the whole
+// (the 390 bar's is the 768's at 0.76: the frame draws none there, call 1).
+function MidcenturyPill({ s, u, k = 1, label, to, style }) {
+  const link = s.live && to ? { href: `#${to}` } : null
+  const Tag = link ? 'a' : 'span'
+  const ink = s.ac
+  return (
+    <Tag {...link} style={{
+      ...row(u(14 * k)), flex: 'none', height: u(48 * k), boxSizing: 'border-box', padding: `0 ${u(18 * k)}`, cursor: 'pointer',
+      // the outline in px: Chrome floors a border's width to whole device pixels, and 2 px of cqw computes a hair under 2
+      textDecoration: 'none', border: `${k < 1 ? 1.5 : 2}px solid ${ink}`, color: ink, whiteSpace: 'nowrap',
+      fontFamily: s.label, fontWeight: 400, fontSize: u(15 * k), letterSpacing: '-0.03em', lineHeight: 'normal', ...style,
+    }}>
+      {label ?? s.cta1}
+      <McArrow stroke={ink} style={{ flex: 'none', width: u(16 * k), height: u(12 * k) }} />
+    </Tag>
+  )
+}
+
+// The menu button (208:39604): three 2 px rust bars 20 wide and 6 apart in a 26 glyph in a 46 box, right of Book now and 10 from it
+// (x 0.76 at 390). First in the markup, so Tab reaches it first, and drawn last (`order: 1`), as Headliner's.
+function MidcenturyBurger({ s, menu, u, k = 1 }) {
+  return (
+    <span {...menuOpener(menu)} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', cursor: 'pointer', width: u(46 * k), height: u(46 * k), order: 1,
+    }}>
+      <svg aria-hidden viewBox="0 0 26 26" fill="none" style={{ display: 'block', width: u(26 * k), height: u(26 * k) }}>
+        <path d={pinnedOpen(menu) ? 'M6 6L20 20M20 6L6 20' : 'M3 7H23M3 13H23M3 19H23'} stroke={s.ac} strokeWidth="2" />
+      </svg>
+    </span>
+  )
+}
+
+// The bar's row (208:35714 · 208:39600 · 208:41720), apart from the band that grounds it, so the pinned bar stands the same one: the
+// wordmark, the links at desktop (Space Mono 15 in rust, each padded 12 / 4, spaced between the name and the pill as the frame
+// spaces them), Book now, and the menu button on the right wherever the links are not inline. `vm.mcNav` is the whole fit.
+function MidcenturyBar({ s, menu, u, P, style }) {
+  const nav = s.mcNav
+  const k = nav.k
+  return (
+    <div style={{
+      ...style, padding: `0 ${u(P.gut)}`, boxSizing: 'border-box',
+      ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
+    }}>
+      <MidcenturyWordmark s={s} fit={nav.mark} u={u} ink={s.tx} k={k} />
+      {nav.links && (
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(16)}`, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => (
+            <a key={l.label} href={navHref(s, l.to)} style={{
+              flex: 'none', padding: `${u(12)} ${u(4)}`, fontFamily: s.label, fontWeight: 400, fontSize: u(15), lineHeight: 'normal',
+              letterSpacing: '-0.03em', color: s.ac, textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+            }}>{l.label}</a>
+          ))}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none' })}>
+        {!nav.inline && <MidcenturyBurger s={s} menu={menu} u={u} k={k} />}
+        <MidcenturyPill s={s} u={u} k={k} to={s.bookTo} />
+      </div>
+    </div>
+  )
+}
+
+function MidcenturyHero({ s, menu }) {
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_HERO[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const narrow = dev !== 'desktop'
+  const line = narrow ? s.onScheme[4].bg : MC_HAIR
+  const navy = s.onScheme[8].bg
+  const clay = s.onScheme[4].bg
+  const white = s.acFg
+  const hair = `${P.hair}px`
+  // The chips' seats in the frame's order: navy, rust, clay, navy, pale blue, brown, each with the ink the frame sets on it (white
+  // where the scheme's `tagFg` says cream).
+  const inks = [white, white, s.tx, white, s.onScheme[7].tx, white]
+  const cell = (area, extra) => ({ gridArea: area, position: 'relative', overflow: 'hidden', background: s.bg, minWidth: 0, minHeight: 0, ...extra })
+  const year = s.showBadge === 'show' ? String(s.badgeText ?? '') : ''
+  const card = s.bookCard ?? {}
+  const [kSz, ySz, fSz] = P.card
+  const nameSz = u(P.name * Math.max(s.titleK ?? 1, s.titleK < 1 ? s.titleFloor : 0))
+  return (
+    <div style={{
+      // No `overflow: hidden`: the aspect is then a minimum, so a cell that grows (a third row of chips at 390) grows the hero.
+      // `content-box`: the aspect is the stage's, not the surplus padding's (the page's reset is border-box)
+      position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', aspectRatio: `${P.fw} / ${P.fh}`,
+      background: s.bg, color: s.tx,
+    }}>
+      {/* the bar on its hairline, which runs to the window's edges */}
+      <div style={{
+        margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}`, height: u(P.bar), boxSizing: 'border-box', borderBottom: `${hair} solid ${line}`,
+      }}>
+        <MidcenturyBar s={s} menu={menu} u={u} P={P} style={{ height: '100%' }} />
+      </div>
+
+      {/* the grid: its ground is the hairline, seen through the 1 px gaps and border; each row the frame's height at the least */}
+      <div style={{
+        margin: `0 ${u(P.gut)}`, boxSizing: 'border-box', display: 'grid', background: line, gap: hair, padding: hair,
+        gridTemplateColumns: `repeat(${P.cols}, minmax(0, 1fr))`, gridTemplateRows: P.rows.map((r) => `minmax(${u(r)}, auto)`).join(' '),
+        gridTemplateAreas: P.areas.map((r) => `"${r}"`).join(' '),
+      }}>
+        {/* A: the act type and the town (208:35744), a node each so each opens its own field, over the chips */}
+        <div style={cell('a', {
+          ...col(u(P.aGap), { justifyContent: 'space-between', alignItems: 'flex-start' }), padding: `${u(P.aPad[0])} ${u(P.aPad[1])}`, boxSizing: 'border-box',
+        })}>
+          {(!!s.kicker || !!s.location) ? (
+            <div style={row(u(P.sqGap), { alignItems: 'flex-start' })}>
+              <span aria-hidden style={{ flex: 'none', width: u(P.sq), height: u(P.sq), marginTop: `calc((${u(P.loc)} - ${u(P.sq)}) / 2)`, background: s.ac }} />
+              {/* each its own box, so a long one wraps in it and the other moves to the next line whole */}
+              <div style={{
+                // a wrapped line stands 0.5em under the one over it, the face's own leading (`normal` is 1.48): at the frame's line
+                // height of 1 its content area would meet the next line's
+                minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', rowGap: '0.5em',
+                fontFamily: s.label, fontWeight: 400, fontSize: u(P.loc), lineHeight: 1, letterSpacing: '-0.03em', color: s.ac, overflowWrap: 'anywhere',
+              }}>
+                {/* the dot leads the town, so a parted line starts `· Manchester`, as the frame's 768 card wraps `Weddings` / `· Clubs` */}
+                {!!s.kicker && <span style={{ minWidth: 0 }}>{s.kicker}</span>}
+                {!!s.location && (
+                  <span style={{ display: 'flex', minWidth: 0 }}>
+                    {!!s.kicker && <span aria-hidden style={{ flex: 'none', whiteSpace: 'pre' }}> · </span>}
+                    <span style={{ minWidth: 0 }}>{s.location}</span>
+                  </span>
+                )}
+              </div>
+            </div>
+          ) : <span />}
+          {s.showTags === 'show' && s.tagChips.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: `${u(P.chipGap[0])} ${u(P.chipGap[1])}` }}>
+              {s.tagChips.map((c, i) => (
+                <span key={i} style={{
+                  ...row('0px'), height: u(P.chipH), padding: `0 ${u(P.chipPad)}`, boxSizing: 'border-box', whiteSpace: 'nowrap',
+                  background: s.chips[i % 6].bg, color: inks[i % 6], fontFamily: s.label, fontWeight: 400, fontSize: u(P.chip),
+                  letterSpacing: '-0.03em', lineHeight: 'normal',
+                }}>{c.label}</span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* B: the quarter disc, its right angle in the cell's top-left corner, the cell clipping it */}
+        <div aria-hidden style={cell('b')}>
+          <McQuarter size={P.quarter} fill={narrow ? s.ac : s.onScheme[4].box3} style={{ position: 'absolute', left: 0, top: 0, width: u(P.quarter), height: u(P.quarter) }} />
+        </div>
+
+        {/* C: the photograph, two cells high */}
+        {/* (absolute, so the picture's own size never sizes the rows) */}
+        <div style={cell('c')}>
+          <div style={{ position: 'absolute', inset: 0 }}><Photo s={s} initialsSize={96} /></div>
+        </div>
+
+        {/* D: navy, a cream disc on its bottom-right corner */}
+        <div aria-hidden style={cell('d', { background: navy })}>
+          <McCircle size={P.ring} fill={s.bg} style={{
+            position: 'absolute', right: u(-P.ring / 2), bottom: u(-P.ring / 2), width: u(P.ring), height: u(P.ring),
+          }} />
+        </div>
+
+        {/* E: the dots, F: the disc, each centred */}
+        <div aria-hidden style={cell('e', row('0px', { justifyContent: 'center' }))}>
+          <McDots pitch={P.dots[0]} d={P.dots[1]} fill={s.ac} style={{ width: u(3 * P.dots[0] + P.dots[1]), height: u(3 * P.dots[0] + P.dots[1]) }} />
+        </div>
+        <div aria-hidden style={cell('f', row('0px', { justifyContent: 'center' }))}>
+          <McCircle size={P.disc} fill={s.ac} style={{ width: u(P.disc), height: u(P.disc) }} />
+        </div>
+
+        {/* G: clay, a navy dome on the floor */}
+        <div aria-hidden style={cell('g', { background: clay })}>
+          <McDome w={P.dome} fill={s.tx} style={{
+            position: 'absolute', bottom: 0, left: '50%', marginLeft: u(-P.dome / 2), width: u(P.dome), height: u(P.dome / 2),
+          }} />
+        </div>
+
+        {/* H: the avatar and the name at the cell's foot (under the avatar at 390). The name is fitted to the cell
+            (`MIDCENTURY_NAME_ROOM`), so a longer one sets smaller rather than growing the row. */}
+        <div style={cell('h', {
+          ...(P.stack ? col(u(P.nameGap), { justifyContent: 'flex-end', alignItems: 'flex-start' }) : row(u(P.nameGap), { alignItems: 'flex-end' })),
+          padding: `${u(P.hPad[0])} ${u(P.hPad[1])} ${u(P.hPad[2])}`, boxSizing: 'border-box',
+        })}>
+          <div style={{ flex: 'none', width: u(P.av), height: u(P.av), overflow: 'hidden', background: s.box1 }}>
+            <Photo s={s} avatar initialsSize={36} />
+          </div>
+          <h1 style={{
+            margin: 0, minWidth: 0, flex: P.stack ? 'none' : '1 1 0', maxWidth: '100%', position: 'relative', top: `${P.nameDrop}em`,
+            fontFamily: s.display, fontWeight: 700, fontSize: nameSz, lineHeight: 0.8, letterSpacing: '0.005em', textTransform: 'uppercase',
+            color: s.tx, overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
+          }}>{s.heroTitle}</h1>
+        </div>
+
+        {/* I: the booking card (call 8): `cardKicker`, the year (the header's badgeText, in an svg so the builder reaches it as
+            the seal's, and hidden with the badge), `cardFoot`, each dropped when emptied */}
+        <div style={cell('i', {
+          background: navy, color: white, padding: u(P.iPad), boxSizing: 'border-box',
+          ...col('0px', { justifyContent: 'space-between', alignItems: 'flex-start' }),
+        })}>
+          {card.cardKicker ? <div style={{ fontFamily: s.label, fontSize: u(kSz), lineHeight: P.cardLh[0], letterSpacing: '-0.03em', overflowWrap: 'anywhere' }}>{card.cardKicker}</div> : <span />}
+          {year ? (
+            <svg viewBox={`0 0 ${P.cardW} ${ySz * P.cardLh[1]}`} style={{ display: 'block', width: u(P.cardW), height: u(ySz * P.cardLh[1]), overflow: 'visible' }}>
+              {/* `central` stands League Spartan 0.02em lower than an HTML line of the same height would (measured at all three widths) */}
+              <text data-fit={P.cardW} x={0} y={(ySz * P.cardLh[1]) / 2 - 0.02 * ySz} dominantBaseline="central" fill={white} fontFamily={s.display} fontWeight={700}
+                fontSize={ySz} letterSpacing={0.005 * ySz}>{year}</text>
+            </svg>
+          ) : <span />}
+          {card.cardFoot ? <div style={{ fontFamily: s.label, fontSize: u(fSz), lineHeight: P.cardLh[2], letterSpacing: '-0.03em', overflowWrap: 'anywhere' }}>{card.cardFoot}</div> : <span />}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // The open menu's top row where the menu button stands on the right (Backline's and Headliner's layout 1, `MenuPanel`): Book Now
 // and the X where the bar's pill and button stand. Its own stage, as wide as the hero's, so `u` puts them there at any window width.
 // The X is first in the markup and drawn last (`order: 1`), as the bar's button is.
-function RightMenuRow({ s, menu, P, top, pillGap, pill }) {
+// `k` scales the X's box (Midcentury's 390 bar is its 768 one at 0.76).
+function RightMenuRow({ s, menu, P, top, pillGap, pill, k = 1 }) {
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
   return (
     <div style={{ alignSelf: 'stretch', padding: `0 ${s.surplus}` }}>
       <div style={{ containerType: 'inline-size' }}>
         <div style={row(u(pillGap), { justifyContent: 'flex-end', padding: `${u(top)} ${u(P.gut)} 0` })}>
-          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46), height: u(46), cursor: 'pointer', order: 1 })}>
-            <X style={{ width: u(26), height: u(26) }} />
+          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46 * k), height: u(46 * k), cursor: 'pointer', order: 1 })}>
+            <X style={{ width: u(26 * k), height: u(26 * k) }} />
           </span>
           {pill(u)}
         </div>
@@ -3571,6 +3860,7 @@ function HeaderV0({ s, menu }) {
   if (s.paperback) return <PaperbackHero s={s} menu={menu} />
   if (s.headliner) return <HeadlinerHero s={s} menu={menu} />
   if (s.backline) return <BacklineHero s={s} menu={menu} />
+  if (s.midcentury) return <MidcenturyHero s={s} menu={menu} />
   const centred = s.align === 'centre'
   // Both reference frames are transcribed verbatim (§5.5). 768: 30px gutters,
   // a 144px portrait card, identity stacked 40/24/36/30. 390: 10px gutters, a
@@ -39810,7 +40100,7 @@ function pinCapsuleBox(s) {
   const [pt, pr, pb, pl] = wide ? (s.mob ? [10, 14, 10, 14] : [10, 14, 10, 18]) : s.limeTree ? [0, 0, 0, 0] : [8, 8, 8, 16]
   // Retro's desktop bar has no box of its own, so its capsule reaches out past the page's column by its own padding.
   const out = !wide && !s.limeTree && !s.narrow
-  const radius = wide || s.retro ? '30.35px' : s.lattice || s.headliner || s.backline ? s.btnR
+  const radius = wide || s.retro ? '30.35px' : s.lattice || s.headliner || s.backline || s.midcentury ? s.btnR
     : s.paperback ? (s.narrow ? s.btnR : '19px') : s.narrow ? s.btnR : '30.35px'
   return {
     padding: `${pt}px ${pr}px ${pb}px ${pl}px`, radius,
@@ -39829,6 +40119,18 @@ function PinnedOwnRow({ s, menu }) {
     return (
       <div style={{ padding: `${(17 * k).toFixed(2)}px calc(${s.surplus} + ${(F.gut * k).toFixed(2)}px)` }}>
         <LatticeBar s={s} menu={menu} F={F} ink={s.tx} />
+      </div>
+    )
+  }
+  // Midcentury's bar is its hero's whole band: the row, the band's height less its hairline (which `StuckBar` draws).
+  if (s.midcentury) {
+    const P = MIDCENTURY_HERO[dev]
+    const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+    return (
+      <div style={{ padding: `0 ${s.surplus}` }}>
+        <div style={{ containerType: 'inline-size' }}>
+          <MidcenturyBar s={s} menu={menu} u={u} P={P} style={{ height: `calc(${u(P.bar)} - ${P.hair}px)` }} />
+        </div>
       </div>
     )
   }

@@ -1302,3 +1302,45 @@ two abutting cards turned apart (-0.6 and +0.4 degrees), a dark olive panel (`BL
 **The footer** (`BacklineFooter`, `EncoreSection.jsx`; own tree, an early return at the head of `Footer`, ahead of Headliner's line, since `Footer` owns no hook (the block itself holds the guest list's state, JP-190); notes/footer.md *Backline · layout 1* holds the record; 2026-11-25, JP-189 and JP-190 2026-11-30): a dark olive band (Scheme 2) under a torn mustard head,
 the lower-cased TT2020 name with a mustard full stop, the tagline, the two derived link columns and Social under mustard heads, the guest list (or, with no enquiry address or no sign-up label, the Book pill) in a cream `BacklinePill` allowed to grow, a dashed rule and the small print. No seal or photograph. On this seat `s.tx` is the cream and `s.box1` is olive.
 **`BACKLINE_TEARS` has ten keys**: `footer` is the tenth, traced from its own master (no window of the other nine matches it) and raised 0.5 px on a render. This closes layout 1: all eleven sections are Backline's own blocks.
+
+## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 on)
+
+The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League
+Spartan Bold** upper-cased per site and tracked +0.5 %, labels and body **Space Mono**, tracked −3 %). **Only layout 1 is designed**, one
+section at a time; the plan's *Conventions* hold the record (session 0's foundation, then *Settled in section N*), and this file keeps what a
+later session touching a Midcentury section needs. The frames bind Primitives' `scheme/N/*` by name, so every colour is a scheme's, and the
+theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cream; `s.onScheme[n]` for a nested ground).
+
+### Midcentury · layout 1 · The header (section 1, 2026-12-11)
+
+- **`MidcenturyHero`, an own tree**, hookless, at `HeaderV0`'s head. **The root is the stage**: a `containerType: inline-size` box padded by
+  `s.surplus` with `box-sizing: content-box`, so `u(v)` (frame px in cqw) reads the frame's width and the aspect (`fw / fh`: 1440 / 900,
+  768 / 1024, 390 / 844.36) is the stage's alone; a wider published window widens only the cream and the bar's hairline. **No
+  `overflow: hidden` on the root**, so the aspect is a minimum: a cell that grows grows the hero.
+- **The grid is CSS**: a hairline ground (`gap` and `padding` of 1 px, 0.76 at 390), six columns (two at 390) of `minmax(0, 1fr)` and rows
+  of `minmax(<frame height>, auto)`. With seeds every row is the frame's; longer copy (a second line of the town, a third row of chips)
+  grows its row. **Anything in a cell that must not size a row is absolute** (the photograph, the quarter disc, the ring, the dome), or the
+  picture's intrinsic size feeds an auto row (the 390 hero grew to 889 before the photograph was pinned).
+- **Each master's colours are followed where they differ**: the hairlines are `grid/line` `#D9C4A8` at 1440 (`MC_HAIR`) and clay
+  (`s.onScheme[4].bg`) at 768 and 390; the quarter disc is clay's `box3` `#CD7858` at 1440 and rust narrow. `vm.stuck.line` takes the same
+  hairline. The chips set the frame's inks per seat (white on navy, rust and brown; navy on clay; `#15263A` on pale blue), not the scheme's
+  `tagFg` (cream).
+- **The act type and the town** are two flex items in a wrapping row, the town's group led by the `·` (as the 768 card wraps
+  `Weddings` / `· Clubs`), with a `rowGap` of 0.5em: at the frame's line height of 1, Space Mono's content area (1.48em) would otherwise meet
+  the next line's box, which `limits.mjs` reads as an overlap.
+- **The name** is fitted to its fixed cell, not grown: `TITLE_SITES.Midcentury` row 0 and `MIDCENTURY_NAME_ROOM` (passed as `titleFitK`'s
+  ceiling, so one line at 1440 and 390 and two at 768 at full size), **read at the frame's own width** (`sectionVm` passes no `pageW` for
+  Midcentury, since the cell and the name both scale in cqw), and set in cqw as `u(135 / 84 / 41 × titleK)`. It drops 0.0676em / 0.0719em at
+  1440 / 768, the frames' offset of the text box.
+- **The booking card** (call 8): `vm.bookCard` (`cardKicker`, `cardFoot`, `CARD_MIDCENTURY`) and the year, the header's `badgeText`, seeded
+  `2026` (`HERO_YEAR_MIDCENTURY`, in `sectionVm` and `fieldSeed`) and hidden with the badge (`badgeOptsFor`: Visible / Hidden). **The year is
+  an svg `<text>`**, so the canvas reaches it through the seal's route (`header.badgeText` is reached by its svg, never by text) and the focus
+  box picks "the match inside an svg"; its viewBox is not square, so the node itself is boxed. It stands at `dominant-baseline: central`
+  less 0.02em, which matches an HTML line of the same height to a tenth of a pixel; `data-fit` is the card's measure, `limits.mjs`'s fit test.
+- **The bar** (`MidcenturyBar`, the hero's and the pinned bar's): `McMark` and the name, the links (Space Mono 15 rust, padded 12 / 4) spaced
+  between the name and the pill at desktop, `MidcenturyPill` (a 2 px rust outline, **stated in px**: Chrome floors a cqw border to whole device
+  pixels, and 2 px of cqw computed 1), and `MidcenturyBurger` on the right below desktop. **The 390 bar is the 768's at 0.76** (`mcNav.k`): the
+  frame draws no Book now there, and the phone keeps it (call 1). `midcenturyNavFit` → `vm.mcNav` is the fit, in frame px (Space Mono is
+  monospaced, `spaceMonoEms`, 0.612 an advance; the name `mcNameEms`). The open menu's row is `RightMenuRow` (its X scaled by `k`), its links
+  League Spartan at the `title` size (no frame draws this menu). Layouts 2–4 read `OWN_BAR.Midcentury` through `OwnMark` / `OwnPill` /
+  `ownLinkStyle`.

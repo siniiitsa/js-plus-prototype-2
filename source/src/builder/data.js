@@ -1622,10 +1622,6 @@ const CENTRED_BAR = {
   Grunge: { margin: [216.44, 85.25] },
   Editorial: { margin: [216.44, 85.25] },
   Pop: { margin: [150.84, 85.25] },
-  // Midcentury's cards 2 and 3 are Lime's blocks in its tokens until its header session gives it an own bar
-  // (`OWN_BAR.Midcentury`, with its arms in EncoreSection's `OwnMark` / `OwnPill`), so Lime's margins stand here meanwhile:
-  // without a row the classic fit reads `margin[l]` of undefined and the card throws.
-  Midcentury: { margin: [91.81, 85.25] },
 }
 const CENTRED_BOX = { capsule: [29.52, 29.52], gaps: [26.24, 26.24], listenGap: [9.84, 9.84], pill: [47.82, 47.82] }
 export function centredNavFit(args) {
@@ -2404,6 +2400,83 @@ export function paperbackNavFit({ dev, name, links, cta, tag }) {
   return { ...bar, pill, mark: { size: F.floor, text: stemmed(keep), cut: true, tag: 0 } }
 }
 
+// Space Mono's width in ems (Midcentury's label and body face): MONOSPACED, 0.612 em an advance, tracked -3 % by the frames at
+// every size (`Top Tracks` at 15 is 88 wide in the frame: 10 x 0.582 x 15 = 87.3), so a sum is a count. What the face lacks is
+// drawn by a fallback: an ideograph at a full em; a combining mark adds nothing.
+export const SPACE_MONO_ADVANCE = 0.612
+export const spaceMonoEms = (text, track = -0.03) => [...String(text).normalize('NFC')].reduce((w, ch) => w + (/\p{M}/u.test(ch) ? 0
+  : (PB_WIDE.test(ch) ? 1 : SPACE_MONO_ADVANCE) + track), 0)
+// The wordmark's name in League Spartan's ems, as the frames draw it: upper-cased, tracked +0.5 %, 1 % over; a wide script's
+// character at a full em.
+const mcNameEms = (t) => {
+  const up = String(t).toUpperCase()
+  return (spartanEms(up) + 0.005 * [...up].length) * 1.01 + 0.4 * [...up].filter((ch) => PB_WIDE.test(ch)).length
+}
+// Midcentury's layout-1 header bar (plans/midcentury/layout-1.md, section 1; frames 208:35714 · 208:39600 · 208:41720): the mark
+// and the name, the artist's links inline at desktop (Space Mono 15, rust), the outlined Book now, and the menu button right of it
+// wherever the links are not inline. `headlinerNavFit`'s shape, in **frame** px, so one sum holds at every canvas and window width.
+// The 390 bar is the 513-wide drawing at 0.76 (call 2): its mark, button and gaps are the 768's x 0.76, its name 18. Its frame draws
+// no Book now; the phone keeps it (call 1), the 768 pill at the same 0.76 (`k`), 7.6 from the button.
+const MC_NAV = {
+  desktop: { W: 1440 - 2 * 48.96, k: 1, mark: 26, floor: 18, pillGap: 10, markClear: 16 },
+  tablet: { W: 768 - 2 * 26.11, k: 1, mark: 26, floor: 18, pillGap: 10, markClear: 16 },
+  mobile: { W: 390 - 2 * 18.24, k: 0.76, mark: 18, floor: 14, pillGap: 7.6, markClear: 10 },
+}
+const MC_NAV_BOX = {
+  logo: 78 + 14,             // the mark (78 x 26) and the gap beside it, x k
+  link: 15, pad: 4,          // the links' type, and each link's side padding
+  gap: 18, gapMin: 6,        // between links' boxes: the frame's, and as tight as they go
+  clear: 32, clearMin: 24,   // from the links to the name and to the pill (the frame leaves 230.89 either side)
+  burger: 46,                // the menu button's box, x k
+  stem: 4,                   // the fewest characters a cut name keeps before its …
+}
+// Book now (208:35736): a 2 px rust outline, 18 either side, the arrow's 16 frame 14 after the label, Space Mono 15; x `k`.
+export const MC_PILL = { pad: 18, border: 2, gap: 14, arrow: 16, size: 15, h: 48 }
+const mcPillW = (k, label) => k * (2 * (MC_PILL.pad + MC_PILL.border) + MC_PILL.gap + MC_PILL.arrow + spaceMonoEms(label) * MC_PILL.size * 1.01)
+// → { inline, links, gap, pillGap, k, mark: { size, text, cut } }. `inline`: no menu button (the links, if the page has any, stand
+// in the bar, spaced between the name and the pill as the frame stands them). At desktop, in order: the frame's spacing; tighter
+// gaps; a smaller name; then no inline links and the menu button. Without links in the bar the name keeps its size while it fits,
+// shrinks to its floor, then ends with `…`; the pill never yields.
+export function midcenturyNavFit({ dev, name, links, cta }) {
+  const F = MC_NAV[dev]
+  const B = MC_NAV_BOX
+  const nameEms = mcNameEms(name)
+  const logo = B.logo * F.k
+  const pill = mcPillW(F.k, cta)
+  const whole = (size) => ({ size: +Math.min(F.mark, size).toFixed(3), text: String(name), cut: false })
+  if (dev === 'desktop' && links.length) {
+    const text = links.reduce((w, l) => w + spaceMonoEms(l) * B.link * 1.01 + 2 * B.pad, 0)
+    // what the name may take at a spacing `t` of the way from the frame's (0) to the tightest (1)
+    const at = (t) => {
+      const gap = B.gap - t * (B.gap - B.gapMin)
+      const clear = B.clear - t * (B.clear - B.clearMin)
+      return { gap, room: F.W - pill - logo - 2 * clear - text - gap * (links.length - 1) }
+    }
+    const loose = at(0)
+    const tight = at(1)
+    const full = nameEms * F.mark
+    const t = loose.room >= full ? 0 : tight.room >= full ? (full - loose.room) / (tight.room - loose.room) : 1
+    const fit = at(t)
+    if (fit.room >= nameEms * F.floor - 1e-9) {
+      return { inline: true, links: true, gap: +fit.gap.toFixed(3), pillGap: F.pillGap, k: F.k, mark: whole(fit.room / nameEms) }
+    }
+  }
+  const inline = dev === 'desktop' && !links.length
+  const room = Math.max(0, F.W - pill - logo - F.markClear - (inline ? 0 : B.burger * F.k + F.pillGap))
+  const bar = { inline, links: false, gap: 0, pillGap: F.pillGap, k: F.k }
+  if (nameEms * F.floor <= room) return { ...bar, mark: whole(room / nameEms) }
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  const chars = [...String(name)]
+  let keep = B.stem
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < B.stem) keep += 1
+  const stemmed = (n) => `${chars.slice(0, n).join('').trimEnd()}…`
+  // a name no longer than the stem is never cut: it takes the size that fits it
+  if (keep >= chars.length) return { ...bar, mark: { size: +(room / nameEms).toFixed(3), text: String(name), cut: false } }
+  while (keep + 1 < chars.length && mcNameEms(stemmed(keep + 1)) * F.floor <= room + 1e-9) keep += 1
+  const text = stemmed(keep)
+  return { ...bar, mark: { size: +Math.min(F.floor, room / mcNameEms(text)).toFixed(3), text, cut: true } }
+}
+
 // Lattice's, Paperback's, Headliner's and Backline's desktop bar at header layouts 2 to 4 (plans/sticky-nav.md, phase 3): the
 // classic five's two shapes, with their own wordmarks, faces and Book Now. `classicNavFit` and `centredNavFit` hand these four
 // over to the two functions below, which return what `DeskBar` and `CentredBar` read, plus `mark`. No frame draws these bars.
@@ -2433,6 +2506,12 @@ const OWN_BAR = {
     link: 16, linkFloor: 14.64, gap: 26, name: 24, nameFloor: 18, mark: (logo) => (logo ? HL_NAV_BOX.logo : 0), dot: 0, pillH: 46,
     links: (t) => antonRunEms(t, 0.02) * 1.01, nameEms: (t) => antonRunEms(t, -0.005) * 1.01 + wideCount(t) * 0.5,
     cta: (t) => 2 * HL_PILL.pad + HL_PILL.gap + HL_PILL_FIXED + antonRunEms(t, 0.02) * 1.01 * HL_PILL.size,
+  },
+  // Midcentury's (section 1): the mark and its gap beside the name, Space Mono links 26 apart text to text (the frame's 18 between
+  // boxes padded 4), the outlined Book now.
+  Midcentury: {
+    link: 15, linkFloor: 13, gap: 26, name: 26, nameFloor: 18, mark: () => MC_NAV_BOX.logo, dot: 0, pillH: MC_PILL.h,
+    links: (t) => spaceMonoEms(t) * 1.01, nameEms: mcNameEms, cta: (t) => mcPillW(1, t),
   },
   Backline: {
     link: 14, linkFloor: 14, gap: 32, name: 30, nameFloor: 18, mark: () => 0, dot: TT2020_ADVANCE - 0.045, pillH: 46,
@@ -2752,6 +2831,19 @@ TITLE_SITES.Backline = [
   TS([67, 51, 36], 0.89, [1, 1, 1], [521, 332, 370], [773, 959, 725], [266, Infinity, Infinity]),
   ...TITLE_SITES.Headliner.slice(2),
 ]
+
+// Midcentury's layout-1 header (MidcenturyHero): one wrapping run in League Spartan Bold at 135 / 84 / 41 frame px (x 0.82 at 1440 =
+// 110.7), lh 0.8, upper-cased and tracked +0.005em, at the foot of the grid's last row beside the avatar (under it at 390). W is the
+// room the row leaves it (the cell's content less the 132 avatar and its 28 gap: 884.57 x 0.82 at 1440, 380.64 at 768; the cell's
+// 324.54 at 390), and the hero is 738 / 1024 / 844.4. The row is a fixed cell, so the name is held to it by `MIDCENTURY_NAME_ROOM`
+// (passed as the fit's ceiling): the seed is one line at 1440 and 390 and two at 768, as the frames set it. Layouts 2-4 are the
+// placeholders and have no site yet (the fit leaves them at 1).
+TITLE_SITES.Midcentury = [
+  TS([110.7, 84, 41], 0.8, [1, 1, 1], [725.35, 380.64, 324.54], [738, 1024, 844.4]),
+]
+// The height the name's cell leaves it, canvas px: the 144 frame px of the 200 row less its 28 padding each way (x 0.82 at 1440),
+// and at 390 one line of the frame's 41 (34), which a longer name keeps by shrinking, to two lines at the half-size floor.
+export const MIDCENTURY_NAME_ROOM = { desktop: 118.08, tablet: 144, mobile: 34 }
 
 // The lines a name takes set at size `s` in a column `W` wide: greedy word wrap
 // in ems; a word wider than the column never fits (Infinity), and when `inline`
@@ -3152,11 +3244,13 @@ export const TAG_LABELS = 'Default, Sold Out, New Release, Archive, Live, All Ac
 export const TAG_LABELS_PAPERBACK = 'Default, Sold out, New release, Archive, Live, All access'
 // The header's tags an absent `tags` key stands for, by template and design: sectionVm (the header's own chip row and the bio's, which
 // read the header's raw key through `identity`) and fieldSeed both call it.
-export const tagLabelsSeed = (themeName, d) => (themeName === 'Paperback' && d === 0 ? TAG_LABELS_PAPERBACK : TAG_LABELS)
+// Midcentury's layout-1 hero sets the same six words the same way (208:35748).
+export const tagLabelsSeed = (themeName, d) => ((themeName === 'Paperback' || themeName === 'Midcentury') && d === 0 ? TAG_LABELS_PAPERBACK : TAG_LABELS)
 // Paperback's layout-1 hero and form print the frames' `Book now` (JP-228): the header's Main button, which the menu pill reads too (one
 // field), and the form's submit. Every other seat keeps `Book Now`.
 export const BOOK_NOW_PAPERBACK = 'Book now'
-export const cta1Seed = (themeName, d) => (themeName === 'Paperback' && d === 0 ? BOOK_NOW_PAPERBACK : 'Book Now')
+// Midcentury's layout-1 bar draws the same `Book now` (208:35736).
+export const cta1Seed = (themeName, d) => ((themeName === 'Paperback' || themeName === 'Midcentury') && d === 0 ? BOOK_NOW_PAPERBACK : 'Book Now')
 
 // JP-037 — layout 2's copy that was a literal in EncoreSection: the hero's
 // pill, and the bio card's credit line and the pill beside it. Each is the
@@ -4204,6 +4298,12 @@ export const HEADINGS_HEADLINER = { bio: 'Reads the room', media: 'Five worth yo
 // The number in Headliner's layout-1 hero ring (JP-212, user call, 2026-12-01): the frame's, until typed over. The
 // calendar's disc stays the artist's initials, and the footer's square its own letters.
 export const HERO_NUMERAL_HEADLINER = '26'
+// Midcentury's layout-1 booking card (208:35805 · 208:39685 · 208:41798; call 8, user call, 2026-12-11): the year is the header's
+// `badgeText`, seeded with the frame's `2026` until typed over (Headliner's numeral's route, so the corner badge's Visible / Hidden
+// shows or hides it), and the two lines round it are two Midcentury-only fields, `cardKicker` and `cardFoot`, seeded with the
+// frame's words. Each is uncased and not drawn when emptied.
+export const HERO_YEAR_MIDCENTURY = '2026'
+export const CARD_MIDCENTURY = { cardKicker: 'Booking', cardFoot: 'Weddings · Clubs' }
 // Headliner's layout-1 hero tagline (JP-199, 1:4600): the Fraunces line at its head. The small line under it is the header's
 // `subtitle`, seeded from DEFS_HEADLINER.
 export const TAGLINE_HEADLINER = 'A DJ who reads the room, then turns it up.'
@@ -4388,7 +4488,7 @@ export const BADGE_MODES = [
 // badge is a static reticle / star, and Lattice's a still raster disc of dotted rings, so a
 // rotating one is not on offer there.
 export const badgeOptsFor = (themeName, design, cat = 'header') =>
-  design === 0 && (cat === 'header' && (themeName === 'Lime' || themeName === 'Editorial' || themeName === 'Lattice' || themeName === 'Headliner')
+  design === 0 && (cat === 'header' && (themeName === 'Lime' || themeName === 'Editorial' || themeName === 'Lattice' || themeName === 'Headliner' || themeName === 'Midcentury')
     || cat === 'bio' && (themeName === 'Lattice' || themeName === 'Backline'))
     ? [{ v: 'rotating', l: 'Visible' }, { v: 'hidden', l: 'Hidden' }]
     : BADGE_MODES
@@ -4474,8 +4574,11 @@ export const FIELDS = {
       // The bio's line holds both to 18 on a page that carries it (IDENTITY_CHARS).
       // Lattice's 37, here and for Location, is one line of the text beside the square at 390 (limits.mjs header
       // --themes=5 --designs=0; 55 at 768, 107 at 1440). The two share the line and part where they don't both fit.
-      in: { Retro: [2, 5], Lattice: [0], Paperback: [0], Headliner: [0], Backline: [0], '*': [] },
-      chars: { Retro: [null, null, 17, null, null, 39], Lattice: [37], Paperback: [53], Headliner: [35], Backline: [31] },
+      // Midcentury's, in the line over the chips (section 1, 2026-12-11): 61 here and 55 for Location are two lines at 768, where the
+      // frames' one line binds (`limits.mjs header --themes=9 --designs=0 --extra-lines=kicker,location`; the cells grow, so the
+      // extra line is the call, *For the user (section 1)*). The town parts from the act type whole where they don't both fit.
+      in: { Retro: [2, 5], Lattice: [0], Paperback: [0], Headliner: [0], Backline: [0], Midcentury: [0], '*': [] },
+      chars: { Retro: [null, null, 17, null, null, 39], Lattice: [37], Paperback: [53], Headliner: [35], Backline: [31], Midcentury: [61] },
       hint: 'Your role.' },
     // The layout-3 portrait card's line under the name (JP-061): the card's
     // own copy, so the kicker is not seeded apart there and the bio's Current
@@ -4513,7 +4616,10 @@ export const FIELDS = {
       // Backline's layout 1 holds 67 (`limits.mjs header --themes=8 --designs=0 --keys=title --sweep`: 67 at 1440, where a
       // longer name sets down past the half-size floor; 80, open, at 768 and 390: the name wraps and grows upward, and the
       // chip row stays under it). The three placeholders keep Pop's 80.
-      chars: { Retro: [80, 80, 14, 80, 56, 39], Lime: 80, Grunge: 80, Editorial: 80, Pop: 80, Lattice: 80, Paperback: [14, 80, 80, 80], Headliner: [33, 80, 80, 80], Backline: [67, 80, 80, 80] } },
+      //
+      // Midcentury's layout 1 holds 64 (`limits.mjs header --themes=9 --designs=0`: 64 at 1440, where a longer name sets down past the
+      // half-size floor in its fixed cell; 67 at 768). The placeholders keep 80.
+      chars: { Retro: [80, 80, 14, 80, 56, 39], Lime: 80, Grunge: 80, Editorial: 80, Pop: 80, Lattice: 80, Paperback: [14, 80, 80, 80], Headliner: [33, 80, 80, 80], Backline: [67, 80, 80, 80], Midcentury: [64, 80, 80, 80] } },
     // Headliner's layout-1 tagline (JP-199, 2026-12-01): the Fraunces line at the head of the hero, at every width.
     // Emptied, it is not drawn.
     // Caps (limits.mjs header --themes=7 --designs=0, 2026-12-01): 56 is one line over the frame's 2 / 3 / 3 (`--extra-lines=tagline`;
@@ -4533,8 +4639,8 @@ export const FIELDS = {
       // any more (layouts 1–4 lost the line, layout 2 its place card and rail).
       // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202), Lattice's ahead of it (JP-239),
       // Paperback's in the dark pill beside it (JP-232).
-      in: { Retro: [5], Lattice: [0], Paperback: [0], Headliner: [0], Backline: [0], '*': [] },
-      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Paperback: [53], Headliner: [35], Backline: [31] },
+      in: { Retro: [5], Lattice: [0], Paperback: [0], Headliner: [0], Backline: [0], Midcentury: [0], '*': [] },
+      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Paperback: [53], Headliner: [35], Backline: [31], Midcentury: [55] },
       hint: { '*': 'Where you are based.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.',
         Lattice: 'Where you are based. Layout 1’s bio foot prints the part before the first comma.',
         Paperback: 'Where you are based. Layout 1’s bio prints the part before the first comma.' } },
@@ -4617,20 +4723,32 @@ export const FIELDS = {
     // fit (scripts/limits.mjs's ring test). Left empty, the ring prints the
     // artist's name, clamped to the same fit (sealCap).
     { k: 'badgeText', l: 'Corner badge text',                    // defaults to the artist's name — special-cased
-      in: { Retro: [0, 1, 3, 4, 5], Lime: [3], Grunge: [0, 3], Editorial: [3], Pop: [0, 3], Lattice: [3], Paperback: [0, 3], Headliner: [0, 3], Backline: [3], Midcentury: [3] },
+      in: { Retro: [0, 1, 3, 4, 5], Lime: [3], Grunge: [0, 3], Editorial: [3], Pop: [0, 3], Lattice: [3], Paperback: [0, 3], Headliner: [0, 3], Backline: [3], Midcentury: [0, 3] },
       // Paperback's layout-1 ring is seeded with the frame's words, not the name (JP-213), and is drawn at tablet width alone (the
       // frame's 1440 vinyl is a plain disc and its 390 frame draws none), so the hint says so (`railLabel`'s precedent, JP-098).
       // `stamp: 'fit'`: where the ring's svg states a `data-fit` (that ring), limits.mjs takes the fit test alone, as for a stamp.
       stamp: 'fit',
       hint: { Paperback: 'The words round the vinyl, in capitals. Shown at tablet width: the desktop vinyl is a plain disc and the phone draws none. Left empty, the ring is bare.',
         Headliner: 'Layout 1 sets this number in the hero’s ring: “26” until you type your own, three characters at most. '
+          + 'Layout 4’s badge prints your name until then.',
+        Midcentury: 'Layout 1 sets this in the booking card, between its two lines: “2026” until you type your own. '
           + 'Layout 4’s badge prints your name until then.' },
       chars: { Retro: 19, Lime: [null, null, null, 13], Grunge: [14, null, null, 14], Editorial: [null, null, null, 10],
         Pop: [12, null, null, 10], Lattice: [null, null, null, 13], Paperback: [30, null, null, 10],
         // Headliner layout 1 prints the ringed numeral (the frame's "26" until typed over, JP-212) inside a
         // 96 / 96 / 56 px hole: three characters, the third setting the numeral at 0.72 (three capital Ws are 72 px in the
         // 56 hole at full size at 390; the probe's three-letter sentinel needs the third seat too).
-        Headliner: [3, null, null, 14] } },
+        Headliner: [3, null, null, 14],
+        // Midcentury layout 1 sets the year in the booking card (call 8), in an svg whose `data-fit` is the card's measure: four, a
+        // year (the seed fills the 768 card exactly; `limits.mjs` passes five of its prose sample, narrower than digits).
+        Midcentury: [4, null, null, 13] } },
+    // Midcentury's layout-1 booking card, the lines over and under the year (call 8, CARD_MIDCENTURY): uncased, not drawn when
+    // emptied, read at layout 1 alone. Caps (limits.mjs header --themes=9 --designs=0 --extra-lines=cardKicker,cardFoot): 17 and 23 are
+    // two lines of the 768 card (the seed's foot already takes two there), each one line at 390.
+    { k: 'cardKicker', l: 'Booking card, top line', d: CARD_MIDCENTURY.cardKicker, in: { Midcentury: [0], '*': [] }, chars: 17,
+      hint: 'The line over the year in the dark booking card. Left empty, it is not drawn.' },
+    { k: 'cardFoot',   l: 'Booking card, bottom line', d: CARD_MIDCENTURY.cardFoot, in: { Midcentury: [0], '*': [] }, chars: 23,
+      hint: 'The line under the year in the dark booking card. Left empty, it is not drawn.' },
     // Paperback's layout-1 script note beside the photo card (JP-214, BOOKING_NOTE_PAPERBACK), drawn at 1440 and 768 alone: uncased, not drawn
     // when emptied. A phone frame has none, so the hint says so.
     // Measured (limits.mjs header --themes=6 --designs=0, JP-214): 15 on one line at 1440 and 768; a second line would take 30. The ring's
@@ -4647,7 +4765,7 @@ export const FIELDS = {
     ],
       hint: 'The links in the top bar on a desktop; layouts 2 and 3 start on Minimal. The menu button’s list shows every section '
         + 'until you choose a style here.' },
-    { k: 'align',     l: 'Page alignment',        type: 'select', d: 'left', in: { Retro: [0], Lime: [0], Grunge: [0], Editorial: [0], Pop: [0], Lattice: [0], Paperback: [], Headliner: [], Backline: [], Midcentury: [0] }, opts: [
+    { k: 'align',     l: 'Page alignment',        type: 'select', d: 'left', in: { Retro: [0], Lime: [0], Grunge: [0], Editorial: [0], Pop: [0], Lattice: [0], Paperback: [], Headliner: [], Backline: [], Midcentury: [] }, opts: [
       { v: 'left',   l: 'Left' },
       { v: 'centre', l: 'Centre' },
     ] },
@@ -6076,6 +6194,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   // Paperback's layout-1 vinyl rings the frame's words (JP-213), and the bio's script eyebrow is the initials and `bio` (JP-233), as
   // Lattice's `KM bio` is (JP-241).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Paperback' && design === 0) return BADGE_PAPERBACK
+  // Midcentury's layout-1 booking card sets a year there (call 8).
+  if (f.k === 'badgeText' && cat === 'header' && themeName === 'Midcentury' && design === 0) return HERO_YEAR_MIDCENTURY
   // The act type is the header's alone (`shared`: the gallery's `kicker` is another field).
   if (f.k === 'kicker' && f.shared) return kickerSeed(themeName)
   if (f.k === 'eyebrow' && cat === 'bio' && (themeName === 'Paperback' || themeName === 'Lattice') && design === 0) return bioEyebrowOf(artistName)

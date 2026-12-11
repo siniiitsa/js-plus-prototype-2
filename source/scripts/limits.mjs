@@ -654,7 +654,8 @@ function verdict(m, ref, allowed, p, floor = FLOOR[p.key] ?? 1) {
   if (!m.seats.length) return 'unseen'
   if (m.page && !ref.page) return 'page'
   const ringProbe = p.ring || p.key === 'badgeText'
-  if (ringProbe && !m.seats.some((s) => s.ring)) return 'unseen'
+  // Midcentury's layout-1 year is the badge text set straight in an svg, no ring: its `data-fit` seat is the one it takes.
+  if (ringProbe && !m.seats.some((s) => s.ring || s.stamped)) return 'unseen'
   // `stamp: true` is a stamp's field everywhere; `stamp: 'fit'` (Paperback's vinyl ring, the header's Corner badge text) takes the fit test
   // where a seat states a `data-fit` and the ordinary ring test where none does (every other template's seal).
   const stampy = p.f?.stamp === true || (p.f?.stamp === 'fit' && m.seats.some((s) => s.stamped))
@@ -766,7 +767,7 @@ async function runProbe(pg, p, t) {
       // and the source rows print no label at 768 and 390. There the value at
       // the seed's length has no seat, so the surface is unseen (session 6).
       const literal = p.mode === 'text' && sm?.seats.length && !(await at(0, Math.max(7, seed.length))).seats.length
-      const seen = literal ? 0 : p.ring || p.key === 'badgeText' ? ref.seats.some((x) => x.ring) : ref.seats.length
+      const seen = literal ? 0 : p.ring || p.key === 'badgeText' ? ref.seats.some((x) => x.ring || x.stamped) : ref.seats.length
       if (!seen) { perSurface[`${w}${col ? `/${col}` : ''}`] = { n: null, why: 'unseen' }; continue }
       unseen = false
       const censusSeed = p.mode === 'item' ? seed.split(p.list)[0].trim() : seed

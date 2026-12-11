@@ -63,6 +63,8 @@ const PROBES = [
     .map((k) => ({ name: `header.${k}`, cats: ['header'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Headliner's layout-1 tagline (JP-199); the small line under it is `header.subtitle` above.
   { name: 'header.tagline', cats: ['header'], param: 'cj', value: { tagline: Z } },
+  // Midcentury's layout-1 booking card, the lines over and under the year (call 8, section 1).
+  ...['cardKicker', 'cardFoot'].map((k) => ({ name: `header.${k}`, cats: ['header'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'header.heroCta', cats: ['header'], param: 'cj', value: { heroCta: Z } },
   // JP-059: the rest of layout 2's copy — the pill over the name, the two
   // cards under the photograph, and the bio card's pill.

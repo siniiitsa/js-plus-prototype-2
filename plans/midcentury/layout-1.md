@@ -305,6 +305,10 @@ The rest of the frame's copy maps onto keys QA built (*The frame's copy, mapped*
   label *Corner badge text* is generic; Visible / Hidden through `badgeMode`, Headliner's precedent), and **two new
   Midcentury-only fields** for `Booking` and `Weddings · Clubs` (e.g. `cardKicker` / `cardFoot`, labelled for the card),
   each with a `[0]` row; **alternative:** reuse the Paperback keys and teach `l` a per-template object, as `hint` reads.
+  *Settled (2026-12-11, user call, section 1): **the recommendation.** `2026` is `badgeText` (seeded `HERO_YEAR_MIDCENTURY`
+  in `sectionVm` and `fieldSeed`, Visible / Hidden through `badgeMode`, no spin), and `Booking` / `Weddings · Clubs` are
+  `cardKicker` (*Booking card, top line*) and `cardFoot` (*Booking card, bottom line*), `in: { Midcentury: [0], '*': [] }`,
+  seeded from `CARD_MIDCENTURY`, uncased, not drawn when emptied.*
 - **The footer's `Region` column** (`Manchester · North West · 120 mi radius`, section 11). **Recommended:** a
   heading field and a comma list field, Midcentury's alone (`regionLabel` / `region`), seeded with the frame's words;
   **alternative:** derived from the town and the map's radius (`North West` cannot be derived, so it would be dropped).
@@ -506,6 +510,8 @@ digest and theme 9 non-zero, and these additions:
    rows, with row 02 the player's cover (Headliner's and Backline's rule; *Photography* below).*
 7. **The hero's chips at 768** wrap to two rows of three and at 390 to rows of five and one: a fixed break or a wrap?
    Section 1 reads it.
+   *Answered in section 1: **a wrap.** The chip row is a wrapping auto layout (gap 6, and 4.36 / 4.56 at 390) in a cell
+   of the frame's width; a plain `flex-wrap` at the frame's numbers breaks the seeds exactly where the masters do.*
 
 ## Conventions
 
@@ -695,3 +701,101 @@ check** once its real hero stands (the placeholder fits the card; Headliner's an
 - **The picker** offers ten templates (`Retro` … `Backline`, `Midcentury`) and opens Midcentury's card without an error.
 - **`npm run build`** and **`build:standalone`** pass; the standalone file is 16,936,013 bytes (the committed root
   `index.html`, not refreshed here, is 16,384,722).
+
+### Settled in section 1 — the header
+
+**The verdict: an own tree, `MidcenturyHero`** (`EncoreSection.jsx`, at `HeaderV0`'s head, hookless), as predicted. No shared
+branch draws a hairlined grid of cells. The three masters read (2026-12-11, `208:35713` · `208:39599` · `208:41719`):
+
+- **The stage is the root.** A `containerType: inline-size` box padded by `s.surplus` with `box-sizing: content-box`, its
+  aspect the frame's (1440 / 900, 768 / 1024, 390 / 844.36), so the hero is 738 on the 1180 canvas, 1024 at 768 and 844.36 at
+  390 (`vm.heroH` 1024 / 844.4, call 2), and a 1920 window widens only the cream and the bar's hairline (the published header
+  is 900 tall at 1440 and 1920). **The photograph is a cell, so nothing strips past 1440** (`header-wide-photo.md`, Phase 0;
+  confirmed at 1920). The root has no `overflow: hidden`, so the aspect is a minimum.
+- **The grid is CSS** on the frame's numbers: inset 48.96 / 26.11 / 18.24; six columns (two at 390) on 1 px hairlines (0.76
+  at 390); rows 286 / 286 / 200, 348 / 348 / 200, and at 390 123.88 / 142.12 / 92.72 / 92.72 / 199.12 / 92.72, each
+  `minmax(<frame>, auto)`. Seeds give exactly the frame's height; longer copy grows its row instead of clipping.
+- **Each master is followed where they differ** (Backline's precedent): the hairlines are `grid/line` `#D9C4A8` at 1440
+  and the clay `sem/tag/3/bg` at 768 and 390, and the quarter disc is clay's `box3` `#CD7858` at 1440 and rust narrow.
+- **The cells**, art from `midcenturyArt.jsx`. A: `■` and the act type and town (Space Mono 15 / 15 / 11, rust, a node
+  each), and the six chips at the foot (13 / 13 / 10, padded 10 / 10 / 7.6, the frame's ink per seat). B: the quarter disc
+  of radius 286 / 348 / 175.57, its right angle at the cell's top-left. C: the photograph, two rows high. D: navy, a cream
+  disc of 267 / 142 / 111.72 on its bottom-right corner. E: the 4 × 4 dots. F: the rust disc. G: clay, the navy dome on the
+  floor. H: the avatar (132 / 132 / 100.24) and the name. I: the navy booking card (call 8).
+- **The name** is League Spartan Bold 135 / 84 / 41 at line height 0.8, upper-cased and tracked +0.005em, dropped
+  0.0676em / 0.0719em at 1440 / 768. It is **fitted to its fixed cell**: `TITLE_SITES.Midcentury` row 0
+  (`[110.7, 84, 41]`, W `[725.35, 380.64, 324.54]`) with `MIDCENTURY_NAME_ROOM` (118.08 / 144 / 34) as the ceiling, so the
+  seed sets one line at 1440 and 390 and two at 768. It is read at the frame's width (no `pageW` for Midcentury: the cell
+  and the name scale together in cqw) and set as `u(135 × titleK)`. A long name shrinks to the half-size floor, then wraps.
+- **The booking card** (call 8). `cardKicker` and `cardFoot` are Space Mono 14 / 13 (11 / 10 at 390). The year is an svg
+  `<text>` at League Spartan 52 / 32 / 26: the canvas reaches it as the seal (`header.badgeText` is reached by its svg) and
+  the focus box picks "the match inside an svg". It sits at `central` less 0.02em, which puts it within 0.1 px of an HTML
+  line. `data-fit` is the card's measure, so `limits.mjs` takes its fit test, after the script learnt to let a stamped seat
+  past the ring gate.
+- **The bar** (`MidcenturyBar`, shared with the pinned bar): `McMark` (78 × 26) and the name (26 / 26 / 18), the links
+  (Space Mono 15, rust, padded 12 / 4, spaced between the name and the pill), `MidcenturyPill` (2 px rust outline in px,
+  since a cqw border floors to 1 px; 139.77 wide at 768 against the frame's 139.84), and `MidcenturyBurger` on the right
+  after it below desktop. **The 390 bar keeps Book now at 0.76 of the 768's** (call 1), 7.6 from the button.
+  `midcenturyNavFit` → `vm.mcNav`, in frame px: the frame's spacing, then tighter gaps (18 → 6) and clearance (32 → 24),
+  then a smaller name (26 → 18), then the menu button. Without inline links the name shrinks, then ends in `…` (stem 4).
+  Space Mono is monospaced (`spaceMonoEms`, 0.612 an advance, measured: `Book now` at 15 tracked −0.45 is 69.84, the
+  frame's to the hundredth). The seeded 1440 bar holds all nine links.
+- **The menu** opens in flow (`MenuPanel`): Book now and the X on the right (`RightMenuRow`, its X scaled by `k`), the
+  links in League Spartan at the `title` size (no frame draws it). **The pinned bar** stands the same row on the band
+  (`PinnedOwnRow`'s Midcentury arm), 76 / 76 / 57.76 tall with the master's hairline (`vm.stuck.line`).
+- **Session 0's `!vm.stuck` fallback is gone**: Midcentury is in `ownBar`, so layout 1 takes the band and layout 4 the
+  capsule. `OWN_BAR.Midcentury` (the mark's 92, links 15 → 13 at 26 apart, name 26 → 18, the pill's arithmetic) feeds
+  cards 2–4's desktop bars through the Midcentury arms of `OwnMark`, `OwnPill` and `ownLinkStyle`.
+  `CENTRED_BAR.Midcentury` is deleted, since `OWN_BAR` short-circuits it.
+- **Fields and seeds**: `kicker` and `location` gain `Midcentury: [0]`, `badgeText` `[0, 3]`, and `align` loses its `[0]`
+  (the hero draws no alignment). `tagLabelsSeed` and `cta1Seed` give Midcentury's layout 1 Paperback's sentence-case six
+  and `Book now`, and `badgeOptsFor` gives it Visible / Hidden.
+- **Caps** (`limits.mjs header --themes=9 --designs=0`, then `--check`, `--seeds`): title `[64, 80, 80, 80]`; kicker 61
+  and location 55 (two lines at 768 with `--extra-lines`; the cells grow); `badgeText` 4 (a year; the seed fills the 768
+  card); `cardKicker` 17 and `cardFoot` 23 (two lines of the 768 card, one at 390); chips 22 a chip and 8 chips (the shared
+  numbers hold); `cta1` 16 (the shared). `--check`: 0 capped fields fail at their cap. `--seeds`: 0 over.
+- **No ledger row**: the probes found nothing for `INLINE_OFF`, `INLINE_PART` or `PHOTO_OFF` to name.
+
+**The proofs** (2026-12-11):
+- **Two-server digest, themes 0–8:** `7dd6630` on one Vite port against the branch on another, every category × layout ×
+  width, the footer once more at `page=2`. **0 of 1,296 files differ** (81,764 rows; no file empty). The `&live=1` header
+  pair, run one side at a time: **0 of 162 differ**.
+- **`inline-probe --theme Midcentury --layout 1 --cat header --width 1440,768 --check`**: 13 slots hit at each width,
+  0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, PASS (the unhit nodes are the bar's nav labels and
+  the `·`). **`focus-probe … --prime --check`**: 16 controls a width, 0 failing, PASS. **`photo-probe … --check`**,
+  **`--blank`** and **`--drop`**: 2 slots a width, PASS.
+- **`page-check Midcentury 0,1,2,3`**: 0 errors on every card. At 1440 the bar's ten links each land, as does every
+  burger link at 390 (the menu closes after each). The header is 900 tall at 1440 and 844 at 390, with no sideways
+  overflow at 390. **`page-check Headliner 0,3`** is unchanged (the shared menu and pinned-bar code). The published tab
+  at 1920, 1440, 768 and 390 shows the hero and, scrolled, the pinned bar.
+- **`npm run build`** and **`build:standalone`** pass (16,953,647 bytes, +17,634 on session 0's).
+- **The pictures** (the session's scratchpad): the frames, the before (Lime's hero in Midcentury's tokens) and the after at
+  three widths; 768 and 390 match the masters almost pixel for pixel.
+
+### Conventions section 2 inherits
+
+- **The root is the stage** (`content-box`, padded by `s.surplus`, `u` in cqw of it), and **no `overflow: hidden` on a
+  root whose aspect should be a minimum**. Clip in the cells.
+- **A grid of cells is CSS**: a hairline ground, `gap` / `padding` in px, rows `minmax(<frame>, auto)`. Anything that
+  must not size a row is absolute.
+- **Borders in px, not cqw** (Chrome floors a cqw border to whole device pixels).
+- **Space Mono sums are counts** (`spaceMonoEms`); League Spartan is `spartanEms` on the upper-cased text, plus 0.005em a
+  character where the site tracks it.
+- **A Space Mono run at line height 1 that can wrap** takes a row gap of 0.5em between its wrapped parts, or `limits.mjs`
+  reads the content area as an overlap.
+- **The frame's colours per master** where 1440 and the narrow pair bind differently; each is a *For the user* line.
+- **A field that names the badge's or seal's words in an svg** is reached by the svg route; give it `data-fit` for its cap.
+
+### For the user (section 1)
+
+1. **The hairlines and the quarter disc follow each master**: `#D9C4A8` / `#CD7858` at 1440, clay / rust at 768 and 390
+   (the masters bind them apart). One colour for all three widths is a one-line change.
+2. **The template picker scales Midcentury's card to fit** (`TemplatePreview`'s `fit`, as Headliner's and Backline's):
+   the hero is 738 tall against the 614 frame, which would crop the name and the booking card. Applied on their precedent;
+   say if you want it cropped instead.
+3. **The 390 bar keeps Book now** (call 1), at 0.76 of the 768 pill, 7.6 from the menu button; the frame draws none.
+4. **The act type and the town may take a second line** (caps 61 and 55, two lines at 768), and the town parts from the
+   act type whole, its `·` leading the new line. The frame draws one line; the cell grows.
+5. **The open menu's links are League Spartan, upper-case, at 36 / 35 / 29.** No frame draws the menu.
+6. **The desktop bar draws all nine links** where the frame draws six (call 1: one link a section, as every template).
+

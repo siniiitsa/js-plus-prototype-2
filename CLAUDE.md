@@ -51,7 +51,7 @@ blocks Google Fonts and the YouTube iframe (JP-134). `openPublished` detects tha
 ## Source files
 
 The hand-written code is `src/builder/` (`EncoreBuilder.jsx`, `EncoreSection.jsx`, `data.js`,
-`photos.js`, and `paperbackArt.jsx`, `headlinerArt.jsx` and `backlineArt.jsx`, Paperback's doodle art, Headliner's line art and Backline's torn seams, grain, tape and stamps), `src/index.css` (which imports `backline-fonts.css`, Backline's two faces) and `src/App.jsx`. Everything under `src/components/ui/` is stock
+`photos.js`, and `paperbackArt.jsx`, `headlinerArt.jsx`, `backlineArt.jsx` and `midcenturyArt.jsx`, Paperback's doodle art, Headliner's line art, Backline's torn seams, grain, tape and stamps, and Midcentury's flat shapes), `src/index.css` (which imports `backline-fonts.css`, Backline's two faces) and `src/App.jsx`. Everything under `src/components/ui/` is stock
 shadcn.
 
 `photos.js` is the only module that imports the files in `src/builder/photos/`. Keep those
@@ -66,7 +66,7 @@ Two styling systems, deliberately (README §"Two styling systems, deliberately")
 - **`EncoreSection.jsx`** uses **neither**. Every value is an inline `style={{}}`, because
   section colours are arbitrary runtime hexes (`background: s.bg` where `s.bg` is `#7A58A7`).
   Its only library imports are `lucide-react` and, for the events map, the leaf module `RealMap.jsx`
-  (MapLibre; `notes/map.md`, *The real map*), plus Paperback's `paperbackArt.jsx`, Headliner's `headlinerArt.jsx` and Backline's `backlineArt.jsx` (pure SVG functions,
+  (MapLibre; `notes/map.md`, *The real map*), plus Paperback's `paperbackArt.jsx`, Headliner's `headlinerArt.jsx`, Backline's `backlineArt.jsx` and Midcentury's `midcenturyArt.jsx` (pure SVG functions,
   no hook, no library: `notes/templates.md`, *Paperback*, *Headliner*, *Backline*); from React it takes `useId`, `useState` and
   `useRef` — and no effect.
 
