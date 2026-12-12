@@ -6931,6 +6931,7 @@ function BacklineBio({ s }) {
 // 1 to 3 px past its row), so the seeds give the frame's card and longer copy grows its row. At 1440 and 768 the card is centred in a 769
 // box (96 / 77 above and below at the least), at 390 it is padded 58. Each master's hairline is followed, as the hero's: `grid/line` at 1440,
 // clay at 768 and 390. The eyebrow's and the chip's rows hold their seats when emptied, so the heading stays put (user call, 2026-12-12).
+// The chip is a row (wrapping) at 1440 and 390 and a column at 768, where the frame stacks the box 14 under the number whatever its length.
 // No badge (user call: the art is fixed). Fields it reads: `eyebrow`, `heading`, `refNo`, `refNote`, `image`, `aboutLabel`, `para1`.
 const MIDCENTURY_BIO = {
   desktop: {
@@ -6939,7 +6940,7 @@ const MIDCENTURY_BIO = {
   },
   tablet: {
     fw: 768, minH: 769, padY: 77, gut: 26.11, cols: 6, rows: [322.75, 220], areas: ['a a b b c c', 'a a b b d e'],
-    pad: [40, 27], h2: 57, lh: 0.88, measure: 183.26, chipSeat: 72, tag: [0, 28], arch: 66.145, dia: 73.92,
+    pad: [40, 27], h2: 57, lh: 0.88, measure: 183.26, chipSeat: 72, chipCol: true, tag: [0, 28], arch: 66.145, dia: 73.92,
   },
   mobile: {
     fw: 390, minH: 0, padY: 58, gut: 24, cols: 1, rows: [320, 424.84, 245.97, 228, 228], areas: ['a', 'b', 'c', 'd', 'e'],
@@ -6985,7 +6986,7 @@ function MidcenturyBio({ s }) {
             }}>{s.title}</h2>
             <div style={{ minHeight: u(P.chipSeat) }}>
               {(refNo || refNote) && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: `${u(14)} ${u(6)}` }}>
+                <div style={{ display: 'flex', flexDirection: P.chipCol ? 'column' : 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: `${u(14)} ${u(6)}` }}>
                   {refNo && (
                     <span style={{
                       ...mono, ...row('0px'), flex: 'none', boxSizing: 'border-box', minHeight: u(P.tag[1]), minWidth: P.tag[0] ? u(P.tag[0]) : undefined,

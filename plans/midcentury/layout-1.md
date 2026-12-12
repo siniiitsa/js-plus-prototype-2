@@ -822,13 +822,13 @@ on each, the shapes' SVG exports read for their fills only):
   with no hairline under it at 768: Figma rounds the paragraph's 25.6 px line to 26. Our paragraph sets 25.6, so the rows land on the
   frame's numbers (322.73 at 768) and **the hairline under the About cell is drawn** where the 768 import covers it.
 - **Read back** against the frames (section-relative, frame px; the preview at `theme=9`): every cell, text box and shape within 0.5 px at
-  all three widths. Heights **630.58 on the canvas (769 × 0.82), 769, 1568.77** (frame 1568.8). The desktop card is 0.65 px taller than
+  all three widths. Heights **630.14 on the canvas (769 × 1180 / 1440), 769, 1568.77** (frame 1568.8). The desktop card is 0.65 px taller than
   the frame's 559.31: its three hairlines are unscaled 1 px (group H).
 - **Hairlines follow each master** (section 1's rule): `MC_HAIR` `#D9C4A8` at 1440, clay `s.onScheme[4].bg` at 768 and 390.
 - **The cells.** A: the eyebrow (`■` 10 rust, 10 before Space Mono 15 / 1, rust), the heading (League Spartan Bold 101 / 57 / 40, line
   height 0.878 / 0.88 / 0.88, +0.005em, upper-cased by CSS, navy) and the chip, spread `space-between`, padded 40 / 36, 40 / 27, 40 / 18.
   The chip is the navy `001` tag (28 tall, 46 × 30 at 390, as the frame) and a 1 px navy-outlined box (30 tall) 6 to its right, wrapping
-  14 under it where there is no room (the 768 frame stacks them). B: the photograph, absolute. C: `About` (Space Mono **Italic** 16 /
+  14 under it where there is no room, and a column at 768 (`chipCol`), where the frame stacks them whatever the box's length. B: the photograph, absolute. C: `About` (Space Mono **Italic** 16 /
   1.25) 18 over `para1` (Space Mono 16 / 1.6), padded as A. D: the rust arch, square (124.59 / 66.145 / 190.39), centred on the cell's
   floor (`McArch`). E: the diamonds (139.2 / 73.92 / 142.64 wide), clay over navy, centred (`McDiamonds`, the frame's 0.5652 / 0.4615).
 - **The user's calls** (2026-12-12): **`About` is a field**, `aboutLabel` (`in: { Midcentury: [0, 2], '*': [2] }`, seeded `About`,
@@ -862,7 +862,10 @@ on each, the shapes' SVG exports read for their fills only):
 - **The published tab** (`page-check Midcentury 0`: 0 errors, `About → #bio` lands, no sideways overflow at 390), and the bio measured
   in it at five windows: 769 tall with the card at 49 / 1342.1 at 1440, the same card centred at 1920 (the surplus pads the cream either
   side), zoomed at 1300, 769 at 768 and 1568.8 at 390.
-- **`npm run build`** and **`build:standalone`** pass (16,959,310 bytes, +5,663 on section 1's).
+- **The held seats, rendered** (`&cj=` at three widths: the eyebrow emptied, both chips, `refNote` alone, `aboutLabel` with `para1`):
+  the heading's top and the root's height equal the seeded run's every time. A short `refNote` (`Bio_01`) stacks under `001` at 768.
+- **`photo-aspect.mjs --theme Midcentury --layout 1 --cat bio --check`**: PASS (the 768 photograph frames at 0.44, its own box).
+- **`npm run build`** and **`build:standalone`** pass (16,959,360 bytes, +5,713 on section 1's).
 - **The pictures** (the session's scratchpad): the frames, the before (Lime's bio in Midcentury's tokens, 698.77 / 1040.73 / 704.27 tall)
   and the after at three widths; the after matches the masters but for the 768 hairline above.
 
