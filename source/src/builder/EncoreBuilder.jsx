@@ -695,6 +695,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The media (1:5736 · 1:17534 · 1:18870) joined it in section 3, the gallery (1:5934 · 1:17730 · 1:19066) in section 4, the repertoire (1:6031 · 1:17818 · 1:19154) in section 5, the map (1:6137 · 1:17928 · 1:19264) in section 6,
   // the pricing (1:6322 · 1:18100 · 1:19431) in section 7, the calendar (1:6558 · 1:18328 · 1:19659) in section 8, the form (1:6725 · 1:18496 · 1:19825) in section 9, the testimonials (1:6810 · 1:18582 · 1:19912) in section 10 and the footer (1:6867 · 1:18639 · 1:19969) in section 11.
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Backline') vm.pad = `0px ${vm.surplus}`
+  // Midcentury's layout-1 bio (208:35813 · 208:39693 · 208:41807) is a stage of its own (MidcenturyBio), the hero's: its root is the stage, padded
+  // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing.
+  if (d === 0 && cat === 'bio' && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -1938,6 +1941,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The form's statement (TT2020, wrapping in its panel, the last word pale) is fitted the same way.
   if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
+  }
+  // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is
+  // fitted to its widest word, the header's face rule (section 2). The bio alone: Lime's placeholder blocks read the key on other sections.
+  if (T.name === 'Midcentury' && cat === 'bio' && d === 0) {
+    vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
   }
   // The calendar's head is two lines at the middle word (the gallery's and the pricing's rule), so what it fits is its widest *line*, not its widest word:
   // the narrow frames set it beside the up arrow, and a line that is wider than the room shrinks the type instead of wrapping and growing the panel.

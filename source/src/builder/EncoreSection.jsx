@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -6921,11 +6921,122 @@ function BacklineBio({ s }) {
   )
 }
 
+// Midcentury · layout 1 · the bio (plans/midcentury/layout-1.md, section 2; frames 208:35813 · 208:39693 · 208:41807, 769 / 769 / 1568.8
+// tall): an own tree, hookless, so it stands at the head of `Bio`. One card of five cells on 1 px hairlines: the eyebrow `■ KM bio`, the
+// heading and the reference chip (`001`, `Structure · Bio_01`) spread down the first; the photograph filling the second; `About` and the
+// paragraph in the third; and two cells of flat art under it, a rust arch on the floor and the clay-over-navy diamonds. 390 stacks the five.
+// The hero's stage: the root is the stage, a `containerType: inline-size` box padded by the published tab's surplus (`content-box`), so
+// `u`'s cqw is the frame's width; `vm.pad` is 0. The card is a CSS grid on the frame's numbers, each row `minmax(<frame>, auto)`: the frames'
+// rows are the content's own height in a browser (Figma rounds the paragraph's 25.6 line to 26, which is why its import shows the About cell
+// 1 to 3 px past its row), so the seeds give the frame's card and longer copy grows its row. At 1440 and 768 the card is centred in a 769
+// box (96 / 77 above and below at the least), at 390 it is padded 58. Each master's hairline is followed, as the hero's: `grid/line` at 1440,
+// clay at 768 and 390. The eyebrow's and the chip's rows hold their seats when emptied, so the heading stays put (user call, 2026-12-12).
+// No badge (user call: the art is fixed). Fields it reads: `eyebrow`, `heading`, `refNo`, `refNote`, `image`, `aboutLabel`, `para1`.
+const MIDCENTURY_BIO = {
+  desktop: {
+    fw: 1440, minH: 769, padY: 96, gut: 48.96, cols: 6, rows: [328.14, 228.17], areas: ['a a b b c c', 'a a b b d e'],
+    pad: [40, 36], h2: 101, lh: 0.878, measure: 374.03, chipSeat: 30, tag: [0, 28], arch: 124.59, dia: 139.2,
+  },
+  tablet: {
+    fw: 768, minH: 769, padY: 77, gut: 26.11, cols: 6, rows: [322.75, 220], areas: ['a a b b c c', 'a a b b d e'],
+    pad: [40, 27], h2: 57, lh: 0.88, measure: 183.26, chipSeat: 72, tag: [0, 28], arch: 66.145, dia: 73.92,
+  },
+  mobile: {
+    fw: 390, minH: 0, padY: 58, gut: 24, cols: 1, rows: [320, 424.84, 245.97, 228, 228], areas: ['a', 'b', 'c', 'd', 'e'],
+    pad: [40, 18], h2: 40, lh: 0.88, measure: 304, chipSeat: 30, tag: [46, 30], arch: 190.39, dia: 142.64,
+  },
+}
+
+function MidcenturyBio({ s }) {
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_BIO[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const line = dev === 'desktop' ? MC_HAIR : s.onScheme[4].bg
+  const navy = s.onScheme[8].bg
+  const ems = s.titleWordEms
+  const mono = { fontFamily: s.label, fontWeight: 400, letterSpacing: '-0.03em' }
+  const cell = (area, extra) => ({ gridArea: area, position: 'relative', overflow: 'hidden', background: s.bg, minWidth: 0, minHeight: 0, ...extra })
+  const padded = { padding: `${u(P.pad[0])} ${u(P.pad[1])}`, boxSizing: 'border-box' }
+  const e = s.secEyebrow
+  const { refNo, refNote } = s.refChip ?? {}
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', color: s.tx }}>
+      <div style={{
+        ...col('0px', { justifyContent: 'center' }), boxSizing: 'border-box', minHeight: P.minH ? u(P.minH) : undefined, padding: `${u(P.padY)} ${u(P.gut)}`,
+      }}>
+        <div style={{
+          display: 'grid', background: line, gap: '1px', padding: '1px', boxSizing: 'border-box',
+          gridTemplateColumns: `repeat(${P.cols}, minmax(0, 1fr))`, gridTemplateRows: P.rows.map((r) => `minmax(${u(r)}, auto)`).join(' '),
+          gridTemplateAreas: P.areas.map((r) => `"${r}"`).join(' '),
+        }}>
+          {/* A: the eyebrow, the heading and the chip, spread down the cell (each row a seat that holds when emptied) */}
+          <div style={cell('a', { ...col('0px', { justifyContent: 'space-between' }), ...padded })}>
+            <div style={{ minHeight: u(15) }}>
+              {e && (
+                <div style={row(u(10), { alignItems: 'flex-start' })}>
+                  <span aria-hidden style={{ flex: 'none', width: u(10), height: u(10), marginTop: u(2.5), background: s.ac }} />
+                  <span style={{ ...mono, minWidth: 0, fontSize: u(15), lineHeight: 1, color: s.ac, overflowWrap: 'anywhere' }}>{e.text}</span>
+                </div>
+              )}
+            </div>
+            <h2 style={{
+              margin: 0, fontFamily: s.display, fontWeight: 700, lineHeight: P.lh, letterSpacing: '0.005em', textTransform: 'uppercase', color: s.tx,
+              fontSize: ems ? `min(${u(P.h2)}, calc(${u(P.measure)} / ${ems}))` : u(P.h2),
+            }}>{s.title}</h2>
+            <div style={{ minHeight: u(P.chipSeat) }}>
+              {(refNo || refNote) && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: `${u(14)} ${u(6)}` }}>
+                  {refNo && (
+                    <span style={{
+                      ...mono, ...row('0px'), flex: 'none', boxSizing: 'border-box', minHeight: u(P.tag[1]), minWidth: P.tag[0] ? u(P.tag[0]) : undefined,
+                      padding: `0 ${u(10)}`, fontSize: u(13), lineHeight: 'normal', whiteSpace: 'pre', background: navy, color: s.acFg,
+                    }}>{refNo}</span>
+                  )}
+                  {refNote && (
+                    <span style={{
+                      ...mono, ...row('0px'), minWidth: 0, boxSizing: 'border-box', minHeight: u(30), padding: `0 ${u(10)}`, border: `1px solid ${navy}`,
+                      fontSize: u(13), lineHeight: 'normal', color: s.tx, overflowWrap: 'anywhere',
+                    }}><span style={{ minWidth: 0 }}>{refNote}</span></span>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* B: the photograph (absolute, so the picture's own size never sizes a row) */}
+          <div style={cell('b')}>
+            <div style={{ position: 'absolute', inset: 0 }}><Photo s={s} initialsSize={96} /></div>
+          </div>
+
+          {/* C: About and the paragraph, 18 apart */}
+          <div style={cell('c', { ...col(u(18)), ...padded })}>
+            {s.aboutLabel && (
+              <span style={{ ...mono, fontStyle: 'italic', fontSize: u(16), lineHeight: 1.25, overflowWrap: 'anywhere' }}>{s.aboutLabel}</span>
+            )}
+            {s.bioP1 && (
+              <p style={{ ...mono, margin: 0, fontFamily: s.body, fontSize: u(16), lineHeight: 1.6, whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{s.bioP1}</p>
+            )}
+          </div>
+
+          {/* D: the rust arch on the floor, E: the diamonds, centred */}
+          <div aria-hidden style={cell('d')}>
+            <McArch w={P.arch} h={P.arch} fill={s.ac} style={{ position: 'absolute', bottom: 0, left: `calc(50% - ${u(P.arch / 2)})`, width: u(P.arch), height: u(P.arch) }} />
+          </div>
+          <div aria-hidden style={cell('e', row('0px', { justifyContent: 'center' }))}>
+            <McDiamonds w={P.dia} top={s.onScheme[4].bg} bottom={navy} style={{ width: u(P.dia), height: u(P.dia * 0.5652 * 1.4615) }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Bio({ s }) {
   if (s.v0 && s.lattice) return <LatticeBio s={s} />
   if (s.v0 && s.paperback) return <PaperbackBio s={s} />
   if (s.v0 && s.headliner) return <HeadlinerBio s={s} />
   if (s.v0 && s.backline) return <BacklineBio s={s} />
+  if (s.v0 && s.midcentury) return <MidcenturyBio s={s} />
   // Lime layout 1 (964:58589 · 986:39877 at 768 · 986:39890 at 390) is the same
   // Figma component as Retro's below, in Lime's mode — but it is not the same
   // tree re-tokened. The middle column is a different composition (one arch-

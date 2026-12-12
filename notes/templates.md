@@ -1344,3 +1344,14 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
   monospaced, `spaceMonoEms`, 0.612 an advance; the name `mcNameEms`). The open menu's row is `RightMenuRow` (its X scaled by `k`), its links
   League Spartan at the `title` size (no frame draws this menu). Layouts 2–4 read `OWN_BAR.Midcentury` through `OwnMark` / `OwnPill` /
   `ownLinkStyle`.
+
+### Midcentury · layout 1 · The bio (section 2, 2026-12-12)
+
+- **`MidcenturyBio`, an own tree**, hookless, at `Bio`'s head: the hero's stage (root `content-box`, padded by `s.surplus`; `vm.pad` `0px`)
+  and the hero's cell grid (hairline ground, `gap` / `padding` 1 px, rows `minmax(<frame>, auto)`, the photograph and the art absolute so
+  neither sizes a row). The full record is `notes/bio.md`, *Midcentury layout 1*.
+- **Pieces a later section can take**: the eyebrow (a 10 px square in `s.ac` 10 before Space Mono 15 at line height 1, rust on cream), the
+  navy tag (`s.onScheme[8].bg`, `s.acFg` type, 28 tall, Space Mono 13) and the 1 px navy-outlined box (30 tall), and the italic Space Mono
+  label (`fontStyle: 'italic'`, 16 / 1.25: the Italic file is loaded, so it is the real face, not a synthesised slant).
+- **A seat that holds**: a cell spread with `space-between` keeps an emptied row's height (`minHeight` on the row's wrapper) so the middle
+  row stays where the frame puts it.

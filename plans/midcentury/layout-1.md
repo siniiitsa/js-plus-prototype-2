@@ -807,3 +807,84 @@ branch draws a hairlined grid of cells. The three masters read (2026-12-11, `208
 5. **The open menu's links are League Spartan, upper-case, at 36 / 35 / 29.** No frame draws the menu.
 6. **The desktop bar draws all nine links** where the frame draws six (call 1: one link a section, as every template).
 
+
+### Settled in section 2 — the bio
+
+**The verdict: an own tree, `MidcenturyBio`** (`EncoreSection.jsx`, at `Bio`'s head, hookless), as predicted: no shared branch draws a
+hairlined card of cells. The three masters read (2026-12-12, `208:35813` · `208:39693` · `208:41807`; `get_metadata`, `get_design_context`
+on each, the shapes' SVG exports read for their fills only):
+
+- **The stage is the hero's**: the root, `content-box`, padded by `s.surplus`, `u` in cqw of it; `vm.pad` is `0px` (`EncoreBuilder.jsx`).
+  At 1440 and 768 the card is centred in a **769** box (padding 96 / 77 at the least), at 390 padded **58**. The card is a grid on the
+  frame's numbers: inset 48.96 / 26.11 / 24; six columns at 1440 and 768 (areas `a a b b c c` / `a a b b d e`), one at 390; rows
+  `minmax(<frame>, auto)`: 328.14 / 228.17, 322.75 / 220, and 320 / 424.84 / 245.97 / 228 / 228.
+- **The frames' rows are the content's height in a browser.** The import shows the About cell 3.25 px (768) and 2 px (390) past its row,
+  with no hairline under it at 768: Figma rounds the paragraph's 25.6 px line to 26. Our paragraph sets 25.6, so the rows land on the
+  frame's numbers (322.73 at 768) and **the hairline under the About cell is drawn** where the 768 import covers it.
+- **Read back** against the frames (section-relative, frame px; the preview at `theme=9`): every cell, text box and shape within 0.5 px at
+  all three widths. Heights **630.58 on the canvas (769 × 0.82), 769, 1568.77** (frame 1568.8). The desktop card is 0.65 px taller than
+  the frame's 559.31: its three hairlines are unscaled 1 px (group H).
+- **Hairlines follow each master** (section 1's rule): `MC_HAIR` `#D9C4A8` at 1440, clay `s.onScheme[4].bg` at 768 and 390.
+- **The cells.** A: the eyebrow (`■` 10 rust, 10 before Space Mono 15 / 1, rust), the heading (League Spartan Bold 101 / 57 / 40, line
+  height 0.878 / 0.88 / 0.88, +0.005em, upper-cased by CSS, navy) and the chip, spread `space-between`, padded 40 / 36, 40 / 27, 40 / 18.
+  The chip is the navy `001` tag (28 tall, 46 × 30 at 390, as the frame) and a 1 px navy-outlined box (30 tall) 6 to its right, wrapping
+  14 under it where there is no room (the 768 frame stacks them). B: the photograph, absolute. C: `About` (Space Mono **Italic** 16 /
+  1.25) 18 over `para1` (Space Mono 16 / 1.6), padded as A. D: the rust arch, square (124.59 / 66.145 / 190.39), centred on the cell's
+  floor (`McArch`). E: the diamonds (139.2 / 73.92 / 142.64 wide), clay over navy, centred (`McDiamonds`, the frame's 0.5652 / 0.4615).
+- **The user's calls** (2026-12-12): **`About` is a field**, `aboutLabel` (`in: { Midcentury: [0, 2], '*': [2] }`, seeded `About`,
+  uncased, dropped when emptied, a per-template hint), where Headliner, Lattice and Paperback draw a literal. **No badge**: `badgeMode`
+  `Midcentury: [2]`; the arch and diamonds are fixed art. **Emptied rows hold their seats**: the eyebrow's 15 and the chip's 30 / 72 / 30,
+  so the heading stays where the frame puts it.
+- **Fields and seeds**: `eyebrow`, `refNo`, `refNote` gain `Midcentury: [0]` (Backline's keys; `KM bio` through `EYEBROWS.Midcentury`,
+  which `sectionVm` and `fieldSeed` already share). `heading` and `para1` are the shared seeds, already the frame's words. `para2` is not
+  read. **`IDENTITY_READS.bio`** kicker `Midcentury: [1, 2, 3]`, location `[1, 2]`, and **`IDENTITY_CHARS.bio`** kicker / location / seal
+  `null` at design 0 (layouts 2–4 keep the numbers they resolved before): while the bio stood on layout 1 the fall-through rows clamped the
+  header's act type to 20 and town to 24 through `identityCap`, though the bio prints neither. `reach.mjs 9` (9,444 renders) agrees with
+  every row.
+- **The heading is fitted** (`vm.titleWordEms` = `spartanEms` of the upper-cased widest word plus 0.005em a letter, the bio at design 0
+  alone, since Lime's placeholder blocks read the key on other sections) against the cell's 374.03 / 183.26 / 304, and
+  `FLOOR_AT['bio.heading']` names Midcentury (75 %).
+- **Caps** (`limits.mjs bio --themes=9 --designs=0`; `--check` 0 failing; `--seeds` 0 over; no `--extra-lines`): `heading` **15**
+  (`Midcentury: [15, null, 20, 18]`: 1440 and 390 read 21, 768 14, where `KESTREL BOOKING`'s wide word reaches the floor in the 183
+  column, so the seed's own 15 holds and `--check` says `floor`), `eyebrow` **18**, `aboutLabel` **19**, `refNote` **21** (all three
+  768-bound, one line), `refNo` **5** (the shared; its tag would hold 22), `para1` 390 (open at 400).
+- **No ledger row**: nothing for `INLINE_OFF`, `INLINE_PART` or `PHOTO_OFF`.
+
+**The proofs** (2026-12-12):
+- **`inline-probe --theme Midcentury --layout 1 --cat bio --width 1440,768 --check`**: 6 slots hit at each width, 0 WRONG / NOT-RESTORED /
+  MISSING / UNREACHED / COVERED, 0 dead click, 0 unhit, PASS. **`focus-probe … --prime --check`**: 6 controls a width, 0 failing, PASS.
+  **`photo-probe` `--check`, `--blank`, `--drop`**: 1 slot a width, PASS.
+- **`reach.mjs 9`**, **`limits.mjs`** as above.
+- **Two-server digest:** `a8b4f76` (section 1) on one Vite port against the branch on another, themes **0–9**, every category × layout ×
+  width, the footer once more at `page=2`: **3 of 1,440 files differ**, the theme-9 bio at layout 1 at three widths, after the port /
+  `?t=` / `?|` normalisation (no file empty). Themes 0–8 zero rows; theme 9's other categories and the bio's layouts 2–4 unmoved. The
+  `&live=1` bio pair, run one side at a time: **3 of 120**, the same three.
+- **The published tab** (`page-check Midcentury 0`: 0 errors, `About → #bio` lands, no sideways overflow at 390), and the bio measured
+  in it at five windows: 769 tall with the card at 49 / 1342.1 at 1440, the same card centred at 1920 (the surplus pads the cream either
+  side), zoomed at 1300, 769 at 768 and 1568.8 at 390.
+- **`npm run build`** and **`build:standalone`** pass (16,959,310 bytes, +5,663 on section 1's).
+- **The pictures** (the session's scratchpad): the frames, the before (Lime's bio in Midcentury's tokens, 698.77 / 1040.73 / 704.27 tall)
+  and the after at three widths; the after matches the masters but for the 768 hairline above.
+
+### Conventions section 3 inherits
+
+- **The stage and the cell grid are the bio's and the hero's**: the root as the stage (`content-box`, `s.surplus`, `vm.pad` `0px` in
+  `EncoreBuilder.jsx` beside the bio's line), the card a grid on a hairline ground with rows `minmax(<frame>, auto)`; art and photographs
+  absolute in their cells.
+- **Read a frame's row against its content before trusting it**: a Figma text box rounds a 1.6 line height up (25.6 → 26), so an import's
+  cell can overflow its own row by a few px and hide a hairline. Our rows land on the browser's numbers; record the difference.
+- **Centred or padded**: the bio centres its card in a 769 box at 1440 and 768 and pads it at 390 (`justify-center` on the section in the
+  design context). Read each section's.
+- **Pieces in the kit** (inline in `MidcenturyBio`, not yet lifted): the `■` eyebrow (`s.secEyebrow`, `s.ac`), the navy tag
+  (`s.onScheme[8].bg` / `s.acFg`) and the outlined box, Space Mono Italic labels. Lift one only when a later section really matches.
+- **Hold a `space-between` column's seats** with `minHeight` on each row's wrapper (the user's call for the bio).
+- **`IDENTITY_CHARS` rows count even where `IDENTITY_READS` says a design prints nothing**: `identityCap` reads the caps alone, so a section
+  whose layout 1 prints none of the header's keys writes `null` at design 0.
+
+### For the user (section 2)
+
+1. **The 768 bio draws the hairline under the About cell**, which the frame's import covers (its paragraph box rounds to 26 px lines and
+   overflows its row by 3 px). The 1440 frame draws that rule; ours is the same card at every width.
+2. **The heading's cap is the seed's 15**: at 768 a fifteen-letter heading with a wide seven-letter word reaches the 75 % floor in the
+   183 px column, so 16 would be refused there; 1440 and 390 would hold 21.
+3. **`About` is editable** (your call), cap 19, one line at 768.

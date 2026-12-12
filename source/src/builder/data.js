@@ -4781,14 +4781,19 @@ export const FIELDS = {
     // Uncased, not drawn when emptied. Measured (limits.mjs bio --themes=6 --designs=0, JP-233): 14 at 1440, where the line meets the `that's me!` note past it (45 / 41 at 768 / 390).
     // Lattice's layout-1 `KM bio` over the heading (JP-241), the same composed seed, and no part of the numbered line below it.
     // 39 (limits.mjs bio --themes=5 --designs=0, 2026-12-03): 390 binds, where it is one line (1440 55, 768 89).
-    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] }, chars: { Backline: [19], Headliner: [28], Lattice: [39], Paperback: [14] },
+    // Midcentury's layout-1 `■ KM bio` at the head of the card's first cell (section 2, EYEBROWS). 18 (limits.mjs bio --themes=9
+    // --designs=0, 2026-12-12): 768 binds, one line in its 183 column (1440 40, 390 32).
+    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], Midcentury: [0], '*': [] },
+      chars: { Backline: [19], Headliner: [28], Lattice: [39], Paperback: [14], Midcentury: [18] },
       hint: { '*': 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
           + 'section’s place on the page. Left empty, neither is drawn.',
         Headliner: 'The small words after the orange dash (your initials and “bio” until you type your own). Left empty, the dash '
           + 'and the words are not drawn.',
         Lattice: 'The small words over the heading (your initials and “bio” until you type your own). On desktop and tablet the '
           + 'last word takes a line of its own. Left empty, they are not drawn.',
-        Paperback: 'The handwritten line over the heading. Seeded with your initials and “bio”. Left empty, it is not drawn.' } },
+        Paperback: 'The handwritten line over the heading. Seeded with your initials and “bio”. Left empty, it is not drawn.',
+        Midcentury: 'The small words after the square, over the heading (your initials and “bio” until you type your own). Left empty, '
+          + 'the square and the words are not drawn.' } },
     // Caps: plans/char-limits.md, session 2. Where 1440 stacks the heading a
     // word a line (Lime's, Editorial's and Pop's layout 1, Pop's layout 4), the
     // head is fitted to its widest word (session 12) and may shrink to 75% of
@@ -4806,7 +4811,11 @@ export const FIELDS = {
         Headliner: [17, null, 20, 18],
         // Backline layout 1 measured 2026-11-24 (limits.mjs bio --themes=8 --designs=0: 17 at all three widths, where an eighteenth character
         // sets a third line in the turned statement's 4.6em measure); 3 and 4 are Pop's, written out, until their passes.
-        Backline: [17, null, 17, 19] } },
+        Backline: [17, null, 17, 19],
+        // Midcentury layout 1 measured in section 2 (limits.mjs bio --themes=9 --designs=0, 2026-12-12): 21 at 1440 and 390, 14 at 768,
+        // where a wide seven-letter word reaches the 75 % floor in the 183 column; held at the seed's own 15 (the probe's floor, as
+        // Paperback's). 3 and 4 keep Headliner's, which they read until now.
+        Midcentury: [15, null, 20, 18] } },
     // Layout 2's pill over the paragraph (JP-059), seeded with the frame's
     // copy and cased as a label; emptied, it is not drawn.
     { k: 'tag',       l: 'Highlight tag', d: BIO_TAG, in: [1], chars: [null, 18],
@@ -4858,14 +4867,18 @@ export const FIELDS = {
     { k: 'baseLabel',  l: 'Based in heading', d: BIO_BASE_LABEL, in: [2],
       chars: { Retro: [null, null, 16], Lime: [null, null, 16], Pop: [null, null, 14], Paperback: [null, null, 16], '*': [null, null, 19] },
       hint: 'The label over the Header’s Location on the ID card. Left empty, the location stands alone.' },
-    { k: 'aboutLabel', l: 'About heading', d: BIO_ABOUT_LABEL, in: [2],
-      chars: { Editorial: [null, null, 59], Pop: [null, null, 48], Paperback: [null, null, 48], '*': [null, null, 56] },
-      hint: 'The bracketed label over the paragraphs on the ID card. Left empty, it is not drawn.' },
+    // Midcentury's layout 1 prints it too: the italic `About` over the paragraph in the card's third cell (section 2, user call
+    // 2026-12-12: a field, not the literal Headliner's, Lattice's and Paperback's layout 1 draw). 19 (limits.mjs bio --themes=9
+    // --designs=0): 768 binds, one line in its 183 column (1440 40, 390 32). Its layout-3 number is the '*' one it read until now.
+    { k: 'aboutLabel', l: 'About heading', d: BIO_ABOUT_LABEL, in: { Midcentury: [0, 2], '*': [2] },
+      chars: { Editorial: [null, null, 59], Pop: [null, null, 48], Paperback: [null, null, 48], Midcentury: [19, null, 56], '*': [null, null, 56] },
+      hint: { '*': 'The bracketed label over the paragraphs on the ID card. Left empty, it is not drawn.',
+        Midcentury: 'The small italic label over the paragraph (layout 1) and the bracketed label on the ID card (layout 3). Left empty, it is not drawn.' } },
     // The circular badge at layouts 1, 3 and 5 (layout 5 folds onto design 0): the
     // header's three states (2026-11-11). Editorial's layout 3 draws a sparkle, not
     // a badge, so it reads this at layout 1 alone. `sectionVm` folds it into `showBadge` /
     // `badgeSpin`; an absent key is today's rotating seal.
-    { k: 'badgeMode', l: 'Badge', type: 'select', d: 'rotating', opts: BADGE_MODES, in: { Editorial: [0], Headliner: [2], '*': [0, 2] },
+    { k: 'badgeMode', l: 'Badge', type: 'select', d: 'rotating', opts: BADGE_MODES, in: { Editorial: [0], Headliner: [2], Midcentury: [2], '*': [0, 2] },
       hint: 'Show the circular badge turning, show it still, or hide it. Hidden leaves no gap.' },
     // Backline's layout-1 stamp (JP-178, STAMP_BACKLINE): the words on its ring and in its middle. Emptied, a text is not drawn; the
     // stamp's rings and stars stay (Badge hides it). `stamp` marks a text that must fit an arc or a ring: scripts/limits.mjs tests it by
@@ -4883,19 +4896,24 @@ export const FIELDS = {
     // 5-character number (26 reaches a fourth line, on the tape). The text takes a second line, since its seed fills one.
     // Headliner's two pills (JP-204), measured 2026-12-01: beside the seeded number its text holds 29 (a second line at 1440 past
     // that; beside a 5-character one it wraps sooner, inside the column). The number's tag holds far more; it keeps 5.
-    { k: 'refNo', l: 'Reference number', d: REF_BACKLINE.refNo, in: { Backline: [0], Headliner: [0], '*': [] },
-      chars: { Backline: [5], Headliner: [5] },
+    { k: 'refNo', l: 'Reference number', d: REF_BACKLINE.refNo, in: { Backline: [0], Headliner: [0], Midcentury: [0], '*': [] },
+      chars: { Backline: [5], Headliner: [5], Midcentury: [5] },
       hint: { '*': 'The number in the notched tag of the reference chip. It is your own text: it does not follow the section’s place on '
           + 'the page. Left empty, the tag is not drawn.',
-        Headliner: 'The number in the dark pill of the reference chip. Left empty, the dark pill is not drawn.' } },
+        Headliner: 'The number in the dark pill of the reference chip. Left empty, the dark pill is not drawn.',
+        Midcentury: 'The number in the navy tag at the foot of the heading’s cell. Your own text: it does not follow the section’s '
+          + 'place on the page. Left empty, the tag is not drawn.' } },
     // Lattice's layout 1 (JP-241) sets it on the numbered line at the foot of the heading column (EYEBROWS): 25
     // (--themes=5 --designs=0, 2026-12-03), one line at 390 (1440 36, 768 70).
-    { k: 'refNote', l: 'Reference text', d: REF_BACKLINE.refNote, in: { Backline: [0], Headliner: [0], Lattice: [0], '*': [] },
-      chars: { Backline: [24], Headliner: [29], Lattice: [25] },
+    // Midcentury's (section 2, 2026-12-12): 21, one line in the 768 column, where the box stands under the number (it wraps to its own
+    // row wherever it does not fit beside it, so the number's length does not bind it). Its number keeps the shared 5.
+    { k: 'refNote', l: 'Reference text', d: REF_BACKLINE.refNote, in: { Backline: [0], Headliner: [0], Lattice: [0], Midcentury: [0], '*': [] },
+      chars: { Backline: [24], Headliner: [29], Lattice: [25], Midcentury: [21] },
       hint: { '*': 'The words in the dashed box of the reference chip. Left empty, the box is not drawn.',
         Headliner: 'The words in the outlined pill of the reference chip. Left empty, the outlined pill is not drawn.',
         Lattice: 'The words after the section number, at the foot of the heading column (under the heading on tablet and phone). '
-          + 'The number follows the section’s place on the page. Left empty, the whole line goes, number and rule included.' } },
+          + 'The number follows the section’s place on the page. Left empty, the whole line goes, number and rule included.',
+        Midcentury: 'The words in the outlined box beside the reference number. Left empty, the box is not drawn.' } },
     // Layout 4's "Listen ↗" (JP-082, user call, 2026-09-29): the key the bio
     // already read, `vm.cta2` off its own content, which no field reached
     // (JP-059's census named it a control). Uncased; the ↗ is the markup's.
@@ -6635,15 +6653,19 @@ export const IDENTITY_CHARS = {
   bio: {
     title: { Retro: [null, 55, 19, 48], Lime: [null, 49, 20, 49], Grunge: [null, 65, 18, 60],
       Editorial: [null, 37, 14, 31], Pop: [null, 37, 17, 39], Paperback: [null, 30, 17, 38] },
-    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, 20, 13, 47], '*': [20, 20, 13, 47] },
+    // Midcentury's layout-1 bio prints neither (IDENTITY_READS), so its row is empty there and layouts 2 to 4 keep what they read until
+    // section 2 (the '*' row's act type; Grunge's town, through `specAt`'s fallback); without it the bio clamped the header's 61 and 55.
+    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, 20, 13, 47], Midcentury: [null, 20, 13, 47], '*': [20, 20, 13, 47] },
     location: { Retro: [18, 23, 15], Lime: [24, 26, 25], Grunge: [24, 23, 15], Editorial: [24, 33, 15],
-      Pop: [27, 34, 15], Lattice: [19, 34, 15], Paperback: [18, 25, 14] },
+      Pop: [27, 34, 15], Lattice: [19, 34, 15], Paperback: [18, 25, 14], Midcentury: [null, 23, 15] },
     tags: { chars: { Retro: [null, 22, null, 22], '*': [null, 22, 22, 22] },
       count: { Retro: [null, 7, null, 7], '*': [null, 6, 8, 8] } },
     seal: { Retro: [19, null, 19], Lime: [13, null, 22], Grunge: [14, null, 14], Editorial: [16],
       Pop: [null, null, 12], Paperback: [null, null, 12],
       // Backline's layout-1 stamp prints three fields of its own, not the name (JP-178; FIELDS.bio `stampLead`); layouts 3 and 4 are Pop's, written out.
-      Backline: [null, null, 12] },
+      Backline: [null, null, 12],
+      // Midcentury's layout-1 bio draws no seal (section 2, user call: no badge); layout 3 keeps Grunge's, which it read until now.
+      Midcentury: [null, null, 14] },
   },
   // No video row: layout 4's top bar printed the artist's name until 2026-10-28 and
   // prints the playing video's title since (`videos.title`), and layout 2 none.
@@ -6795,9 +6817,10 @@ export function identityCap(key, sections, themeName) {
 // `who.kicker`, `who.location`, `who.tags` and `who.showTags=hide` per design;
 // change a reader, re-measure, change this.
 export const IDENTITY_READS = {
-  // Headliner's layout-1 bio prints neither (the frame has no role line), so its layout 1 is off both.
-  kicker: { bio: { Headliner: [1, 2, 3], Backline: [1, 2, 3], '*': [0, 1, 2, 3] }, form: [0, 1] },
-  location: { bio: { Headliner: [1, 2], Backline: [1, 2], '*': [0, 1, 2] }, calendar: { Retro: [0, 3], Lattice: [0, 3], Backline: [0, 3], '*': [3] } },
+  // Headliner's layout-1 bio prints neither (the frame has no role line), so its layout 1 is off both; so are Backline's and
+  // Midcentury's (section 2: the card's cells hold no role line).
+  kicker: { bio: { Headliner: [1, 2, 3], Backline: [1, 2, 3], Midcentury: [1, 2, 3], '*': [0, 1, 2, 3] }, form: [0, 1] },
+  location: { bio: { Headliner: [1, 2], Backline: [1, 2], Midcentury: [1, 2], '*': [0, 1, 2] }, calendar: { Retro: [0, 3], Lattice: [0, 3], Backline: [0, 3], '*': [3] } },
   tags: { bio: { Retro: [1, 3], '*': [1, 2, 3] } },
   showTags: { bio: { Retro: [1, 3], '*': [1, 2, 3] } },
 }
