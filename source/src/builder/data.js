@@ -5297,11 +5297,14 @@ export const FIELDS = {
     // Headliner's (JP-203) 45: one line at 390 (limits.mjs --themes=7 --designs=0, 2026-12-01).
     // Paperback's (QA round 1, JP-218) is a script over the heading, uncased and not drawn when emptied: 12.
     // Lattice's layout-1 `[ 004 ] —— Repertoire` (JP-243): 25.
-    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] }, chars: { Backline: [36], Headliner: [45], Lattice: [25], Paperback: [12] },
+    // Midcentury's layout-1 `■ Repertoire` over the count (section 5, EYEBROWS): 26, one line at 390 (limits.mjs repertoire --themes=9 --designs=0:
+    // 83 / 64 / 26).
+    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], Midcentury: [0], '*': [] }, chars: { Backline: [36], Headliner: [45], Lattice: [25], Paperback: [12], Midcentury: [26] },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Headliner: 'The small words after the orange dash over the heading. Left empty, the dash and the words are not drawn.',
-        Paperback: 'The handwritten line over the heading. Left empty, it is not drawn.' } },
+        Paperback: 'The handwritten line over the heading. Left empty, it is not drawn.',
+        Midcentury: 'The small words after the rust square over the heading. Left empty, they are not drawn and the heading stays where it is.' } },
     // No `d`: the heading falls back to the song count, in sectionVm and in
     // the panel alike, so it cannot claim 240 songs over a list of twelve.
     // Layouts 3 and 4 start from their frames' "Curated sets" (JP-070) and
@@ -5326,7 +5329,10 @@ export const FIELDS = {
         Headliner: [8, 38, 25, 20],
         // Backline layout 1 measured 2026-11-24 (limits.mjs repertoire --themes=8 --designs=0): 15 at 1440, 19 at 768, 13 at 390 (the count wraps and the
         // word fit shrinks it; the seed `240 songs.` is 10). Layouts 2-4 are Pop's until their passes.
-        Backline: [13, 25, 17, 10] } },
+        Backline: [13, 25, 17, 10],
+        // Midcentury layout 1 measured 2026-12-13 (limits.mjs repertoire --themes=9 --designs=0): 12 at 1440, 15 at 768, 10 at 390 (the count beside
+        // the diamonds, fitted to its widest word). Layouts 2-4 are what `specAt` resolved before (Headliner's row), written out.
+        Midcentury: [10, 38, 25, 20] } },
     // `in` is per field, and every layout reads the songs, so the hint says
     // which column each layout leaves out (JP-107): the reviews' date shape.
     // Session 5 of the character-limits pass: a tag is a chip, and at layout 3
@@ -5342,7 +5348,10 @@ export const FIELDS = {
           Headliner: [17, 26, 23, 26],
           // Backline layout 1 (--extra-lines=songs.title, the frame wraps a phrase to two lines): 60 at 1440, 18 at 768 (a third line), 20 at 390;
           // the seed's 17 fits. Layouts 2-4 are Pop's 17 written out.
-          Backline: [18, 17, 17, 17] },
+          Backline: [18, 17, 17, 17],
+          // Midcentury layout 1 (section 5, --extra-lines=songs.title: a phrase wraps beside the artist's tag): 61 / 17 / 19, an eighteenth
+          // character takes a third line at 768. Layouts 2-4 Headliner's, written out.
+          Midcentury: [17, 26, 23, 26] },
         artist: { Retro: [32, 25, null, 41], Lime: [73, 25, null, 37], Grunge: [74, 25, null, 42],
           Editorial: [35, 25, null, 18], Pop: [18, 25, null, 19],
           // Lattice layout 1: 22 at 768 and 390 (one line beside a 17-character title); 1440 holds 44.
@@ -5352,9 +5361,12 @@ export const FIELDS = {
           // Headliner layout 1: 29 at 768 (78 at 1440, 32 at 390); an artist past what stands beside its title drops under it (JP-136).
           Headliner: [29, 25, null, 42],
           // Backline layout 1: 20 at 768 (the artist's room stops at 62 % of the row, then it ellipsises; 22 at 390, 46 at 1440). Layouts 2-4 are Pop's.
-          Backline: [20, 25, null, 19] },
+          Backline: [20, 25, null, 19],
+          // Midcentury layout 1 (section 5): the tag stops at 60 % of the row, then ellipsises; 22 at 768 and 390 (47 at 1440). Layouts 2-4
+          // Headliner's, written out.
+          Midcentury: [22, 25, null, 42] },
         length: { Retro: [null, null, 23], Lime: [null, null, 17], Grunge: [null, null, 22], Editorial: [null, null, 17],
-          Pop: [null, null, 14], Paperback: [null, null, 10], Headliner: [null, null, 22] },
+          Pop: [null, null, 14], Paperback: [null, null, 10], Headliner: [null, null, 22], Midcentury: [null, null, 22] },
         tags: { list: ',', chars: 18, count: { Editorial: [3, 4, 3, 3], Lattice: [3, 4, 3, 3], Backline: [3, 4, 3, 3], '*': [4, 4, 3, 3] } },
       },
       hint: 'Tags become the filter chips above the list. Layout 4 draws no chips: it indexes the whole list A–Z instead. '
@@ -5380,7 +5392,7 @@ export const FIELDS = {
     // the mood the rest, never under its seed's 14 (session 5).
     { k: 'sets',    l: 'Set lists', type: 'sets', in: [2],
       cols: { mood: { Retro: [null, null, 17], Lime: [null, null, 14], Grunge: [null, null, 17], Editorial: [null, null, 17],
-        Pop: [null, null, 14], Paperback: [null, null, 14], Headliner: [null, null, 17] }, length: { Lime: [null, null, 7], '*': [null, null, 10] } },
+        Pop: [null, null, 14], Paperback: [null, null, 14], Headliner: [null, null, 17], Midcentury: [null, null, 17] }, length: { Lime: [null, null, 7], '*': [null, null, 10] } },
       hint: 'One per tag on your songs. The mood and length show under the set’s name in layout 3; with both empty, it shows the song count.' },
   ],
   // The three social addresses follow the photos, and follow `media.soundcloud`
@@ -6522,6 +6534,7 @@ export const INLINE_OFF = {
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Lattice.0.header.cta1': 'Backline’s row (JP-240, the Lattice QA plan’s route, 2026-12-03): the frame sets the desktop bar 20 from the top and Book Now at its right gutter, under the canvas’s own toolbar (right 8, top 8, about 100 wide), which takes the click on the words, all of them in a window of about 1280 or narrower; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
   'Headliner.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
+  'Midcentury.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Headliner.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-211); the panel edits it',
   'Backline.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-190); the panel edits it',

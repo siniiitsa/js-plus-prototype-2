@@ -82,7 +82,7 @@ frame states 50% (JP-119's retest, user call, 2026-10-12: 3.07:1 where 50% is 2.
 layout-1 form and its footer guest-list box (JP-227) set `--ph: 0.565` on their boxes, the frame's ink at that tint on white (`PAPER_FORM_PH`;
 the label sits above the box, so the placeholder is a hint). Every
 other placeholder is a hint at .45, so a box joins by a call, not by the rule alone: **Headliner's layout-1 repertoire search and form boxes
-draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
+draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. **So does Midcentury's layout-1 repertoire search** (user call, 2026-12-13; its frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
 
 Every section is projected through **`sectionVm()`** into a flat, fully-resolved view-model
 before rendering, so `EncoreSection` does zero colour maths. `sectionVm` takes `themeIdx` as an

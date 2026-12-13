@@ -1042,3 +1042,72 @@ Backline's line and in its shape), Lime's *Photo viewer* inventory as predicted.
 5. **A name over 32 characters seeds a credit longer than its 42-character cap**, so the credit is cut with `…` on the page (the name's
    own cap there is 42, and a typed credit is the artist's to shorten). Paperback's `{name} gallery` has the same shape.
 6. **The standalone grew by 86 KB**, almost all of it the viewer picture, which is now shown.
+
+### Settled in section 5 — the repertoire
+
+**The verdict: an own tree, `MidcenturyRepertoire`** (`EncoreSection.jsx`, after `MidcenturyGallery`, dispatched in `Repertoire`'s own-tree
+line after the seam, beside Backline's), handed the seam's `g`. The three masters read (2026-12-13, `208:36040` · `208:39920` · `208:42033`).
+The full record is `notes/repertoire.md`, *Midcentury · layout 1*; the decisions:
+
+- **The user's call** (2026-12-13, the recommendation): **the search hint draws at the global .45** (no `--ph` join; the frame's `#757575`
+  is about .6 of the navy on cream), as Headliner's and Backline's.
+- **The diamonds are a blend, not a third shape**: the frame's svg puts the rust rhombus in a `mix-blend-mode: multiply` group. `McDiamonds`
+  takes `blend="multiply"`; the svg does not isolate it, so the rust multiplies with the cream as in Figma (sampled equal: `#DDA28C`,
+  `#B63510` overlap, `#C74D1A` lower lobe).
+- **The frames' copy is fields**: `eyebrow` *Repertoire* (`EYEBROWS.Midcentury.repertoire`, session 0's row, read now: `in` and `chars` gain
+  a Midcentury row, and a hint); the count is the shared `heading` (*N Songs*, the seam's `g.title`, which follows a chip and the search);
+  the chips are the songs' tags, the artist tag the song's `artist`. The search hint, *All* and the empty lines stay literals.
+- **The seam keeps search, chips, pager and their keyboard and rings**; four seam conditions name Midcentury (dispatch, `perPage` 12,
+  two columns at 768, `pageWindow`'s keep-4). The rings are navy: the chips' and pager's `--hvRing`, the search's `currentColor`.
+- **A row title fits like the frame**: a phrase wraps beside the tag, a single word too wide for the room shrinks (`vm.songs[].ems`, the
+  widest word's `spartanEms`), which reproduces 768's *Superstition* at 18.85 (frame 19) and *September* at 16.31 (frame 16).
+- **A short column is closed with cream cells**, or the hairline ground shows as a block.
+- **The pager holds no seat** (every template's rule): the seeded twelve stand 36 lower than the frame's at 1440 and 768 and the 390 section is
+  72 short (1660.91 against 1733.1). With 37 songs the pager stands where the frame's does (768: 899.47 against 899.5; 390: 1732.91).
+- **Read back** (the preview, `theme=9`): **874.34 on the 1180 canvas** (1067 × 0.8194), **1067** and **1660.91** (no pager); the 768 head:
+  the count 584.41 wide at 66, the diamonds 115.39 at 626.5, the search 420 × 54 at 302.59, chips 66.17 / 109.8 / 74.91 / 118.52 (frame
+  66.19 / 109.84 / 74.92 / 118.56); 390: `Birthdays` on a second row, as the frame's.
+- **Caps** (`limits.mjs repertoire --themes=9 --designs=0 --extra-lines=songs.title`): `heading` 10, `songs.title` 17, `songs.artist` 22,
+  `eyebrow` 26; `--check` 0 failing, `--seeds` 0 over. Layouts 2–4 of every touched spec written as `specAt` resolved them before (Headliner's
+  rows: none of them names `'*'`). **No `IDENTITY_CHARS.repertoire` row**: the section prints none of the header's keys.
+- **Ledger**: `INLINE_OFF` gains `Midcentury.0.repertoire.songs.length` (only layout 3 prints a length); `PHOTO_OFF` none.
+
+
+**The proofs** (2026-12-13):
+- **`inline-probe --theme Midcentury --layout 1 --cat repertoire --width 1440,768 --check`**: 26 slots hit a width, 0 WRONG / NOT-RESTORED /
+  MISSING / UNREACHED / COVERED, 0 dead click, 30 off (the lengths, the derived tags), 17 unhit literals, PASS. **`focus-probe … --prime
+  --check`**: 44 controls a width, 0 failing, PASS. **`photo-probe`** `--check`, `--blank` and `--drop` (each on its own line) and
+  **`photo-aspect`**: PASS (no photo slot).
+- **`limits.mjs`** as above. **`reach.mjs 9`** against `aee9832` on a second Vite port (9,444 renders a side): one row moved,
+  `repertoire.eyebrow` now reaching Midcentury's layout 1, the new `in` row.
+- **Two-server digest:** `aee9832` (section 4) against the branch, themes **0–9**, every category × layout × width, the footer once more at
+  `page=2` (1,440 files a side, every one this run's): **3 differ**, theme 9's repertoire layout 1 at three widths. The `&live=1`
+  repertoire pair, one side at a time: theme 9's three, plus seven Paperback renders by 0.1 px of Figtree text width; re-rendered, theme 6
+  is 0 of 12 against the base and 0 of 12 against a base rerun (the font-timing noise the memory note names).
+- **Live** (the harness, `&live=1`, 37 songs, three widths): the pager stands (`← 1 2 3 4 →`, the numbers stretching at 390), turns by
+  arrow and number and holds still; a chip filters (Pubs: 12) and the count follows; an unmatched search draws *No songs match that.*;
+  7, 1 and 0 songs close the short column in cream or draw *No songs yet.*; no overflow, no error. Tab walks the search, the chips, the
+  arrows and every page, each ringed navy (2 px), Enter turns the page and keeps the focus.
+- **The published tab** (`page-check Midcentury 0`: 0 errors; the chips' walk moves the section on Weddings, Pubs and Birthdays, All
+  idempotent). At **1920** the section is 1066.39 tall, the content centred (the head at 289.33: 240 + the frame's 48.96); a search for
+  *queen* leaves two songs, Weddings six, Space on a chip filters, Tab walks search → chips; no overflow, no error.
+- **`npm run build`** and **`build:standalone`** pass (17,061,238 bytes, +7,158 on section 4's 17,054,080: code alone).
+- **The pictures** (the session's scratchpad): the frames, the before (Lime's *Song list* in Midcentury's tokens, 758.97 / 882.83 / 906.14
+  tall) and the after at three widths; the after matches the masters but for the count and the pager (the seeded twelve songs, below).
+
+### Conventions section 6 inherits
+
+- **Everything section 5 inherited holds.** A list on hairlines that can run short closes its column with cream cells.
+- **A seam with a pager keeps it**: the own tree takes `pagerKeyboard` / `heldPages` and the seam's `onPage` / `onStep`, and rings in navy
+  through `--hvRing`; the map's pager (`← 1 2 3 →`, `1` and `→` clay-filled) is the same recipe with the map's own colours.
+- **`McDiamonds`' `blend`** is read off the frame's svg (`mix-blend-mode` on the group), never guessed from the overlap colour.
+- **A line of type that must shrink a single word** uses the repertoire's container recipe (an inline-size box, `min(1em, 100cqi / ems)`).
+
+### For the user (section 5)
+
+1. **The search hint draws at .45** (your call), a little lighter than the frame's grey.
+2. **The count reads the page's songs** (*12 Songs* on the sample page, the frame's *240 Songs* a picture of a long list), and **the pager
+   draws only past twelve songs**, so the sample page stands 36 lower than the frame at 1440 and 768 and 72 shorter at 390. With more songs
+   it matches the frame.
+3. **A single word too wide for its row shrinks**, as the frame's *Superstition* and *September* do at 768; a phrase wraps.
+4. **The artist tag stops at 60 % of its row** and ends in `…` past that (the frame's longest, *Earth, Wind & Fire*, fits at every width).

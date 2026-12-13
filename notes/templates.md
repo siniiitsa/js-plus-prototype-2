@@ -1383,3 +1383,15 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
 - **The photographs are re-exported** (user call, section 4): each Figma fill is a PNG with a transparent 1–2 px margin, which session 0's
   JPEG encode flattened onto white as a light ring. Every file is now the fill with that margin cropped (q80, the same names), so a later
   section's picture has no ring to allow for. **Read a new Figma fill's alpha before encoding it.**
+
+### Midcentury · layout 1 · The repertoire (section 5, 2026-12-13)
+
+- **`MidcenturyRepertoire`, an own tree**, dispatched in `Repertoire`'s own-tree line after the seam (Backline's place), handed `g`: the bio's stage
+  (root `content-box`, padded by `s.surplus`; `vm.pad` `0px`), cream, content centred in a 1067 box at 1440 and 768. The eyebrow is the gallery's,
+  the count fitted to its widest word, the rows the bio's hairline grid. The full record is `notes/repertoire.md`, *Midcentury · layout 1*.
+- **`McDiamonds` with `blend="multiply"`** is the repertoire's pair (clay over rust); the svg root does not isolate the blend, so the rust multiplies
+  with the section's cream as Figma's does (sampled equal). The bio's pair is `normal`.
+- **A hairline grid with `gridAutoFlow: column`** closes a short column with cream cells: an empty cell on the line ground is a block of the line
+  colour. Any later list on hairlines (the map's gigs, pricing's features) needs the same.
+- **A row title that shrinks a single word** is an inline-size container whose own font-size is the row size (read against the stage), with
+  `min(1em, calc(100cqi / ems))` on the span; `vm.songs[].ems` is `spartanEms` of the widest word, upper-cased, plus 0.005em a letter.

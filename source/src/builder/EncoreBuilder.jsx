@@ -698,7 +698,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's layout-1 bio (208:35813 · 208:39693 · 208:41807) is a stage of its own (MidcenturyBio), the hero's: its root is the stage, padded
   // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing. The media (208:35847 · 208:39726 · 208:41840)
   // joined it in section 3, and the gallery (208:35970 · 208:39850 · 208:41964) in section 4.
-  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery') && T.name === 'Midcentury') vm.pad = '0px'
+  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -1948,8 +1948,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is
   // fitted to its widest word, the header's face rule (section 2). Only the sections with an own tree: Lime's placeholder blocks read the key
   // on the others. The media's head joined in section 3, and its player card's title (the cued track's, centred in the card) is fitted the same
-  // way, per track, as Headliner's is. The gallery's head (wrapping in its column) joined in section 4.
-  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media' || cat === 'gallery') && d === 0) {
+  // way, per track, as Headliner's is. The gallery's head (wrapping in its column) joined in section 4, the repertoire's count in section 5.
+  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
   }
   if (T.name === 'Midcentury' && cat === 'media' && d === 0) {
@@ -1979,6 +1979,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // frame's *Superstition* and *September* at 22 against its 25), which is arithmetic on a monospaced face.
   if (T.name === 'Backline' && cat === 'repertoire' && d === 0) {
     vm.songs = vm.songs.map((t) => ({ ...t, ems: +ttEms(t.title).toFixed(3), aems: +ttEms(t.artist, -0.02).toFixed(3) }))
+  }
+  // Midcentury's layout-1 rows set a song's title in the room its artist's tag leaves; a phrase wraps there and a single word too wide for it shrinks
+  // (the 768 frame's *Superstition* at 19 and *September* at 16 against 24), so each song carries its widest word in League Spartan ems, upper-cased
+  // and tracked +0.005em as drawn (section 5).
+  if (T.name === 'Midcentury' && cat === 'repertoire' && d === 0) {
+    vm.songs = vm.songs.map((t) => ({
+      ...t, ems: +Math.max(0, ...String(t.title).split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3),
+    }))
   }
   vm.testiStars = cv('stars', TESTI_STARS)
   // Layout 3's stat card prints it with a literal "/5" beside it, and an
