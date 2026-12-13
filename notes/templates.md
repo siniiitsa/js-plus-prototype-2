@@ -1355,3 +1355,16 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
   label (`fontStyle: 'italic'`, 16 / 1.25: the Italic file is loaded, so it is the real face, not a synthesised slant).
 - **A seat that holds**: a cell spread with `space-between` keeps an emptied row's height (`minHeight` on the row's wrapper) so the middle
   row stays where the frame puts it.
+
+### Midcentury · layout 1 · The media (section 3, 2026-12-13)
+
+- **`MidcenturyMedia`, an own tree**, dispatched from `Media` after its hooks and seam (Headliner's and Backline's place): the bio's stage
+  (root `content-box`, padded by `s.surplus`; `vm.pad` `0px`) under a navy head strip that **bleeds through the published surplus**
+  (`margin: 0 -surplus`), the bio's hairline grid for the five rows, and a navy player card **of fixed height whose photograph is the flex
+  remainder**, a square (`min(side, 100cqh)` in a `container-type: size` box). The full record is `notes/media.md`, *Midcentury · layout 1*.
+- **Kit added**: `MidcenturyPill` takes `ext` (an outbound link through `extLink`); `McPlay` is the section's 12 × 14 triangle; the white ink
+  is `s.onScheme[5].tx` (`scheme/5/text2`), the clay play's triangle `s.onScheme[4].tx` (`#15263A`).
+- **An empty photograph slot on a navy ground needs a ground of its own**: `Photo`'s initials fallback paints `s.soft`, 8 % navy, which
+  vanishes on navy. Pass `style={{ background: s.box1 }}` to the `Photo` (the picture's own box), not to its wrapper: a light wrapper shows
+  as a hairline round the picture's sub-pixel edges.
+- **Fits**: `vm.titleWordEms` (the bio's `spartanEms` rule) now covers the media's head too, and `tracks[].wordEms` the card's title.

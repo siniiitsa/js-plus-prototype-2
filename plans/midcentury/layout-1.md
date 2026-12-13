@@ -123,7 +123,7 @@ their real sections, not the frames.
 | 0 | *foundation* | `208:35712` | — | `208:39598` | — | `208:41715` | — | `THEMES[9]`, ramp, faces, photos, the flag, `midcenturyArt.jsx` || done 0012df7 |
 | 1 | `header` | `208:35713` | 1440 × 900 | `208:39599` | 768 × 1024 | `208:41719` (in `208:41716`) | 389.9 × 844.4 (×0.760) | **Cream. A 76 bar** (a hairline under it): the **logo mark** (three flat shapes: a clay quarter-circle, a navy arch, a rust circle) + `KAI MERCER` (League Spartan, navy), **six inline links** centred at 1440 (`About · Top Tracks · Media · Repertoire · Shows · Pricing`, Space Mono 15, rust), a **rust-outlined `Book now →`**; at 768 the links go and a **burger stands right of Book now**; at 390 **the bar is the mark, the name and the burger alone** (no Book now). **Under it a hairlined 12-column grid** (inset 48.96 a side): a wide cell with `■ DJ · Live act · Manchester, UK` (rust square, Space Mono, rust) and **six square chips** (`Default` navy, `Sold out` rust, `New release` clay, `Archive` navy, `Live` pale blue, `All access` brown); shape cells (a rust quarter-circle; a navy quarter-circle; a 4 × 4 rust dot grid; a rust circle; a clay cell with a navy semicircle); the **photograph** in a tall right cell; a foot row: **a square avatar** + **`KAI MERCER` at 135 px** (League Spartan Bold, navy, one line at 1440, two at 768) and a **navy card `Booking` / `2026` / `Weddings · Clubs`**. 390 re-lays it as one column of cells (chips cell; a 2-column grid of the shapes and the photograph; avatar over the name; the booking card beside a clay cell) · **own tree `MidcenturyHero`** (no shared branch draws a cell grid of shapes) | done 017fd5d |
 | 2 | `bio` | `208:35813` | 1440 × 769 | `208:39693` | 768 × 769 | `208:41807` (in `208:41806`) | 390 × 1568.8 | **Cream; one hairlined card of five cells**: `■ KM bio` (rust), **`READS THE ROOM.`** (League Spartan ~95, three lines at 1440, two at 390), a navy `001` chip + an outlined `Structure · Bio_01`; the **photograph** filling the middle cell; `About` (Space Mono Italic) + the paragraph (Space Mono 16 / 1.6); two shape cells (a rust **arch**, **two stacked diamonds** clay over navy). 390 stacks every cell · **own tree `MidcenturyBio`** | done 5070cb6 |
-| 3 | `media` | `208:35847` | 1440 × 1056 | `208:39726` | 768 × 1552.2 | `208:41840` | 390 × 1617.4 | **A navy head strip** (196 tall at 1440) holding **`FIVE WORTH YOUR EAR`** (one line at 1440, two at 768 and 390, cream) and, right, `■ Top tracks` (clay) + `5 / 5 featured`; then **cream**: five hairlined rows (rust `01`, a square cover, the title in League Spartan 28 upper, the sub in Space Mono, the time, an **outlined square play**), **row 02 lit navy with a clay-filled play**; a rust-outlined `Soundcloud →`; right a **navy player card** (a clay disc overlapping the photo's top-left corner, the photo, `NIGHT RAIN`, `Kai Mercer`, three square transport buttons with a clay play, `02:28 ▬ 04:22` in clay over cream). 768 and 390: the player under the list and Soundcloud · **own tree `MidcenturyMedia`** (Headliner's list + player is the inventory) | |
+| 3 | `media` | `208:35847` | 1440 × 1056 | `208:39726` | 768 × 1552.2 | `208:41840` | 390 × 1617.4 | **A navy head strip** (196 tall at 1440) holding **`FIVE WORTH YOUR EAR`** (one line at 1440, two at 768 and 390, cream) and, right, `■ Top tracks` (clay) + `5 / 5 featured`; then **cream**: five hairlined rows (rust `01`, a square cover, the title in League Spartan 28 upper, the sub in Space Mono, the time, an **outlined square play**), **row 02 lit navy with a clay-filled play**; a rust-outlined `Soundcloud →`; right a **navy player card** (a clay disc overlapping the photo's top-left corner, the photo, `NIGHT RAIN`, `Kai Mercer`, three square transport buttons with a clay play, `02:28 ▬ 04:22` in clay over cream). 768 and 390: the player under the list and Soundcloud · **own tree `MidcenturyMedia`** (Headliner's list + player is the inventory) | done 5c72f18 |
 | 4 | `gallery` | `208:35970` | 1440 × 863.6 | `208:39850` | 768 × 1331.9 | `208:41964` | 390 × 962.4 | **Cream.** Left: `■ Media` (the gallery's `kicker`), **`SEE US IN ACTION`** in two lines, **four accordion rows** (`GALLERY` open as a **navy bar** with an outlined `×` square; `YOUTUBE`, `INSTAGRAM`, `TIKTOK` cream with outlined `+` squares). Right: a navy-outlined `Back to beginning ←`, the italic credit `Kai Mercer · gallery`, the **viewer photograph** with two square arrows in its foot-right (navy `←`, clay `→`), and **a strip of seven thumbnails** · **Lime's *Photo viewer* inventory, own tree `MidcenturyGallery`** | |
 | 5 | `repertoire` | `208:36040` | 1440 × 1067 | `208:39920` | 768 × 1067 | `208:42033` | 390 × 1733.1 | **Cream.** `■ Repertoire`, **`240 SONGS`** (~101), **two stacked diamonds** (clay over rust, their overlap a darker rust: read whether it is a blend or a third shape), a **rust-outlined search box** right; four square chips (`All` navy filled; `Weddings`, `Pubs`, `Birthdays` outlined); **two columns of six hairlined rows** (rust number, League Spartan title, an **outlined artist tag** right); a pager of square buttons (`← 1 2 3 … 20 →`, `1` navy). 390: **one column of twelve** (the texts run 01…12 in order) · **own tree `MidcenturyRepertoire`** | |
 | 6 | `map` | `208:36167` | 1440 × 985.3 | `208:40051` | 768 × 1509.2 | `208:42166` | 390 × 1395 | **Navy band.** `■ Shows / coverage` (clay), **`MANCHESTER`** at ~135 (cream), a **clay `120 mile radius` tag** right; left **a clay card** with **target rings** (two solid, two dashed, a crosshair, **a rust quadrant**, a navy square centre) over a cream foot `BASED IN MANCHESTER` + `120 mi standard · further on request`; right `Upcoming gigs` / `05 of 12`, **five cream rows** with **coloured date blocks** (clay, rust, navy, brown, navy: `Jul 12`), the venue in League Spartan, `Manchester · 22:00`, a **rust `Sold out` tag** or an outlined `Tickets`; a pager (outlined `←`, `1` clay-filled `2 3`, a clay-filled `→`) · **own tree `MidcenturyMap`** (Headliner's / Backline's rings card + gig list) | |
@@ -891,3 +891,77 @@ on each, the shapes' SVG exports read for their fills only):
 2. **The heading's cap is the seed's 15**: at 768 a fifteen-letter heading with a wide seven-letter word reaches the 75 % floor in the
    183 px column, so 16 would be refused there; 1440 and 390 would hold 21.
 3. **`About` is editable** (your call), cap 19, one line at 768.
+
+### Settled in section 3 — the media
+
+**The verdict: an own tree, `MidcenturyMedia`** (`EncoreSection.jsx`, dispatched from `Media` after its hooks and seam, behind Headliner's and
+Backline's lines), as predicted. The three masters read (2026-12-13, `208:35847` · `208:39726` · `208:41840`; `get_design_context` on each,
+browser widths of the head's and the titles' strings). The full record is `notes/media.md`, *Midcentury · layout 1*; the decisions:
+
+- **The user's call: the card keeps the frame's height and the photograph shrinks** (2026-12-13, *Photo shrinks*, the recommendation). The
+  card names the cued track, `MANCHESTER AT 3AM`, two lines at 1440 where the frame's *Night Rain* takes one, so the photograph, a square
+  in the flex remainder, is 325.93 there and the frame's 381.75 / 310 at 768 / 390. At 1440 the card's height is the list's own
+  (`calc(u(625.47) + 6px)`: the frame's 632.375 is Figma rounding the title block to 66), so the feet meet.
+- **The frames' copy is fields, seeded, uncased, not drawn when emptied**: `eyebrow` *Top tracks* and `countLabel` *featured* gain
+  `Midcentury: [0]` (Backline's / Headliner's / Lattice's keys; the numbers are `data-markup`, `INLINE_PART`), and the heading is seeded with
+  the frame's words **without the full stop** (`HEADINGS_MIDCENTURY`, `sectionVm` and `fieldSeed`). The resting track is row 02
+  (`vm.mediaCue`), the cover its art (session 0's `MIDCENTURY_TRACK_ART[1]`).
+- **The inks are the masters'**: the head, the lit row, the card's type and the rail are white (`scheme/5/text2`), not cream; the hairlines
+  and the lit play's border `grid/line` at 1440 and clay narrow; the transport's outline the card cream at 1440 and white narrow.
+- **The head's measure**: at 1440 the room beside the pair (the frame's box is the seed's own width); at 768 / 390 the text boxes' fixed
+  448.28 / 245.59 (two lines). Fitted to the widest word. The 768 pair stays inside the gutter (the frame overflows it by 7.6).
+- **Titles and releases wrap at every width** (the 390 frame wraps both); rows are `minmax(<frame>, auto)`.
+- **Read back** (frame px, the preview at `theme=9`): **1057.67 / 1552.14 / 1616.59** (frame 1055.98 / 1552.2 / 1617.4): the 1440 strip's line
+  is 85.5 (+0.45) and the six hairlines are unscaled (+1.3); the 390 pair sets 44.5 against 45. The card 631 / 543.84 and the cover 381.75 /
+  310 exact narrow; rows 125.08 / 92 / 119.98.
+- **Caps**: heading 19, eyebrow 25, countLabel 23, `tracks.title` 29 and `tracks.sub` 40 (`--extra-lines`, the 390 wrap), the artist line
+  `IDENTITY_CHARS.media.title` `[38, 11, 21, 31]`. Layouts 2–4 written out as they resolved before (`specAt` reads `'*'` ahead of the
+  Headliner fallback, so title and heading were `'*'`'s, not Headliner's).
+- **Ledger**: `INLINE_OFF` `Midcentury.0.media.tracks.sub` (derived value); `PHOTO_OFF` none.
+
+**The proofs** (2026-12-13):
+- **`inline-probe --theme Midcentury --layout 1 --cat media --width 1440,768 --check`**: 8 slots hit a width, 0 WRONG / NOT-RESTORED /
+  MISSING / UNREACHED / COVERED, 0 dead click, 5 off, PASS. **`focus-probe … --prime --check`**: 19 controls a width, 0 failing, PASS.
+  **`photo-probe` `--check`, `--blank`, `--drop`**: 5 slots a width, PASS. **`photo-aspect`**: PASS.
+- **`limits.mjs`** as above (`--check` 0 failing, `--seeds` 0 over). **`reach.mjs 9`** (9,444 renders): the media's moved keys are
+  `eyebrow` and `countLabel` at layout 1 alone and `chipLabel` at layout 2, as the rows say. Two whole runs died mid-way with *Target closed*
+  (a headless-shell crash: the same queries render alone in 0.4 s, a fresh Vite server did not cure it, and a third run went through).
+- **Two-server digest:** `e0d0e97` (section 2) on one Vite port against the branch on another, themes **0–9**, every category × layout ×
+  width, the footer once more at `page=2`: **3 of 1,440 files differ**, the theme-9 media at layout 1 at three widths, after the port /
+  `?t=` / `?|` normalisation. Both runs' browsers died at the end, leaving theme 9's mobile tail as section 2's files (30 / 24 older
+  than the run); theme 9 at mobile was digested again into a fresh folder, both sides complete: **1 of 48**, the media at layout 1. The
+  `&live=1` media pair, one side at a time: **3 of 120**, the same three.
+- **The published tab** (`page-check Midcentury 0`: 0 errors, the player plays: `paused: false`, the rail moved; `Top Tracks → #media`
+  lands). At 1920 the strip runs 0–1920 and the card's and list's feet meet (961.3 / 961.27). A click on row 04 lights row 04 alone with the
+  pause glyph, the card reads `Echo & The Floor`, and Song-4 plays.
+- **Stress** (three widths): `&n=8`, `&n=0`, a 17-letter one-word title and a 29-character cued title: the card's height holds every time,
+  no box overflows, a one-word title shrinks.
+- **`npm run build`** and **`build:standalone`** pass (16,968,347 bytes, +8,987 on section 2's).
+- **The pictures** (the session's scratchpad): the frames, the before (Lime's media in Midcentury's tokens, 1139.2 frame px (933.52 on the
+  canvas) / 1443.30 / 1129.80 tall) and the after at three widths; the after matches the masters but for the named departures above **and the cover's cream ring** (a 1 px
+  light edge round the card's photograph, baked into session 0's `midcentury-cover.jpg`; the frame's cover is unstroked: *For the user* 3).
+
+### Conventions section 4 inherits
+
+- **Everything section 3 inherited holds** (the stage, the hairline grid, reading a row against the browser's line, the kit, held seats,
+  `IDENTITY_CHARS` at design 0).
+- **A band that starts at the section's top bleeds through the surplus**: `margin: 0 calc(-1 * surplus)` and padding of the surplus plus the
+  gutter (the media's head strip). Check it at 1920 in the published tab; the harness and the digest run at surplus 0.
+- **`specAt` reads `'*'` before Midcentury's Headliner fallback**: a spec with a `'*'` row was never Headliner's for Midcentury. Write
+  layouts 2–4 as what `specAt` resolved, not as Headliner's row.
+- **An empty photograph slot on navy** takes `style={{ background: s.box1 }}` on the `Photo` itself (`notes/templates.md`).
+- **A Figma box that hugs its text** (the media card's title block, 188.89 wide) is the seed's width, not a measure: give the copy the
+  container's width, or a longer word breaks.
+- **Session 0's photographs carry a light 1–2 px ring on some edges** (the export bled the page): `midcentury-cover.jpg` (366 square, a cream
+  ring), `track-1`, `track-3` and `shot-1` on their left / top edges, `bio` on its left. The frames draw no stroke (the cover node
+  `208:35944` is unstroked). The gallery (section 4) shows `shot-1` large: re-export or trim before judging its pictures (*For the user*).
+
+### For the user (section 3)
+
+1. **The player card names the cued track, `MANCHESTER AT 3AM`**, not the frame's *Night Rain* (in no list), and keeps the frame's height
+   (your call), so at 1440 the photograph is 326 square where the frame's is 364.
+2. **The counter's word is lower-case `featured`** as the frame types it (Paperback's seed); the eyebrow, the counter and the heading are
+   editable and drop when emptied.
+3. **Session 0's exported photographs show a light 1–2 px ring** round some edges (the cover's is visible on the navy card). A re-export at
+   the frames' crops, or a 1 px trim, would remove it; not done here, since it touches the gallery's pictures too.
+4. **The desktop section is 1.7 px taller than the frame on the canvas**: the six list hairlines stay 1 px where the frame's scale to 0.82.
