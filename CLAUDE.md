@@ -55,7 +55,7 @@ The hand-written code is `src/builder/` (`EncoreBuilder.jsx`, `EncoreSection.jsx
 shadcn.
 
 `photos.js` is the only module that imports the files in `src/builder/photos/`. Keep those
-imports out of `data.js` — it is documented as pure, import-free data, and the assets are ~9.4 MB (108 files).
+imports out of `data.js` — it is documented as pure, import-free data, and the assets are ~9.4 MB (122 files).
 
 ## The one architectural rule
 

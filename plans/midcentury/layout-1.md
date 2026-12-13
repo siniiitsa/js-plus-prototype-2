@@ -955,6 +955,7 @@ browser widths of the head's and the titles' strings). The full record is `notes
 - **Session 0's photographs carry a light 1–2 px ring on some edges** (the export bled the page): `midcentury-cover.jpg` (366 square, a cream
   ring), `track-1`, `track-3` and `shot-1` on their left / top edges, `bio` on its left. The frames draw no stroke (the cover node
   `208:35944` is unstroked). The gallery (section 4) shows `shot-1` large: re-export or trim before judging its pictures (*For the user*).
+  **Fixed in section 4** (user call: re-export all): every file is its fill with the transparent margin cropped.
 
 ### For the user (section 3)
 
@@ -963,5 +964,75 @@ browser widths of the head's and the titles' strings). The full record is `notes
 2. **The counter's word is lower-case `featured`** as the frame types it (Paperback's seed); the eyebrow, the counter and the heading are
    editable and drop when emptied.
 3. **Session 0's exported photographs show a light 1–2 px ring** round some edges (the cover's is visible on the navy card). A re-export at
-   the frames' crops, or a 1 px trim, would remove it; not done here, since it touches the gallery's pictures too.
+   the frames' crops, or a 1 px trim, would remove it; not done here, since it touches the gallery's pictures too. **Done in section 4**
+   (your call: re-export all).
 4. **The desktop section is 1.7 px taller than the frame on the canvas**: the six list hairlines stay 1 px where the frame's scale to 0.82.
+
+### Settled in section 4 — the gallery
+
+**The verdict: an own tree, `MidcenturyGallery`** (`EncoreSection.jsx`, dispatched in `Gallery`'s `if (s.v0)` after the seam, behind
+Backline's line and in its shape), Lime's *Photo viewer* inventory as predicted. The three masters read (2026-12-13, `208:35970` ·
+`208:39850` · `208:41964`). The full record is `notes/gallery.md`, *Midcentury · layout 1*; the decisions:
+
+- **The user's calls** (2026-12-13, each the recommendation): **re-export all the photographs** (the ring: each Figma fill is a PNG with a
+  transparent 1–2 px margin, which session 0's JPEGs flattened onto white; 14 files re-encoded from their fills with the margin cropped, q80,
+  their own commit `08dc2cc`); **slot 2 is the viewer** (`MIDCENTURY_PHOTOS.gallery[1]` is `midcenturyViewer`, the canvas opens on it,
+  `midcentury-shot-2.jpg` removed); **a visitor's pick rings its tile in 3 px rust** inside, none on the canvas or at first paint; **the
+  credit is one field** (`railLabel`, seeded `{name} · gallery` by `galleryCreditMidcenturyOf`, `sectionVm` and `fieldSeed`).
+- **The frames' copy is fields, seeded, uncased, not drawn when emptied**: `kicker` *Media* (`EYEBROWS.Midcentury.gallery`, session 0's row,
+  read now), `railLabel` (above), `backLabel` and `sourceLabel` (the shared seeds, the frame's words); the services' names stay literals.
+  The heading is the shared seed, the frame's words. No `in` row changed: every key already reached Midcentury's layout 1.
+- **The inks are the masters'**: the open row's label and square white (`scheme/5/text2`), the next square's arrow `#15263A`; the hairlines
+  and the next square's border `grid/line` at 1440 and clay narrow. The open row follows `r.on` (a YouTube row while its player stands).
+- **The 390 head row is the frame's wrap**: the credit drops 12 under the back link, left-aligned (JP-113's `flex-wrap`, `rowGap` 12).
+- **Read back** (the preview, `theme=9`): **708.36 on the 1180 canvas** (the frame × 0.8194 is 707.6; the hairlines stay 1 px), **1331.81** and
+  **962.31** (frame 1331.88 / 962.38). Head 77.85 / 59 / 38 px, rows 87.72 / 72 / 72, the back link 179.69 (frame 179.0 on the canvas) /
+  218.28 / 218.41, the viewer 713.78 × 536.84 at 768 and 340 × 255.73 at 390, tiles 101.11 / 47.72.
+- **Caps**: heading 16 (the seed), kicker 36, sourceLabel 15, backLabel 31, railLabel 42, `IDENTITY_CHARS.gallery.title` 42 at layout 1.
+  Layouts 2–4 written as `specAt` resolved them before (`'*'` first, Headliner's heading row where no `'*'`).
+- **Ledger**: `INLINE_OFF` and `PHOTO_OFF` gain no row.
+
+
+**The proofs** (2026-12-13):
+- **`inline-probe --theme Midcentury --layout 1 --cat gallery --width 1440,768 --check`**: 5 slots hit a width (kicker, heading, sourceLabel,
+  backLabel, railLabel), 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, 0 off, 7 unhit literals, PASS.
+  **`focus-probe … --prime --check`**: 8 controls a width, 0 failing, PASS. **`photo-probe`** `--check`, `--blank` (7 appended) and `--drop`:
+  7 slots and 9 clicks a width, PASS (the viewer 142 of 144 points open, under its two squares). **`photo-aspect`** (1440, 768, 390): PASS.
+  (A zsh loop of `$m` passes `--blank --check` as one argument: the first `--blank` / `--drop` runs were plain runs, re-run one by one.)
+- **`limits.mjs`** as above (`--check` 0 failing, `--seeds` 0 over). **`reach.mjs 9`** against `526ae7f` on a second Vite port (9,444 renders
+  a side): one row moved, `gallery.sourceLabel` now reaching layout 1 at all six renders (Lime's narrow rows were icon-only, 2 of 6); no
+  `in` row changes. The first run died with *Target closed* at its start; a restarted Vite server cured it.
+- **Two-server digest:** `526ae7f` (section 3) against the branch, themes **0–9**, every category × layout × width, the footer once more at
+  `page=2` (every file this run's): **12 of 1,440 differ**, all the theme-9 gallery: layout 1 at three widths, and layouts 2–4 at three
+  widths by **one cell each**, tile 2's picture (`shot-2` → `viewer`, the slot-2 call), with no geometry change. The re-exported photographs
+  moved nothing in the header, bio or media (the before side predates them). The `&live=1` gallery pair, one side at a time: **12 of 120**, the
+  same twelve.
+- **Live** (the harness, `&live=1`, 1440 and 390): it opens on the viewer picture with no ring; the next square goes to slot 3 and rings it,
+  thumbnail 5 shows and rings slot 5, the back link returns to slot 1. **The published tab** (`page-check Midcentury 0`: 0 errors; the gallery's
+  walk moves the pick on Back, previous and next, the other three clicks idempotent). At **1920** the section is 863.38 tall, the content
+  centred (the head at 289.33, the credit's end at 1630.63: 240 + the frame's insets); only the Gallery row stands, the sample page filling
+  no social link.
+- **`npm run build`** and **`build:standalone`** pass (17,054,080 bytes, +85,733 on section 3's): the viewer picture is inlined for the first
+  time (+121,315 of base64: section 3's build dropped the unused `MIDCENTURY_VIEWER`), shot-2 leaves (-24,743) and the re-exports save ~19 KB.
+- **The pictures** (the session's scratchpad): the frames, the before (Lime's *Photo viewer* in Midcentury's tokens, 727.36 / 1080.97 /
+  763.03 tall) and the after at three widths; the after matches the masters but for thumbnail 2 (the viewer picture, your call) and the
+  narrow strips (seven photographs where the frames repeat the first, an import leak).
+
+### Conventions section 5 inherits
+
+- **Everything section 4 inherited holds** (the stage, the hairline grid, held seats, `specAt`'s `'*'` first, the kit, `IDENTITY_CHARS` at
+  design 0). The photographs carry no ring now: judge a picture as drawn.
+- **An own tree after a seam with a resting state takes Backline's dispatch shape** (`at` the seeded resting slot unless a live pick, the
+  ring only on a live pick); the published page hides unfilled social / outbound rows, so a section that lists them looks shorter there.
+- **A Figma fill is an RGBA PNG with a transparent margin**: crop it by mean alpha (≥ 245) before encoding a new photograph.
+- **Pass a flag list to a script through `${=VAR}` in zsh**, or run each mode on its own line.
+
+### For the user (section 4)
+
+1. **Thumbnail 2 is the frame's viewer picture** (singing at the microphone), not the frame's second thumbnail (your call); the frame's
+   second photograph (`midcentury-shot-2.jpg`) is removed from the repository.
+2. **No tile is ringed on the canvas or at first paint**; a visitor's pick rings its tile in 3 px of rust (your call; the frames ring none).
+3. **The credit `Kai Mercer · gallery` follows the name until typed** (your call: one field); emptied, it is not drawn.
+4. **On the published page only the Gallery row shows until YouTube, Instagram or TikTok links are filled** (the shared rule), so the left
+   column there is shorter than the frame's four rows.
+5. **The standalone grew by 86 KB**, almost all of it the viewer picture, which is now shown.

@@ -1368,3 +1368,18 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
   vanishes on navy. Pass `style={{ background: s.box1 }}` to the `Photo` (the picture's own box), not to its wrapper: a light wrapper shows
   as a hairline round the picture's sub-pixel edges.
 - **Fits**: `vm.titleWordEms` (the bio's `spartanEms` rule) now covers the media's head too, and `tracks[].wordEms` the card's title.
+
+### Midcentury · layout 1 · The gallery (section 4, 2026-12-13)
+
+- **`MidcenturyGallery`, an own tree**, dispatched in `Gallery`'s `if (s.v0)` after the seam (Backline's place and shape): the bio's stage
+  (root `content-box`, padded by `s.surplus`; `vm.pad` `0px`), cream, nothing bleeding. The eyebrow and head are the bio's, the four source
+  rows the bio's hairline grid (the open one, `r.on`, a navy bar with a white label and `×` square), a navy-outlined back link and an italic
+  credit, the viewer in a hairline frame with a navy and a clay 48 square at its foot-right, seven thumbnails on a hairlined row. The full
+  record is `notes/gallery.md`, *Midcentury · layout 1*.
+- **The credit is one field seeded off the name**, `railLabel` = `{name} · gallery` (`galleryCreditMidcenturyOf`, user call). Slot 2 of the
+  seed is the viewer's picture and the canvas opens on it, ringing no tile; a visitor's pick rings its tile 3 px rust (user calls).
+- **Kit used**: `McArrow` (`dir="left"` for the back link and the previous square), `MC_HAIR` / clay hairlines by master, white
+  `s.onScheme[5].tx`, `#15263A` `s.onScheme[4].tx`; `MC_TILE` `#EFEFEF` is the thumbnails' ground.
+- **The photographs are re-exported** (user call, section 4): each Figma fill is a PNG with a transparent 1–2 px margin, which session 0's
+  JPEG encode flattened onto white as a light ring. Every file is now the fill with that margin cropped (q80, the same names), so a later
+  section's picture has no ring to allow for. **Read a new Figma fill's alpha before encoding it.**

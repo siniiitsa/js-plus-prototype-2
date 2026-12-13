@@ -21503,6 +21503,170 @@ function BacklineRepertoire({ s, g }) {
   )
 }
 
+// Midcentury · layout 1 · the gallery (plans/midcentury/layout-1.md, section 4; frames 208:35970 · 208:39850 · 208:41964, 863.59 / 1331.88 /
+// 962.38 tall). A tree of its own, dispatched in `Gallery`'s `if (s.v0)` after the seam (Backline's place), handed `{ at, marked, strip, go,
+// srcRows, srcAct, video, player }`, so the published gallery is the one seam in a new picture (notes/gallery.md: `pick` starts at -1, an
+// unfilled social row is not rendered when live, a YouTube row with an `embed` is the viewer's other stop, every arrow, tile and the back link
+// leave the video).
+// The frame is cream: left the `■ Media` eyebrow (`kicker`, EYEBROWS), the head in League Spartan (two lines at 1440 by the measure, one
+// narrow) and four accordion rows on hairlines (the open one a navy bar with a white-outlined `×` square, the others cream with navy-outlined
+// `+` squares); right a navy-outlined back link and the italic credit (`railLabel`, seeded `{name} · gallery`: user call, 2026-12-13), the
+// viewer in a hairline frame with a navy and a clay 48 square at its foot-right, and seven square thumbnails in one hairlined row. 768 and
+// 390 stack the right column under the left, and at 390 the credit drops under the back link (JP-113's wrap; the frame draws the same).
+// The bio's stage: the root is the stage (`content-box`, padded by the published tab's surplus, `vm.pad` 0); nothing bleeds. The rows and the
+// strip are grids on a hairline ground, rows `minmax(<frame>, auto)`. Each master's colours where they differ (section 1's rule): the hairlines
+// and the next square's border are `grid/line` at 1440 and clay narrow. The canvas opens on slot 2, whose seed is the frame's viewer picture
+// (none of its seven thumbnails), and rings no tile (the frame rings none); a visitor's pick rings its tile in 3 px of rust (user calls).
+const MC_TILE = '#EFEFEF'   // `color/neutral/100`: the thumbnails' ground under the photograph
+const MIDCENTURY_GALLERY = {
+  desktop: { fw: 1440, top: 96, side: 48.96, cols: [540.533, 655.04], gutter: 146.507, h2: 95, rowH: 107.0625, rowT: 32 },
+  tablet: { fw: 768, top: 77, side: 26.112, gap: 36, h2: 59, rowH: 72, rowT: 29 },
+  mobile: { fw: 390, top: 58, side: 24, gap: 28, h2: 38, rowH: 72, rowT: 26 },
+}
+function MidcenturyGallery({ s, g }) {
+  const { at, marked, strip, go, srcRows, srcAct, video, player } = g
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_GALLERY[dev]
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const colW = desk ? P.cols[0] : P.fw - 2 * P.side
+  const line = desk ? MC_HAIR : s.onScheme[4].bg   // the hairlines, and the next square's border
+  const navy = s.onScheme[8].bg
+  const clay = s.onScheme[4].bg
+  const white = s.onScheme[5].tx                    // `scheme/5/text2`: the open row's label and square
+  const deep = s.onScheme[4].tx                     // `#15263A`: the next square's arrow
+  const ems = s.titleWordEms
+  const mono = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+  const hair = { display: 'grid', background: line, gap: '1px', padding: '1px', boxSizing: 'border-box' }
+  const e = s.secEyebrow
+
+  // The eyebrow (the bio's: a 10 square in rust 10 before Space Mono 15 at a line of 1), in a 15 seat that holds when it is emptied, so the
+  // head stands where the frame's does either way.
+  const eyebrow = (
+    <div style={{ minHeight: u(15) }}>
+      {e && (
+        <div style={row(u(10), { alignItems: 'flex-start' })}>
+          <span aria-hidden style={{ flex: 'none', width: u(10), height: u(10), marginTop: u(2.5), background: s.ac }} />
+          <span style={mono(15, 1, { minWidth: 0, color: s.ac, overflowWrap: 'anywhere' })}>{e.text}</span>
+        </div>
+      )}
+    </div>
+  )
+  // The head wraps in the column (`SEE US IN` / `ACTION` at 1440 by the measure alone) and is fitted to its widest word.
+  const h2 = s.title ? (
+    <h2 style={{
+      margin: 0, fontFamily: s.display, fontWeight: 700, lineHeight: 0.88, letterSpacing: '0.005em', textTransform: 'uppercase', color: s.tx,
+      overflowWrap: 'anywhere', fontSize: ems ? `min(${u(P.h2)}, calc(${u(colW)} / ${ems}))` : u(P.h2),
+    }}>{s.title}</h2>
+  ) : null
+
+  // The rows: the open one (the viewer's source, `r.on`: the Gallery row, or a YouTube row while its player stands) a navy bar with a white
+  // label and a white-outlined `×`, the others cream with navy type and a navy-outlined `+`. The first row's label is `sourceLabel` (marked, since
+  // its seed `Gallery` is the credit's word too); the services' names are literals. A long label wraps and grows its row.
+  const rows = (
+    <div style={{ ...hair, gridTemplateColumns: 'minmax(0, 1fr)', gridAutoRows: `minmax(${u(P.rowH)}, auto)` }}>
+      {srcRows.map(({ g: r, i }) => {
+        const link = srcAct(r, i)
+        const Tag = link?.href ? 'a' : 'div'
+        const ink = r.on ? white : s.tx
+        return (
+          <Tag key={i} {...link} style={{
+            ...row(u(16), { justifyContent: 'space-between' }), boxSizing: 'border-box', padding: `${u(12)} ${u(24)}`, background: r.on ? navy : s.bg,
+            color: ink, textDecoration: 'none', cursor: link ? 'pointer' : undefined,
+          }}>
+            <span data-inline={i === 0 ? 'sourceLabel' : undefined} style={{
+              minWidth: 0, paddingTop: u(4), fontFamily: s.display, fontWeight: 700, fontSize: u(P.rowT), lineHeight: 'normal', letterSpacing: '0.005em',
+              textTransform: 'uppercase', overflowWrap: 'anywhere',
+            }}>{r.label}</span>
+            <span aria-hidden style={{
+              ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(44), height: u(44), boxSizing: 'border-box', border: `2px solid ${ink}`,
+              ...mono(20, 'normal', { letterSpacing: '-0.6px' }),
+            }}>{r.on ? '×' : '+'}</span>
+          </Tag>
+        )
+      })}
+    </div>
+  )
+
+  const left = <div style={col(u(28), { minWidth: 0 })}>{eyebrow}{h2}{rows}</div>
+
+  // The head row: the back link (a 2 px navy outline, the line arrow pointing back) and the credit, apart on one row; a credit too long for the
+  // row drops under the link at its start (JP-113), which the 390 frame already draws, 12 under it.
+  const back = (
+    <span onClick={s.live ? () => go(0) : undefined} style={{
+      ...row(u(14)), flex: '0 1 auto', minWidth: 0, boxSizing: 'border-box', minHeight: u(48), padding: `0 ${u(18)}`, border: `2px solid ${s.tx}`,
+      color: s.tx, cursor: s.live ? 'pointer' : undefined,
+    }}>
+      <span style={mono(15, 'normal', { minWidth: 0, overflowWrap: 'anywhere' })}>{s.galBackLabel}</span>
+      <McArrow dir="left" stroke={s.tx} style={{ flex: 'none', width: u(16), height: u(12) }} />
+    </span>
+  )
+  const credit = s.galRailLabel ? (
+    <span data-inline="railLabel" style={mono(14, 1.25, {
+      flex: '0 1 auto', minWidth: 0, fontStyle: 'italic', color: s.tx, overflowWrap: 'anywhere', textAlign: s.mob ? 'left' : 'right',
+    })}>{s.galRailLabel}</span>
+  ) : null
+  const top = <div style={row(u(12), { flexWrap: 'wrap', justifyContent: 'space-between', rowGap: u(12) })}>{back}{credit}</div>
+
+  // The viewer: the frame's constant 653.04 : 491.17 inside a hairline frame, the two squares flush in its foot-right corner (hidden while the
+  // YouTube player stands in its seat). Borders in px.
+  const square = (fill, border, dir, stroke, onClick) => (
+    <span onClick={onClick} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(48), height: u(48), boxSizing: 'border-box', background: fill,
+      border: `2px solid ${border}`, cursor: onClick ? 'pointer' : undefined,
+    }}><McArrow dir={dir} stroke={stroke} style={{ width: u(16), height: u(12) }} /></span>
+  )
+  const figure = (
+    <div style={hair}>
+      <div style={{ position: 'relative', aspectRatio: '653.04 / 491.17', overflow: 'hidden', background: s.bg }}>
+        {video ? player : (
+          <>
+            <div style={{ position: 'absolute', inset: 0 }}>
+              <Photo s={s} slot={`images:${at}`} initialsSize={52} src={s.images[at]} ink={s.tx} style={{ objectPosition: s.imagesPos[at] }} />
+            </div>
+            <div style={row('0px', { position: 'absolute', right: 0, bottom: 0 })}>
+              {square(navy, navy, 'left', white, s.live ? () => go(at - 1) : undefined)}
+              {square(clay, line, 'right', deep, s.live ? () => go(at + 1) : undefined)}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+
+  // Seven square thumbnails in one hairlined row at every width (no sliding window, no `srcScroll`), each on the frame's `#EFEFEF`; a visitor's
+  // pick is ringed in 3 px of rust inside (live only: `marked` is -1 on the canvas and while the player stands).
+  const thumbs = (
+    <div style={{ ...hair, gridTemplateColumns: 'repeat(7, minmax(0, 1fr))' }}>
+      {strip.map((i) => (
+        <span key={i} onClick={s.live ? () => go(i) : undefined} style={{
+          position: 'relative', display: 'block', aspectRatio: '1 / 1', overflow: 'hidden', background: MC_TILE, cursor: s.live ? 'pointer' : undefined,
+        }}>
+          <span style={{ position: 'absolute', inset: 0 }}>
+            <Photo s={s} slot={`images:${i}`} initialsSize={12} src={s.images[i]} ink={s.tx} />
+          </span>
+          {i === marked && <span aria-hidden style={{ position: 'absolute', inset: 0, boxSizing: 'border-box', border: `3px solid ${s.ac}`, pointerEvents: 'none' }} />}
+        </span>
+      ))}
+    </div>
+  )
+
+  const right = <div style={col(u(18), { minWidth: 0 })}>{top}{figure}{thumbs}</div>
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', color: s.tx }}>
+      <div style={{ padding: `${u(P.top)} ${u(P.side)}` }}>
+        {desk ? (
+          <div style={{ display: 'grid', gridTemplateColumns: `${u(P.cols[0])} ${u(P.cols[1])}`, columnGap: u(P.gutter), alignItems: 'start' }}>
+            {left}{right}
+          </div>
+        ) : (
+          <div style={col(u(P.gap))}>{left}{right}</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function Gallery({ s }) {
   // Hooks before the layout branch, the way Media takes them: `s.v0` is a prop
   // and not a hook's business, so the branch below cannot be the thing that
@@ -21661,6 +21825,14 @@ function Gallery({ s }) {
       const picked = s.live && pick >= 0
       const at = picked ? pick : s.images.length > 1 ? 1 : 0
       return <BacklineGallery s={s} g={{ at, marked: picked && !video ? pick : -1, strip, go, srcRows, srcAct, video, player }} />
+    }
+
+    // Midcentury's layout-1 gallery is a block of its own (MidcenturyGallery), after the seam, on Backline's rule (user calls, 2026-12-13): the canvas
+    // opens the viewer on the second slot (the seed's second photograph is the frame's viewer picture) and rings no tile; a visitor's pick rings its own.
+    if (s.midcentury) {
+      const picked = s.live && pick >= 0
+      const at = picked ? pick : s.images.length > 1 ? 1 : 0
+      return <MidcenturyGallery s={s} g={{ at, marked: picked && !video ? pick : -1, strip, go, srcRows, srcAct, video, player }} />
     }
 
     // Paperback's layout-1 gallery is a block of its own (PaperbackGallery), after the seam. The canvas draws the frame's picked tile,
