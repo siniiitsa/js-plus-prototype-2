@@ -545,7 +545,7 @@ wrapper's ground), 96 / 77 / 58 top and bottom, 48.96 / 26.112 / 24 a side.
 - **The published pager holds the tallest page** (JP-172): with `s.live` and a pager every page lies in one grid cell, the others hidden and `aria-hidden`. **The stack is the map's own, not `heldPages`**: that helper aligns its pages to the start, and a
   short page has to stretch to the tallest so its cream cell closes the hairline ground (Backline's inline stack, the same shape).
 - **Caps** (`limits.mjs map --themes=9 --designs=0`, the city and time with `--extra-lines=gigs.city,gigs.time`; `--check` with the venue's too, 0 failing; `--seeds` 0 over): `heading` 11 (17 / 12 / 11), `eyebrow` 32, `listLabel` 27,
-  `soldLabel` 29, `base` 23, `terms` 36 (the seed's own length at 500 miles), `gigs.venue` 22 (beside the Sold out tag at 390, two lines), `city` 24 and `time` 18 (their shared line allowed a second), `month` 9, `day` 4. Layouts 2–4 of every
+  `soldLabel` 9 (the venue's cap: alone it holds 29, but at 390 a 10th letter gives a 22-letter venue beside it a third line), `base` 23, `terms` 36 (the seed's own length at 500 miles), `gigs.venue` 22 (beside the Sold out tag at 390, two lines), `city` 24 and `time` 18 (their shared line allowed a second), `month` 9, `day` 4. Layouts 2–4 of every
   touched spec are what `specAt` read before, written out (Headliner's `heading` and `venue`, `'*'` for the rest). **No `IDENTITY_CHARS.map` row**: layout 1 prints none of the header's keys (the town is the map's own place; `who.*` unseen), and
   `'*'`'s `[null, 17]` already gives design 0 nothing.
 

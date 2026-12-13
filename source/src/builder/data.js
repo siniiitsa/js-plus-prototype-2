@@ -5695,7 +5695,9 @@ export const FIELDS = {
       hint: 'The words after the radius round the stamp, in capitals. Left empty, the radius is the only arc.' },
     { k: 'dotLabel', l: 'Label by the map dot', d: MAP_BACKLINE.dotLabel, in: { Backline: [0], '*': [] }, stamp: true, chars: 5,
       hint: 'A short name for your town beside the dot on the rings. It starts as “mcr” while the town is Manchester. Left empty, it is not drawn.' },
-    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], Paperback: [0], Headliner: [0], Lattice: [0], Midcentury: [0], '*': [] }, chars: { Backline: [10], Paperback: [12], Headliner: [11], Lattice: [10], Midcentury: [29] },
+    // Midcentury's 9 is the venue's: alone the tag holds 29, but at 390 a tenth letter leaves a 22-letter venue beside it a third line, and 29 left it one
+    // letter a line (plans/midcentury/layout-1.md, section 6).
+    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], Paperback: [0], Headliner: [0], Lattice: [0], Midcentury: [0], '*': [] }, chars: { Backline: [10], Paperback: [12], Headliner: [11], Lattice: [10], Midcentury: [9] },
       hint: { '*': 'Stamped on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
         Paperback: 'The pink pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
         Headliner: 'The words in the orange pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',

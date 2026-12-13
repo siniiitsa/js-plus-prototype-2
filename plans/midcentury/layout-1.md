@@ -1144,7 +1144,8 @@ ahead of Backline's), handed the seam's `g` (`shown`, `at0`, `lit`, `onPick`, `w
   (twelve gigs, rows 2–5 linked, live) **808.7 on the 1180 canvas** (985.3 × 0.8194 = 807.4; its seven 1 px hairlines are not scaled),
   **1508.53** (1509.2) and **1394.06** (1395); the 768 target 667.78 × 556.47 (frame 667.776 × 556.469), the 390 one 294.06 × 245.05 (294 × 245).
 - **Caps** (`limits.mjs map --themes=9 --designs=0`, the city and time with `--extra-lines`): `heading` 11, `eyebrow` 32, `listLabel` 27,
-  `soldLabel` 29, `base` 23, `terms` 36, `gigs.venue` 22, `city` 24, `time` 18, `month` 9, `day` 4; `--check` 0 failing, `--seeds` 0 over.
+  `soldLabel` **9** (alone it held 29, but the venue is measured beside the seed: at 390 a 10th letter gives a 22-letter venue a third line,
+  and 29 left it one letter a line; 1440 and 768 hold 22 beside 22), `base` 23, `terms` 36, `gigs.venue` 22, `city` 24, `time` 18, `month` 9, `day` 4; `--check` 0 failing, `--seeds` 0 over.
   Layouts 2–4 of every touched spec written as `specAt` resolved them before (Headliner's `heading` and `venue`, `'*'` for the rest).
   **No `IDENTITY_CHARS.map` row**: layout 1 prints none of the header's keys (the town is the map's own place; `who.*` unseen), and `'*'`'s
   `[null, 17]` already leaves design 0 unclamped.
@@ -1163,11 +1164,17 @@ ahead of Backline's), handed the seam's `g` (`shown`, `at0`, `lit`, `onPick`, `w
   new): three rows moved, `map.eyebrow`, `map.soldLabel` and `map.gigs.soldOut` now reaching Midcentury's layout 1, the new `in` rows.
 - **Two-server digest:** `a06321d` (section 5) against the branch, themes **0–9**, every category × layout × width, the footer once more at
   `page=2` (1,440 files a side, every one this run's): **3 differ**, theme 9's map layout 1 at three widths. The `&live=1` map pair, one side
-  at a time (120 a side): the same three, nothing else.
+  at a time (120 a side): the same three, nothing else. The canvas digest ran before two later edits that cannot move a seeded render: the
+  count dropping with an emptied label (the label is seeded) and `soldLabel`'s cap coming down to 9 (the seed is 8); the live pair ran after
+  the first.
 - **Live** (the harness, `&live=1`, twelve gigs, the frames' state, three widths): the pager stands (`← 1 2 3 →`), turns by number and by
   Enter, keeps the focus, ringed 2 px white at 1440 and navy at 768 and 390; the section's height (808.7 / 1508.53 / 1394.06) and the pager's
   offset hold on all three pages; page 3's two gigs close the list with a cream cell; the Sold out tag on row 1, `Tickets` on the linked
-  rows; no overflow, no error.
+  rows; no overflow, no error. **The picked row** (a mouse click, three widths): an unlinked row rings 3 px rust, a click on a linked row moves
+  the ring there, a second click clears it; page 2 shows no ring, a pick there rings it, and page 1 is clear again. **Long lists** (60 and 100
+  gigs, 768 and 390, the first, a middle and the last page): `1 2 … 12` / `1 … 6 … 12` / `1 … 11 12` (and 20's), the section's height the
+  same on every page, the `…` not pressable, no overflow. **Short lists**: 0 gigs draws *No upcoming gigs.*; 1 gig; 6 gigs' page 2, one row,
+  `01 of 06`, closed in cream at 1440; no overflow, no error.
 - **The published tab** (`page-check Midcentury 0`: 0 errors, 0 warnings; the map 985 tall). At **1920** the map is 984.7 tall, the navy edge
   to edge, the content centred (the town at 289.33: 240 + 48.96), the target 606.72 × 505.58; at 1440 985.3 (frame 985.3); no overflow, no error.
 - **`npm run build`** and **`build:standalone`** pass (17,071,101 bytes, +9,863 on section 5's 17,061,238: code alone).
