@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -3341,9 +3341,10 @@ function MidcenturyWordmark({ s, fit, u, ink, k = 1 }) {
 }
 
 // Book now (208:35736): a 2 px rust outline, Space Mono 15 tracked -3 %, the line arrow 14 after it, 48 tall; `k` scales the whole
-// (the 390 bar's is the 768's at 0.76: the frame draws none there, call 1).
-function MidcenturyPill({ s, u, k = 1, label, to, style }) {
-  const link = s.live && to ? { href: `#${to}` } : null
+// (the 390 bar's is the 768's at 0.76: the frame draws none there, call 1). `ext` makes it an outbound link (the media's Soundcloud,
+// `extLink`'s rule: a picture on the canvas and while the address is empty).
+function MidcenturyPill({ s, u, k = 1, label, to, ext, style }) {
+  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
   const Tag = link ? 'a' : 'span'
   const ink = s.ac
   return (
@@ -9950,6 +9951,227 @@ function BacklineMedia({ s, m }) {
   )
 }
 
+// Midcentury · layout 1 · the media player (plans/midcentury/layout-1.md, section 3; frames 208:35847 · 208:39726 · 208:41840, 1055.98 /
+// 1552.2 / 1617.4 tall). A tree of its own, dispatched from `Media` after its hooks and seam (Headliner's and Backline's shape), so the
+// published player is the one seam in a new picture (notes/media.md: the `<audio>` is `Media`'s, its source assigned imperatively).
+// The frame is a navy head strip from the section's top (the heading in white League Spartan; `■ Top tracks` over `5 / 5 featured` at its
+// right, under it at 390), then on the cream page five rows on 1 px hairlines (number, a square cover, the title in League Spartan over the
+// release in Space Mono, the time, a 48 square outlined play; the cued row navy with a clay play), a rust-outlined Soundcloud button under
+// the list, and a navy player card (a clay disc over the photograph's top-left corner, the title, the artist, three square transport
+// buttons with a clay play, the clocks either side of a white rail with a clay fill). 768 and 390 stack the card under the list and pill.
+// The hero's stage: the root is the stage (`content-box`, padded by the published tab's surplus, `vm.pad` 0), and the head strip bleeds
+// through that surplus so its navy reaches a wide window's edges. The list is a grid on a hairline ground with rows `minmax(<frame>, auto)`:
+// seeds give the frame's rows (the 390 frame wraps its titles and releases, so every width wraps and a long one grows its row).
+// **The card keeps the frame's height and the photograph is the flex remainder, a square** (user call, 2026-12-13: the cued title can take
+// two lines where the frame's *Night Rain* takes one); at 1440 that height is the list's own (five rows and six hairlines), so the feet meet.
+// Each master's colours are followed where they differ (section 1's rule): the hairlines and the lit play's border are `grid/line` at 1440
+// and clay narrow; the transport's outline the card cream `#FBF6EC` at 1440 and white narrow. Named departures: the marked row and the
+// card's title are the cued track's (`vm.mediaCue` rests on row 02 while the list is the sample one), not the frame's *Night Rain*, which is in
+// no list; the time is drawn only while it differs from the release (a stored list's `sub` is the whole line). Fields it reads: `heading`,
+// `eyebrow`, `countLabel` (its word; the numbers are the tracks drawn, `data-markup`), `tracks`, `soundcloud`.
+const MIDCENTURY_MEDIA = {
+  desktop: {
+    fw: 1440, gut: 48.96, strip: [56, 55.516], h2: 95, drop: 0, measure: 0, fitW: 1203.98, headH: 85, pairMax: 318.45,
+    listTop: 56, foot: 96, cols: [884.05, 426.03], colGap: 32, vGap: 28,
+    rowH: 125.094, rowX: 20, rowGap: 18, numW: 44, art: 64, t: 28,
+    card: 0, cardPad: [32, 32], innerW: 362.03, cover: 364.125, title: 44,
+  },
+  tablet: {
+    fw: 768, gut: 26.11, strip: [56, 56], h2: 59, drop: 6.61, measure: 448.28, headH: 106.19, pairMax: 243.5,
+    listTop: 56, foot: 77, vGap: 28, stack: true,
+    rowH: 92, rowX: 20, rowGap: 18, numW: 44, art: 64, t: 25,
+    card: 631, cardPad: [27, 24], innerW: 667.78, cover: 381.75, title: 35,
+  },
+  mobile: {
+    fw: 390, gut: 24, strip: [56, 56], h2: 38, drop: 4.61, measure: 245.59, headH: 68.38, pairBelow: 24,
+    listTop: 56, foot: 58, vGap: 28, stack: true,
+    rowH: 120, rowX: 12, rowGap: 10, numW: 22, art: 44, t: 18,
+    card: 543.84, cardPad: [22, 16], innerW: 310, cover: 310, title: 29,
+  },
+}
+function MidcenturyMedia({ s, m }) {
+  const { at, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick } = m
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_MEDIA[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const desk = dev === 'desktop'
+  const line = desk ? MC_HAIR : s.onScheme[4].bg   // the hairlines, and the lit play's border
+  const navy = s.onScheme[8].bg
+  const clay = s.onScheme[4].bg
+  const white = s.onScheme[5].tx                    // `scheme/5/text2`: the head, the lit row and the card's type, the rail
+  const deep = s.onScheme[4].tx                     // `#15263A`: the clay play's triangle
+  const ring = desk ? s.box1 : white                // the transport's outline: `comp/card/bg` at 1440, white narrow
+  const mono = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+  const spartan = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 700, fontSize: size, lineHeight: lh, letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+  const ems = s.titleWordEms
+  const n = s.tracks.length
+
+  // The pair: `■ Top tracks` (clay, Space Mono 15 at a line of 1) 12 over the count (white, 14 / 1.25). Right-aligned beside the head at
+  // 1440 and 768, flush left 24 under it at 390. The numbers are markup (a track can print `5 / 5`) and the word a bare text node beside them,
+  // so a canvas click edits the word alone (INLINE_PART). Each line is not drawn when emptied; the count needs a track too.
+  const e = s.secEyebrow
+  const counted = !!s.mediaCountWord && n > 0
+  const pair = e || counted ? (
+    <div style={col(u(12), {
+      flex: 'none', minWidth: 0, alignItems: s.mob ? 'flex-start' : 'flex-end', textAlign: s.mob ? 'left' : 'right',
+      ...(s.mob ? { marginTop: u(P.pairBelow) } : { maxWidth: u(P.pairMax) }),
+    })}>
+      {e && (
+        <div style={row(u(10), { alignItems: 'flex-start', minWidth: 0 })}>
+          <span aria-hidden style={{ flex: 'none', width: u(10), height: u(10), marginTop: u(2.5), background: clay }} />
+          <span style={mono(15, 1, { minWidth: 0, color: clay, overflowWrap: 'anywhere' })}>{e.text}</span>
+        </div>
+      )}
+      {counted && (
+        <div style={mono(14, 1.25, { color: white, overflowWrap: 'anywhere' })}><span data-markup="">{`${n} / ${n}`}</span>{' '}{s.mediaCountWord}</div>
+      )}
+    </div>
+  ) : null
+
+  // The head: white League Spartan at the frame's size, fitted to its widest word against its measure (the room beside the pair at 1440,
+  // where the frame's 999.625 box is the seed's own width; the text box's fixed 448.28 and 245.59 narrow, which break the seed after WORTH).
+  // The narrow frames drop the line 6.61 / 4.61 inside its box (a translate); its box holds its seat when the heading is emptied.
+  const h2 = (
+    <div style={{ flex: '0 1 auto', minWidth: 0, minHeight: u(P.headH), ...(s.mob ? null : row('0px')) }}>
+      {s.title && (
+        <h2 style={spartan(ems ? `min(${u(P.h2)}, calc(${u(P.measure || P.fitW)} / ${ems}))` : u(P.h2), 0.9, {
+          margin: 0, position: 'relative', top: P.drop ? u(P.drop) : undefined, maxWidth: P.measure ? u(P.measure) : undefined, color: white,
+          overflowWrap: 'anywhere',
+        })}>{s.title}</h2>
+      )}
+    </div>
+  )
+
+  // The square buttons: a 48 outlined play on a row (navy, 2 px), the cued row's clay-filled; the card's 44 outlined arrows and 56 clay play.
+  // Borders in px (a cqw border floors to whole device pixels). The pause is two bars (the frame draws none).
+  const pause = (fill, w) => (
+    <svg aria-hidden viewBox="0 0 12 14" style={{ display: 'block', width: u(w), height: u((w * 14) / 12), flex: 'none' }}>
+      <path d="M1 1H4.5V13H1ZM7.5 1H11V13H7.5Z" fill={fill} />
+    </svg>
+  )
+  const glyph = (fill, on) => (on ? pause(fill, 12) : <McPlay fill={fill} style={{ flex: 'none', width: u(12), height: u(14) }} />)
+  const square = (size, { fill, border, onClick, key, children }) => (
+    <span key={key} onClick={onClick} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(size), height: u(size), boxSizing: 'border-box',
+      background: fill ?? 'transparent', border: `2px solid ${border}`, cursor: onClick ? 'pointer' : undefined,
+    }}>{children}</span>
+  )
+
+  const list = (
+    <div style={{
+      display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gridAutoRows: `minmax(${u(P.rowH)}, auto)`, gap: '1px', padding: '1px',
+      boxSizing: 'border-box', background: line,
+    }}>
+      {n === 0 && (
+        <div style={{ ...row('0px'), background: s.bg, padding: `0 ${u(P.rowX)}`, ...mono(15, 1.25, { color: s.tx }) }}>{s.mediaEmpty}</div>
+      )}
+      {s.tracks.map((t, i) => {
+        const lit = i === at
+        const ink = lit ? white : s.tx
+        const dur = t.dur && t.dur !== t.rel ? t.dur : ''
+        return (
+          <div key={i} onClick={onPick(i)} style={{
+            display: 'grid', gridTemplateColumns: `${u(P.numW)} ${u(P.art)} minmax(0, 1fr) auto ${u(48)}`, columnGap: u(P.rowGap), alignItems: 'center',
+            boxSizing: 'border-box', padding: `${u(14)} ${u(P.rowX)}`, background: lit ? navy : s.bg, cursor: s.live ? 'pointer' : undefined,
+          }}>
+            <span style={mono(15, 1.25, { color: lit ? clay : s.ac })}>{String(i + 1).padStart(2, '0')}</span>
+            <span style={{ width: u(P.art), height: u(P.art), position: 'relative', overflow: 'hidden' }}>
+              <Photo s={s} slot={`tracks:${t.row}`} initialsSize={14} src={t.img} ink={s.tx} style={{ background: s.box1 }} />
+            </span>
+            <span style={col(u(8), { minWidth: 0 })}>
+              <span style={spartan(u(P.t), 0.95, { paddingTop: u(3), color: ink, overflowWrap: 'anywhere' })}>{t.name}</span>
+              {t.rel && <span style={mono(13, 1.25, { color: ink, overflowWrap: 'anywhere' })}>{t.rel}</span>}
+            </span>
+            <span style={mono(14, 1.25, { color: ink, whiteSpace: 'nowrap' })}>{dur}</span>
+            {square(48, { fill: lit ? clay : undefined, border: lit ? line : s.tx, children: glyph(lit ? deep : s.tx, lit && playing) })}
+          </div>
+        )
+      })}
+    </div>
+  )
+
+  const pill = <MidcenturyPill s={s} u={u} label="Soundcloud" ext={s.soundcloud} />
+
+  // The canvas keeps the frame's 146.89 of 262.34 (a mid-song picture); an empty list stands at 0 on both surfaces.
+  const pct = s.live ? now.pct : n ? 56 : 0
+  // Inside the photograph's box (a size container as wide as the card's content), `uw` is a frame px of that width.
+  const uw = (v) => `${((v / P.innerW) * 100).toFixed(4)}cqw`
+  const card = (
+    <div style={{
+      ...col(u(22), { alignItems: 'center' }), position: 'relative', boxSizing: 'border-box', background: navy, color: white,
+      height: P.card ? u(P.card) : `calc(${u(625.47)} + 6px)`, padding: `${u(P.cardPad[0])} ${u(P.cardPad[1])}`,
+    }}>
+      {/* The photograph: a square, the frame's side at most, as tall as the room the title leaves; the disc is its sibling, so the
+          card does not clip it (it leaves the card at 768 and 390). */}
+      <div style={{ flex: '1 1 0', minHeight: 0, alignSelf: 'stretch', position: 'relative', containerType: 'size' }}>
+        <div style={{
+          position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)',
+          width: `min(${((P.cover / P.innerW) * 100).toFixed(4)}cqw, 100cqh)`, aspectRatio: '1',
+        }}>
+          {/* The empty slot's cream ground is the picture's own box (`style`), not this wrapper's: a wrapper's light ground shows as a
+              hairline round the picture's sub-pixel edges on the navy. */}
+          <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+            <Photo s={s} slot={sleeveSlot} initialsSize={44} src={sleeve} ink={s.tx} style={{ background: s.box1 }} />
+          </div>
+          <McCircle size={72} fill={clay} style={{ position: 'absolute', left: uw(-28), top: uw(-28), width: uw(72), height: uw(72) }} />
+        </div>
+      </div>
+      <div style={col(u(8), { flex: 'none', alignSelf: 'stretch', alignItems: 'center', textAlign: 'center' })}>
+        {/* The title's own container, so a word wider than the card shrinks the type rather than break (the frame's 44 / 35 / 29). */}
+        <span style={{ display: 'block', alignSelf: 'stretch', containerType: 'inline-size', fontSize: u(P.title), lineHeight: 0.9 }}>
+          <span style={spartan(s.tracks[at]?.wordEms ? `min(1em, calc(100cqi / ${s.tracks[at].wordEms}))` : '1em', 0.9, {
+            display: 'block', overflowWrap: 'anywhere',
+          })}>{now.track}</span>
+        </span>
+        <span style={mono(14, 1.25, { alignSelf: 'stretch', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' })}>{now.by}</span>
+      </div>
+      <div style={row(u(10), { flex: 'none' })}>
+        {square(44, { border: ring, key: 'prev', onClick: s.live ? () => goTo(at - 1) : undefined, children: <McArrow dir="left" stroke={white} style={{ width: u(16), height: u(12) }} /> })}
+        {square(56, { fill: clay, border: line, key: 'play', onClick: s.live ? toggle : undefined, children: glyph(deep, playing) })}
+        {square(44, { border: ring, key: 'next', onClick: s.live ? () => goTo(at + 1) : undefined, children: <McArrow stroke={white} style={{ width: u(16), height: u(12) }} /> })}
+      </div>
+      <div style={row(u(12), { flex: 'none', alignSelf: 'stretch' })}>
+        <span style={mono(13, 1.25, { flex: 'none' })}>{now.at}</span>
+        <span aria-hidden style={{ flex: 1, minWidth: 0, height: u(4), background: white, position: 'relative' }}>
+          <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${pct}%`, background: clay }} />
+        </span>
+        <span style={mono(13, 1.25, { flex: 'none' })}>{now.of}</span>
+      </div>
+      {audio}
+    </div>
+  )
+
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', color: s.tx }}>
+      {/* The head strip, navy from the section's top, bleeding through the published surplus. */}
+      <div style={{
+        margin: `0 calc(-1 * ${s.surplus})`, padding: `${u(P.strip[0])} calc(${s.surplus} + ${u(P.gut)}) ${u(P.strip[1])}`, background: navy,
+        ...(s.mob ? col('0px') : row(u(24), { justifyContent: 'space-between' })),
+      }}>
+        {h2}
+        {pair}
+      </div>
+      <div style={{ padding: `${u(P.listTop)} ${u(P.gut)} ${u(P.foot)}` }}>
+        {P.stack ? (
+          <div style={col(u(P.vGap), { alignItems: 'stretch' })}>
+            {list}
+            <span style={{ alignSelf: 'flex-start' }}>{pill}</span>
+            {card}
+          </div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: `${u(P.cols[0])} ${u(P.cols[1])}`, columnGap: u(P.colGap), alignItems: 'start' }}>
+            <div style={col(u(P.vGap), { alignItems: 'stretch' })}>
+              {list}
+              <span style={{ alignSelf: 'flex-start' }}>{pill}</span>
+            </div>
+            {card}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function Media({ s }) {
   // Hooks before the layout branch — the older three-card design plays too.
   // `playing` mirrors the element's own play/pause events rather than being
@@ -10067,6 +10289,9 @@ function Media({ s }) {
   }
   if (s.v0 && s.backline) {
     return <BacklineMedia s={s} m={{ at, count, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />
+  }
+  if (s.v0 && s.midcentury) {
+    return <MidcenturyMedia s={s} m={{ at, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />
   }
 
   // Lime layout 1 (964:58590 · 986:39879 at 768 · 986:39891 at 390) is Retro's

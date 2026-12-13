@@ -48,7 +48,7 @@ import {
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
-  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, HEADINGS_HEADLINER, HERO_NUMERAL_HEADLINER, TAGLINE_HEADLINER,
+  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, HEADINGS_HEADLINER, HEADINGS_MIDCENTURY, HERO_NUMERAL_HEADLINER, TAGLINE_HEADLINER,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
   gigsSeed, gigSoldOut, sellsOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL, eyebrowOf, eyebrowNo,
@@ -696,8 +696,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // the pricing (1:6322 · 1:18100 · 1:19431) in section 7, the calendar (1:6558 · 1:18328 · 1:19659) in section 8, the form (1:6725 · 1:18496 · 1:19825) in section 9, the testimonials (1:6810 · 1:18582 · 1:19912) in section 10 and the footer (1:6867 · 1:18639 · 1:19969) in section 11.
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Backline') vm.pad = `0px ${vm.surplus}`
   // Midcentury's layout-1 bio (208:35813 · 208:39693 · 208:41807) is a stage of its own (MidcenturyBio), the hero's: its root is the stage, padded
-  // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing.
-  if (d === 0 && cat === 'bio' && T.name === 'Midcentury') vm.pad = '0px'
+  // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing. The media (208:35847 · 208:39726 · 208:41840)
+  // joined it in section 3.
+  if (d === 0 && (cat === 'bio' || cat === 'media') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -1591,13 +1592,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   vm.tracks3 = vm.tracks.slice(0, 3)
   // The track the player rests on: the second on layout 1 of Backline, Paperback,
-  // Headliner and Lattice, as their frames light row 02 (JP-180, JP-206, JP-245), while the list is still the sample one — absent, or stored
+  // Headliner, Lattice and Midcentury, as their frames light row 02 (JP-180, JP-206, JP-245; Midcentury's section 3), while the list is still the sample one — absent, or stored
   // with at least one sample title still in its own row (user call, 2026-11-27). Not
   // "absent" alone: the first rename or photo stores the whole list, and the card would
   // jump to track one under the artist's hands. A list with every title replaced rests
   // on track one. `Media` reads it while the visitor has chosen nothing.
   const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === tracksSeed(T.name, d)[i]?.[0])
-  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice') && d === 0 && sampleList ? 1 : 0
+  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice' || T.name === 'Midcentury') && d === 0 && sampleList ? 1 : 0
 
   // video — the artist's YouTube links, which layouts 2 and 4 both play
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
@@ -1879,6 +1880,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Headliner') vm.title = cased(PRICING_HEADING_HEADLINER)
   // Headliner's layout-1 bio and media heads are the frames' words with no full stop (JP-212; fieldSeed mirrors them).
   if (d === 0 && c.heading === undefined && T.name === 'Headliner' && HEADINGS_HEADLINER[cat]) vm.title = cased(HEADINGS_HEADLINER[cat])
+  // …and Midcentury's media head (208:35851), the same words with no full stop (section 3; fieldSeed mirrors it).
+  if (d === 0 && c.heading === undefined && T.name === 'Midcentury' && HEADINGS_MIDCENTURY[cat]) vm.title = cased(HEADINGS_MIDCENTURY[cat])
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
@@ -1943,9 +1946,16 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
   }
   // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is
-  // fitted to its widest word, the header's face rule (section 2). The bio alone: Lime's placeholder blocks read the key on other sections.
-  if (T.name === 'Midcentury' && cat === 'bio' && d === 0) {
+  // fitted to its widest word, the header's face rule (section 2). Only the sections with an own tree: Lime's placeholder blocks read the key
+  // on the others. The media's head joined in section 3, and its player card's title (the cued track's, centred in the card) is fitted the same
+  // way, per track, as Headliner's is.
+  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
+  }
+  if (T.name === 'Midcentury' && cat === 'media' && d === 0) {
+    vm.tracks = vm.tracks.map((t) => ({
+      ...t, wordEms: +Math.max(0, ...String(t.name).split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3),
+    }))
   }
   // The calendar's head is two lines at the middle word (the gallery's and the pricing's rule), so what it fits is its widest *line*, not its widest word:
   // the narrow frames set it beside the up arrow, and a line that is wider than the room shrinks the type instead of wrapping and growing the panel.
