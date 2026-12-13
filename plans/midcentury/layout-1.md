@@ -1008,7 +1008,11 @@ Backline's line and in its shape), Lime's *Photo viewer* inventory as predicted.
   moved nothing in the header, bio or media (the before side predates them). The `&live=1` gallery pair, one side at a time: **12 of 120**, the
   same twelve.
 - **Live** (the harness, `&live=1`, 1440 and 390): it opens on the viewer picture with no ring; the next square goes to slot 3 and rings it,
-  thumbnail 5 shows and rings slot 5, the back link returns to slot 1. **The published tab** (`page-check Midcentury 0`: 0 errors; the gallery's
+  thumbnail 5 shows and rings slot 5, the back link returns to slot 1. **With a YouTube and an Instagram link** (`&cj=`, 1440 and 390): the YouTube row
+  swaps in the player, which fills the figure exactly (534.77 × 402.2 / 340.03 × 255.73), the two squares go, no tile is ringed, and the navy
+  bar and `×` move to the YouTube row (Gallery cream with `+`); a thumbnail, the back link and the Gallery row each leave the video; Instagram
+  is an `<a>` (`target=_blank`, navy, no underline) and the unfilled TikTok row is absent; no error. **The media's cover** on its navy card,
+  re-taken at 2x after the re-export: no light edge (section 3's *For the user* 3 is closed). **The published tab** (`page-check Midcentury 0`: 0 errors; the gallery's
   walk moves the pick on Back, previous and next, the other three clicks idempotent). At **1920** the section is 863.38 tall, the content
   centred (the head at 289.33, the credit's end at 1630.63: 240 + the frame's insets); only the Gallery row stands, the sample page filling
   no social link.
@@ -1035,4 +1039,6 @@ Backline's line and in its shape), Lime's *Photo viewer* inventory as predicted.
 3. **The credit `Kai Mercer · gallery` follows the name until typed** (your call: one field); emptied, it is not drawn.
 4. **On the published page only the Gallery row shows until YouTube, Instagram or TikTok links are filled** (the shared rule), so the left
    column there is shorter than the frame's four rows.
-5. **The standalone grew by 86 KB**, almost all of it the viewer picture, which is now shown.
+5. **A name over 32 characters seeds a credit longer than its 42-character cap**, so the credit is cut with `…` on the page (the name's
+   own cap there is 42, and a typed credit is the artist's to shorten). Paperback's `{name} gallery` has the same shape.
+6. **The standalone grew by 86 KB**, almost all of it the viewer picture, which is now shown.
