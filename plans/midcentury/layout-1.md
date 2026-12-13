@@ -1115,3 +1115,83 @@ The full record is `notes/repertoire.md`, *Midcentury · layout 1*; the decision
    it matches the frame.
 3. **A single word too wide for its row shrinks**, as the frame's *Superstition* and *September* do at 768; a phrase wraps.
 4. **The artist tag stops at 60 % of its row** and ends in `…` past that (the frame's longest, *Earth, Wind & Fire*, fits at every width).
+
+### Settled in section 6 — the map
+
+**The verdict: an own tree, `MidcenturyMap`** (`EncoreSection.jsx`, before `EventsMap`, dispatched in its `if (s.limeTree)` after the seam,
+ahead of Backline's), handed the seam's `g` (`shown`, `at0`, `lit`, `onPick`, `win`, `onPage` / `onStep` while live). The three masters read
+(2026-12-13, `208:36167` · `208:40051` · `208:42166`). The full record is `notes/map.md`, *Midcentury · layout 1*; the decisions:
+
+- **The user's calls** (2026-12-13, each the recommendation): **at 1440 the list's rows stretch to the card's foot** when no pager draws
+  (the 2026-11-12 *two cards one size*); **`Tickets` is drawn only on a gig with an address** (JP-045; the frame draws it on four of five
+  rows, the seeded rows have none); **a picked row (live) is ringed 3 px inside in rust** (section 4's gallery ring; no frame draws one).
+- **A navy band** (Scheme 8), the town **white** (`scheme/5/text2`, `s.onScheme[5].tx`), not `s.tx`. The head is the repertoire's eyebrow over
+  the town fitted one word to a line (the container recipe), the clay `120 mile radius` tag at the head's foot right, under the town at 390.
+- **The rings card**: `McTarget` at aspect 1.2 at every width, `width: 100%`; **its dashed rings are now the exported path's** (52 and 108
+  dashes, 0.43 of the pitch, one centred on three o'clock, `pathLength`), which close on the circle where session 0's `6.07 8.09` left a seam.
+  The target had no caller before, so nothing else moves.
+- **The list is on `scheme/3/box1` hairlines at every width** (not `MC_HAIR`), the date tiles clay, rust, navy, brown, navy by the gig's place
+  in the whole list (`at0 + i`), the inks per master (a clay tile's day `#15263A` at 1440, `#141414` narrow; a dark tile's `#FBF6EC` at 390).
+- **The frame's copy is fields**: `eyebrow` *Shows / coverage* (`EYEBROWS.Midcentury.map`) and `soldLabel` *Sold out* gain `in` rows,
+  caps and hints; Midcentury joins `SELLS_OUT` (the panel's Sold out tick). The radius tag, `Upcoming gigs`, the base line and the terms are
+  the shared `vm.mapRadius` / `mapListLabel` / `mapBase` / `mapTerms`; the town is the shared `heading` (the map's own place). **The count
+  `05 of 12` is derived** (the gigs drawn of the gigs, two digits). `Tickets` and *No upcoming gigs.* stay literals.
+- **The pager** is the repertoire's recipe in the map's colours, and **changes seat per master**: outside the list on the navy at 1440 (44
+  squares, cream outlines, white type, a white ring), the list's last cream cell narrow (40 squares, navy outlines, a navy ring); `1` and `→`
+  clay at every width. It draws only past one page (every template's rule). **The published held stack is the map's own**, not `heldPages`
+  (which aligns pages to the start): a short page stretches to the tallest and a cream cell closes it.
+- **Read back** (the preview, `theme=9`): the seeded page (five gigs, no pager) **807.06 / 1443.55 / 1329.13**; **the frames' own state**
+  (twelve gigs, rows 2–5 linked, live) **808.7 on the 1180 canvas** (985.3 × 0.8194 = 807.4; its seven 1 px hairlines are not scaled),
+  **1508.53** (1509.2) and **1394.06** (1395); the 768 target 667.78 × 556.47 (frame 667.776 × 556.469), the 390 one 294.06 × 245.05 (294 × 245).
+- **Caps** (`limits.mjs map --themes=9 --designs=0`, the city and time with `--extra-lines`): `heading` 11, `eyebrow` 32, `listLabel` 27,
+  `soldLabel` 29, `base` 23, `terms` 36, `gigs.venue` 22, `city` 24, `time` 18, `month` 9, `day` 4; `--check` 0 failing, `--seeds` 0 over.
+  Layouts 2–4 of every touched spec written as `specAt` resolved them before (Headliner's `heading` and `venue`, `'*'` for the rest).
+  **No `IDENTITY_CHARS.map` row**: layout 1 prints none of the header's keys (the town is the map's own place; `who.*` unseen), and `'*'`'s
+  `[null, 17]` already leaves design 0 unclamped.
+- **The 390 head column holds the town's em box** in 2 px of padding taken from the 14 to the tag (the geometry is unchanged): League
+  Spartan's em box runs 0.06em past a .88 line, and a one-letter town at the full 48 otherwise read as running past the column.
+- **Ledger**: `INLINE_OFF` and `PHOTO_OFF` gain no row (the radius tag and the count are derived; the probe leaves both unhit).
+
+
+**The proofs** (2026-12-13 / 14):
+- **`inline-probe --theme Midcentury --layout 1 --cat map --width 1440,768 --check`**: 31 slots hit a width, 0 WRONG / NOT-RESTORED /
+  MISSING / UNREACHED / COVERED, 0 dead click, 0 off, 2 unhit (the derived `120 mile radius` and `05 of 05`), PASS. **`focus-probe … --prime
+  --check`**: 48 controls a width, 0 failing, PASS. **`photo-probe`** `--check`, `--blank` and `--drop` (each on its own line) and
+  **`photo-aspect`**: PASS (no photo slot).
+- **`limits.mjs`** as above. **`reach.mjs 9`** against `a06321d` on a second Vite port (run one side at a time through a scratch copy that
+  retries a crashed page: the stock script died on *Target closed* on both trees, at the old tree's calendar; six jobs retried, 0 on the
+  new): three rows moved, `map.eyebrow`, `map.soldLabel` and `map.gigs.soldOut` now reaching Midcentury's layout 1, the new `in` rows.
+- **Two-server digest:** `a06321d` (section 5) against the branch, themes **0–9**, every category × layout × width, the footer once more at
+  `page=2` (1,440 files a side, every one this run's): **3 differ**, theme 9's map layout 1 at three widths. The `&live=1` map pair, one side
+  at a time (120 a side): the same three, nothing else.
+- **Live** (the harness, `&live=1`, twelve gigs, the frames' state, three widths): the pager stands (`← 1 2 3 →`), turns by number and by
+  Enter, keeps the focus, ringed 2 px white at 1440 and navy at 768 and 390; the section's height (808.7 / 1508.53 / 1394.06) and the pager's
+  offset hold on all three pages; page 3's two gigs close the list with a cream cell; the Sold out tag on row 1, `Tickets` on the linked
+  rows; no overflow, no error.
+- **The published tab** (`page-check Midcentury 0`: 0 errors, 0 warnings; the map 985 tall). At **1920** the map is 984.7 tall, the navy edge
+  to edge, the content centred (the town at 289.33: 240 + 48.96), the target 606.72 × 505.58; at 1440 985.3 (frame 985.3); no overflow, no error.
+- **`npm run build`** and **`build:standalone`** pass (17,071,101 bytes, +9,863 on section 5's 17,061,238: code alone).
+- **The pictures** (the session's scratchpad): the frames, the before (Lime's *Map & gig list* in Midcentury's tokens: a map card and a pill
+  list, the town navy on the navy, 764.91 / 1118.59 / 1304.19 tall) and the after at three widths, seeded and at the frames' state; the
+  after at the frames' state matches the masters.
+
+### Conventions section 7 inherits
+
+- **Everything section 6 inherited holds.** A navy (or other dark) section reads its inks per master off the frame (`scheme/5/text2` white,
+  the card cream `#FBF6EC`), never `s.tx` by default.
+- **A list's hairline colour is read per section** (`MC_HAIR` on cream, `scheme/3/box1` on navy), and a pager may change seat per master.
+- **Art with no caller yet is checked against the frame's export before first use** (`McTarget`'s dashes were not the frame's); pricing's
+  shapes (a circle, a semicircle, a triangle) are read off the svg the same way.
+- **A fitted League Spartan head whose box ends at its line** gives the em box 2 px (from the gap below, the geometry unchanged), or
+  `limits.mjs` reads a short head as running past.
+- **zsh does not split `$A`**: a probe chain's flags go in as `${=A}`, or every probe runs its default (Retro, the whole page).
+
+### For the user (section 6)
+
+1. **At 1440 the gig rows stretch to the card's foot** (your call), so the sample page's five rows are a little taller than the frame's 104;
+   with more than five gigs they are the frame's and the pager stands below.
+2. **`Tickets` is drawn only on a gig with a ticket link** (your call; the sample gigs have none, the frame draws it on four rows).
+3. **A picked row on the published page is ringed in rust** (your call; no frame draws one).
+4. **The count `05 of 12` is the gigs on the page of the gigs in the list** (the sample page reads `05 of 05`), never typed; emptying
+   *List heading* drops the label and the count.
+5. **The target's dashed rings now close on the circle** as the frame's do (52 and 108 dashes); nothing else used the target yet.

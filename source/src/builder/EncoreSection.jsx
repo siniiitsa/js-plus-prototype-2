@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -28529,6 +28529,223 @@ function BacklineMap({ s, g }) {
   )
 }
 
+// Midcentury · layout 1 · the map (plans/midcentury/layout-1.md, section 6; frames 208:36167 · 208:40051 · 208:42166, 985.3 / 1509.2 / 1395 tall).
+// A tree of its own, dispatched in `EventsMap`'s `if (s.limeTree)` after the seam (Backline's place), handed the page of gigs, the pairing and the
+// pager's window in `g`: the published pager, its keyboard and the pin / row pairing are the seam's, the picture is this. The bio's stage: the root
+// is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), and the section is a **navy band** (Scheme 8, the wrapper's ground).
+// The head is the clay `■ Shows / coverage` eyebrow (`eyebrow`, EYEBROWS) over the town in League Spartan (white, `scheme/5/text2`, one line,
+// fitted to its widest word in the room the radius tag leaves), and the clay `120 mile radius` tag (`vm.mapRadius`) at the head's foot right, under
+// it at 390. The body is two columns on a 32 gap at 1440 and a stack narrow. Left, a clay card: the target rings (`McTarget`, aspect 1.2 at every
+// width, 24 in, centred in a 360 minimum at 390) over a cream foot, `vm.mapBase` in League Spartan over `vm.mapTerms`. Right, `Upcoming gigs` /
+// `05 of 12` (the count derived, two digits) over a list on `scheme/3/box1` hairlines at all three widths: a row is a 72 date tile (clay, rust,
+// navy, brown, navy by the gig's place in the whole list, so a page turn does not recolour), the venue over `City · time`, and the rust `Sold out`
+// tag on a gig ticked sold out (JP-184's resolver) or the outlined `Tickets` tag on a gig with an address (JP-045). The pager (only past one page,
+// every template's rule) is outside the list on the navy at 1440 (44 squares outlined 2 px in the card cream, `1` and `→` clay in a 2 px
+// `grid/line`) and the list's last cream cell narrow (40 squares, navy outlines, `1` and `→` clay). User calls (2026-12-13): at 1440 a full page's
+// rows stretch to the card's foot (a short page closes with a cream cell); Tickets only with a link; a picked row (live) is ringed 3 px in rust.
+// The inks follow each master: a clay tile's day is `#15263A` at 1440 and `#141414` narrow, a dark tile's white, and `#FBF6EC` at 390.
+const MIDCENTURY_MAP = {
+  desktop: { fw: 1440, top: 96, side: 48.96, h2: 121, area: 505.844, baseT: 28, rowMin: 104.047, tileMin: 62.5, dayT: 30, dayLh: 0.95, venueT: 24, colGap: 18, sq: 44, num: 15 },
+  tablet: { fw: 768, top: 77, side: 26.112, h2: 75, area: 556.469, baseT: 25, baseMin: 27, rowMin: 83.625, tileMin: 59.625, dayT: 26, dayLh: 0.987, venueT: 24, colGap: 18, sq: 40, num: 14 },
+  mobile: { fw: 390, top: 58, side: 24, h2: 48, headPad: 40.516, area: 360, baseT: 23, rowMin: 101.5, tileMin: 57.75, dayT: 24, dayLh: 0.99, venueT: 18, colGap: 10, sq: 40, num: 14 },
+}
+const MC_INK_900 = '#141414'   // `color/neutral/900`: the clay tile's day at 768 and 390; no scheme holds it
+function MidcenturyMap({ s, g }) {
+  const { shown, at0, lit, onPick, win, onPage, onStep } = g
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_MAP[dev]
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const cream = O[2].bg          // #F2EADC: the rows, the card's foot, the narrow pager's cell
+  const card = O[2].box1         // #FBF6EC (`comp/card/bg`): the desktop pager's outlines, the 390 dark tiles' day
+  const navy = O[8].bg           // #1E3348: the row's type, the Tickets tag, the narrow pager's outlines, the rings
+  const line = O[3].box1         // #2B4967 (`scheme/3/box1`): the list's hairlines at all three widths
+  const clay = O[4].bg           // #DDA28C: the eyebrow, the card, the radius tag, the current page and the next square
+  const deep = O[4].tx           // #15263A: type on clay
+  const rust = O[5].bg           // #D2541E: the quarter, Sold out, the picked row's ring
+  const white = O[5].tx          // `scheme/5/text2`: the town, the list's label and count, type on rust, navy and brown
+  const brown = O[6].bg
+  const mono = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+  const spartan = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 700, fontSize: size, lineHeight: lh, letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+  // The tiles by the gig's place in the whole list, and their type (per master, above).
+  const TILES = [clay, rust, navy, brown, navy]
+  const dayInk = (bg) => (bg === clay ? (desk ? deep : MC_INK_900) : dev === 'mobile' ? card : white)
+  const e = s.secEyebrow
+
+  // The eyebrow (the repertoire's, clay on the navy) in a 15 seat that holds when it is emptied.
+  const eyebrow = (
+    <div style={{ minHeight: u(15) }}>
+      {e && (
+        <div style={row(u(10), { alignItems: 'flex-start' })}>
+          <span aria-hidden style={{ flex: 'none', width: u(10), height: u(10), marginTop: u(2.5), background: clay }} />
+          <span style={mono(15, 1, { minWidth: 0, color: clay, overflowWrap: 'anywhere' })}>{e.text}</span>
+        </div>
+      )}
+    </div>
+  )
+  // The town: a container of the head's room whose own size is the frame's, the word fitted to it (`min(1em, 100cqi / ems)`).
+  const h2 = String(s.title || '').trim() ? (
+    <div style={{ containerType: 'inline-size', fontSize: u(P.h2) }}>
+      <h2 style={{
+        margin: 0, color: white, overflowWrap: 'anywhere',
+        ...spartan(s.titleWordEms ? `min(1em, calc(100cqi / ${+(s.titleWordEms * 1.01).toFixed(3)}))` : '1em', 0.88),
+      }}>{s.title}</h2>
+    </div>
+  ) : null
+  // At 390 the column holds the town's em box (0.06em past its 0.88 line at either edge) in 2 of the 14 to the tag, so a short town, which
+  // sets at the full 48, runs past no box; the tag stands where the frame's does.
+  const left = <div style={col(u(18), { flex: '1 1 0', minWidth: 0, ...(P.headPad ? { paddingRight: u(P.headPad), paddingBottom: u(2) } : null) })}>{eyebrow}{h2}</div>
+  const tag = s.mapRadius ? (
+    <span style={mono(15, 'normal', {
+      flex: 'none', alignSelf: desk || dev === 'tablet' ? 'flex-end' : 'flex-start', boxSizing: 'border-box', minHeight: u(44), padding: `0 ${u(16)}`,
+      display: 'inline-flex', alignItems: 'center', background: clay, color: deep, whiteSpace: 'nowrap',
+    })}>{s.mapRadius}</span>
+  ) : null
+  const head = dev === 'mobile'
+    ? <div style={col(u(12), { alignItems: 'stretch' })}>{left}{tag}</div>
+    : <div style={row(u(24), { justifyContent: 'space-between', alignItems: 'flex-end' })}>{left}{tag}</div>
+
+  // The card: the rings in a box 24 in on three sides (the svg's own aspect, centred where the box is taller), over the cream foot.
+  const foot = !!(s.mapBase || s.mapTerms)
+  const rings = (
+    <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0, background: clay }}>
+      <div style={{ flex: '1 0 auto', display: 'flex', flexDirection: 'column', padding: `${u(24)} ${u(24)} 0` }}>
+        <div style={{ flex: '1 0 auto', minHeight: u(P.area), display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+          <McTarget ring={navy} quarter={rust} square={navy} style={{ width: '100%', height: 'auto' }} />
+        </div>
+      </div>
+      {foot && (
+        <div style={col(u(6), { alignItems: 'stretch', flex: 'none', background: cream, padding: `${u(20)} ${u(24)} ${u(19.5)}`, color: navy })}>
+          {!!s.mapBase && <div style={{ paddingTop: u(3), minHeight: P.baseMin ? u(P.baseMin) : undefined, boxSizing: 'border-box' }}><div style={spartan(u(P.baseT), 'normal', { overflowWrap: 'anywhere' })}>{s.mapBase}</div></div>}
+          {!!s.mapTerms && <div style={mono(14, 1.25, { overflowWrap: 'anywhere' })}>{s.mapTerms}</div>}
+        </div>
+      )}
+    </div>
+  )
+
+  // A row: the date tile, the venue over `City · time`, and the rust Sold out tag (a sold-out gig, a linked one too: the row stays its link) or the
+  // outlined Tickets tag (a gig with an address, JP-045). Emptied, `soldLabel` leaves the place bare.
+  const gigRow = (gig, i, from, current) => {
+    const link = extLink(s, gig.url)
+    const Tag = link ? 'a' : 'div'
+    const bg = TILES[(from + i) % TILES.length]
+    const ink = bg === clay ? deep : white
+    const sold = gig.soldOut ? (s.mapWords.soldLabel || null) : null
+    const pill = sold ? (
+      <span style={mono(13, 'normal', { boxSizing: 'border-box', minHeight: u(28), padding: `0 ${u(10)}`, display: 'inline-flex', alignItems: 'center', background: rust, color: white, whiteSpace: 'nowrap' })}>{sold}</span>
+    ) : !gig.soldOut && gig.url ? (
+      <span style={mono(13, 'normal', { boxSizing: 'border-box', minHeight: u(30), padding: `0 ${u(10)}`, display: 'inline-flex', alignItems: 'center', border: `1px solid ${navy}`, color: navy, whiteSpace: 'nowrap' })}>Tickets</span>
+    ) : null
+    return (
+      <Tag key={i} {...link} onClick={current ? onPick(i) : undefined} style={{
+        display: 'grid', gridTemplateColumns: pill ? `${u(72)} minmax(0, 1fr) auto` : `${u(72)} minmax(0, 1fr)`, columnGap: u(P.colGap), alignItems: 'center',
+        boxSizing: 'border-box', minWidth: 0, padding: `${u(12)} ${u(18)} ${u(12)} ${u(12)}`, background: cream, color: navy, textDecoration: 'none',
+        cursor: s.live ? 'pointer' : undefined, boxShadow: current && lit(i) ? `inset 0 0 0 3px ${rust}` : undefined,
+      }}>
+        <span style={{ display: 'flex', flexDirection: 'column', boxSizing: 'border-box', minHeight: u(P.tileMin), padding: `${u(8)} 0`, background: bg, textAlign: 'center' }}>
+          <span style={{ display: 'block', height: u(16.25) }}>
+            <span style={mono(13, 1.25, { display: 'block', position: 'relative', top: u(-2), color: ink, whiteSpace: 'nowrap' })}>{gig.month}</span>
+          </span>
+          <span style={spartan(u(P.dayT), P.dayLh, { display: 'block', color: dayInk(bg) })}>{gig.day}</span>
+        </span>
+        <span style={col(u(6), { alignItems: 'stretch', minWidth: 0 })}>
+          <span style={spartan(u(P.venueT), 1, { paddingTop: u(3), overflowWrap: 'anywhere' })}>{gig.venue}</span>
+          {!!gig.line && <span style={mono(13, 1.25, { overflowWrap: 'anywhere' })}>{gig.line}</span>}
+        </span>
+        {pill}
+      </Tag>
+    )
+  }
+  // One page on the hairlines. Where its box can be taller than its rows (the 1440 list stretched to the card, or a published page held to the
+  // tallest), a full page's rows share the height and a short one is closed with a cream cell, or the line colour would show as a block.
+  const fills = desk || (s.live && win.labels.length > 0)
+  const page = (list, from, current) => {
+    const short = fills && list.length < s.gigPage
+    return (
+      <div style={{
+        display: 'grid', gap: '1px', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0,
+        gridTemplateRows: `repeat(${list.length}, minmax(${u(P.rowMin)}, ${fills && !short ? '1fr' : 'auto'}))${short ? ' 1fr' : ''}`,
+      }}>
+        {list.map((gig, i) => gigRow(gig, i, from, current))}
+        {short && <div aria-hidden style={{ background: cream }} />}
+      </div>
+    )
+  }
+  // The published pager holds the tallest page (JP-172): every page in one cell, the others hidden and out of the pointer's and the reader's way.
+  const pages = Math.ceil(s.gigs.length / s.gigPage)
+  const held = s.live && win.labels.length > 0 ? (
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', flex: '1 1 auto' }}>
+      {Array.from({ length: pages }, (_, p) => {
+        const from = p * s.gigPage
+        const current = from === at0
+        return (
+          <div key={p} aria-hidden={!current || undefined} style={{ gridArea: '1 / 1', display: 'grid', minWidth: 0, visibility: current ? undefined : 'hidden' }}>
+            {page(s.gigs.slice(from, from + s.gigPage), from, current)}
+          </div>
+        )
+      })}
+    </div>
+  ) : null
+
+  // The pager: the repertoire's keyboard recipe in the map's colours.
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: win.labels, active: win.at, onPage, onStep, label: 'Gig pages' })
+  const idle = desk ? card : navy
+  const square = (key, child, { on, keys, edge }) => (
+    <span key={key} {...keys} style={mono(P.num, 'normal', {
+      boxSizing: 'border-box', flex: 'none', width: u(P.sq), height: u(P.sq), display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      border: `${desk || edge ? 2 : 1}px solid ${on ? (desk ? MC_HAIR : clay) : idle}`, background: on ? clay : 'transparent', color: on ? deep : desk ? white : navy,
+      cursor: keys ? 'pointer' : undefined, whiteSpace: 'nowrap',
+    })}>{child}</span>
+  )
+  const pager = win.labels.length > 0 ? (
+    <div {...group} style={row(0, { justifyContent: 'space-between', ...(s.live && { '--hvRing': desk ? white : navy }) })}>
+      {square('prev', <McArrow dir="left" stroke={desk ? white : navy} style={{ width: u(16), height: u(12) }} />, { keys: stepKeys(-1), edge: true })}
+      <div style={row(u(6))}>
+        {win.labels.map((p, i) => square(keyOf(p, i), p, { on: i === win.at, keys: pageKeys(p, i === win.at) }))}
+      </div>
+      {square('next', <McArrow stroke={deep} style={{ width: u(16), height: u(12) }} />, { on: true, keys: stepKeys(1), edge: true })}
+    </div>
+  ) : null
+
+  const two = (n) => String(n).padStart(2, '0')
+  const list = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', padding: '1px', background: line, minWidth: 0, ...(desk ? { flex: '1 1 auto' } : null) }}>
+      {shown.length > 0 ? (held ?? <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', flex: '1 1 auto' }}>{page(shown, at0, true)}</div>) : (
+        <div style={mono(15, 1.25, { flex: desk ? '1 1 auto' : undefined, background: cream, padding: `${u(24)} ${u(18)}`, color: navy })}>No upcoming gigs.</div>
+      )}
+      {!desk && pager && <div style={{ background: cream, padding: `${u(12)} ${u(18)} ${u(12)} ${u(12)}` }}>{pager}</div>}
+    </div>
+  )
+  const panel = (
+    <div style={col(u(12), { alignItems: 'stretch', minWidth: 0 })}>
+      {/* The count goes with an emptied label (the field's hint: neither is drawn). */}
+      {!!s.mapListLabel && (
+        <div style={row(u(12), { justifyContent: 'space-between', alignItems: 'flex-start', ...mono(16, 1.25, { color: white }) })}>
+          <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.mapListLabel}</span>
+          {shown.length > 0 && <span style={{ flex: 'none', whiteSpace: 'nowrap' }}>{`${two(shown.length)} of ${two(s.gigs.length)}`}</span>}
+        </div>
+      )}
+      {list}
+      {desk && pager && <div style={{ paddingTop: u(8) }}>{pager}</div>}
+    </div>
+  )
+
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', color: white }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)}` }}>
+        <div style={col(u(32), { alignItems: 'stretch' })}>
+          {head}
+          <div style={desk ? { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', columnGap: u(32), alignItems: 'stretch' } : col(u(32), { alignItems: 'stretch' })}>
+            {rings}
+            {panel}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function EventsMap({ s }) {
   // The page of gigs, and the gig the visitor has picked out on the map. Both
   // are inert on the editor canvas, where the section is a picture of a website
@@ -28584,6 +28801,15 @@ function EventsMap({ s }) {
     // (`at0`) so a date tile keeps its colour as the pager turns.
     // Headliner's (1:4955 · 1:15726 · 1:16776) is a block of its own too, handed the same seam; the date tiles' fills follow the gig's place in the whole list.
     // Backline's (1:6137 · 1:17928 · 1:19264) is a block of its own as well, handed the same seam; the tickets' turns follow the gig's place in the whole list.
+    // Midcentury's (208:36167 · 208:40051 · 208:42166) is a block of its own as well, handed the same seam and `at0`; the date tiles' fills follow the
+    // gig's place in the whole list.
+    if (s.limeTree && s.midcentury) {
+      return <MidcenturyMap s={s} g={{
+        shown, at0: pg * perPage, lit, onPick, win: pageWindow(pages, pg, true),
+        onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
+        onStep: s.live ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir))) : undefined,
+      }} />
+    }
     if (s.limeTree && s.backline) {
       return <BacklineMap s={s} g={{
         shown, at0: pg * perPage, lit, onPick, win: pageWindow(pages, pg, true),

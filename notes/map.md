@@ -515,6 +515,40 @@ Layout 1 alone. Three fields, uncased, each not drawn when emptied (`MAP_BACKLIN
 
 **Editing.** `stampTail` and `dotLabel` are svg text: two `INLINE_OFF` rows, and both are in `STAMP_KEYS`, so the panel's focus box looks for them inside an svg alone (a typed `man` would otherwise box the heading). `fieldRect` boxes a node in a **non-square** svg as itself, so `mcr` gets its own box, not a square the width of the rings; every seal's viewBox is square. `soldLabel` is an ordinary slot.
 
+## Midcentury · layout 1 (plans/midcentury/layout-1.md, section 6, 2026-12-13)
+
+Frames `208:36167` · `208:40051` · `208:42166` (985.3 / 1509.2 / 1395 tall). An **own tree**, `MidcenturyMap` (`EncoreSection.jsx`, before `EventsMap`), dispatched in `EventsMap`'s `if (s.limeTree)` after the seam, ahead of Backline's,
+handed the same `g` (`shown`, `at0`, `lit`, `onPick`, `win` = `pageWindow(pages, pg, true)`, `onPage` / `onStep` only while `s.live`). The bio's stage: `MIDCENTURY_MAP` per width (the frame's px verbatim, `u()` in cqw of the root, which is the
+`inline-size` stage, `content-box`, padded by `s.surplus`), `vm.pad` `0px` and `vm.titleWordEms` (`spartanEms` of the widest word, upper-cased, plus 0.005em a letter), both extended to `map` in `EncoreBuilder.jsx`. **A navy band** (Scheme 8, the
+wrapper's ground), 96 / 77 / 58 top and bottom, 48.96 / 26.112 / 24 a side.
+
+- **The head**: the clay `■ Shows / coverage` eyebrow (`eyebrow`, `EYEBROWS.Midcentury.map`, the repertoire's 15 seat that holds when emptied) over the town (`s.title`, the shared `heading`, seeded by `mapHeadingSeed` off the map's own place,
+  not the header's Location), League Spartan Bold 121 / 75 / 48, lh .88, upper-cased, **white** (`scheme/5/text2`, `s.onScheme[5].tx`, not `s.tx`), one word to a line fitted to its widest in the room the tag leaves (an inline-size box, `min(1em,
+  100cqi / ems)`). The clay `120 mile radius` tag (`vm.mapRadius`, Space Mono 15, 44 tall) stands at the head's foot right at 1440 and 768 and under the town at 390 (14 below it; 2 of those are the column's padding, which holds the town's em box, so
+  a one-letter town at the full 48 runs past no box). The tag drops when `vm.mapRadius` is empty.
+- **The rings card** (clay, `s.onScheme[4].bg`): `McTarget` in a box 24 in on three sides, the svg at `width: 100%`, aspect 1.2 at every width (607.02 × 505.84 / 667.78 × 556.47 / 294 × 245, centred in a 360 minimum at 390), the strokes scaling with
+  the box as the frames' do. **Its dashed rings are the exported path's**: 52 and 108 dashes, each 0.43 of its pitch, one centred on three o'clock (`pathLength` and a dasharray), so they close on the circle; session 0's fixed `6.07 8.09` left
+  a seam at three o'clock. No `RealMap`, no tiles, no request (Lattice's, Paperback's, Headliner's and Backline's call). Under it a cream foot (`s.onScheme[2].bg`): `vm.mapBase` (League Spartan 28 / 25 / 23) over `vm.mapTerms` (Space Mono 14),
+  navy; each drops when emptied, and the foot with both.
+- **The list**: `Upcoming gigs` (`vm.mapListLabel`) and the count `05 of 12` (derived: `shown` of `gigs`, two digits, never typed), Space Mono 16 white (an emptied label drops the count with it, the field's hint), over a list on **`scheme/3/box1` `#2B4967` hairlines at all three widths** (1 px gap and
+  padding, cream rows). A row is a grid `72 · 1fr · auto` (column gap 18, 10 at 390), 104.05 / 83.63 / 101.5 at least: **the date tile** (72 wide, 62.5 / 59.63 / 57.75 at least; month Space Mono 13 in a 16.25 seat, day League Spartan 30 / 26 / 24),
+  **filled clay, rust, navy, brown, navy by the gig's place in the whole list** (`(at0 + i) % 5`), so a page turn does not recolour; the venue (League Spartan 24 / 24 / 18, navy, upper-cased) over `vm.gigs[].line` (Space Mono 13); right, the rust
+  `Sold out` tag on a gig ticked sold out (`soldLabel`, JP-184's resolver; Midcentury joins `SELLS_OUT`) or **the outlined `Tickets` tag on a gig with an address alone** (JP-045, user call 2026-12-13: the frame draws it on four of five
+  rows). **Inks per master**: a clay tile's month and day `#15263A` at 1440, its day `#141414` (`color/neutral/900`, a named literal) at 768 and 390; a dark tile's white, its day `#FBF6EC` at 390. The rows are `<a target=_blank rel=noopener>` while
+  they have an address and `s.live`.
+- **Stretch to the card** (user call, 2026-12-13): at 1440 the list's rows share the height down to the card's foot (the 2026-11-12 *two cards one size*), so the seeded five meet the card; with a pager the rows are the frame's 104.05 and the pager
+  stands below. Narrow, the rows hold their own heights. **A short page closes with a cream cell** wherever its box can be taller than its rows (1440, and a published held stack), or the line colour would show as a block. **The lit row** (live
+  only, the pairing) is ringed 3 px inside in rust (user call, 2026-12-13; section 4's gallery ring): the frame draws none. No gigs draws *No upcoming gigs.* in a cream cell.
+- **The pager** draws only past one page (every template's rule) and is the repertoire's recipe (`pagerKeyboard`, the seam's `onPage` / `onStep`, `--hvRing` while live) in the map's colours. **At 1440 it is outside the list, on the navy**, 8 under it:
+  44 squares, the prev and the numbers outlined 2 px in the card cream (`s.onScheme[2].box1`), white numerals and arrow, `1` and `→` clay with a 2 px `grid/line` (`MC_HAIR`) border and `#15263A` type; ringed white. **At 768 and 390 it is the list's
+  last cream cell** (12 / 18 / 12 / 12 in): 40 squares, the prev outlined 2 px navy, the numbers 1 px navy, `1` and `→` clay on a clay border; ringed navy. Number squares are fixed (Space Mono 15 / 14), `space-between` across the row.
+- **The published pager holds the tallest page** (JP-172): with `s.live` and a pager every page lies in one grid cell, the others hidden and `aria-hidden`. **The stack is the map's own, not `heldPages`**: that helper aligns its pages to the start, and a
+  short page has to stretch to the tallest so its cream cell closes the hairline ground (Backline's inline stack, the same shape).
+- **Caps** (`limits.mjs map --themes=9 --designs=0`, the city and time with `--extra-lines=gigs.city,gigs.time`; `--check` with the venue's too, 0 failing; `--seeds` 0 over): `heading` 11 (17 / 12 / 11), `eyebrow` 32, `listLabel` 27,
+  `soldLabel` 29, `base` 23, `terms` 36 (the seed's own length at 500 miles), `gigs.venue` 22 (beside the Sold out tag at 390, two lines), `city` 24 and `time` 18 (their shared line allowed a second), `month` 9, `day` 4. Layouts 2–4 of every
+  touched spec are what `specAt` read before, written out (Headliner's `heading` and `venue`, `'*'` for the rest). **No `IDENTITY_CHARS.map` row**: layout 1 prints none of the header's keys (the town is the map's own place; `who.*` unseen), and
+  `'*'`'s `[null, 17]` already gives design 0 nothing.
+
 ## Inline editing — a pair line repeated past the pager (JP-173, 2026-11-26)
 
 A gig row's `City · Time` line opened nothing, city and time both, when a row **past the pager** printed the same line as a drawn one. The ticket blamed the city matching the map's town; that is not the cause. The seeded five gigs are one page and every row opens. Renaming the city "fixed" a row only because it made its line unique, and `Lake District` opened for the same reason. The tester's list was longer than the seed (`05 OF 12`).
@@ -542,4 +576,4 @@ Found while checking `pageWindow`'s other callers for the repertoire's pager fix
 
 ## The pager by keyboard (repertoire keyboard ticket, 2026-12-07)
 
-Every events-map pager drawn by `Pager` is keyboard-operable when live, with the repertoire's names and ring ([repertoire.md](./repertoire.md), *Keyboard*). Layout 1 passes `ring: G.onPanel` (not under Editorial, whose default reads better) and layout 3 its ground's ink, where the default ring did not read. Lattice's, Paperback's, Headliner's and Backline's own layout-1 **map** pagers are still spans (their repertoire pagers are not).
+Every events-map pager drawn by `Pager` is keyboard-operable when live, with the repertoire's names and ring ([repertoire.md](./repertoire.md), *Keyboard*). Layout 1 passes `ring: G.onPanel` (not under Editorial, whose default reads better) and layout 3 its ground's ink, where the default ring did not read. Lattice's, Paperback's, Headliner's and Backline's own layout-1 **map** pagers are still spans (their repertoire pagers are not). Midcentury's (section 6, 2026-12-13) is not: it takes `pagerKeyboard` with the seam's `onPage` / `onStep`, ringed white on the 1440 navy and navy in the narrow cream cell.

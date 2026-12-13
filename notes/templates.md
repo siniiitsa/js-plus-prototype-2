@@ -1395,3 +1395,16 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
   colour. Any later list on hairlines (the map's gigs, pricing's features) needs the same.
 - **A row title that shrinks a single word** is an inline-size container whose own font-size is the row size (read against the stage), with
   `min(1em, calc(100cqi / ems))` on the span; `vm.songs[].ems` is `spartanEms` of the widest word, upper-cased, plus 0.005em a letter.
+
+### Midcentury · layout 1 · The map (section 6, 2026-12-13)
+
+- **`MidcenturyMap`, an own tree**, dispatched in `EventsMap`'s `if (s.limeTree)` after the seam (ahead of Backline's), handed the seam's `g`
+  (`at0` for the tiles' colours): the bio's stage, **a navy band** (Scheme 8), the town white (`s.onScheme[5].tx`), not `s.tx`. The full record
+  is `notes/map.md`, *Midcentury · layout 1*.
+- **`McTarget`'s dashed rings are the exported path's**: 52 and 108 dashes of 0.43 of the pitch, one centred on three o'clock, drawn with
+  `pathLength` and a dasharray so they close on the circle (session 0's `6.07 8.09` left a seam). The target is sized by `style` (`width:
+  100%`, `height: auto`); its aspect is 1.2 at every width.
+- **The list's hairlines are `scheme/3/box1` at every width**, not `MC_HAIR` (the map stands on navy). **A pager can change seat per master**:
+  outside the list on the navy at 1440 (cream outlines, a white ring), the list's last cream cell narrow (navy outlines, a navy ring).
+- **The em box of League Spartan at line-height .88** runs 0.06em past its line at either edge: a box that ends at a fitted head's line
+  (the map's 390 head column) gives it 2 px of padding out of the gap below, or `limits.mjs` reads a short head as running past the box.

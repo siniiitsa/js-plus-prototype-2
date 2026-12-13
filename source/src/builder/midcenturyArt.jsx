@@ -98,8 +98,10 @@ export function McDots({ cols = 4, rows = 4, pitch = 33.375, d = 11.215, fill = 
 }
 
 /** The map's target in its own 607.02 x 505.84 box (scale it by `width`): rings of radius 60.70, 121.40, 182.10 and 242.81
- *  about the centre, stroke 2, the second and fourth dashed 6.07 / 8.09 (the frame's `dashPattern`); the rust quarter of radius 242.81 in the top-right quadrant; the crosshair at 1; the centre
- *  square 24.28. `ring` / `quarter` / `square` are the colours. */
+ *  about the centre, stroke 2, the second and fourth dashed; the rust quarter of radius 242.81 in the top-right quadrant; the crosshair at 1; the centre
+ *  square 24.28. `ring` / `quarter` / `square` are the colours. The dashes are the exported path's (section 6, 208:36183): 52 and 108 of them, each
+ *  0.43 of its pitch and one centred on three o'clock, so they close on each circle (a fixed 6.07 / 8.09 left a seam at three o'clock). The frames
+ *  draw the target at aspect 1.2 at all three widths, so `style` sizes it (`width: 100%`, `height: auto`) and the strokes scale with the box. */
 export function McTarget({ width = 607.02, ring = NAVY, quarter = RUST, square = NAVY, ringW = 2, lineW = 1, style, ...rest }) {
   const W = 607.02
   const H = 505.84
@@ -111,7 +113,7 @@ export function McTarget({ width = 607.02, ring = NAVY, quarter = RUST, square =
     <svg width={width} height={(width * H) / W} viewBox={`0 0 ${W} ${H}`} style={{ display: 'block', overflow: 'visible', ...style }} aria-hidden {...rest}>
       <path d={`M${cx} ${cy}V${cy - R}A${R} ${R} 0 0 1 ${cx + R} ${cy}Z`} fill={quarter} />
       <g fill="none" stroke={ring} strokeWidth={ringW}>
-        {[1, 2, 3, 4].map((k) => <circle key={k} cx={cx} cy={cy} r={(R * k) / 4} strokeDasharray={k % 2 ? undefined : '6.07 8.09'} />)}
+        {[1, 2, 3, 4].map((k) => <circle key={k} cx={cx} cy={cy} r={(R * k) / 4} {...(k % 2 ? null : { pathLength: k === 2 ? 52 : 108, strokeDasharray: '0.43 0.57', strokeDashoffset: 0.215 })} />)}
       </g>
       <path d={`M0 ${cy}H${W}M${cx} 0V${H}`} stroke={ring} strokeWidth={lineW} fill="none" />
       <rect x={cx - s / 2} y={cy - s / 2} width={s} height={s} fill={square} />
