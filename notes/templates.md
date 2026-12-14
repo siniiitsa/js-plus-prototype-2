@@ -1448,3 +1448,13 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
 - **The user's calls** (2026-12-14): **a refused box turns navy** (ring and a 1 px inset; the prompt navy too); **the chips take the keyboard
   live** (pricing's tabs' `pressable` recipe, `aria-pressed`, `--hvRing` navy); **placeholders at the global .45**.
 - **Seeds**: Midcentury joins `formFieldsSeed`'s Backline / Headliner arm (`DD / MM / YYYY`, `Approx.`); everything else was already the frame's words.
+
+### Midcentury · layout 1 · The testimonials (section 10, 2026-12-14)
+
+- **`MidcenturyTestimonials`, an own tree**, dispatched in `Testimonials` after the seam (ahead of Backline's), handed `{ q, at, paging, step }`: the bio's stage on
+  **a navy band** (Scheme 8), the content centred in a 730 floor padded 96 / 77 / 58. The full record is `notes/testimonials.md`, *Midcentury · layout 1*.
+- **The quote is white** (`scheme/5/text2`), its last word clay and the punctuation after it white (the trailing run split off first, then the last word: the
+  form's head's cut, widened to closing marks). Fitted to its widest word (`vm.quotes[].wordEms`, `spartanEms`).
+- **Each master's inks**: Previous outlined `#FBF6EC` at 1440 and white narrow, Next clay with a `grid/line` border at 1440 and clay narrow; the tags rust / white and
+  clay / navy. **The stripe follows each master** (`McStripe`'s first caller): one row at 1440, two rows of halves at 768, none at 390, through the surplus.
+- **The squares are mouse only** and **the published figure holds the tallest review** (user calls, 2026-12-14; Backline's held stack).

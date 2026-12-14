@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -33521,6 +33521,134 @@ function BacklineTestimonials({ s, g }) {
   )
 }
 
+// Midcentury · layout 1 · the testimonials (plans/midcentury/layout-1.md, section 10; frames 208:36656 · 208:40519 · 208:42631, 730 tall at every width).
+// A tree of its own, dispatched in `Testimonials` after the seam (ahead of Backline's), handed `{ q, at, paging, step }`: the arrows wrap at both ends and
+// are not drawn at one review, the seam's rules. The bio's stage: the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0) on
+// the navy band (Scheme 8), whose 730 is a floor padded 96 / 77 / 58 with the content centred in it, so a long review grows the section.
+// The figure, a column on a 28 gap: the `when` line (a 10 clay square 10 before Space Mono 15 in clay), the quote (League Spartan 78 / 48 / 38 at .92,
+// upper-cased, white `scheme/5/text2`, its last word clay and the punctuation after it white, fitted to its widest word) and the two square tags (`who`
+// rust under white, `role` clay under navy), all centred. At 1440 a fixed 1000 centred between two 48 tracks on a 40 gap, at 768 the track's width; at
+// 390 the column, the squares a centred pair 12 apart and 20 under it. The tracks are held at one review, so the figure keeps its seat.
+// The squares (mouse only, user call, 2026-12-14, as every template's): Previous outlined 2 px (`comp/card/bg` at 1440, white narrow) round a white
+// arrow, Next filled clay (its border `grid/line` at 1440, clay narrow) round a `#15263A` one. The four-colour stripe at the band's foot, through the
+// surplus: one row at 1440 (navy 480, clay 240, rust 600, pale blue 120 of 1440), two rows of two halves at 768, none at 390.
+// Paging is steady on the published page (user call, 2026-12-14, Backline's way): every review stands in one grid cell, the others hidden, so the
+// figure is the tallest review's height and the squares never move. The canvas draws the one review.
+const MIDCENTURY_TESTI = {
+  desktop: { fw: 1440, pad: 96, side: 48.96, figW: 1000, quote: 78 },
+  tablet: { fw: 768, pad: 77, side: 26.112, quote: 48 },
+  mobile: { fw: 390, pad: 58, side: 24, quote: 38 },
+}
+function MidcenturyTestimonials({ s, g }) {
+  const { q, at, paging, step } = g
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_TESTI[dev]
+  const desk = dev === 'desktop'
+  const mob = dev === 'mobile'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg           // #1E3348: the band, the stripe's first bar, the role tag's type
+  const clay = O[4].bg           // #DDA28C: the `when` line, the quote's last word, the role tag, the next square
+  const deep = O[4].tx           // #15263A: the next square's arrow
+  const rust = O[5].bg           // #D2541E: the name tag, the stripe
+  const white = O[5].tx          // `scheme/5/text2`: the quote, the name tag's type, the previous square's arrow
+  const blue = O[7].bg           // #A7BFCB: the stripe's last bar
+  const prevLine = desk ? O[2].box1 : white   // `comp/card/bg` #FBF6EC at 1440, white narrow (each master's)
+  const nextLine = desk ? MC_HAIR : clay       // `grid/line` at 1440, clay narrow
+  const mono = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+
+  const tag = (text, bg, fg, key) => (
+    <span key={key} style={mono(13, 'normal', {
+      boxSizing: 'border-box', minHeight: u(28), maxWidth: '100%', minWidth: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      padding: `0 ${u(10)}`, background: bg, color: fg, textAlign: 'center', overflowWrap: 'anywhere',
+    })}>{text}</span>
+  )
+
+  // One review. The quote's last word is clay and the punctuation (or closing mark) after it white, as the frames colour `encore.`; a one-word quote is
+  // all clay. The trailing run of punctuation and closing marks comes off first, so a detached `!` leaves the word before it clay. The paragraph's text
+  // is the stored copy to the letter, which is what the inline editor matches.
+  const review = (r) => {
+    const text = String(r.quote ?? '')
+    const [, body, stop] = text.match(/^(.*?)([.!?…,;:"'”’»)\s]*)$/s)
+    const cut = body.search(/\s\S+$/)
+    const lead = cut < 0 ? '' : body.slice(0, cut + 1)
+    const word = cut < 0 ? body : body.slice(cut + 1)
+    return (
+      <div style={col(u(28), { alignItems: 'center', minWidth: 0 })}>
+        {!!r.when && (
+          <div style={row(u(10), { alignItems: 'flex-start', justifyContent: 'center', maxWidth: '100%', minWidth: 0 })}>
+            <span aria-hidden style={{ flex: 'none', width: u(10), height: u(10), marginTop: u(2.5), background: clay }} />
+            <span style={mono(15, 1, { minWidth: 0, color: clay, textAlign: 'center', overflowWrap: 'anywhere' })}>{r.when}</span>
+          </div>
+        )}
+        {!!text && (
+          // Fitted to its widest word (`wordEms`, League Spartan's table upper-cased, +0.005em a letter) against the figure's width, so a long word
+          // sets the type down instead of breaking.
+          <div style={{ containerType: 'inline-size', alignSelf: 'stretch', minWidth: 0, fontSize: u(P.quote) }}>
+            <p style={{
+              margin: 0, fontFamily: s.display, fontWeight: 700, lineHeight: 0.92, letterSpacing: '0.005em', textTransform: 'uppercase', textAlign: 'center',
+              color: white, overflowWrap: 'break-word', fontSize: r.wordEms ? `min(1em, calc(100cqi / ${r.wordEms}))` : '1em',
+            }}>{lead}{!!word && <span style={{ color: clay }}>{word}</span>}{stop}</p>
+          </div>
+        )}
+        {(!!r.who || !!r.role) && (
+          <div style={row(u(8), { flexWrap: 'wrap', rowGap: u(8), justifyContent: 'center', alignSelf: 'stretch', minWidth: 0 })}>
+            {!!r.who && tag(r.who, rust, white, 0)}
+            {!!r.role && tag(r.role, clay, navy, 1)}
+          </div>
+        )}
+      </div>
+    )
+  }
+  const empty = <span style={mono(15, 1, { display: 'block', color: clay, textAlign: 'center' })}>No reviews yet.</span>
+  const body = !q ? empty : s.live && paging ? (
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignItems: 'center' }}>
+      {s.quotes.map((r, i) => (
+        <div key={i} aria-hidden={i !== at || undefined} style={{ gridArea: '1 / 1', minWidth: 0, visibility: i === at ? undefined : 'hidden' }}>{review(r)}</div>
+      ))}
+    </div>
+  ) : review(q)
+  const figure = <div style={{ minWidth: 0, ...(desk ? { width: '100%', maxWidth: u(P.figW), justifySelf: 'center' } : null) }}>{body}</div>
+
+  const square = (back, onClick) => (
+    <span aria-hidden onClick={onClick} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(48), height: u(48), boxSizing: 'border-box',
+      border: `2px solid ${back ? prevLine : nextLine}`, background: back ? 'transparent' : clay, cursor: onClick ? 'pointer' : undefined,
+    }}><McArrow dir={back ? 'left' : 'right'} stroke={back ? white : deep} style={{ width: u(16), height: u(12) }} /></span>
+  )
+  const prev = paging ? square(true, step(-1)) : null
+  const next = paging ? square(false, step(1)) : null
+
+  const stripe = desk ? (
+    <McStripe height={u(14)} parts={[[navy, 480], [clay, 240], [rust, 600], [blue, 120]]} />
+  ) : (
+    <>
+      <McStripe height={u(7)} parts={[[navy, 1], [clay, 1]]} />
+      <McStripe height={u(7)} parts={[[rust, 1], [blue, 1]]} />
+    </>
+  )
+
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', ...WRAP_LONG }}>
+      <div style={{ boxSizing: 'border-box', minHeight: u(730), padding: `${u(P.pad)} ${u(P.side)}`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        {mob ? (
+          <div style={col(u(20), { minWidth: 0 })}>
+            {figure}
+            {paging && <div style={row(u(12), { justifyContent: 'center' })}>{prev}{next}</div>}
+          </div>
+        ) : (
+          <div style={{ display: 'grid', alignItems: 'center', columnGap: u(40), minWidth: 0, gridTemplateColumns: `${u(48)} minmax(0, 1fr) ${u(48)}` }}>
+            <span style={{ display: 'flex' }}>{prev}</span>
+            {figure}
+            <span style={{ display: 'flex' }}>{next}</span>
+          </div>
+        )}
+      </div>
+      {!mob && <div aria-hidden style={{ position: 'absolute', left: 0, right: 0, bottom: 0 }}>{stripe}</div>}
+    </div>
+  )
+}
+
 // v0 — Testimonials layout 1 · Stacked tag card (§10.2 reference design): one
 // cream quote card standing on two rotated, ink-outlined coloured cards, with
 // the pager arrows thrown out to the page's own gutters.
@@ -33589,6 +33717,8 @@ function Testimonials({ s }) {
     // Paperback's layout-1 testimonials are a block of their own too (PaperbackTestimonials), after the seam, the same hand-over.
     // Headliner's is a stage of its own too (HeadlinerTestimonials), after the seam, the same hand-over.
     // Backline's too (BacklineTestimonials), which takes `at` besides: its published card stacks every review and shows that one.
+    // Midcentury's too (MidcenturyTestimonials), with `at`: its published figure stacks every review and shows that one, Backline's way.
+    if (s.limeTree && s.midcentury) return <MidcenturyTestimonials s={s} g={{ q, at, paging, step }} />
     if (s.limeTree && s.backline) return <BacklineTestimonials s={s} g={{ q, at, paging, step }} />
     if (s.limeTree && s.headliner) return <HeadlinerTestimonials s={s} g={{ q, paging, step }} />
     if (s.limeTree && s.paperback) return <PaperbackTestimonials s={s} g={{ q, paging, step }} />

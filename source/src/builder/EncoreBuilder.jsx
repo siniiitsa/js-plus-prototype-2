@@ -699,8 +699,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing. The media (208:35847 · 208:39726 · 208:41840)
   // joined it in section 3, the gallery (208:35970 · 208:39850 · 208:41964) in section 4, the repertoire in section 5 and the map
   // (208:36167 · 208:40051 · 208:42166) in section 6, the pricing (208:36282 · 208:40167 · 208:42282) in section 7 and the calendar
-  // (208:36416 · 208:40304 · 208:42419) in section 8 and the form (208:36578 · 208:40443 · 208:42551) in section 9.
-  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form') && T.name === 'Midcentury') vm.pad = '0px'
+  // (208:36416 · 208:40304 · 208:42419) in section 8, the form (208:36578 · 208:40443 · 208:42551) in section 9 and the testimonials
+  // (208:36656 · 208:40519 · 208:42631) in section 10.
+  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -2679,6 +2680,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         // Backline's layout-1 quote is TT2020 at the frames' -0.045em, monospaced, so its widest word is a character count (`ttEms`).
         : T.name === 'Backline' && d === 0
         ? +Math.max(0, ...quote.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
+        // Midcentury's layout-1 quote is League Spartan Bold upper-cased by CSS and tracked +0.5 %, fitted to its widest word against the figure
+        // (1000 / 539.8 / 342): the bio's `titleWordEms` rule, per row.
+        : T.name === 'Midcentury' && d === 0
+        ? +Math.max(0, ...quote.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
         : undefined,
       who,
       role,

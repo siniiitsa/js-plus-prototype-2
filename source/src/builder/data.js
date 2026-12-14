@@ -3590,11 +3590,14 @@ export const QUOTES_PAPERBACK = QUOTES_BACKLINE
 export const QUOTES_LATTICE = QUOTES_BACKLINE
 // Headliner's layout 1 sets no marks at all (JP-212, 1:5463): the frame's big maroon `“` is the quote's mark.
 export const QUOTES_HEADLINER = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"|"$/g, '') }))
+// Midcentury's layout 1 sets no marks either (section 10, 208:36667): the frame prints the first review bare, `…the last encore.`
+export const QUOTES_MIDCENTURY = QUOTES_HEADLINER
 // The reviews an absent `quotes` key stands for, `tiersSeed`'s shape: sectionVm and
 // the panel's seed both call it.
 export const quotesSeed = (themeName, d) => (
   d !== 0 ? QUOTES : themeName === 'Backline' ? QUOTES_BACKLINE : themeName === 'Paperback' ? QUOTES_PAPERBACK
-    : themeName === 'Headliner' ? QUOTES_HEADLINER : themeName === 'Lattice' ? QUOTES_LATTICE : QUOTES)
+    : themeName === 'Headliner' ? QUOTES_HEADLINER : themeName === 'Lattice' ? QUOTES_LATTICE
+      : themeName === 'Midcentury' ? QUOTES_MIDCENTURY : QUOTES)
 // What `blankRow()` asks of a QuotesField row (the JP-051 sweep).
 export const QUOTE_KEYS = ['quote', 'who', 'role', 'when']
 
@@ -5893,14 +5896,17 @@ export const FIELDS = {
         // Backline layout 1 measured 2026-11-25 (limits.mjs testimonials --themes=8 --designs=0 --upright): `who` 40 (122 / 67 / 40), `role` 40 (131 / 67 / 40) and `when` 40 (125 / 65 / 40): each prints once and
         // wraps inside its own pill or line, and 40 is the 390 one-line limit. The round stamp's rings are printed under the copy (`data-underprint`), so a pill crossing them is no collision; the score inside them is.
         // `quote` held to the shared 190 (measured open at 400: the card grows). Layouts 2-4 are placeholders: their numbers are the ones Backline resolved to before this row.
-        who: { Backline: [40, 32, 15, 27], Retro: [28, 48, 25, 27], Lime: [39, 45, 20, 27], Grunge: [28, 50, 25, 27],
+        // Midcentury layout 1 measured 2026-12-14 (limits.mjs testimonials --themes=9 --designs=0): `who` and `role` 42 (129 / 68 / 42 each: each prints
+        // once, on its square tag, and 42 is the 390 one-line limit), `when` 36 (112 / 59 / 36, one line), `quote` held to the shared 190 (measured open at
+        // 400: the band grows past its 730). Layouts 2-4 as `specAt` resolved them before (Headliner's `who`, `'*'`'s `role`, `when` and `quote`).
+        who: { Midcentury: [42, 50, 25, 27], Backline: [40, 32, 15, 27], Retro: [28, 48, 25, 27], Lime: [39, 45, 20, 27], Grunge: [28, 50, 25, 27],
           Editorial: [17, 27, 13, 27], Pop: [18, 32, 15, 27], Lattice: [35, 32, 15, 27],
           Paperback: [45, 31, 13, 23], Headliner: [54, 50, 25, 27] },
         quote: { Lime: [66, 190, 190, 190], Grunge: [68, 190, 190, 190], Editorial: [66, 190, 190, 190],
-          Lattice: [190, 190, 190, 190], Paperback: [170, 190, 190, 190], Headliner: [190, 190, 190, 190], '*': [190, 190, 190, 190] },
+          Lattice: [190, 190, 190, 190], Paperback: [170, 190, 190, 190], Headliner: [190, 190, 190, 190], Midcentury: [190, 190, 190, 190], '*': [190, 190, 190, 190] },
         role: { Backline: [40, 48, 26, 29], Retro: [28, 48, 26, 29], Lime: [45, 48, 26, 27], Grunge: [28, 48, 26, 29], Lattice: [35, 48, 26, 29],
-          Paperback: [45, 46, 26, 28], Headliner: [54, 48, 26, 29], '*': [26, 48, 26, 29] },
-        when: { Backline: [40], Retro: [30], Pop: [30], Lattice: [21], Paperback: [31], Headliner: [47], '*': [46] },
+          Paperback: [45, 46, 26, 28], Headliner: [54, 48, 26, 29], Midcentury: [42, 48, 26, 29], '*': [26, 48, 26, 29] },
+        when: { Backline: [40], Retro: [30], Pop: [30], Lattice: [21], Paperback: [31], Headliner: [47], Midcentury: [36], '*': [46] },
       },
       hint: 'Each row is one review. Layouts 1, 2 and 4 page through them; layout 3 '
           + 'gives each one a card on its wall, and a row with no name or role '

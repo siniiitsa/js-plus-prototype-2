@@ -322,3 +322,38 @@ Explicit `Lattice` rows: `quotes.who` **35** and `quotes.role` **35** (77 / 63 /
 - **The head** is `BACKLINE_TEARS.testimonials`, **the repertoire's contour rotated 895** (`rotateTear`; r .9977 against the desktop master's raster, mean +0.01, sd 0.50). No new path and no bias.
 - **Caps** (`limits.mjs testimonials --themes=8 --designs=0 --upright`, then `--check` and `--seeds`: 0 failing, 0 over): `who` **40** (122 / 67 / 40), `role` **40** (131 / 67 / 40), `when` **40** (125 / 65 / 40), each the 390 one-line limit; `quote` the shared **190** (open at 400); since JP-188's narrower pill row `who` and `role` hold their 40 on **two lines** at 390 (re-measured with `--extra-lines=testimonials.quotes.who,testimonials.quotes.role,quotes.who,quotes.role`: 48 each, one line only 26), so use that flag; `ringLead` **10** and `ringTail` **12** (prose's room on each arc); `rating` **4** (walked at 10 px: `4.95`, `9.99`, `10.0`, `Five` and `100%` clear the inner ring at three widths, as does `4.9…`, what a longer value typed at layout 3 clamps to; four wide letters such as `WWWW` cross it; the probe allows 14 because it does not read the ring). Layouts 2–4 resolve as before. `limits.mjs` gained one rule: a mark carrying `data-underprint` (the rings and stars, on a `<g>` of their own since JP-188) is no collision, and its hit test passes over it; the phrases and the score are text and still count, a phrase's letters being met by their glyphs and not the arc's box.
 - **Ledgers**: two `INLINE_OFF` rows since JP-188, `Backline.0.testimonials.ringLead` and `ringTail` (none before it). No photo slot.
+
+## Midcentury · layout 1 (plans/midcentury/layout-1.md, section 10, 2026-12-14)
+
+`MidcenturyTestimonials` (`EncoreSection.jsx`, just before `Testimonials`), an own tree dispatched in `Testimonials` on `s.limeTree && s.midcentury` **after** the seam,
+ahead of Backline's line. Frames `208:36656` · `208:40519` · `208:42631`, all 730 tall. `cur`, `at`, `q`, `paging` and `step` are the seam's, handed over in `g`, so the
+published squares wrap at both ends and are not drawn at one review, as before. Layouts 2–4 are still Lime's tree in Midcentury's tokens.
+
+- **Stage**: the bio's (the root is the stage, `content-box`, padded by the published surplus, `vm.pad` `0px` on the Midcentury line in `EncoreBuilder.jsx`), `u(v)` in
+  `cqw`, `MIDCENTURY_TESTI` the frame's numbers at all three widths. **A navy band** (Scheme 8, painted by the section's wrapper). The 730 is a floor (`minHeight`)
+  padded 96 / 77 / 58 with the content centred in it, so a long review grows the section and keeps clear of the stripe.
+- **The figure**, a column on a 28 gap, everything centred: the `when` line (a 10 clay square 10 before Space Mono 15 at a line of 1, clay; the gallery's eyebrow
+  recipe), the quote and the two tags. **The quote** is League Spartan Bold 78 / 48 / 38 at .92, +0.005em, upper-cased by CSS, **white** (`scheme/5/text2`, as the
+  frames bind it; the plan's row said cream), **its last word clay and the trailing punctuation or closing mark white** (the trailing run comes off first, so a
+  detached `!` leaves the word before it clay; a one-word quote is all clay). The paragraph's text is the stored copy to the letter. Fitted to its widest word
+  (`vm.quotes[].wordEms`, now Midcentury's at layout 1 too: `spartanEms` upper-cased, +0.005em a letter) against the figure's width, so a long word sets the type
+  down. **The tags** are square, 28 tall, padded 10, Space Mono 13: `who` rust under white, `role` clay under navy (`#1E3348`), 8 apart, wrapping. The tags are the
+  attribution (no byline line), so `vm.quotes[].byline` is not read.
+- **Each master's grid**: at 1440 a fixed 1000 figure centred between two 48 tracks on a 40 gap; at 768 the figure is the track's width (539.8); at 390 the column,
+  the two squares a centred pair 12 apart and 20 under it. **The tracks are held at one review** (no squares drawn, the figure keeps its seat); at 390 no pair.
+- **The squares** (48, 2 px border in px; `McArrow`, the gallery's recipe): Previous outlined round a white arrow, its border `comp/card/bg` `#FBF6EC` at 1440
+  and white narrow; Next filled clay round a `#15263A` arrow, its border `grid/line` at 1440 and clay narrow (each master's). **Mouse only** (user call,
+  2026-12-14, as every template's testimonials and Midcentury's calendar): `aria-hidden` spans, no tab stop.
+- **Steady paging** (user call, 2026-12-14, Backline's way): on the published page every review stands in one grid cell, the others `visibility: hidden` and
+  `aria-hidden`, so the figure is the tallest review's height and the squares never move. The canvas draws the one review. On the seeded five the 390 pair stands
+  17.5 px lower on the published page than on the canvas (the second review is the tallest).
+- **The stripe** (`McStripe`, its first caller) at the band's foot, absolute across the root's padding box, so it runs through the published surplus: one 14 row
+  at 1440 (navy 480, clay 240, rust 600, pale blue 120: the first bar is navy on the navy band, a spacer), two 7 rows of halves at 768 (navy | clay over rust |
+  pale blue), **none at 390** (each master's).
+- **Seeds**: the frame prints the first review bare, so Midcentury's layout 1 takes `QUOTES_MIDCENTURY` (Headliner's mark-less list) through `quotesSeed`.
+  `when` is drawn (seeded `Reviewed 6 days ago`), and an emptied `when`, name or role drops its line or tag. Empty list: *No reviews yet.* in clay.
+- **Caps** (`limits.mjs testimonials --themes=9 --designs=0`, then `--check` 0 failing and `--seeds` 0 over): `who` **42** and `role` **42** (129 / 68 / 42 each, one
+  tag each; 42 is the 390 one-line limit), `when` **36** (112 / 59 / 36, one line), `quote` held to the shared **190** (measured open at 400: the band grows past
+  its 730). Layouts 2–4 as `specAt` resolved them before (Headliner's `who`, `'*'`'s `role`, `when` and `quote`). Re-checked together at their caps (a 190-letter
+  quote, 42-letter `W` and `M` tags, a 36-letter `when`): no overflow, no square meets the copy, at three widths, canvas and live. `in` rows unchanged
+  (layout 1 reads `quotes` alone). Ledgers: none.
