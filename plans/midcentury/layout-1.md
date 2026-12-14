@@ -482,15 +482,21 @@ time, on a Vite server of the session's own (port 5191, `BASE=`). One commit cha
   `header.cardLine` under Midcentury (the shared `HeaderV2` block), but its `in` names no Midcentury row, so `'*': []` hides the field
   from the panel. Headliner has the same gap, left as found on 2026-12-10 (`notes/templates.md`, *Layout 3 and the placeholders' layout
   2, probed*): giving it `Midcentury: [2]` also wants a cap measured on a card no frame fits, so it is the layout-3 pass's.
+  **The other way round** (every `FIELDS` row that reaches Midcentury at some design, and every `IDENTITY_READS` row, against the
+  output): no row whose committed probe printed nothing. The committed script probes the label keys alone (headings, images and lists are
+  every layout's), so the rows that *name* Midcentury with no committed probe are two, `footer.regionLabel` and `footer.region` (`[0]`
+  each): section 11's scratch `reachx.mjs` probed every footer key and measured both reaching layout 1 alone.
 - **`limits.mjs --themes=9 --designs=0`**, all twelve categories, each with its section's recorded flags: header
   `--extra-lines=kicker,location,cardKicker,cardFoot,tags#`; media `tracks.title,tracks.sub`; repertoire `songs.title`; map
   `gigs.city,gigs.time` (and `gigs.venue` for `--check`); pricing `tiers.name`; calendar `time,prompt`; footer `who.title:20`; bio,
-  video, gallery, form and testimonials none. **The measurement** (154 rows) **changes no cap**: every measured cap that differs from
-  the resolved one is a recorded call. Four are set *above* the measure, each the seed's own length held as a floor (`bio.heading` 15
-  against 14 at 768, `gallery.heading` 16 against 15 at 390, `form.heading` 36 against 32 at 1440, `pricing.tiers.tags#` 3 against 1 at
-  390). The rest are set *below* it, each a judgement or a shared row the sections recorded (the footer's name 80 against 124,
-  `soldLabel` 9, `calendar.time` 15, `form.button` 26, `region` six lines, the 190 quote, the header's shared chip and `cta1` numbers,
-  `badgeText` 4). **`--check`: 0 capped fields fail in all twelve** (the four floors report `floor`). **`--seeds`: 0 over**, at layout 1
+  video, gallery, form and testimonials none. **The measurement** (154 rows) **changes no cap**. Four caps are set *above* the measure,
+  each the seed's own length held as a floor, as the sections recorded (`bio.heading` 15 against 14 at 768, `gallery.heading` 16 against
+  15 at 390, `form.heading` 36 against 32 at 1440, `pricing.tiers.tags#` 3 against 1 at 390). Every other difference is a cap set
+  *below* the measure, which cannot overflow: most are the sections' recorded judgements or shared rows (the footer's name 80 against
+  124, `soldLabel` 9 against 29, `calendar.time` 15, `form.button` 26, `region` six lines, the 190 quote, the header's shared chip and
+  `cta1` numbers, `badgeText` 4), and the rest are below the measure without a recorded reason this session traced (`bio.refNo` 5
+  against 22, `calendar.cta` 12 against 29, `form.types[]` 15 against 32, `repertoire.songs.tags[]` 18 against 36, `header.tags#` 8
+  against 9, `bio.para1` 390, `pricing.tiers.blurb` 160 and `.tags[]` 26, `.feats#` 15, `form.promises#` 9). **`--check`: 0 capped fields fail in all twelve** (the four floors report `floor`). **`--seeds`: 0 over**, at layout 1
   and at all four layouts.
 - **The footer's name, settled with a flag** (`304acf0`): `--extra-lines` now takes `key:N` as well as `key` (one line), so the name's
   check is `limits.mjs footer --themes=9 --designs=0 --extra-lines=who.title:20`. Control: the stock `--keys=who.title --check` still
@@ -507,8 +513,9 @@ time, on a Vite server of the session's own (port 5191, `BASE=`). One commit cha
 - **`inline-probe --theme Midcentury --layout 1 --width 1440,768 --check`**: **PASS**. At each width **165 slots hit**, 0 WRONG /
   NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 not drawn, **0 dead click**, 0 accepted, 16 paged (the testimonials' four reviews ×
   four columns), **44 off** (the sections' ledger: `media.tracks.sub` ×5, `repertoire.songs.length` ×12 and `.tags` ×18,
-  `pricing.tiers.tags` ×7, `calendar.prompt`, `footer.cta`). The unhit nodes (102 at 1440, 93 at 768) are literals: day numbers, track
-  times, the desktop bar's derived links.
+  `pricing.tiers.tags` ×7, `calendar.prompt`, `footer.cta`). The probe prints only counts of unhit nodes (102 at 1440, 93 at 768): the
+  calendar 39, the media 20, the repertoire 17, the header 10 at 1440 and 1 at 768, the gallery 7 (section 4's *7 unhit literals*), the
+  rest 0–3. That they are literals is read off the per-section proofs, not this run, which lists no node.
 - **`focus-probe --theme Midcentury --layout 1 --width 1440,768 --prime --check`**: **PASS**, 256 controls a width, 0 failing, 0
   shared-line.
 - **`photo-probe --width 1440,768`** `--check`, `--check --blank` and `--check --drop`, each its own run: all **PASS**. 16 slots and 19
@@ -1604,8 +1611,8 @@ downloaded). The full record is `notes/footer.md`, *Midcentury · layout 1*; the
   `guestPlaceholder` **24** (past it the box cuts the hint), `guestCta` and `cta` **25** (768); `regionLabel` and a region line **21** (1440, the 186
   column), **six region lines** (a judgement: the probe ran open to 16); `copyright` **40**. **The name** (`IDENTITY_CHARS.footer.title` Midcentury
   **80**): one word a line, so the line rule reads 19 (three words); with lines open nothing binds to 124, and 80 is the largest of the header's own
-  Title caps (64 at layout 1, 80 at cards 2–4; the footer stands on every page), so the footer never shortens a name the header prints. **`--check` on the name needs the line rule opened** (the scratch `limitsx.mjs`,
-  `who.title` 20 extra lines): 0 failing; the stock `--check` reports it as the one failure. `--check` otherwise 0 failing (run after the last source
+  Title caps (64 at layout 1, 80 at cards 2–4; the footer stands on every page), so the footer never shortens a name the header prints. **`--check` on the name needs the line rule opened** (then a scratch `limitsx.mjs`,
+  `who.title` 20 extra lines; since session 12 `--extra-lines=who.title:20`): 0 failing; the stock `--check` reports it as the one failure. `--check` otherwise 0 failing (run after the last source
   edit), `--seeds` 0 over. Layouts 2–4 keep `specAt`'s rows (the footer has one design).
 - **Ledgers**: `INLINE_OFF['Midcentury.0.footer.cta']` (the seeded page draws the guest list, so the Book link is the panel's alone); no `PHOTO_OFF`.
 

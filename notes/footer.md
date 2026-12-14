@@ -318,5 +318,6 @@ address plain words, no `<form>`, the input only when `s.live`, the recipient `p
 - **Caps** (`limits.mjs footer --themes=9 --designs=0`): heads, link labels and Social names **16**; `guestLabel` **28**, `guestPlaceholder`
   **24**, `guestCta` and `cta` **25**; `regionLabel` and a region line **21**, six lines; `copyright` **40**; the name
   (`IDENTITY_CHARS.footer.title`) **80**, the largest of the header's own Title caps (64 at layout 1, 80 at cards 2–4; a word is a line, so the
-  stock line rule fails it from 19, and `--check` needs `EXTRA_LINES['who.title']` opened; nothing else binds to 124). Other templates' numbers
+  stock line rule fails it from 19, so check it with `limits.mjs footer --themes=9 --designs=0 --extra-lines=who.title:20`; nothing else
+  binds to 124). Other templates' numbers
   are unchanged.
