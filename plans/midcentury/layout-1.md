@@ -1230,10 +1230,10 @@ ahead of Backline's), handed the seam's `g` (`shown`, `active`, `pressChip`). Th
 - **Read back** (the preview, seeded): **1116.44 / 2110.53 / 2200.84** against 1116.6 / 2112.5 / 2203: the narrow masters are an HTML import
   that rounded text boxes to whole pixels (a 41 price slot for 40.8, a 23 blurb for 22.5), 0.7 a card.
 - **Caps** (`limits.mjs pricing --themes=9 --designs=0`, the name with `--extra-lines=tiers.name`): `eyebrow` 36, `heading` 42 (the seed's own),
-  `tiers.name` 33 (two lines in the shape's height), `price` 9, `price.num` 6 (measured 9, held at what it read before), `tags` count 3 (the
+  `tiers.name` 33 (two or three lines beside the shape, inside its 92), `price` 9, `price.num` 6 (measured 9, held at what it read before), `tags` count 3 (the
   seed's floor), `feats` 31, `unit` 33, `rowCta` 25, `sub` 82; `--check` 0 failing, `--seeds` 0 over. Layouts 2–4 as `specAt` resolved them
   before (Headliner's `heading`, `name`, `price`, `unit`, `rowCta`; `'*'` for `tags`, `feats`, `sub`). **Re-checked beside the neighbours**:
-  three 26-letter tabs with a 42-letter heading, a 32-letter name beside the shape with a 9-letter price: no overflow at any width.
+  three 26-letter tabs with a 42-letter heading, a 32-letter name beside the shape (three lines at 390) with a 10-letter price: no overflow at any width.
   **No `IDENTITY_CHARS.pricing` row** (`who.*` unseen).
 - **Ledger**: `INLINE_OFF` and `PHOTO_OFF` gain no row.
 
@@ -1242,7 +1242,8 @@ ahead of Backline's), handed the seam's `g` (`shown`, `active`, `pressChip`). Th
   MISSING / UNREACHED / COVERED, 0 dead click, 7 off (the derived `tiers[].tags`, the shared `*.*.` row), 3 unhit (the tabs' derived
   `Solo` / `Trio` / `Band`), PASS. **`focus-probe … --prime --check`**: 38 controls a width, 0 failing, PASS. **`photo-probe`** `--check`,
   `--blank` and `--drop` (each on its own line) and **`photo-aspect`**: PASS (no photo slot).
-- **`limits.mjs`** as above. **`reach.mjs 9`** against `c5f0587` on a second Vite port (the scratch copy, one side at a time, both exit 0):
+- **`limits.mjs`** as above; the full `--check` ran before the head row's last edit (`space-between`), so the head's keys (`heading`,
+  `eyebrow`, `tiers.tags[]`, `tiers.tags#`, `tiers.name`) were re-checked after it: 0 failing. **`reach.mjs 9`** against `c5f0587` on a second Vite port (the scratch copy, one side at a time, both exit 0):
   one row moved, `pricing.eyebrow` now reaching Midcentury's layout 1, the new `in` row.
 - **Two-server digest:** `c5f0587` (section 6) against the branch, themes **0–9**, every category × layout × width, the footer once more at
   `page=2` (1,440 files a side, every one this run's, none empty): **3 differ**, theme 9's pricing layout 1 at three widths. The `&live=1`
@@ -1255,7 +1256,7 @@ ahead of Backline's), handed the seam's `g` (`shown`, `active`, `pressChip`). Th
   pricing is 1114.6 tall, the cream edge to edge, the content centred (the heading at 289.33: 240 + 48.96), the grid 1341.3 wide; at 1440
   1115.4 (frame 1116.6), the tabs' right edge 1391.05 (1391.04), the grid 1342.09 (1342.08); no overflow, no error.
 - **`npm run build`** and **`build:standalone`** pass (17,077,816 bytes, +6,715 on section 6's 17,071,101: code alone).
-- **The pictures** (the session's scratchpad, `pics7/`): the 1440 and 390 frames, the before (Lime's *Package cards* in Midcentury's
+- **The pictures** (the session's scratchpad, `pics7/`): the 1440, 768 and 390 frames, the before (Lime's *Package cards* in Midcentury's
   tokens: three rounded cards, an orange sentence-case head and pill chips) and the after at three widths;
   the after matches the masters.
 
@@ -1276,4 +1277,4 @@ ahead of Backline's), handed the seam's `g` (`shown`, `active`, `pressChip`). Th
 3. **The cards' colours follow each package's place in your list** (navy, rust, clay, then again), so filtering never recolours a card; a
    fourth package starts a second row at 1440, closed with cream cells.
 4. **The type on the navy and rust heads is white**, as the frames draw it (the plan's table had said cream).
-5. **The package name may take two lines** beside the shape (cap 33); the price stays one run (cap 9).
+5. **A long package name wraps beside the shape** (cap 33: two lines, or three with long words at 390, always inside the shape's height); the price stays one run (cap 9).

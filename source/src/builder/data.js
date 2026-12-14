@@ -5117,7 +5117,7 @@ export const FIELDS = {
     // One entry for the three templates (QA round 1's merge with Backline's round 3 and Headliner's QA): `in`, `chars` and the hint are per template;
     // Paperback's is a script over the heading, uncased and not drawn when emptied, seeded `Pricing` like the others.
     // Lattice's layout-1 `[ 006 ] —— Pricing` (JP-243): 25.
-    // Midcentury's layout-1 `■ Pricing` over the heading (section 7, EYEBROWS): MEASURED_EYEBROW.
+    // Midcentury's layout-1 `■ Pricing` over the heading (section 7, EYEBROWS); cap 36, one line at 390.
     { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], Midcentury: [0], '*': [] }, chars: { Backline: [34], Headliner: [45], Lattice: [25], Paperback: [17],
         // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 36, one line at 390.
         Midcentury: [36] },
@@ -5161,8 +5161,8 @@ export const FIELDS = {
           Headliner: [31, 34, 51, 25],
           // Backline layout 1 measured 25 (desktop 39, tablet 25, mobile 25: one line after `Admit one · ` and beside `No. 001`, JP-185; 43 while the name stood alone); the rest Pop's.
           Backline: [25, 16, 30, 18],
-          // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0) with --extra-lines=tiers.name: 33 (desktop 60, tablet 114, mobile 33: two lines in the
-          // shape's 92 beside it); layouts 2-4 Headliner's, as specAt read them before.
+          // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0) with --extra-lines=tiers.name: 33 (desktop 60, tablet 114, mobile 33; about 19 letters a line
+          // beside the shape at 390, so two or three lines, inside the shape's 92); layouts 2-4 Headliner's, as specAt read them before.
           Midcentury: [33, 34, 51, 25] },
         // `num` is the first number run, the big numeral: a price of digits alone
         // sets whole in it, so it is measured apart from the total (`chars`, the
