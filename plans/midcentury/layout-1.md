@@ -581,7 +581,8 @@ The walks are scratch scripts in the job's temporary folder, not committed: `kb.
   calendar's and pricing's three on card 3; the bio's Listen and pricing's three on card 4); the media plays; the form refuses an empty
   submit, then builds the mailto; the footer's links land; no sideways overflow at 390. The probe's controls that did nothing are
   already-picked chips, tabs, tiles and letters (the repertoire's `All` and card 4's first letter, card 2's first package and lit review
-  tile, card 3's map `All`, its day and `Upcoming`, card 4's first calendar cell); the probe found no control in card 3's gallery or its
+  tile, card 3's map `All`, its day and `Upcoming`), and two read as such but **not traced**: an svg `path` in card 2's map and the first
+  span in card 4's calendar; the probe found no control in card 3's gallery or its
   testimonials wall, which reads none.
 - **Cards 2–4 at four widths** (`cards.mjs`, 1440, 768, 390 and 1920): each publishes eleven sections in its `pageOrder(i)` (the video,
   which cards 2 and 4 insert, is left out of the published page with no YouTube link); no console error and no sideways overflow at any
