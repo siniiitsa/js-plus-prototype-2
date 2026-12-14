@@ -5726,9 +5726,10 @@ function HeaderV3({ s, menu }) {
     const floor = ed || pop || s.lattice ? s.bg : s.ac
     // The wide-window photograph's opt-in, per template (Phase 4): every template on this tree is in, each with its own floor.
     // Lime's desktop flip (the seed alone, as below) goes into the style the sharp layer and every blurred copy share, so the
-    // mirrors continue the flipped picture; the other seven draw the seed unflipped, centred.
+    // mirrors continue the flipped picture; the other eight draw the seed unflipped, centred. Midcentury joined at its layout-1
+    // sweep (2026-12-14), whose 1920 walk found its placeholder card 4 stripping: it was added after Phase 4.
     const wideV3 = s.lime ? { ground: floor, style: s.imageFocus ? undefined : { transform: 'scaleX(-1)' } }
-      : grunge || ed || pop || s.lattice || s.paperback || s.headliner || s.backline ? { ground: floor, style: undefined }
+      : grunge || ed || pop || s.lattice || s.paperback || s.headliner || s.backline || s.midcentury ? { ground: floor, style: undefined }
       : null
     const kicker = pop ? (desk ? u(28) : tab ? '22px' : '20px')
       : ed ? (desk ? u(32) : tab ? '25px' : '23px') : desk ? u(36) : tab ? '28px' : '26px'
