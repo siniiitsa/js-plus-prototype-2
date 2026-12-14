@@ -467,6 +467,58 @@ the specs that still reach Pop's fallback in `specAt` (report it); `inline-probe
 **The 390 hero is the hard case** if call 2 takes A: a 0.760 stage under the pointer, and the inline box over scaled
 type.
 
+### Session 12 — the record
+
+*(2026-12-14, on `midcentury-session-12` off section 11's `07100cd`. The whole page at theme 9, layout 1, no `--cat`, one probe at a
+time, on a Vite server of the session's own (port 5191, `BASE=`). One commit changed code: `304acf0`, the `limits.mjs` flag below.)*
+
+- **`reach.mjs 9`** (9,444 renders): every `in` row and `IDENTITY_READS` row holds for Midcentury once the probe's layouts are folded
+  as the page folds them (`designOf`: the calendar's layout 3 renders layout 1; the header's 5 and 6 are 1 and 2) and the header's four
+  shared keys are read through `fieldReach` (`fieldShown` lets a `shared` key through everywhere). The other differences are the known
+  ones: `header.badgeMode=static` moves nothing at layout 1 (the badge is Visible / Hidden, `badgeOptsFor`; `hidden` moves it, so `in`
+  keeps the 0, as Headliner's does), `map.gigs.soldOut`, `map.gigs.year` and `repertoire.songs.length` (a column probed where `in` names
+  the whole field), the second of `FIELDS.bio`'s two `refNo` rows (pair by position), and the partial counts every template shows
+  (`calendar.email` 3/6, `gallery.railLabel` 4/6 at layout 2, `header.cta2` 2/6). **One finding, left as found**: placeholder card 3 prints
+  `header.cardLine` under Midcentury (the shared `HeaderV2` block), but its `in` names no Midcentury row, so `'*': []` hides the field
+  from the panel. Headliner has the same gap, left as found on 2026-12-10 (`notes/templates.md`, *Layout 3 and the placeholders' layout
+  2, probed*): giving it `Midcentury: [2]` also wants a cap measured on a card no frame fits, so it is the layout-3 pass's.
+- **`limits.mjs --themes=9 --designs=0`**, all twelve categories, each with its section's recorded flags: header
+  `--extra-lines=kicker,location,cardKicker,cardFoot,tags#`; media `tracks.title,tracks.sub`; repertoire `songs.title`; map
+  `gigs.city,gigs.time` (and `gigs.venue` for `--check`); pricing `tiers.name`; calendar `time,prompt`; footer `who.title:20`; bio,
+  video, gallery, form and testimonials none. **The measurement** (154 rows) **changes no cap**: every measured cap that differs from
+  the resolved one is a recorded call. Four are set *above* the measure, each the seed's own length held as a floor (`bio.heading` 15
+  against 14 at 768, `gallery.heading` 16 against 15 at 390, `form.heading` 36 against 32 at 1440, `pricing.tiers.tags#` 3 against 1 at
+  390). The rest are set *below* it, each a judgement or a shared row the sections recorded (the footer's name 80 against 124,
+  `soldLabel` 9, `calendar.time` 15, `form.button` 26, `region` six lines, the 190 quote, the header's shared chip and `cta1` numbers,
+  `badgeText` 4). **`--check`: 0 capped fields fail in all twelve** (the four floors report `floor`). **`--seeds`: 0 over**, at layout 1
+  and at all four layouts.
+- **The footer's name, settled with a flag** (`304acf0`): `--extra-lines` now takes `key:N` as well as `key` (one line), so the name's
+  check is `limits.mjs footer --themes=9 --designs=0 --extra-lines=who.title:20`. Control: the stock `--keys=who.title --check` still
+  fails it at 80 at all three widths; with the flag it passes.
+- **`specAt`'s fallback for Midcentury** (Headliner's row, then Grunge's, then Pop's): of 158 template-keyed specs (227 in all, identity
+  rows included), **22 specs, 32 layout seats**, still reach a fallback row: **Grunge's** 12 (`header.cardLine`, `.heroCta`; `media.cta`;
+  `video.videos.title`; `pricing.cta`; `calendar.slots.kind`, `.slots.price`; `map.venueCta`, `.routeCta`; the identity rows `bio.title`,
+  `footer.seal`, `pricing.seal`), **Headliner's** 9 (`header.subtitle`, `.faceTitle`; `calendar.heading`; `testimonials.heading`,
+  `.rating`; `form.sub`, `.price`, `.cta`; `footer.moreLabel`) and **Pop's** 1 (`form.seal`). **None is on anything layout 1 draws**:
+  the field rows' design-0 seats are on fields `fieldShown` hides at Midcentury's layout 1 (`media.cta`, `header.subtitle`,
+  `calendar.heading`, `footer.moreLabel`), and the three `seal` identity rows have no seal to clamp (no Midcentury tree draws one). A
+  further **50 specs (109 seats)** carry a Midcentury row whose layouts 2–4 equal what `specAt` resolved before: written-out copies,
+  unmeasured, for the layout 2–4 passes.
+- **`inline-probe --theme Midcentury --layout 1 --width 1440,768 --check`**: **PASS**. At each width **165 slots hit**, 0 WRONG /
+  NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 not drawn, **0 dead click**, 0 accepted, 16 paged (the testimonials' four reviews ×
+  four columns), **44 off** (the sections' ledger: `media.tracks.sub` ×5, `repertoire.songs.length` ×12 and `.tags` ×18,
+  `pricing.tiers.tags` ×7, `calendar.prompt`, `footer.cta`). The unhit nodes (102 at 1440, 93 at 768) are literals: day numbers, track
+  times, the desktop bar's derived links.
+- **`focus-probe --theme Midcentury --layout 1 --width 1440,768 --prime --check`**: **PASS**, 256 controls a width, 0 failing, 0
+  shared-line.
+- **`photo-probe --width 1440,768`** `--check`, `--check --blank` and `--check --drop`, each its own run: all **PASS**. 16 slots and 19
+  clicks a width, 0 WRONG / NOT-RESTORED / MISSING / dead spot / blocked / copy; `--blank` appends 7 (the gallery's empty list). No
+  `PHOTO_OFF` row. Two pictures open from part of their box: the cued track's cover (140–143 of 144 points, under the player's disc and
+  mark) and the gallery viewer's picture (142 of 144, its two squares; section 4).
+- **`photo-aspect --theme Midcentury --layout 1 --width 1440,768,390 --check`**: **PASS**, six slots at each width, every one framed by
+  its drawn box (the header's photograph 0.78 / 0.34 / 1.24, the bio's 0.80 / 0.44 / 0.80, the gallery's 1.33), none on its declared
+  fallback.
+
 ## The end-of-pass sweep
 
 Backline's list (*The end-of-pass sweep*), with *nine templates* for *eight*, themes **0–8** zero rows in the two-build
@@ -1582,11 +1634,11 @@ downloaded). The full record is `notes/footer.md`, *Midcentury · layout 1*; the
 
 ### Conventions … / hand-off (what remains of layout 1)
 
-- **Every section of layout 1 has its own tree**; what remains is **session 12** (the whole-page proofs, above) and **the end-of-pass sweep**.
+- **Every section of layout 1 has its own tree**; **session 12 is done** (*Session 12 — the record*, above); what remains is **the
+  end-of-pass sweep**.
 - **The name's line rule**: a stock `limits.mjs footer --check` reports `footer.who.title` failing at 80, because the name sets a word a line and the
-  line rule allows one extra line. The proof is a copy of `limits.mjs` with `EXTRA_LINES['who.title']` set to 20 (the scratch `limitsx.mjs`, gone with
-  the job: one line to change); session 12 either adds that to `limits.mjs` as a flag or records the failure as known.
-- **`specAt`'s fallbacks**: count the specs that still reach Headliner's, Grunge's or Pop's rows for Midcentury (session 12's report).
+  line rule allows one extra line. *Session 12 settled it:* check it with `--extra-lines=who.title:20` (`limits.mjs` takes `key:N` since `304acf0`).
+- **`specAt`'s fallbacks**: *counted in session 12*: 22 specs (32 seats), none on anything layout 1 draws.
 
 ### For the user (section 11)
 
