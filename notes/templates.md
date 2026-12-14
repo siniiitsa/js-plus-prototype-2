@@ -1,4 +1,4 @@
-# The designed templates: Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner and Backline — working notes
+# The designed templates: Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner, Backline and Midcentury — working notes
 
 Moved word for word out of `CLAUDE.md`'s *Intentional limits — not bugs* on 2026-09-30, so it
 loads only when a session works on it. "Above" and "below" may point into `CLAUDE.md` or
@@ -1303,13 +1303,31 @@ two abutting cards turned apart (-0.6 and +0.4 degrees), a dark olive panel (`BL
 the lower-cased TT2020 name with a mustard full stop, the tagline, the two derived link columns and Social under mustard heads, the guest list (or, with no enquiry address or no sign-up label, the Book pill) in a cream `BacklinePill` allowed to grow, a dashed rule and the small print. No seal or photograph. On this seat `s.tx` is the cream and `s.box1` is olive.
 **`BACKLINE_TEARS` has ten keys**: `footer` is the tenth, traced from its own master (no window of the other nine matches it) and raised 0.5 px on a render. This closes layout 1: all eleven sections are Backline's own blocks.
 
-## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 on)
+## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League
 Spartan Bold** upper-cased per site and tracked +0.5 %, labels and body **Space Mono**, tracked −3 %). **Only layout 1 is designed**, one
 section at a time; the plan's *Conventions* hold the record (session 0's foundation, then *Settled in section N*), and this file keeps what a
 later session touching a Midcentury section needs. The frames bind Primitives' `scheme/N/*` by name, so every colour is a scheme's, and the
 theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cream; `s.onScheme[n]` for a nested ground).
+
+**Its visual language** (the pass closed at the 2026-12-14 sweep; the plan's *Midcentury's visual language* is the planning read):
+- **Mid-century modern, square and flat.** A cream page; the map and the testimonials are navy bands and the media opens on a navy head
+  strip that bleeds through the published surplus. Every other section is cream. The page's own ground past 1440 is cream.
+- **Every block is a grid of cells on 1 px hairlines**, drawn in CSS (a hairline ground, `gap: 1px`, cream cells, rows
+  `minmax(<frame>, auto)`), not art: `MC_HAIR` `#D9C4A8` at 1440 and clay at 768 and 390, each master's own (on navy, `scheme/3/box1`).
+  Lists (tracks, songs, gigs, features) are hairlined rows; a grid of the artist's items closes with cream cells. Controls' outlines are
+  2 px, in px (rust: the inputs, the search box and Book now; navy: arrows, chips and pager squares).
+- **No radius, shadow, gradient, blur, grain, tear or tilt.** Round only in the art.
+- **Art is flat geometry in five colours** (`midcenturyArt.jsx`, pure SVG, colours as props): quarter-circles, arches, domes, circles, a
+  triangle, a 4 × 4 dot grid, two stacked diamonds (the repertoire's lower one `multiply`), target rings with a rust quadrant, the
+  testimonials' four-colour stripe (two rows at 768, none at 390), and the `McMark` logo (`McMarkNarrow` in the narrow footers). Never
+  words.
+- **Two faces**: League Spartan Bold, upper-cased by CSS, for every head, title, price and the wordmark, fitted by `spartanEms`; Space
+  Mono for everything else, its Italic for labels (field names, column heads, day names, the gallery credit, the pricing foot), summed by
+  count (`spaceMonoEms`). The `■` eyebrow (rust on cream, clay on navy) leads a section's label.
+- **Inks per master and per seat**: white `scheme/5/text2` on navy and rust, `#15263A` on clay, navy on cream; rust is action (Book now,
+  Continue, the picked day, `Sold out`), clay the accent, brown and pale blue only in chips, date blocks and the stripe.
 
 ### Midcentury · layout 1 · The header (section 1, 2026-12-11)
 
