@@ -5558,8 +5558,8 @@ export const FIELDS = {
         // Backline's layout 1 measured (… --extra-lines=time): 25 binds at 390, where the ticket's date is two lines and a longer time makes a fourth; layout 4 is Pop's.
         Backline: [25, null, null, 33],
         // Midcentury's layout 1 (section 8; limits.mjs calendar --themes=9 --designs=0 --extra-lines=time,prompt): the June 12 stage reads 23 at 390, but the window's longest
-        // date (`Enquiry for / Wednesday, / September 30 at`) fills the 390 line's first three lines, so 15 keeps any date at four lines there (16 makes five) and one line at 768
-        // and 1440: a judgement call. Layout 4 is Headliner's, as specAt resolved it.
+        // date (`Enquiry for / Wednesday, / September 30 at`) fills the 390 line's first three lines, so 15 keeps any date at four lines there beside the seeded Continue
+        // (16 makes five; a 12-letter button makes five, and nothing meets) and one line at 768 and 1440: a judgement call. Layout 4 is Headliner's, as specAt resolved it.
         Midcentury: [15, null, null, 37] },
       hint: "Printed in layout 1's enquiry line, and on its own in layout 4's "
           + 'date card. Leave it empty and the line stops at the date.' },

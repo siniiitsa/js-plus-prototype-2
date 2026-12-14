@@ -1305,9 +1305,9 @@ ahead of Backline's), handed Headliner's `g = { month, cur, line, step, pick }`.
 - **Read back** (the preview, seeded): **835.61 / 834.97 / 680.91** against 835 / 835 / 681; the month sets 254.1 at 1440 (the frame's box
   254.09), the picked cell 82.77 × 60, the foot's line three lines at 390 with the master's breaks.
 - **Caps** (`limits.mjs calendar --themes=9 --designs=0 --extra-lines=time,prompt`): `time` 15 (a judgement: the longest date keeps four
-  lines at 390), `prompt` 44, `cta` 12 (measured 29, held); `--check` 0 failing (re-run after the last source edit), `--seeds` 0 over.
+  lines at 390 beside the seeded `Continue`, five beside a 12-letter button), `prompt` 44, `cta` 12 (measured 29, held); `--check` 0 failing (re-run after the last source edit), `--seeds` 0 over.
   Layouts 2–4 as `specAt` resolved them before (Headliner's `time` and `prompt`, `'*'`'s `cta`). Re-checked beside the neighbours (a 15-letter
-  time on September 30 with a 12-`W` button; a clamped 44-letter prompt beside `Book it now!`): no overlap. **No `IDENTITY_CHARS.calendar` row**.
+  time on September 30 with a 12-`W` button, five lines at 390; a clamped 44-letter prompt beside `Book it now!`): no overlap. **No `IDENTITY_CHARS.calendar` row**.
 - **Ledger**: `INLINE_OFF` gains `Midcentury.0.calendar.prompt` (Headliner's and Backline's row); `PHOTO_OFF` none.
 
 **The proofs** (2026-12-14):
@@ -1351,4 +1351,4 @@ ahead of Backline's), handed Headliner's `g = { month, cur, line, step, pick }`.
 4. **At 768 the dotted panel is not drawn**, as the 768 frame draws it (the plan had said both panels stay until 390).
 5. **A six-week month makes the phone's card one row taller**; at 768 and 1440 the card keeps its height and the art does not move.
 6. **The time after the date is capped at 15** (a judgement, not a measure: the longest date, Wednesday, September 30, keeps the phone's
-   line to four lines).
+   line to four lines beside `Continue`, five beside a 12-letter button; nothing overlaps).
