@@ -122,7 +122,7 @@ pictures, to be re-measured.
 | # | Cat | Desktop node | Size | Tablet node | Size | Mobile node | Size | Composition (from the pictures) · today's placeholder | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | *foundation* | `208:63530` | — | `208:8360` | — | `208:12408` | — | `SCHEMES_OF.Paperback[1]`, the gate and naming (call 1), the seam colour (call 4), the footer mechanism (call 3), new art, photography (call 5) | done 2026-12-14 |
-| 1 | `header` | `208:63533` | 1440 × 972 | `208:8362` | 768 × 1080 | `208:12410` | 390 × 888 | **White, under a full-bleed pink squiggle field** (one vector, 1748 × 1165 at desktop, faded to white at the foot by a linear-gradient layer). **Bar**: `Kai Mercer` wordmark, five inline links, a **yellow `Book now ↗` pill** with a 0/4 ink offset; 768 three links; **390 the wordmark and an outlined `Menu` pill, no Book now**. Then three columns of 24-radius cards: an **indigo name card** (a yellow sparkle, a cyan `● Available for bookings` pill, the name in white at display size in two lines, the line `Selector. House, soul, disco. …`, a pink `Enquire about a date ↗`); the **photograph** in a 2 px ink keyline card with a yellow **`MOST BOOKED` ring seal** (−12°); a column of a **yellow card** (`hello!` in pink Caveat, `The face of the act`, `Same person you'll meet on the night. …`) over a **cyan card** (a speaker doodle, `Manchester, UK`, `Available across the UK · 120 mi standard travel radius.`). 768 and 390: the name card full width over the photo and the two-card column; no seal narrow · *placeholder*: Lime's `HeaderV1` *Side by side* (photo, name, Enquire pill, a face card with a portrait), `OWN_BAR`'s capsule bar | |
+| 1 | `header` | `208:63533` | 1440 × 972 | `208:8362` | 768 × 1080 | `208:12410` | 390 × 888 | **White, under a full-bleed pink squiggle field** (one vector, 1748 × 1165 at desktop, faded to white at the foot by a linear-gradient layer). **Bar**: `Kai Mercer` wordmark, five inline links, a **yellow `Book now ↗` pill** with a 0/4 ink offset; 768 three links; **390 the wordmark and an outlined `Menu` pill, no Book now**. Then three columns of 24-radius cards: an **indigo name card** (a yellow sparkle, a cyan `● Available for bookings` pill, the name in white at display size in two lines, the line `Selector. House, soul, disco. …`, a pink `Enquire about a date ↗`); the **photograph** in a 2 px ink keyline card with a yellow **`MOST BOOKED` ring seal** (−12°); a column of a **yellow card** (`hello!` in pink Caveat, `The face of the act`, `Same person you'll meet on the night. …`) over a **cyan card** (a speaker doodle, `Manchester, UK`, `Available across the UK · 120 mi standard travel radius.`). 768 and 390: the name card full width over the photo and the two-card column; no seal narrow · *placeholder*: Lime's `HeaderV1` *Side by side* (photo, name, Enquire pill, a face card with a portrait), `OWN_BAR`'s capsule bar | done 2026-12-14 |
 | 2 | `bio` | `208:63621` | 1440 × 856 | `208:8413` | 768 × 1229 | `208:12450` | 390 × 918 | **White.** A large **tilted photograph** in a white keyline card (the page's one soft shadow, 0/12 r28); right: a curved arrow doodle, a pink sparkle, **`One DJ, three kinds of night.`**, **three tilted numbered cards** (cyan / blush / yellow, an ink number disc, `Weddings` / `Clubs` / `Private`, a line at the foot, 0/4 ink offset), a pink **`See pricing ↗`**, a vinyl doodle · *placeholder*: Lime's bio L2 *Feature card* (prose, tag chips, credit line, Book Now, portrait card) — **none of its copy is in the frame** | |
 | 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | |
 | 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | |
@@ -298,6 +298,15 @@ session 0*, below).*
   desktop bar is the sticky-nav ticket's Music / Gigs / About capsule with Listen: Paperback's design 1 defaults to
   *Follow my sections* (Minimal stays pickable, as at layout 1). **The wide check**: the squiggle field past 1440 (mirror,
   extend or centre) at a 1920 window.
+  **Settled 2026-12-14 (user calls, all four as recommended):** (1) the frame's bar at layout 2 alone, every link (one a
+  section, `themedNavLabel`'s words) between the wordmark and the yellow `Book now ↗` on its 0/4 ink, *Follow my sections* the
+  design-1 default with Minimal pickable, and a fit (`paperback2NavFit` → `vm.pb2Nav`) that gives the links up for the `Menu`
+  pill where they do not fit; layouts 3 and 4 keep `OWN_BAR`. (2) At 768, **all links or the button**: Book now and the `Menu`
+  pill, not the frame's three links. (3) The menu button is the **outlined `Menu` text pill** on the right after Book now,
+  `aria`-named; the pinned bar redraws this bar on its white band and hairline; the open menu lists its links as outlined pills
+  on white (no frame draws it: *Open calls*). (4) Past 1440 the **squiggle scales with the window**: its box is in proportion
+  to the root's full width, so it meets both edges with no seam (at 1920 the loops are 1.33x), while the bar and the cards keep
+  the 1440 column.
 - **Bio (2): the three cards.** No bio field holds them. **Recommended:** a Paperback-only repeater `kinds` (title +
   line, three rows seeded `Weddings` / `Clubs` / `Private` with the frame's lines; `INLINE_ROWS`, `blankRow`, a seed
   resolver shared by `sectionVm` and `EditPanel`, `notes/list-editors.md`), the heading on the bio's `heading` key
@@ -645,7 +654,11 @@ Layout 1's session 12, at layout 2, on the whole page, one probe at a time: `rea
 2. Inter's 41 runs: which sites, and whether Paperback's layout 2 sets them in Inter or in Figtree. *Answered in session 0:
    they are glyph runs Figtree lacks (`▶︎`, `✓`, `⚡︎`, `↗︎`: the play and tick discs, the bolt, the pills' arrow); the
    `+` disc is Figtree's own. Inter is already loaded in `index.html` and `preview.html`, so a site names Inter for that
-   glyph alone, as the frame does. No new font entry.*
+   glyph alone, as the frame does. No new font entry.* **Corrected in section 1:** Google serves Inter in subsets, and
+   none of them holds `▶ ✓ ⚡ ↗ ● ★ ✦` (the latin range stops at `↑` / `↓`, U+2191 / U+2193; read off the `unicode-range`s
+   of the `css2?family=Inter` sheet), so a site that names Inter draws another face's glyph: the header's first `↗︎` came out
+   thin and long. **Each section draws these glyphs as shapes** (*Conventions*, *Settled in section 1*): `PaperbackArrow2`
+   for `↗︎`, a disc for `●`; still no new font entry.
 3. The media's squiggle vector is `#F8158F` paint on a lilac ground: its opacity / blend mode. *Answered in session 0:
    10 % opacity, normal blend. It is the hero's curve (`PaperbackSquiggle`), and the 390 media has none.*
 4. The 390 media's three blocks: one section with three stages, or one stage (they are one `media` section). *(Still open:
@@ -692,6 +705,90 @@ under an 18 % `Icon` at the footer's foot, one path per width (over the indigo i
 The bio's photograph has the one soft shadow: 0/12, blur 28, 18 % at 1440; 0/10.3 blur 24.1 at 768; 0/8.4 blur 19.6 at 390.
 Its three cards have the usual 0/4 ink.
 
+#### Section 1 — the header (2026-12-14)
+
+**Verdict: an own tree, `PaperbackHero2`**, hookless, picked in `HeaderRoot`'s `Hero` choice on `s.v1 && s.paperback` (not
+at `HeaderV1`'s head: `PinnedCentred` renders `HeaderV1` with `render` for the pinned bar). The root bleeds as layout 1's does
+(`bleed` widened; the stage is inset by `s.surplus` itself), so the squiggle and its fade reach the window's edges while the
+bar and the cards keep the 1440 column. **Not a `PAPER2_STAGES` entry** for that reason.
+
+Read off the three nodes (`get_metadata`, `get_design_context`, `get_variable_defs`, one `use_figma` walk): **no
+`explicitVariableModes` anywhere under the three headers, no instance, no `Device` node**. Corrections to the planning row:
+- the cards' radius is **32 / 28 / 20** (1440 / 768 / 390), not 24; the photograph's keyline is **3 px** ink at every width;
+- the seal turns **+12° in CSS** (Figma's −12): a 110 box, a `#FFD24A` disc 106.7 across with a 1.75 ink stroke, a white
+  inner disc of 55 (1.75 ink), a `#FFD24A` star 27.5 × 26.13 at (41.25, 40.7) with a 1.25 ink stroke, and the ring
+  `MOST BOOKED • MOST BOOKED •` in Figtree Bold 9 (22 glyphs, their centres on r 44.55; the frame's capitals, not the field's);
+  its centre (299.76, 82) inside the photo card. Layout 1's pricing badge is the same artwork in a 128 box;
+- the bar's five links are `About · Tracks · Media · Shows · Pricing` in plain Figtree Bold 15 (not pills), between the
+  wordmark (Bricolage ExtraBold 26, −0.035em) and the yellow `Book now ↗` (`#FAED8F`, label and arrow indigo `#3B308F`, 0/4
+  ink); at 768 `About · Tracks · Shows` at 13 (wordmark 22); at 390 the wordmark at 19 and the outlined `Menu` pill (1 px ink,
+  Figtree Bold 11, 51.94 × 26.76);
+- the speaker is layout 1's `speaker` at 0.35 (1.5 stroke) at desktop alone, at (264.4, 49.16) in the cyan card; the 768
+  and 390 cards draw none. The name card's sparkle is `PaperbackSparkle` in `#FFD24A` (56 / 37.8 / 34.48; strokes 2.75 /
+  2 / 1.75, the component's 5 %).
+
+The numbers (frame px; `PAPER2_HEADER`):
+
+| | 1440 | 768 | 390 |
+|---|---|---|---|
+| block · inner · foot pad | 972 · 900 · 72 | 1080 · 1024 · 56 | 888 · ~843 · ~45 |
+| content padding (x / y), gap | 49 / 44, 18 | 26 / 37.8, 15.5 | 23.52 / 30.184, 12.348 |
+| bar height | 46 | 39.59 | 26.76 (the `Menu` pill) |
+| grid | 3 cols 1.69fr / 1.25fr / 1fr, gap 16; rows 366 · 366 | 2 cols, gap 13.8; rows 360.34 · 252.69 · 252.69 | 2 cols, gap 10.976; rows 283.07 · 219.41 · 219.41 |
+| name card | col 1, rows 1–2; p 36, gap 16 | cols 1–2, row 1; p 31, gap 13.8 | cols 1–2, row 1; p 24.696, gap 10.976 |
+| pill (avail) | h 26.3, px 12, Figtree Bold 13, cyan | 22.7, 10.3, 11 | 19.6, 8.232, 10 |
+| name | 128, lh 0.9 | 96 | 59, lh 0.897 |
+| subtitle | Figtree SemiBold 17 / 1.5, w 490 | 15 / 1.46 | 13 / 1.47 |
+| Enquire pill | pink, min-h 46, px 20, 15, 0/4 ink | 39.59, 17.2, 13 | 37.24, 13.72, 12, 0/3.92 |
+| photo card | col 2, rows 1–2 | col 1, rows 2–3 | col 1, rows 2–3 |
+| yellow / cyan cards | col 3, rows 1 / 2; p 26, gap 10 | col 2, rows 2 / 3; p 22.4, gap 8.6 | col 2; p 17.836, gap 7.84 |
+| `hello!` | Caveat 40, pink, −4° | 34 | 27 |
+| card title / body | 30 lh 1 · Figtree SemiBold 15 / 1.5 | 26 · 13 / 1.488 | 21 · 12 / 1.47 |
+| squiggle box · fade | `PAPER2_SQUIGGLE.hero` · 219 (to white at 92 %) | · 150 | · 110 |
+
+**The 390 bar under call 2 A**: Book now is kept where the frame draws none, at the `Menu` pill's size (26.76 tall, Figtree Bold
+11, 9.8 a side), so the bar keeps the frame's height and the block its 888. **The heights are content's**: the rows are
+`minmax(<frame>, auto)`, so a wrapped name grows its card and the block; only the squiggle-and-fade layer clips. With the seeds
+the block is 972 (797.04 on the canvas) / 1080 / 888, so session 0's `vm.heroH` (1080 / 888) is gone: nothing reads it at
+design 1.
+
+**Records the advisor flagged** (to keep the rest of Paperback layout 2 straight): `centredNavFit` writes `vm.navBar` at
+design 1 for every template and `barIsInline` reads it, so Paperback's design 1 takes its own fit key instead; the open menu
+reads `menuColours` (white on white with layout 1's white link pills), so it needs a look of its own; `avatar` has no `in`
+and this frame draws no portrait; `cta2` (Listen) reaches design 1 through `'*'`; `defSeed` reads its theme table at design 0
+alone; `bookingNote` persists in `c`, so `hello!` is a key of its own; `themedNavLabel` takes no design, so `Tracks` would
+also rename the footer's link (kept `Top Tracks`).
+
+**Built and proved (2026-12-14).** `PaperbackHero2`, `PaperbackBar2`, `PaperbackPill2`, `PaperbackArrow2`, `PaperbackMenuPill`
+and `PaperbackSeal2` (*Conventions*, *Settled in section 1*). By `getBoundingClientRect()` in the harness, every frame position
+lands within 1.2 px at all three widths (the name at 161 / 124.7 in the frames, 160.3 / 124.5 drawn; `Book now` 1281.69 /
+1281.1; the seal's centre (926.76, 190) / (926.0, 189.8); the arrows' ink on the frames' render bounds), and the block is
+972 (796.5 on the canvas) / 1080 / 888.1. The name breaks after its first word at every width (`Title`'s rule; `TITLE_SITES`
+`il` 0), as the frames set `Kai` over `Mercer` even at 768.
+- **The published tab** (setup card 2 → Publish → Open): at 1920 the block is 971.4 with the bar, cards and name in the 1440
+  column and the squiggle edge to edge; 1440, 1300 (zoomed), 768 and 390 as the harness. The pinned bar is the bar's row on the
+  white band at every width (links at desktop, `Menu` narrow); opened at 768 and 390 its pill says `Close` (`aria-expanded`),
+  the outlined pills hang under the band, Tab reaches Book now, Escape closes and returns focus to `Menu`. At 390 Tab runs
+  `Menu` → Book now → Enquire; Enter opens the hero's menu with focus on `Close`, Escape closes it; its `About` lands the bio
+  at the pinned bar's foot (52). A 66-character name gives the desktop links up for the `Menu` pill, which opens the panel
+  live, `Close` in `Menu`'s seat (0.3 px) and Book now still; the cut name (`…`) clears both pills at 390, with a 16-character
+  Book now too. The seal's ring turns about the disc's centre (a glyph at r 36.50 through four samples), `static` stops it,
+  `hidden` drops it, emptied it is a bare ring. No console error anywhere.
+- **Probes**: `reach.mjs 6` (three probes added: `availability`, `faceNote`, `placeBody`) moves exactly the design-1 `in` rows
+  (availability, subtitle, location, heroCta, faceNote, faceTitle, faceBody, placeBody; badgeMode and badgeText at desktop
+  alone) and none of avatar, cardLine, cta2, kicker, tags, bookingNote or brandTag. `limits.mjs header --themes=6 --designs=1`
+  (with `--extra-lines=location`), `--check`: 0 fail; `--seeds`: 0 over; title `--sweep` 80, open. `inline-probe --check` PASS
+  (11 slots hit at 1440, 10 at 768, 0 failing, 0 dead click; `badgeText` is hit through the seal at 1440 and not drawn at 768,
+  so its session-0 ledger row was dropped); `photo-probe` `--check`, `--blank`, `--drop` PASS (1 slot, 2 clicks a width);
+  `focus-probe --prime --check` PASS (13 controls a width). `npm run build` clean.
+- **Two-server digest** (session 0's commit on a scratch worktree): canvas 6 of 1,470 files differ, `&live=1` 6 of 1,470 (run one
+  side at a time), the header with `&live=1&stuck=open` 6 of 180 — each time Paperback's header at `arch=1` and `arch=5` (design
+  1) at three widths, and nothing else: themes 0–5 and 7–9 zero rows, Paperback `arch=0,2,3,4` zero rows.
+- **The caps redone at index 1**: availability 55, subtitle 95, location 30 (two lines), heroCta 42, faceNote 13, faceTitle 19,
+  faceBody 108, placeBody 153, badgeText 30; title 80 and cta1 16 hold.
+- **Noted, not changed**: the sidebar's layout picker caps every thumbnail at 210 px (`autoMax`), so *Side by side* (797 on the
+  canvas) is cut at its foot there, as every hero past 614 is; setup card 2 shows it whole.
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -701,9 +798,9 @@ placeholders on row 0's seats.
 - Each section is `Paperback<Cat>2` on `s.v1 && s.paperback`, with `PAPER2_` tables.
 - `vm.pad = '0px <surplus>'` is armed by `PAPER2_STAGES` in `EncoreBuilder.jsx`. The set is empty: each section adds
   its own category when it draws a stage.
-- `vm.heroH` is 1080 at 768 and 888 at 390: the frame's outer hero, the 1024 / 900 inner containers plus the fade.
-  Desktop keeps the frame's aspect, 972 / 1440, which is 797.04 on the canvas, so no number is set there. The placeholder
-  (`HeaderV1`) reads no `heroH`; section 1 may revise the numbers once it draws the root.
+- `vm.heroH` was 1080 at 768 and 888 at 390: the frame's outer hero, the 1024 / 900 inner containers plus the fade.
+  Desktop kept the frame's aspect, 972 / 1440, which is 797.04 on the canvas, so no number was set there. **Section 1 removed
+  it**: `PaperbackHero2`'s height is its content's, which with the seeds is the frame's at all three widths.
 
 **The seam colour** (call 4).
 - `sectionVm` takes a fifth neighbour input, **`aboveArch`**: the `arch` of the section above. The canvas (`makeVm`)
@@ -818,10 +915,51 @@ are unchecked; each section checks its own.
   whole-master exports only 580 / 271 / 152 px wide and too small to read. So each section screenshots its own three
   nodes (the table's ids) at its step 2. There is also the legible 1440 hero, `frames/frame-1440-hero.png`.
 
+### Settled in section 1 — the header
+
+What the next sections reuse, all in `EncoreSection.jsx` beside `PaperbackHero2` unless named:
+- **`PaperbackPill2({ s, label, to, u, P, bg, fg, offset, style })`**, the frames' 999 pill: a Figtree Bold label, then the
+  arrow, on a hard `paperOffset(0, offset, ink)`; `P` is a `{ h, pad, size, gap }` box in frame px. A link only live (`#to`).
+  The bar's `Book now` (yellow, indigo ink) and the name card's `Enquire about a date` (pink, white) are its two uses.
+- **`PaperbackArrow2({ color })`** is the frames' `↗︎` (Inter Bold, which Google's subsets lack): an svg 0.754em wide (the
+  advance `PB2_ARROW_EM` in `data.js`) and 0.559em tall, its ink flush right, raised 0.148em off the label's line-box centre,
+  a 17-unit stroke of 100. All three widths' render bounds agree to 0.01em, so the em numbers hold at any size.
+- **`●`** (Figtree's subset has none) is a disc 0.79em across, 0.04em in, 0.31em before the words: the availability pill.
+- **`PaperbackBar2`** is the bar, shared by the hero and the pinned bar (`PinnedOwnRow`'s Paperback v1 arm, which pads it
+  `pinY` 16 / 16 / 12 frame px on `StuckBar`'s white band and hairline); **`PaperbackMenuPill`** the outlined `Menu` pill, which
+  says `Close` on the pinned bar while its list is open and as the open menu's closer (`closes`; `RightMenuRow`'s new
+  **`closer`** render prop seats it where the X stood, so Book now does not move). The open menu's links are layout 1's
+  `PaperbackNavPill` with a 1 px ink keyline (`line`), since the menu is white.
+- **`vm.pb2Nav`** (`paperback2NavFit` in `data.js`, `PB2_NAV`): `{ inline, links, gap, clear, pillGap, mark }`; `barIsInline`
+  reads it, and `centredNavFit` skips Paperback's design 1 (its `vm.navBar` would have spoken for the bar).
+- **The header's own seeds**: `headerCta1Seed` (`Book now` at Paperback design 1; `cta1Seed` is the form's submit too, so it
+  was not widened), `HERO2_PAPERBACK` (availability, subtitle, `hello!`, the place line, the seal's `Most booked`), and
+  `defSeed` now reads a per-design table, `DEFS_BY_DESIGN` (the subtitle).
+- **A block field's cap** (`type: 'area'`, which `limits.mjs` does not line-test) is the most prose that holds the block at
+  its seeded height at all three widths (the root's height under the harness, `&noclamp=1`): subtitle 95, faceBody 108,
+  placeBody 153 here. A name of one word too wide for its column even at the half-size floor breaks inside the word, as every
+  template's does; the cap (80, `--sweep`) counts characters, not word length.
+- **The stage** is the root's child, inset by `margin: 0 <surplus>` (the root bleeds), `containerType: inline-size`; the
+  decoration layer is its own container as wide as the root, so it scales past 1440 where the stage stops.
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
-revise either: the hero's `heroH` (1080 / 888, the frame's outer height) and the design-1 footer caps (design 0's, until
-section 12).
+revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section 1 removed it) and the design-1 footer caps
+(design 0's, until section 12).
+
+**Section 1 (the header)** — section call 1 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The open menu's look**, which no frame draws: the `Close` pill and Book now on the bar's row, the links as outlined
+   white pills (layout 1's pills with a keyline), wrapping, under them.
+2. **Book now at 390 takes the `Menu` pill's size** (26.76 tall, 11 px), so the bar keeps the frame's height under call 2 A.
+3. **`Top Tracks` is kept** where the frame's bar says `Tracks`: `themedNavLabel` takes no design, so the frame's word would
+   rename the media's link in the footer and the menu of every Paperback layout.
+4. **The place line's `120 mi` is copy**, not the events map's radius: the hint says to change both.
+5. **The 1440 availability pill keeps the stated 12 px a side**, 3.2 px wider than the frame's, whose box the import fixed
+   narrower than its own text (768 and 390 match within 1.1 px).
+6. **The seal's words** are set twice while they fit twice (up to 11 characters, `paperRingTwice`), else once round, to 30.
+7. **The header's photo field is still labelled *Background photo*** (*Fills the header behind the type*), every template's
+   wording, though this layout draws it in a card. Not changed here: it is shared by all ten templates.
+
 
 ## Inherited and used

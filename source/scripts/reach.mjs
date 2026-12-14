@@ -70,6 +70,10 @@ const PROBES = [
   // cards under the photograph, and the bio card's pill.
   { name: 'header.faceTitle', cats: ['header'], param: 'cj', value: { faceTitle: Z } },
   { name: 'header.faceBody', cats: ['header'], param: 'cj', value: { faceBody: Z } },
+  // Paperback layout 2's hero (section 1): the name card's pill, the face card's script note and the place card's line.
+  { name: 'header.availability', cats: ['header'], param: 'cj', value: { availability: Z } },
+  { name: 'header.faceNote', cats: ['header'], param: 'cj', value: { faceNote: Z } },
+  { name: 'header.placeBody', cats: ['header'], param: 'cj', value: { placeBody: Z } },
   // JP-061: the layout-3 portrait card's line, which was the kicker's there.
   { name: 'header.cardLine', cats: ['header'], param: 'cj', value: { cardLine: Z } },
   { name: 'bio.credit', cats: ['bio'], param: 'cj', value: { credit: Z } },

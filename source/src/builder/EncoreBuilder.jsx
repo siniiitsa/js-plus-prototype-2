@@ -68,6 +68,7 @@ import {
   VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
+  headerCta1Seed, HERO2_PAPERBACK, paperback2NavFit,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -1043,7 +1044,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // "DJ · Live Act · Manchester, UK", composed here so an emptied half drops
   // with its separator rather than leaving a bare " · ".
   vm.roleLine = [vm.kicker, vm.location].filter(Boolean).join(' · ')
-  vm.cta1 = cv('cta1', cta1Seed(T.name, d))
+  // The header's own seed (Paperback's layout-2 bar says `Book now`); every other section's Book pill keeps `cta1Seed`'s.
+  vm.cta1 = cv('cta1', cat === 'header' ? headerCta1Seed(T.name, d) : cta1Seed(T.name, d))
   vm.cta2 = cv('cta2', 'Listen')
   // JP-037 — layout 2's hero pill. Uncased, the footer pill's rule.
   vm.heroCta = cv('heroCta', HERO_CTA)
@@ -1105,6 +1107,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
   vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
+  // Paperback's layout-2 hero (section 1): the name card's availability pill, the face card's script note and the place card's line, the
+  // frame's words until typed over, '' (not drawn) when emptied.
+  if (cat === 'header' && T.name === 'Paperback' && d === 1) {
+    vm.availability = String(cv('availability', HERO2_PAPERBACK.availability)).trim()
+    vm.faceNote = String(cv('faceNote', HERO2_PAPERBACK.faceNote)).trim()
+    vm.placeBody = String(cv('placeBody', HERO2_PAPERBACK.placeBody)).trim()
+  }
   // Midcentury's layout-1 booking card (call 8): the lines over and under the year, the same shape.
   vm.bookCard = cat === 'header' ? frameWords(CARD_MIDCENTURY) : null
   // Lattice's `KM bio` (JP-241) composes from the name as typed, as `fieldSeed` does.
@@ -1153,6 +1162,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     : T.name === 'Headliner' && cat === 'header' && d === 0 ? HERO_NUMERAL_HEADLINER
     // Paperback's layout-1 vinyl rings the frame's words, not the name (JP-213; fieldSeed mirrors it).
     : T.name === 'Paperback' && cat === 'header' && d === 0 ? BADGE_PAPERBACK
+    // …and its layout-2 seal the frame's `MOST BOOKED` (section 1; fieldSeed mirrors it).
+    : T.name === 'Paperback' && cat === 'header' && d === 1 ? HERO2_PAPERBACK.badgeText
     // Midcentury's layout-1 booking card sets the frame's year there (call 8; fieldSeed mirrors it).
     : T.name === 'Midcentury' && cat === 'header' && d === 0 ? HERO_YEAR_MIDCENTURY
     : clamp ? clampCapped(name, sealCap(cat, theme.name, d)) : name
@@ -1228,10 +1239,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's is 1024 at 768 and 844.4 at 390 (call 2 of session 0: the frames' own, the 390 one the 513 drawing at 0.76); its
   // desktop stays at the frame's aspect, 900 x .82 = 738, which MidcenturyHero draws itself (its rows are frame px in cqw).
   if (T.name === 'Midcentury' && cat === 'header' && d === 0 && Z.dev !== 'desktop') vm.heroH = Z.dev === 'tablet' ? 1024 : 844.4
-  // Paperback's layout-2 hero (208:63533 · 208:8362 · 208:12410) is the frame's whole block, its white fade included: 1080 at 768 and
-  // 888 at 390; its desktop is the frame's aspect, 972 x .82 = 797.04, which the hero draws itself (plans/paperback/layout-2.md,
-  // session 0). `HeaderV1`, the placeholder until section 1, reads no `heroH`.
-  if (T.name === 'Paperback' && cat === 'header' && d === 1 && Z.dev !== 'desktop') vm.heroH = Z.dev === 'tablet' ? 1080 : 888
+  // Paperback's layout-2 hero (208:63533 · 208:8362 · 208:12410) takes no `heroH`: its height is its content's, the frame's paddings,
+  // bar and card rows in cqw (972 x .82 = 797.04 / 1080 / 888 with the seeds), so a wrapped name grows it (section 1, which replaces
+  // session 0's 1080 / 888).
 
   // §4.8 — `navSections` is `{ cat, label }`, the label being the visitor's
   // word for the section (`navLabel()`, §4.3a) and never the sidebar's, and a
@@ -1289,6 +1299,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // …and Midcentury's (section 1, 2026-12-11): the mark and the name, the links at desktop, Book now and the menu button.
   if (cat === 'header' && d === 0 && T.name === 'Midcentury') {
     vm.mcNav = midcenturyNavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
+  // …and Paperback's layout 2 (section 1, section call 1, user call 2026-12-14): the wordmark, the plain links at desktop, Book now and the
+  // outlined `Menu` pill (`paperback2NavFit`). It takes the place of `centredNavFit`'s `navBar`, below.
+  if (cat === 'header' && d === 1 && T.name === 'Paperback') {
+    vm.pb2Nav = paperback2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
@@ -1386,7 +1401,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       : T.name === 'Midcentury' && d === 0 ? MIDCENTURY_NAME_ROOM[Z.dev] : undefined
     // Midcentury's hero is a stage whose every length is a share of its width (MidcenturyHero sets the name in `cqw` too), so its
     // fit is read at the frame's own width: a narrower canvas shrinks the cell and the name together.
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' ? undefined : pageW, tagRoom)
+    // So is Paperback's layout-2 hero (PaperbackHero2).
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || (T.name === 'Paperback' && d === 1) ? undefined : pageW, tagRoom)
   }
   // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of layouts 1 to 4
   // carries the name and the links again: `navBar`, below the chips, and the newer five's layout-1 fits above (plans/sticky-nav.md).
@@ -1477,7 +1493,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2)) {
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav) {
     vm.navBar = centredNavFit({
       theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,

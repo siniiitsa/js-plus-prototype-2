@@ -30,7 +30,7 @@
 
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
-import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
+import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, paperOffset } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
@@ -1132,7 +1132,9 @@ function MenuPanel({ s, menu }) {
   const lt = s.lattice && s.v0 ? s.ltNav : null
   const pb = s.paperback && s.v0 ? s.pbNav : null
   const mc = s.midcentury && s.v0 ? s.mcNav : null
-  const right = bl || hl || lt || pb || mc
+  // Paperback's layout 2 too (section 1): Book now and the X where the bar's pill and `Menu` pill stand.
+  const pb2 = s.paperback && s.v1 ? s.pb2Nav : null
+  const right = bl || hl || lt || pb || mc || pb2
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
@@ -1159,6 +1161,10 @@ function MenuPanel({ s, menu }) {
           // Midcentury's row stands where its bar's does: the 48 pill centred on the 76 bar (36.48 on the 57.76 one at 390).
           : mc ? <RightMenuRow s={s} menu={menu} P={MIDCENTURY_HERO[dev]} top={(MIDCENTURY_HERO[dev].bar - 48 * mc.k) / 2} pillGap={mc.pillGap} k={mc.k}
                                pill={(u) => <MidcenturyPill s={s} u={u} k={mc.k} to={s.bookTo} />} />
+          // Paperback's layout 2: the `Close` pill where the `Menu` pill stands.
+          : pb2 ? <RightMenuRow s={s} menu={menu} P={PAPER2_HEADER[dev]} top={PAPER2_HEADER[dev].top} pillGap={pb2.pillGap}
+                                closer={(u) => <PaperbackMenuPill s={s} menu={menu} u={u} P={PAPER2_HEADER[dev].pill} closes />}
+                                pill={(u) => <PaperbackPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={PAPER2_HEADER[dev].pill} bg={s.onScheme[1].bg} fg={s.onScheme[3].bg} offset={PAPER2_HEADER[dev].offset} />} />
           : (
           <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
             <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
@@ -1173,7 +1179,7 @@ function MenuPanel({ s, menu }) {
         )}
       </div>
       <MenuLinks s={s} ink={ink} onClick={menu.toggle} style={
-        pb ? { padding: `0 ${gutter(PAPER_HERO[dev])}` } : bl ? { paddingLeft: gutter(BACKLINE_HERO[dev]) }
+        pb ? { padding: `0 ${gutter(PAPER_HERO[dev])}` } : pb2 ? { padding: `0 ${gutter(PAPER2_HEADER[dev])}` } : bl ? { paddingLeft: gutter(BACKLINE_HERO[dev]) }
           : mc ? { paddingLeft: gutter(MIDCENTURY_HERO[dev]) }
           : hl ? { paddingLeft: gutter(HEADLINER_HERO[dev]) } : lt ? { paddingLeft: gutter(LATTICE_BAR[dev]) } : undefined
       } />
@@ -1185,10 +1191,11 @@ function MenuPanel({ s, menu }) {
 // `style` is the caller's gutter.
 function MenuLinks({ s, ink, onClick, label = 'Section links', style }) {
   if (s.paperback) {
-    // The frames' nav pills (1:2380), 6 apart, wrapping; at layout 1 on the bar's gutter.
+    // The frames' nav pills (1:2380), 6 apart, wrapping; at layout 1 on the bar's gutter. Layout 2's menu is white, so its pills take
+    // the `Menu` pill's 1 px ink keyline (no frame draws this menu: section call 1, the plan's *Open calls*).
     return (
       <nav aria-label={label} onClick={onClick} style={row('6px', { flexWrap: 'wrap', alignItems: 'flex-start', ...style })}>
-        {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} />)}
+        {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} line={s.v1} />)}
       </nav>
     )
   }
@@ -1242,7 +1249,8 @@ function HeaderRoot({ s }) {
   }
   // A bar that draws its links has no button, so no panel either: a menu opened at a narrower width stays shut here.
   const menu = { open: s.live && open && !barIsInline(s), toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
-  const Hero = s.v0 ? HeaderV0 : s.v1 ? HeaderV1 : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
+  // Paperback's layout 2 is its own tree (section 1), picked here and not at `HeaderV1`'s head, which `PinnedCentred` renders for its pieces.
+  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
   // What the page-level bar watches (`PinnedNav`, EncoreBuilder): a box from the hero's top to the foot of the bar in it, so
   // the pinned bar appears once that bar has left the screen. It stands under the open panel, which is in flow, and out of the
   // root's padding, which every header but a full-bleed layout 1 stands in. It takes no room.
@@ -1250,7 +1258,7 @@ function HeaderRoot({ s }) {
     <div aria-hidden style={{ position: 'relative', height: 0 }}>
       <div data-pin-sentinel="" style={{
         position: 'absolute', left: 0, width: 1, pointerEvents: 'none',
-        top: s.v0 && s.designed ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
+        top: (s.v0 && s.designed) || (s.v1 && s.paperback) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
       }} />
     </div>
   )
@@ -1271,7 +1279,7 @@ function HeaderRoot({ s }) {
   )
 }
 
-const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline)
+const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline)
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
@@ -2696,10 +2704,11 @@ function PaperbackBurger({ color, menu, u }) {
 
 // One nav link of the bar and of the open menu (1:2381): a white pill 44 tall, Figtree Bold 16. `u` turns a frame px into a
 // length (the bar's cqw, the panel's px); `pad` is the bar's fit.
-function PaperbackNavPill({ s, l, u, ink, pad = 16 }) {
+function PaperbackNavPill({ s, l, u, ink, pad = 16, line = false }) {
   return (
     <a href={navHref(s, l.to)} style={{
       ...row('0px', { justifyContent: 'center' }), flex: 'none', height: u(44), padding: `0 ${u(pad)}`, boxSizing: 'border-box',
+      ...(line && { border: `1px solid ${ink}` }),
       borderRadius: s.radiusChip, background: PAPER_WHITE, color: ink, cursor: 'pointer', textDecoration: 'none',
       fontFamily: s.label, fontWeight: 700, fontSize: u(16), letterSpacing: '-0.01em', whiteSpace: 'nowrap',
     }}>{l.label}</a>
@@ -2976,6 +2985,274 @@ function PaperbackHero({ s, menu }) {
 
         {/* the bar (JP-230 · JP-231): `PaperbackBar`. */}
         <PaperbackBar s={s} menu={menu} u={u} ink={ink} style={{ position: 'absolute', left: u(P.gut), right: u(P.gut), top: u(P.barTop) }} />
+      </div>
+    </div>
+  )
+}
+
+// Paperback · layout 2's hero (plans/paperback/layout-2.md, section 1; 208:63533 · 208:8362 · 208:12410: 1440 x 972, 768 x 1080,
+// 390 x 888). An own tree, hookless, picked by `HeaderRoot` on `s.v1 && s.paperback` (not at `HeaderV1`'s head, which the pinned bar
+// renders for its pieces); the menu's state is `HeaderRoot`'s `menu`. White, under the pink squiggle field (`PaperbackSquiggle`, layout 1's
+// curve) that fades to white at the foot; the bar (`PaperbackBar2`); then a grid of rounded cards: the indigo name card (a sparkle, the
+// cyan availability pill, the name, the subtitle, the pink Enquire pill), the photograph in a 3 px ink keyline with the `MOST BOOKED` seal
+// (desktop alone, `badgeMode`), and a yellow face card (`hello!`, the caption) over a cyan place card (the speaker at desktop alone, the
+// Location, `placeBody`). Three columns at 1440; at 768 and 390 the name card spans two over the photograph and the two-card column.
+//
+// The stage pattern: `u(v)` is a frame px in cqw of a stage as wide as the page column (`s.surplus` in from the root's edges); the root
+// bleeds (`bleed`), so the squiggle and its fade run to the window's edges, and past 1440 the field scales with the window (section call
+// 1). The heights are content's: the rows are `minmax(<frame>, auto)`, so a wrapped name grows its card and the block; only the squiggle's
+// layer clips. With the seeds the block is the frame's 972 (x .82 on the canvas) / 1080 / 888.
+const PAPER2_HEADER = {
+  desktop: {
+    fw: 1440, gut: 49, top: 44, foot: 116, gap: 18, bar: 46, link: 15, pinY: 16, fade: 219, offset: 4,
+    cols: 'minmax(0, 1.69fr) minmax(0, 1.25fr) minmax(0, 1fr)', colGap: 16, rows: [366, 366], rowGap: 16, r: 32,
+    areas: { name: '1 / 1 / 3 / 2', photo: '1 / 2 / 3 / 3', face: '1 / 3 / 2 / 4', place: '2 / 3 / 3 / 4' },
+    name: { pad: 36, gap: 16, size: 128, lh: 0.9, sub: 17, subLh: 1.5, subW: 490 },
+    avail: { h: 26.3, pad: 12, size: 13, lh: 1.1 },
+    cta: { h: 46, pad: 20, size: 15, gap: 10 },
+    pill: { h: 46, pad: 20, size: 15, gap: 10 },
+    sparkle: [108.04, 90, 56],
+    card: { pad: 26, gap: 10, note: 40, title: 30, titleLh: 1, body: 15, bodyLh: 1.5 },
+    // the seal: a 110 box centred (299.76, 82) in the photo card; the speaker: layout 1's 200 art at 0.35, its origin in the place card
+    seal: [299.76, 82, 110], speaker: [246.9, 40.99, 70],
+  },
+  tablet: {
+    fw: 768, gut: 26, top: 37.8, foot: 93.8, gap: 15.5, bar: 39.59, link: 13, pinY: 16, fade: 150, offset: 4,
+    cols: 'minmax(0, 1fr) minmax(0, 1fr)', colGap: 13.8, rows: [360.34, 252.69, 252.69], rowGap: 13.8, r: 28,
+    areas: { name: '1 / 1 / 2 / 3', photo: '2 / 1 / 4 / 2', face: '2 / 2 / 3 / 3', place: '3 / 2 / 4 / 3' },
+    name: { pad: 31, gap: 13.8, size: 96, lh: 0.9, sub: 15, subLh: 1.46 },
+    avail: { h: 22.7, pad: 10.3, size: 11, lh: 1.12 },
+    cta: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 },
+    pill: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 },
+    sparkle: [82.75, 49.22, 37.8],
+    card: { pad: 22.4, gap: 8.6, note: 34, title: 26, titleLh: 0.992, body: 13, bodyLh: 1.488 },
+  },
+  mobile: {
+    fw: 390, gut: 23.52, top: 30.184, foot: 74.888, gap: 12.348, bar: 26.76, link: 11, pinY: 12, fade: 110, offset: 3.92,
+    cols: 'minmax(0, 1fr) minmax(0, 1fr)', colGap: 10.976, rows: [283.07, 219.41, 219.41], rowGap: 10.976, r: 20,
+    areas: { name: '1 / 1 / 2 / 3', photo: '2 / 1 / 4 / 2', face: '2 / 2 / 3 / 3', place: '3 / 2 / 4 / 3' },
+    name: { pad: 24.696, gap: 10.976, size: 59, lh: 0.897, sub: 13, subLh: 1.47 },
+    avail: { h: 19.6, pad: 8.232, size: 10, lh: 1.132 },
+    cta: { h: 37.24, pad: 13.72, size: 12, gap: 6.86 },
+    // Book now at 390, where the frame draws none (call 2 A): the `Menu` pill's size, so the bar keeps the frame's height
+    pill: { h: 26.76, pad: 9.8, size: 11, gap: 6.86 },
+    sparkle: [23.75, 40.32, 34.48],
+    card: { pad: 17.836, gap: 7.84, note: 27, title: 21, titleLh: 0.98, body: 12, bodyLh: 1.47 },
+  },
+}
+const PB2_INK = '#0B0B0B'
+// The frames set `↗︎` in Inter Bold, which Google's Inter subset does not hold (its latin range stops at U+2191 / U+2193), so the
+// browser would draw another face's thin arrow: this is the glyph drawn, its ink 0.58em square and flush right in the 0.754em advance
+// the frames' box takes (`PB2_ARROW_EM`). Its ink, read off the three frames' render bounds: 0.559em square, 0.19em in from the box's
+// left, its centre 0.148em above the label's line box's.
+function PaperbackArrow2({ color }) {
+  return (
+    <svg viewBox="-34 0 134.9 100" aria-hidden fill="none" style={{
+      display: 'block', flex: 'none', width: '0.754em', height: '0.559em', overflow: 'visible', position: 'relative', top: '-0.148em',
+    }}>
+      <path d="M6 94 L91.5 8.5 M30 8.5 H91.5 V70" stroke={color} strokeWidth="17" strokeLinecap="butt" strokeLinejoin="miter" />
+    </svg>
+  )
+}
+// The menu button's word, which `paperback2NavFit` measures as data.js's `PB2_MENU`: change one, change both.
+const PB2_MENU = 'Menu'
+const paper2Dev = (s) => (s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop')
+
+// The frames' pill (208:63580 · 208:63562): a 999 pill, a label in Figtree Bold and the `↗︎` (`PaperbackArrow2`) after it, on a hard 0 / 4 ink
+// offset. `P` is the width's pill box (`PAPER2_HEADER[dev].pill` or `.cta`); `bg` / `fg` the ground and the ink of the label and arrow.
+// A link only live (`BookPill`'s rule).
+function PaperbackPill2({ s, label, to, u, P, bg, fg, offset, style }) {
+  const link = s.live && to ? { href: `#${to}` } : null
+  const Tag = link ? 'a' : 'span'
+  return (
+    <Tag {...link} style={{
+      ...row(u(P.gap), { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
+      borderRadius: '999px', background: bg, color: fg, boxShadow: paperOffset(0, u(offset), PB2_INK), cursor: 'pointer', textDecoration: 'none',
+      fontFamily: s.label, fontWeight: 700, fontSize: u(P.size), lineHeight: 1.2, whiteSpace: 'nowrap', ...style,
+    }}>
+      {!!label && <span>{label}</span>}
+      <PaperbackArrow2 color={fg} />
+    </Tag>
+  )
+}
+
+// The menu button (208:12421, the 390 frame's; section call 1): the word `Menu` in an outlined pill on the right, after Book now (it
+// stands ahead of the pill in the markup, so Tab reaches it first, and `order: 1` draws it after). On the pinned bar it stays while its
+// list is open and says `Close`; the open menu's own closer (`closes`, `MenuPanel`) is the same pill saying `Close`, in the same seat, so
+// Book now does not move. The box is Book now's height at every width.
+function PaperbackMenuPill({ s, menu, u, P, closes = false }) {
+  return (
+    <span {...(closes ? menuCloser(menu) : menuOpener(menu))} style={{
+      ...row('0px', { justifyContent: 'center' }), order: 1, flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
+      border: `1px solid ${PB2_INK}`, borderRadius: '999px', color: PB2_INK, cursor: 'pointer',
+      fontFamily: s.label, fontWeight: 700, fontSize: u(P.size), lineHeight: 1.2, whiteSpace: 'nowrap',
+    }}>{closes || pinnedOpen(menu) ? 'Close' : PB2_MENU}</span>
+  )
+}
+
+// The bar's row (208:63575 · 208:8402 · 208:12419), apart from the hero so the pinned bar stands the same one: the name as a wordmark,
+// the links as plain type centred between it and Book now (the frame's justify-between) while they fit, else the `Menu` pill. `vm.pb2Nav`
+// is the whole fit (`paperback2NavFit`). The name's box clips, with room above and below for accents and descenders.
+function PaperbackBar2({ s, menu, u, P, style }) {
+  const nav = s.pb2Nav
+  const size = u(nav.mark.size)
+  return (
+    <div style={{
+      ...style, minHeight: u(P.bar), ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
+    }}>
+      <span style={{
+        flex: '0 1 auto', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', margin: `${u(-6)} 0`, padding: `${u(6)} 0`,
+        fontFamily: s.display, fontWeight: 800, fontSize: size, lineHeight: 1, letterSpacing: '-0.035em', color: PB2_INK, ...paperOpsz(s, size),
+      }}>{nav.mark.cut ? nav.mark.text : s.brand}</span>
+      {nav.links && (
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(nav.clear)}`, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => (
+            <a key={l.label} href={navHref(s, l.to)} style={{
+              color: PB2_INK, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap',
+              fontFamily: s.label, fontWeight: 700, fontSize: u(P.link), lineHeight: 1.2,
+            }}>{l.label}</a>
+          ))}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none' })}>
+        {!nav.inline && <PaperbackMenuPill s={s} menu={menu} u={u} P={P.pill} />}
+        <PaperbackPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={P.pill} bg={s.onScheme[1].bg} fg={s.onScheme[3].bg} offset={P.offset} />
+      </div>
+    </div>
+  )
+}
+
+// The seal on the photograph (208:63584, 1440 alone): a 110 box turned +12 degrees, a `#FFD24A` disc (106.7, a 1.75 ink ring), a white
+// inner disc (55) and layout 1's star (27.5 x 26.13), with the words round the band in Figtree Bold 9, the phrase twice while it fits twice
+// (`paperRingTwice`). The frame's 22 glyphs start just past 9 o'clock and run clockwise round the circle, their centres on r 44.55, so the
+// baseline is layout 1's pricing ring's (48.3 of 128, 41.5 of 110) and the first glyph lands at 185.3 degrees where the frame's is at
+// 185.6: no turn. `data-fit` (in `PaperbackRing`) states the arc for limits.mjs.
+function PaperbackSeal2({ s, style }) {
+  return (
+    <svg viewBox="0 0 110 110" aria-hidden style={{ display: 'block', overflow: 'visible', transform: 'rotate(12deg)', ...style }}>
+      <circle cx="55" cy="55" r="53.35" fill={s.onScheme[9].box2} stroke={PB2_INK} strokeWidth="1.75" />
+      <circle cx="55" cy="55" r="27.5" fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth="1.75" />
+      <g className={s.badgeSpin ? 'seal-spin' : undefined} style={{ transformOrigin: '55px 55px' }}>
+        <PaperbackRing cx={55} cy={55} R={41.5} size={9} color={PB2_INK} face={s.label} words={paperRingTwice(s.badgeText)} rot={0} over={0} />
+      </g>
+      <PaperbackArt name="star" x={41.25} y={40.7} width={27.5} height={26.13} />
+    </svg>
+  )
+}
+
+function PaperbackHero2({ s, menu }) {
+  const dev = paper2Dev(s)
+  const P = PAPER2_HEADER[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const white = PAPER_WHITE
+  // the squiggle's layer is a container as wide as the root, so past 1440 its box scales with the window (section call 1)
+  const [qx, qy, qw, qh] = PAPER2_SQUIGGLE.hero[dev]
+  const w = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const N = P.name
+  const C = P.card
+  const cardBox = { boxSizing: 'border-box', borderRadius: u(P.r), minWidth: 0 }
+  const cardCol = { ...cardBox, ...col(u(C.gap), { alignItems: 'stretch', justifyContent: 'flex-end' }), padding: u(C.pad), position: 'relative' }
+  const cardTitle = {
+    margin: 0, fontFamily: s.display, fontWeight: 800, fontSize: u(C.title), lineHeight: C.titleLh, letterSpacing: '-0.035em', color: PB2_INK,
+    overflowWrap: 'anywhere', ...paperOpsz(s, u(C.title)),
+  }
+  const cardBody = { margin: 0, fontFamily: s.body, fontWeight: 600, fontSize: u(C.body), lineHeight: C.bodyLh, color: PB2_INK, overflowWrap: 'anywhere' }
+  const name = s.heroTitle || ''
+  const cut = name.indexOf(' ')
+  const nameA = cut === -1 ? name : name.slice(0, cut)
+  const nameB = cut === -1 ? '' : name.slice(cut + 1)
+  return (
+    <div style={{ position: 'relative', color: PB2_INK, background: s.bg }}>
+      <div aria-hidden style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', containerType: 'inline-size' }}>
+        <PaperbackSquiggle fill={O[5].bg} style={{ position: 'absolute', left: w(qx), top: w(qy), width: w(qw), height: w(qh) }} />
+        {/* the white fade at the foot, the frame's height in the page column's units: 100cqw here is the root, the column is that less the surplus */}
+        <div style={{
+          position: 'absolute', left: 0, right: 0, bottom: 0, height: `calc((100cqw - 2 * ${s.surplus}) * ${(P.fade / P.fw).toFixed(5)})`,
+          background: `linear-gradient(to bottom, transparent 0%, ${s.bg} 92%)`,
+        }} />
+      </div>
+      <div style={{ position: 'relative', margin: `0 ${s.surplus}`, containerType: 'inline-size' }}>
+        <div style={{ ...col(u(P.gap), { alignItems: 'stretch' }), padding: `${u(P.top)} ${u(P.gut)} ${u(P.foot)}` }}>
+          <PaperbackBar2 s={s} menu={menu} u={u} P={P} />
+          <div style={{
+            display: 'grid', gridTemplateColumns: P.cols, gridTemplateRows: P.rows.map((h) => `minmax(${u(h)}, auto)`).join(' '),
+            columnGap: u(P.colGap), rowGap: u(P.rowGap),
+          }}>
+            {/* the name card: its column stands at the foot, so a longer name grows it upward until the card grows */}
+            <div style={{ ...cardCol, gridArea: P.areas.name, background: O[3].bg, padding: u(N.pad), gap: u(N.gap), color: white }}>
+              <PaperbackSparkle size={P.sparkle[2]} fill={O[9].box2} ink={PB2_INK} style={{
+                position: 'absolute', right: u(P.sparkle[0]), top: u(P.sparkle[1]), width: u(P.sparkle[2]), height: u(P.sparkle[2]),
+              }} />
+              {!!s.availability && (
+                <span style={{
+                  ...row('0px', { justifyContent: 'center' }), alignSelf: 'flex-start', boxSizing: 'border-box', maxWidth: '100%', minHeight: u(P.avail.h),
+                  padding: `0 ${u(P.avail.pad)}`, borderRadius: '999px', background: O[2].box3, color: PB2_INK, position: 'relative',
+                  fontFamily: s.label, fontWeight: 700, fontSize: u(P.avail.size), lineHeight: P.avail.lh, overflowWrap: 'anywhere',
+                }}>
+                  {/* the frame's `●` (Figtree's subset has none, so the disc is drawn), 0.79em across */}
+                  <span aria-hidden style={{ flex: 'none', width: '0.79em', height: '0.79em', margin: '0 0.31em 0 0.04em', borderRadius: '50%', background: 'currentColor' }} />
+                  <span>{s.availability}</span>
+                </span>
+              )}
+              <h1 style={{
+                margin: 0, position: 'relative', fontFamily: s.display, fontWeight: 800, color: white, letterSpacing: '-0.035em', lineHeight: N.lh,
+                fontSize: fitSz(s, u(N.size), u(N.size)), overflowWrap: s.titleK < 1 ? 'break-word' : undefined, ...paperOpsz(s, u(N.size)),
+              }}>
+                {/* the frames break after the first word at every width (`Kai` over `Mercer`): `Title`'s two blocks, TITLE_SITES's `il` 0 */}
+                <span style={{ display: 'block' }}>{nameA}</span>
+                {!!nameB && <span style={{ display: 'block' }}>{nameB}</span>}
+              </h1>
+              {!!s.subtitle && (
+                <p style={{
+                  margin: 0, maxWidth: N.subW ? u(N.subW) : undefined, fontFamily: s.body, fontWeight: 600, fontSize: u(N.sub), lineHeight: N.subLh,
+                  color: white, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+                }}>{s.subtitle}</p>
+              )}
+              {!!s.heroCta && (
+                <PaperbackPill2 s={s} label={s.heroCta} to={s.bookTo} u={u} P={P.cta} bg={O[5].bg} fg={white} offset={P.offset}
+                                style={{ alignSelf: 'flex-start', maxWidth: '100%', whiteSpace: 'normal' }} />
+              )}
+            </div>
+
+            {/* the photograph's card, a 3 px ink keyline; the seal is its sibling, so the clip does not cut it */}
+            <div style={{ gridArea: P.areas.photo, position: 'relative', minWidth: 0 }}>
+              <div style={{
+                ...cardBox, position: 'absolute', inset: 0, overflow: 'hidden', border: `${u(3)} solid ${PB2_INK}`, background: O[2].box3,
+              }}>
+                <Photo s={s} initialsSize={64} />
+              </div>
+              {P.seal && s.showBadge === 'show' && (
+                <PaperbackSeal2 s={s} style={{
+                  position: 'absolute', left: u(P.seal[0] - P.seal[2] / 2), top: u(P.seal[1] - P.seal[2] / 2), width: u(P.seal[2]), height: u(P.seal[2]),
+                }} />
+              )}
+            </div>
+
+            {/* the face card: `hello!`, the caption's title and line */}
+            <div style={{ ...cardCol, gridArea: P.areas.face, background: O[1].bg }}>
+              {!!s.faceNote && (
+                <p style={{
+                  margin: 0, alignSelf: 'flex-start', maxWidth: '100%', transform: 'rotate(-4deg)', transformOrigin: 'left center',
+                  fontFamily: s.script, fontWeight: 700, fontSize: u(C.note), lineHeight: 1, color: O[5].bg, overflowWrap: 'anywhere',
+                }}>{s.faceNote}</p>
+              )}
+              {!!s.faceTitle && <h3 style={cardTitle}>{s.faceTitle}</h3>}
+              {!!s.faceBody && <p style={{ ...cardBody, whiteSpace: 'pre-line' }}>{s.faceBody}</p>}
+            </div>
+
+            {/* the place card: the speaker (desktop alone), Location and its line */}
+            <div style={{ ...cardCol, gridArea: P.areas.place, background: O[2].box3 }}>
+              {P.speaker && (
+                <PaperbackArt name="speaker" width={P.speaker[2]} height={P.speaker[2]} style={{
+                  position: 'absolute', left: u(P.speaker[0]), top: u(P.speaker[1]), width: u(P.speaker[2]), height: u(P.speaker[2]),
+                }} />
+              )}
+              {!!s.location && <h3 style={cardTitle}>{s.location}</h3>}
+              {!!s.placeBody && <p style={{ ...cardBody, whiteSpace: 'pre-line' }}>{s.placeBody}</p>}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -3557,15 +3834,18 @@ function MidcenturyHero({ s, menu }) {
 // and the X where the bar's pill and button stand. Its own stage, as wide as the hero's, so `u` puts them there at any window width.
 // The X is first in the markup and drawn last (`order: 1`), as the bar's button is.
 // `k` scales the X's box (Midcentury's 390 bar is its 768 one at 0.76).
-function RightMenuRow({ s, menu, P, top, pillGap, pill, k = 1 }) {
+// `closer` draws the button in the X's seat when a bar's own button is not a square (Paperback layout 2's outlined pill).
+function RightMenuRow({ s, menu, P, top, pillGap, pill, k = 1, closer }) {
   const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
   return (
     <div style={{ alignSelf: 'stretch', padding: `0 ${s.surplus}` }}>
       <div style={{ containerType: 'inline-size' }}>
         <div style={row(u(pillGap), { justifyContent: 'flex-end', padding: `${u(top)} ${u(P.gut)} 0` })}>
-          <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46 * k), height: u(46 * k), cursor: 'pointer', order: 1 })}>
-            <X style={{ width: u(26 * k), height: u(26 * k) }} />
-          </span>
+          {closer ? closer(u) : (
+            <span {...menuCloser(menu)} style={row('0px', { justifyContent: 'center', flex: 'none', width: u(46 * k), height: u(46 * k), cursor: 'pointer', order: 1 })}>
+              <X style={{ width: u(26 * k), height: u(26 * k) }} />
+            </span>
+          )}
           {pill(u)}
         </div>
       </div>
@@ -41854,6 +42134,20 @@ function PinnedOwnRow({ s, menu }) {
       </div>
     )
   }
+  // Paperback's layout 2 (section 1): its hero's bar on the white band, the frame's gutter, a little air above and below.
+  if (s.paperback && s.v1) {
+    const P = PAPER2_HEADER[dev]
+    const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+    return (
+      <div style={{ padding: `0 ${s.surplus}` }}>
+        <div style={{ containerType: 'inline-size' }}>
+          <div style={{ padding: `${u(P.pinY)} ${u(P.gut)}` }}>
+            <PaperbackBar2 s={s} menu={menu} u={u} P={P} />
+          </div>
+        </div>
+      </div>
+    )
+  }
   // Midcentury's bar is its hero's whole band: the row, the band's height less its hairline (which `StuckBar` draws).
   if (s.midcentury) {
     const P = MIDCENTURY_HERO[dev]
@@ -41917,7 +42211,7 @@ export function StuckBar({ s, menu: host, maxH }) {
         <div data-pin-face="" style={{
           pointerEvents: 'auto', background: t.fill, borderBottom: `1px solid ${t.line}`, boxShadow: PIN_SHADOW,
         }}>
-          {s.v0 ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
+          {s.v0 || (s.v1 && s.paperback) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
         </div>
       ) : (
         <div style={{ padding: `8px ${box.right} 0 ${box.left}` }}>
@@ -41952,7 +42246,8 @@ export function StuckBar({ s, menu: host, maxH }) {
 export default function EncoreSection({ s }) {
   // §10.2 — the hero is the one full-bleed composition: the photograph runs to
   // the section edges and the layout supplies its own insets.
-  const bleed = s.hd && s.v0 && s.designed
+  // Paperback's layout-2 hero bleeds as well (section 1): its squiggle runs to the window's edges, and it insets its own stage.
+  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && s.paperback))
   // §10.2 — Retro's events map is the one section painted on a dark ground
   // rather than the page background, so its checkerboard bands and cream type
   // read. Lime's map stands on a light band instead (`limeLight`, below).
