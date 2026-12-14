@@ -698,8 +698,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's layout-1 bio (208:35813 · 208:39693 · 208:41807) is a stage of its own (MidcenturyBio), the hero's: its root is the stage, padded
   // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing. The media (208:35847 · 208:39726 · 208:41840)
   // joined it in section 3, the gallery (208:35970 · 208:39850 · 208:41964) in section 4, the repertoire in section 5 and the map
-  // (208:36167 · 208:40051 · 208:42166) in section 6 and the pricing (208:36282 · 208:40167 · 208:42282) in section 7.
-  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing') && T.name === 'Midcentury') vm.pad = '0px'
+  // (208:36167 · 208:40051 · 208:42166) in section 6, the pricing (208:36282 · 208:40167 · 208:42282) in section 7 and the calendar
+  // (208:36416 · 208:40304 · 208:42419) in section 8.
+  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -1887,7 +1888,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
   if (d === 0 && cat === 'gallery' && c.heading === undefined && T.name === 'Backline') vm.title = cased(GALLERY_HEADING_BACKLINE)
-  if (d === 0 && cat === 'calendar' && c.heading === undefined && vm.limeTree && !vm.lattice && T.name !== 'Headliner' && T.name !== 'Backline') vm.title = cased(CAL_HEADING_1)
+  // Midcentury's layout 1 draws no heading (the month is the head) and fieldSeed gives it no "Book Now", so neither does this.
+  if (d === 0 && cat === 'calendar' && c.heading === undefined && vm.limeTree && !vm.lattice && T.name !== 'Headliner' && T.name !== 'Backline' && T.name !== 'Midcentury') vm.title = cased(CAL_HEADING_1)
   // Backline's layout-1 calendar heads its right column with the frame's whole line (the block paints the run after the first comma mustard; fieldSeed mirrors it).
   if (d === 0 && cat === 'calendar' && c.heading === undefined && T.name === 'Backline') vm.title = cased(CAL_HEADING_BACKLINE)
   // Headliner's layout-1 calendar heads its maroon panel with the frame's `Pick a date.` (`heading` is the seat; fieldSeed mirrors it).
@@ -2227,7 +2229,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         // Headliner's layout-1 month is Anton at the frames' -0.005em, fitted to the room between its two squares (SEPTEMBER 2025 sets 237 in the 390 frame's 197).
         : T.name === 'Headliner' && d === 0 ? +antonEms(label, -0.005).toFixed(3)
         // Backline's layout-1 month is TT2020 at the frames' -0.045em, fitted the same way (SEPTEMBER 2025 sets 239 in the 390 frame's 224).
-        : T.name === 'Backline' && d === 0 ? +ttEms(label).toFixed(3) : undefined
+        : T.name === 'Backline' && d === 0 ? +ttEms(label).toFixed(3)
+        // Midcentury's layout-1 month is League Spartan Bold, upper-cased by CSS and tracked +0.005em, fitted between its two squares the same way.
+        : T.name === 'Midcentury' && d === 0 ? +(spartanEms(label.toUpperCase()) + 0.005 * [...label].length).toFixed(3) : undefined
       return { label, ems, name: MONTHS[mo].toUpperCase(), year: String(y), cells }
     })
     vm.calDays = CAL_DAYS
@@ -2249,7 +2253,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // none, JP-088: its line links). The same field is layout 4's Send Enquiry (JP-082),
     // seeded CAL_SEND_4 there: `vm.calWizard.send`, below.
     // Lattice's layout-1 foot draws a Continue bar (its own seed, mirrored by fieldSeed); the Lime family's draws none.
-    vm.calCta = cased(cv('cta', d === 0 && (vm.lattice || vm.paperback || vm.headliner || vm.backline) ? CAL_CTA_LATTICE : 'Check a date'))
+    vm.calCta = cased(cv('cta', d === 0 && (vm.lattice || vm.paperback || vm.headliner || vm.backline || vm.midcentury) ? CAL_CTA_LATTICE : 'Check a date'))
     // Layout 2's pill, which its frame labels differently from the other two
     // calendar pills (its "Star Enquiry" read as the intended "Start").
     vm.calSlotCta = cased(cv('slotCta', CAL_SLOT_CTA))

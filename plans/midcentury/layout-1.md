@@ -128,7 +128,7 @@ their real sections, not the frames.
 | 5 | `repertoire` | `208:36040` | 1440 × 1067 | `208:39920` | 768 × 1067 | `208:42033` | 390 × 1733.1 | **Cream.** `■ Repertoire`, **`240 SONGS`** (~101), **two stacked diamonds** (clay over rust, their overlap a darker rust: read whether it is a blend or a third shape), a **rust-outlined search box** right; four square chips (`All` navy filled; `Weddings`, `Pubs`, `Birthdays` outlined); **two columns of six hairlined rows** (rust number, League Spartan title, an **outlined artist tag** right); a pager of square buttons (`← 1 2 3 … 20 →`, `1` navy). 390: **one column of twelve** (the texts run 01…12 in order) · **own tree `MidcenturyRepertoire`** | done 3a90e13 |
 | 6 | `map` | `208:36167` | 1440 × 985.3 | `208:40051` | 768 × 1509.2 | `208:42166` | 390 × 1395 | **Navy band.** `■ Shows / coverage` (clay), **`MANCHESTER`** at ~135 (cream), a **clay `120 mile radius` tag** right; left **a clay card** with **target rings** (two solid, two dashed, a crosshair, **a rust quadrant**, a navy square centre) over a cream foot `BASED IN MANCHESTER` + `120 mi standard · further on request`; right `Upcoming gigs` / `05 of 12`, **five cream rows** with **coloured date blocks** (clay, rust, navy, brown, navy: `Jul 12`), the venue in League Spartan, `Manchester · 22:00`, a **rust `Sold out` tag** or an outlined `Tickets`; a pager (outlined `←`, `1` clay-filled `2 3`, a clay-filled `→`) · **own tree `MidcenturyMap`** (Headliner's / Backline's rings card + gig list) || done e5ef7ff |
 | 7 | `pricing` | `208:36282` | 1440 × 1116.6 | `208:40167` | 768 × 2112.5 | `208:42282` | 390 × 2203 | **Cream.** `■ Pricing`, a three-line head `CHOOSE THE SET THAT'S RIGHT FOR YOUR NIGHT`, a **segmented `Solo / Trio / Band`** right (`Solo` navy); **three cards in one hairlined grid**, each a **coloured head** (navy / rust / clay) holding the plan name (Space Mono), **a shape** (a clay circle / a cream semicircle / a navy triangle) and the **price** (League Spartan ~76, cream / cream / navy), over a cream body: the blurb + a grey `/ event`, four or five hairlined features led by **square bullets** (navy / rust / navy), a **filled `Book this set →`** (navy / rust / navy); an italic foot `Prices may vary by date, location and length of set.` 768 and 390: the cards stacked · **own tree `MidcenturyPricing`** | done 4278b0a |
-| 8 | `calendar` | `208:36416` | 1440 × 835 | `208:40304` | 768 × 835 | `208:42419` | 390 × 681 | **Cream; one hairlined card**: left the **month** (`JUNE 2025` in League Spartan between two outlined arrow squares; italic `Sun…Sat`; a hairlined day grid; **`12` picked as a rust-filled cell**); **a navy panel with a clay circle**; **a cream panel with a 4 × 4 navy dot grid and a rust semicircle at its foot**; a foot row `Enquiry for Thursday, June 12 at 9:00pm` + a **rust `Continue →`**. **No eyebrow and no heading** (the month is the head). **At 390 the two decorative panels are not drawn** (the month cell and the foot row only) · **own tree `MidcenturyCalendar`** | |
+| 8 | `calendar` | `208:36416` | 1440 × 835 | `208:40304` | 768 × 835 | `208:42419` | 390 × 681 | **Cream; one hairlined card**: left the **month** (`JUNE 2025` in League Spartan between two outlined arrow squares; italic `Sun…Sat`; a hairlined day grid; **`12` picked as a rust-filled cell**); **a navy panel with a clay circle**; **a cream panel with a 4 × 4 navy dot grid and a rust semicircle at its foot**; a foot row `Enquiry for Thursday, June 12 at 9:00pm` + a **rust `Continue →`**. **No eyebrow and no heading** (the month is the head). **At 768 the dot panel is not drawn** (the month cell 8 columns, the navy panel 4) **and at 390 neither panel is** (the month cell and the foot row only, with no rule between them) · **own tree `MidcenturyCalendar`** | |
 | 9 | `form` | `208:36578` | 1440 × 739.5 | `208:40443` | 768 × 1078.5 | `208:42551` | 390 × 1339.5 | **Cream; one hairlined card of two cells**: a **navy panel** (a square avatar + `Kai Mercer` / `DJ · Live band`; **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** with the last word clay and the `.` cream; three promises led by clay squares; a rust semicircle at its foot) beside a **cream form**: italic labels, **2 px rust-outlined boxes** (`Name`, `Email`, `Event date`, `Guests`), five square event-type chips (`Wedding` navy), `Message`, a **rust `Book now →`** · **own tree `MidcenturyForm`** | |
 | 10 | `testimonials` | `208:36656` | 1440 × 730 | `208:40519` | 768 × 730 | `208:42631` | 390 × 730 | **Navy band, 730 at every width.** `■ Reviewed 6 days ago` (clay: the review's `when`), the quote centred at ~76 cream upper with **the last word clay and a cream `.`**, two square tags (`Hannah L.` rust, `Private host` clay), **two square arrows at the edges** (cream-outlined `←`, clay-filled `→`); **a four-colour stripe at the foot** (14 tall at 1440: navy 480 · clay 240 · rust 600 · pale blue 120; at 768 two rows of two, 384 × 7 each; **not drawn at 390**) · **own tree `MidcenturyTestimonials`** | |
 | 11 | `footer` | `208:36681` | 1440 × 411.75 | `208:40544` | 768 × 752.1 | `208:42651` | 390 × 983 | **Cream; one hairlined 12-column grid** (read in full: `get_design_context`): **three link columns** `About` / `Connect` / `Region` (Space Mono Italic 15 navy heads; Space Mono 15 rust links on a 14 gap: `The Story · Repertoire · Pricing · FAQ`, `Instagram · Soundcloud · TikTok · YouTube`, `Manchester · North West · 120 mi radius`); **a guest-list cell** (`Join the guest list` italic, a 2 px rust-outlined `Your email *` box, a rust text link `Subscribe →`); **the logo mark + `KAI MERCER`** (League Spartan 40, two lines, right); a foot row `© 2026 Kai Mercer` · `A JustPay product` (Space Mono 13, rust). 390 stacks the cells · **own tree `MidcenturyFooter`** | |
@@ -544,6 +544,10 @@ measurement**; each section's session re-reads its three nodes before trusting a
 - **calendar (8).** At 1440 the card is `208:36416`'s 1342 × 643: the month cell 670 × 560, two 334 × 560 panels (navy
   with the 207 circle; cream with the 187 × 168 dot grid and a 334 × 280 semicircle cell), and the 1340 × 80 foot row.
   **At 390 the card is the month cell (340 × 471) and the foot row (340 × 92) alone.**
+  *Re-read in section 8 (2026-12-14), before code: **the 768 card is not 1440's.** It draws the month cell and the navy panel
+  alone (spans 8 / 4 of a 12-column hairline grid, 475.52 + 237.27, 598 tall), no cream dot panel and no semicircle. So the dot
+  panel is a 1440 picture; 768 keeps the navy one; 390 neither. And **the 390 master draws no hairline between the month cell
+  and the foot** (the foot starts at y 472, under the 471 cell), where 1440 and 768 draw one. Each master is followed.*
 - **form (9).** Two cells, navy and cream, in one hairlined card; the inputs are 50 tall with 2 px rust outlines.
 - **testimonials (10).** 730 at every width; the quote figure is 1000 × 315 at 1440, 539.8 × 231 at 768 and 342 × 239
   at 390, the arrows 48 square (beside the figure at 1440 and 768, under it at 390); the stripe `Container` is
@@ -1278,3 +1282,73 @@ ahead of Backline's), handed the seam's `g` (`shown`, `active`, `pressChip`). Th
    fourth package starts a second row at 1440, closed with cream cells.
 4. **The type on the navy and rust heads is white**, as the frames draw it (the plan's table had said cream).
 5. **A long package name wraps beside the shape** (cap 33: two lines, or three with long words at 390, always inside the shape's height); the price stays one run (cap 9).
+
+### Settled in section 8 — the calendar
+
+**The verdict: an own tree, `MidcenturyCalendar`** (`EncoreSection.jsx`, before `Calendar`, dispatched in its own-tree line after the seam,
+ahead of Backline's), handed Headliner's `g = { month, cur, line, step, pick }`. The three masters read (2026-12-14, `208:36416` · `208:40304` ·
+`208:42419`). The full record is `notes/calendar.md`, *Midcentury · layout 1*; the decisions:
+
+- **The user's calls** (2026-12-14, each the recommendation): **follow the frame at 390** (no hairline between the month cell and the foot,
+  as the master draws it); **mouse only** (the arrows and days take no keyboard, as every other calendar); **Continue held to 12** (it measures
+  29, and the 390 line keeps its room).
+- **Each master's own grid** (the table's row 8 said both panels went at 390; the 768 master drops the dot panel too): 6 / 3 / 3 of 12 columns
+  at 1440, 8 / 4 at 768, the month cell alone at 390. **The hairlines follow each master** (`MC_HAIR` at 1440, clay at 768 and 390).
+- **The month is the head**: League Spartan 52 / 42 / 34 between two 48 outlined squares, fitted by `month.ems` (a new Midcentury arm in
+  `calMonths`, `spartanEms` of the upper-cased label plus its tracking) with 8 of air a side. No heading (the "Book Now" line and `heading`'s
+  `in` exclude Midcentury's layout 1) and no eyebrow (`EYEBROWS.Midcentury` has no calendar row).
+- **The grid is whole weeks** (cream lead and tail cells), the picked day a rust cell under white type, a blocked day's numeral alone dimmed
+  to .38. The panels are pinned to the five-week month's height, so a six-week month grows the grid inside the cell at 1440 and 768 and the
+  card at 390 (+61).
+- **The frame's copy is fields**: `cta` `Continue` (`CAL_CTA_LATTICE`, widened in `sectionVm` and `fieldSeed`), `prompt`, `time`; `image` not
+  read at layout 1 (`in: { Midcentury: [3] }`). No new seed constant.
+- **Read back** (the preview, seeded): **835.61 / 834.97 / 680.91** against 835 / 835 / 681; the month sets 254.1 at 1440 (the frame's box
+  254.09), the picked cell 82.77 × 60, the foot's line three lines at 390 with the master's breaks.
+- **Caps** (`limits.mjs calendar --themes=9 --designs=0 --extra-lines=time,prompt`): `time` 15 (a judgement: the longest date keeps four
+  lines at 390), `prompt` 44, `cta` 12 (measured 29, held); `--check` 0 failing (re-run after the last source edit), `--seeds` 0 over.
+  Layouts 2–4 as `specAt` resolved them before (Headliner's `time` and `prompt`, `'*'`'s `cta`). Re-checked beside the neighbours (a 15-letter
+  time on September 30 with a 12-`W` button; a clamped 44-letter prompt beside `Book it now!`): no overlap. **No `IDENTITY_CHARS.calendar` row**.
+- **Ledger**: `INLINE_OFF` gains `Midcentury.0.calendar.prompt` (Headliner's and Backline's row); `PHOTO_OFF` none.
+
+**The proofs** (2026-12-14):
+- **`inline-probe --theme Midcentury --layout 1 --cat calendar --width 1440,768 --check`**: 2 slots hit a width (`time`, `cta`), 0 WRONG /
+  NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, 1 off (`prompt`), PASS. **`focus-probe … --prime --check`** at 1440 and 768:
+  4 controls a width, 0 failing, PASS. **`photo-probe`** `--check`, `--blank` and `--drop` (each on its own line) and **`photo-aspect`**:
+  PASS (no photo slot).
+- **`reach.mjs 9`** against `0403ce6` on a second Vite port (the scratch copy with `ONLY=calendar`, one side at a time, both exit 0, 576 renders a side;
+  the stock full run was stopped after 24 minutes, since no other section's code changed and the digest moved nothing else): three rows
+  moved, each intended: `calendar.cta` now reaches layouts 1 and 3 (the folded 3), `calendar.heading` leaves them, and `calendar.image` reads
+  layout 4 alone. `FIELDS` agrees (`cta` `'*': [0, 3]`, `heading` `'*': [1, 2, 3]`, `image` `Midcentury: [3]`).
+- **Two-server digest:** `0403ce6` (section 7) against the branch, themes **0–9**, every category × layout × width, the footer once more at
+  `page=2` (1,440 files a side, every one this run's, none empty): **6 differ**, theme 9's calendar at layout 1 and at the folded layout 3
+  (`designOf` folds arch 2 onto 1; the after files of the two are byte-identical) at three widths. The `&live=1` pair, one side at a time
+  (1,440 a side): the same six, nothing else.
+- **Live** (the harness, `&live=1`, three widths, seeded and from today): the arrows walk June 2025 to May 2027 (December 2026 to
+  November 2028 from today), dimmed and handler-less at the ends; a pick lights a rust cell and the line follows, a second click unlights;
+  a past day takes none; Continue links `#form`; no console error. The 24 months walked at three widths: the least gap to a square 7.98 px.
+- **The published tab** (`page-check Midcentury 0`: 0 errors, 0 warnings; the calendar 836 tall at 1440 and 669 at 390, today's December).
+  At **1920** the calendar is 835.16 tall, cream edge to edge, the card centred (289.33: 240 + 48.96) and 1341.34 wide; at 1440 835.66
+  (frame 835), the card 1342.09 (1342.08); no overflow, no error.
+- **`npm run build`** and **`build:standalone`** pass (17,082,560 bytes, +4,744 on section 7's 17,077,816: code alone).
+- **The pictures** (the session's scratchpad, `pics8/`): the 1440, 768 and 390 frames, the before (Lime's polaroid calendar in Midcentury's
+  tokens: a `Book Now` head, pill days, a `KM` placeholder card) and the after at three widths, seeded and today's December; the after
+  matches the masters.
+
+### Conventions section 9 inherits
+
+- **Everything section 8 inherited holds.** Inks per master, hairlines per master (`MC_HAIR` at 1440, clay narrow), art checked against the
+  export, a filled `MidcenturyPill` for `Book now →` (`bg={rust}`), `${=A}` in zsh.
+- **Read each narrow master's grid, not the table's prose**: the 768 calendar dropped a panel the table kept. The form's card is two cells
+  at every width in the table; check whether a narrow master stacks them or drops the semicircle.
+- **A cell that dims dims its content, not its ground**: the hairline grid's ground shows through a translucent cream cell.
+- **A grid of the artist's items closes with cream cells** (the pricing's row, the calendar's weeks), so the hairlines never end mid-row.
+
+### For the user (section 8)
+
+1. **At 390 the foot sits straight under the month with no line between them**, as the frame draws it (your call).
+2. **The calendar's arrows and days are mouse only** (your call), as on every other template.
+3. **`Continue` is capped at 12 letters** (your call), so the date line beside it keeps its room on a phone.
+4. **At 768 the dotted panel is not drawn**, as the 768 frame draws it (the plan had said both panels stay until 390).
+5. **A six-week month makes the phone's card one row taller**; at 768 and 1440 the card keeps its height and the art does not move.
+6. **The time after the date is capped at 15** (a judgement, not a measure: the longest date, Wednesday, September 30, keeps the phone's
+   line to four lines).

@@ -1418,3 +1418,17 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
   The three shapes were checked against the frame's svg export (a full circle, the top half of a 92 box, an apex-up triangle) before use.
 - **The hairlines follow each master** again: `MC_HAIR` at 1440, clay at 768 and 390 (the map's were `scheme/3/box1` at every width).
 - **The segmented tabs take the keyboard while live** (user call, 2026-12-14): the repertoire's `pressable` with `aria-pressed`, ringed 2 px navy.
+
+### Midcentury · layout 1 · The calendar (section 8, 2026-12-14)
+
+- **`MidcenturyCalendar`, an own tree**, dispatched in `Calendar`'s own-tree line after the seam (ahead of Backline's), handed Headliner's
+  `g = { month, cur, line, step, pick }`: the bio's stage on a cream band (Scheme 2), **one hairlined card on a 12-column grid**: the month
+  cell (two 48 outlined navy squares round the League Spartan month, an italic Space Mono weekday row, a hairlined day grid, the picked day a
+  rust cell), a navy panel with a clay disc, a cream panel with `McDots` and a rust `McDome` on its floor, and the foot (the enquiry line and a
+  filled rust `Continue →`). **Each master's own grid**: 6 / 3 / 3 columns at 1440, 8 / 4 at 768 (no dot panel), the month cell alone at 390
+  with **no rule over the foot** (user call, 2026-12-14). The full record is `notes/calendar.md`, *Midcentury · layout 1*.
+- **No eyebrow and no heading** (the month is the head): `EYEBROWS.Midcentury` has no calendar row, `heading`'s `in` has no Midcentury 0,
+  and the `vm.title = cased(CAL_HEADING_1)` line excludes Midcentury.
+- **The hairlines follow each master** (`MC_HAIR` at 1440, clay at 768 and 390), as the pricing's. The shapes were checked against the frame's
+  svg export (a full circle 0.62 of the panel's width, 4 × 4 dots of 14.112 at a 42 pitch, a half disc of 280 on the floor).
+- **The arrows and days are mouse only** (user call, 2026-12-14): no keyboard on the canvas picture or the published month.

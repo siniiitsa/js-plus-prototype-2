@@ -25150,6 +25150,140 @@ function BacklineCalendar({ s, g }) {
   )
 }
 
+// Midcentury · layout 1 · the calendar (plans/midcentury/layout-1.md, section 8; frames 208:36416 · 208:40304 · 208:42419, 835 / 835 / 681 tall).
+// A tree of its own, dispatched in `Calendar` after the seam (Headliner's and Backline's place), handed `g = { month, cur, line, step, pick }`:
+// the arrows (which stop at both ends and dim there live), the day picking and the Continue link are the seam's; the date maths is sectionVm's.
+// The bio's stage: the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 96 / 77 / 58
+// down. **One hairlined card on a 12-column grid**, each master's own: at 1440 the month cell (6 columns) beside a navy panel with a clay disc
+// (3) and a cream panel with a 4 x 4 navy dot grid and a rust half disc on its floor (3); at 768 the month cell (8) and the navy panel (4)
+// alone; at 390 the month cell alone. The foot row spans the card, under a hairline at 1440 and 768 and **straight under the month at 390**,
+// as each master draws it (user call, 2026-12-14). The month cell: two 48 outlined squares round the month (League Spartan, fitted to the room
+// between them by its own width, `month.ems`), then a hairlined day grid: italic Space Mono weekdays in 38 rows, days in 60 rows, the picked
+// day a rust cell under white type. No eyebrow and no heading (the month is the head). The hairlines follow each master: `grid/line` at 1440,
+// clay at 768 and 390. The panels are pinned to the five-row month's height (`min`), so a six-row month grows the grid alone and the art never
+// rescales; at 390, which has no slack, the card grows by a row.
+const MIDCENTURY_CAL = {
+  desktop: { fw: 1440, top: 96, side: 48.96, spans: [6, 3, 3], cell: [40, 40], minH: 560, month: 52, foot: 40, disc: 207.219, dots: [97.07, 81.135], dome: 280 },
+  tablet: { fw: 768, top: 77, side: 26.112, spans: [8, 4], cell: [34, 30], minH: 598, month: 42, foot: 30, disc: 147.094 },
+  mobile: { fw: 390, top: 58, side: 24, spans: [12], cell: [28, 20], minH: 0, month: 34, foot: 20 },
+}
+function MidcenturyCalendar({ s, g }) {
+  const { month, cur, line, step, pick } = g
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_CAL[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const cream = O[2].bg          // #F2EADC: the cells
+  const navy = O[8].bg           // #1E3348: the month, the squares, the days, the panel, the dots
+  const clay = O[4].bg           // #DDA28C: the disc, the narrow hairlines
+  const rust = O[5].bg           // #D2541E: the picked day, the half disc, Continue
+  const white = O[5].tx          // `scheme/5/text2`: the picked day's numeral, Continue's type
+  const hair = dev === 'desktop' ? MC_HAIR : clay
+  const mono = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+
+  // The two squares: 2 px navy (in px: a cqw border floors) round the line arrow. The arrow that cannot go further has no handler and is dimmed live (JP-152).
+  const square = (dir) => {
+    const onClick = step(dir)
+    return (
+      <span aria-hidden onClick={onClick} style={{
+        flex: 'none', boxSizing: 'border-box', width: u(48), height: u(48), border: `2px solid ${navy}`, display: 'flex', alignItems: 'center',
+        justifyContent: 'center', cursor: onClick ? 'pointer' : undefined, opacity: s.live && !onClick ? 0.38 : undefined,
+      }}>
+        <McArrow dir={dir < 0 ? 'left' : 'right'} stroke={navy} style={{ flex: 'none', width: u(16), height: u(12) }} />
+      </span>
+    )
+  }
+  // The month, centred between the squares and fitted to the room they leave (8 of air a side) by its own width, at the frame's size wherever it fits:
+  // the box is a container whose own size is the frame's, the span `min(1em, room / ems)`. The row keeps the squares' 48, so a shrunk month moves nothing.
+  const ems = month.ems !== undefined ? month.ems : 0
+  const head = (
+    <div style={row(0, { height: u(48) })}>
+      {square(-1)}
+      <div style={{
+        flex: '1 1 0', minWidth: 0, alignSelf: 'stretch', margin: `0 ${u(8)}`, containerType: 'inline-size', display: 'flex', alignItems: 'center',
+        justifyContent: 'center', fontSize: u(P.month),
+      }}>
+        <span style={{
+          fontFamily: s.display, fontWeight: 700, lineHeight: 0.88, letterSpacing: '0.005em', textTransform: 'uppercase', color: navy, whiteSpace: 'nowrap',
+          fontSize: ems ? `min(1em, calc(100cqi / ${ems.toFixed(3)}))` : '1em',
+        }}>{month.label}</span>
+      </div>
+      {square(1)}
+    </div>
+  )
+
+  // A day: a 60 cell on the hairline ground; the picked one rust under white type. A booked or past day is the family's: dimmed to .38 (the numeral
+  // alone, or the cell's cream would let the hairline ground through), no strike, no handler. A lead blank and the last row's tail are cream cells.
+  const day = (c, i) => {
+    if (c.iso === undefined) return <span key={i} aria-hidden style={{ background: cream }} />
+    const on = c.iso === cur
+    const onClick = pick(c)
+    return (
+      <span key={i} onClick={onClick} style={mono(16, 'normal', {
+        boxSizing: 'border-box', minHeight: u(60), padding: `1px ${u(6)}`, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
+        background: on ? rust : cream, color: on ? white : navy, cursor: onClick ? 'pointer' : undefined,
+      })}>
+        <span style={{ opacity: c.booked || c.dead ? 0.38 : undefined }}>{c.d}</span>
+      </span>
+    )
+  }
+  const tail = (7 - (month.cells.length % 7)) % 7
+  const grid = (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: '1px', padding: '1px', background: hair }}>
+      {s.calDays.map((d) => (
+        <span key={d} style={mono(13, 1.25, { boxSizing: 'border-box', minHeight: u(38), padding: `${u(10)} 0`, textAlign: 'center', fontStyle: 'italic', color: navy, background: cream })}>{d}</span>
+      ))}
+      {month.cells.map(day)}
+      {Array.from({ length: tail }, (_, i) => <span key={`t${i}`} aria-hidden style={{ background: cream }} />)}
+    </div>
+  )
+  const [pt, px] = P.cell
+  const monthCell = (
+    <div style={col(u(22), { alignItems: 'stretch', gridColumn: `span ${P.spans[0]}`, minWidth: 0, boxSizing: 'border-box', minHeight: P.minH ? u(P.minH) : undefined, padding: `${u(pt)} ${u(px)}`, background: cream })}>
+      {head}
+      {grid}
+    </div>
+  )
+  // The navy panel (1440 and 768): a clay disc 0.62 of its width, centred. The cream panel (1440): the dots at the frame's offset, the half disc on its floor.
+  const navyCell = P.spans[1] ? (
+    <div aria-hidden style={{ gridColumn: `span ${P.spans[1]}`, position: 'relative', minWidth: 0, background: navy, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <McCircle size={P.disc} fill={clay} style={{ flex: 'none', width: u(P.disc), height: u(P.disc) }} />
+    </div>
+  ) : null
+  const dotCell = P.spans[2] ? (
+    <div aria-hidden style={{ gridColumn: `span ${P.spans[2]}`, position: 'relative', minWidth: 0, overflow: 'hidden', background: cream }}>
+      <McDots pitch={42} d={14.112} fill={navy} style={{ position: 'absolute', left: u(P.dots[0]), top: u(P.dots[1]), width: u(140.112), height: u(140.112) }} />
+      <McDome w={P.dome} fill={rust} style={{ position: 'absolute', left: '50%', bottom: 0, transform: 'translateX(-50%)', width: u(P.dome), height: u(P.dome / 2) }} />
+    </div>
+  ) : null
+
+  // The foot: the enquiry line (the picked day's, else the prompt; plain text, never the link: Lattice's rule), wrapping in the room Continue leaves,
+  // and Continue, filled rust, which leads on to the form (`calBookTo`) when live, cued or not, and is a picture on the canvas. An emptied `cta` drops it.
+  const foot = (
+    <div style={row(u(16), {
+      gridColumn: '1 / -1', justifyContent: 'space-between', boxSizing: 'border-box', minHeight: u(80), padding: `${u(16)} ${u(16)} ${u(16)} ${u(P.foot)}`, background: cream,
+    })}>
+      <p style={mono(16, 1.25, { flex: '1 1 0', minWidth: 0, margin: 0, color: navy })}>{line}</p>
+      {!!s.calCta && <MidcenturyPill s={s} u={u} label={s.calCta} to={s.calBookTo} bg={rust} fg={white} />}
+    </div>
+  )
+
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', ...WRAP_LONG }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)}` }}>
+        <div style={{
+          display: 'grid', gridTemplateColumns: 'repeat(12, minmax(0, 1fr))', columnGap: '1px', rowGap: dev === 'mobile' ? 0 : '1px', padding: '1px', background: hair,
+        }}>
+          {monthCell}
+          {navyCell}
+          {dotCell}
+          {foot}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Calendar({ s }) {
   // The month on show, as an offset into `s.calMonths`, and the day the visitor
   // has picked. Both inert on the editor canvas, where the section is a picture
@@ -25240,9 +25374,11 @@ function Calendar({ s }) {
     // and the arrows are `Calendar`'s and go over in `g`, so the published controls are the one seam in a new
     // picture. The day's handler is the Lime block's (a blocked day has none; the lit day unlights on a second click).
     // Paperback's (PaperbackCalendar) is the same hand-over in a third picture, Headliner's (HeadlinerCalendar) in a fourth and Backline's
-    // (BacklineCalendar) in a fifth, which also takes the picked cell itself (`hit`: its ticket prints the cell's `stub`).
-    if (s.limeTree && (s.lattice || s.paperback || s.headliner || s.backline)) {
+    // (BacklineCalendar) in a fifth, which also takes the picked cell itself (`hit`: its ticket prints the cell's `stub`), and Midcentury's
+    // (MidcenturyCalendar) in a sixth.
+    if (s.limeTree && (s.lattice || s.paperback || s.headliner || s.backline || s.midcentury)) {
       const pick = (c) => (s.live && !blocked(c) ? () => setSel((v) => (v === c.iso ? '' : c.iso)) : undefined)
+      if (s.midcentury) return <MidcenturyCalendar s={s} g={{ month, cur, line, step, pick }} />
       if (s.backline) return <BacklineCalendar s={s} g={{ month, cur, hit: cur ? hit : null, line, step, pick }} />
       return s.headliner ? <HeadlinerCalendar s={s} g={{ month, cur, line, step, pick }} />
         : s.paperback ? <PaperbackCalendar s={s} g={{ month, cur, line, step, pick }} /> : <LatticeCalendar s={s} g={{ month, cur, line, step, pick }} />
