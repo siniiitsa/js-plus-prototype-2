@@ -10,7 +10,7 @@
 //   node scripts/limits.mjs x --seed-list      the census's seed strings (census/seeds.json)
 //   --prose                                    prose for every key (no KEY_SAMPLES override)
 //   --designs=0,1                              only these designs (0-based)
-//   --extra-lines=songs.title                  these keys one line past the frame's
+//   --extra-lines=songs.title                  these keys one line past the frame's (`who.title:20`: twenty)
 //   --no-floor=stats.value                     these keys may shrink without bound
 //   --upright                                  turned boxes measured upright (a turned deck's boxes cross by their bounding boxes)
 //
@@ -123,7 +123,13 @@ const fitted = (p) => FITTED.has(`${p.cat}.${p.key}`)
 // --extra-lines=songs.title gives a key one line past the frame's, to read the
 // alternative a user call would allow (JP-104's two-line title at repertoire
 // layout 3's 768 and 390, session 5), as --prose reads session 4's.
-for (const k of (opt('extra-lines', '') || '').split(',').filter(Boolean)) EXTRA_LINES[k] = 1
+// `key:N` gives it N lines instead: Midcentury's footer name sets one word a
+// line (plans/midcentury/layout-1.md, section 11), so its check is
+// `footer --extra-lines=who.title:20`.
+for (const k of (opt('extra-lines', '') || '').split(',').filter(Boolean)) {
+  const [key, n] = k.split(':')
+  EXTRA_LINES[key] = n == null ? 1 : Number(n)
+}
 // One line more at one template's design: Retro's testimonials layout 1
 // composes who · role into a byline whose wrap is designed (whiteSpace normal;
 // the seeded row 1 takes two lines at 390), so the pills under it, which are
