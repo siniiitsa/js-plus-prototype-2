@@ -171,7 +171,7 @@ mutated through a single `patch()` helper.
   inline links, no wordmark or globe, no centred name, no Listen, no links capsule (and 2026-11-13's *no capsule ground*,
   where the links are drawn). Layouts 1 and 4: mark and name, every section link, Book Now, on the classic five's capsule (Retro none).
   Layouts 2 and 3: a Music / Gigs / About capsule, the name centred, Listen (`cta2`), Book Now. The newer five draw the same shapes in their
-  own wordmarks, faces and pills (no frames for their layouts 2–4: our design, awaiting sign-off). **Tablet and phone are untouched: burger and
+  own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, which no pass has fitted). **Tablet and phone are untouched: burger and
   Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten (so *Menu style* tells the truth), and **two
   lists now exist**: `vm.barLinks` (the desktop bar, follows the resolved `navMode`) and `vm.navLinks` (the burger menus,
   follow only a **stored** `navMode`, else every section). Each fit is arithmetic in `data.js` (`classicNavFit`, `centredNavFit`,
@@ -203,17 +203,17 @@ mutated through a single `patch()` helper.
   rail; layout 3 no location. `FIELDS.header` `kicker` / `location` / `subtitle` / `cta2` therefore read
   only Retro's layouts 3, 5 and 6 (`in: { Retro: […], '*': [] }`; a template an `in` object does not name
   *reads* the field), the shared ones still hosted by the bio, calendar and form, with `INLINE_OFF` rows for
-  every design that stopped drawing them. **Backline's, Headliner's, Lattice's and Paperback's layout 1 are the exceptions, twice over.** All four print the act type
-  and town (JP-176, 2026-11-27; JP-202, 2026-12-01; JP-239, 2026-12-03; JP-232, 2026-12-04), so `kicker` and `location` carry a `[0]` row for each, and Headliner's also reads
+  every design that stopped drawing them. **Backline's, Headliner's, Lattice's, Paperback's and Midcentury's layout 1 are the exceptions, twice over.** All five print the act type
+  and town (JP-176, 2026-11-27; JP-202, 2026-12-01; JP-239, 2026-12-03; JP-232, 2026-12-04; Midcentury from its section 1, 2026-12-11), so `kicker` and `location` carry a `[0]` row for each, and Headliner's also reads
   `subtitle`, as the small line under its own `tagline` (JP-199). **And each bar matches its frames** (JP-193 · JP-194, 2026-11-30;
-  JP-200 · JP-201, 2026-12-01; JP-237 · JP-238, 2026-12-03; JP-230 · JP-231, 2026-12-04; user calls): the name as a wordmark (Headliner's beside a red square of its initials;
+  JP-200 · JP-201, 2026-12-01; JP-237 · JP-238, 2026-12-03; JP-230 · JP-231, 2026-12-04; user calls; Midcentury's from the start): the name as a wordmark (Headliner's beside a red square of its initials; Midcentury's beside its `McMark`;
   Lattice's between a nine-dot mark and a rule, `LatticeWordmark`, the footer's own row; Paperback's beside a small two-line `DJ LIVE`, its own field `brandTag`), the links inline at
   desktop, and the menu button **on the right**, after Book Now, at 768 and 390 (and at desktop where the links don't fit); the open
   menu's X is on the right too. **Lattice keeps Book Now at 390 and all nine links**, where its frames draw no pill and eight links (user call).
-  **So do Backline's, Headliner's and Paperback's** (user calls, 2026-12-04): 390 keeps Book Now, and the bar keeps one link a section where the
-  frames draw six (Paperback's draw five). Backline's map link reads `Shows`, in bar, menu and footer, as Headliner's, Lattice's and Paperback's do (`themedNavLabel`, JP-193 · JP-230).
+  **So do Backline's, Headliner's and Paperback's** (user calls, 2026-12-04), **and Midcentury's** (its call 1): 390 keeps Book Now, and the bar keeps one link a section where the
+  frames draw six (Paperback's draw five). Backline's map link reads `Shows`, in bar, menu and footer, as Headliner's, Lattice's, Paperback's and Midcentury's do (`themedNavLabel`, JP-193 · JP-230).
   Each fit is arithmetic in `data.js` (`backlineNavFit` → `vm.blNav`, `headlinerNavFit` → `vm.hlNav`, `latticeNavFit` → `vm.ltNav`,
-  `paperbackNavFit` → `vm.pbNav`; `notes/templates.md`, *Backline*, *Headliner*, *Lattice* and *Paperback*, *The header*). Lattice's bar stands the frame's 20 from the top (JP-240), so
+  `paperbackNavFit` → `vm.pbNav`, `midcenturyNavFit` → `vm.mcNav`; `notes/templates.md`, *Backline*, *Headliner*, *Lattice*, *Paperback* and *Midcentury*, *The header*). Lattice's bar stands the frame's 20 from the top (JP-240), so
   the canvas's section toolbar covers Book Now's words and the panel edits them (`INLINE_OFF` `Lattice.0.header.cta1`). **Paperback's layout 1 has one more line of its own**
   (JP-214, QA round 1, user call, 2026-12-02): the script note `bookingNote` (seeded `Booking 2026`, at 1440 and 768) beside the photo card, a field
   of its own with `in: { Paperback: [0], '*': [] }`, and its vinyl rings `badgeText` seeded with the frame's words at 768 alone (JP-213). `navModeDefault` is *Follow my sections* at every layout (Minimal
@@ -872,7 +872,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   took `showBadge` and `badgeText` off design 1 as Editorial's had, and over fitted card 3,
   2026-10-06, which took design 2 off the kicker and gave `cardLine` a Pop row, the twins' rows
   exactly, and over fitted card 4, 2026-10-07, unchanged — the last placeholder card of any
-  template gone, so every header row but Lattice's, Paperback's, Headliner's and Backline's is measured over fitted cards). One header row keeps a
+  template gone, so every header row but Lattice's, Paperback's, Headliner's, Backline's and Midcentury's is measured over fitted cards). One header row keeps a
   `'*'`: `cardLine` (JP-061), whose `'*': []` hides it under
   Retro, as `FIELDS.media.cta`'s row does, because only the `HeaderV2`
   block Lime, Grunge, Editorial and Pop share reads it. A field no design reads is deleted, not kept at `in: []`: `bio.statement` and
@@ -1058,7 +1058,7 @@ file is loaded into every session and holds only what is cross-cutting.
 | [`notes/footer.md`](./notes/footer.md) | The footer: `LinksField`, the two derived columns, the Book pill |
 | [`notes/list-editors.md`](./notes/list-editors.md) | The twelve repeaters, `BookedField`, `SetsField`, `blankRow`, the seed resolvers |
 | [`notes/photography.md`](./notes/photography.md) | Seeded photography: `SEEDS`, `null` vs absent, the two-slot categories, `FOCUS` (a seed's own crop) |
-| [`notes/templates.md`](./notes/templates.md) | Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner and Backline: the `s.lime` / `s.limeTree` / `s.pop` / `s.lattice` / `s.paperback` / `s.headliner` / `s.backline` blocks, faces, decoration, header families |
+| [`notes/templates.md`](./notes/templates.md) | Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner, Backline and Midcentury: the `s.lime` / `s.limeTree` / `s.pop` / `s.lattice` / `s.paperback` / `s.headliner` / `s.backline` / `s.midcentury` blocks, faces, decoration, header families |
 
 ## Load-bearing rules from the notes
 

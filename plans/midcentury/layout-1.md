@@ -554,10 +554,12 @@ The walks are scratch scripts in the job's temporary folder, not committed: `kb.
   the bar code are `ownBar`'s five; `photos.js`, `navModeDefault` and the header's `in` count ten. Frame, master, link and repeater
   counts and dated measurements were left.
 - **Card 1 published** (`page-check Midcentury 0,1,2,3`): no console error on any card. At 1440 the bar's nine links and Book now land;
-  the bio's, pricing's three and the calendar's pills go to `#form`; the media plays on a trusted click; the form refuses an empty submit
-  (navy rings), then builds the mailto and shows the sent state; the footer's three About links land; at 390 the burger's ten links each
-  land and close the menu; no sideways overflow at 390. The controls that did nothing are the already-picked ones (the repertoire's
-  `All`, the current gallery tile).
+  pricing's three `Book this set` and the calendar's `Continue` go to `#form`; the media plays on a trusted click; the form refuses an
+  empty submit (navy rings), then builds the mailto and shows the sent state; the footer's three About links land; at 390 the burger's ten
+  links each land and close the menu; no sideways overflow at 390. The controls that did nothing are already-picked ones: the repertoire's
+  `All`, and in the gallery (traced click by click with the viewer's picture read after each) the arrow inside *Back to beginning* pressed
+  at the beginning, and the first tile's picture and the layer over it while that tile is the pick. Its two arrows (wrapping to shot 7 and
+  back) and the other six tiles each change the viewer.
 - **The pinned bar** (card 1, 30 songs and 11 gigs dispatched through `st`, so the repertoire's and the map's pagers draw): hidden and
   `inert` at the top at 1440, 768 and 390, shown once scrolled (76 / 76 / 58 tall). At 1440 its links land each target at its foot (76);
   at 768 and 390 its burger opens the ten links, and a link lands its target at the bar's foot and closes the menu. Its Book now lands
@@ -566,20 +568,32 @@ The walks are scratch scripts in the job's temporary folder, not committed: `kb.
   each ringed; Enter opens the menu, Tab walks Book now and the links with a navy ring, Escape closes it and returns the focus to the
   button. Tabbing the pinned bar's controls holds the scroll (JP-252: 3000 throughout). The repertoire's search box rings on its
   `.hv-search` wrapper (2 px navy; 1.64 at the zoomed 1440), its chips and pager ring; Enter on *Pubs* filters (15 songs), Enter on page
-  2 shows songs 13–24 and Space on *Next* 25–30. The form's boxes, chips and Book now ring, and Space picks a chip. The calendar, the
-  testimonials' arrows and the map's pager are mouse only (the users' calls).
+  2 shows songs 13–24 and Space on *Next* 25–30. The map's pager is reached by Tab too, ringed (section 6 took the repertoire's
+  `pagerKeyboard`): Enter on page 2 shows venues 6–10, and a click on *Next* venue 11. The form's boxes, chips and Book now ring, and
+  Space picks a chip. The calendar and the testimonials' arrows are mouse only (the users' calls).
 - **1920** (card 1): no sideways overflow; every section spans the window, the cream, the media's navy head strip, the two navy bands and
   the four-colour stripe edge to edge, and the content keeps the 1440 frame centred; the hero's photograph keeps its 446-wide cell, so
   nothing strips; the pinned bar shows its ten links.
-- **Cards 2–4** (`cards.mjs`, at 1440, 768, 390 and 1920): each publishes eleven sections in its `pageOrder(i)` (the video, which cards 2
-  and 4 insert, is left out of the published page with no YouTube link); no console error and no sideways overflow at any width. Every
-  visible in-page control was clicked with a trusted click (33 / 30 / 26 on card 2, 22 / 19 / 21 on card 3, 31 / 23 / 23 on card 4); the
-  outbound links (the map's directions and attribution, card 4's mailto) were listed, not opened. A first read showed header links
-  "covered" on cards 2 and 4 (and on Headliner's card 4): the pinned bar caught mid-scroll after an earlier link; from a settled top
-  none is covered. **One fault, fixed** (`76c180c`): **card 4's photograph stripped at 1920** (1920 × 901, no mirrors), since `wideV3`
-  named every other template on `HeaderV3`'s tree and Midcentury came after `header-wide-photo.md`'s Phase 4. With the flag it reads as
-  Headliner's (the 1439 stage at 240, three mirrors). Card 3's layout-3 photograph already had its mirrors; card 2's layout-2 photograph
-  is out of that ticket's scope.
+- **Cards 2–4, the full walk** (`page-check Midcentury 1`, then `2`, then `3`: the first card named gets the whole walk): no console error
+  on any (the warnings are headless WebGL's, from the real map). Card 2's desktop bar (Music, Gigs, About, Listen, Book Now and the hero's
+  *Enquire about a date*), card 3's (five) and card 4's (ten) each land; at 390 each card's burger opens ten links, each landing and
+  closing the menu; every section pill goes to its target (the bio's, pricing's, the calendar's and the testimonials' on card 2; the
+  calendar's and pricing's three on card 3; the bio's Listen and pricing's three on card 4); the media plays; the form refuses an empty
+  submit, then builds the mailto; the footer's links land; no sideways overflow at 390. The probe's controls that did nothing are
+  already-picked chips, tabs, tiles and letters (the repertoire's `All` and card 4's first letter, card 2's first package and lit review
+  tile, card 3's map `All`, its day and `Upcoming`, card 4's first calendar cell); the probe found no control in card 3's gallery or its
+  testimonials wall, which reads none.
+- **Cards 2–4 at four widths** (`cards.mjs`, 1440, 768, 390 and 1920): each publishes eleven sections in its `pageOrder(i)` (the video,
+  which cards 2 and 4 insert, is left out of the published page with no YouTube link); no console error and no sideways overflow at any
+  width. The script *found* 33 / 30 / 26 controls on card 2, 22 / 19 / 21 on card 3 and 31 / 23 / 23 on card 4 (buttons, `role=button`,
+  links and boxes only, so a span control is the full walk's) and *clicked* 22 / 21 / 21, 18 / 15 / 17 and 18 / 19 / 19, the rest being
+  outbound links (the map's directions and attribution, card 4's mailto: listed, not opened) and the desktop bar's links, which a first
+  read took as covered: the pinned bar caught mid-scroll after an earlier link, as on Headliner's card 4; from a settled top none is
+  covered, and the full walk above clicks them. Its "did nothing" test was broken (an unset scroll baseline) and is not used.
+  **One fault, fixed** (`76c180c`): **card 4's photograph stripped at 1920** (1920 × 901, no mirrors), since `wideV3` named every other
+  template on `HeaderV3`'s tree and Midcentury came after `header-wide-photo.md`'s Phase 4. With the flag it reads as Headliner's (the
+  1439 stage at 240, three mirrors), and the picture was looked at: the whole photograph between blurred mirrors that fade into the rust
+  floor, no seam. Card 3's layout-3 photograph already had its mirrors; card 2's layout-2 photograph is out of that ticket's scope.
 - **What cards 2–4 look like**: Lime's and Pop's placeholder trees in Midcentury's faces and colours, legible but for one site, listed
   in *Open calls*: card 4's repertoire is pale type on a lime card, as Headliner's card 4 is (the placeholder's own, not Midcentury's).
 - **`npm run build`** and **`build:standalone`** pass: 17,103,889 bytes (+14 on session 12's 17,103,875, the `wideV3` flag).
@@ -1738,6 +1752,8 @@ called (marked *your call* there) are settled and not repeated here.)*
 - **A name over 32 characters** seeds a gallery credit past its 42 cap, so the credit is cut with `…` (s4.5).
 - **The form's line under the name prints the act type** (`DJ · Live act`), where the frame types `DJ · Live band` (s9.4).
 - **The footer's mark at 768 and 390 is the narrow frames' own drawing** (`McMarkNarrow`, s11.7).
+- **Card 4's header photograph stands on the wide stage past 1440** (the sweep, `76c180c`): one flag joining Midcentury to `wideV3`, as every
+  other template on that placeholder tree; nobody asked for it, so say if a wide window should crop it instead.
 - **Small read-backs against the frames** (s3.4, s9.6): the desktop media is 1.7 px taller on the canvas (unscaled hairlines). At 768 the
   form's panel foot is 1 px deeper, and at 390 the form section is 1.4 px shorter.
 
