@@ -123,7 +123,7 @@ pictures, to be re-measured.
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | *foundation* | `208:63530` | — | `208:8360` | — | `208:12408` | — | `SCHEMES_OF.Paperback[1]`, the gate and naming (call 1), the seam colour (call 4), the footer mechanism (call 3), new art, photography (call 5) | done 2026-12-14 |
 | 1 | `header` | `208:63533` | 1440 × 972 | `208:8362` | 768 × 1080 | `208:12410` | 390 × 888 | **White, under a full-bleed pink squiggle field** (one vector, 1748 × 1165 at desktop, faded to white at the foot by a linear-gradient layer). **Bar**: `Kai Mercer` wordmark, five inline links, a **yellow `Book now ↗` pill** with a 0/4 ink offset; 768 three links; **390 the wordmark and an outlined `Menu` pill, no Book now**. Then three columns of 24-radius cards: an **indigo name card** (a yellow sparkle, a cyan `● Available for bookings` pill, the name in white at display size in two lines, the line `Selector. House, soul, disco. …`, a pink `Enquire about a date ↗`); the **photograph** in a 2 px ink keyline card with a yellow **`MOST BOOKED` ring seal** (−12°); a column of a **yellow card** (`hello!` in pink Caveat, `The face of the act`, `Same person you'll meet on the night. …`) over a **cyan card** (a speaker doodle, `Manchester, UK`, `Available across the UK · 120 mi standard travel radius.`). 768 and 390: the name card full width over the photo and the two-card column; no seal narrow · *placeholder*: Lime's `HeaderV1` *Side by side* (photo, name, Enquire pill, a face card with a portrait), `OWN_BAR`'s capsule bar | done 2026-12-14 |
-| 2 | `bio` | `208:63621` | 1440 × 856 | `208:8413` | 768 × 1229 | `208:12450` | 390 × 918 | **White.** A large **tilted photograph** in a white keyline card (the page's one soft shadow, 0/12 r28); right: a curved arrow doodle, a pink sparkle, **`One DJ, three kinds of night.`**, **three tilted numbered cards** (cyan / blush / yellow, an ink number disc, `Weddings` / `Clubs` / `Private`, a line at the foot, 0/4 ink offset), a pink **`See pricing ↗`**, a vinyl doodle · *placeholder*: Lime's bio L2 *Feature card* (prose, tag chips, credit line, Book Now, portrait card) — **none of its copy is in the frame** | |
+| 2 | `bio` | `208:63621` | 1440 × 856 | `208:8413` | 768 × 1229 | `208:12450` | 390 × 918 | **White.** A large **tilted photograph** in a white keyline card (the page's one soft shadow, 0/12 r28); right: a curved arrow doodle, a pink sparkle, **`One DJ, three kinds of night.`**, **three tilted numbered cards** (cyan / blush / yellow, an ink number disc, `Weddings` / `Clubs` / `Private`, a line at the foot, 0/4 ink offset), a pink **`See pricing ↗`**, a vinyl doodle · *placeholder*: Lime's bio L2 *Feature card* (prose, tag chips, credit line, Book Now, portrait card) — **none of its copy is in the frame** | done 2026-12-14 |
 | 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | |
 | 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | |
 | 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | |
@@ -313,6 +313,11 @@ session 0*, below).*
   seeded `One DJ, three kinds of night.`, and **`See pricing`** as the bio's `cta` linking to the pricing section (else
   the form). The bio's prose and chips are not drawn at Paperback layout 2 (the frame prints none) and say so in the
   panel's hint. *Alternative:* the cards derived from pricing's tiers (their names and blurbs differ from the frame's).
+  **Settled 2026-12-14 (user calls, all four as recommended):** (1) the cards are a new Paperback-only repeater, `kinds`
+  (`StepsField`'s `{ title, sub }` row, three at most, seeded with the frame's three). (2) The heading is the bio's `heading`,
+  seeded `One DJ, three kinds of night.` at design 1. (3) `See pricing` is the bio's `cta`, linking to the pricing section
+  (else the form, else the calendar). (4) The bio's prose, tag pill, foot line and the header's identity keys are **not
+  drawn** at Paperback layout 2, and the panel says so.
 - **Video (4): copy no API gives.** `22.7K followers · 8.1K views`, `25K views · 4 weeks ago`, the rows' `03:50`:
   the video's `avatar`, `description`, `followCta` and `duration` fields were **deleted on 2026-10-28**
   (`plans/video.md`), so drawing them reverses that for Paperback's layout 2. **Recommended:** seeded, editable lines
@@ -789,6 +794,43 @@ lands within 1.2 px at all three widths (the name at 161 / 124.7 in the frames, 
 - **Noted, not changed**: the sidebar's layout picker caps every thumbnail at 210 px (`autoMax`), so *Side by side* (797 on the
   canvas) is cut at its foot there, as every hero past 614 is; setup card 2 shows it whole.
 
+#### Section 2 — the bio (2026-12-14)
+
+**Verdict: an own tree, `PaperbackBio2`**, hookless, at `Bio`'s head on `s.v1 && s.paperback` (as layout 1's `PaperbackBio` stands on
+`s.v0`). Nothing of Lime's layout-2 *Feature card* (prose, tag pill, credit row, portrait card) is in the frame. A `PAPER2_STAGES` entry:
+the root is the stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context`, `get_variable_defs`, one `use_figma` walk with render bounds). Corrections
+and additions to the planning row:
+- **The photograph** is a white card: an 8 / 6 / 5 px white inside stroke, radius 28 / 24 / 20, **−2° in CSS at every width** (Figma's
+  +2), on the page's one soft shadow (0/12 r28, 0/10.3 r24.1, 0/8.4 r19.6, all `#0B0B0B` at 18 %). It is 545 × 664 at 1440 (the image
+  648 tall), 716 × 786 at 768 (774) and 342 × 296 at 390 (286): **landscape at 390**.
+- **The three cards have no keyline**: cyan `#A4F6F8` (`s.onScheme[2].box3`), blush `#FFDBFD` (`[2].box2`) and yellow `#FAED8F`
+  (`[1].bg`), radius **20 / 20 / 16**, each on a 0/4 ink offset at every width (not scaled at 390). CSS tilts **−1.5° / +1° / −1°** at 1440
+  and 768 (Figma 1.5 / −1 / 1); **upright at 390**, stacked. Inside: an ink disc 36 / 31 / 26 (the import's 36.93 and 36.62 are the
+  turned bounding boxes of 36) with the number in Figtree Bold 15 / 13 / 12 white; the title in Bricolage ExtraBold 26 / 22 / 18 at
+  −0.035em (768 −0.036em), line-height `normal`; the line in Figtree SemiBold 14 / 12 / 11 at 1.5 / 1.5 / 1.568. Padding 20 / 17.2 / 14,
+  gap 8. **At 1440 the line stands at the card's foot** (the card is 378 tall, the line in a `justify-end` box); at 768 and 390 it
+  follows the title. The cards' heights are 378 / 144.375 / 109, which this tree reads as `min-height`s, so a longer line grows them.
+- **The heading** is Bricolage ExtraBold **56 / 48 / 39**, line-height 0.9 / 0.904 / 0.905, −0.035em: one line at 1440 and 768, and at 390
+  a **273.74 box** (the import's fixed width), which breaks it `One DJ, three` / `kinds of night.` and leaves the sparkle its seat on the
+  right. **The desktop heading carries the one nested `Device = Mobile` mode** (open question 1): its text style is `display-lg` 90, and
+  the mode resolves it to 56. **Intent, not a leak**: the node renders 56, and 56 / 48 / 39 is a coherent ramp (90 would wrap it in the
+  773 column). No other nested mode in the three blocks.
+- **The pill** is `PaperbackPill2`, pink `#F8158F` on a 0/4 ink offset: 46 / 20 / 15 / 10 at 1440 and 39.59 / 17.2 / 13 / 8.6 at 768 (the
+  header's `cta` boxes), **38 / 14 / 12 / 7 at 390** (not the header's 37.24); its `↗︎` ink lands on `PaperbackArrow2`'s 0.559em.
+- **The art is layout 1's, no new vector**: the 1440 sparkle is `PaperbackSparkle` in pink (56 at (1312, 77.03), its 2.75 stroke the
+  component's 5 %); the vinyl is `vinyl` at 0.8 (104, CSS +10°, its centre (1330.40, 744.09); stroke 2.08 against the frame's 2); the
+  curved arrow is `arrowIndigo` at 64/60 centred in a 120 × 64 box (30.566 = 27.4 × 1.0667 + 1.33; stroke 2.24 against 2.25), CSS +8°,
+  its box's centre (693.59, 134.72). **768 draws no art. 390 draws the sparkle alone** (35.19 at (321.42, 391.72)). The arrow (1440) and
+  the sparkle (390) hang off the heading's box, so a wrapped heading or an emptied pill moves them with it; the 1440 sparkle stands off
+  the stage's top and the vinyl off its foot.
+- **Layout**: 1440 is a row, 49 in, 96 above and below, 24 apart: the photograph column 545 wide (the card centred in it) and the right
+  column (773) centring heading → 16 → the cards (three equal tracks, 24 apart) → 16 → the pill. 768 stacks the photograph and the
+  column 34.4 apart, 26 in and 77 above and below (gaps 13.8 inside, the cards 16 apart); 390 the same at 24 / 58, 28 apart (gaps 11.2,
+  the cards 9.8 apart). Heights with the seeds: 856 / 1229 / 918.
+- **No tape, no blob, no badge** (the vinyl is a doodle, not the bio's `badgeMode` badge, which is not read at design 1).
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -942,6 +984,29 @@ What the next sections reuse, all in `EncoreSection.jsx` beside `PaperbackHero2`
 - **The stage** is the root's child, inset by `margin: 0 <surplus>` (the root bleeds), `containerType: inline-size`; the
   decoration layer is its own container as wide as the root, so it scales past 1440 where the stage stops.
 
+### Settled in section 2 — the bio
+
+What the next sections reuse, beside section 1's:
+- **`PAPER2_STAGES` is live**: a section in it gets `vm.pad = '0px <surplus>'`, and its tree's root is the stage itself (`containerType:
+  inline-size`, `u(v)` in cqw, the insets in a child), layout 1's shape. The header is the exception (its root bleeds; section 1).
+- **A white keyline on a photograph is padding on a white ground, not a border**: Chrome snaps a border to whole pixels (the 8 frame px
+  drew 6 on the 1180 canvas); the picture inside is clipped at the inner radius (`r − keyline`), as Figma's inside stroke leaves it.
+- **A fitted Bricolage head at layout 2 multiplies `titleWordEms` by 1.13** (layout 1's tier titles' factor) and counts the clamp's `…`
+  at 0.722 tracked: the ems table is read at 1000 px, and the optical axis sets a smaller size wider (1.061 at the desktop's pinned 56, up
+  to 1.13 at 12 px narrow). Without it a 34-letter word broke inside itself at 390.
+- **`StepsField` takes a `words` prop** (noun, placeholders, the blank row's line), so a `{ title, sub }` repeater of another section
+  reuses it (`kinds`); the defaults are the steps' own.
+- **Art that points at copy hangs off the copy's box** (the arrow and the 390 sparkle off the heading), so an emptied or wrapped line
+  moves it along; art that decorates the band hangs off the stage.
+- **Proofs (2026-12-14, uncommitted):** the harness at 1440 / 768 / 390 lands every part within 0.1 frame px of the frame (heights
+  855.97 / 1229.28 / 918.13 against 856 / 1229 / 918), live too; the published tab holds 856 at 1440, 772.8 at 1300 (zoomed), the 1440
+  stage at 1920, and *See pricing* scrolls to the pricing section. `reach.mjs 6`: only the bio's rows moved, each to its new `in` or
+  `IDENTITY_READS` row. `limits.mjs bio --themes=6 --designs=1` (twice, the second on a quiet server), `--check` 0 failing (the heading
+  the floor at 390), `--seeds` 0 over (bio, header, form, every template). `inline-probe` (8 slots a width, 0 failing; layouts 1, 3
+  and 4 unchanged), `photo-probe` (`--check`, `--blank`, `--drop`), `focus-probe --prime` (8 controls a width; Retro's layout-4 form
+  27): PASS. The two-server digest against ff5160f: 3 of 1470 renders differ on the canvas and 3 of 1470 live, theme 6's bio at
+  `arch=1` at the three widths alone. `npm run build` clean.
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -960,6 +1025,18 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 6. **The seal's words** are set twice while they fit twice (up to 11 characters, `paperRingTwice`), else once round, to 30.
 7. **The header's photo field is still labelled *Background photo*** (*Fills the header behind the type*), every template's
    wording, though this layout draws it in a card. Not changed here: it is shared by all ten templates.
+
+**Section 2 (the bio)**: section call 2 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The heading's cap is its seed, 29**, though 390 measured 22: the frame's 273.74 box holds two lines of about 13 characters and
+   the seed fills them. A longer heading takes a third line at 390 and grows the section (`--check` reads it as the floor).
+2. **Tags have no box on a page of layout-2 sections**: the bio was their only layout-2 reader, and a key no section on the page
+   draws has no box. The act type stays in the form's panel and Location in the header's, until those sections' sessions.
+3. **The vinyl is drawn still**: it is a doodle beside the cards, not the bio's badge, so `badgeMode` is not read at layout 2.
+4. **The cards keep their frame width when fewer than three** (three equal tracks at 1440 and 768), rather than widening to fill the row.
+5. **A card's number and colour follow its position** after blank rows are dropped (cyan, blush, yellow), so deleting the first
+   card renumbers and recolours the others.
+6. **An emptied heading takes the 1440 arrow and the 390 sparkle with it** (they point at it); the 1440 sparkle and the vinyl stay.
+7. **With no pricing, form or calendar on the page the pill is still drawn and links nowhere**, as every Book pill whose target is gone.
 
 
 ## Inherited and used

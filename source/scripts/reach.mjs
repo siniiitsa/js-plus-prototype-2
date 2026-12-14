@@ -204,6 +204,10 @@ const PROBES = [
   // list's seat, so `footer.cta` is probed with the sign-up button emptied.
   ...['exploreLabel', 'moreLabel', 'socialLabel', 'guestLabel', 'guestPlaceholder', 'guestCta'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'footer.socials', cats: ['footer'], param: 'cj', value: { socials: [{ label: 'ZZ', url: '' }] } },
+  // Paperback's layout-2 bio (plans/paperback/layout-2.md, section 2): its heading, its cards, and the prose it does not draw.
+  { name: 'bio.heading', cats: ['bio'], param: 'cj', value: { heading: Z } },
+  { name: 'bio.para1', cats: ['bio'], param: 'cj', value: { para1: Z } },
+  { name: 'bio.kinds', cats: ['bio'], param: 'cj', value: { kinds: [{ title: 'ZZ', sub: 'ZZ' }] } },
   // Paperback's layout-1 footer guest list (JP-227): the same seat, so `footer.cta` is probed with Backline's sign-up button and Paperback's both emptied.
   ...['guestHeading', 'guestEmailLabel', 'guestButton'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '', guestButton: '' }, value: { guestCta: '', guestButton: '', cta: 'ZZ' } },

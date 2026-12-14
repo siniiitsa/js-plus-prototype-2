@@ -6854,6 +6854,146 @@ function PaperbackBio({ s }) {
   )
 }
 
+// Paperback · layout 2's bio (plans/paperback/layout-2.md, section 2; 208:63621 · 208:8413 · 208:12450: 1440 x 856, 768 x 1229, 390 x 918).
+// An own tree, hookless, at `Bio`'s head on `s.v1 && s.paperback`. White: the photograph in a white card turned -2 degrees on the page's one
+// soft shadow, then the heading, three numbered cards (cyan, blush, yellow, each on a 0 / 4 ink offset, turned -1.5 / +1 / -1 at 1440 and
+// 768, upright and stacked at 390) and the pink pill (`PaperbackPill2`). At 1440 the two stand side by side, the right column centred in the
+// photograph's 664; at 768 and 390 they stack. The words are fields: `heading`, the cards `kinds` (`vm.bioKinds`, numbered and coloured by
+// their order), the pill `cta` to `vm.bioCtaTo` (pricing, else the form, else the calendar). The art is layout 1's: at 1440 a pink sparkle
+// off the stage's top, the vinyl off its foot and the indigo arrow off the heading's box; at 390 the sparkle beside the heading; none at 768.
+//
+// The stage pattern: the root is the page column (`vm.pad` is `0px <surplus>`, PAPER2_STAGES), `u(v)` a frame px in its cqw, the insets in a
+// child. The cards' heights are minimums (378 / 144.375 / 109), so a longer line grows them; at 1440 the line stands at the card's foot.
+const PAPER2_BIO = {
+  desktop: {
+    fw: 1440, padX: 49, padY: 96, gap: 24, photo: [545, 664], border: 8, r: 28, shadow: [12, 28], colGap: 16, h2: 56, h2Lh: 0.9, h2W: 773,
+    cards: { gap: 24, minH: 378, pad: 20, gap2: 8, r: 20, disc: 36, num: 15, title: 26, titleLs: -0.035, line: 14, lineLh: 1.5, foot: true, rot: [-1.5, 1, -1] },
+    pill: { h: 46, pad: 20, size: 15, gap: 10 },
+    // the sparkle off the stage's top-left, the vinyl's box off its foot (104, turned +10 about its centre), the arrow's 120 x 64 box off the heading's
+    sparkle: [1312, 77.03, 56], vinyl: [1278.4, 59.91, 104], arrow: [15.59, -72.09],
+  },
+  tablet: {
+    fw: 768, padX: 26, padY: 77, gap: 34.4, photo: [716, 786], border: 6, r: 24, shadow: [10.3, 24.1], colGap: 13.8, h2: 48, h2Lh: 0.904, h2W: 716,
+    cards: { gap: 16, minH: 144.375, pad: 17.2, gap2: 8, r: 20, disc: 31, num: 13, title: 22, titleLs: -0.036, line: 12, lineLh: 1.5, foot: false, rot: [-1.5, 1, -1] },
+    pill: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 },
+  },
+  mobile: {
+    // the heading's box is the import's 273.74, which breaks it `One DJ, three` / `kinds of night.` and seats the sparkle on its right
+    fw: 390, padX: 24, padY: 58, gap: 28, photo: [342, 296], border: 5, r: 20, shadow: [8.4, 19.6], colGap: 11.2, h2: 39, h2Lh: 0.905, h2W: 273.742,
+    cards: { gap: 9.8, minH: 109, pad: 14, gap2: 8, r: 16, disc: 26, num: 12, title: 18, titleLs: -0.035, line: 11, lineLh: 1.568, foot: false, rot: null },
+    pill: { h: 38, pad: 14, size: 12, gap: 7 },
+    headSparkle: [297.42, 9.74, 35.19],
+  },
+}
+function PaperbackBio2({ s }) {
+  const dev = paper2Dev(s)
+  const P = PAPER2_BIO[dev]
+  const C = P.cards
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const hues = [O[2].box3, O[2].box2, O[1].bg]
+  const kinds = s.bioKinds ?? []
+  // The white keyline is padding, not a border: Chrome snaps a border to whole pixels (8 frame px drew 6 on the 1180 canvas). The picture
+  // is clipped at the inner radius, as Figma's inside stroke leaves it.
+  const photo = (
+    <div style={{
+      position: 'relative', flex: 'none', width: u(P.photo[0]), height: u(P.photo[1]), boxSizing: 'border-box', transform: 'rotate(-2deg)',
+      padding: u(P.border), borderRadius: u(P.r), background: PAPER_WHITE, boxShadow: `0 ${u(P.shadow[0])} ${u(P.shadow[1])} rgba(11, 11, 11, 0.18)`,
+    }}>
+      <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: u(P.r - P.border), overflow: 'hidden', background: O[2].box3 }}>
+        <Photo s={s} initialsSize={64} />
+      </div>
+    </div>
+  )
+  // The heading, fitted to its widest word in its box (`vm.titleWordEms`), with the art that points at it: the 1440 arrow, the 390 sparkle.
+  const head = !!s.title && (
+    <div style={{ position: 'relative', maxWidth: u(P.h2W) }}>
+      <h2 style={{
+        margin: 0, fontFamily: s.display, fontWeight: 800, color: PB2_INK, lineHeight: P.h2Lh, letterSpacing: '-0.035em', overflowWrap: 'anywhere',
+        fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.h2W)} / ${s.titleWordEms}))` : u(P.h2), ...paperOpsz(s, u(P.h2)),
+      }}>{s.title}</h2>
+      {P.arrow && (
+        <PaperbackArt name="arrowIndigo" width={u(120)} height={u(64)} style={{
+          position: 'absolute', left: u(P.arrow[0]), top: u(P.arrow[1]), transform: 'rotate(8deg)', pointerEvents: 'none',
+        }} />
+      )}
+      {P.headSparkle && (
+        <PaperbackSparkle size={P.headSparkle[2]} fill={O[5].bg} ink={PB2_INK} style={{
+          position: 'absolute', left: u(P.headSparkle[0]), top: u(P.headSparkle[1]), width: u(P.headSparkle[2]), height: u(P.headSparkle[2]), pointerEvents: 'none',
+        }} />
+      )}
+    </div>
+  )
+  // The cards: three equal tracks at 1440 and 768 (a card keeps its frame's width with fewer), a stack at 390.
+  const cards = kinds.length > 0 && (
+    <div style={C.rot
+      ? { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: u(C.gap), alignItems: 'stretch' }
+      : col(u(C.gap), { alignItems: 'stretch' })}>
+      {kinds.map((k, i) => (
+        <div key={i} style={{
+          ...col(u(C.gap2), { alignItems: 'stretch' }), boxSizing: 'border-box', minWidth: 0, minHeight: u(C.minH), padding: u(C.pad),
+          borderRadius: u(C.r), background: hues[i % 3], boxShadow: paperOffset(0, u(4), PB2_INK),
+          transform: C.rot ? `rotate(${C.rot[i % 3]}deg)` : undefined,
+        }}>
+          <span style={{
+            ...row('0px', { justifyContent: 'center' }), flex: 'none', alignSelf: 'flex-start', width: u(C.disc), height: u(C.disc), borderRadius: '50%',
+            background: PB2_INK, color: PAPER_WHITE, fontFamily: s.body, fontWeight: 700, fontSize: u(C.num), lineHeight: 1,
+          }}>{i + 1}</span>
+          {!!k.title && (
+            <h3 style={{
+              margin: 0, fontFamily: s.display, fontWeight: 800, fontSize: u(C.title), lineHeight: 'normal', letterSpacing: `${C.titleLs}em`,
+              color: PB2_INK, overflowWrap: 'anywhere', ...paperOpsz(s, u(C.title)),
+            }}>{k.title}</h3>
+          )}
+          {!!k.sub && (
+            <p style={{
+              margin: 0, marginTop: C.foot ? 'auto' : 0, fontFamily: s.body, fontWeight: 600, fontSize: u(C.line), lineHeight: C.lineLh,
+              color: PB2_INK, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+            }}>{k.sub}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+  const pill = !!s.bioCta && (
+    <PaperbackPill2 s={s} label={s.bioCta} to={s.bioCtaTo} u={u} P={P.pill} bg={O[5].bg} fg={PAPER_WHITE} offset={4}
+                    style={{ alignSelf: 'flex-start', maxWidth: '100%', whiteSpace: 'normal' }} />
+  )
+  const column = (
+    <div style={{
+      ...col(u(P.colGap), { alignItems: 'stretch', justifyContent: 'center' }), minWidth: 0, ...(s.narrow ? null : { flex: '1 1 0' }),
+    }}>
+      {head}
+      {cards}
+      {pill}
+    </div>
+  )
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', overflow: 'hidden', color: PB2_INK }}>
+      {P.sparkle && (
+        <PaperbackSparkle size={P.sparkle[2]} fill={O[5].bg} ink={PB2_INK} style={{
+          position: 'absolute', left: u(P.sparkle[0]), top: u(P.sparkle[1]), width: u(P.sparkle[2]), height: u(P.sparkle[2]), pointerEvents: 'none',
+        }} />
+      )}
+      {P.vinyl && (
+        <PaperbackArt name="vinyl" width={u(P.vinyl[2])} height={u(P.vinyl[2])} style={{
+          position: 'absolute', left: u(P.vinyl[0]), bottom: u(P.vinyl[1]), transform: 'rotate(10deg)', pointerEvents: 'none',
+        }} />
+      )}
+      <div style={{ position: 'relative', padding: `${u(P.padY)} ${u(P.padX)}` }}>
+        {s.narrow ? (
+          <div style={col(u(P.gap), { alignItems: 'stretch' })}>{photo}{column}</div>
+        ) : (
+          <div style={{ ...row(u(P.gap), { alignItems: 'stretch' }), minHeight: u(P.photo[1]) }}>
+            <div style={{ ...row('0px', { alignItems: 'center' }), flex: 'none', width: u(P.photo[0]) }}>{photo}</div>
+            {column}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 // Headliner's bio (Batch 2 file, 1:4627 · 1:15396 · 1:16446: 1440 x 832, 768 x 1293, 390 x 1209; no component sets, so the
 // verdict came from the pictures and the code: an own tree). Neither Retro's nor Lime's layout-1 bio sets a head rotated a
 // quarter turn UNDER nothing and OVER a square portrait, so the block stands alone, as Lattice's and Paperback's do.
@@ -7320,6 +7460,7 @@ function MidcenturyBio({ s }) {
 function Bio({ s }) {
   if (s.v0 && s.lattice) return <LatticeBio s={s} />
   if (s.v0 && s.paperback) return <PaperbackBio s={s} />
+  if (s.v1 && s.paperback) return <PaperbackBio2 s={s} />
   if (s.v0 && s.headliner) return <HeadlinerBio s={s} />
   if (s.v0 && s.backline) return <BacklineBio s={s} />
   if (s.v0 && s.midcentury) return <MidcenturyBio s={s} />

@@ -14,7 +14,7 @@ another `notes/` file.
   wall** (`StatsField`, JP-077: `{ label, value, sub }`, `STAT_KEYS`, `statsVal`, seeded
   `MAP_STATS_4`, the gigs' plain shape — above) **and the enquiry form's layout-4 steps**
   (`StepsField`, JP-079: `{ title, sub }`, `STEP_KEYS`, `stepsVal`, seeded `FORM_STEPS`, the
-  stats' shape — above). The booking calendar's `booked` dates are an
+  stats' shape — above; Paperback's layout-2 bio cards, `kinds`, take the same editor with their own words — below). The booking calendar's `booked` dates are an
   **eleventh structured field that is not a list**: `BookedField`
   is a month to click, not a repeater, because one row per blocked date is the wrong shape for a
   June with eight of them, and it obeys the same seed-resolver rule as the repeaters below.
@@ -243,3 +243,13 @@ The twelfth repeater: `c.socials` is `[{ label, url }]`, LinksField's row less i
 which `sectionVm`, `repeaterRows` (`socialsVal`, and the canvas's inline editor through `INLINE_ROWS.footer`) and `limits.mjs` all read.
 The `songs` rule: absent means the seed, an emptied array no column. **`SOCIAL_KEYS` is `label` alone**, unlike `LINK_KEYS`: a row with an
 address and no name is blank. The address box is a `UrlInput`. Rows do not reorder.
+
+## The bio's cards (Paperback's layout 2: `kinds`, plans/paperback/layout-2.md section 2, 2026-12-14)
+
+The thirteenth repeater, and the first that reuses another's editor: `c.kinds` is `StepsField`'s `{ title, sub }` row (`type: 'kinds'`,
+`max: 3`, `KIND_KEYS`), seeded `KINDS_PAPERBACK` (the frame's three cards: Weddings, Clubs, Private), read at Paperback's layout 2 alone
+(`in: { Paperback: [1], '*': [] }`). `sectionVm` (`vm.bioKinds`), `repeaterRows` (`case 'kinds'`, through `stepsVal`), the canvas's
+inline editor (`INLINE_ROWS.bio`) and `limits.mjs` (`COLS.kinds`, `seedRows`) all read the one seed. The `songs` rule: absent means the
+seed, an emptied array no cards, and a blank row is dropped before anything numbers or colours a card (cyan, blush, yellow by position).
+**`StepsField` takes its words as a prop** (`words`: the row's noun, its two placeholders and the blank row's line); the default is the
+steps' own, byte for byte, and `KIND_WORDS` says *card*. Rows do not reorder, as the steps' do not.

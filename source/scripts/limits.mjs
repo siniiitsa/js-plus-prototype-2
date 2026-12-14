@@ -211,6 +211,7 @@ const COLS = {
   slots: { kind: {}, price: {} },
   stats: { label: {}, value: {}, sub: {} },
   steps: { title: {}, sub: {} },
+  kinds: { title: {}, sub: {} },
   videos: { title: {}, desc: {} },
   tiers: { name: {}, price: {}, tags: { list: ',' }, blurb: { block: true }, feats: { list: '\n' } },
   formFields: { label: {}, placeholder: {} },
@@ -242,6 +243,7 @@ function seedRows(cat, f, themeName, design) {
     case 'slots': return D.CAL_SLOTS
     case 'stats': return D.MAP_STATS_4
     case 'steps': return D.FORM_STEPS
+    case 'kinds': return D.KINDS_PAPERBACK
     case 'videos': return D.VIDEO_SEED
     case 'formFields': return D.formFieldsSeed(themeName, design)
     case 'sets': return D.repSetsOf({})
@@ -877,7 +879,7 @@ if (flag('seed-list')) {
     for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d), D.quotesSeed(t.name, d), D.formFieldsSeed(t.name, d),
       D.footerLinksSeed(t.name)])
   }
-  add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
+  add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.KINDS_PAPERBACK, D.VIDEO_SEED, D.FORM_FIELDS,
     D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.FOOTER_LINKS_PAPERBACK, D.repSetsOf({}), D.TRACKS, D.TRACKS_PAPERBACK, 'Kai Mercer', D.KICKER_SEED, D.kickerSeed('Paperback'), D.TAG_LABELS, D.TAG_LABELS_PAPERBACK])
   console.log(JSON.stringify([...set]))
   process.exit(0)

@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set([])
+const PAPER2_STAGES = new Set(['bio'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1538,7 +1538,16 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // nothing. A line of three words or fewer is all lead. The pill is uncased.
   const credit = String(cv('credit', BIO_CREDIT) ?? '').trim().split(/\s+/).filter(Boolean)
   vm.bioCredit = { lead: credit.slice(0, 3).join(' '), rest: credit.slice(3).join(' ') }
-  vm.bioCta = cv('cta', d === 0 && (T.name === 'Paperback' || T.name === 'Backline') ? BIO_CTA_PAPERBACK : BIO_CTA)
+  vm.bioCta = cv('cta', d === 0 && (T.name === 'Paperback' || T.name === 'Backline') ? BIO_CTA_PAPERBACK
+    : d === 1 && cat === 'bio' && T.name === 'Paperback' ? BIO2_PAPERBACK.cta : BIO_CTA)
+  // Paperback's layout-2 bio (plans/paperback/layout-2.md, section 2): its three cards, `c.kinds` or the frame's three (KINDS_PAPERBACK; the
+  // `songs` rule, blank rows dropped before anything numbers or colours them; repeaterRows reads the same seed), and its pill's target, the
+  // pricing section, else the form, else the calendar (section call 2).
+  if (T.name === 'Paperback' && cat === 'bio' && d === 1) {
+    vm.bioKinds = (Array.isArray(c.kinds) ? c.kinds : KINDS_PAPERBACK).filter((r) => r && !blankRow(r, KIND_KEYS))
+      .map((r) => ({ title: String(r.title ?? '').trim(), sub: String(r.sub ?? '').trim() }))
+    vm.bioCtaTo = firstPresent(BIO2_CTA_TARGETS, navSections)
+  }
   // JP-059 — layout 2's pill over the paragraph; `labelStyle` cases it.
   vm.bioTag = cv('tag', BIO_TAG)
   vm.bioP2 = cv('para2', defSeed('bioP2', T.name, d))
@@ -1935,6 +1944,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && c.heading === undefined && T.name === 'Headliner' && HEADINGS_HEADLINER[cat]) vm.title = cased(HEADINGS_HEADLINER[cat])
   // …and Midcentury's media head (208:35851), the same words with no full stop (section 3; fieldSeed mirrors it).
   if (d === 0 && c.heading === undefined && T.name === 'Midcentury' && HEADINGS_MIDCENTURY[cat]) vm.title = cased(HEADINGS_MIDCENTURY[cat])
+  // …and Paperback's layout-2 bio head, the frame's `One DJ, three kinds of night.` (section 2; fieldSeed mirrors it).
+  if (d === 1 && cat === 'bio' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(BIO2_PAPERBACK.heading)
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
@@ -1972,6 +1983,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // fitted to its widest word, in Bricolage's ems less the frames' -0.035em tracking (the header's face).
   if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => bricolageEms(w) - 0.035 * [...w].length)).toFixed(3)
+  }
+  // …and its layout-2 bio head (section 2), which wraps between words in its column (the 273.74 box at 390), times 1.13: the table is read
+  // at 1000 px, and a smaller size sets wider on Bricolage's optical axis (measured on long words: 1.061 at the desktop's pinned 56, up to
+  // 1.13 at 12 px at 768 and 390, where the axis follows the size), so a long word shrinks into its box instead of breaking. The table
+  // has no `…`, which the clamp sets after a heading's last word: it counts 0.6 em, and Bricolage sets it at 0.757 (0.722 tracked).
+  if (T.name === 'Paperback' && cat === 'bio' && d === 1) {
+    vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
+      .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
   // Headliner's layout-1 bio statement is Anton turned a quarter turn in a 640 measure (the portrait's height), fitted to its
   // widest word in Anton's ems at the frames' -0.005em tracking (the header's rule, `antonEms(w, -0.005)`).
@@ -5001,8 +5020,12 @@ function StatsField({ caps, value, max, onChange }) {
  * ------------------------------------------------------------------- */
 
 const BLANK_STEP_HINT = 'Empty steps aren’t shown.'
+// Paperback's layout-2 bio cards (`kinds`, section 2 of plans/paperback/layout-2.md) are the same { title, sub } row, so they take this
+// editor with their own words: the row's noun, its two placeholders and the blank row's line. The defaults are the steps'.
+const STEP_WORDS = { noun: 'step', ph: ['Send your details', 'Date, type & location'], blank: BLANK_STEP_HINT }
+const KIND_WORDS = { noun: 'card', ph: ['Weddings', 'Ceremony to last dance, one DJ all day.'], blank: 'Empty cards aren’t shown.' }
 
-function StepsField({ caps, value, max, onChange }) {
+function StepsField({ caps, value, max, onChange, words = STEP_WORDS }) {
   const list = Array.isArray(value) ? value : []
 
   const setAt = (i, k, v) => onChange(list.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
@@ -5020,12 +5043,12 @@ function StepsField({ caps, value, max, onChange }) {
           color: '#98958A', textAlign: 'center',
         }}>{i + 1}</span>
         <CappedText cap={caps?.title}
-          value={r.title ?? ''} placeholder="Send your details" onClick={stopE}
+          value={r.title ?? ''} placeholder={words.ph[0]} onClick={stopE}
           onChange={(e) => setAt(i, 'title', e.target.value)}
           className="h-auto" style={{ ...SONG_ROW_INPUT, fontWeight: 600 }}
         />
         <button
-          type="button" aria-label={`Remove step ${i + 1}`}
+          type="button" aria-label={`Remove ${words.noun} ${i + 1}`}
           onClick={(e) => { stopE(e); removeAt(i) }}
           className="hover:bg-destructive/10"
           style={{
@@ -5038,12 +5061,12 @@ function StepsField({ caps, value, max, onChange }) {
       </div>
       <div style={{ paddingLeft: '25px', paddingRight: '29px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <CappedText cap={caps?.sub}
-          value={r.sub ?? ''} placeholder="Date, type & location" onClick={stopE}
+          value={r.sub ?? ''} placeholder={words.ph[1]} onClick={stopE}
           onChange={(e) => setAt(i, 'sub', e.target.value)}
           className="h-auto" style={SONG_ROW_INPUT}
         />
         {blankRow(r, STEP_KEYS) && (
-          <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{BLANK_STEP_HINT}</p>
+          <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{words.blank}</p>
         )}
       </div>
     </div>
@@ -5063,7 +5086,7 @@ function StepsField({ caps, value, max, onChange }) {
           }}
         >
           <Plus size={13} style={{ color: '#B9B6AA' }} />
-          <span style={{ fontSize: '12px', fontWeight: 600, color: '#5B5850' }}>Add step</span>
+          <span style={{ fontSize: '12px', fontWeight: 600, color: '#5B5850' }}>Add {words.noun}</span>
         </button>
       )}
       <p style={{ margin: 0, fontSize: '10px', color: '#98958A' }}>{list.length} of {max}</p>
@@ -6140,7 +6163,8 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
   // the { label, value, sub } row StatsField edits, the gigs' one-liner again.
   const statsVal = (k) => repeaterRows(sec, k, themeName)
   // And the enquiry form's layout-4 steps (JP-079): FORM_STEPS is written as
-  // the { title, sub } row StepsField edits, the stats' one-liner again.
+  // the { title, sub } row StepsField edits, the stats' one-liner again. Paperback's
+  // layout-2 bio cards (`kinds`, KINDS_PAPERBACK) are the same row and the same call.
   const stepsVal = (k) => repeaterRows(sec, k, themeName)
   // And the videos (layouts 2 and 4): VIDEO_SEED is the { url, title, desc, art } row
   // VideosField edits, the same one-liner.
@@ -6268,6 +6292,8 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                         <StatsField caps={caps} value={statsVal(f.k)} max={f.max} onChange={(v) => set(v)} />
                       ) : f.type === 'steps' ? (
                         <StepsField caps={caps} value={stepsVal(f.k)} max={f.max} onChange={(v) => set(v)} />
+                      ) : f.type === 'kinds' ? (
+                        <StepsField caps={caps} value={stepsVal(f.k)} max={f.max} words={KIND_WORDS} onChange={(v) => set(v)} />
                       ) : f.type === 'videos' ? (
                         <VideosField caps={caps} value={videosVal(f.k)} max={f.max} onChange={(v) => set(v)}
                           channel={sec.c.channel} channelAuto={sec.c.channelAuto}
@@ -7563,6 +7589,8 @@ const INLINE_ROWS = {
   testimonials: { quotes: ['quote', 'who', 'role', 'when'] },
   form: { fields: ['label', 'placeholder'], steps: ['title', 'sub'] },
   footer: { links: ['label'], socials: ['label'] },
+  // Paperback's layout-2 bio cards (section 2): read only where `in` says (`Paperback: [1]`), as the footer's socials.
+  bio: { kinds: ['title', 'sub'] },
   video: { videos: ['title', 'desc'] },
 }
 // Two cells the page prints as one line, `Manchester · 22:00`, `Mellow · 45 min`.
@@ -7626,6 +7654,8 @@ function repeaterRows(sec, k, themeName) {
     case 'slots': return CAL_SLOTS
     case 'stats': return sec.cat === 'map' ? mapStatsSeed(sec.c) : MAP_STATS_4
     case 'steps': return FORM_STEPS
+    // Paperback's layout-2 bio cards: the seed sectionVm draws (`vm.bioKinds`).
+    case 'kinds': return KINDS_PAPERBACK
     // VIDEO_SEED carries `art` (a seed photograph's index), which a rewrite keeps.
     case 'videos': return VIDEO_SEED
     default: return []

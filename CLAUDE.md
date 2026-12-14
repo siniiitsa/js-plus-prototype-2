@@ -1061,7 +1061,7 @@ file is loaded into every session and holds only what is cross-cutting.
 | [`notes/form.md`](./notes/form.md) | The enquiry form: the mailto submit, `formRows`, errors, every layout's card and seeds |
 | [`notes/testimonials.md`](./notes/testimonials.md) | Testimonials: `cur`, the tile rail, the bento wall, the paging wall |
 | [`notes/footer.md`](./notes/footer.md) | The footer: `LinksField`, the two derived columns, the Book pill |
-| [`notes/list-editors.md`](./notes/list-editors.md) | The twelve repeaters, `BookedField`, `SetsField`, `blankRow`, the seed resolvers |
+| [`notes/list-editors.md`](./notes/list-editors.md) | The thirteen repeaters (the bio's `kinds`, Paperback layout 2, reuses `StepsField`), `BookedField`, `SetsField`, `blankRow`, the seed resolvers |
 | [`notes/photography.md`](./notes/photography.md) | Seeded photography: `SEEDS`, `null` vs absent, the two-slot categories, `FOCUS` (a seed's own crop) |
 | [`notes/templates.md`](./notes/templates.md) | Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner, Backline and Midcentury: the `s.lime` / `s.limeTree` / `s.pop` / `s.lattice` / `s.paperback` / `s.headliner` / `s.backline` / `s.midcentury` blocks, faces, decoration, header families |
 
