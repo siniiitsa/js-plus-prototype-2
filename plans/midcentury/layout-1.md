@@ -130,7 +130,7 @@ their real sections, not the frames.
 | 7 | `pricing` | `208:36282` | 1440 × 1116.6 | `208:40167` | 768 × 2112.5 | `208:42282` | 390 × 2203 | **Cream.** `■ Pricing`, a three-line head `CHOOSE THE SET THAT'S RIGHT FOR YOUR NIGHT`, a **segmented `Solo / Trio / Band`** right (`Solo` navy); **three cards in one hairlined grid**, each a **coloured head** (navy / rust / clay) holding the plan name (Space Mono), **a shape** (a clay circle / a cream semicircle / a navy triangle) and the **price** (League Spartan ~76, cream / cream / navy), over a cream body: the blurb + a grey `/ event`, four or five hairlined features led by **square bullets** (navy / rust / navy), a **filled `Book this set →`** (navy / rust / navy); an italic foot `Prices may vary by date, location and length of set.` 768 and 390: the cards stacked · **own tree `MidcenturyPricing`** | done 4278b0a |
 | 8 | `calendar` | `208:36416` | 1440 × 835 | `208:40304` | 768 × 835 | `208:42419` | 390 × 681 | **Cream; one hairlined card**: left the **month** (`JUNE 2025` in League Spartan between two outlined arrow squares; italic `Sun…Sat`; a hairlined day grid; **`12` picked as a rust-filled cell**); **a navy panel with a clay circle**; **a cream panel with a 4 × 4 navy dot grid and a rust semicircle at its foot**; a foot row `Enquiry for Thursday, June 12 at 9:00pm` + a **rust `Continue →`**. **No eyebrow and no heading** (the month is the head). **At 768 the dot panel is not drawn** (the month cell 8 columns, the navy panel 4) **and at 390 neither panel is** (the month cell and the foot row only, with no rule between them) · **own tree `MidcenturyCalendar`** | done 2ee8f5d |
 | 9 | `form` | `208:36578` | 1440 × 739.5 | `208:40443` | 768 × 1078.5 | `208:42551` | 390 × 1339.5 | **Cream; one hairlined card of two cells**: a **navy panel** (a square avatar + `Kai Mercer` / `DJ · Live band`; **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** with the last word clay and the `.` cream; three promises led by clay squares; a rust semicircle at its foot) beside a **cream form**: italic labels, **2 px rust-outlined boxes** (`Name`, `Email`, `Event date`, `Guests`), five square event-type chips (`Wedding` navy), `Message`, a **rust `Book now →`** · **own tree `MidcenturyForm`** | done c14b0e8 |
-| 10 | `testimonials` | `208:36656` | 1440 × 730 | `208:40519` | 768 × 730 | `208:42631` | 390 × 730 | **Navy band, 730 at every width.** `■ Reviewed 6 days ago` (clay: the review's `when`), the quote centred at ~76 cream upper with **the last word clay and a cream `.`**, two square tags (`Hannah L.` rust, `Private host` clay), **two square arrows at the edges** (cream-outlined `←`, clay-filled `→`); **a four-colour stripe at the foot** (14 tall at 1440: navy 480 · clay 240 · rust 600 · pale blue 120; at 768 two rows of two, 384 × 7 each; **not drawn at 390**) · **own tree `MidcenturyTestimonials`** | |
+| 10 | `testimonials` | `208:36656` | 1440 × 730 | `208:40519` | 768 × 730 | `208:42631` | 390 × 730 | **Navy band, 730 at every width.** `■ Reviewed 6 days ago` (clay: the review's `when`), the quote centred at ~76 cream upper with **the last word clay and a cream `.`**, two square tags (`Hannah L.` rust, `Private host` clay), **two square arrows at the edges** (cream-outlined `←`, clay-filled `→`); **a four-colour stripe at the foot** (14 tall at 1440: navy 480 · clay 240 · rust 600 · pale blue 120; at 768 two rows of two, 384 × 7 each; **not drawn at 390**) · **own tree `MidcenturyTestimonials`** | done 7b53022 |
 | 11 | `footer` | `208:36681` | 1440 × 411.75 | `208:40544` | 768 × 752.1 | `208:42651` | 390 × 983 | **Cream; one hairlined 12-column grid** (read in full: `get_design_context`): **three link columns** `About` / `Connect` / `Region` (Space Mono Italic 15 navy heads; Space Mono 15 rust links on a 14 gap: `The Story · Repertoire · Pricing · FAQ`, `Instagram · Soundcloud · TikTok · YouTube`, `Manchester · North West · 120 mi radius`); **a guest-list cell** (`Join the guest list` italic, a 2 px rust-outlined `Your email *` box, a rust text link `Subscribe →`); **the logo mark + `KAI MERCER`** (League Spartan 40, two lines, right); a foot row `© 2026 Kai Mercer` · `A JustPay product` (Space Mono 13, rust). 390 stacks the cells · **own tree `MidcenturyFooter`** | |
 | — | `video` | *none* | — | — | — | — | — | not on this page: it takes session 0's tokens and nothing else (the frames draw it at layouts 2 and 4 only) | — |
 
@@ -504,6 +504,8 @@ digest and theme 9 non-zero, and these additions:
    *Answered in session 0 (desktop): four `GRID` cells, `#1E3348` 480, `#DDA28C` 240, `#D2541E` 600, `#A7BFCB` 120: the
    first is navy on the navy band, so it reads as a spacer (`McStripe`, `MC_STRIPE`). The 768 and 390 reads are section
    10's.*
+   *Section 10 (2026-12-14): at 768 it is two 7-tall rows of two halves (`#1E3348` | `#DDA28C` over `#D2541E` | `#A7BFCB`); the
+   390 master draws none.*
 6. **Track covers**: are rows 01, 03, 04 and 05 one picture (as the screenshots look), so the seed set is smaller?
    *Answered in session 0: at **1440** rows 01, 04 and 05 are one picture (`1b3f404e`), row 03 another (`6c4ea678`) and
    row 02 a third (`79b70f8f`, a street shot); at 768 and 390 row 03 is row 01's again. Seeded as the frame's desktop
@@ -1426,3 +1428,88 @@ is `notes/form.md`, *Midcentury — layout 1*; the decisions:
 5. **Everything on the navy panel is white**, as the frame binds it (the plan's table had said cream).
 6. **At 768 the panel's foot is 1 px deeper than the frame's** (34 where the import reads 33.05), and at 390 the section is 1.4 px shorter.
 7. **The button holds 26 letters** (the phone's cell beside the arrow), and the head 36, the seed (a fourth line sets past 32 at 1440).
+
+### Settled in section 10 — the testimonials
+
+**The verdict: an own tree, `MidcenturyTestimonials`** (`EncoreSection.jsx`, just before `Testimonials`, dispatched there after the seam, ahead of
+Backline's line), handed `{ q, at, paging, step }`. The three masters read (2026-12-14, `208:36656` · `208:40519` · `208:42631`; `get_design_context`
+and `get_metadata` on each, the four arrow svgs read for their strokes). The full record is `notes/testimonials.md`, *Midcentury · layout 1*; the
+decisions:
+
+- **The user's calls** (2026-12-14, each the recommendation): **the squares are mouse only** (as every template's testimonials and the calendar's
+  arrows: `aria-hidden` spans, no tab stop); **the published figure holds the tallest review** (Backline's stacked cell, the others hidden and
+  `aria-hidden`), so the squares never move while paging. The canvas draws the one review.
+- **Each master's grid, read, not the table's prose**: a fixed 1000 figure between two 48 tracks on a 40 gap at 1440, the track's width (539.8) at
+  768, the column at 390 with the squares a centred pair 12 apart and 20 under it. The tracks are held at one review. The content is centred in a
+  730 floor padded 96 / 77 / 58 (the frames centre a 315 / 231 / 307 block in 730).
+- **Inks per master**: the quote **white** (`scheme/5/text2`; the plan's row said cream) with its last word clay and the `.` white; the tags rust under
+  white and clay under navy `#1E3348`; Previous outlined `#FBF6EC` (`comp/card/bg`) at 1440 and white narrow, round a white arrow; Next filled clay, its
+  border `grid/line` at 1440 and clay narrow, round a `#15263A` arrow (the frames' strokes are 1.5 with square caps; `McArrow`'s butt caps are the
+  gallery's squares', kept for the template's one arrow).
+- **The stripe follows each master** (`McStripe`'s first caller): navy 480, clay 240, rust 600, pale blue 120 of 1440 at 1440; two 7-tall rows of halves
+  at 768; none at 390. Absolute at the root's foot across its padding box, so it runs through the published surplus (proportional, as the frame's
+  `fr` grid).
+- **The last word's cut**: the trailing run of punctuation and closing marks comes off first, then the last word, so `encore.` colours `encore` and a
+  detached `superb !` still colours `superb` (found by the stress walk). The paragraph's text is the stored copy to the letter.
+- **The frame's copy is fields**: `when` (*Reviewed 6 days ago*), `who`, `role` and `quote` are the shared `quotes` columns; the frame prints the first
+  review bare, so Midcentury's layout 1 takes **`QUOTES_MIDCENTURY`** (Headliner's mark-less list) through `quotesSeed`. No `in` row changes (layout 1
+  reads `quotes` alone).
+- **Read back** (the preview, seeded, frame px): **729.99 / 730 / 730** (598.19 on the 1180 canvas). The `when` line at 207.88 / 249.28 / 211.59
+  (frame 207.5 / 249.5 / 211.5), the quote 3 / 3 / 4 lines at 78 / 48 / 38 (215.26 / 132.47 / 139.81 tall), the tags at 494.12 / 452.72 / 422.41
+  (494.5 / 452.5 / 422.5), 88.07 and 110.76 wide (88.11 / 110.78), the squares at y 341 / 341 / 470.39 and x 48.95 · 1343.06 / 26.11 · 693.89 / 141 · 201
+  (frame 341 / 341 / 470.4; 48.96 · 1343.04 / 26.11 · 693.89 / 141 · 201), the stripe 1440 × 14 at 716 and two 768 × 7 rows.
+- **Caps** (`limits.mjs testimonials --themes=9 --designs=0`): `who` **42** and `role` **42** (129 / 68 / 42 each: one tag each, the 390 one-line limit),
+  `when` **36** (112 / 59 / 36), `quote` held to the shared **190** (open at 400: the band grows past 730). `--check` 0 failing (re-run after the last
+  source edit), `--seeds` 0 over. Layouts 2–4 as `specAt` resolved them before (Headliner's `who`, `'*'`'s `role`, `when`, `quote`). **Re-checked
+  together at their caps** (a 190-letter quote, 42-letter `W` / `M` tags, a 36-letter `when`), a 36-letter single word, a one-review list and an empty one,
+  at three widths, canvas and live: no overflow, no square meets the copy, the squares' top the same canvas and live. **No `IDENTITY_CHARS.testimonials`
+  row** (the section prints none of the header's keys).
+- **Ledgers**: none (`INLINE_OFF`, `INLINE_PART`, `PHOTO_OFF`).
+
+**The proofs** (2026-12-14):
+- **`inline-probe --theme Midcentury --layout 1 --cat testimonials --width 1440,768 --check`**: 4 slots hit a width (`quote`, `who`, `role`, `when`), 0 WRONG /
+  NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, 16 paged, 0 off, 0 unhit, PASS. **`focus-probe … --prime --check`**: 20 controls a width,
+  0 failing, PASS. **`photo-probe`** `--check`, `--blank` and `--drop` (each on its own line) and **`photo-aspect`**: PASS (no photo slot).
+- **`reach`** against `68c116e` on a second Vite port (the scratch copy with `ONLY=testimonials`, one side at a time, both exit 0): identical, so no `in`
+  row moved.
+- **`fieldSeed`** over both trees (8,120): 0 differ. **`quotesSeed`** over every theme × design (the repeater's own seed, which `fieldSeed` does not
+  reach): 1 of 40 differs, Midcentury's layout 1, the first and fifth rows' marks gone. **Resolved caps** old against new (8,840, theme × field ×
+  design, identity included): 1 differs, Midcentury's `testimonials.quotes` at layout 1. (The scratch `capdiff.mjs` paired fields by key and showed 37
+  more, all `bio.refNo` at layouts 2–4 on every template: `FIELDS.bio` holds two `refNo` rows in both trees, an artefact of the script; paired by
+  position, they are equal.)
+- **Two-server digest:** `68c116e` (section 9) against the branch, themes **0–9**, every category × layout × width, the footer once more at `page=2`
+  (1,440 files a side, every one this run's, none empty): **3 differ**, theme 9's testimonials at layout 1 at three widths. The `&live=1` pair, one side
+  at a time (the testimonials, themes 0–9, 120 a side): the same three, nothing else.
+- **Live** (the harness, `&live=1`, three widths): Next walks the five reviews and wraps to the first, Previous wraps to the fifth; the squares and the
+  section's height never move; no tab stop; no console error. On the seeded five the 390 pair stands 17.5 lower than on the canvas (the second review is
+  the tallest).
+- **The published tab** (`page-check Midcentury 0`: 0 errors, 0 warnings; the testimonials 730 tall, `Reviews → #testimonials` lands, both squares move
+  the section). At **1920** the section is 729.58 tall, the navy and the stripe edge to edge (0–1920), the content centred (the quote 460.28–1459.7, the
+  squares at 289.3 and 1582.7: 240 + the frame's insets); at 1440 730, the squares at 49 / 1343.1; no overflow, no error.
+- **`npm run build`** and **`build:standalone`** pass (17,094,645 bytes, +4,604 on section 9's 17,090,041: code alone).
+- **The pictures** (the session's scratchpad, `pics10/`): the 1440, 768 and 390 frames, the before (Lime's *Stacked tag card* in Midcentury's tokens:
+  a cream rounded card on two backs, round arrows, the quote navy in mixed case with its marks) and the after at three widths, seeded and at the caps;
+  the after matches the masters, line breaks included.
+
+### Conventions section 11 inherits
+
+- **Everything section 10 inherited holds.** Inks per master (white `scheme/5/text2` on navy and rust, `#15263A` on clay), hairlines per master
+  (`MC_HAIR` at 1440, clay narrow), art checked against the export, `${=A}` in zsh, each narrow master's grid read rather than the table's prose.
+- **A band-wide strip at the section's foot is absolute across the root's padding box** (the stripe), so it runs through the published surplus with no
+  negative margin; check it at 1920.
+- **The seam's resting state and paging go to the own tree whole** (`g`); a published control that would move under the pointer gets the held stack
+  only by the user's call.
+- **A diff script that pairs fields by key** meets `FIELDS.bio`'s two `refNo` rows: pair by position (the scratch `capdiff2.mjs`).
+- **The footer (section 11)** is hookless at `Footer`'s head, and **`MidcenturyFooter` holds the guest list's state itself** (Headliner's and Backline's
+  footers); call 8's `Region` column (`regionLabel` / `region`, recommended) is asked at its head; the mark is `McMark` at 40.
+
+### For the user (section 10)
+
+1. **The review arrows are mouse only** (your call), as on every template.
+2. **Paging never moves the arrows** (your call): the published section is the height of your longest review, so with a short review on show there is
+   more navy round it, and at 390 the arrows stand a little lower than on the canvas.
+3. **The quote is white**, as the frames bind it (the plan's table said cream), its last word clay and the full stop white.
+4. **The seeded reviews carry no quote marks**, as the frame prints the first one; a review you type is printed as typed.
+5. **The four-colour stripe is two rows at 768 and gone at 390**, as each frame draws it; past 1440 it stretches with the window in the frame's
+   proportions.
+6. **The name and role tags hold 42 letters** and the date line 36, one line each on a phone; a review holds the shared 190 and grows the band past 730.
