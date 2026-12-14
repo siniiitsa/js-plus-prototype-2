@@ -82,6 +82,13 @@ from **G** and **H**, the stage pattern, `SCHEMES_OF` / `s.onScheme`, the seeded
 **I**, below, from its own running list (*Inherited and used* in [`backline/layout-1.md`](./backline/layout-1.md), written at the
 sweep from the per-section *Conventions section N inherits* bullets). Its tears, grain, tape, notches, stamps and barcodes stay in
 its plan and in `notes/templates.md`.
+Midcentury's layout-1 pass leaned on it a fourteenth time and is the same shape again — the same Batch 2 file, eleven own-tree
+blocks — with variables **bound by name but no section carrying a mode** (so a seat is read off the bound names and the node's fills,
+**H**'s first row) and a page that is **a hairlined grid of cells** throughout, where Headliner's was bands. It inherits group **F** whole
+and, from **G**, **H** and **I**, the stage pattern, the seats, the seeded labels, the probe recipe and the walk of the artist's content,
+and adds group **J**, below, from its own running list (*Inherited and used* in [`midcentury/layout-1.md`](./midcentury/layout-1.md),
+written at the sweep from the per-section *Conventions section N inherits* bullets). Its quarter-circles, arches, domes, dot grids,
+diamonds, target rings and four-colour stripe stay in its plan and in `notes/templates.md`.
 The video section's passes (`plans/video.md`, sessions 1 to 9: one restored section fitted at layouts 2 and 4 of
 all five templates) are not a layout pass and leaned on groups A, B and C as they stood; the nine rows they added,
 each met three times or more, are group E.
@@ -400,11 +407,40 @@ labels and the two-build digest from **G** and **H**; these are the rows Backlin
 | *A face that is not on Google Fonts is self-hosted only under a licence that allows it: subset, keep the name table and licence text, inline it as a data URI so the single file and the published tab carry it; a monospaced face's fit table is one constant* | backline/layout-1, *Settled in session 0* | session 0, every fitted head |
 | *A flag-dependent cap probe is re-run with the section's recorded flags before a whole-page failure is believed (`--upright` for turned cards, `--extra-lines` where the frame wraps)* | backline/layout-1, *Session 12 — the record* | session 12 |
 
+## J. A hairlined cell-grid page with own trees (Midcentury, layout 1)
+
+Source: [`midcentury/layout-1.md`](./midcentury/layout-1.md), *Conventions* (*Settled in session 0*, *Settled in sections 1–11*,
+*Conventions section N inherits*, *Inherited and used*). Group **F** applies whole, and from **G**, **H** and **I** the stage pattern,
+`SCHEMES_OF` / `s.onScheme`, the seeded labels, the probe recipe and the artist's-content walk; these are the rows Midcentury added, each
+met by three sections or more unless the cell says otherwise.
+
+| Convention | Where | Leaned on in Midcentury |
+|---|---|---|
+| *Read every size off the node, never its text style or `get_variable_defs`: the masters carry another template's typography mode, and a style stores that mode's values* | midcentury/layout-1, open question 3; *Settled in session 0* | session 0 (the ramp), every section |
+| *A narrow master that is a scaled import (the 390 hero, 513 wide at 0.760) is measured on its real section node, whose numbers are already in the width's space, never the wrapper* | midcentury/layout-1, decision 2; *Settled in section 1* | sections 1, 2 (one import, met at each node the 390 page reads) |
+| *The root is the stage: `content-box`, padded by `s.surplus`, `u` in cqw of it; no `overflow: hidden` on a root whose aspect is a minimum; clip in the cells* | midcentury/layout-1, *Settled in section 1*; *Conventions section 2 inherits* | sections 1 to 11 |
+| *A grid of cells is CSS: a hairline ground, `gap: 1px`, cream cells, rows `minmax(<frame>, auto)`; anything that must not size a row is absolute* | midcentury/layout-1, *Conventions sections 2 and 3 inherit* | sections 1 to 11 |
+| *Borders in px, not cqw: Chrome floors a cqw border to whole device pixels* | midcentury/layout-1, *Conventions section 2 inherits* | sections 1 (Book now), 5 (the search box), 9 (the inputs), 11 (the guest box) |
+| *Follow each master where 1440 and the narrow pair bind a colour apart (the hairlines, the hero's disc), and list each for the user* | midcentury/layout-1, *Settled in section 1*; *Conventions sections 2, 9 and 11 inherit* | sections 1, 7, 8, 9, 10, 11 |
+| *Read each narrow master's grid, not the plan's prose: the 768 calendar drops a panel the table kept* | midcentury/layout-1, *Seen at planning time* (calendar); *Conventions sections 9 to 11 inherit* | sections 8, 9, 10, 11 |
+| *On a dark seat read the inks per master off the frame (white `text2` on navy and rust, `#15263A` on clay), never `s.tx` by default* | midcentury/layout-1, *Conventions sections 7 to 11 inherit* | sections 6, 7, 8, 9, 10, 11 |
+| *A monospaced face's sums are counts (`spaceMonoEms`); a display face upper-cased by CSS is summed on the upper-cased text, plus its tracking a character (`spartanEms`)* | midcentury/layout-1, *Settled in session 0*; *Conventions section 2 inherits* | sections 1 to 11 |
+| *A fitted head whose box ends at its line gives the em box 2 px, and a mono run at line height 1 that can wrap takes a 0.5em row gap, or `limits.mjs` reads an overlap* | midcentury/layout-1, *Conventions sections 2 and 7 inherit* | sections 2, 7, 8, 9, 10 |
+| *Art with no caller yet is checked against the frame's export before first use; a blend is read off the svg, never guessed from the overlap colour* | midcentury/layout-1, *Conventions sections 6 and 7 inherit* | sections 5, 6, 7, 8, 11 |
+| *A grid of the artist's items closes with cream cells, so a hairline never ends mid-row* | midcentury/layout-1, *Conventions sections 6 and 9 inherit* | sections 6, 7, 8 |
+| *A band that starts at the section's top bleeds through the surplus (`margin: 0 calc(-1 * surplus)`); a band-wide strip at its foot is absolute across the root's padding box; both are checked at 1920 in the published tab* | midcentury/layout-1, *Conventions sections 4 and 11 inherit* | sections 1, 3, 10, 11, the sweep |
+| *`specAt` reads `'*'` before the template's own fallback chain: write layouts 2–4 as what `specAt` resolved, not as the fallback template's row* | midcentury/layout-1, *Conventions section 4 inherits* | sections 4 to 11, session 12 |
+| *The seam's resting state and its paging go to the own tree whole (`at` the seeded slot unless a live pick; `pagerKeyboard` / `heldPages`)* | midcentury/layout-1, *Conventions sections 5, 6 and 11 inherit* | sections 4, 5, 6, 10 |
+| *A control that takes the keyboard is the user's call, asked; where it does, pricing's `pressable` recipe with `--hvRing` set while live, and CLAUDE.md's accessibility line names it* | midcentury/layout-1, *Conventions section 10 inherits* | sections 7, 8, 9, 10 (asked in each; yes in 7 and 9) |
+| *Lift a kit piece only when a later reader matches: `MidcenturyPill` grew `bg` / `fg` (section 8), then `as` / `tagProps` (section 10)* | midcentury/layout-1, *Conventions sections 3, 8 and 10 inherit* | sections 3, 8, 9, 10, 11 |
+| *A Figma box that hugs its text is the seed's width, not a measure; a Figma text box rounds a 1.6 line height up, so an import's cell can overflow its own row: read the row against the browser's line* | midcentury/layout-1, *Conventions sections 3 and 4 inherit* | sections 2, 3, 9 |
+| *A line rule a field breaks by design is opened per key (`limits.mjs --extra-lines=key:N`), and the flag is recorded with the section* | midcentury/layout-1, *Session 12 — the record* | sections 1, 3, 5, 6, 7, 8, 11, session 12 |
+
 ## What is deliberately not here
 
 - **A template's decorative language** — Retro's grain, torn edges, checkerboard and offset
   shadows; Lime's arcs and glows; Grunge's tears, lighten grain and seals; Editorial's dashed
-  rule and tape; Pop's stickers, scribbles, dot grids and 10px rules; Lattice's dot field, bracket corners, dotted art and square chips; Paperback's tilted keylined cards, tape, sparkles, confetti, doodle discs and hand-drawn marks; Headliner's square bands, hairlines, wavy-line field, rings and ringed numeral; Backline's torn seams, grain, tape, ticket notches, stamps, barcodes and hand marks. Each plan's
+  rule and tape; Pop's stickers, scribbles, dot grids and 10px rules; Lattice's dot field, bracket corners, dotted art and square chips; Paperback's tilted keylined cards, tape, sparkles, confetti, doodle discs and hand-drawn marks; Headliner's square bands, hairlines, wavy-line field, rings and ringed numeral; Backline's torn seams, grain, tape, ticket notches, stamps, barcodes and hand marks. Midcentury's quarter-circles, arches, domes, dot grids, diamonds, target rings and four-colour stripe. Each plan's
   *decorative language* section owns its own.
 - **The `sectionVm` and live-seam rules.** They are CLAUDE.md's, and every plan reads that first.
 - **The per-session procedure and the sweep list.** Lime layout 1's are the canonical ones; a new
