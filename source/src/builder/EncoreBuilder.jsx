@@ -56,13 +56,13 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
-  catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
+  catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, PHOTO_HEAD, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
   VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio'])
+const PAPER2_STAGES = new Set(['bio', 'media'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1126,8 +1126,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.paperRef = cat === 'bio' ? frameWords(REF_PAPERBACK) : null
   // Paperback's layout-1 media scripts and ring (JP-233 `Top tracks`, JP-235 `featured`, JP-217) and the repertoire's (JP-218, JP-219; session 4): the
   // same shape, uncased and '' (not drawn) when emptied. The counter's numbers are BacklineMedia's kind, composed where it draws; only the word is a field.
-  vm.mediaEyebrow = cat === 'media' ? String(cv('eyebrow', MEDIA_EYEBROW_PAPERBACK)).trim() : ''
-  vm.mediaCountWord = cat === 'media' ? String(cv('countLabel', MEDIA_COUNT_PAPERBACK)).trim() : ''
+  // Paperback's layout 2 seeds its own words (MEDIA2_PAPERBACK, section 3; fieldSeed mirrors them), and adds the list's head: the script
+  // `popular` (`listLabel`), `Top tracks` (`listHeading`) and the counter's second word (`totalLabel`), the same shape.
+  const media2 = T.name === 'Paperback' && d === 1
+  vm.mediaEyebrow = cat === 'media' ? String(cv('eyebrow', media2 ? MEDIA2_PAPERBACK.eyebrow : MEDIA_EYEBROW_PAPERBACK)).trim() : ''
+  vm.mediaCountWord = cat === 'media' ? String(cv('countLabel', media2 ? MEDIA2_PAPERBACK.countLabel : MEDIA_COUNT_PAPERBACK)).trim() : ''
+  vm.mediaListLabel = cat === 'media' && media2 ? String(cv('listLabel', MEDIA2_PAPERBACK.listLabel)).trim() : ''
+  vm.mediaListHeading = cat === 'media' && media2 ? String(cv('listHeading', MEDIA2_PAPERBACK.listHeading)).trim() : ''
+  vm.mediaTotalWord = cat === 'media' && media2 ? String(cv('totalLabel', MEDIA2_PAPERBACK.totalLabel)).trim() : ''
   vm.mediaRing = cat === 'media' ? String(cv('ringText', MEDIA_RING_PAPERBACK)).trim() : ''
   vm.repEyebrow = cat === 'repertoire' ? String(cv('eyebrow', REP_EYEBROW_PAPERBACK)).trim() : ''
   vm.repRing = cat === 'repertoire' ? String(cv('ringText', REP_RING_PAPERBACK)).trim() : ''
@@ -1641,9 +1647,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (Array.isArray(c.tracks)) {
     // `row` is the track's place in `c.tracks`, which blank rows leave gaps in: the canvas editor's photo mark
     // names the row the panel edits, not the rank the page prints.
+    // Paperback's layout 2 splits a line that ends in a running time (`splitTrackSub`, section call 3 (4)), so its row prints the release
+    // under the title and the time in its column, as the seeded rows do; `sub` stays the whole line. Everywhere else `rel` is `sub`.
+    const split = T.name === 'Paperback' && d === 1
     vm.tracks = c.tracks.map((t, row) => ({ t, row })).filter(({ t }) => !blankRow(t, TRACK_KEYS)).map(({ t, row }, i) => {
       const sub = (t?.sub ?? '').trim()
-      return { row, n: '0' + (i + 1), name: cased(t?.title ?? ''), dur: sub, sub, rel: sub, byline: byline(sub),
+      const [rel, dur] = split ? splitTrackSub(sub) : [sub, sub]
+      return { row, n: '0' + (i + 1), name: cased(t?.title ?? ''), dur, sub, rel, byline: byline(rel),
                img: t?.image ?? null, src: uploadedAudio(t) || extUrl(t?.audio ?? '', true) || null }
     })
   } else {
@@ -1653,14 +1663,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     }))
   }
   vm.tracks3 = vm.tracks.slice(0, 3)
-  // The track the player rests on: the second on layout 1 of Backline, Paperback,
-  // Headliner, Lattice and Midcentury, as their frames light row 02 (JP-180, JP-206, JP-245; Midcentury's section 3), while the list is still the sample one — absent, or stored
-  // with at least one sample title still in its own row (user call, 2026-11-27). Not
-  // "absent" alone: the first rename or photo stores the whole list, and the card would
-  // jump to track one under the artist's hands. A list with every title replaced rests
-  // on track one. `Media` reads it while the visitor has chosen nothing.
-  const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === tracksSeed(T.name, d)[i]?.[0])
-  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice' || T.name === 'Midcentury') && d === 0 && sampleList ? 1 : 0
+  // The track the player rests on (`mediaCueOf`, data.js): the second on layout 1 of Backline, Paperback, Headliner, Lattice and
+  // Midcentury and the third on Paperback's layout 2, while the list is still the sample one. `Media` reads it while the visitor has
+  // chosen nothing.
+  vm.mediaCue = cat === 'media' ? mediaCueOf(c, T.name, d) : 0
 
   // video — the artist's YouTube links, which layouts 2 and 4 both play
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
@@ -1707,7 +1713,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // this `by` only when there is no track to name.
   vm.mediaEmpty = 'No tracks yet.'
   vm.nowPlaying = vm.tracks.length
-    ? { ...NOW_PLAYING, by }
+    ? { ...(T.name === 'Paperback' && d === 1 ? NOW_PLAYING_PAPERBACK2 : NOW_PLAYING), by }
     : { at: '00:00', of: '00:00', pct: 0, by }
 
   // pricing — the artist's own packages, else the seeded ones. The `songs`
@@ -1946,6 +1952,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && c.heading === undefined && T.name === 'Midcentury' && HEADINGS_MIDCENTURY[cat]) vm.title = cased(HEADINGS_MIDCENTURY[cat])
   // …and Paperback's layout-2 bio head, the frame's `One DJ, three kinds of night.` (section 2; fieldSeed mirrors it).
   if (d === 1 && cat === 'bio' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(BIO2_PAPERBACK.heading)
+  // …and its layout-2 media head, the frame's `Five worth your ear` with no full stop (section 3; fieldSeed mirrors it).
+  if (d === 1 && cat === 'media' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(MEDIA2_PAPERBACK.heading)
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
@@ -1988,7 +1996,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // at 1000 px, and a smaller size sets wider on Bricolage's optical axis (measured on long words: 1.061 at the desktop's pinned 56, up to
   // 1.13 at 12 px at 768 and 390, where the axis follows the size), so a long word shrinks into its box instead of breaking. The table
   // has no `…`, which the clamp sets after a heading's last word: it counts 0.6 em, and Bricolage sets it at 0.757 (0.722 tracked).
-  if (T.name === 'Paperback' && cat === 'bio' && d === 1) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media') && d === 1) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -7498,7 +7506,9 @@ function findFieldNode(root, text, key) {
     else if (!min.every(composed)) min = min.filter((h) => !composed(h))
     if (min.length > 1) {
       let pick
-      if (key === 'title') {
+      // Paperback layout 2's list heading (`Top tracks`) is the media's script eyebrow (`top tracks`) to a case-blind match, and the
+      // eyebrow stands first: the heading is the larger type (section 3).
+      if (key === 'title' || key === 'listHeading') {
         let big = 0
         for (const h of min) {
           const fs = parseFloat(getComputedStyle(h.el).fontSize) || 0
@@ -7669,6 +7679,17 @@ function repeaterRows(sec, k, themeName) {
 // in and not at all past the fourth. Row numbers are the stored array's, blank
 // rows included, as the slots' are.
 function drawnRows(sec, k, themeName) {
+  // Paperback's layout-2 media fans three covers round the resting track (`mediaCueOf`, the canvas's `at`): the one before it, it and
+  // the one after, wrapping; two tracks draw both, one draws one (`PaperbackMedia2`'s seats). Read through PHOTO_HEAD alone: the list
+  // prints every title, so `drawnSeq`, which pairs text, knows nothing of it.
+  if (sec.cat === 'media' && k === 'tracks') {
+    const live = repeaterRows(sec, 'tracks', themeName).map((t, i) => [t, i]).filter(([t]) => !blankRow(t, TRACK_KEYS))
+    const n = live.length
+    if (!n) return new Set()
+    const at = Math.min(mediaCueOf(sec.c, themeName, inlineDesign(sec, themeName)), n - 1)
+    const seats = n >= 3 ? [-1, 0, 1] : n === 2 ? [0, 1] : [0]
+    return new Set(seats.map((k2) => live[(at + k2 + n) % n][1]))
+  }
   const seq = drawnSeq(sec, k, themeName)
   return seq && new Set(seq)
 }
@@ -7813,7 +7834,14 @@ export function photoSlots(sec, themeName, all = false) {
       const list = photoList(sec, f.k, themeName)
       for (let i = 0; i < f.max; i++) add(`${f.k}:${i}`, list[i], { idx: i })
     } else {
-      repeaterRows(sec, f.k, themeName).forEach((row, r) => add(`${f.k}:${r}`, row?.image, { row: r }))
+      // A row the canvas does not draw (PHOTO_HEAD) is ledgered: nothing is there to click.
+      const head = !off ? inlineRule(PHOTO_HEAD, themeName, design, `${sec.cat}.${f.k}`) : undefined
+      const drawn = head ? drawnRows(sec, f.k, themeName) : null
+      repeaterRows(sec, f.k, themeName).forEach((row, r) => {
+        const rowOff = drawn && !drawn.has(r) ? head : null
+        if (rowOff && !all) return
+        add(`${f.k}:${r}`, row?.image, { row: r, ...(rowOff && { off: rowOff }) })
+      })
     }
   }
   return out

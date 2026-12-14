@@ -124,7 +124,7 @@ pictures, to be re-measured.
 | 0 | *foundation* | `208:63530` | — | `208:8360` | — | `208:12408` | — | `SCHEMES_OF.Paperback[1]`, the gate and naming (call 1), the seam colour (call 4), the footer mechanism (call 3), new art, photography (call 5) | done 2026-12-14 |
 | 1 | `header` | `208:63533` | 1440 × 972 | `208:8362` | 768 × 1080 | `208:12410` | 390 × 888 | **White, under a full-bleed pink squiggle field** (one vector, 1748 × 1165 at desktop, faded to white at the foot by a linear-gradient layer). **Bar**: `Kai Mercer` wordmark, five inline links, a **yellow `Book now ↗` pill** with a 0/4 ink offset; 768 three links; **390 the wordmark and an outlined `Menu` pill, no Book now**. Then three columns of 24-radius cards: an **indigo name card** (a yellow sparkle, a cyan `● Available for bookings` pill, the name in white at display size in two lines, the line `Selector. House, soul, disco. …`, a pink `Enquire about a date ↗`); the **photograph** in a 2 px ink keyline card with a yellow **`MOST BOOKED` ring seal** (−12°); a column of a **yellow card** (`hello!` in pink Caveat, `The face of the act`, `Same person you'll meet on the night. …`) over a **cyan card** (a speaker doodle, `Manchester, UK`, `Available across the UK · 120 mi standard travel radius.`). 768 and 390: the name card full width over the photo and the two-card column; no seal narrow · *placeholder*: Lime's `HeaderV1` *Side by side* (photo, name, Enquire pill, a face card with a portrait), `OWN_BAR`'s capsule bar | done 2026-12-14 |
 | 2 | `bio` | `208:63621` | 1440 × 856 | `208:8413` | 768 × 1229 | `208:12450` | 390 × 918 | **White.** A large **tilted photograph** in a white keyline card (the page's one soft shadow, 0/12 r28); right: a curved arrow doodle, a pink sparkle, **`One DJ, three kinds of night.`**, **three tilted numbered cards** (cyan / blush / yellow, an ink number disc, `Weddings` / `Clubs` / `Private`, a line at the foot, 0/4 ink offset), a pink **`See pricing ↗`**, a vinyl doodle · *placeholder*: Lime's bio L2 *Feature card* (prose, tag chips, credit line, Book Now, portrait card) — **none of its copy is in the frame** | done 2026-12-14 |
-| 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | |
+| 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | done 2026-12-14 |
 | 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | |
 | 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | |
 | 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | |
@@ -318,6 +318,17 @@ session 0*, below).*
   seeded `One DJ, three kinds of night.` at design 1. (3) `See pricing` is the bio's `cta`, linking to the pricing section
   (else the form, else the calendar). (4) The bio's prose, tag pill, foot line and the header's identity keys are **not
   drawn** at Paperback layout 2, and the panel says so.
+- **Media (3): the bar, the clock and the list's head.** Not pre-written: built at the section from the copy map's open rows
+  (the frame's bar names track 03 while its list lights row 01). **Settled 2026-12-14 (user calls, all four as
+  recommended):** (1) **The sample list rests on track 03** (`vm.mediaCue` 2 at Paperback design 1, seeded content only), so the
+  bar, its clock and the middle card are the frame's and the canvas and the published page agree; the lit row follows the player
+  (03, where the frame lights 01). (2) **The canvas clock is the frame's `1:38 / 4:55`** at 33.7 %, whichever track the bar
+  names; live, the audio's real time in the frame's `m:ss`. (3) **The list's head is three fields**: `listLabel` (`popular`,
+  back for Paperback design 1 alone), a new `listHeading` (`Top tracks`) and the counter `n featured / n max`, its words
+  `countLabel` (now read at designs 0 and 1) and a restored `totalLabel` (`max`), its numbers the tracks drawn; each seeded with
+  the frame's words, uncased, dropped when emptied. (4) **A stored release line ending in a time is split**: `Single · 5:42`
+  prints `Single` under the title and `5:42` in the time column, so the first edit moves nothing; a line with no trailing time
+  prints whole and the column stays empty. No new column.
 - **Video (4): copy no API gives.** `22.7K followers · 8.1K views`, `25K views · 4 weeks ago`, the rows' `03:50`:
   the video's `avatar`, `description`, `followCta` and `duration` fields were **deleted on 2026-10-28**
   (`plans/video.md`), so drawing them reverses that for Paperback's layout 2. **Recommended:** seeded, editable lines
@@ -668,6 +679,8 @@ Layout 1's session 12, at layout 2, on the whole page, one probe at a time: `rea
    10 % opacity, normal blend. It is the hero's curve (`PaperbackSquiggle`), and the 390 media has none.*
 4. The 390 media's three blocks: one section with three stages, or one stage (they are one `media` section). *(Still open:
    section 3's call. The walk confirmed three lilac blocks at 390 and, at 768, three lilac containers in Frame 11.)*
+   *Answered in section 3: one stage. The three blocks share the band, so the stage stacks the head, the fan and the list,
+   the blocks' own insets as its gaps; 768 and 390 land within 0.3 frame px of their frames.*
 
 ## Conventions
 
@@ -830,6 +843,51 @@ and additions to the planning row:
   column 34.4 apart, 26 in and 77 above and below (gaps 13.8 inside, the cards 16 apart); 390 the same at 24 / 58, 28 apart (gaps 11.2,
   the cards 9.8 apart). Heights with the seeds: 856 / 1229 / 918.
 - **No tape, no blob, no badge** (the vinyl is a doodle, not the bio's `badgeMode` badge, which is not read at design 1).
+
+#### Section 3 — the media (2026-12-14)
+
+**Verdict: an own tree, `PaperbackMedia2`**, on `s.v1 && s.paperback`, standing in `Media` after the hooks and the seam (it has state:
+`cur`, the `<audio>`), beside the `s.v0` own trees. Nothing of Lime's layout-2 *Card fan* block is drawn (its fan of five, its list
+of discs); the seam's player, `goTo` / `toggle` / `onPick` and the carousel's seats are reused. A `PAPER2_STAGES` entry: the root is
+the stage, `vm.pad = '0px <surplus>'`. **Open question 4 (the narrow frames' three blocks) is settled as one stage**: 768's `Frame 11`
+and 390's three nodes are one lilac column (head, fan and bar, list) whose blocks' insets become the gaps; nothing in them differs
+from one block but the import's seams.
+
+Read off the five nodes (`get_metadata`, `get_design_context`, `get_variable_defs`, screenshots). Corrections and additions to the
+planning row:
+- **The band** is Scheme 6, lilac `#9982DE` (`SCHEMES_OF.Paperback[1].media`), its ink `#0B0B0B`; the nested white card binds
+  `scheme/5/text2` (ink) and the yellow disc `scheme/9/bg` `#FAED8F`; the pinks are `sem/inactive/bg` and `sem/tag/6/bg`, `#F8158F`. The
+  squiggle is `PAPER2_SQUIGGLE.media` at 10 % (session 0), at 1440 and 768; 390 draws none. The wedge is `PaperbackWedge`, deep right, 56 /
+  31 / 19 tall at (0, −1), in `vm.seamAbove`.
+- **1440 is two columns** (659 each, 49 in, 72 above and below the row after a 49 head inset, 24 apart, `items-end`). The left column:
+  the eyebrow `✦ top tracks` (Caveat Bold 26, lh 1.1, ink at 85 %, −2° in CSS, a 29 box), 18, the heading `Five worth your ear` (Bricolage
+  ExtraBold 72, lh 0.95, −0.035em, no full stop), 28, then the fan and the bar in a 648.04 block (26.27 / 25.85 in, 11.73 apart). The
+  right column, 27.28 in, 11.19 apart: the list's head and five rows.
+- **The fan is three cards, not five**: the middle 203.19 square (2.75 ink keyline, radius 24) with the pink play disc (51.98, 2.75
+  keyline, a 0 / 3.78 ink offset, a white `▶︎` 19) at its centre; the side cards 181.42 wide (2.5 keyline, radius 20), CSS −7° / +7°,
+  their centres 144.29 either side and 18.87 lower, painted under the middle one. 768: middle 309.57 (4.18 keyline, radius 36, disc 79.19
+  on 0 / 5.76), sides 276.40 (3.86, radius 30.85) about 220 either side; 390: middle 235.2 (3.25, radius 20, disc 50.4 on 0 / 4.48), sides
+  210 (3, radius 20) 166 either side and 17.8 lower, **the side cards running off the page** (their centres at x 5 and 337).
+- **The bar** is a white card (2.5 / 3 / 3 ink keyline, radius 20 / 24 / 20) on a **pink** hard offset 5.82 / 6.9 / 5.6, padded 13.08 /
+  15.5 / 12.6: a grid `1fr 2.91fr 46.41` at 1440 (`1fr 2.99fr 54.75` at 768) of the chip `● Featured` (Figtree Bold 8 / 10 / 10, pink),
+  the track (Bricolage ExtraBold 17 / 21 / 17, −0.036em, one line) and the byline `Kai Mercer · Single` (Figtree Bold 9 / 10 / 10 at
+  75 %); the progress track (white, 1.75 / 2 ink keyline, 10.13 / 12 tall, a pink fill at 33.7 %, a yellow knob 16 / 19 wide with an ink
+  keyline); the clock `1:38 / 4:55` (Figtree Bold 9 / 11 / 10). **390 draws no progress track** (an empty 114.31 seat), only the chip
+  column and the clock.
+- **The list's head**: a four-point sparkle (20.03 / 18.01 / 15.96) and `● popular` (Caveat Bold 19 / 24 / 20, −2°) over `Top tracks`
+  (Bricolage ExtraBold 35 / 44 / 37, −0.035em), and on the right, foot-aligned, `5 featured / 5 max` (Figtree Bold 8 / 10 / 10 at 80 %).
+- **The rows** (min 95.27 / 121.15 / 97.54 tall, an ink rule 1.44 / 1.84 / 1.91 under each, 4.33 / 5.51 / 5.74 apart): the numeral in an
+  80.84 / 102.79 / 87.02 box (Bricolage ExtraBold 43 / 55 / 47; row 01 full ink, 02–05 at 35 %), the title (22 / 28 / 24, one line at
+  1440 and 768, **wrapping at 390**) over the release (Figtree Bold 8 / 10 / 10 at 75 %), the time (Figtree Bold 9 / 12 / 11), and a disc
+  29.59 / 37.63 / 32.51 (row 01 pink with a white `▶︎` on an ink offset, the others yellow, no offset). **The frame lights row 01 while
+  the bar names track 03**, which is the seam's canvas picture today (the fan rests on its middle seat, the list on `at`).
+- **The frame's titles differ by width**: 1440 and 768 print `Late Lights (Original Mix)` and `Slow Burn (Edit)`, 390 `Late Lights` and
+  `Slow Burn` (the bar says `Slow Burn (Edit)` at all three).
+- **Art**: `PaperbackSparkle` in yellow (50.79 / 60.19 / 49) and white (36.28 / 43 / 35) at the fan's corners; the vinyl at the list's
+  top right (80.98 / 102.97, CSS +12°; 390 none), which session 0 matched to `vinyl` + `vinylBurst` at the 68 box. `✦` and `●` are
+  glyphs Caveat lacks (the frames' renders are a fallback's solid star and disc), so they are drawn: the `✦` a solid four-point star,
+  the `●` section 1's disc.
+- Heights: 842.25 / 1765.95 / 1367.4.
 
 ### Settled in session 0 — the foundation
 
@@ -1007,6 +1065,37 @@ What the next sections reuse, beside section 1's:
   27): PASS. The two-server digest against ff5160f: 3 of 1470 renders differ on the canvas and 3 of 1470 live, theme 6's bio at
   `arch=1` at the three widths alone. `npm run build` clean.
 
+### Settled in section 3 — the media
+
+What the next sections reuse, beside sections 1's and 2's:
+- **A section with state stands after its hooks and seam** (`Media`'s `if (s.v1 && s.paperback)`, behind the layout-1 own trees) and
+  takes what it draws from the seam (`at`, `now`, `track`, `onPick`, `audio`); the `<audio>` is mounted once at the root.
+- **A band that bleeds past 1440** draws its squiggle in its own `containerType: inline-size` layer, `left` / `right` at `-surplus`, so
+  it scales with the window (section 1's rule), and its wedge spans the same; the stage root clips `overflow-x` narrow alone.
+- **An ink keyline on a disc, a bar or a rule is an inset box-shadow**; on a photograph, padding on an ink ground (section 2's white
+  keyline, in ink). Chrome snaps borders to whole pixels.
+- **A frame's resting state names the bar over the list's lit row** when the two disagree: the frame lights row 01 while its bar
+  plays track 03; the page lights the row the bar names (`at`), so canvas and published page agree at rest.
+- **A turned script line's cap is measured `--upright`** (`limits.mjs`): the frame turns the eyebrow's column-wide box −2° about its
+  centre, so a long line's right end rises past the head's box into the padding above, and Caveat's ascenders cross the turned
+  corner; the line test still binds (one line at 390).
+- **A row's companion copy shrinks beside its heading** (`flex: 0 1 auto`, wrapping right-aligned), so `limits.mjs` caps it at the
+  room beside the seeded heading instead of letting it squeeze the heading out.
+- **The focus box ranks `listHeading` by its type**, as `title`: `Top tracks` is the eyebrow's `top tracks` to the case-blind match,
+  and the eyebrow stands first (`findFieldNode`).
+- **`PHOTO_HEAD`** (data.js) is `INLINE_HEAD`'s twin for pictures: a repeater whose pictures the canvas draws only some of;
+  `drawnRows` (EncoreBuilder.jsx) names the drawn rows, and the rest are ledgered *live-only*. **`mediaCueOf`** (data.js) is the
+  resting track (`vm.mediaCue`) and the fan's seats, shared by `sectionVm` and the photo ledger.
+- **Proofs (2026-12-14, uncommitted):** the harness at 1440 / 768 / 390 lands every part within 0.3 frame px of the frame (heights
+  842.2 / 1765.9 / 1367.3 against 842.25 / 1765.95 / 1367.4), live too (row 04 plays track 4 and moves the fan, the bar and the lit
+  row; a side card turns to the front; the middle disc pauses); the wedge takes the bio's and the header's white and the repertoire's
+  pink (`&above=`); the published tab holds the 1440 stage at 1920 with the squiggle and the wedge across the window. `reach.mjs 6`:
+  only the media's rows moved, each to its `in` row. `limits.mjs media --themes=6 --designs=1` (`--extra-lines=tracks.title`; the
+  turned scripts `--upright`), `--check` 0 failing, `--seeds` 0 over (media, header, bio, form, every template). `inline-probe`
+  (12 slots a width, 0 failing, 0 dead click), `photo-probe` (`--check`, `--blank`, `--drop`: 3 covers hit, 2 ledgered),
+  `focus-probe --prime` (22 controls a width, *List heading* boxing `Top tracks`): PASS. The two-server digest against bac9c2b: 3 of 1470 renders differ on the
+  canvas and 3 of 1470 live, theme 6's media at `arch=1` at the three widths alone. `npm run build` clean.
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -1037,6 +1126,29 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
    card renumbers and recolours the others.
 6. **An emptied heading takes the 1440 arrow and the 390 sparkle with it** (they point at it); the 1440 sparkle and the vinyl stay.
 7. **With no pricing, form or calendar on the page the pill is still drawn and links nowhere**, as every Book pill whose target is gone.
+
+**Section 3 (the media)**: section call 3 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The fan follows the player on the canvas too**: its middle card is the bar's track (`at`, the resting track three), so the canvas
+   is the published page at rest. The frame's cards are not tied to a track; the covers seeded on tracks 2–4 are the frame's three.
+2. **The list lights the bar's row** (03), where the frame lights 01 while its bar names track 03.
+3. **The titles are the shared sample list's** (`Late Lights`, `Slow Burn`): the 1440 and 768 frames' `(Original Mix)` and `(Edit)`
+   are not seeded, since the 390 frame's list drops them and layout 1 prints the plain titles (its bar still reads `Slow Burn (Edit)`).
+4. **The counter's words drop alone** when emptied (`5 / 5 max`, `5 featured / 5`), the whole counter with both or with the last track;
+   the numbers are the tracks drawn, never stored.
+5. **The vinyl is drawn still**, the bio's call: a doodle, not a badge.
+6. **`✦`, `●` and `▶︎` are drawn shapes** (open question 2: no loaded face holds them); the pause a playing track shows is two bars.
+7. **Live, the clock starts at `0:00 / 0:00`** until the audio reports its length (the seam's clock, unpadded to m:ss).
+8. **The release under a title takes 38 characters**, the stored line with its time (40 as prose); a longer one wraps at 390.
+9. **A long counter wraps right-aligned** under itself rather than squeeze `Top tracks` (36 and 19 for its two words).
+10. **An empty list hides the `● Featured` chip in its seat** (nothing is featured) so the bar keeps its height; it names *No tracks yet.*
+11. **The two script lines' caps are read upright** (`eyebrow` 45, `listLabel` 29, both one line at 390, about 4.5x their seeds' width):
+    turned, the plain run failed the eyebrow on *box* at 27 (Caveat's ascenders crossing the turned box's corner, into empty padding)
+    and the label on *overlap* at 17 / 20 (a long label's left end turning down toward `Top tracks`'s box, not its ink). Both read
+    cleanly at their caps on a stress render. The plain numbers (14 and 12) are the alternative.
+12. **Every head field at its cap at once** squeezes the 390 head: `popular` and `Top tracks` take two lines beside a 55-character
+    counter. Each cap is measured beside the others' seeds, the project's rule.
+13. **A cover uploaded for a track outside the fan** (tracks 1 and 5 at rest) is not seen on the canvas: `PHOTO_HEAD` ledgers it, and
+    the panel's tracks hint still says *one card in the stack* (it is shared by every template and layout).
 
 
 ## Inherited and used

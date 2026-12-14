@@ -582,7 +582,12 @@ const SEEDS = {
   // `layouts[1]` rows too (`defaultImages` / `defaultTrackArt` read the design), written by the section that draws them.
   Paperback: {
     photos: PAPERBACK_PHOTOS, avatar: paperbackAvatar, photo: paperbackHero, rowArt: { media: PAPERBACK_TRACK_ART },
-    layouts: { 1: { header: paperbackShot2, bio: paperbackShot2, form: paperbackHero } },
+    // The media fan's three covers (section 3) are tracks 2, 3 and 4, the cards round the resting track three: the bio's picture, the
+    // hero's and the gallery viewer's, as the frame's left, middle and right; tracks 1 and 5 keep layout 1's.
+    layouts: { 1: {
+      header: paperbackShot2, bio: paperbackShot2, form: paperbackHero,
+      rowArt: { media: [paperbackShot1, paperbackBio, paperbackHero, paperbackViewer, paperbackShot5] },
+    } },
   },
   // The header's avatar card is its own picture, the form's layout-2 stage the hero.
   Headliner: { photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART } },
