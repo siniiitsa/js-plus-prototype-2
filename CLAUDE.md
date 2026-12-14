@@ -113,6 +113,11 @@ renders the seam fitted without a video, so a page whose video was deleted or ne
 the 2026-09-18 call. Editorial and Pop read neither `above` nor `below` (their seams are straight);
 the only readers of the two neighbour keys are Lime's media and gallery and Grunge's video
 (`notes/video.md`), while `page` is read by the footer's seat (below).
+**A fifth, `aboveArch`** (Paperback layout 2's session 0, 2026-12-14, `plans/paperback/layout-2.md` call 4): the `arch` of
+the section above, passed beside `above` by the canvas and `PublishedPage` (off the array the unplayable video has left), and
+as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's five layout-2 wedge sections (media, video,
+repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
+section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
 
 ## Navigation and state
 
@@ -993,7 +998,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Layout folding.** Every category offers exactly as many layout choices as it has distinct designs
   (user call, 2026-11-16, a QA ticket: four named layouts per section, Retro's header six). Bio, media,
   pricing and repertoire were the last to offer more (6 / 7 / 8 / 7 rows for four designs) and were cut to
-  `n: 4`, joining the header and footer (always level), `gallery` and `map` (the layout-4 pass),
+  `n: 4`, joining the header and footer (always level; Paperback's footer alone has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second), `gallery` and `map` (the layout-4 pass),
   `testimonials` (2026-11-11), `video` (level with holes, below) and `calendar` since 2026-11-13: its
   layout 3 was removed (user call; every template), so the picker offers layouts 1, 2 and 4
   (`layoutChoices`) and the layout-5 duplicate went with it (`n: 4`). **Every picker row is named**, in the

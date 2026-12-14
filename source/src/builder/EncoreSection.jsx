@@ -41192,7 +41192,9 @@ function Footer({ s }) {
   if (s.limeTree && s.midcentury) return <MidcenturyFooter s={s} />
   if (s.limeTree && s.backline) return <BacklineFooter s={s} />
   if (s.limeTree && s.headliner) return <HeadlinerFooter s={s} />
-  if (s.limeTree && s.paperback) return <PaperbackFooter s={s} />
+  // Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): layout 1's is
+  // PaperbackFooter, and layout 2's falls to the tree below in Paperback's tokens, the placeholder, until its section draws it.
+  if (s.limeTree && s.paperback && s.v0) return <PaperbackFooter s={s} />
   if (s.limeTree && s.lattice) return <LatticeFooter s={s} />
   const scale = s.narrow ? 1 : 0.82
   const u = (v) => `${Math.round(v * scale)}px`

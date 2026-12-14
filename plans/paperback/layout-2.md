@@ -121,7 +121,7 @@ pictures, to be re-measured.
 
 | # | Cat | Desktop node | Size | Tablet node | Size | Mobile node | Size | Composition (from the pictures) · today's placeholder | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | *foundation* | `208:63530` | — | `208:8360` | — | `208:12408` | — | `SCHEMES_OF.Paperback[1]`, the gate and naming (call 1), the seam colour (call 4), the footer mechanism (call 3), new art, photography (call 5) | |
+| 0 | *foundation* | `208:63530` | — | `208:8360` | — | `208:12408` | — | `SCHEMES_OF.Paperback[1]`, the gate and naming (call 1), the seam colour (call 4), the footer mechanism (call 3), new art, photography (call 5) | done 2026-12-14 |
 | 1 | `header` | `208:63533` | 1440 × 972 | `208:8362` | 768 × 1080 | `208:12410` | 390 × 888 | **White, under a full-bleed pink squiggle field** (one vector, 1748 × 1165 at desktop, faded to white at the foot by a linear-gradient layer). **Bar**: `Kai Mercer` wordmark, five inline links, a **yellow `Book now ↗` pill** with a 0/4 ink offset; 768 three links; **390 the wordmark and an outlined `Menu` pill, no Book now**. Then three columns of 24-radius cards: an **indigo name card** (a yellow sparkle, a cyan `● Available for bookings` pill, the name in white at display size in two lines, the line `Selector. House, soul, disco. …`, a pink `Enquire about a date ↗`); the **photograph** in a 2 px ink keyline card with a yellow **`MOST BOOKED` ring seal** (−12°); a column of a **yellow card** (`hello!` in pink Caveat, `The face of the act`, `Same person you'll meet on the night. …`) over a **cyan card** (a speaker doodle, `Manchester, UK`, `Available across the UK · 120 mi standard travel radius.`). 768 and 390: the name card full width over the photo and the two-card column; no seal narrow · *placeholder*: Lime's `HeaderV1` *Side by side* (photo, name, Enquire pill, a face card with a portrait), `OWN_BAR`'s capsule bar | |
 | 2 | `bio` | `208:63621` | 1440 × 856 | `208:8413` | 768 × 1229 | `208:12450` | 390 × 918 | **White.** A large **tilted photograph** in a white keyline card (the page's one soft shadow, 0/12 r28); right: a curved arrow doodle, a pink sparkle, **`One DJ, three kinds of night.`**, **three tilted numbered cards** (cyan / blush / yellow, an ink number disc, `Weddings` / `Clubs` / `Private`, a line at the foot, 0/4 ink offset), a pink **`See pricing ↗`**, a vinyl doodle · *placeholder*: Lime's bio L2 *Feature card* (prose, tag chips, credit line, Book Now, portrait card) — **none of its copy is in the frame** | |
 | 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | |
@@ -196,6 +196,10 @@ at their sections.**
   less new code, but each edit is inside four templates' pages and cannot use the stage pattern.
 - **C: per section** (each session chooses, default A).
 
+*settled (2026-12-14, user call): **A**, an own tree per section, `Paperback<Cat>2` on `s.v1 && s.paperback`, after the
+layout-2 seam's hooks (the hero, bio and footer at the head), handed the seam's live state in `g`; the stage pattern with
+`PAPER2_<CAT>` tables. No Lime layout-2 block is edited.*
+
 ### 2. The frame's copy: drawn as seeded fields from the start?  *(session 0)*
 
 Every Batch 2 layout-1 pass that took "the standing removals hold" was reopened by QA, ending at one rule (Midcentury
@@ -211,6 +215,12 @@ labels likewise.
   map's link).
 - **B: the standing removals first**; QA reopens what it reports.
 - **C: by item** (the user names them).
+
+*settled (2026-12-14, user call): **A**, the post-QA rule from the start, at Paperback layout 2 alone. Every text in* The
+frame's copy, mapped *is drawn through its key, seeded with the frame's words, uncased, dropped when emptied; a deleted or
+removed key returns as a Paperback-only row (`in: { Paperback: [1], '*': [] }`); a number that changes is computed; a
+resting state acts only on seeded content. QA's bar exceptions stand: one nav link a section where the links fit, the menu
+button on the right, Book now kept at 390, `Shows` for the map's link.*
 
 ### 3. The footer on a layout-2 page  *(session 0)*
 
@@ -228,6 +238,11 @@ thumbnails and the harness pass no `page`.
   footer (`fieldShown`, `inlineDesign`, caps, the ledgers, both probes, `reach.mjs`) learns the page for Paperback. No
   picker change, more plumbing, and a caller with no `page` (thumbnails, harness) shows layout 1's.
 - **C: layout 1's footer on every page** (the other templates' layout-2 passes' call). Cheapest; not the frame.
+
+*settled (2026-12-14, user call): **A**, a second footer design for Paperback alone (`designCount('footer', 'Paperback')`
+2), so `in`, caps, the ledgers and the probes key on the design as they do everywhere; the footer's picker offers Paperback
+two named rows; setup card 2 gives the footer design 1, cards 1, 3 and 4 design 0. Session 0 builds the mechanism; section
+12 draws the footer.*
 
 ### 4. The slanted seams and the neighbour  *(session 0)*
 
@@ -247,6 +262,10 @@ pink).
 - **B: the frame's colours, fixed** (white / lilac / white / pink / white), whatever stands above.
 - **C: no wedge** (straight seams, as layout 1).
 
+*settled (2026-12-14, user call): **A**, read the neighbour. Session 0 adds a second neighbour input at the canvas and
+`PublishedPage`, folded by `sectionVm` into `vm.seamAbove` for Paperback's layout 2; no wedge where it equals the section's
+own ground; the frame's own neighbour colour when no caller passes it.*
+
 ### 5. Photography  *(session 0's step)*
 
 Twenty pictures at 1440 (the hero, the bio, three fan cards, the video's stage, avatar and four thumbnails, the
@@ -262,6 +281,13 @@ thumbnails), the form's `photo`, and a slot layout 2 draws that layout 1 has no 
 call 6). Any of those that needs a design-keyed seed is a mechanism to build and digest (themes 0–9 at every other
 design unmoved), not a row. `FOCUS` rows where a crop needs one. **B:** every layout-2 picture new. **C:** layout 1's
 eleven only, re-cropped.
+
+*settled (2026-12-14, user call): **A**, and it adds no file. Each of the 19 photographs at 1440 was matched by eye to one
+of layout 1's eleven. A crop search scored ten of the pairs at 10–18 RMS (a wrong pair scored 53). Rendering shot-2 at
+the crops it found matches the frame's hero, bio, fourth video thumbnail and second gallery tile in every background
+detail, so those four are shot-2, not a sibling take. The build grows by 0 bytes. Session 0 writes the single-slot rows
+and builds the design-keyed list mechanism. The media, video and gallery sections write their own list rows (*Settled in
+session 0*, below).*
 
 ### 6. Section calls  *(asked at their sections, with these recommendations)*
 
@@ -614,10 +640,16 @@ Layout 1's session 12, at layout 2, on the whole page, one probe at a time: `rea
 
 ## Open questions
 
-1. The nested `Device = Mobile` nodes inside the desktop master: leaks or intent, per section.
-2. Inter's 41 runs: which sites, and whether Paperback's layout 2 sets them in Inter or in Figtree.
-3. The media's squiggle vector is `#F8158F` paint on a lilac ground: its opacity / blend mode.
-4. The 390 media's three blocks: one section with three stages, or one stage (they are one `media` section).
+1. The nested `Device = Mobile` nodes inside the desktop master: leaks or intent, per section. *(Still open: each section
+   decides its own at step 2.)*
+2. Inter's 41 runs: which sites, and whether Paperback's layout 2 sets them in Inter or in Figtree. *Answered in session 0:
+   they are glyph runs Figtree lacks (`▶︎`, `✓`, `⚡︎`, `↗︎`: the play and tick discs, the bolt, the pills' arrow); the
+   `+` disc is Figtree's own. Inter is already loaded in `index.html` and `preview.html`, so a site names Inter for that
+   glyph alone, as the frame does. No new font entry.*
+3. The media's squiggle vector is `#F8158F` paint on a lilac ground: its opacity / blend mode. *Answered in session 0:
+   10 % opacity, normal blend. It is the hero's curve (`PaperbackSquiggle`), and the 390 media has none.*
+4. The 390 media's three blocks: one section with three stages, or one stage (they are one `media` section). *(Still open:
+   section 3's call. The walk confirmed three lilac blocks at 390 and, at 768, three lilac containers in Frame 11.)*
 
 ## Conventions
 
@@ -631,8 +663,165 @@ the first nine children (id, name, type, x, y, w, h, fills, rotation), the `:mar
 `findAll` the distinct nested modes, effects (`type(dx,dy,r)colour`) and the count of rotated nodes. Every block's own
 mode list came back empty.
 
+**Session 0's walk (2026-12-14) confirmed every block's ground at all three widths**, so the seats below are read, not
+guessed:
+
+| Block | Ground | Seat (`SCHEMES_OF.Paperback[1]`) |
+|---|---|---|
+| header, bio, video, gallery, calendar | white `#FFFFFF` | 2 |
+| media | lilac `#9982DE` (768: three lilac containers in Frame 11; 390: three lilac blocks) | 6 |
+| repertoire, map | pink `#F8158F` | 5 |
+| pricing, footer | indigo `#3B308F` | 3 |
+| form | the `:margin` wrapper pink `#F8158F` round a yellow `#FAED8F` card, radius 68 / 40 / 32 | 5 |
+| testimonials | pale yellow `#FAED8F` | the theme's own (Scheme 1) |
+
+Nested cards: yellow `#FAED8F` is `s.onScheme[1]` (or `[9]`), cyan `#A4F6F8` is Scheme 2's `box3`, blush `#FFDBFD` Scheme
+2's `box2`, indigo `[3]`, the lilac disc `[6]`. Two are named literals: the testimonials' back tile `#CDC275`, and the
+wave and sparkle yellow `#FFD24A` (Scheme 9's `box2`; an art default in `paperbackArt.jsx`). **The wedges** are `Icon`
+frames at (0, −1) in the lower block; the thin end is 3/110 of the height at every width. Their fills: media white (deep
+on the right), video lilac (deep left), repertoire white (right), gallery pink (left, with a `blobIndigo` fragment in
+`#4A3FA3`), pricing white (right). **The squiggles** (the hero at three widths, the media at 1440 and 768) are layout
+1's `PAPERBACK_WAVES` curve: its first point maps within 0.15 px on all five vectors. **The footer's wave** is `#FFD24A`
+under an 18 % `Icon` at the footer's foot, one path per width (over the indigo it blends to about `#5E4D83`, the
+"lilac wave" of the planning read). **Shadows** are hard offsets with no blur:
+- pills 0/4 in ink;
+- cards 8/8 at 1440 in ink or pink, 6.02–6.9 at 768, 5.21–5.6 at 390;
+- the repertoire's rows 5 / 4.22 / 3.5 in ink;
+- the media card 5.82 / 6.9 / 5.6 in pink.
+
+The bio's photograph has the one soft shadow: 0/12, blur 28, 18 % at 1440; 0/10.3 blur 24.1 at 768; 0/8.4 blur 19.6 at 390.
+Its three cards have the usual 0/4 ink.
+
 ### Settled in session 0 — the foundation
 
+**Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
+placeholders on row 0's seats.
+
+**The gate and the names** (call 1).
+- Each section is `Paperback<Cat>2` on `s.v1 && s.paperback`, with `PAPER2_` tables.
+- `vm.pad = '0px <surplus>'` is armed by `PAPER2_STAGES` in `EncoreBuilder.jsx`. The set is empty: each section adds
+  its own category when it draws a stage.
+- `vm.heroH` is 1080 at 768 and 888 at 390: the frame's outer hero, the 1024 / 900 inner containers plus the fade.
+  Desktop keeps the frame's aspect, 972 / 1440, which is 797.04 on the canvas, so no number is set there. The placeholder
+  (`HeaderV1`) reads no `heroH`; section 1 may revise the numbers once it draws the root.
+
+**The seam colour** (call 4).
+- `sectionVm` takes a fifth neighbour input, **`aboveArch`**: the `arch` of the section above. The canvas (`makeVm`)
+  and `PublishedPage` pass `arr[i − 1]?.arch` beside `?.cat`. `PublishedPage` reads both off the array that has
+  already dropped an unplayable video.
+- `seatScheme(theme, cat, d, page, dev)` is the one seat rule, shared by a section's own seat and its neighbour's
+  ground, so the two cannot drift.
+- For Paperback at design 1, the five wedge categories (`PAPER2_WEDGE`: media, video, repertoire, gallery, pricing) get
+  **`vm.seamAbove`**: the neighbour's ground (`palette[0]` of its seat at its own design). It is `null` where that
+  equals the section's own ground (no wedge). With no `above`, or no `aboveArch` (an older caller naming only the
+  category), it is the frame's colour.
+- No other template and no other design gets the key.
+- The harness takes `&above=<cat>:<arch>`. `&above=<cat>` alone keeps its old meaning and gives the frame's colour.
+- **Tested in `sectionVm` and through both callers**, though no section draws a wedge yet. Directly (`seam-test.mjs` in
+  the scratchpad):
+  - The frame's own order at all three widths reproduces the frame's five colours.
+  - The dropped video (repertoire under media) is lilac.
+  - A mixed layout works: the gallery under a layout-1 repertoire is `null` (both white), under a layout-2 one pink.
+  - A moved section works: pricing under the map is pink; the repertoire under the map is `null`.
+  - Video `arch=0` folds onto design 1 and takes the wedge.
+
+  Through the callers (`seam-callers.mjs`, each `EncoreSection`'s `s` read off the fiber tree on setup card 2):
+  - The canvas: 12 sections, the five wedges white / lilac / white / pink / white.
+  - Preview (`PublishedPage`): 11 sections, since the seeded video is unplayable and dropped. The repertoire reads lilac
+    from the media; the gallery and pricing keep pink and white.
+
+**The footer** (call 3).
+- `FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0] }` (setup card → design) and
+  `FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'] }` live in `data.js`.
+- `designCount` / `layoutCount` give Paperback's footer 2. `designOf` folds a stored `arch` through the table, so
+  cards 1, 3 and 4 give design 0 and card 2 design 1. `layoutLabel` reads the names. Every other template's footer is
+  unchanged: one design, *Footer layout 1*.
+- Design 1 carries design 0's caps until section 12 measures them: links label 47, `cta` 36, `copyright` 34, and the
+  identity `title` 37.
+- At design 1 the panel lists Footer links, Button and Small print. The guest list's four fields, `image`, `showBadge`
+  and `statement` are hidden by `in`.
+- Design 1 draws the shared tree in Paperback's tokens (the placeholder) until section 12. `PaperbackFooter` stands on
+  `s.v0` alone.
+- `scripts/digest.mjs`'s `CATS.footer` is 2. Under every other template the `arch=1` file equals `arch=0`'s.
+- **Proved with a throwaway arm**, since removed:
+  - Cards 1, 3 and 4 wrote `footer:0`; card 2 wrote `footer:1` and drew the arm.
+  - The sidebar row read *Statement*.
+  - The picker offered exactly *Guest list* and *Statement*, with thumbnails, and a round trip wrote arch 0, then 1.
+  - Re-run without the arm: the placeholder draws, 428 / 707 / 661 px tall.
+
+**Art** (`paperbackArt.jsx`, a *Layout 2* block; pure SVG functions, no hook).
+- `PaperbackSquiggle` (`PAPERBACK_WAVES`, evenodd, stretched) with `SQUIGGLE_BOX` and `PAPER2_SQUIGGLE` places the curve
+  per width: the hero at three, the media at 1440 and 768. The media's 10 % opacity is the caller's.
+- `PaperbackWedge({ fill, deep })` is one 110-box path with `PAPER2_WEDGE_H` 56 / 31 / 19.
+- `PaperbackFooterWave({ dev })` draws `FOOTER_WAVE`, one path per width, with `PAPER2_FOOTER_WAVE_H`
+  64.2031 / 99.496 / 89.1718, in `#FFD24A` at 18 %.
+- `paperOffset(dx, dy, ink)` returns the hard shadow (the offsets are under *Seen at planning time*).
+- Layout 1's doodles cover the rest: the speaker is `speaker` at 0.35, the bio's and media's record `vinyl` +
+  `vinylBurst`, the arrow `arrowIndigo`, the cup `trophy`, the footer's record `vinylMini`, the stars and sparkles
+  `star` and `PaperbackSparkle`, and the gallery seam's blob `blobIndigo`.
+- The play, tick and `+` discs are type glyphs (open question 2).
+
+**Photography** (call 5). No new file. The 1440 frame's 19 photographs are covers of layout 1's eleven (matched by eye;
+ten pairs scored by a crop search; shot-2 checked at its found crops):
+
+| Slot | Photo |
+|---|---|
+| hero, bio | shot-2 |
+| media fan, back two | bio, viewer |
+| media fan, front | hero |
+| video stage | bio |
+| video avatar | avatar |
+| video thumbnails | hero, viewer, shot-1, shot-2 |
+| gallery feature | viewer |
+| gallery tiles | shot-1, shot-2, shot-3, shot-4 |
+| form portrait | hero |
+| form's two photographs | shot-7, shot-4 |
+
+The 20th fill is the map's road drawing (section 9's). The download returns 20 fills per narrow master: all 20 sampled
+at 768 and 390 re-crop the same photograph per slot (checked by eye on a contact sheet). The rest of the narrow fills
+are unchecked; each section checks its own.
+
+**The mechanism.**
+- `defaultImages(cat, theme, design)` and `defaultTrackArt(cat, theme, design)` read a layout's own list
+  (`SEEDS.<T>.layouts[d][cat]` as an array, `layouts[d].rowArt[cat]`) before the template's. `defaultImage` skips a list
+  row.
+- Seven call sites pass the design: `sectionVm`'s `vm.images`, its row art and `galOpenCaption`; `EditPanel`'s identity
+  fallback and `fieldSeed`; the tracks seed in `repeaterRows`; and `photoList`, which the canvas photo editor shares.
+- `headerFocus` counts a layout's header seed as a seed, so it keeps each layout's own crop.
+- Written now: `layouts[1]` header and bio shot-2, the form's `image` (portrait) the hero.
+- **Left to the sections:**
+  - the media's fan covers (section 3);
+  - the video's stage and thumbnails (section 4). Its thumbnails fall to Retro's `ROW_ART.video` until then, as at
+    layout 1. Video `arch=0` also folds onto design 1, so a video added to a layout-1 page would show the layout-2
+    stage photo;
+  - the gallery's order (section 5);
+  - the form's two photographs (section 10, call 6). The form's `photo` still takes no design (`defaultImage(…, 'photo')`
+    reads `seed.photo`), so section 10 widens it. Until then the placeholder draws the hero twice.
+
+**Verification.**
+- **Two-server digest**: old `96cdde6` on :5181, this tree on :5182, 1,470 renders a side, ports and cache-busters
+  normalised.
+  - Static: 30 files differ, all theme 6 at design 1. That is bio, footer, form, gallery, header, map, media, pricing
+    and repertoire at `arch=1`, and the header at `arch=5` (which folds onto design 1), three widths each.
+  - The `&live=1` pair, run one side at a time, differs in exactly the same 30.
+  - **Themes 0–5 and 7–9: zero rows. Paperback `arch=0, 2, 3`: zero rows.**
+  - The 30 are the new seats, the header's and bio's shot-2, the form's portrait, and the placeholder footer, all
+    stated above.
+- **The builder**: Paperback through all four setup cards with no console error, then card 2 at Desktop, Tablet and
+  Mobile: 12 of 12 section wrappers drawn, none under 20 px.
+- `npm run build` passes. `limits.mjs footer --themes=6 --seeds`: 0 seeds over their caps.
+- CLAUDE.md names `aboveArch` beside `above` / `below`, and Paperback's two footer designs. The rest of the CLAUDE.md
+  paragraph and the `notes/` files wait for the sweep.
+- Before pictures: `shots/pb-l2-before-{desktop,tablet,mobile}/` in the job scratchpad
+  (`/Users/rambutan/.claude/jobs/656a237d/tmp/pb2s0/`, which goes when the job is deleted), and
+  `shots/pb-l2-after-{desktop,mobile}/` of the reseated placeholders. Beside them are `frames/frame-{1440,768,390}.png`,
+  whole-master exports only 580 / 271 / 152 px wide and too small to read. So each section screenshots its own three
+  nodes (the table's ids) at its step 2. There is also the legible 1440 hero, `frames/frame-1440-hero.png`.
+
 ### Open calls — everything the pass hands the user, in one place
+
+*Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
+revise either: the hero's `heroH` (1080 / 888, the frame's outer height) and the design-1 footer caps (design 0's, until
+section 12).
 
 ## Inherited and used

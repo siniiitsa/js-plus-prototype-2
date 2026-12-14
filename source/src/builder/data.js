@@ -1343,11 +1343,17 @@ export const SCHEMES_OF = {
   // none, so they resolve the page's own Scheme 2 (white; the page frame's mode 187:7), each
   // with its card standing on it (media cyan, repertoire yellow, calendar blush, form indigo +
   // orange: the cards' colours are the scheme's box seats, or a nested node's). `video` has no
-  // frame; it is seated beside the media it follows. Layouts 2–4 of Paperback have no frames and
-  // are placeholders, so they take row 0's seats.
+  // frame; it is seated beside the media it follows. Layouts 3 and 4 of Paperback are placeholders,
+  // so they take row 0's seats.
+  // Layout 2 (208:63530 · 208:8360 · 208:12408, plans/paperback/layout-2.md, session 0) binds no mode
+  // on any block, so each seat is the block's own fill, the same at all three widths: the header,
+  // bio, video, gallery and calendar white (2), the media lilac (6), the repertoire, the map and the
+  // form's band pink (5), pricing and the footer indigo (3), and the testimonials pale yellow (1, the
+  // theme's own, so no entry). The video keeps 2 at every row: a video at layout 1 or 3 folds onto
+  // design 1 (`videoDesign`) and reads this row.
   Paperback: {
     0: { bio: 2, media: 2, video: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, map: 3, footer: 3 },
-    1: { bio: 2, media: 2, video: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, map: 3, footer: 3 },
+    1: { header: 2, bio: 2, media: 6, video: 2, repertoire: 5, gallery: 2, pricing: 3, calendar: 2, map: 5, form: 5, footer: 3 },
     2: { bio: 2, media: 2, video: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, map: 3, footer: 3 },
     3: { bio: 2, media: 2, video: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, map: 3, footer: 3 },
   },
@@ -2997,13 +3003,25 @@ const SETUP_HEADERS = 4
 
 export const setupHeaderCount = (themeName) => Math.min(SETUP_HEADERS, headerVariants(themeName))
 
+// The footer's designs, by the page's layout (plans/paperback/layout-2.md, call 3, user call, 2026-12-14). Every template's footer
+// has one design (`NVAR.footer`) but Paperback's, whose layout-2 page draws a second. The setup modal's cards are the page's layouts,
+// so a stored `arch` is read as a page layout (`arch % 4`) and the row names the footer design that page takes: card 2 the second
+// (the *Statement* footer), cards 1, 3 and 4 the first (*Guest list*). Folding by the count instead (`arch % 2`) would hand card 4
+// the layout-2 footer. The picker offers the designs themselves, 0 and 1, which the row maps to themselves.
+const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0] }
+const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'] }
+
 // How many layout choices a category offers under a given theme.
 export const layoutCount = (catId, themeName) =>
-  catId === 'header' ? headerVariants(themeName) : (catById(catId)?.n ?? 1)
+  catId === 'header' ? headerVariants(themeName)
+    : catId === 'footer' && FOOTER_DESIGNS[themeName] ? designCount('footer', themeName)
+      : (catById(catId)?.n ?? 1)
 
 // How many distinct designs a category actually renders under a theme.
 export const designCount = (catId, themeName) =>
-  catId === 'header' ? headerVariants(themeName) : NVAR[catId]
+  catId === 'header' ? headerVariants(themeName)
+    : catId === 'footer' && FOOTER_DESIGNS[themeName] ? Math.max(...FOOTER_DESIGNS[themeName]) + 1
+      : NVAR[catId]
 
 // §6.2 — the layout every other category takes when the header takes `i`.
 // The page is one design: layouts 1, 2, 3 and 4 of every section are one Figma
@@ -3033,6 +3051,8 @@ export const videoDesign = (i) => ((i % 4) + 4) % 4 | 1
 // the panel, caps and inline editor would believe a design the canvas does not
 // draw.
 export const designOf = (catId, arch, themeName) => {
+  // A footer with more than one design reads `arch` as the page's layout (`FOOTER_DESIGNS`, above).
+  if (catId === 'footer' && FOOTER_DESIGNS[themeName]) return FOOTER_DESIGNS[themeName][((arch % 4) + 4) % 4]
   const n = designCount(catId, themeName) || 1
   const k = ((arch % n) + n) % n
   if (catId === 'video') return videoDesign(k)
@@ -3114,7 +3134,8 @@ export const LAYOUT_NAMES = {
 
 export const layoutLabel = (catId, themeName, i) => {
   if (catId === 'header') return headerLayoutLabel(themeName, i)
-  const name = LAYOUT_NAMES[catId]?.[i]
+  // A footer with two designs names them per template (`FOOTER_LAYOUT_NAMES`); one with one stays numbered, as it was.
+  const name = (catId === 'footer' ? FOOTER_LAYOUT_NAMES[themeName] : LAYOUT_NAMES[catId])?.[i]
   return name ?? `${catName(catId)} layout ${i + 1}`
 }
 
@@ -6128,7 +6149,8 @@ export const FIELDS = {
     { k: 'links',    l: 'Footer links', type: 'links', max: 10,
       // Read in every row at once: the two columns stand side by side (session 11).
       // Lattice's measured: 19 at 390 (a one-line label in its 159-wide cell; 24 at 1440, 41 at 768).
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47], Headliner: [19], Backline: [17], Midcentury: [16] } },
+      // Paperback's design 1 (layout 2's footer, plans/paperback/layout-2.md, call 3) carries design 0's numbers until its section measures them.
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 47], Headliner: [19], Backline: [17], Midcentury: [16] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
@@ -6194,7 +6216,8 @@ export const FIELDS = {
     // Lattice's bracket box stands alone under the links, so its cap is the page's (measured: 36 at 390,
     // 49 at 1440, 82 at 768).
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36], Headliner: [41], Backline: [31], Midcentury: [25], '*': [16] },
+    // Paperback's design 1 (layout 2's footer) carries design 0's 36 until its section measures it.
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 36], Headliner: [41], Backline: [31], Midcentury: [25], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
         Backline: FOOTER_CTA_FALLBACK_HINT,
@@ -6211,7 +6234,8 @@ export const FIELDS = {
     // Defaults to copyrightOf(name), special-cased.
     { k: 'copyright', l: 'Small print',
       // Lattice's measured: 25 at 390, a one-line copyright beside the credit (75 at 768, 157 at 1440).
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34], Headliner: [39], Backline: [36], Midcentury: [40] } },
+      // Paperback's design 1 (layout 2's footer) carries design 0's 34 until its section measures it.
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 34], Headliner: [39], Backline: [36], Midcentury: [40] } },
   ],
 }
 
@@ -6839,7 +6863,8 @@ export const IDENTITY_CHARS = {
   footer: {
     // Lattice's measured (limits.mjs footer --themes=5, `who.title`): the wordmark and the copyright both take
     // the name, two lines at the least width: 39 (87 at 1440, 76 at 768). Its ring is not drawn (no `seal` row).
-    title: { Retro: [24], Lime: [46], Grunge: [54], Editorial: [39], Pop: [10], Lattice: [39], Paperback: [37],
+    // Paperback's design 1 (layout 2's footer) carries design 0's 37 until its section measures it.
+    title: { Retro: [24], Lime: [46], Grunge: [54], Editorial: [39], Pop: [10], Lattice: [39], Paperback: [37, 37],
       // Headliner's layout 1 measured 2026-11-24 (limits.mjs footer --themes=7 --designs=0, `who.title`): the name beside the monogram holds 31 (48 / 66 / 31).
       Headliner: [31],
       // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0, `who.title`): the name in the left column holds 30 at 1440 in two lines (72 at 768, 39 at 390).

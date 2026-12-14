@@ -341,6 +341,23 @@ const paperOf = (bg, tx) =>
 // A SCHEMES_OF triple's index for each width.
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
+// The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
+const PAPER2_STAGES = new Set([])
+
+// The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
+// rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
+function seatScheme(theme, cat, d, page, dev) {
+  const seat = (cat === 'footer' ? SCHEMES_OF[theme.name]?.[page]?.footer : undefined)
+    ?? SCHEMES_OF[theme.name]?.[d]?.[cat]
+  return theme.schemes?.[Array.isArray(seat) ? seat[DEV_SEAT[dev]] : seat]
+}
+
+// The five sections Paperback's layout 2 opens on a slanted wedge (208:63815, 208:63918, 208:64080, 208:64118, 208:64229 at 1440),
+// with the colour each frame paints it: the ground of the section above it in the frame's order (the bio's white over the media, the
+// media's lilac over the video, the video's white over the repertoire, the repertoire's pink over the gallery, the gallery's white
+// over pricing). A caller that names the section above draws that one's instead (`vm.seamAbove`).
+const PAPER2_WEDGE = { media: '#FFFFFF', video: '#9982DE', repertoire: '#FFFFFF', gallery: '#F8158F', pricing: '#FFFFFF' }
+
 // One scheme as the flat keys a block reads, for `vm.onScheme`: a node the
 // frames stand on another scheme than its section's. `S` is the theme, or the
 // theme with one of its `schemes` laid over it, the way sectionVm's head lays
@@ -363,7 +380,7 @@ export const pageDesignOf = (sections, themeName) => {
   return ((h.arch % n) + n) % n
 }
 
-export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = {}, tiers = [], email = '', Z, mob, live = false, embeds = true, navSections = [], column = false, realMap = false, today, page = -1, above = '', below = '', clamp = true, pageW, secNo }) {
+export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = {}, tiers = [], email = '', Z, mob, live = false, embeds = true, navSections = [], column = false, realMap = false, today, page = -1, above = '', aboveArch, below = '', clamp = true, pageW, secNo }) {
   const theme = THEMES[themeIdx]
   // A video has a frame at layouts 2 and 4 alone (plans/video.md, call 1) and
   // the calendar none at layout 3: `designOf` folds a hole onto a design that
@@ -392,9 +409,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // page row's `footer: 1` would stand it on Scheme 1, not fall through.
   // Callers that pass no `page` (the layout picker, the modal's cards, the
   // harness without `&page=`) read row 0.
-  const seat = (cat === 'footer' ? SCHEMES_OF[theme.name]?.[page]?.footer : undefined)
-    ?? SCHEMES_OF[theme.name]?.[d]?.[cat]
-  const scheme = theme.schemes?.[Array.isArray(seat) ? seat[DEV_SEAT[Z.dev]] : seat]
+  const scheme = seatScheme(theme, cat, d, page, Z.dev)
   const T = scheme ? { ...theme, ...scheme } : theme
   const [bg, ac, tx] = T.palette
   const acFg = contrast(ac)
@@ -643,6 +658,17 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // session 5).
     mediaAbove: above === 'media',
   }
+  // Paperback's layout-2 seams (plans/paperback/layout-2.md, call 4, user call, 2026-12-14): five sections open on a slanted wedge in
+  // the colour of the section above. The canvas and `PublishedPage` pass that section's `arch` beside its category (`aboveArch`), and its
+  // ground is its own seat's (`seatScheme`), so a moved section, or a neighbour on another layout, draws its real neighbour's colour,
+  // and a wedge in the section's own ground, which would not show, is not drawn (null). A caller that names no neighbour (the layout
+  // picker, the modal's cards, the harness without `&above=<cat>:<arch>`) gets the frame's colour (`PAPER2_WEDGE`).
+  if (theme.name === 'Paperback' && d === 1 && PAPER2_WEDGE[cat]) {
+    const g = above && aboveArch !== undefined
+      ? (seatScheme(theme, above, designOf(above, aboveArch, theme.name), page, Z.dev) ?? theme).palette[0]
+      : PAPER2_WEDGE[cat]
+    vm.seamAbove = g.toUpperCase() === bg.toUpperCase() ? null : g
+  }
   // Pop's layout-1 sections stand on their own frames' insets too (JP-116, user
   // call, 2026-10-08, JP-094's shape at layout 1, reversing the fit's
   // "inherited, not Pop's" in each section). The page frames (964:58623 ·
@@ -701,6 +727,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // (208:36167 · 208:40051 · 208:42166) in section 6, the pricing (208:36282 · 208:40167 · 208:42282) in section 7 and the calendar
   // (208:36416 · 208:40304 · 208:42419) in section 8, the form (208:36578 · 208:40443 · 208:42551) in section 9 and the testimonials
   // (208:36656 · 208:40519 · 208:42631) in section 10 and the footer (208:36681 · 208:40544 · 208:42651) in section 11.
+  // Paperback's layout-2 sections (208:63530 · 208:8360 · 208:12408; plans/paperback/layout-2.md) are stages of their own
+  // (`Paperback<Cat>2`), layout 1's shape: the frames' insets in cqw, so the root pads only the published tab's surplus. A section
+  // joins `PAPER2_STAGES` in the session that draws it.
+  if (d === 1 && T.name === 'Paperback' && PAPER2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
@@ -1144,7 +1174,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // media player's track artwork travels per track. Slot n fills tile n;
   // an empty slot falls through to the section's initials placeholder. An
   // explicitly emptied array is already distinguishable, so no sentinel is needed.
-  vm.images = Array.isArray(c.images) ? c.images : (defaultImages(cat, T.name) ?? [])
+  vm.images = Array.isArray(c.images) ? c.images : (defaultImages(cat, T.name, d) ?? [])
   // Where a seeded photograph keeps its performer (photos.js `FOCUS`, JP-129 …
   // JP-133): an `object-position` string, or undefined for an upload, an
   // empty slot or a file centred already. The sites that read it say so.
@@ -1198,6 +1228,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's is 1024 at 768 and 844.4 at 390 (call 2 of session 0: the frames' own, the 390 one the 513 drawing at 0.76); its
   // desktop stays at the frame's aspect, 900 x .82 = 738, which MidcenturyHero draws itself (its rows are frame px in cqw).
   if (T.name === 'Midcentury' && cat === 'header' && d === 0 && Z.dev !== 'desktop') vm.heroH = Z.dev === 'tablet' ? 1024 : 844.4
+  // Paperback's layout-2 hero (208:63533 · 208:8362 · 208:12410) is the frame's whole block, its white fade included: 1080 at 768 and
+  // 888 at 390; its desktop is the frame's aspect, 972 x .82 = 797.04, which the hero draws itself (plans/paperback/layout-2.md,
+  // session 0). `HeaderV1`, the placeholder until section 1, reads no `heroH`.
+  if (T.name === 'Paperback' && cat === 'header' && d === 1 && Z.dev !== 'desktop') vm.heroH = Z.dev === 'tablet' ? 1080 : 888
 
   // §4.8 — `navSections` is `{ cat, label }`, the label being the visitor's
   // word for the section (`navLabel()`, §4.3a) and never the sidebar's, and a
@@ -1576,7 +1610,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // subtitle, "Kai Mercer · Single · 4:55", the line the row under it prints.
   // `nowPlaying.by` stays the artist alone: layouts 3 and 4 print it over
   // `rel` on a line of its own, and would print the release twice.
-  const seedArt = defaultTrackArt(cat, T.name) ?? []
+  const seedArt = defaultTrackArt(cat, T.name, d) ?? []
   const by = cased(artistName)
   const byline = (rel) => [by, rel].filter(Boolean).join(' · ')
   if (Array.isArray(c.tracks)) {
@@ -2126,7 +2160,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.galKicker = cv('kicker', d === 0 && T.name === 'Paperback' ? GALLERY_KICKER_PAPERBACK : GALLERY_KICKER)
   vm.galBackLabel = String(cv('backLabel', GALLERY_BACK_LABEL)).trim() || GALLERY_BACK_LABEL
   // The caption of the photo Lattice's layout-1 viewer opens on (JP-246), the one block that reads it.
-  vm.galOpenCaption = cv('openCaption', galleryOpenSeed(c.images, defaultImages('gallery', T.name)))
+  vm.galOpenCaption = cv('openCaption', galleryOpenSeed(c.images, defaultImages('gallery', T.name, d)))
   // Tag order per the Figma gallery frame: Gallery/YouTube/Instagram/TikTok
   // tiles read accent-red, olive, purple, yellow — tags 1, 3, 0, 2 in Retro.
   //
@@ -6132,7 +6166,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                   // A field's seed when its key is absent (fieldSeed, data.js):
                   // the computed ones mirror what sectionVm resolves, so panel
                   // and canvas never disagree.
-                  const fallback = fieldSeed({ cat: src.cat, f, themeName, design: f.hosted ? headerSec.arch % (designCount('header', themeName) || 1) : design, c: src.c, artistName, email, seedImages: defaultImages(src.cat, themeName) })
+                  const fallback = fieldSeed({ cat: src.cat, f, themeName, design: f.hosted ? headerSec.arch % (designCount('header', themeName) || 1) : design, c: src.c, artistName, email, seedImages: defaultImages(src.cat, themeName, inlineDesign(src, themeName)) })
                   const srcC = legacyContent(src.cat, src.c)
                   const val = srcC[f.k] !== undefined ? srcC[f.k] : fallback
                   const set = (v) => api.setContent(src.id, f.k, v)
@@ -7032,7 +7066,7 @@ function PublishedPage({ themeIdx, sections: all, artistName, win, frameW }) {
     themeIdx, cat: sec.cat, arch: sec.arch, c: sec.c,
     artistName, identity, tiers, email, Z, mob: key === 'mobile', live: true, embeds, navSections,
     column: inColumns.get(i), realMap: true, today, page: pageDesignOf(sections, T.name),
-    above: sections[i - 1]?.cat, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
+    above: sections[i - 1]?.cat, aboveArch: sections[i - 1]?.arch, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
     // a phone narrower than the 390 frame (plans/header-fit.md)
     pageW: key !== 'desktop' && w < canvasW ? w : undefined,
   }))
@@ -7530,7 +7564,7 @@ function fieldCapOf(sec, f, sections, themeName, design) {
 function fieldValue(sec, f, themeName, artistName) {
   const design = inlineDesign(sec, themeName)
   const c = legacyContent(sec.cat, sec.c)
-  const val = c[f.k] !== undefined ? c[f.k] : fieldSeed({ cat: sec.cat, f, themeName, design, c, artistName, seedImages: defaultImages(sec.cat, themeName) })
+  const val = c[f.k] !== undefined ? c[f.k] : fieldSeed({ cat: sec.cat, f, themeName, design, c, artistName, seedImages: defaultImages(sec.cat, themeName, design) })
   return sec.cat === 'header' && f.k === 'title' && !String(val).trim() ? artistName : String(val ?? '')
 }
 
@@ -7558,7 +7592,7 @@ function repeaterRows(sec, k, themeName) {
       // first keystroke materialises this whole array into `c.tracks`, photographs
       // and sound files included, so nothing the user could see — or hear —
       // disappears the moment they rename track one.
-      const art = defaultTrackArt(sec.cat, themeName) ?? []
+      const art = defaultTrackArt(sec.cat, themeName, design) ?? []
       return tracksSeed(themeName, design).map(([name, dur, rel], i) => ({
         title: name, sub: `${rel} · ${dur}`, image: art[i] ?? null, audio: TRACK_AUDIO[i] ?? '',
       }))
@@ -7710,7 +7744,7 @@ const photoValue = (sec, k, themeName, design) => (
   sec.c[k] !== undefined ? (sec.c[k] ?? undefined) : defaultImage(sec.cat, themeName, k, design)
 )
 // A photo list the same way (the gallery strip, pricing's faces).
-const photoList = (sec, k, themeName) => (Array.isArray(sec.c[k]) ? sec.c[k] : defaultImages(sec.cat, themeName))
+const photoList = (sec, k, themeName) => (Array.isArray(sec.c[k]) ? sec.c[k] : defaultImages(sec.cat, themeName, inlineDesign(sec, themeName)))
 
 // Every photo slot a section offers on the canvas, in the order the panel lists
 // them: each image field the design reads, each index of an `images` field up to
@@ -9101,7 +9135,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
     const down = canMove(arr, sec.id, 1)
     const isHeader = sec.cat === 'header'
     return {
-      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[i - 1]?.cat, below: arr[i + 1]?.cat, secNo: eyebrowNo(arr, i, T.name) }),
+      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[i - 1]?.cat, aboveArch: arr[i - 1]?.arch, below: arr[i + 1]?.cat, secNo: eyebrowNo(arr, i, T.name) }),
       layoutLabel: isHeader
         ? headerLayoutLabel(T.name, sec.arch)
         : layoutLabel(sec.cat, T.name, layoutChoices(sec.cat, T.name).includes(sec.arch) ? sec.arch : pageLayout(sec.cat, sec.arch, T.name)),

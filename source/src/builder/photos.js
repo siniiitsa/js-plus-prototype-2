@@ -576,7 +576,14 @@ const SEEDS = {
   Lattice: { photos: LATTICE_PHOTOS, avatar: latticePortrait, photo: latticeHero, rowArt: { media: LATTICE_TRACK_ART } },
   // The header's avatar card is its own picture (43c4de), the form's layout-2 stage the hero; the
   // footer's photograph (ef42b0) is the fourth cover, read by the footer's section.
-  Paperback: { photos: PAPERBACK_PHOTOS, avatar: paperbackAvatar, photo: paperbackHero, rowArt: { media: PAPERBACK_TRACK_ART } },
+  // Layout 2 (plans/paperback/layout-2.md, call 5, user call, 2026-12-14) re-seats layout 1's photographs: every picture its
+  // frames draw is a centred cover of one of these eleven, so it adds no file. The header's photograph and the bio's are shot 2,
+  // the form's portrait the hero. The lists (the media fan's covers, the video's thumbnails, the gallery's order) take
+  // `layouts[1]` rows too (`defaultImages` / `defaultTrackArt` read the design), written by the section that draws them.
+  Paperback: {
+    photos: PAPERBACK_PHOTOS, avatar: paperbackAvatar, photo: paperbackHero, rowArt: { media: PAPERBACK_TRACK_ART },
+    layouts: { 1: { header: paperbackShot2, bio: paperbackShot2, form: paperbackHero } },
+  },
   // The header's avatar card is its own picture, the form's layout-2 stage the hero.
   Headliner: { photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART } },
   // The header's avatar card is the polaroid's own picture, the form's layout-2 stage the hero.
@@ -639,7 +646,9 @@ export const UPLOAD_HOME = '50% 25%'
 const UPLOAD_FOCUS = new Map()
 export const setUploadFocus = (url, pos) => { UPLOAD_FOCUS.set(url, pos) }
 export const headerFocus = (url) => (!url ? undefined
-  : UPLOAD_FOCUS.get(url) ?? (Object.values(SEEDS).some((seed) => seed.photos.header === url) ? undefined : UPLOAD_HOME))
+  : UPLOAD_FOCUS.get(url) ?? (Object.values(SEEDS).some((seed) => seed.photos.header === url
+    // A layout's own header seed (`layouts[d].header`, Paperback's layout 2) is a seed too, cropped as its frame crops it.
+    || Object.values(seed.layouts ?? {}).some((l) => l.header === url)) ? undefined : UPLOAD_HOME))
 
 // Resolvers for the two shapes. Both return undefined for an unseeded theme.
 //
@@ -659,17 +668,23 @@ export const defaultImage = (cat, themeName, key = 'image', design) => {
   if (!seed) return undefined
   if (key === 'avatar') return cat === 'header' ? (seed.avatars?.[design] ?? seed.avatar) : undefined
   if (key === 'photo') return cat === 'form' ? seed.photo : undefined
-  const v = seed.layouts?.[design]?.[cat] ?? seed.photos[cat]
+  // A layout's row wins over the template's (`layouts[design][cat]`); a list row there is `defaultImages`', not this.
+  const l = seed.layouts?.[design]?.[cat]
+  const v = l !== undefined && !Array.isArray(l) ? l : seed.photos[cat]
   return Array.isArray(v) ? undefined : v
 }
 
-export const defaultImages = (cat, themeName) => {
-  const v = SEEDS[themeName]?.photos[cat]
+// The list shape, by design as `defaultImage` is: a layout's own list (`layouts[design][cat]`, an array) wins over the template's.
+export const defaultImages = (cat, themeName, design) => {
+  const seed = SEEDS[themeName]
+  const l = seed?.layouts?.[design]?.[cat]
+  const v = Array.isArray(l) ? l : seed?.photos[cat]
   return Array.isArray(v) ? v : undefined
 }
 
 // The third shape: artwork that belongs to a row of a list rather than to the
 // section. The media player's tracks and the video section's list have some,
 // under every seeded theme.
-export const defaultTrackArt = (cat, themeName) =>
-  (SEEDS[themeName] ? (SEEDS[themeName].rowArt?.[cat] ?? ROW_ART[cat]) : undefined)
+// A layout's own row art (`layouts[design].rowArt[cat]`) wins over the template's.
+export const defaultTrackArt = (cat, themeName, design) =>
+  (SEEDS[themeName] ? (SEEDS[themeName].layouts?.[design]?.rowArt?.[cat] ?? SEEDS[themeName].rowArt?.[cat] ?? ROW_ART[cat]) : undefined)
