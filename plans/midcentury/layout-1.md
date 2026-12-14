@@ -1659,3 +1659,63 @@ downloaded). The full record is `notes/footer.md`, *Midcentury · layout 1*; the
 6. **The box hint draws at the shared .45** (your call), a touch lighter than the frame's grey.
 7. **The logo mark at 768 and 390 is the narrow frames' own drawing** (`McMarkNarrow`: a different quarter, a full-height arch, a larger disc),
    not the header's `McMark` the plan named (my call, from the exports); say if you want the one mark everywhere.
+
+## Open calls — everything the pass hands the user, in one place
+
+*(Collected at the 2026-12-14 sweep from the sections' lists, which hold the detail; **s5.2** is section 5's item 2. The items the user already
+called (marked *your call* there) are settled and not repeated here.)*
+
+**Made without a call — say if you want them otherwise**
+
+- **Call 5, the art** (session 0): taken as recommended without asking. The shapes are `midcenturyArt.jsx`, pure SVG in the palette's
+  colours, each checked against its node's screenshot, not the frames' own SVG exports.
+- **Per-master colours** (s1.1): the hairlines and the hero's quarter disc follow each master (`#D9C4A8` / `#CD7858` at 1440, clay / rust at
+  768 and 390). One colour for all three widths is a one-line change.
+- **The picker scales Midcentury's card to fit** (s1.2), as it does Headliner's and Backline's.
+- **The open menu's links** (s1.5) are League Spartan, upper-case, at 36 / 35 / 29. No frame draws the menu.
+- **The 768 bio draws the hairline under About** (s2.1), which the frame's import covers.
+- **Caps that are judgements, not measures**: the bio's heading at the seed's 15 (s2.2); the calendar's time at 15 (s8.6); the footer's name
+  at 80, the header's cap on cards 2–4 (s11.5). Session 12 also lists ten caps set below the measure without a recorded reason
+  (*Session 12 — the record*). None can overflow.
+- **The repertoire's count and pager** (s5.2): the count reads the page's songs, and the pager draws only past twelve. The artist tag stops
+  at 60 % of its row (s5.4).
+- **A name over 32 characters** seeds a gallery credit past its 42 cap, so the credit is cut with `…` (s4.5).
+- **The form's line under the name prints the act type** (`DJ · Live act`), where the frame types `DJ · Live band` (s9.4).
+- **The footer's mark at 768 and 390 is the narrow frames' own drawing** (`McMarkNarrow`, s11.7).
+- **Small read-backs against the frames** (s3.4, s9.6): the desktop media is 1.7 px taller on the canvas (unscaled hairlines). At 768 the
+  form's panel foot is 1 px deeper, and at 390 the form section is 1.4 px shorter.
+
+**Carried to a later pass**
+
+- **`header.cardLine`** (session 12): placeholder card 3 prints it under Midcentury, but its `in` names no Midcentury row, so the panel
+  hides it. Left as found, as Headliner's: a `Midcentury: [2]` row wants a cap measured on a card no frame fits.
+- **Card 2's Title fails `--check` at 80 at desktop** (section 1): the placeholder card has no `TITLE_SITES.Midcentury` row, so the name
+  never shrinks there.
+- **`specAt`'s fallback** (session 12): 22 specs (32 seats) reach Headliner's, Grunge's or Pop's row, none on anything layout 1 draws. A
+  further 50 specs (109 seats) are written-out copies at layouts 2–4, unmeasured.
+- **Layouts 2–4 have frames** (open question 1): Midcentury's layouts 2, 3 and 4 and a *Layout A · Marquee* set are on the file's page 1, and
+  so are layouts 2–4 for Lattice, Paperback, Headliner and Backline. This pass fits layout 1 alone; cards 2–4 stay Lime's and Pop's
+  placeholders in Midcentury's tokens.
+
+## Inherited and used
+
+*(Written at the 2026-12-14 sweep from the per-section* Conventions section N inherits *and* Settled in *bullets. Folded into
+[`CONVENTIONS.md`](../CONVENTIONS.md) as group **J**.)*
+
+**Inherited.** Group **F** whole: own trees from an HTML-to-Figma import, the verdict written before the code, raw values where nothing is
+bound, the block after the seam, and at the head where the section owns no hook. From **G**: the stage pattern, `SCHEMES_OF` and
+`s.onScheme[n]`, the seeded-label rule (`sectionVm` and `fieldSeed` in step), colour by place in the stored list (pricing), and a seat drawn
+only when its data is there (the repertoire's pager, the map's `Tickets`). From **H**: a scheme read off the bound names and the node's
+fills (no section carries a mode here); centred or wrapped; the 1 px rule unscaled on the canvas; the probe recipe; fixing the probe in the
+same commit. From **I**: the walk of the artist's longest content, printing a seat's inks before placing type, a capped label beside an arrow
+walked, and re-running a flag-dependent cap probe with its flags.
+
+**Added** (group **J**, which names where each was written): the root as the stage with no `overflow: hidden`; a grid of cells as CSS on a
+hairline ground; borders in px, not cqw; each master's colours followed where they bind apart; each narrow master's grid read rather than the
+plan's prose; inks per master on a dark seat; Space Mono sums as counts and League Spartan fitted upper-cased; 2 px of em box for a fitted
+head whose box ends at its line; art checked against the export before first use; a grid of the artist's items closed with cream cells; a band
+that bleeds through the surplus, checked at 1920; `specAt`'s `'*'` row read before the template's fallback; the seam's resting state and
+paging handed to the own tree whole; the keyboard as the user's call; a shared kit piece lifted only when a later reader matches; a Figma
+box that hugs its text being the seed's width; reading every size off the node (the masters' `JP Typography = Retro` trap); a scaled
+narrow import measured on its real section node; `${=VAR}` for a probe's flag list in zsh; and `--extra-lines=key:N` for a line rule a
+field breaks by design.
