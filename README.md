@@ -61,6 +61,7 @@ source/
       paperbackArt.jsx       ← Paperback's doodle art: pure SVG, read by EncoreSection
       headlinerArt.jsx       ← Headliner's line art (wave field, rings, arrows, eye): pure SVG, read by EncoreSection
       backlineArt.jsx        ← Backline's torn seams, grain, tape, stamps, barcodes and hand marks: pure SVG, read by EncoreSection
+      midcenturyArt.jsx      ← Midcentury's flat shapes (quarter-circles, arches, domes, dots, diamonds, target rings, stripe, mark): pure SVG, read by EncoreSection
 ```
 
 ## Two styling systems, deliberately
@@ -78,7 +79,7 @@ This is the one architectural rule worth knowing before editing anything (§12.9
   the things that have live controls: Repertoire, the header's burger menu, the media player, the
   gallery, the events map, the pricing cards, the booking calendar and the enquiry form — and
   `useRef`, for the media player's one
-  `<audio>` element, which is commanded rather than described. There is no effect anywhere in the file, and nothing else is imported but four leaf modules: `RealMap.jsx` (the events map's MapLibre), `paperbackArt.jsx` (Paperback's SVG art: pure functions, no hook), `headlinerArt.jsx` (Headliner's, the same) and `backlineArt.jsx` (Backline's, the same).
+  `<audio>` element, which is commanded rather than described. There is no effect anywhere in the file, and nothing else is imported but five leaf modules: `RealMap.jsx` (the events map's MapLibre), `paperbackArt.jsx` (Paperback's SVG art: pure functions, no hook), `headlinerArt.jsx` (Headliner's, the same), `backlineArt.jsx` (Backline's, the same) and `midcenturyArt.jsx` (Midcentury's, the same).
 
 Do not try to unify them. Only three hand-written CSS classes cross the boundary —
 `.hv-indent`, `.hv-acbord`, `.hv-acfill` — because each reads the `--ac` / `--acFg` custom
@@ -86,7 +87,7 @@ properties set per section at runtime. One more rule reads a custom property the
 `input::placeholder` is `opacity: var(--ph, .45)`, and a box whose frame states its placeholder's
 strength sets `--ph` inline: the enquiry form's label-in-box inputs `1` (JP-093), Pop's
 layout-1 form `0.8` (JP-119), and Pop's layout-1 repertoire search `0.8` (JP-119's retest, a
-user call over the frame's 50%), and Paperback's layout-1 form `0.565` (the frame's ink at that tint). Headliner's layout-1 repertoire search and form leave theirs at the global .45 (the frame's `#757575` is about .59 of the ink on the cream; whether to join is the user's call), and Backline's do the same.
+user call over the frame's 50%), and Paperback's layout-1 form `0.565` (the frame's ink at that tint). Headliner's layout-1 repertoire search and form leave theirs at the global .45 (the frame's `#757575` is about .59 of the ink on the cream; whether to join is the user's call), and Backline's and Midcentury's do the same (user calls for Midcentury, 2026-12-13 and 12-14).
 
 Every section is projected through `sectionVm()` into a flat, fully-resolved view-model before
 rendering, so `EncoreSection` does zero colour maths. The enquiry form and the calendar's
@@ -176,7 +177,7 @@ Four things about it are load-bearing:
   over a page that has just been built and not yet touched.
 - **Names, not numbers.** `headerLayout()` in `data.js` promotes the names the compositions
   already carried in `EncoreSection`'s §10.2 comments — Hero, Feature spread, Inset Hero, Stacked,
-  Overlay card, Stage wide (Lime's, Grunge's, Editorial's, Pop's, Lattice's, Paperback's, Headliner's and Backline's family is the first four)
+  Overlay card, Stage wide (Lime's, Grunge's, Editorial's, Pop's, Lattice's, Paperback's, Headliner's, Backline's and Midcentury's family is the first four)
   — into every label,
   including the ordinary `LayoutPicker` dropdown. Every other category stays numbered: its
   layouts are variations of one idea, and the number is honest about the folding.
@@ -185,7 +186,7 @@ The `startTheme` prop skips the template picker, and skips the onboarding with i
 
 ## Seeded photography
 
-All nine templates open with their Figma mock photography already in place.
+All ten templates open with their Figma mock photography already in place.
 The assets live in `src/builder/photos/` and are wired up by `src/builder/photos.js`, which is
 the only module that imports them.
 
@@ -194,13 +195,13 @@ the only module that imports them.
   and render the initials placeholder). Lime's row
   is a different shoot for the artist's own pictures (the hero, its portrait card, the bio and
   its layout-3 landscape shot, the calendar, the form avatar, the form's layout-2 stage photograph and the gallery spotlight) and
-  Retro's files for the rest; Grunge's row is a third shoot, black-and-white in the assets themselves (nothing desaturates an upload); Editorial's is a fourth, in colour (`editorial-*.jpg`), whose gallery strip is the five pictures of its shoot and two crops of its hero, since its frame's strip repeats one thumbnail and borrows Retro's; and Pop's is a fifth, in colour (`pop-*.jpg`), whose strip seeds seven different pictures of its shoot where its frame borrows four of Retro's; Lattice's is a sixth, in colour (`lattice-*.jpg`), and only four photographs — the hero, the portrait, the bio's and a fourth — each a 1536-wide JPEG used as the frame's own file, since every thumbnail, track cover and avatar of its frames is one of them re-cropped (its dotted disc, map card and calendar torus are art, lossless WebPs used as masks and backgrounds, not photography); Paperback's is a seventh, in colour (`paperback-*.jpg`), eleven JPEGs (1152 wide, the avatar 512) — the hero, the avatar, the bio's portrait, seven shots (the gallery's strip, with shots 1–5 the media's covers, 3 the form's picture and 4 the footer's) and the gallery viewer's own picture (its doodles are SVG art in `paperbackArt.jsx`, not photography); Headliner's is an eighth, in colour (`headliner-*.jpg`), eleven JPEGs (470,005 bytes raw: the hero at 1440 wide, the avatar, the bio's portrait, the player's cover, which is track two's art, shots 1 and 3–7, with shots 1 and 3–5 the other four tracks' covers, and the gallery viewer's own picture, which stands second in the gallery strip among the six shots); its footer draws no photograph, and its line art is SVG in `headlinerArt.jsx`; Backline's is a ninth (`backline-*.jpg`), sixteen JPEGs (541,247 bytes raw: the hero in the frame's sepia, under an olive wash that is markup, the bio's portrait, the player's cover, which is track one's art, four more track covers, six gallery shots and the gallery viewer's own picture, which stands in the strip's second slot, the form's avatar and the header's avatar, which layout 1 does not draw), beside one 27.6 KB grain tile (`backline-grain.webp`, art); its footer draws no photograph. The photography is Retro's art direction, not the user's content, so switching template
+  Retro's files for the rest; Grunge's row is a third shoot, black-and-white in the assets themselves (nothing desaturates an upload); Editorial's is a fourth, in colour (`editorial-*.jpg`), whose gallery strip is the five pictures of its shoot and two crops of its hero, since its frame's strip repeats one thumbnail and borrows Retro's; and Pop's is a fifth, in colour (`pop-*.jpg`), whose strip seeds seven different pictures of its shoot where its frame borrows four of Retro's; Lattice's is a sixth, in colour (`lattice-*.jpg`), and only four photographs — the hero, the portrait, the bio's and a fourth — each a 1536-wide JPEG used as the frame's own file, since every thumbnail, track cover and avatar of its frames is one of them re-cropped (its dotted disc, map card and calendar torus are art, lossless WebPs used as masks and backgrounds, not photography); Paperback's is a seventh, in colour (`paperback-*.jpg`), eleven JPEGs (1152 wide, the avatar 512) — the hero, the avatar, the bio's portrait, seven shots (the gallery's strip, with shots 1–5 the media's covers, 3 the form's picture and 4 the footer's) and the gallery viewer's own picture (its doodles are SVG art in `paperbackArt.jsx`, not photography); Headliner's is an eighth, in colour (`headliner-*.jpg`), eleven JPEGs (470,005 bytes raw: the hero at 1440 wide, the avatar, the bio's portrait, the player's cover, which is track two's art, shots 1 and 3–7, with shots 1 and 3–5 the other four tracks' covers, and the gallery viewer's own picture, which stands second in the gallery strip among the six shots); its footer draws no photograph, and its line art is SVG in `headlinerArt.jsx`; Backline's is a ninth (`backline-*.jpg`), sixteen JPEGs (541,247 bytes raw: the hero in the frame's sepia, under an olive wash that is markup, the bio's portrait, the player's cover, which is track one's art, four more track covers, six gallery shots and the gallery viewer's own picture, which stands in the strip's second slot, the form's avatar and the header's avatar, which layout 1 does not draw), beside one 27.6 KB grain tile (`backline-grain.webp`, art); its footer draws no photograph. Midcentury's is a tenth (`midcentury-*.jpg`), fourteen JPEGs (468,053 bytes raw: one man with an acoustic guitar; the hero, the bio's portrait, the header's avatar, the player's cover, which is track two's art, two more track covers, six gallery shots, the gallery viewer's own picture, which stands in the strip's second slot, and the form's avatar), each the frame's fill with its transparent margin cropped; its footer draws no photograph. The photography is Retro's art direction, not the user's content, so switching template
   drops it — with one exception: the media player's track art is materialised into `c.tracks` the
   moment the artist edits the list (it has to be, or renaming track one would delete five
   photographs), so from then on it is theirs and survives a template switch.
 - **Imports, never fetches.** §8.6 forbids a network request in the render path.
-  `vite-plugin-singlefile` forces `assetsInlineLimit = () => true`, so all 108 files are
-  base64-inlined and the committed `index.html` still opens from `file://`. It is ~16.4 MB (16,353,802 bytes after Paperback's QA round 2 of 2026-12-04; 16,315,218 after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
+  `vite-plugin-singlefile` forces `assetsInlineLimit = () => true`, so all 122 files are
+  base64-inlined and the committed `index.html` still opens from `file://`. It is ~17.1 MB (17,103,889 bytes after Midcentury's layout-1 pass of 2026-12-14, 0.72 MB on the 16,384,722 before it: fourteen `midcentury-*` JPEGs, 468 KB raw, inlined, and the rest code and the art; 16,353,802 bytes after Paperback's QA round 2 of 2026-12-04; 16,315,218 after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
   (The plain `npm run build` path has no such override and would emit them to `dist/assets/`
   instead; only the standalone build feeds the committed demo.)
 - **`null` is the explicit-clear sentinel.** A fresh section carries no `image` key at all, and
@@ -284,11 +285,11 @@ That distinction is the whole design, and it buys two things:
   *Minimal* triple resolves Music / Gigs / About to the nearest section the page actually carries.
   A label with no such section stays on the canvas, is named in a hint above the Navigation links select,
   and is left out of the published nav, the footer's rule.
-  **At desktop (1180 and up) layouts 1–4 of all nine templates draw the Figma bar** (sticky-nav ticket, 2026-12-08 / 09,
+  **At desktop (1180 and up) layouts 1–4 of all ten templates draw the Figma bar** (sticky-nav ticket, 2026-12-08 / 09,
   `plans/sticky-nav.md`, reversing the header-nav ticket's burger-only bar): layouts 1 and 4 the mark, the name, every section link
   and Book Now; layouts 2 and 3 a Music / Gigs / About capsule, the name centred, Listen and Book Now. The burger takes over where
   the links do not fit. **At tablet and phone the bar is the hamburger and Book Now**, and the hamburger opens a menu in flow
-  above the hero (the photograph is pushed down, never covered). Backline's, Headliner's, Lattice's and Paperback's layout 1 put
+  above the hero (the photograph is pushed down, never covered). Backline's, Headliner's, Lattice's, Paperback's and Midcentury's layout 1 put
   the hamburger on the right. Retro's layouts 5 and 6 still collapse their links to a hamburger below the desktop frame, which
   opens a full-screen menu.
   **On the published tab and in Preview the bar is also pinned** while scrolling, at every width (`StuckBar`, hosted by
@@ -635,11 +636,11 @@ These are intentional limits, not oversights — see §12 for the full list. The
   is still on the page, else at the old index — *Start fresh* or not; only a category with no
   entry lands immediately before the footer, as §9.1 says. It lives only as long as the
   session, like everything else.
-- **Retro, Lime, Grunge, Editorial and Pop are designed at all four layouts, and Lattice, Paperback, Headliner and Backline at layout 1.** Retro ships six
+- **Retro, Lime, Grunge, Editorial and Pop are designed at all four layouts, and Lattice, Paperback, Headliner, Backline and Midcentury at layout 1.** Retro ships six
   photographic header layouts and every other template the first four, every family closed, so
   no card of any template draws Retro's checker floor under another's tokens; there is no flat
   template, and no flat header family, any more.
-  The §10.2 *layouts* are shared by all nine templates; Retro's decorative treatment — paper
+  The §10.2 *layouts* are shared by all ten templates; Retro's decorative treatment — paper
   grain, torn edges, checkerboard, hard offset shadows, rotated cards — is gated on `s.retro`,
   the same split as `headerFamily()`. **Lime is designed at all four of its layouts**: each of its
   Figma pages is Retro's page of the same number in another variable mode, so its own treatment —
@@ -769,6 +770,17 @@ These are intentional limits, not oversights — see §12 for the full list. The
   condensed and bold) for the labels; Inter for body. Its hero is 914 tall at 768 and 880 at 390. It carries `schemes`, its page
   is paper, and its caps are measured at layout 1. Layouts 2–4 and the four setup cards 2–4 render and publish in Backline's
   tokens but are Lime's and Pop's arms until a layout pass fits them. See `notes/templates.md`.
+  **Midcentury is designed at layout 1 only**: the tenth template, from the same Batch 2 file (*Layout 1 · Midcentury Clay*),
+  whose frames bind variables by name but put no section in a mode, so each seat is read off the bound names and the node's fills.
+  Its eleven sections are `Midcentury*` trees of their own standing on `s.midcentury` after the shared hooks and seam. The page
+  is **mid-century modern**: a cream page with two navy bands and a navy head strip, every block a grid of cells on 1 px hairlines
+  (CSS, not art), and flat geometry in five colours — quarter-circles, arches, domes, a dot grid, diamonds, target rings, a
+  four-colour stripe — all from `midcenturyArt.jsx`; no tilt, grain, tear, shadow or radius. What the frames print is drawn from
+  editable fields from the start (wordmark and links, act type and town, eyebrows, counters, the footer's columns and guest list).
+  Faces: **League Spartan Bold** for display and **Space Mono** Regular and Italic for everything else. Its hero is 1024 tall at
+  768 and 844 at 390, its photograph a cell that never strips past 1440. It carries `schemes`, its page is cream, and its caps are
+  measured at layout 1. Layouts 2–4 and the four setup cards 2–4 render and publish in Midcentury's tokens but are Lime's and Pop's
+  arms until a layout pass fits them. See `notes/templates.md`.
   One piece of Retro's treatment is placed
   rather than copied: the checker ribbon on header layout 1's floor is not in the Figma hero
   frame at all. It is lifted from the stacked header, which shares the same full-bleed
@@ -811,8 +823,8 @@ These are intentional limits, not oversights — see §12 for the full list. The
   A hidden field keeps its copy, so switching to a layout that reads it brings it back with
   whatever was typed. The header's four identity fields (Kicker, Location, Tags, Tag chips) are
   `shared`: other sections print them, so they are listed at every header layout, marked "Not
-  shown in this layout" where the header itself does not draw them. The header's `in` names all nine templates' layouts,
-  each measured over fitted cards alone since Pop's Stacked was fitted (Lattice's, Paperback's, Headliner's and Backline's cards 2–4 are placeholders, so their rows there are the twins').
+  shown in this layout" where the header itself does not draw them. The header's `in` names all ten templates' layouts,
+  each measured over fitted cards alone since Pop's Stacked was fitted (Lattice's, Paperback's, Headliner's, Backline's and Midcentury's cards 2–4 are placeholders, so their rows there are the twins').
 - **Accessibility is scoped to the chrome.** Radix supplies focus management, keyboard
   navigation and ARIA there. The rendered preview is deliberately not accessible: it is a
   picture of a website, not a website. The seal badge honours `prefers-reduced-motion`.

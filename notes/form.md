@@ -484,6 +484,43 @@ over in `g`, the same object as Lattice's, Paperback's and Headliner's; the bloc
   shadow is the three nodes' own (`0 1px 1px` at .18, `0 14px 26px -16px` at .55). The paler button in a refused shot is the pointer's hover (.72), not the refusal.
 - **Placeholders draw at the global .45**, where the frame's `#757575` is about .57 of the ink on the card: `--ph` is the user's call.
 
+## Midcentury — layout 1 (plans/midcentury/layout-1.md, section 9, 2026-12-14)
+
+`MidcenturyForm` (`EncoreSection.jsx`, just before `EnquiryForm`; dispatched there on `s.v0 && s.limeTree && s.midcentury` after the seam, ahead of Backline's line). Frames `208:36578` ·
+`208:40443` · `208:42551` (739.5 / 1078.5 / 1339.5 tall). The seam's `g` again (Lattice's object): the typed boxes, the date mask, the chip at 0, the refusal, the `role="alert"` line, the mailto
+submit and the sent state are the seam's; the block owns no hook and there is no `<form>`.
+
+- **Stage**: the bio's. The root is the stage (`content-box`, padded by `s.surplus`), `MIDCENTURY_FORM` holds each width's numbers, `u(v)` in `cqw`, and `vm.pad = '0px'` (`form` joins the Midcentury line
+  in `EncoreBuilder.jsx`). Cream (Scheme 2; `SCHEMES_OF.Midcentury` already seated it). Rendered **739.75 / 1079.58 / 1338.14**: the 768 panel is padded 34 / 34 where the master's foot reads 33.047
+  (an import residue), and 390's sits 1.4 short of the frame in the panel's lines.
+- **One hairlined card of two cells, each master's own grid**: at 1440 a 12-column grid on `MC_HAIR` hairlines (`gap` and `padding` 1 px), the navy panel spanning 4 and the cream form 8, the panel
+  stretched to the form's height; at 768 and 390 the panel stacked over the form in a **clay** 1 px frame (`s.onScheme[4].bg`), **with no rule between them** (the masters draw none).
+- **Colours**: navy `O[8].bg`, cream `O[2].bg`, clay `O[4].bg`, rust `O[5].bg`, and **white `O[5].tx`** (`scheme/5/text2`) for every type on the panel, the picked chip's and Book now's; the frame's
+  `.` after the last word is that white, not cream.
+- **The panel**: a 52 square avatar (the form's `image`; unset draws the initials on `s.box1`) beside the name (Space Mono 15) and the act type (13, white at .8); the head, League Spartan 46 / 36 / 30
+  upper-cased, lh .92, tracked 0.005em, **the last word clay and its trailing punctuation white** (split at the last space, as Backline's; a one-word head is all clay), wrapping by its measure (three
+  lines at 1440 and 390, two at 768, the masters' breaks) and fitted to its widest word against `room`, the frame's own text box (368 / 653.776 / 300; `vm.titleWordEms`, `form` joins the Midcentury
+  line, the `.` counted with the word); three promises led by 10 clay squares; and the rust `McDome`, 60 × 30 at 1440 in the flex remainder (30 in, on the foot of the frame's 120 × 60 box), 60 × 30
+  at 768 and 73.99 × 37 at 390 flush left, 28 under the list.
+- **The form**: italic Space Mono 14 labels over **2 px rust boxes**, 50 tall, the type navy (so the `.hv-field` ring is navy, not rust on rust), two to a row at 1440 and 768 and one at 390 (gap 20 / 18,
+  28 at 390); the chips square, 44 tall, 2 px navy, 6 apart, the picked one navy under white (**the chip starts at 0**), wrapping to two rows at 390; the message box 98 tall; **Book now** a filled
+  rust `MidcenturyPill` (it gained `as` / `tagProps` for the seam's `<a href="mailto:">`).
+- **A refused box turns navy**, its 2 px ring plus a 1 px inset (the 50 held), since the idle ring is already full rust (user call, 2026-12-14: colour as well as weight). The prompt line (Space Mono
+  13, navy) stands under the first refused box, 18 in (past the ring and the 16 padding).
+- **The chips take the keyboard while live** (user call, 2026-12-14; pricing's tabs' recipe, `pressable`): a named button with a tab stop, Enter and Space, `aria-pressed`, in a `role="group"` named
+  by the label, ringed 2 px navy (`--hvRing`).
+- **The sent state** swaps the form cell alone with a minimum of `sentH` (465.5 / 465.5 / 762.5, the cell's content height; the section moves 0.1 px): a League Spartan navy head at .75 of the
+  panel's, the body, the address as plain text, and an outlined *Write another*.
+- **Seeds**: the shared ones match the frame's words (`Book now`, the promises, the types, the heading), **but for two hints**: Midcentury joins `formFieldsSeed`'s Backline / Headliner arm, so layout 1's
+  date and guests placeholders read `DD / MM / YYYY` and `Approx.` as the frame types them. The frame's `DJ · Live band` is `vm.kicker` (`DJ · Live act` seeded), every own tree's rule.
+- **The canvas hint wraps in the message box** (`overflow-wrap: anywhere`), as the live textarea's placeholder does; the boxes' one-line hints clip with `…`.
+- **Placeholders draw at the global .45** (user call, 2026-12-14), where the frame's `#757575` is about .6 of the navy on cream: no `--ph`.
+- **Caps** (2026-12-14, `limits.mjs form --themes=9 --designs=0`, then `--check` and `--seeds`: 0 failing, 0 over): `heading` **36** (the seed, a floor: 32 measured at 1440, where a fourth line sets;
+  61 / 46 narrow), `fields.label` 36, `fields.placeholder` 30 (the 390 box clips), `typeLabel` / `messageLabel` 36, `message` 30 (one line at 390), `button` **26** (the probe read 31 by the page's
+  edge; walked by hand, a 26-letter label ends 3 px inside the 390 cell's content edge with its arrow), `promises[]` 31 (9 rows; 16 measured, open), `types` **6** chips (a third row at 390 past it) of the
+  shared 15, identity `title` 26 and `kicker` 30 (`IDENTITY_CHARS.form`). Layouts 2–4 resolve as they did before the Midcentury rows (Headliner's, or the `'*'` row's where a spec has one).
+- **`FIELDS.form.image`'s hint** gained a Midcentury line. No ledger row.
+
 ## Focus ring (2026-12-07)
 
 Every published box takes a 2px ring, 2px outside it, on `:focus-visible` (a text box matches on a click too).

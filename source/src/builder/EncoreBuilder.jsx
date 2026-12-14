@@ -48,17 +48,17 @@ import {
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
-  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, HEADINGS_HEADLINER, HERO_NUMERAL_HEADLINER, TAGLINE_HEADLINER,
+  MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, HEADINGS_HEADLINER, HEADINGS_MIDCENTURY, HERO_NUMERAL_HEADLINER, TAGLINE_HEADLINER,
   CITIES, PINS, EXAMPLE_PAGE,
   NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
   gigsSeed, gigSoldOut, sellsOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL, eyebrowOf, eyebrowNo,
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
+  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
-  BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
+  BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
@@ -67,6 +67,7 @@ import {
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
   VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
+  midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -221,6 +222,23 @@ const THEME_RAMP = {
     mobile:  { dispXl: '61px',  dispLg: '50px', dispMd: '38px', dispSm: '33px', title: '30px', list: '18px', labelLg: '20px', labelMd: '14px', labelSm: '13px', labelXs: '12px', bodyLg: '17px', bodyMd: '15px', bodySm: '14px', chip: '11px', eyebrow: '10px' },
     tablet:  { dispXl: '125px', dispLg: '77px', dispMd: '48px', dispSm: '40px', title: '32px', list: '27px', labelLg: '22px', labelMd: '14px', labelSm: '13px', labelXs: '12px', bodyLg: '17px', bodyMd: '15px', bodySm: '14px', chip: '11px', eyebrow: '10px' },
     desktop: { dispXl: '165px', dispLg: '102px', dispMd: '64px', dispSm: '41px', title: '30px', list: '25px', labelLg: '18px', labelMd: '11px', labelSm: '11px', labelXs: '10px', bodyLg: '14px', bodyMd: '12px', bodySm: '11px', chip: '9px', eyebrow: '8px' },
+  },
+  // Midcentury's mode, read off the three masters' text nodes (2026-12-11; plans/midcentury/layout-1.md, *Settled in session 0*).
+  // Read the NODE, never its text style: the styles' stored values are another mode's (the wordmark's says 30 where the node sets
+  // 26, `2026` 40 for 52, the faces Azeret Mono and Archivo), and no size binds through the masters' `JP Typography = Retro`. The
+  // display strings are fluid values of the frames' own, so each key is a section's head, as the four before it: dispXl the
+  // header's name (135 / 84 / 41: the 390 hero is a 513-wide drawing at 0.760, its numbers already in 390 space, call 2),
+  // dispLg the repertoire's head (106 / 66 / 43), dispMd the pricing's prices (76 / 48 / 38), dispSm the form's head
+  // (46 / 36 / 30), title the now-playing name (44 / 35 / 29), list a track's name (28 / 25 / 18), labelLg the map card's foot
+  // (League Spartan 28 / 25 / 23); the Space Mono runs are one size at every width: labelMd 16 (`Upcoming gigs`, the italic
+  // `About`), labelSm 15 (the eyebrows and links), labelXs 13 (the chips and tags), bodyLg the 16 paragraph, bodyMd 15, bodySm 14,
+  // chip 13 and eyebrow 15. The bio's (101 / 57 / 40), media's and gallery's (95 / 59 / 38), map's (121 / 75 / 48), pricing's head
+  // (72 / 48 / 38), the calendar's month (52 / 42 / 34), the quote (78 / 48 / 38) and the footer's name (40 / 32 / 26) sit between
+  // keys; their sessions write them. Desktop is the frame x 0.82 rounded, 768 and 390 verbatim.
+  Midcentury: {
+    mobile:  { dispXl: '41px',  dispLg: '43px', dispMd: '38px', dispSm: '30px', title: '29px', list: '18px', labelLg: '23px', labelMd: '16px', labelSm: '15px', labelXs: '13px', bodyLg: '16px', bodyMd: '15px', bodySm: '14px', chip: '13px', eyebrow: '15px' },
+    tablet:  { dispXl: '84px',  dispLg: '66px', dispMd: '48px', dispSm: '36px', title: '35px', list: '25px', labelLg: '25px', labelMd: '16px', labelSm: '15px', labelXs: '13px', bodyLg: '16px', bodyMd: '15px', bodySm: '14px', chip: '13px', eyebrow: '15px' },
+    desktop: { dispXl: '111px', dispLg: '87px', dispMd: '62px', dispSm: '38px', title: '36px', list: '23px', labelLg: '23px', labelMd: '13px', labelSm: '12px', labelXs: '11px', bodyLg: '13px', bodyMd: '12px', bodySm: '11px', chip: '11px', eyebrow: '12px' },
   },
 }
 
@@ -542,7 +560,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // template is designed since Pop's layout-1 pass, so it is true for all
     // five; TagChips' undesigned chip went with the flat family. A site only
     // some of them share stays a named pair, widened per site from the frame.
-    designed: T.name === 'Retro' || T.name === 'Lime' || T.name === 'Grunge' || T.name === 'Editorial' || T.name === 'Pop' || T.name === 'Lattice' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline',
+    designed: T.name === 'Retro' || T.name === 'Lime' || T.name === 'Grunge' || T.name === 'Editorial' || T.name === 'Pop' || T.name === 'Lattice' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Midcentury',
     // Grunge's four layout pages are the same components in a third mode,
     // Static Youth, so its decoration — at layout 1 torn black seams round its
     // textured bands, grain and the red seal, at layouts 2, 3 and 4 rings where
@@ -588,6 +606,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // `limeTree` (widened to Backline in this foundation commit, as Headliner's was) stands the Lime block in Backline's
     // tokens, or a layout-1 media falls through to Pop's branch and reads `S3.activeBg` of null.
     backline: T.name === 'Backline',
+    // Midcentury's layout-1 page (plans/midcentury/layout-1.md) is the tenth mode: mid-century modern, a cream page of hairlined
+    // cells with two navy bands, flat geometric art in five colours, League Spartan display and Space Mono labels (Italic for the
+    // labels). The rule of the four before it: every section gets its own `Midcentury*` tree, standing on this flag after the
+    // section's hooks and seam (the hookless hero, bio and footer at the head). Until a section has one, `limeTree` (widened to
+    // Midcentury in this foundation commit, as Backline's was) stands the Lime block in Midcentury's tokens.
+    midcentury: T.name === 'Midcentury',
     // The templates whose pages are Lime's component trees — the four that widen
     // its blocks, and Lattice, whose own trees stand on the same gate — so a Lime block a twin's frame shares is gated on this rather
     // than on a name at every site. Widened per site, from the frame, as each
@@ -596,7 +620,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // site the others do not share keeps `(s.lime || s.grunge)`, and one is
     // left (layout 2's gallery caption). Pop's layout-1 media steps out of it
     // (`&& !s.pop`), being Retro's body dressed.
-    limeTree: T.name === 'Lime' || T.name === 'Grunge' || T.name === 'Editorial' || T.name === 'Pop' || T.name === 'Lattice' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline',
+    limeTree: T.name === 'Lime' || T.name === 'Grunge' || T.name === 'Editorial' || T.name === 'Pop' || T.name === 'Lattice' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Midcentury',
     // Lime layout 3's footer (964:68684 · 984:10769 · 984:10800) stands on
     // Scheme 2's `sem/bg`, the olive `box1`, where layout 1's is the page
     // ground; its seal's disc and the Book pill's label and disc follow, each
@@ -671,6 +695,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The media (1:5736 · 1:17534 · 1:18870) joined it in section 3, the gallery (1:5934 · 1:17730 · 1:19066) in section 4, the repertoire (1:6031 · 1:17818 · 1:19154) in section 5, the map (1:6137 · 1:17928 · 1:19264) in section 6,
   // the pricing (1:6322 · 1:18100 · 1:19431) in section 7, the calendar (1:6558 · 1:18328 · 1:19659) in section 8, the form (1:6725 · 1:18496 · 1:19825) in section 9, the testimonials (1:6810 · 1:18582 · 1:19912) in section 10 and the footer (1:6867 · 1:18639 · 1:19969) in section 11.
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Backline') vm.pad = `0px ${vm.surplus}`
+  // Midcentury's layout-1 bio (208:35813 · 208:39693 · 208:41807) is a stage of its own (MidcenturyBio), the hero's: its root is the stage, padded
+  // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing. The media (208:35847 · 208:39726 · 208:41840)
+  // joined it in section 3, the gallery (208:35970 · 208:39850 · 208:41964) in section 4, the repertoire in section 5 and the map
+  // (208:36167 · 208:40051 · 208:42166) in section 6, the pricing (208:36282 · 208:40167 · 208:42282) in section 7 and the calendar
+  // (208:36416 · 208:40304 · 208:42419) in section 8, the form (208:36578 · 208:40443 · 208:42551) in section 9 and the testimonials
+  // (208:36656 · 208:40519 · 208:42631) in section 10 and the footer (208:36681 · 208:40544 · 208:42651) in section 11.
+  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -1044,6 +1075,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
   vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
+  // Midcentury's layout-1 booking card (call 8): the lines over and under the year, the same shape.
+  vm.bookCard = cat === 'header' ? frameWords(CARD_MIDCENTURY) : null
   // Lattice's `KM bio` (JP-241) composes from the name as typed, as `fieldSeed` does.
   vm.bioEyebrow = cat === 'bio' ? String(cv('eyebrow', bioEyebrowOf(T.name === 'Lattice' ? typedName : artistName))).trim() : ''
   // Lattice's frames stand its last word on a line of its own at 1440 and 768, and set it all on one line at 390: the words
@@ -1090,6 +1123,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     : T.name === 'Headliner' && cat === 'header' && d === 0 ? HERO_NUMERAL_HEADLINER
     // Paperback's layout-1 vinyl rings the frame's words, not the name (JP-213; fieldSeed mirrors it).
     : T.name === 'Paperback' && cat === 'header' && d === 0 ? BADGE_PAPERBACK
+    // Midcentury's layout-1 booking card sets the frame's year there (call 8; fieldSeed mirrors it).
+    : T.name === 'Midcentury' && cat === 'header' && d === 0 ? HERO_YEAR_MIDCENTURY
     : clamp ? clampCapped(name, sealCap(cat, theme.name, d)) : name
   vm.navMode = cv('navMode', cat === 'header' ? navModeDefault(T.name, d) : 'sections')
   vm.align = cv('align', 'left')
@@ -1160,6 +1195,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Backline's is 914.44 at 768 and 880 at 390 (call 2 of session 0: two frame numbers, not one); its desktop stays at the
   // frame's aspect, 975.30 x .82 = 799.74, which BacklineHero computes itself (`WIDE.heroH`, 614, is the other templates').
   if (T.name === 'Backline' && cat === 'header' && d === 0 && Z.dev !== 'desktop') vm.heroH = Z.dev === 'tablet' ? 914.44 : 880
+  // Midcentury's is 1024 at 768 and 844.4 at 390 (call 2 of session 0: the frames' own, the 390 one the 513 drawing at 0.76); its
+  // desktop stays at the frame's aspect, 900 x .82 = 738, which MidcenturyHero draws itself (its rows are frame px in cqw).
+  if (T.name === 'Midcentury' && cat === 'header' && d === 0 && Z.dev !== 'desktop') vm.heroH = Z.dev === 'tablet' ? 1024 : 844.4
 
   // §4.8 — `navSections` is `{ cat, label }`, the label being the visitor's
   // word for the section (`navLabel()`, §4.3a) and never the sidebar's, and a
@@ -1213,6 +1251,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     vm.pbNav = paperbackNavFit({
       dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? ''), tag: vm.brandTag,
     })
+  }
+  // …and Midcentury's (section 1, 2026-12-11): the mark and the name, the links at desktop, Book now and the menu button.
+  if (cat === 'header' && d === 0 && T.name === 'Midcentury') {
+    vm.mcNav = midcenturyNavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
@@ -1298,16 +1340,22 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // no Headliner site reads, and no 0.75 (that is Grunge's stand-in for Stones Crush).
       : T.name === 'Headliner' ? (x) => antonEms(x, -0.005)
       // Backline's is TT2020, monospaced: 0.502 em a character (0.547 less the frames' -0.045em), no table.
-      : T.name === 'Backline' ? ttEms : (navFace ?? frauncesEms)
+      : T.name === 'Backline' ? ttEms
+      // Midcentury's is League Spartan Bold, upper-cased by CSS and tracked +0.005em, which its table (read at none) lacks.
+      : T.name === 'Midcentury' ? (x) => spartanEms(x.toUpperCase()) + 0.005 * [...x].length : (navFace ?? frauncesEms)
     const words = vm.brand.split(/\s+/).filter(Boolean).map((w) => face(w))
     // Layout 1's name ends in the template's dot (a cell of its own, BacklineHero), which stays with the last word.
     if (T.name === 'Backline' && d === 0 && words.length) words[words.length - 1] += ttEms('.')
     // Headliner's desktop name leaves the tagline over it its room (JP-199).
-    const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM : undefined
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), pageW, tagRoom)
+    // Midcentury's name stands in a fixed cell, which holds it to one line at 1440 and 390 and two at 768 (MIDCENTURY_NAME_ROOM).
+    const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM
+      : T.name === 'Midcentury' && d === 0 ? MIDCENTURY_NAME_ROOM[Z.dev] : undefined
+    // Midcentury's hero is a stage whose every length is a share of its width (MidcenturyHero sets the name in `cqw` too), so its
+    // fit is read at the frame's own width: a narrower canvas shrinks the cell and the name together.
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' ? undefined : pageW, tagRoom)
   }
   // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of layouts 1 to 4
-  // carries the name and the links again: `navBar`, below the chips, and the newer four's layout-1 fits above (plans/sticky-nav.md).
+  // carries the name and the links again: `navBar`, below the chips, and the newer five's layout-1 fits above (plans/sticky-nav.md).
   // The header's two CTAs point at a section as well: Book Now at wherever the
   // page takes a booking, Listen at wherever it plays something (§4.3a).
   vm.bookTo = firstPresent(CTA_TARGETS.book, navSections)
@@ -1323,7 +1371,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // emptied one drops the pill. Uncased, the footer's rule: the pill sets it
   // in the display face with no text transform, and casing it would shout on
   // Pop. Layout 2's plan card reads its own `cta`.
-  vm.tierRowCta = cv('rowCta', d === 2 ? PRICING_ROW_CTA_3 : d === 3 ? PRICING_ROW_CTA : d === 0 && (T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline') ? PRICING_ROW_CTA_PAPERBACK : 'Book Now')
+  vm.tierRowCta = cv('rowCta', d === 2 ? PRICING_ROW_CTA_3 : d === 3 ? PRICING_ROW_CTA : d === 0 && (T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Midcentury') ? PRICING_ROW_CTA_PAPERBACK : 'Book Now')
   // The label's width in the display face's ems (`navFace`, undefined where a
   // template has no advance table). Editorial's layout-1 deck fits its pill's
   // label to the card (plans/editorial/display-face.md, step 4): Gloock sets
@@ -1381,9 +1429,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       }
     }
   }
-  // …and the newer four's layout 4 in the same shape (phase 3), on the header's own ground and ink. Their layout 1 takes no
-  // `navBar`: it has the fits of its own above. `classicNavFit` measures these four in their own faces.
-  const ownBar = ['Lattice', 'Paperback', 'Headliner', 'Backline'].includes(T.name)
+  // …and the newer five's layout 4 in the same shape (phase 3), on the header's own ground and ink. Their layout 1 takes no
+  // `navBar`: it has the fits of its own above. `classicNavFit` measures these five in their own faces.
+  const ownBar = ['Lattice', 'Paperback', 'Headliner', 'Backline', 'Midcentury'].includes(T.name)
   if (cat === 'header' && Z.dev === 'desktop' && d === 3 && ownBar) {
     vm.navBar = {
       ...classicNavFit({
@@ -1393,7 +1441,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       fill: vm.bg, ink: vm.tx, nameInk: vm.tx,
     }
   }
-  // …and all nine at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
+  // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
   if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2)) {
     vm.navBar = centredNavFit({
@@ -1403,12 +1451,15 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     })
   }
   // The pinned bar's ground where the classic capsule above does not set it (`StuckBar`). Layouts 2 and 3, and the newer
-  // four's layout 1, are a band in the section's own ground over a hairline; Retro's layout 3 sets its name in cream on the
-  // photograph, so its band takes the ink. The newer four's layout 4 is a capsule on their ground, and Retro's layouts 5 and
+  // five's layout 1, are a band in the section's own ground over a hairline; Retro's layout 3 sets its name in cream on the
+  // photograph, so its band takes the ink. The newer five's layout 4 is a capsule on their ground, and Retro's layouts 5 and
   // 6, whose bars are white on the photograph, one on its menu's dark ground.
   if (cat === 'header') {
     if (d === 1 || d === 2 || (d === 0 && ownBar)) {
       vm.stuck = { band: true, fill: vm.bg, line: vm.line, nameInk: T.name === 'Retro' && d === 2 ? '#111111' : null }
+      // Midcentury's layout-1 band takes its hero bar's own hairline, which each master binds apart: `grid/line` at 1440, the
+      // clay `sem/tag/3/bg` at 768 and 390 (MC_HAIR, EncoreSection).
+      if (T.name === 'Midcentury' && d === 0) vm.stuck.line = Z.dev === 'desktop' ? '#D9C4A8' : vm.onScheme[4].bg
     } else if (d === 3 && ownBar) vm.stuck = { fill: vm.bg, ink: vm.tx }
     else if (d >= 4) vm.stuck = { fill: vm.mapBg, ink: '#FBF6EA' }
   }
@@ -1544,13 +1595,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   vm.tracks3 = vm.tracks.slice(0, 3)
   // The track the player rests on: the second on layout 1 of Backline, Paperback,
-  // Headliner and Lattice, as their frames light row 02 (JP-180, JP-206, JP-245), while the list is still the sample one — absent, or stored
+  // Headliner, Lattice and Midcentury, as their frames light row 02 (JP-180, JP-206, JP-245; Midcentury's section 3), while the list is still the sample one — absent, or stored
   // with at least one sample title still in its own row (user call, 2026-11-27). Not
   // "absent" alone: the first rename or photo stores the whole list, and the card would
   // jump to track one under the artist's hands. A list with every title replaced rests
   // on track one. `Media` reads it while the visitor has chosen nothing.
   const sampleList = !Array.isArray(c.tracks) || c.tracks.some((t, i) => t?.title === tracksSeed(T.name, d)[i]?.[0])
-  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice') && d === 0 && sampleList ? 1 : 0
+  vm.mediaCue = cat === 'media' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice' || T.name === 'Midcentury') && d === 0 && sampleList ? 1 : 0
 
   // video — the artist's YouTube links, which layouts 2 and 4 both play
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
@@ -1772,9 +1823,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The chip lit at rest, -1 for none (JP-089). Backline's, Headliner's, Paperback's and
   // Lattice's layout 1 rest on the first chip, as their frames do, but only while every
   // package carries that tag, so a lit tab never hides one (JP-186, user call, 2026-11-27,
-  // amending JP-089 for Backline; JP-209, JP-223, JP-248 for the others).
+  // amending JP-089 for Backline; JP-209, JP-223, JP-248 for the others; Midcentury's section 7, its frames' lit Solo).
   const restTag = vm.tierChips[0]?.tag.toLowerCase()
-  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice') && d === 0 && vm.tierChips.length > 1
+  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice' || T.name === 'Midcentury') && d === 0 && vm.tierChips.length > 1
     && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
@@ -1832,11 +1883,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Headliner') vm.title = cased(PRICING_HEADING_HEADLINER)
   // Headliner's layout-1 bio and media heads are the frames' words with no full stop (JP-212; fieldSeed mirrors them).
   if (d === 0 && c.heading === undefined && T.name === 'Headliner' && HEADINGS_HEADLINER[cat]) vm.title = cased(HEADINGS_HEADLINER[cat])
+  // …and Midcentury's media head (208:35851), the same words with no full stop (section 3; fieldSeed mirrors it).
+  if (d === 0 && c.heading === undefined && T.name === 'Midcentury' && HEADINGS_MIDCENTURY[cat]) vm.title = cased(HEADINGS_MIDCENTURY[cat])
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
   if (d === 0 && cat === 'gallery' && c.heading === undefined && T.name === 'Backline') vm.title = cased(GALLERY_HEADING_BACKLINE)
-  if (d === 0 && cat === 'calendar' && c.heading === undefined && vm.limeTree && !vm.lattice && T.name !== 'Headliner' && T.name !== 'Backline') vm.title = cased(CAL_HEADING_1)
+  // Midcentury's layout 1 draws no heading (the month is the head) and fieldSeed gives it no "Book Now", so neither does this.
+  if (d === 0 && cat === 'calendar' && c.heading === undefined && vm.limeTree && !vm.lattice && T.name !== 'Headliner' && T.name !== 'Backline' && T.name !== 'Midcentury') vm.title = cased(CAL_HEADING_1)
   // Backline's layout-1 calendar heads its right column with the frame's whole line (the block paints the run after the first comma mustard; fieldSeed mirrors it).
   if (d === 0 && cat === 'calendar' && c.heading === undefined && T.name === 'Backline') vm.title = cased(CAL_HEADING_BACKLINE)
   // Headliner's layout-1 calendar heads its maroon panel with the frame's `Pick a date.` (`heading` is the seat; fieldSeed mirrors it).
@@ -1895,6 +1949,20 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
   }
+  // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is
+  // fitted to its widest word, the header's face rule (section 2). Only the sections with an own tree: Lime's placeholder blocks read the key
+  // on the others. The media's head joined in section 3, and its player card's title (the cued track's, centred in the card) is fitted the same
+  // way, per track, as Headliner's is. The gallery's head (wrapping in its column) joined in section 4, the repertoire's count in section 5, and
+  // the map's town (one line in the room the radius tag leaves) in section 6, and the pricing's head (three lines in the frame's column) in section 7,
+  // and the form's statement (wrapping in the panel, its last word clay; the `.` counts with the word, as it is drawn) in section 9.
+  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
+    vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
+  }
+  if (T.name === 'Midcentury' && cat === 'media' && d === 0) {
+    vm.tracks = vm.tracks.map((t) => ({
+      ...t, wordEms: +Math.max(0, ...String(t.name).split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3),
+    }))
+  }
   // The calendar's head is two lines at the middle word (the gallery's and the pricing's rule), so what it fits is its widest *line*, not its widest word:
   // the narrow frames set it beside the up arrow, and a line that is wider than the room shrinks the type instead of wrapping and growing the panel.
   if (T.name === 'Headliner' && cat === 'calendar' && d === 0) {
@@ -1917,6 +1985,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // frame's *Superstition* and *September* at 22 against its 25), which is arithmetic on a monospaced face.
   if (T.name === 'Backline' && cat === 'repertoire' && d === 0) {
     vm.songs = vm.songs.map((t) => ({ ...t, ems: +ttEms(t.title).toFixed(3), aems: +ttEms(t.artist, -0.02).toFixed(3) }))
+  }
+  // Midcentury's layout-1 rows set a song's title in the room its artist's tag leaves; a phrase wraps there and a single word too wide for it shrinks
+  // (the 768 frame's *Superstition* at 19 and *September* at 16 against 24), so each song carries its widest word in League Spartan ems, upper-cased
+  // and tracked +0.005em as drawn (section 5).
+  if (T.name === 'Midcentury' && cat === 'repertoire' && d === 0) {
+    vm.songs = vm.songs.map((t) => ({
+      ...t, ems: +Math.max(0, ...String(t.title).split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3),
+    }))
   }
   vm.testiStars = cv('stars', TESTI_STARS)
   // Layout 3's stat card prints it with a literal "/5" beside it, and an
@@ -2039,7 +2115,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // JP-120 (gallery) prints it as layout 1's credit line too, under the name.
   // Backline's layout 1 draws the credit line as the turned `Contact sheet` stamp, so that is its seed there (the frame's word, uncased).
   // Paperback's layout 1 draws the frame's `Kai Mercer gallery`, composed off the artist's name (JP-236, session 5).
-  vm.galRailLabel = cv('railLabel', d === 0 && T.name === 'Backline' ? GALLERY_RAIL_LABEL_BACKLINE : d === 0 && T.name === 'Paperback' ? galleryCreditOf(artistName) : GALLERY_RAIL_LABEL)
+  // Midcentury's layout 1 draws the frame's `Kai Mercer · gallery` the same way (section 4, user call).
+  vm.galRailLabel = cv('railLabel', d === 0 && T.name === 'Backline' ? GALLERY_RAIL_LABEL_BACKLINE : d === 0 && T.name === 'Paperback' ? galleryCreditOf(artistName)
+    : d === 0 && T.name === 'Midcentury' ? galleryCreditMidcenturyOf(artistName) : GALLERY_RAIL_LABEL)
   // JP-120 (gallery), user call, 2026-10-08 — layout 1's eyebrow (layout 4's
   // too) and its back link, the frames' words, uncased. An emptied kicker is
   // not drawn; the back link is a control that stands whatever it says, so
@@ -2153,7 +2231,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         // Headliner's layout-1 month is Anton at the frames' -0.005em, fitted to the room between its two squares (SEPTEMBER 2025 sets 237 in the 390 frame's 197).
         : T.name === 'Headliner' && d === 0 ? +antonEms(label, -0.005).toFixed(3)
         // Backline's layout-1 month is TT2020 at the frames' -0.045em, fitted the same way (SEPTEMBER 2025 sets 239 in the 390 frame's 224).
-        : T.name === 'Backline' && d === 0 ? +ttEms(label).toFixed(3) : undefined
+        : T.name === 'Backline' && d === 0 ? +ttEms(label).toFixed(3)
+        // Midcentury's layout-1 month is League Spartan Bold, upper-cased by CSS and tracked +0.005em, fitted between its two squares the same way.
+        : T.name === 'Midcentury' && d === 0 ? +(spartanEms(label.toUpperCase()) + 0.005 * [...label].length).toFixed(3) : undefined
       return { label, ems, name: MONTHS[mo].toUpperCase(), year: String(y), cells }
     })
     vm.calDays = CAL_DAYS
@@ -2175,7 +2255,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // none, JP-088: its line links). The same field is layout 4's Send Enquiry (JP-082),
     // seeded CAL_SEND_4 there: `vm.calWizard.send`, below.
     // Lattice's layout-1 foot draws a Continue bar (its own seed, mirrored by fieldSeed); the Lime family's draws none.
-    vm.calCta = cased(cv('cta', d === 0 && (vm.lattice || vm.paperback || vm.headliner || vm.backline) ? CAL_CTA_LATTICE : 'Check a date'))
+    vm.calCta = cased(cv('cta', d === 0 && (vm.lattice || vm.paperback || vm.headliner || vm.backline || vm.midcentury) ? CAL_CTA_LATTICE : 'Check a date'))
     // Layout 2's pill, which its frame labels differently from the other two
     // calendar pills (its "Star Enquiry" read as the intended "Start").
     vm.calSlotCta = cased(cv('slotCta', CAL_SLOT_CTA))
@@ -2600,6 +2680,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         // Backline's layout-1 quote is TT2020 at the frames' -0.045em, monospaced, so its widest word is a character count (`ttEms`).
         : T.name === 'Backline' && d === 0
         ? +Math.max(0, ...quote.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
+        // Midcentury's layout-1 quote is League Spartan Bold upper-cased by CSS and tracked +0.5 %, fitted to its widest word against the figure
+        // (1000 / 539.8 / 342): the bio's `titleWordEms` rule, per row.
+        : T.name === 'Midcentury' && d === 0
+        ? +Math.max(0, ...quote.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
         : undefined,
       who,
       role,
@@ -2790,6 +2874,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     if (words.length) words[words.length - 1] += '.'
     vm.footerWordEms = +Math.max(0, ...words.map((w) => ttEms(w))).toFixed(3)
   }
+  // Midcentury's layout-1 footer sets the name one word a line (user call, section 11), upper-cased, in League Spartan tracked +0.5 %: the widest
+  // word, the header's and the bio's sum, fits the mark cell (MidcenturyFooter).
+  if (T.name === 'Midcentury') {
+    vm.footerWordEms = +Math.max(0, ...String(vm.brand || '').split(/\s+/).filter(Boolean).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
+  }
   // The sitemap is the artist's now, so a row carries where it goes as well as
   // what it says — and it goes to one of two kinds of place, which is BookPill's
   // own `ext ? … : to` seam moved down to the row. 'link' takes the row's own
@@ -2838,12 +2927,18 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // passthrough on the `title` themes. Casing it here would upper-case the
   // footer's pill on Pop — a picture that moved, on a change that was
   // only meant to hand the artist a field for a default they already had.
-  vm.footerCta = cv('cta', 'Book Now')
-  vm.footerCredit = T.name === 'Paperback' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
+  vm.footerCta = cv('cta', footerCtaSeed(T.name))
+  // Midcentury's frames type the credit as Paperback's do (user call, section 11).
+  vm.footerCredit = T.name === 'Paperback' || T.name === 'Midcentury' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
   // Backline's layout-1 footer (JP-189, JP-190) and Headliner's (JP-210, JP-211): the column heads, the Social column and the guest
   // list, which are uncased and the two blocks' alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
-  if ((T.name === 'Backline' || T.name === 'Headliner') && cat === 'footer') {
-    vm.footerHeads = frameWords(FOOTER_HEADS_BACKLINE)
+  // Midcentury's (section 11) joined them with its own heads, hint and button (`footHeadsSeed`, `guestSeed`) and a third column, the region.
+  if ((T.name === 'Backline' || T.name === 'Headliner' || T.name === 'Midcentury') && cat === 'footer') {
+    vm.footerHeads = frameWords(footHeadsSeed(T.name))
+    if (T.name === 'Midcentury') {
+      const region = frameWords(REGION_MIDCENTURY)
+      vm.footerRegion = { label: region.regionLabel, rows: tierFeats(region.region) }
+    }
     vm.footerSocials = (Array.isArray(c.socials) ? c.socials : FOOTER_SOCIALS)
       .filter((r) => !blankRow(r, SOCIAL_KEYS))
       .map((r) => ({ label: String(r.label).trim(), url: extUrl(r.url) }))
@@ -6459,7 +6554,8 @@ function TemplatePreview({ themeIdx, artistName }) {
       // Headliner's hero is 738 tall at the 1180 canvas (the frame's 900 x .82), taller than the 614 every picker frame is
       // cut to, so its card would crop the bar and the name's foot: it alone is scaled to fit (user call, 2026-11-23). Backline's is
       // 799.74 (975.30 x .82), the same cause, and the same answer (user call, 2026-11-24: "Fit, Backline only").
-      fit={THEMES[themeIdx].name === 'Headliner' || THEMES[themeIdx].name === 'Backline'}
+      // Midcentury's is 738 too (the frame's 900 x .82, section 1).
+      fit={THEMES[themeIdx].name === 'Headliner' || THEMES[themeIdx].name === 'Backline' || THEMES[themeIdx].name === 'Midcentury'}
       vm={sectionVm({
         themeIdx, cat: 'header', arch: 0, c: {}, artistName,
         Z: SIZES.desktop, mob: false, navSections: previewNav(0),

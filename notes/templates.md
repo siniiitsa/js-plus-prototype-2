@@ -1,4 +1,4 @@
-# The designed templates: Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner and Backline — working notes
+# The designed templates: Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner, Backline and Midcentury — working notes
 
 Moved word for word out of `CLAUDE.md`'s *Intentional limits — not bugs* on 2026-09-30, so it
 loads only when a session works on it. "Above" and "below" may point into `CLAUDE.md` or
@@ -584,7 +584,7 @@ each with the template's own ground.
   ring, Paperback's and Lattice's hairlines), the scrim, Grunge's head fade and the nav's head fade are later siblings that stand over both. The Lime tree builds `wideV2 = { ground: floor, brightness }`, `floor = ed ? s.bg : pop ? s.box3 : s.box1`;
   Retro's own arm calls `wideBackdrop(s, s.retro)` with `ground="#111111"` (`SCRIM.hero`'s floor). **Paperback's .85** (user call, 2026-12-09): its floor is a pale cream, where .6 stood as a grey-yellow band beside a light card, clearest on a
   near-white upload; the options rendered were .6, .75, .85, 1.0 and a flat floor with a 3 % feather (.85 closes most of the step and keeps a hint of depth).
-- **Layout 4, `HeaderV3`**: the Lime tree builds `wideV3 = { ground: floor, style }`, `floor = ed || pop || s.lattice ? s.bg : s.ac` (read by the fade **and** by `ground`); Retro's own arm calls `wideBackdrop(s, s.retro)` with `ground="#5B5E2E"`. The old
+- **Layout 4, `HeaderV3`**: the Lime tree builds `wideV3 = { ground: floor, style }`, `floor = ed || pop || s.lattice ? s.bg : s.ac` (read by the fade **and** by `ground`); Midcentury's placeholder card 4 joined at its layout-1 sweep (2026-12-14, on the rust `s.ac` floor), whose 1920 walk found it stripping, since it was added after this phase; Retro's own arm calls `wideBackdrop(s, s.retro)` with `ground="#5B5E2E"`. The old
   `aria-hidden` wrapper stays round either arm. **Lime's flip** (`scaleX(-1)`, the seed alone, so `s.imageFocus` drops it: an upload reads backwards) is in `style`, so the sharp layer and every blurred copy carry it and each mirror continues the
   flipped picture; it is the only flip. **The dark mirror stands on every floor**, though the floors are bright accents (user call, 2026-12-09; three looks rendered at 2560: mirror .6 with the accent as ground; .85 on the bright six;
   no mirror and a flat accent with a short feather, which read as a haloed panel). The fade is a later sibling over the whole band, so the band's foot is the accent edge to edge.
@@ -1302,3 +1302,187 @@ two abutting cards turned apart (-0.6 and +0.4 degrees), a dark olive panel (`BL
 **The footer** (`BacklineFooter`, `EncoreSection.jsx`; own tree, an early return at the head of `Footer`, ahead of Headliner's line, since `Footer` owns no hook (the block itself holds the guest list's state, JP-190); notes/footer.md *Backline · layout 1* holds the record; 2026-11-25, JP-189 and JP-190 2026-11-30): a dark olive band (Scheme 2) under a torn mustard head,
 the lower-cased TT2020 name with a mustard full stop, the tagline, the two derived link columns and Social under mustard heads, the guest list (or, with no enquiry address or no sign-up label, the Book pill) in a cream `BacklinePill` allowed to grow, a dashed rule and the small print. No seal or photograph. On this seat `s.tx` is the cream and `s.box1` is olive.
 **`BACKLINE_TEARS` has ten keys**: `footer` is the tenth, traced from its own master (no window of the other nine matches it) and raised 0.5 px on a render. This closes layout 1: all eleven sections are Backline's own blocks.
+
+## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
+
+The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League
+Spartan Bold** upper-cased per site and tracked +0.5 %, labels and body **Space Mono**, tracked −3 %). **Only layout 1 is designed**, one
+section at a time; the plan's *Conventions* hold the record (session 0's foundation, then *Settled in section N*), and this file keeps what a
+later session touching a Midcentury section needs. The frames bind Primitives' `scheme/N/*` by name, so every colour is a scheme's, and the
+theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cream; `s.onScheme[n]` for a nested ground).
+
+**Its visual language** (the pass closed at the 2026-12-14 sweep; the plan's *Midcentury's visual language* is the planning read):
+- **Mid-century modern, square and flat.** A cream page; the map and the testimonials are navy bands and the media opens on a navy head
+  strip that bleeds through the published surplus. Every other section is cream. The page's own ground past 1440 is cream.
+- **Every block is a grid of cells on 1 px hairlines**, drawn in CSS (a hairline ground, `gap: 1px`, cream cells, rows
+  `minmax(<frame>, auto)`), not art: `MC_HAIR` `#D9C4A8` at 1440 and clay at 768 and 390, each master's own (on navy, `scheme/3/box1`).
+  Lists (tracks, songs, gigs, features) are hairlined rows; a grid of the artist's items closes with cream cells. Controls' outlines are
+  2 px, in px (rust: the inputs, the search box and Book now; navy: arrows, chips and pager squares).
+- **No radius, shadow, gradient, blur, grain, tear or tilt.** Round only in the art.
+- **Art is flat geometry in five colours** (`midcenturyArt.jsx`, pure SVG, colours as props): quarter-circles, arches, domes, circles, a
+  triangle, a 4 × 4 dot grid, two stacked diamonds (the repertoire's lower one `multiply`), target rings with a rust quadrant, the
+  testimonials' four-colour stripe (two rows at 768, none at 390), and the `McMark` logo (`McMarkNarrow` in the narrow footers). Never
+  words.
+- **Two faces**: League Spartan Bold, upper-cased by CSS, for every head, title, price and the wordmark, fitted by `spartanEms`; Space
+  Mono for everything else, its Italic for labels (field names, column heads, day names, the gallery credit, the pricing foot), summed by
+  count (`spaceMonoEms`). The `■` eyebrow (rust on cream, clay on navy) leads a section's label.
+- **Inks per master and per seat**: white `scheme/5/text2` on navy and rust, `#15263A` on clay, navy on cream; rust is action (Book now,
+  Continue, the picked day, `Sold out`), clay the accent, brown and pale blue only in chips, date blocks and the stripe.
+
+### Midcentury · layout 1 · The header (section 1, 2026-12-11)
+
+- **`MidcenturyHero`, an own tree**, hookless, at `HeaderV0`'s head. **The root is the stage**: a `containerType: inline-size` box padded by
+  `s.surplus` with `box-sizing: content-box`, so `u(v)` (frame px in cqw) reads the frame's width and the aspect (`fw / fh`: 1440 / 900,
+  768 / 1024, 390 / 844.36) is the stage's alone; a wider published window widens only the cream and the bar's hairline. **No
+  `overflow: hidden` on the root**, so the aspect is a minimum: a cell that grows grows the hero.
+- **The grid is CSS**: a hairline ground (`gap` and `padding` of 1 px, 0.76 at 390), six columns (two at 390) of `minmax(0, 1fr)` and rows
+  of `minmax(<frame height>, auto)`. With seeds every row is the frame's; longer copy (a second line of the town, a third row of chips)
+  grows its row. **Anything in a cell that must not size a row is absolute** (the photograph, the quarter disc, the ring, the dome), or the
+  picture's intrinsic size feeds an auto row (the 390 hero grew to 889 before the photograph was pinned).
+- **Each master's colours are followed where they differ**: the hairlines are `grid/line` `#D9C4A8` at 1440 (`MC_HAIR`) and clay
+  (`s.onScheme[4].bg`) at 768 and 390; the quarter disc is clay's `box3` `#CD7858` at 1440 and rust narrow. `vm.stuck.line` takes the same
+  hairline. The chips set the frame's inks per seat (white on navy, rust and brown; navy on clay; `#15263A` on pale blue), not the scheme's
+  `tagFg` (cream).
+- **The act type and the town** are two flex items in a wrapping row, the town's group led by the `·` (as the 768 card wraps
+  `Weddings` / `· Clubs`), with a `rowGap` of 0.5em: at the frame's line height of 1, Space Mono's content area (1.48em) would otherwise meet
+  the next line's box, which `limits.mjs` reads as an overlap.
+- **The name** is fitted to its fixed cell, not grown: `TITLE_SITES.Midcentury` row 0 and `MIDCENTURY_NAME_ROOM` (passed as `titleFitK`'s
+  ceiling, so one line at 1440 and 390 and two at 768 at full size), **read at the frame's own width** (`sectionVm` passes no `pageW` for
+  Midcentury, since the cell and the name both scale in cqw), and set in cqw as `u(135 / 84 / 41 × titleK)`. It drops 0.0676em / 0.0719em at
+  1440 / 768, the frames' offset of the text box.
+- **The booking card** (call 8): `vm.bookCard` (`cardKicker`, `cardFoot`, `CARD_MIDCENTURY`) and the year, the header's `badgeText`, seeded
+  `2026` (`HERO_YEAR_MIDCENTURY`, in `sectionVm` and `fieldSeed`) and hidden with the badge (`badgeOptsFor`: Visible / Hidden). **The year is
+  an svg `<text>`**, so the canvas reaches it through the seal's route (`header.badgeText` is reached by its svg, never by text) and the focus
+  box picks "the match inside an svg"; its viewBox is not square, so the node itself is boxed. It stands at `dominant-baseline: central`
+  less 0.02em, which matches an HTML line of the same height to a tenth of a pixel; `data-fit` is the card's measure, `limits.mjs`'s fit test.
+- **The bar** (`MidcenturyBar`, the hero's and the pinned bar's): `McMark` and the name, the links (Space Mono 15 rust, padded 12 / 4) spaced
+  between the name and the pill at desktop, `MidcenturyPill` (a 2 px rust outline, **stated in px**: Chrome floors a cqw border to whole device
+  pixels, and 2 px of cqw computed 1), and `MidcenturyBurger` on the right below desktop. **The 390 bar is the 768's at 0.76** (`mcNav.k`): the
+  frame draws no Book now there, and the phone keeps it (call 1). `midcenturyNavFit` → `vm.mcNav` is the fit, in frame px (Space Mono is
+  monospaced, `spaceMonoEms`, 0.612 an advance; the name `mcNameEms`). The open menu's row is `RightMenuRow` (its X scaled by `k`), its links
+  League Spartan at the `title` size (no frame draws this menu). Layouts 2–4 read `OWN_BAR.Midcentury` through `OwnMark` / `OwnPill` /
+  `ownLinkStyle`.
+
+### Midcentury · layout 1 · The bio (section 2, 2026-12-12)
+
+- **`MidcenturyBio`, an own tree**, hookless, at `Bio`'s head: the hero's stage (root `content-box`, padded by `s.surplus`; `vm.pad` `0px`)
+  and the hero's cell grid (hairline ground, `gap` / `padding` 1 px, rows `minmax(<frame>, auto)`, the photograph and the art absolute so
+  neither sizes a row). The full record is `notes/bio.md`, *Midcentury layout 1*.
+- **Pieces a later section can take**: the eyebrow (a 10 px square in `s.ac` 10 before Space Mono 15 at line height 1, rust on cream), the
+  navy tag (`s.onScheme[8].bg`, `s.acFg` type, 28 tall, Space Mono 13) and the 1 px navy-outlined box (30 tall), and the italic Space Mono
+  label (`fontStyle: 'italic'`, 16 / 1.25: the Italic file is loaded, so it is the real face, not a synthesised slant).
+- **A seat that holds**: a cell spread with `space-between` keeps an emptied row's height (`minHeight` on the row's wrapper) so the middle
+  row stays where the frame puts it.
+
+### Midcentury · layout 1 · The media (section 3, 2026-12-13)
+
+- **`MidcenturyMedia`, an own tree**, dispatched from `Media` after its hooks and seam (Headliner's and Backline's place): the bio's stage
+  (root `content-box`, padded by `s.surplus`; `vm.pad` `0px`) under a navy head strip that **bleeds through the published surplus**
+  (`margin: 0 -surplus`), the bio's hairline grid for the five rows, and a navy player card **of fixed height whose photograph is the flex
+  remainder**, a square (`min(side, 100cqh)` in a `container-type: size` box). The full record is `notes/media.md`, *Midcentury · layout 1*.
+- **Kit added**: `MidcenturyPill` takes `ext` (an outbound link through `extLink`); `McPlay` is the section's 12 × 14 triangle; the white ink
+  is `s.onScheme[5].tx` (`scheme/5/text2`), the clay play's triangle `s.onScheme[4].tx` (`#15263A`).
+- **An empty photograph slot on a navy ground needs a ground of its own**: `Photo`'s initials fallback paints `s.soft`, 8 % navy, which
+  vanishes on navy. Pass `style={{ background: s.box1 }}` to the `Photo` (the picture's own box), not to its wrapper: a light wrapper shows
+  as a hairline round the picture's sub-pixel edges.
+- **Fits**: `vm.titleWordEms` (the bio's `spartanEms` rule) now covers the media's head too, and `tracks[].wordEms` the card's title.
+
+### Midcentury · layout 1 · The gallery (section 4, 2026-12-13)
+
+- **`MidcenturyGallery`, an own tree**, dispatched in `Gallery`'s `if (s.v0)` after the seam (Backline's place and shape): the bio's stage
+  (root `content-box`, padded by `s.surplus`; `vm.pad` `0px`), cream, nothing bleeding. The eyebrow and head are the bio's, the four source
+  rows the bio's hairline grid (the open one, `r.on`, a navy bar with a white label and `×` square), a navy-outlined back link and an italic
+  credit, the viewer in a hairline frame with a navy and a clay 48 square at its foot-right, seven thumbnails on a hairlined row. The full
+  record is `notes/gallery.md`, *Midcentury · layout 1*.
+- **The credit is one field seeded off the name**, `railLabel` = `{name} · gallery` (`galleryCreditMidcenturyOf`, user call). Slot 2 of the
+  seed is the viewer's picture and the canvas opens on it, ringing no tile; a visitor's pick rings its tile 3 px rust (user calls).
+- **Kit used**: `McArrow` (`dir="left"` for the back link and the previous square), `MC_HAIR` / clay hairlines by master, white
+  `s.onScheme[5].tx`, `#15263A` `s.onScheme[4].tx`; `MC_TILE` `#EFEFEF` is the thumbnails' ground.
+- **The photographs are re-exported** (user call, section 4): each Figma fill is a PNG with a transparent 1–2 px margin, which session 0's
+  JPEG encode flattened onto white as a light ring. Every file is now the fill with that margin cropped (q80, the same names), so a later
+  section's picture has no ring to allow for. **Read a new Figma fill's alpha before encoding it.**
+
+### Midcentury · layout 1 · The repertoire (section 5, 2026-12-13)
+
+- **`MidcenturyRepertoire`, an own tree**, dispatched in `Repertoire`'s own-tree line after the seam (Backline's place), handed `g`: the bio's stage
+  (root `content-box`, padded by `s.surplus`; `vm.pad` `0px`), cream, content centred in a 1067 box at 1440 and 768. The eyebrow is the gallery's,
+  the count fitted to its widest word, the rows the bio's hairline grid. The full record is `notes/repertoire.md`, *Midcentury · layout 1*.
+- **`McDiamonds` with `blend="multiply"`** is the repertoire's pair (clay over rust); the svg root does not isolate the blend, so the rust multiplies
+  with the section's cream as Figma's does (sampled equal). The bio's pair is `normal`.
+- **A hairline grid with `gridAutoFlow: column`** closes a short column with cream cells: an empty cell on the line ground is a block of the line
+  colour. Any later list on hairlines (the map's gigs, pricing's features) needs the same.
+- **A row title that shrinks a single word** is an inline-size container whose own font-size is the row size (read against the stage), with
+  `min(1em, calc(100cqi / ems))` on the span; `vm.songs[].ems` is `spartanEms` of the widest word, upper-cased, plus 0.005em a letter.
+
+### Midcentury · layout 1 · The map (section 6, 2026-12-13)
+
+- **`MidcenturyMap`, an own tree**, dispatched in `EventsMap`'s `if (s.limeTree)` after the seam (ahead of Backline's), handed the seam's `g`
+  (`at0` for the tiles' colours): the bio's stage, **a navy band** (Scheme 8), the town white (`s.onScheme[5].tx`), not `s.tx`. The full record
+  is `notes/map.md`, *Midcentury · layout 1*.
+- **`McTarget`'s dashed rings are the exported path's**: 52 and 108 dashes of 0.43 of the pitch, one centred on three o'clock, drawn with
+  `pathLength` and a dasharray so they close on the circle (session 0's `6.07 8.09` left a seam). The target is sized by `style` (`width:
+  100%`, `height: auto`); its aspect is 1.2 at every width.
+- **The list's hairlines are `scheme/3/box1` at every width**, not `MC_HAIR` (the map stands on navy). **A pager can change seat per master**:
+  outside the list on the navy at 1440 (cream outlines, a white ring), the list's last cream cell narrow (navy outlines, a navy ring).
+- **The em box of League Spartan at line-height .88** runs 0.06em past its line at either edge: a box that ends at a fitted head's line
+  (the map's 390 head column) gives it 2 px of padding out of the gap below, or `limits.mjs` reads a short head as running past the box.
+
+### Midcentury · layout 1 · The pricing (section 7, 2026-12-14)
+
+- **`MidcenturyPricing`, an own tree**, dispatched in `Pricing()`'s `if (s.limeTree)` after the seam (ahead of Backline's), handed `g`: the
+  bio's stage, **a cream band** (Scheme 2), three cards in one hairlined grid (three columns at 1440, one narrow) with heads coloured by the
+  package's place in the whole list (navy, rust, clay). The full record is `notes/pricing.md`, *Midcentury · layout 1*.
+- **Kit added**: `MidcenturyPill` takes `bg` / `fg` (a filled button, its outline in the fill's colour); `McTriangle` gets its first caller.
+  The three shapes were checked against the frame's svg export (a full circle, the top half of a 92 box, an apex-up triangle) before use.
+- **The hairlines follow each master** again: `MC_HAIR` at 1440, clay at 768 and 390 (the map's were `scheme/3/box1` at every width).
+- **The segmented tabs take the keyboard while live** (user call, 2026-12-14): the repertoire's `pressable` with `aria-pressed`, ringed 2 px navy.
+
+### Midcentury · layout 1 · The calendar (section 8, 2026-12-14)
+
+- **`MidcenturyCalendar`, an own tree**, dispatched in `Calendar`'s own-tree line after the seam (ahead of Backline's), handed Headliner's
+  `g = { month, cur, line, step, pick }`: the bio's stage on a cream band (Scheme 2), **one hairlined card on a 12-column grid**: the month
+  cell (two 48 outlined navy squares round the League Spartan month, an italic Space Mono weekday row, a hairlined day grid, the picked day a
+  rust cell), a navy panel with a clay disc, a cream panel with `McDots` and a rust `McDome` on its floor, and the foot (the enquiry line and a
+  filled rust `Continue →`). **Each master's own grid**: 6 / 3 / 3 columns at 1440, 8 / 4 at 768 (no dot panel), the month cell alone at 390
+  with **no rule over the foot** (user call, 2026-12-14). The full record is `notes/calendar.md`, *Midcentury · layout 1*.
+- **No eyebrow and no heading** (the month is the head): `EYEBROWS.Midcentury` has no calendar row, `heading`'s `in` has no Midcentury 0,
+  and the `vm.title = cased(CAL_HEADING_1)` line excludes Midcentury.
+- **The hairlines follow each master** (`MC_HAIR` at 1440, clay at 768 and 390), as the pricing's. The shapes were checked against the frame's
+  svg export (a full circle 0.62 of the panel's width, 4 × 4 dots of 14.112 at a 42 pitch, a half disc of 280 on the floor).
+- **The arrows and days are mouse only** (user call, 2026-12-14): no keyboard on the canvas picture or the published month.
+
+### Midcentury · layout 1 · The form (section 9, 2026-12-14)
+
+- **`MidcenturyForm`, an own tree**, dispatched in `EnquiryForm` after the seam (ahead of Backline's), handed the seam's `g` (Lattice's object):
+  the bio's stage on a cream band (Scheme 2), **one hairlined card of two cells**, each master's own grid: at 1440 the navy panel spans 4 of 12
+  columns and the cream form 8 on `MC_HAIR` hairlines; at 768 and 390 the panel stands over the form in a clay 1 px frame **with no rule between
+  them**. The full record is `notes/form.md`, *Midcentury — layout 1*.
+- **The panel**: a square avatar, the name and the act type (`vm.kicker`, not the frame's `Live band`), the League Spartan head with **its last
+  word clay and its punctuation white** (the head split at its last space, Backline's cut), three promises led by clay squares, and a rust
+  `McDome` (checked against each master's svg export: 60 × 30 at 30 in a 120 × 60 box at 1440, 60 × 30 and 73.99 × 37 flush left narrow).
+  **Every type on the panel is white** (`O[5].tx`, `scheme/5/text2`), as the frame binds it, not cream.
+- **The form**: italic labels, **2 px rust boxes** with navy type, square chips in 2 px navy (the picked one filled), and a filled rust
+  `MidcenturyPill`, which **gained `as` / `tagProps`** for the seam's `<a href="mailto:">` (Backline's and Headliner's pill props).
+- **The user's calls** (2026-12-14): **a refused box turns navy** (ring and a 1 px inset; the prompt navy too); **the chips take the keyboard
+  live** (pricing's tabs' `pressable` recipe, `aria-pressed`, `--hvRing` navy); **placeholders at the global .45**.
+- **Seeds**: Midcentury joins `formFieldsSeed`'s Backline / Headliner arm (`DD / MM / YYYY`, `Approx.`); everything else was already the frame's words.
+
+### Midcentury · layout 1 · The testimonials (section 10, 2026-12-14)
+
+- **`MidcenturyTestimonials`, an own tree**, dispatched in `Testimonials` after the seam (ahead of Backline's), handed `{ q, at, paging, step }`: the bio's stage on
+  **a navy band** (Scheme 8), the content centred in a 730 floor padded 96 / 77 / 58. The full record is `notes/testimonials.md`, *Midcentury · layout 1*.
+- **The quote is white** (`scheme/5/text2`), its last word clay and the punctuation after it white (the trailing run split off first, then the last word: the
+  form's head's cut, widened to closing marks). Fitted to its widest word (`vm.quotes[].wordEms`, `spartanEms`).
+- **Each master's inks**: Previous outlined `#FBF6EC` at 1440 and white narrow, Next clay with a `grid/line` border at 1440 and clay narrow; the tags rust / white and
+  clay / navy. **The stripe follows each master** (`McStripe`'s first caller): one row at 1440, two rows of halves at 768, none at 390, through the surplus.
+- **The squares are mouse only** and **the published figure holds the tallest review** (user calls, 2026-12-14; Backline's held stack).
+
+### Midcentury · layout 1 · The footer (section 11, 2026-12-14)
+
+- **`MidcenturyFooter`, an own tree** at `Footer`'s head (ahead of Backline's; `Footer` owns no hook, and the guest list's state is the block's). The full
+  record is `notes/footer.md`, *Midcentury · layout 1*.
+- **One hairlined 12-column grid on cream**, each master's own (1440: links 6 · list 3 · mark 3 over 6 + 6; 768: 7 · 5, the mark the whole row; 390 one column),
+  `MC_HAIR` at 1440 and clay narrow. Heads Space Mono Italic navy, rows Space Mono rust.
+- **`McMarkNarrow`** (`midcenturyArt.jsx`) is the tablet and mobile masters' own drawing of the logo; `McMark` stays the desktop one.
+- **Region is two Midcentury fields** (`regionLabel` / `region`, call 8), the box hint draws at .45, the mark follows the footer's Show / Hide, and with no
+  enquiry address the Book link takes the guest list's seat in Subscribe's style (user calls, 2026-12-14).

@@ -3,14 +3,14 @@
 // that still draw the way the Figma frame does at all three widths. Needs
 // `npm run dev` on :5173 (BASE overrides).
 //
-//   node scripts/limits.mjs <cat[,cat]> [--themes=0,1,2,3,4,5,6,7,8] [--keys=heading,tracks.title]
+//   node scripts/limits.mjs <cat[,cat]> [--themes=0,1,2,3,4,5,6,7,8,9] [--keys=heading,tracks.title]
 //                           [--widths=desktop,tablet,mobile] [--out=<file.jsonl>]
 //   node scripts/limits.mjs <cats> --check     every cap in FIELDS re-rendered at the cap
 //   node scripts/limits.mjs <cats> --seeds     every seed within its cap, no browser
 //   node scripts/limits.mjs x --seed-list      the census's seed strings (census/seeds.json)
 //   --prose                                    prose for every key (no KEY_SAMPLES override)
 //   --designs=0,1                              only these designs (0-based)
-//   --extra-lines=songs.title                  these keys one line past the frame's
+//   --extra-lines=songs.title                  these keys one line past the frame's (`who.title:20`: twenty)
 //   --no-floor=stats.value                     these keys may shrink without bound
 //   --upright                                  turned boxes measured upright (a turned deck's boxes cross by their bounding boxes)
 //
@@ -56,7 +56,7 @@ const opt = (k, d) => { const a = argv.find((x) => x.startsWith(`--${k}=`)); ret
 const flag = (k) => argv.includes(`--${k}`)
 const cats = (argv.find((a) => !a.startsWith('--')) || '').split(',').filter(Boolean)
 if (!cats.length) { console.error('usage: node scripts/limits.mjs <cat[,cat]> [--themes=] [--keys=] [--check|--seeds]'); process.exit(1) }
-const themes = opt('themes', '0,1,2,3,4,5,6,7,8').split(',').map(Number)
+const themes = opt('themes', '0,1,2,3,4,5,6,7,8,9').split(',').map(Number)
 const keysOnly = opt('keys', '') ? opt('keys', '').split(',') : null
 const designsOnly = opt('designs', '') ? opt('designs', '').split(',').map(Number) : null // 0-based
 const widths = opt('widths', 'desktop,tablet,mobile').split(',')
@@ -123,7 +123,13 @@ const fitted = (p) => FITTED.has(`${p.cat}.${p.key}`)
 // --extra-lines=songs.title gives a key one line past the frame's, to read the
 // alternative a user call would allow (JP-104's two-line title at repertoire
 // layout 3's 768 and 390, session 5), as --prose reads session 4's.
-for (const k of (opt('extra-lines', '') || '').split(',').filter(Boolean)) EXTRA_LINES[k] = 1
+// `key:N` gives it N lines instead: Midcentury's footer name sets one word a
+// line (plans/midcentury/layout-1.md, section 11), so its check is
+// `footer --extra-lines=who.title:20`.
+for (const k of (opt('extra-lines', '') || '').split(',').filter(Boolean)) {
+  const [key, n] = k.split(':')
+  EXTRA_LINES[key] = n == null ? 1 : Number(n)
+}
 // One line more at one template's design: Retro's testimonials layout 1
 // composes who · role into a byline whose wrap is designed (whiteSpace normal;
 // the seeded row 1 takes two lines at 390), so the pills under it, which are
@@ -149,7 +155,7 @@ for (const k of (opt('no-floor', '') || '').split(',').filter(Boolean)) FLOOR[k]
 // The bio heading is fitted to its widest word at the four designs that stack it
 // one word to a line at 1440 (session 12): it takes the name's floor there.
 // --no-floor=heading still lets it shrink without bound.
-const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Lattice: [0], Paperback: [0], Headliner: [0] },
+const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Lattice: [0], Paperback: [0], Headliner: [0], Midcentury: [0] },
   // Headliner's calendar head is fitted to the room left of the up arrow at 768 and 390 (plans/headliner/layout-1.md, section 8): it sets down to 75 % before it wraps.
   'calendar.heading': { Headliner: [0] },
   // Backline's testimonials score steps from 12 to 10 px past three characters, so `4.95/5` clears the stamp's inner ring
@@ -654,7 +660,8 @@ function verdict(m, ref, allowed, p, floor = FLOOR[p.key] ?? 1) {
   if (!m.seats.length) return 'unseen'
   if (m.page && !ref.page) return 'page'
   const ringProbe = p.ring || p.key === 'badgeText'
-  if (ringProbe && !m.seats.some((s) => s.ring)) return 'unseen'
+  // Midcentury's layout-1 year is the badge text set straight in an svg, no ring: its `data-fit` seat is the one it takes.
+  if (ringProbe && !m.seats.some((s) => s.ring || s.stamped)) return 'unseen'
   // `stamp: true` is a stamp's field everywhere; `stamp: 'fit'` (Paperback's vinyl ring, the header's Corner badge text) takes the fit test
   // where a seat states a `data-fit` and the ordinary ring test where none does (every other template's seal).
   const stampy = p.f?.stamp === true || (p.f?.stamp === 'fit' && m.seats.some((s) => s.stamped))
@@ -766,7 +773,7 @@ async function runProbe(pg, p, t) {
       // and the source rows print no label at 768 and 390. There the value at
       // the seed's length has no seat, so the surface is unseen (session 6).
       const literal = p.mode === 'text' && sm?.seats.length && !(await at(0, Math.max(7, seed.length))).seats.length
-      const seen = literal ? 0 : p.ring || p.key === 'badgeText' ? ref.seats.some((x) => x.ring) : ref.seats.length
+      const seen = literal ? 0 : p.ring || p.key === 'badgeText' ? ref.seats.some((x) => x.ring || x.stamped) : ref.seats.length
       if (!seen) { perSurface[`${w}${col ? `/${col}` : ''}`] = { n: null, why: 'unseen' }; continue }
       unseen = false
       const censusSeed = p.mode === 'item' ? seed.split(p.list)[0].trim() : seed

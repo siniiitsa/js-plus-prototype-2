@@ -19,8 +19,8 @@
 // helpers; no React" and is import-free, and ~2 MB of base64 has no business in the
 // file people open to read the palettes.
 //
-// All nine templates have Figma frames of their own, so all nine seed
-// photography: Retro's, Lime's, Grunge's, Editorial's, Pop's, Lattice's, Paperback's, Headliner's and Backline's shoots.
+// All ten templates have Figma frames of their own, so all ten seed
+// photography: Retro's, Lime's, Grunge's, Editorial's, Pop's, Lattice's, Paperback's, Headliner's, Backline's and Midcentury's shoots.
 
 import hero from './photos/hero.jpg'
 import latticeDisc from './photos/lattice-disc.webp'
@@ -130,6 +130,20 @@ import backlineShot5 from './photos/backline-shot-5.jpg'
 import backlineShot6 from './photos/backline-shot-6.jpg'
 import backlineShot7 from './photos/backline-shot-7.jpg'
 import backlineViewer from './photos/backline-viewer.jpg'
+import midcenturyHero from './photos/midcentury-hero.jpg'
+import midcenturyAvatar from './photos/midcentury-avatar.jpg'
+import midcenturyFormAvatar from './photos/midcentury-form-avatar.jpg'
+import midcenturyBio from './photos/midcentury-bio.jpg'
+import midcenturyCover from './photos/midcentury-cover.jpg'
+import midcenturyTrack1 from './photos/midcentury-track-1.jpg'
+import midcenturyTrack3 from './photos/midcentury-track-3.jpg'
+import midcenturyShot1 from './photos/midcentury-shot-1.jpg'
+import midcenturyShot3 from './photos/midcentury-shot-3.jpg'
+import midcenturyShot4 from './photos/midcentury-shot-4.jpg'
+import midcenturyShot5 from './photos/midcentury-shot-5.jpg'
+import midcenturyShot6 from './photos/midcentury-shot-6.jpg'
+import midcenturyShot7 from './photos/midcentury-shot-7.jpg'
+import midcenturyViewer from './photos/midcentury-viewer.jpg'
 
 const REVIEWERS = [review1, review2, review3]
 
@@ -432,6 +446,36 @@ export const BACKLINE_VIEWER = backlineViewer
 // `BacklineGrain`). The tears are vectors, so nothing else of the template's art is a file.
 export const BACKLINE_ART = { grain: backlineGrain }
 
+// Midcentury's layout-1 frames (208:35712 · 208:39598 · 208:41715, JustPay — Batch 2, "Midcentury Clay — Claude Design") are a
+// tenth shoot: one man in a brown jacket with an acoustic guitar, on stage, in a studio armchair, on a sofa, in a vocal booth and
+// on a street, fifteen photographs here, none of them in any earlier template's (plans/midcentury/layout-1.md, call 7). Each is
+// the frame's image fill as the file holds it (an HTML-to-Figma import, so near its box's 1x size: the hero 447 x 574, the bio
+// 447 x 558, the viewer 654 x 492, the cover 366, the avatar 266, the seven thumbnails 186, the row covers 130, the form's 106),
+// every fill a FILL but the 768 hero's CROP of the same picture (43.7 % of its width from 28.1 %, a centre-ish band the header's
+// session fits). Re-encoded with `sips` at q80. **Section 4 re-exported them** (user call, 2026-12-13): each fill is a PNG whose 2 px
+// margin (1 px on the large ones) is transparent, which the first encode flattened onto white as a light ring, so each file is its fill
+// with that margin cropped (the shots 184 or 186 x 184, the hero 445 x 572, the bio 445 x 558, the viewer 652 x 492, the cover 362, the
+// avatar 264, the row covers 128, the form's 104). The media list's rows are the frame's: row 1's picture
+// again at rows 4 and 5, row 3 its own (desktop alone; the narrow frames repeat row 1), and row 2's street picture is replaced by
+// the cover, as Headliner's and Backline's are (`MIDCENTURY_TRACK_ART`: the player shows the cued track's art, and layout 1 cues
+// track two). The gallery strip is the frame's seven thumbnails in order (the narrow frames repeat the first seven times) but the
+// second: the viewer's picture (`MIDCENTURY_VIEWER`, singing at a microphone) is none of them, so the seed's slot two *is* that
+// picture and the gallery opens on it (section 4, user call: Headliner's, Paperback's and Backline's rule), and the frame's second
+// thumbnail is not kept. The form's avatar (52 px, three different crops at the three
+// widths) is the desktop one's. The footer draws no photograph.
+export const MIDCENTURY_PHOTOS = {
+  header: midcenturyHero,
+  bio: midcenturyBio,
+  // No frame draws the video; the hero stands in, as Retro's poster does.
+  video: midcenturyHero,
+  form: midcenturyFormAvatar,
+  gallery: [midcenturyShot1, midcenturyViewer, midcenturyShot3, midcenturyShot4, midcenturyShot5, midcenturyShot6, midcenturyShot7],
+  pricing: REVIEWERS,
+}
+export const MIDCENTURY_COVER = midcenturyCover
+export const MIDCENTURY_TRACK_ART = [midcenturyTrack1, MIDCENTURY_COVER, midcenturyTrack3, midcenturyTrack1, midcenturyTrack1]
+export const MIDCENTURY_VIEWER = midcenturyViewer
+
 // The seeded artwork for the media player's five track rows, in track order.
 //
 // These are the frames' own fills (964:58578 and Lime's 964:58590 share the five
@@ -537,6 +581,8 @@ const SEEDS = {
   Headliner: { photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART } },
   // The header's avatar card is the polaroid's own picture, the form's layout-2 stage the hero.
   Backline: { photos: BACKLINE_PHOTOS, avatar: backlineAvatar, photo: backlineHero, rowArt: { media: BACKLINE_TRACK_ART } },
+  // The header's avatar is its own picture (the frame's 132 px disc), the form's layout-2 stage the hero.
+  Midcentury: { photos: MIDCENTURY_PHOTOS, avatar: midcenturyAvatar, photo: midcenturyHero, rowArt: { media: MIDCENTURY_TRACK_ART } },
 }
 
 // Where each seeded photograph keeps its performer, as the `object-position`
