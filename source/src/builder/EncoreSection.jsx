@@ -2144,7 +2144,7 @@ function LimePin({ s, width, height, radius, fill, ink, glyph }) {
 // `pill` is spread onto BookPill. While the menu is open the panel above the hero
 // carries its own X and Book Now, so this bar is hidden, not removed: the hero
 // keeps its geometry.
-// The newer four's pieces of those two bars at header layouts 2 to 4 (plans/sticky-nav.md, phase 3), wherever the fit
+// The newer five's pieces of those two bars at header layouts 2 to 4 (plans/sticky-nav.md, phase 3), wherever the fit
 // returns `mark`: their layout-1 wordmark, link face and Book Now, in canvas px at the frames' x 0.82 (`data.js`'s `OWN_BAR_K`;
 // no cqw, since both bars are query containers of their own). Paperback's wordmark goes without its small line (`mark.tag` is 0).
 const ownU = (v) => `${+(v * 0.82).toFixed(3)}px`
@@ -2197,7 +2197,7 @@ function OwnPill({ s }) {
 // pill leave them (`nav`'s own). On the canvas the links carry no href.
 function DeskBar({ s, bar, pill, glass, label = 'Section links' }) {
   const lime = s.limeTree
-  // The newer four's capsule: the classic one's height, in their own corner.
+  // The newer five's capsule: the classic one's height, in their own corner.
   const own = !!bar.mark
   const corner = own ? (s.paperback ? '19px' : s.btnR) : '30.35px'
   const over = glass ? { position: 'relative' } : null
@@ -2216,7 +2216,7 @@ function DeskBar({ s, bar, pill, glass, label = 'Section links' }) {
           <Wordmark s={s} logo={bar.globe !== 'none'} ghost={bar.globe === 'hidden'} glyph={bar.glyph} color={bar.nameInk}
                     fit={bar.fit} size={lime ? bar.nameSize : undefined} clean={s.grunge && s.v3} />
         )}
-        {/* Retro's rule; the newer four's `rule` is Lattice's number, drawn by its wordmark. */}
+        {/* Retro's rule; the newer five's `rule` is Lattice's number, drawn by its wordmark. */}
         {!own && bar.rule && <span aria-hidden style={{ height: '2px', flex: 'none', width: bar.rule, background: bar.ruleInk }} />}
       </div>
       <span style={row(lime ? '19px' : '18px', { flex: '1 1 0', minWidth: 0, justifyContent: 'flex-end', ...over })}>
@@ -2252,7 +2252,7 @@ function DeskBar({ s, bar, pill, glass, label = 'Section links' }) {
 // spacers, so it is centred between the groups (Retro, `spacers`). A page with
 // nothing to link to draws no capsule; an emptied Listen draws no link.
 function CentredBar({ s, bar, capsule, linkInk, nameInk, listenStyle, name, pill, spacers, gap, pillGap, style, label = 'Section links' }) {
-  // The newer four: their own pieces, the links and Listen in the name's ink (as their layout-1 bars set them), the capsule in
+  // The newer five: their own pieces, the links and Listen in the name's ink (as their layout-1 bars set them), the capsule in
   // their own corner. Their wordmark and pill stand taller than the row, which keeps the burger bar's height: each gives up 6px
   // above and below to it.
   const own = !!bar.mark
@@ -5367,7 +5367,7 @@ function HeaderV2({ s, menu, render }) {
               }} />
             </>
           )}
-          {/* The newer four's desktop bar sets its name and Listen straight on the photograph, in inks chosen for their
+          {/* The newer five's desktop bar sets its name and Listen straight on the photograph, in inks chosen for their
               own ground (Paperback's is near black): the card's head fades from that ground (plans/sticky-nav.md, phase 3). */}
           {s.navBar?.inline && s.navBar.mark && (
             <div aria-hidden style={{
@@ -41802,7 +41802,7 @@ function Footer({ s }) {
  * view-model and the hero bar's own pieces, so each width mirrors that bar:
  * links where it has links, the menu button where it has one. `vm.stuck` is its
  * ground. Layouts 1, 4, 5 and 6 float as a capsule; layouts 2 and 3, and the
- * newer four's layout 1, are a full-width band.
+ * newer five's layout 1, are a full-width band.
  * ------------------------------------------------------------------ */
 const PIN_SHADOW = '0 10px 28px rgba(0,0,0,.24)'
 
@@ -41838,7 +41838,7 @@ function pinCapsuleBox(s) {
   }
 }
 
-// The newer four's layout-1 row on its band: their bars size in cqw of their hero's stage, so each gets a container that
+// The newer five's layout-1 row on its band: their bars size in cqw of their hero's stage, so each gets a container that
 // wide, inset by the published tab's surplus as the stage is. Lattice's bar brings its own and takes the frame's gutter.
 function PinnedOwnRow({ s, menu }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'

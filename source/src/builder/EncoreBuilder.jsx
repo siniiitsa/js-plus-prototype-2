@@ -1355,7 +1355,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' ? undefined : pageW, tagRoom)
   }
   // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of layouts 1 to 4
-  // carries the name and the links again: `navBar`, below the chips, and the newer four's layout-1 fits above (plans/sticky-nav.md).
+  // carries the name and the links again: `navBar`, below the chips, and the newer five's layout-1 fits above (plans/sticky-nav.md).
   // The header's two CTAs point at a section as well: Book Now at wherever the
   // page takes a booking, Listen at wherever it plays something (§4.3a).
   vm.bookTo = firstPresent(CTA_TARGETS.book, navSections)
@@ -1429,8 +1429,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       }
     }
   }
-  // …and the newer four's layout 4 in the same shape (phase 3), on the header's own ground and ink. Their layout 1 takes no
-  // `navBar`: it has the fits of its own above. `classicNavFit` measures these four in their own faces.
+  // …and the newer five's layout 4 in the same shape (phase 3), on the header's own ground and ink. Their layout 1 takes no
+  // `navBar`: it has the fits of its own above. `classicNavFit` measures these five in their own faces.
   const ownBar = ['Lattice', 'Paperback', 'Headliner', 'Backline', 'Midcentury'].includes(T.name)
   if (cat === 'header' && Z.dev === 'desktop' && d === 3 && ownBar) {
     vm.navBar = {
@@ -1441,7 +1441,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       fill: vm.bg, ink: vm.tx, nameInk: vm.tx,
     }
   }
-  // …and all nine at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
+  // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
   if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2)) {
     vm.navBar = centredNavFit({
@@ -1451,8 +1451,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     })
   }
   // The pinned bar's ground where the classic capsule above does not set it (`StuckBar`). Layouts 2 and 3, and the newer
-  // four's layout 1, are a band in the section's own ground over a hairline; Retro's layout 3 sets its name in cream on the
-  // photograph, so its band takes the ink. The newer four's layout 4 is a capsule on their ground, and Retro's layouts 5 and
+  // five's layout 1, are a band in the section's own ground over a hairline; Retro's layout 3 sets its name in cream on the
+  // photograph, so its band takes the ink. The newer five's layout 4 is a capsule on their ground, and Retro's layouts 5 and
   // 6, whose bars are white on the photograph, one on its menu's dark ground.
   if (cat === 'header') {
     if (d === 1 || d === 2 || (d === 0 && ownBar)) {

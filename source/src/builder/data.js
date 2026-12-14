@@ -1501,7 +1501,7 @@ export const minimalNav = (navSections) =>
 
 // The header's navigation mode when the artist has not chosen one: Minimal at layouts 2 and 3, whose frames draw Music / Gigs /
 // About (JP-039, user call, 2026-09-23; Pop's own frames draw it too), and *Follow my sections* everywhere else. The header-nav
-// ticket made it 'sections' everywhere (2026-11-11); the desktop bar's return brought Minimal back, now on all nine templates
+// ticket made it 'sections' everywhere (2026-11-11); the desktop bar's return brought Minimal back, now on all ten templates
 // (plans/sticky-nav.md, phase 2). `d` is the design index, `arch % designCount`. It sets what a bar that draws links prints
 // (`vm.barLinks`) and what the panel's *Menu style* select shows; the menu button's list follows a *stored* value alone
 // (`vm.navLinks`). A stored value always wins.
@@ -4554,8 +4554,8 @@ export const FIELDS = {
   // `aspect` on an image field is only the FALLBACK frame of the photo editor: it opens on the shape of the
   // field's largest photo on the canvas as drawn now (photoAspectOf, EncoreBuilder.jsx), and falls back to this
   // when the layout or device draws none.
-  // The header's `in` is always an object naming all nine templates: they have
-  // different header families (six designs against four in each of the other eight —
+  // The header's `in` is always an object naming all ten templates: they have
+  // different header families (six designs against four in each of the other nine —
   // Grunge's, Editorial's and Pop's rows are each measured over four fitted
   // cards, none a placeholder since each template's layout-4 pass). Pop's was
   // measured in its layout-1 sweep and re-measured in each later header

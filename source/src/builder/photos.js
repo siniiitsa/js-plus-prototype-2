@@ -19,7 +19,7 @@
 // helpers; no React" and is import-free, and ~2 MB of base64 has no business in the
 // file people open to read the palettes.
 //
-// All nine templates have Figma frames of their own, so all nine seed
+// All ten templates have Figma frames of their own, so all ten seed
 // photography: Retro's, Lime's, Grunge's, Editorial's, Pop's, Lattice's, Paperback's, Headliner's, Backline's and Midcentury's shoots.
 
 import hero from './photos/hero.jpg'
