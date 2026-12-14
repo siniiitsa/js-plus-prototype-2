@@ -1,0 +1,638 @@
+# Paperback layout 2 — section-by-section plan
+
+This is the working checklist for fitting **layout 2 of the Paperback template** to its own Figma frames, from the file
+*JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Layout 2 · Paperback Playful · Desktop / Tablet / Mobile —
+Claude Design 26 Nov"**. It runs one unit per session, clearing context between units; git and this file are the memory.
+Written 2026-12-14 from a planning read: `get_metadata` of all three masters (every block and text at every width), a
+screenshot of every desktop block and of both narrow heroes, one `use_figma` walk of all 12 / 12 / 14 blocks (fills,
+explicit modes on every node, padding, top-level children, effects, rotations), one read of every face and image fill,
+and a render of today's placeholder at `theme=6&arch=1` beside them. Nothing in `source/` has been touched.
+
+**This is the first layout-2 pass on any Batch 2 template.** Paperback's layout 1 (`plans/paperback/layout-1.md`, closed
+2026-11-23, then QA rounds 1 and 2) built eleven own-tree blocks (`PaperbackHero` … `PaperbackFooter`); its layouts 2–4
+and setup cards 2–4 are still **placeholders**: Lime's / Pop's layout-N trees (`s.v1` … `s.v3` inside `s.limeTree`) in
+Paperback's tokens. This pass replaces the layout-2 placeholder with the frames. What differs from every pass before it:
+
+1. **The frames draw Lime layout 2's inventory, section for section** (the *Feature spread* page: a side-by-side hero
+   with a face card and a place card, a card-fan media player, the video, song cards, a feature photo, a featured plan,
+   a date table, a travel card, a price-and-form card, a tile-rail carousel), **in Paperback's collage language**:
+   rounded keyline cards with **hard offset shadows** (no blur, ink or pink), tilted cards, ring seals, sparkles and
+   doodles, Caveat script eyebrows, two **squiggle fields** and **five slanted seams**. The compositions are not Lime's
+   in geometry or in copy (the bio is three numbered cards and no prose; the header has four cards where the
+   placeholder has two; the form card carries two photographs). **The placeholder is not a starting point to dress**:
+   it is a reference for which live controls the layout-2 seam already owns.
+2. **Same HTML-to-Figma import as layout 1** (`Container` / `Icon` / `Content` layers, no components). **No section
+   carries a variable mode**: every block's `explicitVariableModes` is empty; the masters carry `2 · Scheme = Scheme 4`,
+   `0 · Device = Desktop / Tablet / Mobile`, `1 · Primitives = Paperback`, and two strays, **`JP Typography = Retro`**
+   and `Color = SDS Dark` (Midcentury's trap: never read a size off a text style; read the node). A few nested nodes
+   carry `Device = Mobile` **inside the desktop master** (bio 1, video 6, pricing 1, calendar 4, map 11, footer 1): a
+   possible size leak, read per section. So a section's seat is read off **its own `fills`** (Headliner's and
+   Midcentury's way), and every ground is one of Paperback's existing schemes (*The tokens*, below).
+3. **The page order is already right.** The frames stack header, bio, media, **video**, repertoire, gallery, pricing,
+   calendar, map, form, testimonials, footer: exactly `PAGE_ORDERS[1]` (`data.js`), so setup card 2 needs no reorder
+   and inserts the video as it does today. **This is the first Batch 2 frame that draws the video.**
+4. **Standing removals were made at layout 2 for every template**, and the frames print them: the header's
+   availability pill, subtitle and place card (header-nav ticket, 2026-11-11: `availability` and `placeBody` were
+   *deleted* from `FIELDS`), media's list label and counter (2026-11-12), the testimonials' kicker (2026-11-12), the
+   map's list label (2026-11-12), the gallery's `View list ✕` (JP-098, by design). Call 2 decides whether Paperback's
+   layout 2 draws them.
+5. **The footer has one design** (`NVAR.footer = 1`), and the layout-2 frame draws **a different footer** from layout
+   1's (no photograph, no guest list; a ring seal, a statement, two link columns, a wave). Call 3.
+6. **Five seams slant**, each drawn by the **lower** section at its head in the upper neighbour's colour, which
+   reverses Paperback layout 1's "straight seams; `above` / `below` read nothing". Call 4.
+7. **What Paperback layout 1 parked for "whoever fits layouts 2–4"** is this pass's to settle at layout 2: the 27 seeds
+   wider than the placeholder cards (7 of them at L2: bio `credit`, calendar `prompt`, form `heading` and `promises[]`,
+   map `routeCta` and `venueLabel`, …: `layout-1.md`, *Conventions session 12* and *Open calls*), Pop's and Lime's
+   colours where Paperback had no seat, and the header portrait addendum (2026-12-10: 144 / 144 / 140 at layouts 2 and
+   3 — **the layout-2 frame draws no portrait**, so the frame supersedes it at layout 2). **Every Paperback `in` row,
+   cap and `INLINE_OFF` / `PHOTO_OFF` row at design 1 was measured on the placeholder cards** and is redone by the
+   section that replaces its card.
+8. **The cross-cutting tickets apply at layout 2 too**: the sticky nav (the desktop bar from the frame, replacing
+   `OWN_BAR.Paperback` at layout 2 only, and the pinned bar), the keyboard focus rings (`notes/nav.md` *Keyboard*,
+   `notes/form.md`, `notes/repertoire.md`), the header-fit rule, and the wide-header check at a 1920 window.
+
+**Read first, every session:** [`CLAUDE.md`](../../CLAUDE.md), then this file, then
+- [`layout-1.md`](./layout-1.md) — *Session 0*, *Paperback's decorative language*, *Per-session procedure*, *Session
+  12*, *The end-of-pass sweep*, its **Conventions → Settled in session 0** and the section's *Settled* bullet, and
+  *Open calls*; then [`qa-fixes.md`](./qa-fixes.md) and [`qa-round-2.md`](./qa-round-2.md) for what QA made the frames'
+  copy into (the key a section reuses).
+- [`../midcentury/layout-1.md`](../midcentury/layout-1.md) — the latest whole shape (call 1 A, frame copy as seeded
+  fields from the start; *The frame's copy, mapped*; *Session 12 — the record*; *The sweep — the record*).
+- [`../CONVENTIONS.md`](../CONVENTIONS.md), groups **A, B, F, G** and **J** (and H's first row: a seat read off the
+  bound names and fills when no section carries a mode).
+- For the layout-2 seam a section hands over: the section's *Settled* bullets in [`../lime/layout-2.md`](../lime/layout-2.md)
+  and its entries in [`../lime/layout-2-qa-fixes.md`](../lime/layout-2-qa-fixes.md),
+  [`../grunge/layout-2-qa-fixes.md`](../grunge/layout-2-qa-fixes.md) and
+  [`../editorial/layout-2-qa-fixes.md`](../editorial/layout-2-qa-fixes.md) (JP-036 … JP-042, JP-059 · JP-060, JP-092 …
+  JP-100), which moved those blocks.
+- `notes/templates.md` (*Paperback*), the section's `notes/<section>.md`, and for the header session
+  `plans/sticky-nav.md`, `plans/header-nav.md`, `plans/header-fit.md` and `plans/header-wide-photo.md`; for the video
+  session `notes/video.md` and `plans/video.md`.
+
+Then the memory notes `figma-frame-reading`, `verifying-the-published-tab`, `browser-tool-choice`, `load-figma-fonts`,
+`digest-two-servers`, `ask-question-option-cap`, `fetch-before-ticket-work` and `handoff-prompt-on-finishing`.
+`SPEC.md` lives in git history: `git show 8fa8ff4:SPEC.md`.
+
+Branch: **`paperback-layout-2`**, forked from `origin/main` (`779166e`, after PR #115; fetch first). Commit or push only
+when the user asks (CLAUDE.md); each session's prompt says whether to commit.
+
+## What the pass must deliver
+
+1. **Every layout-2 section looks as close to its Figma frame as possible** under Paperback, at 1440 (× 0.82 onto the
+   1180 canvas), 768 and 390.
+2. **Every section works in the published tab** — every control CLAUDE.md lists under *`s.live` is false everywhere
+   except the published tab* that the layout-2 seam owns (the fan, the video's stage and rows, the repertoire's search,
+   chips and pager, the gallery's pick, pricing's chip row and Book pill, the calendar's slots, the map's pager and
+   zoom, the form's boxes, chips and submit, the carousel's tile rail, the footer's links and pill), plus the burger,
+   the pinned bar and the keyboard rings.
+3. **Setup card 2 is a fitted Paperback page** (cards 3 and 4 stay placeholders). Card 1 and the template card do not
+   move.
+4. **Nothing else moves.** Themes 0–5 and 7–9 digest to zero rows at every category, layout and width; **Paperback at
+   `arch=0`, `2` and `3` digests to zero rows too** (layout 1 and the two other placeholders), except where a section
+   states a shared change (the footer, call 3; a seed resolver shared with layout 1).
+
+## The Figma source
+
+File `ORILFywSzuadscu6RzskCW` (*JustPay — Batch 2*), `Page 1`, beside the earlier Batch 2 frames. The Figma tools need
+`create_session` first.
+
+| Canvas | Frame | Node | Size | Blocks under |
+|---|---|---|---|---|
+| Desktop | Layout 2 · Paperback Playful · Desktop — Claude Design 26 Nov | `208:63530` | 1440 × 10169.3 | `208:63532` (two single-child `Container`s down) |
+| Tablet | … · Tablet — … | `208:8360` | 768 × 11620.7 | `208:8361` |
+| Mobile | … · Mobile — … | `208:12408` | 390 × 10567.2 | `208:12409` |
+
+- Desktop: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-63530&m=dev>
+- Tablet: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-8360&m=dev>
+- Mobile: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-12408&m=dev>
+
+**`get_metadata` on a whole master overflows (137–168 K characters) and is saved to a file**: `jq -r '.[].text'` it to an
+XML file, then walk the blocks with a small `python3 -I` script (descend single-child containers to the block list;
+`text` nodes' `name` is their string). Better: `get_metadata` per block node. **Screenshot per block** (`maxDimension`
+1440 at desktop) and `curl` the short-lived URL in the next call. Two wrappers: the form is a `Container:margin`
+(`208:64456` → inner `208:64457`; tablet `208:9231` → `208:9232`; mobile `208:13168` → `208:13169`); measure the inner
+node. **The 390 media is three blocks** (head, fan + bar, list) and the 768 media one `Frame 11` holding three.
+
+## The sections
+
+Session 0 first, then twelve sections in the page's order, then session 13 (the proofs) and the sweep. Heights are the
+blocks' own. **Expect an own tree for every section** (call 1); the composition column is the planning read of the
+pictures, to be re-measured.
+
+| # | Cat | Desktop node | Size | Tablet node | Size | Mobile node | Size | Composition (from the pictures) · today's placeholder | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | *foundation* | `208:63530` | — | `208:8360` | — | `208:12408` | — | `SCHEMES_OF.Paperback[1]`, the gate and naming (call 1), the seam colour (call 4), the footer mechanism (call 3), new art, photography (call 5) | |
+| 1 | `header` | `208:63533` | 1440 × 972 | `208:8362` | 768 × 1080 | `208:12410` | 390 × 888 | **White, under a full-bleed pink squiggle field** (one vector, 1748 × 1165 at desktop, faded to white at the foot by a linear-gradient layer). **Bar**: `Kai Mercer` wordmark, five inline links, a **yellow `Book now ↗` pill** with a 0/4 ink offset; 768 three links; **390 the wordmark and an outlined `Menu` pill, no Book now**. Then three columns of 24-radius cards: an **indigo name card** (a yellow sparkle, a cyan `● Available for bookings` pill, the name in white at display size in two lines, the line `Selector. House, soul, disco. …`, a pink `Enquire about a date ↗`); the **photograph** in a 2 px ink keyline card with a yellow **`MOST BOOKED` ring seal** (−12°); a column of a **yellow card** (`hello!` in pink Caveat, `The face of the act`, `Same person you'll meet on the night. …`) over a **cyan card** (a speaker doodle, `Manchester, UK`, `Available across the UK · 120 mi standard travel radius.`). 768 and 390: the name card full width over the photo and the two-card column; no seal narrow · *placeholder*: Lime's `HeaderV1` *Side by side* (photo, name, Enquire pill, a face card with a portrait), `OWN_BAR`'s capsule bar | |
+| 2 | `bio` | `208:63621` | 1440 × 856 | `208:8413` | 768 × 1229 | `208:12450` | 390 × 918 | **White.** A large **tilted photograph** in a white keyline card (the page's one soft shadow, 0/12 r28); right: a curved arrow doodle, a pink sparkle, **`One DJ, three kinds of night.`**, **three tilted numbered cards** (cyan / blush / yellow, an ink number disc, `Weddings` / `Clubs` / `Private`, a line at the foot, 0/4 ink offset), a pink **`See pricing ↗`**, a vinyl doodle · *placeholder*: Lime's bio L2 *Feature card* (prose, tag chips, credit line, Book Now, portrait card) — **none of its copy is in the frame** | |
+| 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | |
+| 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | |
+| 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | |
+| 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | |
+| 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | |
+| 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | |
+| 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | |
+| 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | |
+| 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | |
+| 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | |
+| — | — | — | — | — | — | — | — | **Session 13: the proofs** at layout 2 (*Session 13*, below) | |
+| — | — | — | — | — | — | — | — | **The sweep** | |
+
+**The ground sequence**, read off each block's own `fills` at all three widths (identical at every width): white
+(header) · white (bio) · **lilac `#9982DE`** (media) · white (video) · **pink `#F8158F`** (repertoire) · white (gallery)
+· **indigo `#3B308F`** (pricing) · white (calendar) · **pink** (map) · **pink** (form, under a yellow card) · **yellow
+`#FAED8F`** (testimonials) · **indigo** (footer). **The five slanted seams** are `Icon` children at `(0, −1)` of the
+**lower** block, **1440 × 56 / 768 × 31 / 390 × 19**: at the heads of the media (`208:63815` · `208:8590` · `208:12495`),
+the video (`208:63918` · `208:8692` · `208:12700`), the repertoire (`208:64080` · `208:8854` · `208:12836`), the gallery
+(`208:64118` · `208:8892` · `208:12857`) and pricing (`208:64229` · `208:9002` · `208:12967`); the block's content starts
+under it (the media pads 49 / the video 60 at 1440). **The calendar, map, form, testimonials and footer meet their
+neighbours straight.** The hero fades its squiggle into white at its foot; the footer ends in a lilac wave.
+
+## The tokens read at planning time
+
+- **Seats** (call 1 of session 0 writes them as `SCHEMES_OF.Paperback[1]`; rows 0, 2 and 3 do not move): **every ground
+  is an existing Paperback scheme** (`THEMES[6]`), so no new scheme is predicted: white **2** (header, bio, video,
+  gallery, calendar), lilac **6** (media), pink **5** (repertoire, map, form), indigo **3** (pricing; the footer, which
+  is row 0's 3 already and is read off `page`), and the theme's own yellow **1** (testimonials: no entry). **Predicted
+  row:** `1: { header: 2, bio: 2, media: 6, video: 2, repertoire: 5, gallery: 2, pricing: 3, calendar: 2, map: 5,
+  form: 5, footer: 3 }`. Confirm each ink against the scheme (the pink band's heads are ink, the indigo's white) and
+  read the nested cards' grounds (indigo name card, yellow and cyan cards, blush tiles, the form's yellow card, the
+  map's yellow card) as `s.onScheme[n]` or named literals.
+- **Faces**: the frames set **Bricolage Grotesque ExtraBold** (88 runs at 1440), **Figtree Bold / SemiBold** (253 / 35),
+  **Caveat Bold** (7: the script eyebrows and `hello!`) — Paperback's own three, already loaded — **and Inter**
+  (Bold 13, Regular 24, Extra Bold 4), which no Paperback site sets yet; Inter is already in the font link (400–800).
+  The section that meets Inter decides whether it is the frame's intent (a player's chrome, a seal's ring) or a leak.
+- **Effects** (no blur anywhere but one): **hard offset drop shadows** — `0/4` ink under every pill and button,
+  **`8/8` (1440) · `7/7` or `6/6` (768) · `5/5` or `6/6` (390)** ink or pink under cards and rows, `5/5` ink under the
+  repertoire's rows; the bio photograph's soft `0/12 r28` (`0/10 r24` at 768, `0/8 r20` at 390). **No grain, no tape**
+  (layout 1's tape is absent from this page: confirm per section).
+- **Rotations**: tilted cards and the seals' ring letters (header 24 nodes, bio 6, repertoire 13, pricing 25, form 27,
+  testimonials 26, footer 27, map 8 at 1440). CSS-clockwise is Figma's negative (`figma-frame-reading`). **The narrow
+  masters drop most seals**: rotated nodes fall to 1 / 1 in the header (768 / 390), 2 / 2 in the form and 1 / 1 in
+  the testimonials, while pricing (25 / 25) and the footer (27 / 27) keep theirs; the bio's tilts go 6 → 4 → 1, the
+  repertoire's 13 → 13 → 12, the map's 8 → 8 → 8.
+- **Photography**: **20 distinct image fills at 1440, 18 at 768, 13 at 390, re-encoded per width** (no hash repeats
+  across widths), so they cannot be matched to the existing `paperback-*.jpg` seeds by hash: by eye (call 5).
+- **Radii** (to confirm): cards 24, the form's yellow card ~40, pills 999, tiles 18–24; strokes 2 px ink.
+
+## The decisions this plan hands over
+
+Each is settled by the user at the head of the session that needs it, with the plan's recommendation as the default,
+and written back here as *settled: …*. (`AskUserQuestion` takes four options a question and four questions a call:
+split by lever.) **Session 0 opens on calls 1–4 in one `AskUserQuestion`; call 5 at its step; the section calls (6)
+at their sections.**
+
+### 1. Own trees at layout 2, or dress Lime's layout-2 blocks?  *(session 0)*
+
+- **A (recommended): an own tree per section, `Paperback<Cat>2`** (`PaperbackHero2`, `PaperbackBio2`, …,
+  `PaperbackFooter2` if call 3 takes A or B), each standing on **`s.v1 && s.paperback`** *after* the layout-2 seam's
+  hooks (the hero, bio and footer at the head, as layout 1's), handed that seam's live state in `g`, so the published
+  controls stay the shared seam's and only the picture is Paperback's. The **stage pattern** (`PAPER2_<CAT>` tables of
+  the frame's numbers, `containerType: inline-size`, `u(v)` in `cqw`, the frame's numbers at all three widths, insets
+  in a child, `vm.pad = '0px <surplus>'` through a `paperback && d === 1` arm); layout 1's `paperbackArt.jsx`,
+  `PaperbackPill`, `PAPER_WHITE`, `bricolageEms` and the seals reused. Why: the frames differ from Lime's blocks in
+  copy and geometry everywhere; a delta inside a Lime layout-2 block risks moving Lime's, Grunge's, Editorial's and
+  Pop's layout-2 pages; and every Batch 2 section so far came back own-tree.
+- **B: widen Lime's `s.v1 && s.limeTree` blocks** with `s.paperback` deltas (Grunge's, Editorial's and Pop's way):
+  less new code, but each edit is inside four templates' pages and cannot use the stage pattern.
+- **C: per section** (each session chooses, default A).
+
+### 2. The frame's copy: drawn as seeded fields from the start?  *(session 0)*
+
+Every Batch 2 layout-1 pass that took "the standing removals hold" was reopened by QA, ending at one rule (Midcentury
+took it from the start, call 1 A): **a frame text is a seeded, uncased field, not drawn when emptied; a number that
+changes is computed; a resting state (a cued track, a lit tab, a sold-out gig) acts only on seeded content.** At layout
+2 the rule reverses **for Paperback's layout 2 alone** the removals listed in the head (item 4): the deleted
+`availability` / `placeBody` come back as Paperback-only rows (`in: { Paperback: [1], '*': [] }`), and the 2026-11-12
+labels likewise.
+
+- **A (recommended): the post-QA rule from the start**, at Paperback layout 2 alone, every text in *The frame's copy,
+  mapped* drawn through the key named there, with **QA's settled bar exceptions** (one nav link a section where the
+  links fit, the menu button on the right, **Book now kept at 390** although the 390 frame draws none, `Shows` for the
+  map's link).
+- **B: the standing removals first**; QA reopens what it reports.
+- **C: by item** (the user names them).
+
+### 3. The footer on a layout-2 page  *(session 0)*
+
+The footer has one design (`NVAR.footer = 1`), and its seat is already read off `page` (the header's design). `in`,
+caps, `INLINE_OFF`, `inlineDesign`, `fieldShown` and the probes all key on the **design**; the layout picker's
+thumbnails and the harness pass no `page`.
+
+- **A (recommended): a second footer design for Paperback alone.** `designCount('footer', 'Paperback')` is 2
+  (`designCount` already takes the template, for the header), so `in` rows `Paperback: [1]`, caps, the ledgers
+  (`Paperback.1.footer.*`) and the probes work unchanged, and the footer's layout picker offers Paperback two named
+  rows (call them by the frames: e.g. *Guest list* / *Statement*). **Fold card 3 → 0 and card 4 → 0**: `designOf` /
+  `pageLayout` must map setup card *i* to footer design 1 only when *i* is 1 (`i % 2` would give card 4 the layout-2
+  footer). The layout-2 footer draws no guest list, so its four fields hide there by `in`.
+- **B: page-bound** — `PaperbackFooter` draws the layout-2 frame when `page === 1`; every design-keyed reader of the
+  footer (`fieldShown`, `inlineDesign`, caps, the ledgers, both probes, `reach.mjs`) learns the page for Paperback. No
+  picker change, more plumbing, and a caller with no `page` (thumbnails, harness) shows layout 1's.
+- **C: layout 1's footer on every page** (the other templates' layout-2 passes' call). Cheapest; not the frame.
+
+### 4. The slanted seams and the neighbour  *(session 0)*
+
+Each wedge is drawn by the lower section in the upper neighbour's ground. A user can move or delete a section, a page
+can mix layouts, and the published page drops an unplayable video (then the media meets the repertoire, lilac over
+pink).
+
+- **A (recommended): read the neighbour.** `sectionVm` takes `above`, but only as a **category** (the canvas and
+  `PublishedPage` pass `arr[i − 1]?.cat`), and a section's ground depends on its design too (a page can mix layouts),
+  so the category alone cannot give the colour. Session 0 therefore **adds a second neighbour input** at the two
+  callers that hold the page's array: the neighbour's design (e.g. `aboveArch`), or the colour itself resolved there
+  through `SCHEMES_OF` and `pageGroundOf` (the cleaner of the two is session 0's to find). `sectionVm` folds it,
+  for Paperback's layout 2, into **`vm.seamAbove`**. Each of the five sections draws its frame's wedge in that colour,
+  and **no wedge when the colour equals its own ground**. With no neighbour input (the layout picker's thumbnails, the
+  setup cards, the harness without `&above=`), **the frame's own neighbour colour**. Note it in CLAUDE.md beside
+  `above` / `below` (a fifth input, and a third reader of the neighbour).
+- **B: the frame's colours, fixed** (white / lilac / white / pink / white), whatever stands above.
+- **C: no wedge** (straight seams, as layout 1).
+
+### 5. Photography  *(session 0's step)*
+
+Twenty pictures at 1440 (the hero, the bio, three fan cards, the video's stage, avatar and four thumbnails, the
+gallery's feature and four tiles, the form's two photographs and avatar, …), of the same performer as layout 1's shoot.
+**A (recommended): reuse an existing `paperback-*.jpg` where the frame's picture is the same photograph** (matched by
+eye on a 1× export), **add the rest** as `paperback2-*.jpg` at layout 1's settings (1152 px, q50; layout 1's eleven
+were 959,840 bytes), budgeting the set before adding it and saying what the build grew by (the root `index.html` is
+17,103,889 bytes). `photos.js` (the only module that imports `src/builder/photos/`) already seeds by design:
+`SEEDS.<T>.layouts[design][cat]` wins over `photos[cat]` and `avatars[design]` over `avatar` (`defaultImage`; Retro's
+and Lime's layout-3 bio use it). **Session 0 checks what it does not cover** before relying on it: the list slots
+(`photos` arrays for the gallery's tiles and the media's fan), `rowArt` (the media's per-track art and the video's
+thumbnails), the form's `photo`, and a slot layout 2 draws that layout 1 has no key for (the form's two photographs,
+call 6). Any of those that needs a design-keyed seed is a mechanism to build and digest (themes 0–9 at every other
+design unmoved), not a row. `FOCUS` rows where a crop needs one. **B:** every layout-2 picture new. **C:** layout 1's
+eleven only, re-cropped.
+
+### 6. Section calls  *(asked at their sections, with these recommendations)*
+
+- **Header (1): the bar.** The frame's shape (wordmark, inline links, a yellow `Book now ↗`) replaces `OWN_BAR.Paperback`
+  **at layout 2 only** (layouts 3–4 keep it); the menu button is the frame's outlined **`Menu` pill** (a text button,
+  still `aria`-named, on the right) rather than a burger glyph; a fit function (`paperbackNavFit`'s shape) decides when
+  the links give way; the pinned bar gets a layout-2 arm. **Today's design-1 `navMode` default is *Minimal***, so the
+  desktop bar is the sticky-nav ticket's Music / Gigs / About capsule with Listen: Paperback's design 1 defaults to
+  *Follow my sections* (Minimal stays pickable, as at layout 1). **The wide check**: the squiggle field past 1440 (mirror,
+  extend or centre) at a 1920 window.
+- **Bio (2): the three cards.** No bio field holds them. **Recommended:** a Paperback-only repeater `kinds` (title +
+  line, three rows seeded `Weddings` / `Clubs` / `Private` with the frame's lines; `INLINE_ROWS`, `blankRow`, a seed
+  resolver shared by `sectionVm` and `EditPanel`, `notes/list-editors.md`), the heading on the bio's `heading` key
+  seeded `One DJ, three kinds of night.`, and **`See pricing`** as the bio's `cta` linking to the pricing section (else
+  the form). The bio's prose and chips are not drawn at Paperback layout 2 (the frame prints none) and say so in the
+  panel's hint. *Alternative:* the cards derived from pricing's tiers (their names and blurbs differ from the frame's).
+- **Video (4): copy no API gives.** `22.7K followers · 8.1K views`, `25K views · 4 weeks ago`, the rows' `03:50`:
+  the video's `avatar`, `description`, `followCta` and `duration` fields were **deleted on 2026-10-28**
+  (`plans/video.md`), so drawing them reverses that for Paperback's layout 2. **Recommended:** seeded, editable lines
+  (a stage line field and a `meta` column on the rows), uncased, dropped when emptied; `Follow` a link field (the
+  channel), `View all ›` (`allCta`) a link to the channel. *Alternative:* not drawn.
+- **Repertoire (5): `★ Most requested` and `+`.** **Recommended:** the pill a seeded label on the first song drawn
+  (`mostLabel`, dropped when emptied), and the `+` drawn as a picture (no request feature exists; a live control would
+  need one). *Alternative:* a per-song flag column.
+- **Gallery (6): `View list ✕` / `Gallery ✕`.** JP-098 left it undrawn by design on the other templates.
+  **Recommended:** drawn as the frame's label, linking to the gallery's source list (or inert on the canvas), `MTV` and
+  `“Mood Swing”` the caption fields; the four tiles are the next four photos.
+- **Pricing (7): one plan and two chips.** The frame shows one plan and two attribute chips, where the layout-2 seam's
+  chip row picks the plan. **Recommended:** keep the seam's plan-picking row, dressed as the frame's chips, only when
+  more than one tier is filled, and draw `↻ Per event` / `⚡ Custom brief` as the featured tier's tags; the trophy
+  doodle and the `MOST BOOKED` seal on the featured tier; `All-day · 8 — 12 hrs` a tier column (`length`).
+- **Calendar (8): the tabs.** **Recommended:** `Available dates · Packages · Enquire` as links to the calendar, pricing
+  and form anchors (dropped where the section is not on the page), seeded labels; `Book Kai®` the calendar's kicker.
+- **Map (9): the card is art or the real map.** **Recommended: art**, drawn from the frame's vectors (Lattice's,
+  Paperback layout 1's, Headliner's call: no `RealMap`, no tiles, no Photon request from the canvas), the rings scaled
+  to `vm.mapMiles` with computed labels, `+` / `–` driving the seam's zoom over the art; `UK · 8 pins · 120 mi radius`
+  computed (pins = gigs drawn, the radius `vm.mapMiles`); `In transit` / `● Confirmed` / `Updated 2m ago` seeded labels
+  (dropped when emptied), never a clock.
+- **Form (10): the two photographs and the card's price and stars.** **Recommended:** two Paperback-only image slots on
+  the form at layout 2 (`PHOTO_OFF`-free, probed), the price from the featured tier (`£1,200` `from / event`), the stars
+  and `42 bookings` from seeded fields (or the testimonials' rating); the ring seal's words a field.
+- **Footer (12)**: under call 3, the seal's words, the statement and the two columns read the footer's existing keys
+  where they hold (the agent's map below), the wave is art.
+
+## The frame's copy, mapped
+
+Read 2026-12-14 by a **delegated read** (a subagent imported `data.js` in node and resolved `fieldReach` / `fieldSeed`
+for Paperback at design 1, the footer at design 0, against every text of the three masters); four `in` rows were
+re-checked here by import and match (`bio.heading` `[0,2,3]`, `header.subtitle` `{ Retro: [4], Headliner: [0], '*': [] }`,
+`map.status` `[2]`, `footer.statement` `{ Paperback: [], Midcentury: [], '*': [0] }`). **Each section re-checks its own
+rows** before it builds on them. **Reach**: does the key reach Paperback's layout 2 today.
+**Seed**: is its seed, resolved at design 1, the frame's string (*case* = only the case differs; *rests* = the key
+reaches, but the canvas rests on another row than the frame shows). Under call 2 A every row is drawn through the key in
+the last column: an existing key gains Paperback's design 1, or a design-1 seed through the resolvers `sectionVm`
+**and** `fieldSeed` both read (layout 1's way: `cta1Seed`, `kickerSeed`); a deleted key returns as a Paperback-only row;
+a *new* key is a suggestion the section may rename. **An array `in` that gains Paperback's design 1 becomes an object**
+(`{ Paperback: [...], '*': <the old array> }`), so no other template moves; the same for a key Paperback's layout 2
+stops reading. Line numbers drift, so none are given.
+
+**Three frame strings outrun today's design-1 caps** (measured on the placeholder cards): the calendar's heading (37
+characters against 14), the video's title `Late Lights — music video` (25 against 20) and a track title
+`Late Lights (Original Mix)` (26 against 17). Each section re-measures its caps on its own tree (procedure, step 5),
+and every seed must fit.
+
+**1. Header**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `Kai Mercer` (wordmark; name card) | `title` | yes · the name | as is; the card's name fitted by `bricolageEms` |
+| `About · Tracks · Media · Shows · Pricing` | derived (`themedNavLabel`); `navMode` | the design-1 default is *Minimal*, so today's desktop bar is the sticky-nav ticket's Music / Gigs / About capsule with Listen | the frame's bar (call 6, header): *Follow my sections* by default at Paperback design 1, one link a section; `Tracks` where today's label is `Top Tracks` (a design-1 label, or keep it: the section's call) |
+| `Book now ↗` | `cta1` | yes · *case* (`cta1Seed` gives `Book now` at design 0 alone) | widen `cta1Seed` to design 1 |
+| `● Available for bookings` | — (`availability` deleted by the header-nav ticket) | — | restore `availability`, `in: { Paperback: [1], '*': [] }` |
+| `Selector. House, soul, disco. …` | `subtitle` | **no** (`Retro: [4], Headliner: [0], '*': []`) · no | add `Paperback: [1]` and the frame's seed |
+| `Enquire about a date ↗` | `heroCta` | yes · yes | as is |
+| `hello!` (script) | — (`bookingNote` is layout 1's script note, `Booking 2026`) | — | `bookingNote` at `Paperback: [0, 1]` with a design-1 seed, or a new key |
+| `The face of the act` / `Same person you'll meet …` | `faceTitle` / `faceBody` | yes · yes | as is |
+| `Manchester, UK` (place card) | `location` (shared) | **no** (Paperback `[0]`) · yes | add `[1]` |
+| `Available across the UK · 120 mi standard travel radius.` | — (`placeBody` deleted) | — | restore `placeBody`, Paperback-only (whether `120 mi` follows the map's radius: the section's call) |
+| `MOST BOOKED` ring | `badgeText` / `badgeMode` | **no** (Paperback `[0, 3]`) · at design 1 it would print the name | add `[1]`, seeded with the ring's words (Headliner's `26` precedent, JP-212) |
+
+**2. Bio**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `One DJ, three kinds of night.` | `heading` | **no** (`[0, 2, 3]`) · no (`Reads the room.`) | add Paperback's `[1]`, design-1 seed |
+| the three numbered cards | — (the bio has no repeater) | — | call 6 (bio) |
+| `See pricing ↗` | `cta` | yes · no (`Book Now`; `Full bio` is design 0's) | design-1 seed, linking to pricing |
+| the tilted photograph | `image` | yes | as is (call 5) |
+
+**3. Media**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `✦ top tracks` | `eyebrow` | **no** (Paperback `[0]`) · *case* (`Top tracks`) | add `[1]`, design-1 seed (the `✦` is markup) |
+| `Five worth your ear` | `heading` | yes · near (the seed ends in a full stop) | design-1 seed |
+| `● Featured` | `chipLabel` | yes · yes | as is |
+| `Slow Burn (Edit)` (the bar) | the cued row's `tracks.title` | yes · *rests* (`mediaCue` acts at design 0 alone; layout 2 plays `Late Lights`) | widen `mediaCue` to design 1, seeded content only (which row the frame cues: section 3 reads it) |
+| `Kai Mercer · Single` | derived (the byline) | — | as is |
+| `1:38 / 4:55` | the canvas literal `NOW_PLAYING` (`02:28 / 04:22`) | — | the section's call (a picture on the canvas; the real time live) |
+| `✦ ● popular` | — (`listLabel` removed 2026-11-12) | — | restore `listLabel`, Paperback-only |
+| `Top tracks` (the list's heading) | — | — | new key (e.g. `listHeading`) |
+| `5 featured / 5 max` | — (`countLabel` reads layout 1 alone; `totalLabel` deleted) | — | `countLabel` at `[0, 1]` with a design-1 seed, `totalLabel` restored; the numbers are the tracks drawn |
+| rows: `01`, title, sub, `5:42` | number derived; `tracks.title` / `sub`; **no duration column** (the time lives only in the seed tuple) | yes | a duration column, or not drawn (the section's call) |
+
+**4. Video**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `Late Lights — music video` (stage) | the playing row's `videos.title` | yes · no (`Manchester at 3am`) | design-1 seeds, if the re-measured cap allows (25 > 20) |
+| `Kai Mercer ✔︎ · 22.7K followers · 8.1K views` | `videos.desc`, else the channel name | yes · no (`Hidden Sessions · April 2026`) | call 6 (video) |
+| `Follow ↗`; the rows' `25K views · 4 weeks ago` and `03:50` | — (`avatar`, `description`, `followCta` and `duration` deleted 2026-10-28) | — | call 6 (video) |
+| `Top music video` | a literal in `EncoreSection` | — | a field (e.g. `listHeading`), seeded |
+| `View all ›` | `allCta` | yes · *case* (`View All ›`) | design-1 seed |
+| row titles | `videos.title` | yes | as is |
+| player `02:05` / `03:57` / `HD ⛶` | — | — | a picture on the canvas (the published stage is YouTube's own player) |
+
+**5. Repertoire**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `Repertoire` | `heading` | yes · no (the count, `12 songs`) | design-1 seed |
+| `240 songs · requests welcome` | — (layout 1's `ringText` is the nearest) | — | new key (e.g. `sub`); the number seeded or counted (the section's call) |
+| chips `Wedding` · `Festival` · `Club` | derived from `songs.tags` | yes | as is (check the seed tags give these three) |
+| search placeholder | a literal | — | the frame's words if they differ |
+| rows: number, title, artist | derived; `songs.title` / `artist` | yes · yes | as is |
+| `★ Most requested` (`★ Top` at 768); `+` | — (no flag column) | — | call 6 (repertoire) |
+| pager | markup | — | as is |
+
+**6. Gallery**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `“Mood Swing”` | the caption pill's first line, `heading` | yes · no (`See us in action`) | design-1 seed (whether the quotes are typed or markup: the section's call) |
+| `MTV` | — (the pill's other line is the artist's name today) | — | new key, or `kicker` at `[0, 1, 3]` |
+| `Featured reel` | — | — | new key |
+| `View list ✕` (1440, 768) / `Gallery ✕` (390) | dropped as a dead control; at 768 the head row prints `railLabel` (`Gallery`); 390 draws no head row | 768 alone | call 6 (gallery) |
+
+**7. Pricing**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `✦ pricing` | — (`eyebrow` is Paperback `[0]`; layout 2's `[ PRICING ]` eyebrow removed 2026-11-12) | — | `eyebrow` at `[0, 1]`, design-1 seed |
+| `Personalised plans & pricing` | `heading` | yes · no | design-1 seed |
+| the quote; `★★★★★ 32 reviews · 4.9` | `quote`; `reviews` / `rating` (the stars while `rating` is filled) | yes · yes | as is |
+| `↻ Per event` · `⚡ Custom brief`; `All-day · 8 — 12 hrs` | — (layout 2's chips are the package names; no tier column holds the hours) | — | call 6 (pricing) |
+| `The Wedding Set`, blurb, `£1,200`, features | `tiers.name` / `blurb` / `price` / `feats` | yes · *rests* (chip 0 is `The House Party`, `£450`; the blurb differs; one feature matches) | rest on the frame's tier (`tierRest` at design 1, seeded content only); design-1 tier seeds: the section's call (the tiers are shared with layout 1) |
+| `/event` | `unit` | yes · yes | as is |
+| `MOST BOOKED` ring | `badgeRing` | **no** (Paperback `[0]`) · yes | add `[1]` |
+| `Enquire about this set ↗` | `cta` | yes · no (`Enquire about a date`) | design-1 seed |
+
+**8. Calendar**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `Book Kai®` | — | — | call 6 (calendar): it carries the artist's first name, so a literal seed would go stale |
+| `● Available dates · Packages · Enquire` | — | — | call 6 (calendar) |
+| `Find a date that works for your event` | `heading` | yes (`[1, 2, 3]`) · no (`Availability`); 37 characters against a cap of 14 | design-1 seed; cap re-measured |
+| `Date ↓` / `Availability ↓` | `dateLabel` / `availLabel` | yes · yes | as is |
+| `JUN 12` / `Thursday` (`Thu` at 390) | derived from `slots.date` / `after` | — | as is (the 390 short weekday: the section's) |
+| `Evening` | `slots.kind` | yes · yes | as is |
+| `From` over `£1,200` | one `slots.price` string, `From £1,200` | yes · yes | split for drawing in `sectionVm` (a leading `From` set small; 390 drops it) |
+
+**9. Map**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `✦ travel radius` | `kicker` | yes · *case* (`Travel radius`) | design-1 seed |
+| `Venue distance` | `heading` | yes · no (the town) | design-1 seed |
+| `● Confirmed` | — (the chip prints the featured gig's date and time) | — | new key, seeded |
+| `Based in` / `Willing to travel to` | `homeLabel` / `venueLabel` | yes · yes | as is |
+| `Manchester, UK` | derived from `place` (`mapBaseStat`; its comment and hint calling it the header's Location are stale) | — | as is; fix the hint |
+| `Lake District` | the featured gig's `gigs.city` (the canvas features the page's first gig) | — | as is; the seeds the section's call |
+| stat labels; `~2 hrs` / `£1,200` | `radiusLabel` / `travelTimeLabel` / `feeLabel`; `travelTime` / `fee` | yes · yes | as is |
+| `100 mi` | `mapRadiusText` off `miles`: prints `120 mi` | — | computed (the frame's foot and hero say 120) |
+| `Venue link ↗` / `Get directions ↗` | `venueCta` / `routeCta` | yes · *case* | design-1 seeds |
+| `Other upcoming · 4` | — (`listLabel` reads layout 1 alone since 2026-11-12) | — | `listLabel` at `[0, 1]` with a design-1 seed; the `· N` markup |
+| gig rows: date tile, venue `↗`, `Manchester · 22:00` | `gigs.*` (the `↗` while `gigs.link` is set) | yes | as is |
+| a row's `In transit` | — (no status column) | — | call 6 (map) |
+| `● In transit` / `Updated 2m ago` / `Expand view ↗` | `status` / `updated` / `expand` | `status` **no** (`[2]`, user call 2026-10-14); the others yes · yes | `status` gains Paperback's `[1]` |
+| `Private wedding` / `Lake District National Park` | — | — | the featured gig's venue and place, or seeded labels (the section's call) |
+| `UK · 8 pins · 120 mi radius` | the foot prints `terms · N pins` | — | computed (call 6, map) |
+
+**10. Form**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `✦ book the act` | — (`available` is layout 3's eyebrow) | — | new key, or `available` at `[1, 2]` with a design-1 seed |
+| `Let's make your night unforgettable` | `heading` | yes · near (a break and a full stop) | design-1 seed |
+| the three promises | `promises` | yes · yes | as is |
+| `Kai Mercer` / `DJ · Live band` | the name; `kicker` through `IDENTITY_READS` | yes · the page's `DJ · Live act` | keep the page's act type (one shared key, one seed) |
+| `£1,200` / `from / event` / `★★★★★ 42 bookings` | `price` / `priceUnit` / `bookings` | yes · yes | as is |
+| `Event date` / `Event type` / `Your email` | `fields.label` | yes · yes | as is |
+| `dd / mm / yyyy` / `Wedding…` / `you@email.com` | `fields.placeholder`, but layouts 2 and 3 draw the label *inside* the box and no placeholder (the seed is `Wedding, party…`) | — | the frame's label-above-box shape: placeholders drawn, design-1 seeds, and a `--ph` call (CLAUDE.md: a box joins by a call) |
+| `Check availability ↗` | `cta` | yes · *case* | design-1 seed |
+| `FIVE-STAR HOSTS • REVIEWED •` ring | — | — | new key (e.g. `ringText`, Paperback `[1]`) |
+| the two photographs | — | — | call 6 (form) |
+
+**11. Testimonials**
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `✦ what clients say` | — (`kicker` removed 2026-11-12) | — | restore `kicker`, Paperback-only |
+| `Honest feedback from people who booked`; the sub | `heading`; `sub` | yes · yes | as is |
+| `FIVE-STAR HOSTS` ring | `ringText` | **no** (Paperback `[0]`) · yes | add `[1]` |
+| tiles `IK` · `S&T` · `P&S` | derived from `quotes.who` | — | as is |
+| stars; quote; `Sarah & Tom` / `Bride & Groom` | `stars`; `quotes.quote` / `who` / `role` | yes · *rests* (seed row 1 is Hannah L., *Private host*) | rest on the frame's review (seeded content only); design-1 review seeds: the section's call |
+| `Book now ↗` | `cta` | yes · *case* | design-1 seed |
+
+**12. Footer** (call 3)
+
+| Frame | Key today | Reach · seed | Under call 2 A |
+|---|---|---|---|
+| `Kai Mercer` | the name | — | as is |
+| `NOW BOOKING • WEDDINGS • CLUBS •` ring | — (`showBadge` draws a `KM` initials disc; these words are the header `badgeText`'s layout-1 seed) | — | new key (the ring's words), `showBadge` its toggle |
+| `Let's make your night unforgettable.` | `statement` | **no** (`Paperback: []`) | the layout-2 footer reads it |
+| eight links | `links` | yes · the same eight in another order; `Shows` where the frame says `Shows/coverage` | the frame's order if it is only a seed; `Shows` stays (QA's settled label) |
+| `Book now ↗` | `cta` | yes · *case*; hidden today while the guest list stands | drawn (this footer has no guest list); design-1 seed |
+| `© 2026 Kai Mercer` | `copyright` | yes · yes | as is |
+| `A JustPay Product` | a literal (`A JustPay product`) | — | the section's call |
+
+**Read at layout 2 today but not in the frame** (each loses Paperback's design 1, or the section finds it a seat):
+the header's `cta2` (Listen) and *Minimal*'s capsule; the bio's `tag`, `para1`, `credit` and the identity name, kicker,
+location and tags (re-measure `IDENTITY_READS` with `reach.mjs`); pricing's `featsLabel`, `note`, `images` and `sub`;
+the calendar's `slotCta` and its foot line (`prompt` or the slot line); the map's `homeCaption`, `venueCaption` and
+`terms`; the form's `note`; the layout-2 footer's `image` and the four `guest*` keys.
+
+**The repeaters' columns today**: `tracks` title, sub, image, audio, file (no duration); `songs` title, artist, tags,
+length (no flag); `tiers` name, price, tags, blurb, feats and a `featured` tick (no hours); `slots` date, after, kind,
+price (the weekday derived, the price one string); `gigs` venue, city, time, month, day, year, link and `soldOut` (no
+status); `quotes` quote, who, role, when (no per-review rating); `videos` url, title, desc (plus `by` / `byFor`); the
+form's `fields` label, placeholder, kind; the footer's `links` label, to, url.
+
+## Session 0 — the foundation
+
+This session touches no section's layout code. It opens on **calls 1–4** (one `AskUserQuestion`, four questions, the
+recommended answer first in each), then:
+
+1. **Seats.** Confirm the planning read of every block's ground at all three widths (one `use_figma` walk, `figma-use`
+   loaded; the 2026-12-14 walk is described under *Conventions → Seen at planning time*), and every nested card's ground
+   (the header's four cards, the bio's three, the map's and form's yellow cards, the stat tiles), mapped onto Paperback's
+   schemes or named literals. Write **`SCHEMES_OF.Paperback[1]`** (rows 0, 2 and 3 untouched) and the nested seats
+   under *Conventions*.
+2. **The gate and the names** (call 1): `s.v1 && s.paperback` sites, `Paperback<Cat>2`, a `PAPER2_` prefix, the
+   `vm.pad` arm (`paperback && d === 1` → `'0px <surplus>'`, beside the line in `EncoreBuilder.jsx` that names the
+   sections sharing it), and `vm.heroH` for layout 2 (the frame's hero is **972 / 1080 / 888**, the 900 / 1024 inner
+   containers plus the fade; settle what the root's height is before section 1).
+3. **The seam colour** (call 4): the second neighbour input at the canvas and `PublishedPage` (the neighbour's design,
+   or its resolved ground), `vm.seamAbove` in `sectionVm`, the frame's colour when no caller passes it, and the
+   harness's `&above=` extended to carry it; tested on a moved section, a mixed-layout neighbour and the published
+   page with the unplayable video dropped.
+4. **The footer mechanism** (call 3): the design count / fold or the page plumbing, with no footer drawing yet (section
+   12 draws it); prove the picker, the setup cards and the panel at Paperback with a throwaway arm.
+5. **Art** in `paperbackArt.jsx` (pure SVG functions, no hook): **the pink hero squiggle field** and **the media's
+   squiggle** (per-width vectors; layout 1's field is one 5,935-curve path), **the five wedges** (read each `Icon`'s
+   path: one shape scaled per width, or five), **the footer's wave**, and the doodles layout 1 lacks (the speaker, the
+   curved arrow, the trophy outline, the tick disc, the play disc, the `+` disc; reuse layout 1's sparkle, vinyl, star
+   and ring seals). **The hard offset shadow** as one helper (`paperOffset(dx, dy, ink)` → `box-shadow` with no blur),
+   the per-width offsets from the frames.
+6. **Photography** (call 5).
+7. **Before pictures**: `node scripts/shots.mjs pb-l2-before 6 1 desktop` (and `tablet`, `mobile`) into the
+   scratchpad, and the frames' screenshots beside them.
+
+**Verification for session 0:** the digest exit criterion — **themes 0–5 and 7–9 zero rows, and Paperback at `arch=0`,
+`2` and `3` zero rows** (skip `.seal-spin`), plus whatever call 3 states on purpose; the builder opens, picking
+Paperback and setup card 2 does not throw, and every section renders at three widths.
+
+## The header, and setup card 2
+
+Section 1 follows calls 2 and 6 (header). Whichever way they go:
+
+- **The bar is the frame's at desktop**: wordmark, inline links, the yellow `Book now ↗` with its 0/4 offset; the menu
+  button on the right where the links do not fit (a `paperbackNavFit`-shaped function for layout 2, carried as the
+  template's own vm key); Book now kept at 390 if call 2 takes A. **The pinned bar** (`StuckBar`) gets the layout-2
+  look at every width. **Keyboard**: the menu button and the open menu's X are named buttons, `.hv-menu` /
+  `.hv-focus` rings.
+- **The name** follows `header-fit.md` with `bricolageEms` (two lines in the name card at every width).
+- **The photograph is a card**, so it does not strip past 1440 (`header-wide-photo.md`, Phase 0); **the squiggle field
+  does run full-bleed**: check it at a 1920 window and write down what it does.
+- **The seal** is the header's badge (`badgeMode`: rotating / static / hidden; the ring's words `badgeText`, seeded
+  `Most booked`), drawn at desktop only, as the frame.
+- **Setup card 2** becomes a fitted page: walk it at 1440, 768 and 390 at the sweep.
+
+## Paperback layout 2's visual language
+
+What every section session may use, so the sections agree (re-measure each):
+
+- **Rounded keyline cards with hard offset shadows**: a 2 px ink stroke, radius 24 (tiles 18–24, pills 999), and a
+  solid offset shadow with no blur, ink or pink by card, 8/8 at 1440 and 5–7 at the narrow widths; pills sit on a 0/4
+  ink offset.
+- **Tilted cards** (the bio's photograph and number cards, the media's fan, the pricing and form cards, the repertoire's
+  first row), rotations read off the node.
+- **Script eyebrows in Caveat**, led by a four-point sparkle (`✦ top tracks`, `✦ pricing`, `✦ travel radius`,
+  `✦ book the act`, `✦ what clients say`; `hello!` in pink).
+- **Ring seals** (`MOST BOOKED`, `FIVE-STAR HOSTS • REVIEWED •`, `NOW BOOKING • WEDDINGS • CLUBS •`): layout 1's
+  `SealBadge` / ring helpers, recoloured.
+- **Squiggle fields** (the hero's pink on white, the media's on lilac), **slanted seams** (call 4), the footer's wave,
+  sparkles, a vinyl, a speaker, a trophy and a curved arrow. **No tape, no grain, no confetti.**
+- **Pills**: pink `↗` pills on light grounds, the yellow `Book now` in the bar, white keyline pills; chips are rounded
+  tags in the palette's tints.
+
+## Per-session procedure
+
+Paperback layout 1's, verbatim — [`layout-1.md`](./layout-1.md) *Per-session procedure* — with `arch=0` read as
+**`arch=1`**, `s.v0` as **`s.v1`**, `Paperback*` as **`Paperback<Cat>2`**, and these changes:
+
+1. Read the files above, the section's row in *The frame's copy, mapped*, the `FIELDS` rows it names, and **the
+   layout-2 seam the section hands over** (read the section's `s.v1` branch: the hooks and the live state the
+   placeholder's Lime block uses — the fan's `at`, the video stage's `cur`, the repertoire's search / chips / pager and
+   keyboard, the gallery's `pick`, pricing's `tierHero` and chip row, the calendar's slots, the map's pager, pairing and
+   zoom, the form's boxes, chips, submit and sticky card, the carousel's tile rail, the footer's links).
+2. `get_metadata` on **the section's three nodes** (the 390 media is three blocks; the form's inner nodes); screenshot
+   each; load `figma-design-to-code` and run `get_design_context` and `get_variable_defs` on all three; read doubtful
+   fills, effects and rotations off the nodes (`use_figma`, `figma-use` loaded), and **the nested `Device = Mobile`
+   nodes in the desktop master** where the section has them. Write the verdict under *Seen at planning time* before code.
+3. Implement `Paperback<Cat>2` after the seam (the stage pattern); set the keyboard rings' custom properties on every
+   live control; draw the wedge (call 4) where the section has one.
+4. **Verify**: the harness at `theme=6&arch=1` (`preview.html?cat=…&arch=1&theme=6&w=desktop|tablet|mobile`, `&live=1`,
+   `&above=<cat>` for the wedge), numbers by `getBoundingClientRect()`, every control in its active, idle and refused
+   states, the artist's longest content (group I), and the probe recipe at **layout 2**: `reach.mjs 6`,
+   `limits.mjs <cat> --themes=6 --designs=1` then `--check` and `--seeds`, `inline-probe` / `photo-probe` /
+   `focus-probe` with `--theme Paperback --layout 2 --cat <cat> --width 1440,768`, and the two-server digest:
+   **themes 0–5 and 7–9 zero rows, Paperback `arch=0,2,3` zero rows**.
+5. **Redo the section's stale design-1 records**: its Paperback `in` rows at `[1]`, its caps at index 1 (the 27 wide
+   seeds' L2 entries among them), its `Paperback.1.<cat>.*` ledger rows.
+6. Commit when asked, the section named in the subject; set the row's Status to `done <sha>`; add what the next unit
+   needs to *Conventions*.
+7. **Stop and hand off** (`handoff-prompt-on-finishing`).
+
+Do **not** refresh the root `index.html` per section.
+
+## Session 13 — the proofs
+
+Layout 1's session 12, at layout 2, on the whole page, one probe at a time: `reach.mjs 6`; `limits.mjs --themes=6
+--designs=1` with each section's recorded flags, `--check`, `--seeds`; `inline-probe --theme Paperback --layout 2
+--width 1440,768 --check`; `focus-probe --width 1440,768 --prime --check` on a layout-2 page; `photo-probe` `--check`,
+`--blank` and `--drop` at layout 2. **The tilted cards are the hard case** for the inline box and the photo box
+(`placeBox`, `photoBox`).
+
+## The end-of-pass sweep
+
+1. **One whole-page published check** on setup card 2: Publish → Open, every nav link, the pinned bar, the menu at 768
+   and 390, Book now, every control of every section, the wedges against their real neighbours (and with the video
+   dropped), a 1920 window, the keyboard.
+2. **Setup cards 1, 3 and 4** still render and publish; card 1 is byte-identical.
+3. CLAUDE.md (the Paperback paragraph: layout 2 is fitted; the `above` readers; the footer's designs if call 3 took A),
+   `notes/templates.md` (*Paperback · layout 2*), each section's `notes/` file, `plans/CONVENTIONS.md` (the pass's
+   *Inherited and used*), `plans/README.md` (the row closed).
+4. **Refresh the root `index.html` and `published.html`** (CLAUDE.md, *Commands*), the two-build digest (themes 0–5 and
+   7–9 zero rows, Paperback `arch=0,2,3` zero rows), and say what the file grew by (from 17,103,889 bytes).
+
+## Open questions
+
+1. The nested `Device = Mobile` nodes inside the desktop master: leaks or intent, per section.
+2. Inter's 41 runs: which sites, and whether Paperback's layout 2 sets them in Inter or in Figtree.
+3. The media's squiggle vector is `#F8158F` paint on a lilac ground: its opacity / blend mode.
+4. The 390 media's three blocks: one section with three stages, or one stage (they are one `media` section).
+
+## Conventions
+
+### Seen at planning time, per section
+
+*(Each section writes its verdict here before code.)*
+
+The planning walk (2026-12-14), one `use_figma` call per master: descend single-child containers to the block list;
+per block its `fills`, `explicitVariableModes` (collections resolved with `getVariableCollectionByIdAsync`), padding,
+the first nine children (id, name, type, x, y, w, h, fills, rotation), the `:margin` wrapper's inner child, and over
+`findAll` the distinct nested modes, effects (`type(dx,dy,r)colour`) and the count of rotated nodes. Every block's own
+mode list came back empty.
+
+### Settled in session 0 — the foundation
+
+### Open calls — everything the pass hands the user, in one place
+
+## Inherited and used
