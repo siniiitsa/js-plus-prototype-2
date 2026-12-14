@@ -313,8 +313,10 @@ address plain words, no `<form>`, the input only when `s.live`, the recipient `p
   121.59 / 110.77, so the name's foot stands where the frame's does.
 - **The small print**: Space Mono 13 / 1.25 rust; the credit is the frame's `A JustPay product` (`FOOTER_CREDIT_PAPERBACK`'s words).
 - **`statement` is not read** (`in: { Paperback: [], Midcentury: [], '*': [0] }`).
-- **Heights**: 411.75 / 752.09 / 983.02 frame px (337.91 on the 1180 canvas); with the fallback link 390 is 886.03.
+- **Heights**: frames 411.75 / 752.09 / 983.02; drawn 337.91 on the 1180 canvas (412.36 at 1440; the published 1440 reads 412.38: the three 1 px
+  hairlines are drawn unscaled), 751.89 and 982.73; with the fallback link 390 is 886.03.
 - **Caps** (`limits.mjs footer --themes=9 --designs=0`): heads, link labels and Social names **16**; `guestLabel` **28**, `guestPlaceholder`
   **24**, `guestCta` and `cta` **25**; `regionLabel` and a region line **21**, six lines; `copyright` **40**; the name
-  (`IDENTITY_CHARS.footer.title`) **64**, the header's own Title cap (a word is a line, so the stock line rule fails it at 19; nothing else
-  binds to 124). Other templates' numbers are unchanged.
+  (`IDENTITY_CHARS.footer.title`) **80**, the largest of the header's own Title caps (64 at layout 1, 80 at cards 2–4; a word is a line, so the
+  stock line rule fails it from 19, and `--check` needs `EXTRA_LINES['who.title']` opened; nothing else binds to 124). Other templates' numbers
+  are unchanged.

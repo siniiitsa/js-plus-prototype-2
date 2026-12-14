@@ -6846,8 +6846,9 @@ export const IDENTITY_CHARS = {
       Backline: [30],
       // Midcentury's layout 1 (2026-12-14, section 11) sets the name one word a line (user call), so a word is a line and the probe's line rule
       // reads 19 (three words of prose). Nothing else binds up to 124 (a word wider than the cell shrinks to it), so the cap is a judgement:
-      // the header's own Title cap at layout 1, so the footer never shortens a name the header prints; the mark cell grows a line a word.
-      Midcentury: [64] },
+      // the largest of the header's own Title caps (64 at layout 1, 80 at cards 2–4: the footer stands on every page), so the footer never
+      // shortens a name the header prints; the mark cell grows a line a word.
+      Midcentury: [80] },
     seal: { Retro: 19, Lime: 13, Grunge: 14, Editorial: 16, Pop: 12, Paperback: 12 },
   },
   form: {

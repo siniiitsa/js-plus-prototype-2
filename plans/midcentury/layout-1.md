@@ -1545,13 +1545,14 @@ downloaded). The full record is `notes/footer.md`, *Midcentury · layout 1*; the
 - **The guest list is Headliner's recipe**: no `<form>`; the `<input className="hv-field">` only when `s.live` (the canvas draws the hint in a span);
   `vm.footMailto(value)` to the page's enquiry address; a refused address leaves Subscribe a `role=button` that sets the refusal and focuses the box;
   Enter clicks the one `<a>`. Refused, the box turns navy with a 1 px inset (the form's call) and *Enter a valid email address.* prints navy under it.
-- **Read back** (the preview, seeded, frame px): **411.75 / 752.09 / 983.02** against 337.91 on the 1180 canvas (411.75 × 0.8194), 751.89 and 982.73.
+- **Read back** (the preview, seeded; frames 411.75 / 752.09 / 983.02): **337.91** on the 1180 canvas (412.36 at 1440/1180; the published tab reads
+  412.38 at 1440: the +0.6 is the three 1 px hairlines, drawn unscaled), **751.89** and **982.73**.
   At 768 the mark cell at 443.36 (443), the small print at 645.91 (646); heads at 89, rows 36 apart, the name's foot on the mark cell's 162.75 floor.
 - **Caps** (`limits.mjs footer --themes=9 --designs=0`): a head, a link label and a Social name **16** (390 binds, the 142 column); `guestLabel` **28**,
   `guestPlaceholder` **24** (past it the box cuts the hint), `guestCta` and `cta` **25** (768); `regionLabel` and a region line **21** (1440, the 186
   column), **six region lines** (a judgement: the probe ran open to 16); `copyright` **40**. **The name** (`IDENTITY_CHARS.footer.title` Midcentury
-  **64**): one word a line, so the line rule reads 19 (three words); with lines open nothing binds to 124, and 64 is the header's own Title cap at
-  layout 1, so the footer never shortens a name the header prints. **`--check` on the name needs the line rule opened** (the scratch `limitsx.mjs`,
+  **80**): one word a line, so the line rule reads 19 (three words); with lines open nothing binds to 124, and 80 is the largest of the header's own
+  Title caps (64 at layout 1, 80 at cards 2–4; the footer stands on every page), so the footer never shortens a name the header prints. **`--check` on the name needs the line rule opened** (the scratch `limitsx.mjs`,
   `who.title` 20 extra lines): 0 failing; the stock `--check` reports it as the one failure. `--check` otherwise 0 failing (run after the last source
   edit), `--seeds` 0 over. Layouts 2–4 keep `specAt`'s rows (the footer has one design).
 - **Ledgers**: `INLINE_OFF['Midcentury.0.footer.cta']` (the seeded page draws the guest list, so the Book link is the panel's alone); no `PHOTO_OFF`.
@@ -1582,8 +1583,9 @@ downloaded). The full record is `notes/footer.md`, *Midcentury · layout 1*; the
 ### Conventions … / hand-off (what remains of layout 1)
 
 - **Every section of layout 1 has its own tree**; what remains is **session 12** (the whole-page proofs, above) and **the end-of-pass sweep**.
-- **The name's line rule**: a `--check` of the whole page reports `footer.who.title` failing at 64 unless the line rule is opened for it (the scratch
-  `limitsx.mjs`, `EXTRA_LINES['who.title']` 20); session 12 either adds that to `limits.mjs` as a flag or records it.
+- **The name's line rule**: a stock `limits.mjs footer --check` reports `footer.who.title` failing at 80, because the name sets a word a line and the
+  line rule allows one extra line. The proof is a copy of `limits.mjs` with `EXTRA_LINES['who.title']` set to 20 (the scratch `limitsx.mjs`, gone with
+  the job: one line to change); session 12 either adds that to `limits.mjs` as a flag or records the failure as known.
 - **`specAt`'s fallbacks**: count the specs that still reach Headliner's, Grunge's or Pop's rows for Midcentury (session 12's report).
 
 ### For the user (section 11)
@@ -1592,5 +1594,9 @@ downloaded). The full record is `notes/footer.md`, *Midcentury · layout 1*; the
 2. **About is your footer links in one column**; `FAQ` is seeded with no target, so it prints as plain words until you point it at a section.
 3. **With no enquiry address, the guest list gives way to a `Book now` link** in Subscribe's style (your call).
 4. **The footer's Show / Hide hides the logo mark** (your call); the header's mark is unaffected.
-5. **The name sets one word a line**, right-aligned; a long word shrinks to the cell, and each word adds a line.
+5. **The name sets one word a line**, right-aligned; a long word shrinks to the cell, and each word adds a line. It holds **80 letters**, the
+   header's Title cap on cards 2–4 (a judgement: nothing in the footer binds below 124), and `limits.mjs footer --check` reports it as failing
+   unless its line rule is opened (above).
 6. **The box hint draws at the shared .45** (your call), a touch lighter than the frame's grey.
+7. **The logo mark at 768 and 390 is the narrow frames' own drawing** (`McMarkNarrow`: a different quarter, a full-height arch, a larger disc),
+   not the header's `McMark` the plan named (my call, from the exports); say if you want the one mark everywhere.
