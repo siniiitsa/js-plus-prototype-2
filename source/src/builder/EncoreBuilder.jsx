@@ -698,8 +698,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's layout-1 bio (208:35813 · 208:39693 · 208:41807) is a stage of its own (MidcenturyBio), the hero's: its root is the stage, padded
   // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing. The media (208:35847 · 208:39726 · 208:41840)
   // joined it in section 3, the gallery (208:35970 · 208:39850 · 208:41964) in section 4, the repertoire in section 5 and the map
-  // (208:36167 · 208:40051 · 208:42166) in section 6.
-  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map') && T.name === 'Midcentury') vm.pad = '0px'
+  // (208:36167 · 208:40051 · 208:42166) in section 6 and the pricing (208:36282 · 208:40167 · 208:42282) in section 7.
+  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -1369,7 +1369,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // emptied one drops the pill. Uncased, the footer's rule: the pill sets it
   // in the display face with no text transform, and casing it would shout on
   // Pop. Layout 2's plan card reads its own `cta`.
-  vm.tierRowCta = cv('rowCta', d === 2 ? PRICING_ROW_CTA_3 : d === 3 ? PRICING_ROW_CTA : d === 0 && (T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline') ? PRICING_ROW_CTA_PAPERBACK : 'Book Now')
+  vm.tierRowCta = cv('rowCta', d === 2 ? PRICING_ROW_CTA_3 : d === 3 ? PRICING_ROW_CTA : d === 0 && (T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Midcentury') ? PRICING_ROW_CTA_PAPERBACK : 'Book Now')
   // The label's width in the display face's ems (`navFace`, undefined where a
   // template has no advance table). Editorial's layout-1 deck fits its pill's
   // label to the card (plans/editorial/display-face.md, step 4): Gloock sets
@@ -1821,9 +1821,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The chip lit at rest, -1 for none (JP-089). Backline's, Headliner's, Paperback's and
   // Lattice's layout 1 rest on the first chip, as their frames do, but only while every
   // package carries that tag, so a lit tab never hides one (JP-186, user call, 2026-11-27,
-  // amending JP-089 for Backline; JP-209, JP-223, JP-248 for the others).
+  // amending JP-089 for Backline; JP-209, JP-223, JP-248 for the others; Midcentury's section 7, its frames' lit Solo).
   const restTag = vm.tierChips[0]?.tag.toLowerCase()
-  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice') && d === 0 && vm.tierChips.length > 1
+  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice' || T.name === 'Midcentury') && d === 0 && vm.tierChips.length > 1
     && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
@@ -1950,8 +1950,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // fitted to its widest word, the header's face rule (section 2). Only the sections with an own tree: Lime's placeholder blocks read the key
   // on the others. The media's head joined in section 3, and its player card's title (the cued track's, centred in the card) is fitted the same
   // way, per track, as Headliner's is. The gallery's head (wrapping in its column) joined in section 4, the repertoire's count in section 5, and
-  // the map's town (one line in the room the radius tag leaves) in section 6.
-  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map') && d === 0) {
+  // the map's town (one line in the room the radius tag leaves) in section 6, and the pricing's head (three lines in the frame's column) in section 7.
+  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
   }
   if (T.name === 'Midcentury' && cat === 'media' && d === 0) {

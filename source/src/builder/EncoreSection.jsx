@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -3342,16 +3342,18 @@ function MidcenturyWordmark({ s, fit, u, ink, k = 1 }) {
 
 // Book now (208:35736): a 2 px rust outline, Space Mono 15 tracked -3 %, the line arrow 14 after it, 48 tall; `k` scales the whole
 // (the 390 bar's is the 768's at 0.76: the frame draws none there, call 1). `ext` makes it an outbound link (the media's Soundcloud,
-// `extLink`'s rule: a picture on the canvas and while the address is empty).
-function MidcenturyPill({ s, u, k = 1, label, to, ext, style }) {
+// `extLink`'s rule: a picture on the canvas and while the address is empty). `bg` fills it (pricing's `Book this set`, the outline in
+// the fill's colour) and `fg` is then its type and arrow.
+function MidcenturyPill({ s, u, k = 1, label, to, ext, bg, fg, style }) {
   const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
   const Tag = link ? 'a' : 'span'
-  const ink = s.ac
+  const line = bg ?? s.ac
+  const ink = bg ? (fg ?? s.acFg) : s.ac
   return (
     <Tag {...link} style={{
       ...row(u(14 * k)), flex: 'none', height: u(48 * k), boxSizing: 'border-box', padding: `0 ${u(18 * k)}`, cursor: 'pointer',
       // the outline in px: Chrome floors a border's width to whole device pixels, and 2 px of cqw computes a hair under 2
-      textDecoration: 'none', border: `${k < 1 ? 1.5 : 2}px solid ${ink}`, color: ink, whiteSpace: 'nowrap',
+      textDecoration: 'none', border: `${k < 1 ? 1.5 : 2}px solid ${line}`, background: bg, color: ink, whiteSpace: 'nowrap',
       fontFamily: s.label, fontWeight: 400, fontSize: u(15 * k), letterSpacing: '-0.03em', lineHeight: 'normal', ...style,
     }}>
       {label ?? s.cta1}
@@ -14735,6 +14737,169 @@ function BacklinePricing({ s, g }) {
   )
 }
 
+// Midcentury · layout 1 · the pricing (plans/midcentury/layout-1.md, section 7; frames 208:36282 · 208:40167 · 208:42282, 1116.6 / 2112.5 / 2203 tall).
+// A tree of its own, dispatched in `Pricing()` after the seam (Backline's place), handed `g = { shown, active, pressChip }`: the chip filter,
+// `tierBookTo` and the `s.live` gate are the seam's, the picture is this. The bio's stage: the root is the stage (`content-box`, padded by the
+// published surplus, `vm.pad` 0), cream (Scheme 2). The head is the rust `■ Pricing` eyebrow (`eyebrow`, EYEBROWS) over the heading in League
+// Spartan, navy, three lines in the frame's column (683.13 / 447.02, the whole width at 390), fitted to its widest word; the segmented tab list
+// (the packages' tags, `vm.tierChips`) at the head's foot right, under it at 390, 2 px navy boxes overlapping by 2, the lit one navy with white
+// type, resting on Solo while every package carries it (`vm.tierRest`). Keyboard-reachable while live (user call, 2026-12-14: `pressable`,
+// `aria-pressed`, the navy ring). Then one hairlined grid of cards (three columns at 1440, one at 768 and 390, as the frames stack them): a card is a
+// coloured head by the package's place in the whole stored list (`t.n % 3`: navy, rust, clay, so a filter recolours nothing) holding the name
+// (Space Mono 16), a shape at its top right (a clay circle, a cream half disc, a navy triangle: the frames' svgs, `midcenturyArt.jsx`) and the
+// price at its foot (League Spartan 76 / 48 / 38, one run), over a cream body: the blurb with the unit after it at .7 (`/ event`), the features on
+// hairlines each led by an 8 px square (navy, rust, navy), and the filled `Book this set →` (navy, rust, navy). At 1440 the cards stand one row
+// high and the list is the flex remainder, so the buttons meet (the frame's 205 list minimum); a row the packages do not fill closes with cream
+// cells. The italic small print closes the section. The hairlines follow each master: `grid/line` at 1440, clay at 768 and 390.
+const MIDCENTURY_PRICING = {
+  desktop: { fw: 1440, top: 96, side: 48.96, h2: 72, measure: 683.125, price: 76, headH: 219.6, headPb: 23.594, bodyPb: 24, cols: 3 },
+  tablet: { fw: 768, top: 77, side: 26.112, h2: 48, measure: 447.016, price: 48, headH: 219.8, headPb: 23.797, bodyPb: 23.5, cols: 1 },
+  mobile: { fw: 390, top: 58, side: 24, h2: 38, measure: 342, price: 38, headH: 219.3, headPb: 23.297, bodyPb: 24, cols: 1 },
+}
+function MidcenturyPricing({ s, g }) {
+  const { shown, active, pressChip } = g
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_PRICING[dev]
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const cream = O[2].bg          // #F2EADC: the cells, the half disc
+  const navy = O[8].bg           // #1E3348: the head, the tabs, the type, the first and third cards' head, bullets and buttons
+  const clay = O[4].bg           // #DDA28C: the third card's head, the circle, the narrow hairlines
+  const deep = O[4].tx           // #15263A: type on clay
+  const rust = O[5].bg           // #D2541E: the eyebrow, the second card's head, bullets and button
+  const white = O[5].tx          // `scheme/5/text2`: type on navy and rust, the lit tab's
+  const hair = desk ? MC_HAIR : clay
+  const mono = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+  const spartan = (size, lh, extra) => ({ fontFamily: s.display, fontWeight: 700, fontSize: size, lineHeight: lh, letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+  // The three seats by the package's place in the WHOLE stored list: the head's ground and type, its shape, the bullets and the button.
+  const shape = { width: u(92), height: u(92) }
+  const SEATS = [
+    { bg: navy, fg: white, mark: navy, art: <McCircle size={92} fill={clay} style={shape} /> },
+    { bg: rust, fg: white, mark: rust, art: <McDome w={92} fill={cream} style={{ width: u(92), height: u(46) }} /> },
+    { bg: clay, fg: deep, mark: navy, art: <McTriangle w={92} h={92} fill={navy} style={shape} /> },
+  ]
+  const e = s.secEyebrow
+
+  // The eyebrow (the map's, rust on the cream) in a 15 seat that holds when it is emptied.
+  const eyebrow = (
+    <div style={{ minHeight: u(15) }}>
+      {e && (
+        <div style={row(u(10), { alignItems: 'flex-start' })}>
+          <span aria-hidden style={{ flex: 'none', width: u(10), height: u(10), marginTop: u(2.5), background: rust }} />
+          <span style={mono(15, 1, { minWidth: 0, color: rust, overflowWrap: 'anywhere' })}>{e.text}</span>
+        </div>
+      )}
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, color: navy, overflowWrap: 'anywhere',
+      ...spartan(s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.measure)} / ${+(s.titleWordEms * 1.01).toFixed(3)}))` : u(P.h2), 0.88),
+    }}>{s.title}</h2>
+  ) : null
+  // The tabs: the artist's tags, so the list wraps, and where it cannot stand beside the head it drops under it whole. Every box is pulled 2 up
+  // and left inside a 2 pad, so neighbours and wrapped rows share one 2 px rule, as the frame's `Tab:margin` does. The borders are px (a cqw border floors).
+  const tabs = s.tierChips.length > 1 ? (
+    <div role={s.live ? 'group' : undefined} aria-label={s.live ? 'Package filter' : undefined} style={{
+      display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-start', flex: 'none', maxWidth: '100%', padding: '2px 0 0 2px',
+      ...(s.live && { '--hvRing': navy }),
+    }}>
+      {s.tierChips.map((f, i) => (
+        <span key={i} {...pressable(f.label, s.live ? () => pressChip(i, active) : undefined, { 'aria-pressed': i === active })} style={mono(15, 'normal', {
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', flex: 'none', maxWidth: '100%', minHeight: u(46), padding: `0 ${u(22)}`,
+          margin: '-2px 0 0 -2px', border: `2px solid ${navy}`, background: i === active ? navy : 'transparent', color: i === active ? white : navy,
+          textAlign: 'center', overflowWrap: 'anywhere', cursor: s.live ? 'pointer' : undefined,
+        })}>{f.label}</span>
+      ))}
+    </div>
+  ) : null
+  const left = <div style={col(u(18), { alignItems: 'stretch', flex: '0 1 auto', minWidth: 0, width: s.mob ? '100%' : u(P.measure), maxWidth: '100%' })}>{eyebrow}{h2}</div>
+  const head = s.mob
+    ? <div style={col(u(24), { alignItems: 'flex-start' })}>{left}{tabs}</div>
+    // space-between: beside the head the tabs stand at the right, and a row that has dropped under it starts at the left, as 390's does.
+    : <div style={row(u(24), { flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', rowGap: u(24) })}>{left}{tabs}</div>
+
+  const cards = shown.map((t) => {
+    const S = SEATS[t.n % 3]
+    const price = !!(t.lead || t.amount || t.tail)
+    return (
+      // Keyed on the package's place in the WHOLE list, layout 1's rule.
+      <div key={t.n} style={{ display: 'flex', flexDirection: 'column', minWidth: 0, background: cream }}>
+        <div style={{
+          display: 'flex', flexDirection: 'column', flex: 'none', boxSizing: 'border-box', minHeight: u(P.headH), padding: `${u(24)} ${u(24)} ${u(P.headPb)}`,
+          background: S.bg, color: S.fg,
+        }}>
+          <div style={row(u(16), { alignItems: 'flex-start', justifyContent: 'space-between' })}>
+            <span style={mono(16, 1.25, { flex: '1 1 0', minWidth: 0, letterSpacing: '-0.03em' })}>{t.name}</span>
+            <span aria-hidden style={{ flex: 'none', ...shape }}>{S.art}</span>
+          </div>
+          {/* The price is one run in the display face, as the frame sets `£1,200`: the lead, the numeral and a range's second half are spans of one
+              size, so a long tail wraps at its spaces. A price with no digit (prose) sets a size smaller and wraps anywhere. */}
+          {price && (
+            <div style={{
+              marginTop: 'auto', paddingTop: u(12), minWidth: 0, color: S.fg,
+              ...spartan(t.prose ? u(P.price * 0.6) : u(P.price), t.prose ? 1 : 0.85), ...(t.prose ? { overflowWrap: 'anywhere' } : null),
+            }}>
+              {!!t.lead && <span style={{ display: 'inline-block' }}>{t.lead}</span>}
+              <span style={t.prose ? undefined : { display: 'inline-block', whiteSpace: 'nowrap' }}>{t.amount}</span>
+              {!!t.tail && <span style={{ marginLeft: '0.25em' }}>{t.tail}</span>}
+            </div>
+          )}
+        </div>
+        <div style={col(u(18), { alignItems: 'stretch', flex: '1 1 auto', padding: `${u(24)} ${u(24)} ${u(P.bodyPb)}`, color: navy })}>
+          {/* The blurb and the unit after it, each its own span (the space between is markup), so each prints exactly its field. */}
+          {(!!t.blurb || !!s.tierUnit) && (
+            <p style={mono(15, 1.5, { margin: 0 })}>
+              {!!t.blurb && <span>{t.blurb}</span>}
+              {!!t.blurb && !!s.tierUnit && ' '}
+              {/* An inline box, as the frames' `Text > Content` is (23 on the 22.5 line, so the blurb's box is half a pixel deeper). */}
+              {!!s.tierUnit && <span style={{ display: 'inline-block', opacity: 0.7 }}>{s.tierUnit}</span>}
+            </p>
+          )}
+          <div style={{ flex: '1 1 auto', minHeight: t.feats.length ? undefined : 0 }}>
+            {t.feats.map((f, j) => (
+              // 41 a row with its 1 px rule (text at 10, the square at 18, as the frames' items): the rule is px, so the foot pad gives it back.
+              <div key={j} style={{ position: 'relative', boxSizing: 'border-box', padding: `${u(9)} 0 calc(${u(10)} - 1px) ${u(20)}`, borderTop: `1px solid ${hair}` }}>
+                <span aria-hidden style={{ position: 'absolute', left: 0, top: u(17), width: u(8), height: u(8), background: S.mark }} />
+                <span style={mono(15, u(22), { display: 'block' })}>{f}</span>
+              </div>
+            ))}
+          </div>
+          {!!s.tierRowCta && (
+            <div style={row(0, { alignItems: 'flex-start' })}>
+              <MidcenturyPill s={s} u={u} label={s.tierRowCta} to={s.tierBookTo} bg={S.mark} fg={white}
+                style={{ height: 'auto', minHeight: u(48), whiteSpace: 'normal', maxWidth: '100%', overflowWrap: 'anywhere' }} />
+            </div>
+          )}
+        </div>
+      </div>
+    )
+  })
+  // A row the packages do not fill closes with cream cells, or the hairline ground shows as a block.
+  const fill = cards.length % P.cols ? P.cols - (cards.length % P.cols) : 0
+
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', ...WRAP_LONG }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)}` }}>
+        <div style={col(u(40), { alignItems: 'stretch' })}>
+          {head}
+          {cards.length > 0 && (
+            <div style={{ display: 'grid', gap: '1px', padding: '1px', background: hair, gridTemplateColumns: `repeat(${P.cols}, minmax(0, 1fr))` }}>
+              {cards}
+              {Array.from({ length: fill }, (_, i) => <div key={`fill${i}`} aria-hidden style={{ background: cream }} />)}
+            </div>
+          )}
+          {s.tiers.length === 0 && (
+            <div style={mono(15, 1.25, { background: cream, border: `1px solid ${hair}`, padding: `${u(24)}`, color: navy })}>No packages yet.</div>
+          )}
+          {!!s.pricingSub && <p style={mono(14, 1.25, { margin: 0, fontStyle: 'italic', color: navy })}>{s.pricingSub}</p>}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Pricing({ s }) {
   // The selected filter chip, gated on `s.live` below like Repertoire's: it is
   // a real control in the published tab and inert on the editor canvas, which
@@ -14744,8 +14909,8 @@ function Pricing({ s }) {
   // row carries no All, so a press on the lit chip puts it back. Layout 2,
   // which picks one package rather than filtering, floors it at 0. Until the
   // first press the chip is `vm.tierRest`: -1, or 0 where Backline's, Headliner's,
-  // Paperback's or Lattice's layout 1 rests on a lit tab that hides nothing (JP-186, JP-209,
-  // JP-223, JP-248). It is resolved here, once, so
+  // Paperback's, Lattice's or Midcentury's layout 1 rests on a lit tab that hides nothing (JP-186, JP-209,
+  // JP-223, JP-248; Midcentury's section 7). It is resolved here, once, so
   // no reader below meets the untouched null (`Math.min(null, n)` is 0).
   const [pressed, setChip] = useState(null)
   const chip = pressed ?? s.tierRest
@@ -14846,6 +15011,8 @@ function Pricing({ s }) {
     // the pick above are shared whole, and the block is the picture.
     // Headliner's (1:5067 · 1:15838 · 1:16888) is a block of its own too, handed the same seam.
     // Backline's (1:6322 · 1:18100 · 1:19431) is a block of its own as well, handed the same seam.
+    // Midcentury's (208:36282 · 208:40167 · 208:42282) is a block of its own as well, handed the same seam.
+    if (s.limeTree && s.midcentury) return <MidcenturyPricing s={s} g={{ shown, active, pressChip }} />
     if (s.limeTree && s.backline) return <BacklinePricing s={s} g={{ shown, active, pressChip }} />
     if (s.limeTree && s.headliner) return <HeadlinerPricing s={s} g={{ shown, active, pressChip }} />
     if (s.limeTree && s.lattice) return <LatticePricing s={s} g={{ shown, active, pressChip }} />

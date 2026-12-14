@@ -1202,3 +1202,78 @@ ahead of Backline's), handed the seam's `g` (`shown`, `at0`, `lit`, `onPick`, `w
 4. **The count `05 of 12` is the gigs on the page of the gigs in the list** (the sample page reads `05 of 05`), never typed; emptying
    *List heading* drops the label and the count.
 5. **The target's dashed rings now close on the circle** as the frame's do (52 and 108 dashes); nothing else used the target yet.
+
+### Settled in section 7 — the pricing
+
+**The verdict: an own tree, `MidcenturyPricing`** (`EncoreSection.jsx`, before `Pricing`, dispatched in its `if (s.limeTree)` after the seam,
+ahead of Backline's), handed the seam's `g` (`shown`, `active`, `pressChip`). The three masters read (2026-12-14, `208:36282` · `208:40167` ·
+`208:42282`). The full record is `notes/pricing.md`, *Midcentury · layout 1*; the decisions:
+
+- **The user's call** (2026-12-14, the recommendation): **the Solo / Trio / Band tabs take the keyboard while live**, the repertoire's
+  `pressable` recipe (a named button with a tab stop, Enter and Space, `aria-pressed`, a 2 px navy ring), in a `role=group` *Package filter*.
+  CLAUDE.md's accessibility exceptions name them.
+- **A cream band** (Scheme 2). The head is the map's eyebrow (rust here) over the shared `heading` in **the frame's column** (683.125 / 447.016,
+  the whole width at 390), so the seed breaks where all three masters do; the tabs at its foot right, under it at 390. **The tabs are the
+  artist's words, so the row wraps**: too wide to stand beside the heading, it drops under it whole and starts at the left (`space-between`).
+  2 px navy boxes in px, each pulled 2 up and left so neighbours share one rule (the frame's `Tab:margin`).
+- **One hairlined grid, three columns at 1440 and one narrow**; **the hairlines follow each master** (`MC_HAIR` at 1440, clay at 768 and 390);
+  a row the packages do not fill closes with cream cells. **The heads are coloured by the package's place in the whole list** (`t.n % 3`:
+  navy, rust, clay), so a filter recolours nothing; their type is **white** on navy and rust (`scheme/5/text2`, where row 7 of the table says
+  cream) and `#15263A` on clay. The shapes are the frames' svgs (`McCircle`, `McDome`, `McTriangle`, checked against the export).
+- **The body**: the blurb and the unit (`/ event` at .7) sibling spans with the space as markup; 41 px feature rows with a px rule given back in
+  the foot pad and an 8 px square bullet in the seat's colour; **the filled `Book this set →`**, for which `MidcenturyPill` gained `bg` / `fg`.
+  At 1440 the list is the flex remainder, so the buttons meet.
+- **The frame's copy is fields**: `eyebrow` *Pricing* (`EYEBROWS.Midcentury.pricing`) gains its `in` row, cap and hint; `unit`
+  (`PRICE_UNIT_MIDCENTURY`), `rowCta` (`PRICING_ROW_CTA_PAPERBACK`) and `sub` (`DEFS_MIDCENTURY`) are seeded per template at layout 1, in
+  `sectionVm` and `fieldSeed` alike. `tiersSeed` gives the all-Solo `TIERS_BACKLINE`, and Midcentury joins `vm.tierRest`, so the sample deck
+  rests on a lit Solo that hides nothing.
+- **Read back** (the preview, seeded): **1116.44 / 2110.53 / 2200.84** against 1116.6 / 2112.5 / 2203: the narrow masters are an HTML import
+  that rounded text boxes to whole pixels (a 41 price slot for 40.8, a 23 blurb for 22.5), 0.7 a card.
+- **Caps** (`limits.mjs pricing --themes=9 --designs=0`, the name with `--extra-lines=tiers.name`): `eyebrow` 36, `heading` 42 (the seed's own),
+  `tiers.name` 33 (two lines in the shape's height), `price` 9, `price.num` 6 (measured 9, held at what it read before), `tags` count 3 (the
+  seed's floor), `feats` 31, `unit` 33, `rowCta` 25, `sub` 82; `--check` 0 failing, `--seeds` 0 over. Layouts 2–4 as `specAt` resolved them
+  before (Headliner's `heading`, `name`, `price`, `unit`, `rowCta`; `'*'` for `tags`, `feats`, `sub`). **Re-checked beside the neighbours**:
+  three 26-letter tabs with a 42-letter heading, a 32-letter name beside the shape with a 9-letter price: no overflow at any width.
+  **No `IDENTITY_CHARS.pricing` row** (`who.*` unseen).
+- **Ledger**: `INLINE_OFF` and `PHOTO_OFF` gain no row.
+
+**The proofs** (2026-12-14):
+- **`inline-probe --theme Midcentury --layout 1 --cat pricing --width 1440,768 --check`**: 31 slots hit a width, 0 WRONG / NOT-RESTORED /
+  MISSING / UNREACHED / COVERED, 0 dead click, 7 off (the derived `tiers[].tags`, the shared `*.*.` row), 3 unhit (the tabs' derived
+  `Solo` / `Trio` / `Band`), PASS. **`focus-probe … --prime --check`**: 38 controls a width, 0 failing, PASS. **`photo-probe`** `--check`,
+  `--blank` and `--drop` (each on its own line) and **`photo-aspect`**: PASS (no photo slot).
+- **`limits.mjs`** as above. **`reach.mjs 9`** against `c5f0587` on a second Vite port (the scratch copy, one side at a time, both exit 0):
+  one row moved, `pricing.eyebrow` now reaching Midcentury's layout 1, the new `in` row.
+- **Two-server digest:** `c5f0587` (section 6) against the branch, themes **0–9**, every category × layout × width, the footer once more at
+  `page=2` (1,440 files a side, every one this run's, none empty): **3 differ**, theme 9's pricing layout 1 at three widths. The `&live=1`
+  pricing pair, one side at a time (120 a side): the same three, nothing else.
+- **Live** (the harness, `&live=1`, three widths): the sample deck rests on a lit Solo (`aria-pressed`), a press on Trio filters to two cards
+  (at 1440 a cream cell closes the row), a second press clears it; Tab reaches the tabs (a navy 2 px ring, none on a mouse press), Enter
+  lights Band, Space clears it without scrolling the page; the Book buttons link `#form`; no console error. The ring on a middle tab draws over
+  both neighbours (its left side is navy on a lit Solo).
+- **The published tab** (`page-check Midcentury 0`: 0 errors, 0 warnings, the pricing 1115 tall, the three tabs pressed). At **1920** the
+  pricing is 1114.6 tall, the cream edge to edge, the content centred (the heading at 289.33: 240 + 48.96), the grid 1341.3 wide; at 1440
+  1115.4 (frame 1116.6), the tabs' right edge 1391.05 (1391.04), the grid 1342.09 (1342.08); no overflow, no error.
+- **`npm run build`** and **`build:standalone`** pass (17,077,816 bytes, +6,715 on section 6's 17,071,101: code alone).
+- **The pictures** (the session's scratchpad, `pics7/`): the 1440 and 390 frames, the before (Lime's *Package cards* in Midcentury's
+  tokens: three rounded cards, an orange sentence-case head and pill chips) and the after at three widths;
+  the after matches the masters.
+
+### Conventions section 8 inherits
+
+- **Everything section 7 inherited holds.** Inks per master (white `scheme/5/text2` on navy and rust, `#15263A` on clay), hairlines per
+  master, art checked against the export, 2 px of em box for a fitted head whose box ends at its line, `${=A}` in zsh.
+- **A row of the artist's words wraps.** A control row that sits beside a head (tabs, chips) is `flex-wrap` with the head and
+  `space-between`, so it drops under the head whole and starts at the left; its boxes share their rules by a negative px margin.
+- **A narrow master that is an HTML import reads whole pixels** (41 for 40.8, 23 for 22.5): match the layout, not the rounding.
+- **A filled `MidcenturyPill`** is `bg` / `fg`; the outline stays the default (the calendar's `Continue →` and the form's `Book now →` are
+  filled rust in the plan's table: `bg={rust}`).
+
+### For the user (section 7)
+
+1. **The Solo / Trio / Band tabs work by keyboard on the published page** (your call): Tab to them, Enter or Space to press, a navy ring.
+2. **The tabs are your packages' tags, so they wrap**: tags too long to stand beside the heading put the row under it, at the left.
+3. **The cards' colours follow each package's place in your list** (navy, rust, clay, then again), so filtering never recolours a card; a
+   fourth package starts a second row at 1440, closed with cream cells.
+4. **The type on the navy and rust heads is white**, as the frames draw it (the plan's table had said cream).
+5. **The package name may take two lines** beside the shape (cap 33); the price stays one run (cap 9).

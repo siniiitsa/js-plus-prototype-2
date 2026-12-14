@@ -1408,3 +1408,13 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
   outside the list on the navy at 1440 (cream outlines, a white ring), the list's last cream cell narrow (navy outlines, a navy ring).
 - **The em box of League Spartan at line-height .88** runs 0.06em past its line at either edge: a box that ends at a fitted head's line
   (the map's 390 head column) gives it 2 px of padding out of the gap below, or `limits.mjs` reads a short head as running past the box.
+
+### Midcentury · layout 1 · The pricing (section 7, 2026-12-14)
+
+- **`MidcenturyPricing`, an own tree**, dispatched in `Pricing()`'s `if (s.limeTree)` after the seam (ahead of Backline's), handed `g`: the
+  bio's stage, **a cream band** (Scheme 2), three cards in one hairlined grid (three columns at 1440, one narrow) with heads coloured by the
+  package's place in the whole list (navy, rust, clay). The full record is `notes/pricing.md`, *Midcentury · layout 1*.
+- **Kit added**: `MidcenturyPill` takes `bg` / `fg` (a filled button, its outline in the fill's colour); `McTriangle` gets its first caller.
+  The three shapes were checked against the frame's svg export (a full circle, the top half of a 92 box, an apex-up triangle) before use.
+- **The hairlines follow each master** again: `MC_HAIR` at 1440, clay at 768 and 390 (the map's were `scheme/3/box1` at every width).
+- **The segmented tabs take the keyboard while live** (user call, 2026-12-14): the repertoire's `pressable` with `aria-pressed`, ringed 2 px navy.

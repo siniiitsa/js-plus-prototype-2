@@ -3531,12 +3531,12 @@ export const TIERS_PAPERBACK = TIERS_BACKLINE
 // `arch % designCount`): layout 3's frames' Duo on every template (JP-070),
 // layout 1's frames' three occasions under Lime, Grunge, Editorial and Pop
 // (JP-089; Pop's frame's row 964:58630), TIERS_BACKLINE at Backline's, Headliner's
-// and Lattice's layout 1 (JP-186, JP-209, JP-248), TIERS_PAPERBACK (the same list) at
+// Lattice's and Midcentury's layout 1 (JP-186, JP-209, JP-248; Midcentury's section 7), TIERS_PAPERBACK (the same list) at
 // Paperback's, and TIERS everywhere else.
 export const tiersSeed = (themeName, d) =>
   d === 2 ? TIERS_3
     : d === 0 && limeTreeTheme(themeName) ? TIERS_1
-      : d === 0 && (themeName === 'Backline' || themeName === 'Headliner' || themeName === 'Lattice') ? TIERS_BACKLINE
+      : d === 0 && (themeName === 'Backline' || themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Midcentury') ? TIERS_BACKLINE
         : d === 0 && themeName === 'Paperback' ? TIERS_PAPERBACK : TIERS
 
 // Every key a package row carries — what `blankRow()` asks of it. A row is
@@ -3556,9 +3556,12 @@ export const PRICE_UNIT_PAPERBACK = '/ event'
 export const PRICE_UNIT_HEADLINER = '/ event'
 // Lattice's layout 1 spaces it too (JP-249, 1:940).
 export const PRICE_UNIT_LATTICE = '/ event'
+// Midcentury's layout 1 spaces it too (208:36317), after the blurb.
+export const PRICE_UNIT_MIDCENTURY = '/ event'
 export const priceUnitSeed = (themeName, d) => (d === 0 && themeName === 'Paperback' ? PRICE_UNIT_PAPERBACK
   : d === 0 && themeName === 'Headliner' ? PRICE_UNIT_HEADLINER
-    : d === 0 && themeName === 'Lattice' ? PRICE_UNIT_LATTICE : PRICE_UNIT)
+    : d === 0 && themeName === 'Lattice' ? PRICE_UNIT_LATTICE
+      : d === 0 && themeName === 'Midcentury' ? PRICE_UNIT_MIDCENTURY : PRICE_UNIT)
 
 // The reviews the testimonials card pages through, in the row shape QuotesField
 // edits — the GIGS and TIERS case, so its seed needs no dressing. `when` is the
@@ -4064,7 +4067,11 @@ const DEFS_HEADLINER = {
   bioP2:      'House, disco, soul and 80s. Weddings, clubs, private parties and the odd festival main stage.',
   pricingSub: 'Prices may vary by date, location and length of set.',
 }
-const DEFS_BY_THEME = { Backline: DEFS_BACKLINE, Paperback: DEFS_PAPERBACK, Headliner: DEFS_HEADLINER }
+// Midcentury's layout-1 small print is the frame's, without the Oxford comma (208:36415, section 7).
+const DEFS_MIDCENTURY = {
+  pricingSub: 'Prices may vary by date, location and length of set.',
+}
+const DEFS_BY_THEME = { Backline: DEFS_BACKLINE, Paperback: DEFS_PAPERBACK, Headliner: DEFS_HEADLINER, Midcentury: DEFS_MIDCENTURY }
 // A DEFS seed by template and design: sectionVm and fieldSeed both call it.
 export const defSeed = (key, themeName, d) =>
   (d === 0 ? DEFS_BY_THEME[themeName]?.[key] : undefined) ?? DEFS[key]
@@ -4295,7 +4302,7 @@ export const CAL_TYPES = ['Wedding', 'Birthday', 'Corporate', 'Festival']
 // own `cta`.
 export const PRICING_ROW_CTA = 'Start Enquiry'
 export const PRICING_ROW_CTA_3 = 'Book'
-// Paperback's layout-1 cards draw the frame's `Book this set` (1:3028), seeded as that; Headliner's (1:5117) draw the same words.
+// Paperback's layout-1 cards draw the frame's `Book this set` (1:3028), seeded as that; Headliner's (1:5117), Backline's and Midcentury's (208:36334) draw the same words.
 export const PRICING_ROW_CTA_PAPERBACK = 'Book this set'
 // Headliner's layout-1 bio and media heads carry no full stop (JP-212, 1:4627 · 1:4650), where the shared seeds do.
 export const HEADINGS_HEADLINER = { bio: 'Reads the room', media: 'Five worth your ear' }
@@ -5110,10 +5117,14 @@ export const FIELDS = {
     // One entry for the three templates (QA round 1's merge with Backline's round 3 and Headliner's QA): `in`, `chars` and the hint are per template;
     // Paperback's is a script over the heading, uncased and not drawn when emptied, seeded `Pricing` like the others.
     // Lattice's layout-1 `[ 006 ] —— Pricing` (JP-243): 25.
-    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], '*': [] }, chars: { Backline: [34], Headliner: [45], Lattice: [25], Paperback: [17] },
+    // Midcentury's layout-1 `■ Pricing` over the heading (section 7, EYEBROWS): MEASURED_EYEBROW.
+    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], Midcentury: [0], '*': [] }, chars: { Backline: [34], Headliner: [45], Lattice: [25], Paperback: [17],
+        // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 36, one line at 390.
+        Midcentury: [36] },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Headliner: 'The small words after the orange dash over the heading. Left empty, the dash and the words are not drawn.',
+        Midcentury: 'The small words after the square over the heading. Left empty, the square and the words are not drawn.',
         Paperback: 'The handwritten line over the heading. Left empty, it is not drawn.' } },
     { k: 'badgeRing', l: 'Badge ring text', d: PRICING_RING_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 29, stamp: 'fit',
       hint: 'The words round the star badge on the second package, in capitals; they repeat round the ring while they fit twice. Shown at tablet and phone width: the desktop badge is a plain ring. Left empty, the ring is bare.' },
@@ -5128,7 +5139,10 @@ export const FIELDS = {
         // Headliner layout 1 measured 2026-11-23 (limits.mjs pricing --themes=7 --designs=0): 24 (42 / 36 / 24 at 1440 / 768 / 390; the seed's 21 fits); layouts 2-3 Grunge's, written out.
         Headliner: [24, 44, 41],
         // Backline layout 1 measured 2026-11-25 (limits.mjs pricing --themes=8 --designs=0 --upright): 45 (45 / 45 / 45 at the three widths: the head is three lines at an 8.2 em measure and the cap is the page's 3-line fill; the seed's 43 fits); layouts 2-3 Pop's.
-        Backline: [45, 42, 28] },
+        Backline: [45, 42, 28],
+        // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 42 (45 / 44 / 42; a 43rd letter takes a fourth line at 390), the seed's own;
+        // layouts 2-3 Headliner's, what `specAt` read before, written out.
+        Midcentury: [42, 44, 41] },
       hint: 'Layouts 1, 2 and 3 only. Layout 4 is a stack of service rows and heads them with '
           + 'the package names alone, so it draws no title.' },
     { k: 'tiers',   l: 'Packages', type: 'tiers', max: 6,
@@ -5146,7 +5160,10 @@ export const FIELDS = {
           // unit, JP-212, whose space cost one character); layouts 2-4 Grunge's.
           Headliner: [31, 34, 51, 25],
           // Backline layout 1 measured 25 (desktop 39, tablet 25, mobile 25: one line after `Admit one · ` and beside `No. 001`, JP-185; 43 while the name stood alone); the rest Pop's.
-          Backline: [25, 16, 30, 18] },
+          Backline: [25, 16, 30, 18],
+          // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0) with --extra-lines=tiers.name: 33 (desktop 60, tablet 114, mobile 33: two lines in the
+          // shape's 92 beside it); layouts 2-4 Headliner's, as specAt read them before.
+          Midcentury: [33, 34, 51, 25] },
         // `num` is the first number run, the big numeral: a price of digits alone
         // sets whole in it, so it is measured apart from the total (`chars`, the
         // price with its small tail). User call, 2026-11-06. The numeral's cap is
@@ -5163,14 +5180,18 @@ export const FIELDS = {
           // Headliner layout 1 measured 6 (desktop 6, tablet 10, mobile 16: one run in the display face, a tail wrapping at its spaces); layouts 2-4 Grunge's.
           Headliner: [6, 35, 30, 34],
           // Backline layout 1 measured 7 (desktop 7, tablet 9, mobile 15: one run in TT2020 at 96 / 60 / 38, a tail wrapping at its spaces); the rest Pop's.
-          Backline: [7, 34, 25, 23] },
+          Backline: [7, 34, 25, 23],
+          // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 9 (desktop 9, tablet 26, mobile 15: one run at 76 / 48 / 38, a tail wrapping at its spaces); layouts 2-4 Headliner's.
+          Midcentury: [9, 35, 30, 34] },
           // Lattice's numeral is layout 1's 9 (measured: desktop 9, tablet 10, mobile 12) held to Pop's 7, the tightest of
           // the placeholder layouts' provisional rows, so a price typed at layout 2, 3 or 4 is not one the deck then cuts.
           num: { Retro: 5, Lime: 10, Grunge: 11, Editorial: 8, Pop: 7, Lattice: 7,
             // Paperback layout 1 measured 9 / 11 / 14 (the card's box); held to Pop's 7 as Lattice's is, layouts 2-4 being unmeasured.
             Paperback: 7,
             // Headliner layout 1 measured 6 / 9 / 14 (the card's box at 1440 is the tightest), held at 6, under Pop's 7, so a price typed at layouts 2-4 is not one the deck then cuts.
-            Headliner: 6 } },
+            Headliner: 6,
+            // Midcentury layout 1 measured 9 / 24 / 13, held at the 6 it read before (Headliner's), so a price typed at layouts 2-4 is not one the deck then cuts.
+            Midcentury: 6 } },
         // Lattice layout 1 measured: an item 42 at 390 (so the shared 26 holds), and three tags a package (a fourth chip
         // wraps the 390 row's second line).
         tags: { list: ',', chars: { Retro: [12, null, 12, 12], Lattice: [26, null, 26, 26], '*': [26, null, 26, 26] },
@@ -5178,14 +5199,19 @@ export const FIELDS = {
           // Headliner layout 1: the seed's three tags a package is the floor (the chip row is the union of every package's, so the row wraps before a package's own count does).
           Headliner: [3, null, 4, 5],
           // Backline layout 1: three tags a package, measured (the tab row at 390 wraps its second line at a fourth); the rest Pop's.
-          Backline: [3, null, 4, 5], '*': [4, null, 4, 5] } },
+          Backline: [3, null, 4, 5],
+          // Midcentury layout 1: the seed's three tags a package is the floor (the tab row is the union of every package's and wraps, or drops
+          // under the head whole, by design); layouts 2-4 the '*' row it read before.
+          Midcentury: [3, null, 4, 5], '*': [4, null, 4, 5] } },
         blurb: 160,
         feats: { list: '\n', chars: { Retro: [24, 24, 24, 59], Grunge: [25, 24, 24, 62], Editorial: [25, 24, 24, 60],
           // Paperback layout 1 measured 35 (desktop 45, tablet 35, mobile 36).
           Pop: [26, 24, 24, 62], Lattice: [24, 24, 24, 62], Paperback: [35, 24, 24, 57],
           // Headliner layout 1 measured 40 (desktop 51, tablet 40, mobile 41: the row's text beside its numeral); the rest the shared row.
           // Backline layout 1 measured 34 (desktop 45, tablet 34, mobile 34: a feature beside its drawn cross, one line); the rest Pop's.
-          Backline: [34, 24, 24, 62], Headliner: [40, 24, 24, 62], '*': [24, 24, 24, 62] }, count: [15, 15, 15, 5] },
+          Backline: [34, 24, 24, 62], Headliner: [40, 24, 24, 62],
+          // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 31 (desktop 43, tablet 74, mobile 31: one hairlined row); the rest '*''s.
+          Midcentury: [31, 24, 24, 62], '*': [24, 24, 24, 62] }, count: [15, 15, 15, 5] },
       },
       hint: 'Tags become the filter chips above the packages in layouts 1 and 3. '
           + 'Layout 3 starts the packages tagged Duo where the other layouts '
@@ -5209,7 +5235,9 @@ export const FIELDS = {
         // Paperback layout 1 measured 11 (desktop 11, tablet 17, mobile 17): the unit stands in the card's top row, right-aligned.
         Paperback: [11, 31, 23, 39],
         // Headliner layout 1 measured 16 (desktop 16, tablet and mobile 50): the unit stands in the card's top row beside the name; layouts 2-4 Grunge's.
-        Headliner: [16, 41, 33, 98] },
+        Headliner: [16, 41, 33, 98],
+        // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 33 (desktop 45, tablet 76, mobile 33): one line after the blurb; layouts 2-4 Headliner's.
+        Midcentury: [33, 41, 33, 98] },
       hint: 'Printed after the price in layouts 1, 2 and 3. Layout 4 stands it above the price '
           + 'instead, as the kind of booking being priced, and drops a leading slash.' },
     // Backline's layout-1 ticket (JP-185, TICKET_BACKLINE): the words before each package's name and before its number,
@@ -5278,13 +5306,17 @@ export const FIELDS = {
         // Headliner layout 1 measured 39 (desktop 50, tablet 40, mobile 39); the rest Grunge's.
         Headliner: [39, null, 12, 26],
         // Backline layout 1 measured 40 (desktop 41, tablet 40, mobile 40: the split pill's label beside its arrow); the rest Pop's.
-        Backline: [40, null, 12, 26] },
+        Backline: [40, null, 12, 26],
+        // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 25 (desktop 37, tablet 68, mobile 25: the filled button's label beside its arrow); the rest Headliner's.
+        Midcentury: [25, null, 12, 26] },
       hint: 'The pill on every package. Layout 3 starts from “Book” and layout 4 from '
           + '“Start Enquiry”. Layout 2 has its own plan button. Empty it to drop the pill.' },
     { k: 'sub',     l: 'Small print', def: 'pricingSub',
       chars: { Retro: [133, 67, 67, 67], Grunge: [53, 67, 63, 67], Pop: [80, 67, 63, 67], Lattice: [85, 67, 63, 67], Paperback: [80, 53, 53, 53],
         // Backline layout 1 measured 81 (desktop 167, tablet 88, mobile 81); the rest Pop's.
-        Backline: [81, 67, 63, 67], '*': [67, 67, 63, 67] } },
+        Backline: [81, 67, 63, 67],
+        // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 82 (desktop 164, tablet 87, mobile 82: the italic line, two lines at 390); the rest '*''s.
+        Midcentury: [82, 67, 63, 67], '*': [67, 67, 63, 67] } },
   ],
   // The other list-shaped content type with a structured editor rather than a
   // textarea (see `media` above): `songs` is an array of
@@ -6301,7 +6333,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'cta' && cat === 'calendar' && design === 3 ? CAL_SEND_4
     : f.k === 'cta' && cat === 'bio' && design === 0 && (themeName === 'Paperback' || themeName === 'Backline') ? BIO_CTA_PAPERBACK
     : f.k === 'cta' && cat === 'calendar' && design === 0 && (themeName === 'Lattice' || themeName === 'Paperback' || themeName === 'Headliner' || themeName === 'Backline') ? CAL_CTA_LATTICE
-    : f.k === 'rowCta' && cat === 'pricing' && design === 0 && (themeName === 'Paperback' || themeName === 'Headliner' || themeName === 'Backline') ? PRICING_ROW_CTA_PAPERBACK
+    : f.k === 'rowCta' && cat === 'pricing' && design === 0 && (themeName === 'Paperback' || themeName === 'Headliner' || themeName === 'Backline' || themeName === 'Midcentury') ? PRICING_ROW_CTA_PAPERBACK
     : f.k === 'heading' && cat === 'pricing' && design === 0 && themeName === 'Headliner' ? PRICING_HEADING_HEADLINER
     : f.k === 'heading' && cat === 'pricing' && design === 0 && themeName === 'Backline' ? PRICING_HEADING_BACKLINE
     : f.k === 'heading' && cat === 'gallery' && design === 0 && themeName === 'Backline' ? GALLERY_HEADING_BACKLINE
