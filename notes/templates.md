@@ -1458,3 +1458,13 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
 - **Each master's inks**: Previous outlined `#FBF6EC` at 1440 and white narrow, Next clay with a `grid/line` border at 1440 and clay narrow; the tags rust / white and
   clay / navy. **The stripe follows each master** (`McStripe`'s first caller): one row at 1440, two rows of halves at 768, none at 390, through the surplus.
 - **The squares are mouse only** and **the published figure holds the tallest review** (user calls, 2026-12-14; Backline's held stack).
+
+### Midcentury · layout 1 · The footer (section 11, 2026-12-14)
+
+- **`MidcenturyFooter`, an own tree** at `Footer`'s head (ahead of Backline's; `Footer` owns no hook, and the guest list's state is the block's). The full
+  record is `notes/footer.md`, *Midcentury · layout 1*.
+- **One hairlined 12-column grid on cream**, each master's own (1440: links 6 · list 3 · mark 3 over 6 + 6; 768: 7 · 5, the mark the whole row; 390 one column),
+  `MC_HAIR` at 1440 and clay narrow. Heads Space Mono Italic navy, rows Space Mono rust.
+- **`McMarkNarrow`** (`midcenturyArt.jsx`) is the tablet and mobile masters' own drawing of the logo; `McMark` stays the desktop one.
+- **Region is two Midcentury fields** (`regionLabel` / `region`, call 8), the box hint draws at .45, the mark follows the footer's Show / Hide, and with no
+  enquiry address the Book link takes the guest list's seat in Subscribe's style (user calls, 2026-12-14).

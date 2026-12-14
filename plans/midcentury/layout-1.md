@@ -312,6 +312,9 @@ The rest of the frame's copy maps onto keys QA built (*The frame's copy, mapped*
 - **The footer's `Region` column** (`Manchester · North West · 120 mi radius`, section 11). **Recommended:** a
   heading field and a comma list field, Midcentury's alone (`regionLabel` / `region`), seeded with the frame's words;
   **alternative:** derived from the town and the map's radius (`North West` cannot be derived, so it would be dropped).
+  *Settled (2026-12-14, user call, section 11): **the recommendation**, with the lines one per line rather than comma-separated
+  (a region line such as `Leeds, York` keeps its comma): `regionLabel` (*Third column heading*) and `region` (*Region lines*, `list: '\n'`),
+  `in: { Midcentury: [0], '*': [] }`, seeded from `REGION_MIDCENTURY`, uncased, each not drawn when emptied.*
 - **Pricing's foot line** (`Prices may vary by date, location and length of set.`, section 7): look for an existing
   small-print key first (Backline's pricing drew one); else a seeded field.
 
@@ -1513,3 +1516,81 @@ decisions:
 5. **The four-colour stripe is two rows at 768 and gone at 390**, as each frame draws it; past 1440 it stretches with the window in the frame's
    proportions.
 6. **The name and role tags hold 42 letters** and the date line 36, one line each on a phone; a review holds the shared 190 and grows the band past 730.
+
+### Settled in section 11 — the footer
+
+**The verdict: an own tree, `MidcenturyFooter`** (`EncoreSection.jsx`, just before `Footer`, dispatched at `Footer`'s head ahead of Backline's line;
+`Footer` owns no hook, and the guest list's state, `from` / `refusal` / two refs / `useId`, is the block's own, as Headliner's and Backline's).
+The three masters read (2026-12-14, `208:36681` · `208:40544` · `208:42651`; `get_design_context` and `get_metadata` on each, the three mark exports
+downloaded). The full record is `notes/footer.md`, *Midcentury · layout 1*; the decisions:
+
+- **The user's calls** (2026-12-14, each the recommendation): **call 8's Region column is two new fields** (`regionLabel` / `region`, above);
+  **About is the footer `links` drawn as one column**, seeded with the frame's four (`The Story` → bio, `Repertoire`, `Pricing`, and `FAQ` with no
+  target, plain words); **with no Enquiry Form address, or the button emptied, the Book link (`cta`, seeded `Book now`) takes the guest cell's seat in
+  Subscribe's style**; **the box hint draws at the global .45** (no `--ph`; the frame's `#757575` is about .6 of the navy on cream); **the footer's
+  Show / Hide hides the mark** (the header's mark always shows); **the credit is the frame's `A JustPay product`**; **the name is one word a line**,
+  right-aligned, fitted to its widest word.
+- **Each master's grid, read**: one hairlined grid (background the hair, a 1 gap and a 1 frame, cream cells that stretch), 12 columns at 1440 (links 6,
+  list 3, mark 3; small print 6 + 6), 768 (links 7, list 5; the mark the whole row; 6 + 6) and one column of five cells at 390. The link cell's inner grid
+  is 3 columns at 1440 and 2 narrow, Region under both. The stage is 48 down and 64 / 51 / 38 over the foot, the cells padded 40 / 32, 24, 16.
+- **Hairlines per master**: `MC_HAIR` at 1440, clay (`s.onScheme[4].bg`) at 768 and 390.
+- **The mark is each master's own drawing**: `McMark` at 1440, the new `McMarkNarrow` (`midcenturyArt.jsx`, the tablet and mobile exports verbatim:
+  a different quarter, a full-height arch, a 40 disc) at 768 and 390; 120 × 40 with the drawing 118 of it.
+- **The frame's copy is fields** (each seeded with the frame's words through a resolver `sectionVm` **and** `fieldSeed` read, uncased, not drawn when
+  emptied): the heads `About` / `Connect` (`FOOTER_HEADS_MIDCENTURY` through `footHeadsSeed`), the guest list's `Your email *` and `Subscribe`
+  (`GUEST_MIDCENTURY` through `guestSeed`), `Region` and its lines (`REGION_MIDCENTURY`), the links (`FOOTER_LINKS_MIDCENTURY`), `Book now`
+  (`footerCtaSeed`) and the credit. `statement` leaves Midcentury (`in: { Paperback: [], Midcentury: [], '*': [0] }`): no frame draws one.
+- **A head holds its 18.75 seat when emptied** and stands only over a column with rows; a Social name with no address and a link with no target are
+  plain words; an address leaves in a new tab; a section link scrolls (live).
+- **The guest list is Headliner's recipe**: no `<form>`; the `<input className="hv-field">` only when `s.live` (the canvas draws the hint in a span);
+  `vm.footMailto(value)` to the page's enquiry address; a refused address leaves Subscribe a `role=button` that sets the refusal and focuses the box;
+  Enter clicks the one `<a>`. Refused, the box turns navy with a 1 px inset (the form's call) and *Enter a valid email address.* prints navy under it.
+- **Read back** (the preview, seeded, frame px): **411.75 / 752.09 / 983.02** against 337.91 on the 1180 canvas (411.75 × 0.8194), 751.89 and 982.73.
+  At 768 the mark cell at 443.36 (443), the small print at 645.91 (646); heads at 89, rows 36 apart, the name's foot on the mark cell's 162.75 floor.
+- **Caps** (`limits.mjs footer --themes=9 --designs=0`): a head, a link label and a Social name **16** (390 binds, the 142 column); `guestLabel` **28**,
+  `guestPlaceholder` **24** (past it the box cuts the hint), `guestCta` and `cta` **25** (768); `regionLabel` and a region line **21** (1440, the 186
+  column), **six region lines** (a judgement: the probe ran open to 16); `copyright` **40**. **The name** (`IDENTITY_CHARS.footer.title` Midcentury
+  **64**): one word a line, so the line rule reads 19 (three words); with lines open nothing binds to 124, and 64 is the header's own Title cap at
+  layout 1, so the footer never shortens a name the header prints. **`--check` on the name needs the line rule opened** (the scratch `limitsx.mjs`,
+  `who.title` 20 extra lines): 0 failing; the stock `--check` reports it as the one failure. `--check` otherwise 0 failing (run after the last source
+  edit), `--seeds` 0 over. Layouts 2–4 keep `specAt`'s rows (the footer has one design).
+- **Ledgers**: `INLINE_OFF['Midcentury.0.footer.cta']` (the seeded page draws the guest list, so the Book link is the panel's alone); no `PHOTO_OFF`.
+
+**The proofs** (2026-12-14):
+- **`inline-probe --theme Midcentury --layout 1 --cat footer --width 1440,768 --check`**: 18 slots hit a width, 0 WRONG / NOT-RESTORED / MISSING /
+  UNREACHED / COVERED, 0 dead click, 1 off (`cta`), PASS. **`focus-probe … --prime --check`**: 26 controls a width, 0 failing, PASS. **`photo-probe`**
+  `--check`, `--blank` and `--drop` (each its own run) and **`photo-aspect`**: PASS (no photo slot).
+- **`reach`** against `c77d33c` on a second Vite port (the scratch `reachx.mjs`, `ONLY=footer`, footer probes added for every key, themes 0–9): theme 9
+  alone moves, gaining `exploreLabel`, `socialLabel`, `socials`, `guestLabel`, `guestPlaceholder`, `guestCta`, `regionLabel` and `region` and losing
+  `statement`; `fieldShown` reads the same list, and every other template's list is unchanged.
+- **`fieldSeed`** over both trees (8,200): 100 differ, all the footer: Midcentury's `About`, `Connect`, `Your email *`, `Subscribe`, `Book now` and the
+  two new fields' seeds, which every other template carries as an unread default (`in` hides them). **Resolved caps** old against new (8,920, paired by
+  position, identity included): 90 differ, Midcentury's footer caps above and the two new fields' `[null, null]` elsewhere.
+- **Two-server digest:** `c77d33c` against the branch, themes **0–9** (1,440 files a side, the before side rerun alone after its browser died): **6
+  differ**, theme 9's footer at three widths, plain and `page=2`. The `&live=1` pair, one side at a time: the same six, nothing else.
+- **Live** (the harness, `&live=1`): an empty click or Enter refuses, focuses the box and sets `aria-invalid`; a valid address makes Subscribe a mailto
+  to the enquiry address; no address or an emptied button stands the Book link (`#form`); neither leaves the cell empty; no `<form>`.
+- **The published tab** (`page-check Midcentury 0,1,2,3`: 0 errors on every card, WebGL noise alone; the footer 412 tall at 1440 and 983 at 390, the
+  three About links land). At **1920** the cream runs edge to edge, the grid keeps the frame's 1341 centred (289.33), 412 tall, no overflow.
+- **Hand walk at 390** (the stress page: every field at its cap, ten links, six Social names, six region lines, a two-word 28-letter name): no box
+  leaves its cell, no clip, no overflow; Subscribe's 25 letters keep one line with the arrow.
+- **`npm run build`** and **`build:standalone`** pass (17,103,875 bytes, +9,230 on section 10's 17,094,645: code alone).
+- **The pictures** (the session's scratchpad, `probe/pics/`, `figshots/`): the three frames, the before (Lime's footer in Midcentury's tokens: the
+  statement, the seal and a Book pill under a navy rule) and the after at three widths, seeded, at the caps and with the fallback; the after matches the
+  masters.
+
+### Conventions … / hand-off (what remains of layout 1)
+
+- **Every section of layout 1 has its own tree**; what remains is **session 12** (the whole-page proofs, above) and **the end-of-pass sweep**.
+- **The name's line rule**: a `--check` of the whole page reports `footer.who.title` failing at 64 unless the line rule is opened for it (the scratch
+  `limitsx.mjs`, `EXTRA_LINES['who.title']` 20); session 12 either adds that to `limits.mjs` as a flag or records it.
+- **`specAt`'s fallbacks**: count the specs that still reach Headliner's, Grunge's or Pop's rows for Midcentury (session 12's report).
+
+### For the user (section 11)
+
+1. **The Region column is two new fields** (your call): a heading and up to six lines, one per line in the panel, not derived from your town.
+2. **About is your footer links in one column**; `FAQ` is seeded with no target, so it prints as plain words until you point it at a section.
+3. **With no enquiry address, the guest list gives way to a `Book now` link** in Subscribe's style (your call).
+4. **The footer's Show / Hide hides the logo mark** (your call); the header's mark is unaffected.
+5. **The name sets one word a line**, right-aligned; a long word shrinks to the cell, and each word adds a line.
+6. **The box hint draws at the shared .45** (your call), a touch lighter than the frame's grey.

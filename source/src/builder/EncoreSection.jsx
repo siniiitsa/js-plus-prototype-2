@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -41004,6 +41004,169 @@ function PaperbackFooter({ s }) {
   )
 }
 
+// Midcentury · layout 1 · the footer (plans/midcentury/layout-1.md, section 11; frames 208:36681 · 208:40544 · 208:42651, 411.75 / 752.09 / 983.02 tall).
+// A tree of its own at `Footer`'s head (`Footer` owns no hook); the guest list's state is this block's, as Headliner's and Backline's are. The bio's stage:
+// the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 48 down and 64 / 51 / 38 over the foot.
+// **One hairlined 12-column grid**, each master's own: at 1440 the link cell spans 6, the guest list 3 and the mark 3, over the copyright and the credit
+// (6 and 6); at 768 the links 7 and the guest list 5, the mark the whole row, then the small print 6 and 6; at 390 one column of five cells. The hairlines
+// are `grid/line` at 1440 and clay narrow (the masters bind them apart). The link cell is three columns at 1440 (`About` over the footer links read as
+// ONE column, `Connect` over Social, `Region` over its plain lines; 24 apart) and two at 768 and 390, Region under both. A head is Space Mono Italic 15 in
+// navy, a row Space Mono 15 in rust, 14 apart; a head stands only over a column with rows and an emptied one holds its seat. The guest list: its head, a
+// 2 px rust box (`Your email *` at the global .45) and `Subscribe →`, a rust text link, mailed to the Enquiry Form's address (`vm.footMailto`; no <form>,
+// the box an <input> only when `s.live`). With no list the Book link takes its seat in the same style (user call). The mark cell: the logo (each master's
+// own drawing, hidden by the footer's Show / Hide) over the name, League Spartan Bold 40 / 32 / 26, one word a line, right-aligned, fitted to its widest word.
+const MIDCENTURY_FOOTER = {
+  desktop: { fw: 1440, top: 48, foot: 64, side: 48.96, cell: [40, 32], mark: 162.75, name: 40 },
+  tablet: { fw: 768, top: 48, foot: 51, side: 26.112, cell: [40, 24], mark: 121.59375, name: 32 },
+  mobile: { fw: 390, top: 48, foot: 38, side: 24, cell: [40, 16], mark: 110.765625, name: 26 },
+}
+function MidcenturyFooter({ s }) {
+  // The guest list's state: the box's text, the refusal line, and two refs so Enter in the box clicks the one <a>.
+  const [from, setFrom] = useState('')
+  const [refusal, setRefusal] = useState('')
+  const boxRef = useRef(null)
+  const sendRef = useRef(null)
+  const errId = useId()
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_FOOTER[dev]
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const cream = O[2].bg          // #F2EADC: every cell and the box's ground
+  const navy = O[8].bg           // #1E3348: the heads, the name, the arch, the typed address, a refused box
+  const clay = O[4].bg           // #DDA28C: the mark's quarter, the narrow hairlines
+  const rust = O[5].bg           // #D2541E: the rows, the box's outline, Subscribe, the small print, the mark's disc
+  const hair = desk ? MC_HAIR : clay
+  const mono = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+  const cell = (span, extra) => ({ boxSizing: 'border-box', minWidth: 0, background: cream, gridColumn: span ? `span ${span}` : undefined, padding: `${u(P.cell[0])} ${u(P.cell[1])}`, ...extra })
+
+  // A head: Space Mono Italic 15 / 1.25, navy. An emptied head keeps its 18.75, so the rows stay where the frame stands them.
+  const head = (t) => (
+    <div style={{ minHeight: u(18.75), minWidth: 0 }}>
+      {!!t && <span style={mono(15, 1.25, { display: 'block', fontStyle: 'italic', color: navy, overflowWrap: 'anywhere' })}>{t}</span>}
+    </div>
+  )
+  const rowType = mono(15, 'normal', { display: 'block', color: rust, textDecoration: 'none', overflowWrap: 'anywhere' })
+  const column = (key, title, rows, extra) => rows.length > 0 && (
+    <div key={key} style={col(u(14), { minWidth: 0, ...extra })}>{head(title)}{rows}</div>
+  )
+  // An address the artist typed leaves the page in a new tab, a section id scrolls (live only), and a row with neither is plain words.
+  const linkRow = (l, i) => {
+    const ext = extLink(s, l.url)
+    return ext || l.to
+      ? <a key={i} {...(ext || { href: navHref(s, l.to) })} style={{ ...rowType, cursor: 'pointer' }}>{l.label}</a>
+      : <span key={i} style={rowType}>{l.label}</span>
+  }
+  const about = column('about', s.footerHeads.exploreLabel, s.footerLinks.map(linkRow), { gridColumn: 1, gridRow: 1 })
+  const connect = column('connect', s.footerHeads.socialLabel, s.footerSocials.map(linkRow), { gridColumn: 2, gridRow: 1 })
+  const region = column('region', s.footerRegion.label, s.footerRegion.rows.map((t, i) => <span key={i} style={rowType}>{t}</span>),
+    desk ? { gridColumn: 3, gridRow: 1 } : { gridColumn: '1 / -1' })
+  // Three columns at 1440 whatever stands in them, so a column that is not drawn leaves the others their place; two narrow, Region under both.
+  const links = (
+    <div style={cell(desk ? 6 : s.mob ? 0 : 7)}>
+      {(about || connect || region) && (
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${desk ? 3 : 2}, minmax(0, 1fr))`, gap: u(24), alignItems: 'start' }}>
+          {about}{connect}{region}
+        </div>
+      )}
+    </div>
+  )
+
+  // `Subscribe →` and the fallback Book link: a rust text link with the template's line arrow 10 after it; a long label wraps, the arrow on its last line's middle.
+  const textLink = (label, Tag, props) => (
+    <Tag {...props} style={mono(15, 'normal', {
+      display: 'flex', alignItems: 'center', gap: u(10), width: 'fit-content', maxWidth: '100%', color: rust, textDecoration: 'none', cursor: Tag === 'a' ? 'pointer' : undefined,
+    })}>
+      <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{label}</span>
+      <McArrow stroke={rust} style={{ flex: 'none', width: u(16), height: u(12) }} />
+    </Tag>
+  )
+  const guest = s.footerGuest
+  // Composed on every render, as the enquiry form's is: the href always carries what is in the box, and the click only decides whether to let it through.
+  // Enter in the box clicks the same <a>, so there is one path. A mailto takes no target (extLink's rule).
+  const sign = guest && s.live ? s.footMailto(from) : null
+  const refuse = (e) => {
+    e.preventDefault()
+    setRefusal(sign.error)
+    boxRef.current?.focus()
+  }
+  const signProps = !sign ? null : sign.href
+    ? { ref: sendRef, href: sign.href, onClick: () => setRefusal('') }
+    : { ref: sendRef, role: 'button', tabIndex: 0, onClick: refuse, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') refuse(e) } }
+  // The form's box: 2 px of rust on cream, 50 tall, the type navy (so the `.hv-field` ring is navy); a refused one turns navy, ring and a 1 px inset (the
+  // form's call), the 50 held.
+  const box = (extra) => ({
+    boxSizing: 'border-box', width: '100%', minWidth: 0, margin: 0, height: u(50), padding: `0 ${u(16)}`, outline: 'none', borderRadius: 0,
+    border: `2px solid ${refusal ? navy : rust}`, boxShadow: refusal ? `inset 0 0 0 1px ${navy}` : undefined, background: cream, color: navy, ...mono(15, 'normal'), ...extra,
+  })
+  const aside = guest ? (
+    <div style={col(u(14), { minWidth: 0 })}>
+      {head(guest.guestLabel)}
+      {s.live ? (
+        <input
+          ref={boxRef} className="hv-field" type="email" name="email" autoComplete="email" value={from} placeholder={guest.guestPlaceholder}
+          aria-label={guest.guestLabel || guest.guestPlaceholder || 'Email'} aria-invalid={refusal ? true : undefined} aria-describedby={refusal ? errId : undefined}
+          onChange={(e) => { setFrom(e.target.value); setRefusal('') }}
+          // With no <form> Enter submits nothing by itself.
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); sendRef.current?.click() } }}
+          style={box()}
+        />
+      ) : (
+        // the canvas draws the hint at `::placeholder`'s .45 (index.css), which is what the live box draws (user call: no `--ph` join)
+        <span style={box({ display: 'flex', alignItems: 'center' })}>
+          <span style={{ opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{guest.guestPlaceholder}</span>
+        </span>
+      )}
+      {!!guest.guestCta && textLink(guest.guestCta, signProps ? 'a' : 'span', signProps || {})}
+      {!!refusal && <span id={errId} role="alert" style={mono(13, 1.25, { display: 'block', color: navy, overflowWrap: 'break-word' })}>{refusal}</span>}
+    </div>
+  ) : !!s.footerCta && (
+    // The fallback (user call): the Book link in Subscribe's style, at the cell's top. `bookTo` needs no self-exclusion (notes/footer.md).
+    textLink(s.footerCta, s.live && s.bookTo ? 'a' : 'span', s.live && s.bookTo ? { href: navHref(s, s.bookTo) } : {})
+  )
+  const guestCell = <div style={cell(desk ? 3 : s.mob ? 0 : 5)}>{aside}</div>
+
+  // The mark cell: the logo at its top right (120 x 40, the drawing 118 of it) and the name at its foot, one word a line.
+  const title = String(s.brand || '').trim()
+  const words = title.split(/\s+/).filter(Boolean)
+  const markArt = s.showBadge === 'show' && (desk
+    ? <McMark height={40} quarter={clay} arch={navy} circle={rust} style={{ flex: 'none', width: u(120), height: u(40) }} />
+    : <McMarkNarrow dev={dev} quarter={clay} arch={navy} circle={rust} style={{ flex: 'none', width: u(120), height: u(40) }} />)
+  const name = words.length > 0 && (
+    <div style={{ containerType: 'inline-size', width: '100%', minWidth: 0, fontSize: u(P.name) }}>
+      <span style={{
+        display: 'block', textAlign: 'right', whiteSpace: 'pre-line', overflowWrap: 'break-word', color: navy,
+        fontFamily: s.display, fontWeight: 700, lineHeight: 0.9, letterSpacing: '0.005em', textTransform: 'uppercase',
+        fontSize: s.footerWordEms ? `min(1em, calc(100cqi / ${s.footerWordEms}))` : '1em',
+      }}>{words.join('\n')}</span>
+    </div>
+  )
+  const markCell = (
+    <div style={cell(desk ? 3 : s.mob ? 0 : 12, { display: 'flex', flexDirection: 'column' })}>
+      <div style={col(u(24), { flex: '1 0 auto', minHeight: u(P.mark), alignItems: 'flex-end', justifyContent: 'space-between' })}>
+        {markArt || <span />}{name}
+      </div>
+    </div>
+  )
+
+  // The small print: Space Mono 13 / 1.25 in rust, the copyright left and the credit right; two cells side by side, stacked at 390.
+  const small = (t, right) => (
+    <div style={cell(s.mob ? 0 : 6, { padding: `${u(18)} ${u(P.cell[1])}`, minHeight: u(54) })}>
+      {!!t && <span style={mono(13, 1.25, { display: 'block', color: rust, textAlign: right ? 'right' : 'left', overflowWrap: 'anywhere' })}>{t}</span>}
+    </div>
+  )
+
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', ...WRAP_LONG }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}` }}>
+        <div style={{ display: 'grid', gridTemplateColumns: s.mob ? 'minmax(0, 1fr)' : 'repeat(12, minmax(0, 1fr))', gap: '1px', padding: '1px', background: hair }}>
+          {links}{guestCell}{markCell}{small(s.copyright)}{small(s.footerCredit, true)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // §10.2 reference design: the wordmark over the statement to the left of a
 // full-height rule, the two link columns and the Book Now pill to its right,
 // the seal hung off the left column's outer edge, and the small print under a
@@ -41024,6 +41187,8 @@ function Footer({ s }) {
   // stand at the head of the function, ahead of Lime's; the seam is restated in it.
   // Backline's layout-1 footer is a block of its own (BacklineFooter), ahead of Headliner's; its hooks (the tear's id, the guest list's state) are the block's own, not `Footer`'s.
   // Headliner's layout-1 footer is a block of its own (HeadlinerFooter), ahead of Paperback's; its guest list's state is the block's own too.
+  // Midcentury's layout-1 footer is a block of its own (MidcenturyFooter), ahead of Backline's; its guest list's state is the block's own.
+  if (s.limeTree && s.midcentury) return <MidcenturyFooter s={s} />
   if (s.limeTree && s.backline) return <BacklineFooter s={s} />
   if (s.limeTree && s.headliner) return <HeadlinerFooter s={s} />
   if (s.limeTree && s.paperback) return <PaperbackFooter s={s} />

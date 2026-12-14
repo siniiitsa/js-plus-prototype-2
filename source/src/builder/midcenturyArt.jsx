@@ -144,6 +144,32 @@ export function McMark({ height = 40, quarter = CLAY, arch = NAVY, circle = RUST
   )
 }
 
+/** The footer's logo on the narrow masters (208:40593 at 768, 208:42700 at 390): the same three shapes, drawn wider and full height in the
+ *  118 x 40 `Shapes` box (an elliptic quarter, a full-height arch, a 40-tall disc), as each export has it; in a 120 x 40 box, the 2 to the right
+ *  the frame's `pr-[2px]`. 1440 is `McMark` itself (208:36730 is its paths exactly). */
+const MC_MARK_NARROW = {
+  tablet: [
+    'M0 0H38.7488C38.7488 10.6087 34.6663 20.7828 27.3995 28.2843C20.1327 35.7857 10.2768 40 0 40L0 0Z',
+    'M41.6548 40V18.9474C41.6548 13.9222 43.4658 9.10288 46.6894 5.54956C49.913 1.99624 54.2852 0 58.8441 0C63.403 0 67.7751 1.99624 70.9988 5.54956C74.2224 9.10288 76.0334 13.9222 76.0334 18.9474V40H41.6548Z',
+    'M98.4698 40C109.256 40 118 31.0457 118 20C118 8.9543 109.256 0 98.4698 0C87.6835 0 78.9396 8.9543 78.9396 20C78.9396 31.0457 87.6835 40 98.4698 40Z',
+  ],
+  mobile: [
+    'M0 0H39.1573C39.1573 10.6087 35.0318 20.7828 27.6884 28.2843C20.345 35.7857 10.3852 40 0 40L0 0Z',
+    'M40.3384 40V18.9474C40.3384 13.9222 42.1685 9.10288 45.4261 5.54956C48.6837 1.99624 53.102 0 57.7089 0C62.3159 0 66.7341 1.99624 69.9917 5.54956C73.2493 9.10288 75.0794 13.9222 75.0794 18.9474V40H40.3384Z',
+    'M98.4214 40C109.234 40 118 31.0457 118 20C118 8.9543 109.234 0 98.4214 0C87.6084 0 78.8427 8.9543 78.8427 20C78.8427 31.0457 87.6084 40 98.4214 40Z',
+  ],
+}
+export function McMarkNarrow({ dev = 'tablet', quarter = CLAY, arch = NAVY, circle = RUST, style, ...rest }) {
+  const [q, a, c] = MC_MARK_NARROW[dev]
+  return (
+    <svg width={120} height={40} viewBox="0 0 120 40" style={{ display: 'block', ...style }} aria-hidden {...rest}>
+      <path d={q} fill={quarter} />
+      <path d={a} fill={arch} />
+      <path d={c} fill={circle} />
+    </svg>
+  )
+}
+
 /** The line arrow, in its 16 x 12 frame (the glyph 14 x 10 at (0, 1)), stroke 1.5; `dir` 'right' | 'left'. */
 export function McArrow({ size = 16, stroke = 'currentColor', sw = 1.5, dir = 'right', style, ...rest }) {
   return (

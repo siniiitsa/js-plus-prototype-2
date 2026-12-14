@@ -55,7 +55,7 @@ import {
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
+  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
@@ -700,8 +700,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // joined it in section 3, the gallery (208:35970 · 208:39850 · 208:41964) in section 4, the repertoire in section 5 and the map
   // (208:36167 · 208:40051 · 208:42166) in section 6, the pricing (208:36282 · 208:40167 · 208:42282) in section 7 and the calendar
   // (208:36416 · 208:40304 · 208:42419) in section 8, the form (208:36578 · 208:40443 · 208:42551) in section 9 and the testimonials
-  // (208:36656 · 208:40519 · 208:42631) in section 10.
-  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials') && T.name === 'Midcentury') vm.pad = '0px'
+  // (208:36656 · 208:40519 · 208:42631) in section 10 and the footer (208:36681 · 208:40544 · 208:42651) in section 11.
+  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -2874,6 +2874,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     if (words.length) words[words.length - 1] += '.'
     vm.footerWordEms = +Math.max(0, ...words.map((w) => ttEms(w))).toFixed(3)
   }
+  // Midcentury's layout-1 footer sets the name one word a line (user call, section 11), upper-cased, in League Spartan tracked +0.5 %: the widest
+  // word, the header's and the bio's sum, fits the mark cell (MidcenturyFooter).
+  if (T.name === 'Midcentury') {
+    vm.footerWordEms = +Math.max(0, ...String(vm.brand || '').split(/\s+/).filter(Boolean).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
+  }
   // The sitemap is the artist's now, so a row carries where it goes as well as
   // what it says — and it goes to one of two kinds of place, which is BookPill's
   // own `ext ? … : to` seam moved down to the row. 'link' takes the row's own
@@ -2922,12 +2927,18 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // passthrough on the `title` themes. Casing it here would upper-case the
   // footer's pill on Pop — a picture that moved, on a change that was
   // only meant to hand the artist a field for a default they already had.
-  vm.footerCta = cv('cta', 'Book Now')
-  vm.footerCredit = T.name === 'Paperback' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
+  vm.footerCta = cv('cta', footerCtaSeed(T.name))
+  // Midcentury's frames type the credit as Paperback's do (user call, section 11).
+  vm.footerCredit = T.name === 'Paperback' || T.name === 'Midcentury' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
   // Backline's layout-1 footer (JP-189, JP-190) and Headliner's (JP-210, JP-211): the column heads, the Social column and the guest
   // list, which are uncased and the two blocks' alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
-  if ((T.name === 'Backline' || T.name === 'Headliner') && cat === 'footer') {
-    vm.footerHeads = frameWords(FOOTER_HEADS_BACKLINE)
+  // Midcentury's (section 11) joined them with its own heads, hint and button (`footHeadsSeed`, `guestSeed`) and a third column, the region.
+  if ((T.name === 'Backline' || T.name === 'Headliner' || T.name === 'Midcentury') && cat === 'footer') {
+    vm.footerHeads = frameWords(footHeadsSeed(T.name))
+    if (T.name === 'Midcentury') {
+      const region = frameWords(REGION_MIDCENTURY)
+      vm.footerRegion = { label: region.regionLabel, rows: tierFeats(region.region) }
+    }
     vm.footerSocials = (Array.isArray(c.socials) ? c.socials : FOOTER_SOCIALS)
       .filter((r) => !blankRow(r, SOCIAL_KEYS))
       .map((r) => ({ label: String(r.label).trim(), url: extUrl(r.url) }))

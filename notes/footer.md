@@ -284,3 +284,37 @@ list the Book pill takes the seat. `HeadlinerFooter` restates the block rather t
   button or the heading, the button and a link). With one of the two emptied, the other opens its own field. A field that is stored but
   not drawn (the list's words while `guestCta` is empty, `socialLabel` with no Social rows) still counts. No seeds collide. The click
   mapper is unchanged.
+
+## Midcentury · layout 1 (2026-12-14; `plans/midcentury/layout-1.md`, *Settled in section 11*)
+
+The footer has one design, so this is every Midcentury page (cards 2–4 too). **`MidcenturyFooter`**, an own tree at `Footer`'s head (hookless
+there; the block holds the guest list's state). The seven guest-list and Social fields are Backline's, their `in` widened to
+`{ Backline: [0], Headliner: [0], Midcentury: [0], '*': [] }`, the vm keys the same four (`footerHeads`, `footerSocials`, `footerGuest`,
+`footMailto`) plus **`footerRegion`** (`{ label, rows }`). Backline's rules hold: a head only over a column with rows, a Social name with no
+address plain words, no `<form>`, the input only when `s.live`, the recipient `pageEmail()`, a refused address leaving the `<a>` with no
+`href`, Enter clicking that `<a>`.
+
+- **The look**: one hairlined grid on cream (the hair `MC_HAIR` at 1440, clay narrow; a 1 gap and a 1 frame, cells that stretch). 1440:
+  links 6 columns, the list 3, the mark 3, then the copyright and the credit 6 and 6. 768: links 7, list 5, the mark the whole row, 6 + 6.
+  390: one column of five cells. The link cell is three columns at 1440 (`About` · `Connect` · `Region`) and two narrow, Region under both.
+- **Heads** Space Mono Italic 15 / 1.25 navy, holding an 18.75 seat when emptied; **rows** Space Mono 15 rust, 14 apart (`normal` line
+  height: the frame's text box is 22, the browser's 22.2).
+- **About is the footer `links` as one column**, seeded `FOOTER_LINKS_MIDCENTURY` (The Story → bio, Repertoire, Pricing, `FAQ` with no
+  target, which prints as plain words; user call). No second head: `moreLabel` is not read.
+- **Region is two Midcentury fields** (call 8, user call): `regionLabel` (*Third column heading*) and `region` (*Region lines*, one a line,
+  `list: '\n'`, six at most), seeded from `REGION_MIDCENTURY`, not derived from the header's town.
+- **The guest list**: the head, a 2 px rust box 50 tall (the hint at `::placeholder`'s .45, user call; navy type, so the `.hv-field` ring is
+  navy), then `Subscribe →`, a rust text link with `McArrow` 10 after it. Refused, the box turns navy with a 1 px inset (the form's call)
+  and *Enter a valid email address.* prints navy, Space Mono 13, under the link. **With no address, or `guestCta` emptied, `cta`
+  (seeded `Book now`, `footerCtaSeed`) takes the seat in the same style** (user call), to `bookTo`; `INLINE_OFF['Midcentury.0.footer.cta']`.
+- **The mark cell**: the logo top right (`McMark` at 1440, `McMarkNarrow` at 768 and 390: each master's own drawing), hidden by the
+  footer's Show / Hide (user call), over the name, League Spartan Bold 40 / 32 / 26, lh 0.9, upper-cased, **one word a line**, right-aligned,
+  fitted to its widest word (`vm.footerWordEms`, `spartanEms`, Backline's container recipe). The cell's inner column floors at 162.75 /
+  121.59 / 110.77, so the name's foot stands where the frame's does.
+- **The small print**: Space Mono 13 / 1.25 rust; the credit is the frame's `A JustPay product` (`FOOTER_CREDIT_PAPERBACK`'s words).
+- **`statement` is not read** (`in: { Paperback: [], Midcentury: [], '*': [0] }`).
+- **Heights**: 411.75 / 752.09 / 983.02 frame px (337.91 on the 1180 canvas); with the fallback link 390 is 886.03.
+- **Caps** (`limits.mjs footer --themes=9 --designs=0`): heads, link labels and Social names **16**; `guestLabel` **28**, `guestPlaceholder`
+  **24**, `guestCta` and `cta` **25**; `regionLabel` and a region line **21**, six lines; `copyright` **40**; the name
+  (`IDENTITY_CHARS.footer.title`) **64**, the header's own Title cap (a word is a line, so the stock line rule fails it at 19; nothing else
+  binds to 124). Other templates' numbers are unchanged.

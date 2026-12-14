@@ -3962,10 +3962,16 @@ const themedFooterLinks = (themeName) => FOOTER_LINKS.map((r) => ({ ...r, label:
 const FOOTER_LINKS_HEADLINER = themedFooterLinks('Headliner')
 const FOOTER_LINKS_LATTICE = themedFooterLinks('Lattice')
 const FOOTER_LINKS_BACKLINE = themedFooterLinks('Backline')
+// Midcentury's footer draws ONE column of four links under `About` (208:36686), in the frame's words: The Story (the bio), Repertoire, Pricing,
+// and FAQ, which no section answers, so it is a plain label (`none`) the artist can aim anywhere (user call, 2026-12-14).
+const FOOTER_LINKS_MIDCENTURY = [
+  { label: 'The Story', to: 'bio' }, { label: 'Repertoire', to: 'repertoire' }, { label: 'Pricing', to: 'pricing' }, { label: 'FAQ', to: 'none' },
+]
 export const footerLinksSeed = (themeName) => (themeName === 'Paperback' ? FOOTER_LINKS_PAPERBACK
   : themeName === 'Headliner' ? FOOTER_LINKS_HEADLINER
     : themeName === 'Lattice' ? FOOTER_LINKS_LATTICE
-      : themeName === 'Backline' ? FOOTER_LINKS_BACKLINE : FOOTER_LINKS)
+      : themeName === 'Backline' ? FOOTER_LINKS_BACKLINE
+        : themeName === 'Midcentury' ? FOOTER_LINKS_MIDCENTURY : FOOTER_LINKS)
 // Backline's layout-1 footer (JP-189, JP-190, call 1 A reopened, 2026-11-27): the frame's three column heads, its Social column
 // and its guest list. The first two heads stand over the two derived columns (`vm.footerCols`). Uncased (the frame's capitals are CSS).
 export const FOOTER_HEADS_BACKLINE = { exploreLabel: 'Explore', moreLabel: 'More', socialLabel: 'Social' }
@@ -3978,7 +3984,19 @@ export const GUEST_BACKLINE = { guestLabel: 'Join the guest list', guestPlacehol
 // Headliner draws the same heads, Social column and guest list (JP-210, JP-211, 2026-12-01). Its frame's button reads Subscribe (1:5531)
 // and the rest of its words are Backline's. sectionVm and `fieldSeed` both read the list's seeds through `guestSeed`.
 export const GUEST_HEADLINER = { ...GUEST_BACKLINE, guestCta: 'Subscribe' }
-export const guestSeed = (themeName) => (themeName === 'Headliner' ? GUEST_HEADLINER : GUEST_BACKLINE)
+// Midcentury's layout-1 footer (208:36681 · 208:40544 · 208:42651; plans/midcentury/layout-1.md, section 11) draws the same guest list in its own
+// words: the box's hint `Your email *` and the button `Subscribe`.
+export const GUEST_MIDCENTURY = { ...GUEST_BACKLINE, guestPlaceholder: 'Your email *', guestCta: 'Subscribe' }
+export const guestSeed = (themeName) => (themeName === 'Headliner' ? GUEST_HEADLINER : themeName === 'Midcentury' ? GUEST_MIDCENTURY : GUEST_BACKLINE)
+// Midcentury's column heads are `About` over the links and `Connect` over Social (the frame draws one links column, so no second head). sectionVm
+// and `fieldSeed` both read the heads through `footHeadsSeed`.
+export const FOOTER_HEADS_MIDCENTURY = { ...FOOTER_HEADS_BACKLINE, exploreLabel: 'About', socialLabel: 'Connect' }
+export const footHeadsSeed = (themeName) => (themeName === 'Midcentury' ? FOOTER_HEADS_MIDCENTURY : FOOTER_HEADS_BACKLINE)
+// …its third column, `Region` over three plain lines (call 8, user call 2026-12-14: two Midcentury fields, the frame's words).
+export const REGION_MIDCENTURY = { regionLabel: 'Region', region: 'Manchester\nNorth West\n120 mi radius' }
+// …and the Book link that takes the guest list's seat when there is no list (user call, 2026-12-14), in the header's spelling (`cta1Seed`).
+export const FOOTER_CTA_MIDCENTURY = 'Book now'
+export const footerCtaSeed = (themeName) => (themeName === 'Midcentury' ? FOOTER_CTA_MIDCENTURY : 'Book Now')
 // What `blankRow()` asks of a LinksField row (the JP-051 sweep): the two strings
 // it can print or follow. Not `to`, a select that always holds a value — 'none'
 // on a new row — which is FORM_FIELD_KEYS' reason for leaving out `kind`. A row
@@ -6096,7 +6114,8 @@ export const FIELDS = {
     // head held to its frame's lines, the seed's 36 its floor on four templates. Lattice's measured
     // 2026-11-20 (limits.mjs footer --themes=5): 37 at all three widths, three lines in its 11em measure.
     // Paperback's footer draws no statement (its frames set the name, the pills and a photograph), so the panel does not offer it.
-    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [], '*': [0] },
+    // Midcentury's frames draw no statement either (section 11).
+    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [], Midcentury: [], '*': [0] },
       chars: { Grunge: [45], Lattice: [37], Headliner: [59], Backline: [74], '*': [36] } },
     // Paperback's footer photograph, the tilted keyline card between the name and the right-hand edge. Seeded (PAPERBACK_PHOTOS.footer);
     // no other template's footer draws a photograph, so no other template offers the box.
@@ -6109,13 +6128,15 @@ export const FIELDS = {
     { k: 'links',    l: 'Footer links', type: 'links', max: 10,
       // Read in every row at once: the two columns stand side by side (session 11).
       // Lattice's measured: 19 at 390 (a one-line label in its 159-wide cell; 24 at 1440, 41 at 768).
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47], Headliner: [19], Backline: [17] } },
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47], Headliner: [19], Backline: [17], Midcentury: [16] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
         Lattice: 'The links stand two to a row, read across and then down. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Paperback's frames set them as a row of pills that wraps (plans/paperback/layout-1.md, section 11).
         Paperback: 'The links are pills in a row that wraps, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
+        // Midcentury's frames draw one column of them under `About` (plans/midcentury/layout-1.md, section 11).
+        Midcentury: 'The links stand in one column, in order. A link scrolls to a section on the page, or opens a web address in a new tab; one with no target prints as plain words.',
       } },
     // Backline's layout-1 footer (JP-189, FOOTER_HEADS_BACKLINE), and Headliner's (JP-210): a head over each of the two derived columns and over the Social
     // column. A head stands only over a column with rows, and an emptied one leaves its seat blank.
@@ -6124,25 +6145,42 @@ export const FIELDS = {
     // Headliner's, 2026-12-01 (--themes=7), its three columns 128.67 wide at 1440 and about 100.65 narrow: the heads 15 on one line
     // (768 binds), the list's heading 49, hint 40 and button 34 (1440 binds each). A link label and a Social name are 19 over TWO lines
     // (--extra-lines=links.label,socials.label): on one line the narrow columns hold 11, one over the seeded Soundcloud and Repertoire.
-    { k: 'exploreLabel', l: 'First column heading', d: FOOTER_HEADS_BACKLINE.exploreLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [22], Headliner: [15] },
-      hint: 'Over the first half of the footer links.' },
+    // Midcentury's (section 11): `About` over its one column of links and `Connect` over Social (`footHeadsSeed`); it draws no second head.
+    // Measured 2026-12-14 (limits.mjs footer --themes=9 --designs=0), every seat one line: a head, a link label and a Social name 16 (390 binds, the
+    // 142 column), the list's heading 28 (768), its box hint 24 (768: past it the box cuts it), its button and the fallback Book link 25 (768),
+    // the region's heading and a region line 21 (1440, the 186 column; six lines, a judgement: the probe ran open to 16), the copyright 40 (768 and 390).
+    { k: 'exploreLabel', l: 'First column heading', d: FOOTER_HEADS_BACKLINE.exploreLabel, in: { Backline: [0], Headliner: [0], Midcentury: [0], '*': [] },
+      chars: { Backline: [22], Headliner: [15], Midcentury: [16] },
+      hint: { '*': 'Over the first half of the footer links.', Midcentury: 'Over the footer links. Left empty, it is not drawn.' } },
     { k: 'moreLabel',    l: 'Second column heading', d: FOOTER_HEADS_BACKLINE.moreLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [22], Headliner: [15] },
       hint: 'Over the second half of the footer links.' },
-    { k: 'socialLabel',  l: 'Social heading', d: FOOTER_HEADS_BACKLINE.socialLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [22], Headliner: [15] } },
+    { k: 'socialLabel',  l: 'Social heading', d: FOOTER_HEADS_BACKLINE.socialLabel, in: { Backline: [0], Headliner: [0], Midcentury: [0], '*': [] },
+      chars: { Backline: [22], Headliner: [15], Midcentury: [16] } },
     // The twelfth repeater, the `songs` rule: an absent key means the seeded FOOTER_SOCIALS, an emptied array no Social column.
-    { k: 'socials', l: 'Social links', type: 'socials', max: 6, in: { Backline: [0], Headliner: [0], '*': [] },
-      cols: { label: { Backline: [17], Headliner: [19] } },
+    { k: 'socials', l: 'Social links', type: 'socials', max: 6, in: { Backline: [0], Headliner: [0], Midcentury: [0], '*': [] },
+      cols: { label: { Backline: [17], Headliner: [19], Midcentury: [16] } },
       hint: 'A name with a web address opens it in a new tab. Without one it prints as plain words.' },
     // …and its guest list (JP-190, JP-211; `guestSeed`). It mails the Enquiry Form's address; with none, or with the button emptied,
     // the Book pill takes its place.
-    { k: 'guestLabel',       l: 'Guest list heading', d: GUEST_BACKLINE.guestLabel, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [44], Headliner: [49] },
+    // Midcentury's (section 11) reads all three, its own hint and button (`GUEST_MIDCENTURY`), mailed the same way.
+    { k: 'guestLabel',       l: 'Guest list heading', d: GUEST_BACKLINE.guestLabel, in: { Backline: [0], Headliner: [0], Midcentury: [0], '*': [] },
+      chars: { Backline: [44], Headliner: [49], Midcentury: [28] },
       hint: 'Also the subject of the email a sign-up writes.' },
     // Paperback's layout-1 guest list shares the key and the seed (JP-227); its cap is its own.
-    { k: 'guestPlaceholder', l: 'Guest list box hint', d: GUEST_BACKLINE.guestPlaceholder, in: { Backline: [0], Paperback: [0], Headliner: [0], '*': [] }, chars: { Backline: [34], Paperback: [41], Headliner: [40] } },
-    { k: 'guestCta',         l: 'Sign-up button', d: GUEST_BACKLINE.guestCta, in: { Backline: [0], Headliner: [0], '*': [] }, chars: { Backline: [31], Headliner: [34] },
+    { k: 'guestPlaceholder', l: 'Guest list box hint', d: GUEST_BACKLINE.guestPlaceholder, in: { Backline: [0], Paperback: [0], Headliner: [0], Midcentury: [0], '*': [] },
+      chars: { Backline: [34], Paperback: [41], Headliner: [40], Midcentury: [24] } },
+    { k: 'guestCta',         l: 'Sign-up button', d: GUEST_BACKLINE.guestCta, in: { Backline: [0], Headliner: [0], Midcentury: [0], '*': [] },
+      chars: { Backline: [31], Headliner: [34], Midcentury: [25] },
       hint: 'Opens the visitor’s mail app with an email to the Enquiry Form’s address; nothing is collected. With no address there, or with this empty, the footer shows the Button below instead.' },
     // Paperback's layout-1 guest list (JP-227, GUEST_PAPERBACK): the frame's newsletter, drawn while the page carries an Enquiry Form (its address is where a
     // sign-up is mailed). `guestPlaceholder` is Backline's key with the same seed; the box's label above it is `guestEmailLabel` (Backline's `guestLabel` is its heading).
+    // Midcentury's third column (call 8, user call 2026-12-14; REGION_MIDCENTURY): a heading over plain lines, one a line, not links. Each line and the
+    // heading drop when emptied; an emptied list drops the column, heading and all.
+    { k: 'regionLabel', l: 'Third column heading', d: REGION_MIDCENTURY.regionLabel, in: { Midcentury: [0], '*': [] }, chars: { Midcentury: [21] },
+      hint: 'Over the region lines. Left empty, it is not drawn.' },
+    { k: 'region', l: 'Region lines', type: 'area', d: REGION_MIDCENTURY.region, in: { Midcentury: [0], '*': [] }, list: '\n',
+      chars: { Midcentury: [21] }, count: { Midcentury: [6] },
+      hint: 'One line each, printed as plain words under the third heading (the area you travel, your radius). Empty hides the column.' },
     { k: 'guestHeading',    l: 'Guest list heading', d: GUEST_PAPERBACK.guestHeading, in: { Paperback: [0], '*': [] }, chars: 23,
       hint: 'Also the subject of the email a sign-up writes. Left empty, the heading is not drawn.' },
     { k: 'guestEmailLabel', l: 'Guest list box label', d: GUEST_PAPERBACK.guestEmailLabel, in: { Paperback: [0], '*': [] }, chars: 57,
@@ -6156,23 +6194,24 @@ export const FIELDS = {
     // Lattice's bracket box stands alone under the links, so its cap is the page's (measured: 36 at 390,
     // 49 at 1440, 82 at 768).
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36], Headliner: [41], Backline: [31], '*': [16] },
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36], Headliner: [41], Backline: [31], Midcentury: [25], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
         Backline: FOOTER_CTA_FALLBACK_HINT,
         Paperback: 'Shown only in the guest list’s place: when the page has no Enquiry Form (or its address is empty), or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
         Headliner: FOOTER_CTA_FALLBACK_HINT,
+        Midcentury: 'Shown only in the guest list’s place, as a link like Subscribe: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops it.',
       } },
     // The same key the header's seal takes: `vm.showBadge` already reads this
     // section's own content, so the footer's seal was hidable by nothing only
     // because no field here named it.
     // Backline's footer draws no seal and no disc (1:6867 · 1:18639 · 1:19969), so it does not offer the select.
     { k: 'showBadge', l: 'Seal', type: 'select', opts: SHOW_HIDE, d: 'show', in: { Backline: [], '*': [0] },
-      hint: { Headliner: 'The red square of letters beside the name in the footer. The header’s square always shows.' } },
+      hint: { Headliner: 'The red square of letters beside the name in the footer. The header’s square always shows.', Midcentury: 'The logo mark over your name in the footer. The header’s mark always shows.' } },
     // Defaults to copyrightOf(name), special-cased.
     { k: 'copyright', l: 'Small print',
       // Lattice's measured: 25 at 390, a one-line copyright beside the credit (75 at 768, 157 at 1440).
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34], Headliner: [39], Backline: [36] } },
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34], Headliner: [39], Backline: [36], Midcentury: [40] } },
   ],
 }
 
@@ -6369,7 +6408,9 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'kicker' && cat === 'gallery' && design === 0 && themeName === 'Paperback' ? GALLERY_KICKER_PAPERBACK
     : f.k === 'statement' && cat === 'footer' && themeName === 'Headliner' ? FOOTER_STATEMENT_HEADLINER
     : f.k === 'statement' && cat === 'footer' && themeName === 'Backline' ? FOOTER_STATEMENT_BACKLINE
-    : f.k === 'guestCta' && cat === 'footer' ? guestSeed(themeName).guestCta
+    : (f.k === 'guestCta' || f.k === 'guestPlaceholder' || f.k === 'guestLabel') && cat === 'footer' ? guestSeed(themeName)[f.k]
+    : (f.k === 'exploreLabel' || f.k === 'moreLabel' || f.k === 'socialLabel') && cat === 'footer' ? footHeadsSeed(themeName)[f.k]
+    : f.k === 'cta' && cat === 'footer' ? footerCtaSeed(themeName)
     : f.k === 'rowCta' && cat === 'pricing' && design === 2 ? PRICING_ROW_CTA_3
     : f.k === 'rowCta' && cat === 'pricing' && design === 3 ? PRICING_ROW_CTA
     : f.def ? defSeed(f.def, themeName, design)
@@ -6611,6 +6652,7 @@ export const INLINE_OFF = {
   'Backline.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Midcentury.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Headliner.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-211); the panel edits it',
+  'Midcentury.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book link shows only with no Enquiry Form address or an emptied sign-up button (plans/midcentury/layout-1.md, section 11); the panel edits it',
   'Backline.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-190); the panel edits it',
   // Paperback's footer (JP-227): the Book pill stands in the guest list's place alone, as Backline's does; and the testimonials disc's ring (JP-226), an svg textPath at tablet and phone width alone.
   'Paperback.0.footer.cta': 'not drawn while the guest list stands, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-227); the panel edits it',
@@ -6801,7 +6843,11 @@ export const IDENTITY_CHARS = {
       // Headliner's layout 1 measured 2026-11-24 (limits.mjs footer --themes=7 --designs=0, `who.title`): the name beside the monogram holds 31 (48 / 66 / 31).
       Headliner: [31],
       // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0, `who.title`): the name in the left column holds 30 at 1440 in two lines (72 at 768, 39 at 390).
-      Backline: [30] },
+      Backline: [30],
+      // Midcentury's layout 1 (2026-12-14, section 11) sets the name one word a line (user call), so a word is a line and the probe's line rule
+      // reads 19 (three words of prose). Nothing else binds up to 124 (a word wider than the cell shrinks to it), so the cap is a judgement:
+      // the header's own Title cap at layout 1, so the footer never shortens a name the header prints; the mark cell grows a line a word.
+      Midcentury: [64] },
     seal: { Retro: 19, Lime: 13, Grunge: 14, Editorial: 16, Pop: 12, Paperback: 12 },
   },
   form: {

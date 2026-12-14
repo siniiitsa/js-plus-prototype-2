@@ -87,7 +87,7 @@ draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), an
 Every section is projected through **`sectionVm()`** into a flat, fully-resolved view-model
 before rendering, so `EncoreSection` does zero colour maths. `sectionVm` takes `themeIdx` as an
 argument rather than reading state, so previews can render a theme that is not the active one.
-The **enquiry form, the calendar's layout-4 wizard and the footer guest lists (Backline's and Headliner's layout 1, and Paperback's) are the exceptions to "fully-resolved"**:
+The **enquiry form, the calendar's layout-4 wizard and the footer guest lists (Backline's, Headliner's and Midcentury's layout 1, and Paperback's) are the exceptions to "fully-resolved"**:
 the form's `vm.formMailto` and `vm.formCheck`, the wizard's `vm.calWizard.dateOf` (JP-052),
 `vm.calMailto` and `vm.calCheck` (JP-053), and the footer's `vm.footMailto` (JP-190; JP-227 gave Paperback's layout 1 the same key), are *closures*, not values, because their inputs are
 the visitor's keystrokes and `sectionVm` never sees those. Everything else about them — the
@@ -914,7 +914,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   initial tiles instead, layout 4 pages it from a pair of arrow discs in its head, and layout 3
   reads it **not at all**: it is a wall of every review, so there is nothing to page),
   the **footer's link columns and its Book pill** (below),
-  **Backline's and Headliner's footer guest list** (JP-190, JP-211, layout 1: a real email box and a Sign up / Subscribe
+  **Backline's, Headliner's and Midcentury's footer guest list** (JP-190, JP-211, section 11 of `plans/midcentury/layout-1.md`, layout 1: a real email box and a Sign up / Subscribe
   `<a href="mailto:">` to the page's enquiry address, with no `<form>`; a picture on the canvas; `notes/footer.md`),
   **Paperback's footer guest list** (JP-227, layout 1: the same recipe in `PaperbackFooter`, which owns the box's state; `Subscribe` is an `<a href="mailto:">`,
   and the Book pill stands only where the list does not; its fields are `guestHeading`, `guestEmailLabel`, `guestPlaceholder` and `guestButton`),
