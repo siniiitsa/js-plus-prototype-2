@@ -3343,10 +3343,11 @@ function MidcenturyWordmark({ s, fit, u, ink, k = 1 }) {
 // Book now (208:35736): a 2 px rust outline, Space Mono 15 tracked -3 %, the line arrow 14 after it, 48 tall; `k` scales the whole
 // (the 390 bar's is the 768's at 0.76: the frame draws none there, call 1). `ext` makes it an outbound link (the media's Soundcloud,
 // `extLink`'s rule: a picture on the canvas and while the address is empty). `bg` fills it (pricing's `Book this set`, the outline in
-// the fill's colour) and `fg` is then its type and arrow.
-function MidcenturyPill({ s, u, k = 1, label, to, ext, bg, fg, style }) {
-  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
-  const Tag = link ? 'a' : 'span'
+// the fill's colour) and `fg` is then its type and arrow. `as` / `tagProps` hand the tag and its props over whole (the form's submit is the
+// seam's `Pill`: its `<a href="mailto:">`, its refusing `role="button"` or its inert span; HeadlinerPill's shape).
+function MidcenturyPill({ s, u, k = 1, label, to, ext, bg, fg, as, tagProps, style }) {
+  const link = as ? tagProps : ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
+  const Tag = as ?? (link ? 'a' : 'span')
   const line = bg ?? s.ac
   const ink = bg ? (fg ?? s.acFg) : s.ac
   return (
@@ -36832,6 +36833,211 @@ function BacklineForm({ s, g }) {
   )
 }
 
+// Midcentury · layout 1 · the form (plans/midcentury/layout-1.md, section 9; frames 208:36578 · 208:40443 · 208:42551, 739.5 / 1078.5 / 1339.5 tall).
+// A tree of its own, dispatched in `EnquiryForm` after the seam (ahead of Backline's), handed the seam's `g`: the boxes, the date mask, the chip at 0,
+// the refusal, the `role="alert"` line, the mailto submit and the sent state are the seam's; this is only the picture. No `<form>`.
+// The bio's stage: the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 96 / 77 / 58 down.
+// **One hairlined card of two cells**, each master's own: at 1440 a 12-column grid on `grid/line` hairlines, the navy panel spanning 4 and the cream
+// form 8, the row the form's height and the panel stretched to it; at 768 and 390 the panel stacked over the form in a clay 1 px frame, with no rule
+// between them. The panel: a 52 square avatar beside the name and the act type (white, the act type at .8), the head (League Spartan, the last word
+// clay and its punctuation white, fitted to its widest word against `room`, the frame's own text box), three promises led by 10 clay squares, and a rust
+// half disc (60 x 30, 74 x 37 at 390): at 1440 in the flex remainder, 30 in and 30 over the foot (the frame's 120 x 60 box), narrow 28 under the list.
+// The form: italic Space Mono labels over 2 px rust boxes, square chips in 2 px navy (the picked one filled), the message box, a filled rust Book now.
+// `pad` is the cells' [block, inline] padding, `rowGap` / `pair` the form's gaps, `sentH` the form's own content height, held by the sent state.
+const MIDCENTURY_FORM = {
+  desktop: { fw: 1440, top: 96, side: 48.96, cols: true, panel: [40, 40], form: [40, 40], head: 46, room: 368, dome: 60, rowGap: 18, pair: 20, sentH: 465.5 },
+  tablet: { fw: 768, top: 77, side: 26.112, cols: false, panel: [34, 30], form: [34, 30], head: 36, room: 653.776, dome: 60, rowGap: 18, pair: 20, sentH: 465.5 },
+  mobile: { fw: 390, top: 58, side: 24, cols: false, panel: [28, 20], form: [28, 20], head: 30, room: 300, dome: 73.99, rowGap: 28, pair: 28, sentH: 762.5 },
+}
+function MidcenturyForm({ s, g }) {
+  const { at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  const P = MIDCENTURY_FORM[dev]
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const cream = O[2].bg          // #F2EADC: the form cell and every box's ground
+  const navy = O[8].bg           // #1E3348: the panel, the labels, the typed text, the chips' outline and the picked chip, a refused box
+  const clay = O[4].bg           // #DDA28C: the head's last word, the promises' squares, the narrow frame
+  const rust = O[5].bg           // #D2541E: the boxes' outline, the half disc, Book now
+  const white = O[5].tx          // `scheme/5/text2`: every type on the panel, the picked chip's, Book now's
+  const hair = desk ? MC_HAIR : clay
+  const mono = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+
+  // A label: Space Mono Italic 14 / 1.25, navy. The legend over the chips stands in a 19 box (the frame's `min-h`).
+  const label = (t, extra) => <span style={mono(14, 1.25, { display: 'block', fontStyle: 'italic', color: navy, overflowWrap: 'anywhere', ...extra })}>{t}</span>
+  // One box, drawn once for both modes: 2 px of rust on cream, square, 50 tall, the type navy (so the `.hv-field` ring is navy). A refused box turns
+  // navy, ring and a 1 px inset (user call, 2026-12-14: the idle ring is already full rust, so colour as well as weight), the 50 held.
+  const box = (bad, extra) => ({
+    boxSizing: 'border-box', width: '100%', margin: 0, height: u(50), padding: `0 ${u(16)}`, outline: 'none', borderRadius: 0,
+    border: `2px solid ${bad ? navy : rust}`, background: cream, color: navy, boxShadow: bad ? `inset 0 0 0 1px ${navy}` : undefined,
+    ...mono(15, 'normal'), ...extra,
+  })
+  // The canvas draws a hint at `::placeholder`'s .45 (index.css), which is what the live box draws; the frame's #757575 is about .6 of the navy
+  // (user call, 2026-12-14: no `--ph` join, the repertoire search's call).
+  const hint = (t) => <span style={{ opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
+
+  // The prompt line, under the box `errKey` names and starting at that box's own text, past its 2 px ring and 16 padding; navy, the refusal's colour.
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={mono(13, 1.25, { display: 'block', color: navy, padding: `0 ${u(18)}`, overflowWrap: 'break-word' })}>{errText}</span>
+  )
+
+  const field = (f, i) => {
+    const bad = !!(errs && errs.f[i])
+    return (
+      <div key={i} style={col(u(8), { minWidth: 0 })}>
+        {label(f.label)}
+        {s.live ? (
+          <input
+            {...cp(i)}
+            value={at(i)} placeholder={f.placeholder} aria-label={f.label}
+            onChange={(e) => setAt(i, e.target.value)}
+            type={f.kind === 'email' ? 'email' : 'text'}
+            inputMode={f.kind === 'number' || f.kind === 'date' ? 'numeric' : undefined}
+            aria-invalid={bad || undefined}
+            style={box(bad)}
+          />
+        ) : (
+          <span style={box(bad, { display: 'flex', alignItems: 'center' })}>{hint(f.placeholder)}</span>
+        )}
+        {errLine(i)}
+      </div>
+    )
+  }
+  // Two to a row at 1440 and 768, one at 390; `start`, so a prompt line under one box does not stretch its neighbour.
+  const fieldRow = (fs, r) => (
+    <div key={r} style={{ display: 'grid', columnGap: u(P.pair), rowGap: u(P.rowGap), alignItems: 'start', gridTemplateColumns: s.mob ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))' }}>
+      {fs.map((f, j) => field(f, r * 2 + j))}
+    </div>
+  )
+
+  // The head: the last word clay and the punctuation after it white, as the frames colour `unforgettable.`; a one-word head is all clay. It wraps by its
+  // measure, which gives each master's breaks, and is fitted to its widest word against `room`, the frame's text box (368 at 1440, 2 past the content box:
+  // the word may overhang into the padding, as the frame's does, so `overflow-wrap: normal`).
+  const title = String(s.title ?? '').trim()
+  const cut = title.search(/\s\S+$/)
+  const lead = cut < 0 ? '' : title.slice(0, cut + 1)
+  const last = cut < 0 ? title : title.slice(cut + 1)
+  const [, word, stop] = last.match(/^(.*?)([.!?…,;:]*)$/s)
+  const nameLine = String(s.brand || '').trim()
+  const roleLine = String(s.kicker || '').trim()
+
+  const panel = (
+    <div style={col(u(28), { boxSizing: 'border-box', minWidth: 0, gridColumn: desk ? 'span 4' : undefined, background: navy, padding: `${u(P.panel[0])} ${u(P.panel[1])}` })}>
+      <div style={row(u(14), { minWidth: 0 })}>
+        <span style={{ width: u(52), height: u(52), flex: 'none', overflow: 'hidden', display: 'block' }}>
+          <Photo s={s} ink={navy} initialsSize={Math.round(20 * (desk ? 0.82 : 1))} style={{ background: s.box1 }} />
+        </span>
+        {(nameLine || roleLine) && (
+          <span style={col(u(4), { minWidth: 0 })}>
+            {nameLine && <span style={mono(15, 1.25, { color: white, overflowWrap: 'anywhere' })}>{nameLine}</span>}
+            {roleLine && <span style={mono(13, 1.25, { color: white, opacity: 0.8, overflowWrap: 'anywhere' })}>{roleLine}</span>}
+          </span>
+        )}
+      </div>
+      {!!title && (
+        <h2 style={{
+          margin: 0, minWidth: 0, color: white, fontFamily: s.display, fontWeight: 700, lineHeight: 0.92, letterSpacing: '0.005em', textTransform: 'uppercase', overflowWrap: 'normal',
+          fontSize: s.titleWordEms ? `min(${u(P.head)}, calc(${u(P.room)} / ${s.titleWordEms}))` : u(P.head),
+        }}>
+          {lead}{!!word && <span style={{ color: clay }}>{word}</span>}{stop}
+        </h2>
+      )}
+      {s.formPromises.length > 0 && (
+        <div style={col(u(12), { minWidth: 0 })}>
+          {s.formPromises.map((p, i) => (
+            <div key={i} style={row(u(12), { alignItems: 'flex-start', minWidth: 0 })}>
+              <span aria-hidden style={{ flex: 'none', width: u(10), height: u(10), marginTop: u(6.1), background: clay }} />
+              <span style={mono(15, 'normal', { minWidth: 0, color: white, overflowWrap: 'anywhere' })}>{p}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {desk ? (
+        <div aria-hidden style={{ flex: '1 0 auto', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+          <div style={{ position: 'relative', width: u(120), height: u(60) }}>
+            <McDome w={P.dome} fill={rust} style={{ position: 'absolute', left: u(30), top: 0, width: u(P.dome), height: u(P.dome / 2) }} />
+          </div>
+        </div>
+      ) : (
+        <McDome w={P.dome} fill={rust} style={{ flex: 'none', width: u(P.dome), height: u(P.dome / 2) }} />
+      )}
+    </div>
+  )
+
+  // The chips: 44 tall in 2 px navy, 6 apart and wrapping, the picked one navy under white. They take the keyboard while live (user call, 2026-12-14:
+  // pricing's tabs' recipe, a named button with a tab stop, Enter and Space, `aria-pressed`, a 2 px navy ring), in a group named by the label.
+  const chips = showTypes && (
+    <div style={{ minWidth: 0 }}>
+      {label(s.formTypeLabel, { minHeight: u(19) })}
+      <div role={s.live ? 'group' : undefined} aria-label={s.live ? s.formTypeLabel : undefined} style={row(u(6), {
+        flexWrap: 'wrap', rowGap: u(6), paddingTop: u(8), ...(s.live && { '--hvRing': navy }),
+      })}>
+        {s.formTypes.map((t, i) => {
+          const on = i === ti
+          return (
+            <span key={i} {...pressable(t, s.live ? () => setType(i) : undefined, { 'aria-pressed': on })} style={mono(15, 'normal', {
+              boxSizing: 'border-box', minHeight: u(44), padding: `0 ${u(16)}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              border: `2px solid ${navy}`, background: on ? navy : 'transparent', color: on ? white : navy, whiteSpace: 'nowrap', cursor: s.live ? 'pointer' : undefined,
+            })}>{t}</span>
+          )
+        })}
+      </div>
+    </div>
+  )
+
+  const form = (
+    <div style={{ boxSizing: 'border-box', minWidth: 0, gridColumn: desk ? 'span 8' : undefined, background: cream, padding: `${u(P.form[0])} ${u(P.form[1])}` }}>
+      {sent ? (
+        // The form cell alone; the card and the panel do not move, and the cell keeps its height. `sent` is only ever set under s.live, so the canvas never draws it.
+        <div style={col(u(16), { minHeight: u(P.sentH), alignItems: 'flex-start' })}>
+          <h3 style={{ margin: 0, color: navy, fontFamily: s.display, fontWeight: 700, lineHeight: 0.92, letterSpacing: '0.005em', textTransform: 'uppercase', fontSize: u(P.head * 0.75), overflowWrap: 'anywhere' }}>{s.formSentTitle}</h3>
+          <p style={{ ...mono(15, 1.6, { color: navy }), margin: 0 }}>{s.formSentBody}</p>
+          {/* Plain text, Retro's reason: the fallback for a browser that opened nothing. */}
+          <span style={mono(15, 1.6, { fontWeight: 700, color: navy, overflowWrap: 'anywhere' })}>{s.formEmail}</span>
+          <MidcenturyPill s={s} u={u} label={s.formAgain} as="span" tagProps={{ onClick: () => setSent(false) }} />
+        </div>
+      ) : (
+        <div style={col(u(P.rowGap), { alignItems: 'stretch' })}>
+          {s.formRows.map(fieldRow)}
+          {chips}
+          <div style={col(u(8), { minWidth: 0 })}>
+            {label(s.formMsgLabel)}
+            {s.live ? (
+              <textarea
+                {...cp('msg')}
+                value={msg} placeholder={s.formMessage} aria-label={s.formMsgLabel}
+                onChange={(e) => setMessage(e.target.value)}
+                style={box(msgBad, { display: 'block', height: u(98), padding: `${u(14)} ${u(16)}`, resize: 'none' })}
+              />
+            ) : (
+              // the hint wraps, as the live textarea's placeholder does
+              <span style={box(false, { display: 'block', height: u(98), padding: `${u(14)} ${u(16)}`, overflow: 'hidden' })}><span style={{ opacity: 0.45, overflowWrap: 'anywhere' }}>{s.formMessage}</span></span>
+            )}
+            {errLine('msg')}
+          </div>
+          <div style={{ display: 'flex', alignItems: 'flex-start' }}>
+            <MidcenturyPill s={s} u={u} label={s.formBtn} bg={rust} fg={white} as={Pill} tagProps={{ ...pillLink, onClick: onSubmit }} style={{ cursor: onSubmit ? 'pointer' : undefined }} />
+          </div>
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', ...WRAP_LONG }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)}` }}>
+        <div style={{
+          display: 'grid', gridTemplateColumns: desk ? 'repeat(12, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: desk ? '1px' : 0, padding: '1px', background: hair,
+        }}>
+          {panel}
+          {form}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function EnquiryForm({ s }) {
   // What the visitor has typed, gated on `s.live` throughout: on the canvas
   // every box is the span it has always been (§12.7), because a live field
@@ -36970,6 +37176,9 @@ function EnquiryForm({ s }) {
   // Lattice's layout-1 form is a block of its own (LatticeForm), after the seam: every piece of the live
   // seam above goes over in `g`, so the published boxes, chip, mailto, refusal and sent state are the one
   // seam in a new picture.
+  if (s.v0 && s.limeTree && s.midcentury) {
+    return <MidcenturyForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+  }
   if (s.v0 && s.limeTree && s.backline) {
     return <BacklineForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }

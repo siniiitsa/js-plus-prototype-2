@@ -129,7 +129,7 @@ their real sections, not the frames.
 | 6 | `map` | `208:36167` | 1440 × 985.3 | `208:40051` | 768 × 1509.2 | `208:42166` | 390 × 1395 | **Navy band.** `■ Shows / coverage` (clay), **`MANCHESTER`** at ~135 (cream), a **clay `120 mile radius` tag** right; left **a clay card** with **target rings** (two solid, two dashed, a crosshair, **a rust quadrant**, a navy square centre) over a cream foot `BASED IN MANCHESTER` + `120 mi standard · further on request`; right `Upcoming gigs` / `05 of 12`, **five cream rows** with **coloured date blocks** (clay, rust, navy, brown, navy: `Jul 12`), the venue in League Spartan, `Manchester · 22:00`, a **rust `Sold out` tag** or an outlined `Tickets`; a pager (outlined `←`, `1` clay-filled `2 3`, a clay-filled `→`) · **own tree `MidcenturyMap`** (Headliner's / Backline's rings card + gig list) || done e5ef7ff |
 | 7 | `pricing` | `208:36282` | 1440 × 1116.6 | `208:40167` | 768 × 2112.5 | `208:42282` | 390 × 2203 | **Cream.** `■ Pricing`, a three-line head `CHOOSE THE SET THAT'S RIGHT FOR YOUR NIGHT`, a **segmented `Solo / Trio / Band`** right (`Solo` navy); **three cards in one hairlined grid**, each a **coloured head** (navy / rust / clay) holding the plan name (Space Mono), **a shape** (a clay circle / a cream semicircle / a navy triangle) and the **price** (League Spartan ~76, cream / cream / navy), over a cream body: the blurb + a grey `/ event`, four or five hairlined features led by **square bullets** (navy / rust / navy), a **filled `Book this set →`** (navy / rust / navy); an italic foot `Prices may vary by date, location and length of set.` 768 and 390: the cards stacked · **own tree `MidcenturyPricing`** | done 4278b0a |
 | 8 | `calendar` | `208:36416` | 1440 × 835 | `208:40304` | 768 × 835 | `208:42419` | 390 × 681 | **Cream; one hairlined card**: left the **month** (`JUNE 2025` in League Spartan between two outlined arrow squares; italic `Sun…Sat`; a hairlined day grid; **`12` picked as a rust-filled cell**); **a navy panel with a clay circle**; **a cream panel with a 4 × 4 navy dot grid and a rust semicircle at its foot**; a foot row `Enquiry for Thursday, June 12 at 9:00pm` + a **rust `Continue →`**. **No eyebrow and no heading** (the month is the head). **At 768 the dot panel is not drawn** (the month cell 8 columns, the navy panel 4) **and at 390 neither panel is** (the month cell and the foot row only, with no rule between them) · **own tree `MidcenturyCalendar`** | done 2ee8f5d |
-| 9 | `form` | `208:36578` | 1440 × 739.5 | `208:40443` | 768 × 1078.5 | `208:42551` | 390 × 1339.5 | **Cream; one hairlined card of two cells**: a **navy panel** (a square avatar + `Kai Mercer` / `DJ · Live band`; **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** with the last word clay and the `.` cream; three promises led by clay squares; a rust semicircle at its foot) beside a **cream form**: italic labels, **2 px rust-outlined boxes** (`Name`, `Email`, `Event date`, `Guests`), five square event-type chips (`Wedding` navy), `Message`, a **rust `Book now →`** · **own tree `MidcenturyForm`** | |
+| 9 | `form` | `208:36578` | 1440 × 739.5 | `208:40443` | 768 × 1078.5 | `208:42551` | 390 × 1339.5 | **Cream; one hairlined card of two cells**: a **navy panel** (a square avatar + `Kai Mercer` / `DJ · Live band`; **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** with the last word clay and the `.` cream; three promises led by clay squares; a rust semicircle at its foot) beside a **cream form**: italic labels, **2 px rust-outlined boxes** (`Name`, `Email`, `Event date`, `Guests`), five square event-type chips (`Wedding` navy), `Message`, a **rust `Book now →`** · **own tree `MidcenturyForm`** | in progress |
 | 10 | `testimonials` | `208:36656` | 1440 × 730 | `208:40519` | 768 × 730 | `208:42631` | 390 × 730 | **Navy band, 730 at every width.** `■ Reviewed 6 days ago` (clay: the review's `when`), the quote centred at ~76 cream upper with **the last word clay and a cream `.`**, two square tags (`Hannah L.` rust, `Private host` clay), **two square arrows at the edges** (cream-outlined `←`, clay-filled `→`); **a four-colour stripe at the foot** (14 tall at 1440: navy 480 · clay 240 · rust 600 · pale blue 120; at 768 two rows of two, 384 × 7 each; **not drawn at 390**) · **own tree `MidcenturyTestimonials`** | |
 | 11 | `footer` | `208:36681` | 1440 × 411.75 | `208:40544` | 768 × 752.1 | `208:42651` | 390 × 983 | **Cream; one hairlined 12-column grid** (read in full: `get_design_context`): **three link columns** `About` / `Connect` / `Region` (Space Mono Italic 15 navy heads; Space Mono 15 rust links on a 14 gap: `The Story · Repertoire · Pricing · FAQ`, `Instagram · Soundcloud · TikTok · YouTube`, `Manchester · North West · 120 mi radius`); **a guest-list cell** (`Join the guest list` italic, a 2 px rust-outlined `Your email *` box, a rust text link `Subscribe →`); **the logo mark + `KAI MERCER`** (League Spartan 40, two lines, right); a foot row `© 2026 Kai Mercer` · `A JustPay product` (Space Mono 13, rust). 390 stacks the cells · **own tree `MidcenturyFooter`** | |
 | — | `video` | *none* | — | — | — | — | — | not on this page: it takes session 0's tokens and nothing else (the frames draw it at layouts 2 and 4 only) | — |
@@ -1352,3 +1352,77 @@ ahead of Backline's), handed Headliner's `g = { month, cur, line, step, pick }`.
 5. **A six-week month makes the phone's card one row taller**; at 768 and 1440 the card keeps its height and the art does not move.
 6. **The time after the date is capped at 15** (a judgement, not a measure: the longest date, Wednesday, September 30, keeps the phone's
    line to four lines beside `Continue`, five beside a 12-letter button; nothing overlaps).
+
+### Settled in section 9 — the form
+
+**The verdict: an own tree, `MidcenturyForm`** (`EncoreSection.jsx`, just before `EnquiryForm`, dispatched there after the seam, ahead of
+Backline's line), handed the seam's `g` (Lattice's object: the boxes, the date mask, the chip at 0, the refusal, the `role="alert"` line, the
+mailto submit and the sent state). No `<form>`. The three masters read (2026-12-14, `208:36578` · `208:40443` · `208:42551`). The full record
+is `notes/form.md`, *Midcentury — layout 1*; the decisions:
+
+- **The user's calls** (2026-12-14, each the recommendation): **a refused box turns navy** (its 2 px ring and a 1 px inset, the 50 held; the
+  prompt line navy too), since the idle ring is already full rust; **the event-type chips take the keyboard while live** (pricing's tabs'
+  `pressable` recipe, `aria-pressed`, a `role="group"` named by the label, `--hvRing` navy); **placeholders at the global .45** (no `--ph`).
+- **Each master's own grid**: one hairlined card of two cells, the navy panel 4 of 12 columns and the cream form 8 at 1440 on `MC_HAIR`; at 768
+  and 390 the panel stacked over the form in a clay 1 px frame, **with no rule between them** (neither narrow master draws one). The half disc
+  stays at every width, each master's own size and seat (checked against the three svg exports).
+- **Inks**: every type on the panel is **white** (`O[5].tx`, `scheme/5/text2`, as the frame binds it; the plan's row said cream), the head's
+  last word clay and its punctuation white. The boxes' type is navy, so the `.hv-field` ring is navy rather than rust on rust.
+- **The head** (League Spartan 46 / 36 / 30, lh .92) wraps by its measure, giving each master's breaks (3 / 2 / 3 lines), and is fitted to its
+  widest word against the frame's own text box (`vm.titleWordEms`; `form` joins the Midcentury line). Split at its last space (Backline's cut),
+  then the tail into word and trailing punctuation.
+- **`MidcenturyPill` gained `as` / `tagProps`** (the seam's `<a href="mailto:">`); its other callers pass neither and are unchanged.
+- **The frame's copy was already the seeds** but for two hints: Midcentury joins `formFieldsSeed`'s Backline / Headliner arm (`DD / MM / YYYY`,
+  `Approx.`). The role line prints the kicker (`DJ · Live act`), not the frame's `Live band`, every own tree's rule.
+- **Read back** (the preview, seeded): **739.75 / 1079.58 / 1338.14** against 739.5 / 1078.5 / 1339.5 (the 768 panel padded 34 / 34 where the
+  master's foot reads 33.047, an import residue; 390 1.4 short in the panel's lines). The head sets at the full 46 / 36 / 30.
+- **Caps** (`limits.mjs form --themes=9 --designs=0`): `heading` 36 (the seed, a floor; 32 measured at 1440), `fields.label` 36,
+  `fields.placeholder` 30, `typeLabel` / `messageLabel` 36, `message` 30 (the canvas hint now wraps, as the live placeholder does), `button` 26
+  (walked by hand at 390: the arrow ends 3 px inside the cell; the probe read 31 by the page's edge), `promises[]` 31 (9 rows), `types` 6 chips,
+  identity `title` 26 and `kicker` 30 (`IDENTITY_CHARS.form`). `--check` 0 failing (re-run after the last source edit), `--seeds` 0 over. Re-checked
+  together at their caps (36-letter labels, nine 31-letter promises, six 15-letter chips, a 26-letter button, the longest name and act type):
+  nothing overlaps at three widths. Layouts 2–4 as `specAt` resolved them before: every resolved cap compared old against new (8,840, theme ×
+  field × design, identity included), and only Midcentury's form at layout 1 moved.
+- **Ledgers**: none. `FIELDS.form.image`'s hint gained a Midcentury line.
+
+**The proofs** (2026-12-14):
+- **`inline-probe --theme Midcentury --layout 1 --cat form --width 1440,768 --check`**: 21 slots hit a width, 0 WRONG / NOT-RESTORED / MISSING
+  / UNREACHED / COVERED, 0 dead click, 0 off, 2 unhit (the header's name and act type, which the panel prints: Backline's two), PASS.
+  **`focus-probe … --prime --check`**: 27 controls a width, 0 failing, PASS. **`photo-probe`** `--check`, `--blank` and `--drop` (each on its own
+  line): the avatar, 1 slot a width, PASS. **`photo-aspect`**: `form.image` 1.00 against 1.00 at both widths, PASS.
+- **`reach`** against `6ee51ef` on a second Vite port (the scratch copy with `ONLY=form`, one side at a time, both exit 0, 480 renders a side):
+  identical, so no `in` row moved.
+- **`fieldSeed`** over both trees (every theme × field × design, 8,120): 0 differ. **`formFieldsSeed`** over every theme × design (the
+  repeater's own seed, which `fieldSeed` does not reach): 1 differs, Midcentury's layout 1, the two hints.
+- **Two-server digest:** `6ee51ef` (section 8) against the branch, themes **0–9**, every category × layout × width, the footer once more at
+  `page=2` (1,440 files a side, every one this run's, none empty): **3 differ**, theme 9's form at layout 1 at three widths. The `&live=1` pair,
+  one side at a time (1,440 a side): the same three, nothing else.
+- **Live** (the harness, `&live=1`, three widths): Tab reaches the chips (a 2 px navy ring), Enter and Space pick, a click picks; an empty
+  submit refuses Name, Email and Message (navy, the inset), the prompt under Name, then under Email once a name is typed; a filled submit
+  links the full mailto (the picked chip the subject) and swaps the form cell for the sent state, the section held within 0.1 px; *Write
+  another* brings the form back. No console error.
+- **The published tab** (`page-check Midcentury 0`: 0 errors, 0 warnings; the form 740 tall at 1440 and 1338 at 390; the refused rings, the
+  mailto and the sent state read back). At **1920** the form is 739.33 tall, cream edge to edge, the card centred (289.33) and 1341.34 wide;
+  at 1440 739.88, the card 1342.09; no overflow, no error.
+- **`npm run build`** and **`build:standalone`** pass (17,090,041 bytes, +7,481 on section 8's 17,082,560: code alone).
+- **The pictures** (the session's scratchpad, `pics9/`): the 1440, 768 and 390 frames, the before (Lime's split form in Midcentury's tokens: a
+  sage panel, a rust card, lime boxes, a pill submit) and the after at three widths, seeded, refused and sent; the after matches the masters.
+
+### Conventions section 10 inherits
+
+- **Everything section 9 inherited holds.** Inks per master (check `text2` against cream: the form's panel binds white), hairlines per
+  master, art checked against the export, `${=A}` in zsh, each narrow master's grid read rather than the table's prose.
+- **`MidcenturyPill` takes `as` / `tagProps`** now, for a seam that owns the tag (the testimonials' arrows are discs of their own, not pills).
+- **A control that takes the keyboard is the user's call**, asked; where it does, it is pricing's `pressable` recipe with `--hvRing` set while
+  live, and CLAUDE.md's accessibility line names it.
+- **A text the canvas draws inside a box wraps as the live control does** (the message hint), or the cap measures the canvas and not the site.
+
+### For the user (section 9)
+
+1. **A refused box turns navy** (your call): its ring goes from rust to navy and thickens, and the message under it is navy too.
+2. **The event-type chips work by keyboard on the published site** (your call), as the pricing tabs do.
+3. **The hints in the boxes are the site-wide grey (.45)** (your call), a shade lighter than the frame's.
+4. **The line under the name prints your act type** (`DJ · Live act`), as every template does, where the frame types `DJ · Live band`.
+5. **Everything on the navy panel is white**, as the frame binds it (the plan's table had said cream).
+6. **At 768 the panel's foot is 1 px deeper than the frame's** (34 where the import reads 33.05), and at 390 the section is 1.4 px shorter.
+7. **The button holds 26 letters** (the phone's cell beside the arrow), and the head 36, the seed (a fourth line sets past 32 at 1440).

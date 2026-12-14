@@ -1432,3 +1432,19 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
 - **The hairlines follow each master** (`MC_HAIR` at 1440, clay at 768 and 390), as the pricing's. The shapes were checked against the frame's
   svg export (a full circle 0.62 of the panel's width, 4 × 4 dots of 14.112 at a 42 pitch, a half disc of 280 on the floor).
 - **The arrows and days are mouse only** (user call, 2026-12-14): no keyboard on the canvas picture or the published month.
+
+### Midcentury · layout 1 · The form (section 9, 2026-12-14)
+
+- **`MidcenturyForm`, an own tree**, dispatched in `EnquiryForm` after the seam (ahead of Backline's), handed the seam's `g` (Lattice's object):
+  the bio's stage on a cream band (Scheme 2), **one hairlined card of two cells**, each master's own grid: at 1440 the navy panel spans 4 of 12
+  columns and the cream form 8 on `MC_HAIR` hairlines; at 768 and 390 the panel stands over the form in a clay 1 px frame **with no rule between
+  them**. The full record is `notes/form.md`, *Midcentury — layout 1*.
+- **The panel**: a square avatar, the name and the act type (`vm.kicker`, not the frame's `Live band`), the League Spartan head with **its last
+  word clay and its punctuation white** (the head split at its last space, Backline's cut), three promises led by clay squares, and a rust
+  `McDome` (checked against each master's svg export: 60 × 30 at 30 in a 120 × 60 box at 1440, 60 × 30 and 73.99 × 37 flush left narrow).
+  **Every type on the panel is white** (`O[5].tx`, `scheme/5/text2`), as the frame binds it, not cream.
+- **The form**: italic labels, **2 px rust boxes** with navy type, square chips in 2 px navy (the picked one filled), and a filled rust
+  `MidcenturyPill`, which **gained `as` / `tagProps`** for the seam's `<a href="mailto:">` (Backline's and Headliner's pill props).
+- **The user's calls** (2026-12-14): **a refused box turns navy** (ring and a 1 px inset; the prompt navy too); **the chips take the keyboard
+  live** (pricing's tabs' `pressable` recipe, `aria-pressed`, `--hvRing` navy); **placeholders at the global .45**.
+- **Seeds**: Midcentury joins `formFieldsSeed`'s Backline / Headliner arm (`DD / MM / YYYY`, `Approx.`); everything else was already the frame's words.

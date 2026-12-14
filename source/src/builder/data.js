@@ -3894,12 +3894,12 @@ export const FORM_FIELDS_PAPERBACK = FORM_FIELDS_BACKLINE
 export const FORM_FIELDS_LATTICE = FORM_FIELDS_BACKLINE
 // The boxes an absent `fields` key stands for, by template and design: layout 4's five
 // (JP-054), layouts 2 and 3's card (JP-070), FORM_FIELDS_BACKLINE at Backline's and
-// Headliner's layout 1 (the same list at Paperback's and Lattice's), and FORM_FIELDS everywhere else. sectionVm and the panel's seed
+// Headliner's layout 1 (the same list at Paperback's and Lattice's, and Midcentury's, whose frame 208:36578 types the same two hints), and FORM_FIELDS everywhere else. sectionVm and the panel's seed
 // both call it.
 export const formFieldsSeed = (themeName, d) =>
   d === 3 ? FORM_FIELDS_4
     : d === 1 || d === 2 ? FORM_FIELDS_CARD
-      : themeName === 'Backline' || themeName === 'Headliner' ? FORM_FIELDS_BACKLINE
+      : themeName === 'Backline' || themeName === 'Headliner' || themeName === 'Midcentury' ? FORM_FIELDS_BACKLINE
         : themeName === 'Paperback' ? FORM_FIELDS_PAPERBACK
           : themeName === 'Lattice' ? FORM_FIELDS_LATTICE : FORM_FIELDS
 // What `blankRow()` asks of a box (JP-051): the two strings it can print. Not
@@ -5937,7 +5937,8 @@ export const FIELDS = {
     { k: 'image',    l: 'Portrait', type: 'image', aspect: [1, 1], in: [0, 1],
       hint: { '*': 'The round photo beside your name. Layouts 1 and 2 — layouts 3 and 4 draw no credit row.',
         Headliner: 'The square photo beside your name. Layouts 1 and 2 — layouts 3 and 4 draw no credit row.',
-        Backline: 'The tilted photo beside your name. Layouts 1 and 2 — layouts 3 and 4 draw no credit row.' } },
+        Backline: 'The tilted photo beside your name. Layouts 1 and 2 — layouts 3 and 4 draw no credit row.',
+        Midcentury: 'The square photo beside your name. Layouts 1 and 2 — layouts 3 and 4 draw no credit row.' } },
     // Layout 2's stage shot. The section's two photographs are the artist and
     // the scene — the header's pair the other way up,
     // this one's `image` having been the artist since layout 1 drew it as an
@@ -5963,7 +5964,10 @@ export const FIELDS = {
       // under the seed's 36, so the seed is the floor and a 34-to-36 character head may set a fourth line there, which the two cards absorb together; layouts 2-4 are Pop's.
       chars: { Retro: [45, 36, 32, 20], Lime: [37, 37, 32, 19], Grunge: [36, 40, 41, 25],
         Editorial: [36, 42, 30, 12], Pop: [36, 40, 30, 17], Lattice: [37, 40, 30, 17], Paperback: [41, 36, 30, 17], Headliner: [36, 40, 41, 25],
-        Backline: [36, 40, 30, 17] },
+        Backline: [36, 40, 30, 17],
+        // Midcentury's layout 1 measured 2026-12-14 (limits.mjs form --themes=9 --designs=0, every key below): 32 at 1440 (a fourth line past it; 61 at 768, 46 at 390),
+        // under the seed's 36, so the seed is the floor (the panel stretched to the form cell has room for the fourth line); layouts 2-4 as specAt resolved them before (Headliner's).
+        Midcentury: [36, 40, 41, 25] },
       hint: 'Layout 3 starts from your name (“Book … for your event”) and follows it until you '
           + 'type your own; layout 4 starts from “Contact Us”. A line break you type is kept in '
           + 'layout 2.' },
@@ -5984,7 +5988,8 @@ export const FIELDS = {
       // (the frame's longest, one line there), so the seed is the floor.
       // Headliner's layout 1 measured 39 a line (desktop 48, tablet 95, mobile 39: the row's text beside its numeral) and 9 rows (16 measured, open); layout 2 the shared row.
       // Backline's layout 1 measured 35 a line (the 390 row wraps past it; 43 / 80 wide) and holds the shared 9 rows (16 measured, open); layout 2 is the '*' row's.
-      chars: { Retro: [45, 32], Pop: [42, 31], Editorial: [34, 29], Lattice: [33, 34], Paperback: [29, 29], Headliner: [39, 34], Backline: [35, 34], '*': [34, 34] },
+      // Midcentury's layout 1 measured 31 a line (the 390 row wraps past it; 39 / 72 wide) and holds the shared 9 rows (16 measured, open); layout 2 is the '*' row's.
+      chars: { Retro: [45, 32], Pop: [42, 31], Editorial: [34, 29], Lattice: [33, 34], Paperback: [29, 29], Headliner: [39, 34], Backline: [35, 34], Midcentury: [31, 34], '*': [34, 34] },
       count: { Editorial: [6, 9], Lattice: [9, 9], Paperback: [5, 9], Backline: [9, 9], '*': [9, 9] },
       rows: { placeholder: 'Promise', add: 'Add promise' },
       hint: 'The ticked list beside the form.' },
@@ -6006,13 +6011,17 @@ export const FIELDS = {
         label: { Retro: [49, 46, 57, 22], Lime: [47, 52, 69, 27], Grunge: [52, 62, 76, 30],
           Editorial: [24, 33, 41, 14], Pop: [32, 33, 40, 19], Lattice: [40, 33, 40, 19], Paperback: [45, 27, 30, 15],
           // Headliner's layout 1 measured 48 (64 / 50 / 48); layouts 2-4 Grunge's, written out.
-          Headliner: [48, 62, 76, 30], Backline: [41, 33, 40, 19] },
+          Headliner: [48, 62, 76, 30], Backline: [41, 33, 40, 19],
+          // Midcentury's layout 1 measured 36 (48 / 38 / 36, a second line past it); layouts 2-4 Headliner's, as specAt resolved them before.
+          Midcentury: [36, 62, 76, 30] },
         placeholder: { Retro: [37, null, null, 23], Lime: [41, null, null, 24], Grunge: [41, null, null, 24],
           Editorial: [41, null, null, 25], Pop: [35, null, null, 24], Lattice: [36, null, null, 24], Paperback: [34, null, null, 20],
           // Headliner's layout 1 measured 39 (53 / 41 / 39); layouts 2-4 Grunge's.
           Headliner: [39, null, null, 24],
           // Backline's box clips a longer hint at 390 (30; 40 / 32 wide).
-          Backline: [30, null, null, 24] },
+          Backline: [30, null, null, 24],
+          // Midcentury's 390 box clips a longer hint (30; 41 / 32 wide); layout 4 Headliner's.
+          Midcentury: [30, null, null, 24] },
       },
       hint: 'One box each — two to a row in layouts 1 and 4 (layout 1 stacks them on a phone), '
           + 'one to a row in layouts 2 and 3, '
@@ -6024,24 +6033,25 @@ export const FIELDS = {
     { k: 'types',    l: 'Event types', type: 'area', d: FORM_TYPES.join(', '), in: [0], list: ',',
       // Paperback's layout 1 measured 6 chips (the 390 frame's two rows; a seventh wraps to a third), the item held to the shared 15.
       // Backline's 390 chips take a third row past 6 of the shared samples (10 / 8 wide); the item stays the shared 15 (36 measured).
-      chars: [15], count: { Lime: [5], Grunge: [5], Lattice: [8], Paperback: [6], Backline: [6], '*': [8] },
+      // Midcentury's 390 chips take a third row past 6 (9 / 7 wide); the item stays the shared 15 (32 measured).
+      chars: [15], count: { Lime: [5], Grunge: [5], Lattice: [8], Paperback: [6], Backline: [6], Midcentury: [6], '*': [8] },
       rows: { placeholder: 'Event type', add: 'Add event type' },
       hint: 'The form opens on the first; empty hides the row. Layout 1 only. One per row; a comma starts a new row.' },
     // The chip row's label (JP-090), messageLabel's rule: the row it heads
     // stands whatever it says, so an emptied label reads the seed again.
     { k: 'typeLabel', l: 'Event type label', d: FORM_TYPE_LABEL, in: [0],
-      chars: { Retro: [51], Lime: [52], Grunge: [58], Editorial: [37], Pop: [33], Lattice: [40], Paperback: [45], Headliner: [48], Backline: [41] },
+      chars: { Retro: [51], Lime: [52], Grunge: [58], Editorial: [37], Pop: [33], Lattice: [40], Paperback: [45], Headliner: [48], Backline: [41], Midcentury: [36] },
       hint: 'The label over the event types. Layout 1 only. Left empty, it shows Event type.' },
     { k: 'message',  l: 'Message box hint text', d: FORM_MESSAGE, in: [0, 3],
       chars: { Retro: [39, null, null, 53], Lime: [42, null, null, 54], Grunge: [42, null, null, 54],
         Editorial: [44, null, null, 58], Pop: [35, null, null, 54], Lattice: [39, null, null, 54], Paperback: [37, null, null, 44],
-        Headliner: [41, null, null, 54], Backline: [30, null, null, 54] },
+        Headliner: [41, null, null, 54], Backline: [30, null, null, 54], Midcentury: [30, null, null, 54] },
       hint: 'Layouts 1 and 4.' },
     // The message box's label (JP-082): the one box label that was a literal.
     { k: 'messageLabel', l: 'Message label', d: FORM_MSG_LABEL, in: [0, 3],
       chars: { Retro: [51, null, null, 45], Lime: [52, null, null, 59], Grunge: [58, null, null, 64],
         Editorial: [37, null, null, 35], Pop: [33, null, null, 41], Lattice: [40, null, null, 41], Paperback: [45, null, null, 33],
-        Headliner: [48, null, null, 64], Backline: [41, null, null, 41] },
+        Headliner: [48, null, null, 64], Backline: [41, null, null, 41], Midcentury: [36, null, null, 64] },
       hint: 'Layouts 1 and 4. Also heads the message in the email you receive. Left empty, it shows Message.' },
     // Dead until the submit was made real — this is now what the form is for.
     { k: 'email',    l: 'Email address', type: 'email', d: FORM_EMAIL,
@@ -6050,7 +6060,9 @@ export const FIELDS = {
       // Lattice's layout 1 is a full-width bar with nothing beside it to crowd, so its measured 35 stands
       // (the shared 15 is Retro's and Lime's pill).
       chars: { Retro: [16, null, null, 36], Editorial: [15, null, null, 27], Pop: [15, null, null, 32],
-        Lattice: [35, null, null, 36], Paperback: [34, null, null, 31], Headliner: [39, null, null, 36], Backline: [30, null, null, 36], '*': [15, null, null, 36] },
+        Lattice: [35, null, null, 36], Paperback: [34, null, null, 31], Headliner: [39, null, null, 36], Backline: [30, null, null, 36],
+        // Midcentury's layout 1 is one nowrap line (MidcenturyPill): 26 is what the 390 form cell holds beside the arrow (the probe reads 31 by the page's edge, past the card).
+        Midcentury: [26, null, null, 36], '*': [15, null, null, 36] },
       hint: 'Layouts 1 and 4. Layout 4 starts from “Check Availability”, and layout 1 from “Enquire” in Lime, Grunge, Editorial and Pop.' },
     // Layouts 2 and 3's card — the same component in both frames. Every one is
     // emptiable and drops what it fills, except the button: it is the submit,
@@ -6795,8 +6807,11 @@ export const IDENTITY_CHARS = {
       // layouts 2 and 3 are Grunge's, written out.
       Headliner: [33, 85, 23],
       // Backline's layout 1 measured 2026-11-25 (limits.mjs form --themes=8 --designs=0, `who.*`): the name beside the polaroid holds 60, the role line 37; layouts 2 and 3 are Pop's.
-      Backline: [60, 54, 11] },
-    kicker: { Retro: [43, 38], Pop: [39, 40], Lattice: [33, 40], Paperback: [37, 40], Headliner: [40, 40], Backline: [37, 40], '*': [30, 40] },
+      Backline: [60, 54, 11],
+      // Midcentury's layout 1 measured 2026-12-14 (limits.mjs form --themes=9 --designs=0, `who.*`): the name beside the avatar holds 26 (34 / 67 / 26), the role line 30
+      // (39 / 77 / 30); layouts 2 and 3 as specAt resolved them before (Headliner's title, the '*' kicker).
+      Midcentury: [26, 85, 23] },
+    kicker: { Retro: [43, 38], Pop: [39, 40], Lattice: [33, 40], Paperback: [37, 40], Headliner: [40, 40], Backline: [37, 40], Midcentury: [30, 40], '*': [30, 40] },
     seal: { Pop: [12], Paperback: [12] },
   },
   // Layout 2's caption line ellipsizes at 390 past 26–27 (session 6's re-run;

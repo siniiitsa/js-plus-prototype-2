@@ -699,8 +699,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // by the published tab's surplus itself (`content-box`), so the section's wrapper pads nothing. The media (208:35847 · 208:39726 · 208:41840)
   // joined it in section 3, the gallery (208:35970 · 208:39850 · 208:41964) in section 4, the repertoire in section 5 and the map
   // (208:36167 · 208:40051 · 208:42166) in section 6, the pricing (208:36282 · 208:40167 · 208:42282) in section 7 and the calendar
-  // (208:36416 · 208:40304 · 208:42419) in section 8.
-  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar') && T.name === 'Midcentury') vm.pad = '0px'
+  // (208:36416 · 208:40304 · 208:42419) in section 8 and the form (208:36578 · 208:40443 · 208:42551) in section 9.
+  if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
   // artefact), which `LatticeMedia` adds with the eyebrow itself (JP-242).
@@ -1952,8 +1952,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // fitted to its widest word, the header's face rule (section 2). Only the sections with an own tree: Lime's placeholder blocks read the key
   // on the others. The media's head joined in section 3, and its player card's title (the cued track's, centred in the card) is fitted the same
   // way, per track, as Headliner's is. The gallery's head (wrapping in its column) joined in section 4, the repertoire's count in section 5, and
-  // the map's town (one line in the room the radius tag leaves) in section 6, and the pricing's head (three lines in the frame's column) in section 7.
-  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing') && d === 0) {
+  // the map's town (one line in the room the radius tag leaves) in section 6, and the pricing's head (three lines in the frame's column) in section 7,
+  // and the form's statement (wrapping in the panel, its last word clay; the `.` counts with the word, as it is drawn) in section 9.
+  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
   }
   if (T.name === 'Midcentury' && cat === 'media' && d === 0) {

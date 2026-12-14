@@ -71,7 +71,7 @@ Two styling systems, deliberately (README §"Two styling systems, deliberately")
   `useRef` — and no effect.
 
 Do not try to unify them. Only `.hv-indent`, `.hv-acbord` and `.hv-acfill` cross the boundary,
-because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
+because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
 property the same way (JP-093, user call, 2026-10-01): `index.css`'s `::placeholder` is
 `opacity: var(--ph, .45)`, and a box whose frame states its placeholder's strength sets `--ph`
 inline. Four sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
@@ -82,7 +82,7 @@ frame states 50% (JP-119's retest, user call, 2026-10-12: 3.07:1 where 50% is 2.
 layout-1 form and its footer guest-list box (JP-227) set `--ph: 0.565` on their boxes, the frame's ink at that tint on white (`PAPER_FORM_PH`;
 the label sits above the box, so the placeholder is a hint). Every
 other placeholder is a hint at .45, so a box joins by a call, not by the rule alone: **Headliner's layout-1 repertoire search and form boxes
-draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. **So does Midcentury's layout-1 repertoire search** (user call, 2026-12-13; its frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
+draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. **So do Midcentury's layout-1 repertoire search and form boxes** (user calls, 2026-12-13 and 12-14; each frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
 
 Every section is projected through **`sectionVm()`** into a flat, fully-resolved view-model
 before rendering, so `EncoreSection` does zero colour maths. `sectionVm` takes `themeIdx` as an
@@ -988,7 +988,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   buttons the keyboard reaches, named, the open menu's links take a visible ring, and Escape closes the menu (`notes/nav.md`, *Keyboard*). The canvas keeps no tab stop. **And the enquiry form's boxes and the repertoire search draw a focus
   ring when live** (2026-12-07; `notes/form.md`, `notes/repertoire.md`, *Focus ring*). **And the repertoire's layouts 1 and 2
   on every template (chips, search name, pager, result count) and every `Pager` work by keyboard** (2026-12-07; `notes/repertoire.md`, *Keyboard*).
-  **And Midcentury's layout-1 pricing tabs** (user call, 2026-12-14; `notes/pricing.md`, *Midcentury · layout 1*).
+  **And Midcentury's layout-1 pricing tabs** (user call, 2026-12-14; `notes/pricing.md`, *Midcentury · layout 1*), **and its form's event-type chips**
+  (user call, 2026-12-14; `notes/form.md`, *Midcentury — layout 1*).
 
 ## Per-section notes — read before touching the section
 
