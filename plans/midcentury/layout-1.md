@@ -538,6 +538,62 @@ digest and theme 9 non-zero, and these additions:
 - **`plans/CONVENTIONS.md`**: fold the *Inherited and used* list in as group **J**.
 - **Refresh the root `index.html` and `published.html`** and say what the file grew by (from 16,379,723 bytes).
 
+### The sweep — the record (2026-12-14)
+
+*(On `midcentury-sweep` off session 12's `6b572eb`, local only, as were `midcentury-section-11` and `midcentury-session-12`; `origin/main`
+fetched first and already an ancestor. A Vite server of the session's own on port 5197, and the repo root served on 8947 for the digest.
+The walks are scratch scripts in the job's temporary folder, not committed: `kb.mjs` and `kb2.mjs` (card 1), `cards.mjs` (cards 2–4) and
+`bd-settle.mjs` (the digest with a settle wait).)*
+
+- **Step 0** is *Session 12 — the record*, above.
+- **Docs** (`01c896e`, `77acf92`, `6c03d9c`): the plan's *Open calls* and *Inherited and used*; `CONVENTIONS.md` group **J**; CLAUDE.md's
+  Midcentury paragraph, its probe records, `specAt`'s chain and the template counts (each "all nine" checked before it became ten: every
+  header `in` row with no `'*'` names Midcentury, `navModeDefault` is template-blind, the own bar names it); README.md's first Midcentury
+  lines (the tree, the leaf modules, the photography, the bar, the placeholder hint, the designed-templates paragraph) and its stale
+  `108 files` (122); `notes/templates.md`'s title and *Its visual language*. **Comments** (`3527ff3`, comments only): the "newer four" of
+  the bar code are `ownBar`'s five; `photos.js`, `navModeDefault` and the header's `in` count ten. Frame, master, link and repeater
+  counts and dated measurements were left.
+- **Card 1 published** (`page-check Midcentury 0,1,2,3`): no console error on any card. At 1440 the bar's nine links and Book now land;
+  the bio's, pricing's three and the calendar's pills go to `#form`; the media plays on a trusted click; the form refuses an empty submit
+  (navy rings), then builds the mailto and shows the sent state; the footer's three About links land; at 390 the burger's ten links each
+  land and close the menu; no sideways overflow at 390. The controls that did nothing are the already-picked ones (the repertoire's
+  `All`, the current gallery tile).
+- **The pinned bar** (card 1, 30 songs and 11 gigs dispatched through `st`, so the repertoire's and the map's pagers draw): hidden and
+  `inert` at the top at 1440, 768 and 390, shown once scrolled (76 / 76 / 58 tall). At 1440 its links land each target at its foot (76);
+  at 768 and 390 its burger opens the ten links, and a link lands its target at the bar's foot and closes the menu. Its Book now lands
+  the form at the foot too, once the smooth scroll has settled (58 at 390, as Headliner's 79; a first read 13 px low was mid-scroll).
+- **The keyboard**, at all three widths: Tab from the top reaches the bar's links (1440) or the menu button and Book now (768, 390),
+  each ringed; Enter opens the menu, Tab walks Book now and the links with a navy ring, Escape closes it and returns the focus to the
+  button. Tabbing the pinned bar's controls holds the scroll (JP-252: 3000 throughout). The repertoire's search box rings on its
+  `.hv-search` wrapper (2 px navy; 1.64 at the zoomed 1440), its chips and pager ring; Enter on *Pubs* filters (15 songs), Enter on page
+  2 shows songs 13–24 and Space on *Next* 25–30. The form's boxes, chips and Book now ring, and Space picks a chip. The calendar, the
+  testimonials' arrows and the map's pager are mouse only (the users' calls).
+- **1920** (card 1): no sideways overflow; every section spans the window, the cream, the media's navy head strip, the two navy bands and
+  the four-colour stripe edge to edge, and the content keeps the 1440 frame centred; the hero's photograph keeps its 446-wide cell, so
+  nothing strips; the pinned bar shows its ten links.
+- **Cards 2–4** (`cards.mjs`, at 1440, 768, 390 and 1920): each publishes eleven sections in its `pageOrder(i)` (the video, which cards 2
+  and 4 insert, is left out of the published page with no YouTube link); no console error and no sideways overflow at any width. Every
+  visible in-page control was clicked with a trusted click (33 / 30 / 26 on card 2, 22 / 19 / 21 on card 3, 31 / 23 / 23 on card 4); the
+  outbound links (the map's directions and attribution, card 4's mailto) were listed, not opened. A first read showed header links
+  "covered" on cards 2 and 4 (and on Headliner's card 4): the pinned bar caught mid-scroll after an earlier link; from a settled top
+  none is covered. **One fault, fixed** (`76c180c`): **card 4's photograph stripped at 1920** (1920 × 901, no mirrors), since `wideV3`
+  named every other template on `HeaderV3`'s tree and Midcentury came after `header-wide-photo.md`'s Phase 4. With the flag it reads as
+  Headliner's (the 1439 stage at 240, three mirrors). Card 3's layout-3 photograph already had its mirrors; card 2's layout-2 photograph
+  is out of that ticket's scope.
+- **What cards 2–4 look like**: Lime's and Pop's placeholder trees in Midcentury's faces and colours, legible but for one site, listed
+  in *Open calls*: card 4's repertoire is pale type on a lime card, as Headliner's card 4 is (the placeholder's own, not Midcentury's).
+- **`npm run build`** and **`build:standalone`** pass: 17,103,889 bytes (+14 on session 12's 17,103,875, the `wideV3` flag).
+- **The two-build digest** (`build-digest.mjs`, the old root against the new build, one origin). The stock script's fixed 700 ms wait
+  caught the phone canvas mid-resize in both walks (464 to 535 px wide, six files), so the clean run is the scratch copy that waits
+  until two reads 600 ms apart are identical, the walks run one after the other: **themes 0–8, 26 of 27 files identical**, and the
+  27th (Backline's mobile) differs in six 0.1 px TT2020 widths that differ the same way between two walks of the *old* build (the first
+  walk's old file equals the second walk's new one byte for byte): noise. Theme 9's three files are new (822 / 792 / 781 rows), and the
+  modal's list gains `9 Midcentury: 4 cards`.
+- **The refresh**: the root `index.html` is **17,103,889 bytes, +719,167 (0.72 MB) on the 16,384,722 it measured** before the copy
+  (`87304b4`'s; CLAUDE.md's line had said 16,379,723, 4,999 short), close to session 0's estimate of 0.67 MB for the photographs.
+  `published.html` was already the same as `source/public/`'s. The new root, served, publishes card 1 (no error, every nav link and burger
+  link lands, the mailto, the media) and card 4.
+
 ## Open questions
 
 1. **Layouts 2–4.** The frames are named *Layout 1 · Midcentury Clay*, unlike the earlier Batch 2 frames: the file may
@@ -1693,6 +1749,8 @@ called (marked *your call* there) are settled and not repeated here.)*
   never shrinks there.
 - **`specAt`'s fallback** (session 12): 22 specs (32 seats) reach Headliner's, Grunge's or Pop's row, none on anything layout 1 draws. A
   further 50 specs (109 seats) are written-out copies at layouts 2–4, unmeasured.
+- **Card 4's repertoire is pale type on a lime card** (the sweep): the placeholder tree's own colours, as on Headliner's card 4. A layout-4
+  pass fits it.
 - **Layouts 2–4 have frames** (open question 1): Midcentury's layouts 2, 3 and 4 and a *Layout A · Marquee* set are on the file's page 1, and
   so are layouts 2–4 for Lattice, Paperback, Headliner and Backline. This pass fits layout 1 alone; cards 2–4 stay Lime's and Pop's
   placeholders in Midcentury's tokens.
