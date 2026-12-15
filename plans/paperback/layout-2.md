@@ -130,7 +130,7 @@ pictures, to be re-measured.
 | 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | done 2026-12-15 |
 | 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | done 2026-12-15 |
 | 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | done 2026-12-15 |
-| 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | |
+| 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | done 2026-12-15 |
 | 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | |
 | 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | |
 | 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | |
@@ -499,7 +499,7 @@ and every seed must fit.
 | `Venue distance` | `heading` | yes · no (the town) | design-1 seed |
 | `● Confirmed` | — (the chip prints the featured gig's date and time) | — | new key, seeded |
 | `Based in` / `Willing to travel to` | `homeLabel` / `venueLabel` | yes · yes | as is |
-| `Manchester, UK` | derived from `place` (`mapBaseStat`; its comment and hint calling it the header's Location are stale) | — | as is; fix the hint |
+| `Manchester, UK` | derived from `place` (`mapBaseStat`; its comment and hint calling it the header's Location are stale) | — | as is; the hint fixed (section 9: *the town is this section’s Town or city*) |
 | `Lake District` | the featured gig's `gigs.city` (the canvas features the page's first gig) | — | as is; the seeds the section's call |
 | stat labels; `~2 hrs` / `£1,200` | `radiusLabel` / `travelTimeLabel` / `feeLabel`; `travelTime` / `fee` | yes · yes | as is |
 | `100 mi` | `mapRadiusText` off `miles`: prints `120 mi` | — | computed (the frame's foot and hero say 120) |
@@ -1140,6 +1140,104 @@ fills, strokes, effects, explicit modes and the glyph runs' fonts; the screensho
   Book pill (`calBookTo`, worded by `slotCta`). **The frame draws no foot**: no picked line, no prompt, no Start Enquiry pill. The yellow
   first row is the seam's cued pick (`calPick` is `open`, the first slot's date). The section call decides the rest.
 
+#### Section 9 — the map (2026-12-15)
+
+**Verdict: an own tree, `PaperbackMap2`**, on `s.v1 && s.paperback`, dispatched in `EventsMap`'s `if (s.v1)` after `perPage` / `pg` /
+`shown` / `first` / `feat` / `g` / `onPick` / `rest` / `stats` / `dir` and before Lime's block (the hooks, `page`, `sel` and `zoom` among
+them, are `EventsMap`'s head), handed `g` (the page, the pick, the zoom and their setters). Nothing of Lime's layout-2 *Travel card* block
+is drawn (its lime card, its ruled rows, its dark panel, `RealMap` or the raster plate, the labelled rings, the user-glyph centre pin, the
+`terms · N pins` foot). A `PAPER2_STAGES` entry; the root is the stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context` at 1440, at 768 and at 390's two blocks, one `use_figma` walk of explicit
+modes, image fills, vectors, rotations, effects and dash patterns; the screenshots; the three road rasters downloaded and looked at).
+Corrections and additions to the planning row:
+- **The band** is pink (`sem/inactive/bg` `#F8158F`) at all three widths, **900 / 860.02 / 1292.07** tall, every height the content's own:
+  padded **96 / 72.37 / 58** above and below, **49 / 24.44 / 24** a side. **No wedge, and no neighbour read**: the root holds only the
+  ground and the content (no `Icon` at (0, −1)), so the map meets the calendar's white band straight and `vm.seamAbove` is not read
+  here. **No explicit mode** in the three blocks but eleven 1440 text frames in `0 · Device = Mobile` (the gig rows' and the stats'), which
+  render at their own sizes: nothing to follow.
+- **Two columns at 1440 and 768**, the left **659 / 328.97**, the right filling (659 / 375.11), **24 / 15.04** apart; the left column is
+  the travel card, then **16 / 12.97** under it the list; **the map card stretches to the left column's height** (707.98 / 713.9). **One
+  column at 390**: the travel card and the list (342 wide, 11.2 apart), then the map card 21 under them.
+- **The travel card**: white, radius **28 / 24 / 20**, a **3 / 2.75 / 3 ink keyline** inside (the layout counts it), a hard **pink
+  `#F8158F` offset 8 / 6.49 / 5.6** both ways (pink on the pink band, so it does not show; drawn anyway, as the frame), padded **26 / 21.05 / 18.2**, a column at **14 / 11.28 / 9.8**, **339.69 / 273.51 / 252.22** tall:
+  - **the head row**, the ends apart: a pink sparkle (`PaperbackSparkle`'s shape, ink outline; **20 / 18.03 / 15.94**) **8 / 6.49 / 6**
+    before the script **`travel radius`** (Caveat Bold **30 / 24 / 21**, lh 1 / 1.01 / 1, ink; **its box alone turned −2°**, 129 / 104.33 /
+    90 wide) and the yellow pill **`● Confirmed`** (`scheme/9/bg` `#FAED8F`, padded 12 / 9.68 / 8.4 by 5 / 4.89 / 4.2, Figtree Bold **13 /
+    11 / 10**, lh 1.1 / 1.053 / 1.155, ink; the `●` is in the Figtree run, so the disc is drawn, layout 1's 0.79em);
+  - **the heading `Venue distance`** (Bricolage ExtraBold **34 / 27 / 24**, lh 0.98 / 0.996 / 0.972, −3.5 % / −3.6 % / −3.5 %);
+  - **the locations row**: `Based in` over `Manchester, UK`, a **dashed ink rule at 60 %** (2 / 1.88 / 2 thick, dash **4 / 2** at 1440 and
+    390, 3.76 / 1.88 at 768), then `Willing to travel to` over `Lake District`, right-aligned; the labels Figtree Bold **11 / 9 / 9** (lh 1.2
+    / 1.191 / 1.267) at 75 %, the places Bricolage ExtraBold **22 / 13 / 12** (lh 1 / 0.998 / 1, −3.5 %), one line each; the columns
+    **1.27fr 2.40fr 1fr** at 1440, 93.99 / 94.93 / 75.19 at 768, 87.63 / the rest (at least 65) / 80.48 at 390;
+  - **three stat tiles**, **10 / 8.08 / 7** apart, **72.38 / 59.21 / 54.97** tall, radius **28 / 24 / 20**, padded **12 / 9.68 / 8.4**, a
+    column at 4 / 3.76 / 4: **yellow** `#FAED8F` and **cyan** (`scheme/2/box3` `#A4F6F8`) each in a **3 / 2.75 / 3 ink keyline**, **blush**
+    (`scheme/2/box2` `#FFDBFD`) **with none**; the label Figtree Bold **11 / 9 / 9** at 80 %, the value Bricolage ExtraBold **24 / 19 / 17**
+    (lh 1 / 1.019 / 0.988, −3.5 %): `Max travel` / **`100 mi`**, `Travel time` / `~2 hrs`, `Booking fee` / `£1,200`; the columns **1.03fr
+    1.03fr 1fr** at 1440, the first filling at 768 and the second at 390;
+  - **two pills**, **10 / 8.08 / 7** apart, left: **`Venue link ↗`** pink, white Figtree Bold **15 / 12 / 12**, at least **46 / 37.6 /
+    38** tall, padded **20 / 16.17 / 14**, **10 / 8.08 / 7** to the arrow, a hard **ink drop 0 / 4 / 3.76 / 4** straight down
+    (`PaperbackPill2`); **`Get directions ↗`** white in a **2 px ink keyline**, at least **50 / 41.36 / 42** tall, ink type. The arrows are
+    Inter Bold `↗︎` in the frame: drawn (`PaperbackArrow2`).
+- **The list**: **`Other upcoming · 4`** (Figtree Bold **12 / 10 / 10**, lh 1.2 / 1.162 / 1.2, at 80 %, padded **4 / 3.2 / 2.8** under),
+  then **four rows**, **6 / 5.64 / 6** apart (the label's gap too), each **at least 77.47 / 97.75 / 63.59** tall (padded 8.4 a side at 390
+  alone), **ruled under** by a **2 / 1.88 / 2 ink rule**, a row at **16 / 12.97 / 11.2**, items centred:
+  - **the date tile**, **64 / 51.69 / 44.8** wide and square at 1440 and 768 (**at 390 it stretches to the row**, 46.79 tall), radius **16 /
+    12 / 12**, a **2 px ink keyline**, **cyan and blush in turn** (rows 1 and 3 cyan, 2 and 4 blush), a centred column at 6 / 5.64 / 6:
+    the month in capitals (Figtree Bold **11 / 9 / 9**) over the day (Bricolage ExtraBold **24 / 19 / 17**);
+  - **the venue with `↗`** (Bricolage ExtraBold **24 / 19 / 16**, lh 1.05 / 1.07 / 1.102, −3.5 %, one line in a box clipped at **25.19 /
+    20.68 / 17.63**; the arrow Inter ExtraBold at 1.02 / 1.019 / 1.05 em: drawn) over **`Manchester · 22:00`** (Figtree Bold **12 / 10 /
+    10** at 80 %), filling;
+  - **a cyan pill `In transit`**, right (Figtree Bold **13 / 10 / 10**, padded 12 / 9.68 / 8.4 by 5 / 4.89 / 4.2, **77.4 / 62.97 / 59.92**
+    wide), on every row.
+  The four rows are the seed's other four (Hidden Warehouse, The Deaf Institute, Mint Lounge, Gorilla): **the featured gig is the
+  seed's third, `Private wedding`**, where the seam features the page's first.
+- **The map card**: yellow (`scheme/9/bg` `#FAED8F`), radius **28 / 24 / 20**, a **3 / 2.75 / 3 ink keyline**, a hard **ink offset 8 /
+  6.49 / 5.6**, padded **22 / 17.76 / 15.4**, a column at **12 / 9.68 / 8.4**: the head row, the ends apart, **`● In transit`** (Figtree
+  Bold **12 / 10 / 10**, the `●` drawn) and **`Updated 2m ago`** (the same at **70 %**); then at **6 / 5.64 / 6** apart **`Private
+  wedding`** (Bricolage ExtraBold **30 / 24 / 21**, lh 0.98 / 0.99 / 0.98, −3.5 %) over **`Lake District National Park`** (Figtree Bold
+  **12 / 10 / 10** at 80 %; the gig's city is `Lake District`); **the map**; the foot row, the ends apart, **`UK · 8 pins · 120 mi
+  radius`** and **`Expand view ↗︎`** (both Figtree Bold **12 / 10 / 10**; the frame's `Expand view` run is Archivo Bold 9 at 768, an
+  import's leak, and its arrow Inter: drawn).
+- **The map**, **609 × 543.44 / 333.8 × 580.86 / 305.2 × 475.34**, radius **28 / 24 / 20**, a **3 / 2.75 / 3 ink keyline** over a clip,
+  filling the card's height at 1440 and 768 and the frame's own height at 390. Inside, bottom to top:
+  - **the road drawing**, the image fill (session 0's 20th): a **cyan `#A4F6F8` ground**, a **white street grid** (2 px lines on **100 ×
+    80** cells at 1440, the same cells × **0.86 / 0.7** at 768 and 390; the 768 raster is stretched non-uniformly into its box) and **two
+    straight white roads** crossing at the map's centre, one falling **27.7°** left to right, one rising at **65.3°**. Flat geometry
+    in one colour on one ground: **drawn as an SVG**, no photograph and no photo slot;
+  - **a lilac blob** (`scheme/6/bg` `#9982DE` at **45 %**), **241.19 / 112.79 / 119.69** square, an irregular rounded square (radii 111 /
+    130 / 96 / 145 at 1440), overhanging the top-right corner (−48.23 / −22.38 / −23.96 right, −64.48 / −68.93 / −56.31 top);
+  - **three concentric pink shapes** centred at **(0.455 / 0.466 / 0.461, 0.545)** of the map: an outer ring (2 px, **35 %**), a middle
+    ring (2 px, **60 %**) and **a filled disc** (`#F8158F` in a 2 px pink ring, **90 %**), their heights **1.205 / 0.778 / 0.403** of the
+    map's at every width (655 / 423 / 219 at 1440). **They are circles at 1440 and 390 and stadiums at 768**, where the desktop's widths
+    leaked into a narrower box: circles at every width;
+  - **a dashed pink route**, 3 / 2.82 / 3 thick, dash **6 / 3**, **133 / 62.03 / 66** long, turned **62°**, from the top-left pin toward
+    the disc;
+  - **six pins**: 18 / 15.04 / 13 squares turned **45°** with three corners rounded **8 / 8 / 6** (a teardrop, its point down), in a **2 px
+    cyan keyline**: **one ink `#0B0B0B` pin over the disc's centre**, its point **15 / 16 / 13** above it, and **five pink**, at the
+    frame's seats (1440, the turned boxes' corners: (228.45, 230.87), (300.81, 246.99), (168.16, 96.51), (337, 311.48), (385.23, 193.24));
+  - **the zoom pair**, bottom right **14 / 11.45 / 9.78** in: two **34 / 27.26 / 28** ink discs, **6 / 4.89 / 4.2** apart, white `+` and
+    `–` (Inter Regular 12 / 10 / 11 in the frame: drawn bars).
+  **No ring labels, no user glyph, no home marker other than the ink pin.** The frame says `8 pins` and draws six.
+- **Effects**: three hard drops (the travel card's pink, the map card's ink, `Venue link`'s ink straight down), no blur anywhere; the
+  turned nodes are the script's box (−2°), the route (62°) and the six pins (45°).
+- **The seam's live controls**: the pager (`page`, five gigs a page, `pageWindow`), the pick (`sel`: a pin or a row features its gig),
+  the zoom (`zoom`, −2 … 3, a quarter a step over the art), the featured gig's **Venue link** (`g.url`) and **Get directions** (`dir`, a
+  route to the venue), **Expand view** (the same route), a row's tickets `↗` (`gg.url`). The frame draws no pager (its five seeds fill one
+  page). **The real map** (`vm.mapGeo`, opted into by the canvas and `PublishedPage`) is the seam's; the section call decides it.
+- **The pins pair with the gigs by index.** The five pink pins stand at the same shares of the map at 1440 and 390 (the 768 frame's are
+  shifted left of its disc, a leak), and the third, the top-left one (north-west: the Lake District), is where the dashed route starts,
+  at its point: the frame features the seed's third gig. So the ink pin is home, pink pin *i* is the page's gig *i*, and the route runs
+  from the featured gig's pin toward home.
+
+**The section call** (user, 2026-12-15, *Map (9)*, every recommendation): **art, unlabelled** (an SVG drawing of the frame, no `RealMap`,
+tiles or Photon request on the canvas or the published tab; the rings at the frame's sizes, no labels; live, `+` / `–` zoom the art and
+take the keyboard, and a pin or a row features its gig, the route following); **the seeded cue** (while the gig list is the seed, the card
+rests on its third gig, `mediaCue`'s rule; a typed list rests on its page's first; a visitor's pick wins); **a seeded `Confirmed`** in the
+chip (a new field, uncased, not drawn when emptied; the featured gig's date and time are then drawn nowhere, and their boxes are
+ledgered); **one `status` at both seats** (`In transit`, the card's with its `●` and every row's pill, reversing the 2026-10-14 call for
+Paperback's layout 2 alone; emptied drops both).
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -1591,6 +1689,66 @@ leading words set small over the amount, the 390 row without them and with the s
   the calendar digest on both servers again (layout 2 under Paperback alone; run one side at a time, since a parallel pair wobbles layout
   4's summary text by 0.1 px on both servers). `npm run build`: PASS.
 
+### Settled in section 9 — the map
+
+Section call 9 (the user's, 2026-12-15, every answer as recommended): **the map card is art, unlabelled** (an SVG drawing of the frame's
+grid, roads, blob, rings, route and pins; no `RealMap`, tile or Photon request on the canvas or the published tab; live, `+` / `–` zoom the
+drawing and take the keyboard, and a pin or a row features its gig, the route following); **the seeded cue** (the sample list rests on its
+third gig, *Private wedding*, as the frame does; a typed list on its page's first; a visitor's pick wins); **a seeded `Confirmed`** in the
+travel card's yellow tag (`chipLabel`, new; the featured gig's date and time are drawn nowhere, and ledgered); **one `status`** (`In
+transit`) on the map card's head and on every row's pill. What the next sections reuse:
+- **A tree after the seam's page and pick**: `PaperbackMap2` is dispatched in `EventsMap`'s `if (s.v1)` before Lime's block, handed
+  `{ pages, pg, first, shown, feat, gig, rowsOf, onPick, zoom, setZoom, setPage, stats, dir, win }`. The featured gig is the page's
+  `featOf`: the visitor's pick while it is on the page (live), else the cue while it is on the page, else the page's first; `rowsOf` is the
+  page's other gigs, so the list never repeats the card.
+- **A resting cue that follows the sample alone** (`mapCueOf(c, themeName, design)` in `data.js`, `vm.mapCue`, `mediaCue`'s rule): 2 while the
+  gig list is the seed (absent, or a row still the seed's venue at its index), else 0. `drawnRows`' map branch reads the same, so the inline
+  ledger takes the featured row's undrawn columns and the list's rows keep their slots.
+- **Per-design seeds** (`MAP2_PAPERBACK`, `map2Seed`, in `sectionVm` **and** `fieldSeed`; the heading through `mapHeadingSeed`'s Paperback
+  arm): `travel radius`, `Venue distance`, `Confirmed`, `Other upcoming`, `Venue link`, `Get directions`.
+- **A derived foot** (`mapFootOf(c, n)`, `vm.mapFoot`): the place's country code (`GB` reads `UK`), `N pin(s)` (the gig count) and the
+  radius, each dropped when empty. No field.
+- **Art that zooms by scale, not by tiles**: two layers under one `transform: scale(1.25^zoom)` (the drawing; then the rings, route and pins,
+  anchored at the rings' centre), the blob between them unscaled. The drawing reaches 1.6 maps each way, so the seam's −2 … 3 never shows
+  its edge, and the column beside it can grow the card without a gap.
+- **Pins at the frame's shares, paired by index** with the page's gigs (`PB2_MAP_PINS`, five, the page's five), the ink home pin over the
+  rings' centre, the route from the featured pin's point toward home at the frame's length, never past nine tenths of the way.
+- **Pins are mouse-only** (`aria-hidden` spans); a row's venue is the keyboard's way to the same pick, a pressable (`role=button`, Enter and
+  Space, the ink `.hv-focus` ring) beside the tickets `↗` link, never round it. The zoom discs are pressables (`Zoom in` / `Zoom out`).
+- **The published list holds its tallest page** (`heldPages`, JP-172's), so this layout no longer rides a short page (`notes/map.md`, *Seen:
+  layout 2's pager rides a short page*); the pager is section 5's dress (`pagerKeyboard`, `Gig pages`), drawn past one page alone.
+- **A one-line clipped title beside an optional mark** is capped with the mark drawn: the list's venue ellipsises at its box (the frame's), and
+  its cap (18) is the 768 line beside a tickets `↗`, which the seeded rows do not draw; `limits.mjs`, run on the seed, reads 20.
+- **Fields**: `chipLabel` (new, `in: { Paperback: [1] }`); `listLabel` widens to `{ Paperback: [0, 1] }` and `status` to `{ Paperback: [1, 2] }`;
+  `terms`, `homeCaption` and `venueCaption` leave design 1 under Paperback (the frame prints none of them); the kicker's, the two pills' and
+  `status`'s hints gained Paperback copy. `INLINE_HEAD` gains `Paperback.1.map.gigs.month` / `.day` / `.time` (the featured gig's), and
+  `INLINE_LINES` the row's `'{city} · {time}'` for city and time and the bare month and day. No `PHOTO_OFF` / `PHOTO_HEAD` row: the art is
+  SVG and the map holds no photo slot. Caps: `notes/map.md`, *Paperback · layout 2*.
+- **Proofs (2026-12-15 / 16, uncommitted):** the harness reads 738 / 860 / 1291 tall (the frames' 900 at the canvas's 0.82, 860.02 and
+  1292.07), the crops alike but for the open calls' words; the markup is the same with no neighbour and with `&above=calendar:1`,
+  `pricing:1`, `header:1` and `repertoire:1` at three widths. Live (`&today=2031-07-01`) the sample rests on *Private wedding*, a row and a
+  pin feature their gig with the route following, Enter and Space on the discs zoom, and a 12-gig list pages in three (*Venue 1*, *6*,
+  *11* featured), its tickets `↗` a `_blank` link. Stressed at three widths with 0 gigs (*No dates yet.*, the home pin alone, `UK · 120 mi
+  radius`), 1 typed gig (cued), every label emptied, and every field at its cap at once (738 / 955 / 1334 tall; at 768 the venue
+  ellipsises beside a status at its cap, open call 15): no error. **Past and sold-out gigs** (`&today=` after three of the seeds and after all of them; the stored seed with its sold-out ticks moved, and every gig sold out and past) leave the markup identical at three widths: the cue, the list and the pages do not move (open call 18). **The held pages** (12 linked gigs, live): Tab reaches the current page's four rows and their tickets links alone, then the pager, the zoom and Expand view, on page 1 and on page 2; a point on a hidden page's row hits the visible page's (`visibility: hidden`). **The published tab** (the real app, setup card 2): 1920 (a 1439.2 stage
+  on a 240.4 surplus), 1440, 768 and 390 at 900.5 / 901.0 / 859.8 / 1291.3 tall, no sideways scroll, *Private wedding* featured; a row's
+  click features *The Deaf Institute* and a pin's *Hidden Warehouse*, Enter and Space on *Zoom in* scale the art 1.5625 and Enter on
+  *Zoom out* 1.25; Tab reads Get directions › the four rows › Zoom in › Zoom out › Expand view, the rows and discs ringed ink under
+  `:focus-visible`; **no request leaves the editor or the tab** but Google Fonts' (no tile, style or Photon lookup); with the calendar
+  deleted the map stands after pricing, unchanged, and with the map deleted no link to `#map` stands; no error. **`reach.mjs 6`** (11,196
+  renders) differs from section 8's run in the map's rows alone (`chipLabel` new at layout 2, `listLabel` and `status` gaining it, `terms`,
+  `homeCaption` and `venueCaption` leaving it), each as `in` reads; `ONLY=map.` on all ten (12,960 renders) moves them at Paperback's
+  layout 2 alone. **`limits.mjs map --themes=6 --designs=1 --upright`** and a direct probe of every seat (the section's height and clips
+  against the seed's, with and without a tickets `↗`), the lower of the two, then `--check` (21 caps, 0 failing) and `--seeds` (0 over), both re-run on the final tree (the venue at 18, the list heading's new markup).
+  **`inline-probe --cat map`** at 1440 and 768: PASS, 38 slots hit a width, 3 off (the featured gig's month, day and time), 0 dead click,
+  the 3 unhit the picked place, the radius's value and the foot; Retro, Lime, Grunge, Editorial and Pop at layout 2 and Paperback at
+  layouts 1, 3 and 4 PASS. **`photo-probe`** on the whole layout-2 page, filled, `--blank` and `--drop`: PASS, 14 slots a width (the map
+  holds none). **`focus-probe --prime --cat map`** at 1440 and 768: 53 controls, 0 failing, each label, tag, heading and pill boxing its
+  own copy (the list heading hugs its words since, re-proved with `inline-probe`); Lime's, Pop's and Retro's layout 2 at 1440 PASS. **The
+  two-server digest** against `f7e1739`, all ten templates, 1,470 renders a side, every side run alone: canvas and live each differ at
+  `cat=map&arch=1&theme=6` at its three widths alone. `npm run build`: PASS.
+
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -1772,5 +1930,45 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 17. **One very long word in the 390 heading** (a single 42-letter word) is shrunk by the shared fit to about 7 px inside the 304 measure and
     its last letter wraps, since the ems table reads type that small narrower than it sets; a real heading's words never come near it, and
     every Paperback layout-2 heading shares the fit.
+
+**Section 9 (the map)**: section call 9 was the user's (four answers, all as recommended). What it decided on its own:
+1. **`Max travel` prints the page's radius** (`120 mi`, the map's `miles`, seeded `MAP_MILES`), where the frame prints `100 mi`; the foot's
+   `120 mi radius` agrees with it (the frame's own foot already says `120 mi radius` beside its `100 mi` tile). The radius is one field
+   at every layout, so seeding 100 here alone would move it when the layout changes.
+2. **`N pins` counts the gigs** (`5 pins` at the seed), where the frame says `8 pins` and draws six (five pink and the home pin).
+3. **The featured card prints the gig's city** (`Lake District`), where the frame prints `Lake District National Park`; there is no
+   field for a longer place line, and the travel card's `Willing to travel to` prints the same city.
+4. **The tickets `↗` is drawn only for a gig with an address** (layout 1's rule, JP-045), a link only live, so the seeded rows draw none
+   where the frame draws one on every row.
+5. **The pins are mouse-only** (`aria-hidden`): a row's venue is the keyboard's way to the same pick, and the featured gig, which has no
+   row, is already on the card. CLAUDE.md's list of keyboard exceptions does not name the rows or the zoom discs, as it does not name
+   sections 6, 7 and 8's.
+6. **The route is generalised**: the frame draws one, from its third pin at 62°; here it runs from whichever pin is featured toward the
+   home pin at the frame's length (133 / 62.03 / 66), at most nine tenths of the way. The first and second pins, near the disc, draw a
+   short one.
+7. **768 draws circles and 1440's pin shares** at its own sizes: the frame's 768 rings are stadiums (the desktop widths in a narrower box)
+   and its pins are shifted left of the disc, both leaks of the import.
+8. **The street grid is uniform** at every width (100 × 80 cells scaled 1 / 0.86 / 0.7), where the 768 raster is stretched unevenly.
+9. **`+` / `–` are drawn bars** (the frame's Inter glyphs) and `●` a disc (layout 1's 0.79em), as every glyph no loaded face holds.
+10. **The zoom scales the drawing, the rings, the route and the pins together**, a quarter a step over the seam's −2 … 3, from the map's
+    centre; the blob stays put. A zoomed-in pin can leave the map's clip.
+11. **With no gigs** the map card says *No dates yet.* (a literal, no frame draws it), the pills and the list go, the home pin stands
+    alone and the foot reads `UK · 120 mi radius`.
+12. **The travel card's head row wraps** under a long kicker or tag (the tag under the kicker, set right), so the kicker's cap (18) and the
+    tag's (21) are each the 768 row beside the other's seed. A long status takes a second line in its pill (`maxWidth` 40 % of the row),
+    and its cap (13) is the 768 pill's one line.
+13. **`Expand view` links the featured gig's directions** (the seam's `dir`, as Lime's layout 2 did), and on the canvas is no link.
+14. **The country code reads `UK` for `GB`** in the foot; every other code prints as the place lookup gives it.
+15. **A status at its cap narrows the list's venue at 768**: `gigs.venue` (18, the row's one line beside a tickets `↗`) and `status` (13,
+    the pill's one line) are each measured beside the other's seed, the project's rule; both at their caps at once ellipsise the venue
+    (its box is the frame's one clipped line).
+16. **`Venue link` is drawn without an address**, a pill that links nowhere (a span), as every template's layout 2 draws its `BookPill`
+    with an empty `url`; the seeded gigs carry none, so the seeded published card shows a pill that does nothing. Not drawing it without
+    an address (the tickets `↗`'s rule), or linking a venue search, is a call for the user.
+17. **`travelTime` and `fee` are capped at 7** (the placeholder card's 11): the 768 tile's one line beside its seed (`~2 hrs`, `£1,200`
+    are 6). Up to 13 the value takes a second line inside the tile's own height (the direct probe's number), so 13 is the alternative.
+18. **A sold-out or past gig still wears `In transit`** at this layout: the tree reads neither the sold-out tick (layout 1's, whose panel
+    tick shows at layout 1 alone) nor the gig's date against today (layout 3's Upcoming / Past pill); the frame draws `In transit` on
+    every row and the seeded first gig is sold out by layout 1's rule. Drawing `Sold out` or `Past` in the pill is a call for the user.
 
 ## Inherited and used

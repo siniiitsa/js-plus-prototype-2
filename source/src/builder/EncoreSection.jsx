@@ -31069,6 +31069,420 @@ function MidcenturyMap({ s, g }) {
   )
 }
 
+// Paperback's layout-2 map (208:64313 · 208:9087 · 208:13025; plans/paperback/layout-2.md, section 9): a pink band, no wedge (it meets the
+// calendar straight). Two columns at 1440 and 768, the travel card over the list and the map card stretched to their height; one at 390,
+// the map card under the list. Every number is the frame's own, in `cqw` of the stage (`u`); a card's padding is inside its keyline (the
+// frames' layout counts the stroke). The map is art (section call 9 (1)): the road drawing, the blob, the rings, the route and the pins,
+// all drawn, at every width and live too; no `RealMap`, tile or town lookup, so `s.mapGeo` is not read.
+// `art`: the rings' centre as a share of the map's width (`dx`; 0.545 of its height at every width), the street grid's scale (`k`: 100 × 80
+// cells at 1440) and its lines' offset from the map's centre (`grid`), the three rings' diameters (outer, middle, the disc), the lilac blob
+// (size, right, top, radii tl tr br bl), the pins' size and corner radius, the home pin's centre above the rings' centre, and the route's weight.
+const PAPER2_MAP = {
+  desktop: {
+    fw: 1440, top: 96, padX: 49, left: 659, colGap: 24, stack: 16,
+    card: {
+      r: 28, k: 3, drop: 8, pad: 26, gap: 14, spark: 20, sparkGap: 8, kick: [30, 1], chip: [13, 1.1], chipPad: [5, 12],
+      h2: [34, 0.98], hw: 601,
+      loc: { gap: 10, label: [11, 1.2], value: [22, 1], vgap: 6, dash: [2, 4, 2], dashMin: 24 },
+      stat: { gap: 10, h: 72.38, pad: 12, vgap: 4, label: [11, 1.2], value: [24, 1], cols: [1.03, 1.03, 1] },
+      pills: { gap: 10, venue: { h: 46, pad: 20, gap: 10, size: 15 }, drop: 4, dir: 50 },
+    },
+    list: {
+      gap: 6, label: [12, 1.2], labelPad: 4, minH: 77.47, py: 0, rule: 2, rowGap: 16, tile: 64, tileR: 16, tileGap: 6, month: [11, 1.2], day: [24, 1],
+      venue: [24, 1.05], clip: 25.19, meta: [12, 1.2], pill: [13, 1.1], pillPad: [5, 12],
+    },
+    map: {
+      r: 28, k: 3, drop: 8, pad: 22, gap: 12, head: [12, 1.2], title: [30, 0.98], titleGap: 6, place: [12, 1.2], w: 609, h: 543.44,
+      zoom: { d: 34, gap: 6, right: 14, bottom: 14, glyph: 12 }, foot: [12, 1.2],
+    },
+    art: {
+      dx: 0.455, k: 1, grid: [-2.75, 30], rings: [655, 423, 219], blob: [241.19, -48.23, -64.48, [111, 130, 96, 145]],
+      pin: 18, pinR: 8, home: 15, route: [3, 133],
+    },
+    pager: { h: 46, gap: 10, size: 15 },
+  },
+  tablet: {
+    fw: 768, top: 72.37, padX: 24.44, left: 328.97, colGap: 15.04, stack: 12.97,
+    card: {
+      r: 24, k: 2.75, drop: 6.49, pad: 21.05, gap: 11.28, spark: 18.03, sparkGap: 6.49, kick: [24, 1.01], chip: [11, 1.053], chipPad: [4.89, 9.68],
+      h2: [27, 0.996, -0.036], hw: 281.37,
+      loc: { gap: 8.08, label: [9, 1.191], value: [13, 0.998], vgap: 4, dash: [1.88, 3.76, 1.88], dashMin: 24 },
+      stat: { gap: 8.08, h: 59.21, pad: 9.68, vgap: 3.76, label: [9, 1.191], value: [19, 1.019], cols: [95.9, 90.23, 84.59] },
+      pills: { gap: 8.08, venue: { h: 37.6, pad: 16.17, gap: 8.08, size: 12 }, drop: 3.76, dir: 41.36 },
+    },
+    list: {
+      gap: 5.64, label: [10, 1.162], labelPad: 3.2, minH: 97.75, py: 0, rule: 1.88, rowGap: 12.97, tile: 51.69, tileR: 12, tileGap: 5.64, month: [9, 1.2], day: [19, 1],
+      venue: [19, 1.07], clip: 20.68, meta: [10, 1.162], pill: [10, 1.158], pillPad: [4.89, 9.68],
+    },
+    map: {
+      r: 24, k: 2.75, drop: 6.49, pad: 17.76, gap: 9.68, head: [10, 1.162], title: [24, 0.99], titleGap: 5.64, place: [10, 1.162], w: 333.8, h: 580.86,
+      zoom: { d: 27.26, gap: 4.89, right: 11.45, bottom: 11.06, glyph: 10 }, foot: [10, 1.162],
+    },
+    art: {
+      dx: 0.466, k: 0.86, grid: [22.8, 30.1], rings: [700, 452, 234], blob: [112.79, -22.38, -68.93, [48, 60, 48, 68]],
+      pin: 15.04, pinR: 8, home: 16, route: [2.82, 62.03],
+    },
+    pager: { h: 39.22, gap: 8.43, size: 13 },
+  },
+  mobile: {
+    fw: 390, top: 58, padX: 24, left: null, colGap: 21, stack: 11.2,
+    card: {
+      r: 20, k: 3, drop: 5.6, pad: 18.2, gap: 9.8, spark: 15.94, sparkGap: 6, kick: [21, 1], chip: [10, 1.155], chipPad: [4.2, 8.4],
+      h2: [24, 0.972], hw: 299.6,
+      loc: { gap: 7, label: [9, 1.267], value: [12, 1], vgap: 4, dash: [2, 4, 2], dashMin: 65 },
+      stat: { gap: 7, h: 54.97, pad: 8.4, vgap: 4, label: [9, 1.267], value: [17, 0.988], cols: [97.19, 103.2, 91.19] },
+      pills: { gap: 7, venue: { h: 38, pad: 14, gap: 7, size: 12 }, drop: 4, dir: 42 },
+    },
+    list: {
+      gap: 6, label: [10, 1.2], labelPad: 2.8, minH: 63.59, py: 8.4, rule: 2, rowGap: 11.2, tile: 44.8, tileR: 12, tileGap: 6, month: [9, 1.2], day: [17, 1],
+      venue: [16, 1.102], clip: 17.63, meta: [10, 1.2], pill: [10, 1.155], pillPad: [4.2, 8.4],
+    },
+    map: {
+      r: 20, k: 3, drop: 5.6, pad: 15.4, gap: 8.4, head: [10, 1.2], title: [21, 0.98], titleGap: 6, place: [10, 1.2], w: 305.2, h: 475.34,
+      zoom: { d: 28, gap: 4.2, right: 9.78, bottom: 9.78, glyph: 11 }, foot: [10, 1.2],
+    },
+    art: {
+      dx: 0.461, k: 0.7, grid: [-11, 11.3], rings: [573, 370, 192], blob: [119.69, -23.96, -56.31, [60, 60, 48, 72]],
+      pin: 13, pinR: 6, home: 13, route: [3, 66],
+    },
+    pager: { h: 32.19, gap: 7, size: 11 },
+  },
+}
+// The five pink pins' centres, shares of the 1440 map (the 390 frame's agree; the 768 frame's are shifted, a leak): pin i is the page's
+// gig i. The rings' centre is 0.545 of the map's height down at every width.
+const PB2_MAP_PINS = [[0.396, 0.448], [0.5148, 0.4779], [0.297, 0.201], [0.5742, 0.5966], [0.6535, 0.379]]
+const PB2_MAP_DY = 0.545
+// The two roads cross at the map's centre, one falling 27.7° left to right, one rising 65.3° (the 1440 and 390 rasters).
+const PB2_ROADS = [27.7, -65.3]
+
+function PaperbackMap2({ s, g }) {
+  const { pages, pg, feat, gig, rowsOf, onPick, zoom, setZoom, setPage, stats, dir, win, first, shown } = g
+  const dev = paper2Dev(s)
+  const P = PAPER2_MAP[dev]
+  const C = P.card
+  const L = P.list
+  const M = P.map
+  const A = P.art
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const white = PAPER_WHITE
+  const pink = O[5].bg
+  const yellow = O[9].bg
+  const cyan = O[2].box3
+  const blush = O[2].box2
+  const lilac = O[6].bg
+  const keyline = (k, c = ink) => `inset 0 0 0 ${u(k)} ${c}`
+  const disp = ([size, lh, ls = -0.035]) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: `${ls}em`, ...paperOpsz(s, u(size)) })
+  const label = ([size, lh]) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh })
+  const mob = dev === 'mobile'
+  // The frames' `●` is in the Figtree run, which no loaded face draws round: a disc, layout 1's.
+  const dot = <span aria-hidden style={{ flex: 'none', width: '0.79em', height: '0.79em', margin: '0 0.31em 0 0.04em', borderRadius: '50%', background: 'currentColor' }} />
+  const chip = (text, bg, [py, px], size, extra) => (
+    <span style={{
+      ...label(size), ...row('0px', { flex: 'none' }), boxSizing: 'border-box', padding: `${u(py)} ${u(px)}`, borderRadius: 999,
+      background: bg, color: ink, whiteSpace: 'nowrap', ...extra,
+    }}>{text}</span>
+  )
+
+  // The travel card: the head row (the sparkle, the script turned -2°, the tag), the heading, the two places either side of a dashed rule,
+  // the three stat tiles and the two pills. `Max travel` is the radius the page's other layouts print (`vm.mapRadius`).
+  const head = (!!s.mapKicker || !!s.mapChip) && (
+    <div style={row(u(C.gap), { justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', rowGap: u(C.sparkGap) })}>
+      {!!s.mapKicker ? (
+        <div style={row(u(C.sparkGap), { minWidth: 0 })}>
+          <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(C.spark), height: u(C.spark) }} />
+          <span style={{
+            display: 'inline-block', minWidth: 0, transform: 'rotate(-2deg)', fontFamily: s.script, fontWeight: 700, fontSize: u(C.kick[0]),
+            lineHeight: C.kick[1], color: ink, overflowWrap: 'anywhere',
+          }}>{s.mapKicker}</span>
+        </div>
+      ) : <span />}
+      {!!s.mapChip && chip(<>{dot}<span style={{ minWidth: 0 }}>{s.mapChip}</span></>, yellow, C.chipPad, C.chip, { whiteSpace: 'normal', overflowWrap: 'anywhere', maxWidth: '100%' })}
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, ...disp(C.h2), color: ink, overflowWrap: 'anywhere',
+      fontSize: s.titleWordEms ? `min(${u(C.h2[0])}, calc(${u(C.hw)} / ${s.titleWordEms}))` : u(C.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const Lc = C.loc
+  const place = (lab, value, end) => (
+    <div style={col(u(Lc.vgap), { minWidth: 0, alignItems: end ? 'flex-end' : 'flex-start', textAlign: end ? 'right' : 'left' })}>
+      {!!lab && <span style={{ ...label(Lc.label), opacity: 0.75, maxWidth: '100%' }}>{lab}</span>}
+      {!!value && <span style={{ ...disp(Lc.value), maxWidth: '100%' }}>{value}</span>}
+    </div>
+  )
+  const [dk, dOn, dOff] = Lc.dash
+  // The two places hug their words and the rule takes the rest (the frames' places are one line each), never under `dashMin` (390's own
+  // minimum); a long place wraps rather than push the rule out.
+  const places = (
+    <div style={{
+      display: 'grid', gridTemplateColumns: `minmax(0, auto) minmax(${u(Lc.dashMin)}, 1fr) minmax(0, auto)`, columnGap: u(Lc.gap), alignItems: 'end',
+    }}>
+      {place(s.mapHomeLabel, s.mapHome, false)}
+      <span aria-hidden style={{
+        height: u(dk), marginBottom: `calc(${u(Lc.value[0] * Lc.value[1] / 2)} - ${u(dk / 2)})`, opacity: 0.6,
+        background: `repeating-linear-gradient(90deg, ${ink} 0 ${u(dOn)}, transparent ${u(dOn)} ${u(dOn + dOff)})`,
+      }} />
+      {place(s.mapVenueLabel, gig?.city, true)}
+    </div>
+  )
+  const St = C.stat
+  const TILE = { radius: [yellow, true], travelTime: [cyan, true], fee: [blush, false] }
+  const statRow = stats.length > 0 && (
+    <div style={{
+      display: 'grid', columnGap: u(St.gap),
+      gridTemplateColumns: stats.length === 3 ? St.cols.map((f) => `minmax(0, ${f}fr)`).join(' ') : `repeat(${stats.length}, minmax(0, 1fr))`,
+    }}>
+      {stats.map((x) => (
+        <div key={x.k} style={col(u(St.vgap), {
+          boxSizing: 'border-box', minHeight: u(St.h), justifyContent: 'center', alignItems: 'flex-start', padding: `0 ${u(St.pad)}`,
+          borderRadius: u(C.r), background: TILE[x.k][0], boxShadow: TILE[x.k][1] ? keyline(C.k) : undefined, minWidth: 0,
+        })}>
+          {!!x.l && <span style={{ ...label(St.label), opacity: 0.8, maxWidth: '100%' }}>{x.l}</span>}
+          <span style={{ ...disp(St.value), maxWidth: '100%' }}>{x.v}</span>
+        </div>
+      ))}
+    </div>
+  )
+  const Pl = C.pills
+  const pills = !!gig && (
+    <div style={row(u(Pl.gap), { alignItems: 'flex-start', flexWrap: 'wrap', rowGap: u(Pl.gap) })}>
+      <PaperbackPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl.venue} bg={pink} fg={white} offset={Pl.drop}
+                      style={{ whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center', maxWidth: '100%' }} />
+      <PaperbackPill2 s={s} label={s.mapRouteCta} ext={gig.directions} u={u} P={{ ...Pl.venue, h: Pl.dir }} bg={white} fg={ink} offset={0}
+                      style={{ boxShadow: keyline(2), whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center', maxWidth: '100%' }} />
+    </div>
+  )
+  const travel = (
+    <div style={col(u(C.gap), {
+      alignItems: 'stretch', boxSizing: 'border-box', padding: u(C.k + C.pad), borderRadius: u(C.r), background: white,
+      boxShadow: `${keyline(C.k)}, ${paperOffset(u(C.drop), u(C.drop), pink)}`,
+    })}>
+      {head}{h2}{places}{statRow}{pills}
+    </div>
+  )
+
+  // The list: the page's other gigs, each row ruled under in ink. A row features its gig (the seam's `onPick`, live); the venue is the
+  // keyboard's way to it, a pressable beside the tickets `↗` (a link only with the gig's address: layout 1's Tickets rule), never round it.
+  const row1 = ({ gg, i }, j) => {
+    const tix = extLink(s, gg.url)
+    const Tix = tix ? 'a' : 'span'
+    const pick = s.live ? pressable(`Show ${gg.venue || 'this gig'} on the map`, onPick(i)) : null
+    return (
+      <div key={i} onClick={onPick(i)} style={row(u(L.rowGap), {
+        boxSizing: 'border-box', minHeight: u(L.minH), padding: `${u(L.py)} 0 ${u(L.py + L.rule)}`, boxShadow: `inset 0 ${u(-L.rule)} 0 ${ink}`,
+        alignItems: mob ? 'stretch' : 'center', cursor: s.live ? 'pointer' : undefined,
+      })}>
+        <span style={col(u(L.tileGap), {
+          flex: 'none', boxSizing: 'border-box', width: u(L.tile), ...(mob ? null : { height: u(L.tile) }), alignSelf: mob ? 'stretch' : 'center',
+          justifyContent: 'center', alignItems: 'center', borderRadius: u(L.tileR), background: j % 2 ? blush : cyan, boxShadow: keyline(2), textAlign: 'center',
+        })}>
+          {!!gg.month && <span style={{ ...label(L.month), textTransform: 'uppercase' }}>{gg.month}</span>}
+          {!!gg.day && <span style={disp(L.day)}>{gg.day}</span>}
+        </span>
+        <span style={col(u(4), { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
+          <span style={row('0.12em', { minWidth: 0, maxWidth: '100%' })}>
+            <span {...pick} style={{
+              ...disp(L.venue), minWidth: 0, height: u(L.clip), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+            }}>{gg.venue}</span>
+            {!!gg.url && (
+              <Tix {...tix} aria-label={tix ? `Tickets: ${gg.venue}` : undefined} aria-hidden={tix ? undefined : true}
+                   style={{ display: 'inline-flex', flex: 'none', fontSize: `calc(${u(L.venue[0])} * 1.02)`, color: ink }}>
+                <PaperbackArrow2 color={ink} />
+              </Tix>
+            )}
+          </span>
+          {!!gg.line && <span style={{ ...label(L.meta), opacity: 0.8, overflowWrap: 'anywhere' }}>{gg.line}</span>}
+        </span>
+        {!!s.mapStatus && chip(s.mapStatus, cyan, L.pillPad, L.pill, { alignSelf: 'center', maxWidth: '40%', whiteSpace: 'normal', overflowWrap: 'anywhere' })}
+      </div>
+    )
+  }
+  const listOf = (p) => {
+    const rows = rowsOf(p)
+    return rows.length > 0 && (
+      <div style={col(u(L.gap), { alignItems: 'stretch' })}>
+        {!!s.mapListLabel && (
+          <span style={{ ...label(L.label), alignSelf: 'flex-start', maxWidth: '100%', opacity: 0.8, paddingBottom: u(L.labelPad) }}>{`${s.mapListLabel} · ${rows.length}`}</span>
+        )}
+        {rows.map(row1)}
+      </div>
+    )
+  }
+  // Live and past one page, the published pager holds the tallest page (JP-172, `heldPages`).
+  const list = s.live && pages > 1 ? heldPages(pages, pg, listOf) : listOf(pg)
+
+  // The pager, section 5's dress: every pill a seventh of the row less its gaps, the arrows ink with a white arrow (drawn), the current
+  // page yellow. The frame draws none (its five seeds are one page).
+  const G = P.pager
+  const onPage = s.live ? (n) => setPage(Number(n) - 1) : undefined
+  const onStep = s.live ? (d) => setPage(Math.max(0, Math.min(pages - 1, pg + d))) : undefined
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: win.labels, active: win.at, onPage, onStep, label: 'Gig pages' })
+  const arrow = (back) => (
+    <svg aria-hidden viewBox="0 0 14 14" fill="none" style={{ display: 'block', width: '0.7em', height: '0.7em', overflow: 'visible' }}>
+      <path d={back ? 'M13 7H2M6.5 11.5L2 7L6.5 2.5' : 'M1 7H12M7.5 11.5L12 7L7.5 2.5'} stroke={white} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+  const pill = (key, child, bg, fg, keys) => (
+    <span key={key} {...keys} style={{
+      ...label([G.size, 1]), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`,
+      minWidth: 0, boxSizing: 'border-box', height: u(G.h), borderRadius: 999, background: bg, color: fg, boxShadow: keyline(2),
+      whiteSpace: 'nowrap', cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const pager = win.labels.length > 0 && (
+    <div {...group} style={row(u(G.gap))}>
+      {pill('prev', arrow(true), ink, white, stepKeys(-1))}
+      {win.labels.map((p, i) => pill(keyOf(p, i), p, i === win.at ? yellow : white, ink, pageKeys(p, i === win.at)))}
+      {pill('next', arrow(false), ink, white, stepKeys(1))}
+    </div>
+  )
+
+  // The map: the road drawing (a cyan ground, the white street grid and two roads crossing at the map's centre), the lilac blob over the
+  // top-right corner, then the rings centred on the home pin, the dashed route from the featured gig's pin toward home, and the pins, the
+  // page's gigs at the frame's seats. Live, `+` / `–` scale the drawing a quarter a step (the seam's `zoom`, -2 … 3) and a pin features its
+  // gig. The drawing reaches 1.6 maps each way from the centre, so it covers the map zoomed out and grown with the column beside it.
+  const W = M.w
+  const H = M.h
+  const E = 1.6
+  const cw = 100 * A.k
+  const ch = 80 * A.k
+  const [ox, oy] = A.grid
+  const lines = []
+  for (let n = Math.floor((-E * W - ox) / cw); ox + n * cw <= E * W; n++) lines.push(`M${(ox + n * cw).toFixed(2)} ${(-E * H).toFixed(2)}V${(E * H).toFixed(2)}`)
+  for (let n = Math.floor((-E * H - oy) / ch); oy + n * ch <= E * H; n++) lines.push(`M${(-E * W).toFixed(2)} ${(oy + n * ch).toFixed(2)}H${(E * W).toFixed(2)}`)
+  const reach = 2 * E * Math.max(W, H)
+  const roads = PB2_ROADS.map((deg) => {
+    const a = (deg * Math.PI) / 180
+    const [x, y] = [Math.cos(a) * reach, Math.sin(a) * reach]
+    return `M${(-x).toFixed(2)} ${(-y).toFixed(2)}L${x.toFixed(2)} ${y.toFixed(2)}`
+  })
+  const layer = { position: 'absolute', inset: 0, transform: `scale(${s.live ? 1.25 ** zoom : 1})`, transformOrigin: '50% 50%', transition: 'transform .25s ease' }
+  // A pin's centre, in frame px from the rings' centre; its point is half its diagonal under that.
+  const pinAt = (i) => [(PB2_MAP_PINS[i][0] - A.dx) * W, (PB2_MAP_PINS[i][1] - PB2_MAP_DY) * H]
+  const half = (A.pin * Math.SQRT2) / 2
+  const fi = feat - first
+  const from = gig && fi >= 0 && fi < Math.min(shown.length, PB2_MAP_PINS.length) ? pinAt(fi) : null
+  const R = E * Math.max(W, H)
+  // The route runs from the pin's point toward the home pin at the frame's length (133 / 62.03 / 66), never past nine tenths of the way.
+  const [rw, rlen] = A.route
+  const route = from && (() => {
+    const [px, py] = [from[0], from[1] + half]
+    const [vx, vy] = [-px, -A.home - py]
+    const t = Math.min(rlen / Math.max(1e-6, Math.hypot(vx, vy)), 0.9)
+    return `M${px.toFixed(2)} ${py.toFixed(2)}L${(px + t * vx).toFixed(2)} ${(py + t * vy).toFixed(2)}`
+  })()
+  const pin = (key, [x, y], bg, onClick) => (
+    <span key={key} aria-hidden onClick={onClick} style={{
+      position: 'absolute', left: u(x), top: u(y), width: u(A.pin), height: u(A.pin), boxSizing: 'border-box',
+      transform: 'translate(-50%, -50%) rotate(45deg)', borderRadius: `${u(A.pinR)} ${u(A.pinR)} 0 ${u(A.pinR)}`,
+      background: bg, boxShadow: keyline(2, cyan), cursor: onClick ? 'pointer' : undefined,
+    }} />
+  )
+  const [rOut, rMid, rDisc] = A.rings
+  const [bs, br, bt, bR] = A.blob
+  const Z = M.zoom
+  const zoomBtn = (glyph, step) => (
+    <span key={glyph} {...(s.live ? pressable(step > 0 ? 'Zoom in' : 'Zoom out', () => setZoom((v) => Math.max(-2, Math.min(3, v + step)))) : null)} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(Z.d), height: u(Z.d), borderRadius: '50%', background: ink,
+      cursor: s.live ? 'pointer' : undefined, userSelect: 'none',
+    }}>
+      <svg aria-hidden viewBox="0 0 12 12" fill="none" style={{ display: 'block', width: u(Z.glyph), height: u(Z.glyph) }}>
+        <path d={step > 0 ? 'M2.4 6H9.6M6 2.4V9.6' : 'M2.4 6H9.6'} stroke={white} strokeWidth="1.1" />
+      </svg>
+    </span>
+  )
+  const art = (
+    <div style={{
+      position: 'relative', flex: mob ? 'none' : '1 0 auto', minHeight: u(H), height: mob ? u(H) : undefined, overflow: 'hidden', borderRadius: u(M.r), background: cyan,
+      isolation: 'isolate',
+    }}>
+      <div aria-hidden style={layer}>
+        <svg viewBox={`${-E * W} ${-E * H} ${2 * E * W} ${2 * E * H}`} style={{
+          position: 'absolute', left: '50%', top: '50%', width: u(2 * E * W), height: u(2 * E * H), transform: 'translate(-50%, -50%)',
+        }}>
+          <path d={lines.join('')} stroke={white} strokeWidth={2 * A.k} />
+          <path d={roads.join('')} stroke={white} strokeWidth={8 * A.k} />
+        </svg>
+      </div>
+      <span aria-hidden style={{
+        position: 'absolute', right: u(br), top: u(bt), width: u(bs), height: u(bs), background: lilac, opacity: 0.45,
+        borderRadius: bR.map((v) => u(v)).join(' '),
+      }} />
+      <div style={layer}>
+        <div style={{ position: 'absolute', left: `${A.dx * 100}%`, top: `${PB2_MAP_DY * 100}%`, width: 0, height: 0 }}>
+          <svg aria-hidden viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} style={{
+            position: 'absolute', left: u(-R), top: u(-R), width: u(2 * R), height: u(2 * R), overflow: 'visible', pointerEvents: 'none',
+          }}>
+            <circle r={rOut / 2 - 1} fill="none" stroke={pink} strokeWidth="2" opacity="0.35" />
+            <circle r={rMid / 2 - 1} fill="none" stroke={pink} strokeWidth="2" opacity="0.6" />
+            <circle r={rDisc / 2 - 1} fill={pink} stroke={pink} strokeWidth="2" opacity="0.9" />
+            {route && <path d={route} stroke={pink} strokeWidth={rw} strokeDasharray="6 3" fill="none" />}
+          </svg>
+          {pin('home', [0, -A.home], ink)}
+          {shown.slice(0, PB2_MAP_PINS.length).map((gg, i) => pin(i, pinAt(i), pink, onPick(first + i)))}
+        </div>
+      </div>
+      <div style={col(u(Z.gap), { position: 'absolute', right: u(M.k + Z.right), bottom: u(M.k + Z.bottom), ...(s.live && { '--hvRing': ink }) })}>
+        {zoomBtn('+', 1)}{zoomBtn('−', -1)}
+      </div>
+      <span aria-hidden style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: keyline(M.k), pointerEvents: 'none' }} />
+    </div>
+  )
+  const Dir = dir ? 'a' : 'span'
+  const mapCard = (
+    <div style={col(u(M.gap), {
+      alignItems: 'stretch', boxSizing: 'border-box', padding: u(M.k + M.pad), borderRadius: u(M.r), background: yellow,
+      boxShadow: `${keyline(M.k)}, ${paperOffset(u(M.drop), u(M.drop), ink)}`, minWidth: 0,
+    })}>
+      {(!!s.mapStatus || !!s.mapUpdated) && (
+        <div style={row(u(M.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(4), ...label(M.head) })}>
+          {!!s.mapStatus ? <span style={row('0px', { minWidth: 0 })}>{dot}<span style={{ minWidth: 0 }}>{s.mapStatus}</span></span> : <span />}
+          {!!s.mapUpdated && <span style={{ opacity: 0.7, minWidth: 0, marginLeft: 'auto', textAlign: 'right' }}>{s.mapUpdated}</span>}
+        </div>
+      )}
+      <div style={col(u(M.titleGap), { minWidth: 0 })}>
+        {gig ? (
+          <>
+            {!!gig.venue && <h3 style={{ margin: 0, ...disp(M.title) }}>{gig.venue}</h3>}
+            {!!gig.city && <span style={{ ...label(M.place), opacity: 0.8 }}>{gig.city}</span>}
+          </>
+        ) : <span style={{ ...disp(M.title) }}>No dates yet.</span>}
+      </div>
+      {art}
+      {(!!s.mapFoot || !!s.mapExpand) && (
+        <div style={row(u(M.gap), { justifyContent: 'space-between', ...label(M.foot) })}>
+          <span style={{ minWidth: 0 }}>{s.mapFoot}</span>
+          {!!s.mapExpand && (
+            <Dir {...dir} style={row('0.3em', { flex: 'none', maxWidth: '60%', color: ink, textDecoration: 'none', cursor: dir ? 'pointer' : undefined })}>
+              <span style={{ minWidth: 0 }}>{s.mapExpand}</span><PaperbackArrow2 color={ink} />
+            </Dir>
+          )}
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink, ...WRAP_LONG, ...(s.live && { '--hvRing': ink }) }}>
+      <div style={{
+        padding: `${u(P.top)} ${u(P.padX)}`,
+        ...(mob
+          ? col(u(P.colGap), { alignItems: 'stretch' })
+          : { display: 'grid', gridTemplateColumns: `${u(P.left)} minmax(0, 1fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }),
+      }}>
+        <div style={col(u(P.stack), { alignItems: 'stretch', minWidth: 0 })}>
+          {travel}{list}{pager}
+        </div>
+        {mapCard}
+      </div>
+    </div>
+  )
+}
+
 function EventsMap({ s }) {
   // The page of gigs, and the gig the visitor has picked out on the map. Both
   // are inert on the editor canvas, where the section is a picture of a website
@@ -31973,6 +32387,30 @@ function EventsMap({ s }) {
     const dir = g ? extLink(s, g.directions) : null
     const Dir = dir ? 'a' : 'span'
     const dirInk = s.retro ? '#D8A227' : s.ac
+
+    // Paperback's layout-2 map (208:64313 · 208:9087 · 208:13025) is a block of its own (PaperbackMap2), handed the seam's page, pick and
+    // zoom. It features the gig the visitor picked on the page, else the resting cue (`vm.mapCue`, section call 9 (2): the sample's third)
+    // while that is on the page, else the page's first: the seam's `feat` with one more step, worked out here so every other template's
+    // is untouched. `rowsOf(p)` is page p's list less its featured gig, for the held pager.
+    if (s.paperback) {
+      const featOf = (p) => {
+        const lo = p * perPage
+        const hi = Math.min(s.gigs.length, lo + perPage)
+        return s.live && sel >= lo && sel < hi ? sel : s.mapCue >= lo && s.mapCue < hi ? s.mapCue : lo
+      }
+      const rowsOf = (p) => {
+        const f = featOf(p)
+        return s.gigs.slice(p * perPage, (p + 1) * perPage).map((gg, i) => ({ gg, i: p * perPage + i })).filter((r) => r.i !== f)
+      }
+      const pf = featOf(pg)
+      const gig = s.gigs[pf]
+      return (
+        <PaperbackMap2 s={s} g={{
+          pages, pg, first, shown, feat: pf, gig, rowsOf, onPick, zoom, setZoom, setPage, stats,
+          dir: gig ? extLink(s, gig.directions) : null, win: pageWindow(pages, pg, true),
+        }} />
+      )
+    }
 
     // Lime (964:64594 1440 × 867, 986:11862 768 × 823, 986:11881 390 × 1286)
     // — the seventh layout-2 block, after the seam as the pricing and calendar

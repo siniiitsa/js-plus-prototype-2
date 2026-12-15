@@ -180,6 +180,8 @@ const PROBES = [
   { name: 'map.feeLabel', cats: ['map'], param: 'cj', value: { feeLabel: Z } },
   { name: 'map.venueCta', cats: ['map'], param: 'cj', value: { venueCta: Z } },
   { name: 'map.routeCta', cats: ['map'], param: 'cj', value: { routeCta: Z } },
+  // Paperback's layout-2 travel card tag (plans/paperback/layout-2.md, section 9).
+  { name: 'map.chipLabel', cats: ['map'], param: 'cj', value: { chipLabel: Z } },
   // JP-098: the gallery's 768 head row, read at tablet alone — so layout 2
   // moves in 2 of its 6 renders (tablet, canvas and live), by design. JP-120
   // (gallery) widened it to layout 1's credit line, at every width.

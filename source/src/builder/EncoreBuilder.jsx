@@ -44,7 +44,7 @@ import {
   THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TAGS, HERO_CTA, BIO_CREDIT, BIO_CTA,
   FACE_TITLE, FACE_BODY, BIO_TAG,
   BIO_SINCE_LABEL, BIO_ROLE_LABEL, BIO_BASE_LABEL, BIO_ABOUT_LABEL,
-  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel,
+  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel, map2Seed, mapCueOf, mapFootOf,
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar'])
+const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -2041,8 +2041,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // 1.13 at 12 px at 768 and 390, where the axis follows the size), so a long word shrinks into its box instead of breaking. The table
   // has no `…`, which the clamp sets after a heading's last word: it counts 0.6 em, and Bricolage sets it at 0.757 (0.722 tracked).
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
-  // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar') && d === 1) {
+  // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
+  // in its travel card.
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map') && d === 1) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -2746,8 +2747,17 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `kicker` is layout 2's "Travel radius" alone and `listLabel` layout 1's
   // "Upcoming gigs" alone (JP-090, JP-095 (b); the other layouts' eyebrows and
   // layout 2's list label were removed 2026-11-12).
-  vm.mapKicker = cv('kicker', MAP_KICKER_2)
-  vm.mapListLabel = cv('listLabel', MAP_LIST_LABEL)
+  // Paperback's layout 2 seeds both in its frame's words (`map2Seed`: `travel radius`, `Other upcoming`), and prints the list label
+  // again, over the rows under its travel card (section 9).
+  vm.mapKicker = cv('kicker', map2Seed(T.name, d, 'kicker', MAP_KICKER_2))
+  vm.mapListLabel = cv('listLabel', map2Seed(T.name, d, 'listLabel', MAP_LIST_LABEL))
+  // Paperback's layout-2 travel card tag, `Confirmed` (section call 9 (3)): uncased, '' (not drawn) when emptied.
+  vm.mapChip = cat === 'map' && d === 1 && T.name === 'Paperback' ? cv('chipLabel', map2Seed(T.name, d, 'chipLabel', '')) : ''
+  // The gig its map card rests on while the visitor has picked none (`mapCueOf`: the third on Paperback's layout 2 while the list is the
+  // sample, else 0, the seam's page-first), an index into `vm.gigs`.
+  vm.mapCue = cat === 'map' ? Math.max(0, Math.min(mapCueOf(c, T.name, d), vm.gigs.length - 1)) : 0
+  // …and its foot line, `UK · 5 pins · 120 mi radius` (`mapFootOf`).
+  vm.mapFoot = cat === 'map' && d === 1 && T.name === 'Paperback' ? mapFootOf(c, vm.gigs.length) : ''
   // JP-095 (b) · JP-096 — the rest of layout 2's travel card, uncased: the two
   // locations' labels and captions and the stat row's labels, each dropped
   // when emptied, and the two pills, which read their seed again
@@ -2759,8 +2769,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapRadiusLabel = cv('radiusLabel', MAP_RADIUS_LABEL)
   vm.mapTimeLabel = cv('travelTimeLabel', MAP_TIME_LABEL)
   vm.mapFeeLabel = cv('feeLabel', MAP_FEE_LABEL)
-  vm.mapVenueCta = String(cv('venueCta', MAP_VENUE_CTA)).trim() || MAP_VENUE_CTA
-  vm.mapRouteCta = String(cv('routeCta', MAP_ROUTE_CTA)).trim() || MAP_ROUTE_CTA
+  const mapVenueSeed = map2Seed(T.name, d, 'venueCta', MAP_VENUE_CTA)
+  const mapRouteSeed = map2Seed(T.name, d, 'routeCta', MAP_ROUTE_CTA)
+  vm.mapVenueCta = String(cv('venueCta', mapVenueSeed)).trim() || mapVenueSeed
+  vm.mapRouteCta = String(cv('routeCta', mapRouteSeed)).trim() || mapRouteSeed
   // Whether the Venue Link pill's label may wrap: only once it is typed longer
   // than the seed. Lime's 768 frame overlaps the seed's text with the disc, and
   // its fit runs the one-line label 1px into the gap; a label free to wrap
@@ -7808,6 +7820,15 @@ function drawnRows(sec, k, themeName) {
     const at = Math.min(mediaCueOf(sec.c, themeName, inlineDesign(sec, themeName)), n - 1)
     const seats = n >= 3 ? [-1, 0, 1] : n === 2 ? [0, 1] : [0]
     return new Set(seats.map((k2) => live[(at + k2 + n) % n][1]))
+  }
+  // Paperback's layout-2 map prints every gig of the page in its list but the featured one (`PaperbackMap2`), whose date and time it
+  // prints nowhere: on the canvas that is the resting cue (`mapCueOf`, the sample's third, else the first). Read through INLINE_HEAD's
+  // rows alone; the venue and the city are drawn for every gig.
+  if (sec.cat === 'map' && k === 'gigs') {
+    const live = repeaterRows(sec, 'gigs', themeName).map((t, i) => [t, i]).filter(([t]) => !blankRow(t, GIG_KEYS))
+    if (!live.length) return new Set()
+    const at = Math.min(mapCueOf(sec.c, themeName, inlineDesign(sec, themeName)), live.length - 1)
+    return new Set(live.filter((_, j) => j !== at).map(([, i]) => i))
   }
   // Paperback's layout-2 gallery draws the first five photos at 1440 and 768 (`PaperbackGallery2`: the large one and four tiles; the canvas
   // never picks, and a phone takes no photo click). Read through PHOTO_HEAD alone.
