@@ -157,7 +157,7 @@ another `notes/` file.
   `open` shows `calPrompt`), a typed date is parsed day-first (`parseDayFirst()`), and a booked
   or past one is **refused** there with the date dimmed (the box itself is masked to `dd/mm/yyyy` by `EncoreSection`'s `maskDate`, digits only, so only the day's existence, booking and age are left to refuse; send is not gated on it); `vm.calTime` stands at its end. The
   package card is the **Pricing section's** packages, read across sections through
-  `sectionVm({ tiers })` (`pageTiers(sections)` in `data.js`, the `identity` precedent; the
+  `sectionVm({ tiers })` (`pageTiers(sections, themeName)` in `data.js`, the `identity` precedent; it reads the pricing section's own design's seed, so Paperback's layout-2 pricing lists its `£1,200` Wedding Set here, plans/paperback/layout-2.md section 7; the
   harness takes `&tiers=<json>` or `&tiers=none`) onto `vm.calPackages`: name over price, and
   *Package ›* (`wPkg`, appended after `wVals`) steps and wraps, live only; at one package the
   chevron and the handler go, and with no pricing section the card is not drawn. `sel` and

@@ -62,6 +62,13 @@ const PROBES = [
   { name: 'gallery.youtube', cats: ['gallery'], param: 'cj', value: { youtube: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' } },
   ...['eyebrow', 'turfLabel', 'soldLabel'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['eyebrow', 'badgeRing'].map((k) => ({ name: `pricing.${k}`, cats: ['pricing'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-2 pricing (plans/paperback/layout-2.md, section 7): the highlights under the stars line and a package's length,
+  // and three keys it has no seat for (the reviewers' faces, the line beside the plan's pill, the small print).
+  { name: 'pricing.perks', cats: ['pricing'], param: 'cj', value: { perks: 'ZZ' } },
+  { name: 'pricing.tiers.length', cats: ['pricing'], param: 'cj', base: { tiers: [{ name: 'ZA', price: '£1' }] }, value: { tiers: [{ name: 'ZA', price: '£1', length: 'ZZ' }] } },
+  { name: 'pricing.images', cats: ['pricing'], param: 'cj', value: { images: [] } },
+  { name: 'pricing.note', cats: ['pricing'], param: 'cj', value: { note: 'ZZ' } },
+  { name: 'pricing.sub', cats: ['pricing'], param: 'cj', value: { sub: 'ZZ' } },
   // Paperback's layout-1 calendar notes and the testimonials disc's ring words (QA round 1, session 6: JP-225 / 226).
   ...['footNote', 'tileNote'].map((k) => ({ name: `calendar.${k}`, cats: ['calendar'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'testimonials.ringText', cats: ['testimonials'], param: 'cj', value: { ringText: 'ZZ' } },

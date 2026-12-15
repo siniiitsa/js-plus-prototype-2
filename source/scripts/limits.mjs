@@ -213,7 +213,7 @@ const COLS = {
   steps: { title: {}, sub: {} },
   kinds: { title: {}, sub: {} },
   videos: { title: {}, desc: {}, meta: {}, length: {} },
-  tiers: { name: {}, price: {}, tags: { list: ',' }, blurb: { block: true }, feats: { list: '\n' } },
+  tiers: { name: {}, price: {}, tags: { list: ',' }, blurb: { block: true }, feats: { list: '\n' }, length: {} },
   formFields: { label: {}, placeholder: {} },
   quotes: { who: {}, quote: { block: true }, role: {}, when: {} },
   links: { label: {} },
@@ -300,7 +300,7 @@ function seedOf(p, themeName, design) {
   if (p.who) return { kicker: D.kickerSeed(themeName), location: D.FIELDS.header.find((f) => f.k === 'location')?.d ?? '', tags: D.tagLabelsSeed(themeName, design) }[p.who]
   if (p.col) {
     const rows = seedRows(p.cat, p.f, themeName, design)
-    const r0 = Array.isArray(rows) ? rows[0] : rows && Object.values(rows)[0]
+    const r0 = Array.isArray(rows) ? rows[rowsAt(p, design, themeName)[0]] : rows && Object.values(rows)[0]
     return String(r0?.[p.col] ?? '')
   }
   const v = D.fieldSeed({ cat: p.cat, f: p.f, themeName, design, artistName: 'Kai Mercer', email: D.FORM_EMAIL })
@@ -332,8 +332,10 @@ function queryOf(p, themeName, design, v) {
 // second column's last row stands beside Pop's sun (session 11).
 // A video goes into every row on Paperback's layout 2 (plans/paperback/layout-2.md, section 4): row 0 stands on the stage and the
 // others in the list, whose title, release line, views line and length are other seats than the stage's.
+// A package goes into the row the card shows on Paperback's layout 2 (section 7): the Featured one (`tierShownOf`), the Wedding Set.
 const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
   : p.f?.type === 'videos' && themeName === 'Paperback' && design === 1 ? D.VIDEO_SEED_PAPERBACK2.map((_, i) => i)
+  : p.f?.type === 'tiers' && themeName === 'Paperback' && design === 1 ? [D.tierShownOf(D.tiersSeed(themeName, design))]
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
   : p.f?.type === 'socials' ? D.FOOTER_SOCIALS.map((_, i) => i)
   : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? [0, 1] : [0])

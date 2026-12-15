@@ -15429,6 +15429,291 @@ function PaperbackPricing({ s, g }) {
   )
 }
 
+// Paperback's layout-2 pricing (plans/paperback/layout-2.md, section 7; 208:64122 · 208:8896 · 208:12863): an indigo band under the white
+// wedge, a lighter indigo disc running off its right foot, the head (a pink sparkle and the script `pricing`, the white heading, the quote,
+// the stars line and the highlights' pills) and one tilted white plan card on a hard pink offset: the trophy and the length line, the name,
+// the blurb, the price and its unit, a rule, the ticked features and the pink pill. The badge (layout 1's, at 0.75) stands on the card of
+// the package ticked Featured. With two packages or more a row of name pills picks the plan (section call 7 (2)). Two columns at 1440,
+// the head over the card at 768 and 390. The frame's numbers at all three widths ([size, line-height] pairs; `disc` is [right, bottom,
+// size] past the band's edges, `spark` [left, top, size], `seal` [size, centre from the card's right edge, from its top]).
+const PAPER2_PRICING = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, stackGap: null, gap: 18, headGap: 12, reserve: 0,
+    eyebrow: { spark: 20, gap: 8, size: 30, lh: 1 }, h2: [56, 0.98], hw: 659, quote: [16, 1.32, -0.02],
+    stars: { size: 18, gap: 12, reviews: [14, 1.2] }, chips: { h: 26.3, px: 12, gap: 10, size: 13, lh: 1.1 },
+    card: {
+      k: 3, r: 28, pad: 28, gap: 12, drop: 8, room: 82,
+      top: { h: 54, box: 93.156, hw: 48.04, pt: 5.4, len: [12, 1.2] },
+      name: [34, 0.98], blurb: [15, 1.45], price: [84, 1], priceGap: 10.055, unit: [14, 1.2], unitFoot: 8.101, rule: 2,
+      feats: { minH: 236, gap: 8, rowGap: 10, disc: 22, discK: 2, tick: 12, text: [15, 1.3] },
+      pill: { h: 46, pad: 20, gap: 10, size: 15, drop: 4 },
+      seal: [96, 55.85, 141.28],
+    },
+    disc: [-115.19, -160.59, 420], spark: [576, 64.23, 64],
+  },
+  tablet: {
+    fw: 768, top: 67.159, foot: 118.06, padX: 22.677, colGap: null, stackGap: 42.04, gap: 13.519, headGap: 8.984, reserve: 93,
+    eyebrow: { spark: 18.003, gap: 6.018, size: 23, lh: 0.978 }, h2: [42, 0.981], hw: 722.646, quote: [16, 1.36, -0.021],
+    stars: { size: 14, gap: 8.984, reviews: [10, 1.256] }, chips: { h: 26.166, px: 12.036, gap: 7.501, size: 13, lh: 1.1 },
+    card: {
+      k: 2.5, r: 20, pad: 21.02, gap: 8.984, drop: 6.018, room: 0,
+      top: { h: 18.32, box: 31.045, hw: 16.01, pt: 1.799, len: [9, 1.198] },
+      name: [25, 0.998], blurb: [11, 1.483], price: [63, 1], priceGap: 8.014, unit: [10, 1.256], unitFoot: 7.1, rule: 1.744,
+      feats: { minH: 197.99, gap: 6.018, rowGap: 7.501, disc: 16.572, discK: 1.75, tick: 9, text: [11, 1.33] },
+      pill: { h: 34.888, pad: 15.002, gap: 7.501, size: 11, drop: 3.489 },
+      seal: [72.038, 49.71, -21.44],
+    },
+    disc: [-61.19, -171.97, 315.028], spark: null,
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 110.31, padX: 24, colGap: null, stackGap: 39.2, gap: 12.6, headGap: 8.4, reserve: 71,
+    eyebrow: { spark: 16, gap: 6, size: 21, lh: 1 }, h2: [39, 0.985], hw: 342, quote: [15, 1.355, -0.021],
+    stars: { size: 13, gap: 8.4, reviews: [11, 1.2] }, chips: { h: 24.69, px: 10.4, gap: 7, size: 13, lh: 1.1 },
+    card: {
+      k: 3, r: 20, pad: 19.6, gap: 8.4, drop: 5.6, room: 0,
+      top: { h: 15.98, box: 27.57, hw: 14.22, pt: 1.598, len: [10, 1.2] },
+      name: [24, 0.972], blurb: [11, 1.516], price: [59, 0.997], priceGap: 3.93, unit: [10, 1.26], unitFoot: 6.102, rule: 2,
+      feats: { minH: 218, gap: 6, rowGap: 7, disc: 15, discK: 2, tick: 9, text: [11, 1.359] },
+      pill: { h: 38, pad: 14, gap: 7, size: 12, drop: 4 },
+      seal: [67.188, 31, -23.37],
+    },
+    disc: [-31.19, -179.59, 294], spark: null,
+  },
+}
+// The trophy's drawing in its 110 box (`PaperbackArt`'s `trophy`): the handles span x 18.46–91.54 and stand from y 22 (the frame's `pt` is
+// to their top; the cup's rim stands 7.33 above it, at 14.67), the base at 88.
+const PB2_TROPHY = { w: 73.08, x: 55, top: 22 }
+function PaperbackPricing2({ s, g }) {
+  const { chip, setChip } = g
+  const dev = paper2Dev(s)
+  const P = PAPER2_PRICING[dev]
+  const E = P.eyebrow
+  const C = P.card
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const white = PAPER_WHITE
+  const pink = O[5].bg
+  const cream = O[9].bg
+  const gold = O[9].box2
+  const cyan = O[2].box3
+  const keyline = (k, c = ink) => `inset 0 0 0 ${u(k)} ${c}`
+  const disp = (size, lh, ls = -0.035) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: `${ls}em`, ...paperOpsz(s, u(size)) })
+  const label = (size, lh) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh })
+  const body = (size, lh) => ({ fontFamily: s.body, fontWeight: 600, fontSize: u(size), lineHeight: lh })
+  const press = (go, name) => ({
+    role: 'button', tabIndex: 0, 'aria-label': name, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+
+  // The plan on the card: the one a visitor picked, else the package ticked Featured, else the first (`vm.tierShown`). The seam's `chip`
+  // rests at -1 here (`tierRest` is layout 1's), so the canvas and the published page at rest show the same one.
+  const n = s.tiers.length
+  const at = n ? Math.max(0, Math.min(chip >= 0 ? chip : s.tierShown, n - 1)) : -1
+  const t = n ? s.tiers[at] : null
+
+  // The head. The script's box alone is turned -2°, the sparkle beside it upright; the heading is fitted to its widest word in the column.
+  const eyebrow = !!s.priceEyebrow && (
+    <div style={row(u(E.gap), { alignItems: 'center' })}>
+      <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(E.spark), height: u(E.spark) }} />
+      <span style={{
+        display: 'inline-block', minWidth: 0, transform: 'rotate(-2deg)', fontFamily: s.script, fontWeight: 700, fontSize: u(E.size), lineHeight: E.lh,
+        color: cream, overflowWrap: 'anywhere',
+      }}>{s.priceEyebrow}</span>
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, ...disp(P.h2[0], P.h2[1]), color: white, overflowWrap: 'anywhere',
+      fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const quote = !!s.pricingQuote && (
+    <p style={{ margin: 0, ...disp(P.quote[0], P.quote[1], P.quote[2]), color: white, whiteSpace: 'pre-line' }}>{s.pricingQuote}</p>
+  )
+  // The stars line: five drawn stars (no loaded face holds `★`; the frame's run is Inter at +12 %, 1.165em an advance) while there is a
+  // rating, then `32 reviews · 4.9`. At 768 and 390 the head's last rows keep the badge's room on the right (`reserve`), since the badge
+  // stands over the card's top edge, about 22 into the gap above it.
+  const reserve = P.reserve ? { paddingRight: u(P.reserve) } : null
+  const St = P.stars
+  const stars = (!!s.pricingRating || !!s.pricingReviews) && (
+    <div style={row(u(St.gap), { flexWrap: 'wrap', rowGap: u(St.gap / 2), ...reserve })}>
+      {!!s.pricingRating && (
+        <span aria-hidden style={row('0px', { flex: 'none', fontSize: u(St.size), height: '1em' })}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span key={i} style={{ display: 'block', flex: 'none', width: '1.165em', height: '1em' }}>
+              <svg viewBox="0 0 24 24" style={{ display: 'block', width: '0.92em', height: '0.92em', marginTop: '0.04em', overflow: 'visible' }}>
+                <path d="M12 1.6l3.1 6.4 7 1-5.1 4.9 1.2 7L12 17.6l-6.2 3.3 1.2-7L1.9 9l7-1z" fill={cream} />
+              </svg>
+            </span>
+          ))}
+        </span>
+      )}
+      {(!!s.pricingReviews || !!s.pricingRating) && (
+        <span style={{ ...label(St.reviews[0], St.reviews[1]), color: white, minWidth: 0 }}>
+          {/* Each value its own span, so the panel's focus box finds the rating alone (`findFieldNode` boxes elements). */}
+          {!!s.pricingReviews && <span>{s.pricingReviews}</span>}{!!s.pricingReviews && !!s.pricingRating && ' · '}
+          {!!s.pricingRating && <span>{s.pricingRating}</span>}
+        </span>
+      )}
+    </div>
+  )
+  // The highlights (`vm.pricePerks`, section call 7 (3)): pills in the frame's two dresses by place, cyan with `↻` and yellow with `⚡︎`,
+  // repeating; both glyphs drawn (no loaded face holds them), in ink.
+  const H = P.chips
+  const pill = (bg, extra) => ({
+    ...label(H.size, H.lh), ...row('0.3em', { flex: 'none' }), boxSizing: 'border-box', minHeight: u(H.h), padding: `0 ${u(H.px)}`,
+    borderRadius: 999, background: bg, color: ink, whiteSpace: 'nowrap', ...extra,
+  })
+  const turn = (
+    <svg aria-hidden viewBox="0 0 12 12" fill="none" style={{ display: 'block', flex: 'none', width: '0.85em', height: '0.85em', overflow: 'visible' }}>
+      <path d="M9.46 4A4 4 0 1 1 6 2" stroke={ink} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M4.6 0.3L6.6 2L4.6 3.7" stroke={ink} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+  const bolt = (
+    <svg aria-hidden viewBox="0 0 10 15" style={{ display: 'block', flex: 'none', width: '0.62em', height: '0.93em', overflow: 'visible' }}>
+      <path d="M6.6 0.4L0.6 8.6H4.6L3.4 14.6L9.4 6.2H5.4L6.6 0.4Z" fill={ink} />
+    </svg>
+  )
+  const perks = s.pricePerks.length > 0 && (
+    <div style={row(u(H.gap), { flexWrap: 'wrap', rowGap: u(H.gap), ...reserve })}>
+      {s.pricePerks.map((w, i) => (
+        <span key={i} style={pill(i % 2 ? cream : cyan)}>{i % 2 ? bolt : turn}<span>{w}</span></span>
+      ))}
+    </div>
+  )
+  // The picker (section call 7 (2)): every package's name in a pill, the shown one white on a hard pink offset, the others outlined white;
+  // drawn with two packages or more. Live, a press or Enter shows that package.
+  const picker = n > 1 && (
+    <div style={row(u(H.gap), { flexWrap: 'wrap', rowGap: u(H.gap), ...reserve, ...(s.live && { '--hvRing': white }) })}>
+      {s.tiers.map((p, i) => (
+        <span key={p.n} {...(s.live ? { ...press(() => setChip(i), `Show ${p.name || `package ${i + 1}`}`), 'aria-pressed': i === at } : {})} style={pill(i === at ? white : 'transparent', {
+          color: i === at ? ink : white, boxShadow: i === at ? paperOffset(u(3), u(3), pink) : keyline(1.5, white), cursor: s.live ? 'pointer' : undefined,
+        })}>{p.name || `Package ${i + 1}`}</span>
+      ))}
+    </div>
+  )
+  const head = (
+    <div style={col(u(P.gap), { alignItems: 'stretch', justifyContent: 'center', ...(P.colGap != null && { flex: '1 1 0', minWidth: 0 }) })}>
+      {(eyebrow || h2) && <div style={col(u(P.headGap), { alignItems: 'stretch' })}>{eyebrow}{h2}</div>}
+      {quote}
+      {stars}
+      {perks}
+      {picker}
+    </div>
+  )
+
+  // The card. Its keyline is an inset shadow and the content stands inside it (`k + pad`); the badge stands on the Featured package's card.
+  // At 1440 the badge stands beside the name, the blurb and the price, so those three keep its room on the right (`room`).
+  const T = C.top
+  const k = T.hw / PB2_TROPHY.w
+  const F = C.feats
+  const room = C.room ? { paddingRight: u(C.room) } : null
+  const [ss, sx, sy] = C.seal
+  const seal = t?.featured && (
+    <svg viewBox="0 0 128 128" aria-hidden style={{
+      position: 'absolute', zIndex: 2, pointerEvents: 'none', overflow: 'visible', width: u(ss), height: u(ss),
+      left: `calc(100% - ${u(sx + ss / 2)})`, top: u(sy - ss / 2), transform: 'rotate(12deg)',
+    }}>
+      <circle cx="64" cy="64" r="62" fill={gold} stroke={ink} strokeWidth="2" />
+      <circle cx="64" cy="64" r="32" fill={white} stroke={ink} strokeWidth="2" />
+      {!!s.priceRing && <PaperbackRing cx={64} cy={64} R={48.3} size={10.88} color={ink} face={s.label} words={paperRingTwice(s.priceRing)} rot={PRICE_RING_ROT} over={PRICE_RING_OVER} />}
+      <PaperbackArt name="star" x={47.2} y={46.56} width={33.6} height={32} />
+    </svg>
+  )
+  const tick = (
+    <svg aria-hidden viewBox="0 0 12 12" fill="none" style={{ display: 'block', width: u(F.tick), height: u(F.tick), overflow: 'visible' }}>
+      <path d="M2.4 6.3L5 8.8L9.7 3.3" stroke={ink} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+  const cardBox = {
+    position: 'relative', boxSizing: 'border-box', minWidth: 0, borderRadius: u(C.r), background: white, color: ink, transform: 'rotate(1.5deg)',
+    boxShadow: `${keyline(C.k)}, ${paperOffset(u(C.drop), u(C.drop), pink)}`, padding: u(C.k + C.pad),
+  }
+  const card = t ? (
+    <div style={{ ...cardBox, ...col(u(C.gap), { alignItems: 'stretch' }) }}>
+      <div style={row(u(C.gap), { justifyContent: 'space-between', minHeight: u(T.h) })}>
+        <span aria-hidden style={{ position: 'relative', flex: 'none', width: u(T.box), height: u(T.h) }}>
+          <PaperbackArt name="trophy" style={{
+            position: 'absolute', left: u(T.box / 2 - PB2_TROPHY.x * k), top: u(T.pt - PB2_TROPHY.top * k), width: u(110 * k), height: u(110 * k),
+          }} />
+        </span>
+        {!!t.length && (
+          <span style={{ ...label(T.len[0], T.len[1]), color: ink, opacity: 0.85, minWidth: 0, textAlign: 'right' }}>{t.length}</span>
+        )}
+      </div>
+      {!!t.name && <h3 style={{ margin: 0, ...disp(C.name[0], C.name[1]), color: ink, overflowWrap: 'anywhere', ...room }}>{t.name}</h3>}
+      {!!t.blurb && <p style={{ margin: 0, ...body(C.blurb[0], C.blurb[1]), color: ink, ...room }}>{t.blurb}</p>}
+      {/* The price is one run in the display face (layout 1's): the lead, the numeral and a range's second half, so a long tail wraps at
+          its spaces; the unit stands after it on the numeral's foot. A digit-less price (prose) sets a size smaller and wraps anywhere. */}
+      {(!!t.price || !!s.tierUnit) && (
+        // A unit dropped under a long price stands clear of the numeral's text box, which overhangs its .997–1 line (`rowGap`).
+        <div style={row(u(C.priceGap), { alignItems: 'flex-end', flexWrap: 'wrap', rowGap: u(C.price[0] * 0.2), ...room })}>
+          {!!t.price && (
+            <div style={{ minWidth: 0, ...disp(t.prose ? C.price[0] * 0.6 : C.price[0], t.prose ? 1.05 : C.price[1]), color: ink, ...(t.prose && { overflowWrap: 'anywhere' }) }}>
+              {!!t.lead && <span style={{ display: 'inline-block' }}>{t.lead}</span>}
+              <span style={t.prose ? undefined : { display: 'inline-block', whiteSpace: 'nowrap' }}>{t.amount}</span>
+              {!!t.tail && <span style={{ marginLeft: '0.25em' }}>{t.tail}</span>}
+            </div>
+          )}
+          {!!s.tierUnit && (
+            <span style={{ ...label(C.unit[0], C.unit[1]), color: ink, opacity: 0.8, paddingBottom: u(C.unitFoot), minWidth: 0 }}>{s.tierUnit}</span>
+          )}
+        </div>
+      )}
+      <div aria-hidden style={{ height: u(C.rule), background: ink, flex: 'none' }} />
+      <div style={col(u(F.gap), { alignItems: 'stretch', justifyContent: 'flex-start', minHeight: u(F.minH) })}>
+        {t.feats.map((f, j) => (
+          <div key={j} style={row(u(F.rowGap), { alignItems: 'center' })}>
+            <span aria-hidden style={{
+              ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(F.disc), height: u(F.disc), borderRadius: '50%',
+              background: cyan, boxShadow: keyline(F.discK),
+            }}>{tick}</span>
+            <span style={{ ...body(F.text[0], F.text[1]), color: ink, minWidth: 0 }}>{f}</span>
+          </div>
+        ))}
+      </div>
+      {!!s.pricingCta && (
+        <PaperbackPill2 s={s} label={s.pricingCta} to={s.tierBookTo} u={u} P={C.pill} bg={pink} fg={white} offset={C.pill.drop}
+          style={{ alignSelf: 'flex-start', maxWidth: '100%', whiteSpace: 'normal', textAlign: 'center' }} />
+      )}
+      {seal}
+    </div>
+  ) : (
+    <div style={{ ...cardBox, ...label(C.name[0] * 0.6, 1.2) }}>No packages yet.</div>
+  )
+
+  // The disc runs past the band's right foot, clipped by a layer as wide as the band (past 1440 too); the yellow sparkle (1440 alone)
+  // decorates the band and hangs off the stage. The wedge is the section above's ground (`vm.seamAbove`).
+  const [dr, db, ds] = P.disc
+  const bleed = `calc(-1 * ${s.surplus})`
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: white, ...WRAP_LONG }}>
+      <div aria-hidden style={{ position: 'absolute', top: 0, bottom: 0, left: bleed, right: bleed, overflow: 'hidden', pointerEvents: 'none' }}>
+        <PaperbackArt name="blobIndigo" style={{ position: 'absolute', right: u(dr), bottom: u(db), width: u(ds), height: u(ds), opacity: 0.7 }} />
+      </div>
+      {P.spark && (
+        <PaperbackSparkle size={16} fill={gold} ink={ink} style={{
+          position: 'absolute', left: u(P.spark[0]), top: u(P.spark[1]), width: u(P.spark[2]), height: u(P.spark[2]), pointerEvents: 'none',
+        }} />
+      )}
+      {!!s.seamAbove && (
+        <PaperbackWedge fill={s.seamAbove} deep="right" style={{
+          position: 'absolute', left: bleed, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
+        }} />
+      )}
+      <div style={{
+        position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(P.colGap != null ? row(u(P.colGap), { alignItems: 'stretch' }) : col(u(P.stackGap), { alignItems: 'stretch' })),
+      }}>
+        {head}
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', ...(P.colGap != null && { flex: '1 1 0', minWidth: 0 }) }}>{card}</div>
+      </div>
+    </div>
+  )
+}
+
 // Headliner's layout-1 pricing (1:5067 · 1:15838 · 1:16888): a sand band holding a two-line Anton head with the Solo / Trio / Band tabs at its foot,
 // three flat square cards (orange, maroon, teal) of name and unit, price, blurb, a list of numbered rows and a square Book button, and the small print.
 // `fw` the frame's width, `top` the band's vertical inset, `side` its gutter, `h2` the head, `price` the numeral, `blurb` and `sub` the serif sizes,
@@ -16659,6 +16944,9 @@ function Pricing({ s }) {
     // visitor is on, and Publish re-renders a tab that is already open.
     const sel = s.live ? Math.max(0, Math.min(chip, s.tiers.length - 1)) : 0
     const t = s.tiers[sel]
+    // Paperback's own tree (plans/paperback/layout-2.md, section 7): the seam's package state, the Book pill's target and the live gate
+    // are this section's; the picture, its picker and its resting package (`vm.tierShown`) are Paperback's.
+    if (s.paperback) return <PaperbackPricing2 s={s} g={{ chip, setChip }} />
 
     // Lime — the same composition in Lime's mode (964:64591 at 1440, 986:11859
     // at 768, 986:11878 at 390), placed after the seam as the gallery's and

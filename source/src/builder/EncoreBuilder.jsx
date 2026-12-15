@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, PRICING2_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery'])
+const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1146,7 +1146,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // session 5): the same shape, uncased and '' (not drawn) when emptied. The sold-out pill's word is `vm.mapWords.soldLabel`, Backline's key.
   vm.mapEyebrow = cat === 'map' ? String(cv('eyebrow', MAP_EYEBROW_PAPERBACK)).trim() : ''
   vm.mapTurf = cat === 'map' ? String(cv('turfLabel', MAP_TURF_PAPERBACK)).trim() : ''
-  vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', PRICING_EYEBROW_PAPERBACK)).trim() : ''
+  // Paperback's layout 2 seeds its script lower-case, as its frame types it (section 7; fieldSeed mirrors it).
+  vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', d === 1 && T.name === 'Paperback' ? PRICING2_PAPERBACK.eyebrow : PRICING_EYEBROW_PAPERBACK)).trim() : ''
   vm.priceRing = cat === 'pricing' ? String(cv('badgeRing', PRICING_RING_PAPERBACK)).trim() : ''
   // Paperback's layout-1 calendar scripts (JP-225), testimonials ring (JP-226; session 6): the same shape, uncased and '' (not drawn) when emptied.
   vm.calFootNote = cat === 'calendar' ? String(cv('footNote', CAL_FOOT_NOTE_PAPERBACK)).trim() : ''
@@ -1762,8 +1763,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // rule: the pill has always drawn an uncased label.
   vm.pricingReviews = cv('reviews', PRICING_REVIEWS)
   vm.pricingRating = cv('rating', PRICING_RATING)
-  vm.pricingCta = cv('cta', PRICING_CTA)
+  // Paperback's layout-2 card words its pill `Enquire about this set` (section 7; fieldSeed mirrors it).
+  vm.pricingCta = cv('cta', d === 1 && T.name === 'Paperback' ? PRICING2_PAPERBACK.cta : PRICING_CTA)
   vm.pricingNote = cv('note', PRICING_NOTE)
+  // Paperback's layout-2 pills under the stars line (`perks`, section call 7 (3)): the items as typed, uncased, blanks dropped, held to the
+  // field's count; [] where no other design reads them.
+  vm.pricePerks = cat === 'pricing' && d === 1 && T.name === 'Paperback'
+    ? String(cv('perks', PRICING2_PAPERBACK.perks)).split(',').map((x) => x.trim()).filter(Boolean).slice(0, 3) : []
   // JP-095 (a) — layout 2's "WHAT’S INCLUDED", seeded in the capitals the frame
   // types and printed as typed. '' when emptied. (Its "[ PRICING ]" eyebrow was
   // removed 2026-11-12.)
@@ -1850,9 +1856,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // badge on while the filter leaves it on show. Not in TIER_KEYS, so a
       // ticked package with nothing else in it is still blank and dropped.
       featured: !!t?.featured,
+      // Paperback layout 2's length line over the plan (`tierCols`); every other design ignores it.
+      length: String(t?.length ?? '').trim(),
       ...tierHues(card),
     }
   })
+  // The package Paperback's layout-2 card opens on, on the canvas and at rest on the published page (section call 7 (1)): the first ticked
+  // Featured, else the first. An index into `vm.tiers`, read only there (its `tierRest` stays -1: that one indexes layout 1's chips).
+  vm.tierShown = tierShownOf(tierList)
   // §10.2 layout 4 draws a package's features as a wrapped row of coloured
   // chips rather than a ticked list, walking the palette's tags the way
   // `vm.chips` does — its construction exactly, except that a
@@ -1983,6 +1994,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 1 && cat === 'media' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(MEDIA2_PAPERBACK.heading)
   // …and its layout-2 gallery head, the frame's `“Mood Swing”` with its quotes, which are the copy's (section 6; fieldSeed mirrors it).
   if (d === 1 && cat === 'gallery' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(GALLERY2_PAPERBACK.heading)
+  // …and its layout-2 pricing head, the frame's `Personalised plans & pricing` (section 7; fieldSeed mirrors it).
+  if (d === 1 && cat === 'pricing' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(PRICING2_PAPERBACK.heading)
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
@@ -2025,8 +2038,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // at 1000 px, and a smaller size sets wider on Bricolage's optical axis (measured on long words: 1.061 at the desktop's pinned 56, up to
   // 1.13 at 12 px at 768 and 390, where the axis follows the size), so a long word shrinks into its box instead of breaking. The table
   // has no `…`, which the clamp sets after a heading's last word: it counts 0.6 em, and Bricolage sets it at 0.757 (0.722 tracked).
-  // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery') && d === 1) {
+  // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
+  // the pricing head (section 7), in its column.
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing') && d === 1) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -5451,12 +5465,13 @@ const TIER_AREA = { ...SONG_ROW_INPUT, resize: 'vertical', lineHeight: 1.45 }
 
 const BLANK_TIER_HINT = 'Empty packages aren’t shown.'
 
-function TiersField({ caps, value, max, onChange }) {
+// `cols` names the columns past the five that the design prints (`tierCols`): Paperback layout 2's `length`, a line over the plan.
+function TiersField({ caps, value, max, onChange, cols = [] }) {
   const list = Array.isArray(value) ? value : []
 
   const setAt = (i, k, v) => onChange(list.map((t, j) => (j === i ? { ...t, [k]: v } : t)))
   const removeAt = (i) => onChange(list.filter((_, j) => j !== i))
-  const add = () => onChange([...list, { name: '', price: '', tags: '', blurb: '', feats: '' }])
+  const add = () => onChange([...list, { name: '', price: '', tags: '', blurb: '', feats: '', ...(cols.includes('length') && { length: '' }) }])
   // The Featured tick is a radio that can be emptied (JP-048): ticking one row
   // clears every other, unticking leaves none, and none is layout 3's own
   // picture — the last package on show. The key is dropped rather than written
@@ -5502,6 +5517,13 @@ function TiersField({ caps, value, max, onChange }) {
           onChange={(e) => setAt(i, 'price', e.target.value)}
           className="h-auto" style={SONG_ROW_INPUT}
         />
+        {cols.includes('length') && (
+          <CappedText cap={caps?.length}
+            value={t.length ?? ''} placeholder="Length — All-day · 8 — 12 hrs" aria-label={`Length, package ${i + 1}`} onClick={stopE}
+            onChange={(e) => setAt(i, 'length', e.target.value)}
+            className="h-auto" style={SONG_ROW_INPUT}
+          />
+        )}
         <LineListField compact cap={caps?.tags}
           value={t.tags ?? ''} placeholder="Tag — solo" addLabel="Add tag"
           onChange={(v) => setAt(i, 'tags', v)}
@@ -6344,7 +6366,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                       ) : f.type === 'gigs' ? (
                         <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} sellOut={sellsOut(themeName, design)} onChange={(v) => set(v)} />
                       ) : f.type === 'tiers' ? (
-                        <TiersField caps={caps} value={tiersVal(f.k)} max={f.max} onChange={(v) => set(v)} />
+                        <TiersField caps={caps} value={tiersVal(f.k)} max={f.max} onChange={(v) => set(v)} cols={tierCols(themeName, design)} />
                       ) : f.type === 'formFields' ? (
                         <FormFieldsField caps={caps} value={formFieldsVal(f.k)} max={f.max} design={design} onChange={(v) => set(v)} />
                       ) : f.type === 'quotes' ? (
@@ -7164,10 +7186,10 @@ function PublishedPage({ themeIdx, sections: all, artistName, win, frameW }) {
   // §4.8, as the editor derives it at the same names.
   const navSections = navSectionsOf(sections.map((s) => s.cat))
   const identity = headerIdentity(sections)
-  const tiers = pageTiers(sections)
+  const T = THEMES[themeIdx]
+  const tiers = pageTiers(sections, T.name)
   const email = pageEmail(sections)
 
-  const T = THEMES[themeIdx]
   const rows = pageRows(sections, T.name, key === 'desktop')
   const inColumns = columnSides(rows)
 
@@ -7653,7 +7675,8 @@ function fieldRect(node) {
 const ROW_LISTS = { feats: '\n', tags: ',' }
 const INLINE_ROWS = {
   media: { tracks: ['title', 'sub'] },
-  pricing: { tiers: ['name', 'price', 'blurb', 'feats', 'tags'] },
+  // Paperback's layout-2 length line (`tierCols`); every other design ledgers it off (`INLINE_OFF` `*.*.pricing.tiers.length`).
+  pricing: { tiers: ['name', 'price', 'blurb', 'feats', 'tags', 'length'] },
   repertoire: { songs: ['title', 'artist', 'length', 'tags'], sets: ['mood', 'length'] },
   calendar: { slots: ['kind', 'price'] },
   map: { gigs: ['venue', 'city', 'time', 'month', 'day'], stats: ['label', 'value', 'sub'] },
@@ -7756,6 +7779,12 @@ function drawnRows(sec, k, themeName) {
   // Paperback's layout-2 gallery draws the first five photos at 1440 and 768 (`PaperbackGallery2`: the large one and four tiles; the canvas
   // never picks, and a phone takes no photo click). Read through PHOTO_HEAD alone.
   if (sec.cat === 'gallery' && k === 'images') return new Set([0, 1, 2, 3, 4])
+  // Paperback's layout-2 pricing card prints one package's price, blurb, features and length (`PaperbackPricing2`): the first ticked
+  // Featured, else the first (`tierShownOf`, `vm.tierShown`). Read through INLINE_HEAD's rows alone; the pills print every name.
+  if (sec.cat === 'pricing' && k === 'tiers') {
+    const live = repeaterRows(sec, 'tiers', themeName).map((t, i) => [t, i]).filter(([t]) => !blankRow(t, TIER_KEYS))
+    return new Set(live.length ? [live[tierShownOf(live.map(([t]) => t))][1]] : [])
+  }
   const seq = drawnSeq(sec, k, themeName)
   // Paperback's layout-2 video: read only by INLINE_HEAD's description row, which the list draws and the stage does not.
   if (sec.cat === 'video' && k === 'videos' && themeName === 'Paperback' && inlineDesign(sec, themeName) === 1) return new Set(seq.slice(1))
@@ -8801,7 +8830,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
   // And the header's Kicker and Location are the artist's too (F1): sectionVm
   // hands them to every other section that prints a role or a home town.
   const identity = headerIdentity(sections)
-  const tiers = pageTiers(sections)
+  const tiers = pageTiers(sections, T.name)
   const email = pageEmail(sections)
   const present = sections.map((s) => s.cat)
 

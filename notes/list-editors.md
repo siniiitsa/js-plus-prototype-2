@@ -75,7 +75,7 @@ another `notes/` file.
   the box and over the message in the mailto. Nothing else is guarded: an
   emptied list renders in all four layouts, the published form still sending the bare body.
   `pricing`'s `c.tiers` is an array of
-  `{ name, price, tags, blurb, feats }`, maintained by `TiersField`, and it replaced a **flattened
+  `{ name, price, tags, blurb, feats }` (and `length`, a column `TiersField` shows only where `tierCols(themeName, design)` names it: Paperback's layout 2, plans/paperback/layout-2.md section 7), maintained by `TiersField`, and it replaced a **flattened
   key set** (`t1n`/`t1p`/…, which reached two of the five things a card prints and could not add a
   fourth card) rather than a textarea. It carries the only rows with *two* delimited strings, and
   they are delimited differently on purpose: `tags` by commas, because it is the same `repChips()`

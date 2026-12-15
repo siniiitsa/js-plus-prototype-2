@@ -128,7 +128,7 @@ pictures, to be re-measured.
 | 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | done 2026-12-15 |
 | 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | done 2026-12-15 |
 | 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | done 2026-12-15 |
-| 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | |
+| 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | done 2026-12-15 |
 | 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | |
 | 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | |
 | 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | |
@@ -1046,6 +1046,58 @@ masks, modes, fonts and absolute boxes, with the repertoire's blob beside it; sc
 - **Seats this layout leaves**: of seven photos the page draws five at 1440 and 768 and one at 390, and the shared layout-2 caption's
   name (`IDENTITY_CHARS.gallery.title`) is not printed. The section call decides what reaches the rest.
 
+#### Section 7 — the pricing (2026-12-15)
+
+**Verdict: an own tree, `PaperbackPricing2`**, on `s.v1 && s.paperback`, dispatched in `Pricing`'s `if (s.v1)` after `sel` / `t` and before
+Lime's block (the hook, `chip`, is `Pricing`'s head), handed `g` (the seam's `sel`, `setChip`, the shown package). Nothing of Lime's
+layout-2 *Featured plan* block is drawn (its head column, faces row, chip row of names, upright card, two-column includes grid, small
+print). A `PAPER2_STAGES` entry; the root is the stage, `vm.pad = '0px <surplus>'`; `WRAP_LONG` on the root (notes/pricing.md).
+
+Read off the three nodes (`get_metadata`, `get_design_context` at all three, `get_variable_defs` at all three, two `use_figma` walks of
+fills, strokes, effects, opacity, rotations, explicit modes and fonts, the seal's glyphs against layout 1's badge; screenshots; the
+assets' own SVG). Corrections and additions to the planning row:
+- **The band** is indigo `scheme/3/bg` `#3B308F` (Scheme 3, the seat) at all three widths, **803 / 860 / 898** tall: at 1440 the card's
+  611 decides it (96 above and below); at 768 and 390 the frame's `min-height` (860, 898) leaves 118.06 / 110.31 under the card where the
+  content's own foot would be 67.16 / 58. **One explicit mode**: the 1440 heading's `Heading 3` (`208:64133`) is in `0 · Device = Mobile`,
+  and its text still renders 56 (the node's own size): nothing to follow. No other mode in the three blocks.
+- **The wedge** is white `#FFFFFF`, 56 / 31 / 19 at (0, −1), **deep on the right** (`M0 0H1440V56L0 1.527Z`): `PaperbackWedge` in
+  `vm.seamAbove`, as the repertoire's is.
+- **The disc** is `blobIndigo` (`scheme/3/box1` `#4A3FA3`, the same path, scaled) at **70 %**, 420 / 315.03 / 294 square, its box
+  −115.19 / −61.19 / −31.19 past the band's right edge and −160.59 / −171.97 / −179.59 past its foot, so the band's foot clips it.
+  **The yellow sparkle** (`scheme/9/box2` `#FFD24A`, an ink outline 3.25 on 64, `PaperbackSparkle`'s shape) is drawn at **1440 alone**,
+  64 square at (576, 64.23) of the band, unturned.
+- **Two columns at 1440**, 659 each, 24 apart, 49 a side: the head column centred against the card. **One column at 768 and 390**:
+  the head, then the card 42.04 / 39.2 under it, 22.68 / 24 a side.
+- **The head**: a pink sparkle (`scheme/5/bg`, ink outline, 20 / 18 / 16, unturned) 8 / 6.02 / 6 before the script `pricing` (Caveat Bold
+  30 / 23 / 21, lh 1 / 0.978 / 1, `color/neutral/media` `#FAED8F`; **its box alone turned −2°**); 12 / 8.98 / 8.4; the heading
+  (Bricolage ExtraBold 56 / 42 / 39, lh 0.98 / 0.981 / 0.985, −3.5 %, white; two lines at 1440 and 390, one at 768); then at 18 / 13.52 /
+  12.6 apart the quote (Bricolage **ExtraBold** 16 / 16 / 15, lh 1.32 / 1.36 / 1.355, −2 % / −2.1 %, white; the curly quotes typed), the
+  stars line (`★★★★★`, Inter 18 / 14 / 13 at +12 % / +11.6 %, `#FAED8F`: no loaded face holds `★`, so drawn; 12 / 8.98 / 8.4, then `32
+  reviews · 4.9`, Figtree Bold 14 / 10 / 11, lh 1.2 / 1.256 / 1.2, white) and the chips (10 / 7.5 / 7 apart; 999 pills 26.3 / 26.17 /
+  24.69 tall, padded 12 / 12.04 / 10.4; Figtree Bold 13 at every width, ink; `↻ Per event` on cyan `scheme/2/box3` `#A4F6F8`, `⚡︎ Custom
+  brief` on yellow `scheme/9/bg` `#FAED8F`; `↻` sits in the Figtree run and `⚡︎` is Inter Bold: neither is in a loaded face, so both drawn).
+  **No faces, no note, no `WHAT'S INCLUDED`, no small print**: layout 2's `images`, `note`, `featsLabel` and `sub` have no seat here.
+- **The card**: white, turned **+1.5°** (CSS; Figma −1.5) about its centre in its slot, radius **28 / 20 / 20**, a **3 / 2.5 / 3 ink keyline**
+  inside (the layout counts it: content 31 / 23.52 / 22.6 in), a hard **pink `#F8158F` offset 8 / 6.02 / 5.6** both ways, a column at
+  12 / 8.98 / 8.4: the top row (the trophy left, `All-day · 8 — 12 hrs` right in Figtree Bold 12 / 9 / 10, lh 1.2, ink at 85 %), the name
+  (Bricolage ExtraBold 34 / 25 / 24, lh 0.98 / 0.998 / 0.972, −3.5 % / −3.6 % / −3.5 %), the blurb (Figtree SemiBold 15 / 11 / 11, lh 1.45 /
+  1.483 / 1.516), the price (Bricolage ExtraBold 84 / 63 / 59, lh 1 / 1 / 0.997, −3.5 %) with `/event` 10.06 / 8.01 / 3.93 after it on its
+  foot (Figtree Bold 14 / 10 / 10 at 80 %, 8.1 / 7.1 / 6.1 over the numeral's box foot), a 2 / 1.74 / 2 ink rule, four features (a column
+  **at least 236 / 197.99 / 218 tall**, 8 / 6.02 / 6 apart: a cyan `#A4F6F8` disc 22 / 16.57 / 15 in a 2 / 1.75 / 2 ink keyline with an ink
+  `✓`, Inter 12 / 9 / 9, drawn; 10 / 7.5 / 7; Figtree SemiBold 15 / 11 / 11, lh 1.3 / 1.33 / 1.359), then the pink pill `Enquire about this set
+  ↗︎` (white Figtree Bold 15 / 11 / 12; at least 46 / 34.89 / 38 tall, padded 20 / 15 / 14, 10 / 7.5 / 7 to the arrow, a hard ink drop
+  straight down, 4 / 3.49 / 4, at most 212 / 158.74 / 165 wide). **The card's height is the frame's** (611 / 457.9 / 468) because the features' column holds its
+  minimum: the pill stands at the card's foot under the blank the four rows leave.
+- **The trophy** is `PaperbackArt`'s `trophy` (layout 1's doodle, the same vectors), an ink line drawing at 48.04 / 16.01 / 14.22 wide;
+  the frames assemble its cup slightly off the handles per width (an import's rounding): the art is drawn whole, scaled to each frame's
+  handle width.
+- **The seal** is **layout 1's badge at 0.75** (the same disc, inner disc, star and 22 ring glyphs at the same turns: `MOST BOOKED •` twice,
+  Figtree Bold 8 / 6 / 6), 96 / 72.04 / 67.19 square, turned 12°, centred **55.85 / 49.71 / 31** in from the card's outer right edge and
+  **141.28 / −21.44 / −23.37** from its outer top (the design context's offsets are inside the 3 / 2.5 / 3 keyline; `get_metadata`'s outer y,
+  84.35 / −64.16 / −63.21, and x less 96 · sin 12° agree): at 1440 beside the name and price, at 768 and 390 **straddling the card's top
+  edge**, risen about 64 into the gap over it. **The ring is drawn at all three widths** (layout 1's 1440 badge is bare).
+- **The seam's live controls**: one, the plan picker (`chip`, floored at 0). The frame draws no picker; the section call decides it.
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -1385,6 +1437,55 @@ alone; live, the video plays in the large photo's place); **the label is one fie
   `railLabel` hit at 768, not drawn at 1440): PASS. The two-server digest against 34e0261: 3 of 1470 renders differ on the canvas and 3 of
   1470 live, theme 6's gallery at `arch=1` at the three widths alone (theme 6 re-run after the ring: 3 of 147, both). `npm run build` clean.
 
+### Settled in section 7 — the pricing
+
+Section call 7 (the user's, 2026-12-15, every answer as recommended): **the frame's plan, Featured** (the sample Wedding Set is the frame's
+`£1,200`, blurb, four features and length, ticked Featured; the card opens on the first Featured package, else the first, on the canvas
+and live); **name pills under the chips** pick the package (drawn while there are two or more; live by click, Enter and Space); **the
+chips are a section list field** (`perks`, seeded `Per event, Custom brief`, at most 3, coloured by place, the same for every package);
+**the seal on Featured, and a length column** (the trophy on every package, `MOST BOOKED` on the Featured one alone, its words the existing
+`badgeRing`; `tiers[].length` seeded on the Wedding Set). What the next sections reuse:
+- **A layout-2 tree that keeps the seam's state**: `PaperbackPricing2` is dispatched in `Pricing`'s `if (s.v1)` after `sel` and `t`,
+  handed `{ chip, setChip }`. `tierRest` is −1 at design 1, so `chip` is −1 until a visitor presses a pill and the card falls back to
+  `vm.tierShown`; the seam's `tierBookTo` is the pill's target.
+- **A resting row chosen by a flag, on the canvas and live alike** (`tierShownOf` in `data.js`, `vm.tierShown`), and the inline ledger
+  reading the same row (`drawnRows`' pricing branch, read through `INLINE_HEAD` alone).
+- **A design-aware page reader**: `pageTiers(sections, themeName)` takes the pricing section's own design's seed, so the calendar's
+  package step lists what the pricing card shows (both callers pass the theme's name).
+- **A repeater column shown per design**: `tierCols(themeName, design)` → `TiersField`'s `cols` (the video's `videoCols` precedent); the
+  column's cap is `null` at every other design and `*.*.pricing.tiers.length` ledgers it off everywhere else.
+- **Glyphs no loaded face holds are drawn** (`✦ ★ ↻ ⚡ ✓`), and **ink keylines are inset shadows** (the card, the idle pills, the tick discs).
+- **`limits.mjs` probes a repeater on the row the design draws** (`rowsAt`: `tierShownOf`'s row at Paperback's layout 2), and `seedOf`
+  reads that row's seed.
+- **Seeds and fields**: `PRICING2_PAPERBACK` (`eyebrow` `pricing`, `heading`, `cta` `Enquire about this set`, each in `sectionVm` **and**
+  `fieldSeed`; `perks`), `TIERS2_PAPERBACK` through `tiersSeed(themeName, 1)`. `eyebrow` and `badgeRing` widen their `in` to design 1;
+  `images`, `note`, `featsLabel` and `sub` leave it (no seat). Caps: `notes/pricing.md`, *Paperback · layout 2*.
+- **Proofs (2026-12-15, uncommitted):** the harness lands 802.95 / 860.31 / 898.23 with one package against the frames' 803 / 860 / 898
+  (899.98 / 967.2 narrow with the seeded three: the picker's row); at 1440 the card stands 2 px right of the frame's, the seal's centre
+  within about 1 px, the pill at 756–968 as the frame's. The wedge is the neighbour's ground: white under `&above=gallery:1` and `bio:1`, pink under `map:1` and
+  `repertoire:1`, and none under an indigo neighbour (`map:0`, `pricing:1`). Stress (0, 1, 3, 6 long-named
+  packages; one with 12 features, a range price and every field long): nothing crosses the seal or clips, the pills wrap into rows, a range
+  takes two lines, an empty list draws *No packages yet.* Live in the harness at 1440, 768 and 390: a click, Enter and Space pick a package,
+  `aria-pressed` follows, the seal leaves with the Featured package and returns with it, the ring is white 2 px (`.hv-focus`), and the height
+  never moves. **The published tab** at 1920 / 1440 / 768 / 390: 802.5 / 803 / 900 / 967.2 tall under the gallery, the wedge across the
+  window, the card on the 1440 frame's seat with 240 px gutters at 1920, no sideways scroll, no page error; a click and Enter pick, and
+  *Enquire about this set* lands `#form` at 78.6 under the 79 px pinned bar. It caught one bug the harness cannot (it never mounts
+  `PublishedPage`): `pageTiers(sections, T.name)` read `T` before its `const`, and the first publish threw; `T` now stands first.
+  `reach.mjs 6` against section 6's run: only `pricing.eyebrow` and `badgeRing` (layout 2 gained), `featsLabel` (layout 2 gone) and the new
+  probes `perks` and `tiers.length` (layout 2) and `sub` (layouts 1, 3, 4) moved; with `ONLY=pricing.` on all ten templates `perks` and
+  `tiers.length` move Paperback's layout 2 alone, `images` and `note` move layout 2 on every template but Paperback, and `sub` every layout
+  but Paperback's 2. `limits.mjs`: *Caps* in `notes/pricing.md`. `inline-probe --cat pricing --width 1440,768 --check`: PASS, 20 slots hit a
+  width (the eyebrow, heading, quote, review count, rating, both highlights, the three names through the pills, and the shown package's
+  length, name, blurb, price lead and amount, unit, four features and the pill), 22 off; the ring and the `·` unhit. Regressions,
+  `--cat pricing` at 1440 and 768: layouts 1 and 2 of all ten templates and Paperback's 3 and 4, PASS, 0 dead click. `photo-probe`
+  `--check`, `--blank` and `--drop`: PASS with 0 pricing slots (the whole page: 14 slots a width, the gallery's 6 and 7 off). `focus-probe
+  --prime --cat pricing`: 44 controls a width, 0 failing; each label's box on its own copy (the script at the head's left, the heading, the
+  quote, Review count and Rating side by side, the two highlights, the unit beside the price, the pill; *Badge ring text* on the seal's
+  disc, 83 × 83 at 1440); the package cells draw no box (a repeater's). It first failed Rating as STALE: `reviews · rating` was three text
+  nodes in one span, so the rating's smallest element was the whole line; each value is its own span now. The two-server digest against
+  7026a72: 3 of 1470 renders differ on the canvas and 3 of 1470 live (run one side at a time), theme 6's pricing at `arch=1` at the three
+  widths alone. `npm run build` clean.
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -1489,5 +1590,33 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 8. **The disc, the label and the tiles are tab stops when live** (`role=button`, Enter and Space, the ink `.hv-focus` ring), which CLAUDE.md's
    list of keyboard exceptions does not name; section 4's video rows are tab stops too, with the browser's own ring. The viewer's buttons are
    `<button>`s.
+
+**Section 7 (the pricing)**: section call 7 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The picker's look is ours**: no frame draws one. Outlined white pills (an inset keyline), the shown package filled white with a
+   3 / 3 pink drop, in Figtree Bold; ellipsised at the column's width, wrapping into rows.
+2. **The picker grows the narrow bands** by its row: 899.98 / 967.2 with the three sample packages, where the frames (one plan, no
+   picker) are 860 / 898; one package gives the frames' heights (860.31 / 898.23). At 1440 the head column centres beside the card, so the
+   picker raises the head by about 22 px.
+3. **The stars are always five** (the frame's), not drawn from `rating`, which prints beside them as typed.
+4. **The highlights are coloured by place, not by meaning**: the first cyan with a turning arrow, the second yellow with a bolt, the third
+   cyan again; a typed `Per event` in second place takes the bolt. The bolt is ink, where the frame's render of `⚡︎` is a pale emoji.
+5. **The seal is hidden while a visitor shows a package that is not Featured**; the trophy stays on every package.
+6. **At most eight features** are drawn (the frame's column at its own height at all three widths); the column keeps that height, so a
+   short list leaves room above the pill.
+7. **A long price takes a second line and the unit drops under it** (`tiers.price` 17; one line holds 8 at 390), clear of the numeral
+   by 0.2 of its size; at the seed the unit stands beside the price, as the frame's.
+8. **The seed's Wedding Set is rewritten at this layout** (`£1,200`, the frame's blurb and features, a length, Featured), so a page that
+   moves pricing from layout 1 to 2 shows other sample copy; the artist's own packages are never touched. The calendar's package step
+   follows the pricing section's layout (`pageTiers`).
+9. **`images`, `note`, `featsLabel` and `sub` leave the panel** at this layout (no seat); their copy stays in `c`.
+10. **The `·` between the review count and the rating is markup**: a click on it opens nothing (each value is its own span, so the
+    panel's focus box lands on the rating alone).
+11. **With no packages** the card is a white keyline box saying *No packages yet.*, with no picker and no seal.
+12. **A package name at its cap in wide letters wraps its last word at 390** (`The Wedding Celebration Se`; the cap's prose holds one
+    line), and the card grows by a line. Every field at its cap at once: 972.14 / 1027.11 / 1319.83 tall, nothing crossing the seal.
+13. **The canvas never shows a package that is not the resting one**: the others are edited in the panel and seen on the published page
+    (or after ticking another Featured), and their price, blurb, features and length are ledgered off the canvas (`INLINE_HEAD`).
+14. **The pills are tab stops when live** (`role=button`, Enter and Space, the white `.hv-focus` ring), which CLAUDE.md's list of keyboard
+    exceptions does not name, as section 6's tiles and disc are not (its call 8).
 
 ## Inherited and used
