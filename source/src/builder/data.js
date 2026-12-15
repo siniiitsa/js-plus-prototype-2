@@ -3413,6 +3413,10 @@ export const BIO2_CTA_TARGETS = ['pricing', 'form', 'calendar']
 export const MEDIA2_PAPERBACK = {
   eyebrow: 'top tracks', heading: 'Five worth your ear', listLabel: 'popular', listHeading: 'Top tracks', countLabel: 'featured', totalLabel: 'max',
 }
+// …and its repertoire (section 5; 208:63920): the heading the frame sets where the other layouts count the songs, the words after the
+// count beside it (`240 songs · requests welcome`: the number is the songs drawn, section call 5 (1)) and the first song's tag (section
+// call 5 (3)), seeded at design 1 alone in sectionVm and fieldSeed.
+export const REP2_PAPERBACK = { heading: 'Repertoire', countNote: 'requests welcome', mostLabel: 'Most requested' }
 // …and its three cards (section call 2: a Paperback-only repeater, `kinds`), in the { title, sub } shape StepsField edits: the frame's three,
 // uncased. An absent key means these, an emptied array no cards (the `songs` rule); the numbers and the colours follow the order.
 export const KINDS_PAPERBACK = [
@@ -3810,6 +3814,25 @@ export const SONGS = [
   { title: 'Rather Be',         artist: 'Clean Bandit',       tags: 'Weddings',            length: '3:48' },
   { title: 'Valerie',           artist: 'Amy Winehouse',      tags: 'Pubs',                length: '3:54' },
 ]
+// Paperback's layout-2 list (plans/paperback/layout-2.md, section call 5 (2)): the frame's ten (208:63950: the shared list's first eight,
+// then `Don't Stop Me Now` and `Get Lucky`), then two of the shared list's own so the seed is two pages, tagged so the chips read the
+// frame's `Wedding · Festival · Club` behind `All`. An absent key means these at design 1 alone (`songSeed`, which sectionVm, the panel's
+// resolver, fieldSeed and limits.mjs all call); a typed list is the artist's at every layout.
+export const SONGS_PAPERBACK2 = [
+  { title: 'Valerie',           artist: 'Amy Winehouse',      tags: 'Wedding, Festival',       length: '3:54' },
+  { title: 'Superstition',      artist: 'Stevie Wonder',      tags: 'Wedding, Club',           length: '4:26' },
+  { title: 'Uptown Funk',       artist: 'Bruno Mars',         tags: 'Wedding, Festival, Club', length: '4:30' },
+  { title: 'Dancing Queen',     artist: 'ABBA',               tags: 'Wedding',                 length: '3:51' },
+  { title: 'Sex on Fire',       artist: 'Kings of Leon',      tags: 'Festival',                length: '3:23' },
+  { title: 'Crazy in Love',     artist: 'Beyoncé',            tags: 'Club, Wedding',           length: '3:56' },
+  { title: 'Mr. Brightside',    artist: 'The Killers',        tags: 'Festival, Club',          length: '3:42' },
+  { title: 'I Wanna Dance',     artist: 'Whitney Houston',    tags: 'Wedding, Club',           length: '4:52' },
+  { title: "Don't Stop Me Now", artist: 'Queen',              tags: 'Wedding, Festival',       length: '3:29' },
+  { title: 'Get Lucky',         artist: 'Daft Punk',          tags: 'Club, Festival',          length: '4:08' },
+  { title: 'September',         artist: 'Earth, Wind & Fire', tags: 'Wedding',                 length: '3:35' },
+  { title: 'Rather Be',         artist: 'Clean Bandit',       tags: 'Club',                    length: '3:48' },
+]
+export const songSeed = (themeName, design) => (themeName === 'Paperback' && design === 1 ? SONGS_PAPERBACK2 : SONGS)
 // What `blankRow()` asks of a SongsField row (the JP-051 sweep). A row holding
 // only a length is a song the artist has started, so it is not blank.
 export const SONG_KEYS = ['title', 'artist', 'tags', 'length']
@@ -5637,8 +5660,9 @@ export const FIELDS = {
         // 17 at 768. The other three layouts are Pop's until their passes.
         Lattice: [12, 25, 17, 10],
         // Paperback layout 1 measured 2026-11-20 (limits.mjs repertoire --themes=6 --designs=0): 13 at 1440 and 768, 14 at 390,
-        // the count and the disc beside it. Layouts 2-4 are Pop's until their passes.
-        Paperback: [13, 22, 17, 10],
+        // the count and the disc beside it. Layout 2 (its section 5, --designs=1): 18, one line at 390 (53 at 1440, 32 at 768), its seed the frame's
+        // `Repertoire` with the sparkle and, at 1440 and 768, the count line beside it. Layouts 3-4 are Pop's until their passes.
+        Paperback: [13, 18, 17, 10],
         // Headliner layout 1 measured 2026-11-23 (limits.mjs repertoire --themes=7 --designs=0): 10 at 1440, 14 at 768, 6 at 390 (a seventh letter
         // shrinks the count there, which the word fit allows); the seed's 8 is the floor. Layouts 2-4 are Grunge's, written out.
         Headliner: [8, 38, 25, 20],
@@ -5648,6 +5672,18 @@ export const FIELDS = {
         // Midcentury layout 1 measured 2026-12-13 (limits.mjs repertoire --themes=9 --designs=0): 12 at 1440, 15 at 768, 10 at 390 (the count beside
         // the diamonds, fitted to its widest word). Layouts 2-4 are what `specAt` resolved before (Headliner's row), written out.
         Midcentury: [10, 38, 25, 20] } },
+    // Paperback's layout 2 (plans/paperback/layout-2.md, section 5): its heading is the frame's `Repertoire` (REP2_PAPERBACK, above's
+    // `heading`), so the count moves beside it, `12 songs · requests welcome`: the number the songs drawn (live, those the chips and the
+    // search leave), the words after the dot this field, uncased and dropped with the dot when emptied (section call 5 (1)). The first
+    // song's ink tag (section call 5 (3)): uncased, not drawn when emptied, the row keeping its yellow. Neither is drawn at 390.
+    { k: 'countNote', l: 'Count note', d: REP2_PAPERBACK.countNote, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 91] },
+      hint: 'The words after the song count beside the heading, as in “12 songs · requests welcome”. The number follows your song list. '
+          + 'Not shown at phone width. Left empty, only the count is drawn.' },
+    // Measured (limits.mjs repertoire --themes=6 --designs=1): the note 91, where it takes a second line in the room the heading leaves it at
+    // 768 (161 at 1440); the tag 17, where it fills the half of the first row it may take at 768 (41 at 1440).
+    { k: 'mostLabel', l: 'First song tag', d: REP2_PAPERBACK.mostLabel, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 17] },
+      hint: 'The black tag on your first song, which the list draws in yellow wherever it falls. Not shown at phone width. '
+          + 'Left empty, the tag is not drawn and the song stays yellow.' },
     // `in` is per field, and every layout reads the songs, so the hint says
     // which column each layout leaves out (JP-107): the reviews' date shape.
     // Session 5 of the character-limits pass: a tag is a chip, and at layout 3
@@ -5657,7 +5693,10 @@ export const FIELDS = {
     // no tags and takes the tightest, so a list typed there is not cut elsewhere.
     { k: 'songs',   l: 'Songs', type: 'songs', max: 60,
       cols: {
-        title: { Retro: [17, 25, 25, 25], Lime: [44, 24, 17, 22], Grunge: [33, 26, 23, 26], Editorial: 17, Pop: 17, Paperback: 17,
+        title: { Retro: [17, 25, 25, 25], Lime: [44, 24, 17, 22], Grunge: [33, 26, 23, 26], Editorial: 17, Pop: 17,
+          // Paperback layout 2 (section 5, --extra-lines=songs.title: the rows hold two lines at 1440 and 768, and 390 wraps by design): 19, a third
+          // line at 768 in the first row, beside its tag (64 at 1440, 19 at 390).
+          Paperback: [17, 19, 17, 17],
           // Headliner layout 1: the probe reads 37 / 13 / 17 (overlap), under the seed's 17 at 768, so the seed is the floor and a longer title
           // ellipsises in its row. Layouts 2-4 are Grunge's, written out.
           Headliner: [17, 26, 23, 26],
@@ -5672,7 +5711,8 @@ export const FIELDS = {
           // Lattice layout 1: 22 at 768 and 390 (one line beside a 17-character title); 1440 holds 44.
           Lattice: [22, 25, null, 19],
           // Paperback layout 1: 22 at 768 and 390 (the chip ellipsises past it, the frame's longest artist is 18); 1440 holds 48.
-          Paperback: [22, 25, null, 19],
+          // Layout 2 (section 5): 19, one line in the first row at 768, beside its tag (59 at 1440, 20 at 390); its seed's longest is 18.
+          Paperback: [22, 19, null, 19],
           // Headliner layout 1: 29 at 768 (78 at 1440, 32 at 390); an artist past what stands beside its title drops under it (JP-136).
           Headliner: [29, 25, null, 42],
           // Backline layout 1: 20 at 768 (the artist's room stops at 62 % of the row, then it ellipsises; 22 at 390, 46 at 1440). Layouts 2-4 are Pop's.
@@ -6617,7 +6657,7 @@ export const initialsOf = (name) =>
   String(name).trim().split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase()
 
 export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email, seedImages }) {
-  const songs = Array.isArray(c.songs) ? c.songs : SONGS
+  const songs = Array.isArray(c.songs) ? c.songs : songSeed(themeName, design)
   // The gallery's opening caption goes with the sample photograph (JP-246); `seedImages` is the template's sample list.
   if (f.k === 'openCaption' && cat === 'gallery') return galleryOpenSeed(c.images, seedImages)
   // Headliner's layout-1 hero rings a numeral where the others ring the name (plans/headliner/layout-1.md, section 1).
@@ -6650,6 +6690,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'heading' && design === 0 && themeName === 'Headliner' && HEADINGS_HEADLINER[cat] ? HEADINGS_HEADLINER[cat]
     : f.k === 'heading' && design === 0 && themeName === 'Midcentury' && HEADINGS_MIDCENTURY[cat] ? HEADINGS_MIDCENTURY[cat]
     : f.k === 'heading' && cat === 'bio' && design === 1 && themeName === 'Paperback' ? BIO2_PAPERBACK.heading
+    : f.k === 'heading' && cat === 'repertoire' && design === 1 && themeName === 'Paperback' ? REP2_PAPERBACK.heading
     : f.k === 'unit' && cat === 'pricing' ? priceUnitSeed(themeName, design)
     : f.k === 'heading' && cat === 'calendar' && design === 0 && themeName === 'Headliner' ? CAL_HEADING_HEADLINER
     : f.k === 'heading' && cat === 'calendar' && design === 0 && themeName === 'Backline' ? CAL_HEADING_BACKLINE

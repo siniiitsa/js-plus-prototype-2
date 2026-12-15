@@ -19110,6 +19110,247 @@ function PaperbackRepertoire({ s, g }) {
   )
 }
 
+// Paperback's layout-2 repertoire (plans/paperback/layout-2.md, section 5; 208:63920 · 208:8694 · 208:12702): a pink band under the
+// white wedge, the head (`Repertoire`, a sparkle, the count line), the chips and the search, two columns of five keyline rows down each
+// column, and a pager of wide pills. The frame's numbers at all three widths ([size, line-height] pairs; `blob` is [left, bottom, size]).
+const PAPER2_REPERTOIRE = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, gap: 20,
+    head: { h2: [52, 0.98], gap: 12, spark: 44, count: [13, 1.2] },
+    chips: { h: 26.3, px: 12, gap: 8, size: 13, lh: 1.1 },
+    search: { w: 429.44, h: 46, px: 18, gap: 10, size: 15 },
+    list: { colGap: 22, rowGap: 13.61, room: 5 },
+    row: { k: 3, r: 24, drop: 5, h: 90, py: 8, px: 18, gap: 14, disc: 46, num: 18, title: [22, 1.08], artist: 14, textGap: 6,
+      plus: [34, 18], pill: { py: 6, px: 11, size: 11, lh: 1.045 } },
+    pager: { h: 46, gap: 10, size: 15 },
+    blob: [-100.8, -198.88, 360],
+  },
+  tablet: {
+    fw: 768, top: 75.51, foot: 75.51, padX: 25.5, gap: 16.87,
+    head: { h2: [44, 0.976], gap: 10.1, spark: 17.99, count: [10, 1.318] },
+    chips: { h: 25.77, px: 11.67, gap: 6.77, size: 13, lh: 1.077 },
+    search: { w: 229.46, h: 39.22, px: 15.2, gap: 8.43, size: 13 },
+    list: { colGap: 18.53, rowGap: 11.77, room: 4.22 },
+    row: { k: 2, r: 20, drop: 4.22, h: 97.08, py: 8, px: 15.2, gap: 11.77, disc: 39.22, num: 15, title: [19, 1.053], artist: 12, textGap: 5.88,
+      plus: [28.44, 15], pill: { py: 5.1, px: 9.32, size: 10, lh: 0.971 } },
+    pager: { h: 39.22, gap: 8.43, size: 13 },
+    blob: [-53.75, -189.16, 303.59],
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, gap: 14,
+    head: { h2: [36, 0.991], gap: 8.4, spark: 16, count: null },
+    chips: { h: 24.69, px: 10.4, gap: 6, size: 13, lh: 1.1, under: 7 },
+    search: { w: null, h: 34, px: 12.6, gap: 7, size: 12 },
+    list: { colGap: 15.4, rowGap: 9.8, room: 3.5 },
+    row: { k: 2, r: 16, drop: 3.5, h: 64, py: 6.5, px: 12.6, gap: 9.8, disc: 32, num: 13, title: [15, 1.109], artist: 10, textGap: 6,
+      plus: null, pill: null },
+    pager: { h: 32.19, gap: 7, size: 11 },
+    blob: [-57.3, -143.88, 252],
+  },
+}
+// The number discs' fourth colour (`color/extra/3`), which no scheme holds, and the search's glass (`color/neutral/600`).
+const PB2_LILAC = '#C9BDF2'
+const PB2_HINT = '#6B6B6B'
+function PaperbackRepertoire2({ s, g }) {
+  const { title, q, onQuery, active, count, chipRow, chipKeys, status, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
+  const dev = paper2Dev(s)
+  const P = PAPER2_REPERTOIRE[dev]
+  const H = P.head
+  const C = P.chips
+  const S = P.search
+  const L = P.list
+  const R = P.row
+  const G = P.pager
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const pink = O[5].bg
+  const yellow = O[9].bg
+  const keyline = (k) => `inset 0 0 0 ${u(k)} ${ink}`
+  const disp = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, u(size)) })
+  const body = (size, lh, weight = 700) => ({ fontFamily: s.label, fontWeight: weight, fontSize: u(size), lineHeight: lh })
+  // The number discs by the row's number (the frame's ten): the first song pink with a white numeral, the rest a cycle of four from row 2,
+  // each [ground, numeral, turn in degrees]. The first song is the artist's first (`top`), wherever it is drawn: a filter or a page
+  // that hides it marks no row (section call 5 (3)).
+  const DISCS = [[O[2].box2, ink, 5], [yellow, ink, -3], [PB2_LILAC, ink, 4], [O[2].box3, ink, -6]]
+
+  // The head: the heading fitted to its widest word against the room the sparkle leaves it, the sparkle (hanging off the heading: gone
+  // with it) and, at 1440 and 768, the count line (`12 songs`, then the note after a dot) in the rest of the heading's row, set right and
+  // wrapping inside that room, never under the heading (the frame's composition: its caps are measured there).
+  const free = P.fw - 2 * P.padX - H.gap - H.spark
+  const h2 = String(title || '').trim() ? (
+    <h2 style={{
+      margin: 0, ...disp(H.h2[0], H.h2[1]), color: ink, flex: 'none', maxWidth: `calc(100% - ${u(H.gap + H.spark)})`, overflowWrap: 'anywhere',
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(free)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{title}</h2>
+  ) : null
+  const spark = h2 && (
+    <PaperbackSparkle size={H.spark} fill={O[9].box2} ink={ink} style={{
+      flex: 'none', width: u(H.spark), height: u(H.spark), transform: 'rotate(12deg)', pointerEvents: 'none',
+    }} />
+  )
+  const countWords = s.repCounts?.[count] ?? ''
+  const countLine = H.count && (countWords || s.repNote) ? (
+    <span style={{ ...body(H.count[0], H.count[1]), color: ink, flex: '1 1 0', minWidth: 0, textAlign: 'right' }}>
+      <span>{countWords}{countWords && s.repNote ? ' · ' : ''}</span>
+      {s.repNote && <span>{s.repNote}</span>}
+    </span>
+  ) : null
+  const head = (h2 || countLine) && (
+    <div style={row(u(H.gap))}>{h2}{spark}{countLine}</div>
+  )
+
+  // The chips (the seam's filter: `All` first, then the songs' tags), the lit one yellow, the rest white, no keyline.
+  const chips = (
+    <div {...chipRow} style={row(u(C.gap), { flex: '0 1 auto', minWidth: 0, flexWrap: 'wrap', rowGap: u(C.gap), ...(s.live && { '--hvRing': ink }) })}>
+      {s.repChips.map((f, i) => (
+        <span
+          key={i}
+          {...chipKeys(f, i)}
+          style={{
+            ...body(C.size, C.lh), boxSizing: 'border-box', height: u(C.h), padding: `0 ${u(C.px)}`, display: 'inline-flex', alignItems: 'center',
+            borderRadius: 999, background: i === active ? yellow : PAPER_WHITE, color: ink, whiteSpace: 'nowrap', cursor: s.live ? 'pointer' : undefined,
+          }}
+        >{f.label}</span>
+      ))}
+    </div>
+  )
+  // The search: the frame's `⌕` (no loaded face holds it: drawn), then the hint, which is the placeholder (ink at .45, index.css); the
+  // canvas's span draws the same.
+  const hint = 'Search songs or artists…'
+  const hintType = { fontFamily: s.label, fontWeight: 600, fontSize: u(S.size), lineHeight: 1.2 }
+  const search = (
+    <div className="hv-search" style={row(u(S.gap), {
+      boxSizing: 'border-box', minHeight: u(S.h), flex: 'none', width: S.w ? u(S.w) : '100%', maxWidth: '100%', padding: `0 ${u(S.px)}`,
+      boxShadow: keyline(2), borderRadius: 999, background: PAPER_WHITE, overflow: 'hidden', color: ink,
+    })}>
+      <svg aria-hidden viewBox="0 0 10 10" fill="none" style={{ display: 'block', flex: 'none', width: u(0.56 * S.size), height: u(0.56 * S.size), overflow: 'visible' }}>
+        <circle cx="6" cy="4" r="3.2" stroke={PB2_HINT} strokeWidth="1.3" />
+        <path d="M3.7 6.3L1 9" stroke={PB2_HINT} strokeWidth="1.3" strokeLinecap="round" />
+      </svg>
+      {s.live ? (
+        <input
+          value={q} placeholder={hint} aria-label="Search songs or artists"
+          onChange={(e) => onQuery(e.target.value)}
+          style={{ ...hintType, color: ink, flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', padding: 0 }}
+        />
+      ) : (
+        <span style={{ ...hintType, opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hint}</span>
+      )}
+    </div>
+  )
+  const filters = dev === 'mobile' ? (
+    <div style={col(u(C.under), { alignItems: 'stretch' })}>{chips}{search}</div>
+  ) : (
+    <div style={row(u(L.colGap), { justifyContent: 'space-between' })}>{chips}{search}</div>
+  )
+
+  // A row: the number disc, the title over the artist, and at 1440 and 768 the first song's ink tag (`★` drawn) and the `+` disc, a
+  // picture (no request feature: section call 5 (4)). The first song's row is yellow and turned +0.5°. The tag takes at most half the
+  // room the disc and the `+` leave a row (`pillMax`, frame px), so the title keeps the other half (its cap is measured against it).
+  const rowW = (P.fw - 2 * P.padX - L.colGap - L.room) / 2
+  const pillMax = R.plus && (rowW - 2 * R.px - R.disc - R.plus[0] - 3 * R.gap) / 2
+  const star = (
+    <svg aria-hidden viewBox="0 0 24 24" style={{ display: 'block', flex: 'none', width: '0.8em', height: '0.8em' }}>
+      <path d="M12 1.6l3.1 6.4 7 1-5.1 4.9 1.2 7L12 17.6l-6.2 3.3 1.2-7L1.9 9l7-1z" fill={yellow} />
+    </svg>
+  )
+  const song = (t) => {
+    const [bg, fg, turn] = t.top ? [pink, PAPER_WHITE, -6] : DISCS[(((t.n - 2) % 4) + 4) % 4]
+    return (
+      <div key={t.n} style={row(u(R.gap), {
+        boxSizing: 'border-box', minHeight: u(R.h), padding: `${u(R.py)} ${u(R.px)}`, borderRadius: u(R.r), minWidth: 0,
+        background: t.top ? yellow : PAPER_WHITE, boxShadow: `${keyline(R.k)}, ${paperOffset(u(R.drop), u(R.drop), ink)}`,
+        ...(t.top && { transform: 'rotate(0.5deg)' }),
+      })}>
+        <span style={{
+          ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(R.disc), height: u(R.disc), borderRadius: '50%',
+          background: bg, color: fg, boxShadow: keyline(2), transform: `rotate(${turn}deg)`, ...disp(R.num, 1),
+        }}>{t.n}</span>
+        <span style={col(u(R.textGap), { flex: '1 1 0', minWidth: 0, alignItems: 'stretch' })}>
+          {t.title && <span style={{ ...disp(R.title[0], R.title[1]), letterSpacing: '-0.01em', color: ink, overflowWrap: 'anywhere' }}>{t.title}</span>}
+          {t.artist && <span style={{ ...body(R.artist, 1.2, 600), color: ink, opacity: 0.8, overflowWrap: 'anywhere' }}>{t.artist}</span>}
+        </span>
+        {t.top && R.pill && s.repMost && (
+          <span style={{
+            ...row('0.3em', { flex: 'none' }), boxSizing: 'border-box', maxWidth: u(pillMax), overflow: 'hidden',
+            padding: `${u(R.pill.py)} ${u(R.pill.px)}`, borderRadius: 999, background: ink, color: yellow,
+            ...body(R.pill.size, R.pill.lh), whiteSpace: 'nowrap', transform: 'rotate(-4deg)',
+          }}>{star}<span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.repMost}</span></span>
+        )}
+        {R.plus && (
+          <span aria-hidden style={{
+            ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(R.plus[0]), height: u(R.plus[0]), borderRadius: '50%',
+            background: t.top ? PAPER_WHITE : yellow, boxShadow: keyline(2), color: ink, ...body(R.plus[1], 1),
+          }}>+</span>
+        )}
+      </div>
+    )
+  }
+  // Two columns, the page down each (1–5 left, 6–10 right: the seam's split), with the shadows' room right and below.
+  const grid = (cols) => (
+    <div style={{
+      display: 'grid', gridAutoFlow: 'column', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gridTemplateRows: `repeat(${cols[0].length}, auto)`,
+      columnGap: u(L.colGap), rowGap: u(L.rowGap), padding: `0 ${u(L.room)} ${u(L.room)} 0`,
+    }}>{cols.flat().map(song)}</div>
+  )
+  const list = shown.length === 0 ? (
+    <div style={{
+      ...body(R.title[0] * 0.75, 1.2), color: ink, background: PAPER_WHITE, borderRadius: u(R.r), boxShadow: keyline(R.k),
+      padding: `${u(R.px)} ${u(R.px)}`, marginRight: u(L.room),
+    }}>{noSongs ? 'No songs yet.' : 'No songs match that.'}</div>
+  ) : sheets ? heldPages(sheets.length, pg, (p) => grid(sheets[p])) : grid(columns)
+
+  // The pager: the held window (four numbers, `1 2 3 … 20`, as long as page 1's on every page, so the arrows hold still), every pill a
+  // seventh of the row less its gaps (the frame's seven `flex: 1` pills; the window is never more than five labels and two arrows, and a
+  // shorter one stands from the left at the same size), the arrows ink with a white arrow (Figtree's subset holds no `←` / `→`: drawn),
+  // the current page yellow, no offset.
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: labels, active: at, onPage, onStep, label: 'Song pages' })
+  const arrow = (back) => (
+    <svg aria-hidden viewBox="0 0 14 14" fill="none" style={{ display: 'block', width: '0.7em', height: '0.7em', overflow: 'visible' }}>
+      <path d={back ? 'M13 7H2M6.5 11.5L2 7L6.5 2.5' : 'M1 7H12M7.5 11.5L12 7L7.5 2.5'} stroke={PAPER_WHITE} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+  const pill = (key, child, bg, fg, keys) => (
+    <span key={key} {...keys} style={{
+      ...body(G.size, 1), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`,
+      minWidth: 0, boxSizing: 'border-box', height: u(G.h),
+      borderRadius: 999, background: bg, color: fg, boxShadow: keyline(2), whiteSpace: 'nowrap', cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const pager = labels.length > 0 ? (
+    <div {...group} style={row(u(G.gap), { ...(s.live && { '--hvRing': ink }) })}>
+      {pill('prev', arrow(true), ink, PAPER_WHITE, stepKeys(-1))}
+      {labels.map((p, i) => pill(keyOf(p, i), p, i === at ? yellow : PAPER_WHITE, ink, pageKeys(p, i === at)))}
+      {pill('next', arrow(false), ink, PAPER_WHITE, stepKeys(1))}
+    </div>
+  ) : null
+
+  // The blob runs past the foot into the gallery, whose frame draws its own piece: this one is clipped at the band's foot, in a layer as
+  // wide as the band (past 1440 too), at the band's left edge, sized by the stage. The wedge is the section above's ground (`vm.seamAbove`).
+  const B = P.blob
+  const bleed = `calc(-1 * ${s.surplus})`
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink }}>
+      <div aria-hidden style={{ position: 'absolute', top: 0, bottom: 0, left: bleed, right: bleed, overflow: 'hidden', pointerEvents: 'none' }}>
+        <PaperbackArt name="blobIndigo" style={{ position: 'absolute', left: u(B[0]), bottom: u(B[1]), width: u(B[2]), height: u(B[2]), opacity: 0.55 }} />
+      </div>
+      {!!s.seamAbove && (
+        <PaperbackWedge fill={s.seamAbove} deep="right" style={{
+          position: 'absolute', left: bleed, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
+        }} />
+      )}
+      <div style={col(u(P.gap), { position: 'relative', alignItems: 'stretch', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` })}>
+        {head}
+        {filters}
+        {list}
+        {pager}
+        {status}
+      </div>
+    </div>
+  )
+}
+
 // v0 — Repertoire layout 1 · Two-column dense (§10.2 reference design)
 //
 // The reference frames stand the section on cream under a torn beige edge: a
@@ -19965,6 +20206,30 @@ function Repertoire({ s }) {
     const chipKeys = (f, i) => pressable(f.label, s.live ? () => { setChip(i); setPage(0) } : undefined,
       { 'aria-pressed': i === active })
     const status = songStatus(s, filtered.length, active, pg, pages)
+
+    // Paperback's layout 2 (plans/paperback/layout-2.md, section 5; 208:63920 · 208:8694 · 208:12702) is a block of its own, handed the
+    // seam: ten a page in two columns down each column at every width (390 too), the pager the held window layout 1's own trees draw
+    // (four numbers, `1 2 3 … 20`), and each row told whether it is the artist's first song (`top`), the frame's yellow row and its tag.
+    if (s.paperback) {
+      const columnsOf = (p) => {
+        const list = filtered.slice(p * perPage, (p + 1) * perPage)
+        const split = Math.ceil(list.length / 2)
+        return [list.slice(0, split), list.slice(split)]
+          .map((cs, ci) => cs.map((t, i) => ({ ...t, n: p * perPage + ci * split + i + 1, top: t === s.songs[0] })))
+      }
+      const held = pageWindow(pages, pg, false, 4, true)
+      const g = {
+        title, q, active, count: filtered.length, columns: columnsOf(pg), shown, labels: held.labels, at: held.at, pg,
+        // Every page's columns of the filtered list, which the published pager is held under (`heldPages`).
+        sheets: s.live && pages > 1 ? Array.from({ length: pages }, (_, p) => columnsOf(p)) : null,
+        noSongs: s.songs.length === 0,
+        onQuery: (v) => { setQ(v); setPage(0) },
+        chipRow: chipGroup, chipKeys, status,
+        onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
+        onStep: s.live ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir))) : undefined,
+      }
+      return <PaperbackRepertoire2 s={s} g={g} />
+    }
 
     // Lime — the same component in Lime's mode (964:64589 at 1440, 986:11857 at
     // 768, 986:11876 at 390), placed after the seam as layout 1's block is:

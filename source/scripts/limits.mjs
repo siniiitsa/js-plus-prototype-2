@@ -228,7 +228,7 @@ const HEADS = new Set(['heading', 'statement'])
 // take their artwork in the page (photos.js imports images), filled in later.
 function seedRows(cat, f, themeName, design) {
   switch (f.type) {
-    case 'songs': return D.SONGS
+    case 'songs': return D.songSeed(themeName, design)
     // A design that draws Sold out (`sellsOut`: layout 1 of Backline, Paperback, Headliner and Lattice) is probed with row 0 ticked: its
     // stamp or pill, wider than a Tickets button, leaves the narrowest venue column. The tick is stored, since the sample's own default
     // drops once the probe rewrites its venue.

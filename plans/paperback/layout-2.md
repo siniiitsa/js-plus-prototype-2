@@ -126,7 +126,7 @@ pictures, to be re-measured.
 | 2 | `bio` | `208:63621` | 1440 × 856 | `208:8413` | 768 × 1229 | `208:12450` | 390 × 918 | **White.** A large **tilted photograph** in a white keyline card (the page's one soft shadow, 0/12 r28); right: a curved arrow doodle, a pink sparkle, **`One DJ, three kinds of night.`**, **three tilted numbered cards** (cyan / blush / yellow, an ink number disc, `Weddings` / `Clubs` / `Private`, a line at the foot, 0/4 ink offset), a pink **`See pricing ↗`**, a vinyl doodle · *placeholder*: Lime's bio L2 *Feature card* (prose, tag chips, credit line, Book Now, portrait card) — **none of its copy is in the frame** | done 2026-12-14 |
 | 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | done 2026-12-14 |
 | 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | done 2026-12-15 |
-| 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | |
+| 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | done 2026-12-15 |
 | 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | |
 | 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | |
 | 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | |
@@ -944,6 +944,56 @@ modes, screenshots). Corrections and additions to the planning row:
 - **Open question 1**: the six `Device = Mobile` nodes in the desktop video are the text wrappers of the stage's title, the list's heading
   and the four row titles; the drawn sizes are their own (28 / 28 / 20), so nothing leaks into what is drawn.
 
+#### Section 5 — the repertoire (2026-12-15)
+
+**Verdict: an own tree, `PaperbackRepertoire2`**, on `s.v1 && s.paperback`, standing in `Repertoire`'s layout-2 seam after its
+computations (`active`, `filtered`, `pages`, `pg`, `shown`, `columns`, `labels` / `at`, `songGroup`, `pressable`, `songStatus`) and
+before Lime's block, which it takes in `g` as layout 1's trees do. Nothing of Lime's layout-2 *Song cards* block is drawn (its sheet, its
+rings, its `Pager` arm); the search, the chips, the pager and their keyboard are the seam's. A `PAPER2_STAGES` entry; the root is the
+stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context`, `get_variable_defs`, one `use_figma` walk of strokes, effects, rotations,
+opacity, clipping, modes and fonts, screenshots). Corrections and additions to the planning row:
+- **The band** is pink `sem/inactive/bg` `#F8158F` (Scheme 5) at all three widths, its ink `scheme/5/text2` `#0B0B0B`. The wedge is the
+  white vector (`208:64080` · `208:8854` · `208:12836`), 56 / 31 / 19 at (0, −1), **deep on the right**, in `vm.seamAbove`. Heights
+  **904.05 / 859.99 / 654**; the content is inset 96 / 75.5 / 58 above and below, 49 / 25.5 / 24 a side.
+- **The blob** is `blobIndigo` (`#4A3FA3`) **at 55 %**, a 360 / 303.59 / 252 box at (−100.8, 742.9) / (−53.75, 745.56) / (−57.3, 545.88),
+  running 198.9 / 189.2 / 143.9 past the block's foot. **The block clips it** (`overflow-clip` on its own fill layer at 1440 and 390; the
+  768 frame's bounds): the gallery's frame draws its own fragment, so this section draws its part clipped at its foot. Past 1440 it
+  keeps to the band's left edge (the bleed layer's), sized by the stage.
+- **390 is two columns of five**, not one: 161.55 wide, 15.4 apart, the titles wrapping (`Crazy in / Love`); the planning row's
+  "one column" is wrong. 390 draws **no `+`, no pill and no `240 songs` line**; its row 1 is still yellow and tilted.
+- **The head** (1440 and 768 one row, 390 the heading alone): `Repertoire` (Bricolage ExtraBold 52 / 44 / 36, lh 0.98 / 0.976 / 0.991,
+  −0.035em), then 12 / 10.1 / 8.4, the yellow sparkle (`#FFD24A` on an ink stroke, 44 / 17.99 / 16, CSS +12°, centred on the row), and
+  on the right, centred on the row, `240 songs · requests welcome` (Figtree Bold 13 / 10, lh 1.2 / 1.318). **The heading's underline is
+  stroked in the band's own pink** (4 / 3.5 / 3, `#F8158F` on `#F8158F`): invisible, so not drawn.
+- **The chips and the search**: 1440 and 768 one row, the chips left and the search right (429.44 / 229.46 wide); 390 the chips, 7, then
+  the search across. A chip is Figtree Bold 13, lh 1.1, 26.3 / 25.77 / 24.69 tall, padded 12 / 11.67 / 10.4 a side, 8 / 6.77 / 6 apart,
+  **the lit one yellow `scheme/9/bg`, the others white, no keyline**. The search is white, a 2 px ink keyline, round, min 46 / 39.22 /
+  34 tall, padded 18 / 15.2 / 12.6, 10 / 8.43 / 7 between a `⌕` (`#6B6B6B`, a glyph no loaded face holds: drawn) and the hint
+  `Search songs or artists…` (Figtree SemiBold 15 / 13 / 12, `#6B6B6B` at 80 %, the seam's literal word for word).
+- **The list**: two columns, 22 / 18.53 / 15.4 apart, rows 13.61 / 11.77 / 9.8 apart, with 5 / 4.22 / 3.5 of room right and below for
+  the shadows; **the page runs down each column** (1–5 left, 6–10 right: the seam's split). A row is a white card, a 3 / 2 / 2 px ink
+  keyline, radius 24 / 20 / 16, a hard 5 / 4.22 / 3.5 ink offset, min 90 / 97.08 / 64 tall, padded 18 / 15.2 / 12.6 a side, 14 / 11.77 /
+  9.8 between: the number disc, the text column, the pill and the `+`.
+  - **The number disc**, 46 / 39.22 / 32, a 2 px ink keyline, the numeral Bricolage ExtraBold 18 / 15 / 13 (lh 1), **its colour and
+    turn by the row's number**: 1 pink with a white numeral (−6°), then a cycle of four: blush `scheme/2/box2` (+5°), yellow `scheme/9/bg`
+    (−3°), lilac `#C9BDF2` (`color/extra/3`, no scheme key: a named literal; +4°), cyan `scheme/2/box3` (−6°), from 2 on (2, 6, 10 blush).
+  - **The text column**: the title (Bricolage ExtraBold 22 / 19 / 15, lh 1.08 / 1.053 / 1.109, −0.01em, wrapping) over the artist (Figtree
+    SemiBold 14 / 12 / 10 at 80 %), 6 / 5.88 / 6 apart.
+  - **The `+` disc**, 34 / 28.44, a 2 px ink keyline, `+` Figtree Bold 18 / 15 (Figtree's own glyph); yellow, white on row 1.
+  - **Row 1** is yellow (`scheme/9/bg`) and **turned +0.5°** (CSS), the same keyline and offset, and at 1440 and 768 carries
+    `★ Most requested` / `★ Top`: an ink pill (padded 6 / 11 and 5.1 / 9.3, 120 / 47.07 wide), `#FAED8F` Figtree Bold 11 / 10, CSS −4°,
+    before the `+`. `★` is a glyph no loaded face holds: drawn.
+- **The pager**: seven equal pills across (183.14 / 95.2 / 42.86, 10 / 8.43 / 7 apart), 46 / 39.22 / 32.19 tall, a 2 px ink keyline,
+  Figtree Bold 15 / 13 / 11: the arrows ink with a white `←` / `→` (no glyph in Figtree's subset: drawn), the current page yellow, the
+  rest white; **no offset**. The frame's `1 2 3 … 20` is fiction (twelve seeded songs make two pages).
+- **The frame's songs** are the seeded list's first eight, then `Don't Stop Me Now` and `Get Lucky / Daft Punk` (the seed has
+  `September` ninth and no `Get Lucky`), and its chips `Wedding · Festival · Club` with no `All` (the seed's tags give `All · Weddings ·
+  Pubs · Birthdays`). Both are the section call's.
+- **Art**: the sparkle and the blob; no squiggle, no tape. **Photography**: none.
+- **Open question 1**: the one explicit mode on the desktop master is the heading's wrapper (`Heading 3`); its drawn size is its own 52.
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -1192,6 +1242,40 @@ What the next sections reuse, beside sections 1's to 3's:
   74cd8d9: 6 of 1470 renders differ on the canvas and 6 of 1470 live, theme 6's video at `arch=0` (the fold) and `arch=1` at the three
   widths alone. `npm run build` clean.
 
+### Settled in section 5 — the repertoire
+
+What the next sections reuse, beside sections 1's to 4's:
+- **A layout-2 tree can stand inside the seam's own design branch**: `PaperbackRepertoire2` is dispatched in `Repertoire`'s `if (s.v1)`,
+  after `status` and before Lime's block, handed `g` the way layout 1's trees are. The seam's `filtered` holds the song objects
+  themselves, so `t === s.songs[0]` names the artist's first song wherever a filter or a page draws it.
+- **A repeater's seed can be a design's own without new columns**: `songSeed(themeName, design)` (`SONGS_PAPERBACK2`), read by
+  `sectionVm`, `fieldSeed`, `EditPanel`'s seed switch and `limits.mjs` (`videoSeed`'s four readers).
+- **A heading seeded where other layouts derive it**: `REP2_PAPERBACK.heading` in `sectionVm` **and** `fieldSeed`, and the derived value
+  moves to keys of its own (`vm.repCounts[n]`, the cased count for every match count, so the live count needs no new seam state).
+- **A line kept on its neighbour's row, so its cap is measured there**: the heading `flex: none` with `maxWidth` the row less the
+  sparkle, the count `flex: 1 1 0` set right and wrapping. With `flexWrap` the note dropped under the heading and measured 144.
+- **A tag in a row takes a share of it, not what it likes**: `pillMax`, half the text room the disc and the `+` leave, with an
+  ellipsis inside, so the title keeps its half and both caps are measured against it (Backline's and Midcentury's 60 % rule, here 50 %).
+- **A pager of fixed slots**: `calc((100% - 6 * gap) / 7)`, the frame's seven `flex: 1` pills; the held window never passes five labels.
+- **A doodle that runs into the next section** stands in a bleed layer with no `containerType` (so `u()` still reads the stage),
+  `overflow: hidden`, clipped at the section's foot; the next section's frame draws its own piece.
+- **`limits.mjs --extra-lines=songs.title`** where the rows hold two lines without growing (1440, 768) and 390 wraps by design.
+- **Proofs (2026-12-15, uncommitted):** the harness at 1440 / 768 / 390 lands each part within about 1 frame px of the frame (heights
+  904.2 / 859.6 / 655.2 against 904.05 / 859.99 / 654); live, a chip filters (Club: 7, Valerie's yellow row gone) and the count follows,
+  `queen` finds 2, `zzzz` prints *No songs match that.*, page 2 and back, Enter and Space on the chips and the pager, Tab walks the chips,
+  the search and the pager, each ringed in ink (the search by `.hv-search`); the wedge is the neighbour's ground (white with none named,
+  the media's lilac under `&above=media:1`, none under another pink section); 0, 1, 5, 10 and 60 songs, every field at its cap at once and
+  every label emptied, canvas and live at three widths: no sideways overflow, no page error; the published tab at 1920 / 1440 / 768 / 390
+  (the band and wedge across the window, the blob at its left edge, no sideways scroll; a chip, the search and page 2, the section held at
+  904.3 on page 2). `reach.mjs 6`: section 4's rows plus `countNote` and `mostLabel` at layout 2 (4/6: 390 draws neither), and the same
+  on all ten templates with `ONLY=repertoire.`. `limits.mjs repertoire --themes=6 --designs=1 --extra-lines=songs.title`, `--check` 0
+  failing, `--seeds` 0 over. `inline-probe --cat repertoire --width 1440,768 --check`: PASS (23 slots hit a width: the heading, the note,
+  the tag, ten titles and ten artists; 4 paged, 33 off, 0 dead click; the 29 unhit are the numbers, `12 songs`, its dot, the chips, the
+  hint and the `+`). `focus-probe --prime`: 48 controls a width, the heading, the note and the tag each boxing its own copy (read by
+  their coordinates), a song's cell no box (by design). `photo-probe` `--check`, `--blank`, `--drop`: PASS (no slot). The two-server digest against
+  2c42f1a: 3 of 1470 renders differ on the canvas and 3 of 1470 live, theme 6's repertoire at `arch=1` at the three widths alone.
+  `npm run build` clean.
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -1262,5 +1346,23 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 8. **An emptied list keeps its head and rule** and says *No videos yet.* on the canvas (the shared tree's message); with one video live
    the list is empty under its rule.
 
+
+**Section 5 (the repertoire)**: section call 5 was the user's (four answers, all as recommended). What it decided on its own:
+1. **390 draws two columns of five** (the frame's), not the planning row's one column; ten a page at every width.
+2. **The count line stays on the heading's row** and wraps there, set right, rather than drop under the heading: `countNote` measures 91
+   (161 at 1440), a long cap for a note, since the row beside the heading is long.
+3. **The first song's tag takes at most half the row's text room** and ellipsises past it, so a long tag never crushes the title
+   (`mostLabel` 17). At 768 it prints the field's words (`Most requested`) where the frame's tag says `★ Top`, so the 768 title column is
+   about 40 px narrower than the frame's.
+4. **The pink disc marks the first song, not the first row**: a filter that hides the first song numbers its rows from 1 with the cycle's
+   cyan, and page 2 continues the cycle (11 yellow, 12 lilac).
+5. **The pager's slots keep the frame's width**: two pages draw four slots from the left, where the frame's twenty fill the row.
+6. **The search hint is the shared placeholder at .45**, where the frame's `#6B6B6B` at 80 % is about .49 of the ink (the rule Headliner's,
+   Backline's and Midcentury's searches keep); the `⌕` is the frame's grey at full strength.
+7. **A heading at its cap in wide letters wraps at 390** and the sparkle then stands at the right of the heading's box, not after its
+   last word (prose at the cap, 18, stays on one line).
+8. **The blob is clipped at the band's foot**; its continuation is the gallery's to draw (section 6).
+9. **Midcentury's layout 2 has no `songs.length` ledger row** (`inline-probe --theme Midcentury --layout 2 --cat repertoire` reads it
+   UNLEDGERED; so does `2c42f1a`): that placeholder layout is unproved, and its row is for whoever fits it, not this pass.
 
 ## Inherited and used

@@ -50,6 +50,8 @@ const PROBES = [
   // Paperback's layout-2 media list head (plans/paperback/layout-2.md, section 3): its script, its heading and the counter's second word.
   ...['listLabel', 'listHeading', 'totalLabel'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['eyebrow', 'ringText'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-2 repertoire: the words after the count beside its heading and the first song's tag (plans/paperback/layout-2.md, section 5).
+  ...['countNote', 'mostLabel'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Paperback's layout-1 gallery kicker and credit, the map's two scripts and the sold-out word, pricing's script and the badge's ring (QA round 1, session 5: JP-221 / 222 / 224 / 233 / 236).
   ...['kicker', 'railLabel'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Lattice's layout-1 caption on the photo its gallery opens on (QA session 2: JP-246).

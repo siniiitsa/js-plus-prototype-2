@@ -50,13 +50,13 @@ import {
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
   MEDIA_CHIP_LABEL, GALLERY_RAIL_LABEL, TIER_KEYS, tiersSeed, priceUnitSeed, quotesSeed, defSeed, HEADINGS_HEADLINER, HEADINGS_MIDCENTURY, HERO_NUMERAL_HEADLINER, TAGLINE_HEADLINER,
   CITIES, PINS, EXAMPLE_PAGE,
-  NOW_PLAYING, TRACK_AUDIO, SONGS, REP_ALL,
+  NOW_PLAYING, TRACK_AUDIO, songSeed, REP_ALL,
   gigsSeed, gigSoldOut, sellsOut, MAP_BACKLINE, mapDotSeed, MAP_TRAVEL_TIME, MAP_FEE, directionsUrl, GALLERY_SOURCES, GALLERY_KICKER, GALLERY_BACK_LABEL, eyebrowOf, eyebrowNo,
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, REP2_PAPERBACK, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio', 'media', 'video'])
+const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1909,7 +1909,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // absent key, so only an absent key falls back and no null sentinel is needed.
   // A row with nothing in it is dropped first (`blankRow()`, the JP-051 sweep),
   // or it would be an empty clickable row the heading's count claims as a song.
-  const songList = (Array.isArray(c.songs) ? c.songs : SONGS).filter((t) => !blankRow(t, SONG_KEYS))
+  // Paperback's layout 2 seeds its own twelve (`songSeed`, SONGS_PAPERBACK2: the frame's ten and its three tags).
+  const songList = (Array.isArray(c.songs) ? c.songs : songSeed(T.name, d)).filter((t) => !blankRow(t, SONG_KEYS))
   vm.songs = songList.map((t, i) => ({
     n: i + 1,
     title: String((t && t.title) ?? '').trim(),
@@ -1932,7 +1933,17 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The heading counts the list unless the artist has written their own, so it
   // cannot go on claiming 240 songs over a list of twelve. EditPanel resolves
   // the same fallback, or the panel and the canvas would disagree.
-  if (cat === 'repertoire' && c.heading === undefined) {
+  // Paperback's layout 2 heads the list with the frame's `Repertoire` (REP2_PAPERBACK; fieldSeed mirrors it) and prints the count beside it
+  // instead (section call 5 (1)): `vm.repCounts`, the same cased strings indexed by the match count, and `vm.repNote`, the words after its
+  // dot, uncased, '' (dropped with the dot) when emptied. `vm.repMost` is the first song's tag (section call 5 (3)), the same shape.
+  const rep2 = cat === 'repertoire' && T.name === 'Paperback' && d === 1
+  if (rep2) {
+    vm.repCounts = Array.from({ length: vm.songs.length + 1 }, (_, n) => cased(`${n} ${repCountWord(T.name, d)}`))
+    vm.repNote = String(cv('countNote', REP2_PAPERBACK.countNote)).trim()
+    vm.repMost = String(cv('mostLabel', REP2_PAPERBACK.mostLabel)).trim()
+    if (c.heading === undefined) vm.title = cased(REP2_PAPERBACK.heading)
+  }
+  if (cat === 'repertoire' && c.heading === undefined && !rep2) {
     vm.title = cased(`${vm.songs.length} ${repCountWord(T.name, d)}`)
     // The live page counts the list the chip and the search leave, so the cased
     // heading for every possible match count is sent as data, indexed by the
@@ -2007,7 +2018,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // at 1000 px, and a smaller size sets wider on Bricolage's optical axis (measured on long words: 1.061 at the desktop's pinned 56, up to
   // 1.13 at 12 px at 768 and 390, where the axis follows the size), so a long word shrinks into its box instead of breaking. The table
   // has no `…`, which the clamp sets after a heading's last word: it counts 0.6 em, and Bricolage sets it at 0.757 (0.722 tracked).
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media') && d === 1) {
+  // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it.
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire') && d === 1) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -7676,7 +7688,7 @@ function repeaterRows(sec, k, themeName) {
   if (Array.isArray(sec.c[k])) return sec.c[k]
   const design = inlineDesign(sec, themeName)
   switch (k) {
-    case 'songs': return SONGS
+    case 'songs': return songSeed(themeName, design)
     case 'tracks': {
       // The seed is TRACKS dressed in the Retro artwork and the demo audio. The
       // first keystroke materialises this whole array into `c.tracks`, photographs
