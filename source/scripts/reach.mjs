@@ -56,6 +56,10 @@ const PROBES = [
   ...['kicker', 'railLabel'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Lattice's layout-1 caption on the photo its gallery opens on (QA session 2: JP-246).
   { name: 'gallery.openCaption', cats: ['gallery'], param: 'cj', value: { openCaption: 'ZZ' } },
+  // Paperback's layout-2 gallery: the large photo's tag, the label that opens every photo, and the YouTube link its play disc
+  // reads (plans/paperback/layout-2.md, section 6).
+  ...['featureTag', 'viewLabel'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'gallery.youtube', cats: ['gallery'], param: 'cj', value: { youtube: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' } },
   ...['eyebrow', 'turfLabel', 'soldLabel'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['eyebrow', 'badgeRing'].map((k) => ({ name: `pricing.${k}`, cats: ['pricing'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Paperback's layout-1 calendar notes and the testimonials disc's ring words (QA round 1, session 6: JP-225 / 226).

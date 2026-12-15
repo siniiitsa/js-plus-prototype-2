@@ -23288,6 +23288,264 @@ function MidcenturyRepertoire({ s, g }) {
   )
 }
 
+// Paperback's layout-2 gallery (plans/paperback/layout-2.md, section 6; 208:64082 · 208:8856 · 208:12838): white, under the section above's
+// wedge (`vm.seamAbove`, deep on the left) with the foot of the repertoire's blob in it (`vm.blobAbove`), then at 1440 and 768 two columns,
+// the frame's own widths: the large photo (an ink keyline, the indigo tag, the play disc while a YouTube link is set), stretched to the
+// right column, which is the head (`MTV`, the heading, `View list ✕`) over a 2 × 2 grid of tiles; at 390 the large photo, then the heading
+// and `Gallery ✕` on one row, no tiles. Frame px per width; `u(v)` turns one into `cqw` of the stage.
+const PAPER2_GALLERY = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [772.86, 545.14],
+    card: { k: 3, r: 28 }, tag: { at: 10, px: 8, py: 4, h: 26, size: 11, lh: 1.2 }, disc: { d: 84, k: 3, drop: 4, play: 30 },
+    side: 12, head: { kicker: [13, 1.2], gap: 6, h2: [44, 0.98], label: [13, 1.2], labelGap: 8.6, labelW: 65.55 },
+    tiles: { colGap: 12, rowGap: 12.14, h: 263, k: 3, r: 28 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, colGap: 16, cols: [411, 289],
+    card: { k: 3, r: 24 }, tag: { at: 8.59, px: 6.9, py: 3.4, h: 24.8, size: 9, lh: 1.267 }, disc: { d: 72, k: 3, drop: 4, play: 26 },
+    side: 10.3, head: { kicker: [11, 1.222], gap: 6, h2: [38, 0.975], label: [11, 1.222], labelGap: 8.6, labelW: 56.39 },
+    tiles: { colGap: 10.3, rowGap: 10.24, h: 151, k: 3, r: 24 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, gap: 16.8, cardH: 285.59,
+    card: { k: 3, r: 20 }, tag: { at: 7, px: 5.6, py: 3, h: 24, size: 9, lh: 1.267 }, disc: { d: 59, k: 3, drop: 4, play: 21 },
+    head: { h2: [20, 0.98], label: [10, 1.26], labelGap: 10, labelW: 46 },
+  },
+}
+// The play disc's centre, as a share of the photo's height: 46 % at all three widths (280.1 / 609, 188.6 / 410, 128.6 / 279.59).
+const PB2_GALLERY_DISC_AT = 0.46
+function PaperbackGallery2({ s, g }) {
+  const { pick, setPick, src, setSrc } = g
+  // The full-screen viewer `View list` opens (section call 6): the slot it shows, -1 shut. Live only; this block's own state.
+  const [view, setView] = useState(-1)
+  const dev = paper2Dev(s)
+  const P = PAPER2_GALLERY[dev]
+  const T = P.tag
+  const D = P.disc
+  const H = P.head
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const pink = O[5].bg
+  const indigo = O[3].bg
+  const disp = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, u(size)) })
+  const body = (size, lh) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh })
+  // Live, the disc, the label and the tiles are tab stops with the ink `.hv-focus` ring (the root's colour), section 5's ring.
+  const press = (go, label) => ({
+    role: 'button', tabIndex: 0, 'aria-label': label, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+
+  // The large photo is slot 0 at rest and a visitor's pick live (the seam's `pick`: a tile moves into it, a second click hands it back);
+  // the tiles are slots 1–4, fixed. The YouTube link plays in the photo's seat (the seam's `src`, 1) where the page can embed, else the
+  // disc links out to it (the video's rule).
+  const active = s.live && pick >= 0 ? pick : 0
+  const reel = s.gallerySources[1]
+  const embeds = !!reel.embed && s.videoEmbeds
+  const playing = s.live && src === 1 && embeds
+  const filled = [0, 1, 2, 3, 4, 5, 6].filter((i) => s.images[i])
+
+  // A photograph in a keyline: the ink (a visitor's pick: pink) ground, padded by the keyline, round the picture clipped inside it.
+  const framed = (k, r, ground, inner, extra) => (
+    <div style={{ position: 'relative', boxSizing: 'border-box', borderRadius: u(r), background: ground, minWidth: 0, ...extra }}>
+      <div style={{ position: 'absolute', inset: u(k), borderRadius: u(r - k), overflow: 'hidden', background: PAPER_WHITE }}>{inner}</div>
+    </div>
+  )
+
+  // The large photo: the tag in its corner, the disc at 46 % of its height while a YouTube link is set; playing, the player in its place.
+  // The tag takes at most half the photo's width, wrapping past it (its cap is measured there).
+  const C = P.card
+  const tag = !playing && s.galTag ? (
+    <span style={{
+      position: 'absolute', left: u(T.at), top: u(T.at), maxWidth: `calc(50% - ${u(T.at)})`, boxSizing: 'border-box',
+      display: 'inline-flex', alignItems: 'center', minHeight: u(T.h), padding: `${u(T.py)} ${u(T.px)}`, background: indigo, color: PAPER_WHITE,
+      ...body(T.size, T.lh), overflowWrap: 'anywhere',
+    }}>{s.galTag}</span>
+  ) : null
+  const discAct = !s.live || !reel.url ? null
+    : embeds ? { as: 'span', props: press(() => setSrc(1), 'Play the video') }
+    : { as: 'a', props: { ...extLink(s, reel.url), 'aria-label': 'Watch the video on YouTube' } }
+  const DiscTag = discAct?.as ?? 'span'
+  const disc = !playing && reel.url ? (
+    <DiscTag {...discAct?.props} style={{
+      position: 'absolute', left: '50%', top: `${PB2_GALLERY_DISC_AT * 100}%`, transform: 'translate(-50%, -50%)', ...row('0px', { justifyContent: 'center' }),
+      boxSizing: 'border-box', width: u(D.d), height: u(D.d), borderRadius: '50%', background: indigo, cursor: discAct ? 'pointer' : undefined,
+      boxShadow: `inset 0 0 0 ${u(D.k)} ${ink}, ${paperOffset(0, u(D.drop), ink)}`,
+    }}>
+      {/* the frames' `▶︎`: a triangle 0.66 x 0.77 of the glyph's size, nudged 0.05 right of the disc's centre (the video's) */}
+      <svg viewBox="0 0 12 14" preserveAspectRatio="none" aria-hidden style={{
+        display: 'block', width: u(0.66 * D.play), height: u(0.77 * D.play), marginLeft: u(0.05 * D.play), overflow: 'visible',
+      }}><path d="M1 1L11 7L1 13V1Z" fill={PAPER_WHITE} /></svg>
+    </DiscTag>
+  ) : null
+  const feature = framed(C.k, C.r, ink, (
+    <>
+      {playing ? (
+        <iframe
+          key={reel.embed} src={reel.embed} title="YouTube video player"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, display: 'block' }}
+        />
+      ) : (
+        <Photo s={s} slot={`images:${active}`} src={s.images[active]} initialsSize={dev === 'mobile' ? 40 : 56} ink={ink} style={{ objectPosition: s.imagesPos[active] }} />
+      )}
+      {tag}
+      {disc}
+    </>
+  ), dev === 'mobile' ? { height: u(P.cardH) } : { height: '100%' })
+
+  // The label that opens every photo (section call 6): its words, then the frames' `✕`, a glyph no loaded face holds, drawn. Live, it opens
+  // the viewer on the large photo's slot (else the first photo); with no photo at all it is a picture. It takes at most a third of its
+  // row, wrapping past it, so the heading keeps the rest (its cap is measured there).
+  const openAt = s.images[active] ? active : filled[0]
+  const label = (
+    <span {...(s.live && filled.length ? press(() => setView(openAt), 'View every photo') : null)} style={{
+      ...row('0.34em', { flex: 'none', alignSelf: dev === 'mobile' ? 'center' : 'flex-start' }), ...body(H.label[0], H.label[1]), color: ink,
+      maxWidth: '33.33%', cursor: s.live && filled.length ? 'pointer' : undefined,
+    }}>
+      <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.galView[dev === 'mobile' ? 1 : 0]}</span>
+      {/* the frames' `✕`, read off the 1440 render: a thin cross the caps' height, 0.77em square, 0.085em under the line's middle */}
+      <svg aria-hidden viewBox="0 0 10 10" style={{ display: 'block', flex: 'none', width: '0.77em', height: '0.77em', overflow: 'visible', position: 'relative', top: '0.085em' }}>
+        <path d="M0.6 0.6L9.4 9.4M9.4 0.6L0.6 9.4" stroke={ink} strokeWidth="1.1" />
+      </svg>
+    </span>
+  )
+  // The heading, fitted to its widest word against the room the label leaves it (`titleWordEms`, the seed's label width).
+  const free = (dev === 'mobile' ? P.fw - 2 * P.padX : P.cols[1]) - H.labelW - H.labelGap
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, ...disp(H.h2[0], H.h2[1]), color: ink, minWidth: 0, overflowWrap: 'anywhere',
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(free)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+
+  // The tiles (1440, 768): slots 1–4 in a 2 × 2 grid, each in the large photo's keyline; a visitor's pick is the pink one.
+  const W = P.tiles
+  const tiles = W && (
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', columnGap: u(W.colGap), rowGap: u(W.rowGap) }}>
+      {[1, 2, 3, 4].map((at) => {
+        const on = s.live && pick === at
+        const go = () => { setSrc(0); setPick(on ? -1 : at) }
+        return (
+          <div key={at} {...(s.live ? press(go, on ? 'Show the first photo again' : `Show photo ${at + 1} large`) : null)} style={{ cursor: s.live ? 'pointer' : undefined, minWidth: 0, borderRadius: u(W.r) }}>
+            {framed(W.k, W.r, on ? pink : ink, (
+              <Photo s={s} slot={`images:${at}`} src={s.images[at]} initialsSize={dev === 'desktop' ? 32 : 20} ink={ink} style={{ objectPosition: s.imagesPos[at] }} />
+            ), { height: u(W.h) })}
+          </div>
+        )
+      })}
+    </div>
+  )
+
+  // The viewer: every photo full screen over the page (layout 3's recipe: focus and scroll lock off a callback ref, Escape, the arrows),
+  // in Paperback's ink, pink and white. A sibling of the stage, never inside it: a `containerType` box is no place for a fixed one.
+  const shown = view >= 0 && s.images[view] ? view : -1
+  const at = filled.indexOf(shown)
+  const step = (d) => setView(filled[(at + d + filled.length) % filled.length])
+  const mob = dev === 'mobile'
+  const ctl = (name, act, Icon, pos) => (
+    <button type="button" aria-label={name} onClick={(e) => { e.stopPropagation(); act() }} style={{
+      position: 'absolute', ...pos, width: mob ? 44 : 52, height: mob ? 44 : 52, borderRadius: '999px', border: 0, padding: 0, cursor: 'pointer',
+      background: pink, color: PAPER_WHITE, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    }}><Icon size={mob ? 20 : 24} strokeWidth={2.5} /></button>
+  )
+  const viewer = s.live && shown >= 0 && (
+    <div
+      role="dialog" aria-modal="true" aria-label={s.title || 'Gallery'} tabIndex={-1}
+      ref={(el) => {
+        if (!el) return
+        if (!el.contains(el.ownerDocument.activeElement)) el.focus()
+        const html = el.ownerDocument.documentElement
+        const bodyEl = el.ownerDocument.body
+        const was = [html.style.overflow, html.style.scrollbarGutter, bodyEl.style.overflow]
+        html.style.overflow = 'hidden'
+        html.style.scrollbarGutter = 'stable'
+        bodyEl.style.overflow = 'hidden'
+        return () => {
+          html.style.overflow = was[0]
+          html.style.scrollbarGutter = was[1]
+          bodyEl.style.overflow = was[2]
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); setView(-1) }
+        else if (e.key === 'ArrowLeft' && filled.length > 1) step(-1)
+        else if (e.key === 'ArrowRight' && filled.length > 1) step(1)
+      }}
+      onClick={() => setView(-1)}
+      style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(11, 11, 11, 0.94)', outline: 'none', overscrollBehavior: 'contain' }}
+    >
+      <div style={{ position: 'absolute', inset: mob ? '68px 12px 80px' : '76px 104px' }}>
+        <img src={s.images[shown]} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+      </div>
+      {ctl('Close', () => setView(-1), X, { top: mob ? 12 : 16, right: mob ? 12 : 16 })}
+      {filled.length > 1 && ctl('Previous photo', () => step(-1), ArrowLeft, mob ? { left: 16, bottom: 18 } : { left: 28, top: 'calc(50% - 26px)' })}
+      {filled.length > 1 && ctl('Next photo', () => step(1), ArrowRight, mob ? { right: 16, bottom: 18 } : { right: 28, top: 'calc(50% - 26px)' })}
+      {filled.length > 1 && (
+        <span style={{
+          position: 'absolute', left: '50%', bottom: mob ? 30 : 28, transform: 'translateX(-50%)', pointerEvents: 'none',
+          fontFamily: s.label, fontSize: '14px', fontWeight: 700, color: PAPER_WHITE,
+        }}>{at + 1} / {filled.length}</span>
+      )}
+    </div>
+  )
+
+  // The wedge in the section above's colour, and in it the foot of the repertoire's blob: section 5's own box, measured from this
+  // section's top (one blob across the seam). With the blob, the wedge is one layer as wide as the window, its ground the wedge's colour
+  // and the blob inside, cut to the slant by `clip-path` (its top points out of the box) and clipped at the top by `overflow`: a box's
+  // ground and its overflow clip land on whole pixels, so the row it shares with the repertoire is all one or all the other, the same
+  // colour either way. A wedge svg's antialiased top edge blended the two there, a pinker line through the blob.
+  const bleed = `calc(-1 * ${s.surplus})`
+  const wedgeH = PAPER2_WEDGE_H[dev]
+  const RB = PAPER2_REPERTOIRE[dev].blob
+  const seam = !s.seamAbove ? null : s.blobAbove ? (
+    <div aria-hidden style={{
+      position: 'absolute', left: bleed, right: bleed, top: u(-1), height: u(wedgeH), overflow: 'hidden', pointerEvents: 'none',
+      background: s.seamAbove, clipPath: 'polygon(0 -100%, 100% -100%, 100% 2.7273%, 0 100%)',
+    }}>
+      <PaperbackArt name="blobIndigo" style={{ position: 'absolute', left: u(RB[0]), top: u(1 - (RB[2] + RB[1])), width: u(RB[2]), height: u(RB[2]), opacity: 0.55 }} />
+    </div>
+  ) : (
+    <PaperbackWedge fill={s.seamAbove} deep="left" style={{
+      position: 'absolute', left: bleed, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(wedgeH), pointerEvents: 'none',
+    }} />
+  )
+
+  const inner = mob ? (
+    <div style={col(u(P.gap), { alignItems: 'stretch' })}>
+      {feature}
+      {(h2 || label) && <div style={row(u(H.labelGap), { justifyContent: 'space-between', alignItems: 'center' })}>{h2}{label}</div>}
+    </div>
+  ) : (
+    <div style={{ display: 'grid', gridTemplateColumns: `minmax(0, ${P.cols[0]}fr) minmax(0, ${P.cols[1]}fr)`, columnGap: u(P.colGap) }}>
+      {feature}
+      <div style={col(u(P.side), { alignItems: 'stretch', minWidth: 0 })}>
+        <div style={row(u(H.labelGap), { justifyContent: 'space-between', alignItems: 'flex-start' })}>
+          {(s.galKicker || h2) && (
+            <div style={col(u(H.gap), { alignItems: 'flex-start', flex: '1 1 0', minWidth: 0 })}>
+              {s.galKicker && <span style={{ ...body(H.kicker[0], H.kicker[1]), color: ink, overflowWrap: 'anywhere', maxWidth: '100%' }}>{s.galKicker}</span>}
+              {h2}
+            </div>
+          )}
+          {label}
+        </div>
+        {tiles}
+      </div>
+    </div>
+  )
+
+  return (
+    <>
+      <div style={{ position: 'relative', containerType: 'inline-size', color: ink }}>
+        {seam}
+        <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>{inner}</div>
+      </div>
+      {viewer}
+    </>
+  )
+}
+
 function Gallery({ s }) {
   // Hooks before the layout branch, the way Media takes them: `s.v0` is a prop
   // and not a hook's business, so the branch below cannot be the thing that
@@ -24359,6 +24617,10 @@ function Gallery({ s }) {
     const seats = 7
     const home = galActive(s)
     const active = s.live && pick >= 0 ? pick : home
+    // Paperback's layout-2 gallery is a block of its own (PaperbackGallery2, plans/paperback/layout-2.md, section 6), after the seam's hooks.
+    // It reads its own seats (the large photo slot 0 at rest, the tiles 1-4: `home` and `railSlot` are six tiles' rule) and keeps the seam's
+    // `pick` (a tile moves into the large seat, a second click hands it back, live only); `src` is its YouTube player's switch.
+    if (s.paperback) return <PaperbackGallery2 s={s} g={{ pick, setPick, src, setSrc }} />
 
     // The masonry, column by column, in the heights the frame draws. Their
     // sums are equal by construction (563 + two 10px gaps = 583), which is what

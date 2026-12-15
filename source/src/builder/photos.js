@@ -588,8 +588,11 @@ const SEEDS = {
     // its avatar disc the template's portrait (`avatars`, read by `defaultImage`'s avatar arm); its five rows' art the bio's (the stage
     // video's, so it keeps its picture when a visitor moves it into the list), then the hero, the viewer's, shot 1 and shot 2, the
     // frame's four thumbnails.
+    // The gallery (section 6): the large photo is the viewer's picture and the four tiles shots 1 to 4, the frame's; shots 6 and 7 make the
+    // section's seven (shot 5 is the media fan's fifth cover).
     layouts: { 1: {
       header: paperbackShot2, bio: paperbackShot2, form: paperbackHero, video: paperbackBio,
+      gallery: [paperbackViewer, paperbackShot1, paperbackShot2, paperbackShot3, paperbackShot4, paperbackShot6, paperbackShot7],
       avatars: { video: paperbackAvatar },
       rowArt: { media: [paperbackShot1, paperbackBio, paperbackHero, paperbackViewer, paperbackShot5],
         video: [paperbackBio, paperbackHero, paperbackViewer, paperbackShot1, paperbackShot2] },

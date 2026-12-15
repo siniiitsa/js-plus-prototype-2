@@ -127,7 +127,7 @@ pictures, to be re-measured.
 | 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | done 2026-12-14 |
 | 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | done 2026-12-15 |
 | 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | done 2026-12-15 |
-| 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | |
+| 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | done 2026-12-15 |
 | 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | |
 | 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | |
 | 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | |
@@ -350,6 +350,12 @@ session 0*, below).*
 - **Gallery (6): `View list ✕` / `Gallery ✕`.** JP-098 left it undrawn by design on the other templates.
   **Recommended:** drawn as the frame's label, linking to the gallery's source list (or inert on the canvas), `MTV` and
   `“Mood Swing”` the caption fields; the four tiles are the next four photos.
+  **Settled 2026-12-15 (user calls, all four as recommended):** (1) **`View list` opens every photo** full screen, live, on the large
+  photo's slot (← / → / ✕, Escape); a picture on the canvas; a phone visitor's only way to more than one photo. (2) **The phone draws the
+  frame's one photo**, no tiles. (3) **The tag is a field** (`featureTag`, seeded `Featured reel`, dropped when emptied) **and the disc plays
+  the gallery's YouTube link**, drawn only while one is set (`youtube` joins layout 2's panel); live, the video plays in the large photo's
+  place. (4) **One label field seeded per width** (`viewLabel`: `View list` at 1440 and 768, `Gallery` at 390; typed, the same words at
+  every width). `MTV` and `“Mood Swing”` are `kicker` and `heading`, seeded at Paperback's design 1.
 - **Pricing (7): one plan and two chips.** The frame shows one plan and two attribute chips, where the layout-2 seam's
   chip row picks the plan. **Recommended:** keep the seam's plan-picking row, dressed as the frame's chips, only when
   more than one tier is filled, and draw `↻ Per event` / `⚡ Custom brief` as the featured tier's tags; the trophy
@@ -994,6 +1000,52 @@ opacity, clipping, modes and fonts, screenshots). Corrections and additions to t
 - **Art**: the sparkle and the blob; no squiggle, no tape. **Photography**: none.
 - **Open question 1**: the one explicit mode on the desktop master is the heading's wrapper (`Heading 3`); its drawn size is its own 52.
 
+#### Section 6 — the gallery (2026-12-15)
+
+**Verdict: an own tree, `PaperbackGallery2`**, on `s.v1 && s.paperback`, dispatched in `Gallery`'s `if (s.v1)` before Lime's block (the
+hooks, `pick` and `src`, are `Gallery`'s head), handed `g`. Nothing of Lime's layout-2 *Feature photo* block is drawn (its masonry of six,
+its caption pill, its 768 head row). **Layout 2's seam has no arrows and no strip**: it owns `pick`, `home` (`galActive`, slot 3), `railSlot`
+(six seats counting on from `home`) and the tile click (a pick moves the hero and rings its tile, a second click hands the hero back). Its
+`home` and `railSlot` assume six tiles: on four seats they give slots 4, 5, 6, 0, so a four-photo list would draw three empty tiles and hide
+photos 2 and 3. **This tree computes its own**: the feature at rest is slot 0, the four tiles slots 1–4. A `PAPER2_STAGES` entry; the root is
+the stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context` at all three, one `use_figma` walk of fills, strokes, effects, opacity,
+masks, modes, fonts and absolute boxes, with the repertoire's blob beside it; screenshots). Corrections and additions to the planning row:
+- **The band** is white (Scheme 2) at all three widths. **No explicit mode anywhere in the three blocks** (open question 1: nothing to
+  read). Heights **807 / 570 / 438**: 96 / 77 / 58 above and below, 49 / 26 / 24 a side.
+- **The wedge** is the pink `#F8158F` vector (`208:64119` · `208:8893` · `208:12858`), 56 / 31 / 19 at (0, −1), **deep on the left**, in
+  `vm.seamAbove`. **The blob's piece shows only inside the wedge**: a second copy of the wedge is the mask (`isMask`; at 390 a `Mask group`)
+  over `blobIndigo` `#4A3FA3` at **55 %**, inside the `Icon`'s clip. **The two frames disagree about it**: the gallery's vector stands
+  (−44, −125) 270.05 × 280.32 at 1440 where section 5's blob, clipped at the repertoire's foot, would continue at (−43.33, −122.04); 768 draws
+  a smaller copy (220.26 × 228.63 at (−1.8, −88.29) against 227.73 × 236.39 at (−5.28, −81.43)); 390 (−17.77, −83) against (−17.06, −80.73).
+  Both halves stand on the screen together, so **this tree draws section 5's box** (`PAPER2_REPERTOIRE[dev].blob`, measured from the gallery's
+  top: its top 161.12 / 114.43 / 108.12 above it), in a bleed layer anchored as section 5's (the window's left edge past 1440), clipped to the
+  wedge's polygon: one blob across the seam, 2–3 px off the gallery frame's (7 at 768). It is drawn **only where the section above is the
+  layout-2 repertoire** (its owner), or where no caller names the neighbour (the frame's): `vm.seamAbove` is a colour alone, so a lilac wedge
+  under a moved media would otherwise carry a blob with no body. A second key beside it (`vm.blobAbove`).
+- **1440 and 768 are two columns**, the frame's `1.42fr / 1fr` (772.86 / 545.14 and 411 / 289), 24 / 16 apart; **the feature card stretches
+  to the right column's height** (615 / 416), so a wrapped heading grows the card too. **390 is one column**: the card (342 × 285.59), 16.8,
+  then one row.
+- **The feature card**: a 3 px ink keyline (inside), radius **28 / 24 / 20**, the photograph a centred cover of the inner box. **The
+  `Featured reel` tag**: indigo `scheme/3/bg` `#3B308F` (`s.onScheme[3].bg`), square, 10 / 8.59 / 7 in from the inner box's corner, padded
+  4 / 3.4 / 3 by 8 / 6.9 / 5.6, min 26 / 24.8 / 24 tall, Figtree Bold 11 / 9 / 9 white (lh 1.2 / 1.267 / 1.267). **The play disc**: indigo,
+  84 / 72 / 59, a 3 px ink keyline, a hard 0 / 4 ink drop at every width, a white `▶︎` (Inter 30 / 26 / 21: no loaded face holds it, drawn as
+  the media's and the video's are), **its centre at 46 % of the card's inner height** at all three widths (280.1 / 609, 188.6 / 410, 128.6 /
+  279.59), not 50 %: one rule that holds when the card stretches.
+- **The head** (1440, 768): `MTV` (Figtree Bold 13 / 11, lh 1.2 / 1.222, ink), 6, the heading `“Mood Swing”` (Bricolage ExtraBold 44 / 38,
+  lh 0.98 / 0.975, −0.035em; the quotes are typed in the frame's string); `View list ✕` on the right, top-aligned (Figtree Bold 13 / 11),
+  the two 8.6 apart at least: the 768 heading wraps to two lines in the 224 its column leaves (93.5 tall), 1440's stands on one (64.7).
+  **390**: `“Mood Swing”` (20, lh 0.98, one line) and `Gallery ✕` (Figtree Bold 10, lh 1.26), centred on one 19.59 row. `✕` is a glyph no
+  loaded face holds (Figtree's subset): drawn as a shape beside the words, so the node's text is the field's.
+- **The tiles** (1440, 768): a 2 × 2 grid, 12 / 10.3 apart (rows 263.14 / 150.94), under the head 12 / 10.3; each a 3 px ink keyline, radius
+  28 / 24, the photograph 257 / 145 tall (the tile 263 / 151), a centred cover. No offset, no ring, no turn. **390 draws none.**
+- **Photography** (session 0's matches; the narrow frames re-crop the same five, checked by eye): the feature is the viewer's picture, the
+  tiles shot-1, shot-2, shot-3, shot-4. So layout 2 seeds a list of its own (`SEEDS.Paperback.layouts[1].gallery`): the viewer, shot-1 to
+  shot-4, then two more to the section's seven.
+- **Seats this layout leaves**: of seven photos the page draws five at 1440 and 768 and one at 390, and the shared layout-2 caption's
+  name (`IDENTITY_CHARS.gallery.title`) is not printed. The section call decides what reaches the rest.
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -1276,6 +1328,63 @@ What the next sections reuse, beside sections 1's to 4's:
   2c42f1a: 3 of 1470 renders differ on the canvas and 3 of 1470 live, theme 6's repertoire at `arch=1` at the three widths alone.
   `npm run build` clean.
 
+### Settled in section 6 — the gallery
+
+Section call 6 (the user's, 2026-12-15, every answer as recommended): **`View list` opens every photo** live, full screen, on the large
+photo's slot (the canvas draws it as a picture; it is a phone visitor's only way to more than one photo); **the phone draws the frame's one
+photo**; **the tag is a field and the disc plays the gallery's YouTube link**, drawn only while one is set (so a seeded page shows the tag
+alone; live, the video plays in the large photo's place); **the label is one field seeded per width** (`View list` at 1440 and 768,
+`Gallery` at 390; once typed, the same words at every width). What the next sections reuse:
+- **A layout-2 tree in the seam's design branch that keeps its own seats**: `PaperbackGallery2` is dispatched in `Gallery`'s `if (s.v1)`
+  after `active`, handed `{ pick, setPick, src, setSrc }` and nothing of `home` / `railSlot` (six-tile seats). The large photo is slot 0 at
+  rest, a visitor's pick live (a tile moves in and turns pink; a second click hands it back); the tiles are slots 1–4, fixed.
+- **A second neighbour key beside `vm.seamAbove`**: `vm.blobAbove`, true where the section above is the layout-2 repertoire (`designOf`,
+  so a stored arch past the rows folds) or where no caller names the neighbour. A lilac wedge under a moved media carries no blob.
+- **One blob across a seam is drawn in one layer, not two antialiased edges**: with the blob, the wedge is a box whose ground is the wedge's
+  colour, cut to the slant by `clip-path` and holding the blob (section 5's own box, `PAPER2_REPERTOIRE[dev].blob`, measured from this
+  section's top). A box's ground and its overflow clip land on whole pixels, so the row it shares with the repertoire's blob is one colour;
+  the wedge svg's antialiased top edge had drawn a pinker line through the blob at 1920 (`clip-path` polygon's right edge at 3 / 110 of the
+  height, `PaperbackWedge`'s own `M0 0H110V3L0 110Z`). Without the blob the svg stands as before.
+- **A disc placed by share, not by centre**: the play disc's centre at 46 % of the photo's height at all three widths, so it holds when the
+  card stretches to a wrapped heading.
+- **A full-screen viewer in an own tree** is a sibling of the stage (a fragment), never inside the `containerType` box: layout 3's recipe
+  (focus and scroll lock off a callback ref with a React 19 cleanup, Escape, the arrow keys, a click outside closes), in the template's pink,
+  white and ink. It walks the filled slots only (`n / N`).
+- **A heading fitted against its neighbour's seed**: `titleWordEms` (×1.13, the layout-2 rule widened to the gallery) against the side
+  column less the seed label's width and gap; the label takes at most a third of the row and wraps past it, so both caps are measured on
+  the row.
+- **Seeds and fields**: `GALLERY2_PAPERBACK` (`data.js`): `kicker` `MTV` and `heading` `“Mood Swing”` (each in `sectionVm` **and**
+  `fieldSeed`), the new `featureTag` (`Featured reel`) and `viewLabel` (`View list` / `Gallery`; an emptied label reads its seed again, since
+  it is the viewer's only way in). `kicker` and `youtube` widen their `in` to design 1 for Paperback; `railLabel` leaves it (no credit line).
+  `SEEDS.Paperback.layouts[1].gallery`: the viewer, shots 1–4, 6 and 7.
+- **Photos the canvas does not draw are ledgered by `PHOTO_HEAD`** (`Paperback.1.gallery.images`; `drawnRows` gives slots 0–4), so the
+  photo slots past the fifth are not offered on the canvas and the panel keeps them; `photoSlots`' `images` branch now reads `PHOTO_HEAD`
+  as the media's tracks do.
+- **Caps** (`limits.mjs gallery --themes=6 --designs=1`): `kicker` 41, `heading` 19 (768 binds, two lines), `featureTag` 34, `viewLabel` 15;
+  `IDENTITY_CHARS.gallery.title` is `null` at design 1 (no name printed). `--check` 0 failing, `--seeds` 0 over.
+- **Proofs (2026-12-15, uncommitted):** the harness at 1440 / 768 / 390 lands each part within about 0.5 frame px of the frame (heights
+  806.76 / 570.03 / 437.97 against 807 / 570 / 438; the tiles at 172.68 down, the frame's 172.7; the 390 heading at 360.38, the frame's
+  360.39); the wedge and blob under `&above=repertoire:1`, the wedge alone under `media:1`, none under `bio:1` or `repertoire:0`; 0, 1, 4 and
+  12 photos keep the height (an empty slot draws the initials); every field at its cap at once and each alone: nothing clips (the 768 kicker
+  wraps, open call 6). Live at 1440, 768 and 390: a tile moves into the large photo and turns pink, a second click hands it back; the disc
+  mounts the player and a tile stops it, or links out with `&embeds=0`; `View list` (`Gallery` at 390) opens the viewer on the large photo's
+  slot, the arrows step, Escape and the X close, the page's scroll is locked while it stands; with no photo the label is a picture. Tab
+  walks the disc, the label and the four tiles, each ringed in ink (`.hv-focus`, 2 px at 3, round on a tile and the disc). The published
+  tab at 1920 / 1440 / 768 / 390: the wedge and blob across the window under the repertoire, the two blob boxes within 0.1 px, the seam row
+  one colour through the blob (zoomed at 1920, 768 and 390, and on the 0.82 canvas at 1× and 2×), no sideways scroll; a tile, the viewer
+  (3 / 7, → 4 / 7, Escape) and no page error; with the viewer open over the pinned bar (visible, not inert) the pointer finds the dialog at
+  the bar's strip and the X's own path at the Close disc's centre, at 1440, 768 and 390. `reach.mjs 6`: against section 5's run only
+  `kicker` (layout 2 at 1440 and 768), `railLabel` (layout 2 gone), `featureTag`, `viewLabel` and `youtube` (layout 2) moved; with
+  `ONLY=gallery.` on all ten templates `featureTag` and `viewLabel` move Paperback's layout 2 alone, and `youtube` moves layout 1 (live, 3
+  of 6) on every template as before and layout 2 at Paperback alone. `inline-probe --cat gallery --width 1440,768 --check`: PASS (4 slots
+  hit a width: the tag, `MTV`, the heading, `View list`; 0 off, 0 unhit). `photo-probe` `--check`, `--blank` (5 appended) and `--drop`: PASS
+  (slots 0–4 hit, 5 and 6 off through `PHOTO_HEAD`; the large photo 143 / 144 points open, the tag over one). `focus-probe --prime`: 5
+  controls a width, each label's box on its own copy (`MTV` over the heading at the side column's left, the tag at the photo's corner, `View
+  list` at the right; the empty YouTube link no box). Regressions on the shared `photoSlots` / `drawnRows` path, `--cat gallery` at 1440 and
+  768: Paperback layout 1 (`inline-probe` 5 slots, `photo-probe` 7 slots, 0 off) and Midcentury layout 2 (`photo-probe` 7 slots, 0 off;
+  `railLabel` hit at 768, not drawn at 1440): PASS. The two-server digest against 34e0261: 3 of 1470 renders differ on the canvas and 3 of
+  1470 live, theme 6's gallery at `arch=1` at the three widths alone (theme 6 re-run after the ring: 3 of 147, both). `npm run build` clean.
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -1364,5 +1473,21 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 8. **The blob is clipped at the band's foot**; its continuation is the gallery's to draw (section 6).
 9. **Midcentury's layout 2 has no `songs.length` ledger row** (`inline-probe --theme Midcentury --layout 2 --cat repertoire` reads it
    UNLEDGERED; so does `2c42f1a`): that placeholder layout is unproved, and its row is for whoever fits it, not this pass.
+
+**Section 6 (the gallery)**: section call 6 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The viewer's look is ours**: no frame draws it. Ink at 94 %, the photo contained, pink 52 / 44 discs (Close, previous, next) and a white
+   `n / N` counter in Figtree, closed by Escape, the X or a click outside.
+2. **The tiles are fixed slots 1–4**, not a rail counting on from the large photo (layout 2's shared seats): a pick moves a tile's photo into
+   the large photo and turns the tile pink; the tile keeps its own photo.
+3. **Photos 6 and 7 are seen only in the viewer** (and photos 2–5 too at 390): the panel holds them and `PHOTO_HEAD` keeps them off the canvas.
+4. **`✕` is drawn from the 1440 render** (a thin cross the caps' height, 0.77em square, 0.34em after the words, 0.085em under the middle);
+   the label measures 65.95 against the frame's 65.55 at 1440 and 55.85 against 56.39 at 768.
+5. **The blob is section 5's box, 2–3 px off the gallery frame's own** (7 at 768): the two frames disagree and both halves stand together.
+6. **Every head field at its cap at once wraps the 768 kicker** to two lines beside a 15-character label, and the section grows 570 → 583.5.
+   Each cap is measured beside the others' seeds, the project's rule.
+7. **The tag ellipsises nothing**: it wraps at half the photo's width (`featureTag` 34), so a long tag takes a second line over the photo.
+8. **The disc, the label and the tiles are tab stops when live** (`role=button`, Enter and Space, the ink `.hv-focus` ring), which CLAUDE.md's
+   list of keyboard exceptions does not name; section 4's video rows are tab stops too, with the browser's own ring. The viewer's buttons are
+   `<button>`s.
 
 ## Inherited and used

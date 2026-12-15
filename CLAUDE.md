@@ -118,6 +118,8 @@ the section above, passed beside `above` by the canvas and `PublishedPage` (off 
 as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's five layout-2 wedge sections (media, video,
 repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
 section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
+The gallery reads it twice (section 6): **`vm.blobAbove`** is true where the section above is the layout-2 repertoire (or no caller
+names it), and only then does the gallery's wedge carry the foot of the repertoire's blob.
 
 ## Navigation and state
 

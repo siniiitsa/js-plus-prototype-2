@@ -3552,6 +3552,11 @@ export const galleryOpenSeed = (images, seeds) => (!Array.isArray(images) || ima
 // seeds the eyebrow empty. Layout 4 (Lime's tree in Paperback's tokens) keeps the empty seed.
 export const galleryCreditOf = (name) => `${String(name ?? '').trim()} gallery`.trim()
 export const GALLERY_KICKER_PAPERBACK = 'Media'
+// Paperback's layout-2 gallery (plans/paperback/layout-2.md, section 6; 208:64082): the frame's words, seeded at design 1 alone in sectionVm and
+// fieldSeed: the small line over the heading (`kicker`), the heading with the quotes the frame types, the feature photo's tag (`featureTag`)
+// and the label that opens every photo (`viewLabel`, section call 6), which the 390 frame words `Gallery` where 1440 and 768 say `View list`:
+// an untouched label prints each width's word, a typed one the same words at every width, and an emptied one its seed again (it is a control).
+export const GALLERY2_PAPERBACK = { kicker: 'MTV', heading: '“Mood Swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
 // Midcentury's layout-1 gallery (section 4, user call, 2026-12-13): the italic credit beside the back link is the frame's `Kai Mercer · gallery`,
 // one field (`railLabel`) composed off the artist's name the same way (sectionVm resolves a typed one ahead of it, fieldSeed mirrors both).
 export const galleryCreditMidcenturyOf = (name) => [String(name ?? '').trim(), 'gallery'].filter(Boolean).join(' · ')
@@ -5762,17 +5767,23 @@ export const FIELDS = {
   // layout it edits.
   gallery: [
     { k: 'images',  l: 'Photos', type: 'images', max: 7, aspect: [3, 2],
-      hint: 'One per tile. Layout 1 shows the highlighted one in its viewer; layouts 2 and 4 show it as the large photo beside the others.' },
+      hint: { '*': 'One per tile. Layout 1 shows the highlighted one in its viewer; layouts 2 and 4 show it as the large photo beside the others.',
+        // Paperback's layout 2 (section 6) draws the first five: the large photo and four tiles, the large one alone on a phone.
+        Paperback: 'One per tile. Layout 1 shows the highlighted one in its viewer, and layout 4 as the large photo beside the others. '
+          + 'Layout 2 shows the first as the large photo and the next four as tiles (on a phone, the large one alone); on the published '
+          + 'page its View list label opens every photo.' } },
     // JP-246: Lattice's layout-1 caption for the photo its viewer opens on (galleryOpenSeed). Uncased, not drawn when emptied.
     // The cap is one line of the figcaption beside the arrows at 390 (limits.mjs gallery --themes=5 --designs=0, 2026-12-03).
     { k: 'openCaption', l: 'Opening photo caption', d: GALLERY_OPEN_CAPTION, in: { Lattice: [0], '*': [] }, chars: { Lattice: [15] },
       hint: 'The words after IMG_02 on the second photo, the one the gallery opens on. “Club night” goes with the sample photo: '
         + 'replace that photo and it goes too, unless you have typed your own. Left empty, only the number shows.' },
     // JP-120 (gallery): the eyebrow over the heading, the frames' word, uncased.
-    { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: [0, 3],
+    // Paperback's layout 2 prints it as the frame's `MTV` over the heading (section 6), at 1440 and 768 (the 390 head is one row).
+    { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: { Paperback: [0, 1, 3], '*': [0, 3] },
       // Backline's layout 1 re-measured beside the section number (JP-196, 2026-11-30): 39, 390 binding (41 with the rule alone).
       // Lattice's layout 1 re-measured as the numbered row's words (JP-243): 25, one line at 390.
-      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, null, null, 51], Paperback: [25, null, null, 39], Headliner: [45, null, null, 51], Backline: [39, null, null, 51],
+      // Paperback's layout 2 (section 6, limits.mjs gallery --themes=6 --designs=1): 41, one line over the heading at 768.
+      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, null, null, 51], Paperback: [25, 41, null, 39], Headliner: [45, null, null, 51], Backline: [39, null, null, 51],
         // Midcentury's layout 1 (section 4, limits.mjs gallery --themes=9 --designs=0): 36, one line at 390; layout 4 is '*''s, as specAt read it before.
         Midcentury: [36, null, null, 51], '*': [55, null, null, 51] },
       hint: { '*': 'A small line over the heading. Empty by default; type one to show it.',
@@ -5782,12 +5793,14 @@ export const FIELDS = {
           + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.',
         Lattice: 'The words beside the section number over the heading in layout 1 (“Media”). The number follows the section’s '
           + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.',
-        Paperback: 'The handwritten line over the heading in layout 1. Left empty, it is not drawn.',
+        Paperback: 'The handwritten line over the heading in layout 1, and the small line over it in layout 2 (“MTV”; not on a phone). '
+          + 'Left empty, it is not drawn.',
         Headliner: 'The small words after the orange dash over the heading in layout 1 (“Media”). Left empty, the dash and the '
           + 'words are not drawn. In layout 4 the line is empty by default.' } },
     { k: 'heading', l: 'Heading', d: 'See us in action',
       chars: { Retro: [20, 27, 18, 24], Lime: [19, 26, 18, 23], Grunge: [29, 26, 23, 24], Editorial: [16, 26, 11, 20],
-        Pop: [16, 27, 15, 20], Lattice: [16, 27, 15, 20], Paperback: [16, 23, 15, 20],
+        // Paperback's layout 2 (section 6): 19, the seed's two lines at 768 in the room the label leaves (one line at 1440 and 390).
+        Pop: [16, 27, 15, 20], Lattice: [16, 27, 15, 20], Paperback: [16, 19, 15, 20],
         // Headliner's layout 1 measured (limits.mjs gallery --themes=7 --designs=0: 14 at 1440, where a sample's long word shrinks the two-line head); the seed's 16 is the floor. Layouts 2-4 are Grunge's.
         Headliner: [16, 26, 23, 24],
         // Backline's layout 1 (limits.mjs gallery --themes=8 --designs=0): the seed's own 17 (the probe reads 17 at 1440 and 390, where an eighteenth letter sets a third line / a second one); layouts 2-4 are Pop's.
@@ -5799,7 +5812,8 @@ export const FIELDS = {
     // width, so the hint does. JP-120 (gallery): layout 1's credit line too.
     // Paperback's layout 1 (JP-236, session 5): the seed is `{name} gallery` (`galleryCreditOf`), at most 22 characters (the header's title cap is 14); the cap is the credit's
     // 104 / 93 / 85 box at three lines desktop and two narrow, measured at 25 at every width (limits.mjs gallery --themes=6 --designs=0), so it was 18 before.
-    { k: 'railLabel', l: 'Gallery caption', d: GALLERY_RAIL_LABEL, in: { Headliner: [1], '*': [0, 1] },
+    // Paperback's layout 2 is its own tree (section 6), which draws no head row over the tiles: layout 1 alone.
+    { k: 'railLabel', l: 'Gallery caption', d: GALLERY_RAIL_LABEL, in: { Headliner: [1], Paperback: [0], '*': [0, 1] },
       chars: { Retro: [49, 70], Lime: [55, 64], Editorial: [32, 70], Pop: [49, 70], Lattice: [45, 70], Paperback: [25, 64], Backline: [40, 70],
         // Midcentury's layout 1 (section 4): 42, one line under the back link at 390; layout 2 is '*''s.
         Midcentury: [42, 70], '*': [55, 70] },
@@ -5809,8 +5823,17 @@ export const FIELDS = {
           + 'photos in layout 2, on a tablet only. Left empty, neither is drawn.',
         Midcentury: 'The italic line beside the back link in layout 1. It starts as your name and “· gallery”. '
           + 'In layout 2 it labels the small photos, on a tablet only (there it starts as “Gallery”). Left empty, neither is drawn.',
-        Paperback: 'The handwritten line beside the back link in layout 1. It starts as your name and “gallery”. '
-          + 'In layout 2 it labels the small photos, on a tablet only (there it starts as “Gallery”). Left empty, neither is drawn.' } },
+        Paperback: 'The handwritten line beside the back link in layout 1. It starts as your name and “gallery”. Left empty, it is not drawn.' } },
+    // Paperback's layout 2 (section 6): the indigo tag in the large photo's corner, the frame's words, uncased, not drawn when emptied.
+    // 34: one line in the half of the photo it may take, at 390 (limits.mjs gallery --themes=6 --designs=1).
+    { k: 'featureTag', l: 'Large photo tag', d: GALLERY2_PAPERBACK.featureTag, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 34] },
+      hint: 'The small tag in the corner of the large photo. Left empty, it is not drawn.' },
+    // …and the label at the head's right that opens every photo on the published page (section call 6). A control: emptied, it reads its
+    // seed again (backLabel's rule), and an untouched one prints each width's word (GALLERY2_PAPERBACK). 15: one line in the third of the
+    // head's row it may take, at 768.
+    { k: 'viewLabel', l: 'View list label', d: GALLERY2_PAPERBACK.viewLabel, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 15] },
+      hint: 'The words beside the ✕ that open every photo, full screen, on the published page. Untouched, they read “View list”, and '
+        + '“Gallery” on a phone; what you type shows at every width. Left empty, they read “View list” again.' },
     // JP-120 (gallery): two words that head a control or a row standing
     // whatever they say, so an emptied one reads its seed again (venueCta's
     // rule). The row's label prints at desktop alone, so the hint says so.
@@ -5824,9 +5847,13 @@ export const FIELDS = {
         Headliner: 'The first row, above YouTube, Instagram and TikTok, at every width. Left empty, it shows “Gallery” again.',
         Backline: 'The first row, above YouTube, Instagram and TikTok, at every width. Left empty, it shows “Gallery” again.',
         Midcentury: 'The first row, above YouTube, Instagram and TikTok, at every width. Left empty, it shows “Gallery” again.' } },
-    { k: 'youtube',   l: 'YouTube link', type: 'url', d: '', in: [0],
-      hint: 'A video, short or playlist link plays inside the section when the YouTube row is clicked on the '
-          + 'published page; any other YouTube address opens in a new tab. Leave empty and it stays a picture. Layout 1 only.' },
+    // Paperback's layout 2 reads it for the large photo's play disc (section call 6): drawn while a link is set.
+    { k: 'youtube',   l: 'YouTube link', type: 'url', d: '', in: { Paperback: [0, 1], '*': [0] },
+      hint: { '*': 'A video, short or playlist link plays inside the section when the YouTube row is clicked on the '
+          + 'published page; any other YouTube address opens in a new tab. Leave empty and it stays a picture. Layout 1 only.',
+        Paperback: 'A video, short or playlist link plays inside the section when the YouTube row (layout 1) or the play button on the '
+          + 'large photo (layout 2) is clicked on the published page; any other address opens in a new tab. In layout 2 the play button '
+          + 'is drawn only while a link is set. Leave empty and layout 1’s row stays a picture.' } },
     { k: 'instagram', l: 'Instagram link', type: 'url', d: '', in: [0],
       hint: 'Where the Instagram row goes on the published page. Leave empty and it stays a picture. Layout 1 only.' },
     { k: 'tiktok',    l: 'TikTok link', type: 'url', d: '', in: [0],
@@ -6691,6 +6718,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'heading' && design === 0 && themeName === 'Midcentury' && HEADINGS_MIDCENTURY[cat] ? HEADINGS_MIDCENTURY[cat]
     : f.k === 'heading' && cat === 'bio' && design === 1 && themeName === 'Paperback' ? BIO2_PAPERBACK.heading
     : f.k === 'heading' && cat === 'repertoire' && design === 1 && themeName === 'Paperback' ? REP2_PAPERBACK.heading
+    : f.k === 'heading' && cat === 'gallery' && design === 1 && themeName === 'Paperback' ? GALLERY2_PAPERBACK.heading
+    : f.k === 'kicker' && cat === 'gallery' && design === 1 && themeName === 'Paperback' ? GALLERY2_PAPERBACK.kicker
     : f.k === 'unit' && cat === 'pricing' ? priceUnitSeed(themeName, design)
     : f.k === 'heading' && cat === 'calendar' && design === 0 && themeName === 'Headliner' ? CAL_HEADING_HEADLINER
     : f.k === 'heading' && cat === 'calendar' && design === 0 && themeName === 'Backline' ? CAL_HEADING_BACKLINE
@@ -7098,6 +7127,9 @@ export const PHOTO_OFF = {}
 // A row `drawnRows` (EncoreBuilder.jsx) does not list is in the ledger with this reason; the rows it lists stay clickable.
 export const PHOTO_HEAD = {
   'Paperback.1.media.tracks': 'live-only: the fan shows the playing track’s cover and its two neighbours’; the others turn to the front when a visitor plays them',
+  // …and its gallery (section 6) the first five photos, the large one and four tiles (the large one alone at 390, where the canvas takes no photo
+  // click); the rest open from `View list`, and a tile's pick into the large seat, on the published page alone.
+  'Paperback.1.gallery.images': 'live-only: the canvas draws the first five photos; the others open from View list on the published page',
 }
 
 export function inlineRule(table, themeName, design, group) {
@@ -7207,7 +7239,8 @@ export const IDENTITY_CHARS = {
     // Paperback's layout 1 prints the name in the credit `{name} gallery` (JP-236, session 5): 18 (limits.mjs gallery --themes=6 --designs=0 --keys=who.title; the credit meets its neighbours past it).
     // Lattice's layout 1 prints it over the credit line at the head's right (JP-244): 85, two lines at 390.
     // Midcentury's layout 1 prints it in the credit `{name} · gallery` (section 4): 42 (--keys=who.title; past it the credit outruns its row at 1440).
-    title: { Retro: [80, 27], Pop: [80, 27], Lattice: [85, 26], Paperback: [18, 23], Midcentury: [42, 26], '*': [106, 26] },
+    // Paperback's layout 2 prints no name (section 6: its own tree, no caption), so no cap there.
+    title: { Retro: [80, 27], Pop: [80, 27], Lattice: [85, 26], Paperback: [18, null], Midcentury: [42, 26], '*': [106, 26] },
   },
   map: {
     location: { Retro: [null, 18], Lime: [null, 15], Pop: [null, 18], '*': [null, 17] },
