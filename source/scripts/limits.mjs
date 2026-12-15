@@ -212,7 +212,7 @@ const COLS = {
   stats: { label: {}, value: {}, sub: {} },
   steps: { title: {}, sub: {} },
   kinds: { title: {}, sub: {} },
-  videos: { title: {}, desc: {} },
+  videos: { title: {}, desc: {}, meta: {}, length: {} },
   tiers: { name: {}, price: {}, tags: { list: ',' }, blurb: { block: true }, feats: { list: '\n' } },
   formFields: { label: {}, placeholder: {} },
   quotes: { who: {}, quote: { block: true }, role: {}, when: {} },
@@ -244,7 +244,7 @@ function seedRows(cat, f, themeName, design) {
     case 'stats': return D.MAP_STATS_4
     case 'steps': return D.FORM_STEPS
     case 'kinds': return D.KINDS_PAPERBACK
-    case 'videos': return D.VIDEO_SEED
+    case 'videos': return D.videoSeed(themeName, design)
     case 'formFields': return D.formFieldsSeed(themeName, design)
     case 'sets': return D.repSetsOf({})
     case 'tracks': return D.tracksSeed(themeName, design).map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
@@ -314,7 +314,7 @@ function queryOf(p, themeName, design, v) {
   if (p.who) return `&who=${encodeURIComponent(JSON.stringify({ [p.who]: v }))}`
   if (p.col) {
     const rows = seedRows(p.cat, p.f, themeName, design)
-    const at = rowsAt(p, design)
+    const at = rowsAt(p, design, themeName)
     let next
     if (Array.isArray(rows)) next = rows.map((r, i) => (at.includes(i) ? { ...(Array.isArray(r) ? {} : r), [p.col]: v } : r))
     else { const [k0] = Object.keys(rows); next = { ...rows, [k0]: { ...rows[k0], [p.col]: v } } }
@@ -330,7 +330,10 @@ function queryOf(p, themeName, design, v) {
 // A footer link goes into every row: the rows are halved into two columns side
 // by side, so a label in one column pushes or is pushed by the other, and the
 // second column's last row stands beside Pop's sun (session 11).
-const rowsAt = (p, design) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
+// A video goes into every row on Paperback's layout 2 (plans/paperback/layout-2.md, section 4): row 0 stands on the stage and the
+// others in the list, whose title, release line, views line and length are other seats than the stage's.
+const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
+  : p.f?.type === 'videos' && themeName === 'Paperback' && design === 1 ? D.VIDEO_SEED_PAPERBACK2.map((_, i) => i)
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
   : p.f?.type === 'socials' ? D.FOOTER_SOCIALS.map((_, i) => i)
   : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? [0, 1] : [0])

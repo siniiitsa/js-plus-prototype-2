@@ -214,7 +214,7 @@ layout 3's cards do not draw as `off`, so the drawn copy and the drawn slots agr
 
 ## VideosField (the video's list, layouts 2 and 4, 2026-10-28)
 
-The eleventh repeater: `c.videos` is `[{ url, title, desc }]`, maintained by `VideosField`, layouts 2 and 4 on every
+The eleventh repeater: `c.videos` is `[{ url, title, desc }]` (and `meta` / `length` at Paperback's layout 2), maintained by `VideosField`, layouts 2 and 4 on every
 template (`notes/video.md`, *YouTube links*: layout 2's Retro first, the other four the same day, then layout 4 on all
 five, *Layout 4 plays the list*; the field is template- and layout-agnostic, so neither rollout changed it: one list, so a
 section moved between the two layouts keeps its links). Its seed `VIDEO_SEED` is the one `repeaterRows` and `sectionVm`
@@ -236,6 +236,13 @@ both read (`videosVal` is the steps' one-liner). Three things it does that no ot
   `byFor` (the watch address it was for), and a row whose `byFor` is its link is not written again, so an
   emptied title stays empty. Answers are held for the session in a module map (`OEMBED`), so a link pasted
   back, or a panel opened again, takes them without a request; a failed lookup is retried on a remount.
+- **A design can read more columns, and seed other rows** (Paperback layout 2, 2026-12-15, `notes/video.md`): `videoCols(themeName,
+  design)` names the extra columns (`meta`, the views line, and `length`, the badge), which `VideosField` takes as `cols` and draws as
+  a box each under the description, capped by `colCaps`; `videoSeed(themeName, design)` is the seed list there (`VIDEO_SEED_PAPERBACK2`).
+  A seeded row is known by `art` **and `seed`** (`'pb2'`, absent on `VIDEO_SEED`'s), read through `videoSeedRow(r)`, so a row
+  materialised on that layout is still "the seed's" on another (`videoNeedsTitle`). When a link's answer lands, `apply` clears every
+  seeded column (`VIDEO_SEED_COLS`: `desc`, `meta`, `length`) that still reads its seed row's, so no sample number stands under a real
+  video. Neither `seed` nor the new columns is in `VIDEO_KEYS`: a row is blank by its link and title alone.
 
 ## SocialsField (the footer's Social column, Backline's and Headliner's layout 1: JP-189, 2026-11-30; JP-210, 2026-12-01)
 

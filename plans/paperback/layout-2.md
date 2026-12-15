@@ -125,7 +125,7 @@ pictures, to be re-measured.
 | 1 | `header` | `208:63533` | 1440 × 972 | `208:8362` | 768 × 1080 | `208:12410` | 390 × 888 | **White, under a full-bleed pink squiggle field** (one vector, 1748 × 1165 at desktop, faded to white at the foot by a linear-gradient layer). **Bar**: `Kai Mercer` wordmark, five inline links, a **yellow `Book now ↗` pill** with a 0/4 ink offset; 768 three links; **390 the wordmark and an outlined `Menu` pill, no Book now**. Then three columns of 24-radius cards: an **indigo name card** (a yellow sparkle, a cyan `● Available for bookings` pill, the name in white at display size in two lines, the line `Selector. House, soul, disco. …`, a pink `Enquire about a date ↗`); the **photograph** in a 2 px ink keyline card with a yellow **`MOST BOOKED` ring seal** (−12°); a column of a **yellow card** (`hello!` in pink Caveat, `The face of the act`, `Same person you'll meet on the night. …`) over a **cyan card** (a speaker doodle, `Manchester, UK`, `Available across the UK · 120 mi standard travel radius.`). 768 and 390: the name card full width over the photo and the two-card column; no seal narrow · *placeholder*: Lime's `HeaderV1` *Side by side* (photo, name, Enquire pill, a face card with a portrait), `OWN_BAR`'s capsule bar | done 2026-12-14 |
 | 2 | `bio` | `208:63621` | 1440 × 856 | `208:8413` | 768 × 1229 | `208:12450` | 390 × 918 | **White.** A large **tilted photograph** in a white keyline card (the page's one soft shadow, 0/12 r28); right: a curved arrow doodle, a pink sparkle, **`One DJ, three kinds of night.`**, **three tilted numbered cards** (cyan / blush / yellow, an ink number disc, `Weddings` / `Clubs` / `Private`, a line at the foot, 0/4 ink offset), a pink **`See pricing ↗`**, a vinyl doodle · *placeholder*: Lime's bio L2 *Feature card* (prose, tag chips, credit line, Book Now, portrait card) — **none of its copy is in the frame** | done 2026-12-14 |
 | 3 | `media` | `208:63670` | 1440 × 842.3 | `208:8451` (`Frame 11`) | 768 × 1766 | `208:12488` · `208:12497` · `208:12537` | 390 × 154.2 · 513.2 · 700 | **Lilac band `#9982DE`** with a squiggle vector (pink `#F8158F` paint: read its opacity / blend) and **a slanted white wedge at its head**. Left: script `✦ top tracks`, **`Five worth your ear`**, sparkles, **a fan of three tilted photo cards** (a pink play disc on the middle one), a white **now-playing bar** (`● Featured`, title, `Kai Mercer · Single`, a pink progress with a yellow knob, `1:38 / 4:55`, a 6/6 pink offset). Right: `✦ ● popular`, **`Top tracks`**, a vinyl doodle, `5 featured / 5 max`, five ruled rows (a big `01` numeral, title, sub, time, a play disc: pink on the cued row, yellow on the rest) · *placeholder*: Lime's L2 *Card fan* (five cards, a pill bar with transport, a list with thumbnails) | done 2026-12-14 |
-| 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | |
+| 4 | `video` | `208:63817` | 1440 × 962 | `208:8592` | 768 × 1085.8 | `208:12619` | 390 × 1128 | **White, a lilac wedge at its head.** A rounded keyline **player** (a pink play disc; `02:05`, a pink progress, `03:57`, `HD ⛶`); under it an avatar disc, `Late Lights — music video`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a pink `Follow ↗`. Right: `Top music video`, `View all ›`, a rule, four rows (a keyline thumbnail with a pink `03:50` badge, title, sub, `25K views · 4 weeks ago`); a yellow sparkle. 390: three rows, no `Follow` · *placeholder*: Lime's video L2 (stage + rows) | done 2026-12-15 |
 | 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | |
 | 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | |
 | 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | |
@@ -334,6 +334,16 @@ session 0*, below).*
   (`plans/video.md`), so drawing them reverses that for Paperback's layout 2. **Recommended:** seeded, editable lines
   (a stage line field and a `meta` column on the rows), uncased, dropped when emptied; `Follow` a link field (the
   channel), `View all ›` (`allCta`) a link to the channel. *Alternative:* not drawn.
+  **Settled 2026-12-15 (user calls, all four as recommended):** (1) **Up next**: five rows seeded at Paperback design 1
+  (`Late Lights — music video`, then the frame's four); the list draws every row but the stage's, so the canvas is the frame; live, a
+  picked row moves onto the stage and the one it replaces returns to the list; **390 draws the list's first three** (a fifth video or
+  later is not shown on a phone). (2) **Seeded, cleared by a link**: two new row columns, `meta` (the views line) and `length` (the
+  badge), seeded with the frame's words, uncased, not drawn when emptied; the release line is the row's `desc`; when a pasted link's
+  answer lands, the row's seeded lines clear, as a seeded description already does. (3) **The artist row follows the video**: the avatar
+  a restored Paperback-only photo slot (the template's portrait); the line is the stage video's channel name (oEmbed's, else the
+  artist's name), a drawn tick, then that row's `meta`; `Follow` a new label, and it and `View all ›` link to `channel` when live. (4) **The
+  transport bar is the canvas's alone**; the published poster shows the disc, and a playing video fills the frame's box as it is
+  (YouTube letterboxes it), so nothing on the page moves.
 - **Repertoire (5): `★ Most requested` and `+`.** **Recommended:** the pill a seeded label on the first song drawn
   (`mostLabel`, dropped when emptied), and the `+` drawn as a picture (no request feature exists; a live control would
   need one). *Alternative:* a per-song flag column.
@@ -889,6 +899,51 @@ planning row:
   the `●` section 1's disc.
 - Heights: 842.25 / 1765.95 / 1367.4.
 
+#### Section 4 — the video (2026-12-15)
+
+**Verdict: an own tree, `PaperbackVideo2`**, on `s.v1 && s.paperback`, standing in `Video` after its hooks (`cur`, `play`) and the
+shared `at` / `now` / `playing` / `out` / `startable` / `playsHere`, which it takes in `g` as the media takes `m`. Nothing of the shared
+*Dashboard player* tree is drawn (its panel, its 2 × 3 narrow grid, its ringed thumbnail); the iframe, the link-out and the keyboard arms
+are the seam's. A `PAPER2_STAGES` entry; the root is the stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context`, `get_variable_defs`, one `use_figma` walk of paints, effects, text runs and
+modes, screenshots). Corrections and additions to the planning row:
+- **The band** is white (Scheme 2) at all three widths; its ink `scheme/5/text2` `#0B0B0B`. The wedge is the lilac `#9982DE` vector
+  (`208:63918` · `208:8692` · `208:12700`), 56 / 31 / 19 at (0, −1), **deep on the left** (`PaperbackWedge deep="left"`), in `vm.seamAbove`.
+  The content stands under the wedge's box: the block's own top is 60 / 34 / 20, then the column's 96 / 77 / 58 inset.
+- **1440 is two columns**, 49 in, 24 apart, both 710 tall: the player column (flex, 886.69) and the list (431.31). **768 and 390 are one
+  column**, 26 / 24 in: the player block, then 25.8 / 21, then the list. Heights 962 / 1085.78 / 1128.
+- **The player** is a 3 px ink keyline (inside) round the picture, radius 28 / 24 / 20, its inner box **880.69 × 636 / 710 × 578.39 /
+  336 × 593.73**: 1.385, 1.228 and 0.566 wide to tall, so **not 16:9** (a portrait card at 390). The picture is a centred cover. At its centre
+  a pink `sem/inactive/bg` disc, 84 / 72 / 59, with a 3 px ink keyline and a hard 0 / 4 ink drop, holding a white `▶︎` (Inter 30 / 26 / 21,
+  which Google's subset lacks: drawn, as the media's). At its foot a scrim (`#000` 80 % at the foot to 0 at the top), 70.38 / 60.53 / 51.2
+  tall, padded 40 / 34.4 / 28 above, 16 / 13.8 / 11.2 below and 22 / 18.9 / 15.4 a side, 14 / 12 / 9.8 apart: `02:05` (Figtree Bold 12 /
+  10 / 10, white), the track (a 2 px white keyline, 14.38 / 12.33 / 9.8 tall, a pink fill at 52 % and a yellow `scheme/9/bg` knob 22 / 19 /
+  15 on a 2 px ink keyline), `03:57`, `HD ⛶`. `⛶` is a glyph no loaded face holds: drawn.
+- **The artist row** under the player (14 / 12 / 9.8 apart, the row's own gap the same): an avatar disc 54 / 46.38 / 37.8 (a 3 px ink
+  keyline round the picture), then the title `Late Lights — music video` (Bricolage ExtraBold 28 / 24 / 20, lh 1 / 1.004 / 0.98, −0.035em)
+  over the byline `Kai Mercer ✔︎ · 22.7K followers · 8.1K views` (**Figtree Bold** 12 / 10 / 10 at 80 %, the `✔︎` Inter Bold: drawn; the
+  design context's *Archivo* is a substitution artifact, the walk reads Figtree), and on the right at 1440 and 768 a pink `Follow ↗` pill
+  (Figtree Bold 15 / 13, min 46 / 39.59 tall, 20 / 17.2 a side, 10 / 8.6 apart, a 0 / 4 ink drop: `PaperbackPill2`'s shape). **390 draws
+  no Follow.**
+- **The list's head**: `Top music video` (Bricolage ExtraBold 28 / 24 / 20, lh 0.98, −0.035em) and, foot-aligned on the right, `View all ›`
+  (Figtree Bold 13 / 11 / 10, its box padded 10.19 / 10 / 7 above); then a 2 px ink rule; 12 / 10.3 / 8.4 apart.
+- **The rows**: 1440 four, one column, 12 apart; **768 four in a 2 × 2 grid** (20 by 20); **390 three**, 8.4 apart. Each is a grid of the
+  thumbnail and a text column, 14 / 12 / 9.8 apart: the thumbnail **163.89 × 155.14 / 125 × 81.5 / 129.94 × 89.5** (a 3 px ink keyline,
+  radius 18 / 16 / 12), a square pink badge `03:50` 10 / 8.59 / 7 in (Figtree Bold 11 / 9 / 9 white, padded 4 / 3.4 / 3 by 8 / 6.9 / 5.6,
+  min 26 / 24.8 / 24 tall); the text column centred: the title (Bricolage ExtraBold 20 / 17 / 14, lh 1.1, −0.035em; one line in every
+  frame), the release `Hidden Sessions` / `Single` / `Single` / `Live` (Figtree Bold 12 / 10 / 10 at 80 %), the views `25K views · 4 weeks
+  ago` (Figtree SemiBold 12 / 10 / 10 at 70 %), 6 apart.
+- **The frame's rows are the sample list's first four titles** (`VIDEOS`: `Manchester at 3am`, `Disco Maghreb (edit)`, `Slow Burn`,
+  `Echo & The Floor`; the fourth's release is `Live` where `VIDEOS` says `Live set`). **The stage's video is none of them**: the frame plays
+  `Late Lights — music video` and lists four others, where the seam's stage is the list's current row.
+- **Art**: one yellow sparkle at 1440 alone, `#FFD24A` on a 2.75 ink stroke, 54 square, 123.39 from the right and 16.02 under the block's
+  top (`PaperbackSparkle`).
+- **Photography** (session 0's matches, by eye): the stage the bio shot, the avatar the avatar, the thumbnails hero, viewer, shot-1 and
+  shot-2. Each width re-crops them (distinct hashes per width).
+- **Open question 1**: the six `Device = Mobile` nodes in the desktop video are the text wrappers of the stage's title, the list's heading
+  and the four row titles; the drawn sizes are their own (28 / 28 / 20), so nothing leaks into what is drawn.
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -1096,6 +1151,47 @@ What the next sections reuse, beside sections 1's and 2's:
   `focus-probe --prime` (22 controls a width, *List heading* boxing `Top tracks`): PASS. The two-server digest against bac9c2b: 3 of 1470 renders differ on the
   canvas and 3 of 1470 live, theme 6's media at `arch=1` at the three widths alone. `npm run build` clean.
 
+### Settled in section 4 — the video
+
+What the next sections reuse, beside sections 1's to 3's:
+- **`PaperbackPill2` takes `ext`**, an outbound address through `extLink` (live alone, a new tab), beside `to`'s in-page anchor; with
+  neither the pill is drawn and links nowhere.
+- **A stage and a list of the same repeater**: the list draws every row but the stage's (`at`), and `drawnSeq` / `drawnRows`
+  (EncoreBuilder.jsx) name the stage first, so the inline editor pairs the stage's copy with its row and `INLINE_HEAD` ledgers what
+  the stage does not print (its `desc`).
+- **A repeater's seed and columns can be a design's own**: `videoSeed(themeName, design)` and `videoCols(themeName, design)` (data.js),
+  read by `sectionVm`, `repeaterRows`, `VideosField` (`cols`) and `limits.mjs`; a seeded row carries a `seed` tag beside `art`
+  (`videoSeedRow`), so it is still the seed's on another layout. `limits.mjs`'s `rowsAt` writes a video's value into every row here.
+- **`INLINE_OFF` can switch a column off everywhere and back on at one design**: `'*.*.video.videos.meta'` with a `null` row at
+  `'Paperback.1.video.videos.meta'` (`inlineRule` takes the narrowest scope that names the key, and `null` is *on*). **A new repeater
+  column is a slot only once `INLINE_ROWS` (EncoreBuilder.jsx) names it**: until then its copy opens nothing and the probe counts it
+  *unhit*, not failing, so read the slot list, not only the verdict.
+- **A name printed inside a composed line** (the byline: name, tick, views) is capped in `IDENTITY_CHARS[cat].title`, measured by hand
+  on the line's height: `limits.mjs`'s `who.title` reads the name's own seat, which never wraps on its own.
+- **`reach.mjs` takes `ONLY=<prefix>`**, so a section's probes run on all ten templates without the rest; the video's probes are new.
+- **The focus box ranks `followCta` by the node that is its value alone** (`findFieldNode`, the `releaseFormat` rule): `follow` is
+  inside the byline's `followers`, which stands first, and the probe's `ok` only says the boxed node holds the value, so read a
+  label's box coordinates, not the verdict (section 3's `Top tracks` again).
+- **The harness takes `&embeds=0`**, a page that cannot embed YouTube (a `file://` tab), so a live video's link-out arms can be rendered.
+- **A YouTube cover in a box that is not 16:9 is scaled** (`ytCover`): hqdefault is 4:3 with the picture letterboxed in it.
+- **Proofs (2026-12-15, uncommitted):** the harness at 1440 / 768 / 390 lands every part within about 1 frame px of the frame (heights
+  962.0 / 1085.7 / 1127.9 against 962 / 1085.78 / 1128); live, the stage and each playable row are the seam's buttons (a press mounts the
+  embed on the stage and the replaced video returns to the list; no bar; the disc only on a row that plays), and with a channel Follow and
+  View all link to it in a new tab; the wedge is the media's lilac (`&above=media:1`, and with no neighbour named), none under a white
+  neighbour; every field at its cap at once, and 0, 1, 2 and 6 videos, and every label emptied: no sideways scroll at any width; the
+  published tab holds the 1440 stage at 1920 with the wedge across the window and plays a pressed row. `reach.mjs 6`: every row as
+  section 3 left it, plus the new video probes, each at its `in` (all ten templates with `ONLY=video.`). `limits.mjs video --themes=6
+  --designs=1`, `--check` 0 failing, `--seeds` 0 over (video and header, every template). `inline-probe` (22 slots a width, 0 failing,
+  0 dead click; Lime's and Midcentury's layouts 2 and 4 still PASS), `photo-probe` (`--check`, `--blank`, `--drop`: 2 slots, the stage
+  and the avatar), `focus-probe --prime` (29 controls a width; *Follow button* boxed the byline's `followers` until `followCta` was ranked, then each
+  label boxes its own copy, read by its coordinates): PASS. **The panel's clearing path**, oEmbed answered by canned JSON (setup
+  card 2): a link in row 0 lands the answer's title, clears `desc` / `meta` / `length`, sets `by` / `byFor` and fills `channel` (the
+  canvas byline then reads the channel and no views line, the bar no total); row 1's views line edited first survives its link while
+  its untouched seeded columns clear; Lime's layout 2 still clears its seeded description and lands the title. **Link-out**
+  (`&live=1&embeds=0`): the stage and each linked row are `<a target="_blank">` to YouTube, no button arm, no iframe, at three widths. The two-server digest against
+  74cd8d9: 6 of 1470 renders differ on the canvas and 6 of 1470 live, theme 6's video at `arch=0` (the fold) and `arch=1` at the three
+  widths alone. `npm run build` clean.
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -1149,6 +1245,22 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
     counter. Each cap is measured beside the others' seeds, the project's rule.
 13. **A cover uploaded for a track outside the fan** (tracks 1 and 5 at rest) is not seen on the canvas: `PHOTO_HEAD` ledgers it, and
     the panel's tracks hint still says *one card in the stack* (it is shared by every template and layout).
+
+
+**Section 4 (the video)**: section call 4 was the user's (four answers, all as recommended). What it decided on its own:
+1. **768's thumbnails are drawn whole**: that frame's are 4–5× blurred close-ups of the faces, the importer's raster of that width
+   alone (1440 and 390 crop the same files whole).
+2. **The canvas bar's `02:05` and its 52 % are literals** of the picture; its total is the stage row's `length` (dropped when emptied).
+3. **The stage row's release `Single` is seeded** though the stage never prints a release; it shows when the row returns to the list live.
+4. **The views, followers and lengths are sample copy**, cleared from a row when its pasted link's answer lands; a linked row's own
+   numbers are the artist's to type (no API gives them).
+5. **A sixth video lengthens the 1440 list past the player column** (and 768's grid by a row); the frame lists four. 390 stops at three.
+6. **Follow and View all with no channel are drawn as labels** that link nowhere, the shared tree's View All rule; the first pasted
+   link's answer fills `channel` (VideosField's `onChannel`).
+7. **Caps held by judgement**: `length` 8 (measures 24), `followCta` 16 (103), `allCta` 16 (68). The byline's name, 84, never binds
+   beside this layout's header (its Title cap is 80); it guards a page whose header allows more.
+8. **An emptied list keeps its head and rule** and says *No videos yet.* on the canvas (the shared tree's message); with one video live
+   the list is empty under its rule.
 
 
 ## Inherited and used

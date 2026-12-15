@@ -3317,6 +3317,29 @@ export const VIDEOS = [
 export const VIDEO_KEYS = ['url', 'title', 'desc']
 export const videoSeedDesc = (v) => (v ? `${v.sub} · ${v.when}` : '')
 export const VIDEO_SEED = VIDEOS.map((v, i) => ({ url: '', title: v.title, desc: videoSeedDesc(v), art: i }))
+// Paperback's layout 2 (plans/paperback/layout-2.md, section 4, section call *Video (4)*, user calls 2026-12-15) seeds its own five
+// rows: the frame's stage video, then the four its list draws (`VIDEOS`' first four, their release as the frame types it). Each row
+// adds two columns no YouTube link gives, read at that layout alone (`videoCols`): `meta`, the views line (the stage's follows the
+// channel's name and a drawn tick), and `length`, the pink badge on a thumbnail (the stage's is its canvas bar's total). Both are the
+// frame's words, uncased, not drawn when emptied, and VideosField clears them, with a seeded description, when a pasted link's oEmbed
+// answer lands, so no sample number stands under a real video (2026-10-28's rule, above, kept that far). `seed` names this list, so
+// a row materialised from it is still known as seeded on another layout (`videoSeedRow`); like `art`, neither is in VIDEO_KEYS.
+export const VIDEOS_PAPERBACK2 = [
+  { title: 'Late Lights — music video', desc: 'Single',          meta: '22.7K followers · 8.1K views', length: '03:57' },
+  { title: 'Manchester at 3am',         desc: 'Hidden Sessions', meta: '25K views · 4 weeks ago',      length: '03:50' },
+  { title: 'Disco Maghreb (edit)',      desc: 'Single',          meta: '1.7K views · 1 day ago',       length: '03:50' },
+  { title: 'Slow Burn',                 desc: 'Single',          meta: '8.1K views · 1 day ago',       length: '03:50' },
+  { title: 'Echo & The Floor',          desc: 'Live',            meta: '12K views · 2 weeks ago',      length: '03:50' },
+]
+export const VIDEO_SEED_PAPERBACK2 = VIDEOS_PAPERBACK2.map((v, i) => ({ url: '', ...v, art: i, seed: 'pb2' }))
+// The seed a video section draws while `c.videos` is absent (sectionVm, the panel's `repeaterRows`), and the seed row a stored row
+// came from, by its `art` and `seed` (VideosField's "still the seed's" tests).
+export const videoSeed = (themeName, design) => (themeName === 'Paperback' && design === 1 ? VIDEO_SEED_PAPERBACK2 : VIDEO_SEED)
+export const videoSeedRow = (r) => (Number.isInteger(r?.art) ? (r.seed === 'pb2' ? VIDEO_SEED_PAPERBACK2 : VIDEO_SEED)[r.art] : undefined)
+// The row columns past { url, title, desc } a design reads (VideosField's boxes).
+export const videoCols = (themeName, design) => (themeName === 'Paperback' && design === 1 ? ['meta', 'length'] : [])
+// …and the section's own words there: the list's heading, View all in the frame's case (`allCta`) and the Follow pill.
+export const VIDEO2_PAPERBACK = { listHeading: 'Top music video', allCta: 'View all ›', followCta: 'Follow' }
 
 // Whether a video section has a row that can play: a link that names a YouTube
 // video or playlist, which is what `embed` (a web origin) and `href` (the
@@ -5280,6 +5303,10 @@ export const FIELDS = {
   video: [
     { k: 'image',   l: 'Poster', type: 'image', aspect: [16, 9], in: [1, 3],
       hint: 'Fills the player in layouts 2 and 4 while the playing video has no YouTube thumbnail.' },
+    // Paperback's layout 2 (section 4, section call *Video (4)* (3)): the frame's avatar disc beside the stage's title, restored for that
+    // layout alone (the video's `avatar` was deleted on 2026-10-28), seeded with the template's portrait (`SEEDS.Paperback.layouts[1]`).
+    { k: 'avatar',  l: 'Artist photo', type: 'image', aspect: [1, 1], in: { Paperback: [1], '*': [] },
+      hint: 'The round photo beside the playing video’s title.' },
     // The eleventh repeater, { url, title, desc } per video. Six, the layout-2
     // frame's six seats; layout 4 plays the same list, one at a time.
     { k: 'videos',  l: 'Videos', type: 'videos', max: 6, in: [1, 3],
@@ -5292,12 +5319,22 @@ export const FIELDS = {
       // takes layout 2's 63: the copy is layout 2's.
       // The layout-4 seats were 54 / 50 / 55 / 29 / 35 until the title took its pill
       // (JP-163): the pill's padding binds the 390 box sooner.
+      // Paperback's layout 2 (section 4) prints the title on the stage and in a list row, the description in the row alone, and two
+      // columns of its own, `meta` and `length` (`videoCols`), measured 2026-12-15 (limits.mjs video --themes=6 --designs=1, the value
+      // written into every row, so the stage's seats and the list's are both read): the title 48 (two lines in a list row: 48 / 48 / 59),
+      // the description 41 and the views line 41 (one line in the 390 row, 42 / 42 / 41 and 43 / 43 / 41, the stage's byline holding the
+      // latter too). The length measures 24 (768's badge meets the title column) and is held to 8 by judgement: `1:02:45` is 7.
       cols: { title: { Retro: [null, 50, null, 48], Lime: [null, 39, null, 44], Grunge: [null, 46, null, 49],
-        Editorial: [null, 21, null, 27], Pop: [null, 29, null, 31], Paperback: [null, 20, null, 30] }, desc: { Paperback: [null, 61, null, 63], '*': [null, 63, null, 63] } },
-      hint: 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can '
+        Editorial: [null, 21, null, 27], Pop: [null, 29, null, 31], Paperback: [null, 48, null, 30] }, desc: { Paperback: [null, 41, null, 63], '*': [null, 63, null, 63] },
+        meta: { Paperback: [null, 41, null, null] }, length: { Paperback: [null, 8, null, null] } },
+      hint: { '*': 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can '
           + 'change it. Layout 2 lists them beside the player, which shows the playing video’s title '
           + 'and description (with no description, its YouTube channel’s name). Layout 4 plays them '
-          + 'one at a time under its title, stepped by the arrows. The videos play on the published page.' },
+          + 'one at a time under its title, stepped by the arrows. The videos play on the published page.',
+        Paperback: 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can change it. Layout 2 plays the '
+          + 'first on its big player, under its title, its YouTube channel’s name and its Views line, and lists the others beside it, each '
+          + 'with its Description, Views line and Length (a phone shows three). Pasting a link clears the sample Description, Views line '
+          + 'and Length. Layout 4 plays them one at a time under its title, stepped by the arrows. The videos play on the published page.' } },
     // Layout 4's band's display head (HEADING_4). Layout 2 printed it over the
     // description until 2026-10-28, when the playing video's title took the
     // seat; the layout-2 measures below are kept as history, their seats null.
@@ -5321,15 +5358,30 @@ export const FIELDS = {
     // Call 3: View All, JP-071's shape (the frame's own bytes, uncased, dropped
     // when emptied). "Top music video" stays a literal. Measured 39 at 390: held
     // to 16 by judgement, as the repertoire's and the form's pills are.
+    // Paperback's layout 2 (section 4) heads its list with the frame's `Top music video`, which every other layout 2 draws as a
+    // literal: a field there alone, seeded with the frame's words (VIDEO2_PAPERBACK), uncased, not drawn when emptied.
+    // Measured 27 (27 / 58 / 30: 1440's column beside View all binds; 390 takes a second line past 29).
+    { k: 'listHeading', l: 'List heading', d: VIDEO2_PAPERBACK.listHeading, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 27] },
+      hint: 'The heading over the list beside the player. Left empty, it is not drawn.' },
     { k: 'allCta',  l: 'List link', d: VIDEO_ALL, in: [1],
-      chars: { '*': [null, 16] },
+      // Paperback's layout 2 seeds the frame's `View all ›` (VIDEO2_PAPERBACK, fieldSeed). It measures 68 (68 / 137 / 69: one line
+      // that only squeezes the heading beside it), held to 16 by judgement as everywhere else.
+      chars: { Paperback: [null, 16], '*': [null, 16] },
       hint: 'The link at the head of the list beside the player. Left empty, it is not drawn.' },
+    // …and the frame's pink `Follow ↗` beside the stage's title (1440 and 768; section call *Video (4)* (3)): a link to `channel` on the
+    // published page, a label with no address, not drawn when emptied.
+    // It measures 103 (113 / 103: a one-line pill that only squeezes the title column), held to 16 by judgement, View all's.
+    { k: 'followCta', l: 'Follow button', d: VIDEO2_PAPERBACK.followCta, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 16] },
+      hint: 'The pink button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
+          + 'page. Left empty, it is not drawn.' },
     // Layout 2: where View All goes on the published page. VideosField fills
     // it with the first channel an oEmbed answer names while the key is
     // absent; an emptied box stays empty.
     { k: 'channel', l: 'List link address', type: 'url', d: '', in: [1],
-      hint: 'Where View All goes on the published page: your YouTube channel. It fills itself in from '
-          + 'your videos’ channel; change it to any page, or empty it to leave View All a label.' },
+      hint: { '*': 'Where View All goes on the published page: your YouTube channel. It fills itself in from '
+          + 'your videos’ channel; change it to any page, or empty it to leave View All a label.',
+        Paperback: 'Where View All and Follow go on the published page: your YouTube channel. It fills itself in from your videos’ '
+          + 'channel; change it to any page, or empty it to leave both labels.' } },
   ],
   // The fourth list-shaped content with a structured editor, and the one that
   // replaced a flattened key set (t1n/t1p/…) rather than a textarea: `tiers` is
@@ -6585,6 +6637,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (f.k === 'countLabel' && cat === 'media' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 0) return MEDIA_COUNT_PAPERBACK
   // Paperback's layout-2 media (section 3): the script over the heading, the heading with no full stop, and the counter's first word.
   if ((f.k === 'eyebrow' || f.k === 'heading' || f.k === 'countLabel') && cat === 'media' && themeName === 'Paperback' && design === 1) return MEDIA2_PAPERBACK[f.k]
+  // …and its video (section 4): View all in the frame's case.
+  if (f.k === 'allCta' && cat === 'video' && themeName === 'Paperback' && design === 1) return VIDEO2_PAPERBACK.allCta
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
     : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
@@ -6829,6 +6883,13 @@ export const INLINE_OFF = {
   'Paperback.1.media.tracks.sub': 'derived value: the page prints the release under the title and the running time at the row’s right, a stored line split at its last “ · ” before a time',
   'Paperback.2.media.tracks.sub': 'derived value: the seeded page prints the release and the running time as two nodes, and the whole line only once the list is stored',
   'Paperback.3.media.tracks.sub': 'derived value: the page prints the release alone (the list tile’s Single); the running times are the player’s clock',
+  // The video's two row columns past { url, title, desc } (section 4, `videoCols`): only Paperback's layout 2 prints them, so every
+  // other design ledgers them (a list kept from Paperback's layout 2 carries them), and Paperback's layout 2 takes them back with a
+  // `null` row, which `inlineRule` returns before the `*` rows: a slot whose rule is falsy is on.
+  '*.*.video.videos.meta': 'not drawn: only Paperback’s layout 2 prints a video’s views line',
+  '*.*.video.videos.length': 'not drawn: only Paperback’s layout 2 prints a video’s length',
+  'Paperback.1.video.videos.meta': null,
+  'Paperback.1.video.videos.length': null,
   'Lattice.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.2.header.kicker': 'not drawn: the layout-3 card prints the card line in the kicker’s seat (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.3.header.kicker': 'not drawn: the layout-4 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
@@ -6891,6 +6952,9 @@ export const INLINE_OFF = {
 // ledger with this reason, which is also what keeps the nth-peer pairing honest.
 export const INLINE_HEAD = {
   '*.1.video.videos.desc': 'not drawn: only the video on the stage prints its description',
+  // Paperback's layout 2 is the other way round (section 4): the stage prints its video's title, channel and views line, and the list
+  // every other video's whole copy, so the stage's description is the row not drawn (`drawnRows`).
+  'Paperback.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list under it prints the others’',
   '*.3.video.videos.title': 'live-only copy: layout 4’s top bar prints only the video in the player; the others are a skip away',
   '*.2.repertoire.songs': 'live-only copy: this song is behind a card’s View full set, or on a page of the pager',
 }
@@ -7132,6 +7196,12 @@ export const IDENTITY_CHARS = {
   },
   testimonials: {
     title: { Retro: [null, null, 65], Lime: [null, null, 60], Paperback: [null, null, 63], '*': [null, null, 67] },
+  },
+  // Paperback's layout-2 video (section 4) prints the name in the stage's byline, before a drawn tick and the views line: the whole
+  // line stays within two at 84 at 390 (90 or more at 768 and 1440), past the header's own cap. `limits.mjs`'s `who.title` reads the
+  // name's own lines alone, so this was measured on the byline's height (plans/paperback/layout-2.md, section 4).
+  video: {
+    title: { Paperback: [null, 84, null, null] },
   },
 }
 const specAt = (spec, themeName, design) => {

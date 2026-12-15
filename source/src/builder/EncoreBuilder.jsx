@@ -65,7 +65,7 @@ import {
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, PHOTO_HEAD, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEOS, VIDEO_SEED, VIDEO_KEYS, videoPlayable, videoSeedDesc, VIDEO_ALL, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, VIDEO2_PAPERBACK, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
   headerCta1Seed, HERO2_PAPERBACK, paperback2NavFit,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio', 'media'])
+const PAPER2_STAGES = new Set(['bio', 'media', 'video'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1672,7 +1672,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // (plans/video.md, plans/video-youtube-4.md; notes/video.md, "YouTube links").
   // View All (call 3), JP-071's shape: the frame's words, uncased, dropped
   // when emptied.
-  vm.videoAll = cv('allCta', VIDEO_ALL)
+  // Paperback's layout 2 (section 4) seeds the frame's case, `View all ›`, and adds the list's heading and the stage's Follow pill
+  // (`listHeading`, `followCta`; VIDEO2_PAPERBACK, fieldSeed mirrors the first), the same shape: uncased, '' (not drawn) when emptied.
+  // Follow goes where View all goes (`videoAllHref`).
+  const video2 = T.name === 'Paperback' && d === 1
+  vm.videoAll = cv('allCta', video2 ? VIDEO2_PAPERBACK.allCta : VIDEO_ALL)
+  vm.videoListHeading = cat === 'video' && video2 ? String(cv('listHeading', VIDEO2_PAPERBACK.listHeading)).trim() : ''
+  vm.videoFollow = cat === 'video' && video2 ? String(cv('followCta', VIDEO2_PAPERBACK.followCta)).trim() : ''
   // It goes to `channel` (the artist's YouTube channel, which VideosField
   // fills in); '' leaves it a label, on the canvas always.
   vm.videoAllHref = extUrl(c.channel ?? '')
@@ -1687,16 +1693,21 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `null`, not undefined, wherever a row has none, because Photo falls back
   // to the *section* photo on undefined and a listed video must not inherit
   // the poster.
-  vm.videos = (Array.isArray(c.videos) ? c.videos : VIDEO_SEED).filter((r) => !blankRow(r, VIDEO_KEYS)).map((r) => {
+  // Paperback's layout 2 seeds its own five rows (`videoSeed`, VIDEOS_PAPERBACK2) and reads each row's parts apart: `desc` (the list's
+  // release line), `meta` (its views line; the stage's follows the channel's name), `length` (the badge) and `by`, the channel name
+  // oEmbed gave for this very link ('' else: the stage then names the artist). Uncased, '' when emptied; other designs ignore them.
+  vm.videos = (Array.isArray(c.videos) ? c.videos : videoSeed(T.name, d)).filter((r) => !blankRow(r, VIDEO_KEYS)).map((r) => {
     const url = extUrl(r?.url ?? '')
     const thumb = youtubeThumb(url)
+    const by = r?.by && r.byFor && r.byFor === youtubeWatch(url) ? String(r.by).trim() : ''
+    const desc = String(r?.desc ?? '').trim()
     return {
       // `href` is the link as the artist gave it (extUrl'd), where a page
       // that cannot embed sends the visitor; '' when it names no video.
       title: cased(String(r?.title ?? '').trim()), embed: youtubeEmbed(url), thumb,
       href: youtubeParts(url) ? url : '',
-      line: String(r?.desc ?? '').trim()
-        || (r?.by && r.byFor && r.byFor === youtubeWatch(url) ? `by ${String(r.by).trim()}` : ''),
+      line: desc || (by ? `by ${by}` : ''),
+      desc, by, meta: String(r?.meta ?? '').trim(), length: String(r?.length ?? '').trim(),
       img: thumb || (Number.isInteger(r?.art) ? seedArt[r.art] : null) || null,
     }
   })
@@ -5142,17 +5153,21 @@ const videoUrlProblem = (v, web) => urlProblem(v, web)
   || (String(v ?? '').trim() && !youtubeParts(extUrl(v)) ? VIDEO_NOT_YT : '')
 // A row whose title is empty, or still the seed row's own, or still the text
 // this field filled in for an earlier link (`tAuto`), takes the looked-up one.
+// The seed row is the list the row came from (`videoSeedRow`: Paperback's layout 2 seeds its own, `seed: 'pb2'`).
 const videoNeedsTitle = (r) => {
   const t = String(r?.title ?? '').trim()
-  return !t || (Number.isInteger(r?.art) && t === VIDEOS[r.art]?.title)
+  return !t || (t === videoSeedRow(r)?.title)
     || (r?.tAuto !== undefined && String(r.title ?? '') === r.tAuto)
 }
-const videoSeedDescOf = (r) => Number.isInteger(r?.art) && String(r?.desc ?? '').trim() === videoSeedDesc(VIDEOS[r.art])
+// A column still the seed row's own: the description, and Paperback's layout-2 views line and length (section 4), which a link's
+// answer clears (section call *Video (4)* (2)), so no sample line stands under a real video.
+const videoSeedColOf = (r, k) => { const v = String(r?.[k] ?? '').trim(); return !!v && v === String(videoSeedRow(r)?.[k] ?? '').trim() }
+const VIDEO_SEED_COLS = ['desc', 'meta', 'length']
 const videoWatchOf = (r) => youtubeWatch(extUrl(r?.url ?? ''))
 // Watch address → { title, by, channel } | 'busy', for the session.
 const OEMBED = {}
 
-function VideosField({ caps, value, max, onChange, channel, channelAuto, onChannel }) {
+function VideosField({ caps, value, max, onChange, channel, channelAuto, onChannel, cols = [] }) {
   const list = Array.isArray(value) ? value : []
   // `fail` holds the links this panel could not look up (asked again on a
   // remount); the refs are what an answer arriving later writes through.
@@ -5182,7 +5197,7 @@ function VideosField({ caps, value, max, onChange, channel, channelAuto, onChann
       hit = true
       return {
         ...r, ...(title ? { title: ans.title, tAuto: ans.title } : null), by: ans.by, byFor: w,
-        ...(videoSeedDescOf(r) ? { desc: '' } : null),
+        ...Object.fromEntries(VIDEO_SEED_COLS.filter((k) => videoSeedColOf(r, k)).map((k) => [k, ''])),
       }
     })
     if (hit) write(next)
@@ -5325,10 +5340,27 @@ function VideosField({ caps, value, max, onChange, channel, channelAuto, onChann
               className="h-auto" style={{ ...SONG_ROW_INPUT, fontWeight: 600 }}
             />
             <CappedText cap={caps?.desc}
-              value={r.desc ?? ''} placeholder={by ? `Description (empty shows “by ${by}”)` : 'Description'}
+              value={r.desc ?? ''} placeholder={by && !cols.length ? `Description (empty shows “by ${by}”)` : 'Description'}
               onClick={stopE} onChange={(e) => setAt(i, 'desc', e.target.value)}
               className="h-auto" style={SONG_ROW_INPUT}
             />
+            {/* Paperback's layout 2 (section 4, `videoCols`): the views line and the length, side by side. */}
+            {!!cols.length && (
+              <div style={{ display: 'flex', gap: '6px' }}>
+                {cols.includes('meta') && (
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <CappedText cap={caps?.meta} value={r.meta ?? ''} placeholder="Views line" aria-label={`Views line, video ${i + 1}`}
+                      onClick={stopE} onChange={(e) => setAt(i, 'meta', e.target.value)} className="h-auto" style={SONG_ROW_INPUT} />
+                  </div>
+                )}
+                {cols.includes('length') && (
+                  <div style={{ width: '64px', flex: 'none' }}>
+                    <CappedText cap={caps?.length} value={r.length ?? ''} placeholder="Length" aria-label={`Length, video ${i + 1}`}
+                      onClick={stopE} onChange={(e) => setAt(i, 'length', e.target.value)} className="h-auto" style={SONG_ROW_INPUT} />
+                  </div>
+                )}
+              </div>
+            )}
             {note && <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{note}</p>}
           </div>
         </div>
@@ -6303,7 +6335,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                       ) : f.type === 'kinds' ? (
                         <StepsField caps={caps} value={stepsVal(f.k)} max={f.max} words={KIND_WORDS} onChange={(v) => set(v)} />
                       ) : f.type === 'videos' ? (
-                        <VideosField caps={caps} value={videosVal(f.k)} max={f.max} onChange={(v) => set(v)}
+                        <VideosField caps={caps} value={videosVal(f.k)} max={f.max} onChange={(v) => set(v)} cols={videoCols(themeName, design)}
                           channel={sec.c.channel} channelAuto={sec.c.channelAuto}
                           onChannel={(u) => { api.setContent(sec.id, 'channel', u); api.setContent(sec.id, 'channelAuto', u) }} />
                       ) : f.type === 'booked' ? (
@@ -7463,7 +7495,7 @@ function dressPublishedWindow(win, artistName, pageBg) {
 // the title, the badge and the seal's ring all at once), and text cannot tell
 // the fields apart, so the field's `key` picks among the minimal matches:
 // `title` the largest type, `badgeText` the one inside an svg (the seal's
-// ring), `releaseFormat` the one that is the value alone (Backline's ticket).
+// ring), `releaseFormat` the one that is the value alone (Backline's ticket; and `soldLabel`, `kicker`, `location`, `followCta`).
 // A tag row takes only the chip that is the row, or none. Any other
 // key takes the first in document order, which is what a field with one
 // match always got.
@@ -7516,11 +7548,13 @@ function findFieldNode(root, text, key) {
         }
       } else if (key === 'badgeText') {
         pick = min.find((h) => h.el.closest('svg'))
-      } else if (key === 'releaseFormat' || key === 'soldLabel' || key === 'kicker' || key === 'location') {
+      } else if (key === 'releaseFormat' || key === 'soldLabel' || key === 'kicker' || key === 'location' || key === 'followCta') {
         // Backline's ticket: `LP` is also a word of the top line above it, so
         // the format's node is the one that prints nothing else. So is the act
         // type's and the town's: a bare `DJ` is also a word of Headliner's
-        // tagline, which stands first (JP-199). With no such node, the first.
+        // tagline, which stands first (JP-199). So is Paperback layout 2's
+        // Follow pill: `follow` is inside the byline's `followers`, which
+        // stands first (section 4). With no such node, the first.
         pick = min.find((h) => h.sq === squash(words.join('')))
       }
       if (pick) return pick.el
@@ -7601,7 +7635,9 @@ const INLINE_ROWS = {
   footer: { links: ['label'], socials: ['label'] },
   // Paperback's layout-2 bio cards (section 2): read only where `in` says (`Paperback: [1]`), as the footer's socials.
   bio: { kinds: ['title', 'sub'] },
-  video: { videos: ['title', 'desc'] },
+  // Paperback's layout-2 rows add the views line and the badge (section 4, `videoCols`); every other design ledgers them off
+  // (`INLINE_OFF` `*.*.video.videos.meta` / `.length`).
+  video: { videos: ['title', 'desc', 'meta', 'length'] },
 }
 // Two cells the page prints as one line, `Manchester · 22:00`, `Mellow · 45 min`.
 const LINE_PAIRS = { gigs: ['city', 'time'], sets: ['mood', 'length'] }
@@ -7666,8 +7702,8 @@ function repeaterRows(sec, k, themeName) {
     case 'steps': return FORM_STEPS
     // Paperback's layout-2 bio cards: the seed sectionVm draws (`vm.bioKinds`).
     case 'kinds': return KINDS_PAPERBACK
-    // VIDEO_SEED carries `art` (a seed photograph's index), which a rewrite keeps.
-    case 'videos': return VIDEO_SEED
+    // VIDEO_SEED carries `art` (a seed photograph's index), which a rewrite keeps; Paperback's layout 2 its own (`videoSeed`).
+    case 'videos': return videoSeed(themeName, design)
     default: return []
   }
 }
@@ -7691,6 +7727,8 @@ function drawnRows(sec, k, themeName) {
     return new Set(seats.map((k2) => live[(at + k2 + n) % n][1]))
   }
   const seq = drawnSeq(sec, k, themeName)
+  // Paperback's layout-2 video: read only by INLINE_HEAD's description row, which the list draws and the stage does not.
+  if (sec.cat === 'video' && k === 'videos' && themeName === 'Paperback' && inlineDesign(sec, themeName) === 1) return new Set(seq.slice(1))
   return seq && new Set(seq)
 }
 
@@ -7700,9 +7738,12 @@ function drawnSeq(sec, k, themeName) {
   // top bar its title. On the canvas that is the first row with a player, else
   // the first row (`Video`'s `first`), at both layouts; INLINE_HEAD names the
   // column per design, so this needs neither.
+  // Paperback's layout 2 (section 4) prints every row: the stage's first (its title, views line and canvas length), then the list's,
+  // each whole, in the list's order; `drawnRows` gives INLINE_HEAD's description row the list's alone.
   if (sec.cat === 'video' && k === 'videos') {
     const live = repeaterRows(sec, 'videos', themeName).map((r, i) => [r, i]).filter(([r]) => !blankRow(r, VIDEO_KEYS))
     const hit = live.find(([r]) => youtubeEmbed(extUrl(r?.url ?? ''))) ?? live[0]
+    if (hit && themeName === 'Paperback' && inlineDesign(sec, themeName) === 1) return [hit[1], ...live.filter(([, i]) => i !== hit[1]).map(([, i]) => i)]
     return hit ? [hit[1]] : []
   }
   if (sec.cat !== 'repertoire' || k !== 'songs') return null

@@ -584,9 +584,15 @@ const SEEDS = {
     photos: PAPERBACK_PHOTOS, avatar: paperbackAvatar, photo: paperbackHero, rowArt: { media: PAPERBACK_TRACK_ART },
     // The media fan's three covers (section 3) are tracks 2, 3 and 4, the cards round the resting track three: the bio's picture, the
     // hero's and the gallery viewer's, as the frame's left, middle and right; tracks 1 and 5 keep layout 1's.
+    // The video (section 4): its poster, the stage's picture until a link gives the stage video a thumbnail, is the bio's picture;
+    // its avatar disc the template's portrait (`avatars`, read by `defaultImage`'s avatar arm); its five rows' art the bio's (the stage
+    // video's, so it keeps its picture when a visitor moves it into the list), then the hero, the viewer's, shot 1 and shot 2, the
+    // frame's four thumbnails.
     layouts: { 1: {
-      header: paperbackShot2, bio: paperbackShot2, form: paperbackHero,
-      rowArt: { media: [paperbackShot1, paperbackBio, paperbackHero, paperbackViewer, paperbackShot5] },
+      header: paperbackShot2, bio: paperbackShot2, form: paperbackHero, video: paperbackBio,
+      avatars: { video: paperbackAvatar },
+      rowArt: { media: [paperbackShot1, paperbackBio, paperbackHero, paperbackViewer, paperbackShot5],
+        video: [paperbackBio, paperbackHero, paperbackViewer, paperbackShot1, paperbackShot2] },
     } },
   },
   // The header's avatar card is its own picture, the form's layout-2 stage the hero.
@@ -671,7 +677,8 @@ export const headerFocus = (url) => (!url ? undefined
 export const defaultImage = (cat, themeName, key = 'image', design) => {
   const seed = SEEDS[themeName]
   if (!seed) return undefined
-  if (key === 'avatar') return cat === 'header' ? (seed.avatars?.[design] ?? seed.avatar) : undefined
+  // Another section's avatar is a layout's own (`layouts[design].avatars[cat]`: Paperback's layout-2 video, section 4).
+  if (key === 'avatar') return cat === 'header' ? (seed.avatars?.[design] ?? seed.avatar) : seed.layouts?.[design]?.avatars?.[cat]
   if (key === 'photo') return cat === 'form' ? seed.photo : undefined
   // A layout's row wins over the template's (`layouts[design][cat]`); a list row there is `defaultImages`', not this.
   const l = seed.layouts?.[design]?.[cat]

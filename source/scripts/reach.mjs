@@ -5,6 +5,7 @@
 // `npm run dev` on :5173.
 //
 //   node scripts/reach.mjs [themes=0,1,2]    (theme 3 is Editorial, 4 Pop, 5 Lattice, 6 Paperback, 7 Headliner, 8 Backline, 9 Midcentury)
+//   ONLY=video. node scripts/reach.mjs 0,1,2,3,4,5,6,7,8,9    only the probes whose name starts with ONLY
 //
 // A probe is { name, cats, param: 'cj' | 'who' | 'tiers', value, base? }: `cj` types into
 // the section's own content, `who` into the header's identity as every other
@@ -216,7 +217,20 @@ const PROBES = [
   { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },
     value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: true }] } },
+  // The video (plans/paperback/layout-2.md, section 4): Paperback's layout-2 list head, Follow and avatar, and every column of a row,
+  // each typed into all three rows (row 0 stands on the stage, which prints its views line but not its description). The channel
+  // moves the live renders alone (View all, Follow). Designs 0 and 2 fold onto 1 and 3 (`videoDesign`), so a design-1 key reads
+  // layouts 1 and 2, a design-3 key layouts 3 and 4.
+  ...['heading', 'listHeading', 'allCta', 'followCta'].map((k) => ({ name: `video.${k}`, cats: ['video'], param: 'cj', value: { [k]: Z } })),
+  ...['image', 'avatar'].map((k) => ({ name: `video.${k}`, cats: ['video'], param: 'cj', value: { [k]: 'https://example.test/zz.jpg' } })),
+  { name: 'video.channel', cats: ['video'], param: 'cj', value: { channel: 'https://example.test/zz' } },
+  ...['title', 'desc', 'meta', 'length'].map((k) => {
+    const rows = (v) => ['A', 'B', 'C'].map((t) => ({ url: '', title: `Video ${t}`, desc: 'Desc', meta: 'Meta', length: '01:00', [k]: v ?? ({ title: `Video ${t}`, desc: 'Desc', meta: 'Meta', length: '01:00' })[k] }))
+    return { name: `video.videos.${k}`, cats: ['video'], param: 'cj', base: { videos: rows() }, value: { videos: rows(k === 'length' ? '09:99' : Z) } }
+  }),
 ]
+const only = process.env.ONLY
+if (only) PROBES.splice(0, PROBES.length, ...PROBES.filter((p) => p.name.startsWith(only)))
 const base = process.env.BASE || 'http://localhost:5173'
 const browser = await puppeteer.launch({ executablePath: headlessShell(), headless: 'shell' })
 const html = async (page, q) => {

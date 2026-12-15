@@ -1043,4 +1043,47 @@ once Play was pressed, the very thing call 7 declined).
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs video --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `videos.title` [29,–,31] → [20,–,30]; `heading` [–,–,20] → [–,–,19]; `videos.desc` [63,–,63] → [61,–,63].
-- **Rough edges (the seed is wider than the card holds a prose line of its length):** `videos.title` L2 (20, 18). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
+- **Rough edges (the seed is wider than the card holds a prose line of its length):** `videos.title` L2 (20, 18). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these. **Layout 2's were (2026-12-15): its own tree's caps are in *Paperback · layout 2*, below.**
+
+## Paperback · layout 2 (plans/paperback/layout-2.md, section 4, 2026-12-15)
+
+The first video design of a template past the first five, and an own tree: **`PaperbackVideo2`** (`EncoreSection.jsx`), on
+`s.v1 && s.paperback`, standing in `Video` after its hooks and the shared `at` / `now` / `playing` / `out` / `startable` / `playsHere` /
+`frame`, which it takes in `g` (the media's `m`). Nothing of the shared *Dashboard player* is drawn; the iframe, the link-out and the
+keyboard arms are the seam's. The stage pattern (`PAPER2_VIDEO`, `u(v)` in cqw, `'video'` in `PAPER2_STAGES`, so `vm.pad` is the surplus).
+Design 0 folds onto it (`videoDesign`), so a stored `arch` 0 draws it too.
+
+- **The page.** A white band under a lilac wedge, deep on the left, in `vm.seamAbove` (the media's `#9982DE` on setup card 2; not drawn
+  when the neighbour is white), bleeding past 1440 by the surplus. 1440: the player column and the list (431.31) side by side; 768 and
+  390: stacked. A yellow sparkle at 1440 alone.
+- **The player** is a picture of one on the canvas: the stage row's YouTube cover (else its seeded photograph, else the initials), a pink
+  disc in the frame's seat, and the transport bar (`02:05`, a pink progress at 52 %, the stage row's `length`, `HD` and four drawn corners).
+  **Live it is the seam's**: no bar, the disc only on a row that plays here, a press mounts the iframe in the box as it is (YouTube
+  letterboxes it; call 4), or, where the page cannot embed, the box links out.
+- **Up next** (call 1): the list draws every row but the stage's, so the canvas is the frame (the stage `Late Lights — music video`, the
+  list the frame's four). A pressed row moves onto the stage, playing, and the one it replaces returns to the list. **390 draws the
+  list's first three.** `drawnSeq` / `drawnRows` (EncoreBuilder.jsx) name the stage first and the list after, so the inline editor
+  pairs the stage's title with row 0 and the list's with the rest.
+- **The artist row follows the stage video** (call 3): the avatar (a Paperback-only `avatar` image field, `in: { Paperback: [1] }`,
+  seeded with the template's portrait through `SEEDS.Paperback.layouts[1].avatars.video`), its title, and its byline: the channel's
+  name oEmbed gave for its link (`by`, when `byFor` is the link), else the artist's name, a drawn tick, then the row's `meta`. **Follow**
+  (`followCta`, seeded `Follow`, not drawn at 390) and **View all ›** (`allCta`, seeded in the frame's case at this design alone,
+  `fieldSeed`'s arm and `VIDEO2_PAPERBACK`) link to `channel` live, and with no channel are drawn as labels that link nowhere (the shared
+  tree's View All rule). `Top music video` is `listHeading`.
+- **Two row columns no YouTube link gives** (call 2), read at this design alone (`videoCols`): `meta`, the views line (the stage's
+  follows the byline's tick; a row's is under its release), and `length`, the pink badge on a thumbnail (the stage's is the canvas
+  bar's total). The release under a row's title is its `desc`; **the stage does not print its own** (`INLINE_HEAD`). All three are
+  seeded with the frame's words, uncased, not drawn when emptied, and cleared when a pasted link's answer lands (`notes/list-editors.md`).
+- **The seeds** are `VIDEOS_PAPERBACK2` (five rows: the frame's stage video, then its list's four) through `VIDEO_SEED_PAPERBACK2`
+  (`seed: 'pb2'` beside `art`), and `videoSeed(themeName, design)` is what `sectionVm`, `repeaterRows` and `limits.mjs` read; every
+  other design keeps `VIDEO_SEED`. Row art: the bio shot, then hero, viewer, shot 1 and shot 2 (`rowArt.video`); the stage's `image`
+  is the bio shot. **The YouTube cover is scaled** (`ytCover`) so hqdefault's letterbox bars never show in a box that is not 16:9.
+- **The focus box** ranks `followCta` by the node that is its value alone (`findFieldNode`): `follow` is a word inside the byline's
+  `followers`, which stands first. **The harness's `&embeds=0`** renders the live page that cannot embed (the link-out arms).
+- **Ledger.** `INLINE_ROWS.video` names the two columns, so each row's views line and badge open on a click; `INLINE_OFF`
+  `'*.*.video.videos.meta'` and `.length` (no other design draws them), re-opened by `null` rows at `Paperback.1.`; `INLINE_HEAD` `'Paperback.1.video.videos.desc'` (the stage's row). No `PHOTO_OFF` / `PHOTO_HEAD` row.
+- **Caps** (`limits.mjs video --themes=6 --designs=1`, every column written into all five rows, `rowsAt`): `videos.title` 48 (two lines in
+  a list row, the project's extra line), `desc` 41 and `meta` 41 (one line in the 390 row), `listHeading` 27 (beside View all at 1440;
+  390 wraps past 29). Held by judgement: `length` 8 (measures 24, where 768's badge meets the title column), `followCta` 16 (103) and
+  `allCta` 16 (68). **The byline's name** is `IDENTITY_CHARS.video.title` 84, measured by hand on the byline's height (two lines at 390),
+  since `limits.mjs`'s `who.title` reads the name's own seat and passed it at 124. `--check` 0 failing, `--seeds` 0 over.

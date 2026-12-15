@@ -269,6 +269,8 @@ const s = sectionVm({
   ...(q.get('fw') ? { pageW: Number(q.get('fw')) } : null),
   // The live events map (WebGL, network tiles) is off in the harness unless asked for, so digests stay deterministic.
   ...(q.get('map') === '1' ? { realMap: true } : null),
+  // &embeds=0 is a page that cannot embed YouTube (a file:// tab): a live video's players link out instead.
+  ...(q.get('embeds') === '0' ? { embeds: false } : null),
 })
 
 createRoot(document.getElementById('root')).render(

@@ -3060,9 +3060,9 @@ const paper2Dev = (s) => (s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop')
 
 // The frames' pill (208:63580 · 208:63562): a 999 pill, a label in Figtree Bold and the `↗︎` (`PaperbackArrow2`) after it, on a hard 0 / 4 ink
 // offset. `P` is the width's pill box (`PAPER2_HEADER[dev].pill` or `.cta`); `bg` / `fg` the ground and the ink of the label and arrow.
-// A link only live (`BookPill`'s rule).
-function PaperbackPill2({ s, label, to, u, P, bg, fg, offset, style }) {
-  const link = s.live && to ? { href: `#${to}` } : null
+// A link only live (`BookPill`'s rule): to the section `to`, or to the outside address `ext` (`extLink`: the video's Follow, section 4).
+function PaperbackPill2({ s, label, to, ext, u, P, bg, fg, offset, style }) {
+  const link = ext ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
   const Tag = link ? 'a' : 'span'
   return (
     <Tag {...link} style={{
@@ -14038,6 +14038,270 @@ function Media({ s }) {
   )
 }
 
+// Paperback · layout 2's video (plans/paperback/layout-2.md, section 4; 208:63817 · 208:8592 · 208:12619: 1440 x 962, 768 x 1085.78,
+// 390 x 1128). A tree of its own, dispatched from `Video` after its hooks (`cur`, `play`) with the seam's `at`, `now`, `playing`, `out`,
+// `startable`, `playsHere` and `frame` in `g`, so the published player is the seam's (a click mounts the YouTube embed, or links out
+// where the tab has no http(s) origin) in a new picture: a white band (Scheme 2) under the lilac wedge of the section above
+// (`vm.seamAbove`, deep on the left), holding the player (a rounded ink keyline round the picture, the pink play disc), the artist row
+// under it (an avatar disc, the stage video's title over its channel's name, a drawn tick and its views line, and the pink `Follow ↗`
+// at 1440 and 768) and the list (`Top music video`, `View all ›`, an ink rule and a row a video: a keyline thumbnail with the pink
+// length badge, the title, the release line and the views line). 1440 sets the player and the list side by side; 768 and 390 stack
+// them, 768's list two to a line.
+//
+// Up next (section call *Video (4)* (1), user call 2026-12-15): the list draws every video but the stage's (`at`), so a picked row moves
+// onto the stage and the one it replaces returns to the list; 390 draws the first three. The transport bar (`02:05`, the progress, the
+// stage video's `length` as its total, `HD ⛶`) is the canvas's alone (call 4): the published poster shows the disc, and a playing video
+// fills the frame's box as it is. `✔︎`, `⛶` and `▶︎` are drawn (no face the page loads holds them); `›` is Figtree's. Ink keylines are
+// padding or inset shadows, never borders. The stage pattern: the root is the page column (`vm.pad` is `0px <surplus>`,
+// PAPER2_STAGES), `u(v)` a frame px in its cqw; the wedge spans the section.
+const PAPER2_VIDEO = {
+  desktop: {
+    fw: 1440, top: 156, foot: 96, padX: 49, colGap: 24, listW: 431.31,
+    // the 1440 frame's one sparkle, 54 square, its box 1262.61 from the left and 76.02 from the top
+    spark: [1262.61, 76.02, 54],
+    player: { k: 3, r: 28, h: 636, disc: { d: 84, k: 3, drop: 4, play: 30, top: 250.55 } },
+    bar: { pt: 40, pb: 16, px: 22, gap: 14, time: [12, 1.2], track: 14.375, tk: 2, knob: 22 },
+    artist: { gap: 14, avatar: 54, k: 3, textGap: 6, title: [28, 1], by: [12, 1.2], pill: { h: 46, pad: 20, size: 15, gap: 10 }, drop: 4 },
+    list: { gap: 12, head: [28, 0.98], all: [13, 1.2, 10.19], rule: 2 },
+    rows: { gap: 12, fr: [1, 1.55], colGap: 14, h: 155.14, r: 18, k: 3, badge: { at: 10, px: 8, py: 4, mh: 26, size: 11, lh: 1.2 },
+      textGap: 6, title: [20, 1.1], rel: [12, 1.2], meta: 12 },
+  },
+  tablet: {
+    fw: 768, top: 111, foot: 77, padX: 26, blockGap: 25.8,
+    player: { k: 3, r: 24, h: 578.39, disc: { d: 72, k: 3, drop: 4, play: 26, top: 230.05 } },
+    bar: { pt: 34.4, pb: 13.8, px: 18.9, gap: 12, time: [10, 1.236], track: 12.33, tk: 2, knob: 19 },
+    artist: { gap: 12, avatar: 46.375, k: 3, textGap: 6, title: [24, 1.004], by: [10, 1.236], pill: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 }, drop: 4 },
+    list: { gap: 10.3, head: [24, 0.984], all: [11, 1.222, 10], rule: 2 },
+    // two to a line, 20 across and 19 down; a cell (82 tall) is the thumbnail's 125 x 81 beside the text
+    rows: { grid: { colGap: 20, rowGap: 19 }, thumbW: 125, colGap: 12, cellH: 82, h: 81, r: 16, k: 3, badge: { at: 8.59, px: 6.9, py: 3.4, mh: 24.8, size: 9, lh: 1.267 },
+      textGap: 6, title: [17, 1.113], rel: [10, 1.236], meta: 10 },
+  },
+  mobile: {
+    fw: 390, top: 78, foot: 58, padX: 24, blockGap: 21, max: 3,
+    player: { k: 3, r: 20, h: 593.73, disc: { d: 59, k: 3, drop: 4, play: 21, top: 243.61 } },
+    bar: { pt: 28, pb: 11.2, px: 15.4, gap: 9.8, time: [10, 1.2], track: 9.8, tk: 2, knob: 15 },
+    artist: { gap: 9.8, avatar: 37.8, k: 3, textGap: 6, title: [20, 0.98], by: [10, 1.2], pill: null },
+    list: { gap: 8.4, head: [20, 0.98], all: [10, 1.26, 7], rule: 2 },
+    rows: { gap: 8.4, fr: [1, 1.56], colGap: 9.8, h: 89.5, r: 12, k: 3, badge: { at: 7, px: 5.6, py: 3, mh: 24, size: 9, lh: 1.267 },
+      textGap: 6, title: [14, 1.1], rel: [10, 1.2], meta: 10 },
+  },
+}
+// The disc's seat is the frames' own, its top `disc.top` in the picture (about 24 above the centre at every width), centred across.
+// A badge stands `badge.at` inside the keyline. 768's thumbnails in the frame are 4-5x close-ups of the faces, blurred: the importer's
+// raster of that width alone (1440 and 390 crop the same files whole), so they are drawn whole, as the other two widths draw them.
+// YouTube's hqdefault is 4:3 with the 16:9 picture letterboxed in it; a cover of it in a box `a` wide to tall shows bars unless it is
+// scaled up: not at all at 16:9 or wider, 16 / 9a between 4:3 and 16:9, 4 / 3 below (the stage is 1.38 / 1.23 / 0.57, the thumbnails
+// 1.06 / 1.58 / 1.48). A hundredth more hides the bars' antialiased edge.
+const ytCover = (a) => ({ transform: `scale(${(a >= 16 / 9 ? 1 : a >= 4 / 3 ? 16 / (9 * a) : 4 / 3) + 0.01})` })
+function PaperbackVideo2({ s, g }) {
+  const { at, now, playing, out, startable, playsHere, frame, setCur, setPlay } = g
+  const dev = paper2Dev(s)
+  const P = PAPER2_VIDEO[dev]
+  const Y = P.player
+  const B = P.bar
+  const A = P.artist
+  const L = P.list
+  const R = P.rows
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const pink = O[5].bg
+  const yellow = O[9].bg
+  const disp = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, u(size)) })
+  const body = (size, lh, weight = 700) => ({ fontFamily: s.label, fontWeight: weight, fontSize: u(size), lineHeight: lh })
+  const press = (go) => ({
+    role: 'button', tabIndex: 0, onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+
+  // The player: an ink ground padded by the keyline round the picture (the stage video's YouTube picture, else the Poster), the pink
+  // disc at its centre and, on the canvas, the transport bar at its foot. Live, it is the seam's: a press mounts the player in the
+  // picture's place, or, where the page cannot embed, the whole box is a link to the video on YouTube.
+  const D = Y.disc
+  const innerW = (dev === 'desktop' ? 1440 - 2 * P.padX - P.colGap - P.listW : P.fw - 2 * P.padX) - 2 * Y.k
+  const disc = (
+    <span style={{
+      position: 'absolute', left: '50%', top: u(D.top), transform: 'translateX(-50%)', ...row('0px', { justifyContent: 'center' }),
+      boxSizing: 'border-box', width: u(D.d), height: u(D.d), borderRadius: '50%', background: pink,
+      boxShadow: `inset 0 0 0 ${u(D.k)} ${ink}, ${paperOffset(0, u(D.drop), ink)}`,
+    }}>
+      {/* the frames' `▶︎`: a triangle 0.66 x 0.77 of the glyph's size, nudged 0.05 right of the disc's centre (the media's) */}
+      <svg viewBox="0 0 12 14" preserveAspectRatio="none" aria-hidden style={{
+        display: 'block', width: u(0.66 * D.play), height: u(0.77 * D.play), marginLeft: u(0.05 * D.play), overflow: 'visible',
+      }}><path d="M1 1L11 7L1 13V1Z" fill={PAPER_WHITE} /></svg>
+    </span>
+  )
+  const time = { ...body(B.time[0], B.time[1]), color: PAPER_WHITE, flex: 'none', whiteSpace: 'nowrap' }
+  const pct = 0.52
+  const bar = !s.live && (
+    <div aria-hidden style={{
+      position: 'absolute', left: 0, right: 0, bottom: 0, ...row(u(B.gap)), padding: `${u(B.pt)} ${u(B.px)} ${u(B.pb)}`,
+      background: 'linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0))',
+    }}>
+      <span style={time}>02:05</span>
+      <span style={{ position: 'relative', flex: 1, minWidth: 0, height: u(B.track), borderRadius: '999px', boxShadow: `inset 0 0 0 ${u(B.tk)} ${PAPER_WHITE}` }}>
+        <span style={{ position: 'absolute', left: u(B.tk), top: u(B.tk), bottom: u(B.tk), width: `calc((100% - ${u(2 * B.tk)}) * ${pct})`, borderRadius: '999px', background: pink }} />
+        <span style={{
+          position: 'absolute', top: '50%', left: `calc(${u(B.tk)} + (100% - ${u(2 * B.tk)}) * ${pct})`, width: u(B.knob), height: u(B.knob),
+          transform: 'translate(-50%, -50%)', borderRadius: '50%', background: yellow, boxShadow: `inset 0 0 0 ${u(B.tk)} ${ink}`,
+        }} />
+      </span>
+      {/* the total is the stage video's length; `HD` and the frames' `⛶`, four corners, drawn */}
+      {!!now?.length && <span style={time}>{now.length}</span>}
+      <span style={{ ...time, ...row('0.2em') }}>
+        HD
+        <svg viewBox="0 0 12 12" aria-hidden style={{ display: 'block', width: '0.74em', height: '0.74em', overflow: 'visible' }}>
+          <path d="M1 4V1H4M8 1H11V4M11 8V11H8M4 11H1V8" fill="none" stroke={PAPER_WHITE} strokeWidth="1.6" strokeLinecap="square" />
+        </svg>
+      </span>
+    </div>
+  )
+  const stageOut = out(now)
+  const StageTag = stageOut ? 'a' : 'div'
+  const player = (
+    <div style={{ boxSizing: 'border-box', padding: u(Y.k), borderRadius: u(Y.r), background: ink }}>
+      <StageTag
+        {...(stageOut ? { ...stageOut, 'aria-label': `Watch ${now.title || 'the video'} on YouTube` } : null)}
+        {...(startable ? { ...press(() => setPlay(true)), 'aria-label': `Play ${now.title || 'video'}` } : null)}
+        style={{
+          position: 'relative', display: 'block', height: u(Y.h), borderRadius: u(Y.r - Y.k), overflow: 'hidden', background: O[2].box3,
+          ...(startable || stageOut ? { cursor: 'pointer' } : null), ...(stageOut ? { color: 'inherit', textDecoration: 'none' } : null),
+        }}>
+        {playing ? frame : (
+          <>
+            <span style={{ position: 'absolute', inset: 0 }}>
+              {now?.thumb
+                ? <Photo s={s} initialsSize={44} src={now.thumb} style={ytCover(innerW / Y.h)} />
+                : <Photo s={s} initialsSize={44} ink={ink} />}
+            </span>
+            {bar}
+            {playsHere(now) && disc}
+          </>
+        )}
+      </StageTag>
+    </div>
+  )
+
+  // The artist row: the avatar disc, the stage video's title over its byline (the channel oEmbed named for its link, else the artist,
+  // a drawn tick, then its views line), and Follow, a link to the channel live (`videoAllHref`), not drawn at 390.
+  const tick = (
+    <svg viewBox="0 0 14 14" aria-hidden style={{ display: 'inline-block', width: '0.86em', height: '0.86em', verticalAlign: '-0.1em', margin: '0 0.1em 0 0.22em', overflow: 'visible' }}>
+      <path d="M1.6 7.6L5.4 11.2L12.4 2.6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+  const name = now?.by || s.brand
+  const artist = !!now && (
+    <div style={row(u(A.gap), { alignItems: 'center' })}>
+      <span style={{ flex: 'none', boxSizing: 'border-box', width: u(A.avatar), height: u(A.avatar), padding: u(A.k), borderRadius: '50%', background: ink }}>
+        <span style={{ display: 'block', width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden', background: O[2].box3 }}>
+          <Photo s={s} avatar initialsSize={14} ink={ink} />
+        </span>
+      </span>
+      <div style={col(u(A.textGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+        {!!now.title && <span style={{ ...disp(A.title[0], A.title[1]), overflowWrap: 'anywhere' }}>{now.title}</span>}
+        <span style={{ ...body(A.by[0], A.by[1]), opacity: 0.8, overflowWrap: 'anywhere' }}>
+          <span>{name}</span>{tick}{!!now.meta && <>{' · '}<span>{now.meta}</span></>}
+        </span>
+      </div>
+      {A.pill && !!s.videoFollow && (
+        <PaperbackPill2 s={s} label={s.videoFollow} ext={s.videoAllHref} u={u} P={A.pill} bg={pink} fg={PAPER_WHITE} offset={A.drop} />
+      )}
+    </div>
+  )
+
+  // The list: the heading and View all (a link to the channel live), the ink rule, and a row a video but the stage's.
+  const allLink = extLink(s, s.videoAllHref)
+  const allStyle = { ...body(L.all[0], L.all[1]), flex: 'none', paddingTop: u(L.all[2]), color: 'inherit', textDecoration: 'none', whiteSpace: 'nowrap' }
+  const head = (!!s.videoListHeading || !!s.videoAll) && (
+    <div style={row(u(12), { alignItems: 'flex-start', justifyContent: 'space-between' })}>
+      {!!s.videoListHeading && <h3 style={{ margin: 0, ...disp(L.head[0], L.head[1]), minWidth: 0, overflowWrap: 'anywhere' }}>{s.videoListHeading}</h3>}
+      {!!s.videoAll && (allLink ? <a {...allLink} style={{ ...allStyle, marginLeft: 'auto' }}>{s.videoAll}</a>
+        : <span style={{ ...allStyle, marginLeft: 'auto' }}>{s.videoAll}</span>)}
+    </div>
+  )
+  const rest = s.videos.map((v, i) => [v, i]).filter(([, i]) => i !== at).slice(0, P.max ?? Infinity)
+  const thumbW = R.thumbW ?? null
+  const rowOf = ([v, i]) => {
+    // Live, a row that plays puts itself on the stage, playing; where the page cannot embed, it opens on YouTube.
+    const pick = s.live && s.videoEmbeds && v.embed ? () => { setCur(i); setPlay(true) } : null
+    const link = out(v)
+    const RowTag = link ? 'a' : 'div'
+    const K = R.badge
+    // the thumbnail's own box, for the YouTube crop: the grid's first fraction, or 768's fixed 125
+    const tw = thumbW ?? (dev === 'desktop' ? P.listW : P.fw - 2 * P.padX) * R.fr[0] / (R.fr[0] + R.fr[1]) - R.colGap * R.fr[0] / (R.fr[0] + R.fr[1])
+    return (
+      <RowTag key={i}
+        {...(link ? { ...link, 'aria-label': `Watch ${v.title || 'the video'} on YouTube` } : null)}
+        {...(pick ? { ...press(pick), 'aria-label': `Play ${v.title || 'video'}` } : null)}
+        style={{
+          display: 'grid', gridTemplateColumns: thumbW ? `${u(thumbW)} minmax(0, 1fr)` : `minmax(0, ${R.fr[0]}fr) minmax(0, ${R.fr[1]}fr)`,
+          columnGap: u(R.colGap), minWidth: 0, ...(R.cellH ? { minHeight: u(R.cellH) } : null), color: 'inherit', textDecoration: 'none',
+          ...(pick || link ? { cursor: 'pointer' } : null),
+        }}>
+        <span style={{ position: 'relative', alignSelf: 'start', boxSizing: 'border-box', height: u(R.h), padding: u(R.k), borderRadius: u(R.r), background: ink }}>
+          <span style={{ display: 'block', width: '100%', height: '100%', borderRadius: u(R.r - R.k), overflow: 'hidden', background: O[2].box3 }}>
+            <Photo s={s} initialsSize={16} src={v.img} ink={ink} style={v.thumb ? ytCover((tw - 2 * R.k) / (R.h - 2 * R.k)) : undefined} />
+          </span>
+          {!!v.length && (
+            <span style={{
+              position: 'absolute', left: u(R.k + K.at), top: u(R.k + K.at), boxSizing: 'border-box', minHeight: u(K.mh), padding: `${u(K.py)} ${u(K.px)}`,
+              ...row('0px', { justifyContent: 'center' }), background: pink, color: PAPER_WHITE, ...body(K.size, K.lh), whiteSpace: 'nowrap',
+            }}>{v.length}</span>
+          )}
+        </span>
+        <span style={col(u(R.textGap), { justifyContent: 'center', alignItems: 'stretch', minWidth: 0 })}>
+          {!!v.title && <span style={{ ...disp(R.title[0], R.title[1]), overflowWrap: 'anywhere' }}>{v.title}</span>}
+          {!!v.desc && <span style={{ ...body(R.rel[0], R.rel[1]), opacity: 0.8, overflowWrap: 'anywhere' }}>{v.desc}</span>}
+          {!!v.meta && <span style={{ ...body(R.meta, 'normal', 600), opacity: 0.7, overflowWrap: 'anywhere' }}>{v.meta}</span>}
+        </span>
+      </RowTag>
+    )
+  }
+  const rows = R.grid ? (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: u(R.grid.colGap), rowGap: u(R.grid.rowGap), alignItems: 'start' }}>
+      {rest.map(rowOf)}
+    </div>
+  ) : <div style={col(u(R.gap), { alignItems: 'stretch' })}>{rest.map(rowOf)}</div>
+  const list = (
+    <div style={col(u(L.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {head}
+      <span aria-hidden style={{ display: 'block', height: u(L.rule), background: ink }} />
+      {/* an emptied list keeps its head and rule and says so on the canvas (the seam's message) */}
+      {!s.videos.length && !s.live && <span style={body(R.rel[0], R.rel[1])}>No videos yet.</span>}
+      {!!rest.length && rows}
+    </div>
+  )
+
+  const bleed = `calc(-1 * ${s.surplus})`
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink }}>
+      {!!s.seamAbove && (
+        <PaperbackWedge fill={s.seamAbove} deep="left" style={{
+          position: 'absolute', left: bleed, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
+        }} />
+      )}
+      {P.spark && (
+        <PaperbackSparkle size={P.spark[2]} fill={O[9].box2} ink={ink} style={{
+          position: 'absolute', left: u(P.spark[0]), top: u(P.spark[1]), width: u(P.spark[2]), height: u(P.spark[2]), pointerEvents: 'none',
+        }} />
+      )}
+      <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+        {dev === 'desktop' ? (
+          <div style={row(u(P.colGap), { alignItems: 'flex-start' })}>
+            <div style={col(u(A.gap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>{player}{artist}</div>
+            <div style={{ width: u(P.listW), flex: 'none' }}>{list}</div>
+          </div>
+        ) : (
+          <div style={col(u(P.blockGap), { alignItems: 'stretch' })}>
+            <div style={col(u(A.gap), { alignItems: 'stretch' })}>{player}{artist}</div>
+            {list}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 // The video section (plans/video.md, restored from d734992^ onto today's idioms).
 // It exists at layouts 2 and 4 alone — the only Figma pages that draw one — so
 // `sectionVm` folds its design onto 1 (v1, Dashboard player) or 3 (v3, Cinematic
@@ -14084,6 +14348,8 @@ function Video({ s }) {
       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, display: 'block' }}
     />
   )
+  // Paperback's layout 2 (section 4): its own picture of the same player and list.
+  if (s.v1 && s.paperback) return <PaperbackVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // v1 — Video layout 2 · Dashboard player (Figma 964:64645)
   //
   // A stage on the left — the playing video's picture in a deep-rounded card
