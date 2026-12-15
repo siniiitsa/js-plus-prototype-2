@@ -399,12 +399,75 @@ Frames `1:3131` · `1:11793` · `1:12975` (835 / 676 / 910 tall). **A block of i
   - **`tileNote`** is turned +6 in the right half's top corner over the speaker tile (125 x 61 at 1440, 113 x 55 at 768, 102 x 49 at 390), after the tile and before the confetti. The frame sets it on two lines (`Your night,` / `your playlist`); **the cap allows a third** (`EXTRA_LINES.tileNote` in `limits.mjs`: the line reads over the tile's yellow without meeting the speaker's art). It is not `pointer-events: none`, so a click reaches the inline editor.
   - **Caps** (`limits.mjs calendar --themes=6 --designs=0 --keys=footNote,tileNote`, then `--check --upright`: 0 failing; `--seeds`: 0 over): `footNote` **17** (25 at 1440, 22 at 768, 17 at 390 where the room is two 90-wide lines), `tileNote` **26** with the extra line (18 without it, which the 25-character seed would break).
   - Proofs: `reach.mjs 6` (`calendar.footNote` and `calendar.tileNote` move layout 1, and design 2 which folds onto it), `inline-probe` (both slots hit at 1440 and 768, no ledger row), `focus-probe --prime`: PASS.
-- **Inline editing**: `time` and `cta` are hit at 1440 and 768; `prompt` is ledgered as `Paperback.0` / `.1` / `.3.calendar.prompt`, as every template's. `inline-probe --theme Paperback --layout 1,2,3,4 --cat calendar --width 1440,768 --check`: PASS. `photo-probe` (layouts 1–4, and layout 1 `--blank` and `--drop`) and `focus-probe --prime` PASS; layout 1 has no photo slot.
+- **Inline editing**: `time` and `cta` are hit at 1440 and 768; `prompt` is ledgered as `Paperback.0` / `.3.calendar.prompt`, as every template's (`.1` until layout 2's own tree, which reads no `prompt`: next section but one). `inline-probe --theme Paperback --layout 1,2,3,4 --cat calendar --width 1440,768 --check`: PASS. `photo-probe` (layouts 1–4, and layout 1 `--blank` and `--drop`) and `focus-probe --prime` PASS; layout 1 has no photo slot.
 
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs calendar --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `heading` [20,24,15] → [14,24,15]; `time` [–,–,33] → [–,–,26]; `prompt` [32,24,50] → [22,24,44]; `slots.kind` [36,–,–] → [31,–,–]; `slots.price` [40,–,–] → [37,–,–]; `types` [–,–,13] → [–,–,11]; `slotCta` [26,–,–] → [25,–,–]; `location` [–,–,67] → [–,–,29].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `prompt` L2 (22, 19). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
+- **Layout 2 is fitted since 2026-12-15** (next section): its caps are re-measured there, and `prompt` is no longer read at layout 2.
+
+## Paperback · layout 2 (plans/paperback/layout-2.md, section 8, 2026-12-15)
+
+Frames `208:64231` · `208:9004` · `208:12969` (1000 / 837 / 700 tall; the harness reads 999.86 / 837.34 / 700.27). **A block of its own,
+`PaperbackCalendar2`** (`EncoreSection.jsx`, ahead of `Calendar`, with `PAPER2_CALENDAR`), dispatched in `Calendar`'s `if (s.v1)` **after
+`want` / `hit` / `cur` / `line`** and before Lime's *Date table*, handed `g = { cur, setSel, blocked }`: the pick is the seam's `sel`, so
+only the picture is Paperback's. Stage pattern (`u(v)` in cqw, the frame's px at all three widths), `calendar` in `PAPER2_STAGES`. **No
+wedge**: the calendar meets pricing straight, so `vm.seamAbove` is not read (its height is the same under every neighbour).
+- **The picture**: a white band. A head row (`Book Kai®` in Bricolage, the tabs in Figtree Bold), a 2 px ink rule, the heading (fitted by
+  `vm.titleWordEms` in its 840 / 561.73 box) beside `Date ↓ · Availability ↓` on its foot (not at 390), a gold sparkle, and
+  four keyline cards (an inset-shadow keyline, never a border): the picked one yellow on an ink offset, the rest white on a pink one. Each
+  card: the mark (`JUN 12`) in a fixed column, the weekday over the kind, the price right-aligned (`From` small over the amount), a pink
+  arrow disc. 390 draws one tab, no labels, the short weekday (`Thu`), no `From` and no disc. `●` and `→` are drawn (no loaded face holds
+  them; `↓` and `®` are in Figtree's and Bricolage's subsets). Each `↓` is tied to its word by a no-break space, so a wrap falls at the `·`
+  (and `sectionVm` trims the labels at this layout, or a trailing space would undo it).
+- **The sparkle hangs from the heading row** (absolute in it, `spark`: its size and its box's right and top off the row), at the frame's
+  place for the seeded head row, so a wrapped head row (a long kicker or tab) moves it with the heading instead of leaving it over the rule.
+  At 390 it stands over the heading's box, which the frame's seed clears only by being short, so **the heading's measure there is 304**
+  where the frame's box is 345.32: the seed's lines (269.5 at most) break where the frame's do, and a long heading ends 6.4 short of it.
+  **It goes with an emptied heading**, and while the row carries the labels too the row keeps a floor (`rowMin` 117.5 at 1440, 101 at
+  768, a hair under the seed's two lines, which therefore never move), so a one-line heading sits on the labels' foot and the labels stay
+  under the sparkle.
+- **The head row** (section call 8 (1) and (2)): `vm.calKicker` is the `eyebrow` field (now `in: { Backline: [0], Paperback: [1] }`), seeded
+  `Book <first word of the name>®` (`cal2KickerOf`, in `sectionVm` and `fieldSeed` both); `vm.calTabs` is three fields, `tabDates` /
+  `tabPackages` / `tabEnquire` (`CAL2_PAPERBACK`, `in: { Paperback: [1] }`), each a link to its section live (`navHref`: this section,
+  pricing, the form), a tab dropped when emptied or (past the first) when its section is not on the page; the first carries the dot. 390
+  draws the first alone.
+- **The slots** (section call 8 (3) and (4)): **a click on an open row picks it** live (a second click unpicks; `setSel`, the seam's), and
+  the yellow card follows the pick; at rest it is the cue (`calPick`). **The arrow is a Book link** to `calBookTo` (the form, else pricing),
+  named by `slotCta` (`aria-label`; the field is otherwise not printed, and `INLINE_OFF` ledgers it; emptied, it reads its seed again, since
+  a link needs a name), and a click on it picks its row too; a blocked row (booked, or past live) dims to .38 and its arrow is a span.
+  **Keyboard**: a live open row's date, weekday and price are one pressable element (`role=button`, `tabIndex 0`, `aria-pressed`, Enter and
+  Space toggle with the default prevented, the ink `.hv-focus` ring) beside the arrow link, never round it, so nothing interactive nests and
+  Tab reads the tabs, then each row and its arrow. The card keeps the mouse handler (a click on its padding or its arrow picks too). At 390
+  the row is the only control: the frame draws no arrow and no `Enquire` tab there, so a picked date leads nowhere (an open call). There is no foot, so `prompt` and the picked line are not read
+  (`prompt`'s `in` is `{ Paperback: [0, 2, 3] }`). An empty list draws one card saying *No dates yet.*
+- **The seed**: `slotsSeed(themeName, design)` (`data.js`; `sectionVm`, `repeaterRows` and `limits.mjs` all call it) is `CAL_SLOTS` but
+  the Wedding row's `From £2,200` (`CAL_SLOTS2_PAPERBACK`) at Paperback's layout 2. The price is split in `sectionVm`
+  (`vm.calSlots[].priceParts`, `slotPriceParts`): the words before the price's last token before its first number are the small lead
+  (`From`, `Starting at`), the rest the amount; a price with no number, or prose after it (`priceCuts`), is all amount. The inline editor's
+  part slots (`price.lead`, `price.amount`) cut alike (`slotPriceCut`, `priceWrite(…, slot)`). `vm.calSlots[].short` is the short weekday.
+- **The resting cue live** (a call of this section's): live, a seeded `open` (12 June 2025) has passed, so the seam cues nothing, and a
+  seeded published page would never draw the frame's yellow card. At this layout, **when `open` is the seed and has passed, the cue moves
+  to the first row**, which counts from today as the seeded rows do, unless that day is booked or past (the cue never slides sideways). An
+  `open` the artist typed keeps the seam's rule: past, nothing is cued.
+- **Caps** (`limits.mjs calendar --themes=6 --designs=1 --upright`; then `--check` (0 failing) and `--seeds` (0 over)): `heading` **42**
+  (768: a longer one makes a third line), `eyebrow` **26** (the longest that keeps the tab on its row at 390, measured directly: limits
+  cannot see the head row wrap, and read 35), the tabs **24** each (held: they measure 47 at 390 and 68–77 at 768 on one row beside the
+  seeds), `dateLabel` **9** and `availLabel` **15** (the labels' one line at 768 beside the other's seed, measured directly as well as by
+  limits; past it they wrap at the `·`. Limits' own verdict at 10 is an overlap naming the sparkle, whose box stands 16 px above the label,
+  so the one-line rule is what holds the number; desktop holds 70), `slots.kind` **18** (390, one line), `slots.price` **21** (one line of
+  the amount at 768 beside its `From`; at 390, which draws the amount alone and which limits therefore cannot see, 21 is two lines inside
+  the row's own height, measured by hand: one line holds 8). **The price is read with price-shaped samples** (`PRICE_SEATS` in
+  `limits.mjs`, Paperback's layout 2 alone: `From £1,250 for the evening…`), because the cut between the small lead and the amount falls at
+  the first digit and the prose samples have none, so they measured the lead's face (15) and never the amount's. `slotCta` keeps 25 (not
+  printed). The labels keep to the room beside the heading's box (`calc(100% - hw - gap)`), so a long one wraps there rather than squeeze
+  the heading.
+- **The focus box**: `Date` is a word of the `Available dates` tab, which stands first, so `findFieldNode` takes the match that begins
+  with the value for `dateLabel` and `availLabel` (`Date ↓`); elsewhere the first match already begins with it, so nothing else moves.
+- **The placeholder layout 2 elsewhere is not this layout's**: Lattice's, Headliner's, Backline's and Midcentury's (Lime's *Date table* in
+  their tokens) fail `inline-probe --cat calendar` (`calendar.prompt`, drawn and in no ledger) and `limits.mjs --check --keys=slots.price`
+  (their fallback caps, at 390), identically before this section.
 
 ## Headliner · layout 1 (plans/headliner/layout-1.md, section 8, 2026-11-24)
 

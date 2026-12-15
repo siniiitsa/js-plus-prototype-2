@@ -257,7 +257,8 @@ mutated through a single `patch()` helper.
   field's `key` (carried in `focusF`, so the box-following layout effect and the scroll pick the
   same node) ranks them: `title` the largest type, `badgeText` the match inside an svg,
   `releaseFormat` the match that is the value alone (Backline's `LP` is also a word of the ticket's top line), as `soldLabel`,
-  `kicker`, `location` (a bare `DJ` is also a word of Headliner's tagline, which stands first; JP-199) and `followCta` (Paperback layout 2's `Follow`, inside the byline's `followers`), any other
+  `kicker`, `location` (a bare `DJ` is also a word of Headliner's tagline, which stands first; JP-199) and `followCta` (Paperback layout 2's `Follow`, inside the byline's `followers`), `dateLabel` and `availLabel` the match that begins
+  with the value (Paperback layout 2's `Date ↓`, whose word is inside its `Available dates` tab), any other
   key the first in document order. A node composed of a copy and a markup child (the media counter, JP-198, JP-205 and JP-242) is
   ranked first for `countLabel`, and for any other key only when it is the one match. **The node a canvas click opened the inline editor on
   (`inlineNode`) is the box's only while that editor is open on that field** (JP-165): it is dropped when the

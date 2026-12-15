@@ -129,7 +129,7 @@ pictures, to be re-measured.
 | 5 | `repertoire` | `208:63920` | 1440 × 904 | `208:8694` | 768 × 860 | `208:12702` | 390 × 654 | **Pink band `#F8158F`, a white wedge at its head**, a purple blob bottom-left (it continues into the gallery's head). `Repertoire` + a yellow sparkle, `240 songs · requests welcome`, three chips (`Wedding` yellow, `Festival`, `Club` white), a white keyline search pill; **two columns of five white keyline rows** with a 5/5 ink offset (a coloured number disc, title, artist, a yellow `+` disc; **row 1 yellow, tilted, with a black `★ Most requested` pill**, `★ Top` at 768); a pager of wide pills (ink arrows, the current page yellow). 390: one column, no `+` and no pill · *placeholder*: Lime's L2 *Song cards* | done 2026-12-15 |
 | 6 | `gallery` | `208:64082` | 1440 × 807 | `208:8856` | 768 × 570 | `208:12838` | 390 × 438 | **White, a pink wedge and the purple blob at its head.** A large keyline **feature photograph** (an indigo `Featured reel` tag, an indigo play disc); right `MTV`, **`“Mood Swing”`**, `View list ✕` (390 `Gallery ✕`), **four keyline tiles** in a 2 × 2 grid · *placeholder*: Lime's L2 *Feature photo* (six tiles) | done 2026-12-15 |
 | 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | done 2026-12-15 |
-| 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | |
+| 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | done 2026-12-15 |
 | 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | |
 | 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | |
 | 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | |
@@ -1098,6 +1098,48 @@ assets' own SVG). Corrections and additions to the planning row:
   edge**, risen about 64 into the gap over it. **The ring is drawn at all three widths** (layout 1's 1440 badge is bare).
 - **The seam's live controls**: one, the plan picker (`chip`, floored at 0). The frame draws no picker; the section call decides it.
 
+#### Section 8 — the calendar (2026-12-15)
+
+**Verdict: an own tree, `PaperbackCalendar2`**, on `s.v1 && s.paperback`, dispatched in `Calendar`'s `if (s.v1)` after `want` / `hit` /
+`cur` / `line` and before Lime's block (the hooks, `sel` among them, are `Calendar`'s head), handed `g` (the pick, `setSel`, `blocked`).
+Nothing of Lime's layout-2 *Date table* block is drawn (its panel and head band, the column heads as a ruled row, the ruled rows, the foot
+with its chip, line and Start Enquiry pill). A `PAPER2_STAGES` entry; the root is the stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context` at all three, `get_variable_defs` at all three, one `use_figma` walk of
+fills, strokes, effects, explicit modes and the glyph runs' fonts; the screenshots). Corrections and additions to the planning row:
+- **The band** is white at all three widths, **1000 / 837 / 700** tall, every height the content's own: padded **96 / 77 / 53.99** above
+  and below, **49 / 26 / 22.34** a side, a column at **22 / 18.9 / 14.34**. **No wedge, and no neighbour read**: the calendar meets the
+  pricing band straight (the five wedges are the media's, video's, repertoire's, gallery's and pricing's heads), so `vm.seamAbove` is not
+  read here. **One explicit mode**: the four 1440 marks' text frames (`208:64255` …) are in `0 · Device = Mobile`, and they render at the
+  node's own 72: nothing to follow.
+- **The head row**, 30 / 25.79 / 19.55 tall, the ends apart: **`Book Kai®`** (Bricolage ExtraBold 30 / 26 / 20, lh 1 / 0.992 / 0.977,
+  −3.5 % / −3.5 % / −3.4 %, ink `#0B0B0B`; the `®` is in the run and in Bricolage's latin subset) and **the tabs** (Figtree Bold 14 / 12 /
+  10, lh 1.2 / 1.2 / 1.229, ink, **22 / 18.9 apart**, unruled, no pill, no underline): `● Available dates`, `Packages`, `Enquire` at 1440
+  and 768, **`● Available dates` alone at 390**. The `●` is in the Figtree run, so the disc is drawn (layout 1's 0.79em).
+- **A 2 / 2 / 1.86 ink rule** (a top border, `grid/line`) the column's full width.
+- **The heading row**, the ends apart, aligned at the foot: **`Find a date that works for your event`** (Bricolage ExtraBold 60 / 52 / 39,
+  lh 0.98 / 0.972 / 0.982, −3.5 %; two lines at 1440 and 768 in an **840 / 561.73** box, three at 390 over the full width) and **`Date ↓ ·
+  Availability ↓`** (Figtree Bold 13 / 11, lh 1.2 / 1.222, ink at 80 %; **not drawn at 390**). `↓` is in the Figtree run (the latin subset
+  reaches U+2193; the build checks the face holds it before relying on it).
+- **The sparkle** (`scheme/9/box2` `#FFD24A`, an ink stroke 3.5 / 3 / 2.25 centred, `PaperbackSparkle`'s shape, unturned) is 70 / 60.19 /
+  45.61 square, its box **46.19 / 33.03 / 11.65** in from the column's right edge and **180 / 140.17 / 98** down from the band's top: over
+  the labels at 1440 and 768, beside the heading's first line at 390.
+- **Four slot rows**, **12 / 10.3 / 7.82 apart**, each a card **at least 139.09 / 116.63 / 97.74 tall** (the minimum decides it), radius
+  **28 / 24 / 20**, a **3 / 3 / 2.75 ink keyline** inside, padded **22 / 18.9 / 14.34** a side, a row at **28 / 24.1 / 18.25**, items
+  centred. **The first is yellow** (`scheme/9/bg` `#FAED8F`) with a hard **ink** offset **8 / 6.9 / 5.21** both ways; **the rest white with a
+  pink `#F8158F`** offset. In each: **the mark** (`JUN 12`: Bricolage ExtraBold 72 / 46 / 35, lh 1 / 1.009 / 1.005, −3.5 %) in a **250 / 215 /
+  124.74** column; **the weekday over the kind** (a column at 6 / 6 / 5.59: `Thursday` Bricolage ExtraBold 28 / 24 / 18, lh 1 / 1.004 /
+  1.014, −3.5 %, **`Thu` at 390**; `Evening` Figtree Bold 13 / 11 / 10, lh 1.2 / 1.222 / 1.173, at 80 %), filling at 1440 and 768, hugging
+  at 390; **the price**, right-aligned (a column at 6: `From` Figtree Bold 11 / 10 at 75 %, then `£1,200` Bricolage ExtraBold 32 / 27 / 21,
+  lh 1 / 1.019 / 0.993, −3.5 % / −3.6 % / −3.5 %; **no `From` at 390**); **a pink arrow disc** (`sem/inactive/bg` `#F8158F`, 50 / 43, a 3
+  ink keyline, a hard ink drop **0 / 4** straight down, a white `→` in Inter 18 / 15: no loaded face holds it, so drawn; **no disc at 390**).
+- **The seeded rows are the shared seed's dates and kinds** (`JUN 12` / `JUN 14` / `JUN 20` / `JUL 05` off `open`, Evening / Full day /
+  Late / Wedding, each price `From` over its amount: `£1,200` / `£2,400` / `£1,400`) **except the Wedding's, `From £2,200`**, where
+  `CAL_SLOTS` says `From £2,800`.
+- **The seam's live controls**: the row pick (`sel`, a click on an open row, a second click unpicks; a blocked row has none) and the foot's
+  Book pill (`calBookTo`, worded by `slotCta`). **The frame draws no foot**: no picked line, no prompt, no Start Enquiry pill. The yellow
+  first row is the seam's cued pick (`calPick` is `open`, the first slot's date). The section call decides the rest.
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -1486,6 +1528,69 @@ chips are a section list field** (`perks`, seeded `Per event, Custom brief`, at 
   7026a72: 3 of 1470 renders differ on the canvas and 3 of 1470 live (run one side at a time), theme 6's pricing at `arch=1` at the three
   widths alone. `npm run build` clean.
 
+### Settled in section 8 — the calendar
+
+Section call 8 (the user's, 2026-12-15, every answer as recommended): **the tabs are links** (`Available dates`, `Packages`, `Enquire` to
+this section, pricing and the form; each dropped where its section is absent or its words emptied; three label fields seeded with the
+frame's words; the dot on the first; 390 draws the first alone); **`Book Kai®` is the calendar's `eyebrow`**, seeded `Book <first word of
+the name>®` until typed, not drawn when emptied; **the arrow books, the row picks** (each arrow a Book link to the form, else pricing, named
+for screen readers by `slotCta`; a click on an open row picks it live and the yellow card follows the pick, the cued `open` at rest; blocked
+rows dim and their arrow links nowhere; no foot); **the frame's seed, split** (the Wedding row's `From £2,200` at this layout, each price's
+leading words set small over the amount, the 390 row without them and with the short weekday). What the next sections reuse:
+- **A tree after the seam's pick**: `PaperbackCalendar2` is dispatched in `Calendar`'s `if (s.v1)` after `want` / `hit` / `cur` / `line`,
+  handed `{ cur, setSel, blocked }`; the published row pick is the seam's `sel`, and the arrows link where Lime's foot pill did (`calBookTo`).
+- **A resting cue that follows seeded rows live**: at this layout `sectionVm` moves a seeded, passed `open` to the first row (counted from
+  today, as the seeded rows are), unless that day is booked or past; a typed `open` keeps the seam's rule.
+- **A price split into a small lead and the amount** (`slotPriceParts` / `slotPriceCut` in `data.js`, `vm.calSlots[].priceParts`), with the
+  inline editor's part slots `price.lead` / `price.amount` cutting alike (`priceWrite(…, slot)`); pricing's `priceParts` is untouched.
+- **Link fields that drop with their section** (`vm.calTabs`: label, target; filtered on `navSections`), the dot on the section's own.
+- **A per-design repeater seed** (`slotsSeed(themeName, design)`), read by `sectionVm`, `repeaterRows` (so `slotsVal`) and `limits.mjs`.
+- **Labels bounded to the room beside a fitted heading** (`maxWidth: calc(100% - hw - gap)`), so a long label wraps there and never squeezes
+  the heading; a `↓` held to its word by a no-break space (the labels trimmed in `sectionVm`, so a trailing space cannot undo it).
+- **A pressable row beside a link, never round it**: the row's copy is one `role=button` element (`aria-pressed`, Enter and Space, the
+  `.hv-focus` ring) and the arrow a sibling `<a>`, with the mouse handler on the card, so nothing interactive nests.
+- **Art that hangs from the row it belongs to, and goes with it**: the sparkle is absolute in the heading row, not the band, so a wrapped
+  row above moves it with the heading; it is not drawn without the heading; the row keeps a floor while it carries the labels too, so they
+  stay under it; where it stands over a text box, the box's measure stops short of it (the 390 heading's 304).
+- **Price-shaped samples for a price seat** (`PRICE_SEATS` in `limits.mjs`, scoped by template and design): a seat that cuts a price at its
+  first digit is measured with digits early; the other templates' seats keep their prose.
+- **A focus box that prefers the label to a line that holds its word**: `dateLabel` (`Date`) is a word of the `Available dates` tab, which
+  stands first, so `findFieldNode` takes the match that begins with the value for `dateLabel` and `availLabel`.
+- **A head-row cap measured directly** where `limits.mjs` cannot see a row wrap (it reads each seat's own lines): the longest kicker and tab
+  that keep the tabs on the kicker's row, over limits' own three prose samples.
+- **Seeds and fields**: `CAL2_PAPERBACK` (`heading`, the three tabs) and `cal2KickerOf`, each in `sectionVm` **and** `fieldSeed`; the tabs
+  `tabDates` / `tabPackages` / `tabEnquire` (`in: { Paperback: [1] }`); `eyebrow` widens to `{ Backline: [0], Paperback: [1] }`; `prompt`
+  leaves design 1 (`{ Paperback: [0, 2, 3] }`; no foot). `INLINE_OFF` trades `Paperback.1.calendar.prompt` for `Paperback.1.calendar.slotCta`
+  (not printed). No `PHOTO_OFF` / `PHOTO_HEAD` row: the calendar's `image` is read at layout 4 alone. Caps: `notes/calendar.md`,
+  *Paperback · layout 2*.
+- **Proofs (2026-12-15, uncommitted):** the harness reads 999.86 / 837.34 / 700.27 tall (the frames' 1000 / 837 / 700), every seeded box
+  within about a pixel of the frame's, the crops alike; live at 1440, 768 and 390 the seeded page rests on its first row, a click on a
+  row's copy or padding picks and a second unpicks, Tab reaches each row (the ink ring, `aria-pressed`) and Enter and Space toggle it
+  without scrolling, an arrow's click and Enter pick its row and link `#form`, nothing interactive nests, no error; stressed with 0, 1 and
+  8 slots, booked days, a past `open` (seeded: today's row; typed: nothing cued) and every field at its cap in prose and `W` at three
+  widths, rerun on the final tree with the harness's clock set (`&today=2026-12-15`): a typed past `open` cues nothing, the seeded page
+  rests on today's row, today booked lights none and its row is blocked (no button, its arrow a hidden span), a booked cue draws no yellow
+  card, the arrow's name with `''` and with spaces reads *Start Enquiry*, an emptied heading drops the sparkle, a one-line heading sits on
+  the labels' foot, a 40-letter first name wraps the 390 kicker to three lines with no sideways scroll. **The published tab** (the real app, setup card 2): 1920 (a 1439.2 stage on a 240.4 surplus), 1440, 768 and 390 at 999.3 /
+  999.9 / 837.3 / 700.3 tall, no sideways scroll, the first row lit, the tabs to `#calendar` / `#pricing` / `#form` (one tab and no arrows
+  at 390), a row click picks, Enter on an arrow picks its row and lands the form 79.3 down under the 79 bar, `Packages` lands pricing there
+  too, no error; with the form deleted `Enquire` goes and the arrows link `#pricing`, with pricing deleted too `Packages` goes and the
+  arrows are spans while the rows still pick, and an emptied `Packages` drops that tab alone. **`reach.mjs 6`** (11,148 renders) differs
+  from section 7's run in calendar rows alone (the labels off at 390, `prompt` off layout 2, `eyebrow` on it, the new tab and `slotCta`
+  probes), each as `in` reads (`heading`'s `in` names the folded layout 3 as before); `ONLY=calendar.` on all ten moves the tabs at
+  Paperback's layout 2 alone. **`limits.mjs calendar --themes=6 --designs=1 --upright`**, then `--check` (13 caps, 0 failing) and
+  `--seeds` (0 over); the labels' and the 390 price's numbers re-measured by hand as well; `--check --keys=slots.price` on all ten passes
+  Paperback's and fails the four placeholder rows exactly as at `b087906`. **`inline-probe --cat calendar`** at 1440 and 768: PASS, 19
+  slots hit a width, 1 off (`slotCta`), 0 dead click, the 9 unhit the date marks, weekdays and the `·`; Retro, Lime, Grunge, Editorial and
+  Pop at layout 2 and Paperback at layouts 1, 3 and 4 PASS (the four placeholders fail as at `b087906`). **`photo-probe`** on the whole
+  layout-2 page, filled, `--blank` and `--drop`: PASS (the calendar holds no photo slot). **`focus-probe --prime --cat calendar`** at 1440
+  and 768: 21 controls, 0 failing, each label, tab, kicker and heading boxing its own copy; Lime's, Pop's and Retro's layout 2 at 1440
+  PASS, their labels boxed as the old rule boxed them. **The two-server digest** against `b087906`, all ten templates, 1,470 renders a
+  side: canvas and live each differ at `cat=calendar&arch=1&theme=6` at its three widths alone; after the last edits (the sparkle with
+  the heading, the row's floor, the arrow name's trim) `limits --check` / `--seeds`, `inline-probe --cat calendar` (PASS, 19 a width) and
+  the calendar digest on both servers again (layout 2 under Paperback alone; run one side at a time, since a parallel pair wobbles layout
+  4's summary text by 0.1 px on both servers). `npm run build`: PASS.
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -1618,5 +1723,54 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
     (or after ticking another Featured), and their price, blurb, features and length are ledgered off the canvas (`INLINE_HEAD`).
 14. **The pills are tab stops when live** (`role=button`, Enter and Space, the white `.hv-focus` ring), which CLAUDE.md's list of keyboard
     exceptions does not name, as section 6's tiles and disc are not (its call 8).
+
+**Section 8 (the calendar)**: section call 8 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The seeded page rests on its first row live.** The seeded `open` (12 June 2025) has passed on any published page, so the seam would cue
+   nothing and the frame's yellow card would never show; at this layout a seeded, passed cue moves to the first row (today's, as the seeded
+   rows count from today), unless that day is booked or past. A typed `open` that has passed still cues nothing (the seam's rule, every
+   other layout's).
+2. **A click on an arrow picks its row as well as linking** (the click reaches the row), so a visitor who books from row 3 leaves row 3
+   lit; a row's second click unpicks it, an arrow's never does. **The rows are keyboard-pickable** (sections 6 and 7's `press()` shape): a
+   live open row's date, weekday and price are one pressable element (`role=button`, `aria-pressed`, Enter and Space toggle, the ink
+   `.hv-focus` ring) beside its arrow link, never round it, so Tab reads the tabs and then each row and its arrow. CLAUDE.md's list of
+   keyboard exceptions does not name it, as it does not name sections 6's and 7's.
+3. **`eyebrow` is 26, measured directly**: the longest kicker that keeps the tab on its row at 390 beside the seeded tab (`limits.mjs`
+   reads 35, since it sees each seat's lines and not the row wrapping). A seeded kicker is the name's first word and is never clamped, so a
+   very long first name wraps the head row (the tabs under the kicker, set right).
+4. **The tabs are held at 24** each: on one row beside the seeds they measure 47 at 390 and 68–77 at 768. A kicker and a tab both at their
+   caps wrap the 390 head row; each cap is measured beside the others' seeds, the project's rule.
+5. **The labels keep to the room the frame leaves beside the heading's box** (135 at 768, 480 at 1440), and their caps are that room's one
+   line beside the other's seed: `dateLabel` 9, `availLabel` 15. Past it they wrap at the `·`; a label's `↓` never leaves its word.
+6. **A long price takes a second line at 390** (`slots.price` 21: one line of the amount at 768 beside its `From`, two at 390, inside the
+   row's own height; `limits.mjs` cannot see the 390 seat, which draws the amount without its lead, so 390 was measured by hand: one line
+   holds 8, two 21), and the weekday column keeps a floor (160 / 132 / 64 frame px), so a long price wraps beside it rather than squeeze it
+   to a letter a line. The cap is read with price-shaped samples (digits early: `From £1,250 for the evening…`), since a price's cut falls at
+   its first digit and `limits.mjs`'s prose has none (`PRICE_SEATS`, Paperback's layout 2 alone; every other template's slot price keeps the
+   prose its cap was measured with).
+7. **The kind is one line at 390** (`slots.kind` 18).
+8. **A blocked row** (booked, or past live) dims to .38 with its pink offset kept, and its arrow links nowhere; a booked cue draws no
+   yellow card (the cue never slides sideways).
+9. **With no dates** one white keyline card says *No dates yet.* (no frame draws it), under the head and heading.
+10. **`slotCta` is not printed**: it names the arrows for screen readers. Its panel label stays *Button (layout 2)* (shared by every
+    template), with a Paperback hint saying so.
+11. **`→` and `●` are drawn**: the arrow from the 1440 render (0.72em × 0.64em, 0.07em under the middle), the dot as layout 1's (0.79em).
+12. **The `·` between the labels is markup**: a click on it opens nothing.
+13. **At 390 a picked date leads nowhere**: the frame's 390 row has no arrow and its head no `Enquire` tab, so the section offers no Book link
+    there (the header's Book Now and the page's own form remain). Drawing the arrow at 390 (the row would lose some of the price's room) or
+    a foot link is a call for the user.
+14. **The sparkle hangs from the heading row**, not the band's top (the frame's own place, unmoved at the seeds), so a wrapped head row moves
+    it with the heading. At 390 it stands over the heading's box, so the heading's measure there is 304 where the frame's box is 345.32: the
+    seed's lines (269.5 at most) break where the frame's do, and a long heading's first line ends 6.4 short of the sparkle. **It is the
+    heading's**: an emptied heading takes it away (the labels stand alone), and while the row carries the labels as well it keeps about
+    the frame's height (`rowMin` 117.5 / 101, a hair under the seed's two lines), so a one-line heading sits on the labels' foot and the
+    labels never reach the sparkle.
+15. **An emptied `slotCta` reads its seed again** (a link needs a name; spaces alone count as empty), and its hint says so.
+16. **Not this section's, recorded:** the calendar's placeholder layout 2 under Lattice, Headliner, Backline and Midcentury (Lime's *Date
+    table* in their tokens) fails `inline-probe --cat calendar` (`calendar.prompt` drawn there and in no ledger; Headliner's 1440 also a
+    MISSING `dateLabel`) and `limits.mjs --check --keys=slots.price` (at 390, and Midcentury's at 768 too: the caps are the fallback rows),
+    identically at section 7's commit (`b087906`). They are those templates' layout-2 passes' to settle.
+17. **One very long word in the 390 heading** (a single 42-letter word) is shrunk by the shared fit to about 7 px inside the 304 measure and
+    its last letter wraps, since the ems table reads type that small narrower than it sets; a real heading's words never come near it, and
+    every Paperback layout-2 heading shares the fit.
 
 ## Inherited and used

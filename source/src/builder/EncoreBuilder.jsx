@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, PRICING2_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, PRICING2_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing'])
+const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1996,6 +1996,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 1 && cat === 'gallery' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(GALLERY2_PAPERBACK.heading)
   // …and its layout-2 pricing head, the frame's `Personalised plans & pricing` (section 7; fieldSeed mirrors it).
   if (d === 1 && cat === 'pricing' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(PRICING2_PAPERBACK.heading)
+  // …and its layout-2 calendar head, the frame's `Find a date that works for your event` (section 8; fieldSeed mirrors it).
+  if (d === 1 && cat === 'calendar' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(CAL2_PAPERBACK.heading)
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
@@ -2039,8 +2041,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // 1.13 at 12 px at 768 and 390, where the axis follows the size), so a long word shrinks into its box instead of breaking. The table
   // has no `…`, which the clamp sets after a heading's last word: it counts 0.6 em, and Bricolage sets it at 0.757 (0.722 tracked).
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
-  // the pricing head (section 7), in its column.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing') && d === 1) {
+  // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels.
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar') && d === 1) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -2535,7 +2537,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // §4.3a's rule for a link whose target is missing; it cannot happen from
     // the seed.
     const slotBase = nowIso && openIso < nowIso ? now : open
-    const slots = (Array.isArray(c.slots) ? c.slots : CAL_SLOTS).filter((sl) => !blankRow(sl, SLOT_KEYS))
+    const slots = (Array.isArray(c.slots) ? c.slots : slotsSeed(T.name, d)).filter((sl) => !blankRow(sl, SLOT_KEYS))
     vm.calSlots = slots.map((sl) => {
       const at = slotDate(sl, slotBase)
       const iso = at ? isoDate(at.y, at.m, at.d) : ''
@@ -2545,8 +2547,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         // through cased(): "JUN 12", "JUL 05".
         mark: at ? `${MONTHS[at.m].slice(0, 3).toUpperCase()} ${String(at.d).padStart(2, '0')}` : '',
         day: at ? DAY_FULL[weekdayOf(at.y, at.m, at.d)] : '',
+        // Paperback's layout-2 390 row prints the short weekday (`Thu`), and sets the price's leading words small over the rest (`From` over
+        // `£1,200`, section call 8 (4)): `slotPriceParts`, which the inline editor's part slots cut alike.
+        short: at ? CAL_DAYS[weekdayOf(at.y, at.m, at.d)] : '',
         kind: cased(sl.kind ?? ''),
         price: sl.price ?? '',
+        priceParts: slotPriceParts(sl.price),
         booked: iso ? booked.has(iso) : false,
         // A slot that has passed, live only — the cells' `dead`.
         dead: dead(iso),
@@ -2565,6 +2571,27 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // form nor a pricing section on the page it resolves to nothing and BookPill
     // stays a span.
     vm.calBookTo = firstPresent(CTA_TARGETS.book.filter((x) => x !== 'calendar'), navSections)
+    // Paperback's layout 2 (plans/paperback/layout-2.md, section 8): the line over the heading, `Book <first name>®` until typed (section
+    // call 8 (2); fieldSeed mirrors it), and the tabs beside it (section call 8 (1)): this section, pricing and the form, each drawn while its
+    // words are not emptied and (past the first, which is this section) while its section is on the page.
+    if (vm.paperback && d === 1) {
+      vm.calKicker = String(cv('eyebrow', cal2KickerOf(artistName))).trim()
+      vm.calTabs = [['tabDates', 'calendar'], ['tabPackages', 'pricing'], ['tabEnquire', 'form']]
+        .map(([k, to]) => ({ label: String(cv(k, CAL2_PAPERBACK[k])).trim(), to }))
+        .filter((t) => t.label && (t.to === 'calendar' || navSections.some((n) => n.cat === t.to)))
+      // The words name each arrow for screen readers (not printed), so emptied they read their seed again: a link needs a name.
+      vm.calSlotCta = String(vm.calSlotCta ?? '').trim() || cased(CAL_SLOT_CTA)
+      // Each label's `↓` is tied to its last word by a no-break space, which a trailing space would undo.
+      vm.calDateLabel = String(vm.calDateLabel ?? '').trim()
+      vm.calAvailLabel = String(vm.calAvailLabel ?? '').trim()
+      // The frame rests on its first card, picked (yellow). Live, a seeded `open` (12 June 2025) has passed, so nothing would be cued and a
+      // seeded published page would never draw that card: there the cue moves with the seeded rows, which count from today, to the first
+      // row, unless that day is booked (the cue never slides sideways). An `open` the artist typed keeps the seam's rule.
+      if (c.open === undefined && openIso < nowIso) {
+        const first = vm.calSlots[0]
+        vm.calPick = first?.iso && !first.booked && !first.dead ? first.iso : ''
+      }
+    }
   }
   // The tour-date rows of the calendar's unreachable fallthrough after layout 4. It sat under `map` for
   // years on the strength of its name; nothing in the events map reads it.
@@ -6243,7 +6270,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
   // would page BookedField from a month the calendar is not on.
   const bookedVal = (k) => (Array.isArray(sec.c[k]) ? sec.c[k] : CAL_BOOKED)
   const openVal = (k) => parseDate(sec.c[k] ?? CAL_OPEN) ?? parseDate(CAL_OPEN)
-  // Layout 2's slots (JP-052): CAL_SLOTS itself, the rows sectionVm resolves,
+  // Layout 2's slots (JP-052): slotsSeed(), the rows sectionVm resolves,
   // so the first edit writes out the seed's offsets, not the canvas's dates
   // (JP-123). SlotsField dates them from `open` for its boxes, slotDate() as
   // sectionVm does off the clock.
@@ -7544,7 +7571,8 @@ function dressPublishedWindow(win, artistName, pageBg) {
 // the title, the badge and the seal's ring all at once), and text cannot tell
 // the fields apart, so the field's `key` picks among the minimal matches:
 // `title` the largest type, `badgeText` the one inside an svg (the seal's
-// ring), `releaseFormat` the one that is the value alone (Backline's ticket; and `soldLabel`, `kicker`, `location`, `followCta`).
+// ring), `releaseFormat` the one that is the value alone (Backline's ticket; and `soldLabel`, `kicker`, `location`, `followCta`),
+// `dateLabel` / `availLabel` the one that begins with it (Paperback layout 2's `Date ↓` beside its `Available dates` tab).
 // A tag row takes only the chip that is the row, or none. Any other
 // key takes the first in document order, which is what a field with one
 // match always got.
@@ -7605,6 +7633,10 @@ function findFieldNode(root, text, key) {
         // Follow pill: `follow` is inside the byline's `followers`, which
         // stands first (section 4). With no such node, the first.
         pick = min.find((h) => h.sq === squash(words.join('')))
+      } else if (key === 'dateLabel' || key === 'availLabel') {
+        // Paperback layout 2's calendar labels (`Date ↓`): `date` is also inside the `Available dates` tab, which stands first, so the
+        // label's node is the one that begins with its words (its `↓` the markup's; section 8). With no such node, the first.
+        pick = min.find((h) => h.sq.startsWith(squash(words.join(''))))
       }
       if (pick) return pick.el
     }
@@ -7747,7 +7779,8 @@ function repeaterRows(sec, k, themeName) {
     case 'links': return footerLinksSeed(themeName)
     case 'socials': return FOOTER_SOCIALS
     // CAL_SLOTS carries `after` (a day offset), which a rewrite keeps (JP-123).
-    case 'slots': return CAL_SLOTS
+    // slotsSeed() is what sectionVm calls too (Paperback's layout 2 its own).
+    case 'slots': return slotsSeed(themeName, design)
     case 'stats': return sec.cat === 'map' ? mapStatsSeed(sec.c) : MAP_STATS_4
     case 'steps': return FORM_STEPS
     // Paperback's layout-2 bio cards: the seed sectionVm draws (`vm.bioKinds`).
@@ -7887,6 +7920,10 @@ export function inlineSlots(sec, themeName, artistName, all = false) {
           // A price is drawn as three nodes, the lead (£), the numeral and the tail.
           const pp = priceParts(raw)
           for (const sub of ['lead', 'amount', 'tail']) add({ f, k, row: r, col, sub, text: pp[sub] })
+        } else if (k === 'slots' && col === 'price' && themeName === 'Paperback' && design === 1) {
+          // Paperback's layout-2 slot draws a price as two nodes, its leading words small over the rest (`From` / `£1,200`).
+          const pp = slotPriceParts(raw)
+          for (const sub of ['lead', 'amount']) add({ f, k, row: r, col, sub, text: pp[sub] })
         } else if (pairLine && !inlineRule(INLINE_LINES, themeName, design, `${sec.cat}.${k}.${col}`)) {
           // The page prints the pair as that one line.
           add({ f, k, row: r, col, text: raw, line: pairLine, pairLine })
@@ -8097,7 +8134,7 @@ export function photoAspectOf(root, k, fallback) {
 function slotText(sec, ed, themeName, artistName) {
   if (ed.row != null) {
     const cell = String((repeaterRows(sec, ed.k, themeName)[ed.row] ?? {})[ed.col] ?? '')
-    return ed.item != null ? listItems(cell, ROW_LISTS[ed.col])[ed.item] ?? '' : ed.sub ? priceParts(cell)[ed.sub] : cell
+    return ed.item != null ? listItems(cell, ROW_LISTS[ed.col])[ed.item] ?? '' : ed.sub ? (ed.k === 'slots' ? slotPriceParts(cell) : priceParts(cell))[ed.sub] : cell
   }
   const value = fieldValue(sec, ed.f, themeName, artistName)
   return ed.item != null ? listItems(value, ed.f.list)[ed.item] ?? '' : value
@@ -8118,15 +8155,23 @@ function slotWrite(sec, ed, text, themeName, artistName) {
   if (ed.row != null) {
     const rows = repeaterRows(sec, ed.k, themeName)
     const cell = String((rows[ed.row] ?? {})[ed.col] ?? '')
-    const next = ed.item != null ? put(ROW_LISTS[ed.col], cell) : ed.sub ? priceWrite(cell, ed.sub, text) : text
+    const next = ed.item != null ? put(ROW_LISTS[ed.col], cell) : ed.sub ? priceWrite(cell, ed.sub, text, ed.k === 'slots') : text
     return [ed.k, rows.map((row, r) => (r === ed.row ? { ...row, [ed.col]: next } : row))]
   }
   return [ed.k, ed.item != null ? put(ed.f.list, fieldValue(sec, ed.f, themeName, artistName)) : text]
 }
 // A price with one of its three drawn parts replaced, the rest of the string
 // (its spaces included) left as it was typed. Cut where `priceParts` cuts.
-function priceWrite(raw, sub, text) {
+function priceWrite(raw, sub, text, slot = false) {
   raw = String(raw)
+  // A slot's price (Paperback's layout-2 calendar) is two parts, cut by `slotPriceCut`: its leading words and the rest. An emptied lead
+  // leaves the rest alone; a typed one keeps the space that stood after it, or puts one there.
+  if (slot) {
+    const cut = slotPriceCut(raw)
+    const head = raw.slice(0, cut), rest = raw.slice(cut)
+    if (sub === 'lead') return text ? text + (head.slice(head.trimEnd().length) || ' ') + rest : rest.trimStart()
+    return head + text
+  }
   const { at, end } = priceCuts(raw)
   const head = raw.slice(0, at), amount = raw.slice(at, end), tail = raw.slice(end)
   if (sub === 'lead') return text + head.slice(head.trimEnd().length) + amount + tail

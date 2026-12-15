@@ -106,7 +106,8 @@ another `notes/` file.
   (`QUOTES_HEADLINER`, the shared quotes without their marks), `formFieldsSeed` (`FORM_FIELDS_BACKLINE`) and `footerLinksSeed`
   (`Shows` for the map, on every Headliner page, through `themedNavLabel`). Lattice's layout 1 takes the same four since JP-248
   and JP-249 (2026-12-03), `QUOTES_LATTICE` and `FORM_FIELDS_LATTICE` being Backline's lists, with `FOOTER_LINKS_LATTICE`, and its
-  price unit seeds `/ event` (`priceUnitSeed`).
+  price unit seeds `/ event` (`priceUnitSeed`). The calendar's slots take one too since Paperback layout 2's section 8 (2026-12-15):
+  `slotsSeed(themeName, design)`, `CAL_SLOTS` with the Wedding row's `From £2,200` (`CAL_SLOTS2_PAPERBACK`) at Paperback's layout 2.
   **A blank row is not a row** (JP-048): `blankRow(row, keys)` in `data.js`
   is true when every one of a row's keys trims to empty, and `sectionVm` drops such a package
   (over `TIER_KEYS`, all five) before the hue walk and `n`, so on both surfaces the page is the
@@ -184,7 +185,7 @@ starts the next word), and the caret follows when that space is dropped.
 
 Every repeater's rows are read for the canvas's inline editor through `repeaterRows(sec, k, themeName)`, and
 every `*Val` closure in `EditPanel` is that one call — `songsVal`, `tracksVal`, `gigsVal`, `tiersVal`,
-`formFieldsVal`, `quotesVal`, `linksVal`, and since Phase 0 `slotsVal` (`CAL_SLOTS`, its `after` offsets kept on a
+`formFieldsVal`, `quotesVal`, `linksVal`, and since Phase 0 `slotsVal` (`slotsSeed()`, its `after` offsets kept on a
 rewrite), `statsVal` (`MAP_STATS_4`) and `stepsVal` (`FORM_STEPS`). **`setsVal` is the exception**: `c.sets` is an
 object keyed by case-folded tag, so `repeaterRows('sets')` returns the *drawn* sets as rows `{ key, mood, length }`
 (the sets `repChips()` derives from the songs less blank rows, in page order, each with what `repSetsOf()` holds for

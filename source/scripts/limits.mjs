@@ -240,7 +240,7 @@ function seedRows(cat, f, themeName, design) {
     case 'quotes': return D.quotesSeed(themeName, design)
     case 'links': return D.footerLinksSeed(themeName)
     case 'socials': return D.FOOTER_SOCIALS
-    case 'slots': return D.CAL_SLOTS
+    case 'slots': return D.slotsSeed(themeName, design)
     case 'stats': return D.MAP_STATS_4
     case 'steps': return D.FORM_STEPS
     case 'kinds': return D.KINDS_PAPERBACK
@@ -368,9 +368,23 @@ function twinsOf(p, themeName, design) {
 // missing from the seat.
 const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0], Lattice: [0] } }
 const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
+// A slot price that sets its leading words small over the amount, and drops them at 390 (Paperback's layout 2, plans/paperback/layout-2.md
+// section 8), is read with prices, digits early, so the cut falls where a real price's does (`From` | `£1,250 for…`). Every other slot price
+// keeps the prose samples its cap was measured with (these fail six of them at their caps).
+const PRICE_SEATS = { 'calendar.slots.price': { Paperback: [1] } }
+const PRICE_SAMPLES = [
+  `From £1,250 for the evening, plus travel beyond fifty miles${PROSE_TAIL}`,
+  `From £2,400 – £3,100 depending on the date and the room${PROSE_TAIL}`,
+  `Starting at £900 + VAT for a two-hour set and an encore${PROSE_TAIL}`,
+]
+const priceSeat = (p, themeName, design) => !!PRICE_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
 // The value at length n: the text, a list whose item 0 is the text, or a list
 // of n items cut from the seed's own (cycled).
 function valueAt(p, seed, si, n, themeName, design) {
+  if (priceSeat(p, themeName, design)) {
+    const ps = flag('check') ? [...PRICE_SAMPLES, PRICE_SAMPLES[0].toLowerCase()] : PRICE_SAMPLES
+    return ps[si].slice(0, n).replace(/\s+$/, (m) => 'x'.repeat(m.length))
+  }
   if (townSeat(p, themeName, design)) return samplesOf(p)[si].replace(/,/g, '').slice(0, n).replace(/\s+$/, (m) => 'x'.repeat(m.length))
   if (p.mode === 'text') return textOf(si, n, p)
   const items = seed.split(p.list).map((t) => t.trim()).filter(Boolean)
@@ -881,7 +895,7 @@ if (flag('seed-list')) {
     for (let d = 0; d < n; d++) for (const f of D.FIELDS[cat]) {
       add(D.fieldSeed({ cat, f, themeName: t.name, design: d, artistName: 'Kai Mercer', email: D.FORM_EMAIL }))
     }
-    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d), D.quotesSeed(t.name, d), D.formFieldsSeed(t.name, d),
+    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.slotsSeed(t.name, d), D.gigsSeed(t.name, d), D.quotesSeed(t.name, d), D.formFieldsSeed(t.name, d),
       D.footerLinksSeed(t.name)])
   }
   add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.KINDS_PAPERBACK, D.VIDEO_SEED, D.FORM_FIELDS,

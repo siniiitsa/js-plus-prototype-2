@@ -164,6 +164,8 @@ const PROBES = [
   { name: 'calendar.availLabel', cats: ['calendar'], param: 'cj', value: { availLabel: Z } },
   { name: 'calendar.prompt', cats: ['calendar'], param: 'cj',
     base: { booked: ['2025-06-12'] }, value: { booked: ['2025-06-12'], prompt: Z } },
+  // Paperback's layout-2 head row (plans/paperback/layout-2.md, section 8): its three tabs, and the date button's screen-reader name.
+  ...['tabDates', 'tabPackages', 'tabEnquire', 'slotCta'].map((k) => ({ name: `calendar.${k}`, cats: ['calendar'], param: 'cj', value: { [k]: Z } })),
   { name: 'media.chipLabel', cats: ['media'], param: 'cj', value: { chipLabel: Z } },
   // JP-095 (b) · JP-096: layout 2's travel card — the two locations' labels and
   // captions, the stat row's labels and the two pills — and `map.kicker`

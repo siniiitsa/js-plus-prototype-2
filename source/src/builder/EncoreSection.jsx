@@ -27101,6 +27101,205 @@ function MidcenturyCalendar({ s, g }) {
   )
 }
 
+// The sparkle (`spark`: size, then its box's right and top off the heading row's: 46.19 / 33.03 / 11.67 in from the band's right edge
+// and 180 / 140.17 / 98.47 down from its top in the frames) hangs from the heading row, so it keeps to the heading when the head row wraps.
+// At 390 it stands over the heading's box (345.32 wide in the frame), clear of the seed's lines only because they are short, so the
+// heading's measure there is 304: its lines end 6.4 short of the sparkle, and the seed's (269.5 at most) break where the frame's do.
+// It is the heading's, so it goes with an emptied heading; and while the row carries the labels too it keeps the frame's height
+// (`rowMin`: about the heading's two lines, 117.5 / 101, a hair under the seed's so it never moves), so a one-line heading sits on the labels' foot and the labels stay under it.
+// Paperback's layout-2 calendar (208:64231 · 208:9004 · 208:12969; plans/paperback/layout-2.md, section 8): a white band, no wedge (it meets
+// pricing straight). A head row (`Book Kai®` and the tabs), a 2 px ink rule, the heading beside the two column labels, a yellow sparkle,
+// and the slots as keyline cards: the picked one yellow on an ink offset, the rest white on a pink one. Every number is the frame's own,
+// in `cqw` of the stage (`u`). 390 draws one tab, no labels, the short weekday, no `From` and no arrow.
+const PAPER2_CALENDAR = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, gap: 22,
+    head: { kick: [30, 1, -0.035], tab: [14, 1.2], tabGap: 22 }, rule: 2,
+    h2: [60, 0.98], hw: 840, labels: [13, 1.2], rowMin: 117.5, spark: [70, -2.81, 8],
+    list: 12,
+    row: {
+      minH: 139.09, r: 28, k: 3, padX: 22, gap: 28, drop: 8, mark: [72, 1], markW: 250, midMin: 160,
+      day: [28, 1], dayGap: 6, kind: [13, 1.2], lead: [11, 1.2], amount: [32, 1, -0.035], priceGap: 6, disc: [50, 3, 4, 18],
+    },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77.473, padX: 26, gap: 18.9,
+    head: { kick: [26, 0.992, -0.035], tab: [12, 1.2], tabGap: 18.9 }, rule: 2,
+    h2: [52, 0.972], hw: 561.733, labels: [11, 1.222], rowMin: 101, spark: [60.188, 7.03, -2.36],
+    list: 10.3,
+    row: {
+      minH: 116.63, r: 24, k: 3, padX: 18.9, gap: 24.1, drop: 6.9, mark: [46, 1.009], markW: 215, midMin: 132,
+      day: [24, 1.004], dayGap: 6, kind: [11, 1.222], lead: [10, 1.2], amount: [27, 1.019, -0.036], priceGap: 6, disc: [43, 3, 4, 15],
+    },
+  },
+  // The 390 frame's list box (412.39) is 2.05 shorter than its rows and gaps; they overrun it into the foot, so the foot is the rows' own.
+  mobile: {
+    fw: 390, top: 54.459, foot: 52.181, padX: 22.342, gap: 14.336,
+    head: { kick: [20, 0.977, -0.034], tab: [10, 1.229], tabGap: 14.336 }, rule: 1.862,
+    h2: [39, 0.982], hw: 304, labels: null, spark: [45.614, -10.677, -6.03],
+    list: 7.82,
+    row: {
+      minH: 97.744, r: 20, k: 2.75, padX: 14.336, gap: 18.246, drop: 5.213, mark: [35, 1.005], markW: 124.741, midMin: 64,
+      day: [18, 1.014], dayGap: 5.585, kind: [10, 1.173], lead: null, amount: [21, 0.993, -0.035], priceGap: 0, disc: null,
+    },
+  },
+}
+// The frames' `→` (Inter Regular, which no loaded face holds), drawn: a stem and an open head, its ink 0.72em by 0.64em off the 1440 render,
+// its middle 0.07em under the disc's.
+function PaperbackRightArrow({ color }) {
+  return (
+    <svg viewBox="0 0 12 10.67" aria-hidden fill="none" style={{
+      display: 'block', flex: 'none', width: '0.72em', height: '0.64em', overflow: 'visible', position: 'relative', top: '0.07em',
+    }}>
+      <path d="M0.65 5.33H11.35M6.6 0.65L11.35 5.33L6.6 10.02" stroke={color} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+function PaperbackCalendar2({ s, g }) {
+  const { cur, setSel, blocked } = g
+  const dev = paper2Dev(s)
+  const P = PAPER2_CALENDAR[dev]
+  const H = P.head
+  const R = P.row
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const white = PAPER_WHITE
+  const pink = O[5].bg
+  const cream = O[9].bg
+  const gold = O[9].box2
+  const keyline = (k, c = ink) => `inset 0 0 0 ${u(k)} ${c}`
+  const disp = ([size, lh, ls = -0.035]) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: `${ls}em`, ...paperOpsz(s, u(size)) })
+  const label = ([size, lh]) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh })
+  const mob = dev === 'mobile'
+
+  // The head row: the line over the heading and the tabs (section call 8 (1) and (2)), apart. The dot marks this section's own tab; 390
+  // draws that tab alone. Live, each tab is a link to its section.
+  const tabs = mob ? s.calTabs.filter((t) => t.to === 'calendar') : s.calTabs
+  const headRow = (!!s.calKicker || tabs.length > 0) && (
+    <div style={row(u(P.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(P.gap / 2) })}>
+      {!!s.calKicker && <p style={{ margin: 0, minWidth: 0, ...disp(H.kick), color: ink }}>{s.calKicker}</p>}
+      {tabs.length > 0 && (
+        <div style={row(u(H.tabGap), { marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end', rowGap: u(H.tabGap / 2), minWidth: 0 })}>
+          {tabs.map((t) => {
+            const href = navHref(s, t.to)
+            const Tag = href ? 'a' : 'span'
+            return (
+              <Tag key={t.to} href={href} style={{
+                ...row('0px'), minWidth: 0, ...label(H.tab), color: ink, textDecoration: 'none', cursor: href ? 'pointer' : undefined,
+              }}>
+                {/* the frame's `●` (Figtree's subset has none, so the disc is drawn), 0.79em across: layout 1's */}
+                {t.to === 'calendar' && <span aria-hidden style={{ flex: 'none', width: '0.79em', height: '0.79em', margin: '0 0.31em 0 0.04em', borderRadius: '50%', background: 'currentColor' }} />}
+                <span>{t.label}</span>
+              </Tag>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+
+  // The heading row: the heading fitted to its widest word in its box, and the two column labels on its foot, set right (not at 390). The
+  // labels keep to the room the frame leaves beside the heading's box, so long ones wrap there (at the `·`) rather than squeeze the heading.
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, flex: '0 1 auto', minWidth: 0, maxWidth: u(P.hw), ...disp(P.h2), color: ink, overflowWrap: 'anywhere',
+      fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const labels = !!P.labels && (!!s.calDateLabel || !!s.calAvailLabel) && (
+    <div style={{
+      marginLeft: 'auto', minWidth: 0, maxWidth: `calc(100% - ${u(P.hw)} - ${u(P.gap)})`, ...label(P.labels), color: ink, opacity: 0.8,
+      textAlign: 'right', overflowWrap: 'anywhere',
+    }}>
+      {/* each `↓` held to its word by a no-break space, so a wrap falls at the `·` and never leaves an arrow alone */}
+      {!!s.calDateLabel && <span>{`${s.calDateLabel}\u00A0↓`}</span>}
+      {!!s.calDateLabel && !!s.calAvailLabel && <span aria-hidden>{' · '}</span>}
+      {!!s.calAvailLabel && <span>{`${s.calAvailLabel}\u00A0↓`}</span>}
+    </div>
+  )
+
+  // The slots (section call 8 (3)). A click on an open row picks it live, and the yellow card on its ink offset follows the pick (the cued
+  // `open` at rest, the first row); a second click unpicks. The arrow is the Book link (the form, else pricing; `calBookTo`), named by the
+  // Start Enquiry words, and a click on it picks its row too; a blocked row (booked, or past live) dims and its arrow links nowhere. The
+  // keyboard picks through the row's date, weekday and price, one pressable element beside the arrow (never round it: a link inside a
+  // button), Enter and Space, with the ink `.hv-focus` ring.
+  const D = R.disc
+  const slotRow = (sl, i) => {
+    const shut = blocked(sl)
+    const lit = !!cur && sl.iso === cur
+    const pickable = s.live && !!sl.iso && !shut
+    const toggle = () => setSel((v) => (v === sl.iso ? '' : sl.iso))
+    const pick = pickable ? (e) => (e.target.closest?.('a') ? setSel(sl.iso) : toggle()) : undefined
+    const keys = pickable ? {
+      role: 'button', tabIndex: 0, className: 'hv-focus', 'aria-pressed': lit,
+      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } },
+    } : {}
+    const dim = shut ? { opacity: 0.38 } : null
+    const href = shut ? undefined : navHref(s, s.calBookTo)
+    const Disc = href ? 'a' : 'span'
+    return (
+      <div key={i} onClick={pick} style={{
+        ...row(u(R.gap)), boxSizing: 'border-box', minHeight: u(R.minH), padding: `${u(R.k + R.padX / 2)} ${u(R.k + R.padX)}`, borderRadius: u(R.r),
+        background: lit ? cream : white, boxShadow: `${keyline(R.k)}, ${paperOffset(u(R.drop), u(R.drop), lit ? ink : pink)}`,
+        cursor: pick ? 'pointer' : undefined,
+      }}>
+        <div {...keys} style={row(u(R.gap), { flex: '1 1 0', minWidth: 0 })}>
+          <span style={{ flex: 'none', minWidth: u(R.markW), whiteSpace: 'nowrap', ...disp(R.mark), color: ink, ...dim }}>{sl.mark}</span>
+          {/* The weekday and kind keep at least `midMin` (a long `Wednesday`, or the 390 kind's word) and a long price wraps beside them. */}
+          <div style={col(u(R.dayGap), { flex: '1 1 0', minWidth: u(R.midMin), alignItems: 'stretch', ...dim })}>
+            {!!(mob ? sl.short : sl.day) && <span style={{ ...disp(R.day), color: ink, whiteSpace: 'nowrap' }}>{mob ? sl.short : sl.day}</span>}
+            {!!sl.kind && <span style={{ ...label(R.kind), color: ink, opacity: 0.8 }}>{sl.kind}</span>}
+          </div>
+          {(!!sl.priceParts.amount || (!!R.lead && !!sl.priceParts.lead)) && (
+            <div style={col(u(R.priceGap), { flex: '0 1 auto', minWidth: 0, alignItems: 'flex-end', textAlign: 'right', ...dim })}>
+              {!!R.lead && !!sl.priceParts.lead && <span style={{ ...label(R.lead), color: ink, opacity: 0.75 }}>{sl.priceParts.lead}</span>}
+              {!!sl.priceParts.amount && <span style={{ ...disp(R.amount), color: ink }}>{sl.priceParts.amount}</span>}
+            </div>
+          )}
+        </div>
+        {!!D && (
+          <Disc {...(href ? { href, 'aria-label': s.calSlotCta || undefined } : { 'aria-hidden': true })} style={{
+            ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(D[0]), height: u(D[0]), borderRadius: '50%',
+            background: pink, boxShadow: `${keyline(D[1])}, ${paperOffset(0, u(D[2]), ink)}`, fontSize: u(D[3]), ...dim,
+          }}><PaperbackRightArrow color={white} /></Disc>
+        )}
+      </div>
+    )
+  }
+
+  const [ss, sr, st] = P.spark
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink, ...WRAP_LONG }}>
+      <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...col(u(P.gap), { alignItems: 'stretch' }) }}>
+        {headRow}
+        <div aria-hidden style={{ height: u(P.rule), background: ink, flex: 'none' }} />
+        {(h2 || labels) && (
+          <div style={row(u(P.gap), {
+            position: 'relative', justifyContent: 'space-between', alignItems: 'flex-end',
+            ...(h2 && labels && P.rowMin ? { minHeight: u(P.rowMin) } : null),
+          })}>
+            {!!h2 && (
+              <PaperbackSparkle size={16} fill={gold} ink={ink} style={{
+                position: 'absolute', right: u(sr), top: u(st), width: u(ss), height: u(ss), pointerEvents: 'none',
+              }} />
+            )}
+            {h2}{labels}
+          </div>
+        )}
+        <div style={col(u(P.list), { alignItems: 'stretch' })}>
+          {s.calSlots.length === 0 ? (
+            <div style={{
+              ...row('0px'), boxSizing: 'border-box', minHeight: u(R.minH), padding: `0 ${u(R.k + R.padX)}`, borderRadius: u(R.r), background: white,
+              boxShadow: `${keyline(R.k)}, ${paperOffset(u(R.drop), u(R.drop), pink)}`, ...label(R.day), color: ink, opacity: 0.6,
+            }}>No dates yet.</div>
+          ) : s.calSlots.map(slotRow)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Calendar({ s }) {
   // The month on show, as an offset into `s.calMonths`, and the day the visitor
   // has picked. Both inert on the editor canvas, where the section is a picture
@@ -27869,6 +28068,10 @@ function Calendar({ s }) {
     const hit = want ? s.calSlots.find((sl) => sl.iso && sl.iso === want) : null
     const cur = hit && !blocked(hit) ? hit.iso : ''
     const line = cur ? hit.line : s.calPrompt
+
+    // Paperback's layout 2 is a block of its own (PaperbackCalendar2), after the seam: the pick (`cur`, `setSel`) and the blocked test go
+    // over in `g`, so the published row picking is the one seam in a new picture; its arrows link where the foot's pill did (`calBookTo`).
+    if (s.paperback) return <PaperbackCalendar2 s={s} g={{ cur, setSel, blocked }} />
 
     // Lime — the slot list frames 964:64593 / 986:11861 / 986:11880, as a block
     // after the seam (pricing's placement): `want` / `hit` / `cur` / `line` and

@@ -3572,6 +3572,11 @@ export const PRICING_RING_PAPERBACK = 'Most booked'
 // and fieldSeed: the script over the heading (lower-case, as typed), the heading, the card's pill, and the two pills under the stars line
 // (`perks`, a comma list, section call 7 (3): their glyph and colour go by place, the words are the artist's).
 export const PRICING2_PAPERBACK = { eyebrow: 'pricing', heading: 'Personalised plans & pricing', cta: 'Enquire about this set', perks: 'Per event, Custom brief' }
+// Paperback's layout-2 calendar (plans/paperback/layout-2.md, section 8; 208:64231): the frame's heading, seeded at design 1 alone in
+// sectionVm and fieldSeed, and its three tabs' words (section call 8 (1): the fields' own `d`). The line over them, `Book Kai®`, is the
+// artist's first name (section call 8 (2)): `cal2KickerOf`, formHeading3's way, so a renamed artist reads `Book Jane®` until it is typed.
+export const CAL2_PAPERBACK = { heading: 'Find a date that works for your event', tabDates: 'Available dates', tabPackages: 'Packages', tabEnquire: 'Enquire' }
+export const cal2KickerOf = (name) => `Book ${String(name ?? '').trim().split(/\s+/)[0]}®`
 
 // The layout-1 section eyebrows, one table per template that draws them, at its layout 1 alone. One row per category that DRAWS
 // one: `k` the field its words come from and `seed` the frame's words, the bio's composed from the artist's name. The gallery's
@@ -4362,6 +4367,10 @@ export const CAL_SLOTS  = [
   { after: 8,  kind: 'Late',     price: 'From £1,400' },
   { after: 23, kind: 'Wedding',  price: 'From £2,800' },
 ]
+// Paperback's layout 2 (plans/paperback/layout-2.md, section call 8 (4), user call, 2026-12-15): its frame's four rows are these but the
+// Wedding's price, `From £2,200`. The slots an absent `slots` key stands for (`slotsSeed`): sectionVm, `repeaterRows` and limits.mjs call it.
+export const CAL_SLOTS2_PAPERBACK = CAL_SLOTS.map((sl, i) => (i === 3 ? { ...sl, price: 'From £2,200' } : sl))
+export const slotsSeed = (themeName, d) => (d === 1 && themeName === 'Paperback' ? CAL_SLOTS2_PAPERBACK : CAL_SLOTS)
 // Every key a slot row carries — what `blankRow()` asks of it. `after` counts
 // (a number, so 0 is not blank): a seeded row whose kind and price are emptied
 // keeps its date, as it did while the date was written out.
@@ -5924,10 +5933,12 @@ export const FIELDS = {
   // (JP-052), and `email` the address layout 4's Send Enquiry mails (JP-076).
   // `in` records each key's reach.
   calendar: [
-    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390.
-    { k: 'eyebrow', l: 'Section label', d: 'Booking', in: { Backline: [0], '*': [] }, chars: 39,
-      hint: 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
-          + 'neither is drawn.' },
+    // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390. Paperback's layout 2 sets it over the tabs, `Book Kai®`
+    // (section call 8 (2)): seeded `cal2KickerOf(name)` in sectionVm and fieldSeed.
+    { k: 'eyebrow', l: 'Section label', d: 'Booking', in: { Backline: [0], Paperback: [1], '*': [] }, chars: { Paperback: [null, 26], '*': 39 },
+      hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
+          + 'neither is drawn.',
+        Paperback: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.' } },
     // Lattice's layout 1 draws a dotted torus (art, not a photograph) in that seat, so only layout 4's disc reads it.
     { k: 'image',   l: 'Photo', type: 'image', aspect: [1, 1], in: { Lattice: [3], Paperback: [3], Headliner: [3], Backline: [3], Midcentury: [3], '*': [0, 3] },
       hint: 'Fills the polaroid stack beside the month in layout 1, and the small disc on '
@@ -5935,7 +5946,7 @@ export const FIELDS = {
     { k: 'heading', l: 'Heading', d: 'Availability', in: { Lime: [0, 1, 2, 3], Grunge: [0, 1, 2, 3], Editorial: [0, 1, 2, 3], Pop: [0, 1, 2, 3], Lattice: [0, 1, 2, 3], Paperback: [1, 2, 3], Headliner: [0, 1, 2, 3], Backline: [0, 1, 2, 3], '*': [1, 2, 3] },
       // Paperback's layout 1 draws the month as its head, so it reads no heading. Headliner's layout 1 heads the maroon panel with it (`Pick a date.`). Lattice's layout 1 measured (limits.mjs calendar --themes=5 --designs=0); the others are Pop's, provisional.
       chars: { Retro: [null, 25, 36, 18], Lime: [25, 22, 32, 18], Grunge: [28, 24, 35, 23], Editorial: [14, 14, 21, 11], Pop: [13, 20, 24, 15],
-        Lattice: [25, 20, 24, 15], Paperback: [13, 14, 24, 15], Headliner: [14, 24, 35, 23],
+        Lattice: [25, 20, 24, 15], Paperback: [13, 42, 24, 15], Headliner: [14, 24, 35, 23],
         // Backline's layout 1 measured (limits.mjs calendar --themes=8 --designs=0 --upright): 32 binds at 1440, where a longer head makes a third line; layouts 2-4 are Pop's, provisional.
         Backline: [32, 20, 24, 15] },
       hint: { Lattice: 'In layout 1, the words beside the section number over the dotted ring. The number follows the section’s '
@@ -5973,7 +5984,8 @@ export const FIELDS = {
       hint: 'The handwritten line over the speaker tile’s top corner. Left empty, it is not drawn.' },
     // JP-095 (a): the line every layout prints while no day is cued. Cased in
     // sectionVm, as the slot line beside it is; emptied, the seed again.
-    { k: 'prompt',  l: 'Calendar instruction text', d: CAL_PROMPT,
+    // Paperback's layout 2 draws no foot (section call 8 (3)), so it has no seat for the prompt.
+    { k: 'prompt',  l: 'Calendar instruction text', d: CAL_PROMPT, in: { Paperback: [0, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [33, 24, 39, 50], Lime: [44, 23, 33, 47], Grunge: [44, 24, 36, 50], Editorial: [44, 29, 24, 50], Pop: [31, 32, 24, 50],
         Lattice: [33, 32, 24, 50], Paperback: [36, 22, 24, 44],
         // Headliner's layout 1 measured: 29 at 390, where the foot's line is three lines and a fourth would grow it; layouts 2-4 are Grunge's, written out.
@@ -6021,21 +6033,31 @@ export const FIELDS = {
       hint: 'Printed at the foot of the stub, before the picked day’s number (0612 for 12 June), which shows only '
           + 'while a day is picked. Left empty, neither is drawn.' },
     { k: 'slots',   l: 'Available dates', type: 'slots', max: 8, in: [1],
-      cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 31] },
-        price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 37] } },
+      cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 18] },
+        price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 21] } },
       hint: 'The dates layout 2 lists, each with what you play and what it starts from. '
           + 'The seeded dates count from the calendar start date (on the published page, from today once that '
           + 'has passed) until you type one; clear it and the row counts again.' },
     // JP-095 (a): the two column labels over that list; the ↓ is the markup's.
     { k: 'dateLabel',  l: 'Dates heading', d: CAL_DATE_LABEL, in: [1],
-      chars: [null, 16],
+      chars: { Paperback: [null, 9], '*': [null, 16] },
       hint: 'The label over the list’s dates. Left empty, it is not drawn.' },
     { k: 'availLabel', l: 'Availability heading', d: CAL_AVAIL_LABEL, in: [1],
-      chars: { Retro: [null, 33], '*': [null, 38] },
+      chars: { Retro: [null, 33], Paperback: [null, 15], '*': [null, 38] },
       hint: 'The label over what you play each night. Left empty, it is not drawn; with both '
           + 'labels empty, their row goes.' },
+    // Paperback's layout 2 prints no pill: the words name each row's arrow for screen readers (section call 8 (3)).
     { k: 'slotCta', l: 'Button (layout 2)', d: CAL_SLOT_CTA, in: [1],
-      chars: { Editorial: [null, 25], Paperback: [null, 25], '*': [null, 26] } },
+      chars: { Editorial: [null, 25], Paperback: [null, 25], '*': [null, 26] },
+      hint: { Paperback: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.' } },
+    // Paperback's layout-2 tabs (section call 8 (1)): links to this section, pricing and the enquiry form, each drawn while its section is on
+    // the page and its words are not emptied; 390 draws the first alone, as its frame does.
+    { k: 'tabDates', l: 'Tab: dates', d: CAL2_PAPERBACK.tabDates, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 24] },
+      hint: 'The first tab beside the line over the heading, marked with a dot; it links to this section. Left empty, it is not drawn.' },
+    { k: 'tabPackages', l: 'Tab: packages', d: CAL2_PAPERBACK.tabPackages, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 24] },
+      hint: 'The second tab; it links to your pricing and is drawn while pricing is on the page (not on phones). Left empty, it is not drawn.' },
+    { k: 'tabEnquire', l: 'Tab: enquire', d: CAL2_PAPERBACK.tabEnquire, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 24] },
+      hint: 'The third tab; it links to the enquiry form and is drawn while the form is on the page (not on phones). Left empty, it is not drawn.' },
     { k: 'types',   l: 'Event types', type: 'area', d: CAL_TYPES.join(', '), in: [3], list: ',',
       chars: { Paperback: [null, null, null, 11], '*': [null, null, null, 13] }, count: [null, null, null, 4],
       rows: { placeholder: 'Event type', add: 'Add event type' },
@@ -6764,6 +6786,9 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (f.k === 'allCta' && cat === 'video' && themeName === 'Paperback' && design === 1) return VIDEO2_PAPERBACK.allCta
   // …and its pricing (section 7): the script lower-case, the heading and the card's pill (`perks` is the field's own `d`).
   if ((f.k === 'eyebrow' || f.k === 'heading' || f.k === 'cta') && cat === 'pricing' && themeName === 'Paperback' && design === 1) return PRICING2_PAPERBACK[f.k]
+  // …and its calendar (section 8): `Book <first name>®` over the tabs and the frame's heading (the tabs are the fields' own `d`).
+  if (f.k === 'eyebrow' && cat === 'calendar' && themeName === 'Paperback' && design === 1) return cal2KickerOf(artistName)
+  if (f.k === 'heading' && cat === 'calendar' && themeName === 'Paperback' && design === 1) return CAL2_PAPERBACK.heading
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
     : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
@@ -6906,7 +6931,8 @@ export const INLINE_OFF = {
   'Paperback.1.header.tags': 'not drawn: the layout-2 header prints no tag chips (a shared identity key; no layout-2 section prints them)',
   'Pop.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Pop.1.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
-  'Paperback.1.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
+  // Paperback's layout-2 calendar draws no foot (section call 8 (3)): the prompt is not read there, and the Start Enquiry words name the arrows.
+  'Paperback.1.calendar.slotCta': 'not drawn: the name screen readers give each date’s arrow; the panel edits it',
   'Pop.1.form.fields.placeholder': 'not drawn: the card’s boxes print the label, and a placeholder only once the label is emptied',
   'Pop.1.testimonials.quotes.when': 'not drawn: layout 2’s card has no seat for it',
   'Paperback.1.testimonials.quotes.when': 'not drawn: layout 2’s card has no seat for it',
@@ -7975,6 +8001,22 @@ export function priceParts(str) {
     lead: raw.slice(0, at).trim(), amount: raw.slice(at, end),
     tail: raw.slice(end).trim(),
   }
+}
+// Paperback's layout-2 slot sets a price's leading words small over the rest (`From` over `£1,200`; section call 8 (4)). The cut is where
+// the rest starts in the string as given: the words before the numeral's run, up to the last space there ('From £1,200' → 'From' and
+// '£1,200', 'Starting at £900' → 'Starting at' and '£900'). A price with no space before its numeral ('£1,200') or no numeral ('POA', a
+// sentence) has no lead. `slotPriceParts` and the inline editor's write (`priceWrite`) share it, so the page and the box cut alike.
+export function slotPriceCut(str) {
+  const raw = String(str ?? '')
+  const { at, prose } = priceCuts(raw)
+  if (prose || !/\d/.test(raw)) return 0
+  const m = raw.slice(0, at).match(/^(\s*\S.*?)\s+(\S*)$/s)
+  return m ? at - m[2].length : 0
+}
+export function slotPriceParts(str) {
+  const raw = String(str ?? '')
+  const cut = slotPriceCut(raw)
+  return { lead: raw.slice(0, cut).trim(), amount: raw.slice(cut).trim() }
 }
 
 // A repeater row the artist added and never filled in: every one of `keys`
