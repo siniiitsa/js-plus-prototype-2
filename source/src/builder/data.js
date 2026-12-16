@@ -5815,7 +5815,7 @@ export const FIELDS = {
           + 'Not shown at phone width. Left empty, only the count is drawn.' },
     // Measured (limits.mjs repertoire --themes=6 --designs=1): the note 91, where it takes a second line in the room the heading leaves it at
     // 768 (161 at 1440); the tag 17, where it fills the half of the first row it may take at 768 (41 at 1440).
-    { k: 'mostLabel', l: 'First song tag', d: REP2_PAPERBACK.mostLabel, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 17] },
+    { k: 'mostLabel', l: 'First song tag', d: REP2_PAPERBACK.mostLabel, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 16] },
       hint: 'The black tag on your first song, which the list draws in yellow wherever it falls. Not shown at phone width. '
           + 'Left empty, the tag is not drawn and the song stays yellow.' },
     // `in` is per field, and every layout reads the songs, so the hint says

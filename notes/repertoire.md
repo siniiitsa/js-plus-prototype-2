@@ -308,7 +308,8 @@ Lime's block), so the search, the chips, the pager, their keyboard and rings are
 - **Empty and no-match**: a white keyline card, *No songs yet.* / *No songs match that.*; the count reads `0 songs`.
 - **Caps** (`limits.mjs repertoire --themes=6 --designs=1 --extra-lines=songs.title`, then `--check` 0 failing and `--seeds` 0 over):
   `heading` **18** (53 / 32 / 18), `songs.title` **19** (64 / 19 / 19: a third line at 768 in the first row), `songs.artist` **19**
-  (59 / 19 / 20), `countNote` **91** (161 / 91), `mostLabel` **17** (41 / 17, the half-row), tags 18 × 4 (the shared rows).
+  (59 / 19 / 20), `countNote` **91** (161 / 91), `mostLabel` **16** (41 / 16, the half-row; recorded as 17 here until session 13's `--check` failed it at 768 on sample 1,
+  `box`: the pill's ellipsis; section 5's own tree, `34e0261`, fails it too), tags 18 × 4 (the shared rows).
 - **Ledger**: `INLINE_OFF` `Paperback.1.repertoire.songs.length` (the existing row) and `*.*.repertoire.songs.tags` (derived); no
   `PHOTO_OFF` row (no photo slot).
 - **Proof** (2026-12-15). `inline-probe --theme Paperback --layout 2 --cat repertoire --width 1440,768 --check`: PASS (23 slots hit a

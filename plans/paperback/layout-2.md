@@ -133,8 +133,8 @@ pictures, to be re-measured.
 | 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | done 2026-12-15 |
 | 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | done 2026-12-16 |
 | 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | done 2026-12-16 |
-| 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | done 2026-12-16 |
-| — | — | — | — | — | — | — | — | **Session 13: the proofs** at layout 2 (*Session 13*, below) | |
+| 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | done `947c4ca` |
+| — | — | — | — | — | — | — | — | **Session 13: the proofs** at layout 2 (*Session 13*, below) | done 2026-12-16 |
 | — | — | — | — | — | — | — | — | **The sweep** | |
 
 **The ground sequence**, read off each block's own `fills` at all three widths (identical at every width): white
@@ -666,6 +666,61 @@ Layout 1's session 12, at layout 2, on the whole page, one probe at a time: `rea
 --width 1440,768 --check`; `focus-probe --width 1440,768 --prime --check` on a layout-2 page; `photo-probe` `--check`,
 `--blank` and `--drop` at layout 2. **The tilted cards are the hard case** for the inline box and the photo box
 (`placeBox`, `photoBox`).
+
+### Session 13 — the record
+
+*(2026-12-16, on `paperback-layout-2` off section 12's `947c4ca`; `origin/main` fetched first, still `779166e` and an ancestor. The whole
+layout-2 page (setup card 2) at theme 6, no `--cat`, one probe at a time, on a Vite server of the session's own (port 5201), restarted by
+its pid before each long run. One change to code: `repertoire.mostLabel`'s cap, below. The walks are scratch scripts in the job's
+temporary folder, not committed.)*
+
+- **`reach.mjs 6`** (11,760 renders): identical to section 12's run, **zero lines of difference**.
+- **`limits.mjs <cat> --themes=6 --designs=1 --upright`**, all twelve categories, each with its section's recorded flags: header
+  `--extra-lines=location`, media `tracks.title`, repertoire `songs.title`, the other nine none; pricing's `--check` with
+  `--extra-lines=tiers.price,perks#` (a plain `--check` fails those two by design). **The measurement against the stored caps**: five caps
+  stand above this run's measure. Four are recorded: `bio.heading` 29 (the seed's floor; 22 at 390, section 2), `pricing.tiers.price` 17
+  (a range on two lines, measured with `--extra-lines=tiers.price`; one line reads 10), `pricing.perks#` 3 (the user's; the third pill
+  takes a second row at 390) and `footer.ringText` 30 (the seed's floor; 29). **The fifth failed `--check`**: `repertoire.mostLabel` 17 at
+  768, on the second prose sample, `box` (the pill ellipsises at its half of the row, `pillMax`). This run measures it **41 / 16**, and
+  section 5's own tree (`34e0261`, served from a scratch worktree on a second port) measures 16 and fails 17 the same way, so no
+  later section moved it; why section 5 read 17 is not traced. **Fixed: the cap is 16** (`data.js`;
+  `notes/repertoire.md`; *Open calls*, section 5, 3), above the seed's 14 and lower-only. Then **`--check`: 0 capped fields fail in all
+  twelve** (two report `floor`: the bio heading at 390, the footer's ring at 1440 and 768) and **`--seeds`: 0 over**, at design 1 and at
+  all four designs. Every other stored cap is at or below the measure.
+- **`specAt`'s fallback** for Paperback: **15 specs** name neither Paperback nor `'*'`. They are 13 field specs added for other templates
+  (`bio.refNo`'s second row and `bio.refNote`, `media.cta`, `gallery.openCaption`, and the footer's `exploreLabel`, `moreLabel`,
+  `socialLabel`, `socials.label`, `guestLabel`, `guestCta`, `regionLabel` and `region`'s chars and count) and the identity rows
+  `calendar.seal` (Retro's) and `pricing.seal` (Grunge's). None is on a field Paperback reads at any design (each `in` is `'*': []`;
+  Paperback's `refNo` is its own row) or a seal that prints the name in a Paperback tree. The comment over `specAt` ("Paperback no
+  longer reaches this fallback") is out of date by those rows alone; left as found.
+- **`inline-probe --theme Paperback --layout 2 --width 1440,768 --check`**: **PASS**. **190 slots hit at 1440 and 189 at 768** (the
+  sections' own counts summed), 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, **0 dead click**, 0 accepted, 4 paged (the
+  repertoire's second page: two titles, two artists), **85 off** at each width: `header.kicker` and `.tags` ×6, `media.tracks.sub` ×5,
+  `video.videos.desc`, `repertoire.songs.length` ×12 and `.tags` ×21, pricing's `badgeRing` and the undrawn packages' `price.lead` ×2,
+  `price.amount` ×2, `blurb` ×2, `feats` ×9 and `tags` ×6, `calendar.slotCta`, the featured gig's `time`, `month` and `day`,
+  `form.ringText`, testimonials' `ringText`, `stars` and the undrawn reviews' `quote`, `who` and `role` ×2 each and `when` ×3, and
+  `footer.ringText`. One slot is not drawn at 768 (`header.badgeText`: the seal is the desktop's). 89 / 79 unhit nodes, and 3 / 1
+  *unhit under an overlay*: the seals' rings (pricing's `MOST BOOKED`, the form's and the testimonials' `FIVE-STAR HOSTS` at 1440; pricing's
+  alone at 768), each ledgered off.
+- **`focus-probe --theme Paperback --layout 2 --width 1440,768 --prime --check`**: **PASS**, **303 controls a width**, 0 failing, 0
+  shared-line, no section unprimed.
+- **`photo-probe --theme Paperback --layout 2 --width 1440,768`** `--check`, `--check --blank` and `--check --drop`, each its own run:
+  all **PASS**. **15 slots and 20 clicks at 1440, 13 and 18 at 768** (`form.photo` and `form.photo2` not drawn there: the 1440 frame alone
+  draws them), 0 WRONG / NOT-RESTORED / MISSING / dead spot / blocked / copy; **4 off** through `PHOTO_HEAD` (the media fan's tracks 0 and
+  4, the gallery's slots 5 and 6); `--blank` appends 5 (the gallery's first five). No `PHOTO_OFF` row.
+- **The tilted cards** (a scratch walk at 1440 and 768: every photo and text node a transform turns, each as a first hover or click on an
+  unselected section). **Photos**, four a width, the bio's (−2°), the media fan's side covers (±7°) and the form card's avatar (1.5°): the
+  hover box (`photoBox`) at the picture's angle to 0.001° and its bounding rect within 0.01 px of the picture's. The avatar needed a dwell:
+  a stepped pointer move onto a 39 px target lands inside the hover handler's 120 ms throttle, a scratch artefact (a click opens it, which
+  is photo-probe's test). **Text**, 52 turned nodes a width: **37 open the inline box at the card's angle exactly** (`placeBox`; the header
+  1, bio 6, media 2, repertoire 3, pricing 12, map 1, form 11, testimonials 1), its bounding rect within 6.5 px of the node's text's. **A
+  control settles that the turn adds nothing**: each slot clicked again with its card's transforms switched off in the page (the layout
+  unchanged, the angle 0) gives the same delta to within **0.45 px at 1440 and 0.52 px at 768**, all 37 at each width. The 6.3–6.5 px is
+  the pricing card's price line flat as well (top and bottom alike: `inlineBox` sizes the box to the line box, which is shorter than the
+  display face's content area the range reports; the script lines' 3–4.5 px the same), so `placeBox` carries `inlineBox`'s own box by the
+  card's matrix and nothing more, and inline-probe's sentinel lands under every box. The other 15 open nothing by design: the bio's step numerals 1–3 and the repertoire's rank discs 1–10 (markup) and the form
+  card's name and act type (identity copy, section 10).
+- `npm run build`: PASS.
 
 ## The end-of-pass sweep
 
@@ -2248,7 +2303,7 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 2. **The count line stays on the heading's row** and wraps there, set right, rather than drop under the heading: `countNote` measures 91
    (161 at 1440), a long cap for a note, since the row beside the heading is long.
 3. **The first song's tag takes at most half the row's text room** and ellipsises past it, so a long tag never crushes the title
-   (`mostLabel` 17). At 768 it prints the field's words (`Most requested`) where the frame's tag says `★ Top`, so the 768 title column is
+   (`mostLabel` 16, session 13; 17 until then). At 768 it prints the field's words (`Most requested`) where the frame's tag says `★ Top`, so the 768 title column is
    about 40 px narrower than the frame's.
 4. **The pink disc marks the first song, not the first row**: a filter that hides the first song numbers its rows from 1 with the cycle's
    cyan, and page 2 continues the cycle (11 yellow, 12 lilac).
