@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, VIDEO2_PAPERBACK, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, HERO2_PAPERBACK, paperback2NavFit,
+  headerCta1Seed, HERO2_PAPERBACK, paperback2NavFit, HERO2_MIDCENTURY, midcentury2NavFit,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -344,8 +344,8 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
-// …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): empty until a section's session draws its `Midcentury<Cat>2`.
-const MC2_STAGES = new Set([])
+// …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
+const MC2_STAGES = new Set(['header'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1127,6 +1127,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     vm.faceNote = String(cv('faceNote', HERO2_PAPERBACK.faceNote)).trim()
     vm.placeBody = String(cv('placeBody', HERO2_PAPERBACK.placeBody)).trim()
   }
+  // Midcentury's layout-2 hero too (its section 1): the availability line and the place card's line (its frames draw no script note).
+  if (cat === 'header' && T.name === 'Midcentury' && d === 1) {
+    vm.availability = String(cv('availability', HERO2_MIDCENTURY.availability)).trim()
+    vm.placeBody = String(cv('placeBody', HERO2_MIDCENTURY.placeBody)).trim()
+  }
   // Midcentury's layout-1 booking card (call 8): the lines over and under the year, the same shape.
   vm.bookCard = cat === 'header' ? frameWords(CARD_MIDCENTURY) : null
   // Lattice's `KM bio` (JP-241) composes from the name as typed, as `fieldSeed` does.
@@ -1325,6 +1330,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (cat === 'header' && d === 1 && T.name === 'Paperback') {
     vm.pb2Nav = paperback2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
+  // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, call 4 A, user call 2026-12-16): the name alone, the plain links at
+  // desktop, the outlined Book now and the outlined `Menu` pill (`midcentury2NavFit`). It too takes the place of `centredNavFit`'s `navBar`.
+  if (cat === 'header' && d === 1 && T.name === 'Midcentury') {
+    vm.mc2Nav = midcentury2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
   // spare. NavBar divides the room it has by this, so the links drop below
@@ -1513,7 +1523,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav) {
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav) {
     vm.navBar = centredNavFit({
       theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,

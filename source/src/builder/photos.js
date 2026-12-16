@@ -146,6 +146,7 @@ import midcenturyShot7 from './photos/midcentury-shot-7.jpg'
 import midcenturyViewer from './photos/midcentury-viewer.jpg'
 import midcentury2Street from './photos/midcentury2-street.jpg'
 import midcentury2Desk from './photos/midcentury2-desk.jpg'
+import midcentury2Arch from './photos/midcentury2-arch.jpg'
 
 const REVIEWERS = [review1, review2, review3]
 
@@ -612,13 +613,16 @@ const SEEDS = {
   // photographs the set does not hold: the street doorway (the bio's cell, the fourth video thumbnail, the second gallery tile) and the
   // podcast desk (the fan's middle card, the first video thumbnail, the form card's avatar), added as `midcentury2-street.jpg` (the bio
   // cell's fill, 381 x 851) and `midcentury2-desk.jpg` (the fan card's, 428 square), each the frame's fill less its transparent margin, at
-  // `sips` q80 as layout 1's. Session 0 writes the single slots: the header's arch is the armchair portrait (the 264 px avatar file, the
-  // same photograph), the bio's cell the street, the form card's avatar the desk. NO `video` ROW YET: a video at layout 1 folds onto
+  // `sips` q80 as layout 1's. Session 0 writes the single slots: the header's arch is the armchair portrait, the bio's cell the street,
+  // the form card's avatar the desk. The arch had the 264 px avatar file (the same photograph, upscaled 2.6x published) until section 1
+  // (user call, 2026-12-17, reopening call 5 for this one slot): `midcentury2-arch.jpg` is the frame's own fill (208:22912, 342 x 692),
+  // whose transparent corners (the arch is baked into the raster) are filled, column by column, with the photograph just under the
+  // arc, so the crop editor shows no white; q80, 35,413 bytes. NO `video` ROW YET: a video at layout 1 folds onto
   // design 1 and would read it (section 4's). The lists (the fan's covers, the video's rows, the gallery's order, the form's two
   // photographs) are their sections', through `defaultImages` / `defaultTrackArt` / `formPhotos`.
   Midcentury: {
     photos: MIDCENTURY_PHOTOS, avatar: midcenturyAvatar, photo: midcenturyHero, rowArt: { media: MIDCENTURY_TRACK_ART },
-    layouts: { 1: { header: midcenturyAvatar, bio: midcentury2Street, form: midcentury2Desk } },
+    layouts: { 1: { header: midcentury2Arch, bio: midcentury2Street, form: midcentury2Desk } },
   },
 }
 

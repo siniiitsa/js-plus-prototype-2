@@ -4,7 +4,8 @@
 > pinned bar* at the foot of this file).** Since then layouts 1–4 of all nine templates draw the Figma bar at desktop again:
 > the links inline, the wordmark or globe, the centred name and Listen at layouts 2 and 3, the links capsule, and `navMode`'s
 > default is *Minimal* at designs 1 and 2 again (Paperback's design 1 excepted since its layout-2 pass, 2026-12-14: *Follow my sections*, its
-> own bar `PaperbackBar2`, `notes/templates.md` *Paperback · layout 2 · The header*). **That reverses the superseding note below** wherever it says the bar is the
+> own bar `PaperbackBar2`, `notes/templates.md` *Paperback · layout 2 · The header*; Midcentury's design 1 since its section 1, 2026-12-17:
+> `MidcenturyBar2`, *Midcentury · layout 2 · The header*). **That reverses the superseding note below** wherever it says the bar is the
 > hamburger and Book Now "at every width", and reverses its "no wordmark, no globe, no inline links, no centred name, no Listen,
 > no links capsule" and the *no capsule ground* of 2026-11-13 (where the links are drawn). Tablet and phone keep the burger
 > bar. The fits named below as **history** (`navFits`, `navNameFit`, JP-091, JP-101, JP-121) stay history: the new fits are new
@@ -365,3 +366,22 @@ not tested.
 outside `#header` in `[data-pin]`. Preview's harness page takes `&stuck=1` (the pinned bar, shown) and `&stuck=open` (its drop-down open).
 Probe traps: observer callbacks can take over a second after a big jump; wait about 1.5 s, or poll. At a scaled Preview frame scroll
 offsets and rects differ by the scale. Not tested: Safari, Firefox, a real touch device, a screen reader.
+
+## Midcentury · layout 2 (section 1, 2026-12-17; `plans/midcentury/layout-2.md` call 4 A)
+
+- **The bar is the frame's at layout 2 alone**: `MidcenturyBar2` (`EncoreSection.jsx`), the name in League Spartan with no mark, one link a
+  section inline at desktop, an outlined `Book now →`, and below desktop (or where the links do not fit) an outlined **`Menu`** text box on
+  the right, after Book now and ahead of it in the markup, so Tab reaches it first. Layouts 3 and 4 keep `OWN_BAR.Midcentury`.
+- **The fit is `midcentury2NavFit`** (`data.js`, over `MC2_NAV`; `paperback2NavFit`'s shape) → **`vm.mc2Nav`** `{ inline, links, gap, clear,
+  pillGap, mark }`. Links are inline at desktop alone, while name + links + Book now fit the frame's 1342 at a gap no tighter than 16; the
+  name sets down to a floor and is then cut. `sectionVm` keeps `centredNavFit` off the design (`!vm.mc2Nav`, beside `!vm.pb2Nav`), and
+  `barIsInline` reads `s.mc2Nav?.inline`. `MC2_MENU` (`'Menu'`) is declared in both files: change one, change both.
+- **Labels are `themedNavLabel`'s**: `Shows` for the map, and `Top Tracks`, where the frame's own selection reads `Tracks` (not followed; the
+  frame's five-of-nine at 1440 and three at 768 are not followed either: one link a section, call 4 A).
+- **390 keeps Book now** (the frame draws the name and `Menu` alone), at the Menu box's height, 31.42.
+- **The open menu** is `MenuPanel`'s right-hand row: Book now and a `Close` box standing exactly where the Menu box stood, the links in
+  `MenuLinks`' Midcentury arm at the frame's gutter. Escape closes it and focus returns to `Menu` (the shared seam).
+- **The pinned bar** redraws `MidcenturyBar2` on the sand band with a hairline (`vm.stuck` `{ band, fill, line }`); where it has the Menu box,
+  the box reads `Close` while the drop-down is open. The sentinel's height is `PIN_AFTER_MC2` (76 / 80 / 62, the bar's own foot), so the
+  pinned bar shows within 5 px of the hero's bar leaving the screen.
+

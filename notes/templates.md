@@ -1594,3 +1594,42 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
 - **`McMarkNarrow`** (`midcenturyArt.jsx`) is the tablet and mobile masters' own drawing of the logo; `McMark` stays the desktop one.
 - **Region is two Midcentury fields** (`regionLabel` / `region`, call 8), the box hint draws at .45, the mark follows the footer's Show / Hide, and with no
   enquiry address the Book link takes the guest list's seat in Subscribe's style (user calls, 2026-12-14).
+
+### Midcentury · layout 2 · The header (section 1, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+- **`MidcenturyHero2`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.midcentury` (beside `PaperbackHero2`, not at `HeaderV1`'s
+  head). Frames `208:22860` / `208:3421` / `208:6451` (1440 × 900, 768 × 1024, 390 × 844.82). **Layout 1's stage pattern**: the root is the stage
+  (`content-box`, padded by `s.surplus`; `'header'` is in `MC2_STAGES`, so `vm.pad` is `0px`), `u(v)` a frame px in cqw, `MC2_HERO` the frame's
+  own numbers at all three widths. **No `vm.heroH` at design 1**: the heights are minimums (`minmax(<frame>, auto)` on the copy-and-arch row,
+  `min-height` on the cards), so the seeds give the frame's 900 (737.5 on the canvas) / 1024 / 844.8 and longer copy grows the block.
+- **Sand** (Scheme 9, equal to the theme's own). Three columns at 1440 (copy, arch, the two cards stacked); at 768 and 390 the copy beside the
+  arch (411 : 289, 181.45 : 145.04) and the cards side by side under them. The copy column is centred on its row's height. A 4 × 4 rust
+  `McDots` at 1440 alone.
+- **The arch is CSS, not art** (`208:22911`): a navy box with a `9999px` radius on its two top corners, **padded** 6 / 5 / 3.92 on three sides
+  (the keyline: padding, since Chrome floors a cqw border), clipping the photograph, on a clay block (`s.onScheme[4].bg`). The photograph is the
+  header's `image`, so a click opens the crop editor and the header keeps the whole upload (`keepsWhole`).
+- **Its seed is `midcentury2-arch.jpg`** (user call, 2026-12-17, reopening call 5 for this one slot): the frame's own fill, 342 × 692, 35,413
+  bytes, in place of the 264 px avatar file upscaled 2.6×. The frame's raster has the arch baked into its alpha; the file's corners are filled
+  from the photograph under the arc so the crop editor shows no white. `photos/` is 125 files.
+- **The cards are flat**: navy (`s.onScheme[8].bg`, cream type `[3].tx`, a rust disc cut by the top-right corner) printing `faceTitle` /
+  `faceBody`, and pale blue (`[7].bg`, `[4].tx`, a cream quarter in the corner) printing the Location and `placeBody`. Copy is bottom-anchored,
+  so a longer title lifts and moves nothing else. An emptied line is not drawn; the card stays.
+- **Markup, not copy**: the availability line's `●` is a drawn disc (0.77em), the buttons' `→` a typed Space Mono glyph in a span of its own
+  (so the label's node prints the field alone). No avatar, no Listen, no kicker or tag row at this design (`avatar` and `cta2` leave design 1;
+  `Midcentury.1.header.kicker` / `.tags` are `INLINE_OFF` rows, the shared keys' other readers still host them).
+- **The bar is the frame's, at layout 2 alone** (call 4 A): `MidcenturyBar2`, the name with no mark, the links at desktop while they fit, an
+  outlined `Book now →` (1 px rust, `#AA4418` type), and below desktop an outlined **`Menu`** text box on the right, after Book now.
+  `midcentury2NavFit` (`data.js`, `MC2_NAV`) → `vm.mc2Nav`; `sectionVm` keeps `centredNavFit` off it. **390 keeps Book now**, at the Menu box's
+  own height (the frame draws none there); the 768 Menu box takes Book now's height (the frame draws none there either).
+- **The open menu is layout 1's shape**: `MenuPanel`'s `RightMenuRow` with Book now and a **`Close`** box in the Menu box's seat (padded half
+  an advance less each side, so the box keeps its width and Book now does not move), then `MenuLinks`' Midcentury arm. The pinned bar redraws
+  `MidcenturyBar2` on the sand band (`PinnedOwnRow`'s `s.midcentury && s.v1` branch, ahead of layout 1's, which reads `s.mcNav`); its Menu box
+  reads `Close` while its drop-down is open. **It takes over at `PIN_AFTER_MC2`** (76 / 80 / 62), this bar's own foot, not the shared layout-2 row.
+- **The name is one wrapping run** fitted by `TITLE_SITES.Midcentury[1]` (100 / 100 / 37 at 0.9 line height; the column is narrower than the
+  two words at every width, so the frame's typed break is the wrap's). A word wider than the column shrinks the name to the half-size floor,
+  then breaks.
+- **Caps** (`limits.mjs header --themes=9 --designs=1 --extra-lines=location,faceTitle,heroCta,availability`; block fields by the root's
+  height under prose): title 80, availability 54, subtitle 160 (a judgement call, the frame's height holds past 300), Location and
+  `faceTitle` 24, `heroCta` 39, `faceBody` and `placeBody` 150, `cta1` 16. The Location's 24 binds the page's Location while the header is on
+  layout 2 (`identityCap`).
+

@@ -2550,6 +2550,63 @@ export function midcenturyNavFit({ dev, name, links, cta }) {
   return { ...bar, mark: { size: +Math.min(F.floor, room / mcNameEms(text)).toFixed(3), text, cut: true } }
 }
 
+// Midcentury's layout-2 header bar (plans/midcentury/layout-2.md, section 1; 208:22880 · 208:3423 · 208:6454): the name alone as the
+// wordmark (League Spartan Bold 26 / 22 / 18, no mark), the artist's links as plain Space Mono 15 in navy, one a section
+// (`vm.barLinks`), spread between it and the outlined `Book now →` (the frame's justify-between, 28 between links), and, wherever
+// they do not fit, the outlined `Menu` pill right of Book now (call 4 A, user call 2026-12-16). The frames draw five links at 1440,
+// three at 768 and none and no Book now at 390; the bar keeps every link or none and keeps Book now at 390, so at 768 and 390 it is
+// the name, Book now and Menu. In **frame** px, as `midcenturyNavFit`. The 390 Book now takes the `Menu` pill's box (31.42 tall,
+// Space Mono 12, 9.8 a side), so the bar keeps the frame's height. `paperback2NavFit`'s shape.
+const MC2_NAV = {
+  desktop: { W: 1440 - 2 * 49, mark: 26, floor: 18, link: 15, gap: 28, gapMin: 16, clear: 28, clearMin: 16, pillGap: 10, pill: { h: 48, pad: 20, size: 15, gap: 10 } },
+  tablet: { W: 768 - 2 * 26, mark: 22, floor: 16, link: 13, gap: 24.1, gapMin: 14, clear: 20.6, clearMin: 14, pillGap: 8.6, pill: { h: 41.59, pad: 17.2, size: 13, gap: 8.6 } },
+  mobile: { W: 390 - 2 * 23.52, mark: 18, floor: 13, link: 12, gap: 16, gapMin: 10, clear: 10, clearMin: 8, pillGap: 6.86, pill: { h: 31.42, pad: 9.8, size: 12, gap: 6.86 } },
+}
+// The menu button's word: EncoreSection's `MC2_MENU` is this word, and `MidcenturyMenuPill` sets it. Change one, change both.
+export const MC2_MENU = 'Menu'
+// → { inline, links, gap, clear, pillGap, mark: { size, text, cut } }. `inline`: no menu button. At desktop, in order: the frame's
+// spacing; tighter gaps; a smaller name, down to its floor; then the menu button. Without the links the name keeps its size while it
+// fits, then sets smaller down to its floor, then ends in `…`. The pills are a 1 px outline each (stated in px, so 2 in the sum).
+export function midcentury2NavFit({ dev, name, links, cta }) {
+  const F = MC2_NAV[dev]
+  const P = F.pill
+  const nameEms = mcNameEms(name)
+  // the label, the gap and the typed `→` (one Space Mono advance)
+  const pillW = 2 * P.pad + 2 + spaceMonoEms(cta) * P.size * 1.01 + (cta ? P.gap : 0) + spaceMonoEms('→') * P.size
+  const menuW = 2 * P.pad + 2 + spaceMonoEms(MC2_MENU) * P.size * 1.01
+  const whole = (size) => ({ size: +Math.min(F.mark, size).toFixed(3), text: String(name), cut: false })
+  if (dev === 'desktop' && links.length) {
+    const text = links.reduce((w, l) => w + spaceMonoEms(l) * F.link * 1.01, 0)
+    const at = (t) => {
+      const gap = F.gap - t * (F.gap - F.gapMin)
+      const clear = F.clear - t * (F.clear - F.clearMin)
+      return { gap, clear, room: F.W - pillW - 2 * clear - text - gap * (links.length - 1) }
+    }
+    const loose = at(0)
+    const tight = at(1)
+    const full = nameEms * F.mark
+    const t = loose.room >= full ? 0 : tight.room >= full ? (full - loose.room) / (tight.room - loose.room) : 1
+    const fit = at(t)
+    if (fit.room >= nameEms * F.floor - 1e-9) {
+      return { inline: true, links: true, gap: +fit.gap.toFixed(3), clear: +fit.clear.toFixed(3), pillGap: F.pillGap, mark: whole(fit.room / nameEms) }
+    }
+  }
+  const inline = dev === 'desktop' && !links.length
+  const room = Math.max(0, F.W - pillW - F.clear - (inline ? 0 : menuW + F.pillGap))
+  const bar = { inline, links: false, gap: F.gap, clear: F.clear, pillGap: F.pillGap }
+  if (nameEms * F.floor <= room) return { ...bar, mark: whole(room / nameEms) }
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  const chars = [...String(name)]
+  let keep = 4
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < 4) keep += 1
+  const stemmed = (k) => `${chars.slice(0, k).join('').trimEnd()}…`
+  // a name no longer than the stem is never cut: it takes the size that fits it
+  if (keep >= chars.length) return { ...bar, mark: { size: +(room / nameEms).toFixed(3), text: String(name), cut: false } }
+  while (keep + 1 < chars.length && mcNameEms(stemmed(keep + 1)) * F.floor <= room + 1e-9) keep += 1
+  const text = stemmed(keep)
+  return { ...bar, mark: { size: +Math.min(F.floor, room / mcNameEms(text)).toFixed(3), text, cut: true } }
+}
+
 // Lattice's, Paperback's, Headliner's and Backline's desktop bar at header layouts 2 to 4 (plans/sticky-nav.md, phase 3): the
 // classic five's two shapes, with their own wordmarks, faces and Book Now. `classicNavFit` and `centredNavFit` hand these four
 // over to the two functions below, which return what `DeskBar` and `CentredBar` read, plus `mark`. No frame draws these bars.
@@ -2913,10 +2970,15 @@ TITLE_SITES.Backline = [
 // 110.7), lh 0.8, upper-cased and tracked +0.005em, at the foot of the grid's last row beside the avatar (under it at 390). W is the
 // room the row leaves it (the cell's content less the 132 avatar and its 28 gap: 884.57 x 0.82 at 1440, 380.64 at 768; the cell's
 // 324.54 at 390), and the hero is 738 / 1024 / 844.4. The row is a fixed cell, so the name is held to it by `MIDCENTURY_NAME_ROOM`
-// (passed as the fit's ceiling): the seed is one line at 1440 and 390 and two at 768, as the frames set it. Layouts 2-4 are the
+// (passed as the fit's ceiling): the seed is one line at 1440 and 390 and two at 768, as the frames set it. Layouts 3-4 are the
 // placeholders and have no site yet (the fit leaves them at 1).
+// Layout 2 (MidcenturyHero2, plans/midcentury/layout-2.md section 1): one wrapping run at 100 / 100 / 37 frame px (82 at 1440 x 0.82)
+// at lh 0.9 (0.973 at 390) in the copy column (431.38 x 0.82 = 353.73, 411, 181.45), in a hero of 900 x 0.82 / 1024 / 844.82. The
+// frames type `Kai` over `Mercer`, and the column is narrower than the two words at every width, so the plain wrap is the frame's
+// (`il` 1). Two lines at full size always stand; a third is where the name sets smaller. No `pageW`, as layout 1 (the stage is in cqw).
 TITLE_SITES.Midcentury = [
   TS([110.7, 84, 41], 0.8, [1, 1, 1], [725.35, 380.64, 324.54], [738, 1024, 844.4]),
+  TS([82, 100, 37], 0.9, [1, 1, 1], [353.73, 411, 181.45], [738, 1024, 844.82]),
 ]
 // The height the name's cell leaves it, canvas px: the 144 frame px of the 200 row less its 28 padding each way (x 0.82 at 1440),
 // and at 390 one line of the frame's 41 (34), which a longer name keeps by shrinking, to two lines at the half-size floor.
@@ -3393,7 +3455,8 @@ export const BOOK_NOW_PAPERBACK = 'Book now'
 export const cta1Seed = (themeName, d) => ((themeName === 'Paperback' || themeName === 'Midcentury') && d === 0 ? BOOK_NOW_PAPERBACK : 'Book Now')
 // The header's own Main button: Paperback's layout-2 bar draws `Book now` too (208:63580, plans/paperback/layout-2.md section 1). Not
 // `cta1Seed` itself, which seeds the form's submit as well (`formBtnSeed`, which takes Paperback's design 1 on its own: section 10).
-export const headerCta1Seed = (themeName, d) => (themeName === 'Paperback' && d === 1 ? BOOK_NOW_PAPERBACK : cta1Seed(themeName, d))
+// Midcentury's layout-2 bar draws it too (208:22895, plans/midcentury/layout-2.md section 1).
+export const headerCta1Seed = (themeName, d) => ((themeName === 'Paperback' || themeName === 'Midcentury') && d === 1 ? BOOK_NOW_PAPERBACK : cta1Seed(themeName, d))
 // Paperback's layout-2 header (section 1; 208:63533 · 208:8362 · 208:12410): the frame's words, each a field seeded with them, uncased and not
 // drawn when emptied (call 2 A). The availability pill's `●` is the markup's. The seal's ring sets its words in capitals, twice round.
 export const HERO2_PAPERBACK = {
@@ -3402,6 +3465,13 @@ export const HERO2_PAPERBACK = {
   faceNote: 'hello!',
   placeBody: 'Available across the UK · 120 mi standard travel radius.',
   badgeText: 'Most booked',
+}
+// Midcentury's layout-2 header (plans/midcentury/layout-2.md, section 1; 208:22860 · 208:3421 · 208:6451) prints the same three lines
+// (its frames draw no script note and no seal): a table of its own, so the two templates' words can part. sectionVm and fieldSeed read it.
+export const HERO2_MIDCENTURY = {
+  availability: 'Available for bookings',
+  subtitle: 'Selector. House, soul, disco. Five years of reading rooms and keeping floors moving.',
+  placeBody: 'Available across the UK · 120 mi standard travel radius.',
 }
 
 // JP-037 — layout 2's copy that was a literal in EncoreSection: the hero's
@@ -4376,7 +4446,8 @@ const DEFS_MIDCENTURY = {
 }
 const DEFS_BY_THEME = { Backline: DEFS_BACKLINE, Paperback: DEFS_PAPERBACK, Headliner: DEFS_HEADLINER, Midcentury: DEFS_MIDCENTURY }
 // …and a template's seeds at another design: Paperback's layout-2 header prints its own subtitle (section 1).
-const DEFS_BY_DESIGN = { Paperback: { 1: { heroSub: HERO2_PAPERBACK.subtitle } } }
+// …and Midcentury's (its section 1).
+const DEFS_BY_DESIGN = { Paperback: { 1: { heroSub: HERO2_PAPERBACK.subtitle } }, Midcentury: { 1: { heroSub: HERO2_MIDCENTURY.subtitle } } }
 // A DEFS seed by template and design: sectionVm and fieldSeed both call it.
 export const defSeed = (key, themeName, d) =>
   DEFS_BY_DESIGN[themeName]?.[d]?.[key] ?? (d === 0 ? DEFS_BY_THEME[themeName]?.[key] : undefined) ?? DEFS[key]
@@ -4873,7 +4944,8 @@ export const FIELDS = {
       hint: 'Fills the header behind the type.' },
     // Every layout reads it but Paperback's layout 2, whose frame draws no portrait (section 1; a template the object does not name reads
     // it). Backline's layout 1 draws it as the polaroid over the name (JP-176, 2026-11-27).
-    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1], in: { Paperback: [0, 2, 3] },
+    // Nor does Midcentury's layout 2 (its section 1: the arch is the one photograph).
+    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1], in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3] },
       hint: 'The portrait card and the small round avatar.' },
     // Kicker and Location are the artist's role and home town, so they also
     // reach the bio, the booking calendar, the enquiry form and the events map
@@ -4950,6 +5022,7 @@ export const FIELDS = {
       //
       // Midcentury's layout 1 holds 64 (`limits.mjs header --themes=9 --designs=0`: 64 at 1440, where a longer name sets down past the
       // half-size floor in its fixed cell; 67 at 768). The placeholders keep 80.
+      // Its layout 2 holds 80 (`--designs=1 --keys=title --sweep`, open at all three widths): the name wraps in its column and the row grows.
       chars: { Retro: [80, 80, 14, 80, 56, 39], Lime: 80, Grunge: 80, Editorial: 80, Pop: 80, Lattice: 80, Paperback: [14, 80, 80, 80], Headliner: [33, 80, 80, 80], Backline: [67, 80, 80, 80], Midcentury: [64, 80, 80, 80] } },
     // Headliner's layout-1 tagline (JP-199, 2026-12-01): the Fraunces line at the head of the hero, at every width.
     // Emptied, it is not drawn.
@@ -4962,30 +5035,42 @@ export const FIELDS = {
     // templates' layout 2 printed it from (2026-11-11), and it returns for Paperback's alone (call 2 A). The `●` is the markup's.
     // Paperback's layout-2 name card (section 1, 208:63558): the cyan pill over the name. 55 is one line at 390 (`limits.mjs header
     // --themes=6 --designs=1`; 73 at 1440, 122 at 768).
-    { k: 'availability', l: 'Availability pill', d: HERO2_PAPERBACK.availability, in: { Paperback: [1], '*': [] }, chars: 55,
-      hint: 'The small pill over your name. Left empty, it is not drawn.' },
+    // Midcentury's layout 2 prints it as a plain rust line led by a disc (plans/midcentury/layout-2.md section 1, 208:22901): 54 is
+    // two lines beside the arch at 390, where one holds 28 (`limits.mjs header --themes=9 --designs=1 --extra-lines=availability`:
+    // 86 / 100 / 54; one line 46 / 51 / 28). The column is centred on the row's height, so the second line moves nothing else.
+    { k: 'availability', l: 'Availability pill', d: HERO2_PAPERBACK.availability, in: { Paperback: [1], Midcentury: [1], '*': [] },
+      chars: { Paperback: 55, Midcentury: 54 },
+      hint: { '*': 'The small pill over your name. Left empty, it is not drawn.', Midcentury: 'The small line over your name. Left empty, it is not drawn.' } },
     // Header-nav ticket (2026-11-11): layout 2 no longer prints the description
     // under the name, so only Retro's layout 5 reads it, and Headliner's layout 1 as
     // the small line under its tagline, which its frames draw at desktop alone (JP-199),
     // and Paperback's layout 2 under the name on its card (section 1; seeded with the frame's line, `defSeed`).
     { k: 'subtitle',  l: 'Subtitle',         type: 'area', def: 'heroSub',
-      in: { Retro: [4], Headliner: [0], Paperback: [1], '*': [] },
+      // …and Midcentury's layout 2 under the name (its section 1, the same line).
+      in: { Retro: [4], Headliner: [0], Paperback: [1], Midcentury: [1], '*': [] },
       // Paperback's 95 is where the 768 name card grows past its row (364 / 95 / 97 at 1440 / 768 / 390; a block field, so limits.mjs
       // skips its line test and the cap is the frame's height held, measured by the root's height under prose).
-      chars: { Retro: [null, null, null, null, 104], Headliner: [139], Paperback: [null, 95] },
+      // Midcentury's 160 is a judgement call: its copy column is centred on a row far taller than the seed's copy, so the frame's
+      // height holds past 300 characters at every width (measured by the root's height under prose); 160 is about four lines at 1440
+      // and eight at 390, which still reads as a line under the name and clears the desktop dot grid.
+      chars: { Retro: [null, null, null, null, 104], Headliner: [139], Paperback: [null, 95], Midcentury: [null, 160] },
       hint: { Headliner: 'The small line under the tagline. Layout 1 draws it on desktop only. Left empty, it is not drawn.',
-        Paperback: 'The line under your name. Left empty, it is not drawn.' } },
+        Paperback: 'The line under your name. Left empty, it is not drawn.', Midcentury: 'The line under your name. Left empty, it is not drawn.' } },
     { k: 'location',  l: 'Location',         d: 'Manchester, UK', shared: true,
       // Header-nav ticket (2026-11-11): no header layout but Retro's 6 prints it
       // any more (layouts 1–4 lost the line, layout 2 its place card and rail).
       // Backline's and Headliner's layout 1 print it under the act type (JP-176, JP-202), Lattice's ahead of it (JP-239),
       // Paperback's in the dark pill beside it (JP-232).
       // Paperback's layout 2 titles its cyan card with it (section 1).
-      in: { Retro: [5], Lattice: [0], Paperback: [0, 1], Headliner: [0], Backline: [0], Midcentury: [0], '*': [] },
+      // Midcentury's layout 2 titles its pale-blue card with it (its section 1).
+      in: { Retro: [5], Lattice: [0], Paperback: [0, 1], Headliner: [0], Backline: [0], Midcentury: [0, 1], '*': [] },
       // Paperback's layout-2 30 is two lines on the card at 1440 and 768 and three at 390, where the seed already wraps (`limits.mjs header
       // --themes=6 --designs=1 --extra-lines=location`: 35 / 47 / 30); one line would hold 19, the seed's own card title length.
-      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Paperback: [53, 30], Headliner: [35], Backline: [31], Midcentury: [55] },
-      hint: { '*': 'Where you are based.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.',
+      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Paperback: [53, 30], Headliner: [35], Backline: [31], Midcentury: [55, 24] },
+      // Midcentury's layout-2 24 is three lines on the 390 card, where the seed takes two (`limits.mjs header --themes=9 --designs=1
+      // --extra-lines=location`: 41 / 39 / 24; the frame's own line count holds 22 / 20 / 18). The card's copy is bottom-anchored
+      // in a card far taller than it, so the extra line lifts the title and moves nothing else.
+      hint: { '*': 'Where you are based.', Midcentury: 'Where you are based. Layout 2’s header titles its blue card with it.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.',
         Lattice: 'Where you are based. Layout 1’s bio foot prints the part before the first comma.',
         Paperback: 'Where you are based. Layout 2’s header titles its blue card with it; layout 1’s bio prints the part before the first comma.' } },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
@@ -4994,7 +5079,9 @@ export const FIELDS = {
     { k: 'heroCta',   l: 'Button under subtitle',      d: HERO_CTA,
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1] },
       // Paperback's 42 is its own tree's (section 1): the pink pill holds one line at 390 (60 / 100 / 42), where the placeholder's was 25.
-      chars: { Retro: [null, 34], Lime: [null, 35], Grunge: [null, 40], Editorial: [null, 21], Pop: [null, 25], Lattice: [null, 25], Paperback: [null, 42] },
+      // Midcentury's 39 is two lines in the 390 button, where one holds the seed's 20 exactly (`--extra-lines=heroCta`: 82 / 87 / 39;
+      // one line 42 / 47 / 20). The button wraps instead of leaving its column.
+      chars: { Retro: [null, 34], Lime: [null, 35], Grunge: [null, 40], Editorial: [null, 21], Pop: [null, 25], Lattice: [null, 25], Paperback: [null, 42], Midcentury: [null, 39] },
       hint: 'The button under your name. Left empty, it is not drawn.' },
     // The rest of layout 2's copy (JP-059, reversing Lime's fit, which kept
     // them literals): the pill over the name and the two cards under the
@@ -5009,18 +5096,23 @@ export const FIELDS = {
       hint: 'The handwritten line over the caption title. Left empty, it is not drawn.' },
     { k: 'faceTitle', l: 'Portrait caption title',  d: FACE_TITLE,
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1] },
-      chars: { Retro: [null, 19], Lime: [null, 20], Grunge: [null, 23], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 19], Paperback: [null, 19], Headliner: [null, 24] },
+      // Midcentury's 24 is the Location's measure, the same title on the other card (`--extra-lines=faceTitle`: 41 / 39 / 24).
+      chars: { Retro: [null, 19], Lime: [null, 20], Grunge: [null, 23], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 19], Paperback: [null, 19], Headliner: [null, 24], Midcentury: [null, 24] },
       hint: 'The card beside your portrait, under the photograph. Left empty, it is not drawn.' },
     { k: 'faceBody',  l: 'Portrait caption text',   type: 'area', d: FACE_BODY,
       // Paperback's 108 is where its 390 face card grows past its row (347 / 292 / 108; a block field, measured as the subtitle).
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1] },
-      chars: { Paperback: [null, 108], '*': [null, 180] },
+      // Midcentury's 150 (and its `placeBody`'s) is under where the 390 card grows past its row with a two-line title (195 with the
+      // seed's; open at 1440 and 768; block fields, measured as the subtitle).
+      chars: { Paperback: [null, 108], Midcentury: [null, 150], '*': [null, 180] },
       hint: 'The line under the portrait caption title. The bio’s Performing since is a separate field, '
           + 'so change both if you name a year here. Left empty, it is not drawn.' },
     // Paperback's layout-2 place card (section 1, 208:63618): the line under Location. The header-nav ticket deleted it (2026-11-11);
     // it returns for Paperback's alone (call 2 A). Its `120 mi` is the artist's copy: it does not follow the events map's radius.
     // 153 is where its 390 card grows past its row (364 / 364 / 153; limits.mjs's own tests hold to 277 at 390).
-    { k: 'placeBody', l: 'Place card text', type: 'area', d: HERO2_PAPERBACK.placeBody, in: { Paperback: [1], '*': [] }, chars: 153,
+    // Midcentury's layout 2 prints the same line on its pale-blue card (its section 1, 208:22922), capped as its `faceBody`.
+    { k: 'placeBody', l: 'Place card text', type: 'area', d: HERO2_PAPERBACK.placeBody, in: { Paperback: [1], Midcentury: [1], '*': [] },
+      chars: { Paperback: 153, Midcentury: 150 },
       hint: 'The line under your location on the blue card. It does not follow the events map, so change both if you name a distance. Left empty, it is not drawn.' },
     // Named `cta2` on the bio's own content too, which FIELDS.bio.cta2 edits
     // (JP-082): bio layout 4's Listen prints that, not this (JP-059's census).
@@ -5028,8 +5120,8 @@ export const FIELDS = {
     // Every template draws it beside Book Now in the desktop bar of layouts 2 and 3, and Retro in layout 5 at every width.
     // Emptied, the bar draws no link.
     { k: 'cta2',      l: 'Secondary button', d: 'Listen',
-      // Paperback's layout-2 bar draws no Listen (section 1).
-      in: { Retro: [1, 2, 4], Paperback: [2], '*': [1, 2] }, chars: 14,
+      // Paperback's layout-2 bar draws no Listen (section 1), nor does Midcentury's (its section 1).
+      in: { Retro: [1, 2, 4], Paperback: [2], Midcentury: [2], '*': [1, 2] }, chars: 14,
       hint: {
         Retro: 'The link to your music: beside Book Now on a desktop at layouts 2 and 3, and in the top bar of layout 5.',
         '*': 'The link to your music beside Book Now in the top bar, on a desktop. Left empty, it is not drawn.',
@@ -6926,6 +7018,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Paperback' && design === 1) return HERO2_PAPERBACK.badgeText
   // Midcentury's layout-1 booking card sets a year there (call 8).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Midcentury' && design === 0) return HERO_YEAR_MIDCENTURY
+  // …and its layout-2 header (section 1) the frame's availability line and place line (the subtitle is `defSeed`'s).
+  if (cat === 'header' && themeName === 'Midcentury' && design === 1 && (f.k === 'availability' || f.k === 'placeBody')) return HERO2_MIDCENTURY[f.k]
   // The act type is the header's alone (`shared`: the gallery's `kicker` is another field).
   if (f.k === 'kicker' && f.shared) return kickerSeed(themeName)
   if (f.k === 'eyebrow' && cat === 'bio' && (themeName === 'Paperback' || themeName === 'Lattice') && design === 0) return bioEyebrowOf(artistName)
@@ -7088,6 +7182,7 @@ export const INLINE_OFF = {
   'Pop.1.header.tags': 'not drawn: the layout-2 header prints no tag chips (a shared identity key; the bio prints them)',
   'Paperback.2.form.fields.placeholder': 'not drawn: the card’s boxes print the label, and a placeholder only once the label is emptied',
   'Paperback.1.header.tags': 'not drawn: the layout-2 header prints no tag chips (a shared identity key; no layout-2 section prints them)',
+  'Midcentury.1.header.tags': 'not drawn: the layout-2 header prints no tag chips (a shared identity key)',
   'Pop.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Pop.1.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   // Paperback's layout-2 calendar draws no foot (section call 8 (3)): the prompt is not read there, and the Start Enquiry words name the arrows.
@@ -7185,6 +7280,7 @@ export const INLINE_OFF = {
   'Retro.4.header.kicker': 'not drawn: the layout-5 Overlay card prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Retro.4.header.location': 'not drawn: the layout-5 Overlay card prints no location (a shared identity key; the bio and the calendar print it)',
   'Paperback.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the form prints it)',
+  'Midcentury.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.2.header.kicker': 'not drawn: the layout-3 card prints the card line in the kicker’s seat (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.3.header.kicker': 'not drawn: the layout-4 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.2.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',

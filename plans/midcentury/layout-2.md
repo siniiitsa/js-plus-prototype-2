@@ -137,7 +137,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | # | Cat | Desktop | Size | Tablet | Size | Mobile | Size | Composition (from the pictures) | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | *foundation* | `208:22858` | — | `208:3419` | — | `208:6449` | — | `SCHEMES_OF.Midcentury[1]`, the gate and names, the footer row, the widened rows' audit, art, photography, before pictures |**Done** (2026-12-16; *Settled in session 0*) |
-| 1 | `header` | `208:22860` | 1440 × 900 | `208:3421` | 768 × 1024 | `208:6451` | 390 × 844.8 | **Sand `#ECE0CC`.** Bar: `KAI MERCER` (League Spartan, **no mark**), five links centred (`About · Tracks · Media · Shows · Pricing`), a rust-outlined `Book now →`; 768 three links (`About · Tracks · Shows`) and Book now; **390 the name and an outlined `Menu`, no Book now**. Left column: `● Available for bookings` (rust, plain text), **`KAI MERCER`** at 100 in two lines (navy), the line `Selector. House, soul, disco. …`, a rust-filled `Enquire about a date →`, a 4 × 4 rust dot grid at the foot. Centre: the **photograph in an arch** with a navy keyline, standing on a **clay block**. Right: a **navy card** (a rust disc cut by its top-right corner, `THE FACE OF THE ACT`, two lines) over a **pale-blue card** (a cream quarter-disc top-right, `MANCHESTER, UK`, `Available across the UK · 120 mi standard travel radius.`). 768: the copy left and the arch right, the two cards side by side under them. 390: copy left and a narrow arch right, the two cards side by side | |
+| 1 | `header` | `208:22860` | 1440 × 900 | `208:3421` | 768 × 1024 | `208:6451` | 390 × 844.8 | **Sand `#ECE0CC`.** Bar: `KAI MERCER` (League Spartan, **no mark**), five links centred (`About · Tracks · Media · Shows · Pricing`), a rust-outlined `Book now →`; 768 three links (`About · Tracks · Shows`) and Book now; **390 the name and an outlined `Menu`, no Book now**. Left column: `● Available for bookings` (rust, plain text), **`KAI MERCER`** at 100 in two lines (navy), the line `Selector. House, soul, disco. …`, a rust-filled `Enquire about a date →`, a 4 × 4 rust dot grid at the foot. Centre: the **photograph in an arch** with a navy keyline, standing on a **clay block**. Right: a **navy card** (a rust disc cut by its top-right corner, `THE FACE OF THE ACT`, two lines) over a **pale-blue card** (a cream quarter-disc top-right, `MANCHESTER, UK`, `Available across the UK · 120 mi standard travel radius.`). 768: the copy left and the arch right, the two cards side by side under them. 390: copy left and a narrow arch right, the two cards side by side | **Done** (2026-12-17; *Settled in section 1*) |
 | 2 | `bio` | `208:22924` | 1440 × 856 | `208:3464` | 768 × 1229 | `208:6489` | 390 × 918 | **Clay ground showing as 1 px rules** (`#D9C4A8` hairline round the cells). A **photograph cell** (385 × 854, full height, left); a head cell `■ Three kinds of night` (rust) + **`ONE DJ. THREE ROOMS.`** (68); **three tall cells** (cream / clay / cream), each a shape at the top (a rust disc, a navy quarter, a pale-blue triangle) and, at the foot, a title (`WEDDINGS` / `CLUBS` / `PRIVATE`, 30) and a line. 768: the photograph full width (766 × 751) over the head and three **rows**; 390 the same, stacked. No prose, no chips, **no pill** | |
 | 3 | `media` | `208:22955` | 1440 × 838.3 | `208:3494` · `208:3500` · `208:3553` | 768 × 161.7 · 741.7 · 860 | `208:6521` · `208:6526` · `208:6578` | 390 × 154.5 · 576.4 · 700 | **Cream.** Left: `Top tracks`, **`FIVE WORTH YOUR EAR`** (72, two lines), a rust dot grid, a rust **dome**, **a fan of three square photographs** (the outer two ±7°, the middle upright with a rust play disc), a **navy now-playing bar** (`● Featured`, `SLOW BURN (EDIT)`, `Kai Mercer · Single`, a rust progress with a knob on a cream track, `1:38 / 4:55`). Right: a **three-shape trio** (clay quarter, navy arch, rust disc) + `● Popular`, **`TOP TRACKS`** (43), the trio again right, `5 featured / 5 max`, **five ruled rows** (a numeral at 43: `01` rust, the rest grey; the title 22; the release; the time; a play disc: rust-filled on row 01, outlined on the rest). 768 and 390: head, then fan + bar, then the list | |
 | 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | |
@@ -315,6 +315,10 @@ one of layout 1's fourteen files; six are two photographs the set does not hold 
 `midcentury2-street.jpg` and `midcentury2-desk.jpg` (165,892 bytes raw together). The match table, the resolution caveat and what
 the build grows by are under* Settled in session 0*.*
 
+*settled (2026-12-17, user call, section 1), reopening A for one slot: **the header's arch takes the frame's own fill**, a new
+`midcentury2-arch.jpg` (342 × 692, 35,413 bytes raw), in place of the 264 px avatar file upscaled 2.6×. The stage and the gallery's
+feature (session 0's item 2) are still sections 4's and 6's to ask.*
+
 ### 6. Section calls  *(asked at their sections; Paperback's settled answer is the default where the frames agree)*
 
 - **Header (1).** The hero's height (900 / 1024 / 844.8: fixed through `vm.heroH`, or the content's, as
@@ -417,6 +421,10 @@ today, **not in the frame**: `avatar` (its `in` is `{ Paperback: [0, 2, 3] }`, w
 so Midcentury reads it; no second picture is drawn), `cta2` (Listen, through
 `'*': [1, 2]`), and the capsule *Minimal* draws. Paperback's `faceNote` (`hello!`) and `badgeText` / `badgeMode` (the
 `MOST BOOKED` seal) have no counterpart here: leave Midcentury out of both rows.
+
+*Section 1 (2026-12-17) did the table's actions: `availability`, `subtitle`, `placeBody` and `location` widened to Midcentury's
+design 1 with caps of its own, `HERO2_MIDCENTURY` the seeds (`sectionVm` and `fieldSeed`), `headerCta1Seed` giving `Book now`,
+`avatar` and `cta2` taken out of design 1. The name's break is the fit's wrap, not a typed one.*
 
 ### Copy · bio — `208:22924` / `208:3464` / `208:6489`
 
@@ -844,6 +852,10 @@ tilted case (`placeBox`, `photoBox`).
 - Paperback's keys are named in *The frame's copy, mapped*; where that map says *new key*, the section asks before
   adding it.
 
+- **Section 1, the header** (2026-12-17): the three nodes agree with the planning table but for two things the pictures did not
+  show: the frame's arch raster carries its own alpha (the arch is baked in), and the 390 frame is the only one with a `Menu`
+  box, the 768 the only narrow one with Book now. The numbers are under *Settled in section 1*.
+
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
 ### Settled in session 0 — the foundation
@@ -1068,6 +1080,95 @@ Decided without asking; each can be reopened.
 5. **The nav default changed on the placeholder bar**: until section 1 draws the frame's bar, setup card 2's header shows nine
    links in layout 1's centred capsule.
 
+### Settled in section 1 — the header
+
+Section 1, 2026-12-17, on `midcentury-layout-2` (`origin/main` still `bd1130c`). One call asked (the arch's photograph: the frame's
+own fill, written back under call 5). Record: `notes/templates.md`, *Midcentury · layout 2 · The header*; `notes/nav.md`,
+*Midcentury · layout 2*.
+
+**Read off the nodes** (`208:22860` / `208:3421` / `208:6451`; no text style trusted). Padding 44 / 49 (37.8 / 26; 30.18 / 23.52 /
+29.6), bar 48 / 41.59 / 31.42, wordmark 26 / 22 / 18, links 15 / 13 at a gap of 28 / 24.1, Book now a 1 px inside stroke at 48 /
+41.59 with a typed `→`; three 431.31 columns at a gap of 24 (411 | 289 at 16; 181.45 | 145.04 at 16.46); name 100 / 100 / 37 at 90 %
+(97.3 % at 390), availability 15 / 13 / 10, subtitle 16 / 14 / 12, the filled button 46 / 39.59 / 37.24; the arch 353.69 × 697.47
+(236.97 × 478.34; 118.58 × 397.88) with a 6 / 5 / 3.92 keyline on three sides, on a clay block 460.02 / 315.52 / 262.64 tall; cards
+363 / 363.52 / 302.82 tall, padded 28 / 24.1 / 19.21, titles 30 / 26 / 21, bodies 15 / 13 / 12, a rust disc 150 / 129 / 102.9 set
+20 past the navy card's top-right corner and a cream quarter 110 / 94.59 / 75.46; the dot grid at 1440 alone (6.72 discs, pitch 20).
+
+**Built.** `MidcenturyHero2`, `MidcenturyBar2`, `MidcenturyPill2`, `MidcenturyMenuPill` and `MC2_HERO` (`EncoreSection.jsx`);
+`midcentury2NavFit`, `MC2_NAV`, `HERO2_MIDCENTURY`, the `TITLE_SITES.Midcentury[1]` row, the widened `FIELDS.header` rows and two
+`INLINE_OFF` rows (`data.js`); `vm.mc2Nav`, `vm.availability` / `vm.placeBody` at design 1, `'header'` in `MC2_STAGES`
+(`EncoreBuilder.jsx`); the arch's seed (`photos.js`). Plumbing arms beside Paperback's layout 2: `HeaderRoot`'s pick and sentinel,
+`barIsInline`, `MenuPanel` (row and link gutter), `PinnedOwnRow` (a `s.midcentury && s.v1` branch ahead of the layout-1 Midcentury
+branch, which reads `s.mcNav` and so must not be reached at layout 2), `StuckBar`'s route, and `pinAfter` (`PIN_AFTER_MC2`, 76 / 80 /
+62: the shared layout-2 row left 28 px at 1440 and 14 at 390 with no bar on screen).
+
+**`vm.heroH`: none at design 1.** The frame's heights are minimums on the rows, so the seeded hero is 899.3 (at 1:1) / 1023.9 /
+844.8 and long copy grows it. **`'header'` joins `MC2_STAGES`** (`vm.pad` `0px`; the root pads the surplus itself).
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1 / 0.82): every box within 0.6 px of its node at
+all three widths, and the glyph ink of the name, wordmark, availability line, card title and Book now within 1 px of a 1× export
+(the name 53–413 × 351–508 in the frame, 52.4–413.4 × 350–507.4 drawn).
+
+**Caps** (`limits.mjs header --themes=9 --designs=1 --extra-lines=location,faceTitle,heroCta,availability`; `--check` 0 failing,
+`--seeds` 0 over; the three block fields by the root's height under three prose samples): title 80 (open), availability 54 (one
+line holds 28 at 390), subtitle 160 (judgement; the height holds past 300), Location 24 and `faceTitle` 24 (the frame's own line
+count holds 18 at 390, under `faceTitle`'s 19-character seed, which takes two lines there as the frame's does), `heroCta` 39 (one
+line holds the seed's 20 exactly at 390), `faceBody` / `placeBody` 150 (195 at 390), `cta1` 16 (the bar's fit; the probe alone
+passes 39).
+
+**Proofs.**
+- **Two-server digest**, the old side a worktree at **`e378799`** (session 0, not `origin/main`), 1,470 renders a side, canvas and
+  `&live=1`: themes 0–8 zero rows; Midcentury `arch=0, 2, 3` zero rows; **the only files that differ are `header` at `arch=1` and
+  `arch=5`** (which folds onto 1) at the three widths, in both pairs. The four runs went in parallel and no untouched render
+  wobbled, so no sequential re-run was needed. The digest does not render `&stuck=`; the pinned bar was checked as below.
+- `inline-probe --theme Midcentury --layout 2 --cat header --width 1440,768 --check`: PASS, 9 slots hit a width, 0 failing, 0 dead
+  click, 7 off (`kicker`, six `tags`).
+- `focus-probe --prime --check`: PASS, 10 controls a width, 0 failing.
+- `photo-probe` `--check`, `--blank`, `--drop`: PASS, 1 slot and 2 clicks a width, no `PHOTO_OFF` row.
+- **The published tab** (`page-check.mjs Midcentury 1`, and a walk of the pinned bar): no error; header 900 / 1024 / 845 tall at
+  1440 / 768 / 390, no sideways overflow; at 1440 nine links and both buttons scroll to their sections; at 768 and 390 the `Menu`
+  box opens the list with focus on `Close`, and a link closes it and lands its section under the pinned bar (every link walked at
+  390 by `page-check`; About, Shows and Reviews at 768 and 390 by hand); the pinned bar is hidden and `inert` at the top and shown
+  within 5 px of the hero's bar leaving (it flips at 96 / 84 / 64 of scroll, the bar ending at 92 / 79 / 62), 77 / 67 / 52 tall, its `Menu` box reading `Close` over a nine-link drop-down, Escape closing it with focus back on
+  `Menu`. Tab reaches the links, Book now and the button under the name at 1440, and `Menu` (a 2 px navy ring), Book now and the
+  button at 768 and 390. At a 1920 window the hero keeps its 1440 stage (899.5 tall, the dot grid 8 px inside the gutter, no overflow).
+- `reach.mjs 9` (`ONLY=header.`): `availability`, `subtitle`, `placeBody`, `faceTitle`, `faceBody` and `heroCta` hit layout 2 (and
+  6, its fold) alone, `location` layouts 1 and 2, `avatar` layouts 1, 3 and 4, `cta2` layout 3; `kicker`, `tags` and the badge keys
+  do not hit layout 2. The `in` rows agree.
+- `npm run build` passes. The root `index.html` was not refreshed.
+
+**Left for the sweep.** `CLAUDE.md` still says `photos/` is 124 files (125 now), that no Midcentury layout-2 section is fitted, and
+names no layout-2 header for Midcentury. The bar's links and the two buttons take the browser's default focus outline, not a ring
+of the template's (as the other templates' bars do).
+
+### For the user (section 1)
+
+Decided without asking; each can be reopened.
+
+1. **No fixed hero height at layout 2.** The frame's 900 / 1024 / 844.8 are minimums, so long copy grows the hero instead of
+   clipping or shrinking.
+2. **The open menu is layout 1's**: Book now and a `Close` box in the `Menu` box's seat, then the links in League Spartan capitals.
+   The frames draw no open state.
+3. **`Menu` at 768 is Book now's height** (41.59), and **Book now at 390 is the `Menu` box's** (31.42, 12 px type), since each frame
+   draws only one of the two.
+4. **`Top Tracks`, not the frame's `Tracks`**, and one link a section, not the frame's five and three (call 4 A's wording).
+5. **The name is one wrapping run**, so `Kai Mercer` breaks where the frame types its break only because the column is narrower
+   than both words; a short name (`Jo Li`) stays on one line.
+6. **Caps allow one more line than the frame** for the availability line, the button under the name, the Location and the face
+   card's title, because the copy column is centred and the cards' copy is bottom-anchored, so the extra line moves nothing.
+   **The Location's 24 binds the whole page's Location while the header is on layout 2** (layout 1's is 55).
+7. **Subtitle 160 and the two card bodies 150** are judgement caps under what the layout holds.
+8. **The `→` is typed** (Space Mono's glyph, as the frame sets it) and **the `●` is drawn**; the dot grid stands at 1440 alone, as
+   in the frames.
+9. **The arch file's corners are synthesised.** The frame's raster is transparent outside the arch; those pixels were filled from
+   the photograph just under the arc so the crop editor shows no white. They are never seen on the page.
+10. **The header draws no avatar, Listen, act type or tag chips at layout 2** (the frame has none): `avatar` and `cta2` leave the
+    panel there; the act type and tags stay editable from the sections that print them.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
+
+- **Section 1, the header** (*For the user (section 1)*): no fixed hero height; the open menu's shape; the `Menu` and 390 Book now
+  box sizes; `Top Tracks`; the name as one wrapping run; caps one line past the frame's, and the Location's 24 binding the page;
+  the judgement caps; the typed `→` and drawn `●`; the arch file's synthesised corners; no avatar, Listen, act type or chips.

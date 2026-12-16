@@ -1134,7 +1134,9 @@ function MenuPanel({ s, menu }) {
   const mc = s.midcentury && s.v0 ? s.mcNav : null
   // Paperback's layout 2 too (section 1): Book now and the X where the bar's pill and `Menu` pill stand.
   const pb2 = s.paperback && s.v1 ? s.pb2Nav : null
-  const right = bl || hl || lt || pb || mc || pb2
+  // …and Midcentury's layout 2 (its section 1): Book now and `Close` where the bar's pill and `Menu` pill stand.
+  const mc2 = s.midcentury && s.v1 ? s.mc2Nav : null
+  const right = bl || hl || lt || pb || mc || pb2 || mc2
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
@@ -1165,6 +1167,10 @@ function MenuPanel({ s, menu }) {
           : pb2 ? <RightMenuRow s={s} menu={menu} P={PAPER2_HEADER[dev]} top={PAPER2_HEADER[dev].top} pillGap={pb2.pillGap}
                                 closer={(u) => <PaperbackMenuPill s={s} menu={menu} u={u} P={PAPER2_HEADER[dev].pill} closes />}
                                 pill={(u) => <PaperbackPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={PAPER2_HEADER[dev].pill} bg={s.onScheme[1].bg} fg={s.onScheme[3].bg} offset={PAPER2_HEADER[dev].offset} />} />
+          // Midcentury's layout 2: the `Close` box where the `Menu` box stands.
+          : mc2 ? <RightMenuRow s={s} menu={menu} P={MC2_HERO[dev]} top={MC2_HERO[dev].top} pillGap={mc2.pillGap}
+                                closer={(u) => <MidcenturyMenuPill s={s} menu={menu} u={u} P={MC2_HERO[dev].pill} closes />}
+                                pill={(u) => <MidcenturyPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={MC2_HERO[dev].pill} line={s.onScheme[5].bg} ink={s.onScheme[1].text3} />} />
           : (
           <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
             <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
@@ -1180,7 +1186,7 @@ function MenuPanel({ s, menu }) {
       </div>
       <MenuLinks s={s} ink={ink} onClick={menu.toggle} style={
         pb ? { padding: `0 ${gutter(PAPER_HERO[dev])}` } : pb2 ? { padding: `0 ${gutter(PAPER2_HEADER[dev])}` } : bl ? { paddingLeft: gutter(BACKLINE_HERO[dev]) }
-          : mc ? { paddingLeft: gutter(MIDCENTURY_HERO[dev]) }
+          : mc ? { paddingLeft: gutter(MIDCENTURY_HERO[dev]) } : mc2 ? { paddingLeft: gutter(MC2_HERO[dev]) }
           : hl ? { paddingLeft: gutter(HEADLINER_HERO[dev]) } : lt ? { paddingLeft: gutter(LATTICE_BAR[dev]) } : undefined
       } />
     </div>
@@ -1250,7 +1256,8 @@ function HeaderRoot({ s }) {
   // A bar that draws its links has no button, so no panel either: a menu opened at a narrower width stays shut here.
   const menu = { open: s.live && open && !barIsInline(s), toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
   // Paperback's layout 2 is its own tree (section 1), picked here and not at `HeaderV1`'s head, which `PinnedCentred` renders for its pieces.
-  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
+  // Midcentury's layout 2 likewise (its section 1).
+  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
   // What the page-level bar watches (`PinnedNav`, EncoreBuilder): a box from the hero's top to the foot of the bar in it, so
   // the pinned bar appears once that bar has left the screen. It stands under the open panel, which is in flow, and out of the
   // root's padding, which every header but a full-bleed layout 1 stands in. It takes no room.
@@ -1258,7 +1265,7 @@ function HeaderRoot({ s }) {
     <div aria-hidden style={{ position: 'relative', height: 0 }}>
       <div data-pin-sentinel="" style={{
         position: 'absolute', left: 0, width: 1, pointerEvents: 'none',
-        top: (s.v0 && s.designed) || (s.v1 && s.paperback) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
+        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury)) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
       }} />
     </div>
   )
@@ -1279,12 +1286,14 @@ function HeaderRoot({ s }) {
   )
 }
 
-const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline)
+const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.mc2Nav?.inline)
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
 const PIN_AFTER = [[76, 104, 77], [96, 83, 72], [88, 87, 70], [76, 104, 88], [180, 132, 98], [178, 132, 98]]
-const pinAfter = (s) => PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)]?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
+// Midcentury's layout-2 bar ends higher than the row's (92 / 79.4 / 61.6 in its frames): its own heights, so the pinned bar takes over as the bar leaves.
+const PIN_AFTER_MC2 = [76, 80, 62]
+const pinAfter = (s) => (s.midcentury && s.v1 ? PIN_AFTER_MC2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
 
 function NavLinks({ s, color, pills = false, menu, label }) {
   // Below desktop the link row becomes the burger: on a tablet nine links wrapped
@@ -3825,6 +3834,220 @@ function MidcenturyHero({ s, menu }) {
           ) : <span />}
           {card.cardFoot ? <div style={{ fontFamily: s.label, fontSize: u(fSz), lineHeight: P.cardLh[2], letterSpacing: '-0.03em', overflowWrap: 'anywhere' }}>{card.cardFoot}</div> : <span />}
         </div>
+      </div>
+    </div>
+  )
+}
+
+// Midcentury · layout 2's hero (plans/midcentury/layout-2.md, section 1; 208:22860 · 208:3421 · 208:6451: 1440 x 900, 768 x 1024,
+// 390 x 844.82). An own tree, hookless, picked by `HeaderRoot` on `s.v1 && s.midcentury` (not at `HeaderV1`'s head, which the pinned bar
+// renders for its pieces). Sand (Scheme 9, the theme's own ground): the bar (`MidcenturyBar2`: the name with no mark, the links at
+// desktop, the outlined Book now, the outlined `Menu` pill below desktop); a copy column (the availability line led by a disc, the name
+// at 100 / 100 / 37, the subtitle, the rust `Enquire about a date →`), centred on its height; the photograph in an arch with a navy
+// keyline, standing on a clay block; and two flat cards, navy (a rust disc cut by its top-right corner, `faceTitle` / `faceBody`) and
+// pale blue (a cream quarter in its top-right corner, the Location and `placeBody`). Three columns at 1440, the cards stacked in the
+// third; at 768 and 390 the copy beside the arch and the two cards side by side under them. A 4 x 4 rust dot grid at 1440 alone.
+//
+// Layout 1's stage pattern: the root is the stage (`content-box`, padded by the published tab's surplus, `vm.pad` is `0px`:
+// MC2_STAGES), `u(v)` a frame px in its cqw, the frame's own numbers at all three widths. The heights are minimums (`minmax(<frame>,
+// auto)`), so with the seeds the block is the frame's 900 (x .82 on the canvas) / 1024 / 844.82 and longer copy grows it; no `heroH`.
+// The arch is CSS (208:22911): a navy box with a 999 radius on its two top corners, padded 6 / 5 / 3.92 on three sides (the keyline:
+// padding, since Chrome floors a cqw border), clipping the photograph. Every outline is 1 px, stated in px.
+const MC2_HERO = {
+  desktop: {
+    fw: 1440, gut: 49, top: 44, foot: 44, gap: 22, bar: 48, link: 15, pinY: 14,
+    pill: { h: 48, pad: 20, size: 15, gap: 10 }, cta: { h: 46, pad: 20, size: 15, gap: 10 },
+    cols: 'repeat(3, minmax(0, 1fr))', colGap: 24, topH: 742, rowGap: 0,
+    copy: { gap: 18, avail: 15, availLh: 1.2, name: 100, nameLh: 0.9, sub: 16, subLh: 1.5 },
+    arch: { top: 44.53, side: 38.81, block: 460.02, line: 6 },
+    card: { h: 363, gap: 16, pad: 28, inGap: 10, title: 30, titleLh: 1, body: 15, bodyLh: 1.5, disc: 150, out: [20, 20], quarter: 110 },
+    // the dot grid (208:22862): 57.03 from the left and 69.64 off the foot, 6.72 discs at a pitch of 20
+    dots: [57.03, 69.64, 20, 6.72],
+  },
+  tablet: {
+    fw: 768, gut: 26, top: 37.8, foot: 37.8, gap: 18.9, bar: 41.59, link: 13, pinY: 12,
+    pill: { h: 41.59, pad: 17.2, size: 13, gap: 8.6 }, cta: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 },
+    cols: 'minmax(0, 411fr) minmax(0, 289fr)', colGap: 16, topH: 508.89, rowGap: 15.5,
+    copy: { gap: 15.5, avail: 13, availLh: 1.191, name: 100, nameLh: 0.9, sub: 14, subLh: 1.479 },
+    arch: { top: 30.55, side: 26.02, block: 315.52, line: 5 },
+    card: { h: 363.52, gap: 16, pad: 24.1, inGap: 8.6, title: 26, titleLh: 0.992, body: 13, bodyLh: 1.488, disc: 129, out: [20, 20], quarter: 94.59 },
+  },
+  mobile: {
+    fw: 390, gut: 23.52, top: 30.18, foot: 29.6, gap: 15.09, bar: 31.42, link: 12, pinY: 10,
+    // Book now at 390, where the frame draws none (call 2 A): the `Menu` pill's box, so the bar keeps the frame's height
+    pill: { h: 31.42, pad: 9.8, size: 12, gap: 6.86 }, cta: { h: 37.24, pad: 13.72, size: 12, gap: 6.86 },
+    cols: 'minmax(0, 181.45fr) minmax(0, 145.04fr)', colGap: 16.46, topH: 423.36, rowGap: 12.35,
+    copy: { gap: 12.35, avail: 10, availLh: 1.235, name: 37, nameLh: 0.973, sub: 12, subLh: 1.531 },
+    arch: { top: 25.46, side: 13.23, block: 262.64, line: 3.92 },
+    card: { h: 302.82, gap: 12.35, pad: 19.21, inGap: 7.84, title: 21, titleLh: 0.98, body: 12, bodyLh: 1.47, disc: 102.9, out: [19.4, 19.76], quarter: 75.46 },
+  },
+}
+// The menu button's word, which `midcentury2NavFit` measures as data.js's `MC2_MENU`: change one, change both.
+const MC2_MENU = 'Menu'
+const mc2Dev = (s) => (s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop')
+
+// The frames' button (208:22894 outlined, 208:22905 filled): a square box, the label in Space Mono tracked -3 % and a typed `→` after it
+// (Space Mono's own glyph, as the frame sets it; a span of its own, so the label's node prints the field's copy alone). `P` is the
+// width's box (`MC2_HERO[dev].pill` or `.cta`). Outlined: a 1 px `line`, `ink` type. Filled: `bg`. A link only live (`BookPill`'s rule).
+function MidcenturyPill2({ s, label, to, u, P, bg, line, ink, style }) {
+  const link = s.live && to ? { href: `#${to}` } : null
+  const Tag = link ? 'a' : 'span'
+  return (
+    <Tag {...link} style={{
+      ...row(u(P.gap), { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
+      background: bg, border: line ? `1px solid ${line}` : undefined, color: ink, cursor: 'pointer', textDecoration: 'none',
+      fontFamily: s.label, fontWeight: 400, fontSize: u(P.size), letterSpacing: '-0.03em', lineHeight: 'normal', whiteSpace: 'nowrap', ...style,
+    }}>
+      {!!label && <span style={{ minWidth: 0 }}>{label}</span>}
+      <span aria-hidden style={{ flex: 'none' }}>→</span>
+    </Tag>
+  )
+}
+
+// The menu button (208:6457, the 390 frame's; call 4 A): the word `Menu` in a 1 px navy outline on the right, after Book now (ahead of
+// the pill in the markup, so Tab reaches it first, and `order: 1` draws it after). On the pinned bar it stays while its list is open and
+// says `Close`; the open menu's own closer (`closes`, `MenuPanel`) is the same box saying `Close`, in the same seat, so Book now does
+// not move. Book now's height at every width.
+function MidcenturyMenuPill({ s, menu, u, P, closes = false }) {
+  const navy = s.onScheme[8].bg
+  const shut = closes || pinnedOpen(menu)
+  return (
+    <span {...(closes ? menuCloser(menu) : menuOpener(menu))} style={{
+      ...row('0px', { justifyContent: 'center' }), order: 1, flex: 'none', boxSizing: 'border-box', minHeight: u(P.h),
+      // `Close` is one Space Mono advance (0.582em, tracked) longer than `Menu`: half of it comes off each side, so the box keeps its width
+      padding: shut ? `0 calc(${u(P.pad)} - 0.291em)` : `0 ${u(P.pad)}`,
+      border: `1px solid ${navy}`, color: navy, cursor: 'pointer',
+      fontFamily: s.label, fontWeight: 400, fontSize: u(P.size), letterSpacing: '-0.03em', lineHeight: 'normal', whiteSpace: 'nowrap',
+    }}>{shut ? 'Close' : MC2_MENU}</span>
+  )
+}
+
+// The bar's row (208:22880 · 208:3423 · 208:6454), apart from the hero so the pinned bar stands the same one: the name as the wordmark
+// (League Spartan Bold 26 / 22 / 18, upper-cased, no mark), the links as plain Space Mono in navy between it and Book now (the frame's
+// justify-between) while they fit, else the `Menu` pill. `vm.mc2Nav` is the whole fit (`midcentury2NavFit`). The name's box clips.
+function MidcenturyBar2({ s, menu, u, P, style }) {
+  const nav = s.mc2Nav
+  const navy = s.onScheme[8].bg
+  return (
+    <div style={{
+      ...style, minHeight: u(P.bar), ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
+    }}>
+      <span style={{
+        flex: '0 1 auto', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', margin: `${u(-6)} 0`, padding: `${u(6)} 0`,
+        fontFamily: s.display, fontWeight: 700, fontSize: u(nav.mark.size), lineHeight: 1, letterSpacing: '0.005em', textTransform: 'uppercase', color: navy,
+      }}>{nav.mark.cut ? nav.mark.text : s.brand}</span>
+      {nav.links && (
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(nav.clear)}`, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => (
+            <a key={l.label} href={navHref(s, l.to)} style={{
+              flex: 'none', color: navy, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap',
+              fontFamily: s.label, fontWeight: 400, fontSize: u(P.link), letterSpacing: '-0.03em', lineHeight: 'normal',
+            }}>{l.label}</a>
+          ))}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none' })}>
+        {!nav.inline && <MidcenturyMenuPill s={s} menu={menu} u={u} P={P.pill} />}
+        <MidcenturyPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={P.pill} line={s.onScheme[5].bg} ink={s.onScheme[1].text3} />
+      </div>
+    </div>
+  )
+}
+
+function MidcenturyHero2({ s, menu }) {
+  const dev = mc2Dev(s)
+  const P = MC2_HERO[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const desk = dev === 'desktop'
+  const C = P.copy
+  const A = P.arch
+  const K = P.card
+  const nameSz = u(C.name * Math.max(s.titleK ?? 1, s.titleK < 1 ? s.titleFloor : 0))
+  const mono = { margin: 0, fontFamily: s.label, fontWeight: 400, letterSpacing: '-0.03em', overflowWrap: 'anywhere' }
+  const card = (bg, ink) => ({
+    ...col(u(K.inGap), { justifyContent: 'flex-end', alignItems: 'stretch' }), position: 'relative', overflow: 'hidden', flex: '1 1 0',
+    minWidth: 0, minHeight: u(K.h), boxSizing: 'border-box', padding: u(K.pad), background: bg, color: ink,
+  })
+  const cardTitle = {
+    margin: 0, position: 'relative', fontFamily: s.display, fontWeight: 700, fontSize: u(K.title), lineHeight: K.titleLh, letterSpacing: '0.005em',
+    textTransform: 'uppercase', overflowWrap: 'anywhere',
+  }
+  const cardBody = { ...mono, position: 'relative', fontSize: u(K.body), lineHeight: K.bodyLh, whiteSpace: 'pre-line' }
+  const copy = (
+    <div style={{ ...col(u(C.gap), { justifyContent: 'center', alignItems: 'flex-start' }), position: 'relative', minWidth: 0 }}>
+      {!!s.availability && (
+        <div style={{ ...mono, display: 'flex', alignItems: 'flex-start', maxWidth: '100%', fontSize: u(C.avail), lineHeight: C.availLh, color: O[1].text3 }}>
+          {/* the frame's `●`, drawn: 0.77em across, 0.65em before the words, centred on the first line */}
+          <span aria-hidden style={{
+            flex: 'none', width: '0.77em', height: '0.77em', margin: `${((C.availLh - 0.77) / 2).toFixed(3)}em 0.65em 0 0.05em`, borderRadius: '50%', background: 'currentColor',
+          }} />
+          <span style={{ minWidth: 0 }}>{s.availability}</span>
+        </div>
+      )}
+      <h1 style={{
+        margin: 0, maxWidth: '100%', fontFamily: s.display, fontWeight: 700, fontSize: nameSz, lineHeight: C.nameLh, letterSpacing: '0.005em',
+        textTransform: 'uppercase', color: navy, overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
+      }}>{s.heroTitle}</h1>
+      {!!s.subtitle && <p style={{ ...mono, maxWidth: '100%', fontSize: u(C.sub), lineHeight: C.subLh, color: navy, whiteSpace: 'pre-line' }}>{s.subtitle}</p>}
+      {!!s.heroCta && (
+        <MidcenturyPill2 s={s} label={s.heroCta} to={s.bookTo} u={u} P={P.cta} bg={rust} ink={O[5].tx}
+                         style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+      )}
+    </div>
+  )
+  const arch = (
+    <div style={{ position: 'relative', minWidth: 0 }}>
+      <div aria-hidden style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: u(A.block), background: O[4].bg }} />
+      <div style={{
+        position: 'absolute', left: u(A.side), right: u(A.side), top: u(A.top), bottom: 0, display: 'flex', boxSizing: 'border-box',
+        padding: `${u(A.line)} ${u(A.line)} 0`, background: navy, borderRadius: '9999px 9999px 0 0',
+      }}>
+        <div style={{ position: 'relative', flex: '1 1 auto', overflow: 'hidden', borderRadius: '9999px 9999px 0 0', background: O[2].bg }}>
+          <div style={{ position: 'absolute', inset: 0 }}><Photo s={s} initialsSize={64} /></div>
+        </div>
+      </div>
+    </div>
+  )
+  const cards = (
+    <div style={{ display: 'flex', flexDirection: desk ? 'column' : 'row', gap: u(K.gap), minWidth: 0 }}>
+      {/* the face card: a rust disc cut by the top-right corner */}
+      <div style={card(navy, O[3].tx)}>
+        <span aria-hidden style={{ position: 'absolute', top: u(-K.out[0]), right: u(-K.out[1]), width: u(K.disc), height: u(K.disc), borderRadius: '50%', background: rust }} />
+        {!!s.faceTitle && <h3 style={cardTitle}>{s.faceTitle}</h3>}
+        {!!s.faceBody && <p style={cardBody}>{s.faceBody}</p>}
+      </div>
+      {/* the place card: a cream quarter in the top-right corner */}
+      <div style={card(O[7].bg, O[4].tx)}>
+        <span aria-hidden style={{ position: 'absolute', top: 0, right: 0, width: u(K.quarter), height: u(K.quarter), borderRadius: '0 0 0 100%', background: O[2].bg }} />
+        {!!s.location && <h3 style={cardTitle}>{s.location}</h3>}
+        {!!s.placeBody && <p style={cardBody}>{s.placeBody}</p>}
+      </div>
+    </div>
+  )
+  const top = (
+    <div style={{ display: 'grid', gridTemplateColumns: P.cols, columnGap: u(P.colGap), gridTemplateRows: `minmax(${u(P.topH)}, auto)` }}>
+      {copy}
+      {arch}
+      {desk && cards}
+    </div>
+  )
+  return (
+    <div style={{
+      // `content-box`: `u`'s cqw is the stage, not the surplus padding's (the page's reset is border-box)
+      position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', background: s.bg, color: navy,
+    }}>
+      {P.dots && (
+        <McDots pitch={P.dots[2]} d={P.dots[3]} fill={rust} aria-hidden style={{
+          position: 'absolute', left: `calc(${s.surplus} + ${u(P.dots[0])})`, bottom: u(P.dots[1]), pointerEvents: 'none',
+          width: u(3 * P.dots[2] + P.dots[3]), height: u(3 * P.dots[2] + P.dots[3]),
+        }} />
+      )}
+      <div style={{ ...col(u(P.gap), { alignItems: 'stretch' }), position: 'relative', padding: `${u(P.top)} ${u(P.gut)} ${u(P.foot)}` }}>
+        <MidcenturyBar2 s={s} menu={menu} u={u} P={P} />
+        {desk ? top : <div style={col(u(P.rowGap), { alignItems: 'stretch' })}>{top}{cards}</div>}
       </div>
     </div>
   )
@@ -45087,6 +45310,20 @@ function PinnedOwnRow({ s, menu }) {
       </div>
     )
   }
+  // Midcentury's layout 2 (its section 1): its hero's bar on the sand band, the frame's gutter, a little air above and below.
+  if (s.midcentury && s.v1) {
+    const P = MC2_HERO[dev]
+    const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+    return (
+      <div style={{ padding: `0 ${s.surplus}` }}>
+        <div style={{ containerType: 'inline-size' }}>
+          <div style={{ padding: `${u(P.pinY)} ${u(P.gut)}` }}>
+            <MidcenturyBar2 s={s} menu={menu} u={u} P={P} />
+          </div>
+        </div>
+      </div>
+    )
+  }
   // Midcentury's bar is its hero's whole band: the row, the band's height less its hairline (which `StuckBar` draws).
   if (s.midcentury) {
     const P = MIDCENTURY_HERO[dev]
@@ -45150,7 +45387,7 @@ export function StuckBar({ s, menu: host, maxH }) {
         <div data-pin-face="" style={{
           pointerEvents: 'auto', background: t.fill, borderBottom: `1px solid ${t.line}`, boxShadow: PIN_SHADOW,
         }}>
-          {s.v0 || (s.v1 && s.paperback) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
+          {s.v0 || (s.v1 && (s.paperback || s.midcentury)) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
         </div>
       ) : (
         <div style={{ padding: `8px ${box.right} 0 ${box.left}` }}>
