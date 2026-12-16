@@ -3,7 +3,8 @@
 > **Reopened at desktop (sticky-nav ticket, 2026-12-08 / 09; `plans/sticky-nav.md`; the section *The desktop bar and the
 > pinned bar* at the foot of this file).** Since then layouts 1–4 of all nine templates draw the Figma bar at desktop again:
 > the links inline, the wordmark or globe, the centred name and Listen at layouts 2 and 3, the links capsule, and `navMode`'s
-> default is *Minimal* at designs 1 and 2 again. **That reverses the superseding note below** wherever it says the bar is the
+> default is *Minimal* at designs 1 and 2 again (Paperback's design 1 excepted since its layout-2 pass, 2026-12-14: *Follow my sections*, its
+> own bar `PaperbackBar2`, `notes/templates.md` *Paperback · layout 2 · The header*). **That reverses the superseding note below** wherever it says the bar is the
 > hamburger and Book Now "at every width", and reverses its "no wordmark, no globe, no inline links, no centred name, no Listen,
 > no links capsule" and the *no capsule ground* of 2026-11-13 (where the links are drawn). Tablet and phone keep the burger
 > bar. The fits named below as **history** (`navFits`, `navNameFit`, JP-091, JP-101, JP-121) stay history: the new fits are new
@@ -269,7 +270,7 @@ phases 3 and 4, *My calls*, still awaiting sign-off).
 - **Where.** Desktop means the published tab and Preview at 1180 and up, and the canvas at its desktop width (a 1440 window's
   canvas is 1088, so Editorial draws the burger there; Pop's layout 2 too with nine links). Tablet and phone: burger and Book Now.
 - **Two lists.** `vm.barLinks` is what the desktop bar draws and follows the *resolved* `navMode` (so `navModeDefault`'s
-  *Minimal* at designs 1 and 2 on all nine templates is what the panel's *Menu style* select tells and what the bar draws).
+  *Minimal* at designs 1 and 2 on all nine templates, Paperback's design 1 excepted, is what the panel's *Menu style* select tells and what the bar draws).
   `vm.navLinks` is what the burger menus list and follows only a **stored** `navMode`, else every section: a phone menu keeps the
   full list on a page whose desktop bar is Music / Gigs / About. An unstored and a stored `minimal` look the same in the panel and
   differ in the burger menus. The *Menu style* hint says so. `EditPanel` stores a re-picked value (pointer-up and Enter / Space

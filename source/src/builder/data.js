@@ -7550,9 +7550,12 @@ const specAt = (spec, themeName, design) => {
   if (Array.isArray(spec)) return spec[design] ?? undefined
   // Lattice and Paperback read Pop's row where a spec names neither them nor '*', until their own
   // caps are measured (plans/lattice/layout-1.md, Session 12: `limits.mjs --themes=5`;
-  // plans/paperback/layout-1.md, Session 12: `--themes=6`). Paperback no longer reaches this fallback:
-  // every spec has its own row (2026-11-21), and at layouts 2-4 its number is the placeholder tree's,
-  // measured lower-only and never under the seed (the plan's *Session 12 — the proofs*).
+  // plans/paperback/layout-1.md, Session 12: `--themes=6`). Paperback reaches it only for specs on seats it never
+  // draws: every spec it reads has its own row (2026-11-21), its layout-2 numbers measured on its own trees
+  // (plans/paperback/layout-2.md) and its layouts 3-4 on the placeholder trees, lower-only and never under the seed.
+  // Fifteen specs added for other templates since name neither it nor '*' (counted at its layout-2 session 13,
+  // 2026-12-16): fields whose `in` is `'*': []` and two seal rows no Paperback tree prints. A new spec on a field
+  // Paperback reads needs a Paperback row, or it falls through to Pop's silently.
   // Headliner reads GRUNGE's row (and Pop's where Grunge has none): its display is Anton, the face Grunge sets,
   // and its brutalist frames are nearer Grunge's than Pop's (plans/headliner/layout-1.md, *Settled in session 0*).
   // Every cap it reaches this way is provisional until its own pass measures it (`limits.mjs --themes=7`).

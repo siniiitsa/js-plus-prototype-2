@@ -377,6 +377,9 @@ Frames `1:2968` · `1:11610` · `1:12793`. An **own tree**, `PaperbackPricing` (
 
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
+*Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
+2026-12-14 to 12-16); layouts 3 and 4's stand.*
+
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs pricing --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `tiers.price` [34,25,23] → [25,21,17]; `tiers.name` [16,30,18] → [16,26,18]; `tiers.feats` [24,24,62] → [24,24,57]; `unit` [39,27,51] → [31,23,39]; `reviews` [55,–,–] → [53,–,–]; `rating` [47,–,–] → [44,–,–]; `cta` [27,–,–] → [23,–,–]; `note` [55,–,–] → [54,–,–]; `featsLabel` [68,55,–] → [61,51,–]; `sub` [67,63,67] → [53,53,53].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `sub` L2-4 (53, 51), `tiers.feats` L2 and L3 (24 against 22 / 19), `tiers.tags` L2 (the card draws one chip). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
 

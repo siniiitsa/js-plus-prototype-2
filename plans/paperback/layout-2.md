@@ -134,8 +134,8 @@ pictures, to be re-measured.
 | 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | done 2026-12-16 |
 | 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | done 2026-12-16 |
 | 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | done `947c4ca` |
-| — | — | — | — | — | — | — | — | **Session 13: the proofs** at layout 2 (*Session 13*, below) | done 2026-12-16 |
-| — | — | — | — | — | — | — | — | **The sweep** | |
+| — | — | — | — | — | — | — | — | **Session 13: the proofs** at layout 2 (*Session 13*, below) | done `3835145` |
+| — | — | — | — | — | — | — | — | **The sweep** (*The sweep — the record*, below) | done 2026-12-16, uncommitted |
 
 **The ground sequence**, read off each block's own `fills` at all three widths (identical at every width): white
 (header) · white (bio) · **lilac `#9982DE`** (media) · white (video) · **pink `#F8158F`** (repertoire) · white (gallery)
@@ -733,6 +733,115 @@ temporary folder, not committed.)*
    *Inherited and used*), `plans/README.md` (the row closed).
 4. **Refresh the root `index.html` and `published.html`** (CLAUDE.md, *Commands*), the two-build digest (themes 0–5 and
    7–9 zero rows, Paperback `arch=0,2,3` zero rows), and say what the file grew by (from 17,103,889 bytes).
+
+### The sweep — the record (2026-12-16)
+
+*(On `paperback-layout-2` off session 13's `3835145`; `origin/main` fetched first, still `779166e` and an ancestor. Steps 1 and 2 on a
+Vite server of the sweep's own (port 5205), steps 2's byte check and 4 on a static server at the repo root (port 8961), each stopped
+by its pid. One change to code: the comment over `specAt` (`data.js`), below. The walks are scratch scripts in the job's temporary
+folder, not committed.)*
+
+**1. The whole-page published check, setup card 2.** Publish → Open, the tab driven from the opener (`window.open` hooked), at 1440,
+768, 390 and 1920. **No console error anywhere** but the YouTube hosts the walk blocks on purpose.
+- **The page**: `page-check.mjs Paperback 1`: 0 errors, 0 warnings, 11 sections (the seeded video has no YouTube link, so the
+  published page drops it, JP-162); 1440 heights 972 · 856 · 842 · 904 · 807 · 803 · 1000 · 901 · 742 · 878 · 504, 390 888 · 918 ·
+  1367 · 655 · 438 · 967 · 700 · 1291 · 682 · 902 · 700; no sideways overflow at 390. The media plays (a real `<audio>`, not paused).
+- **Every nav link**: the 1440 bar's nine links, Book now and *Enquire about a date* land on their sections; at 768 and 390 the
+  hero's `Menu` opens ten (Book now and nine links), each lands **within 0.5 px of the pinned bar's foot** and closes the menu. The
+  in-page links land too: the bio's *See pricing*, pricing's *Enquire about this set*, the calendar's tabs and row arrows, the
+  testimonials' Book now, and the footer's eight links and Book now.
+- **The pinned bar**: at the top it is `inert` and hidden; scrolled, it shows, and `scroll-padding-top` is its height (78.95 / 72.55 /
+  51.72). At 1440 its nine links and Book now each land within 0.5 px of its foot; at 768 and 390 its `Menu` opens nine links
+  (`aria-expanded`, the pill reading `Close`), each lands and closes it, and its Book now lands the form. **JP-252 holds**: tabbing
+  through its controls never scrolls the page.
+- **The wedges against their real neighbours** (the DOM read and pictures, at 390, 768, 1440 and 1920): with the video dropped the
+  media's is white (deep right), the repertoire's lilac `#9982DE` (deep right), the gallery's pink with the blob (deep left) and
+  pricing's white (deep right), each the colour of the section above, 56 / 31 / 19 tall and the window's full width. With the video
+  played (YouTube links in its rows) the video's is lilac (deep left) and the repertoire's white (deep right), the rest unchanged. No
+  other section draws one.
+- **1920**: no sideways overflow; every root spans the window; the hero's squiggle and the footer's wave run edge to edge while the
+  bar, the cards and every stage keep the 1440 column; the pinned bar centres the 1440 bar.
+- **Every control of every section**, by real clicks at 1440 and 390:
+  - the media's list rows play, switch and pause, and its fan cards play;
+  - the repertoire's chips filter (*Wedding* → 8), its search finds (`Vale` → 1) and empties (*No songs match that.*), its pager pages;
+  - the gallery's tiles change the large photo, and the viewer opens on the picked photo, wraps both ways, takes ArrowRight, and
+    closes on Escape, on the backdrop and on Close, restoring the page's overflow;
+  - pricing's pills switch the package (the seal on the featured one alone);
+  - the calendar's rows pick and unpick (the cue back to the first row), and their arrows land the form;
+  - the map's venues pick, its zoom steps 1.25 · 1.5625 and back, and a pin features its gig;
+  - the form refuses an empty email (the pink ring, `aria-invalid`, focus), and a filled one builds
+    `mailto:bookings@kaimercer.co.uk?subject=Enquiry&body=Event date: … / Event type: … / Your email: …`, then shows the sent panel,
+    whose *Write another* restores the boxes with their values;
+  - the testimonials' tiles switch the quote;
+  - the video's stage and each of its rows mount a `youtube-nocookie.com/embed/<id>` player.
+- **A long page** (12 gigs, 30 songs, patched into the editor's state before publishing): the map pages in three, each page featuring its
+  first gig, and the list holds its tallest page (963 at 1440, 1334.7 at 390); the repertoire pages in three.
+- **The keyboard**:
+  - 78 tab stops at 1440, 62 at 768 and 52 at 390, every one ringed, in page order (the header, bio, repertoire, gallery, pricing,
+    calendar, map, form, testimonials, footer, then the pinned bar);
+  - Enter and Space work the repertoire's chips and pager, the gallery's tile and viewer, pricing's pills, the calendar's rows, the
+    map's venues and zoom, and the review tiles;
+  - at 768 and 390, Enter on `Menu` opens the menu with focus on `Close`, its links ring in ink, and Escape closes it and returns
+    focus to `Menu`.
+
+**2. Setup cards 1, 3 and 4** render and publish (`page-check.mjs Paperback 0,2,3`: 0 errors; the only warnings are headless
+Chrome's WebGL, from the real map). **Card 1 is byte-identical**: the two-build digest's `CARD=0` walk, 31 files a side, zero differ,
+Paperback's included.
+
+**3. The docs.**
+- CLAUDE.md:
+  - the Paperback paragraph: layouts 1 and 2 designed, row 1 of `SCHEMES_OF.Paperback`, the caps, and a new *Layout 2* passage
+    (twelve trees, seats, the five wedges off `above` / `aboveArch`, the look, seeds, the bar, the footer's *Statement*, no new
+    photograph);
+  - the sticky-nav bullet (Paperback's design 1 fitted, `navModeDefault` *Follow my sections* there);
+  - the header-bar bullet (layout 2's bar);
+  - the video in *Layout folding* (a Paperback video at layouts 1 and 2 is `PaperbackVideo2`);
+  - the Preview bullet and the `s.live` list (Paperback layout 2's gallery viewer beside layout 3's);
+  - the `.hv-focus` list and the accessibility line (layout 2's keyboard reach);
+  - the three probe records (`inline-probe`, `photo-probe`, `focus-probe`);
+  - the root `index.html` line.
+- `notes/templates.md`: the Paperback paragraph's stale *Only layout 1 is designed*, its `opsz` note, the caps paragraph (`specAt`, the
+  footer's two designs), and a new *Paperback · layout 2* with *Paperback · layout 2 · The header*. The header has no notes file; the
+  other eleven sections' notes already carried their *Paperback · layout 2* entries, and none waited on the sweep; the ten *Paperback
+  layouts 2–4: the caps* entries now say layout 2's rows are superseded by them. `notes/nav.md`: *Minimal* at designs 1 and 2, Paperback's
+  design 1 excepted.
+- `plans/CONVENTIONS.md`: group **K** (thirteen rows), its preamble paragraph and the decorative-language line; this plan's *Inherited
+  and used*.
+- `plans/README.md`: the layout-2 row and its tree line closed.
+- **The `specAt` comment** (`data.js`, the one source change), which said Paperback no longer reaches the fallback: it now says Paperback
+  reaches it only for the 15 specs session 13 counted, on seats it never draws (re-counted at the sweep: the same 15).
+
+**4. The refresh.** `npm run build` and `npm run build:standalone`: clean (the usual chunk-size warning). The two-build digest
+(`build-digest.mjs` in a scratch copy that waits until two reads 600 ms apart agree, the four walks one after another, root
+`index.html?v=old` against `source/dist-standalone/index.html` from one origin):
+- **`CARD=0`, `2`, `3`** (setup cards 1, 3 and 4): 31 files a side each (ten templates at three widths, and the modal's card counts),
+  **zero differ**. So **themes 0–5 and 7–9: zero rows, and Paperback `arch=0, 2, 3`: zero rows**.
+- **`CARD=1`** (setup card 2): three files differ, **Paperback's desktop, tablet and mobile and nothing else**: the layout-2 page, 12
+  roots a width, 939 / 873 / 787 rows against the placeholder's 679 / 675 / 684. The other nine templates: zero rows.
+- No walk needed the settle loop's cap (`UNSETTLED` 0 in all eight), and the modal offered four cards on all ten templates on both sides.
+
+Then `cp source/dist-standalone/index.html index.html` and `cp source/public/published.html published.html` (unchanged: `cmp` equal
+before the copy). **The root `index.html` is 17,253,013 bytes, 149,124 more than the 17,103,889 Midcentury's sweep left** (CLAUDE.md's
+line updated). **The shipped file, published**: setup card 2 from the served root opens `/published.html` (its
+`encore-published` marker present) with 11 sections at 1440, 768, 390 and 1920, the heights of step 1, no sideways overflow, the
+media's, repertoire's and pricing's wedges white, lilac and white; every one of the bar's eleven links lands 78.5–79.3 px down, at the
+pinned bar's foot, and the pinned bar shows once scrolled. No console error.
+
+**For the user** (seen at the sweep, none changed):
+1. **`1 songs`.** Layout 2's count beside `Repertoire` follows a chip or the search, and one match reads `1 songs · requests welcome`:
+   `vm.repCounts` has no singular. The other templates' live count heads are built the same way (`vm.repCountTitles`, through
+   `repCountWord`: Headliner's reads `37 Songs → 18 → 7`, so one match would read `1 Songs`), while this pass's own map foot does say
+   `1 pin` (`mapFootOf`). A
+   singular here alone, or on every template, is your call; either way the inline and focus probes would want a re-run.
+2. **The gallery viewer's Escape leaves focus on the page's `<body>`**, not on the tile or label that opened it: the shared viewer recipe
+   (layout 3's, every template), so a keyboard user starts again from the top.
+3. **The map's `Venue link`** stays a pointer-cursor span that links nowhere while the featured gig has no address (section 9's open call
+   16): the published walk met it on the seeded page.
+4. **The media's fan cards and list rows take no keyboard** (no tab stop), as every template's media player; the pass did not ask.
+5. **The keyboard reach the sections gave on their own**: the gallery's disc, label and tiles (section 6), pricing's plan pills (7), the
+   calendar's open rows (8), the map's venue rows and zoom discs (9) and the form submit's ink ring (10) were each the section's decision,
+   not asked (their *Open calls*), where Midcentury asked each. The sweep wrote them into CLAUDE.md's accessibility line, marked *not
+   asked*; keep, or take any back.
 
 ## Open questions
 
@@ -2233,6 +2342,9 @@ What the next unit reuses (`notes/footer.md`, *Paperback · layout 2 · Statemen
 revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section 1 removed it) and the design-1 footer caps
 (design 0's, until section 12).
 
+**The sweep** hands five, listed under *The sweep — the record*, *For the user*: the live count's `1 songs`, the viewer's Escape
+leaving focus on the page, the map's `Venue link` span, the media's mouse-only rows, and the keyboard reach the sections gave unasked.
+
 **Section 1 (the header)** — section call 1 was the user's (four answers, all as recommended). What it decided on its own:
 1. **The open menu's look**, which no frame draws: the `Close` pill and Book now on the bar's row, the links as outlined
    white pills (layout 1's pills with a keyline), wrapping, under them.
@@ -2537,3 +2649,44 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
     it on three lines at 390 and the band grows 21 px. A real name breaks between words; the copyright's own cap (57) is measured on prose.
 
 ## Inherited and used
+
+*(Written at the 2026-12-16 sweep from the* Settled in session 0 *and* Settled in section N *blocks: this plan has no* Conventions
+section N inherits *bullets, so each block's "What the next sections reuse" is the running list. Folded into
+[`CONVENTIONS.md`](../CONVENTIONS.md) as group **K**.)*
+
+**Inherited.**
+- Group **F** whole: own trees from an HTML-to-Figma import, the verdict written before the code, raw values where nothing is bound, and
+  the block after the seam, or at the head where the section owns no hook.
+- From **G** (Paperback's own layout 1):
+  - the stage pattern (`PAPER2_<CAT>` tables, `u(v)` in cqw, the insets in a child, `vm.pad` through `PAPER2_STAGES`);
+  - `SCHEMES_OF` and `s.onScheme[n]`;
+  - the seeded-label rule (`sectionVm` and `fieldSeed` in step);
+  - a fitted head's `fit` measured, not borrowed (here 1.13);
+  - `limits.mjs --upright` for a turned card and `--extra-lines` on the measure and the `--check` alike;
+  - a seat the seeded data does not draw (a pager past one page) drawn only when its data is there;
+  - colour by place in the list (the bio's cards: number and colour follow position once blank rows are dropped).
+- From **H**: a scheme read off the block's fills where no section carries a mode, the probe recipe, and fixing a probe in the same
+  commit (`limits.mjs`' `rowsAt` and `PRICE_SEATS`, `reach.mjs`' `ONLY=`).
+- From **I**: the walk of the artist's longest content (every section's *Stressed* line) and re-running a flag-dependent cap probe with its
+  flags.
+- From **J**:
+  - `specAt`'s `'*'` row read before the template's fallback;
+  - the seam's resting state and paging handed to the own tree whole (`pagerKeyboard`, `heldPages`);
+  - a kit piece lifted only when a later reader matches (`PaperbackPill2` grew `ext` in section 4);
+  - a band that bleeds through the surplus checked at 1920;
+  - `--extra-lines=key:N`.
+
+**Added** (group **K**, which names where each was written):
+- the layout-2 tree dispatched in the seam's own design branch;
+- the frame's copy seeded per design;
+- a repeater's seed, columns and resting row per design;
+- head ledgers for the rows a canvas draws only some of;
+- resting states on seeded content alone;
+- the slanted seam drawn by the lower section in its neighbour's ground;
+- the ×1.13 fit;
+- copy beside a fitted head bounded and capped on its row;
+- glyphs no loaded face holds drawn as shapes;
+- ink keylines as inset shadows and white keylines as padding;
+- art hung off the copy it points at;
+- a live pick as a pressable beside a link, never round it;
+- a focus-box rank for a word inside a longer line.

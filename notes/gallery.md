@@ -354,6 +354,9 @@ Under Lime the head arc is the media's olive `s.box1` (user call, 2026-09-18), u
 
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
+*Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
+2026-12-14 to 12-16); layouts 3 and 4's stand.*
+
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs gallery --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `railLabel` [70,–,–] → [64,–,–]; `heading` [27,15,20] → [23,15,20]; `title` [26,–,–] → [23,–,–].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** none. The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
 - **Layout 2's were replaced by its own pass** (`plans/paperback/layout-2.md`, section 6, below): `heading` 19, `kicker` 41, and `railLabel` is no longer read there.
