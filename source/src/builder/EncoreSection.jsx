@@ -44405,7 +44405,9 @@ function Footer({ s }) {
   // Backline's layout-1 footer is a block of its own (BacklineFooter), ahead of Headliner's; its hooks (the tear's id, the guest list's state) are the block's own, not `Footer`'s.
   // Headliner's layout-1 footer is a block of its own (HeadlinerFooter), ahead of Paperback's; its guest list's state is the block's own too.
   // Midcentury's layout-1 footer is a block of its own (MidcenturyFooter), ahead of Backline's; its guest list's state is the block's own.
-  if (s.limeTree && s.midcentury) return <MidcenturyFooter s={s} />
+  // It has two designs (`FOOTER_DESIGNS`, data.js; plans/midcentury/layout-2.md, call 3): layout 1's, *Guest list*, is MidcenturyFooter, and
+  // layout 2's, *Statement*, falls to the tree below in Midcentury's tokens, the placeholder, until its section 12 draws MidcenturyFooter2.
+  if (s.limeTree && s.midcentury && s.v0) return <MidcenturyFooter s={s} />
   if (s.limeTree && s.backline) return <BacklineFooter s={s} />
   if (s.limeTree && s.headliner) return <HeadlinerFooter s={s} />
   // Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): layout 1's, *Guest list*, is

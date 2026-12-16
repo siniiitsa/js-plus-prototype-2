@@ -1386,10 +1386,18 @@ export const SCHEMES_OF = {
   // Midcentury's layout-1 page (208:35712 · 208:39598 · 208:41715), read off each section's own bound fill: no section carries a
   // mode, the grounds bind `scheme/2/bg` (cream) and `scheme/8/bg` (navy; the narrow masters bind the navy through `sem/tag/4/bg`
   // and `sem/tag/6/bg`, which resolve the same). The theme's own Scheme 1 (#ECE0CC) is no section's ground, so every category is
-  // seated, the video (no frame) on the page's cream. The same at all three widths; rows 1–3 copy row 0 (the placeholders).
+  // seated, the video (no frame) on the page's cream. The same at all three widths; rows 2 and 3 copy row 0 (the placeholders).
+  // Layout 2 (208:22858 · 208:3419 · 208:6449, plans/midcentury/layout-2.md, session 0) carries no mode on any block either, so each
+  // seat is the block's own bound fill, the same at all three widths: the header sand (`scheme/9/bg`; Scheme 9 is Scheme 1 key for
+  // key, and the header's inks bind `scheme/2/text2`, `scheme/1/text3` and Scheme 5's, which both hold), the bio clay (4, showing as
+  // the hairlines round its cells), the media, the repertoire and the testimonials cream (2), the gallery rust (5), pricing, the form
+  // and the footer navy (8), the calendar brown (6) and the map pale blue (7). The footer's `8` is read off its own design, not the
+  // page's (`seatScheme`: a footer with two designs), so *Guest list* keeps row 0's cream on any page. THE VIDEO'S FRAME IS CLAY (4)
+  // AND THE ROW SAYS 2: a video at layout 1 or 3 folds onto design 1 (`videoDesign`) and reads this row, so its seat waits for
+  // section 4, which writes it with its call on the fold.
   Midcentury: {
     0: { header: 2, bio: 2, media: 2, video: 2, gallery: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, footer: 2, map: 8, testimonials: 8 },
-    1: { header: 2, bio: 2, media: 2, video: 2, gallery: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, footer: 2, map: 8, testimonials: 8 },
+    1: { header: 9, bio: 4, media: 2, video: 2, repertoire: 2, gallery: 5, pricing: 8, calendar: 6, map: 7, form: 8, testimonials: 2, footer: 8 },
     2: { header: 2, bio: 2, media: 2, video: 2, gallery: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, footer: 2, map: 8, testimonials: 8 },
     3: { header: 2, bio: 2, media: 2, video: 2, gallery: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, footer: 2, map: 8, testimonials: 8 },
   },
@@ -1512,9 +1520,10 @@ export const minimalNav = (navSections) =>
 // (`vm.barLinks`) and what the panel's *Menu style* select shows; the menu button's list follows a *stored* value alone
 // (`vm.navLinks`). A stored value always wins.
 // Paperback's layout 2 is the exception: its frame's bar is one link a section (plans/paperback/layout-2.md, section call 1, user call,
-// 2026-12-14), so *Follow my sections* is its default there, and Minimal stays pickable.
+// 2026-12-14), so *Follow my sections* is its default there, and Minimal stays pickable. Midcentury's layout 2 is the second
+// (plans/midcentury/layout-2.md, call 4, user call, 2026-12-16): the frame's bar prints section links, one a section.
 export const navModeDefault = (themeName, d) => (
-  themeName === 'Paperback' && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
+  (themeName === 'Paperback' || themeName === 'Midcentury') && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
 
 // Bebas Neue's advance widths in em, capitals only — Lime's label face, which
 // sets every nav label in caps — read off the loaded face with canvas
@@ -3070,8 +3079,10 @@ export const setupHeaderCount = (themeName) => Math.min(SETUP_HEADERS, headerVar
 // so a stored `arch` is read as a page layout (`arch % 4`) and the row names the footer design that page takes: card 2 the second
 // (the *Statement* footer), cards 1, 3 and 4 the first (*Guest list*). Folding by the count instead (`arch % 2`) would hand card 4
 // the layout-2 footer. The picker offers the designs themselves, 0 and 1, which the row maps to themselves.
-const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0] }
-const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'] }
+// Midcentury's layout-2 page draws a second too (plans/midcentury/layout-2.md, call 3, user call, 2026-12-16), under the same two names:
+// its layout 1 is the cream three-column footer with the guest list, its layout 2 the navy statement (MidcenturyFooter2, section 12).
+const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0], Midcentury: [0, 1, 0, 0] }
+const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'], Midcentury: ['Guest list', 'Statement'] }
 
 // How many layout choices a category offers under a given theme.
 export const layoutCount = (catId, themeName) =>
@@ -6668,7 +6679,9 @@ export const FIELDS = {
       // Lattice's measured: 19 at 390 (a one-line label in its 159-wide cell; 24 at 1440, 41 at 768).
       // Paperback's design 1 (layout 2's footer, plans/paperback/layout-2.md, call 3) carries design 0's numbers until its section measures them.
       // Paperback's design 1 measured 2026-12-16 (section 12): 25, a one-line label in a column held to half the row, so every row holds it at once (28 / 44 / 25).
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19], Backline: [17], Midcentury: [16] } },
+      // Midcentury's design 1 (layout 2's footer, plans/midcentury/layout-2.md, call 3) carries design 0's 16 until its section 12 measures it; so do its `cta` 25,
+      // its `copyright` 40 and the identity title's 80, below.
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19], Backline: [17], Midcentury: [16, 16] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
@@ -6737,7 +6750,7 @@ export const FIELDS = {
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     // Paperback's design 1 (layout 2's footer) carries design 0's 36 until its section measures it.
     // Paperback's design 1 measured 2026-12-16 (section 12): 55, the pill one line up to its column's width at 390 (67 / 108 / 55), as the testimonials' 61.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41], Backline: [31], Midcentury: [25], '*': [16] },
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41], Backline: [31], Midcentury: [25, 25], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
         Backline: FOOTER_CTA_FALLBACK_HINT,
@@ -6757,7 +6770,7 @@ export const FIELDS = {
       // Lattice's measured: 25 at 390, a one-line copyright beside the credit (75 at 768, 157 at 1440).
       // Paperback's design 1 (layout 2's footer) carries design 0's 34 until its section measures it.
       // Paperback's design 1 measured 2026-12-16 (section 12): 57, one line beside the credit at 390 (221 / 110 / 57).
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39], Backline: [36], Midcentury: [40] } },
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39], Backline: [36], Midcentury: [40, 40] } },
   ],
 }
 
@@ -7477,8 +7490,8 @@ export const IDENTITY_CHARS = {
       // Midcentury's layout 1 (2026-12-14, section 11) sets the name one word a line (user call), so a word is a line and the probe's line rule
       // reads 19 (three words of prose). Nothing else binds up to 124 (a word wider than the cell shrinks to it), so the cap is a judgement:
       // the largest of the header's own Title caps (64 at layout 1, 80 at cards 2–4: the footer stands on every page), so the footer never
-      // shortens a name the header prints; the mark cell grows a line a word.
-      Midcentury: [80] },
+      // shortens a name the header prints; the mark cell grows a line a word. Its design 1 (layout 2's footer) carries the 80 until section 12.
+      Midcentury: [80, 80] },
     seal: { Retro: 19, Lime: 13, Grunge: 14, Editorial: 16, Pop: 12, Paperback: 12 },
   },
   form: {

@@ -17,8 +17,8 @@ import { headlessShell } from './headless-shell.mjs'
 
 const themes = (process.argv[2] || '0,1,2').split(',').map(Number)
 const CATS = { header: 6, bio: 4, media: 4, video: 4, pricing: 4, repertoire: 4, gallery: 4, calendar: 4, map: 4, testimonials: 4, form: 4, footer: 1 }
-// Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): its `arch` 1 is *Statement*.
-const designsOf = (c, t) => (c === 'footer' && t === 6 ? 2 : CATS[c])
+// Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): its `arch` 1 is *Statement*. Midcentury's too (plans/midcentury/layout-2.md, call 3).
+const designsOf = (c, t) => (c === 'footer' && (t === 6 || t === 9) ? 2 : CATS[c])
 const OTHERS = Object.keys(CATS).filter((c) => c !== 'header')
 const Z = 'ZZSENTINEL'
 const PROBES = [

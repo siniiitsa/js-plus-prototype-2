@@ -1,0 +1,1073 @@
+# Midcentury layout 2 — section-by-section plan
+
+This is the working checklist for fitting **layout 2 of the Midcentury template** to its own Figma frames, from the file
+*JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Layout 2 · Midcentury Clay · Desktop / Tablet / Mobile — Claude
+Design 26 Nov"**. It runs one unit per session, clearing context between units; git and this file are the memory.
+Written 2026-12-16 from a planning read: a screenshot of every desktop block and of both narrow masters whole (the narrow
+ones too small to read type on: each section screenshots its own nodes), three `use_figma` walks of all 12 / 14 / 14
+blocks (fills and the variable each binds, explicit modes with their names, padding, faces and sizes, effects, rotations,
+radii, dashes, image fills), and a delegated read of every text against `FIELDS` (*The frame's copy, mapped*). **Today's
+placeholder at `theme=9&arch=1` was not rendered at planning**: session 0's *before* pictures are the first. Nothing in
+`source/` has been touched.
+
+**The links the pass was opened with are layout 1's frames** (`208:35712` · `208:39598` · `208:41715`, fitted and closed
+2026-12-14). Layout 2's masters are `208:22858` · `208:3419` · `208:6449` (*The Figma source*, below), found by name on
+the same page and confirmed against `plans/midcentury/layout-1.md`, open question 1.
+
+**This is the second layout-2 pass on a Batch 2 template, and it is written as deltas against the first**:
+[`../paperback/layout-2.md`](../paperback/layout-2.md) (closed 2026-12-16, merged as PR #116, `bd1130c`). **The two
+templates' layout-2 frames are one page in two dresses**: the same twelve sections in the same order, nearly the same
+words (*Five worth your ear*, *Late Lights — music video*, *“Mood Swing”*, *Personalised plans & pricing*, *Find a date
+that works for your event*, *Venue distance*, *Let's make your night unforgettable*, *Honest feedback from people who
+booked*). So most of what Paperback's pass had to invent already exists and is reused, not rebuilt:
+
+1. **Mechanisms that exist** (`data.js`, `photos.js`, `EncoreBuilder.jsx`): a second footer design by a row in
+   `FOOTER_DESIGNS` (+ `FOOTER_LAYOUT_NAMES`), design-keyed seeds (`SEEDS.<T>.layouts[1]`, `defaultImages` /
+   `defaultTrackArt` by design, `layouts[d].avatars`, `.formPhotos`, `.rowArt`), per-design copy seeds read by `sectionVm`
+   **and** `fieldSeed` (`DEFS_BY_DESIGN`, the `<CAT>2_<T>` tables), per-design repeater seeds, columns and rests
+   (`videoSeed` / `videoCols`, `songSeed`, `tiersSeed` / `tierCols` / `tierShownOf`, `slotsSeed`, `quotesSeed`,
+   `mapCueOf`), the head ledgers (`drawnRows` → `INLINE_HEAD`, `PHOTO_HEAD`), `seatScheme`, and the layout-2 arm of
+   `vm.pad` (`PAPER2_STAGES`).
+2. **Keys that exist as Paperback-only rows** (`in: { Paperback: [1], '*': [] }`) and are **widened to Midcentury's
+   design 1**: the bio's `kinds` repeater, the header's `availability` / `placeBody`, the media's `listLabel` /
+   `listHeading` / `countLabel` / `totalLabel`, the video's `meta` / `length` columns, avatar, `followCta` and `allCta`,
+   the gallery's `featureTag` / `viewLabel`, and the rest of *The frame's copy, mapped*. **Widening a row must not move
+   Paperback**: Paperback at `arch=1` is in this pass's zero-row set. **The seeds are gated as well as the rows**: nearly
+   every layout-2 seed is `themeName === 'Paperback' && design === 1` in `fieldSeed` **and** `sectionVm` (`videoSeed`,
+   `songSeed`, `tiersSeed`, `slotsSeed`, `quotesSeed`, `formFieldsSeed`, `mediaCueOf`, `mapCueOf`, `videoCols`,
+   `tierCols`), so each gate gains a Midcentury arm with Midcentury's frame's words, or the widened field seeds empty.
+   **Not widened** (the Midcentury frames print none): `faceNote` (`hello!`), the header's seal (`badgeText` /
+   `badgeMode`), the bio's `cta` and card numerals, the repertoire's `countNote` / `mostLabel` and `+`, every `ringText`
+   (form, testimonials, footer), the testimonials' star run.
+3. **User calls already made once.** Paperback's four session-0 calls and its section calls were all settled as
+   recommended (its *The decisions this plan hands over*). They are this plan's recommended defaults. **They are still
+   asked**: this is another template, and several frames differ (below).
+
+**What differs from Paperback's layout 2**, and is therefore this pass's own work:
+
+- **The dress.** Flat mid-century geometry on square corners: no keyline cards, **no hard offset shadows, no effect of
+  any kind**, no script face, no ring seals, no squiggle, no wave. Grounds are full-bleed colour bands.
+- **No slanted seam.** No block carries a head `Icon`; every seam is straight. `vm.seamAbove`, `aboveArch` and
+  `vm.blobAbove` are **not read** by Midcentury (the `-180°` `Icon`s in the media and the calendar are domes).
+- **Five grounds no Midcentury section stands on yet**: the header on `scheme/9/bg`, the bio and the video on clay
+  (`scheme/4/bg`), the gallery on rust (`scheme/5/bg`), the calendar on brown (`scheme/6/bg`), the map on pale blue
+  (`scheme/7/bg`); pricing, the form and the footer on navy (`scheme/8/bg`). *The tokens*, below.
+- **Layout 1's own rules that this page reverses** (`notes/templates.md`, *Midcentury*): *no radius* (this page has
+  full discs: play buttons, avatars, date and arrow discs, radius 999), *no tilt* (the media fan's side cards are ±7°),
+  *every block a hairlined cell grid* (only the bio is one; the repertoire is a ruled two-column table), a photograph
+  that is always a cell (the hero's is **an arch**), the italic (the frames set **Space Mono Regular only**), and the
+  wordmark beside the `McMark` (the bar prints the name alone; the three shapes come back as a small trio beside
+  eyebrows).
+- **Section differences from Paperback's frames**: the bio has an eyebrow and no `See pricing` pill; the header has no
+  seal and the availability line is plain text; the repertoire is two columns **at 390 too**, with no *Most requested*
+  pill and no `+`, and the frame itself ellipsises seeded titles at 768 and 390; pricing's *Most booked* is a square
+  tag, not a ring; the form's card is upright and has no seal; the testimonials card prints an event label (`Summer
+  wedding`) and its quote in Space Mono; the footer has a clay disc where Paperback has a seal, and no wave.
+
+**Read first, every session:** [`CLAUDE.md`](../../CLAUDE.md), then this file, then
+- [`../paperback/layout-2.md`](../paperback/layout-2.md): *The decisions this plan hands over*, *Per-session procedure*,
+  *Settled in session 0*, **the section's own *Settled in section N* and its entry under *Open calls*** (what the key,
+  the seed mechanism, the live behaviour and the ledger rows ended as), *Session 13 — the record* and *The sweep — the
+  record*.
+- [`layout-1.md`](./layout-1.md): *Settled in session 0*, *Midcentury's visual language*, the section's *Settled*
+  bullet, *Session 12 — the record*, *Open calls*.
+- [`../CONVENTIONS.md`](../CONVENTIONS.md), groups **A, B, F, G, H** (first row: a seat read off the bound names and
+  fills), **J** (Midcentury) and **K** (a layout-2 page on a fitted template, with own trees).
+- `notes/templates.md` (*Midcentury*, *Paperback · layout 2*), the section's `notes/<section>.md` (its *Paperback ·
+  layout 2* block is the nearest precedent); for the header session `plans/sticky-nav.md`, `plans/header-nav.md`,
+  `plans/header-fit.md` and `plans/header-wide-photo.md`; for the video session `notes/video.md` and `plans/video.md`.
+
+Then the memory notes `figma-frame-reading`, `verifying-the-published-tab`, `browser-tool-choice`, `load-figma-fonts`,
+`digest-two-servers`, `limits-own-seat-only`, `ask-question-option-cap`, `fetch-before-ticket-work` and
+`handoff-prompt-on-finishing`. `SPEC.md` lives in git history: `git show 8fa8ff4:SPEC.md`.
+
+Branch: **`midcentury-layout-2`**, forked from `origin/main` (`bd1130c`, after PR #116; fetch first). Commit or push only
+when the user asks (CLAUDE.md); each session's prompt says whether to commit.
+
+## What the pass must deliver
+
+1. **Every layout-2 section looks as close to its Figma frame as reasonably possible** under Midcentury, at 1440 (× 0.82
+   onto the 1180 canvas), 768 and 390.
+2. **Every section works in the published tab**: every control the layout-2 seam owns (the fan and the player, the
+   video's stage and rows, the repertoire's search, chips and pager, the gallery's pick and viewer, pricing's plan row
+   and Book pill, the calendar's slots, the map's pager, pairing and zoom, the form's boxes, chips and submit, the
+   carousel's tile rail, the footer's links and pill), plus the menu button, the pinned bar and the keyboard rings.
+3. **Setup card 2 is a fitted Midcentury page** (cards 3 and 4 stay placeholders). Card 1 and the template card do not
+   move.
+4. **Nothing else moves.** Themes 0–8 digest to zero rows at every category, layout and width, **Paperback's `arch=1`
+   included**; **Midcentury at `arch=0`, `2` and `3` digests to zero rows too**, except where a unit states a shared
+   change on purpose (the footer's second design; the video, whose design 0 folds onto 1: section 4).
+
+## The Figma source
+
+File `ORILFywSzuadscu6RzskCW` (*JustPay — Batch 2*), `Page 1` (`0:1`). The Figma tools need `create_session` first.
+
+| Canvas | Frame | Node | Size | Blocks under |
+|---|---|---|---|---|
+| Desktop | Layout 2 · Midcentury Clay · Desktop — Claude Design 26 Nov | `208:22858` | 1440 × 10013.3 | `208:22859` |
+| Tablet | … · Tablet — … | `208:3419` | 768 × 11564.6 | `208:3420` |
+| Mobile | … · Mobile — … | `208:6449` | 390 × 10579.8 | `208:6450` |
+
+- Desktop: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-22858&m=dev>
+- Tablet: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-3419&m=dev>
+- Mobile: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-6449&m=dev>
+
+**Masters' modes**: `0 · Device` = Desktop / Tablet / Mobile, `1 · Primitives` = Midcentury Clay, `2 · Scheme` =
+Scheme 1 (desktop) / **Scheme 7** (tablet and mobile), and the two strays **`JP Typography = Retro`** and `Color = SDS
+Dark`. **No block carries a mode**, so a seat is the block's own bound fill. **Read every size, face and colour off the
+node**, never off a text style or `get_variable_defs` (layout 1's open question 3: the styles store another mode's
+values). Nested nodes that do carry a mode, to be read by their sections: `Device = Mobile` inside the **desktop** master
+(header 1 text, pricing 2, **map 7**, form 1), `Scheme 7` on three video texts, `Scheme 2` on a pricing text, `Scheme 4`
+(and `Device = Desktop`) on the narrow media head, `Scheme 1` on a narrow testimonials text.
+
+`get_metadata` on a whole master overflows: go per block. **Screenshot per block** (`maxDimension` 1440 at desktop) and
+`curl` the short-lived URL in the next call. Two structural notes: **the media is one block at 1440 and three at 768 and
+390** (head, fan + bar, list); **the desktop calendar is a wrapper** (`208:23430`, `Container:transform:margin`, 1440 × 900, no
+fill, unclipped) round two 1600 × 1000 import shells and the real band **`208:23433`** (1440 × 900.5, brown, padded 49 a
+side): full-bleed, as at 768 and 390. A screenshot of the wrapper shows a cream strip under the band; it is the shells'
+overflow, which the map covers on the page. **Screenshot and measure `208:23433`.**
+
+## The sections
+
+Session 0 first, then twelve sections in the page's order, then session 13 (the proofs) and the sweep. Heights are the
+blocks' own. **The page order is `PAGE_ORDERS[1]`** (header, bio, media, video, repertoire, gallery, pricing, calendar,
+map, form, testimonials, footer), so setup card 2 needs no reorder. The composition column is the planning read of the
+pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-2 tree in Midcentury's tokens.
+
+| # | Cat | Desktop | Size | Tablet | Size | Mobile | Size | Composition (from the pictures) | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | *foundation* | `208:22858` | — | `208:3419` | — | `208:6449` | — | `SCHEMES_OF.Midcentury[1]`, the gate and names, the footer row, the widened rows' audit, art, photography, before pictures |**Done** (2026-12-16; *Settled in session 0*) |
+| 1 | `header` | `208:22860` | 1440 × 900 | `208:3421` | 768 × 1024 | `208:6451` | 390 × 844.8 | **Sand `#ECE0CC`.** Bar: `KAI MERCER` (League Spartan, **no mark**), five links centred (`About · Tracks · Media · Shows · Pricing`), a rust-outlined `Book now →`; 768 three links (`About · Tracks · Shows`) and Book now; **390 the name and an outlined `Menu`, no Book now**. Left column: `● Available for bookings` (rust, plain text), **`KAI MERCER`** at 100 in two lines (navy), the line `Selector. House, soul, disco. …`, a rust-filled `Enquire about a date →`, a 4 × 4 rust dot grid at the foot. Centre: the **photograph in an arch** with a navy keyline, standing on a **clay block**. Right: a **navy card** (a rust disc cut by its top-right corner, `THE FACE OF THE ACT`, two lines) over a **pale-blue card** (a cream quarter-disc top-right, `MANCHESTER, UK`, `Available across the UK · 120 mi standard travel radius.`). 768: the copy left and the arch right, the two cards side by side under them. 390: copy left and a narrow arch right, the two cards side by side | |
+| 2 | `bio` | `208:22924` | 1440 × 856 | `208:3464` | 768 × 1229 | `208:6489` | 390 × 918 | **Clay ground showing as 1 px rules** (`#D9C4A8` hairline round the cells). A **photograph cell** (385 × 854, full height, left); a head cell `■ Three kinds of night` (rust) + **`ONE DJ. THREE ROOMS.`** (68); **three tall cells** (cream / clay / cream), each a shape at the top (a rust disc, a navy quarter, a pale-blue triangle) and, at the foot, a title (`WEDDINGS` / `CLUBS` / `PRIVATE`, 30) and a line. 768: the photograph full width (766 × 751) over the head and three **rows**; 390 the same, stacked. No prose, no chips, **no pill** | |
+| 3 | `media` | `208:22955` | 1440 × 838.3 | `208:3494` · `208:3500` · `208:3553` | 768 × 161.7 · 741.7 · 860 | `208:6521` · `208:6526` · `208:6578` | 390 × 154.5 · 576.4 · 700 | **Cream.** Left: `Top tracks`, **`FIVE WORTH YOUR EAR`** (72, two lines), a rust dot grid, a rust **dome**, **a fan of three square photographs** (the outer two ±7°, the middle upright with a rust play disc), a **navy now-playing bar** (`● Featured`, `SLOW BURN (EDIT)`, `Kai Mercer · Single`, a rust progress with a knob on a cream track, `1:38 / 4:55`). Right: a **three-shape trio** (clay quarter, navy arch, rust disc) + `● Popular`, **`TOP TRACKS`** (43), the trio again right, `5 featured / 5 max`, **five ruled rows** (a numeral at 43: `01` rust, the rest grey; the title 22; the release; the time; a play disc: rust-filled on row 01, outlined on the rest). 768 and 390: head, then fan + bar, then the list | |
+| 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | |
+| 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | |
+| 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | |
+| 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | |
+| 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | |
+| 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | |
+| 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | |
+| 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | |
+| 12 | `footer` | `208:23799` | 1440 × 503 | `208:4307` | 768 × 781 | `208:7265` | 390 × 700.1 | **Navy.** `KAI MERCER` and a cream rule; a **clay disc**; a vertical rule; eight links in two columns (`About · Top Tracks · Media · Repertoire`, `Shows/coverage · Pricing · Enquiries · Reviews`); a rust `Book now →`; the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (54); a rule; `© 2026 Kai Mercer` · `A JustPay Product`. *Today*: layout 1's cream footer on every page (`MidcenturyFooter`: three link columns, the guest list) — call 3 | |
+| — | — | | | | | | | **Session 13: the proofs** at layout 2 | |
+| — | — | | | | | | | **The sweep** | |
+
+**The ground sequence**, read off each block's bound fill (the same at all three widths):
+sand (header) · clay (bio, showing as rules) · cream (media) · clay (video) · cream (repertoire) · rust (gallery) · navy
+(pricing) · brown (calendar) · pale blue (map) · navy (form) · cream (testimonials) · navy (footer). **Every seam is
+straight.** **Insets**: 96 / 49 at 1440 (the media 72 / 49, the form 136 / 49, the footer 56 / 49), 77 / 26 at 768, 58 /
+24 at 390; several narrow blocks carry scaled insets instead (70.7 / 23.9, 75.5 / 25.5, 67.2 / 22.7, 72.4 / 24.4, 73.1 /
+24.7 at 768; 55.5 / 23, 54 / 22.3, 49.3 / 43.1 at 390): the import scaled those blocks, so **measure each block's own
+numbers** (layout 1's 0.760 hero is the precedent). **Five tablet blocks are exactly 860 tall** (the media list, the
+repertoire, pricing, the map, the form) and so were four of Paperback's: no `minHeight` is set on them, so whether 860 is a height to honour or the import's artefact is open: read how
+Paperback's sections 5, 7, 9 and 10 treated theirs before deciding (open question 2).
+
+## The tokens read at planning time
+
+- **Seats** (session 0 writes them as `SCHEMES_OF.Midcentury[1]`; rows 0, 2 and 3 do not move). Each block's fill binds
+  a scheme's `bg`, and **every ground is an existing Midcentury scheme**, checked against `THEMES[9].schemes` in `data.js`
+  (4 clay `#DDA28C`, 5 rust `#D2541E`, 6 brown `#6E4A2E`, 7 pale blue `#A7BFCB`, 8 navy `#1E3348`, 9 sand `#ECE0CC`,
+  whose comment reads *Scheme 1 again with a glow — seats nothing*), so no new scheme is predicted:
+
+  | Cat | Fill | Bound variable (1440; narrow) | Seat |
+  |---|---|---|---|
+  | header | `#ECE0CC` | `scheme/9/bg` | **9** (the theme's own Scheme 1 has the same ground: session 0 compares the two schemes' inks and takes whichever the header's nodes bind; `sem/text/3` `#AA4418` and `scheme/1/text3` both appear) |
+  | bio | `#DDA28C` | `scheme/4/bg` | 4 |
+  | media | `#F2EADC` | `scheme/2/bg` (the narrow head and fan blocks have no fill: the page's cream) | 2 |
+  | video | `#DDA28C` | `scheme/4/bg` | 4, **written by section 4, not session 0** (below) |
+  | repertoire | `#F2EADC` | `scheme/2/bg` | 2 |
+  | gallery | `#D2541E` | `sem/inactive/bg`; `scheme/5/bg` | 5 |
+  | pricing | `#1E3348` | `scheme/8/bg` | 8 |
+  | calendar | `#6E4A2E` | `scheme/6/bg`; `sem/inactive/bg` | 6 |
+  | map | `#A7BFCB` | `scheme/7/bg` | 7 |
+  | form | `#1E3348` | `scheme/8/bg` | 8 |
+  | testimonials | `#F2EADC` | `scheme/2/bg` | 2 |
+  | footer | `#1E3348` | `scheme/8/bg` | 8 (read off `page`, as every footer seat: layout 1's pages keep 2) |
+
+  **Predicted row:** `1: { header: 9, bio: 4, media: 2, video: 4, repertoire: 2, gallery: 5, pricing: 8, calendar: 6,
+  map: 7, form: 8, testimonials: 2, footer: 8 }`. **Two folds reach row 1 from other layouts** (`SCHEMES_OF`'s own
+  comment): a **video at `arch=0`** folds onto design 1 (`videoDesign`) and reads this row, so `video: 4` would recolour
+  the video on a layout-1 page; **session 0 leaves `video: 2`** and section 4 writes 4 together with its call on the
+  fold. And the **header at `arch=5`** (Retro's fifth layout, rendered by the digest for every theme) folds onto design
+  1, so the header's seat and nav default move it: a named mover, not a regression. Nested cards read `s.onScheme[n]` (the header's navy and pale-blue
+  cards, the bio's cream and clay cells, the media's navy bar, pricing's rust card and navy tag, the calendar's rust
+  and navy rows, the map's navy and cream cards and its three tiles, the form's cream card, the testimonials' navy card
+  and tiles). **A section seated off Scheme 2 changes what `s.ac` / `s.tx` / `s.text1` mean** inside it (CONVENTIONS A:
+  a block that paints from Scheme 1 keys paints the seat's): each section reads its inks off the bound names.
+- **Colours outside the nine grounds**, all bound, none a leak: `#E36E3C` (`scheme/5/box1`: the gallery's tag and disc,
+  the fan's play disc), `#26405A` (`scheme/8/box1`), `#FBF6EC` (`sem/box/1`), `#AA4418` (`text/3`: the rust type on
+  light grounds), `#15263A` (`scheme/4/text2`, `sem/text/1`), `#D9C4A8` (`grid/line`, the bio's hairline). **One
+  neutral**: `#808080` (`color/neutral/500`) on the map's four ring / grid strokes: section 9 reads whether it is the
+  design or a leak.
+- **Faces**: **League Spartan Bold** (72 runs at 1440) and **Space Mono Regular** (181), both loaded. **No Space Mono
+  Italic** on this page. **Inter Regular** (17 runs: `▶︎`, `★★★★★`, `✔︎`, `⚡︎`, the map's `↗︎` and `+` / `–`, the calendar's `→`): glyph runs, and
+  **Google's Inter subsets do not hold them** (Paperback layout 2's open question 2): **draw them as shapes**
+  (`McPlay`, `McArrow`, and new marks in `midcenturyArt.jsx`), never name Inter. **Space Mono sets the rest in the frames** (the pills' `→`, `●`, `■`, `⌕`, `↻`, `✕`, `↓`, `›`, the
+  pager's arrows): check each is in the subset Google serves before relying on it (layout 1 sets `→` and `■` in it).
+- **Display sizes** (1440 / 768 / 390, off the nodes): hero name 100 / 100 / 37 (the 390 block is scaled: read it),
+  bio 68 / 58 / 48, media head 72 / 52 / 36 and list head 43 / 44 / 37, repertoire 48 / 40 / 34, gallery 44 / 38 / 20,
+  pricing 56 / 42 / 39, calendar 65 / 46 / 35, form 76 / 62 / 39, testimonials 58 / 50 / 39, footer statement 54 / 49 /
+  35. Body is Space Mono 16 → 10. **`spartanEms` and `spaceMonoEms` exist** (layout 1); a head's fit is
+  `vm.titleWordEms` with a measured per-site factor.
+- **Effects**: none on any block at any width. **Blends**: none. **Rotations**: the fan's two outer cards (7 and −7),
+  the domes (`Icon`, −180), the map's pins (45) and its route (−62). **Dashes**: the map's rings and travel line
+  (`[4, 2]`, the route `[6, 3]`).
+- **Radii**: 999 on discs only (play 52 / 84, row plays 30, avatars 54–56, the calendar's arrow discs 45, the map's
+  date discs 64 and zoom discs 34, bullets 12, the header's rust disc 150). Every card, tile, chip, tag, button and box
+  is **square**. Strokes: 1 px navy rules and outlines, 2 px on the map (`#ECE0CC` streets, navy rings).
+- **Photography**: **20 image fills at 1440, 18 at 768, 13 at 390**, re-encoded per width (one hash, the fan's middle
+  card `7ac1beb9`, repeats between 1440 and 768). One of the twenty is the map's drawing. Call 5.
+
+## The decisions this plan hands over
+
+Each is settled by the user at the head of the session that needs it, with the plan's recommendation as the default, and
+written back here as *settled: …*. (`AskUserQuestion` takes four options a question and four questions a call: split by
+lever.) **Session 0 opens on calls 1–4 in one `AskUserQuestion`; call 5 at its step; the section calls (6) at their
+sections.** Calls 1–3 and 5 were asked for Paperback's layout 2 on 2026-12-14 and all taken as recommended.
+
+### 1. Own trees at layout 2  *(session 0)*
+
+- **A (recommended): an own tree per section, `Midcentury<Cat>2`** (`MidcenturyHero2` … `MidcenturyFooter2`), each on
+  **`s.v1 && s.midcentury`**, dispatched inside the seam's own `if (s.v1)` branch after the state that design computes
+  (beside the `Paperback<Cat>2` dispatch; the hookless hero, bio and footer at the head), handed the seam's live state in
+  `g`. Layout 1's stage pattern (the root the stage, `content-box`, padded by `s.surplus`, `u(v)` in `cqw`, the frame's
+  numbers at all three widths, no `overflow: hidden` on a root whose aspect is a minimum), `MC2_<CAT>` tables, and
+  `vm.pad = '0px <surplus>'` through the layout-2 arm (`PAPER2_STAGES`' twin, or that set made per template).
+  `midcenturyArt.jsx`, `MidcenturyPill`, `MidcenturyWordmark`, `spartanEms` / `spaceMonoEms` reused.
+- **B: dress Paperback's `Paperback<Cat>2` trees** with a Midcentury arm (the two pages share copy and state). Less new
+  code, but the geometry differs in every block (bands for cards, straight for tilted, no shadows), and every edit is
+  inside Paperback's fitted page.
+- **C: per section.**
+
+*settled (2026-12-16, user call): **A**, an own tree per section, `Midcentury<Cat>2` on `s.v1 && s.midcentury`, dispatched inside
+the seam's own `if (s.v1)` branch after the state that design computes (the hookless hero, bio and footer at the head), handed
+the seam's live state in `g`; layout 1's stage pattern with `MC2_<CAT>` tables. No `Paperback<Cat>2` tree and no Lime layout-2
+block is edited.*
+
+### 2. The frame's copy: seeded fields from the start, on Paperback's keys  *(session 0)*
+
+- **A (recommended): the post-QA rule from the start**, at Midcentury's layout 2 alone: every text in *The frame's
+  copy, mapped* is drawn through its key, seeded with **Midcentury's frame's words** (a `<CAT>2_MIDCENTURY` table read by
+  `sectionVm` **and** `fieldSeed`), uncased (the frames' capitals are a per-site CSS transform, as layout 1), not drawn
+  when emptied; a number that changes is computed; a resting state acts only on seeded content. **Where Paperback's
+  layout 2 already has the key, its row is widened** (`{ Paperback: [1], Midcentury: [1], '*': [] }`), with a cap row of
+  Midcentury's own. The bar's QA exceptions stand, as at layout 1 and at Paperback's layout 2: one link a section where
+  the links fit, the menu button on the right, **Book now kept at 390** though the 390 frame draws none, `Shows` for the
+  map's link.
+- **B: the standing removals first** (the placeholder's field set); QA reopens what it reports.
+- **C: by item.**
+
+*settled (2026-12-16, user call): **A**, the post-QA rule from the start, at Midcentury's layout 2 alone. Every text in* The
+frame's copy, mapped *is drawn through its key, seeded with Midcentury's frame's words (`<CAT>2_MIDCENTURY`, read by `sectionVm`
+**and** `fieldSeed`), uncased, not drawn when emptied; where Paperback's layout 2 has the key its row is widened, with a cap row
+of Midcentury's own; a number that changes is computed; a resting state acts only on seeded content. The bar's QA exceptions
+stand: one link a section where the links fit, the menu button on the right, Book now kept at 390, `Shows` for the map's link.
+**Each section widens its own rows** (the audit under* Settled in session 0*); session 0 widened none.*
+
+### 3. The footer on a layout-2 page  *(session 0)*
+
+The frame's footer is a different composition from layout 1's (navy; no guest list, no Region column; a statement, two
+link columns, a disc). The mechanism exists (`FOOTER_DESIGNS`, Paperback layout 2's call 3 A).
+
+- **A (recommended): a second footer design for Midcentury**, `FOOTER_DESIGNS.Midcentury = [0, 1, 0, 0]` and two names
+  in `FOOTER_LAYOUT_NAMES` (Paperback's are *Guest list* / *Statement*; the same two fit), so setup card 2 gives design 1
+  and cards 1, 3 and 4 design 0; `MidcenturyFooter2` draws it (section 12). `in`, caps, the ledgers and the probes key
+  on the design. `digest.mjs`'s footer count is already 2.
+- **B: layout 1's footer on every page**, re-seated navy on a layout-2 page. Cheapest; not the frame.
+- **C: page-bound** (`MidcenturyFooter` draws the frame when `page === 1`): no picker row, more plumbing.
+
+*settled (2026-12-16, user call): **A**, a second footer design for Midcentury, `FOOTER_DESIGNS.Midcentury = [0, 1, 0, 0]`, named
+*Guest list* / *Statement*; setup card 2 gives design 1, cards 1, 3 and 4 design 0. Session 0 built the row (and seated a
+two-design footer by its own design: *Settled in session 0*); section 12 draws `MidcenturyFooter2`.*
+
+### 4. The bar  *(session 0, because the foundation's nav default depends on it)*
+
+- **A (recommended): the frame's bar at layout 2 alone**: the name (no mark), every section link inline at desktop
+  (one a section, `themedNavLabel`'s words: `Top Tracks` where the frame says `Tracks`, as Paperback's section 1
+  settled), `Book now →`; **at 768 Book now and the menu button** (all links or the button, not the frame's three
+  links); the menu button the frame's outlined **`Menu` text pill** on the right, reading `Close` while open; a fit
+  (`midcentury2NavFit` → its own vm key) that gives the links up where they do not fit; *Follow my sections* the
+  design-1 default with Minimal pickable; the pinned bar redraws it. Layouts 3 and 4 keep `OWN_BAR.Midcentury`.
+- **B: the frame's exact link sets** (five at 1440, three at 768), the rest behind the button.
+- **C: keep `OWN_BAR.Midcentury`** (layout 1's bar with the `McMark`) at layout 2.
+
+*settled (2026-12-16, user call): **A**, the frame's bar at layout 2 alone: the name with no mark, one inline link a section at
+desktop where they fit, `Book now →`; below desktop Book now and the frame's outlined `Menu` text pill on the right, reading
+`Close` while open; `midcentury2NavFit` and its own vm key; *Follow my sections* the design-1 default, Minimal pickable; the
+pinned bar redraws it. Layouts 3 and 4 keep `OWN_BAR.Midcentury`. Session 0 wrote the default (`navModeDefault`); section 1
+draws the bar.*
+
+### 5. Photography  *(session 0's step)*
+
+Nineteen photographs at 1440 of the layout-1 shoot's performer (the hero's arch, the bio's doorway, three fan cards,
+the video's stage, avatar and four thumbnails, the gallery's feature and four tiles, the form's two photographs and
+avatar). Midcentury's set is fourteen JPEGs (`midcentury-*.jpg`, 468,053 bytes).
+
+- **A (recommended): reuse an existing `midcentury-*.jpg` wherever the frame's picture is the same photograph** (match
+  by eye on a 1× export beside the files; Paperback's pass matched all 19 of its and added none), re-seated by
+  `SEEDS.Midcentury.layouts[1]`; **add only what has no match**, as `midcentury2-*.jpg` at layout 1's settings, budgeted
+  before adding, and say what the build grows by (the root `index.html` is 17,253,013 bytes). `FOCUS` rows where a crop
+  needs one (the arch and the bio's tall cell are narrow crops).
+- **B: every layout-2 picture new.** **C: layout 1's fourteen only**, re-cropped, whatever the frame shows.
+
+*settled (2026-12-16, user call): **A**, reuse and add only what has no match. Thirteen of the frame's 19 photographs at 1440 are
+one of layout 1's fourteen files; six are two photographs the set does not hold (the street doorway, the podcast desk), added as
+`midcentury2-street.jpg` and `midcentury2-desk.jpg` (165,892 bytes raw together). The match table, the resolution caveat and what
+the build grows by are under* Settled in session 0*.*
+
+### 6. Section calls  *(asked at their sections; Paperback's settled answer is the default where the frames agree)*
+
+- **Header (1).** The hero's height (900 / 1024 / 844.8: fixed through `vm.heroH`, or the content's, as
+  `PaperbackHero2` ended); the arch photograph (a card, so nothing strips past 1440: write down what a 1920 window
+  does); `availability` as plain text with its `●`; the face card and place card on `faceTitle` / `faceBody` and
+  `location` / `placeBody`; **no seal** (the header's badge is not read at layout 2: say so in the panel); the
+  open menu's look, which no frame draws.
+- **Bio (2).** The three cells on `kinds` (widened), the heading reseeded `One DJ. Three rooms.`, **the eyebrow the bio's `eyebrow`** (read at
+  design 0 today, seeded `■ Three kinds of night`'s words at design 1; the `■` is markup), the shapes by position; **no pill** (Paperback's `cta` is not drawn here); prose, chips and identity
+  keys not drawn, as Paperback's.
+- **Media (3).** Paperback's four answers as defaults: the sample list rests on the bar's track so canvas and published
+  agree (**the frame lights row 01 while its bar names `Slow Burn`**: which wins is the call), the canvas clock, the
+  three head fields, a release line split from its time. Midcentury's own: the fan's three squares, the trio marks.
+- **Video (4).** Paperback's answers (five seeded rows, `meta` / `length`, the artist row, the canvas-only transport
+  bar; 390 draws three rows). **The fold**: `videoDesign` folds design 0 onto 1, so a video added to a Midcentury
+  layout-1 page would draw `MidcenturyVideo2` on clay; read how Paperback's section 4 settled its own and state it.
+- **Repertoire (5).** **Two columns at 390** and the frame's own ellipsis: caps are measured so **every seed fits**
+  (`limits.mjs --seeds`), so either the 390 title wraps, or the type steps down, or the seeds at this design are the
+  ones that fit (the user's call, with the measured numbers). The seam's live result count and empty state have no
+  frame.
+- **Gallery (6).** Paperback's answers (`View list` opens every photo; the phone draws one photo; `featureTag`, the
+  disc plays the gallery's YouTube link; `viewLabel` seeded per width).
+- **Pricing (7).** One plan and two chips, where the seam's chip row picks the plan: Paperback's answer (read its
+  section 7) as the default; `Most booked` a square tag on Paperback's `badgeRing` key (flat text here, not a ring).
+- **Calendar (8).** The tabs as links to the calendar, pricing and form; row 1's rust as the cued
+  slot (Paperback's `slotsSeed` rest); the dome hanging from the band's top edge.
+- **Map (9).** **Art, not the real map** (Paperback's, Headliner's and layout 1's call): the drawing from vectors, the
+  frame's one raster either traced or dropped (never shipped as a per-width raster without the user's say), rings
+  scaled to `vm.mapMiles`, `+` / `–` on the seam's zoom, the footer line computed; the alternating square and round
+  date tiles by row index; `#808080`.
+- **Form (10).** The two photographs at 1440 alone (Paperback's `photo` / `photo2`), the card's price from the featured
+  tier, stars and `42 bookings` seeded, **underlined boxes** (their focus ring through `--boxRing`; the placeholder
+  strength a `--ph` call only if the frame states one), the submit a `mailto:` anchor, never a `<form>`.
+- **Testimonials (11).** The rail as the seam's tile picks (`pressable`), **`Summer wedding`** (candidate: the review's `when`, which layout 1 prints as
+  `Reviewed 6 days ago`; the other two reviews' lines are not in the frame), the quote in Space Mono, the 390 rail under the card.
+- **Footer (12).** Under call 3: the statement, the two columns and the pill on the footer's existing keys (as
+  `PaperbackFooter2`), the clay disc art.
+
+## The frame's copy, mapped
+
+*A delegated read (a subagent walked every text node of the three masters and of Paperback's layout-2 masters, and
+resolved `fieldReach` / `fieldSeed` by importing `data.js` in node). It is a planning read: `sectionVm` was not run and no
+cap was measured. **Each section re-reads its own rows at step 1 and corrects them here.***
+
+Read 2026-12-16. Read-only: nothing in the repo or the Figma file was changed.
+
+**Sources**
+- **Frames**: file `ORILFywSzuadscu6RzskCW`, page 1. Every TEXT node of the twelve blocks at the three masters (desktop
+  `208:22859`, 276 texts; tablet `208:3420`, 274; mobile `208:6450`, 252) by one `use_figma` walk per master: characters,
+  font, size, fill, `textCase`. No text node is hidden or under a hidden ancestor.
+- **Code**: `data.js` imported in node (scratch scripts of the planning session, not kept).
+  `fieldReach(f, theme, design)` and `fieldSeed({ cat, f, themeName, design, c: {}, artistName: 'Kai Mercer' })` for
+  Midcentury and Paperback at design 1.
+- **Paperback's frame words**: dumped from Paperback's own layout-2 masters (the ids in `plans/paperback/layout-2.md`'s
+  block table), so flags (a) and (b) compare frame with frame, not frame with the plan's summary.
+- **Paperback's keys**: that plan's *Settled in section N* blocks plus the live `in` rows, not its early mapped table
+  (several keys were renamed during the pass).
+
+**Reading the tables**
+- **PB key**: the key Paperback's layout 2 prints the same text through today.
+- **MC reads**: `fieldReach` at Midcentury design 1 today. `kicker` and `location` are `shared`, so `fieldShown` is true
+  for them at every design; the column is `fieldReach`.
+- **Seed today**: what Midcentury design 1 resolves with nothing stored. `fieldSeed` returns `''` for a repeater, so
+  repeater seeds are quoted from the seed functions (`tracksSeed`, `videoSeed`, `songSeed`, `tiersSeed`, `slotsSeed`,
+  `quotesSeed`, `gigsSeed`, `formFieldsSeed`, `footerLinksSeed`). It is `fieldSeed`'s answer: `sectionVm` was not run, and the two are
+  meant to agree but that was not proved here.
+- **Pictures**: image-fill nodes were counted per block and width (a second walk); the counts are in the sections.
+- All display type is League Spartan Bold with `textCase: UPPER` on the node: the characters are mixed case
+  (`Kai Mercer`, `One DJ. Three rooms.`), the capitals are a transform. Seeds stay mixed case.
+- **Almost every Paperback layout-2 seed is gated `themeName === 'Paperback' && design === 1`** (`HERO2_PAPERBACK`,
+  `MEDIA2_PAPERBACK`, `MAP2_PAPERBACK`, `videoSeed`, `songSeed`, `tiersSeed`, `slotsSeed`, `quotesSeed`,
+  `formFieldsSeed`, …) in `fieldSeed` **and** `sectionVm`. "Widen" below therefore means two things: the `in` row gains
+  `Midcentury: [1]`, and the seed gate (both readers) gains Midcentury, or a `*2_MIDCENTURY` table where the words differ.
+
+**The footer is resolved at design 0.** `FOOTER_DESIGNS` is `{ Paperback: [0, 1, 0, 0] }`; Midcentury has no entry, so
+`designOf('footer', 1, 'Midcentury')` is 0 and `designCount` is 1. The footer rows below say what design 0 reads; the
+frame is a second design that does not exist yet.
+
+---
+
+### Copy · header — `208:22860` / `208:3421` / `208:6451`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Kai Mercer` (wordmark, 26 / 22 / 18) | `title` | yes | the name · same | as is |
+| `About` `Tracks` `Media` `Shows` `Pricing` (1440); `About` `Tracks` `Shows` (768); none at 390 | derived: `themedNavLabel`, `navMode` | yes (`navMode`) | `navModeDefault('Midcentury', 1)` is `minimal` (the Music / Gigs / About capsule); Paperback's is `sections`. Labels today: `About`, `Top Tracks`, `Media`, `Shows`, `Pricing` | computed, no field. `navModeDefault` → *sections* at Midcentury design 1; a `midcentury2NavFit` for which links fit. `Tracks` vs `Top Tracks`: Paperback kept `Top Tracks` (`themedNavLabel` takes no design, so the frame's word would rename the footer's link too) |
+| `Book now` + `→` (1440, 768; **not drawn at 390**) | `cta1` | yes | `Book Now` · case differs | reseed: `headerCta1Seed` gains Midcentury design 1 (`cta1Seed` gives `Book now` at design 0 alone). 390: Paperback kept Book now at the `Menu` pill's size, its own call |
+| `Menu` (390 alone, Space Mono 12) | markup (`PB2_MENU`) | — | — | markup, no field |
+| `● Available for bookings` | `availability` | **no** (`{ Paperback: [1], '*': [] }`) | `Available for bookings` · same | widen `in`; the `●` is markup |
+| `Kai\nMercer` (the name card, 100 / 100 / 37; the break is typed in the node, as in Paperback's) | `title` | yes | same | as is; the break comes from the fit |
+| `Selector. House, soul, disco. Five years of reading rooms and keeping floors moving.` | `subtitle` | **no** (`{ Retro: [4], Headliner: [0], Paperback: [1], '*': [] }`) | `DJ & selector. Clubs, weddings and festivals across the North — …` · differs (the frame's words are `HERO2_PAPERBACK.subtitle`, which Paperback's design 1 resolves) | widen `in` + seed gate |
+| `Enquire about a date` + `→` | `heroCta` | yes | same | as is |
+| `The face of the act` | `faceTitle` | yes | same | as is |
+| `Same person you'll meet on the night. Performing since 2021.` | `faceBody` | yes | same | as is |
+| `Manchester, UK` (place card title) | `location` (shared) | **no** (`Midcentury: [0]`) | `Manchester, UK` · same | widen `in` to `[0, 1]` |
+| `Available across the UK · 120 mi standard travel radius.` | `placeBody` | **no** (`{ Paperback: [1], '*': [] }`) | same | widen `in` |
+
+The frame holds one photograph at each width (342 × 691 / 227 × 473 / 111 × 394): `image`. Read at Midcentury design 1
+today, **not in the frame**: `avatar` (its `in` is `{ Paperback: [0, 2, 3] }`, which names neither Midcentury nor `'*'`,
+so Midcentury reads it; no second picture is drawn), `cta2` (Listen, through
+`'*': [1, 2]`), and the capsule *Minimal* draws. Paperback's `faceNote` (`hello!`) and `badgeText` / `badgeMode` (the
+`MOST BOOKED` seal) have no counterpart here: leave Midcentury out of both rows.
+
+### Copy · bio — `208:22924` / `208:3464` / `208:6489`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `■ Three kinds of night` (Space Mono 13 / 11 / 10, clay `#AA4418`) | **none** (Paperback's frame has no eyebrow) | `eyebrow`: **no** (`Midcentury: [0]`) | `fieldSeed` gives `''` at design 1 (`eyebrowOf` is design 0 only: `KM bio`) | **new for this template**: `eyebrow` at `Midcentury: [0, 1]` with a design-1 seed `Three kinds of night`; the `■` is markup (layout 1's `■ WORDS` shape) |
+| `One DJ. Three rooms.` | `heading` | **no** (`'*': [0, 2, 3]`) | `Reads the room.` · differs. Paperback's seed is `One DJ, three kinds of night.` | widen `in` + **its own seed** (not `BIO2_PAPERBACK.heading`) |
+| `Weddings` / `Ceremony to last dance, one DJ all day.` | `kinds.title` / `.sub` | **no** (`{ Paperback: [1], '*': [] }`) | `KINDS_PAPERBACK` is the frame's three rows word for word; `sectionVm` sets `vm.bioKinds` in a Paperback layout-2 block | widen `in`; widen the `vm.bioKinds` block |
+| `Clubs` / `Peak-time sets on vinyl or CDJ.` | same | same | same | same |
+| `Private` / `House parties to festival stages.` | same | same | same | same |
+| one photograph (385 × 854 / 766 × 751 / 388 × 482) | `image` | yes | — | as is |
+
+Read today, **not in the frame**: `tag` (`/Featured`), `para1`, `credit`, **`cta`** (`Book Now`; Paperback's frame has
+`See pricing ↗`, Midcentury's has **no pill**), and the identity `kicker`, `location`, `tags`, `showTags`
+(`IDENTITY_READS.*.bio` reads `[1, …]` for Midcentury). Each leaves Midcentury's design 1. Paperback's cards carry
+numerals `1` `2` `3`; Midcentury's carry none.
+
+### Copy · media — `208:22955` / `208:3494` + `208:3500` + `208:3553` / `208:6521` + `208:6526` + `208:6578`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Top tracks` (eyebrow, Space Mono 13 / 13 / 11) | `eyebrow` | **no** (`Midcentury: [0]`) | `Top tracks` · same (Paperback's is lower-case `top tracks`, with a `✦`) | widen `in` to `[0, 1]`; seed already right, no `✦` |
+| `Five worth\nyour ear` (1440, 390: the break is typed in the node); `Five worth your ear` (768). Paperback's node has no break at any width | `heading` | yes | `Five worth your ear.` at design 1 (the full stop; `HEADINGS_MIDCENTURY.media` drops it at design 0 only) | reseed at design 1 without the full stop; the break by measure or typed: the section's call |
+| `● Featured` | `chipLabel` | yes | `Featured` · same | as is |
+| `Slow Burn (Edit)` (the bar) | cued row's `tracks.title` | yes | `mediaCueOf({}, 'Midcentury', 1)` is 0 (`Late Lights`); Paperback's is 2 (`Slow Burn`) | widen `mediaCueOf`; the `(Edit)` is not in the seed (below) |
+| `Kai Mercer · Single` | derived (name · cued `tracks.sub`) | — | — | computed |
+| `1:38 / 4:55` | canvas literal `NOW_PLAYING_PAPERBACK2` | — | Midcentury reads `NOW_PLAYING` (`02:28 / 04:22`) | markup; widen the literal's gate |
+| `● Popular` | `listLabel` | **no** (`{ Paperback: [1], '*': [] }`) | `popular` · **case differs** (capital P here) | widen `in` + its own seed |
+| `Top tracks` (list heading, 34 / 44 / 37) | `listHeading` | **no** | `Top tracks` · same | widen `in` |
+| `5 featured / 5 max` | `countLabel` + `totalLabel`; the numbers are the tracks drawn | **no** / **no** | design 1 gives `Featured`; the frame's is lower-case, which `MEDIA_COUNT_PAPERBACK` gives Midcentury at design 0 only. `totalLabel`: `max` · same | widen both `in` rows; reseed `countLabel` at design 1 |
+| `01` … `05` | derived | — | — | markup |
+| `Late Lights (Original Mix)` (1440, 768); `Late Lights` (390) | `tracks.title` | yes | `Late Lights` | as is: Paperback kept the plain shared titles (its section 3, own call 3) |
+| `Manchester at 3am`, `Echo & The Floor`, `Roomtone` | `tracks.title` | yes | same | as is |
+| `Slow Burn (Edit)` (1440, 768 list); `Slow Burn` (390 list) | `tracks.title` | yes | `Slow Burn` | as is, same call |
+| `Single`, `Hidden Sessions Vol. 2`, `Live at the Deaf Institute` | `tracks.sub` | yes | same | as is |
+| `5:42` `6:18` `4:55` `7:01` `5:24` | the seed tuple's time; no `tracks` column | — | same numbers | computed, as Paperback |
+| `▶︎` (Inter) | markup | — | — | drawn shape |
+
+Three cover pictures at each width (the fan). Not read by Paperback's layout 2 and not in this frame: `ringText`,
+`soundcloud`, `cta`.
+
+### Copy · video — `208:23109` / `208:3639` / `208:6665`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `▶︎`, `02:05`, `HD ⛶` | canvas literals | — | — | markup (the live stage is YouTube's player) |
+| `03:57` (the bar's total) | stage row's `videos.length` | **no column** (`videoCols('Midcentury', 1)` is `[]`) | — | widen `videoCols` |
+| `Late Lights — music video` | stage row's `videos.title` | yes | row 0 is `Manchester at 3am` · differs | widen `videoSeed` (`VIDEO_SEED_PAPERBACK2` is the frame's five rows) |
+| `Kai Mercer ✔︎ · 22.7K followers · 8.1K views` | derived: name, tick, stage row's `videos.meta` | **no column** | — | widen `videoCols` + seed; the `✔︎` is Inter, markup |
+| `Follow` + `→` (1440, 768; **not at 390**) | `followCta` | **no** (`{ Paperback: [1], '*': [] }`) | `Follow` · same | widen `in` |
+| `Top music video` | `listHeading` | **no** | same | widen `in` |
+| `View all ›` | `allCta` | yes | `View All ›` · case differs | reseed (`VIDEO2_PAPERBACK.allCta` gate) |
+| `Manchester at 3am` / `Hidden Sessions` / `25K views · 4 weeks ago` / `03:50` | `videos.title` / `.desc` / `.meta` / `.length` | title, desc yes | `desc` today is `Hidden Sessions · April 2026`; no meta, no length | widen seed + cols |
+| `Disco Maghreb (edit)` / `Single` / `1.7K views · 1 day ago` / `03:50` | same | same | same | same |
+| `Slow Burn` / `Single` / `8.1K views · 1 day ago` / `03:50` | same | same | same | same |
+| `Echo & The Floor` / `Live` / `12K views · 2 weeks ago` / `03:50` (1440, 768; **not at 390**) | same | same | same | same; 390 lists three |
+
+Pictures: the stage, a round avatar (54 / 46 / 38) and four thumbnails (three at 390). So the frame draws the byline's
+`avatar` (Paperback `[1]`; Midcentury does **not** read it today: widen). `channel` and `image` are read at both.
+
+### Copy · repertoire — `208:23207` / `208:3739` / `208:6745`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Repertoire` | `heading` | yes | `12 Songs` (the derived count) · differs | reseed in `fieldSeed` **and** `sectionVm` (`REP2_PAPERBACK.heading`'s gate) |
+| `Wedding` (lit) `Festival` `Club` | derived from `songs.tags` | yes | default `songSeed` tags are `Weddings`, `Pubs`, `Birthdays` | widen `songSeed` (`SONGS_PAPERBACK2` carries the frame's three tags). No `All` chip is drawn in either template's frame |
+| `⌕` (Space Mono) | markup | — | — | markup |
+| `Search songs or artists…` | a literal | — | not compared with the code's placeholder | check the literal against the frame |
+| `1` … `10` | derived | — | — | markup |
+| ten titles and artists, column-major: Valerie, Superstition, Uptown Funk, Dancing Queen, Sex on Fire / Crazy in Love, Mr. Brightside, I Wanna Dance, Don't Stop Me Now, Get Lucky | `songs.title` / `.artist` | yes | the default seed's first ten end `September`, `Don't Stop Me Now` and hold no `Get Lucky`; `songSeed('Paperback', 1)`'s first ten are the frame's, in order | widen `songSeed` |
+| `←` `1` `2` `3` `…` `20` `→` (Space Mono) | pager markup | — | — | markup |
+
+**Not in this frame** though Paperback's has them: `240 songs · requests welcome` (`countNote`), `★ Most requested` /
+`★ Top` at 768 (`mostLabel`), and the rows' `+`. Leave Midcentury out of `countNote` and `mostLabel`.
+
+### Copy · gallery — `208:23321` / `208:3854` / `208:6860`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Featured reel` | `featureTag` | **no** (`{ Paperback: [1], '*': [] }`) | same | widen `in` |
+| `▶︎` (Inter 30 / 26 / 21) | markup; the disc plays `youtube` | `youtube`: **no** (`{ Paperback: [0, 1], '*': [0] }`) | — | markup; widen `youtube` if the disc is to play |
+| `MTV` (1440, 768; **not at 390**) | `kicker` | **no** (`'*': [0, 3]`) | `''` · differs | widen `in` + seed gate (`GALLERY2_PAPERBACK.kicker`) |
+| `“Mood Swing”` | `heading` | yes | `See us in action` · differs | reseed (`GALLERY2_PAPERBACK.heading`, quotes typed) |
+| `View list ✕` (1440, 768); `Gallery ✕` (390) | `viewLabel`, seeded per width (`viewLabelMobile`) | **no** | `View list` · same | widen `in`; the `✕` is Space Mono, part of the same text node |
+
+Pictures: one large and four tiles at 1440 and 768, **one at 390** (Paperback's shape). Read today, not in the frame:
+`railLabel` (`Gallery`, the 768 head row; Paperback's design 1 dropped it).
+
+### Copy · pricing — `208:23355` / `208:3889` / `208:6878`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Pricing` (Space Mono 14 / 10 / 10, `#DDA28C`) | `eyebrow` | **no** (`Midcentury: [0]`) | `Pricing` · same (Paperback's is lower-case `pricing`) | widen `in` to `[0, 1]`; seed already right |
+| `Personalised plans & pricing` | `heading` | yes | `Choose the set that's right for your night` · differs | reseed |
+| `“Kai read the room better than any DJ we'd worked with. We had him back twice that year.”` | `quote` | yes | same | as is |
+| `★★★★★` (Inter) | drawn while `rating` is filled | yes | — | drawn shapes |
+| `32 reviews · 4.9` | `reviews` · `rating` | yes / yes | same | as is; the `·` is markup |
+| `↻ Per event` (one Space Mono node) · `⚡︎` (Inter) + `Custom brief` | `perks` (list) | **no** (`{ Paperback: [1], '*': [] }`) | `Per event, Custom brief` · same | widen `in`; `↻` and `⚡︎` are markup |
+| `All-day · 8 — 12 hrs` | `tiers.length` | **no column** (`tierCols('Midcentury', 1)` is `[]`) | — | widen `tierCols` + `tiersSeed` |
+| `The Wedding Set` | `tiers.name` | yes | the card rests on tier 0, `The House Party` | widen `tierShownOf` / `tiersSeed` (the Wedding Set is `featured` in `TIERS2_PAPERBACK`) |
+| `Ceremony underscoring through to the last dance.` | `tiers.blurb` | yes | Wedding Set's blurb today: `Ceremony, dinner, dance. One DJ for the whole day.` | widen `tiersSeed` |
+| `£1,200` | `tiers.price` | yes | Wedding Set's price today: `£650` | widen `tiersSeed` |
+| `/event` | `unit` | yes | same | as is |
+| `Ceremony underscoring` · `Drinks + dinner sets` · `Full evening party` · `MC + first dance edit` | `tiers.feats` | yes | today five features, one matching | widen `tiersSeed` |
+| `Enquire about this set` + `→` | `cta` | yes | `Enquire about a date` · differs | reseed |
+| `Most booked` (plain Space Mono 12 / 8 / 10, white) | `badgeRing` | **no** (`{ Paperback: [0, 1], '*': [] }`) | `Most booked` · same | widen `in`. Here it is a flat label, not a ring of glyphs |
+
+Read today, not in the frame: `images` (the block holds no image fill at any width), `note`, `featsLabel`, `sub`.
+Paperback's frame sets a `✓` (Inter) before each feature; this frame has no `✓` text node (a vector, if anything: not
+checked).
+
+### Copy · calendar — `208:23430` / `208:3963` / `208:6950`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Book Kai®` | `eyebrow` (`cal2KickerOf`: `Book <first word>®`) | **no** (`{ Backline: [0], Paperback: [1], '*': [] }`) | `Booking` · differs | widen `in` + seed gate |
+| `● Available dates` | `tabDates` | **no** | same | widen `in`; the `●` is markup |
+| `Packages` · `Enquire` (1440, 768; **not at 390**) | `tabPackages` · `tabEnquire` | **no** | same | widen `in` |
+| `Find a date that works for your event` | `heading` | yes | `Availability` · differs | reseed (`CAL2_PAPERBACK.heading`); the cap must be re-measured (37 characters) |
+| `Date ↓ · Availability ↓` (one node; 1440, 768; **not at 390**) | `dateLabel` + `availLabel` | yes / yes | same | as is; `↓` and `·` markup |
+| `JUN 12` `JUN 14` `JUN 20` `JUL 05` | derived from `open` + `slots.after` | yes | 2025-06-12 + 0 / 2 / 8 / 23: same | computed |
+| `Thursday` `Saturday` `Friday` `Saturday`; `Thu` `Sat` `Fri` `Sat` at 390 | derived | — | — | computed |
+| `Evening` `Full day` `Late` `Wedding` | `slots.kind` | yes | same | as is |
+| `From` over `£1,200` `£2,400` `£1,400` `£2,200`; **390 drops `From`** | `slots.price`, split by `slotPriceParts` | yes | fourth row today `From £2,800`; the frame's `£2,200` is `slotsSeed('Paperback', 1)` | widen `slotsSeed` and the split |
+| `→` (Inter 16 / 15; **not at 390**) | markup; a Book link named by `slotCta` | `slotCta` yes | — | drawn shape |
+
+Read today, not in the frame: `prompt` (Paperback's design 1 dropped it: no foot line).
+
+### Copy · map — `208:23513` / `208:4042` / `208:7003`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Travel radius` | `kicker` | yes | `Travel radius` · same (Paperback reseeded to lower-case) | as is |
+| `● Confirmed` | `chipLabel` | **no** (`{ Paperback: [1], '*': [] }`) | same | widen `in` |
+| `Venue distance` | `heading` | yes | `Manchester` (the town) · differs | reseed (`mapHeadingSeed`'s Paperback arm) |
+| `Based in` · `Willing to travel to` | `homeLabel` · `venueLabel` | yes | same | as is |
+| `Manchester, UK` | derived from `place` | — | — | computed |
+| `Lake District` | featured gig's `gigs.city` | yes | `mapCueOf` rests on gig 3 for Paperback only | widen `mapCueOf` |
+| `Max travel` · `Travel time` · `Booking fee` | `radiusLabel` · `travelTimeLabel` · `feeLabel` | yes | same | as is |
+| `100 mi` | computed off `miles` | — | prints `120 mi` (the frame's own foot and hero say 120) | computed, as Paperback |
+| `~2 hrs` · `£1,200` | `travelTime` · `fee` | yes | same | as is |
+| `Venue link` + `→` | `venueCta` | yes | `Venue Link` · case | reseed |
+| `Get directions` + `→` | `routeCta` | yes | `Get Directions` · case | reseed |
+| `Other upcoming · 4` | `listLabel`; `· N` markup | **no** (`{ Paperback: [0, 1], '*': [0] }`) | `Upcoming gigs` · differs | widen `in` + seed |
+| `JUL` `12`, `JUL` `25`, `AUG` `16`, `AUG` `30` | `gigs.month` / `.day` | yes | same (`gigsSeed`) | as is |
+| `Hidden Warehouse ↗︎`, `The Deaf Institute ↗︎`, `Mint Lounge ↗︎`, `Gorilla ↗︎` | `gigs.venue`; `↗︎` (Inter Bold) drawn while `gigs.link` is set | yes | same four, plus `Private wedding` as the featured row | as is |
+| `Manchester · 22:00` / `21:00` / `23:00` / `23:00` | `gigs.city` · `gigs.time` | yes | same | as is |
+| `In transit` (each row's pill) and `● In transit` (map card) | `status`, one field at both seats | **no** (`{ Paperback: [1, 2], '*': [2] }`) | same | widen `in` |
+| `Updated 2m ago` | `updated` | yes | same | as is |
+| `Private wedding` | featured gig's `gigs.venue` | yes | same once the cue is widened | computed |
+| `Lake District National Park` | none: Paperback prints the featured gig's city, `Lake District` (its open call 3 of section 9) | — | — | computed, or a new key: a call |
+| `+` · `–` (Inter) | zoom discs | — | — | markup |
+| `UK · 8 pins · 120 mi radius` | derived (`mapFootOf`) | — | Paperback's prints the real gig count | computed |
+| `Expand view ↗︎` | `expand`; the `↗︎` is Inter | yes | same | as is |
+
+The map card holds one image fill at each width (615 × 550 / 339 × 587 / 311 × 501): the map picture is a raster in the
+frame (Paperback drew its map as SVG art). Read today, not in the frame: `terms`, `homeCaption`, `venueCaption`.
+
+### Copy · form — `208:23656` / `208:4186` / `208:7147`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Book the act` | `eyebrow` | **no** (`{ Paperback: [1], '*': [] }`) | `book the act` · **case differs** | widen `in` + its own seed |
+| `Let's make your night unforgettable` | `heading` | yes | `Let's make\nyour night unforgettable.` · a break and a full stop | reseed (`FORM2_PAPERBACK.heading`) |
+| `Replies within 24 hrs` · `Free, no-obligation quote` · `Covers 120 mi from Manchester` | `promises` | yes | same | as is |
+| `Kai Mercer` | the name | — | — | computed |
+| `DJ · Live band` | header `kicker` through `IDENTITY_READS.kicker.form` (`[0, 1]`) | yes | `DJ · Live act` | as is: Paperback kept the page's act type |
+| `£1,200` · `from / event` | `price` · `priceUnit` | yes | same | as is |
+| `★★★★★` (Inter) | drawn beside `bookings` | — | — | drawn shapes |
+| `42 bookings` | `bookings` | yes | same | as is |
+| `Event date` · `Event type` · `Your email` | `fields.label` | yes | same | as is |
+| `dd / mm / yyyy` · `Wedding…` · `you@email.com` | `fields.placeholder` | yes | second row today `Wedding, party…` | widen `formFieldsSeed`; a `--ph` call for the hints |
+| `Check availability` + `→` | `cta` | yes | `Check Availability` · case | reseed |
+
+Pictures: **two photographs at 1440 alone** (431 × 260 and 318 × 260) and a round avatar at every width (56 / 46 / 39).
+So `photo` (read) and `photo2` (Paperback `[1]`; **not** read by Midcentury: widen) are both drawn, at desktop only, as
+Paperback's. Which field feeds the avatar disc (`image`, read at `[0, 1]`) was not traced. Read today, not in the
+frame: `note` (`No charge to enquire`). `ringText` is Paperback's: this frame has **no ring**.
+
+### Copy · testimonials — `208:23750` / `208:4260` / `208:7218`
+
+| Frame text | PB key | MC reads | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `What clients say` | `eyebrow` | **no** (`{ Paperback: [1], '*': [] }`) | `what clients say` · **case differs** | widen `in` + its own seed |
+| `Honest feedback from people who booked` | `heading` | yes | `Honest feedback\nfrom people who booked` · a typed break | reseed (`TESTI2_PAPERBACK.heading`) |
+| `Real words from couples, planners and venues across the North West.` | `sub` | yes | same | as is |
+| tiles `IK` · `S&T` (lit) · `P&S` | derived from `quotes.who`; the `&` kept by `amped` (Paperback design 1 only) | — | default `quotesSeed` gives Hannah L., Amara Okafor, … | widen `quotesSeed`, `amped` and `testiRestOf` |
+| **`Summer wedding`** (Space Mono 12 / 10 / 10, over the quote) | **none**: Paperback's frame has no such line, and its layout 2 does not draw `quotes.when` | `quotes` yes | `quotes.when` of that review is `Reviewed 3 weeks ago` | **new**: draw `quotes.when` with a Midcentury seed, or a new column. Only the lit review's line is visible, so the other two rows' words are unknown |
+| `“Our dance floor was packed from the first song to the last. Absolutely made the wedding.”` | resting `quotes.quote` | yes | Paperback's seed row 2 | widen `quotesSeed` |
+| `S&T` (card), `Sarah & Tom`, `Bride & Groom` | derived; `quotes.who`; `quotes.role` | yes | same | widen `quotesSeed` |
+| `Book now` + `→` | `cta` | yes | `Book Now` · case | reseed |
+
+**No `★★★★★` text here** (Paperback's card has one, through `stars`). `stars` is read today (`[1, 2]`): not in the
+frame unless drawn as vectors (not checked). No ring: leave Midcentury out of `ringText`. No image fill.
+
+`Summer wedding` and `quotes.when`: `data.js`'s `EYEBROWS.Midcentury` comment says the layout-1 testimonials' line *is
+the review's `when`*, so `when` is the precedent for this line; the seed word differs (`Reviewed 3 weeks ago`).
+
+### Copy · footer — `208:23799` / `208:4307` / `208:7265`
+
+The frame is Paperback's *Statement* footer. Midcentury has one footer design.
+
+| Frame text | PB key (design 1) | MC reads (design 0) | Seed today vs frame | Action |
+|---|---|---|---|---|
+| `Kai Mercer` | the name | — | — | computed |
+| `Let's make your night unforgettable.` | `statement` | **no** (`{ Paperback: [1], Midcentury: [], '*': [0] }`) | `Let's make\nyour night unforgettable.` · a typed break | `FOOTER_DESIGNS.Midcentury = [0, 1, 0, 0]`; `statement` → `Midcentury: [1]`; seed gate |
+| `About` `Top Tracks` `Media` `Repertoire` / `Shows/coverage` `Pricing` `Enquiries` `Reviews` (two columns, read down) | `links` | yes | `footerLinksSeed('Midcentury')` is `The Story`, `Repertoire`, `Pricing`, `FAQ` · differs | a design-1 seed (Paperback's eight, with `Shows`, its QA label, where the frame says `Shows/coverage`) |
+| `Book now` + `→` | `cta` | yes | `Book now` · same | as is |
+| `© 2026 Kai Mercer` | `copyright` | yes | same | as is |
+| `A JustPay Product` | literal (`vm.footerCredit`) | — | not resolved here | check the literal at the new design |
+
+Read at design 0, **not in the frame**: `exploreLabel`, `socialLabel`, `socials`, `guestLabel`, `guestPlaceholder`,
+`guestCta`, `regionLabel`, `region`, `showBadge`. Each needs `Midcentury: [0]` (or stays there) once a second design
+exists. Paperback's `ringText` (`NOW BOOKING • WEDDINGS • CLUBS •`) has no counterpart.
+
+---
+
+### Copy · flags
+
+#### (a) Texts one template's frames have and the other's do not
+
+**Midcentury only**
+- Bio: `■ Three kinds of night` (an eyebrow).
+- Testimonials: `Summer wedding` (a line over the quote).
+
+**Paperback only** (so these Paperback-only keys should *not* gain Midcentury)
+- Header: `hello!` (`faceNote`); the `MOST BOOKED • MOST BOOKED •` ring (`badgeText` / `badgeMode`).
+- Bio: the cards' numerals `1` `2` `3`; `See pricing ↗` (`cta`).
+- Repertoire: `240 songs · requests welcome` (`countNote`); `★ Most requested` / `★ Top` (`mostLabel`); the rows' `+`.
+- Pricing: a `✓` before each feature.
+- Form: the `FIVE-STAR HOSTS • REVIEWED •` ring (`ringText`); a `✓` before each promise.
+- Testimonials: `★★★★★` (`stars`); the same ring (`ringText`).
+- Footer: the `NOW BOOKING • WEDDINGS • CLUBS •` ring (`ringText`).
+- Media: the `✦` before `top tracks`.
+
+Everything else is in both, at the same widths: the same drops at 768 (`Media`, `Pricing` leave the bar) and at 390
+(the bar's links and `Book now`, `Follow`, the fourth video, `MTV`, `Packages` / `Enquire`, the labels row, `From`,
+the slot arrows, the long weekday).
+
+#### (b) Wording differences for the same slot
+
+| Slot | Paperback frame | Midcentury frame |
+|---|---|---|
+| bio heading | `One DJ, three kinds of night.` | `One DJ. Three rooms.` |
+| media eyebrow | `✦ top tracks` | `Top tracks` |
+| media list label | `● popular` | `● Popular` |
+| pricing eyebrow | `pricing` | `Pricing` |
+| map kicker | `travel radius` | `Travel radius` |
+| form eyebrow | `book the act` | `Book the act` |
+| testimonials eyebrow | `what clients say` | `What clients say` |
+| media heading | `Five worth your ear`, no break | `Five worth\nyour ear` at 1440 and 390 |
+| pricing badge | a ring, `MOST BOOKED • MOST BOOKED •` | flat text `Most booked` |
+| pill arrows (Book now, Enquire, Follow, Venue link, Get directions, Check availability) | `↗︎`, Inter | `→`, Space Mono |
+
+Paperback's lower-case script lines are sentence case here, so three Midcentury seeds differ from the `*2_PAPERBACK`
+tables by case alone (`listLabel`, form `eyebrow`, testimonials `eyebrow`; map `kicker` and pricing / media `eyebrow`
+already resolve to the frame's case for Midcentury). Identical in both: nav labels (`About`, `Tracks`, `Media`,
+`Shows`, `Pricing`), `Menu`, `Follow`, `View all ›`, `View list ✕` / `Gallery ✕`, the calendar's `→` (Inter in both),
+the map's `↗︎` after venues and `Expand view`, the footer's eight links and `Shows/coverage`.
+
+#### (c) Seeded titles the frame itself cuts with an ellipsis
+
+The characters are whole in every node; the cut is `textTruncation: ENDING`, one line. Read off renders of the blocks.
+
+| Width | Drawn | Whole |
+|---|---|---|
+| 1440 | `Search songs or artist…` | `Search songs or artists…` (the placeholder; its own `…` is typed) |
+| 768 | `Search songs or artist…` | same |
+| 768 | `DON'T STOP ME NO…` | `Don't Stop Me Now` |
+| 768 | `GET LUC…` | `Get Lucky` |
+| 768 | `HIDDEN WAREHO…` | `Hidden Warehouse ↗︎` (the arrow is cut with it) |
+| 768 | `THE DEAF INSTITU…` | `The Deaf Institute ↗︎` (likewise) |
+| 390 | `DON'T STOP ME…` | `Don't Stop Me Now` |
+
+The setting is also on `Mr. Brightside`, `Don't Stop Me Now`, `Sex on Fire` (1440) and `Amy Winehouse`, `Uptown Funk`,
+`I Wanna Dance` (390), all of which draw whole. At 390 the search placeholder draws whole.
+
+#### (d) Glyphs that are markup, by the font the frame sets them in
+
+- **Inter** (no loaded face holds them: drawn shapes, as Paperback's): `▶︎` (media, video, gallery), `★★★★★` (pricing,
+  form), `✔︎` (the video byline), `⚡︎` (pricing's second perk), `↗︎` (after the map's venues, Inter Bold; after
+  `Expand view`, Inter Regular), `+` and `–` (the map's zoom), and the calendar's `→`.
+- **Space Mono** (Midcentury's own loaded face, so type could set them): the pills' `→`, `●`, `■`, `⌕`, `↻`, `✕`, `↓`,
+  `›`, the pager's `←` `→` `…`, `⛶`. Whether Google's Space Mono subset holds each glyph was not checked.
+
+### Copy · not determined
+
+- Whether pricing or the testimonials draw ticks or stars as vectors: only text nodes and image fills were read.
+- Which field feeds the form card's avatar disc.
+- The `when` line of the two reviews the frame does not show.
+- The code's repertoire search placeholder and footer credit literals at Midcentury's design 1.
+- Caps: none measured. Paperback's plan found three frame strings over the placeholder caps (the calendar heading, the
+  video title, a track title); the same strings are here.
+
+## Session 0 — the foundation
+
+This session touches no section's layout code. It opens on **calls 1–4** (one `AskUserQuestion`, four questions, the
+recommended answer first in each), then:
+
+1. **Seats.** Confirm the table above on the nodes (one `use_figma` walk, `figma-use` loaded) and settle the header's 9
+   against the theme's own 1; read every nested card's ground and ink onto a scheme or a named literal; write
+   **`SCHEMES_OF.Midcentury[1]`** and its comment. Check `seatScheme` gives no Midcentury section a `vm.seamAbove`
+   (the key is Paperback's alone) and that a Paperback section under a Midcentury-shaped seat is not a case (one theme a
+   page).
+2. **The gate and the names** (call 1): `s.v1 && s.midcentury`, `Midcentury<Cat>2`, `MC2_` tables, the `vm.pad` arm
+   (an empty `MC2_STAGES` set each section joins when it draws a stage), `vm.heroH` at design 1 left as it is until section 1.
+3. **The footer row** (call 3): `FOOTER_DESIGNS.Midcentury`, the names, design 1's caps carried from design 0 until
+   section 12 measures them (**audit by hand that every Midcentury footer cap, `in` row and seed resolves at design 1**:
+   a spec written as a number or a one-entry array reads differently at index 1), the placeholder drawn at design 1
+   until section 12; prove the picker, the setup cards and the panel as Paperback's session 0 did.
+4. **The nav default** (call 4): `navModeDefault` at Midcentury's design 1.
+5. **The widened rows' audit.** List every `Paperback: [1]` row, per-design seed table, repeater seed / column / rest
+   function and ledger prefix the copy map names, and say for each what widening needs (an `in` entry, a `chars` /
+   `count` / `cols` row of Midcentury's, a seed arm, a `Midcentury.1.<cat>.*` ledger row, a `findFieldNode` rank). **No
+   row is widened in session 0** except what the footer row and the seats force: each section widens its own, so the
+   panel never lists a field the placeholder does not draw. Write the list under *Settled in session 0*.
+6. **Art** in `midcenturyArt.jsx` (pure SVG functions, no hook): what layout 1 lacks — **the three-shape trio** (is it
+   `McMark` at a size, or another drawing: read the vectors), the two-shape mark (video), the **arch photo frame** and
+   its clay block (CSS radius, or a clip), a play triangle and discs (`McPlay` exists), and the Inter glyphs as shapes: `★`, `✔︎`,
+   `⚡︎`, `↗︎`, `+` / `–` (the pills' `→`, `●`, `■`, `⌕`, `↻`, `✕`, `↓`, `›` are Space Mono's in the frame: type, once the
+   served subset is checked, open question 7), the map's drawing (parked for section 9). `McDome`, `McDots`, `McQuarter`, `McCircle`, `McTriangle`,
+   `McArch`, `McArrow` exist.
+7. **Photography** (call 5): the match table, `SEEDS.Midcentury.layouts[1]` single-slot rows (header, bio, the form's
+   portrait); the list rows are their sections'.
+8. **Before pictures**: `node scripts/shots.mjs mc-l2-before 9 1 desktop` (and `tablet`, `mobile`) into the scratchpad,
+   and the frames' screenshots beside them.
+
+**Verification for session 0:** the two-server digest — **themes 0–8 zero rows (Paperback `arch=1` included), Midcentury
+`arch=0`, `2` and `3` zero rows**, the Midcentury `arch=1` rows that move each named (the new seats, the re-seated
+photographs, the footer's design 1, the nav default), **and the header's `arch=5`, which folds onto design 1**; the video
+at every `arch` unmoved (its seat waits for section 4); the builder opens, picking Midcentury and each setup card does not throw, card 2
+renders twelve sections at three widths; `npm run build`; `limits.mjs footer --themes=9 --seeds`.
+
+## Midcentury layout 2's visual language
+
+What every section session may use, so the sections agree (re-measure each):
+
+- **Full-bleed colour bands with straight seams**, in nine grounds; cards are flat squares on another scheme. No
+  shadow, no keyline card, no tilt but the fan's.
+- **Flat geometry as decoration**: discs, quarter-discs cut by a card's corner (the header's two cards, the
+  testimonials card), domes hanging from or standing on an edge (media, calendar), an arch standing on a band's foot
+  (pricing), dot grids (header, media, form), the trio beside eyebrows, a triangle. All `midcenturyArt.jsx`.
+- **Type**: League Spartan Bold capitals for heads, titles and numerals (a CSS transform over uncased copy); Space Mono
+  Regular for everything else, down to 8–10 px in the narrow frames (check each against the 390 canvas before taking
+  the frame's size: a floor is a section call, not a silent change).
+- **Buttons**: square, a `→` after the label; rust-filled on light and navy grounds, outlined on rust (pricing) and for
+  secondary actions. `MidcenturyPill` already draws both.
+- **Chips and tags**: square, 1 px outline or a flat fill. **Discs** only for play, avatars, arrows, bullets, zoom and
+  alternate date tiles.
+- **Rules**: 1 px, navy on cream, cream on navy and brown; the bio's cells on `grid/line`.
+
+## Per-session procedure
+
+Paperback layout 2's (its *Per-session procedure*), with `Paperback<Cat>2` read as **`Midcentury<Cat>2`**, theme 6 as
+**theme 9** and these changes:
+
+1. Read the files above, the section's rows in *The frame's copy, mapped*, the `FIELDS` rows they name, **the layout-2
+   seam the section hands over** (the section's `s.v1` branch: its hooks and live state) **and `Paperback<Cat>2`**, the
+   one tree already standing on that seam: its `g`, its seeds and its ledgers are the pattern.
+2. `get_metadata` and a screenshot of **the section's three nodes** (the narrow media is three blocks; the calendar's
+   desktop band is `208:23433`); load `figma-design-to-code` and run `get_design_context` on all three; read sizes,
+   fills, bound names, rotations and the nested-mode nodes off the nodes (`use_figma`, `figma-use` loaded). **Ask the
+   section's call** (6) with the numbers in hand. Write the verdict under *Seen at planning time* before code.
+3. Widen the section's rows (the session-0 audit's list), write its `<CAT>2_MIDCENTURY` seeds, implement
+   `Midcentury<Cat>2` after the seam (the stage pattern), set the keyboard rings' custom properties on every live
+   control.
+4. **Verify**: the harness at `theme=9&arch=1` (`preview.html?cat=…&arch=1&theme=9&w=desktop|tablet|mobile`, `&live=1`),
+   numbers by `getBoundingClientRect()` against the frame, every control in its active, idle and refused states, the
+   artist's longest content, and the probe recipe at layout 2: `reach.mjs 9`, `limits.mjs <cat> --themes=9 --designs=1`
+   then `--check` and `--seeds`, `inline-probe` / `photo-probe` / `focus-probe` with `--theme Midcentury --layout 2
+   --cat <cat> --width 1440,768`, and the two-server digest: **themes 0–8 zero rows, Paperback `arch=1` among them;
+   Midcentury `arch=0,2,3` zero rows**.
+5. **Redo the section's stale design-1 records**: its Midcentury `in` rows at `[1]`, its caps at index 1 (today Lime's
+   twins' or the `specAt` fallback's), its `Midcentury.1.<cat>.*` ledger rows.
+6. Record the section in its `notes/<section>.md` (*Midcentury · layout 2*) and here under *Conventions → Settled in
+   section N*, with a *For the user* list of what it decided unasked. Commit when asked; set the row's Status.
+7. **Stop and hand off** (`handoff-prompt-on-finishing`): print the next unit's prompt, filled in.
+
+Do **not** refresh the root `index.html` per section.
+
+## Session 13 — the proofs
+
+Layout 1's session 12 at layout 2, on the whole page (setup card 2), one probe at a time on a server of the session's
+own: `reach.mjs 9`; `limits.mjs --themes=9 --designs=1` with each section's recorded flags, `--check`, `--seeds`; the
+`specAt` fallback recount for Midcentury; `inline-probe --theme Midcentury --layout 2 --width 1440,768 --check`;
+`focus-probe … --prime --check`; `photo-probe` `--check`, `--blank` and `--drop`. The fan's two turned cards are the one
+tilted case (`placeBox`, `photoBox`).
+
+## The end-of-pass sweep
+
+1. **One whole-page published check** on setup card 2: Publish → Open, every nav link, the pinned bar, the menu at 768
+   and 390, Book now, every control of every section, the page with the unplayable video dropped (the media then meets
+   the repertoire: both cream) and with it playing, a 1920 window, the keyboard.
+2. **Setup cards 1, 3 and 4** still render and publish; card 1 is byte-identical.
+3. CLAUDE.md (the Midcentury paragraph: layouts 1 and 2 designed; the footer's two designs; `limeTree` / placeholder
+   wording), `notes/templates.md` (*Midcentury · layout 2*), each section's `notes/` file, `plans/CONVENTIONS.md`
+   (group K's column for Midcentury, and a group of its own only for rows three sections met), `plans/README.md`.
+4. **Refresh the root `index.html` and `published.html`** (CLAUDE.md, *Commands*), the two-build digest, and say what
+   the file grew by (from 17,253,013 bytes).
+
+## Open questions
+
+1. **The nested `Device = Mobile` nodes in the desktop master** (header 1, pricing 2, map 7, form 1): leaks or intent,
+   per section.
+2. **The five 860-tall tablet blocks**: a minimum height to honour (centred content, tall bands) or the import's
+   artefact to drop. Paperback's sections met the same number; follow its answer unless the pictures disagree.
+3. **The trio mark**: `McMark` at a small size, or a different drawing (its three fills differ by ground: clay / navy /
+   rust on cream, clay / brown / rust on navy).
+4. **The header's Scheme 9 against Scheme 1** (the same ground): which inks.
+5. **`#808080`** on the map's strokes.
+6. **The map's raster** (615 × 550 at 1440; re-cropped per width): what it holds that the vectors do not.
+7. **Whether Space Mono holds `→ ↗ ● ■ › ✕`** in the subsets Google serves; whatever it lacks is drawn.
+8. **The video's fold** (design 0 → 1) at Midcentury, and whether the layout-1 page's "no video" stance changes.
+9. **The narrow frames' 8–10 px Space Mono**: taken as drawn, or floored.
+
+## Conventions
+
+### Seen at planning time
+
+- Block ids, sizes, grounds, bound names, modes, faces, radii, rotations, dashes and image counts: the tables above.
+- The frames print **no text in an svg ring** and no vertical type: every text is a plain run, so the inline editor's
+  box needs no `placeBox` but on the fan (which prints none).
+- The desktop bar's five links and the tablet's three are the frame's own selection of the nine sections; the footer
+  prints eight.
+- Paperback's keys are named in *The frame's copy, mapped*; where that map says *new key*, the section asks before
+  adding it.
+
+*(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
+
+### Settled in session 0 — the foundation
+
+Session 0, 2026-12-16, on `midcentury-layout-2` (forked from `origin/main` at `bd1130c`; main had not moved). Calls 1–5 were asked
+and all taken as recommended (written back under *The decisions this plan hands over*). No section's layout code was touched.
+
+**Seats.** One `use_figma` walk of all 12 / 14 / 14 blocks (each block's fill and bound variable, its explicit modes, and a histogram
+of every bound colour under it) confirmed the planning table at all three widths; no block carries a mode.
+`SCHEMES_OF.Midcentury[1]` is `{ header: 9, bio: 4, media: 2, video: 2, repertoire: 2, gallery: 5, pricing: 8, calendar: 6, map: 7,
+form: 8, testimonials: 2, footer: 8 }`; rows 0, 2 and 3 are untouched.
+- **The header is seated on 9** (open question 4, closed). Its fill binds `scheme/9/bg` at all three widths, and `THEMES[9].schemes[9]`
+  equals the theme's own Scheme 1 key for key (compared in node: palette, tags and every `sem` key, `glow` included), so the two
+  seats resolve the same and the bound fill decides. The header's inks bind `scheme/2/text2` (navy, the name and links),
+  `scheme/1/text3` / `sem/text/3` (`#AA4418`, the availability line), Scheme 5's rust and white (the pill, the discs and dots) and,
+  on its nested cards, `scheme/8/bg` + `scheme/3/text2` (the navy face card) and `scheme/7/bg` + `scheme/4/text2` (the pale-blue place
+  card, `#15263A` type), over a `scheme/4/bg` clay block and a `scheme/2/bg` cream quarter.
+- **`video: 2` is left in row 1** though the frame's video is clay (`scheme/4/bg`): a video at `arch=0` folds onto design 1 and reads
+  this row. Section 4 writes the seat with its call on the fold.
+- **A footer with two designs is seated by its own design, not the page's** (`seatScheme`, `EncoreBuilder.jsx`). The page rule
+  (`SCHEMES_OF[theme][page].footer`) would have drawn the picker's *Guest list* on a layout-2 page in the *Statement* footer's navy,
+  and *Statement* on a layout-1 page on cream: Midcentury's rows 0 and 1 differ, where Paperback's all say 3 (so nothing of
+  Paperback's moved, digest-proved). A one-design footer still reads the page's row.
+- `seatScheme` gives no Midcentury section a `vm.seamAbove`: the key is set only inside `theme.name === 'Paperback' && d === 1`.
+- **Nested grounds read at the walk**, for the sections (each re-reads its own): bio cells `scheme/2/bg` on a clay ground with a
+  `grid/line` stroke, shapes rust / navy / pale blue; the media's bar `scheme/8/bg` with `scheme/3/text2`, play discs Scheme 5,
+  `scheme/5/box1` on the fan's disc; the video's tags and discs rust, type `scheme/2/text2` and `sem/text/1` `#15263A`; the
+  repertoire's pager navy and rust on cream; the gallery's tag and disc `scheme/5/box1`, heading navy; pricing's card rust with white
+  `scheme/5/text2`, chips brown (`scheme/6/bg`) and clay, the tag `scheme/8/box1` `#26405A`; the calendar's rows rust and navy on
+  brown, cream rules; the map's card navy, tiles rust / clay / pale blue, the map card cream, `color/neutral/500` on four strokes
+  and `scheme/1/bg` sand on six (the streets); the form's card cream on navy; the testimonials' card and current tile navy, tiles
+  clay, badges rust / cream (`sem/box/1`) / brown; the footer's disc clay, rules cream.
+
+**The gate and the names** (call 1). Each section is `Midcentury<Cat>2` on `s.v1 && s.midcentury`, with `MC2_<CAT>` tables.
+`MC2_STAGES` (`EncoreBuilder.jsx`, beside `PAPER2_STAGES`) is **empty**: a section adds its category when it draws a stage, and the
+arm then sets **`vm.pad = '0px'`**, layout 1's value, not Paperback's `'0px <surplus>'`: Midcentury's root is the stage and pads the
+surplus itself (`content-box`). A section whose root does not pad the surplus changes its own arm. `vm.heroH` at design 1 is
+untouched (section 1's).
+
+**The footer** (call 3). `FOOTER_DESIGNS.Midcentury = [0, 1, 0, 0]`, `FOOTER_LAYOUT_NAMES.Midcentury = ['Guest list', 'Statement']`.
+- `designCount` / `layoutCount` give Midcentury's footer 2; `designOf` folds cards 1, 3 and 4 to design 0 and card 2 to design 1.
+- `MidcenturyFooter` stands on `s.v0`; design 1 falls to the shared tree in Midcentury's tokens on navy (the placeholder, 428 px tall
+  at 1440 and 577 at 390) until section 12.
+- **The audit by hand** (a node script printing `fieldShown`, `fieldCap`, `colCaps` and `fieldSeed` for every footer field at designs
+  0 and 1, before and after): design 0 is unchanged line for line. At design 1 the panel lists **Footer links, Button and Small
+  print**; every other field is hidden by `in` (`statement` is `Midcentury: []`, the guest list's, Social's and Region's rows are
+  `Midcentury: [0]`, `showBadge` is `'*': [0]`). Four specs were one-entry arrays that resolved `undefined` at index 1 and now carry
+  design 0's number until section 12 measures them: the links' label `[16, 16]`, `cta` `[25, 25]`, `copyright` `[40, 40]` and
+  `IDENTITY_CHARS.footer.title` `[80, 80]`. Seeds at design 1: `cta` `Book now`, `copyright` `© 2026 Kai Mercer`, the links
+  `footerLinksSeed('Midcentury')`'s four (section 12 reseeds to the frame's eight).
+- **Section 12 owes**: `statement` → `Midcentury: [1]` and its seed; the links' design-1 seed; `sectionVm`'s
+  `(Backline | Headliner | Midcentury) && cat === 'footer'` block (the guest list's keys) is not gated on the design; the
+  `Midcentury.1.footer.*` ledger rows (`Midcentury.0.footer.cta` is design 0's); `showBadge`'s Midcentury hint.
+- `scripts/reach.mjs`'s `designsOf` gives theme 9's footer two designs (it named theme 6 alone). `digest.mjs` already renders
+  `footer arch=1`. No other script assumes one Midcentury footer.
+
+**The nav default** (call 4). `navModeDefault('Midcentury', 1)` is `'sections'`. It lands on the placeholder's centred bar
+(`OWN_BAR.Midcentury`), whose capsule now prints the nine section links where it printed Music / Gigs / About; they fit at 1440 on
+the canvas and live (rendered: no overflow, no error), and below desktop the bar is the burger as before. The header at `arch=5`
+folds onto design 1 and moves with it.
+
+**The widened rows' audit** (step 5; nothing widened here). Computed in node, `fieldReach` at design 1 under both templates, then
+read against *The frame's copy, mapped*. **Each section does its own lines.**
+
+| Cat | Widen `in` to Midcentury design 1 | Leave Paperback-only (no frame text) | Midcentury reads today, the frame does not draw (take design 1 out) |
+|---|---|---|---|
+| header | `availability`, `subtitle`, `placeBody`, `location` (`Midcentury: [0]` → `[0, 1]`) | `faceNote`, `badgeMode`, `badgeText` | `avatar` (its `in` names neither Midcentury nor `'*'`, so it reads), `cta2` |
+| bio | `kinds` (type `kinds`), `heading`, `eyebrow` (`[0]` → `[0, 1]`) | `cta` at Paperback's wording (the frame has no pill) | `tag`, `para1`, `credit`, `cta`; the identity `kicker` / `location` / `tags` / `showTags` (`IDENTITY_READS.*.bio`) |
+| media | `eyebrow`, `countLabel` (`[0]` → `[0, 1]`), `listLabel`, `listHeading`, `totalLabel` | — | — |
+| video | `avatar`, `listHeading`, `followCta` | — | — |
+| repertoire | — | `countNote`, `mostLabel` | — |
+| gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | — | `railLabel` |
+| pricing | `eyebrow` (`[0]` → `[0, 1]`), `badgeRing`, `perks` | — | `images`, `note`, `featsLabel`, `sub` |
+| calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | — | `prompt` |
+| map | `listLabel`, `chipLabel`, `status` | — | `terms`, `homeCaption`, `venueCaption` |
+| form | `photo2`, `eyebrow` | `ringText` | `note` |
+| testimonials | `eyebrow` | `ringText` | `stars` (section 11 checks for vectors) |
+| footer | `statement` (`Midcentury: []` → `[1]`) | `ringText`, `showBadge` at design 1 (the clay disc is art; section 12's call) | — |
+
+Every widened row also needs **a cap row of Midcentury's own at index 1** (`chars` / `count` / `cols`; `specAt` otherwise falls to
+`'*'`, then Headliner's, Grunge's, Pop's row, or to Paperback's layout-2 number where the spec is a bare number).
+
+**The seed gates**, each spelled `themeName === 'Paperback' && design === 1` (or `T.name === 'Paperback' && d === 1`) and each
+needing a Midcentury arm in **both** readers where its section draws it:
+
+- **`data.js`, functions shared by `sectionVm`, `fieldSeed`, `repeaterRows` and `limits.mjs`**: `videoSeed` / `videoCols`
+  (`VIDEO_SEED_PAPERBACK2`, `['meta', 'length']`), `headerCta1Seed` (`Book now`), `tiersSeed` / `tierCols` (`TIERS2_PAPERBACK`,
+  `['length']`; `tierShownOf` takes no template), `songSeed` (`SONGS_PAPERBACK2`), `mapHeadingSeed`'s arm and `map2Seed`
+  (`MAP2_PAPERBACK`), the two map cue functions at lines 4060 and 4070 (`mapCueOf`), `mediaCueOf` (line 3288: 2 for Paperback),
+  `quotesSeed` (`QUOTES2_PAPERBACK`), `formFieldsSeed` (`FORM_FIELDS_CARD_PAPERBACK`), `slotsSeed` (`CAL_SLOTS2_PAPERBACK`), the
+  form's submit seed (line 4592), `eyebrowOf` (design 0 only: the bio's, media's and pricing's design-1 eyebrows need an arm),
+  `footerLinksSeed` (takes no design), `DEFS_BY_DESIGN` (`heroSub`).
+- **`fieldSeed`'s own arms** (lines 6926–6984): header `badgeText`; media `eyebrow` / `heading` / `countLabel`; video `allCta`;
+  pricing `eyebrow` / `heading` / `cta`; calendar `eyebrow` (`cal2KickerOf`) / `heading`; the map, form, testimonials and footer
+  tables by `f.k in <CAT>2_PAPERBACK`; the bio's, repertoire's and gallery's `heading`, the gallery's `kicker`, the bio's `cta`.
+- **`sectionVm`'s blocks** (`EncoreBuilder.jsx`): the header's two (lines 1125 and 1325) and `badgeText` (1186), `media2` (1144),
+  `vm.priceEyebrow` (1158), the title fit's `pageW` exception (1425: Midcentury already passes none), the bio's `vm.bioKinds` (1566),
+  the track split (1666), `video2` (1692), `NOW_PLAYING_PAPERBACK2` (1741), `vm.pricingCta` (1775), `vm.pricePerks` (1779), `rep2`
+  (1963), `vm.galKicker` and the gallery block (2261, 2264), `vm.mapChip` and `vm.mapFoot` (2766, 2771), `testi2` (2830), `form2`
+  (2938), `foot2` (3050). `PAPER2_WEDGE` / `vm.seamAbove` (672) is **not** widened: no Midcentury seam slants.
+- **The tables whose words Midcentury shares** and can read as they are: `VIDEO2_PAPERBACK`, `GALLERY2_PAPERBACK`,
+  `CAL2_PAPERBACK`, `REP2_PAPERBACK.heading`, `KINDS_PAPERBACK`, `SONGS_PAPERBACK2`, `VIDEOS_PAPERBACK2`, `TIERS2_PAPERBACK`,
+  `CAL_SLOTS2_PAPERBACK`, `QUOTES2_PAPERBACK` (plus a `when` for `Summer wedding`), `FOOTER2_PAPERBACK`. **Those that need a
+  `<CAT>2_MIDCENTURY` of their own** (flag (b): case or wording): the bio's heading and eyebrow, the media's eyebrow, heading (no
+  full stop), `listLabel` (`Popular`) and `countLabel`, pricing's eyebrow, the map's kicker / `venueCta` / `routeCta` / `listLabel`,
+  the form's eyebrow, heading and `cta`, the testimonials' eyebrow, heading and `cta`, the footer's links.
+- **The canvas's own readers** (`EncoreBuilder.jsx`, below `sectionVm`; the third place a design-1 arm lives, beside
+  `sectionVm` and `fieldSeed`): `drawnRows`' testimonials branch (line 7892: the one resting review, `testiRestOf`) and video
+  branch (7899: the list less the stage's row), `drawnSeq`'s video arm (7914: every row, the playable one first), and
+  `inlineSlots`' slot-price split (7999: `From` over `£1,200` as two nodes); its media, map, gallery and pricing branches are
+  read through `Paperback.1.*` `INLINE_HEAD` / `PHOTO_HEAD` rows, so they follow the ledger. `sectionVm`'s line 1516 keeps
+  `centredNavFit` off while `vm.pb2Nav` stands: section 1's own key needs the same guard. `paperback2NavFit` (`data.js` 2439)
+  is the model for `midcentury2NavFit`. `EditPanel` carries no template arm of its own for these: its `*Val` closures call the
+  shared `data.js` functions above (`videoSeed`, `tiersSeed`, `slotsSeed`, …), so an arm added there reaches the panel.
+  `TITLE_SITES.Paperback` has a layout-2 row (128 / 96 / 59, no `pageW`); `TITLE_SITES.Midcentury` needs one (section 1).
+  `IDENTITY_READS`' bio rows name `Midcentury: [1, 2, 3]` for the kicker and `[1, 2]` for the location and fall to `'*'` for
+  the tags: design 1 comes out of all four in section 2, as Paperback's did.
+- **Ledgers** have no fallback from `Paperback.1.` to Midcentury (`inlineRule` falls `Midcentury.1.` → `Midcentury.*.` → `*.1.` →
+  `*.*.`), so each section writes `Midcentury.1.<cat>.*` rows where its tree needs them. Paperback's count per category, as the
+  size of what to expect: header 2, media 4, video 3, repertoire 1, gallery 1, pricing 7, calendar 1, map 7, form 1,
+  testimonials 6, footer 1, across `INLINE_OFF`, `INLINE_HEAD`, `INLINE_PART`, `INLINE_LINES` and `PHOTO_HEAD`. `drawnRows`' media
+  and map branches are Paperback's and need a Midcentury arm where the canvas draws a head of a list (the fan's three covers, the
+  map's list less the featured gig, the video's rows at 390).
+- **`findFieldNode` ranks** Paperback's layout 2 added and Midcentury's will meet again: `followCta` (inside the byline),
+  `dateLabel` / `availLabel` (the match that begins with the value), `countLabel` beside a markup child.
+
+**Art** (`midcenturyArt.jsx`, a *Layout 2* block; pure SVG, no hook).
+- **`McTrio`**, new (open question 3, closed): the eyebrow's three shapes are **not** `McMark`. They are one height in a 52.75 × 16
+  box (quarter 16, arch 15.15 × 16 at 18.79, disc 16 at 36.75), where `McMark`'s step down. Clay quarter and rust disc on every
+  ground; the arch navy on cream (media, testimonials) and brown on navy (pricing, map, form), the caller's prop. 14.4 tall at 768
+  and 12.8 at 390, the same proportions. Checked against `208:23360`'s 8× export.
+- **The corner mark is `McMark` at 0.75** (the video's `208:23111`–`23113`: 30 / 27 × 28.5 / 24 at 0 / 33 / 64.5, bottom-aligned;
+  the plan's "two-shape mark" is three shapes). The repertoire carries one at 768 and 390 too (`208:3735`, `208:6741`).
+- **`McStars`**: the `★★★★★` runs, five-point stars on the frame's 1.165em advance, 0.861em wide, sized in em (checked against
+  `208:23372`'s 8× export). **`McTick`**, **`McBolt`**, **`McArrowNE`** (`bold` for the venues' Inter Bold) and **`McPlus`** /
+  **`McMinus`** are drawn to the glyphs and rendered once in the harness; **the section that first uses each checks it against its
+  node** (CONVENTIONS J). **The frame's `⚡︎` renders as the system's colour emoji**, an import leak: `McBolt` is a flat bolt.
+- **The hero's arch is CSS, not art**: `208:22911` is a 353.69 × 697.47 box, radius 999 / 999 / 0 / 0, a 6 px navy stroke inside on
+  three sides (none at the foot), clipping the 341.69 × 691.47 photograph, on a 431.31 × 460.02 clay block. Section 1's.
+- `McPlay` on a radius-999 box is every play disc; the calendar's `→` is `McArrow`; `McDome`, `McDots`, `McQuarter`, `McCircle`,
+  `McTriangle`, `McArch` cover the rest. The map's drawing is section 9's.
+- **Space Mono's glyphs** (open question 7) were not checked against the served subset here; each section checks its own
+  (`→` and `■` are known good from layout 1).
+
+**Photography** (call 5 A). The frame's 19 photographs at 1440, matched by eye on a contact sheet beside the fourteen files:
+
+| Slot (1440 box) | Photograph | File | File px |
+|---|---|---|---|
+| hero arch (342 × 691) | armchair, hand to head | `midcentury-avatar.jpg` | 264 × 264 |
+| bio cell (385 × 854) | street doorway | **`midcentury2-street.jpg`** (new) | 381 × 851 |
+| fan, left (181) | armchair, guitar on a stand | `midcentury-bio.jpg` | 445 × 558 |
+| fan, middle (203) | podcast desk, headphones | **`midcentury2-desk.jpg`** (new) | 428 × 428 |
+| fan, right (181) | singing at a microphone | `midcentury-viewer.jpg` | 652 × 492 |
+| video stage (887 × 641) | on stage with the guitar | `midcentury-hero.jpg` | 445 × 572 |
+| video avatar (54) | armchair, hand to head | `midcentury-avatar.jpg` | 264 |
+| video thumbnails (164 × 156) | desk · singing · armchair with guitar · street | `midcentury2-desk` · `-viewer` · `-shot-1` · `midcentury2-street` | 428 · 652 · 184 · 381 |
+| gallery feature (773 × 615) | on stage with the guitar | `midcentury-hero.jpg` | 445 × 572 |
+| gallery tiles (267 × 264) | armchair with guitar · street · sofa with a cup · headphones at a studio microphone | `-shot-1` · `midcentury2-street` · `-cover` · `-shot-4` | 184 · 381 · 362 · 186 |
+| form photographs (431 × 260, 318 × 260) | armchair, wide · studio microphone | `-bio` · `-shot-4` | 445 · 186 |
+| form card avatar (56) | podcast desk | `midcentury2-desk.jpg` | 428 |
+
+- **Two photographs are not in the set**, in three slots each, so two files were added (each the frame's fill less its transparent
+  margin, `sips` q80, as layout 1's): `midcentury2-street.jpg` 108,001 bytes and `midcentury2-desk.jpg` 57,891, **165,892 raw**. The
+  inlined build therefore grows by about 221 KB (base64); the root `index.html` (17,253,013 bytes) is not refreshed here, the sweep
+  measures it. `src/builder/photos/` is 124 files.
+- **Written now** (`SEEDS.Midcentury.layouts[1]`): `header` the avatar file, `bio` the street, `form` (the card's avatar, the form's
+  `image`) the desk. **No `video` row**: a video at `arch=0` folds onto design 1 and would read it (section 4's).
+- **Left to the sections**: the fan's covers (`rowArt.media`, section 3), the video's poster, avatar and rows (section 4), the
+  gallery's order (section 6), the form's two photographs (`formPhotos`, section 10).
+- **The 20th fill at 1440 is the map's drawing** (615 × 550, section 9's). The narrow masters' fills were not matched; each
+  section checks its own.
+
+**Before pictures.** `shots.mjs` at theme 9, arch 1, from the untouched `origin/main` tree, in the session scratchpad
+(`/private/tmp/claude-501/s/187094912999/scratchpad/shots/mc-l2-before-{desktop,tablet,mobile}/`, twelve JPEGs each; the scratchpad
+goes with the session). Beside them, `…/scratchpad/fig/block-{header,bio,media,video,gallery,form}.png`, the 1440 exports of six
+blocks, and the 19 photograph fills. Each section screenshots its own three nodes at its step 2.
+
+**Verification.**
+- **Two-server digest** (`origin/main` in a worktree on one Vite port, the working tree on another; the canvas pair, then the
+  `&live=1` pair, one side at a time; 1,470 renders a side, ports and `?t=` stamps normalised): **themes 0–8 zero rows**,
+  Paperback at `arch=1` included; **Midcentury `arch=0`, `2`, `3` zero rows**; **the video unmoved at all four arches**; the media
+  and the repertoire at `arch=1` unmoved (their seat was 2 already and no key of theirs changed). What moved, the same thirty
+  files in both pairs, each ×3 widths: the **bio** (cream → clay seat, the street photograph), **gallery** (cream → rust),
+  **pricing** (cream → navy), **calendar** (cream → brown), **map** (navy → pale blue), **form** (cream → navy, the desk
+  photograph), **testimonials** (navy → cream), **footer** (`MidcenturyFooter` → the placeholder tree on navy), the **header at
+  `arch=1`** (row 1 said cream, Scheme 2, for it as for everything else; now sand: spot-diffed at desktop, the root's 773 px
+  unchanged, the grounds `#F2EADC` → `#ECE0CC`, the avatar file in the photograph's seat, six more link nodes in the capsule) and
+  the **header at `arch=5`**, which folds onto design 1. The other sections' reasons are the seat table's and the two seeds',
+  not read diff by diff.
+- **The published page, card 2** (`page-check.mjs Midcentury 1`, the full walk on the working tree's server): exit 0, no
+  error, the only console warnings headless WebGL's (the map); the 1440 bar draws its links with no burger and every link,
+  the form's submits, the resize walk and the 390 burger walk ran.
+- `npm run build` passes. `limits.mjs footer --themes=9 --seeds`: 0 seeds over their caps.
+- **The builder, headless** (trusted clicks, the working tree's server): picking Midcentury and each of the four setup cards
+  throws nothing and logs no console error. `st.sections` after each card: card 1 eleven sections, footer `arch` 0; **card 2 twelve
+  sections, every `arch` 1, footer 1**, drawn at Desktop, Tablet and Mobile (twelve `[data-sid]` wrappers at each); card 3
+  footer 0 (calendar folded to 0); card 4 twelve sections, footer 0.
+- **The footer's picker and panel**: on card 2 the sidebar reads *Footer · Statement*, the picker offers two rows, the panel
+  lists *Footer links, Button, Small print*; picking the first row draws the cream *Guest list* footer (313 px, `#F2EADC`) **on
+  the layout-2 page** and the panel grows to design 0's fourteen rows; picking the second returns the navy 428 px footer. On
+  card 1 the same walk in reverse (*Statement* is navy on the layout-1 page; back to cream 313).
+- The harness: footer `arch=1&page=0` navy, `arch=0&page=1` cream; Paperback's footer `arch=1&page=0` still indigo.
+- **Seen and left** (the placeholder's, section 12's): the shared tree at design 1 prints a statement and a seal, neither with a
+  box in the panel at design 1.
+
+### For the user (session 0)
+
+Decided without asking; each can be reopened.
+
+1. **A footer with two designs is seated by its own design, not the page's.** Without it, *Guest list* picked on a layout-2 page
+   drew the cream footer on navy. It changes a shared rule (`seatScheme`), with Paperback's footer digest-identical.
+2. **The header's arch is seeded with a 264 px file.** The frame's arch photograph is the armchair portrait, which the set holds
+   only as the 264 × 264 avatar; call 5 A says reuse where the photograph matches. A cover of it into the arch (342 × 691 in the
+   frame, 280 × 567 on the 1180 canvas, 342 × 691 published at 1440) is upscaled about 2.1× on the canvas and 2.6× published, and
+   will look soft. The same goes, less sharply, for the stage photograph (445 px wide) in the video's 887-wide stage and the
+   gallery's 773-wide feature (1.6× to 2×), and the 184 px shots in 267-wide gallery tiles (1.2× on the canvas). **Recommended**:
+   let sections 1, 4 and 6 add the frame's own larger fills for those three slots (the arch 342 × 692, the stage 887 × 643, the
+   feature 773 × 616; roughly 250–350 KB raw together), which is a change to call 5's answer and so the user's to make.
+3. **`vm.pad` is `'0px'` for a layout-2 stage**, layout 1's value, where the session prompt's wording was Paperback's
+   `'0px <surplus>'`: Midcentury's roots pad the surplus themselves. Inert until a section joins `MC2_STAGES`.
+4. **`McBolt` is a flat bolt**, where the frame's own render is a colour emoji.
+5. **The nav default changed on the placeholder bar**: until section 1 draws the frame's bar, setup card 2's header shows nine
+   links in layout 1's centred capsule.
+
+## Open calls — everything the pass hands the user, in one place
+
+*(Empty at planning. Each unit appends what it decided on its own.)*

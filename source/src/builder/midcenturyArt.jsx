@@ -27,6 +27,24 @@
 //   McPlay      the media rows' 10 x 12 triangle (208:35875)
 //
 // Where each stands, its size at each width and which scheme colour it takes are the section's numbers, read in its session.
+//
+// Layout 2 (plans/midcentury/layout-2.md, session 0; desktop master 208:22858) adds, at the foot of this file:
+//
+//   McTrio      the three shapes beside an eyebrow (208:23360 pricing, 208:23029 media, 208:23521 map, 208:23678 form, 208:23755
+//               testimonials): a quarter, an arch and a disc of ONE height in a 52.75 x 16 box. Not `McMark`, whose arch and disc
+//               step down (40 / 38 / 32). The quarter is clay and the disc rust on every ground; the arch is navy on cream and
+//               brown on navy, the caller's. 768 draws it 14.4 tall and 390 12.8, the same proportions.
+//   McStars     the `★★★★★` runs (Inter in the frame, which Google's subsets do not hold): `n` five-point stars on a 1.165em
+//               advance, sized in em of the caller's font size (208:23372 at 18, 208:23724 at 15)
+//   McTick      the video byline's `✔︎` (208:23140, Inter 12 between Space Mono runs)
+//   McBolt      pricing's `⚡︎` (208:23380): the frame's render is the system's COLOUR EMOJI, an import leak, so this is a flat bolt
+//   McArrowNE   the `↗︎` after a venue (208:23578, Inter Bold 24) and after `Expand view` (208:23655, Inter Regular 12): `bold`
+//   McPlus, McMinus   the map's zoom discs' `+` and `–` (208:23648, 208:23650, Inter 12 on a 34 disc)
+//
+// The frame's corner mark (the video's 208:23111 … 23113, 88.5 x 30; the repertoire's at 768 and 390) IS `McMark`, at 0.75. The hero's
+// arch (208:22911) is CSS: a box with `border-radius: 999px 999px 0 0`, a 6 px navy keyline on three sides, on a clay block. The play
+// disc is `McPlay` on a `border-radius: 999px` box, the calendar's `→` `McArrow`. STAR and TRIO were checked against their nodes' 8x
+// exports; the tick, the bolt, the arrow and the zoom marks are drawn to the glyphs and are re-checked by the section that first uses each.
 
 const NAVY = '#1E3348'
 const RUST = '#D2541E'
@@ -184,6 +202,84 @@ export function McPlay({ size = 12, fill = 'currentColor', style, ...rest }) {
   return (
     <svg width={size} height={(size * 14) / 12} viewBox="0 0 12 14" style={{ display: 'block', ...style }} aria-hidden {...rest}>
       <path d="M1 1L11 7L1 13Z" fill={fill} />
+    </svg>
+  )
+}
+
+/* ---- Layout 2 (plans/midcentury/layout-2.md, session 0) ---- */
+
+/** The eyebrow's three shapes, `height` tall in the frame's 52.75 x 16 box: a quarter (0, 16), an arch (18.79, 15.15 x 16) and a
+ *  disc (36.75, 16). `arch` is navy on a cream band and brown on a navy one (the caller's `s.onScheme[6].bg`). */
+export function McTrio({ height = 16, quarter = CLAY, arch = NAVY, circle = RUST, style, ...rest }) {
+  return (
+    <svg width={(height * 52.75) / 16} height={height} viewBox="0 0 52.75 16" style={{ display: 'block', flex: 'none', ...style }} aria-hidden {...rest}>
+      <path d="M0 0H16A16 16 0 0 1 0 16Z" fill={quarter} />
+      <path d="M18.79 16V7.575A7.575 7.575 0 0 1 33.94 7.575V16Z" fill={arch} />
+      <circle cx={44.75} cy={8} r={8} fill={circle} />
+    </svg>
+  )
+}
+
+// A five-point star of outer radius 0.4527 (0.861 wide, 0.819 tall, the frame's glyph at 18 px) about (0, 0), its inner radius the
+// pentagram's 0.382 of it.
+const MC_STAR = Array.from({ length: 10 }, (_, i) => {
+  const r = i % 2 ? 0.4527 * 0.382 : 0.4527
+  const a = (Math.PI / 5) * i - Math.PI / 2
+  return `${i ? 'L' : 'M'}${(r * Math.cos(a)).toFixed(4)} ${(r * Math.sin(a)).toFixed(4)}`
+}).join('') + 'Z'
+
+/** `n` stars in a row, each on a 1.165em advance and 1em tall, in em of the caller's font size (an inline svg: it sits on the
+ *  text's line like the run it replaces). `on` of them take `fill`, the rest `off` (none in the frame: every run is five of five). */
+export function McStars({ n = 5, on = n, fill = 'currentColor', off = 'none', style, ...rest }) {
+  const adv = 1.165
+  return (
+    <svg width={`${n * adv}em`} height="1em" viewBox={`0 0 ${n * adv} 1`} style={{ display: 'inline-block', verticalAlign: '-0.12em', flex: 'none', ...style }} aria-hidden {...rest}>
+      {Array.from({ length: n }, (_, i) => <path key={i} d={MC_STAR} transform={`translate(${(i + 0.5) * adv} 0.5)`} fill={i < on ? fill : off} />)}
+    </svg>
+  )
+}
+
+/** The tick, 1em square, a 0.14em stroke. */
+export function McTick({ stroke = 'currentColor', style, ...rest }) {
+  return (
+    <svg width="1em" height="1em" viewBox="0 0 1 1" fill="none" style={{ display: 'inline-block', verticalAlign: '-0.12em', flex: 'none', ...style }} aria-hidden {...rest}>
+      <path d="M0.16 0.54L0.4 0.78L0.86 0.22" stroke={stroke} strokeWidth={0.14} />
+    </svg>
+  )
+}
+
+/** A flat bolt, 1em tall and 0.62em wide. */
+export function McBolt({ fill = 'currentColor', style, ...rest }) {
+  return (
+    <svg width="0.62em" height="1em" viewBox="0 0 0.62 1" style={{ display: 'inline-block', verticalAlign: '-0.12em', flex: 'none', ...style }} aria-hidden {...rest}>
+      <path d="M0.4 0L0.04 0.56H0.28L0.2 1L0.58 0.42H0.33Z" fill={fill} />
+    </svg>
+  )
+}
+
+/** The north-east arrow, 0.72em square on the text's line: a shaft from the lower left to the upper right and a two-sided head.
+ *  `bold` is Inter Bold's weight (the venues'), else Regular's (`Expand view`). */
+export function McArrowNE({ bold = false, stroke = 'currentColor', style, ...rest }) {
+  const w = bold ? 0.13 : 0.085
+  return (
+    <svg width="0.72em" height="0.72em" viewBox="0 0 0.72 0.72" fill="none" style={{ display: 'inline-block', verticalAlign: '0.02em', flex: 'none', ...style }} aria-hidden {...rest}>
+      <path d={`M0.08 0.64L0.62 0.1M0.2 0.1H0.62V0.52`} stroke={stroke} strokeWidth={w} />
+    </svg>
+  )
+}
+
+/** The zoom discs' marks, in a box `size` square: a 0.58 bar, and the same crossed. */
+export function McPlus({ size = 12, stroke = 'currentColor', sw = 1.2, style, ...rest }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 12 12" fill="none" style={{ display: 'block', ...style }} aria-hidden {...rest}>
+      <path d="M2.5 6H9.5M6 2.5V9.5" stroke={stroke} strokeWidth={sw} />
+    </svg>
+  )
+}
+export function McMinus({ size = 12, stroke = 'currentColor', sw = 1.2, style, ...rest }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 12 12" fill="none" style={{ display: 'block', ...style }} aria-hidden {...rest}>
+      <path d="M2.5 6H9.5" stroke={stroke} strokeWidth={sw} />
     </svg>
   )
 }

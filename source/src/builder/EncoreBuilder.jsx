@@ -344,11 +344,16 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
+// …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): empty until a section's session draws its `Midcentury<Cat>2`.
+const MC2_STAGES = new Set([])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
 function seatScheme(theme, cat, d, page, dev) {
-  const seat = (cat === 'footer' ? SCHEMES_OF[theme.name]?.[page]?.footer : undefined)
+  // A footer with one design reads its seat off the page's row (`page`, the header's design). One with two (`FOOTER_DESIGNS`: Paperback's,
+  // whose rows agree, and Midcentury's, whose do not) is seated by its own design, or the picker's *Guest list* on a layout-2 page would
+  // draw the cream footer on the *Statement* footer's navy (plans/midcentury/layout-2.md, session 0).
+  const seat = (cat === 'footer' && designCount('footer', theme.name) === 1 ? SCHEMES_OF[theme.name]?.[page]?.footer : undefined)
     ?? SCHEMES_OF[theme.name]?.[d]?.[cat]
   return theme.schemes?.[Array.isArray(seat) ? seat[DEV_SEAT[dev]] : seat]
 }
@@ -737,6 +742,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // (`Paperback<Cat>2`), layout 1's shape: the frames' insets in cqw, so the root pads only the published tab's surplus. A section
   // joins `PAPER2_STAGES` in the session that draws it; the footer's design 1 (*Statement*) joined in section 12.
   if (d === 1 && T.name === 'Paperback' && PAPER2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
+  // Midcentury's layout-2 sections (208:22858 · 208:3419 · 208:6449; plans/midcentury/layout-2.md) are stages of their own (`Midcentury<Cat>2`),
+  // layout 1's shape: the root is the stage and pads the surplus itself, so the wrapper pads nothing. A section joins `MC2_STAGES` in its session.
+  if (d === 1 && T.name === 'Midcentury' && MC2_STAGES.has(cat)) vm.pad = '0px'
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import

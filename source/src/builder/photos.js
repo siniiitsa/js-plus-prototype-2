@@ -144,6 +144,8 @@ import midcenturyShot5 from './photos/midcentury-shot-5.jpg'
 import midcenturyShot6 from './photos/midcentury-shot-6.jpg'
 import midcenturyShot7 from './photos/midcentury-shot-7.jpg'
 import midcenturyViewer from './photos/midcentury-viewer.jpg'
+import midcentury2Street from './photos/midcentury2-street.jpg'
+import midcentury2Desk from './photos/midcentury2-desk.jpg'
 
 const REVIEWERS = [review1, review2, review3]
 
@@ -605,7 +607,19 @@ const SEEDS = {
   // The header's avatar card is the polaroid's own picture, the form's layout-2 stage the hero.
   Backline: { photos: BACKLINE_PHOTOS, avatar: backlineAvatar, photo: backlineHero, rowArt: { media: BACKLINE_TRACK_ART } },
   // The header's avatar is its own picture (the frame's 132 px disc), the form's layout-2 stage the hero.
-  Midcentury: { photos: MIDCENTURY_PHOTOS, avatar: midcenturyAvatar, photo: midcenturyHero, rowArt: { media: MIDCENTURY_TRACK_ART } },
+  // Layout 2 (plans/midcentury/layout-2.md, call 5, user call, 2026-12-16: reuse, add only what has no match) re-seats the shoot. Of the
+  // frame's 19 photographs at 1440, thirteen are one of layout 1's fourteen files (matched by eye on a contact sheet) and six are two
+  // photographs the set does not hold: the street doorway (the bio's cell, the fourth video thumbnail, the second gallery tile) and the
+  // podcast desk (the fan's middle card, the first video thumbnail, the form card's avatar), added as `midcentury2-street.jpg` (the bio
+  // cell's fill, 381 x 851) and `midcentury2-desk.jpg` (the fan card's, 428 square), each the frame's fill less its transparent margin, at
+  // `sips` q80 as layout 1's. Session 0 writes the single slots: the header's arch is the armchair portrait (the 264 px avatar file, the
+  // same photograph), the bio's cell the street, the form card's avatar the desk. NO `video` ROW YET: a video at layout 1 folds onto
+  // design 1 and would read it (section 4's). The lists (the fan's covers, the video's rows, the gallery's order, the form's two
+  // photographs) are their sections', through `defaultImages` / `defaultTrackArt` / `formPhotos`.
+  Midcentury: {
+    photos: MIDCENTURY_PHOTOS, avatar: midcenturyAvatar, photo: midcenturyHero, rowArt: { media: MIDCENTURY_TRACK_ART },
+    layouts: { 1: { header: midcenturyAvatar, bio: midcentury2Street, form: midcentury2Desk } },
+  },
 }
 
 // Where each seeded photograph keeps its performer, as the `object-position`

@@ -55,7 +55,7 @@ The hand-written code is `src/builder/` (`EncoreBuilder.jsx`, `EncoreSection.jsx
 shadcn.
 
 `photos.js` is the only module that imports the files in `src/builder/photos/`. Keep those
-imports out of `data.js` — it is documented as pure, import-free data, and the assets are ~9.4 MB (122 files).
+imports out of `data.js` — it is documented as pure, import-free data, and the assets are ~9.6 MB (124 files).
 
 ## The one architectural rule
 
@@ -180,7 +180,7 @@ mutated through a single `patch()` helper.
   where the links are drawn). Layouts 1 and 4: mark and name, every section link, Book Now, on the classic five's capsule (Retro none).
   Layouts 2 and 3: a Music / Gigs / About capsule, the name centred, Listen (`cta2`), Book Now. The newer five draw the same shapes in their
   own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, of which only Paperback's layout 2 has been fitted: its bar is the frame's, the wordmark and every section link, `PaperbackBar2`). **Tablet and phone are untouched: burger and
-  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Paperback's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
+  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Paperback's and Midcentury's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
   lists now exist**: `vm.barLinks` (the desktop bar, follows the resolved `navMode`) and `vm.navLinks` (the burger menus,
   follow only a **stored** `navMode`, else every section). Each fit is arithmetic in `data.js` (`classicNavFit`, `centredNavFit`,
   `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer five's `*NavFit` for layout 1), carried as `vm.navBar`; the burger takes
@@ -528,7 +528,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   row, `page` being the header's design, so layout 3's page stands it on 2 (taupe) where layouts
   1 and 2 keep row 0's 3; a caller that passes no `page` — the layout picker's thumbnail, the
   harness without `&page=` — sees row 0's ink, and `digest.mjs` renders the footer once more at
-  `page=2`. `sectionVm` spreads that
+  `page=2`. **A footer with two designs (Paperback's, Midcentury's) is seated by its own design instead** (`seatScheme`; Midcentury layout 2's session 0): Midcentury's *Statement* is navy and its *Guest list* cream on any page, and Paperback's rows agree, so nothing of its moved. `sectionVm` spreads that
   scheme over the theme at its head, so every `T.palette` / `T.sem` / `T.tags` read below it,
   and every key derived from them, is the section's own ground's. The root needs no flag for it;
   only a theme carrying `schemes` moves. **An entry can be a `[desktop, tablet, mobile]` triple**
@@ -860,8 +860,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   and body **Space Mono** Regular and **Italic** (`spaceMonoEms`, monospaced at 0.612 em, tracked −3 %); one combined `family=` entry
   each in `index.html` and `preview.html`, Space Mono's turned `ital,wght@0,400;0,700;1,400`, so the upright files every other template
   loads are byte-identical and the italic is Midcentury's alone. **It carries `schemes`** (`THEMES[9]`: Scheme 1 sand as its palette,
-  Schemes 2–9 beside it, numbered as Figma's): `SCHEMES_OF.Midcentury` rows 0–3 identical, the map and the testimonials on 8 (navy),
-  everything else on 2 (cream); a navy cell with white type on a cream card reads `s.onScheme[3]`. **The page's own ground is cream**
+  Schemes 2–9 beside it, numbered as Figma's): `SCHEMES_OF.Midcentury` rows 0, 2 and 3 identical, the map and the testimonials on 8 (navy),
+  everything else on 2 (cream), and row 1 its layout-2 frames' seats since that pass's session 0 (2026-12-16, `plans/midcentury/layout-2.md`; no section fitted yet); a navy cell with white type on a cream card reads `s.onScheme[3]`. **The page's own ground is cream**
   (`pageGround` `#F2EADC`). **What the frames print is drawn from the start** (call 1 A, the end state four QA rounds reached on the
   templates before it): the wordmark and links, the act type and town, the section eyebrows (`EYEBROWS.Midcentury`, unnumbered), the bio's
   `KM bio`, the media's counter, the map's Sold out, the footer's About / Connect / Region columns (`regionLabel` / `region`, its own two
@@ -1024,7 +1024,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Layout folding.** Every category offers exactly as many layout choices as it has distinct designs
   (user call, 2026-11-16, a QA ticket: four named layouts per section, Retro's header six). Bio, media,
   pricing and repertoire were the last to offer more (6 / 7 / 8 / 7 rows for four designs) and were cut to
-  `n: 4`, joining the header and footer (always level; Paperback's footer alone has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`), `gallery` and `map` (the layout-4 pass),
+  `n: 4`, joining the header and footer (always level; Paperback's footer has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`; Midcentury's has the same two since its layout 2's session 0, 2026-12-16, the second the shared tree in its tokens, a placeholder, until `plans/midcentury/layout-2.md` section 12), `gallery` and `map` (the layout-4 pass),
   `testimonials` (2026-11-11), `video` (level with holes, below) and `calendar` since 2026-11-13: its
   layout 3 was removed (user call; every template), so the picker offers layouts 1, 2 and 4
   (`layoutChoices`) and the layout-5 duplicate went with it (`n: 4`). **Every picker row is named**, in the
