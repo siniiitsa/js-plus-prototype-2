@@ -74,13 +74,14 @@ Do not try to unify them. Only `.hv-indent`, `.hv-acbord` and `.hv-acfill` cross
 because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
 property the same way (JP-093, user call, 2026-10-01): `index.css`'s `::placeholder` is
 `opacity: var(--ph, .45)`, and a box whose frame states its placeholder's strength sets `--ph`
-inline. Four sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
+inline. Five sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
 set `--ph: 1`, because their placeholder is the box's only label. Pop's layout-1 form sets
 `--ph: 0.8` on each live box, its frame's white at 80% (JP-119, user call, 2026-10-08). Pop's
 layout-1 repertoire search sets `--ph: 0.8` too, and its canvas span draws the same, though its
 frame states 50% (JP-119's retest, user call, 2026-10-12: 3.07:1 where 50% is 2.07:1). Paperback's
 layout-1 form and its footer guest-list box (JP-227) set `--ph: 0.565` on their boxes, the frame's ink at that tint on white (`PAPER_FORM_PH`;
-the label sits above the box, so the placeholder is a hint). Every
+the label sits above the box, so the placeholder is a hint). Paperback's layout-2 form sets `--ph: 0.607` on its boxes and canvas spans, the frame's `#6B6B6B`
+on white (`PAPER2_FORM_PH`; user call, 2026-12-16, `plans/paperback/layout-2.md` section 10). Every
 other placeholder is a hint at .45, so a box joins by a call, not by the rule alone: **Headliner's layout-1 repertoire search and form boxes
 draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. **So do Midcentury's layout-1 repertoire search and form boxes** (user calls, 2026-12-13 and 12-14; each frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
 
@@ -142,7 +143,7 @@ mutated through a single `patch()` helper.
   box's scroll container. So the canvas's scroller is what they stick to, 28px down, since a
   sticky box stops at its scroller's padding edge, where the published tab's pins at 0. That
   holds for every sticky box the page carries, not the cell alone: repertoire layout 4's A–Z
-  rail at desktop and the form's layout-2 card at desktop and 768 stick on the canvas as well.
+  rail at desktop and the form's layout-2 card at desktop and 768 stick on the canvas as well (Paperback's layout-2 card, its own tree, is not sticky: section 10).
   Do not put `hidden` back on the card. A window shorter than the cell (~680 at 1440) pins it
   with its foot below the fold until the row ends. Tablet and mobile never compose. `PAGE_ORDERS[2]` is the narrow frames' order —
   media, repertoire, calendar — and at desktop `pageRows` looks past that one layout-3

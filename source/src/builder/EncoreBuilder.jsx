@@ -59,7 +59,7 @@ import {
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, PRICING2_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
-  PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
+  PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE, FORM2_PAPERBACK,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, PHOTO_HEAD, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map'])
+const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1998,6 +1998,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 1 && cat === 'pricing' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(PRICING2_PAPERBACK.heading)
   // …and its layout-2 calendar head, the frame's `Find a date that works for your event` (section 8; fieldSeed mirrors it).
   if (d === 1 && cat === 'calendar' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(CAL2_PAPERBACK.heading)
+  // …and its layout-2 form head, the frame's `Let's make your night unforgettable`, no break typed and no full stop (section 10; fieldSeed mirrors it).
+  if (d === 1 && cat === 'form' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(FORM2_PAPERBACK.heading)
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
   if (d === 0 && cat === 'pricing' && c.heading === undefined && T.name === 'Backline') vm.title = cased(PRICING_HEADING_BACKLINE)
   // Backline's layout-1 gallery head is the frame's `see us in action.` with its full stop (the shared seed has none; the media's and the bio's seeds carry theirs).
@@ -2042,8 +2044,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // has no `…`, which the clamp sets after a heading's last word: it counts 0.6 em, and Bricolage sets it at 0.757 (0.722 tracked).
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
-  // in its travel card.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map') && d === 1) {
+  // in its travel card, and the form's (section 10), in its column of the yellow card.
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form') && d === 1) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -2885,7 +2887,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // heading cannot share the key without changing what layout 1 renders. Same
   // three states as vm.image: absent → the seed, null → the placeholder,
   // string → an upload.
-  vm.formPhoto = c.photo !== undefined ? (c.photo ?? undefined) : defaultImage(cat, T.name, 'photo')
+  // Paperback's layout 2 draws two (section call 10 (1)): `photo` the left, `photo2` the right, each a seed of its own (the design's,
+  // `defaultImage` reading `layouts[d]`).
+  vm.formPhoto = c.photo !== undefined ? (c.photo ?? undefined) : defaultImage(cat, T.name, 'photo', d)
+  vm.formPhoto2 = c.photo2 !== undefined ? (c.photo2 ?? undefined) : defaultImage(cat, T.name, 'photo2', d)
   // The address every enquiry is mailed to, and the whole of this section's
   // live seam. It was a field that edited nothing until the submit was made
   // real — cta's and para's state on the booking calendar before it. One
@@ -2906,7 +2911,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.formPrice = cv('price', FORM_PRICE)
   vm.formPriceUnit = cv('priceUnit', FORM_PRICE_UNIT)
   vm.formBookings = cv('bookings', FORM_BOOKINGS)
-  vm.formCta = cv('cta', FORM_CTA) || vm.formBtn
+  // Paperback's layout 2 types the button in its own case (FORM2_PAPERBACK; fieldSeed mirrors it).
+  const form2 = cat === 'form' && T.name === 'Paperback' && d === 1
+  vm.formCta = cv('cta', form2 ? FORM2_PAPERBACK.cta : FORM_CTA) || vm.formBtn
+  // …and its script over the heading and the seal's words (section 10), uncased and dropped when emptied (the seal stays, bare).
+  vm.formEyebrow = form2 ? String(cv('eyebrow', FORM2_PAPERBACK.eyebrow)).trim() : ''
+  vm.formRingWords = form2 ? String(cv('ringText', TESTI_RING_PAPERBACK)).trim() : ''
   vm.formNote = cv('note', FORM_NOTE)
   // Layout 3's eyebrow, the frame's own copy, seeded and emptiable (QA, 2026-09-15).
   vm.formAvailable = cv('available', FORM_AVAILABLE)

@@ -131,7 +131,7 @@ pictures, to be re-measured.
 | 7 | `pricing` | `208:64122` | 1440 × 803 | `208:8896` | 768 × 860 | `208:12863` | 390 × 898 | **Indigo band `#3B308F`, a white wedge at its head**, a lighter indigo disc bottom-right, a yellow sparkle. Left: script `✦ pricing`, **`Personalised plans & pricing`** (white), the quote, `★★★★★ 32 reviews · 4.9`, two chips (`↻ Per event` cyan, `⚡ Custom brief` yellow). Right: **one tilted white plan card** (8/8 pink offset): a trophy doodle, `All-day · 8 — 12 hrs`, `The Wedding Set`, the blurb, `£1,200` `/event`, a yellow **`MOST BOOKED` ring seal**, a rule, four ticked features (cyan tick discs), a pink `Enquire about this set ↗` · *placeholder*: Lime's L2 *Featured plan* (a plan-picking chip row, heading, quote, avatars, the plan card) | done 2026-12-15 |
 | 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | done 2026-12-15 |
 | 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | done 2026-12-15 |
-| 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | |
+| 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | done 2026-12-16 |
 | 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | |
 | 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | |
 | — | — | — | — | — | — | — | — | **Session 13: the proofs** at layout 2 (*Session 13*, below) | |
@@ -1238,6 +1238,80 @@ chip (a new field, uncased, not drawn when emptied; the featured gig's date and 
 ledgered); **one `status` at both seats** (`In transit`, the card's with its `●` and every row's pill, reversing the 2026-10-14 call for
 Paperback's layout 2 alone; emptied drops both).
 
+#### Section 10 — the form (2026-12-16)
+
+**Verdict: an own tree, `PaperbackForm2`**, on `s.v1 && s.paperback`, dispatched in `EnquiryForm` after its hooks (`vals`, `msg`,
+`type`, `errs`, `sent`, `ctls`, `pid`) and the seam's derived values (`at` / `setAt`, `mailto`, `verdict`, `href`, `onSubmit`, `Pill`,
+`pillLink`, `cp`, `errKey` / `errText`), before Lime's `if (s.v1 && s.limeTree)` block, handed them as `g`. Nothing of Lime's layout-2
+*Price & form* block is drawn (its sticky card, its label-in-box inputs with `--ph: 1`, its stage photograph over the heading, its
+`note` under the button). A `PAPER2_STAGES` entry; the root is the stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context` at all three, two `use_figma` walks: the seal's paints and its 24 glyphs'
+radii and turns, image fills, effects, rotations, explicit modes, the columns' auto-layout and the absolute boxes at 1440; the screenshots).
+Corrections and additions to the planning row:
+- **The band** is pink (`sem/inactive/bg` `#F8158F`) at all three widths, **741 / 860.26 / 682.3** tall, the content's own: padded **49
+  above, 98 below, 49 a side / 25.63 above and below, 30.95 a side / 16 round**. **No wedge, and no neighbour read** (no `Icon` at
+  (0, −1)): the form meets the map's pink straight, and `vm.seamAbove` is not read, so `&above=` changes nothing here. **No explicit mode**
+  on any node of the three blocks.
+- **The yellow card** (`scheme/9/bg` `#FAED8F`): radius **68 / 40 / 32**, padded **49 / 33.53 / 28 top and bottom, 22 a side**, no keyline
+  and no drop. **At 1440 two columns, 24 apart**: the left filling (673.66), the right **546.34** wide, its card **at the column's foot**
+  (`counterAxisAlignItems: MAX`; the left column is 496 tall, the card's seat 452 at y 44). **At 768 and 390 one column**: the head, then
+  **40.73 / 33.6** under it the card's seat, at least **464.5 / 345.31** tall with the card centred in it (386.59 / 345 tall; the 768 seat's
+  39 a side is kept, it draws nothing wrong and leaves the tilt and the drop room).
+- **The head** (a column, **18 / 15.29 / 12.6** to the promises, the eyebrow row **12 / 10.16 / 8.4** over the heading):
+  - **the eyebrow row**, **8 / 6.81 / 6** apart: the pink sparkle (`PaperbackSparkle`'s shape, ink outline; **20 / 17.75 / 16**) and the
+    script **`book the act`** (Caveat Bold **30 / 25 / 21**, lh 1 / 1.018 / 1, ink; **its box alone turned −2°**, 128 / 108.48 / 90 wide).
+    The 390 run says weight 600, a leak: Bold at every width;
+  - **the heading `Let's make your night unforgettable`** (Bricolage ExtraBold **76 / 64 / 39**, lh **0.9 / 0.907 / 0.985**, −3.5 %), two
+    lines at 1440 and 768, three at 390 (`Let's make your` / `night` / `unforgettable`), no break typed and no full stop;
+  - **the promises**: **a row at 1440, 22 apart** (it wraps where they do not fit), **a column at 768 and 390, 6.81 / 6 apart**; each a
+    **22 / 18.74 / 15.38** cyan disc (`scheme/2/box3` `#A4F6F8`) in a **2 px ink keyline** with a `✓` (Inter in the frame: drawn), **10 /
+    8.48 / 7** before the line (Figtree SemiBold **15 / 13 / 11**, lh 1.3 / 1.272 / 1.359). The 768 second line is set at 12 / 1.378, a
+    leak: 13 / 1.272 as its siblings.
+- **The two photographs, at 1440 alone**: under the promises (18 apart), a grid **1.39fr 1fr**, 16 apart, each a **3 px ink keyline**
+  (padding on ink, the photograph inside) at radius **28**, **254** tall inside (**376.64** and **269.02** wide: about 3:2 and about
+  square). The left is shot-7, the right shot-4 (session 0's table). **768 and 390 draw neither.**
+- **The form card**, white, **turned 1.5°**, radius **28 / 24 / 20**, a **3 px ink keyline** (inset, the layout counting it), a hard **pink
+  offset 8 / 6.81 / 5.6** both ways, padded **28 / 23.77 / 19.6**, a column at **12 / 10.16 / 8.4**, **546 / 639.06 / 314** wide and at least
+  **452 / 386.59 / 345** tall:
+  - **the head row**, **12 / 10.16 / 8.4** apart, centred: the **avatar**, a circle **56 / 47.34 / 39** in a **3 px ink keyline** (the
+    form's `image`, the portrait); **the name** (Figtree Bold **16 / 14 / 12**, lh 1.2 / 1.167 / 1.2) over **the act type** (Figtree Bold
+    **12 / 10 / 10**, lh 1.2, at 75 %), **6 / 5.92 / 6** apart, filling; **the price column**, **101 / 85.8 / 72** wide, right-aligned,
+    **6 / 5.92 / 6** apart: **`£1,200`** (Bricolage ExtraBold **34 / 29 / 24**, lh 1 / 0.993 / 0.992, −3.5 %, one line) over **`from /
+    event`** (Figtree Bold **11 / 10 / 10**, lh 1.2, at 75 %, indented **38 / 29.59 / 15** in the column: right-aligned it reads the same).
+    The frame's act type is `DJ · Live band`; the page's is `DJ · Live act` (the copy map: one shared key, one seed);
+  - **the stars row**, **8 / 6.81 / 6** apart: **`★★★★★`** (Inter Regular **15 / 13 / 12**, tracked 1.8 / 1.52 / 1.44: drawn stars, **87 /
+    73.97 / 70** wide) and **`42 bookings`** (Figtree Bold **12 / 10 / 10**);
+  - **a 2 / 1.97 / 2 ink rule**;
+  - **three fields**, each **the label above the box** (Figtree Bold **12 / 10 / 10**, lh 1.2), **6 / 5.92 / 6** over **a white box** in a
+    **2 px ink keyline**, radius **16 / 14 / 12**, at least **46 / 39.45 / 34** tall, padded **14 / 11.83 / 9.8** a side, its **placeholder
+    drawn** (Figtree SemiBold **15 / 13 / 12**, `color/neutral/600` **`#6B6B6B`**, about .607 of the ink on white): `Event date` /
+    `dd / mm / yyyy`, `Event type` / **`Wedding…`** (the card seed's is `Wedding, party…`), `Your email` / `you@email.com`;
+  - **the submit**, a pink pill (`#F8158F`) the card's width, at least **46 / 39.45 / 38** tall, padded **20 / 16.96 / 14**, on a hard **ink
+    drop 0 / 4 / 3.95 / 4** straight down: **`Check availability`** (Figtree Bold **15 / 13 / 12**, white; the seed is `Check Availability`)
+    **10 / 8.48 / 7** before a white `↗︎` (Inter Bold: `PaperbackArrow2`). **No line under it** (the `note`, `No charge to enquire`).
+- **The ring seal, at 1440 alone**: a **130** box **turned 12°**, painted **under** the white card (the yellow card's first child: the card
+  covers its lower arc), its centre **9 in from the card seat's right and 34 above its top** (the frame places it on the yellow card; on the
+  seat it stays on the corner when the left column grows). A **pink `#F8158F` disc** (126.1, a 2 px ink ring), **white letters** (Figtree
+  Bold 11, their centres on r **52.65**, `FIVE-STAR HOSTS • REVIEWED •` once round from just above 9 o'clock, clockwise), a **white inner
+  disc** (65, a 2 px ink ring) and **a yellow `#FFD24A` star** (32.5 × 30.87, a 1.5 ink outline). Pricing's layout-2 seal recoloured: the
+  testimonials' layout-1 ring already holds the words (`TESTI_RING_PAPERBACK`, `Five-star hosts · Reviewed`).
+- **Effects**: the card's pink drop and the submit's ink drop, no blur. Turned: the script's box (−2°), the card (1.5°), the seal (12°).
+- **The seam's live state**: the boxes (`vals`, the date mask `at` / `setAt`), the errors (`errs`, the alert line `pid`, `role="alert"`,
+  each box's `aria-describedby` and its `.hv-field` ring on `--boxRing`), the submit (an `<a href="mailto:">` while the page has an Enquiry
+  address and the boxes pass, a `span` on the canvas and without an address), the sent panel (`sent`: `formSentTitle` / `formSentBody` /
+  `formAgain`). **No chip row**: `showTypes` is layout 1's (`s.v0`), the type is a text box and the mail's subject is a bare `Enquiry`, so
+  the brief's "each chip" stress does not apply here. **States the frame does not draw** (the error line, the sent panel, up to eight boxes):
+  the card and its seat take **minimum** heights, never the frame's fixed ones. **Not sticky** (Lime's card sticks at `s.stickTop`; the
+  frame's stands in the band).
+
+**The section call** (user, 2026-12-16, *Form (10)*, every recommendation): **the photographs are `photo` and one new key** (the Stage
+photo is the left picture, seeded shot-7, a new Paperback-only image field the right, seeded shot-4; both drawn at 1440 alone, probed, no
+`PHOTO_OFF` row; `defaultImage(…, 'photo')` reads the design); **the card's price, unit and bookings are the form's own fields** (`price`,
+`priceUnit`, `bookings`, as today, seeded with the frame's words; the stars drawn while `bookings` is filled; no tier read); **the seal's
+words are a form field** in the testimonials' `ringText` shape (seeded `Five-star hosts · Reviewed`, uncased; emptied, the words drop and
+the disc and star stay, pricing's layout-2 seal's rule); **the placeholders join at `--ph: 0.607`**, the frame's `#6B6B6B` on white.
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -1749,6 +1823,69 @@ transit`) on the map card's head and on every row's pill. What the next sections
   `cat=map&arch=1&theme=6` at its three widths alone. `npm run build`: PASS.
 
 
+### Settled in section 10 — the form
+
+Section call 10 (the user's, 2026-12-16, every answer as recommended): **two photographs** (`photo` the left, shot 7, and a new
+Paperback-only `photo2` the right, shot 4; drawn at 1440 alone, as the frames), **the card's price, unit and bookings line are the form's own
+fields** (not read off a package: the seeded packages mark none Featured and their unit is `/ event`), **a seal-ring field** (`ringText`, new,
+seeded `Five-star hosts · Reviewed`, the testimonials' disc's words; emptied, the seal stays bare) and **the hints join at `--ph: 0.607`**
+(the frame's `#6B6B6B` on white). What the next sections reuse:
+- **A tree after the seam's hooks**: `PaperbackForm2` is dispatched in `EnquiryForm` on `s.v1 && s.paperback`, after the layout-1 trees and
+  before Lime's layout-2 block, handed `{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }`. It draws no
+  chip row and no message box; `formNeedsMsg` is false at design 1, so `errKey` is always a row and the prompt line stands under its box.
+- **Per-design seeds** in `sectionVm` **and** `fieldSeed` (`FORM2_PAPERBACK`): `book the act` (`eyebrow`), the heading `Let's make your
+  night unforgettable` (`vm.title`, beside the calendar's layout-2 override) and `Check availability` (`cta`); the event-type box's
+  `Wedding…` hint (`FORM_FIELDS_CARD_PAPERBACK`, through `formFieldsSeed`, which the panel and `limits.mjs` call). An emptied button reads
+  `Book now` (`formBtnSeed`'s Paperback arm at design 1, the template's casing; section 1 left that seed to this section).
+- **The root is the stage, padded by nobody**: the published tab's surplus is the wrapper's (`vm.pad`, `PAPER2_STAGES` gains `form`); a root
+  that pads `s.surplus` itself takes it twice at 1920 (caught there: a 958 stage). The 1440 card column keeps 44 over its seat (`seatTop`,
+  the frame's 452 card in a 496 column), so a card taller than the head keeps the seal's room under the band's top.
+- **A type's seat and a card's foot, read off a turned card**: the rotated card's child *sizes* are bounding boxes but its child *offsets*
+  are exact. 768's 10 px labels set at 1.219 in 11.834 boxes (a type triple's third number, a negative margin), and 768's card is 386.59
+  tall with its rows running 1.33 past its padding (`padFoot`). 1440 and 390 needed neither.
+- **The heading's fit** is the ×1.13 rule (`form` joins its list in `sectionVm`), against the head column's width (673.66 / 639.06 / 314).
+- **Ink rings, live**: the boxes' `.hv-field` (`--boxRing`, `FOCUS_RING`'s ink), the submit's and *Write another*'s `.hv-focus` (`--hvRing`
+  ink on the root): `currentColor` would be their white type on the white card.
+- **The seal is an svg** (1440 alone): a pink r 63.05 disc in 2 px ink, `PaperbackRing` at R 49.05 and 11 (`rot` 0 lands on the frame's
+  glyphs, compared at 3x), a white r 32.5 disc and the star at the frame's *path* box (`PaperbackArt`'s viewBox pads the path 0.8 a side, so
+  its box is 1.0156 of the frame's). It is painted before the card, which covers its lower left, and seated by its centre 9 in from the
+  seat's right and 34 over its top.
+- **Fields**: `eyebrow` (*Script line*, new), `photo2` (*Second photo*, new) and `ringText` (*Seal ring text*, new, `stamp: 'fit'`), all
+  `in: { Paperback: [1], '*': [] }`; `note` leaves design 1 under Paperback (`{ Paperback: [2], '*': [1, 2] }`); `photo`'s and `fields`'
+  hints gained Paperback copy. `INLINE_OFF` gains `Paperback.1.form.ringText` and loses `Paperback.1.form.fields.placeholder` (the hint is
+  drawn in its box now). No `PHOTO_OFF` / `PHOTO_HEAD` row. Seeds: `SEEDS.Paperback.layouts[1].formPhotos` (`notes/photography.md`). Caps:
+  `notes/form.md`, *Paperback · layout 2*.
+- **Proofs (2026-12-16, uncommitted):** the harness reads 741.73 / 860.47 / 682.19 tall (the frames' 741, 860.26, 682.3; open call 13), the
+  three widths compared with the frames at 1:1 (the 1440 crops alike but for the act type; 768 and 390 within 0.3 of the frames' offsets,
+  read off the rotated card's child offsets and the head's own), the seal's glyphs on the frame's at 3x. The markup is the same with no
+  neighbour and with `&above=map:1`, `map:0`, `calendar:1`, `pricing:1`, `header:1` and `testimonials:1`, at three widths, canvas and live.
+  **Live** (`&today=2031-07-01`): no `<form>`; each box takes `.hv-field` and `--ph: 0.607`; an empty submit refuses with *Enter a valid email
+  address.* under the email box and focuses it (Enter on the refused pill the same), the line follows the typing and clears once the value
+  passes; a past date is refused under its own box; a valid form's pill is the mailto (`Enquiry`, the three lines); its click shows the sent
+  panel, and Enter on *Write another* brings the values back; Tab reads the three boxes and the pill; with the address emptied the pill is an
+  inert span. **Stressed** at three widths with every field at its cap at once (eight boxes, five promises, the name 47 and the act type 29;
+  1135.6 / 1170.2 / 1072.5 tall) and with every label, the heading, the script line, the promises, the price lines, the ring and the photos
+  emptied (697 / 623.5 / 466.9): no text crosses the card's edge, nothing scrolls sideways, no error. **The sent panel** at three widths, seeded
+  and with eight boxes: nothing crosses the card; the seeded card keeps its height (the card's minimum is the frame's, as the other own-tree
+  forms' `sentH`), and a card the boxes grew past it drops back to it (691 → 370 on the canvas), as theirs do. **A typed line break** in the
+  heading is kept (`pre-line`, the field's hint; it was dropped until the closing check). **The published tab** (the real app,
+  setup card 2): 1920 (a 1439.2 stage on a 240.4 surplus; it read a 958 stage while the root padded its own surplus as well, fixed), 1440,
+  768 and 390 at 741.3 / 741.7 / 860.5 / 682.2 tall, the seal at 1920 and 1440 alone; an empty submit refuses and focuses the email box, the
+  typed form's pill is the mailto; Tab rings the boxes and the pill in 2 px ink under `:focus-visible`; no request leaves the editor or the
+  tab but Google Fonts'; with the form deleted no link to `#form` stands; no error. **`limits.mjs form --themes=6 --designs=1 --upright`**,
+  then `--check` (0 failing) and `--seeds` (0 over), both re-run on the final tree. **`inline-probe --cat form`** at 1440 and 768: PASS, 15
+  slots hit a width, `ringText` off, 0 dead click, the unhit the seal's ring and the name and act type (layout 1's two as well); Retro, Lime,
+  Grunge, Editorial and Pop at layout 2 and Paperback at layouts 1, 3 and 4 PASS. **`photo-probe`** on the whole layout-2 page, filled,
+  `--blank` and `--drop`: PASS, 15 slots at 1440 and 13 at 768 (the two photographs at 1440 alone). **`focus-probe --prime --cat form`** at
+  1440 and 768: 21 controls, 0 failing, each label, the price lines, the bookings line, the button and the script line boxing their own copy
+  (the name column hugs its lines since: the act type's box was the column's 239), the ring the seal's disc; Lime's, Pop's and Retro's layout
+  2 at 1440 PASS. **`reach.mjs 6`** (11,388 renders) is section 9's run plus the four new probes (`eyebrow` and `ringText` at layout 2, the
+  ring at desktop alone; `cta` at layouts 2 and 3; `note` at layout 3), each as `in` reads; `ONLY=form.` on all ten (4,800 renders) moves
+  `eyebrow` and `ringText` under Paperback alone and drops `note` from layout 2 there alone. **The two-server digest** against `8a6b2df`, all
+  ten templates, 1,470 renders a side, every side run alone: canvas and live each differ at `cat=form&arch=1&theme=6` at its three widths
+  alone. `npm run build`: PASS.
+
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -1970,5 +2107,37 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 18. **A sold-out or past gig still wears `In transit`** at this layout: the tree reads neither the sold-out tick (layout 1's, whose panel
     tick shows at layout 1 alone) nor the gig's date against today (layout 3's Upcoming / Past pill); the frame draws `In transit` on
     every row and the seeded first gig is sold out by layout 1's rule. Drawing `Sold out` or `Past` in the pill is a call for the user.
+
+**Section 10 (the form)**: section call 10 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The act type is the page's `DJ · Live act`**, where the frame prints `DJ · Live band`: one `kicker` feeds every section that prints it
+   (layout 1's QA call, JP-228).
+2. **The script line is a new key, `eyebrow`** (*Script line*), not layout 3's `available`, which that layout prints as a pill; its cap is 39,
+   one line at 390 (measured upright: the line turns 2°).
+3. **No line under the button**: the frame draws none, so `note` leaves design 1 under Paperback (its copy stays in `c`).
+4. **The frame's words are this layout's seeds**: the heading, `Check availability` and the event-type box's `Wedding…` hint. A page that
+   moves the form from another layout keeps its typed copy; only absent keys read them.
+5. **Two import leaks are drawn as their siblings**: 768's second promise at 12 px (the others 13) and 390's script at weight 600 (Caveat Bold
+   at the other widths).
+6. **The 768 seat keeps the frame's 464.5** with the card centred in it (39 over and under), and 390's 345.31 the same.
+7. **The card is not sticky**: the frame's stands in the band. Layout 2's shared card (Lime's tree) sticks at desktop and 768; CLAUDE.md says
+   so beside the exception.
+8. **The promises' count is held at 5** (`limits.mjs` reads it open, 16: the 1440 row wraps and the narrow column grows); past three the 1440
+   row takes a second line and the yellow card grows. A promise is capped at 56, one line at 390, so long promises at 1440 each take a row.
+9. **The states no frame draws are ours**: the prompt line (Figtree Bold, ink, under its box); a refused box in 4 px of the band's pink (the
+   palette has no red); the sent panel (its title in the price's face and size, its lines in the boxes' type, *Write another* as the pink
+   pill), which replaces the boxes and the submit and keeps the head row, the stars and the rule; up to eight boxes. They grow the card from
+   its minimum height.
+10. **The submit takes the ink `.hv-focus` ring** where every other form submit takes the browser's own; CLAUDE.md's keyboard exceptions name
+    the form's boxes but not a submit (it is an `<a>`, a tab stop on every layout).
+11. **Every field at its cap at once** grows the card to 847 / 723 / 693 (the section 1135.6 / 1170.2 / 1072.5); the name at 47 beside a price
+    at 11 takes four lines at 390. Each cap is measured beside the others' seeds, the project's rule.
+12. **The seal and the photographs are drawn at 1440 alone** (the frames'): their hints say a tablet or phone shows neither. An emptied photo
+    keeps its keyline tile with the initials (`Photo`'s empty slot).
+13. **The 1440 section is 741.73 tall** where the frame is 741: the frame's own head column (a 136.8 heading, the promises and the 260 photo
+    row) overruns its card by 0.78, and the frame's numbers are kept. 768 reads 860.47 (860.26): the frame's promises box is 0.78 shorter
+    than its rows.
+14. **The mailto's subject is the bare `Enquiry`** (no chip row at this layout); the typed event type is a body line under its label.
+15. **The price, its unit and the bookings line are sample copy** (`£1,200`, `from / event`, `42 bookings`), never derived from the packages
+    or the reviews; the stars are drawn while the bookings line is filled, five always.
 
 ## Inherited and used

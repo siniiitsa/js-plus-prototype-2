@@ -39016,6 +39016,335 @@ function PaperbackForm({ s, g }) {
   )
 }
 
+// Paperback · layout 2 (plans/paperback/layout-2.md, section 10; frames 208:64457 · 208:9232 · 208:13169, 741 / 860.26 / 682.3 tall). A pink
+// band (no wedge: it meets the map straight, so `vm.seamAbove` is not read) holding one yellow card: the script `book the act` led by a pink
+// sparkle, the head, the ticked promises (a row at 1440, a column narrow) and, at 1440 alone, two keyline photographs (`photo`, `photo2`,
+// section call 10 (1)); then the white form card turned 1.5 degrees on a hard pink offset, beside the head at 1440 (at its column's foot) and
+// under it at 768 and 390. The card: the avatar, the name over the act type, the price over its unit (the form's own fields, call 10 (2)),
+// the drawn stars and `42 bookings`, an ink rule, each box's label over a white keyline box with its hint drawn (`--ph`, call 10 (4)), and
+// the pink submit. At 1440 a pink ring seal (`ringText`, call 10 (3)) hangs on the card's corner, under it. Every number is the frame's own,
+// in `cqw` of the stage (`u`); a card's padding is inside its keyline. `EnquiryForm` owns the live seam (the boxes, the errors, the sent
+// state, the mailto `Pill`), handed over in `g`: nothing here is a hook, and there is no <form>, ever (notes/form.md). No chip row (layout
+// 1's alone, `showTypes`), and not sticky (the frame's card stands in the band). The card and its seat take minimum heights, so the states
+// no frame draws (a prompt line, the sent panel, up to eight boxes) grow them.
+// `seat`: the card's seat's minimum height at 768 and 390, the card centred in it (the 768 frame's 39 a side kept); at 1440 the card stands at
+// the foot of the column, at least `seatTop` under its top (the frame's 452 card in a 496 column), so a card taller than the head keeps the
+// seal's room. `seal`: its box, and its centre's inset from the seat's right and above its top. A type triple's third number is the
+// line's seat where the frame's box is shorter than its line (768's 10px labels sit 11.834 boxes at 1.219). `padFoot`: 768's card is 386.59
+// tall with its rows running 1.33 past its padding, so its foot is that much shallower (the rows' offsets read off 208:9265, section 10).
+
+const PAPER2_FORM = {
+  desktop: {
+    fw: 1440, top: 49, foot: 98, side: 49, r: 68, padY: 49, padX: 49, colGap: 24, right: 546.34, seatTop: 44,
+    head: { gap: 18, inner: 12, spark: 20, sparkGap: 8, kick: [30, 1], h2: [76, 0.9], hw: 673.66 },
+    prom: { row: true, gap: 22, disc: 22, discGap: 10, tick: 12, text: [15, 1.3] },
+    photos: { gap: 16, h: 254, k: 3, r: 28, fr: [1.39, 1] },
+    card: {
+      seat: null, minH: 452, r: 28, k: 3, drop: 8, pad: 28, gap: 12,
+      top: { gap: 12, avatar: 56, ak: 3, nameGap: 6, name: [16, 1.2], role: [12, 1.2], priceW: 101, price: [34, 1], unit: [11, 1.2] },
+      stars: { gap: 8, size: 15, text: [12, 1.2] }, rule: 2,
+      field: { gap: 6, label: [12, 1.2], h: 46, r: 16, k: 2, px: 14, ph: 15 },
+      cta: { h: 46, pad: 20, gap: 10, size: 15, drop: 4 },
+    },
+    seal: { size: 130, dx: 9, dy: 34 },
+  },
+  tablet: {
+    fw: 768, top: 25.633, foot: 25.649, side: 30.94, r: 40, padY: 33.531, padX: 33.531, stack: 40.73,
+    head: { gap: 15.286, inner: 10.158, spark: 17.752, sparkGap: 6.805, kick: [25, 1.0256], h2: [64, 0.907], hw: 639.06 },  // the script's box is 25.641
+    prom: { row: false, gap: 6.805, disc: 18.738, discGap: 8.481, tick: 10, text: [13, 1.272] },
+    photos: null,
+    card: {
+      seat: 464.5, minH: 386.59, r: 24, k: 3, drop: 6.805, pad: 23.767, padFoot: 22.437, gap: 10.158,
+      top: { gap: 10.158, avatar: 47.338, ak: 3, nameGap: 5.917, name: [14, 1.167], role: [10, 1.219, 11.834], priceW: 85.799, price: [29, 0.993], unit: [10, 1.183] },
+      stars: { gap: 6.805, size: 13, text: [10, 1.219, 11.834] }, rule: 1.972,
+      field: { gap: 5.917, label: [10, 1.219, 11.834], h: 39.448, r: 14, k: 2, px: 11.834, ph: 13 },
+      cta: { h: 39.448, pad: 16.963, gap: 8.481, size: 13, drop: 3.945 },
+    },
+    seal: null,
+  },
+  mobile: {
+    fw: 390, top: 16, foot: 16, side: 16, r: 32, padY: 28, padX: 22, stack: 33.6,
+    head: { gap: 12.6, inner: 8.4, spark: 16, sparkGap: 6, kick: [21, 1], h2: [39, 0.985], hw: 314 },
+    prom: { row: false, gap: 6, disc: 15.375, discGap: 7, tick: 9, text: [11, 1.359] },
+    photos: null,
+    card: {
+      seat: 345.3125, minH: 345, r: 20, k: 3, drop: 5.6, pad: 19.6, gap: 8.4,
+      top: { gap: 8.4, avatar: 39, ak: 3, nameGap: 6, name: [12, 1.2], role: [10, 1.2], priceW: 72, price: [24, 0.992], unit: [10, 1.2] },
+      stars: { gap: 6, size: 12, text: [10, 1.2] }, rule: 2,
+      field: { gap: 6, label: [10, 1.2], h: 34, r: 12, k: 2, px: 9.8, ph: 12 },
+      cta: { h: 38, pad: 14, gap: 7, size: 12, drop: 4 },
+    },
+    seal: null,
+  },
+}
+// The frame's placeholder is `color/neutral/600` #6B6B6B on white, which is the ink (#0B0B0B) at this strength (section call 10 (4)):
+// `index.css`'s `--ph` and the canvas span draw the same.
+const PAPER2_FORM_PH = 0.607
+// The seal's ring (208:64460): 24 glyphs, Figtree Bold 11, their centres on r 52.65 of the 130 box, so the baseline on the hero vinyl's
+// 0.377 of the box; turned so the glyphs meet the frame's angles (read back in screen space, plans/paperback/layout-2.md, section 10).
+const FORM2_RING = { R: 49.05, size: 11, rot: 0 }  // rot 0: the seeded words land on the frame's glyphs (compared at 3x, 1440)
+function PaperbackForm2({ s, g }) {
+  const { at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const dev = paper2Dev(s)
+  const P = PAPER2_FORM[dev]
+  const H = P.head
+  const Pr = P.prom
+  const C = P.card
+  const T = C.top
+  const F = C.field
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const white = PAPER_WHITE
+  const pink = O[5].bg
+  const yellow = O[9].bg
+  const cyan = O[2].box3
+  const keyline = (k, c = ink) => `inset 0 0 0 ${u(k)} ${c}`
+  const disp = ([size, lh]) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, u(size)) })
+  const label = ([size, lh, seat], extra) => ({
+    fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh, ...(seat ? { marginBottom: u(seat - size * lh) } : null), ...extra,
+  })
+  const body = (size, lh, extra) => ({ fontFamily: s.body, fontWeight: 600, fontSize: u(size), lineHeight: lh, ...extra })
+
+  // The head: the sparkle and the script (its box alone turned -2°), the heading fitted to its widest word, the promises.
+  const eyebrow = !!s.formEyebrow && (
+    <div style={row(u(H.sparkGap), { minWidth: 0 })}>
+      <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(H.spark), height: u(H.spark) }} />
+      <span style={{
+        display: 'inline-block', minWidth: 0, transform: 'rotate(-2deg)', fontFamily: s.script, fontWeight: 700, fontSize: u(H.kick[0]),
+        lineHeight: H.kick[1], color: ink, overflowWrap: 'anywhere',
+      }}>{s.formEyebrow}</span>
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the heading field's hint says so of layout 2).
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, ...disp(H.h2), color: ink, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.hw)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  // A cyan disc in a 2px ink keyline round a drawn tick (the frame's `✓` is Inter, which Google's subset does not hold).
+  const tick = (
+    <span aria-hidden style={{
+      flex: 'none', boxSizing: 'border-box', width: u(Pr.disc), height: u(Pr.disc), borderRadius: '50%', background: cyan, boxShadow: keyline(2),
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+    }}>
+      <svg viewBox="0 0 12 12" fill="none" style={{ display: 'block', width: u(Pr.tick), height: u(Pr.tick), overflow: 'visible' }}>
+        <path d="M2.4 6.3L5 8.8L9.7 3.3" stroke={ink} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  )
+  const promises = s.formPromises.length > 0 && (
+    <div style={Pr.row
+      ? row(u(Pr.gap), { flexWrap: 'wrap', rowGap: u(Pr.gap / 2), alignItems: 'center' })
+      : col(u(Pr.gap), { alignItems: 'stretch' })}>
+      {s.formPromises.map((p, i) => (
+        <div key={i} style={row(u(Pr.discGap), { minWidth: 0, alignItems: 'center' })}>
+          {tick}
+          <span style={body(Pr.text[0], Pr.text[1], { color: ink, minWidth: 0, overflowWrap: 'anywhere' })}>{p}</span>
+        </div>
+      ))}
+    </div>
+  )
+  // The two photographs (1440 alone): an ink keyline as padding round each picture, 1.39fr and 1fr.
+  const Ph = P.photos
+  const photo = (slot, src) => (
+    <div style={{ boxSizing: 'border-box', minWidth: 0, padding: u(Ph.k), borderRadius: u(Ph.r), background: ink }}>
+      <div style={{ position: 'relative', height: u(Ph.h), borderRadius: u(Ph.r - Ph.k), overflow: 'hidden', background: white }}>
+        <Photo s={s} slot={slot} src={src ?? null} ink={ink} initialsSize={Math.round(44 * 0.82)} />
+      </div>
+    </div>
+  )
+  const photos = !!Ph && (
+    <div style={{ display: 'grid', gridTemplateColumns: Ph.fr.map((f) => `minmax(0, ${f}fr)`).join(' '), columnGap: u(Ph.gap) }}>
+      {photo('photo', s.formPhoto)}
+      {photo('photo2', s.formPhoto2)}
+    </div>
+  )
+  const head = (
+    <div style={col(u(H.gap), {
+      alignItems: 'stretch', minWidth: 0, ...(desk ? { flex: '1 1 0', justifyContent: 'center' } : null),
+    })}>
+      {(eyebrow || h2) && <div style={col(u(H.inner), { alignItems: 'stretch', minWidth: 0 })}>{eyebrow}{h2}</div>}
+      {promises}
+      {photos}
+    </div>
+  )
+
+  // The card's head row: the avatar (an ink keyline as padding), the name over the act type, the price over its unit (right-aligned in a
+  // column at least the frame's width, which a long price may widen to half the row).
+  const nameLine = String(s.brand || '').trim()
+  const roleLine = String(s.kicker || '').trim()
+  const top = (
+    <div style={row(u(T.gap), { minWidth: 0, alignItems: 'center' })}>
+      <span style={{
+        flex: 'none', boxSizing: 'border-box', width: u(T.avatar), height: u(T.avatar), padding: u(T.ak), borderRadius: '50%', background: ink,
+      }}>
+        <span style={{ display: 'block', width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden', background: white }}>
+          <Photo s={s} ink={ink} initialsSize={Math.round(T.avatar * 0.36 * (desk ? 0.82 : 1))} />
+        </span>
+      </span>
+      {/* Set left and hugging their words, so the panel's focus box is the line's, not the column's. */}
+      <span style={col(u(T.nameGap), { flex: '1 1 0', minWidth: 0, color: ink, alignItems: 'flex-start' })}>
+        {nameLine && <span style={label(T.name, { maxWidth: '100%', overflowWrap: 'anywhere' })}>{nameLine}</span>}
+        {roleLine && <span style={label(T.role, { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere' })}>{roleLine}</span>}
+      </span>
+      {(!!s.formPrice || !!s.formPriceUnit) && (
+        <span style={col(u(T.nameGap), { flex: '0 1 auto', minWidth: u(T.priceW), maxWidth: '50%', alignItems: 'flex-end', textAlign: 'right', color: ink })}>
+          {!!s.formPrice && <span style={{ ...disp(T.price), maxWidth: '100%', overflowWrap: 'anywhere' }}>{s.formPrice}</span>}
+          {!!s.formPriceUnit && <span style={label(T.unit, { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere' })}>{s.formPriceUnit}</span>}
+        </span>
+      )}
+    </div>
+  )
+  // Five drawn stars (no loaded face holds `★`; the frame's run is Inter tracked +12 %, 1.16em an advance) while the line is filled.
+  const St = C.stars
+  const stars = !!s.formBookings && (
+    <div style={row(u(St.gap), { minWidth: 0, color: ink })}>
+      <span aria-hidden style={row('0px', { flex: 'none', fontSize: u(St.size), height: '1em' })}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span key={i} style={{ display: 'block', flex: 'none', width: '1.165em', height: '1em' }}>
+            <svg viewBox="0 0 24 24" style={{ display: 'block', width: '0.92em', height: '0.92em', marginTop: '0.04em', overflow: 'visible' }}>
+              <path d="M12 1.6l3.1 6.4 7 1-5.1 4.9 1.2 7L12 17.6l-6.2 3.3 1.2-7L1.9 9l7-1z" fill={ink} />
+            </svg>
+          </span>
+        ))}
+      </span>
+      <span style={label(St.text, { minWidth: 0, overflowWrap: 'anywhere' })}>{s.formBookings}</span>
+    </div>
+  )
+  const rule = <span aria-hidden style={{ display: 'block', height: u(C.rule), background: ink }} />
+
+  // One box: white in a 2px ink keyline (an inset shadow, the padding inside it), Figtree SemiBold, the hint at `PAPER2_FORM_PH`. A refused
+  // box changes colour and weight at once (no palette has a red): 4px of the band's pink.
+  const box = (bad, extra) => ({
+    boxSizing: 'border-box', width: '100%', margin: 0, height: u(F.h), padding: `0 ${u(F.k + F.px)}`, border: 'none', outline: 'none',
+    borderRadius: u(F.r), background: white, color: ink, boxShadow: keyline(bad ? 4 : F.k, bad ? pink : ink),
+    ...body(F.ph, 'normal'), ...extra,
+  })
+  const hint = (t) => (
+    <span style={{ opacity: PAPER2_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
+  )
+  // The prompt line, under the box `errKey` names (layout 1's rule, QA 2026-12-04: the reason beside the box that takes the focus).
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={label(F.label.slice(0, 2), { color: ink, padding: `0 ${u(F.k + F.px)}`, overflowWrap: 'break-word' })}>{errText}</span>
+  )
+  const field = (f, i) => {
+    const bad = !!(errs && errs.f[i])
+    return (
+      <div key={i} style={col(u(F.gap), { alignItems: 'stretch', minWidth: 0 })}>
+        {!!f.label && <span style={label(F.label, { color: ink, overflowWrap: 'anywhere' })}>{f.label}</span>}
+        {s.live ? (
+          <input
+            {...cp(i)}
+            value={at(i)} placeholder={f.placeholder} aria-label={f.label || f.placeholder}
+            onChange={(e) => setAt(i, e.target.value)}
+            type={f.kind === 'email' ? 'email' : 'text'}
+            inputMode={f.kind === 'number' || f.kind === 'date' ? 'numeric' : undefined}
+            aria-invalid={bad || undefined}
+            style={{ ...box(bad), '--ph': PAPER2_FORM_PH }}
+          />
+        ) : (
+          <span style={box(bad, { display: 'flex', alignItems: 'center' })}>{hint(f.placeholder)}</span>
+        )}
+        {errLine(i)}
+      </div>
+    )
+  }
+  const Ct = C.cta
+  const pill = (extra) => ({
+    ...row(u(Ct.gap), { justifyContent: 'center' }), boxSizing: 'border-box', width: '100%', minHeight: u(Ct.h), padding: `${u(4)} ${u(Ct.pad)}`,
+    borderRadius: '999px', background: pink, color: white, boxShadow: paperOffset(0, u(Ct.drop), ink), textDecoration: 'none', textAlign: 'center',
+    fontFamily: s.label, fontWeight: 700, fontSize: u(Ct.size), lineHeight: 1.2, overflowWrap: 'anywhere', ...extra,
+  })
+  const submit = (
+    <Pill {...pillLink} onClick={onSubmit} className={s.live ? 'hv-focus' : undefined} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
+      <span style={{ minWidth: 0 }}>{s.formCta}</span>
+      <PaperbackArrow2 color={white} />
+    </Pill>
+  )
+  // The confirmation: the card's form half alone changes (the head row, the stars and the rule stand). No frame draws it: the title is the
+  // price's face and size, the lines the boxes' (Retro's same invention). `sent` is only ever set under s.live.
+  const sentPanel = (
+    <div style={col(u(C.gap), { alignItems: 'flex-start', color: ink })}>
+      <h3 style={{ margin: 0, ...disp(T.price), overflowWrap: 'anywhere' }}>{s.formSentTitle}</h3>
+      <p style={{ margin: 0, ...body(F.ph, 1.4) }}>{s.formSentBody}</p>
+      {/* Plain text, Retro's reason: the fallback for a browser that opened nothing. */}
+      <span style={label([F.ph, 1.4], { overflowWrap: 'anywhere' })}>{s.formEmail}</span>
+      <span {...pressable(s.formAgain, () => setSent(false))} style={pill({ cursor: 'pointer', width: 'auto' })}>
+        <span style={{ minWidth: 0 }}>{s.formAgain}</span>
+        <PaperbackArrow2 color={white} />
+      </span>
+    </div>
+  )
+  const card = (
+    <div style={col(u(C.gap), {
+      position: 'relative', boxSizing: 'border-box', width: '100%', minWidth: 0, minHeight: u(C.minH), borderRadius: u(C.r),
+      padding: `${u(C.k + C.pad)} ${u(C.k + C.pad)} ${u(C.k + (C.padFoot ?? C.pad))}`,
+      background: white, color: ink, transform: 'rotate(1.5deg)', boxShadow: `${keyline(C.k)}, ${paperOffset(u(C.drop), u(C.drop), pink)}`,
+      alignItems: 'stretch',
+    })}>
+      {top}
+      {stars}
+      {rule}
+      {sent ? sentPanel : (
+        <>
+          {s.formFields.map(field)}
+          {submit}
+        </>
+      )}
+    </div>
+  )
+  // The seal (1440 alone): a pink disc in a 2px ink ring, the words in white, a white inner disc and the yellow star, turned 12°, painted before
+  // the card so the card covers its lower arc, and seated on the card's corner. Emptied words leave the disc and the star (call 10 (3)).
+  const S = P.seal
+  const seal = !!S && (
+    <svg viewBox="0 0 130 130" aria-hidden style={{
+      position: 'absolute', pointerEvents: 'none', overflow: 'visible', width: u(S.size), height: u(S.size),
+      left: `calc(100% - ${u(S.dx + S.size / 2)})`, top: u(-S.dy - S.size / 2), transform: 'rotate(12deg)',
+    }}>
+      <circle cx="65" cy="65" r="63.05" fill={pink} stroke={ink} strokeWidth="2" />
+      {!!s.formRingWords && (
+        <PaperbackRing cx={65} cy={65} R={FORM2_RING.R} size={FORM2_RING.size} color={white} face={s.label} words={s.formRingWords} rot={FORM2_RING.rot} over={0} />
+      )}
+      <circle cx="65" cy="65" r="32.5" fill={white} stroke={ink} strokeWidth="2" />
+      {/* The frame's 32.5 x 30.87 is the path's own box; the art's viewBox pads it 0.8 a side, so the box is 1.0156 of the art's. */}
+      <PaperbackArt name="star" x={47.94} y={47.25} width={34.13} height={32.5} />
+    </svg>
+  )
+  const seat = (
+    <div style={{
+      position: 'relative', minWidth: 0, display: 'flex', alignItems: 'center',
+      ...(C.seat != null ? { minHeight: u(C.seat) } : null),
+    }}>
+      {seal}
+      {card}
+    </div>
+  )
+
+  return (
+    // The root is the stage: the published tab's surplus is the wrapper's (`vm.pad`, PAPER2_STAGES). `--hvRing` rings the submit and the sent
+    // panel's Write another in ink (`.hv-focus`), where `currentColor` would be their white type on the white card.
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink, ...(s.live && { '--hvRing': ink }) }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}` }}>
+        <div style={{
+          boxSizing: 'border-box', borderRadius: u(P.r), background: yellow, padding: `${u(P.padY)} ${u(P.padX)}`, ...WRAP_LONG,
+          ...(desk ? row(u(P.colGap), { alignItems: 'stretch' }) : col(u(P.stack), { alignItems: 'stretch' })),
+        }}>
+          {head}
+          {desk ? (
+            <div style={{
+              flex: 'none', boxSizing: 'border-box', width: u(P.right), minWidth: 0, paddingTop: u(P.seatTop), display: 'flex', flexDirection: 'column',
+              justifyContent: 'flex-end',
+            }}>{seat}</div>
+          ) : seat}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Headliner's layout-1 form (plans/headliner/layout-1.md, section 9; frames 1:5385 · 1:16159 · 1:17207, 714.05 / 1066.11 / 1309.13 tall): one flat square card, 48.96 / 26.11 / 24 in
 // from the edges of the cream page and nothing centred in a taller box (96 / 76.99 / 58 round it), a maroon context panel and a sand form half side by side at 1440 (447.344 | the
 // rest) and stacked at 768 and 390. No radius, no shadow, no bubble and no wave field. The panel: a 52 square avatar beside the name and the role, the head in Anton (64 / 48 / 38,
@@ -39777,6 +40106,10 @@ function EnquiryForm({ s }) {
   }
   if (s.v0 && s.limeTree && s.lattice) {
     return <LatticeForm s={s} g={{ at, setAt, msg, setMessage, ti, setType, showTypes, errs, errKey, errText, msgBad, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+  }
+  // Paperback's layout 2 (plans/paperback/layout-2.md, section 10), the same seam in its own picture; no chip row and no message box.
+  if (s.v1 && s.paperback) {
+    return <PaperbackForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
 
   // Lime — the split frames 964:58596 / 986:39885 / 986:39897, as a block

@@ -36,6 +36,12 @@ another `notes/` file.
   field key for them: the header's are `image` (the scene) and `avatar`
   (the artist), and the enquiry form's are the other way up — its `image` **is** the artist,
   which layout 1 draws as a 48px circle, so layout 2's stage shot is a third key, `photo`.
+  **Paperback's layout 2 adds a fourth, `photo2`** (plans/paperback/layout-2.md, section 10, user call 2026-12-16): its card draws two
+  keyline pictures under the promises at 1440 alone, `photo` the left (shot 7) and `photo2` the right (shot 4). Both are seeded per
+  design, `SEEDS.Paperback.layouts[1].formPhotos` in `photos.js` (never `data.js`), read by `defaultImage(cat, theme, key, design)`'s
+  photo arm, which takes `photo2` and falls back to the template's own `photo` seed for `photo` alone; `sectionVm` passes the design for
+  both (`vm.formPhoto`, `vm.formPhoto2`). `photo2` is a Paperback-only field (`in: { Paperback: [1], '*': [] }`); no `PHOTO_OFF` row, since
+  `photo-probe` counts a slot drawn at one width.
   `Photo` also takes `ink`, the initials placeholder's colour, defaulting to `s.muted`: `muted`
   and `soft` are rgba of the **page's** text colour, so a section standing on its own sheet has
   to pass a pair that reads there (`Pager`'s `idle` precedent — additive, every earlier caller

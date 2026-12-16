@@ -590,8 +590,10 @@ const SEEDS = {
     // frame's four thumbnails.
     // The gallery (section 6): the large photo is the viewer's picture and the four tiles shots 1 to 4, the frame's; shots 6 and 7 make the
     // section's seven (shot 5 is the media fan's fifth cover).
+    // The form (section 10): its two photographs under the promises, shot 7 left and shot 4 right (`formPhotos`, read by `defaultImage`).
     layouts: { 1: {
       header: paperbackShot2, bio: paperbackShot2, form: paperbackHero, video: paperbackBio,
+      formPhotos: { photo: paperbackShot7, photo2: paperbackShot4 },
       gallery: [paperbackViewer, paperbackShot1, paperbackShot2, paperbackShot3, paperbackShot4, paperbackShot6, paperbackShot7],
       avatars: { video: paperbackAvatar },
       rowArt: { media: [paperbackShot1, paperbackBio, paperbackHero, paperbackViewer, paperbackShot5],
@@ -682,7 +684,11 @@ export const defaultImage = (cat, themeName, key = 'image', design) => {
   if (!seed) return undefined
   // Another section's avatar is a layout's own (`layouts[design].avatars[cat]`: Paperback's layout-2 video, section 4).
   if (key === 'avatar') return cat === 'header' ? (seed.avatars?.[design] ?? seed.avatar) : seed.layouts?.[design]?.avatars?.[cat]
-  if (key === 'photo') return cat === 'form' ? seed.photo : undefined
+  // The form's photographs: a layout's own (`layouts[design].formPhotos`: Paperback's layout 2 draws two, `photo` and `photo2`), else the
+  // template's one stage photo, which no layout's `photo2` falls back to.
+  if (key === 'photo' || key === 'photo2') {
+    return cat === 'form' ? (seed.layouts?.[design]?.formPhotos?.[key] ?? (key === 'photo' ? seed.photo : undefined)) : undefined
+  }
   // A layout's row wins over the template's (`layouts[design][cat]`); a list row there is `defaultImages`', not this.
   const l = seed.layouts?.[design]?.[cat]
   const v = l !== undefined && !Array.isArray(l) ? l : seed.photos[cat]

@@ -182,6 +182,12 @@ const PROBES = [
   { name: 'map.routeCta', cats: ['map'], param: 'cj', value: { routeCta: Z } },
   // Paperback's layout-2 travel card tag (plans/paperback/layout-2.md, section 9).
   { name: 'map.chipLabel', cats: ['map'], param: 'cj', value: { chipLabel: Z } },
+  // Paperback's layout-2 form (plans/paperback/layout-2.md, section 10): its script line and seal ring (new), and the button and the
+  // line under it, whose layout-2 reach moved under Paperback.
+  { name: 'form.eyebrow', cats: ['form'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'form.ringText', cats: ['form'], param: 'cj', value: { ringText: Z } },
+  { name: 'form.cta', cats: ['form'], param: 'cj', value: { cta: Z } },
+  { name: 'form.note', cats: ['form'], param: 'cj', value: { note: Z } },
   // JP-098: the gallery's 768 head row, read at tablet alone — so layout 2
   // moves in 2 of its 6 renders (tablet, canvas and live), by design. JP-120
   // (gallery) widened it to layout 1's credit line, at every width.
