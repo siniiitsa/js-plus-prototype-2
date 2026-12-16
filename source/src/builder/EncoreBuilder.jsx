@@ -55,7 +55,7 @@ import {
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
+  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_PAPERBACK,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, PRICING2_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials'])
+const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -735,7 +735,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // (208:36656 · 208:40519 · 208:42631) in section 10 and the footer (208:36681 · 208:40544 · 208:42651) in section 11.
   // Paperback's layout-2 sections (208:63530 · 208:8360 · 208:12408; plans/paperback/layout-2.md) are stages of their own
   // (`Paperback<Cat>2`), layout 1's shape: the frames' insets in cqw, so the root pads only the published tab's surplus. A section
-  // joins `PAPER2_STAGES` in the session that draws it.
+  // joins `PAPER2_STAGES` in the session that draws it; the footer's design 1 (*Statement*) joined in section 12.
   if (d === 1 && T.name === 'Paperback' && PAPER2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
@@ -3038,7 +3038,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // column is built round, and it does not fall out of the measure alone in a
   // display face narrower than the frame's. Kept in step with FIELDS.footer's
   // own default, and rendered `pre-wrap` so an edited statement can break too.
-  vm.footerStatement = cased(cv('statement', T.name === 'Headliner' ? FOOTER_STATEMENT_HEADLINER : T.name === 'Backline' ? FOOTER_STATEMENT_BACKLINE : FOOTER_STATEMENT))
+  // Paperback's layout-2 footer, *Statement* (design 1; plans/paperback/layout-2.md, section 12), types no break (FOOTER2_PAPERBACK; fieldSeed mirrors it).
+  const foot2 = T.name === 'Paperback' && cat === 'footer' && d === 1
+  vm.footerStatement = cased(cv('statement', T.name === 'Headliner' ? FOOTER_STATEMENT_HEADLINER : T.name === 'Backline' ? FOOTER_STATEMENT_BACKLINE
+    : foot2 ? FOOTER2_PAPERBACK.statement : FOOTER_STATEMENT))
   // The statement's widest word in the display face's ems × `faceK`
   // (`navFace`'s table) — `wordEms`' rule, for a third hand-scaled Bold that is
   // not `vm.title`: Editorial's footer fits the frame's 57.84 to it rather than
@@ -3059,6 +3062,17 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // size): ordinary words need 1.12 or less, a run of `W` 1.02 beyond that, `m` 1.01 and `M` 1.05, so 1.18 keeps every one on a single line.
   if (T.name === 'Paperback') {
     vm.footerWordEms = +(1.18 * Math.max(0, ...String(vm.brand || '').split(/\s+/).filter(Boolean).map((w) => bricolageEms(w) - 0.035 * [...w].length))).toFixed(3)
+  }
+  // Its design 1 (section 12) sets the statement large and the name small, each wrapping between words in its own measure and fitted to its
+  // widest word, times 1.18, layout 1's footer's factor (the table is read at 1000 px; see `vm.titleWordEms`): the layout-2 heads' 1.13 broke a
+  // cap-length run of `M` onto a second line at all three widths and of `W` at 768 and 390. The clamp's `…` is counted as Bricolage sets it.
+  if (foot2) {
+    const ems = (t) => +(1.18 * Math.max(0, ...String(t || '').split(/\s+/).filter(Boolean)
+      .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
+    vm.footerWordEms = ems(vm.footerStatement)
+    vm.footerNameEms = ems(vm.brand)
+    // The seal's words (section call 12), in capitals by the svg; emptied, the disc and the vinyl stay, bare.
+    vm.footerRingWords = String(cv('ringText', BADGE_PAPERBACK)).trim()
   }
   // Backline's layout-1 footer sets the artist's name in TT2020, which is monospaced, so the widest word is a character count (`ttEms`). The
   // template's dot is a run of its own that stays with the last word (BacklineFooter), so the last word is measured with it.
@@ -3120,9 +3134,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // passthrough on the `title` themes. Casing it here would upper-case the
   // footer's pill on Pop — a picture that moved, on a change that was
   // only meant to hand the artist a field for a default they already had.
-  vm.footerCta = cv('cta', footerCtaSeed(T.name))
+  vm.footerCta = cv('cta', foot2 ? FOOTER2_PAPERBACK.cta : footerCtaSeed(T.name))
   // Midcentury's frames type the credit as Paperback's do (user call, section 11).
-  vm.footerCredit = T.name === 'Paperback' || T.name === 'Midcentury' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
+  // Paperback's layout-2 footer types the shared credit, capital P and all (section call 12).
+  vm.footerCredit = (T.name === 'Paperback' && !foot2) || T.name === 'Midcentury' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
   // Backline's layout-1 footer (JP-189, JP-190) and Headliner's (JP-210, JP-211): the column heads, the Social column and the guest
   // list, which are uncased and the two blocks' alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
   // Midcentury's (section 11) joined them with its own heads, hint and button (`footHeadsSeed`, `guestSeed`) and a third column, the region.

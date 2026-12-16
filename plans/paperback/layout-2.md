@@ -133,7 +133,7 @@ pictures, to be re-measured.
 | 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | done 2026-12-15 |
 | 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | done 2026-12-16 |
 | 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | done 2026-12-16 |
-| 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | |
+| 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | done 2026-12-16 |
 | — | — | — | — | — | — | — | — | **Session 13: the proofs** at layout 2 (*Session 13*, below) | |
 | — | — | — | — | — | — | — | — | **The sweep** | |
 
@@ -1404,6 +1404,72 @@ under the first keystroke typed into it; open call 11.4); **the marks keep the `
 layout alone (`S&T`, shrunk to the disc where three letters are too wide); **every review is a tile** (Lime's rule in the frame's dress: the
 tiles share the card's height down to a floor at 1440 and 768, the card growing past it, and the 390 row wraps).
 
+#### Section 12 — the footer (2026-12-16)
+
+**Verdict: an own tree, `PaperbackFooter2`**, on `s.v1 && s.paperback` (footer design 1, *Statement*, which setup card 2 alone gives: call
+3 A), dispatched at `Footer`'s head beside `PaperbackFooter` (the footer owns no hook, and this design holds no state: no guest list). Today
+design 1 is **not** layout 1's `PaperbackFooter`, as the planning row says, but Lime's shared `s.limeTree` tree in Paperback's tokens (the
+dispatch reads `s.v0`): the placeholder. A `PAPER2_STAGES` entry; the root is the stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context` at all three with their screenshots; the four 1440 assets: the wave, the
+seal's disc, its inner disc and its vinyl). Corrections and additions to the planning row:
+- **The band** is indigo (`scheme/3/bg` `#3B308F`, Scheme 3) at all three widths, **504 / 781 / 700** tall, the content's own: padded
+  **56 / 56 / 49.48** above and **56.03 / 55.96 / 48.98** below, **49 / 49 / 43.1** a side (the 390 frame is a scaled import: its rules
+  are 1.761, its sides 43.094 and 43.134), the main block **20 / 18 / 13.54** over the small print. **No wedge and no neighbour read**
+  (no `Icon` at (0, −1)): it meets the testimonials' yellow straight, so `vm.seamAbove` is not read and `&above=` changes nothing. **The
+  seat is 3 on every row of `SCHEMES_OF.Paperback`**, so `&page=1` and no page draw the same band.
+- **The wave** (`208:64644` · `208:9356` · `208:13290`): `#FFD24A` under an 18 % `Icon`, one path a width (three crests), **64.2 / 99.5 /
+  89.17** tall at the band's foot: already `PaperbackFooterWave` (`paperbackArt.jsx`, session 0), the frames' own paths. It paints under the
+  small print, which stands on it. Past 1440 it stretches with the band (the wedges' rule: the full width, `preserveAspectRatio="none"`).
+- **The main block**, **at least 339.59 / 621.64 / 565.28** tall (the narrow frames stand mostly empty under the pill, where the wave rises):
+  - **1440: two columns, 56 apart, either side of a 2 px white vertical rule** (the block's height): the left **736.81** (space-between: the
+    top row at its head, the statement at its foot), the right **491.19** (the links and the pill, **26** apart, centred down the block).
+  - **768 and 390: one column, 21.6 / 15.67 apart**: the top row, the statement, **a 2 / 1.761 white rule** across the column, the links,
+    the pill.
+- **The top row**, space-between, top-aligned:
+  - **the wordmark**: the name in Bricolage ExtraBold **28 / 25 / 18** (lh **1 / 1.008 / 1.013**, −3.5 %), white, one line, then **12 /
+    10.8 / 7.84** after it **a 120 / 108 / 78.37 × 2 (1.761) white rule at 60 %**, centred on the name's line. The seed is one line; a
+    longer name wraps between words in the room the seal leaves (the seal stands **112 / 100.8 / 74** tall, so three lines and more fit
+    beside it before the row grows), fitted to its widest word. The rule holds its width;
+  - **the seal**, **112 / 100.797 / 73.962** square, **turned 10°** (CSS, clockwise): a white disc (r **54.32** of the 112 box, a **1.75**
+    ink ring), the words **`NOW BOOKING • WEDDINGS • CLUBS •`** (26 glyphs, Figtree Bold **10 / 9 / 6**, ink `#0B0B0B`, Scheme 5's `text2`)
+    round it from 9 o'clock clockwise, a white inner disc (r **28**, 1.75 ink ring) and **the header's `vinylMini`** in the middle **29.12**
+    (37 % in: the vinyl's own paths at 0.7467, its highlight's stroke 1 where the art's scales to 1.12). The glyph centres stand at **0.403 /
+    0.41** of the box (768 / 390), so the baseline at **0.377**, `PaperbackRing`'s and `FORM2_RING`'s ratio (**R 42.26** of 112); the 390
+    glyphs are 9.09 in the 112 box, not 10 (the import's rounding: its own size). The ring's turn is read off the frame's render at the
+    build (JP-226's recipe). These are the header `badgeText`'s layout-1 seed words (`BADGE_PAPERBACK`), **a field no footer has**.
+- **The statement `Let's make your night unforgettable.`** (`Heading 3`): Bricolage ExtraBold **60 / 54 / 39**, lh **0.98 / 0.98 / 0.982**,
+  −3.5 %, white, in a measure of **690 / 621 / 303.77** (the column less a right pad of 46.81 / 49 / 0): **two lines at 1440 and 768**
+  (`Let's make your night` / `unforgettable.`) and **three at 390** (`Let's make your` / `night` / `unforgettable.`). **No break is typed
+  and the line ends in a full stop**, where the shared seed `FOOTER_STATEMENT` types one after `make` (Lime's frames): with it the 1440
+  measure sets three lines. `statement` is **not read at Paperback today** (`in: { Paperback: [] }`).
+- **The links**, two columns read **down** (`About`, `Top Tracks`, `Media`, `Repertoire` / `Shows/coverage`, `Pricing`, `Enquiries`,
+  `Reviews`): **`vm.footerCols`, the halved list, in the seed's own order** (the DOM is the grid's row-major order; the page reads the
+  columns). Figtree Bold **16 / 14 / 11**, lh normal, white, the columns **64 / 57.6 / 41.74** apart and as wide as their words, rows
+  **19 / 18 / 13.21** on a **18 / 16.2 / 11.71** gap. `Shows/coverage` is the nav's word; Paperback's footer seed says `Shows` (JP-228, QA's
+  settled label), which stays (the copy map).
+- **The pill**: pink `#F8158F`, at least **46 / 41.375 / 33.46** tall, padded **20 / 18 / 13.03**, a hard **ink drop 4 / 4 / 3.52** straight
+  down, **`Book now`** (Figtree Bold **15 / 13 / 11**, white) **10 / 9 / 6.52** before a white `↗︎` (`PaperbackArrow2`): `PaperbackPill2` on
+  `vm.bookTo`. **Always drawn** (this footer has no guest list), dropped when emptied. The seed is `Book Now` (the shared one): a design-1
+  seed, the frame's case (section 11's).
+- **The small print**: a **2 / 2 / 1.761 white rule** across the column, **16 / 14.4 / 10.39** over a row, space-between: **`© 2026 Kai
+  Mercer`** (`copyrightOf`, Figtree Bold **12 / 11 / 8**, lh 1.2 / 1.178 / 1.321, white) and **`A JustPay Product`** (Figtree Bold **12 / 11 /
+  9**, lh 1.2 / 1.178 / 1.174, **at 80 %**; the 390 frame sets the credit a size over the copyright). Capital P: **the shared
+  `FOOTER_CREDIT`**, where Paperback's layout 1 prints `A JustPay product` (JP-228).
+- **Effects**: the pill's ink drop alone, no blur. Turned: the seal (10°); nothing else.
+- **Not drawn here, read at design 1 today**: nothing of the guest list reaches design 1 (`guestHeading` / `guestEmailLabel` /
+  `guestPlaceholder` / `guestButton` and `image` are Paperback `[0]`), and `showBadge`, `statement` and the ring's words must join design 1.
+  `vm.footerGuest` / `vm.footMailto` are built for Paperback at every design: design 1 reads neither.
+- **The live seam**: the links and the pill are links only live (`extLink` for a web address, `navHref` for a section, `vm.bookTo` for the
+  pill); on the canvas, `<a>`s with no `href`. No other control.
+
+**The section call** (user, 2026-12-16, *Footer (12)*, every recommendation): **the seal's words are a new footer field, `ringText`**
+(*Seal ring text*, the testimonials' and the form's shape), Paperback `[1]` alone, seeded `Now booking · Weddings · Clubs`
+(`BADGE_PAPERBACK`), the footer's `showBadge` its Show / Hide (joining design 1), emptied leaving the disc and the vinyl bare; **both seeds
+are the frame's** at this design alone: the statement without the break (`sectionVm` and `fieldSeed` alike) and the credit `A JustPay
+Product` (layout 1 keeps `A JustPay product`); **the wave stretches** into the published surplus to the page's edges (the wedges' rule), no
+field; **the guest list stays hidden here** by `in` (its content kept, back with *Guest list*), the pill always drawn, dropped when emptied.
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -2046,6 +2112,65 @@ Section call 11 (the user's, 2026-12-16, every answer as recommended): **the fra
   sentinel changes no other render; the form's seal keeps its markup, and its fills, which the digest does not read, are the same three
   expressions, `s.onScheme[5].bg`, `PB2_INK` and `PAPER_WHITE`, read in the diff). `npm run build`: PASS.
 
+### Settled in section 12 — the footer
+
+Section call 12 (the user's, 2026-12-16, every answer as recommended): **the seal's words are a new footer field, `ringText`**, **both
+seeds are the frame's** at this design, **the wave stretches** to the page's edges, and **the guest list stays hidden here** by `in`.
+What the next unit reuses (`notes/footer.md`, *Paperback · layout 2 · Statement*):
+- **The footer's second design draws**: `PaperbackFooter2` at `Footer`'s head on `s.limeTree && s.paperback && s.v1`, ahead of
+  `PaperbackFooter`'s `s.v0` line; hookless (`Footer` owns none). The placeholder (Lime's shared tree in Paperback's tokens) no longer
+  draws at design 1. `PAPER2_STAGES` gains `footer`: the root is the stage and pads nothing.
+- **Per-design seeds** in `sectionVm` **and** `fieldSeed` (`FOOTER2_PAPERBACK`): the statement `Let's make your night unforgettable.` (no
+  typed break) and the pill's `Book now`. `vm.footerCredit` is the shared `A JustPay Product` at this design (the frame's), layout 1's
+  `A JustPay product` at design 0.
+- **New vm keys at design 1 alone**: `vm.footerWordEms` (the statement's widest word, Bricolage less the tracking times **1.18**, layout 1's
+  footer's factor: the layout-2 heads' 1.13 broke a 37-letter run of `M` onto two lines at all three widths and of `W` at 768 and 390) and
+  `vm.footerNameEms` (the name's), and `vm.footerRingWords` (`ringText`, trimmed). The statement's `min(size, measure / ems)` fit and the
+  name's are the same recipe; the seeds never reach it (their size caps first).
+- **A seal by the name**: `PaperbackFootSeal2({ s, words, size, style })`, a 112 box (the white disc, its ring, `PaperbackRing` at
+  `FOOT2_RING` R 42.26 with `rot` 0 and `over` 16.6, the inner disc, `vinylMini`), turned 10° by its caller. `rot` 0 is read off the
+  frames' 4× exports by angular cross-correlation (768: 0°, 390: 0.75°, a 0.4 px arc, kept at 0).
+- **The wordmark's rule gives way** to a long name (`flex: 0 1 <width>`, down to `PB2_FOOT_RULE_MIN`, 24 frame px) before the name wraps, so
+  the 390 name keeps more of its size; `mark.room` is the column less the seal, the gaps and that minimum.
+- **Rules stand only between content**: the 1440 vertical rule hides while the right column holds neither links nor pill, and the narrow
+  rule is drawn only while something stands either side of it.
+- **A link grid's columns share the row** (`fit-content(calc((100% − gaps) / n))`, the grid `alignSelf: stretch` so the percentage has a
+  width): each column is its widest label, as the frame's, and the measured cap holds with every label at it, not row 0's alone (the
+  `limits-own-seat-only` trap).
+- **A print drawn under the copy by design takes `data-underprint`**: the wave, under the small print (the narrow frames stand the
+  copyright and the credit on its crest).
+- **Fields**: `statement` reads Paperback `[1]` (`{ Paperback: [1], Midcentury: [], '*': [0] }`); `ringText` (*Seal ring text*, new,
+  `{ Paperback: [1], '*': [] }`, `stamp: 'fit'`); `showBadge` widens to Paperback `[0, 1]` with a hint for both seals; `links` and `cta` hints
+  cover both footers. Caps at design 1 under Paperback: `statement` 44, `ringText` 30 (the seed's floor), link label 25, `cta` 55,
+  `copyright` 57, `IDENTITY_CHARS.footer.title` 37 (session 0's provisional design-0 numbers replaced). `INLINE_OFF` gains
+  `Paperback.1.footer.ringText`. No `PHOTO_OFF` / `PHOTO_HEAD` row, no `SEEDS` entry (no photograph at this design).
+- **`reach.mjs`** probes Paperback's footer at both designs (`designsOf`), with four new probes: `footer.statement`, `footer.ringText`,
+  `footer.copyright` and `footer.showBadge=hide`.
+- **Proofs (2026-12-16, uncommitted):** the harness reads **412.94 / 780.91 / 699.92** tall (the frames' 504 × 0.82, 781, 700), the same with
+  no page and `&page=0`, `1` and `2`, and with `&above=testimonials:1`, `form:1`, `map:0`, `media:1` and `&below=video`, at three widths, canvas
+  and live; canvas links carry no `href`, live ones `#bio` … `#testimonials`, the pill `#form`. The seal's ring against the frames' 4×
+  exports: glyph for glyph at 768 (0° best), 0.75° at 390. **Stressed** at three widths: every field at its cap with ten 47-character links
+  (the columns wrap evenly, nothing crosses an edge), a 34-letter name and statement word (one line, fitted), single-word runs of `M`,
+  `W`, `m` and a mix at the caps (37 and 44: one line each at three widths with the factor at 1.18), everything emptied (the rules
+  hide where a side is empty, the block keeps its minimum), the seal hidden, one link, and typed breaks; the heights hold the frames'. **The
+  published tab** (the real app, setup card 2): 1920 (a 1439.2 stage on a 240.4 surplus, the wave 0 → 1920 at the foot), 1440, 768 and 390
+  at 503.7 / 504 / 780.9 / 699.9; *Reviews* and *Book now* scroll to their sections; with the form deleted `Enquiries` drops and the pill
+  links `#calendar`, with the map deleted `Shows` drops (four over three); no request leaves the editor or the tab; no error. **The picker**:
+  card 2's footer is *Statement*; *Guest list* draws the guest list and the photo, *Statement* brings back the seal and the statement, no
+  error; the panel lists Statement, Seal ring text, Footer links, Button, Seal and Small print at *Statement*, the guest list's four,
+  Photo, Footer links, Button, Seal and Small print at *Guest list*. **`limits.mjs footer --themes=6 --designs=1 --upright`**, then `--check`
+  (0 failing; the seal's 30 *floor* at 1440 and 768) and `--seeds` (0 over), both on the final tree. **`inline-probe --cat footer`** at 1440
+  and 768: layout 2 PASS (11 slots hit: eight links, the pill, the copyright, the statement; 0 failing, 0 dead click, `ringText` off, 3
+  unhit: the name, the credit, the ring), layout 1 PASS. **`photo-probe`** at layout 2, filled, `--blank` and `--drop`: PASS (no slot).
+  **`focus-probe --prime --cat footer`** at 1440 and 768: 21 controls, 0 failing. **`reach.mjs 6`** (11,760 renders) is section 11's run with
+  `cta` at layout 2 and the four new probes (`copyright` and `showBadge=hide` at layouts 1 and 2, `ringText` and `statement` at layout 2);
+  `ONLY=footer.` on all ten (1,980 renders) moves layout 2 under Paperback alone, `statement` nowhere under Midcentury and `showBadge`
+  nowhere under Backline. **The two-server digest** against `9e1eaa6`, all ten templates, 1,470 renders a side, every side run alone:
+  live differs at `cat=footer&arch=1&theme=6` at its three widths alone. The first canvas pair read 82 more renders of themes 6 and 7 off
+  by at most 0.1 px of text width, in sections the change does not touch; re-run after restarting the after-server, themes 6 and 7 (294 a
+  side), the same three alone. After the factor went to 1.18, theme 6's 147 renders a side, canvas and live, are identical to the 1.13 run.
+  `npm run build`: PASS.
+
 
 ### Open calls — everything the pass hands the user, in one place
 
@@ -2333,5 +2458,27 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 13. **The two layout-2 seals are two fields, seeded alike**: the form's `ringText` (*Seal ring text*, section 10) and the testimonials'
     (*Star badge ring text*, layout 1's field, widened to layout 2) are each their own section's, both seeded `TESTI_RING_PAPERBACK`;
     rewording one leaves the other. One field for both, or a hint that names the other seal, is a call for the user.
+
+**Section 12 (the footer)**: section call 12 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The seal's ring is the frame's at 1440 and 768 and a 9.086 box size at 390**, the import's own rounding (its glyphs are 9.09 in the
+   112 box, not 10), kept rather than evened up.
+2. **A long name first takes the wordmark rule's room**: the rule shrinks from 120 / 108 / 78 to 24 frame px before the name wraps, then
+   the name wraps between words, fitted to its widest; at its cap (37) it is two lines at 390 beside the seal. The frame's rule holds its
+   width for the seed.
+3. **The statement's cap is 44**, the frame's lines (two at 1440 and 768, three at 390); a longer one is clamped, not set over three lines
+   at 1440 (the block's height would grow).
+4. **The seal's cap is the seed's 30**: prose capitals are wider than the seed's (282.1 on its arc), so 29 measured, held at the floor
+   (`--check` reports it as *floor*). The frame squeezes its own words about 6 % (`textLength`); a longer string squeezes further.
+5. **Link labels are one line each, capped at 25**, the columns sharing the row; a label the artist types longer is clamped, where layout
+   1's pills take 47.
+6. **The pill's cap is 55**, one line across the 390 column (it grows to about five times the frame's width, as section 11's 61).
+7. **Emptied rules**: with the links and the pill both gone, the 1440 vertical rule is hidden (its seat kept); the narrow rule is drawn
+   only while something stands either side of it (the top row or the statement above, the links or the pill below). The small print's
+   rule always stands, and the main block keeps its minimum height, so an emptied footer is the band, the name and the small print.
+8. **The links read down** (`vm.footerCols`, the halved list), as the frame's text reads, though its DOM is row-major; a page of seven
+   sections is four over three.
+9. **`Shows`, not the frame's `Shows/coverage`**: Paperback's footer seed (JP-228) is kept at both designs.
+10. **A name with no spaces wraps the small print**: the copyright is `© 2026 <name>`, so a 37-letter single-word name (a run of `m`) sets
+    it on three lines at 390 and the band grows 21 px. A real name breaks between words; the copyright's own cap (57) is measured on prose.
 
 ## Inherited and used

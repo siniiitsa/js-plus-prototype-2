@@ -787,7 +787,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   row, the name and the chips are one bottom-anchored column, so a longer name or more chips push the top of it up
   (`notes/templates.md`, *Backline*). The torn layer over a
   band's head is tagged `data-seam`, and the testimonials' score rings and stars and the media's photo tape
-  `data-underprint`; **only `limits.mjs` reads the two**,
+  `data-underprint` (as is Paperback's layout-2 footer wave, under its small print); **only `limits.mjs` reads the two**,
   though both reach the published markup. **The hero is 914.44 tall at 768 and 880 at 390** (`vm.heroH`, layout 1 of the header
   alone; 799.74 on the desktop canvas), and `TemplatePreview` passes `fit` for Backline too (user call, 2026-11-24). Layout 1
   draws **no seal in the header or the footer**; the bio's round stamp is the badge, Visible / Hidden only (`badgeOptsFor`).
@@ -1003,7 +1003,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Layout folding.** Every category offers exactly as many layout choices as it has distinct designs
   (user call, 2026-11-16, a QA ticket: four named layouts per section, Retro's header six). Bio, media,
   pricing and repertoire were the last to offer more (6 / 7 / 8 / 7 rows for four designs) and were cut to
-  `n: 4`, joining the header and footer (always level; Paperback's footer alone has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second), `gallery` and `map` (the layout-4 pass),
+  `n: 4`, joining the header and footer (always level; Paperback's footer alone has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`), `gallery` and `map` (the layout-4 pass),
   `testimonials` (2026-11-11), `video` (level with holes, below) and `calendar` since 2026-11-13: its
   layout 3 was removed (user call; every template), so the picker offers layouts 1, 2 and 4
   (`layoutChoices`) and the layout-5 duplicate went with it (`n: 4`). **Every picker row is named**, in the

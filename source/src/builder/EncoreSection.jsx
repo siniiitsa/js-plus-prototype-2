@@ -30,7 +30,7 @@
 
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
-import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, paperOffset } from './paperbackArt.jsx'
+import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
@@ -44045,6 +44045,182 @@ function PaperbackFooter({ s }) {
   )
 }
 
+// Paperback · layout 2 · the footer, *Statement* (footer design 1, which setup card 2 alone gives: plans/paperback/layout-2.md, call 3 and
+// section 12; frames 208:64642 · 208:9354 · 208:13288, 504 / 781 / 700 tall). Indigo (Scheme 3 on every row of the page), with the frame's
+// lilac wave (`PaperbackFooterWave`, #FFD24A at 18 %) at its foot, bled into the published surplus and stretched with the band (section call
+// 12, the wedges' rule), painted first so the small print stands on it. The main block holds the frame's height (the narrow frames stand
+// mostly empty under the pill, where the wave rises): at 1440 two columns either side of a 2 px white rule, the left the wordmark and the
+// seal over the statement (space-between), the right the links over the pill (centred down the block); at 768 and 390 one column, a white
+// rule between the statement and the links. Then a white rule and the small print, the credit at 80 %. The wordmark is the name and a rule
+// at 60 %; a long name wraps between words in the room the seal leaves, fitted to its widest word (`vm.footerNameEms`), as the statement is
+// in its measure (`vm.footerWordEms`). The links are `vm.footerCols` placed in two columns read down (the DOM, and so the Tab order, reads
+// the same), each as wide as its words up to an even share. The seam is the footer's: `extLink` / `navHref` per link, the pill on `bookTo`,
+// each a link only live; the pill always stands here (no guest list), dropped with its label. No state, so it stands at `Footer`'s head.
+// `mark.room` is the name's measure: the column less the seal, the gaps and the rule at its least (`PB2_FOOT_RULE_MIN`), so a long name
+// first takes the rule's room (the rule gives way down to that) and only then wraps and fits.
+const PAPER2_FOOTER = {
+  desktop: {
+    fw: 1440, top: 56, foot: 56.031, side: [49, 49], gap: 20, minH: 339.59, cols: { l: 736.81, gap: 56, rule: 2, inner: 26, stack: 24 },
+    mark: { size: 28, lh: 1, ruleGap: 12, ruleW: 120, ruleH: 2, room: 572.81, sealGap: 16 },
+    seal: { box: 112, size: 10 },
+    h2: { size: 60, lh: 0.98, w: 690 },
+    links: { size: 16, colGap: 64, rowGap: 18, row: 19 },
+    pill: { h: 46, pad: 20, gap: 10, size: 15 }, drop: 4,
+    small: { rule: 2, pt: 16, gap: 16, copy: [12, 1.2], credit: [12, 1.2] },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 55.959, side: [49, 49], gap: 18, minH: 621.64, cols: null, stack: 21.6, rule: 2,
+    mark: { size: 25, lh: 1.008, ruleGap: 10.8, ruleW: 108, ruleH: 2, room: 520, sealGap: 14.4 },
+    seal: { box: 100.797, size: 10 },
+    h2: { size: 54, lh: 0.98, w: 621 },
+    links: { size: 14, colGap: 57.6, rowGap: 16.2, row: 18 },
+    pill: { h: 41.375, pad: 18, gap: 9, size: 13 }, drop: 4,
+    small: { rule: 2, pt: 14.4, gap: 14.4, copy: [11, 1.178], credit: [11, 1.178] },
+  },
+  // A scaled import (its rules are 1.761, its sides 43.094 and 43.134); its copyright is set a size under its credit, as the frame does.
+  mobile: {
+    fw: 390, top: 49.482, foot: 48.978, side: [43.094, 43.134], gap: 13.541, minH: 565.281, cols: null, stack: 15.673, rule: 1.761,
+    mark: { size: 18, lh: 1.013, ruleGap: 7.836, ruleW: 78.365, ruleH: 1.761, room: 187.409, sealGap: 10.563 },
+    seal: { box: 73.962, size: 9.086 },
+    h2: { size: 39, lh: 0.982, w: 303.77 },
+    links: { size: 11, colGap: 41.736, rowGap: 11.711, row: 13.21 },
+    pill: { h: 33.459, pad: 13.031, gap: 6.516, size: 11 }, drop: 3.522,
+    small: { rule: 1.761, pt: 10.39, gap: 10.39, copy: [8, 1.321], credit: [9, 1.174] },
+  },
+}
+// The seal's ring (208:64642's seal · 208:9366 · 208:13300): 26 glyphs, Figtree Bold 10 of the 112 box (9.09 at 390, the import's own
+// size), their centres on 0.403–0.41 of the box, so the baseline on the form seal's 0.377 (`FORM2_RING`). `rot` is read off the frame's render.
+// `over`: the frame's own string, unsqueezed, runs 282.1 on the 265.5 arc at Figtree Bold 10 (textLength squeezes it back), so `data-fit` states that.
+const FOOT2_RING = { R: 42.26, rot: 0, over: 16.6 }  // rot 0: the 4x exports' ring ink correlates best at 0 at 768 (0.75 at 390, a 0.4 px arc: kept)
+const PB2_FOOT_RULE_MIN = 24
+// The seal (section call 12): a white disc in a 1.75 ink ring, the words in ink, a white inner disc and the header's vinyl sticker in its
+// middle (29.12, 37 % in), in a 112 box the caller turns (10°). Emptied words leave the discs and the vinyl.
+function PaperbackFootSeal2({ s, words, size, style }) {
+  return (
+    <svg viewBox="0 0 112 112" aria-hidden style={style}>
+      <circle cx="56" cy="56" r="54.32" fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth="1.75" />
+      {!!words && <PaperbackRing cx={56} cy={56} R={FOOT2_RING.R} size={size} color={PB2_INK} face={s.label} words={words} rot={FOOT2_RING.rot} over={FOOT2_RING.over} />}
+      <circle cx="56" cy="56" r="28" fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth="1.75" />
+      <PaperbackArt name="vinylMini" x={41.44} y={41.44} width={29.12} height={29.12} />
+    </svg>
+  )
+}
+function PaperbackFooter2({ s }) {
+  const dev = paper2Dev(s)
+  const P = PAPER2_FOOTER[dev]
+  const M = P.mark
+  const H = P.h2
+  const L = P.links
+  const S = P.small
+  const C = P.cols
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const white = PAPER_WHITE
+  const pink = s.onScheme[5].bg
+
+  // The wordmark: the name, then its rule at 60 % on the name's first line.
+  const brand = String(s.brand || '').trim()
+  const wordmark = !!brand && (
+    <div style={row(u(M.ruleGap), { flex: '1 1 auto', alignItems: 'flex-start', minWidth: 0 })}>
+      <div style={{
+        flex: 'none', minWidth: 0, maxWidth: u(M.room), fontFamily: s.display, fontWeight: 800, lineHeight: M.lh, letterSpacing: '-0.035em', color: white,
+        fontSize: s.footerNameEms ? `min(${u(M.size)}, calc(${u(M.room)} / ${s.footerNameEms}))` : u(M.size), overflowWrap: 'anywhere',
+        ...paperOpsz(s, u(M.size)),
+      }}>{s.brand}</div>
+      <span aria-hidden style={{
+        flex: `0 1 ${u(M.ruleW)}`, minWidth: u(PB2_FOOT_RULE_MIN), height: u(M.ruleH), marginTop: u((M.size * M.lh - M.ruleH) / 2), background: white, opacity: 0.6,
+      }} />
+    </div>
+  )
+  const seal = s.showBadge === 'show' && (
+    <PaperbackFootSeal2 s={s} words={s.footerRingWords} size={P.seal.size} style={{
+      flex: 'none', width: u(P.seal.box), height: u(P.seal.box), overflow: 'visible', transform: 'rotate(10deg)',
+    }} />
+  )
+  const top = (wordmark || seal) && (
+    <div style={row(u(M.sealGap), { alignItems: 'flex-start', justifyContent: 'space-between', minWidth: 0 })}>
+      {wordmark || <span />}{seal}
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the field is an area).
+  const statement = !!String(s.footerStatement || '').trim() && (
+    <h2 style={{
+      margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: H.lh, letterSpacing: '-0.035em', color: white, ...paperOpsz(s, u(H.size)),
+      fontSize: s.footerWordEms ? `min(${u(H.size)}, calc(${u(H.w)} / ${s.footerWordEms}))` : u(H.size),
+      maxWidth: `min(100%, ${u(H.w)})`, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+    }}>{s.footerStatement}</h2>
+  )
+  // The links, the halved list placed down two columns. An address the artist typed leaves the page in a new tab, a section id scrolls,
+  // and on the canvas both are an <a> with no href at all (`navHref`).
+  const cols = s.footerCols
+  const links = s.footerLinks.length > 0 && (
+    <div style={{
+      // Each column is its widest label, as the frame's, up to an equal share of the row, so a label at its cap holds with every label at it.
+      display: 'grid', gridTemplateColumns: cols.map(() => `fit-content(calc((100% - ${cols.length - 1} * ${u(L.colGap)}) / ${cols.length}))`).join(' '),
+      gridAutoRows: `minmax(${u(L.row)}, auto)`,
+      // Stretched across its column, so the share has a width to read; the tracks still stand at the start.
+      justifyContent: 'start', alignSelf: 'stretch', columnGap: u(L.colGap), rowGap: u(L.rowGap), minWidth: 0, maxWidth: '100%',
+    }}>
+      {cols.map((list, ci) => list.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return (
+          <a key={`${ci}.${i}`} {...(ext || { href: navHref(s, l.to) })} style={{
+            gridColumn: ci + 1, gridRow: i + 1, alignSelf: 'start', minWidth: 0, color: white, textDecoration: 'none', cursor: 'pointer',
+            fontFamily: s.label, fontWeight: 700, fontSize: u(L.size), lineHeight: 'normal', overflowWrap: 'anywhere',
+          }}>{l.label}</a>
+        )
+      }))}
+    </div>
+  )
+  const pill = !!s.footerCta && (
+    <PaperbackPill2 s={s} label={s.footerCta} to={s.bookTo} u={u} P={P.pill} bg={pink} fg={white} offset={P.drop} style={{ alignSelf: 'flex-start' }} />
+  )
+  const main = C ? (
+    <div style={row(u(C.gap), { alignItems: 'stretch', minHeight: u(P.minH), minWidth: 0 })}>
+      <div style={col(u(C.stack), { flex: `0 0 ${u(C.l)}`, minWidth: 0, justifyContent: 'space-between', alignItems: 'stretch' })}>
+        {top || <span />}{statement}
+      </div>
+      {/* The rule stands between the columns only while the right one holds something. */}
+      <span aria-hidden style={{ flex: 'none', width: u(C.rule), background: white, visibility: links || pill ? undefined : 'hidden' }} />
+      <div style={col(u(C.inner), { flex: '1 1 0', minWidth: 0, justifyContent: 'center', alignItems: 'flex-start' })}>
+        {links}{pill}
+      </div>
+    </div>
+  ) : (
+    <div style={col(u(P.stack), { minHeight: u(P.minH), minWidth: 0, alignItems: 'stretch' })}>
+      {top}{statement}
+      {/* The rule stands between the statement (or the top row) and the links (or the pill), only while both sides hold something. */}
+      {(top || statement) && (links || pill) && <span aria-hidden style={{ display: 'block', height: u(P.rule), background: white }} />}
+      {links}
+      {!!pill && <div style={{ display: 'flex', minWidth: 0 }}>{pill}</div>}
+    </div>
+  )
+
+  return (
+    // The root is the stage: the published tab's surplus is the wrapper's (`vm.pad`, PAPER2_STAGES).
+    <div style={{ position: 'relative', containerType: 'inline-size', color: white }}>
+      {/* `data-underprint`: the small print stands on the wave by design (the narrow frames draw it so), which limits.mjs is told. */}
+      <PaperbackFooterWave data-underprint="" dev={dev} style={{
+        position: 'absolute', left: `calc(-1 * ${s.surplus})`, bottom: 0, width: `calc(100% + 2 * ${s.surplus})`,
+        height: u(PAPER2_FOOTER_WAVE_H[dev]), pointerEvents: 'none',
+      }} />
+      <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.side[1])} ${u(P.foot)} ${u(P.side[0])}`, ...WRAP_LONG }}>
+        {main}
+        <div style={{ marginTop: u(P.gap) }}>
+          <span aria-hidden style={{ display: 'block', height: u(S.rule), background: white }} />
+          <div style={row(u(S.gap), {
+            alignItems: 'center', justifyContent: 'space-between', paddingTop: u(S.pt), fontFamily: s.label, fontWeight: 700, color: white,
+          })}>
+            {!!s.copyright && (
+              <span style={{ flex: '1 1 0', minWidth: 0, fontSize: u(S.copy[0]), lineHeight: S.copy[1], overflowWrap: 'anywhere' }}>{s.copyright}</span>
+            )}
+            <span style={{ flex: 'none', marginLeft: 'auto', fontSize: u(S.credit[0]), lineHeight: S.credit[1], opacity: 0.8, whiteSpace: 'nowrap' }}>{s.footerCredit}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Midcentury · layout 1 · the footer (plans/midcentury/layout-1.md, section 11; frames 208:36681 · 208:40544 · 208:42651, 411.75 / 752.09 / 983.02 tall).
 // A tree of its own at `Footer`'s head (`Footer` owns no hook); the guest list's state is this block's, as Headliner's and Backline's are. The bio's stage:
 // the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 48 down and 64 / 51 / 38 over the foot.
@@ -44232,8 +44408,9 @@ function Footer({ s }) {
   if (s.limeTree && s.midcentury) return <MidcenturyFooter s={s} />
   if (s.limeTree && s.backline) return <BacklineFooter s={s} />
   if (s.limeTree && s.headliner) return <HeadlinerFooter s={s} />
-  // Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): layout 1's is
-  // PaperbackFooter, and layout 2's falls to the tree below in Paperback's tokens, the placeholder, until its section draws it.
+  // Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): layout 1's, *Guest list*, is
+  // PaperbackFooter, and layout 2's, *Statement*, PaperbackFooter2 (section 12), which holds no state.
+  if (s.limeTree && s.paperback && s.v1) return <PaperbackFooter2 s={s} />
   if (s.limeTree && s.paperback && s.v0) return <PaperbackFooter s={s} />
   if (s.limeTree && s.lattice) return <LatticeFooter s={s} />
   const scale = s.narrow ? 1 : 0.82

@@ -17,6 +17,8 @@ import { headlessShell } from './headless-shell.mjs'
 
 const themes = (process.argv[2] || '0,1,2').split(',').map(Number)
 const CATS = { header: 6, bio: 4, media: 4, video: 4, pricing: 4, repertoire: 4, gallery: 4, calendar: 4, map: 4, testimonials: 4, form: 4, footer: 1 }
+// Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): its `arch` 1 is *Statement*.
+const designsOf = (c, t) => (c === 'footer' && t === 6 ? 2 : CATS[c])
 const OTHERS = Object.keys(CATS).filter((c) => c !== 'header')
 const Z = 'ZZSENTINEL'
 const PROBES = [
@@ -240,6 +242,9 @@ const PROBES = [
   // Paperback's layout-1 footer guest list (JP-227): the same seat, so `footer.cta` is probed with Backline's sign-up button and Paperback's both emptied.
   ...['guestHeading', 'guestEmailLabel', 'guestButton'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '', guestButton: '' }, value: { guestCta: '', guestButton: '', cta: 'ZZ' } },
+  // Paperback's layout-2 footer, *Statement* (section 12): the statement, the seal's words and its Show / Hide, beside the shared copyright.
+  ...['statement', 'ringText', 'copyright'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: Z } })),
+  { name: 'footer.showBadge=hide', cats: ['footer'], param: 'cj', value: { showBadge: 'hide' } },
   { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },
     value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: true }] } },
@@ -273,7 +278,7 @@ const html = async (page, q) => {
   }
 }
 const jobs = []
-for (const p of PROBES) for (const t of themes) for (const c of p.cats) for (let a = 0; a < CATS[c]; a++)
+for (const p of PROBES) for (const t of themes) for (const c of p.cats) for (let a = 0; a < designsOf(c, t); a++)
   for (const w of ['desktop', 'tablet', 'mobile']) for (const live of ['', '&live=1']) jobs.push({ p, t, c, a, w, live })
 const hits = {}
 let i = 0

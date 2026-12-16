@@ -4304,6 +4304,10 @@ export const FOOTER_STATEMENT = "Let's make\nyour night unforgettable."
 export const FOOTER_STATEMENT_HEADLINER = 'House, disco, soul and 80s — chosen by the room.'
 // Backline's layout-1 footer draws its frame's tagline (1:6872) in the same seat, for the same reason.
 export const FOOTER_STATEMENT_BACKLINE = 'House, disco, soul and 80s. Played loud, chosen by the room.'
+// Paperback's layout-2 footer, *Statement* (footer design 1; plans/paperback/layout-2.md, section 12): the statement as the frame types it,
+// with no break (its measure breaks it) and a full stop, and the pill in the frame's case. sectionVm and fieldSeed both read it. Its credit
+// is the shared `FOOTER_CREDIT`, as the frame types it (section call 12), and its seal's words are `ringText`'s own default.
+export const FOOTER2_PAPERBACK = { statement: "Let's make your night unforgettable.", cta: 'Book now' }
 
 // No `repertoire` entry: its heading counts the songs (see sectionVm), and at
 // layouts 3 and 4 starts from REP_HEADING_3 / REP_HEADING_4, so a literal here
@@ -6640,10 +6644,17 @@ export const FIELDS = {
     // Session 11 of the character-limits pass (plans/char-limits.md): a display
     // head held to its frame's lines, the seed's 36 its floor on four templates. Lattice's measured
     // 2026-11-20 (limits.mjs footer --themes=5): 37 at all three widths, three lines in its 11em measure.
-    // Paperback's footer draws no statement (its frames set the name, the pills and a photograph), so the panel does not offer it.
+    // Paperback's layout-1 footer draws no statement (its frames set the name, the pills and a photograph), so the panel does not offer it there;
+    // its design 1, *Statement* (plans/paperback/layout-2.md, section 12), sets it large at the left column's foot, seeded FOOTER2_PAPERBACK's,
+    // measured 2026-12-16 (limits.mjs footer --themes=6 --designs=1 --upright): 44, the frame's two lines at 1440 and 768 and three at 390 (47 / 47 / 44).
     // Midcentury's frames draw no statement either (section 11).
-    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [], Midcentury: [], '*': [0] },
-      chars: { Grunge: [45], Lattice: [37], Headliner: [59], Backline: [74], '*': [36] } },
+    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [1], Midcentury: [], '*': [0] },
+      chars: { Grunge: [45], Lattice: [37], Paperback: [null, 44], Headliner: [59], Backline: [74], '*': [36] } },
+    // Paperback's design-1 seal (section call 12): the words round the turned white disc by the name, the header vinyl's layout-1 words, in
+    // capitals by the svg, the typed `·` set as the frame's bullet. Emptied, the disc and its vinyl stay, bare; the Seal select hides it all.
+    // Its cap is the seed's 30, the frame's floor: prose of 30 capitals runs 284 on the arc the seed's 282.1 fills (29 / 29 / 33 measured).
+    { k: 'ringText', l: 'Seal ring text', d: BADGE_PAPERBACK, in: { Paperback: [1], '*': [] }, chars: 30, stamp: 'fit',
+      hint: 'The words round the seal by your name, in capitals. Left empty, the seal is bare. The Seal select below hides the whole seal.' },
     // Paperback's footer photograph, the tilted keyline card between the name and the right-hand edge. Seeded (PAPERBACK_PHOTOS.footer);
     // no other template's footer draws a photograph, so no other template offers the box.
     { k: 'image', l: 'Photo', type: 'image', aspect: [5, 4], in: { Paperback: [0], '*': [] },
@@ -6656,13 +6667,15 @@ export const FIELDS = {
       // Read in every row at once: the two columns stand side by side (session 11).
       // Lattice's measured: 19 at 390 (a one-line label in its 159-wide cell; 24 at 1440, 41 at 768).
       // Paperback's design 1 (layout 2's footer, plans/paperback/layout-2.md, call 3) carries design 0's numbers until its section measures them.
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 47], Headliner: [19], Backline: [17], Midcentury: [16] } },
+      // Paperback's design 1 measured 2026-12-16 (section 12): 25, a one-line label in a column held to half the row, so every row holds it at once (28 / 44 / 25).
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19], Backline: [17], Midcentury: [16] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
         Lattice: 'The links stand two to a row, read across and then down. A link scrolls to a section on the page, or opens a web address in a new tab.',
-        // Paperback's frames set them as a row of pills that wraps (plans/paperback/layout-1.md, section 11).
-        Paperback: 'The links are pills in a row that wraps, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
+        // Paperback's layout-1 frames set them as a row of pills that wraps (plans/paperback/layout-1.md, section 11); its *Statement* footer
+        // (layout 2's, section 12) as two columns read down.
+        Paperback: 'On the Guest list footer the links are pills in a row that wraps; on the Statement footer, two columns, the first half over the second. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Midcentury's frames draw one column of them under `About` (plans/midcentury/layout-1.md, section 11).
         Midcentury: 'The links stand in one column, in order. A link scrolls to a section on the page, or opens a web address in a new tab; one with no target prints as plain words.',
       } },
@@ -6723,11 +6736,12 @@ export const FIELDS = {
     // 49 at 1440, 82 at 768).
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     // Paperback's design 1 (layout 2's footer) carries design 0's 36 until its section measures it.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 36], Headliner: [41], Backline: [31], Midcentury: [25], '*': [16] },
+    // Paperback's design 1 measured 2026-12-16 (section 12): 55, the pill one line up to its column's width at 390 (67 / 108 / 55), as the testimonials' 61.
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41], Backline: [31], Midcentury: [25], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
         Backline: FOOTER_CTA_FALLBACK_HINT,
-        Paperback: 'Shown only in the guest list’s place: when the page has no Enquiry Form (or its address is empty), or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
+        Paperback: 'On the Statement footer, always shown. On the Guest list footer, shown only in the guest list’s place: when the page has no Enquiry Form (or its address is empty), or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
         Headliner: FOOTER_CTA_FALLBACK_HINT,
         Midcentury: 'Shown only in the guest list’s place, as a link like Subscribe: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops it.',
       } },
@@ -6735,13 +6749,15 @@ export const FIELDS = {
     // section's own content, so the footer's seal was hidable by nothing only
     // because no field here named it.
     // Backline's footer draws no seal and no disc (1:6867 · 1:18639 · 1:19969), so it does not offer the select.
-    { k: 'showBadge', l: 'Seal', type: 'select', opts: SHOW_HIDE, d: 'show', in: { Backline: [], '*': [0] },
-      hint: { Headliner: 'The red square of letters beside the name in the footer. The header’s square always shows.', Midcentury: 'The logo mark over your name in the footer. The header’s mark always shows.' } },
+    // Paperback's *Statement* footer (design 1, section 12) draws its own seal, the ring of words round a vinyl by the name.
+    { k: 'showBadge', l: 'Seal', type: 'select', opts: SHOW_HIDE, d: 'show', in: { Backline: [], Paperback: [0, 1], '*': [0] },
+      hint: { Paperback: 'The initials disc by the photo on the Guest list footer, or the ring seal by your name on the Statement footer.', Headliner: 'The red square of letters beside the name in the footer. The header’s square always shows.', Midcentury: 'The logo mark over your name in the footer. The header’s mark always shows.' } },
     // Defaults to copyrightOf(name), special-cased.
     { k: 'copyright', l: 'Small print',
       // Lattice's measured: 25 at 390, a one-line copyright beside the credit (75 at 768, 157 at 1440).
       // Paperback's design 1 (layout 2's footer) carries design 0's 34 until its section measures it.
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 34], Headliner: [39], Backline: [36], Midcentury: [40] } },
+      // Paperback's design 1 measured 2026-12-16 (section 12): 57, one line beside the credit at 390 (221 / 110 / 57).
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39], Backline: [36], Midcentury: [40] } },
   ],
 }
 
@@ -6918,6 +6934,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (cat === 'form' && themeName === 'Paperback' && design === 1 && f.k in FORM2_PAPERBACK) return FORM2_PAPERBACK[f.k]
   // …and its testimonials (section 11): the script, the heading with no typed break, and the pill in the frame's case.
   if (cat === 'testimonials' && themeName === 'Paperback' && design === 1 && f.k in TESTI2_PAPERBACK) return TESTI2_PAPERBACK[f.k]
+  // …and its footer, *Statement* (section 12): the statement with no typed break, and the pill in the frame's case.
+  if (cat === 'footer' && themeName === 'Paperback' && design === 1 && f.k in FOOTER2_PAPERBACK) return FOOTER2_PAPERBACK[f.k]
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
     : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
@@ -7203,7 +7221,8 @@ export const INLINE_OFF = {
   'Paperback.0.pricing.badgeRing': 'text on the star badge’s ring (an svg textPath, drawn at tablet and phone width alone, laid twice while it fits twice, its separators set as bullets): the badge takes no click; the panel edits it, and its focus box lands on the disc',
   'Paperback.1.pricing.badgeRing': 'text on the Featured package’s seal (an svg textPath at every width, laid twice while it fits twice, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
   // Paperback's layout-2 form (section 10): the card's corner seal, at desktop alone.
-  'Paperback.1.testimonials.ringText': 'text on the band’s seal (an svg textPath, drawn at desktop width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
+  'Paperback.1.footer.ringText': 'text on the footer’s seal by the name (an svg textPath, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
+  'Paperback.1.testimonials.ringText':'text on the band’s seal (an svg textPath, drawn at desktop width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
   // Its card's stars: each `★` is a drawn shape (no loaded face holds it), so no text node prints the field's copy.
   'Paperback.1.testimonials.stars': 'drawn: each ★ is a shape, not type (no loaded face holds it); the panel edits the run',
   'Paperback.1.form.ringText': 'text on the form card’s seal (an svg textPath, drawn at desktop width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
@@ -7448,7 +7467,8 @@ export const IDENTITY_CHARS = {
   footer: {
     // Lattice's measured (limits.mjs footer --themes=5, `who.title`): the wordmark and the copyright both take
     // the name, two lines at the least width: 39 (87 at 1440, 76 at 768). Its ring is not drawn (no `seal` row).
-    // Paperback's design 1 (layout 2's footer) carries design 0's 37 until its section measures it.
+    // Paperback's design 1 (layout 2's footer, section 12) measured 2026-12-16 (limits.mjs footer --themes=6 --designs=1 --upright, `who.title`):
+    // 37, the wordmark beside its rule and the seal, two lines at 390 (83 / 84 / 37), design 0's own number again.
     title: { Retro: [24], Lime: [46], Grunge: [54], Editorial: [39], Pop: [10], Lattice: [39], Paperback: [37, 37],
       // Headliner's layout 1 measured 2026-11-24 (limits.mjs footer --themes=7 --designs=0, `who.title`): the name beside the monogram holds 31 (48 / 66 / 31).
       Headliner: [31],
