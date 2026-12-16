@@ -23,8 +23,10 @@ const [label, themesArg = '0,2,3,4', catsArg] = process.argv.slice(2)
 if (!label) { console.error('usage: node scripts/digest.mjs <label> [themes] [cats]'); process.exit(1) }
 
 // The layout count per category — sidebar layouts, not designs, so folded
-// indices are digested too.
-const CATS = { header: 6, bio: 4, media: 4, video: 4, pricing: 4, repertoire: 4, gallery: 4, calendar: 4, map: 4, testimonials: 4, form: 4, footer: 1 }
+// indices are digested too. The footer's is the most any template offers:
+// Paperback's two (plans/paperback/layout-2.md, call 3); under every other
+// template `arch=1` folds onto its one design, so its file equals `arch=0`'s.
+const CATS = { header: 6, bio: 4, media: 4, video: 4, pricing: 4, repertoire: 4, gallery: 4, calendar: 4, map: 4, testimonials: 4, form: 4, footer: 2 }
 const cats = catsArg ? catsArg.split(',') : Object.keys(CATS)
 const themes = themesArg.split(',').map(Number)
 const widths = (process.env.WIDTHS || 'desktop,tablet,mobile').split(',')

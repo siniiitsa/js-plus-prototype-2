@@ -784,9 +784,10 @@ The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), fra
 Lattice's file and Lattice's import style (layers named `Section` / `Container` / `Text`, no component sets and no `Theme=`
 variants, so a section's twin was settled by composition and geometry), **but this file binds variables**, so each
 section's scheme was read off `explicitVariableModes` through the SAAS library's *2 · Scheme* collection with *1 ·
-Primitives* at its Paperback mode (`187:3`; the default mode is Lattice's). **Only layout 1 is designed.** Layouts 2–4 render
-Lime's / Pop's trees in Paperback's tokens, the four header cards render `HeaderV0`…`V3` (card 1 is the fitted hero), and
-no frame exists for them (plan open question 2); every cap is nonetheless Paperback's own (session 12, below).
+Primitives* at its Paperback mode (`187:3`; the default mode is Lattice's). **Layouts 1 and 2 are designed**, layout 2 by its own
+pass (2026-12-14 to 12-16, *Paperback · layout 2*, below). Layouts 3–4 render Lime's / Pop's trees in Paperback's tokens and header
+cards 3–4 render `HeaderV2` / `V3`; the file has since been found to hold their frames, which no pass has fitted. Every cap is
+nonetheless Paperback's own (session 12, below; layout 2's re-measured on its own trees).
 
 **Not a widened Lime tree, again.** Eleven own-tree blocks, each standing on `s.paperback` (the flag is `T.name === 'Paperback'`
 in `sectionVm`, with `designed` and `limeTree` widened to it) after the section's hooks and seam, except the bio, the hero and the
@@ -843,8 +844,9 @@ tracking: 612 = 608.3 + 3.33); the `opsz: 14` Figma reports in `fontName.variati
 **The fix is `paperOpsz(s, size)` in `EncoreSection.jsx`**: at desktop it pins `font-variation-settings: 'opsz' <frame px>`
 (12..96), read off the first `cqw` length of `size` (`u()`'s, 100 cqw = 1440), on every Bricolage run of the eleven blocks,
 and on the container where the run is `1em` of one (the property inherits). A fitted head takes the frame's size, not the
-shrunk one. `InlineEditor`'s style copy carries `fontVariationSettings`, or its caret would drift from the glyphs. Layouts 2-4
-(Lime's / Pop's trees) and the video draw Bricolage with no pin: they are placeholders. `bricolageEms` and the per-site `fit`
+shrunk one. `InlineEditor`'s style copy carries `fontVariationSettings`, or its caret would drift from the glyphs. Layout 2's
+twelve own trees pin it the same way (a video at layouts 1 and 2 is `PaperbackVideo2`, since `videoDesign` folds design 0 onto 1).
+Layouts 3-4 (Lime's / Pop's trees) and the video there (the shared layout-4 tree) draw Bricolage with no pin: they are placeholders. `bricolageEms` and the per-site `fit`
 factors are **not** regenerated: the face and its table (read at the 96 ceiling) are unchanged, and a higher opsz only narrows,
 so no fit or cap can break; 768 and 390 still need the fits. Fraunces (Retro, Headliner's alias) has a live `opsz` too, so the
 same mechanism applies to its canvas sizes; **not touched**.
@@ -899,17 +901,19 @@ ringed (live-only elsewhere). Every slot is a centred cover, so `FOCUS` has no e
 `--extra-lines=<keys>` on the measure **and** the `--check` where the frame wraps, `--designs=1,2,3` for the placeholders), then
 `--check` and `--seeds`: lower-only, floored at the seed, never above Pop's number; a measurement that came back open (400) is
 left at Pop's. **27 seeds are wider than the placeholder cards at layouts 2–4 hold**, so those caps sit at the seed and read
-`(floor)`: they overflow or clip their card today and belong to whoever fits those layouts (plan, *Open calls*). `specAt`'s Pop
-fallback for Lattice and Paperback is still in `data.js`; **Paperback no longer reaches it**. `FIELDS` `in` rows name
+`(floor)`: they overflow or clip their card today and belong to whoever fits those layouts (plan, *Open calls*); the seven at
+layout 2 were settled by its pass, on its own trees. `specAt`'s Pop fallback for Lattice and Paperback is still in `data.js`;
+**Paperback reaches it only for specs on seats it never draws** (15, counted at layout 2's session 13: fields whose `in` is
+`'*': []` and two seal rows). `FIELDS` `in` rows name
 `Paperback:` (the header's eight began as Lattice's; `align` is hidden, `badgeText` read at layouts 1 and 4, `cardLine` at 3;
 `bio.cta` at 1 and 2). `INLINE_OFF` carries a handful of `Paperback.*` rows, session 12 added none, `PHOTO_OFF` none.
 Probes pass at **layouts 1–4**: `inline-probe` (143–154 slots a page), `photo-probe` (`--blank` and `--drop` at 1), `focus-probe
---prime`. `reach.mjs` takes a themes list (`6` for Paperback; one run, in the background).
+--prime`; layout 2 again on its own trees at its session 13 (*Paperback · layout 2*, below). `reach.mjs` takes a themes list (`6` for Paperback; one run, in the background).
 
 **Per-section records** live in each section's notes file under *Paperback · layout 1* and *Paperback layouts 2–4: the caps*
 (`bio`, `media`, `gallery`, `repertoire`, `map`, `pricing`, `calendar`, `form`, `testimonials`, `video`; the footer's notes file
-holds *Paperback — layout 1* alone, its four caps being layout 1's, since it has one design); the header's layouts 2–4 caps
-have no notes file and are in the plan's *Conventions session 12*.
+holds *Paperback — layout 1* and, since the footer took a second design, *Paperback · layout 2*); the header's layouts 2–4 caps
+have no notes file and are in the plan's *Conventions session 12*, and its layout-2 tree is *Paperback · layout 2 · The header*, below.
 
 **QA round 1, session 3 (JP-213 / 214 / 215 / 233 `KM bio` / 234; 2026-12-02): the hero's ring and note, the bio's script and chips.**
 Five fields, each `in: { Paperback: [0], '*': [] }`, seeded with the frames' words, uncased and not drawn when emptied; the record of the bio's three is
@@ -996,6 +1000,110 @@ The header-nav rule (a hamburger and Book Now) no longer holds here: Paperback i
   its 18), `title` 14, tag count 7, `brandTag` 14, `cta1` 16. `limits.mjs` reads the name on its line boxes under the two pills (`NAME_BOX`).
 - **Known and unfixed:** a name of fourteen `M` / `W` runs past the hero's right edge at 768 and 390 (this round did not change the name's
   code); two long pills stack, and at 768 under a two-line name they stand over the foot of the photo card.
+
+### Paperback · layout 2 (plans/paperback/layout-2.md, 2026-12-14 to 12-16)
+
+The first layout-2 pass on a Batch 2 template. Frames *Layout 2 · Paperback Playful* in the same file: desktop `208:63530`, tablet
+`208:8360`, mobile `208:12408`. **No section carries a variable mode**, so each seat is the block's own fill, the same at all three widths.
+Setup card 2 is a fitted page; cards 1, 3 and 4 are unchanged. Each section's own record is in its notes file under *Paperback · layout 2*
+(`bio`, `media`, `video`, `repertoire`, `gallery`, `pricing`, `calendar`, `map`, `form`, `testimonials`, `footer`). The header has no notes
+file, so its record is below.
+
+- **Twelve own trees** on `s.v1 && s.paperback`: `PaperbackHero2`, `PaperbackBio2`, `PaperbackMedia2`, `PaperbackVideo2`,
+  `PaperbackRepertoire2`, `PaperbackGallery2`, `PaperbackPricing2`, `PaperbackCalendar2`, `PaperbackMap2`, `PaperbackForm2`,
+  `PaperbackTestimonials2` and `PaperbackFooter2`.
+  - The hookless hero, bio and footer stand at their section's head. The rest stand after the seam's hooks, most inside the seam's own
+    `if (s.v1)` branch, after the state that design computes (the repertoire's page, the gallery's pick, pricing's `sel`, the calendar's
+    cue, the map's page and pick, the testimonials' `cur`).
+  - Each has a `PAPER2_<CAT>` table of the frame's numbers. `PAPER2_STAGES` (`EncoreBuilder.jsx`) arms `vm.pad = '0px <surplus>'` for the
+    eleven below the header. The hero's root bleeds, and its stage is a child inset by the surplus.
+- **Seats** (`SCHEMES_OF.Paperback[1]`):
+  - header, bio, video, gallery and calendar on 2 (white);
+  - the media on 6 (lilac `#9982DE`);
+  - the repertoire, map and form on 5 (pink; the form's card is yellow);
+  - pricing and the footer on 3 (indigo);
+  - the testimonials on the theme's own yellow.
+
+  The page's ground stays white (`pageGround`). Two literals no scheme holds: the testimonials' back tile `#CDC275`, and the wave and
+  sparkle yellow `#FFD24A` (an art default).
+- **Five seams slant**: the media's, video's, repertoire's, gallery's and pricing's.
+  - Each is drawn by the lower section at its head (`PaperbackWedge`, `PAPER2_WEDGE_H` 56 / 31 / 19, 3/110 thin) in **`vm.seamAbove`**.
+    That is the neighbour's ground through `seatScheme`, off `above` / `aboveArch`, and `null` (no wedge) where it equals the section's own.
+  - So a moved section, a mixed layout or the published page's dropped video recolours them. The gallery's wedge also carries the foot of
+    the repertoire's blob while **`vm.blobAbove`** says the layout-2 repertoire stands above.
+  - The header, bio, calendar, map, form, testimonials and footer meet their neighbours straight.
+  - Proved at the sweep against the real neighbours, with the video dropped and with it played, at 390, 768, 1440 and 1920.
+- **The look** is layout 1's collage on **hard offset shadows** (`paperOffset`, no blur: pills 0/4 ink; cards 8/8 at 1440). The bio's
+  photograph alone has a soft one.
+  - Ink keylines are inset shadows, and a white keyline on a photograph is padding.
+  - Pink squiggle fields (`PaperbackSquiggle`: the hero at three widths, the media at 1440 and 768 at 10 %).
+  - Ring seals (`PaperbackSeal2`, `PaperbackStarSeal2` shared by the form and the testimonials, `PaperbackFootSeal2`), Caveat script
+    eyebrows, and the footer's `#FFD24A` wave at 18 % (`PaperbackFooterWave`).
+- **Faces** as layout 1's. Every Bricolage run pins its optical size (`paperOpsz`).
+  - A fitted head takes `titleWordEms` × **1.13** (the bio's rule, widened to the media, repertoire, gallery, form, testimonials and
+    footer).
+  - **Every glyph Figtree and Google's Inter subsets lack is drawn as a shape**: `PaperbackArrow2` for `↗︎` (0.754em advance,
+    `PB2_ARROW_EM`), discs for `●`, and svg stars (a tracked run with hollow `☆`), ticks, bolts, sparkles and `✕`. No font entry was added.
+- **The frame's copy is drawn from the start** as seeded fields: per-design tables `HERO2_PAPERBACK` … `FOOTER2_PAPERBACK`, each read in
+  `sectionVm` **and** `fieldSeed`, uncased, not drawn when emptied.
+  - A repeater may seed, add columns and rest per design: `videoSeed` / `videoCols`, `songSeed`, `tiersSeed` / `tierCols` /
+    `tierShownOf`, `slotsSeed`, `quotesSeed`, `mapCueOf`.
+  - The frame's resting states (the cued track, the shown package, the cued slot, the featured gig, the lit review) act on the seeded rows
+    alone.
+  - Rows the canvas draws only some of are head ledgers (`drawnRows` → `INLINE_HEAD` / `PHOTO_HEAD`).
+- **Photography**: no new file. The frames' 19 pictures are layout 1's eleven, re-seated by `SEEDS.Paperback.layouts[1]` (`notes/photography.md`).
+- **The footer** is its second design, *Statement* (`FOOTER_DESIGNS`, setup card 2 alone; `notes/footer.md`).
+- **The keyboard reaches**, live:
+  - the bar and menu (the shared header rule);
+  - the repertoire's chips, search and pager (every template's);
+  - the gallery's disc, label and tiles;
+  - pricing's plan pills;
+  - the calendar's tabs (links) and open rows;
+  - the map's venue rows and zoom discs;
+  - the form's boxes and submit;
+  - the review tiles.
+
+  Each pick is a `pressable` with the ink `.hv-focus` ring. **Mouse only:** the media's fan cards and list rows, the map's pins, and the
+  map's `Venue link` span (a pointer cursor with no link: the plan's section 9 open calls).
+- **Proofs**:
+  - session 13: `inline-probe` 190 / 189 slots hit, 0 failing, 0 dead click, 85 off; `focus-probe --prime` 303 controls a width;
+    `photo-probe` 15 / 13 slots with `--blank` and `--drop`; `limits.mjs` 0 failing and 0 over at every design; `reach.mjs 6` unchanged;
+  - the sweep: a whole-page published walk at 1440, 768, 390 and 1920, every link, control and key (the plan, *The sweep — the record*).
+
+### Paperback · layout 2 · The header (plans/paperback/layout-2.md, section 1, 2026-12-14)
+
+**`PaperbackHero2`**, hookless, is picked in `HeaderRoot`'s `Hero` choice on `s.v1 && s.paperback`. It is not at `HeaderV1`'s head, because
+`PinnedCentred` renders `HeaderV1` for the pinned bar.
+- **The root bleeds** (the squiggle and its fade reach the window's edges), and the stage is inset by `s.surplus`. It is not in
+  `PAPER2_STAGES`.
+- **The grid** (`PAPER2_HEADER`), with rows `minmax(<frame>, auto)`, so a wrapped name grows its card and the block:
+  - at 1440, three columns: the name card, the photograph and two small cards;
+  - at 768 and 390, two columns: the name card across, under it the photograph beside the yellow `hello!` card and the cyan card.
+- **Heights** follow the content: with the seeds 972 (797.04 on the canvas), 1080 and 888. Session 0's `vm.heroH` is gone at design 1.
+- **The bar** is `PaperbackBar2`, shared by the pinned bar (`PinnedOwnRow`'s Paperback v1 arm, on `StuckBar`'s white band).
+  - The parts: the wordmark (Bricolage 26 / 22 / 19), every section link inline at desktop in plain Figtree Bold 15 (the frame draws five),
+    and the yellow `Book now` (`PaperbackPill2`, `headerCta1Seed`).
+  - The outlined `Menu` pill on the right at 768 and 390 (`PaperbackMenuPill`). It says `Close` while its list is open, and as the open
+    menu's closer it stands in `RightMenuRow`'s **`closer`** seat, so Book now does not move.
+  - 390 keeps Book now, at the `Menu` pill's size.
+  - The fit is `paperback2NavFit` → `vm.pb2Nav` (`PB2_NAV`). `centredNavFit` skips Paperback's design 1, and `barIsInline` reads the own key.
+  - `navModeDefault('Paperback', 1)` is *Follow my sections*.
+- **The open menu** (no frame draws one): `Close` and Book now on the bar's row, then the links as layout 1's `PaperbackNavPill` with a
+  1 px ink keyline, since the menu is white.
+- **The name card** holds the availability pill (`●` a disc), the name, the subtitle and the pink `Enquire about a date` pill (`heroCta`).
+  The name breaks after its first word, as the frames set `Kai` over `Mercer`.
+- **The seal** (`PaperbackSeal2`, 1440 alone) is `badgeText` on a ring turned +12°. The words are set twice while they fit twice (up to
+  11 characters, `paperRingTwice`), else once round. `badgeMode` spins, stops or drops it.
+- **The small cards** read `faceNote` (`hello!`, Caveat −4°), `faceTitle` / `faceBody`, and `location` / `placeBody`. The place line's
+  `120 mi` is copy, not the map's radius.
+- **The header draws no portrait** (the video's byline takes the avatar), and the speaker doodle is desktop-only.
+- **Seeds**: `HERO2_PAPERBACK`, and `DEFS_BY_DESIGN` for the subtitle.
+- **Caps at index 1**: availability 55, subtitle 95, location 30 (two lines; `--extra-lines=location`), heroCta 42, faceNote 13,
+  faceTitle 19, faceBody 108, placeBody 153, badgeText 30; title 80 and cta1 16.
+- **Proved**: every frame position within 1.2 px at three widths; `inline-probe` 11 / 10 slots; `focus-probe` 13 controls a width.
+- **Open calls** (the plan's section 1 list): the open menu's look; Book now at 390; `Top Tracks` kept where the frame says `Tracks`
+  (`themedNavLabel` takes no design); the place line's copy; the availability pill's padding; the seal's words; the photo field's shared
+  label, *Background photo*.
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 

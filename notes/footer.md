@@ -155,7 +155,7 @@ another `notes/` file.
   The name is Bricolage 800 at 44 / 35 / 29 (lh .9, -0.035em), fitted to its widest word by `vm.footerWordEms` (the table less the tracking times **1.18**, `EncoreBuilder.jsx`, Paperback alone) on a container, so a 27-letter word shrinks to about 24 / 23px at 1440 and 390 and a long name wraps between words. The 1.18 is measured, not borrowed (the form's and the testimonials' 1.12 broke a 37-character run of `W`, `M` or `m` inside the word at 1440 and 390: `M` needs 1.05 beyond 1.12, `W` 1.02, `m` 1.01); with it every single word at the cap, `W` `m` `i` `M` runs, a letters-and-digits mix and a 33-letter word, stands on one line at all three widths, and a typed name wider than its column never overflows. **The sitemap is a wrapping row of pills read ROW BY ROW from `vm.footerLinks`**, not the halved `footerCols`: 44 tall, radius 999, white at 12%, Figtree Bold 14, 16 aside, 6 apart, so the wrap is the flow's (the frame's own rows at 1440 and 390 come out of the container width; the seeded `Shows/Coverage` is wider than the frame's `Shows` and pushes `Reviews` onto a second row at 768).
   The Book pill (`PaperbackPill`, pink under white, 24 under the pills) is the shared link to `vm.bookTo` with no self-exclusion filter, dropped with its label. The photograph is a 351 x 280 keyline card (4px white, radius 24; 262 wide at 390) turned -8 degrees in a 300-tall box with the initials disc (98, 3px white ring, Bricolage 35 / 32 / 29) 10 in from the box's right edge, three sparkles at (6, 242) (48, 220) (58, 268). The small print is a 1px white-30% rule that bleeds past the root's surplus, 48 under the content, over the copyright and the credit (`FOOTER_CREDIT`, one line, never wrapping).
 - **No newsletter** (call 2: A; **reopened by QA round 1, session 6: the guest list is drawn while the page has an Enquiry Form address, see the end of this section**). With none, the freed seat is the photo's: at 1440 the photo is centred in the two columns the frame gives the photo and the form; at 768 and 390 it is the last block, centred. The band's foot is 32 under the small print at every width. The section is 486.59 x 0.82 tall at 1440 (the 300 box, not the left block, sets it), 718 at 768 and 748 at 390 (the frames' 798 and 876 less the newsletter's seat, plus the Book pill's 72).
-- **Not drawn:** the statement (`FIELDS.footer.statement` takes `in: { Paperback: [], '*': [0] }`, so the panel does not offer it), and the frame's lower-case `A JustPay product` (the constant is `A JustPay Product`, a literal on purpose).
+- **Not drawn:** the statement (`FIELDS.footer.statement` takes `in: { Paperback: [1], Midcentury: [], '*': [0] }`, so the panel offers it on the *Statement* footer alone, below), and the frame's lower-case `A JustPay product` (the constant is `A JustPay Product`, a literal on purpose; QA round 1 gave layout 1 the frame's words, below).
 - **Fields it reads:** the header's name (`vm.brand`), `links`, `cta`, `showBadge` (Show / Hide on the initials disc, which has no ring to turn), `copyright`, and **`image`**, new: `FIELDS.footer.image`, `in: { Paperback: [0], '*': [] }`, `aspect: [5, 4]`, seeded `PAPERBACK_PHOTOS.footer` (shot 4, the same file as the gallery's fourth tile and the media's fourth cover). No other template's footer draws a photograph and none offers the box. An emptied photo (`null`) draws the initials placeholder on the pink card.
 - **Caps** (`limits.mjs footer --themes=6 --designs=0 --upright`, then `--check --upright`: 0 failing; `--seeds`: 0 over): link label **47** (390 binds; 61 at 1440, 108 at 768), button **36**, copyright **34** (one line beside the credit at 390), the name (`IDENTITY_CHARS.footer.title`) **37** (1440 binds; 84 at 768, where the line count passes two; 47 at 390). The ring is not drawn, so `who.seal` reads *unseen* and `IDENTITY_CHARS.footer.seal` keeps Pop's number, unread.
 - **Proofs:** `inline-probe` footer at layouts 1-4, 1440 and 768: PASS (10 slots hit: eight link labels, the button, the copyright; the name, the disc's initials and the credit are not footer slots), no `INLINE_OFF` row. `photo-probe` PASS at layouts 1-4, layout 1 also `--blank` and `--drop` (the disc covers 6 of 112 points of the photo), no `PHOTO_OFF`. `focus-probe --prime` layouts 1-4: PASS (19 controls). **The rule's bleed is proved with a non-zero surplus** (a temporary `&sur=100px` in the harness, reverted: the root pads 100, the rule spans the root's 1600 and the copyright and credit stand 47.6 in from the stage, the frame's 48.96 x 1400 / 1440).
@@ -169,6 +169,53 @@ another `notes/` file.
   - **`--ph` (the call): the box's placeholder draws at `PAPER_FORM_PH` (0.565 of the ink on white), the frame's own `#757575`** (`--ph: 0.565` on the live `<input>`, the same opacity on the canvas span), as Paperback's form does, not the .45 default: the box's label stands above it, so the placeholder is a hint, but the frame states its colour.
   - **Layout.** At 1440 the section is a three-column grid on the frame's 431.36 columns and a 24 gap: the name and pills, **the photo back at the middle column's centre** (`gridColumn: 2`), and the list in the third, centred vertically. At 768 and 390 it is the name and pills, the photo, then the list: **345.89 wide at 768** (the frame's column of two, left-aligned) and the full width at 390, 14 between the heading, the label's block and the button (the label 6 over the 52-tall white box, radius 8, Figtree 600 16; the error line a 14 Figtree). **Heights** (the seeded page): 486.5 at 1440 (the 300 box sets it, as before), **798.4 at 768 and 876.2 at 390, the frames' 798.47 and 876.27** (the heights call 2 had taken out; with no list the page is 486.5 / **668.1** / 747.6, measured in QA round 1 session 7: 668.1, not the 718 the first Paperback pass drew, because session 2's `Shows` label took the 768 `Reviews` wrap out).
   - **Caps** (`limits.mjs footer --themes=6 --designs=0 --upright`, then `--check --upright`: 0 failing; `--seeds`: 0 over): `guestHeading` **23** (25 at 1440; 23 at 768 and 24 at 390 break to a second line), `guestEmailLabel` **57**, `guestPlaceholder` **41**, `guestButton` **36**, and the existing `cta` 36, the name 37 and the link label 47 unchanged. Proofs: `reach.mjs 6` moves layout 1 for all four guest keys and `footer.cta` with the button emptied; `inline-probe` footer at 1440 and 768: PASS (13 slots hit, `footer.cta` ledgered); `focus-probe --prime`: PASS.
+
+## Paperback · layout 2 · *Statement* (2026-12-16; `plans/paperback/layout-2.md`, *Settled in section 12*)
+
+Paperback's footer alone has two designs (`FOOTER_DESIGNS` / `FOOTER_LAYOUT_NAMES` in `data.js`, the plan's call 3): design 0, *Guest list*, is
+the block above, and **design 1, *Statement***, which setup card 2 alone gives, is **`PaperbackFooter2`**, dispatched at `Footer`'s head on
+`s.limeTree && s.paperback && s.v1`, ahead of `PaperbackFooter`'s `s.v0` line (hookless: no guest list). Frames `208:64642` · `208:9354` ·
+`208:13288`, **504 / 781 / 700** tall, the content's own height (412.94 on the 1180 canvas). `PAPER2_FOOTER` holds the per-width numbers;
+`footer` is in `PAPER2_STAGES`, the root is the stage (`containerType: inline-size`, `u(v)` in `cqw`) and pads nothing.
+
+- **The picture**: the indigo band (Scheme 3, every row of `SCHEMES_OF.Paperback`, so `&page=` moves nothing), no wedge and no neighbour
+  read (`&above=` moves nothing). At 1440 two columns either side of a 2 px white rule (the left 736.81, the top row at its head and the
+  statement at its foot; the right the links and the pill, centred down the block); at 768 and 390 one column, a white rule between the
+  statement and the links. A 2 px white rule over the small print (`© 2026 Kai Mercer`, `copyrightOf`; `A JustPay Product` at 80 %), and
+  **the wave** (`PaperbackFooterWave`, `#FFD24A` at 18 %) at the foot under the small print, stretched past 1440 to the page's edges
+  (the wedges' rule: `left: calc(-1 * surplus)`). It carries `data-underprint`, so `limits.mjs` does not fail the small print for standing
+  on it, as the frames draw.
+- **The wordmark**: the name in Bricolage 800 28 / 25 / 18, then a white 60 % rule (120 / 108 / 78.37) centred on its first line. A long
+  name first takes the rule's room (the rule gives way to `PB2_FOOT_RULE_MIN`, 24), then wraps between words, fitted to its widest word
+  (`vm.footerNameEms`, the statement's recipe).
+- **The seal**: a white disc turned 10° by the name, a 1.75 ink ring, **`ringText`** round it (*Seal ring text*, a new footer field, Paperback
+  `[1]` alone, seeded `BADGE_PAPERBACK`, the header vinyl's words: `PaperbackRing` at R 42.26 of 112, Figtree Bold 10 / 10 / 9.086 in the
+  box), an inner disc and `vinylMini`. The ring's turn is the frame's (`rot` 0, read off the 4× exports, JP-226's recipe); `over` 16.6 states
+  the seed's own unsqueezed 282.1 on the 265.5 arc. **The footer's `showBadge`** (*Seal*, Show / Hide) hides it all and now reads design 1
+  (`in: { Backline: [], Paperback: [0, 1], '*': [0] }`, a Paperback hint naming both seals); `ringText` emptied leaves the disc and the
+  vinyl bare. `INLINE_OFF['Paperback.1.footer.ringText']`: the svg takes no click; the panel edits it, its focus box the disc.
+- **The statement** (`statement`, `in: { Paperback: [1], Midcentury: [], '*': [0] }`): Bricolage 800 60 / 54 / 39, lh 0.98, white, in a
+  690 / 621 / 303.77 measure, fitted to its widest word (`vm.footerWordEms`: Bricolage less the tracking, times **1.18**, layout 1's factor;
+  1.13 broke a cap-length run of `M` or `W` onto a second line). **Its seed is the
+  frame's, `Let's make your night unforgettable.`**, no typed break (`FOOTER2_PAPERBACK`, read by `sectionVm` and `fieldSeed`), so two lines
+  at 1440 and 768 and three at 390; the shared `FOOTER_STATEMENT` types a break the 1440 measure would set as a third line.
+- **The links**: `vm.footerCols`, two columns read down, Figtree Bold 16 / 14 / 11, the columns 64 / 57.6 / 41.74 apart. **Each column is
+  `fit-content` of an equal share of the row** (the grid stretched across its column, or the share has no width to read), so it is its
+  widest label, as the frame's, and a label at the cap holds with every label at it. Live, an address goes through `extLink`, a section
+  through `navHref`; on the canvas, `<a>`s with no `href`.
+- **The pill**: `PaperbackPill2`, pink, a 4 / 4 / 3.52 ink drop, `cta` seeded **`Book now`** at this design (`FOOTER2_PAPERBACK.cta`), to
+  `vm.bookTo`; **always drawn** (no guest list here), dropped when emptied. The credit is the shared **`A JustPay Product`** (the frame's
+  capital P); layout 1 keeps `A JustPay product`.
+- **The guest list is not read here**: its four fields and `image` are Paperback `[0]`, so the panel hides them at *Statement* (their copy
+  stays in `c` and comes back with *Guest list*). `vm.footerGuest` / `vm.footMailto` are still built for Paperback at both designs; design 1
+  reads neither. The panel at *Statement* lists Statement, Seal ring text, Footer links, Button, Seal and Small print.
+- **Caps at design 1** (`limits.mjs footer --themes=6 --designs=1 --upright`, then `--check`: 0 failing; `--seeds`: 0 over): `statement`
+  **44** (47 / 47 / 44, its frame lines), `ringText` **30** (the seed's floor: prose of 30 capitals runs 284 on the arc the seed's 282.1
+  fills; 29 / 29 / 33 measured), link label **25** (28 / 44 / 25), `cta` **55** (67 / 108 / 55: the 390 pill one line up to its column),
+  `copyright` **57** (221 / 110 / 57), the name (`IDENTITY_CHARS.footer.title`) **37** (83 / 84 / 37).
+- **Proofs** (2026-12-16): `inline-probe --cat footer` at 1440 and 768: PASS (11 slots hit, `ringText` off; the name, the credit and the ring
+  unhit, as layout 1's name and credit); `photo-probe` filled, `--blank` and `--drop`: PASS, no slot; `focus-probe --prime`: 21 controls, 0
+  failing. Heights 504 / 780.9 / 699.9 in the published tab, the wave edge to edge at 1920.
 
 ## Headliner — layout 1 (2026-11-24; `plans/headliner/layout-1.md`, *Settled in section 11*)
 

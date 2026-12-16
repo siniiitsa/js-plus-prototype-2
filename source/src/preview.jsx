@@ -255,7 +255,10 @@ const s = sectionVm({
   ...(column ? { column } : null),
   ...(page !== undefined ? { page } : null),
   // &above=video / &below=video stand a video beside the section, as the page's array does (layout 4's media and gallery seams).
-  ...(q.get('above') ? { above: q.get('above') } : null),
+  // &above=bio:1 names the neighbour's layout too (its `arch`), as the canvas and PublishedPage do: Paperback's layout-2 wedges
+  // (`vm.seamAbove`) paint that section's ground, and without it the frame's colour.
+  ...(q.get('above') ? { above: q.get('above').split(':')[0] } : null),
+  ...(q.get('above')?.includes(':') ? { aboveArch: Number(q.get('above').split(':')[1]) } : null),
   ...(q.get('below') ? { below: q.get('below') } : null),
   // &no=5 is the section's number among the page's eyebrows (`eyebrowNo`), as the canvas and PublishedPage count it; absent, the
   // frame's own number for the category.
@@ -266,6 +269,8 @@ const s = sectionVm({
   ...(q.get('fw') ? { pageW: Number(q.get('fw')) } : null),
   // The live events map (WebGL, network tiles) is off in the harness unless asked for, so digests stay deterministic.
   ...(q.get('map') === '1' ? { realMap: true } : null),
+  // &embeds=0 is a page that cannot embed YouTube (a file:// tab): a live video's players link out instead.
+  ...(q.get('embeds') === '0' ? { embeds: false } : null),
 })
 
 createRoot(document.getElementById('root')).render(

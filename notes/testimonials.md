@@ -275,10 +275,68 @@ Explicit `Lattice` rows: `quotes.who` **35** and `quotes.role` **35** (77 / 63 /
   - **Cap 29** (`limits.mjs testimonials --themes=6 --designs=0 --keys=ringText`: 29 at 768 and 390, `fit` 299.4 over the arc's 293.7, unseen at 1440; `--check` and `--seeds` pass). Ledger: `INLINE_OFF` `Paperback.0.testimonials.ringText` (an svg textPath; the disc takes no click, the panel edits it and its focus box lands on the disc). `reach.mjs 6`: `testimonials.ringText` moves layout 1 (4 of 6 renders: not at 1440).
   - Heights unchanged (the ring is inside the disc's svg).
 
+## Paperback · layout 2 (plans/paperback/layout-2.md, section 11, 2026-12-16)
+
+`PaperbackTestimonials2` (`EncoreSection.jsx`, after layout 1's `PaperbackTestimonials`), an own tree dispatched in `Testimonials`'
+layout-2 branch on `s.paperback`, after the seam's `n`, `at`, `q` and `rail` and before Lime's block. Frames `208:64566` · `208:9307` ·
+`208:13242` (878 / 833.02 / 902.43). The seam hands over `{ n, rail, picked, setCur }` in `g`; section call 11 and the section's own calls
+are the plan's.
+
+- **Stage**: `PAPER2_TESTIMONIALS` per width, `u(v)` in `cqw`, the root itself the stage with no padding of its own (`testimonials` is in
+  `PAPER2_STAGES`, so the wrapper's `vm.pad` takes the published surplus). The theme's own yellow band (Scheme 1), no wedge and no
+  neighbour read (`&above=` changes nothing). Padded 96 / 77 / 58 and 49 / 26 / 24; the head, the review row and the pill 22 / 18.9 / 15.4
+  apart, centred.
+- **The head**: a pink `PaperbackSparkle` and the script line (`eyebrow`, new: Caveat Bold 30 / 26 / 21, its box turned −2°), the heading
+  (Bricolage 800, 58 / 50 / 39, fitted to its widest word in an 860 / 716 / 342 measure, the ×1.13 list; a typed break kept), the sub
+  (`testiSub`, Figtree SemiBold). At 1440 it holds 81.3 under the seal.
+- **The review row**: at 1440 (1154.11 wide) and 768 (the column) the rail beside the card, 16 / 13.8 apart; at 390 the card, then the
+  rail as a wrapping row 9.8 under it, in that DOM order. **The tiles**: `#CDC275` (`PB2_TILE`, a named literal) radius 28 / 24 / 20; the
+  current one white in a 3 px ink inset keyline on a pink 8 / 6.9 / 5.6 offset. Each holds a disc (46 / 39.59 / 32.19, a 2 px ink
+  keyline) of the reviewer's mark, blush on the current tile, cyan before it, yellow after. They share the card's height at 1440 and 768
+  down to a floor (70 / 63.59, the current 6 more), past which the card grows; at 390 they split the row by the frame's shares and wrap.
+- **The card**: white in a 3 px ink inset keyline on the pink offset, radius 28 / 24 / 20, padded 26 / 22.4 / 18.2 inside the keyline.
+  The top row: the drawn star run (`stars`) and a yellow sparkle; the quote (Bricolage 800, 30 / 16 / 15, lh 1.32, −2 %, at least
+  243.14 / 297.25 / 339.02 tall); the foot: a cyan disc and the name over the role (75 %). **No seat for `when`** (ledgered).
+- **The stars**: each `★` an svg cell one advance wide (the frame's tracked Inter), `☆` hollow, any other character typed set as
+  Figtree beside them; the run is `role="img"` named by the typed text while live. No loaded face holds `★`.
+- **The marks**: `vm.quotes[].mark` keeps a couple's `&` here alone (`Sarah & Tom` → `S&T`; `amped` in `sectionVm`), and carries `markEms`
+  (`figtreeEms`), so a three-letter mark shrinks into its disc. Every other layout and template marks as before.
+- **Paging**: the tiles are the rail and its only control, live only: `pressable` spans (`role="button"`, Enter and Space, `aria-pressed`,
+  `.hv-focus` in ink via `--hvRing`) in a `group` named *Reviews*, each a tab stop. Published with a rail, every review lies in one grid cell,
+  the others `visibility: hidden` and `aria-hidden`, so paging never moves the page. No rail at one review (the card takes the row); no row
+  at none (the head and the pill stand).
+- **The resting review**: `Testimonials`' `cur` is `picked ?? 0` over `useState(null)`, so the other carousels read 0 as before. This tree
+  rests on `vm.testiRest` until a visitor picks (`testiRestOf`, data.js): 1, the frame's lit second tile, while the reviews are the sample
+  ones (absent, or stored with at least one sample review's words still in its own row: `mediaCueOf`'s rule), else 0, clamped to the list.
+  Not "absent" alone: the first edit stores the whole list, and the card jumped to review 1 under the typing (`inline-probe` caught it as
+  three WRONG). The canvas always draws the rest.
+- **The pill**: `PaperbackPill2` on `vm.bookTo`, pink with an ink 4 drop, `cta` seeded `Book now` (`TESTI2_PAPERBACK`); emptied, not drawn.
+- **The seal** (1440 alone): the form's (`PaperbackStarSeal2`, shared since this section), 130 turned 12°, its centre 137 in from the band's
+  right and 135.24 down, `ringText` round it. `ringText` reads `{ Paperback: [0, 1], '*': [] }` now; the form's seal reads it too.
+- **Seeds** (`QUOTES2_PAPERBACK` through `quotesSeed(…, 1)`; `TESTI2_PAPERBACK` through `sectionVm` and `fieldSeed`): `Imran K.` (the shared
+  first row's words, with the frame's curly marks), `Sarah & Tom` (the frame's review) and `Priya & Sam` (ours, for the frame's `P&S`).
+- **Caps** (2026-12-16, `limits.mjs testimonials --themes=6 --designs=1 --upright`, then `--check`, 0 failing, and `--seeds`, 0 over):
+  `eyebrow` 43 (98 / 76 / 43: one line at 390; at 1440 it meets the seal at 98), heading 46 (61 / 60 / 46: the seed's lines), sub 111
+  (185 / 111 / 123: the 768 line's one line), `quotes.who` 48 (133 / 94 / 48) and `quotes.role` 54 (157 / 104 / 54), each the 390 line in the
+  card's foot, `quote` the shared 190 (open at 400: the card grows, the tiles with it), `stars` 42 (115 / 76 / 42: the 390 row beside the
+  sparkle), `cta` 61 (200 / 119 / 61: the 390 pill's one line; `chars` is per template now, `'*'` keeping 16), `ringText` 29 (the seal's
+  fit, as the form's and layout 1's).
+- **Ledgers**: `INLINE_OFF` `Paperback.1.testimonials.ringText` (the seal takes no click) and `.stars` (no type to open on: the panel edits
+  the run; its focus box is none, as a repeater cell's); `INLINE_HEAD` `Paperback.1.testimonials.quotes.quote` / `.who` / `.role` (the card
+  prints one review, `drawnRows`' testimonials branch names the resting one; the tiles' initials are no slot). `quotes.when` was ledgered
+  already. No `PHOTO_OFF` / `PHOTO_HEAD` row (no photograph).
+- **Proofs** (the plan's *Settled in section 11*): the harness within 0.5 of the frames' boxes at three widths; `inline-probe --cat
+  testimonials` 7 slots a width, 0 failing; `photo-probe` filled, `--blank` and `--drop`; `focus-probe --prime` 18 controls; `reach.mjs` as
+  `in` reads; the digest against section 10 moves this layout alone.
+
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
+
+*Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
+2026-12-14 to 12-16); layouts 3 and 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs testimonials --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `heading` [45,22,22] → [45,19,22]; `sub` [114,67,–] → [97,67,–]; `quotes.who` [32,15,27] → [31,13,23]; `rating` [–,7,–] → [–,4,–]; `quotes.role` [48,26,29] → [46,26,28]; `stars` [44,36,–] → [37,33,–]; `title` [–,67,–] → [–,63,–].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `quotes.role` L3 (26, 23), `quotes.who` L3 (13, 10). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
+- **Layout 2 has frames since section 11 of `plans/paperback/layout-2.md` (2026-12-16)**: its index of every row above was re-measured on `PaperbackTestimonials2` (*Paperback · layout 2*, above), so the lowered layout-2 numbers here are history; layouts 3 and 4 keep them.
 
 ## Headliner — layout 1 (plans/headliner/layout-1.md, section 10, 2026-11-24)
 

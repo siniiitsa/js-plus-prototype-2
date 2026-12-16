@@ -5,6 +5,7 @@
 // `npm run dev` on :5173.
 //
 //   node scripts/reach.mjs [themes=0,1,2]    (theme 3 is Editorial, 4 Pop, 5 Lattice, 6 Paperback, 7 Headliner, 8 Backline, 9 Midcentury)
+//   ONLY=video. node scripts/reach.mjs 0,1,2,3,4,5,6,7,8,9    only the probes whose name starts with ONLY
 //
 // A probe is { name, cats, param: 'cj' | 'who' | 'tiers', value, base? }: `cj` types into
 // the section's own content, `who` into the header's identity as every other
@@ -16,6 +17,8 @@ import { headlessShell } from './headless-shell.mjs'
 
 const themes = (process.argv[2] || '0,1,2').split(',').map(Number)
 const CATS = { header: 6, bio: 4, media: 4, video: 4, pricing: 4, repertoire: 4, gallery: 4, calendar: 4, map: 4, testimonials: 4, form: 4, footer: 1 }
+// Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): its `arch` 1 is *Statement*.
+const designsOf = (c, t) => (c === 'footer' && t === 6 ? 2 : CATS[c])
 const OTHERS = Object.keys(CATS).filter((c) => c !== 'header')
 const Z = 'ZZSENTINEL'
 const PROBES = [
@@ -46,13 +49,28 @@ const PROBES = [
   ...['eyebrow', 'meNote', 'refNo', 'refLabel'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Paperback's layout-1 media and repertoire scripts, the counter's word and the discs' ring words (QA round 1, session 4: JP-217 / 218 / 219 / 233 / 235).
   ...['eyebrow', 'countLabel', 'ringText'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-2 media list head (plans/paperback/layout-2.md, section 3): its script, its heading and the counter's second word.
+  ...['listLabel', 'listHeading', 'totalLabel'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['eyebrow', 'ringText'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-2 repertoire: the words after the count beside its heading and the first song's tag (plans/paperback/layout-2.md, section 5).
+  ...['countNote', 'mostLabel'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Paperback's layout-1 gallery kicker and credit, the map's two scripts and the sold-out word, pricing's script and the badge's ring (QA round 1, session 5: JP-221 / 222 / 224 / 233 / 236).
   ...['kicker', 'railLabel'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Lattice's layout-1 caption on the photo its gallery opens on (QA session 2: JP-246).
   { name: 'gallery.openCaption', cats: ['gallery'], param: 'cj', value: { openCaption: 'ZZ' } },
+  // Paperback's layout-2 gallery: the large photo's tag, the label that opens every photo, and the YouTube link its play disc
+  // reads (plans/paperback/layout-2.md, section 6).
+  ...['featureTag', 'viewLabel'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'gallery.youtube', cats: ['gallery'], param: 'cj', value: { youtube: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' } },
   ...['eyebrow', 'turfLabel', 'soldLabel'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['eyebrow', 'badgeRing'].map((k) => ({ name: `pricing.${k}`, cats: ['pricing'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-2 pricing (plans/paperback/layout-2.md, section 7): the highlights under the stars line and a package's length,
+  // and three keys it has no seat for (the reviewers' faces, the line beside the plan's pill, the small print).
+  { name: 'pricing.perks', cats: ['pricing'], param: 'cj', value: { perks: 'ZZ' } },
+  { name: 'pricing.tiers.length', cats: ['pricing'], param: 'cj', base: { tiers: [{ name: 'ZA', price: '£1' }] }, value: { tiers: [{ name: 'ZA', price: '£1', length: 'ZZ' }] } },
+  { name: 'pricing.images', cats: ['pricing'], param: 'cj', value: { images: [] } },
+  { name: 'pricing.note', cats: ['pricing'], param: 'cj', value: { note: 'ZZ' } },
+  { name: 'pricing.sub', cats: ['pricing'], param: 'cj', value: { sub: 'ZZ' } },
   // Paperback's layout-1 calendar notes and the testimonials disc's ring words (QA round 1, session 6: JP-225 / 226).
   ...['footNote', 'tileNote'].map((k) => ({ name: `calendar.${k}`, cats: ['calendar'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'testimonials.ringText', cats: ['testimonials'], param: 'cj', value: { ringText: 'ZZ' } },
@@ -70,6 +88,10 @@ const PROBES = [
   // cards under the photograph, and the bio card's pill.
   { name: 'header.faceTitle', cats: ['header'], param: 'cj', value: { faceTitle: Z } },
   { name: 'header.faceBody', cats: ['header'], param: 'cj', value: { faceBody: Z } },
+  // Paperback layout 2's hero (section 1): the name card's pill, the face card's script note and the place card's line.
+  { name: 'header.availability', cats: ['header'], param: 'cj', value: { availability: Z } },
+  { name: 'header.faceNote', cats: ['header'], param: 'cj', value: { faceNote: Z } },
+  { name: 'header.placeBody', cats: ['header'], param: 'cj', value: { placeBody: Z } },
   // JP-061: the layout-3 portrait card's line, which was the kicker's there.
   { name: 'header.cardLine', cats: ['header'], param: 'cj', value: { cardLine: Z } },
   { name: 'bio.credit', cats: ['bio'], param: 'cj', value: { credit: Z } },
@@ -144,6 +166,8 @@ const PROBES = [
   { name: 'calendar.availLabel', cats: ['calendar'], param: 'cj', value: { availLabel: Z } },
   { name: 'calendar.prompt', cats: ['calendar'], param: 'cj',
     base: { booked: ['2025-06-12'] }, value: { booked: ['2025-06-12'], prompt: Z } },
+  // Paperback's layout-2 head row (plans/paperback/layout-2.md, section 8): its three tabs, and the date button's screen-reader name.
+  ...['tabDates', 'tabPackages', 'tabEnquire', 'slotCta'].map((k) => ({ name: `calendar.${k}`, cats: ['calendar'], param: 'cj', value: { [k]: Z } })),
   { name: 'media.chipLabel', cats: ['media'], param: 'cj', value: { chipLabel: Z } },
   // JP-095 (b) · JP-096: layout 2's travel card — the two locations' labels and
   // captions, the stat row's labels and the two pills — and `map.kicker`
@@ -158,6 +182,17 @@ const PROBES = [
   { name: 'map.feeLabel', cats: ['map'], param: 'cj', value: { feeLabel: Z } },
   { name: 'map.venueCta', cats: ['map'], param: 'cj', value: { venueCta: Z } },
   { name: 'map.routeCta', cats: ['map'], param: 'cj', value: { routeCta: Z } },
+  // Paperback's layout-2 travel card tag (plans/paperback/layout-2.md, section 9).
+  { name: 'map.chipLabel', cats: ['map'], param: 'cj', value: { chipLabel: Z } },
+  // Paperback's layout-2 form (plans/paperback/layout-2.md, section 10): its script line and seal ring (new), and the button and the
+  // line under it, whose layout-2 reach moved under Paperback.
+  { name: 'form.eyebrow', cats: ['form'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'form.ringText', cats: ['form'], param: 'cj', value: { ringText: Z } },
+  { name: 'form.cta', cats: ['form'], param: 'cj', value: { cta: Z } },
+  { name: 'form.note', cats: ['form'], param: 'cj', value: { note: Z } },
+  // Paperback's layout-2 testimonials (plans/paperback/layout-2.md, section 11): its script line (new) and the pill under the card.
+  { name: 'testimonials.eyebrow', cats: ['testimonials'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'testimonials.cta', cats: ['testimonials'], param: 'cj', value: { cta: Z } },
   // JP-098: the gallery's 768 head row, read at tablet alone — so layout 2
   // moves in 2 of its 6 renders (tablet, canvas and live), by design. JP-120
   // (gallery) widened it to layout 1's credit line, at every width.
@@ -200,13 +235,33 @@ const PROBES = [
   // list's seat, so `footer.cta` is probed with the sign-up button emptied.
   ...['exploreLabel', 'moreLabel', 'socialLabel', 'guestLabel', 'guestPlaceholder', 'guestCta'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'footer.socials', cats: ['footer'], param: 'cj', value: { socials: [{ label: 'ZZ', url: '' }] } },
+  // Paperback's layout-2 bio (plans/paperback/layout-2.md, section 2): its heading, its cards, and the prose it does not draw.
+  { name: 'bio.heading', cats: ['bio'], param: 'cj', value: { heading: Z } },
+  { name: 'bio.para1', cats: ['bio'], param: 'cj', value: { para1: Z } },
+  { name: 'bio.kinds', cats: ['bio'], param: 'cj', value: { kinds: [{ title: 'ZZ', sub: 'ZZ' }] } },
   // Paperback's layout-1 footer guest list (JP-227): the same seat, so `footer.cta` is probed with Backline's sign-up button and Paperback's both emptied.
   ...['guestHeading', 'guestEmailLabel', 'guestButton'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '', guestButton: '' }, value: { guestCta: '', guestButton: '', cta: 'ZZ' } },
+  // Paperback's layout-2 footer, *Statement* (section 12): the statement, the seal's words and its Show / Hide, beside the shared copyright.
+  ...['statement', 'ringText', 'copyright'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: Z } })),
+  { name: 'footer.showBadge=hide', cats: ['footer'], param: 'cj', value: { showBadge: 'hide' } },
   { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },
     value: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: true }] } },
+  // The video (plans/paperback/layout-2.md, section 4): Paperback's layout-2 list head, Follow and avatar, and every column of a row,
+  // each typed into all three rows (row 0 stands on the stage, which prints its views line but not its description). The channel
+  // moves the live renders alone (View all, Follow). Designs 0 and 2 fold onto 1 and 3 (`videoDesign`), so a design-1 key reads
+  // layouts 1 and 2, a design-3 key layouts 3 and 4.
+  ...['heading', 'listHeading', 'allCta', 'followCta'].map((k) => ({ name: `video.${k}`, cats: ['video'], param: 'cj', value: { [k]: Z } })),
+  ...['image', 'avatar'].map((k) => ({ name: `video.${k}`, cats: ['video'], param: 'cj', value: { [k]: 'https://example.test/zz.jpg' } })),
+  { name: 'video.channel', cats: ['video'], param: 'cj', value: { channel: 'https://example.test/zz' } },
+  ...['title', 'desc', 'meta', 'length'].map((k) => {
+    const rows = (v) => ['A', 'B', 'C'].map((t) => ({ url: '', title: `Video ${t}`, desc: 'Desc', meta: 'Meta', length: '01:00', [k]: v ?? ({ title: `Video ${t}`, desc: 'Desc', meta: 'Meta', length: '01:00' })[k] }))
+    return { name: `video.videos.${k}`, cats: ['video'], param: 'cj', base: { videos: rows() }, value: { videos: rows(k === 'length' ? '09:99' : Z) } }
+  }),
 ]
+const only = process.env.ONLY
+if (only) PROBES.splice(0, PROBES.length, ...PROBES.filter((p) => p.name.startsWith(only)))
 const base = process.env.BASE || 'http://localhost:5173'
 const browser = await puppeteer.launch({ executablePath: headlessShell(), headless: 'shell' })
 const html = async (page, q) => {
@@ -223,7 +278,7 @@ const html = async (page, q) => {
   }
 }
 const jobs = []
-for (const p of PROBES) for (const t of themes) for (const c of p.cats) for (let a = 0; a < CATS[c]; a++)
+for (const p of PROBES) for (const t of themes) for (const c of p.cats) for (let a = 0; a < designsOf(c, t); a++)
   for (const w of ['desktop', 'tablet', 'mobile']) for (const live of ['', '&live=1']) jobs.push({ p, t, c, a, w, live })
 const hits = {}
 let i = 0

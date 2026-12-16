@@ -98,9 +98,30 @@ QA ticket, all five templates. User calls in the session that built it.
 - Caps: `heading` `Paperback: [15, null, 17, 19]` (15 is the seed, the 390 head on one line), `IDENTITY_CHARS.bio.kicker` and `location` **18** at layout 1 (13 and 17 until QA round 2; the role line is one line at 1440); `FLOOR_AT['bio.heading']` names Paperback.
 - **The role line is the frame's** (JP-228, QA round 2, 2026-12-04): the act type, a space, the town alone (`townOf`, up to the Location's first comma), `DJ · Live act Manchester` on one line at 1440 and one half over the other at 768 / 390. `vm.paperRole` is `{ act, town }`, composed in `sectionVm` for design 0 of the Paperback bio; a half that is empty goes. **Each half is a span of its own**, or the panel's Location box fell on the About paragraph (`based in Manchester`). The line opens nothing on a canvas click, as before: the two fields are the header's, edited in the bio's panel. **Held to one line at 1440** (user call, 2026-12-04, over letting it take its box's two lines), so Location's 18 bounds the whole stored string and `Newcastle upon Tyne` (19) does not fit while the page's bio is on layout 1. `limits.mjs`'s `TOWN_SEATS` names the line; the caps reproduce with `limits.mjs bio --themes=6 --designs=0 --keys=who.kicker,who.location --upright`. The act type seeds `DJ · Live act` under Paperback (`kickerSeed`, every layout).
 
+## Paperback layout 2 (2026-12-14, plans/paperback/layout-2.md, section 2)
+
+- **An own-tree block, `PaperbackBio2`**, hookless, at `Bio`'s head on `s.v1 && s.paperback`, a `PAPER2_STAGES` stage (`PAPER2_BIO`, frame px
+  in cqw at all three widths; `vm.pad` is `0 <surplus>`). The photograph in a white card turned -2° on the page's one soft shadow (the keyline is
+  padding, not a border: Chrome snaps a border to whole pixels), the heading, three numbered cards and the pink `PaperbackPill2`. Side by side at
+  1440 (the right column centred in the photograph's 664), stacked at 768 and 390. Layout 1's art: a pink sparkle and the vinyl at 1440, the indigo
+  arrow off the heading's box at 1440, the sparkle beside the heading at 390, none at 768. The vinyl is a doodle, not the badge: `badgeMode` is not read.
+- **Copy** (section call 2, user call): `heading`, seeded `One DJ, three kinds of night.` at design 1 (`BIO2_PAPERBACK`, in `sectionVm` and
+  `fieldSeed`); the cards, **`kinds`**, a Paperback-only repeater (`notes/list-editors.md`), numbered and coloured cyan / blush / yellow by their
+  order; `cta`, seeded `See pricing`, a link to the pricing section, else the form, else the calendar (`vm.bioCtaTo`, `BIO2_CTA_TARGETS`). **Not
+  drawn**: `para1` (its `in` names Paperback's [0, 2, 3]; every other template still reads it at all four), `tag` and `credit` (`Paperback: []`),
+  and the header's identity keys (`IDENTITY_READS` drops Paperback's design 1 for the bio; `IDENTITY_CHARS.bio` is null there).
+- **The head's fit is `titleWordEms` × 1.13**, plus 0.157 em a `…`: the table is read at 1000 px and Bricolage's optical axis sets a smaller size
+  wider (1.061 at the desktop's pinned 56, up to 1.13 at 12 px at 768 and 390), and the table has no `…`, which the clamp appends.
+- **Caps** (`limits.mjs bio --themes=6 --designs=1`): `heading` **29**, the seed (measured 30 / 32 / 22: the 390 box, 273.74 wide, holds two
+  lines of about 13 characters, and the seed already fills them; the cap holds at the seed, the plan's *Open calls*); `kinds.title` **16** (one line
+  at 1440), `kinds.sub` **59** (two lines at 1440, row 0's seed); `cta` **22**, the pill rule (measured 52).
+
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
-- Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs bio --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `credit` [43,–,–] → [39,–,–]; `since` [–,20,31] → [–,12,31]; `baseLabel` [–,19,–] → [–,16,–]; `aboutLabel` [–,56,–] → [–,48,–]; `location` [34,15,–] → [25,14,–]; `title` [37,17,39] → [30,17,38].
+*Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
+2026-12-14 to 12-16); layouts 3 and 4's stand.*
+
+- Layouts 2–4 were Lime's / Pop's tree in Paperback's tokens (layout 2 is its own since 2026-12-14, above, and its index of the numbers below is the placeholder card's history). Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs bio --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `credit` [43,–,–] → [39,–,–]; `since` [–,20,31] → [–,12,31]; `baseLabel` [–,19,–] → [–,16,–]; `aboutLabel` [–,56,–] → [–,48,–]; `location` [34,15,–] → [25,14,–]; `title` [37,17,39] → [30,17,38].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `credit` L2 (seed 39, measured 37), `sinceLabel` L3 (17, 14). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
 
 ## Headliner layout 1 (2026-11-23, plans/headliner/layout-1.md *Settled in sections 1–11*, section 2)

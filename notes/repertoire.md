@@ -176,6 +176,9 @@ artist 22 (the chip ellipsises past it; 1440 holds 48), tags per song 4 at 18 ch
 
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
+*Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
+2026-12-14 to 12-16); layouts 3 and 4's stand.*
+
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs repertoire --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `songs.length` [–,14,–] → [–,10,–]; `heading` [25,17,10] → [22,17,10].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `songs.title` L3 and L4 (17 against 9 / 11). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
 
@@ -269,6 +272,57 @@ Frames `208:36040` · `208:39920` · `208:42033` (1067 / 1067 / 1733.1 tall). An
 - **Caps** (`limits.mjs repertoire --themes=9 --designs=0 --extra-lines=songs.title`, then `--check` 0 failing and `--seeds` 0 over): `heading` **10** (12 / 15 / 10), `songs.title` **17** (61 / 17 / 19: an eighteenth character takes a third line at 768), `songs.artist` **22** (47 / 22 / 22), `eyebrow` **26** (83 / 64 / 26), tags 18 × 4 (the shared rows). Layouts 2–4 of `heading`, `songs.title`, `songs.artist`, `songs.length` and `sets.mood` are written out as `specAt` resolved them before (Headliner's rows: none names `'*'`). **No `IDENTITY_CHARS.repertoire` row**: the section prints none of the header's keys.
 - **Ledger**: `INLINE_OFF` `Midcentury.0.repertoire.songs.length` (only layout 3 prints a song's length); no `PHOTO_OFF` row (no photo slot).
 - **Proof.** `inline-probe --theme Midcentury --layout 1 --cat repertoire --width 1440,768 --check`: PASS (26 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, 30 off, 17 unhit literals: the chips, the row numbers and the hint). `focus-probe --prime --check`: 44 controls a width, 0 failing. `photo-probe` `--check`, `--blank`, `--drop` and `photo-aspect`: PASS (no photo slots). Live (`&live=1`, 37 songs, three widths): page 2 and the last page by the arrows and the numbers with the pager still, a chip filters (Pubs: 12) and the count follows, an unmatched search draws *No songs match that.*, no sideways overflow, no page error; Tab walks the search, the four chips, both arrows and every page, each ringed navy, Enter turns the page and keeps the focus. At **240 songs** (the frames' state) the pager is the frame's `← 1 2 3 … 20 →` (768: y 899.47 against 899.5; the `…` bordered, no tab stop), pages 10 and 20 window as `1 … 10 … 20` / `1 … 18 19 20`, and 390's numbers take 43.6 each with no overflow (the section 1732.91 against 1733.1).
+
+## Paperback · layout 2 (plans/paperback/layout-2.md, section 5, 2026-12-15)
+
+Frames `208:63920` · `208:8694` · `208:12702` (904.05 / 859.99 / 654 tall). An own tree, `PaperbackRepertoire2` (`EncoreSection.jsx`, before
+layout 1's `v0` block), `PAPER2_REPERTOIRE` its frame numbers, dispatched **inside layout 2's seam** (`if (s.v1)`, after `status`, before
+Lime's block), so the search, the chips, the pager, their keyboard and rings are the seam's. Layout 2's `perPage` (10) and two-column split
+(`ceil(n / 2)` down the left column) hold at every width, **390 too** (the 390 frame draws two columns of five, not the planning row's one).
+
+- **The stage**: `'repertoire'` is in `PAPER2_STAGES` (`vm.pad` `0px <surplus>`), the root a `containerType: inline-size` stage, `u(v)` in
+  `cqw`, insets 96 / 75.51 / 58 and 49 / 25.5 / 24 a side. Pink (`SCHEMES_OF.Paperback[1].repertoire`, Scheme 5), under the wedge
+  `vm.seamAbove` paints (deep right, the white frame colour with no neighbour named, none under another pink section). **The blob**
+  (`blobIndigo` at 55 %) stands in a layer as wide as the band past 1440, at the window's left, sized by the stage and **clipped at the
+  section's foot**: the gallery's frame draws its own piece.
+- **The heading is the frame's `Repertoire`** (`REP2_PAPERBACK.heading`, sectionVm **and** `fieldSeed`), not the count the other layouts
+  print, fitted to its widest word against the room the sparkle leaves (`vm.titleWordEms`, the bio's and media's ×1.13 rule). The yellow
+  sparkle (`O[9].box2`, +12°) hangs off it and goes with it. **The count moves beside it** (section call 5 (1)): `vm.repCounts[n]`, the
+  cased `12 songs` for every match count (live, the chips and the search's), then `· ` and **`countNote`** (`vm.repNote`, seeded
+  `requests welcome`, uncased, dropped with its dot when emptied), in the rest of the heading's row, set right and wrapping there,
+  **never under the heading**. 1440 and 768 alone.
+- **The chips** (`All` first and lit at rest, then the songs' tags; the frame's `Wedding · Festival · Club` are the seed's tags) are
+  Figtree Bold 13 pills with no keyline, the lit one yellow. **The search** is 429.44 / 229.46 wide (full width under the chips at 390),
+  white with a 2 px inset ink keyline, a drawn `⌕` in `#6B6B6B` and the hint as placeholder at .45; its focus ring is `.hv-search`'s, in ink.
+- **The rows** are white, a 3 / 2 / 2 inset keyline, radius 24 / 20 / 16 and a 5 / 4.22 / 3.5 ink offset (`paperOffset`), min height
+  90 / 97.08 / 64: a 2 px keyline number disc (Bricolage), the title (Bricolage, −0.01em, wrapping) over the artist (Figtree SemiBold at
+  80 %), and at 1440 and 768 a yellow `+` disc, **a picture** (section call 5 (4)). Disc colours and turns by the row's number: row 1 pink
+  with a white numeral (−6°), then blush, yellow, lilac (`#C9BDF2`, a literal), cyan, cycling.
+- **The first song** (section call 5 (3)): the row of `s.songs[0]` (by identity, wherever a filter or page draws it) is yellow and
+  turned +0.5°, and at 1440 and 768 carries **`mostLabel`** (`vm.repMost`, seeded `Most requested` at both widths, where the 768 frame
+  says `★ Top`) in an ink pill, yellow Figtree Bold, a drawn `★`, −4°. **The pill takes at most half the room the disc and the `+`
+  leave a row** (`pillMax`) and ellipsises past it, so the title keeps the other half. Emptied, no pill; the row stays yellow.
+- **The seed is the layout's own** (section call 5 (2)): `SONGS_PAPERBACK2`, the frame's ten and two more (twelve, two pages), through
+  `songSeed(themeName, design)`, read by `sectionVm`, `fieldSeed`, `EditPanel`'s seed switch and `limits.mjs`. A typed list is the artist's
+  at every layout.
+- **The pager** is the held window (`pageWindow(pages, pg, false, 4, true)`: `1 2 3 … 20`, never more than five labels), every pill a
+  seventh of the row less its gaps (a shorter window stands from the left at the same size), 2 px inset ink keyline, Figtree Bold; the
+  arrows ink with a drawn white arrow, the current page yellow. Published, every page's columns are drawn under `heldPages`.
+- **Empty and no-match**: a white keyline card, *No songs yet.* / *No songs match that.*; the count reads `0 songs`.
+- **Caps** (`limits.mjs repertoire --themes=6 --designs=1 --extra-lines=songs.title`, then `--check` 0 failing and `--seeds` 0 over):
+  `heading` **18** (53 / 32 / 18), `songs.title` **19** (64 / 19 / 19: a third line at 768 in the first row), `songs.artist` **19**
+  (59 / 19 / 20), `countNote` **91** (161 / 91), `mostLabel` **16** (41 / 16, the half-row; recorded as 17 here until session 13's `--check` failed it at 768 on sample 1,
+  `box`: the pill's ellipsis; section 5's own tree, `34e0261`, fails it too), tags 18 × 4 (the shared rows).
+- **Ledger**: `INLINE_OFF` `Paperback.1.repertoire.songs.length` (the existing row) and `*.*.repertoire.songs.tags` (derived); no
+  `PHOTO_OFF` row (no photo slot).
+- **Proof** (2026-12-15). `inline-probe --theme Paperback --layout 2 --cat repertoire --width 1440,768 --check`: PASS (23 slots hit a
+  width: the heading, `countNote`, `mostLabel`, ten titles and ten artists; 4 paged, 33 off, 0 dead click; the 29 unhit are the numbers,
+  the derived `12 songs` and its dot, the chips, the hint and the `+`). `focus-probe --prime`: 48 controls a width, 0 failing, each
+  label boxing its own copy. `photo-probe` `--check`, `--blank`, `--drop`: PASS (no slot). `reach.mjs`: `countNote` and `mostLabel` reach
+  layout 2 alone, 4 of 6 renders (390 draws neither), on all ten templates. Live at three widths: a chip filters and the count follows,
+  the search, the pager held at the tallest page, Tab and Enter / Space on every control, each ringed in ink. Published at 1920: the
+  band, the wedge (the media's lilac above it) and the blob's left edge run to the window's edges, no sideways scroll. The digest
+  against `2c42f1a` moves theme 6's `repertoire` `arch=1` at the three widths alone, canvas and live.
 
 ## Inline editing — a repeated set line (JP-173, 2026-11-26)
 

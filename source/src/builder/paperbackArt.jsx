@@ -103,3 +103,77 @@ export function PaperbackWaves({ dev = 'desktop', base = '#FFD24A', ink = '#FAED
     </svg>
   )
 }
+
+// ---- Layout 2 (plans/paperback/layout-2.md, session 0; 208:63530 · 208:8360 · 208:12408) ----
+//
+// What layout 2 draws that layout 1 does not: the squiggle laid out as a free field, the five slanted seams, the footer's
+// wave and the hard offset shadow. Its doodles are layout 1's at other sizes, matched on the node (2026-12-14): the header's
+// speaker is `speaker` at 0.35 (1.5 stroke where 4 x 0.35 is 1.4), the bio's and the media's record `vinyl` with `vinylBurst`
+// (104 and 68 boxes), the bio's arrow `arrowIndigo` (120 x 64, 2.25 stroke), pricing's cup `trophy`, the footer's record
+// `vinylMini`, the stars `star`, the four-point stars `PaperbackSparkle`, and the blob the repertoire hands across its seam
+// to the gallery `blobIndigo` (its path, moved 57.47 / 39.13 in the 360 box). The play, tick and `+` discs are type in a
+// round box (Inter's ▶︎ and ✓, Figtree's +), not art.
+
+// The squiggle as a free field: the same one path as the layout-1 hero (`PAPERBACK_WAVES`; its first point lands within
+// 0.15 px of each frame vector's, scaled 1.554 / 1.494 / 1.256 for the hero and 1.554 / 2.414 for the media), in its own
+// box, so a caller sizes the svg to the frame vector's box and the path fills it.
+const SQUIGGLE_BOX = '-178.5 0 1124.4 749.4'
+// Each frame vector's box, [x, y, w, h] in frame px from its block's top left: the hero's pink field (208:63537 · 208:8366 ·
+// 208:12413, opaque, on white) and the media's (208:63671 · 208:8589, at 10%, on lilac; the 390 media draws none, and the 768
+// one spans the media's three containers).
+export const PAPER2_SQUIGGLE = {
+  hero: { desktop: [-154, -36, 1747.03, 1164.03], tablet: [-245, -26, 1680.68, 1119.7], mobile: [-294, -20, 1412.52, 939.93] },
+  media: { desktop: [-153.5, -160.9, 1747.03, 1164.03], tablet: [-973, 0, 2713.91, 1808.25] },
+}
+
+/** The squiggle field in `fill`, filling the box the caller gives it (one of `PAPER2_SQUIGGLE`'s). */
+export function PaperbackSquiggle({ fill = '#F8158F', style, ...rest }) {
+  return (
+    <svg viewBox={SQUIGGLE_BOX} preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', overflow: 'visible', ...style }} {...rest}>
+      <path d={PAPERBACK_WAVES} fill={fill} fillRule="evenodd" />
+    </svg>
+  )
+}
+
+// The slanted seam (208:63815 media, 208:63918 video, 208:64080 repertoire, 208:64118 gallery, 208:64229 pricing): an `Icon`
+// at (0, -1) inside the lower section, 56 tall at 1440, 31 at 768 and 19 at 390, painted in the colour of the section above.
+// One shape at every width and seam: the wedge is the full height at one side and 3/110 of it at the other (1.52727 of 56,
+// 0.845455 of 31, 0.518182 of 19). `deep` is the side where it is full: 'right' for the media, the repertoire and pricing,
+// 'left' for the video and the gallery.
+export const PAPER2_WEDGE_H = { desktop: 56, tablet: 31, mobile: 19 }
+
+/** The seam's wedge in `fill`, filling the caller's box (the full width, `PAPER2_WEDGE_H` tall, 1 px above the section). */
+export function PaperbackWedge({ fill, deep = 'right', style, ...rest }) {
+  return (
+    <svg viewBox="0 0 110 110" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', ...style }} {...rest}>
+      <path d={deep === 'right' ? 'M0 0H110V110L0 3Z' : 'M0 0H110V3L0 110Z'} fill={fill} />
+    </svg>
+  )
+}
+
+// The footer's wave (208:64645 · 208:9357 · 208:13291): one path a width, the frames' own (three crests, not one shape
+// scaled), #FFD24A under an 18% `Icon` on the indigo, standing on the footer's foot. [viewBox, path].
+const FOOTER_WAVE = {
+  desktop: ['0 0 1440 64.2031', 'M0 64.2031L0 20.7107C180 20.7107 180 0 360 0C540 0 540 37.2792 720 37.2792C900 37.2792 900 4.14214 1080 4.14214C1260 4.14214 1260 24.8528 1440 24.8528L1440 64.2031Z'],
+  tablet: ['0 0 768 99.496', 'M0 99.496L0 32.0955C96 32.0955 96 0 192 0C288 0 288 57.7719 384 57.7719C480 57.7719 480 6.4191 576 6.4191C672 6.4191 672 38.5146 768 38.5146L768 99.496Z'],
+  mobile: ['0 0 389.966 89.1718', 'M0 89.1718L0 28.7651C48.7457 28.7651 48.7457 0 97.4914 0C146.237 0 146.237 51.7772 194.983 51.7772C243.728 51.7772 243.728 5.75302 292.474 5.75302C341.22 5.75302 341.22 34.5181 389.966 34.5181L389.966 89.1718Z'],
+}
+// Its height at each width (frame px), the footer's foot being its bottom edge.
+export const PAPER2_FOOTER_WAVE_H = { desktop: 64.2031, tablet: 99.496, mobile: 89.1718 }
+
+/** The footer's wave at `dev`, filling the caller's box. */
+export function PaperbackFooterWave({ dev = 'desktop', fill = '#FFD24A', opacity = 0.18, style, ...rest }) {
+  const [vb, d] = FOOTER_WAVE[dev]
+  return (
+    <svg viewBox={vb} preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', opacity, ...style }} {...rest}>
+      <path d={d} fill={fill} />
+    </svg>
+  )
+}
+
+// The hard offset shadow under layout 2's cards and pills: a solid copy, no blur, no spread. The frames' offsets (2026-12-14):
+// pills 0 / 4 in ink at every width (the media's 3.78 and 2.89, the hero's 3.92 at 390, scaled with their boxes); cards 8 / 8 at
+// 1440 in ink or pink by card (pricing, calendar, map, form, testimonials), 6.02–6.9 at 768 and 5.21–5.6 at 390, read per
+// section; the repertoire's rows 5 / 4.22 / 3.5 in ink; the media's card 5.82 / 6.9 / 5.6 in pink. The bio's photograph is the
+// one soft shadow (0 / 12, blur 28, ink at 18%), and is not this. `dx` and `dy` are numbers (px) or lengths.
+export const paperOffset = (dx, dy, ink) => `${typeof dx === 'number' ? `${dx}px` : dx} ${typeof dy === 'number' ? `${dy}px` : dy} 0 ${ink}`

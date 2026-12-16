@@ -408,10 +408,54 @@ the block is only a new picture, and `PaperbackPill` took `as` / `tagProps` so t
 
 - **QA round 1, session 2 (JP-228, JP-216, JP-223; 2026-12-02; `plans/paperback/qa-fixes.md`).** The submit's seed is `Book now` (`formBtnSeed` → `cta1Seed`, `BOOK_NOW_PAPERBACK`) and the two hints are the frame's `DD / MM / YYYY` and `Approx.` (`FORM_FIELDS_PAPERBACK`, Backline's list, through `formFieldsSeed`, which the panel's resolver and `limits.mjs` call). **The role stays `DJ · Live Act`**: the frame's hero says *Live act* and its form *Live band*, one `kicker` feeds both, and the user did not rule (Backline JP-192's call). The calendar's and footer's *Book Now* are not changed.
 
+## Paperback · layout 2 (plans/paperback/layout-2.md, section 10, 2026-12-16)
+
+`PaperbackForm2` (`EncoreSection.jsx`, dispatched in `EnquiryForm` on `s.v1 && s.paperback`, after the layout-1 trees and before Lime's
+layout-2 block). Frames `208:64457` · `208:9232` · `208:13169` (741 / 860.26 / 682.3). The seam's boxes, date mask, refusal, prompt line,
+mailto `Pill` and sent state go over in `g`; the tree is only the picture. Section call 10 and the section's own calls are the plan's.
+
+- **Stage**: `PAPER2_FORM` per width, `u(v)` in `cqw`, the root itself the stage with no padding of its own (`form` is in `PAPER2_STAGES`, so
+  the wrapper's `vm.pad` takes the published surplus). A pink band holds one yellow card (radius 68 / 40 / 32): at 1440 the head (the script
+  line, the heading, the promises in a wrapping row and two keyline photos) fills the left and the form card stands at the foot of a 546.34
+  column at least 44 under its top (`seatTop`); at 768 and 390 the card stands under the head in a seat of at least 464.5 / 345.31, centred.
+- **The card**: white, turned 1.5°, a 3 px ink inset keyline and a pink 8 / 6.8 / 5.6 offset, minimum 452 / 386.59 / 345. The head row is
+  the avatar (the form's `image`, a 3 px ink ring as padding), the name over the act type (`vm.brand`, `vm.kicker`), and the price over its
+  unit in a right-aligned column at least the frame's width and at most half the row. Then five drawn stars and the bookings line (while it
+  is filled), a 2 px ink rule, the boxes and the pink submit (an ink 4 px drop, `PaperbackArrow2`). No chip row, no message box, no note.
+- **Boxes**: the label (Figtree Bold 12 / 10 / 10) over a white box in a 2 px ink inset keyline, radius 16 / 14 / 12, 46 / 39.45 / 34 tall;
+  the hint in it at **`--ph: 0.607`** (`PAPER2_FORM_PH`, the frame's `#6B6B6B` on white; user call), the canvas span at the same opacity.
+  A refused box takes 4 px of the band's pink inside its keyline; the prompt line (Figtree Bold, ink) stands under the box `errKey` names,
+  which is always a row here (`formNeedsMsg` is false at design 1). Seeds: `FORM_FIELDS_CARD_PAPERBACK` (the card's three boxes with the
+  frame's `Wedding…` hint), through `formFieldsSeed`.
+- **The sent state**: the boxes and the submit give way to a title in the price's face, the shared lines, the address and *Write another* as
+  the pink pill; the head row, the stars and the rule stand. *Write another* keeps the typed values. The card's own minimum (the frame's
+  452 / 386.59 / 345) is what holds the page still, as the other own-tree forms' `sentH`: a card the boxes grew past it drops back to it.
+- **The heading** keeps a typed line break (`white-space: pre-line`), as the field's hint says of layout 2.
+- **Rings**: the boxes take `.hv-field` (`--boxRing`, ink); the submit and *Write another* take `.hv-focus` with `--hvRing` set to ink on the
+  root while live (their own white type would be the ring on the white card). Every other form submit keeps the browser's ring.
+- **The seal** (1440 alone): an svg turned 12° and painted before the card, a pink disc in 2 px ink, `ringText` in white Figtree Bold 11 round
+  it (`PaperbackRing`, R 49.05, `rot` 0), a white inner disc and the yellow star. `ringText` is a new field (`stamp: 'fit'`, cap 29, seeded
+  `TESTI_RING_PAPERBACK`); emptied, the seal stays bare.
+- **Fields at design 1 under Paperback**: `photo` and `photo2` (the two pictures, 1440 alone; `notes/photography.md`), `eyebrow` (*Script line*,
+  new), `heading`, `promises`, `fields`, `price`, `priceUnit`, `bookings`, `cta`, `ringText` (new), `email`. `note` leaves design 1 (`in:
+  { Paperback: [2], '*': [1, 2] }`). Seeds through `FORM2_PAPERBACK` in `sectionVm` and `fieldSeed`; an emptied `cta` reads `Book now`
+  (`formBtnSeed`).
+- **Caps** (2026-12-16, `limits.mjs form --themes=6 --designs=1 --upright`, then `--check`, 0 failing, and `--seeds`, 0 over): heading 36 (the
+  1440 measure's two lines), `eyebrow` 39 (one line at 390), promises 56 a line (one line at 390) and 5 rows (measured open, held at layout
+  1's), `fields.label` 57, `fields.placeholder` 42 (the 390 box's one line), price 11 (one line of the 390 column at half the row), unit 28,
+  bookings 40, button 38, `ringText` 29 (the ring's fit); identity: the name 47 (two lines at 390, the name's allowance) and the act type 29.
+- **Ledgers**: `INLINE_OFF` `Paperback.1.form.ringText` (the seal takes no click) added and `Paperback.1.form.fields.placeholder` removed
+  (the hint is drawn in its box). No `PHOTO_OFF` / `PHOTO_HEAD` row.
+- **Proofs** (the plan's *Settled in section 10*): `inline-probe --cat form` 15 slots a width, 0 failing; `photo-probe` filled, `--blank`
+  and `--drop`; `focus-probe --prime` 21 controls; the digest against section 9 moves this layout alone.
+
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
+*Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
+2026-12-14 to 12-16); layouts 3 and 4's stand.*
+
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs form --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `heading` [40,30,17] → [36,30,17]; `promises` [34,–,–] → [29,–,–]; `sub` [–,–,30] → [–,–,23]; `steps.title` [–,–,41] → [–,–,34]; `fields.placeholder` [–,–,24] → [–,–,20]; `steps.sub` [–,–,44] → [–,–,41]; `fields.label` [33,40,19] → [27,30,15]; `messageLabel` [–,–,41] → [–,–,33]; `message` [–,–,54] → [–,–,44]; `button` [–,–,36] → [–,–,31]; `price` [22,26,–] → [20,24,–]; `priceUnit` [47,54,–] → [45,52,–]; `bookings` [36,42,–] → [34,40,–]; `note` [47,54,–] → [45,52,–]; `available` [–,61,–] → [–,54,–]; `title` [54,11,–] → [32,11,–].
-- **Rough edges (the seed is wider than the card holds a prose line of its length):** `heading` L2 (36, 31), `promises` L2 (29, 28). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
+- **Rough edges (the seed is wider than the card holds a prose line of its length):** `heading` L2 (36, 31), `promises` L2 (29, 28). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these. **Layout 2's were replaced by its own card's** (section 10 of `plans/paperback/layout-2.md`, above).
 
 ## Headliner — layout 1 (plans/headliner/layout-1.md, section 9, 2026-11-24)
 

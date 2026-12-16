@@ -13,7 +13,7 @@ when asked.
 
 All source lives in **`source/`**. Two files at the repo root are *not* source:
 
-- **`index.html`** (~17.1 MB — most of it the inlined photography of all ten templates; 17,103,889 bytes after Midcentury's layout-1 pass and sweep, 2026-12-14, 719,167 more than the 16,384,722 the wide-header QA fixes (`87304b4`) left, 2026-12-10, itself 4,999 more than the 16,379,723 after the sticky-nav ticket's desktop bar and pinned bar, 2026-12-09, 21,672 more than the 16,358,051 Lattice's bio foot printed the town alone left, 2026-12-08, itself 199 more than the 16,357,852 the menu button's Tab-order fix of that day left, itself 32 more than the 16,357,820 the repertoire keyboard fix's second pass of 2026-12-07 (Lattice, Paperback, Headliner, Backline and layout 2) left, itself 800 more than the 16,357,020 its first pass left, itself 895 more than the 16,356,125 the focus ring on the enquiry and repertoire-search boxes of the same day left, itself 672 more than the 16,355,453 the header menu's keyboard fixes of that day left, itself 1,531 more than the 16,353,922 the enquiry-line fix for Paperback, Headliner and Backline of 2026-12-04 left, itself 438 more than the 16,353,484 Lattice's enquiry-line fix of the same day left, itself 78 more than the 16,353,406 the enquiry form's stale-prompt fix of the same day left, itself 606 fewer than the 16,354,012 the classic themes' enquiry-line fix of that day left, itself 210 more than the 16,353,802 Paperback's QA round 2 of the same day left, itself 6,562 more than the 16,347,240 Backline's QA round 4 of the same day left, itself 32,022 more than the 16,315,218 Lattice's QA fixes of 2026-12-03 left, itself 9,876 more than the 16,305,342 Paperback's QA round 1 merged with Headliner's and Backline's QA on `main` that day left, itself 20,182 more than the 16,285,160 Headliner's QA fixes of 2026-12-01 left, itself 4,812 fewer than the 16,289,972 Backline's QA round 3 of the same day left (the deleted `headliner-shot-2.jpg` outweighs the new code), itself 10,846 more than the 16,279,126 Backline's QA round 2 of 2026-11-30 left, itself 26,671 more than the 16,252,455 Backline's release ticket of 2026-11-27 left, itself 3,687 more than the 16,248,768 the header background fix of that day left, 1,634 more than the 16,247,134 the layout-1 repertoire pager fix left, itself 673 more than the 16,246,461 JP-172's held pager on the other eight templates left, itself 936 more than the 16,245,525 the Backline QA fixes of 2026-11-26 left, itself 841 more than the 16,244,684 JP-173 left, itself 240 more than the 16,244,444 JP-171 left, itself 32 more than the 16,244,412 Backline's tear and grain fixes left, itself 756 more than the 16,243,656 its pass left, which was +0.94 MB on the 15.31 MB the Headliner pass left, itself +0.72 MB on the 14.59 MB before it, which was +1.56 MB after the Paperback pass, on the 13.03 MB the Lattice pass left, +1.10 MB) is the generated
+- **`index.html`** (~17.3 MB — most of it the inlined photography of all ten templates; 17,253,013 bytes after Paperback's layout-2 pass and sweep, 2026-12-16, 149,124 more than the 17,103,889 Midcentury's layout-1 pass and sweep left, 2026-12-14, itself 719,167 more than the 16,384,722 the wide-header QA fixes (`87304b4`) left, 2026-12-10, itself 4,999 more than the 16,379,723 after the sticky-nav ticket's desktop bar and pinned bar, 2026-12-09, 21,672 more than the 16,358,051 Lattice's bio foot printed the town alone left, 2026-12-08, itself 199 more than the 16,357,852 the menu button's Tab-order fix of that day left, itself 32 more than the 16,357,820 the repertoire keyboard fix's second pass of 2026-12-07 (Lattice, Paperback, Headliner, Backline and layout 2) left, itself 800 more than the 16,357,020 its first pass left, itself 895 more than the 16,356,125 the focus ring on the enquiry and repertoire-search boxes of the same day left, itself 672 more than the 16,355,453 the header menu's keyboard fixes of that day left, itself 1,531 more than the 16,353,922 the enquiry-line fix for Paperback, Headliner and Backline of 2026-12-04 left, itself 438 more than the 16,353,484 Lattice's enquiry-line fix of the same day left, itself 78 more than the 16,353,406 the enquiry form's stale-prompt fix of the same day left, itself 606 fewer than the 16,354,012 the classic themes' enquiry-line fix of that day left, itself 210 more than the 16,353,802 Paperback's QA round 2 of the same day left, itself 6,562 more than the 16,347,240 Backline's QA round 4 of the same day left, itself 32,022 more than the 16,315,218 Lattice's QA fixes of 2026-12-03 left, itself 9,876 more than the 16,305,342 Paperback's QA round 1 merged with Headliner's and Backline's QA on `main` that day left, itself 20,182 more than the 16,285,160 Headliner's QA fixes of 2026-12-01 left, itself 4,812 fewer than the 16,289,972 Backline's QA round 3 of the same day left (the deleted `headliner-shot-2.jpg` outweighs the new code), itself 10,846 more than the 16,279,126 Backline's QA round 2 of 2026-11-30 left, itself 26,671 more than the 16,252,455 Backline's release ticket of 2026-11-27 left, itself 3,687 more than the 16,248,768 the header background fix of that day left, 1,634 more than the 16,247,134 the layout-1 repertoire pager fix left, itself 673 more than the 16,246,461 JP-172's held pager on the other eight templates left, itself 936 more than the 16,245,525 the Backline QA fixes of 2026-11-26 left, itself 841 more than the 16,244,684 JP-173 left, itself 240 more than the 16,244,444 JP-171 left, itself 32 more than the 16,244,412 Backline's tear and grain fixes left, itself 756 more than the 16,243,656 its pass left, which was +0.94 MB on the 15.31 MB the Headliner pass left, itself +0.72 MB on the 14.59 MB before it, which was +1.56 MB after the Paperback pass, on the 13.03 MB the Lattice pass left, +1.10 MB) is the generated
   single-file build, committed so the demo is
   double-clickable. Never hand-edit it.
 - **`mock-template.html`** (~12 MB, untracked) is a reference artefact.
@@ -71,16 +71,17 @@ Two styling systems, deliberately (README §"Two styling systems, deliberately")
   `useRef` — and no effect.
 
 Do not try to unify them. Only `.hv-indent`, `.hv-acbord` and `.hv-acfill` cross the boundary,
-because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
+because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips, Paperback's layout-2 gallery tiles, plan pills, calendar rows, venue rows and review tiles), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
 property the same way (JP-093, user call, 2026-10-01): `index.css`'s `::placeholder` is
 `opacity: var(--ph, .45)`, and a box whose frame states its placeholder's strength sets `--ph`
-inline. Four sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
+inline. Five sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
 set `--ph: 1`, because their placeholder is the box's only label. Pop's layout-1 form sets
 `--ph: 0.8` on each live box, its frame's white at 80% (JP-119, user call, 2026-10-08). Pop's
 layout-1 repertoire search sets `--ph: 0.8` too, and its canvas span draws the same, though its
 frame states 50% (JP-119's retest, user call, 2026-10-12: 3.07:1 where 50% is 2.07:1). Paperback's
 layout-1 form and its footer guest-list box (JP-227) set `--ph: 0.565` on their boxes, the frame's ink at that tint on white (`PAPER_FORM_PH`;
-the label sits above the box, so the placeholder is a hint). Every
+the label sits above the box, so the placeholder is a hint). Paperback's layout-2 form sets `--ph: 0.607` on its boxes and canvas spans, the frame's `#6B6B6B`
+on white (`PAPER2_FORM_PH`; user call, 2026-12-16, `plans/paperback/layout-2.md` section 10). Every
 other placeholder is a hint at .45, so a box joins by a call, not by the rule alone: **Headliner's layout-1 repertoire search and form boxes
 draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. **So do Midcentury's layout-1 repertoire search and form boxes** (user calls, 2026-12-13 and 12-14; each frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
 
@@ -113,6 +114,13 @@ renders the seam fitted without a video, so a page whose video was deleted or ne
 the 2026-09-18 call. Editorial and Pop read neither `above` nor `below` (their seams are straight);
 the only readers of the two neighbour keys are Lime's media and gallery and Grunge's video
 (`notes/video.md`), while `page` is read by the footer's seat (below).
+**A fifth, `aboveArch`** (Paperback layout 2's session 0, 2026-12-14, `plans/paperback/layout-2.md` call 4): the `arch` of
+the section above, passed beside `above` by the canvas and `PublishedPage` (off the array the unplayable video has left), and
+as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's five layout-2 wedge sections (media, video,
+repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
+section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
+The gallery reads it twice (section 6): **`vm.blobAbove`** is true where the section above is the layout-2 repertoire (or no caller
+names it), and only then does the gallery's wedge carry the foot of the repertoire's blob.
 
 ## Navigation and state
 
@@ -135,7 +143,7 @@ mutated through a single `patch()` helper.
   box's scroll container. So the canvas's scroller is what they stick to, 28px down, since a
   sticky box stops at its scroller's padding edge, where the published tab's pins at 0. That
   holds for every sticky box the page carries, not the cell alone: repertoire layout 4's A–Z
-  rail at desktop and the form's layout-2 card at desktop and 768 stick on the canvas as well.
+  rail at desktop and the form's layout-2 card at desktop and 768 stick on the canvas as well (Paperback's layout-2 card, its own tree, is not sticky: section 10).
   Do not put `hidden` back on the card. A window shorter than the cell (~680 at 1440) pins it
   with its foot below the fold until the row ends. Tablet and mobile never compose. `PAGE_ORDERS[2]` is the narrow frames' order —
   media, repertoire, calendar — and at desktop `pageRows` looks past that one layout-3
@@ -171,8 +179,8 @@ mutated through a single `patch()` helper.
   inline links, no wordmark or globe, no centred name, no Listen, no links capsule (and 2026-11-13's *no capsule ground*,
   where the links are drawn). Layouts 1 and 4: mark and name, every section link, Book Now, on the classic five's capsule (Retro none).
   Layouts 2 and 3: a Music / Gigs / About capsule, the name centred, Listen (`cta2`), Book Now. The newer five draw the same shapes in their
-  own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, which no pass has fitted). **Tablet and phone are untouched: burger and
-  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten (so *Menu style* tells the truth), and **two
+  own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, of which only Paperback's layout 2 has been fitted: its bar is the frame's, the wordmark and every section link, `PaperbackBar2`). **Tablet and phone are untouched: burger and
+  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Paperback's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
   lists now exist**: `vm.barLinks` (the desktop bar, follows the resolved `navMode`) and `vm.navLinks` (the burger menus,
   follow only a **stored** `navMode`, else every section). Each fit is arithmetic in `data.js` (`classicNavFit`, `centredNavFit`,
   `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer five's `*NavFit` for layout 1), carried as `vm.navBar`; the burger takes
@@ -212,6 +220,8 @@ mutated through a single `patch()` helper.
   menu's X is on the right too. **Lattice keeps Book Now at 390 and all nine links**, where its frames draw no pill and eight links (user call).
   **So do Backline's, Headliner's and Paperback's** (user calls, 2026-12-04), **and Midcentury's** (its call 1): 390 keeps Book Now, and the bar keeps one link a section where the
   frames draw six (Paperback's draw five). Backline's map link reads `Shows`, in bar, menu and footer, as Headliner's, Lattice's, Paperback's and Midcentury's do (`themedNavLabel`, JP-193 · JP-230).
+  **Paperback's layout 2 takes the same shape from its own frames** (`PaperbackBar2`, `vm.pb2Nav`; its section 1): the wordmark, every section
+  link inline at desktop, Book now, and an outlined `Menu` pill on the right at 768 and 390, which reads `Close` while open.
   Each fit is arithmetic in `data.js` (`backlineNavFit` → `vm.blNav`, `headlinerNavFit` → `vm.hlNav`, `latticeNavFit` → `vm.ltNav`,
   `paperbackNavFit` → `vm.pbNav`, `midcenturyNavFit` → `vm.mcNav`; `notes/templates.md`, *Backline*, *Headliner*, *Lattice*, *Paperback* and *Midcentury*, *The header*). Lattice's bar stands the frame's 20 from the top (JP-240), so
   the canvas's section toolbar covers Book Now's words and the panel edits them (`INLINE_OFF` `Lattice.0.header.cta1`). **Paperback's layout 1 has one more line of its own**
@@ -250,7 +260,8 @@ mutated through a single `patch()` helper.
   field's `key` (carried in `focusF`, so the box-following layout effect and the scroll pick the
   same node) ranks them: `title` the largest type, `badgeText` the match inside an svg,
   `releaseFormat` the match that is the value alone (Backline's `LP` is also a word of the ticket's top line), as `soldLabel`,
-  `kicker` and `location` (a bare `DJ` is also a word of Headliner's tagline, which stands first; JP-199), any other
+  `kicker`, `location` (a bare `DJ` is also a word of Headliner's tagline, which stands first; JP-199) and `followCta` (Paperback layout 2's `Follow`, inside the byline's `followers`), `dateLabel` and `availLabel` the match that begins
+  with the value (Paperback layout 2's `Date ↓`, whose word is inside its `Available dates` tab), any other
   key the first in document order. A node composed of a copy and a markup child (the media counter, JP-198, JP-205 and JP-242) is
   ranked first for `countLabel`, and for any other key only when it is the one match. **The node a canvas click opened the inline editor on
   (`inlineNode`) is the box's only while that editor is open on that field** (JP-165): it is dropped when the
@@ -260,7 +271,7 @@ mutated through a single `patch()` helper.
   box, by design. A tag row (`tags`) takes only the chip that *is* the row (or
   its `…`), else none: a one-word tag such as "Live" sits inside other copy, and a layout that
   draws no chips has no box. Measured over header layouts 1–4 of the first five templates (and
-  Retro's 5; the 2026-10-14 measurement predates Lattice and Paperback, whose boxes `focus-probe --prime` proves at layouts 1–4 for Paperback and at layout 1 for Lattice and Headliner, section by section, and for Backline and Midcentury, over the whole page), plus bio and calendar: no collision the ranking cannot settle, and every other key
+  Retro's 5; the 2026-10-14 measurement predates Lattice and Paperback, whose boxes `focus-probe --prime` proves at layouts 1–4 for Paperback (layout 2 again on its own trees, over the whole page: 303 controls a width, its session 13) and at layout 1 for Lattice and Headliner, section by section, and for Backline and Midcentury, over the whole page), plus bio and calendar: no collision the ranking cannot settle, and every other key
   picks the node it always did. **A seal is boxed as its disc** (JP-148): a node inside an svg is
   boxed through `fieldRect`, which takes the outermost svg's `getScreenCTM()` and viewBox to
   the disc's centre and diameter, because the ring's own box is one `<textPath>` arc that swings
@@ -294,7 +305,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   exceptions are the ones the probe skips or the audit shows as noise: a node under another element (the media fan's back
   cards), vertical type (Retro layout 2's `Manchester, UK` rail, the gallery's `Gallery` wordmark) and markup that is not the
   field's copy (`·`, a song's row number). Pass 20 found the kicker dead on one of two nodes and fixed it with an
-  `INLINE_LINES` row, not a ledger row. **Lattice layout 1 passed whole at the end of its pass** (2026-11-20, 1440 and 768: 148 slots hit, 0 WRONG, 0 UNREACHED, 0 dead click, 39 slots ledgered off at each width), **and whole again at the QA fixes' sweep** (2026-12-03: `--check` PASS at 1440 and 768, 159 slots hit at each width, 0 failing, 16 paged and 39 off, no dead click, the map marker's town `accepted`). **Paperback passed at layouts 1–4** (session 12, 2026-11-21/22: 143–154 slots hit per page and width, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / UNLEDGERED, no dead click); **layout 1 passed whole again after QA round 1** (session 7, 2026-12-02, 1440 and 768: 160 and 158 slots hit, 0 failing, 0 dead click, 51 off and 16 paged at each width; the two *not drawn* at 768 are `bio.meNote` and `map.turfLabel`, 1440 alone by design), **and again at QA round 2's sweep** (2026-12-04: 163 and 161 slots hit, 0 failing, 0 dead click, 49 off; the header at 390 too, 11 hit); layouts 2–4 ride the `INLINE_OFF` rows written for the other templates' designs (`inlineRule` falls from `Paperback.<design>.` to `Paperback.*.`, `*.<design>.`, `*.*.`), so the `Paperback.*` rows are few (the sections' own, written as each passed; session 12 added none). **Headliner layout 1 passed section by section** (`--cat <cat>`, 1440 and 768, 2026-11-23/24, each ending `inline-probe: PASS`, no dead click), with five ledger rows then. **Since its QA fixes the whole page passes in one run** (their sweep, 2026-12-01: 1440 and 768, 167 and 166 slots hit, 0 failing, 0 dead click, 16 paged and 44 off at each width, 1 not drawn at 768); the ledger is `INLINE_OFF`'s `Headliner.0.media.tracks.sub`, `.repertoire.songs.length`, `.calendar.prompt` and `.footer.cta`, and `INLINE_PART`'s `Headliner.0.media.countLabel`. **Backline layout 1 passed section by section and then whole** (2026-11-25, 1440 and 768: 144 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, 16 paged and 45 off at each width, one reported dead click, the seeded `12` of the repertoire's heading). Its ledger rows are `INLINE_OFF`'s `Backline.0.*` (the header's pill, which the canvas toolbar covers; the words inside the stamps' and rings' svgs; derived and undrawn copy; the footer's fallback `cta`), and the header's kicker and location left it with JP-176 (those counts predate the QA fixes; the whole page's last run, QA round 3's sweep, 2026-12-01, `--check` PASS at 1440 and 768: 187 slots hit, 0 failing, 16 paged and 52 off at each width, the same one dead click). **Midcentury layout 1 passed section by section and then whole** (session 12, 2026-12-14, 1440 and 768: 165 slots hit at each width, 0 failing, 0 dead click, 16 paged and 44 off; its ledger is `INLINE_OFF`'s `Midcentury.0.*`, the media's track subs, the repertoire's lengths and tags, pricing's tags, the calendar's prompt and the footer's `cta`). `--width 768` clicks the Tablet tab and keeps the window at 1440, because a window
+  `INLINE_LINES` row, not a ledger row. **Lattice layout 1 passed whole at the end of its pass** (2026-11-20, 1440 and 768: 148 slots hit, 0 WRONG, 0 UNREACHED, 0 dead click, 39 slots ledgered off at each width), **and whole again at the QA fixes' sweep** (2026-12-03: `--check` PASS at 1440 and 768, 159 slots hit at each width, 0 failing, 16 paged and 39 off, no dead click, the map marker's town `accepted`). **Paperback passed at layouts 1–4** (session 12, 2026-11-21/22: 143–154 slots hit per page and width, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / UNLEDGERED, no dead click); **layout 1 passed whole again after QA round 1** (session 7, 2026-12-02, 1440 and 768: 160 and 158 slots hit, 0 failing, 0 dead click, 51 off and 16 paged at each width; the two *not drawn* at 768 are `bio.meNote` and `map.turfLabel`, 1440 alone by design), **and again at QA round 2's sweep** (2026-12-04: 163 and 161 slots hit, 0 failing, 0 dead click, 49 off; the header at 390 too, 11 hit); layouts 2–4 ride the `INLINE_OFF` rows written for the other templates' designs (`inlineRule` falls from `Paperback.<design>.` to `Paperback.*.`, `*.<design>.`, `*.*.`), so the `Paperback.*` rows are few (the sections' own, written as each passed; session 12 added none). **Headliner layout 1 passed section by section** (`--cat <cat>`, 1440 and 768, 2026-11-23/24, each ending `inline-probe: PASS`, no dead click), with five ledger rows then. **Since its QA fixes the whole page passes in one run** (their sweep, 2026-12-01: 1440 and 768, 167 and 166 slots hit, 0 failing, 0 dead click, 16 paged and 44 off at each width, 1 not drawn at 768); the ledger is `INLINE_OFF`'s `Headliner.0.media.tracks.sub`, `.repertoire.songs.length`, `.calendar.prompt` and `.footer.cta`, and `INLINE_PART`'s `Headliner.0.media.countLabel`. **Backline layout 1 passed section by section and then whole** (2026-11-25, 1440 and 768: 144 slots hit, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED, 16 paged and 45 off at each width, one reported dead click, the seeded `12` of the repertoire's heading). Its ledger rows are `INLINE_OFF`'s `Backline.0.*` (the header's pill, which the canvas toolbar covers; the words inside the stamps' and rings' svgs; derived and undrawn copy; the footer's fallback `cta`), and the header's kicker and location left it with JP-176 (those counts predate the QA fixes; the whole page's last run, QA round 3's sweep, 2026-12-01, `--check` PASS at 1440 and 768: 187 slots hit, 0 failing, 16 paged and 52 off at each width, the same one dead click). **Midcentury layout 1 passed section by section and then whole** (session 12, 2026-12-14, 1440 and 768: 165 slots hit at each width, 0 failing, 0 dead click, 16 paged and 44 off; its ledger is `INLINE_OFF`'s `Midcentury.0.*`, the media's track subs, the repertoire's lengths and tags, pricing's tags, the calendar's prompt and the footer's `cta`). **Paperback layout 2, on its own trees, passed whole at its session 13** (2026-12-16, 1440 and 768: 190 and 189 slots hit, 0 failing, 0 dead click, 4 paged and 85 off at each width; its ledger is the `Paperback.1.*` rows of `INLINE_OFF` and `INLINE_HEAD`). `--width 768` clicks the Tablet tab and keeps the window at 1440, because a window
   at 820 or under is the phone chrome. Until a page's pass in `plans/inline-edit-all.md` it is on and unproved.
   `InlineEditor` opens a `<textarea>` over the text's own line rectangles (`inlineBox`)
   with transparent type and a caret, so the page keeps drawing the copy; a tilted card's box is given the
@@ -316,7 +327,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   is spoken for), then the copy as typed, then the heading on the largest type. A line drawn **fewer times than rows print it** is the column head's (the map's layout-3 card prints the first row's bare city, JP-158); where the head's rows print different lines and a later page repeats one, the **pair lines** drawn (`City · Time`, `Mood · Length`) are paired with the column's head instead (`pairLine`, JP-173: a list long enough to page, which `inline-probe` never sets), and a line **one slot prints** is that slot's however many nodes draw it (an emptied role leaves Retro's byline and its pill both `Hannah L.`, JP-157). **Where the canvas draws only a head of a repeater, `INLINE_HEAD` ledgers the rows it does not draw**: repertoire layout 3
   stands each song in a card per tag, four rows a card and three cards a page, so a song is drawn twice or not at all; `drawnRows()` works out the drawn
   rows from the same tags and `inlineSlots` puts the others in the ledger (`off`, *live-only copy*), which also keeps the exact-copy pairing honest
-  (plans/retro/inline-layout-3.md). The box is re-placed on the canvas's
+  (plans/retro/inline-layout-3.md). Paperback layout 2's map takes the same route a column at a time (`Paperback.1.map.gigs.month` / `.day` /
+  `.time`): its list prints every gig but the featured one, whose date and time print nowhere (`drawnRows`' map branch, section 9). The box is re-placed on the canvas's
   scroll, so it keeps to a sticky card; vertical type anywhere in a node leaves it to the panel.
   `EncoreSection` carries **three inert text marks** (photos carry `data-photo`, below): two `data-inline`, on the gallery's credit line and source
   label (`railLabel` and `sourceLabel`, which text cannot tell from each other or from Retro's vertical wordmark; set
@@ -338,11 +350,11 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   click through. **Copy goes first** (`targetAt`), except that a text node *wrapping* the picture is not the click's. A filled
   slot calls `editImages` as the panel's Edit does, with **Upload another** inside the dialog; an empty one opens the file
   picker, then the editor. **The crop frame is the photo's box on the canvas now** (`photoAspectOf`; the field's `aspect` is only the fallback; `notes/photography.md`). **The header background alone is not cut to that frame** (user call, 2026-11-27): Apply keeps the whole picture, and the frame sets the `object-position` every width crops it around (`keepsWhole` / `headerFocus` in `photos.js`, read by `Photo` as `s.imageFocus`; `notes/photography.md`). `photoSlots` is the universe (every image field `fieldShown` says the layout reads, each index of an
-  `images` field, each track row), `PHOTO_OFF` in `data.js` its ledger, `photoWrite` the panel's own writes: a list index past
+  `images` field, each track row), `PHOTO_OFF` in `data.js` its ledger (and `PHOTO_HEAD`, `INLINE_HEAD`'s twin: the rows of a repeater the canvas draws only some pictures of, Paperback layout 2's media fan, read off `drawnRows`; `notes/media.md`), `photoWrite` the panel's own writes: a list index past
   the end *appends*, so the photo lands on the first free tile. Hover draws a thin box and a pointer, turned with a tilted card (`photoBox`); focusing a photo field in
   the panel boxes the picture, and a media track's art button boxes its row's. Remove, reorder and Add stay in the panel. A page is *known* to work only because
   **`scripts/photo-probe.mjs --theme T --layout N --width 1440,768 --check`** passed it (`--blank` walks the empty slots; its header lists the
-  verdicts). Retro layout 1 has passed, by hand too (the Step 2 pilot, with Pop layout 1's hit-test spike), and layouts 2, 3 and 4 on all five templates and Retro's 5 and 6 (Step 3, 2026-10-23), then re-run whole at Step 4 (all 22 pages, both widths, filled and `--blank`: PASS, with `--drop` too). Lattice layout 1 (the sixth template; layouts 2–4 have no frames) passed whole at the end of its pass, 2026-11-20: 16 slots at both widths, filled, `--blank` (7 appended) and `--drop`, and again at its QA fixes' sweep (2026-12-03, the same counts). Paperback (the seventh) passed at layouts 1–4 (session 12: 16–22 slots hit, no `PHOTO_OFF` row; layout 1 `--blank` with 7 appended and `--drop` too), and layout 1 whole again after the footer photo moved (session 7, 2026-12-02: 17 slots a width, PASS, `--blank` with 7 appended and `--drop` too). Headliner (the eighth; layouts 2–4 have no frames) passed at layout 1 section by section, `--check`, `--blank` and `--drop`, with no `PHOTO_OFF` row. Backline (the ninth; layouts 2–4 have no frames) passed at layout 1 whole, last re-run at QA round 2's sweep (2026-11-30: 16 slots a width, 19 clicks at 1440 and 25 at 768, `--blank` with 7 appended and `--drop`; PASS), with no `PHOTO_OFF` row. Midcentury (the tenth) passed at layout 1 whole at its session 12 (2026-12-14: 16 slots and 19 clicks a width, `--blank` with 7 appended and `--drop`; PASS), with no `PHOTO_OFF` row.
+  verdicts). Retro layout 1 has passed, by hand too (the Step 2 pilot, with Pop layout 1's hit-test spike), and layouts 2, 3 and 4 on all five templates and Retro's 5 and 6 (Step 3, 2026-10-23), then re-run whole at Step 4 (all 22 pages, both widths, filled and `--blank`: PASS, with `--drop` too). Lattice layout 1 (the sixth template; layouts 2–4 have no frames) passed whole at the end of its pass, 2026-11-20: 16 slots at both widths, filled, `--blank` (7 appended) and `--drop`, and again at its QA fixes' sweep (2026-12-03, the same counts). Paperback (the seventh) passed at layouts 1–4 (session 12: 16–22 slots hit, no `PHOTO_OFF` row; layout 1 `--blank` with 7 appended and `--drop` too), and layout 1 whole again after the footer photo moved (session 7, 2026-12-02: 17 slots a width, PASS, `--blank` with 7 appended and `--drop` too). Headliner (the eighth; layouts 2–4 have no frames) passed at layout 1 section by section, `--check`, `--blank` and `--drop`, with no `PHOTO_OFF` row. Backline (the ninth; layouts 2–4 have no frames) passed at layout 1 whole, last re-run at QA round 2's sweep (2026-11-30: 16 slots a width, 19 clicks at 1440 and 25 at 768, `--blank` with 7 appended and `--drop`; PASS), with no `PHOTO_OFF` row. Midcentury (the tenth) passed at layout 1 whole at its session 12 (2026-12-14: 16 slots and 19 clicks a width, `--blank` with 7 appended and `--drop`; PASS), with no `PHOTO_OFF` row. Paperback's layout 2, on its own trees, passed whole at its session 13 (2026-12-16: 15 slots and 20 clicks at 1440, 13 and 18 at 768, `--blank` with 5 appended and `--drop`; PASS), with no `PHOTO_OFF` row and 4 slots through `PHOTO_HEAD`.
   **A file dropped on a section's photo replaces it** (Step 4, 2026-10-23; the handlers are the wrapper's, `EncoreSection` is not touched): a drag that carries files is
   cancelled anywhere over a section, a photo under it or not, with `dropEffect` `copy` over a photo `photoFieldAt` would open and `none` elsewhere (or the browser opens the file in the
   tab and the page is gone); the drop frames the file in the crop editor, filled slot or empty, and Apply writes through the same `photoPut`. Where a click opens, a drop lands: copy and controls
@@ -362,7 +374,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   overlay is its sibling, so a click in it never reaches `closeAll`. It reads `st.device`, so
   switching device in Preview switches the canvas too. Three details are load-bearing: the
   scroller is what every sticky box sticks to; the wrapper round it carries a `transform` so the
-  layout-3 gallery viewer, a `position: fixed` box, is confined to the frame instead of covering
+  layout-3 gallery viewer (and Paperback layout 2's, the same recipe), a `position: fixed` box, is confined to the frame instead of covering
   the bar (on the wrapper, not the scroller: a fixed box in a scrolling containing block scrolls);
   and Escape is a `window` listener, since closing that viewer unmounts the focused node and leaves
   focus on `<body>`. The viewer stops its own Escape, so the first closes it and the second exits.
@@ -638,9 +650,9 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   and footer), and the town under the map marker is derived (`vm.mapMarker`). Still not the frames': the player's title (the cued track's)
   and its published `00:00`, the gallery counter (the photos on the page), the map's miles and the role `DJ · Live Act`. The bio's foot prints the town alone (`townOf`; QA retest, user call, 2026-12-08), its vertical rail the whole Location.
 - **Paperback is the seventh template and Lattice's shape again: eleven own-tree blocks, none widening a Lime block**
-  (`plans/paperback/layout-1.md`, `notes/templates.md` *Paperback*; 2026-11-20 to 11-22; **only layout 1 is
-  designed** — layouts 2–4 and the four header cards 2–4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
-  which render and publish; the frames are *JustPay — Batch 2*, "Paperback Playful — Claude Design", the same HTML-to-Figma
+  (`plans/paperback/layout-1.md`, `notes/templates.md` *Paperback*; 2026-11-20 to 11-22; **layouts 1 and 2 are
+  designed**, layout 2 by its own pass (below) — layouts 3–4 and the header cards 3–4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
+  which render and publish; layout 1's frames are *JustPay — Batch 2*, "Paperback Playful — Claude Design", the same HTML-to-Figma
   file as Lattice's but **with variable modes bound**, so each section's scheme was read off `explicitVariableModes`). `sectionVm`
   carries `paperback: T.name === 'Paperback'`, with `designed` and `limeTree` widened to it (so `limeTree` now names six
   templates), and each section is a `Paperback*` function (`PaperbackHero`, `PaperbackBio`, `PaperbackMedia`,
@@ -660,7 +672,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   is `T.script ?? T.body`; all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`
   (`published.html` loads none), and casing `'title'` with nothing upper-cased. **It carries `schemes`** (`THEMES[6]`: Scheme 1,
   pale yellow `#FAED8F` / pink `#F8158F` / ink `#0B0B0B`, as its palette, Schemes 2–9 beside it; its Scheme 1 carries
-  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0–3 are identical (the placeholders copy row 0), the
+  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0, 2 and 3 are identical (the placeholders copy row 0; row 1 is layout 2's, below), the
   header, gallery and testimonials stand on the theme's own Scheme 1, the bio, media, video, repertoire, pricing, calendar and
   form on 2 (white, each with its card), the map and the footer on 3 (indigo `#3B308F`), and nested nodes read
   `s.onScheme[n]` (4–9: orange, pink, lilac, magenta, ink, pale yellow; the footer reads its pink, yellow and ink off their own
@@ -684,9 +696,28 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   alone). **Photography** is a seventh shoot of eleven JPEGs (`paperback-*.jpg`: hero, avatar, bio, shots 1–7, the gallery
   viewer's own picture; 959,840 bytes raw, 1152 px q50), `PAPERBACK_PHOTOS` / `PAPERBACK_TRACK_ART` / `PAPERBACK_VIEWER` and
   `SEEDS.Paperback` in `photos.js`; the footer's photograph is shot 4 behind a Paperback-only `footer.image` field. Its **caps
-  are all its own**, measured at layout 1 and, lower-only and never under the seed, on the placeholder cards at layouts 2–4
-  (`limits.mjs --themes=6`, with `--upright` for a turned card and `--extra-lines=<keys>` where the frame wraps), and the
-  27 seeds wider than the placeholder cards hold are the plan's *Open calls*, for whoever fits layouts 2–4.
+  are all its own**, measured on its own trees at layouts 1 and 2 and, lower-only and never under the seed, on the placeholder cards at
+  layouts 3–4 (`limits.mjs --themes=6`, with `--upright` for a turned card and `--extra-lines=<keys>` where the frame wraps); the seeds
+  wider than the placeholder cards hold are layout 1's plan's *Open calls*, for whoever fits layouts 3–4 (layout 2's pass settled its seven).
+  **Layout 2 is the first layout-2 pass on a Batch 2 template** (`plans/paperback/layout-2.md`, `notes/templates.md` *Paperback · layout 2*;
+  2026-12-14 to 12-16; frames *Layout 2 · Paperback Playful*, desktop `208:63530`, tablet `208:8360`, mobile `208:12408`, the same file,
+  **no section carrying a mode**, so each seat was read off the block's fills): twelve own trees on `s.v1 && s.paperback` (`PaperbackHero2`,
+  `PaperbackBio2`, `PaperbackMedia2`, `PaperbackVideo2`, `PaperbackRepertoire2`, `PaperbackGallery2`, `PaperbackPricing2`, `PaperbackCalendar2`,
+  `PaperbackMap2`, `PaperbackForm2`, `PaperbackTestimonials2`, `PaperbackFooter2`), each after its section's hooks and seam (the hookless
+  hero, bio and footer at the head), with `PAPER2_` frame tables and the stage pattern (`PAPER2_STAGES` arms `vm.pad`; the hero's root
+  bleeds and its stage is a child). `SCHEMES_OF.Paperback[1]` seats the header, bio, video, gallery and calendar on 2 (white), the media on
+  6 (lilac), the repertoire, map and form on 5 (pink), pricing and the footer on 3 (indigo) and the testimonials on the theme's own yellow. **Five seams
+  slant** (media, video, repertoire, gallery, pricing), each drawn by the lower section in its neighbour's ground, `vm.seamAbove` off
+  `above` / `aboveArch` (above; the gallery's `vm.blobAbove` too), so a moved section, a mixed layout or the published page's dropped video
+  recolours them, and the calendar, map, form, testimonials and footer meet their neighbours straight. The look is layout 1's collage on
+  **hard offset shadows** (`paperOffset`, no blur), pink squiggle fields, ring seals, Caveat eyebrows and the footer's wave; **every glyph
+  Figtree and Google's Inter subsets lack is drawn** (`PaperbackArrow2` for `↗︎`, discs for `●`, svg stars, ticks, bolts and crosses). **The
+  frame's copy is drawn from the start**, as seeded fields (per-design seeds in `sectionVm` **and** `fieldSeed`, `HERO2_PAPERBACK` …
+  `FOOTER2_PAPERBACK`), and a repeater may seed, add columns and rest per design (`videoSeed` / `videoCols`, `songSeed`, `tiersSeed` /
+  `tierCols` / `tierShownOf`, `slotsSeed`, `quotesSeed`, `mapCueOf`). The bar is `PaperbackBar2` (`vm.pb2Nav`, `paperback2NavFit`), shared
+  by the pinned bar; the footer is its second design, *Statement* (`PaperbackFooter2`; `FOOTER_DESIGNS`, setup card 2 alone, *Layout
+  folding* below). **No new photograph**: the frames' pictures are layout 1's eleven, re-seated by `SEEDS.Paperback.layouts[1]`. Setup card 2
+  is a fitted page; the calls the pass made on its own are the plan's *Open calls*.
 - **Headliner is the eighth template and the third own-tree one: eleven blocks, none widening a Lime block**
   (`plans/headliner/layout-1.md`, `notes/templates.md` *Headliner*; 2026-11-23 to 11-24; **only layout 1 is
   designed** — layouts 2–4 and the four header cards 2–4 are Lime's / Pop's trees in Headliner's tokens, the placeholders, which
@@ -777,7 +808,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   row, the name and the chips are one bottom-anchored column, so a longer name or more chips push the top of it up
   (`notes/templates.md`, *Backline*). The torn layer over a
   band's head is tagged `data-seam`, and the testimonials' score rings and stars and the media's photo tape
-  `data-underprint`; **only `limits.mjs` reads the two**,
+  `data-underprint` (as is Paperback's layout-2 footer wave, under its small print); **only `limits.mjs` reads the two**,
   though both reach the published markup. **The hero is 914.44 tall at 768 and 880 at 390** (`vm.heroH`, layout 1 of the header
   alone; 799.74 on the desktop canvas), and `TemplatePreview` passes `fit` for Backline too (user call, 2026-11-24). Layout 1
   draws **no seal in the header or the footer**; the bio's round stamp is the badge, Visible / Hidden only (`badgeOptsFor`).
@@ -940,7 +971,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   header's `ListenLink` on the same `vm.listenTo`, which is resolved for every section, worded
   by the bio's own `cta2`, *Listen link* — JP-082 — and not drawn when that is emptied),
   the **media player** (below), the **gallery's arrows
-  and thumbnail strip, layout 3's fullscreen viewer, and layout 1's 390 source row, which
+  and thumbnail strip, layout 3's fullscreen viewer (and Paperback layout 2's), and layout 1's 390 source row, which
   scrolls sideways only when live and clips on the canvas** (below — the file's one scroll
   container, JP-087), the **events map's pager, its pin/row pairing, its map zoom
   (layouts 3 and 4, and Lime's, Grunge's, Editorial's and Pop's layout 2) and — in layout 3 alone — its city chip row, its See all gigs reveal
@@ -993,7 +1024,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Layout folding.** Every category offers exactly as many layout choices as it has distinct designs
   (user call, 2026-11-16, a QA ticket: four named layouts per section, Retro's header six). Bio, media,
   pricing and repertoire were the last to offer more (6 / 7 / 8 / 7 rows for four designs) and were cut to
-  `n: 4`, joining the header and footer (always level), `gallery` and `map` (the layout-4 pass),
+  `n: 4`, joining the header and footer (always level; Paperback's footer alone has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`), `gallery` and `map` (the layout-4 pass),
   `testimonials` (2026-11-11), `video` (level with holes, below) and `calendar` since 2026-11-13: its
   layout 3 was removed (user call; every template), so the picker offers layouts 1, 2 and 4
   (`layoutChoices`) and the layout-5 duplicate went with it (`n: 4`). **Every picker row is named**, in the
@@ -1017,7 +1048,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   **The categories are the sections on Retro layout 1's Figma page** (`964:58575`), **plus `video`**:
   `tags` and `audio` were removed from the project, every layout, because that page draws none of
   them. `video` was removed with them and came back (`plans/video.md`, user calls 2026-10-27)
-  because the frames draw it at **layouts 2 and 4 of the first five templates** (Lattice's, Paperback's, Headliner's, Backline's and Midcentury's layout-1 frames draw no video at all, so it stands on the hero's photograph in their tokens when added). It is the one
+  because the frames draw it at **layouts 2 and 4 of the first five templates** (Lattice's, Headliner's, Backline's and Midcentury's layout-1 frames draw no video at all, so it stands on the hero's photograph in their tokens when added), **and at Paperback's layout 2**, its own tree (`PaperbackVideo2`), which a Paperback video at layouts 1 and 2 draws (`videoDesign` folds design 0 onto 1; at layouts 3 and 4 it is the shared layout-4 tree in Paperback's tokens). It is the one
   **layout-bound** category: `NVAR.video = 4` with designs 0 and 2 empty (`videoDesign()` folds them onto
   1 and 3), the sidebar's `LayoutPicker` offers only layouts 2 and 4 (`layoutChoices`), and the setup
   modal's cards 2 and 4 insert it after the media player and cards 1 and 3 drop it (`pickHeader`,
@@ -1032,7 +1063,9 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   ring when live** (2026-12-07; `notes/form.md`, `notes/repertoire.md`, *Focus ring*). **And the repertoire's layouts 1 and 2
   on every template (chips, search name, pager, result count) and every `Pager` work by keyboard** (2026-12-07; `notes/repertoire.md`, *Keyboard*).
   **And Midcentury's layout-1 pricing tabs** (user call, 2026-12-14; `notes/pricing.md`, *Midcentury · layout 1*), **and its form's event-type chips**
-  (user call, 2026-12-14; `notes/form.md`, *Midcentury — layout 1*).
+  (user call, 2026-12-14; `notes/form.md`, *Midcentury — layout 1*). **And Paperback's layout 2**: its gallery's disc, label and tiles, its plan
+  pills, its calendar's open rows, its map's venue rows and its review tiles (2026-12-15 to 12-16, each section's own decision, not asked: the plan's *Open calls*; each section's notes, *Paperback · layout 2*;
+  the sweep's keyboard walk, 78 tab stops at 1440, each ringed).
 
 ## Per-section notes — read before touching the section
 
@@ -1056,7 +1089,7 @@ file is loaded into every session and holds only what is cross-cutting.
 | [`notes/form.md`](./notes/form.md) | The enquiry form: the mailto submit, `formRows`, errors, every layout's card and seeds |
 | [`notes/testimonials.md`](./notes/testimonials.md) | Testimonials: `cur`, the tile rail, the bento wall, the paging wall |
 | [`notes/footer.md`](./notes/footer.md) | The footer: `LinksField`, the two derived columns, the Book pill |
-| [`notes/list-editors.md`](./notes/list-editors.md) | The twelve repeaters, `BookedField`, `SetsField`, `blankRow`, the seed resolvers |
+| [`notes/list-editors.md`](./notes/list-editors.md) | The thirteen repeaters (the bio's `kinds`, Paperback layout 2, reuses `StepsField`), `BookedField`, `SetsField`, `blankRow`, the seed resolvers |
 | [`notes/photography.md`](./notes/photography.md) | Seeded photography: `SEEDS`, `null` vs absent, the two-slot categories, `FOCUS` (a seed's own crop) |
 | [`notes/templates.md`](./notes/templates.md) | Retro, Lime, Grunge, Editorial, Pop, Lattice, Paperback, Headliner, Backline and Midcentury: the `s.lime` / `s.limeTree` / `s.pop` / `s.lattice` / `s.paperback` / `s.headliner` / `s.backline` / `s.midcentury` blocks, faces, decoration, header families |
 

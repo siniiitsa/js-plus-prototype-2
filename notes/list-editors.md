@@ -14,7 +14,7 @@ another `notes/` file.
   wall** (`StatsField`, JP-077: `{ label, value, sub }`, `STAT_KEYS`, `statsVal`, seeded
   `MAP_STATS_4`, the gigs' plain shape — above) **and the enquiry form's layout-4 steps**
   (`StepsField`, JP-079: `{ title, sub }`, `STEP_KEYS`, `stepsVal`, seeded `FORM_STEPS`, the
-  stats' shape — above). The booking calendar's `booked` dates are an
+  stats' shape — above; Paperback's layout-2 bio cards, `kinds`, take the same editor with their own words — below). The booking calendar's `booked` dates are an
   **eleventh structured field that is not a list**: `BookedField`
   is a month to click, not a repeater, because one row per blocked date is the wrong shape for a
   June with eight of them, and it obeys the same seed-resolver rule as the repeaters below.
@@ -75,7 +75,7 @@ another `notes/` file.
   the box and over the message in the mailto. Nothing else is guarded: an
   emptied list renders in all four layouts, the published form still sending the bare body.
   `pricing`'s `c.tiers` is an array of
-  `{ name, price, tags, blurb, feats }`, maintained by `TiersField`, and it replaced a **flattened
+  `{ name, price, tags, blurb, feats }` (and `length`, a column `TiersField` shows only where `tierCols(themeName, design)` names it: Paperback's layout 2, plans/paperback/layout-2.md section 7), maintained by `TiersField`, and it replaced a **flattened
   key set** (`t1n`/`t1p`/…, which reached two of the five things a card prints and could not add a
   fourth card) rather than a textarea. It carries the only rows with *two* delimited strings, and
   they are delimited differently on purpose: `tags` by commas, because it is the same `repChips()`
@@ -106,7 +106,8 @@ another `notes/` file.
   (`QUOTES_HEADLINER`, the shared quotes without their marks), `formFieldsSeed` (`FORM_FIELDS_BACKLINE`) and `footerLinksSeed`
   (`Shows` for the map, on every Headliner page, through `themedNavLabel`). Lattice's layout 1 takes the same four since JP-248
   and JP-249 (2026-12-03), `QUOTES_LATTICE` and `FORM_FIELDS_LATTICE` being Backline's lists, with `FOOTER_LINKS_LATTICE`, and its
-  price unit seeds `/ event` (`priceUnitSeed`).
+  price unit seeds `/ event` (`priceUnitSeed`). The calendar's slots take one too since Paperback layout 2's section 8 (2026-12-15):
+  `slotsSeed(themeName, design)`, `CAL_SLOTS` with the Wedding row's `From £2,200` (`CAL_SLOTS2_PAPERBACK`) at Paperback's layout 2.
   **A blank row is not a row** (JP-048): `blankRow(row, keys)` in `data.js`
   is true when every one of a row's keys trims to empty, and `sectionVm` drops such a package
   (over `TIER_KEYS`, all five) before the hue walk and `n`, so on both surfaces the page is the
@@ -184,7 +185,7 @@ starts the next word), and the caret follows when that space is dropped.
 
 Every repeater's rows are read for the canvas's inline editor through `repeaterRows(sec, k, themeName)`, and
 every `*Val` closure in `EditPanel` is that one call — `songsVal`, `tracksVal`, `gigsVal`, `tiersVal`,
-`formFieldsVal`, `quotesVal`, `linksVal`, and since Phase 0 `slotsVal` (`CAL_SLOTS`, its `after` offsets kept on a
+`formFieldsVal`, `quotesVal`, `linksVal`, and since Phase 0 `slotsVal` (`slotsSeed()`, its `after` offsets kept on a
 rewrite), `statsVal` (`MAP_STATS_4`) and `stepsVal` (`FORM_STEPS`). **`setsVal` is the exception**: `c.sets` is an
 object keyed by case-folded tag, so `repeaterRows('sets')` returns the *drawn* sets as rows `{ key, mood, length }`
 (the sets `repChips()` derives from the songs less blank rows, in page order, each with what `repSetsOf()` holds for
@@ -214,7 +215,7 @@ layout 3's cards do not draw as `off`, so the drawn copy and the drawn slots agr
 
 ## VideosField (the video's list, layouts 2 and 4, 2026-10-28)
 
-The eleventh repeater: `c.videos` is `[{ url, title, desc }]`, maintained by `VideosField`, layouts 2 and 4 on every
+The eleventh repeater: `c.videos` is `[{ url, title, desc }]` (and `meta` / `length` at Paperback's layout 2), maintained by `VideosField`, layouts 2 and 4 on every
 template (`notes/video.md`, *YouTube links*: layout 2's Retro first, the other four the same day, then layout 4 on all
 five, *Layout 4 plays the list*; the field is template- and layout-agnostic, so neither rollout changed it: one list, so a
 section moved between the two layouts keeps its links). Its seed `VIDEO_SEED` is the one `repeaterRows` and `sectionVm`
@@ -236,6 +237,13 @@ both read (`videosVal` is the steps' one-liner). Three things it does that no ot
   `byFor` (the watch address it was for), and a row whose `byFor` is its link is not written again, so an
   emptied title stays empty. Answers are held for the session in a module map (`OEMBED`), so a link pasted
   back, or a panel opened again, takes them without a request; a failed lookup is retried on a remount.
+- **A design can read more columns, and seed other rows** (Paperback layout 2, 2026-12-15, `notes/video.md`): `videoCols(themeName,
+  design)` names the extra columns (`meta`, the views line, and `length`, the badge), which `VideosField` takes as `cols` and draws as
+  a box each under the description, capped by `colCaps`; `videoSeed(themeName, design)` is the seed list there (`VIDEO_SEED_PAPERBACK2`).
+  A seeded row is known by `art` **and `seed`** (`'pb2'`, absent on `VIDEO_SEED`'s), read through `videoSeedRow(r)`, so a row
+  materialised on that layout is still "the seed's" on another (`videoNeedsTitle`). When a link's answer lands, `apply` clears every
+  seeded column (`VIDEO_SEED_COLS`: `desc`, `meta`, `length`) that still reads its seed row's, so no sample number stands under a real
+  video. Neither `seed` nor the new columns is in `VIDEO_KEYS`: a row is blank by its link and title alone.
 
 ## SocialsField (the footer's Social column, Backline's and Headliner's layout 1: JP-189, 2026-11-30; JP-210, 2026-12-01)
 
@@ -243,3 +251,13 @@ The twelfth repeater: `c.socials` is `[{ label, url }]`, LinksField's row less i
 which `sectionVm`, `repeaterRows` (`socialsVal`, and the canvas's inline editor through `INLINE_ROWS.footer`) and `limits.mjs` all read.
 The `songs` rule: absent means the seed, an emptied array no column. **`SOCIAL_KEYS` is `label` alone**, unlike `LINK_KEYS`: a row with an
 address and no name is blank. The address box is a `UrlInput`. Rows do not reorder.
+
+## The bio's cards (Paperback's layout 2: `kinds`, plans/paperback/layout-2.md section 2, 2026-12-14)
+
+The thirteenth repeater, and the first that reuses another's editor: `c.kinds` is `StepsField`'s `{ title, sub }` row (`type: 'kinds'`,
+`max: 3`, `KIND_KEYS`), seeded `KINDS_PAPERBACK` (the frame's three cards: Weddings, Clubs, Private), read at Paperback's layout 2 alone
+(`in: { Paperback: [1], '*': [] }`). `sectionVm` (`vm.bioKinds`), `repeaterRows` (`case 'kinds'`, through `stepsVal`), the canvas's
+inline editor (`INLINE_ROWS.bio`) and `limits.mjs` (`COLS.kinds`, `seedRows`) all read the one seed. The `songs` rule: absent means the
+seed, an emptied array no cards, and a blank row is dropped before anything numbers or colours a card (cyan, blush, yellow by position).
+**`StepsField` takes its words as a prop** (`words`: the row's noun, its two placeholders and the blank row's line); the default is the
+steps' own, byte for byte, and `KIND_WORDS` says *card*. Rows do not reorder, as the steps' do not.

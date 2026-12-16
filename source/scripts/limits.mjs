@@ -211,8 +211,9 @@ const COLS = {
   slots: { kind: {}, price: {} },
   stats: { label: {}, value: {}, sub: {} },
   steps: { title: {}, sub: {} },
-  videos: { title: {}, desc: {} },
-  tiers: { name: {}, price: {}, tags: { list: ',' }, blurb: { block: true }, feats: { list: '\n' } },
+  kinds: { title: {}, sub: {} },
+  videos: { title: {}, desc: {}, meta: {}, length: {} },
+  tiers: { name: {}, price: {}, tags: { list: ',' }, blurb: { block: true }, feats: { list: '\n' }, length: {} },
   formFields: { label: {}, placeholder: {} },
   quotes: { who: {}, quote: { block: true }, role: {}, when: {} },
   links: { label: {} },
@@ -227,7 +228,7 @@ const HEADS = new Set(['heading', 'statement'])
 // take their artwork in the page (photos.js imports images), filled in later.
 function seedRows(cat, f, themeName, design) {
   switch (f.type) {
-    case 'songs': return D.SONGS
+    case 'songs': return D.songSeed(themeName, design)
     // A design that draws Sold out (`sellsOut`: layout 1 of Backline, Paperback, Headliner and Lattice) is probed with row 0 ticked: its
     // stamp or pill, wider than a Tickets button, leaves the narrowest venue column. The tick is stored, since the sample's own default
     // drops once the probe rewrites its venue.
@@ -239,10 +240,11 @@ function seedRows(cat, f, themeName, design) {
     case 'quotes': return D.quotesSeed(themeName, design)
     case 'links': return D.footerLinksSeed(themeName)
     case 'socials': return D.FOOTER_SOCIALS
-    case 'slots': return D.CAL_SLOTS
+    case 'slots': return D.slotsSeed(themeName, design)
     case 'stats': return D.MAP_STATS_4
     case 'steps': return D.FORM_STEPS
-    case 'videos': return D.VIDEO_SEED
+    case 'kinds': return D.KINDS_PAPERBACK
+    case 'videos': return D.videoSeed(themeName, design)
     case 'formFields': return D.formFieldsSeed(themeName, design)
     case 'sets': return D.repSetsOf({})
     case 'tracks': return D.tracksSeed(themeName, design).map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
@@ -298,7 +300,7 @@ function seedOf(p, themeName, design) {
   if (p.who) return { kicker: D.kickerSeed(themeName), location: D.FIELDS.header.find((f) => f.k === 'location')?.d ?? '', tags: D.tagLabelsSeed(themeName, design) }[p.who]
   if (p.col) {
     const rows = seedRows(p.cat, p.f, themeName, design)
-    const r0 = Array.isArray(rows) ? rows[0] : rows && Object.values(rows)[0]
+    const r0 = Array.isArray(rows) ? rows[rowsAt(p, design, themeName)[0]] : rows && Object.values(rows)[0]
     return String(r0?.[p.col] ?? '')
   }
   const v = D.fieldSeed({ cat: p.cat, f: p.f, themeName, design, artistName: 'Kai Mercer', email: D.FORM_EMAIL })
@@ -312,7 +314,7 @@ function queryOf(p, themeName, design, v) {
   if (p.who) return `&who=${encodeURIComponent(JSON.stringify({ [p.who]: v }))}`
   if (p.col) {
     const rows = seedRows(p.cat, p.f, themeName, design)
-    const at = rowsAt(p, design)
+    const at = rowsAt(p, design, themeName)
     let next
     if (Array.isArray(rows)) next = rows.map((r, i) => (at.includes(i) ? { ...(Array.isArray(r) ? {} : r), [p.col]: v } : r))
     else { const [k0] = Object.keys(rows); next = { ...rows, [k0]: { ...rows[k0], [p.col]: v } } }
@@ -328,7 +330,12 @@ function queryOf(p, themeName, design, v) {
 // A footer link goes into every row: the rows are halved into two columns side
 // by side, so a label in one column pushes or is pushed by the other, and the
 // second column's last row stands beside Pop's sun (session 11).
-const rowsAt = (p, design) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
+// A video goes into every row on Paperback's layout 2 (plans/paperback/layout-2.md, section 4): row 0 stands on the stage and the
+// others in the list, whose title, release line, views line and length are other seats than the stage's.
+// A package goes into the row the card shows on Paperback's layout 2 (section 7): the Featured one (`tierShownOf`), the Wedding Set.
+const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
+  : p.f?.type === 'videos' && themeName === 'Paperback' && design === 1 ? D.VIDEO_SEED_PAPERBACK2.map((_, i) => i)
+  : p.f?.type === 'tiers' && themeName === 'Paperback' && design === 1 ? [D.tierShownOf(D.tiersSeed(themeName, design))]
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
   : p.f?.type === 'socials' ? D.FOOTER_SOCIALS.map((_, i) => i)
   : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? [0, 1] : [0])
@@ -361,9 +368,23 @@ function twinsOf(p, themeName, design) {
 // missing from the seat.
 const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0], Lattice: [0] } }
 const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
+// A slot price that sets its leading words small over the amount, and drops them at 390 (Paperback's layout 2, plans/paperback/layout-2.md
+// section 8), is read with prices, digits early, so the cut falls where a real price's does (`From` | `£1,250 for…`). Every other slot price
+// keeps the prose samples its cap was measured with (these fail six of them at their caps).
+const PRICE_SEATS = { 'calendar.slots.price': { Paperback: [1] } }
+const PRICE_SAMPLES = [
+  `From £1,250 for the evening, plus travel beyond fifty miles${PROSE_TAIL}`,
+  `From £2,400 – £3,100 depending on the date and the room${PROSE_TAIL}`,
+  `Starting at £900 + VAT for a two-hour set and an encore${PROSE_TAIL}`,
+]
+const priceSeat = (p, themeName, design) => !!PRICE_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
 // The value at length n: the text, a list whose item 0 is the text, or a list
 // of n items cut from the seed's own (cycled).
 function valueAt(p, seed, si, n, themeName, design) {
+  if (priceSeat(p, themeName, design)) {
+    const ps = flag('check') ? [...PRICE_SAMPLES, PRICE_SAMPLES[0].toLowerCase()] : PRICE_SAMPLES
+    return ps[si].slice(0, n).replace(/\s+$/, (m) => 'x'.repeat(m.length))
+  }
   if (townSeat(p, themeName, design)) return samplesOf(p)[si].replace(/,/g, '').slice(0, n).replace(/\s+$/, (m) => 'x'.repeat(m.length))
   if (p.mode === 'text') return textOf(si, n, p)
   const items = seed.split(p.list).map((t) => t.trim()).filter(Boolean)
@@ -874,10 +895,10 @@ if (flag('seed-list')) {
     for (let d = 0; d < n; d++) for (const f of D.FIELDS[cat]) {
       add(D.fieldSeed({ cat, f, themeName: t.name, design: d, artistName: 'Kai Mercer', email: D.FORM_EMAIL }))
     }
-    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.gigsSeed(t.name, d), D.quotesSeed(t.name, d), D.formFieldsSeed(t.name, d),
+    for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.slotsSeed(t.name, d), D.gigsSeed(t.name, d), D.quotesSeed(t.name, d), D.formFieldsSeed(t.name, d),
       D.footerLinksSeed(t.name)])
   }
-  add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.VIDEO_SEED, D.FORM_FIELDS,
+  add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.KINDS_PAPERBACK, D.VIDEO_SEED, D.FORM_FIELDS,
     D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.FOOTER_LINKS_PAPERBACK, D.repSetsOf({}), D.TRACKS, D.TRACKS_PAPERBACK, 'Kai Mercer', D.KICKER_SEED, D.kickerSeed('Paperback'), D.TAG_LABELS, D.TAG_LABELS_PAPERBACK])
   console.log(JSON.stringify([...set]))
   process.exit(0)
