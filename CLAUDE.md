@@ -71,7 +71,7 @@ Two styling systems, deliberately (README §"Two styling systems, deliberately")
   `useRef` — and no effect.
 
 Do not try to unify them. Only `.hv-indent`, `.hv-acbord` and `.hv-acfill` cross the boundary,
-because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
+because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips, Paperback's layout-2 review tiles), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
 property the same way (JP-093, user call, 2026-10-01): `index.css`'s `::placeholder` is
 `opacity: var(--ph, .45)`, and a box whose frame states its placeholder's strength sets `--ph`
 inline. Five sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
@@ -1042,7 +1042,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   ring when live** (2026-12-07; `notes/form.md`, `notes/repertoire.md`, *Focus ring*). **And the repertoire's layouts 1 and 2
   on every template (chips, search name, pager, result count) and every `Pager` work by keyboard** (2026-12-07; `notes/repertoire.md`, *Keyboard*).
   **And Midcentury's layout-1 pricing tabs** (user call, 2026-12-14; `notes/pricing.md`, *Midcentury · layout 1*), **and its form's event-type chips**
-  (user call, 2026-12-14; `notes/form.md`, *Midcentury — layout 1*).
+  (user call, 2026-12-14; `notes/form.md`, *Midcentury — layout 1*). **And Paperback's layout-2 review tiles** (2026-12-16; `notes/testimonials.md`,
+  *Paperback · layout 2*).
 
 ## Per-section notes — read before touching the section
 

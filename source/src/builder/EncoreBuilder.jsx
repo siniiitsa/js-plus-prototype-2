@@ -44,7 +44,7 @@ import {
   THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TAGS, HERO_CTA, BIO_CREDIT, BIO_CTA,
   FACE_TITLE, FACE_BODY, BIO_TAG,
   BIO_SINCE_LABEL, BIO_ROLE_LABEL, BIO_BASE_LABEL, BIO_ABOUT_LABEL,
-  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel, map2Seed, mapCueOf, mapFootOf,
+  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel, map2Seed, mapCueOf, testiRestOf, mapFootOf,
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
@@ -57,7 +57,7 @@ import {
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, PRICING2_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
-  TESTI_HEADING_2, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
+  TESTI_HEADING_2, TESTI2_PAPERBACK, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE, FORM2_PAPERBACK,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
@@ -343,7 +343,7 @@ const paperOf = (bg, tx) =>
 const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
-const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form'])
+const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1969,7 +1969,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Testimonials layout 2 heads the section with its frame's own two-line
   // display head; the other layouts keep the shared default. EditPanel mirrors
   // it. The stars sit in its card's corner.
-  if (cat === 'testimonials' && d === 1 && c.heading === undefined) vm.title = cased(TESTI_HEADING_2)
+  // Paperback's layout 2 (section 11) types no break: its frames break it by the measure (TESTI2_PAPERBACK; fieldSeed mirrors it).
+  if (cat === 'testimonials' && d === 1 && c.heading === undefined) vm.title = cased(T.name === 'Paperback' ? TESTI2_PAPERBACK.heading : TESTI_HEADING_2)
   // Layouts 3 and 4's heads, each page's own (JP-070; QA, 2026-09-15).
   // EditPanel mirrors both tables. Both come after the song count, so the
   // repertoire's "Curated sets" and "Repertoire" win there (JP-070, JP-081);
@@ -2044,8 +2045,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // has no `…`, which the clamp sets after a heading's last word: it counts 0.6 em, and Bricolage sets it at 0.757 (0.722 tracked).
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
-  // in its travel card, and the form's (section 10), in its column of the yellow card.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form') && d === 1) {
+  // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -2818,6 +2819,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // sweep): it would page to an empty card, add a numbered tile to layout 2's
   // rail and an empty cell — counted in the stat — to layout 3's wall.
   const quoteList = (Array.isArray(c.quotes) ? c.quotes : quotesSeed(T.name, d)).filter((r) => !blankRow(r, QUOTE_KEYS))
+  const testi2 = cat === 'testimonials' && T.name === 'Paperback' && d === 1
+  // A name of two halves joined by `&` keeps it (`Sarah & Tom` → `S&T`): each half's first initial, upper-cased; '' when either half is empty.
+  const amped = (who) => {
+    const halves = who.split('&').map((h) => initialsOf(h.replace(/[^\p{L}\p{N}\s]/gu, ' ')).slice(0, 1))
+    return halves.length === 2 && halves.every(Boolean) ? halves.join('&') : ''
+  }
   vm.quotes = quoteList.map((r, i) => {
     const who = String(r?.who ?? '').trim()
     const role = String(r?.role ?? '').trim()
@@ -2867,15 +2874,23 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // since a rail of blank tiles cannot be picked from. Punctuation is
       // spaced out first — `initialsOf` splits on whitespace alone, and the
       // frame's own "Sarah & Tom" would otherwise mark the tile "S&".
-      mark: initialsOf(who.replace(/[^\p{L}\p{N}\s]/gu, ' ')) || String(i + 1),
+      mark: (testi2 && amped(who)) || initialsOf(who.replace(/[^\p{L}\p{N}\s]/gu, ' ')) || String(i + 1),
     }
   })
+  // Paperback's layout-2 tiles keep the frame's `&` (`S&T`, section call 11), and are fitted to their disc by the mark's width in Figtree
+  // Bold's ems (`markEms`).
+  if (testi2) vm.quotes.forEach((r) => { r.markEms = +figtreeEms(r.mark, 0).toFixed(3) })
+  // The review the card rests on (`testiRestOf`, data.js): the frame's lit tile, the second, while the reviews are the sample ones (section
+  // call 11), else the first. Read by Paperback's layout 2 alone, which clamps it to the list; every other layout rests on 0 as before.
+  vm.testiRest = cat === 'testimonials' ? testiRestOf(c, T.name, d) : 0
   // Layout 2 is the first design to head this section — layout 1 is the card
   // alone — so both of these reach it and nothing else, the way FIELDS.form's
   // stage photo reaches one layout. The line is prose and stays uncased; the pill
   // keeps the uncased label every other Book Now on the page draws.
   vm.testiSub = cv('sub', DEFS.testiSub)
-  vm.testiCta = cv('cta', 'Book Now')
+  vm.testiCta = cv('cta', testi2 ? TESTI2_PAPERBACK.cta : 'Book Now')
+  // Paperback's layout-2 script over the heading (section 11), uncased and dropped when emptied.
+  vm.testiEyebrow = testi2 ? String(cv('eyebrow', TESTI2_PAPERBACK.eyebrow)).trim() : ''
 
   // form
   vm.formPara = cv('para', DEFS.formPara)
@@ -7848,6 +7863,13 @@ function drawnRows(sec, k, themeName) {
   if (sec.cat === 'pricing' && k === 'tiers') {
     const live = repeaterRows(sec, 'tiers', themeName).map((t, i) => [t, i]).filter(([t]) => !blankRow(t, TIER_KEYS))
     return new Set(live.length ? [live[tierShownOf(live.map(([t]) => t))][1]] : [])
+  }
+  // Paperback's layout-2 card prints one review's quote, name and role (`PaperbackTestimonials2`): on the canvas the resting one
+  // (`testiRestOf`, the sample's second, else the first). Read through INLINE_HEAD's rows alone; the tiles print every review's initials.
+  if (sec.cat === 'testimonials' && k === 'quotes' && themeName === 'Paperback' && inlineDesign(sec, themeName) === 1) {
+    const live = repeaterRows(sec, 'quotes', themeName).map((t, i) => [t, i]).filter(([t]) => !blankRow(t, QUOTE_KEYS))
+    if (!live.length) return new Set()
+    return new Set([live[Math.min(testiRestOf(sec.c, themeName, inlineDesign(sec, themeName)), live.length - 1)][1]])
   }
   const seq = drawnSeq(sec, k, themeName)
   // Paperback's layout-2 video: read only by INLINE_HEAD's description row, which the list draws and the stage does not.

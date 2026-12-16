@@ -188,6 +188,9 @@ const PROBES = [
   { name: 'form.ringText', cats: ['form'], param: 'cj', value: { ringText: Z } },
   { name: 'form.cta', cats: ['form'], param: 'cj', value: { cta: Z } },
   { name: 'form.note', cats: ['form'], param: 'cj', value: { note: Z } },
+  // Paperback's layout-2 testimonials (plans/paperback/layout-2.md, section 11): its script line (new) and the pill under the card.
+  { name: 'testimonials.eyebrow', cats: ['testimonials'], param: 'cj', value: { eyebrow: Z } },
+  { name: 'testimonials.cta', cats: ['testimonials'], param: 'cj', value: { cta: Z } },
   // JP-098: the gallery's 768 head row, read at tablet alone — so layout 2
   // moves in 2 of its 6 renders (tablet, canvas and live), by design. JP-120
   // (gallery) widened it to layout 1's credit line, at every width.

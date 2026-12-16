@@ -35713,6 +35713,241 @@ function PaperbackTestimonials({ s, g }) {
   )
 }
 
+// Paperback · layout 2 (plans/paperback/layout-2.md, section 11; frames 208:64566 · 208:9307 · 208:13242, 878 / 833.02 / 902.43 tall). The
+// theme's own yellow band (no wedge: it meets the form's pink straight, so `vm.seamAbove` is not read) holding the head (a pink sparkle and
+// the script `what clients say`, the heading fitted to its widest word in a centred measure, the sub), the review row and the pink `Book now`
+// pill (`PaperbackPill2` on `vm.bookTo`). The row: at 1440 and 768 the rail of initials tiles beside the white keyline card, the tiles sharing
+// its height; at 390 the card over the rail, laid out as a row that wraps. The current tile is white on a hard pink offset, the idle ones
+// `#CDC275`; each holds a disc of the reviewer's initials, `&` kept (`vm.quotes[].mark`, section call 11), blush on the current tile, cyan
+// before it and yellow after; the card's own disc is cyan. The card: the drawn stars (`stars`, each `★` a shape) and a yellow sparkle, the
+// quote, the foot (the disc, the name over the role); no seat for `when`. At 1440 alone the form's seal (`PaperbackStarSeal2`, `ringText`)
+// stands over the band's right-hand corner, the head holding the room under it (`head.minH`). Every number is the frame's own, in `cqw` of
+// the stage (`u`). The live seam: `picked` (null until the visitor picks; the card rests on `vm.testiRest` until then, the frame's lit second
+// tile while any sample review is still in its own row, `testiRestOf`), paged by the tiles alone, pressable while live (`pressable`, `aria-pressed`, `.hv-focus` in
+// ink) in a named group. Published with a rail, every review lies in one grid cell (Midcentury's figure), so paging never moves the page.
+// `floor`: a tile's least main size (the disc and its padding; `on` more for the current one's keyline), past which the card grows (section
+// call 11); at 390 `grow` / `onGrow` are each tile's share of the row's free room, so three tiles are the frame's 93.44 / 141.13 / 93.44 and
+// more wrap at the floor. `stars`: the run's size and one star's advance in ems (the frames' Inter, tracked: 104.84 / 90.3 / 73.36 for five).
+const PAPER2_TESTIMONIALS = {
+  desktop: {
+    fw: 1440, top: 96, side: 49, gap: 22,
+    head: { inner: 12, spark: 19.97, sparkGap: 8, kick: [30, 1], h2: [58, 0.98], hw: 860, sub: [16, 1.45], minH: 81.3 },
+    row: { w: 1154.11, gap: 16 },
+    rail: { w: 92, gap: 12, r: 28, padY: 12, padX: 23, disc: 46, mark: 16, floor: 70, on: 6 },
+    card: {
+      r: 28, k: 3, drop: 8, pad: 26, gap: 14, top: 30, stars: [18, 1.165], spark: 30, quote: [30, 1.32], quoteMin: 243.14,
+      foot: { gap: 12, disc: 46, mark: 16, nameGap: 6, name: [15, 1.2], role: 13 },
+    },
+    cta: { h: 46, pad: 20, gap: 10, size: 15 },
+    seal: { size: 130, cx: 137, cy: 135.24 },
+  },
+  tablet: {
+    fw: 768, top: 77, side: 26, gap: 18.9,
+    head: { inner: 10.3, spark: 17.97, sparkGap: 6.9, kick: [26, 0.992], h2: [50, 0.978], hw: 716, sub: [14, 1.429], minH: 0 },
+    row: { w: null, gap: 13.8 },
+    rail: { w: 79.09, gap: 10.3, r: 24, padY: 12, padX: 19.75, disc: 39.59, mark: 13, floor: 63.59, on: 6 },
+    card: {
+      r: 24, k: 3, drop: 6.9, pad: 22.4, gap: 12, top: 25.8, stars: [15, 1.204], spark: 25.8, quote: [16, 1.319], quoteMin: 297.25,
+      foot: { gap: 10.3, disc: 39.59, mark: 13, nameGap: 6, name: [12, 1.29], role: 11 },
+    },
+    cta: { h: 39.59, pad: 17.2, gap: 8.6, size: 13 },
+    seal: null,
+  },
+  mobile: {
+    fw: 390, top: 58, side: 24, gap: 15.4, stack: 9.8,
+    head: { inner: 8.4, spark: 16.05, sparkGap: 6, kick: [21, 1], h2: [39, 0.985], hw: 342, sub: [12, 1.51], minH: 0 },
+    row: null,
+    rail: { gap: 7, h: 64.38, r: 20, pad: 12, disc: 32.19, mark: 11, floor: 56.19, grow: 37.25, onFloor: 62.19, onGrow: 78.94 },
+    card: {
+      r: 20, k: 3, drop: 5.6, pad: 18.2, gap: 9.8, top: 21, stars: [13, 1.1286], spark: 21, quote: [15, 1.322], quoteMin: 339.02,
+      foot: { gap: 8.4, disc: 32.19, mark: 11, nameGap: 6, name: [11, 1.255], role: 10 },
+    },
+    cta: { h: 38, pad: 14, gap: 7, size: 12 },
+    seal: null,
+  },
+}
+// The idle tile's olive-yellow (`color/extra/2`), which no scheme holds: a named literal (the plan's scheme table).
+const PB2_TILE = '#CDC275'
+function PaperbackTestimonials2({ s, g }) {
+  const { n, rail, picked, setCur } = g
+  const dev = paper2Dev(s)
+  const P = PAPER2_TESTIMONIALS[dev]
+  const H = P.head
+  const R = P.rail
+  const C = P.card
+  const F = C.foot
+  const mob = dev === 'mobile'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const white = PAPER_WHITE
+  const pink = O[5].bg
+  const blush = O[2].box2
+  const cyan = O[2].box3
+  const yellow = O[9].bg
+  const keyline = (k, c = ink) => `inset 0 0 0 ${u(k)} ${c}`
+  // Clamped as the seam clamps it (a review deleted under the visitor); the canvas pins the rest.
+  const at = n ? Math.min(Math.max((s.live ? picked : null) ?? s.testiRest, 0), n - 1) : 0
+  const q = n ? s.quotes[at] : null
+
+  // The head: the sparkle and the script (its box alone turned -2°), the heading fitted to its widest word in its measure, the sub. At 1440
+  // it holds the seal's room, so a card never comes up under the disc's foot.
+  const eyebrow = !!s.testiEyebrow && (
+    <div style={row(u(H.sparkGap), { justifyContent: 'center', minWidth: 0, maxWidth: '100%' })}>
+      <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(H.spark), height: u(H.spark) }} />
+      <span style={{
+        display: 'inline-block', minWidth: 0, transform: 'rotate(-2deg)', fontFamily: s.script, fontWeight: 700, fontSize: u(H.kick[0]),
+        lineHeight: H.kick[1], color: ink, overflowWrap: 'anywhere',
+      }}>{s.testiEyebrow}</span>
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the heading field's hint says so of layout 2).
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: H.h2[1], letterSpacing: '-0.035em', color: ink, ...paperOpsz(s, u(H.h2[0])),
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.hw)} / ${s.titleWordEms}))` : u(H.h2[0]),
+      maxWidth: `min(100%, ${u(H.hw)})`, textAlign: 'center', overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+    }}>{s.title}</h2>
+  ) : null
+  const sub = !!s.testiSub && (
+    <p style={{
+      margin: 0, fontFamily: s.body, fontWeight: 600, fontSize: u(H.sub[0]), lineHeight: H.sub[1], color: ink, textAlign: 'center',
+      maxWidth: '100%', overflowWrap: 'anywhere',
+    }}>{s.testiSub}</p>
+  )
+  const head = (eyebrow || h2 || sub || H.minH > 0) && (
+    <div style={col(u(H.inner), { alignItems: 'center', width: '100%', minWidth: 0, ...(H.minH ? { minHeight: u(H.minH) } : null) })}>
+      {eyebrow}{h2}{sub}
+    </div>
+  )
+
+  // A disc of initials in a 2px ink keyline, fitted to its room when the mark is wide (`markEms`: three letters, `W&M`).
+  const disc = (bg, size, mark, r) => (
+    <span style={{
+      flex: 'none', boxSizing: 'border-box', width: u(size), height: u(size), borderRadius: '50%', background: bg, boxShadow: keyline(2),
+      display: 'flex', alignItems: 'center', justifyContent: 'center', color: ink, fontFamily: s.label, fontWeight: 700, lineHeight: 1,
+      whiteSpace: 'nowrap', fontSize: r.markEms ? `min(${u(mark)}, calc(${u(size - 10)} / ${r.markEms}))` : u(mark),
+    }}>{r.mark}</span>
+  )
+  // The stars: each `★` (and `☆`, hollow) drawn in a cell one advance wide (no loaded face holds them; the frames' run is Inter, tracked),
+  // anything else typed set as type beside them.
+  const starRun = (text) => {
+    const parts = String(text).split(/([★☆])/).filter(Boolean)
+    return (
+      <span {...(s.live ? { role: 'img', 'aria-label': text } : null)} style={row('0px', {
+        flexWrap: 'wrap', minWidth: 0, fontSize: u(C.stars[0]), lineHeight: 1, color: ink,
+      })}>
+        {parts.map((p, i) => (p === '★' || p === '☆' ? (
+          <span key={i} aria-hidden style={{ display: 'block', flex: 'none', width: `${C.stars[1]}em`, height: '1em' }}>
+            <svg viewBox="0 0 24 24" style={{ display: 'block', width: '0.92em', height: '0.92em', marginTop: '0.04em', overflow: 'visible' }}>
+              <path d="M12 1.6l3.1 6.4 7 1-5.1 4.9 1.2 7L12 17.6l-6.2 3.3 1.2-7L1.9 9l7-1z" fill={p === '★' ? ink : 'none'}
+                {...(p === '☆' ? { stroke: ink, strokeWidth: 1.6, strokeLinejoin: 'round' } : null)} />
+            </svg>
+          </span>
+        ) : (
+          <span key={i} aria-hidden style={{ fontFamily: s.body, fontWeight: 600, whiteSpace: 'pre-wrap', minWidth: 0, overflowWrap: 'anywhere' }}>{p}</span>
+        )))}
+      </span>
+    )
+  }
+  // One review: the quote (holding the frame's height, and growing into a stretched card), then the foot. No seat for `when`.
+  const review = (r) => (
+    <div style={col(u(C.gap), { flex: '1 1 auto', alignItems: 'stretch', minWidth: 0 })}>
+      <p style={{
+        margin: 0, flex: '1 0 auto', minHeight: u(C.quoteMin), fontFamily: s.display, fontWeight: 800, fontSize: u(C.quote[0]),
+        lineHeight: C.quote[1], letterSpacing: '-0.02em', color: ink, overflowWrap: 'anywhere', ...paperOpsz(s, u(C.quote[0])),
+      }}>{r.quote}</p>
+      {(!!r.who || !!r.role) && (
+        <div style={row(u(F.gap), { minWidth: 0 })}>
+          {disc(cyan, F.disc, F.mark, r)}
+          {/* Set left and hugging their words, so the panel's focus box is the line's, not the column's. */}
+          <span style={col(u(F.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start', color: ink })}>
+            {!!r.who && (
+              <span style={{ fontFamily: s.label, fontWeight: 700, fontSize: u(F.name[0]), lineHeight: F.name[1], maxWidth: '100%', overflowWrap: 'anywhere' }}>{r.who}</span>
+            )}
+            {!!r.role && (
+              <span style={{ fontFamily: s.body, fontWeight: 600, fontSize: u(F.role), lineHeight: 'normal', opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere' }}>{r.role}</span>
+            )}
+          </span>
+        </div>
+      )}
+    </div>
+  )
+  // Published with a rail, every review in one grid cell (the tallest sets the card; the rest hidden and not read aloud).
+  const body = s.live && rail ? (
+    <div style={{ flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
+      {s.quotes.map((r, i) => (
+        <div key={i} aria-hidden={i !== at || undefined} style={{ gridArea: '1 / 1', minWidth: 0, display: 'flex', visibility: i === at ? undefined : 'hidden' }}>
+          {review(r)}
+        </div>
+      ))}
+    </div>
+  ) : q && review(q)
+  // The card: white in a 3px ink keyline (an inset shadow, the padding inside it) on a hard pink offset.
+  const card = !!q && (
+    <div style={col(u(C.gap), {
+      boxSizing: 'border-box', minWidth: 0, ...(mob ? { width: '100%' } : { flex: '1 1 0' }), padding: u(C.k + C.pad), borderRadius: u(C.r),
+      background: white, color: ink, boxShadow: `${keyline(C.k)}, ${paperOffset(u(C.drop), u(C.drop), pink)}`, alignItems: 'stretch',
+    })}>
+      <div style={row(u(12), { justifyContent: 'space-between', minHeight: u(C.top) })}>
+        <span style={{ flex: '1 1 auto', minWidth: 0, display: 'flex' }}>{!!s.testiStars && starRun(s.testiStars)}</span>
+        <PaperbackSparkle size={16} fill={O[9].box2} ink={ink} style={{ flex: 'none', width: u(C.spark), height: u(C.spark) }} />
+      </div>
+      {body}
+    </div>
+  )
+  // A tile: the current one white on the card's offset, the others olive-yellow; its disc blush, or cyan before the current and yellow
+  // after it. A tab stop while live, named by its reviewer.
+  const tile = (r, i) => {
+    const on = i === at
+    const press = pressable(r.who ? `Review by ${r.who}` : `Review ${i + 1}`, s.live ? () => setCur(i) : undefined, { 'aria-pressed': on })
+    const floor = mob ? (on ? R.onFloor : R.floor) : R.floor + (on ? R.on : 0)
+    return (
+      <span key={i} {...press} style={{
+        boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0,
+        ...(mob
+          ? { flex: `${on ? R.onGrow : R.grow} 1 ${u(floor)}`, minWidth: u(floor), minHeight: u(R.h), padding: u(R.pad) }
+          : { flex: `1 1 ${u(floor)}`, minHeight: u(floor), padding: `${u(R.padY)} ${u(R.padX)}` }),
+        borderRadius: u(R.r), background: on ? white : PB2_TILE,
+        ...(on ? { boxShadow: `${keyline(3)}, ${paperOffset(u(C.drop), u(C.drop), pink)}` } : null),
+        cursor: press ? 'pointer' : undefined,
+      }}>{disc(on ? blush : i < at ? cyan : yellow, R.disc, R.mark, r)}</span>
+    )
+  }
+  const tiles = rail && (
+    <div {...(s.live ? { role: 'group', 'aria-label': 'Reviews' } : null)} style={mob
+      ? row(u(R.gap), { flexWrap: 'wrap', alignItems: 'stretch', width: '100%' })
+      : col(u(R.gap), { flex: 'none', width: u(R.w), alignItems: 'stretch' })}>
+      {s.quotes.map(tile)}
+    </div>
+  )
+  // At 390 the card comes first, in the DOM as on the page, so the Tab order reads as the page does.
+  const reviews = !!q && (mob
+    ? <div style={col(u(P.stack), { alignItems: 'stretch', width: '100%' })}>{card}{tiles}</div>
+    : <div style={row(u(P.row.gap), { alignItems: 'stretch', width: P.row.w ? u(P.row.w) : '100%', maxWidth: '100%' })}>{tiles}{card}</div>)
+  const pill = !!s.testiCta && <PaperbackPill2 s={s} label={s.testiCta} to={s.bookTo} u={u} P={P.cta} bg={pink} fg={white} offset={4} />
+  // The seal (1440 alone): the form's, turned 12°, its centre `cx` in from the band's right and `cy` down; painted first, under the content.
+  const Sl = P.seal
+  const seal = !!Sl && (
+    <PaperbackStarSeal2 s={s} words={s.testiRingWords} style={{
+      position: 'absolute', pointerEvents: 'none', overflow: 'visible', width: u(Sl.size), height: u(Sl.size),
+      left: `calc(100% - ${u(Sl.cx + Sl.size / 2)})`, top: u(Sl.cy - Sl.size / 2), transform: 'rotate(12deg)',
+    }} />
+  )
+
+  return (
+    // The root is the stage: the published tab's surplus is the wrapper's (`vm.pad`, PAPER2_STAGES). `--hvRing` rings the tiles in ink.
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink, ...(s.live && { '--hvRing': ink }) }}>
+      {seal}
+      <div style={col(u(P.gap), { position: 'relative', alignItems: 'center', padding: `${u(P.top)} ${u(P.side)}`, ...WRAP_LONG })}>
+        {head}
+        {reviews}
+        {pill}
+      </div>
+    </div>
+  )
+}
+
 // Headliner's layout-1 testimonials (plans/headliner/layout-1.md, section 10; frames 1:5460 · 1:16233 · 1:17282, 730 tall at every width): a bare orange band (Scheme 5, the section's own
 // ground: no card, no art but a glyph) holding one centred figure, in a 730 box that CENTRES its content at every width (171.93 + 386.14 + 171.93; 177.24 + 375.52 + 177.24; 167.75 + 394.5 +
 // 167.75), so `minHeight` plus centring and a longer review grows the section. The figure is a column on a 24 gap: a maroon Anton `“` in a 100-tall seat (220 / 136 / 88, lh .5 em), `quotes.when`
@@ -36117,7 +36352,10 @@ function Testimonials({ s }) {
   // Live-gated (§12.7) like every other control in this file: an arrow on the
   // editor canvas would both page the card and select the section. Above the
   // layout branch, because hooks are — LayoutPicker mounts every layout at once.
-  const [cur, setCur] = useState(0)
+  // `picked` is null until the visitor picks (the media's `cur` rule): every layout but Paperback's second reads it as 0, as `cur`
+  // always was, and that one rests on `vm.testiRest` until then (the frame's lit tile, section call 11).
+  const [picked, setCur] = useState(null)
+  const cur = picked ?? 0
 
   if (s.v0) {
     // §5.5 — three frames: 1440 (964:58585) on the 1180 canvas at × 0.82, 768
@@ -36721,6 +36959,10 @@ function Testimonials({ s }) {
     // rule and the pricing chips', derived from the list so it holds on the
     // canvas too. At one review the card simply takes the whole width.
     const rail = n > 1
+
+    // Paperback's layout 2 is a tree of its own (PaperbackTestimonials2, plans/paperback/layout-2.md, section 11), after the seam:
+    // `n` and `rail` go over, with `picked` and `setCur`, since it rests on its own review until the visitor picks one.
+    if (s.paperback) return <PaperbackTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
 
     // Lime (964:64596 · 986:11864 · 986:11883) — the ninth layout-2 block, after
     // the seam: `n`, `at`, `q`, `rail`, `desk` / `tab` / `wide` / `u` and `gap`
@@ -39083,6 +39325,23 @@ const PAPER2_FORM_PH = 0.607
 // The seal's ring (208:64460): 24 glyphs, Figtree Bold 11, their centres on r 52.65 of the 130 box, so the baseline on the hero vinyl's
 // 0.377 of the box; turned so the glyphs meet the frame's angles (read back in screen space, plans/paperback/layout-2.md, section 10).
 const FORM2_RING = { R: 49.05, size: 11, rot: 0 }  // rot 0: the seeded words land on the frame's glyphs (compared at 3x, 1440)
+// The seal itself, the form card's (208:64460) and the testimonials band's (208:64611), glyph for glyph the same: a pink disc in a 2px ink
+// ring, the words in white, a white inner disc and the yellow star, in a 130 box the caller places and turns (`style`). Emptied words leave
+// the disc and the star.
+function PaperbackStarSeal2({ s, words, style }) {
+  const pink = s.onScheme[5].bg
+  return (
+    <svg viewBox="0 0 130 130" aria-hidden style={style}>
+      <circle cx="65" cy="65" r="63.05" fill={pink} stroke={PB2_INK} strokeWidth="2" />
+      {!!words && (
+        <PaperbackRing cx={65} cy={65} R={FORM2_RING.R} size={FORM2_RING.size} color={PAPER_WHITE} face={s.label} words={words} rot={FORM2_RING.rot} over={0} />
+      )}
+      <circle cx="65" cy="65" r="32.5" fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth="2" />
+      {/* The frame's 32.5 x 30.87 is the path's own box; the art's viewBox pads it 0.8 a side, so the box is 1.0156 of the art's. */}
+      <PaperbackArt name="star" x={47.94} y={47.25} width={34.13} height={32.5} />
+    </svg>
+  )
+}
 function PaperbackForm2({ s, g }) {
   const { at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
   const dev = paper2Dev(s)
@@ -39300,18 +39559,10 @@ function PaperbackForm2({ s, g }) {
   // the card so the card covers its lower arc, and seated on the card's corner. Emptied words leave the disc and the star (call 10 (3)).
   const S = P.seal
   const seal = !!S && (
-    <svg viewBox="0 0 130 130" aria-hidden style={{
+    <PaperbackStarSeal2 s={s} words={s.formRingWords} style={{
       position: 'absolute', pointerEvents: 'none', overflow: 'visible', width: u(S.size), height: u(S.size),
       left: `calc(100% - ${u(S.dx + S.size / 2)})`, top: u(-S.dy - S.size / 2), transform: 'rotate(12deg)',
-    }}>
-      <circle cx="65" cy="65" r="63.05" fill={pink} stroke={ink} strokeWidth="2" />
-      {!!s.formRingWords && (
-        <PaperbackRing cx={65} cy={65} R={FORM2_RING.R} size={FORM2_RING.size} color={white} face={s.label} words={s.formRingWords} rot={FORM2_RING.rot} over={0} />
-      )}
-      <circle cx="65" cy="65" r="32.5" fill={white} stroke={ink} strokeWidth="2" />
-      {/* The frame's 32.5 x 30.87 is the path's own box; the art's viewBox pads it 0.8 a side, so the box is 1.0156 of the art's. */}
-      <PaperbackArt name="star" x={47.94} y={47.25} width={34.13} height={32.5} />
-    </svg>
+    }} />
   )
   const seat = (
     <div style={{

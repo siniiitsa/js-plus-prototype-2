@@ -2310,7 +2310,7 @@ const FIGTREE_KERN = {
 // What neither of Paperback's faces holds and a fallback draws at a full em: ideographs, kana, Hangul and full-width forms.
 const PB_WIDE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\uFF00-\uFF60]/u
 // A run's width in ems of Figtree Bold at `track` ems a character; anything unlisted takes 0.65, a capital's average.
-const figtreeEms = (text, track = -0.01) => {
+export const figtreeEms = (text, track = -0.01) => {
   const chs = [...String(text)]
   return chs.reduce((w, ch, i) => w + (FIGTREE_EM[ch] ?? (PB_WIDE.test(ch) ? 1 : 0.65)) + (i ? FIGTREE_KERN[chs[i - 1] + ch] ?? 0 : 0) + track, 0)
 }
@@ -3786,10 +3786,24 @@ export const QUOTES_LATTICE = QUOTES_BACKLINE
 export const QUOTES_HEADLINER = QUOTES.map((r) => ({ ...r, quote: r.quote.replace(/^"|"$/g, '') }))
 // Midcentury's layout 1 sets no marks either (section 10, 208:36667): the frame prints the first review bare, `…the last encore.`
 export const QUOTES_MIDCENTURY = QUOTES_HEADLINER
+// Paperback's layout 2 (plans/paperback/layout-2.md, section call 11): the frame's three tiles, `IK`, `S&T` and `P&S`, the card on the
+// second. Imran K. is the shared row's words, Sarah & Tom the frame's review (208:64598), and the third couple ours, since the frame
+// prints only their initials; each in the frame's curly marks. `when` has no seat on this card (ledgered).
+export const QUOTES2_PAPERBACK = [
+  { quote: '“Read the room perfectly. Highly professional!”', who: 'Imran K.', role: 'Events Manager', when: 'Reviewed 2 months ago' },
+  { quote: '“Our dance floor was packed from the first song to the last. Absolutely made the wedding.”',
+    who: 'Sarah & Tom', role: 'Bride & Groom', when: 'Reviewed 3 weeks ago' },
+  { quote: '“Every guest asked who the DJ was. Five hours and the floor never once emptied.”',
+    who: 'Priya & Sam', role: 'Wedding, Manchester', when: 'Reviewed last month' },
+]
+// …and its head and pill in the frame's words (section 11): the script, the heading with no typed break (TESTI_HEADING_2 types one after
+// `feedback`, Lime's frames), and `Book now` in the frame's case. sectionVm and fieldSeed both read it.
+export const TESTI2_PAPERBACK = { eyebrow: 'what clients say', heading: 'Honest feedback from people who booked', cta: 'Book now' }
 // The reviews an absent `quotes` key stands for, `tiersSeed`'s shape: sectionVm and
 // the panel's seed both call it.
 export const quotesSeed = (themeName, d) => (
-  d !== 0 ? QUOTES : themeName === 'Backline' ? QUOTES_BACKLINE : themeName === 'Paperback' ? QUOTES_PAPERBACK
+  d === 1 && themeName === 'Paperback' ? QUOTES2_PAPERBACK
+    : d !== 0 ? QUOTES : themeName === 'Backline' ? QUOTES_BACKLINE : themeName === 'Paperback' ? QUOTES_PAPERBACK
     : themeName === 'Headliner' ? QUOTES_HEADLINER : themeName === 'Lattice' ? QUOTES_LATTICE
       : themeName === 'Midcentury' ? QUOTES_MIDCENTURY : QUOTES)
 // What `blankRow()` asks of a QuotesField row (the JP-051 sweep).
@@ -4035,6 +4049,16 @@ export function mapCueOf(c, themeName, d) {
   if (!(d === 1 && themeName === 'Paperback')) return 0
   const sample = !Array.isArray(c?.gigs) || c.gigs.some((g, i) => String(g?.venue ?? '').trim() === GIGS[i]?.venue)
   return sample ? 2 : 0
+}
+// The review Paperback's layout-2 card rests on while the visitor has picked none (`vm.testiRest`, read by `PaperbackTestimonials2`): the
+// second, the frame's lit tile (section call 11), while the reviews are the sample ones (absent, or stored with at least one sample
+// review's words still in its own row: `mediaCueOf`'s rule, so a first edit does not move the card under the artist's hands); 0 everywhere
+// else. An index into the drawn list (`vm.quotes`), clamped by its readers; one expression, so `sectionVm` and the canvas's ledger
+// (`drawnRows`) cannot drift.
+export function testiRestOf(c, themeName, d) {
+  if (!(d === 1 && themeName === 'Paperback')) return 0
+  const sample = !Array.isArray(c?.quotes) || c.quotes.some((q, i) => String(q?.quote ?? '').trim() === QUOTES2_PAPERBACK[i]?.quote)
+  return sample ? 1 : 0
 }
 // Pricing layout 2's credit row and the line beside its pill, seeded with the
 // frame's own copy (964:64648).
@@ -6325,6 +6349,11 @@ export const FIELDS = {
       hint: 'One card each, two to a row. A card prints only the parts you fill in; an empty row isn’t shown.' },
   ],
   testimonials: [
+    // Paperback's layout 2 (section 11): the script over the heading, led by a pink sparkle (the form's `eyebrow`, section 10; the
+    // section's old `kicker` was deleted 2026-11-12). Uncased and not drawn when emptied.
+    // Measured 2026-12-16 (limits.mjs testimonials --themes=6 --designs=1 --upright): 98 (the seal) / 76 / 43, the 390 line's one line.
+    { k: 'eyebrow', l: 'Script line', d: TESTI2_PAPERBACK.eyebrow, in: { Paperback: [1], '*': [] }, chars: { Paperback: [null, 43] },
+      hint: 'The handwritten line over the heading. Left empty, it is not drawn.' },
     // A textarea, because layout 2's default breaks onto a second line.
     // Session 9 of the character-limits pass: a display head, held to its
     // frame's lines (not a block), though a textarea for layout 2's typed break.
@@ -6332,7 +6361,8 @@ export const FIELDS = {
       chars: { Retro: [null, 38, 26, 24], Lime: [null, 43, 26, 23], Grunge: [null, 38, 30, 30],
         Editorial: [null, 38, 17, 22], Pop: [null, 45, 22, 22],
         // Lattice's layout 1 draws no heading; layouts 2-4 are placeholders on Pop's numbers.
-        Lattice: [null, 45, 22, 22], Paperback: [null, 45, 19, 22],
+        // Paperback's layout 2 measured 2026-12-16 (--designs=1 --upright): 61 / 60 / 46, the seed's two lines at 1440 and 768 and three at 390.
+        Lattice: [null, 45, 22, 22], Paperback: [null, 46, 19, 22],
         // Headliner's layout 1 draws no heading; layouts 2-4 are Grunge's rows, written out.
         Headliner: [null, 38, 30, 30] },
       hint: 'Layouts 2, 3 and 4 each start from their own heading. A line break you type is '
@@ -6343,7 +6373,8 @@ export const FIELDS = {
     // `sub` a second seat: its stat card sets the sentence the frame fills with
     // a fabricated event count.
     { k: 'sub',     l: 'Intro line', def: 'testiSub', in: [1, 2],
-      chars: { Retro: [null, 114, 86], Lime: [null, 114, 87], Paperback: [null, 97, 67], '*': [null, 114, 67] },
+      // Paperback's layout 2 measured 2026-12-16: 185 / 111 / 123, the 768 line's one line (the frame sets it on one; the others wrap).
+      chars: { Retro: [null, 114, 86], Lime: [null, 114, 87], Paperback: [null, 111, 67], '*': [null, 114, 67] },
       hint: 'The line under the heading in layout 2, and the sentence on the stat '
           + 'card in layout 3.' },
     // The seventh structured editor and the sixth repeater. Replaces a flattened
@@ -6372,21 +6403,30 @@ export const FIELDS = {
         // Midcentury layout 1 measured 2026-12-14 (limits.mjs testimonials --themes=9 --designs=0): `who` and `role` 42 (129 / 68 / 42 each: each prints
         // once, on its square tag, and 42 is the 390 one-line limit), `when` 36 (112 / 59 / 36, one line), `quote` held to the shared 190 (measured open at
         // 400: the band grows past its 730). Layouts 2-4 as `specAt` resolved them before (Headliner's `who`, `'*'`'s `role`, `when` and `quote`).
+        // Paperback layout 2 measured 2026-12-16 (limits.mjs testimonials --themes=6 --designs=1 --upright): `who` 48 (133 / 94 / 48) and `role` 54
+        // (157 / 104 / 54), each printing once in the card's foot beside its disc and wrapping, 48 and 54 the 390 lines; `quote` held to the shared 190
+        // (measured open at 400: the card grows, and the tiles with it). `when` has no seat there (ledgered).
         who: { Midcentury: [42, 50, 25, 27], Backline: [40, 32, 15, 27], Retro: [28, 48, 25, 27], Lime: [39, 45, 20, 27], Grunge: [28, 50, 25, 27],
           Editorial: [17, 27, 13, 27], Pop: [18, 32, 15, 27], Lattice: [35, 32, 15, 27],
-          Paperback: [45, 31, 13, 23], Headliner: [54, 50, 25, 27] },
+          Paperback: [45, 48, 13, 23], Headliner: [54, 50, 25, 27] },
         quote: { Lime: [66, 190, 190, 190], Grunge: [68, 190, 190, 190], Editorial: [66, 190, 190, 190],
           Lattice: [190, 190, 190, 190], Paperback: [170, 190, 190, 190], Headliner: [190, 190, 190, 190], Midcentury: [190, 190, 190, 190], '*': [190, 190, 190, 190] },
         role: { Backline: [40, 48, 26, 29], Retro: [28, 48, 26, 29], Lime: [45, 48, 26, 27], Grunge: [28, 48, 26, 29], Lattice: [35, 48, 26, 29],
-          Paperback: [45, 46, 26, 28], Headliner: [54, 48, 26, 29], Midcentury: [42, 48, 26, 29], '*': [26, 48, 26, 29] },
+          Paperback: [45, 54, 26, 28], Headliner: [54, 48, 26, 29], Midcentury: [42, 48, 26, 29], '*': [26, 48, 26, 29] },
         when: { Backline: [40], Retro: [30], Pop: [30], Lattice: [21], Paperback: [31], Headliner: [47], Midcentury: [36], '*': [46] },
       },
-      hint: 'Each row is one review. Layouts 1, 2 and 4 page through them; layout 3 '
+      hint: { '*': 'Each row is one review. Layouts 1, 2 and 4 page through them; layout 3 '
           + 'gives each one a card on its wall, and a row with no name or role '
           + 'becomes a plain quote card there. The date line is the small type '
           + "above the quote in layout 1. Layout 2's selector takes the name's "
           + 'initials — layout 4 marks its card with the same initials; layouts 2, 3 '
-          + 'and 4 have no seat for the date.' },
+          + 'and 4 have no seat for the date.',
+        // Section 11 of plans/paperback/layout-2.md: the tiles keep a couple's `&` (section call 11).
+        Paperback: 'Each row is one review. Layouts 1, 2 and 4 page through them; layout 3 '
+          + 'gives each one a card on its wall, and a row with no name or role '
+          + 'becomes a plain quote card there. The date line is the script over the quote in layout 1. '
+          + "Layout 2's tiles take the name's initials, a couple's & kept (Sarah & Tom reads S&T) — layout 4 "
+          + 'marks its card with initials too; layouts 2, 3 and 4 have no seat for the date.' } },
     // Backline's layout 1 draws it too, in the card's round stamp (user call, 2026-11-25): seeded 5 there (`TESTI_RATING_BACKLINE`),
     // and an emptied one leaves the two rings bare. 4 is what the 38px inside the inner ring holds beside the `/5`.
     { k: 'rating',  l: 'Rating', d: TESTI_RATING, in: { Backline: [0, 2], '*': [2] },
@@ -6402,13 +6442,18 @@ export const FIELDS = {
     { k: 'ringTail', l: 'Stamp, second phrase', d: RING_BACKLINE.ringTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
       hint: 'Round the lower right of the review stamp, in capitals. Left empty, it is not drawn.' },
     // Paperback's layout 1 (JP-226): the words round the star disc, drawn at tablet and phone width alone (the 1440 disc is a plain ring), in capitals by the svg.
-    { k: 'ringText', l: 'Star badge ring text', d: TESTI_RING_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 29, stamp: 'fit',
-      hint: 'The words round the star badge on the review card, in capitals. Shown at tablet and phone width: the desktop badge is a plain ring. Left empty, the ring is bare.' },
+    // Its layout 2 (section 11) draws them on the pink seal over the band's right-hand corner, at desktop width alone: the form's seal, glyph for glyph.
+    { k: 'ringText', l: 'Star badge ring text', d: TESTI_RING_PAPERBACK, in: { Paperback: [0, 1], '*': [] }, chars: 29, stamp: 'fit',
+      hint: 'The words round the star badge, in capitals. Layout 1 draws them on the review card at tablet and phone width (the desktop badge '
+          + 'is a plain ring); layout 2 on the pink seal by the heading, on a computer screen only. Left empty, the ring is bare.' },
     { k: 'stars',   l: 'Star rating', d: TESTI_STARS, in: [1, 2],
-      chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 37, 33], '*': [null, 44, 36] },
+      // Paperback's layout 2 measured 2026-12-16: 115 / 76 / 42, the 390 row's one line beside the sparkle (each star a drawn cell).
+      chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 42, 33], '*': [null, 44, 36] },
       hint: 'Layout 2 prints them in the corner of the card, beside the reviewer; layout 3 beside '
           + 'the faces on its stat card. Empty it to drop them.' },
-    { k: 'cta',     l: 'Button', d: 'Book Now', in: [1], chars: [null, 16],
+    // Paperback's layout 2 (section 11) seeds `Book now`, the frame's, through `fieldSeed`; its pill stands alone under the card, so its
+    // cap is the 390 pill's one line (200 / 119 / 61, measured 2026-12-16).
+    { k: 'cta',     l: 'Button', d: 'Book Now', in: [1], chars: { Paperback: [null, 61], '*': [null, 16] },
       hint: 'The pill under the card, which scrolls to wherever the page takes a '
           + 'booking. Emptying it drops the pill. Layout 2 only.' },
   ],
@@ -6871,6 +6916,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (cat === 'map' && themeName === 'Paperback' && design === 1 && f.k in MAP2_PAPERBACK) return MAP2_PAPERBACK[f.k]
   // …and its form (section 10): the script, the heading with no break or full stop, and the button in the frame's case.
   if (cat === 'form' && themeName === 'Paperback' && design === 1 && f.k in FORM2_PAPERBACK) return FORM2_PAPERBACK[f.k]
+  // …and its testimonials (section 11): the script, the heading with no typed break, and the pill in the frame's case.
+  if (cat === 'testimonials' && themeName === 'Paperback' && design === 1 && f.k in TESTI2_PAPERBACK) return TESTI2_PAPERBACK[f.k]
   return (f.k === 'title' || f.k === 'badgeText') && cat === 'header' ? artistName
     : f.k === 'copyright' && cat === 'footer' ? copyrightOf(artistName)
     : f.k === 'setlistHead' && cat === 'repertoire' ? setlistHeadOf(artistName)
@@ -7156,6 +7203,9 @@ export const INLINE_OFF = {
   'Paperback.0.pricing.badgeRing': 'text on the star badge’s ring (an svg textPath, drawn at tablet and phone width alone, laid twice while it fits twice, its separators set as bullets): the badge takes no click; the panel edits it, and its focus box lands on the disc',
   'Paperback.1.pricing.badgeRing': 'text on the Featured package’s seal (an svg textPath at every width, laid twice while it fits twice, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
   // Paperback's layout-2 form (section 10): the card's corner seal, at desktop alone.
+  'Paperback.1.testimonials.ringText': 'text on the band’s seal (an svg textPath, drawn at desktop width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
+  // Its card's stars: each `★` is a drawn shape (no loaded face holds it), so no text node prints the field's copy.
+  'Paperback.1.testimonials.stars': 'drawn: each ★ is a shape, not type (no loaded face holds it); the panel edits the run',
   'Paperback.1.form.ringText': 'text on the form card’s seal (an svg textPath, drawn at desktop width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
@@ -7210,6 +7260,11 @@ export const INLINE_HEAD = {
   'Paperback.1.map.gigs.month': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
   'Paperback.1.map.gigs.day': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
   'Paperback.1.map.gigs.time': 'not drawn: the featured gig’s time is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
+  // Paperback's layout-2 testimonials (section 11) print one review on the card, the resting one (`testiRestOf`: the sample's second, else
+  // the first); the tiles print every review's initials, which are no slot.
+  'Paperback.1.testimonials.quotes.quote': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  'Paperback.1.testimonials.quotes.who': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  'Paperback.1.testimonials.quotes.role': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
 }
 // The two marks stand in layout 1's gallery blocks alone; layout 2 draws its
 // `railLabel` once (at 768) and text can tell it from the heading.

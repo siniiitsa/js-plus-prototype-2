@@ -132,7 +132,7 @@ pictures, to be re-measured.
 | 8 | `calendar` | `208:64231` | 1440 × 1000 | `208:9004` | 768 × 837 | `208:12969` | 390 × 700 | **White, no wedge.** `Book Kai®`, tabs `● Available dates · Packages · Enquire`, a rule, **`Find a date that works for your event`**, a yellow sparkle, `Date ↓ · Availability ↓`; **four keyline slot rows** (`JUN 12` large, `Thursday` / `Evening`, `From` / `£1,200`, a pink arrow disc; row 1 yellow with an 8/8 ink offset, the rest white with 8/8 pink). 390: `Thu`, no `From`, no tabs · *placeholder*: Lime's L2 *Date table* | done 2026-12-15 |
 | 9 | `map` | `208:64313` | 1440 × 900 | `208:9087` | 768 × 860 | `208:13025` | 390 × 1292.1 | **Pink band, no wedge.** Left a white keyline **travel card** (script `✦ travel radius`, `Venue distance`, a yellow `● Confirmed` pill, `Based in` / `Manchester, UK` — a dashed line — `Willing to travel to` / `Lake District`, three stat tiles yellow / cyan / blush `100 mi` · `~2 hrs` · `£1,200`, a pink `Venue link ↗`, a white `Get directions ↗`), `Other upcoming · 4`, four ruled gig rows (a coloured date tile, venue `↗`, `Manchester · 22:00`, a cyan `In transit` pill). Right a **yellow map card** (8/8 ink offset): `● In transit`, `Updated 2m ago`, `Private wedding`, `Lake District National Park`, **a drawn cyan map** (a white street grid and roads, two pink rings, a pink disc, pins, a lilac blob, black `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗` · *placeholder*: Lime's L2 *Travel card* on the real map | done 2026-12-15 |
 | 10 | `form` | `208:64457` (in `208:64456`) | 1440 × 741 | `208:9232` (in `208:9231`) | 768 × 860 | `208:13169` (in `208:13168`) | 390 × 682 | **Pink band; a yellow 40-radius card**: script `✦ book the act`, **`Let's make your night unforgettable`**, three ticked promises in a row, **two keyline photographs**; right a **tilted white form card** (8/8 pink offset): an avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three labelled keyline boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a pink `Check availability ↗`; a pink **`FIVE-STAR HOSTS • REVIEWED •` ring seal** on its corner · *placeholder*: Lime's L2 *Price & form* | done 2026-12-16 |
-| 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | |
+| 11 | `testimonials` | `208:64566` | 1440 × 878 | `208:9307` | 768 × 833 | `208:13242` | 390 × 902.4 | **Yellow band `#FAED8F`** (Scheme 1). Script `✦ what clients say`, **`Honest feedback from people who booked`** (centred, two lines), the sub, a pink `FIVE-STAR HOSTS` ring seal; left **a rail of three initials tiles** (olive-yellow; the current one white, keyline, pink offset); a white keyline **quote card** (8/8 pink): stars, the quote in Bricolage, a sparkle, an initials disc, `Sarah & Tom` / `Bride & Groom`; a pink `Book now ↗` · *placeholder*: Lime's L2 *Review carousel* | done 2026-12-16 |
 | 12 | `footer` | `208:64642` | 1440 × 504 | `208:9354` | 768 × 781 | `208:13288` | 390 × 700 | **Indigo.** `Kai Mercer` and a white rule; a **`NOW BOOKING • WEDDINGS • CLUBS •` ring seal** round a vinyl; a vertical rule; eight links in two columns; a pink `Book now ↗`; the statement **`Let's make your night unforgettable.`** (white, large); a rule; `© 2026 Kai Mercer` · `A JustPay Product`; **a lilac wave** at the foot (an `Icon`, 151 tall at 1440) · *today*: Paperback layout 1's footer on every page (`PaperbackFooter`: name, link pills, a tilted photo, the guest list) — call 3 | |
 | — | — | — | — | — | — | — | — | **Session 13: the proofs** at layout 2 (*Session 13*, below) | |
 | — | — | — | — | — | — | — | — | **The sweep** | |
@@ -1312,6 +1312,98 @@ photo is the left picture, seeded shot-7, a new Paperback-only image field the r
 words are a form field** in the testimonials' `ringText` shape (seeded `Five-star hosts · Reviewed`, uncased; emptied, the words drop and
 the disc and star stay, pricing's layout-2 seal's rule); **the placeholders join at `--ph: 0.607`**, the frame's `#6B6B6B` on white.
 
+#### Section 11 — the testimonials (2026-12-16)
+
+**Verdict: an own tree, `PaperbackTestimonials2`**, on `s.v1 && s.paperback`, dispatched in `Testimonials`' layout-2 branch after its
+hook (`cur`) and the seam's derived values (`n`, `at`, `q`, `rail`), before Lime's `if (s.limeTree)` block, handed them (and `setCur`) as
+`g`. Nothing of Lime's *Review carousel* block is drawn (its pale head, its ringed tiles, its Scheme 3 card with the stars in the corner by
+the reviewer). A `PAPER2_STAGES` entry; the root is the stage, `vm.pad = '0px <surplus>'`.
+
+Read off the three nodes (`get_metadata`, `get_design_context` at all three, two `use_figma` walks: paints, strokes, effects, rotations,
+radii, explicit modes, every node's box; the seal's 24 glyphs compared with the form's; the screenshots). Corrections and additions to
+the planning row:
+- **The band** is the theme's own yellow (`scheme/9/bg` `#FAED8F`, Scheme 1) at all three widths, **878 / 833.02 / 902.43** tall, the
+  content's own: padded **96 / 77 / 58 above and below, 49 / 26 / 24 a side**, its three blocks (the head, the review row, the pill)
+  **22 / 18.9 / 15.4** apart. **No wedge, and no neighbour read** (no `Icon` at (0, −1)): it meets the form's pink straight, so
+  `vm.seamAbove` is not read and `&above=` changes nothing here. **No explicit mode** on any node of the three blocks.
+- **The head**, centred (a column, the eyebrow row **12 / 10.3 / 8.4** over the heading, the heading as far over the sub):
+  - **the eyebrow row**, **8 / 6.9 / 6** apart: the pink sparkle (`PaperbackSparkle`'s shape, ink outline; **19.97 / 17.97 / 16.05**) and
+    the script **`what clients say`** (Caveat Bold **30 / 26 / 21**, lh 1 / 0.992 / 1, ink; **its box alone turned −2°**). The narrow runs say
+    weight 600, the form's leak: Bold at every width. The section's `kicker` was deleted on 2026-11-12, so this is **a new field, `eyebrow`
+    (*Script line*)**, Paperback `[1]` alone: the key sections 3–10 named theirs, and the form's script line is the same shape (the copy
+    map's "restore `kicker`" names the line, not the key);
+  - **the heading `Honest feedback from people who booked`** (Bricolage ExtraBold **58 / 50 / 39**, lh **0.98 / 0.978 / 0.985**, −3.5 %), in
+    a measure of **860** at 1440 (the 1342 column inset 241 a side), the column's **716 / 342** narrow: **two lines at 1440 and 768**
+    (`… from people` / `who booked`) and **three at 390** (`Honest feedback` / `from people who` / `booked`). **No break is typed**, where the
+    shared seed `TESTI_HEADING_2` types one after `feedback` (Lime's frames): a Paperback design-1 seed without it, through `sectionVm`'s
+    fallback (EncoreBuilder.jsx, the `TESTI_HEADING_2` line) and `fieldSeed`'s alike. Fitted to its widest word (`vm.titleWordEms`, the
+    layout-2 ×1.13 list);
+  - **the sub** `Real words from couples, planners and venues across the North West.` (Figtree SemiBold **16 / 14 / 12**, lh **1.45 / 1.429
+    / 1.51**, centred): the seed already (`DEFS.testiSub`). One line at 1440 and 768, two at 390. The 768 text node is 443 wide `nowrap` in a
+    box padded to 436, a leak: the sub sets in the column.
+- **The review row** (1440 and 768): **the rail beside the card, 16 / 13.8 apart**, the row **1154.11** wide at 1440 (centred: 93.95 in from
+  each side of the column), the column's **716** at 768. **At 390 the card comes first and the rail is a row under it, 9.8 apart**
+  (the DOM in that order, never CSS `order`, so the Tab order reads as the page does).
+- **The rail**: **three initials tiles** (`IK`, `S&T`, `P&S`), **12 / 10.3 / 7** apart, which **share the card's height between them** at
+  1440 and 768 (125.05 + 131.05 + 125.05 + 24 is the card's 405.14; 136.94 + 142.94 + 136.94 + 20.6 its 437.44), **92 / 79.09** wide:
+  - **an idle tile**: `#CDC275` (the plan's named literal), radius **28 / 24 / 20**, padded **12** above and below and **23 / 19.75** a side
+    (12 at 390), at least **125.05 / 136.94 / 64.38** tall (93.44 wide at 390);
+  - **the current tile**: white, **a 3 px ink keyline** (inset), a hard **pink offset 8 / 6.9 / 5.6** both ways, the same radius, padded so
+    its content box is an idle tile's, at least **131.05 / 142.94** tall at 1440 and 768 (6 taller: its keyline both sides) and filling the
+    390 row (141.13, at least 78);
+  - **each a disc**, **46 / 39.59 / 32.19** (the tile's content width), a **2 px ink keyline**, the reviewer's initials in Figtree Bold **16 /
+    13 / 11** (lh 0.975 / 1.038 / 0.991), ink. **The disc's colour goes by seat, not by reviewer**: the current tile's is blush (Scheme 2's
+    `box2` `#FFDBFD`), the idle tile above it cyan (`box3` `#A4F6F8`), the one below it yellow (`#FAED8F`, the band's), while **the card's
+    own disc for the same reviewer is cyan**. With more tiles than three: cyan before the current, yellow after it.
+  - **The marks keep the `&`** (`S&T`, `P&S`), where `vm.quotes[].mark` (shared by layouts 2 and 4 of all ten) spaces punctuation out and
+    marks *Sarah & Tom* `ST`: the section's call.
+- **The card**: white, **a 3 px ink keyline** (inset), a hard **pink offset 8 / 6.9 / 5.6** both ways, radius **28 / 24 / 20**, padded **26 /
+  22.4 / 18.2** inside the keyline, a column **14 / 12 / 9.8** apart, filling the row (at least **575 / 343** wide at 1440 and 768):
+  - **the top row**, space-between, **30 / 25.8 / 21** tall: **`★★★★★`** (Inter Regular **18 / 15 / 13**, tracked about 0.12em: **104.84 /
+    90.3 / 73.36** wide) and **a yellow sparkle** (`#FFD24A`, Scheme 9's `box2`, ink outline; **30 / 25.8 / 21**). No loaded face holds `★`,
+    and `stars` is free text (cap 37), not a toggle: each `★` is drawn and any other character set as type (Figtree). The 390 run wraps
+    `★★★★` / `★` in its 73.36 box, a leak: one line;
+  - **the quote**, Bricolage ExtraBold **30 / 16 / 15**, lh **1.32 / 1.319 / 1.322**, **−2 %**, ink, **at least 243.14 / 297.25 / 339.02**
+    tall (two lines, two, three: the narrow cards stand mostly empty). **30 → 16 is the frame's, not a leak** (768 and 390 agree); the
+    seeded review is the frame's `“Our dance floor was packed from the first song to the last. Absolutely made the wedding.”`, curly marks
+    its own;
+  - **the foot**, **12 / 10.3 / 8.4** apart, centred: the **cyan disc** (**46 / 39.59 / 32.19**, 2 px ink keyline, the initials as the
+    tile's) and **the name** (Figtree Bold **15 / 12 / 11**, lh 1.2 / 1.29 / 1.255) **6** over **the role** (Figtree SemiBold **13 / 11 / 10**,
+    lh normal, **at 75 %**): `Sarah & Tom` / `Bride & Groom`. **No seat for `when`** (Lime's rule: ledgered).
+- **The pill**, centred under the row: pink `#F8158F`, at least **46 / 39.59 / 38** tall, padded **20 / 17.2 / 14**, a hard **ink drop 4**
+  straight down at all three, **`Book now`** (Figtree Bold **15 / 13 / 12**, white) **10 / 8.6 / 7** before a white `↗︎` (`PaperbackArrow2`):
+  `PaperbackPill2` on `vm.bookTo`. The seed is `Book Now` (the shared one): a design-1 seed, the frame's case.
+- **The ring seal, at 1440 alone**, glyph for glyph the form's (208:64611 against 208:64460: the same 24 letters at the same turns and
+  places, the box turned 12°): a **130** box, its centre **137 in from the band's right and 135.24 down** (88 in from the column's right,
+  39.24 under its top: it rises into the band's padding, clear of the heading's 860 measure). A pink disc (126.1, a 2 px ink ring), white
+  `FIVE-STAR HOSTS • REVIEWED •` (Figtree Bold 11, `FORM2_RING`), a white inner disc (65, 2 px) and the yellow star. **The words are
+  `ringText`**, today Paperback `[0]` (layout 1 draws them at 768 and 390 only): `in` widens to `[0, 1]` and its hint names both, seed and
+  cap unchanged (`TESTI_RING_PAPERBACK`, the form's seed too). Emptied, the disc and the star stay, bare. While it stands **the head holds
+  81.3 at 1440**, so an emptied heading never brings the card's sparkle corner up under the disc's foot (199.3).
+- **Effects**: the card's and the current tile's pink offsets and the pill's ink drop, no blur. Turned: the script's box (−2°) and the seal
+  (12°); nothing else.
+- **The seam's live state**: `cur` (which review the card is on), paged by **the tiles**, which are the rail and its only control (no arrows):
+  pressable while live (`pressable`: a `span`, `role="button"`, Enter and Space, `.hv-focus` on the tile, `--hvRing` ink), with `aria-pressed`
+  on the current one, each tile a tab stop as `Pager`'s pages are (`pagerKeyboard` takes no arrow keys; *corrected at the build*: this line
+  first said it did). **Every review is drawn in one grid cell** (the
+  Backline / Midcentury rule): the card's height is its tallest review's, the others `visibility: hidden` and `aria-hidden`, so paging never
+  moves the page. **No rail at one review** (`rail`, the seam's rule): the card takes the row; **no card and no rail at none**, the head and
+  the pill standing. **The frame lights its middle tile**, where `cur` starts at 0 and the canvas pins the first review on every template:
+  resting on the frame's review is the section's call.
+- **Many reviews** (`max` 8): the frame draws three. At 1440 and 768 the tiles share the card's height down to a floor (the disc and its
+  padding, 70 / 63.59), past which the card grows; **at 390 the row wraps** where the tiles no longer fit at that floor (four idle at 93.44
+  and the current at 78 already need about 480 of the 342).
+
+**The section call** (user, 2026-12-16, *Testimonials (11)*, every recommendation): **the seed is the frame's three** at Paperback's
+layout 2 alone (`quotesSeed(…, 1)`: *Imran K.* with the shared row's words, *Sarah & Tom* with the frame's review, and a third couple for
+`P&S` whose name and words are ours), layout 1 and the other templates keeping theirs; **the card opens on the frame's tile** (the second)
+while the reviews are the seeded ones, through a "nothing picked yet" state in the shared `cur` (the media's null sentinel; every other
+layout and template draws as before, the digest's proof), and on the first once the artist edits them (*refined at the build*: on the
+first once no sample review's words stand in their own row, `testiRestOf`, the media's rule; "edits" alone moved the card off review 2
+under the first keystroke typed into it; open call 11.4); **the marks keep the `&`** on this
+layout alone (`S&T`, shrunk to the disc where three letters are too wide); **every review is a tile** (Lime's rule in the frame's dress: the
+tiles share the card's height down to a floor at 1440 and 768, the card growing past it, and the 390 row wraps).
+
 ### Settled in session 0 — the foundation
 
 **Seats.** Row 1 of `SCHEMES_OF.Paperback` is the table above. Rows 0, 2 and 3 are untouched; layouts 3 and 4 are still
@@ -1886,6 +1978,75 @@ seeded `Five-star hosts · Reviewed`, the testimonials' disc's words; emptied, t
   alone. `npm run build`: PASS.
 
 
+### Settled in section 11 — the testimonials
+
+Section call 11 (the user's, 2026-12-16, every answer as recommended): **the frame's three reviews are this layout's seed**
+(`QUOTES2_PAPERBACK` through `quotesSeed(…, 1)`), **the card rests on the frame's lit tile** (the second) while they are the seeded ones,
+**the marks keep the `&`**, and **every review is a tile**. What the next sections reuse:
+- **A tree after the seam's hook**: `PaperbackTestimonials2` is dispatched in `Testimonials`' layout-2 branch on `s.paperback` (inside
+  `s.v1`), after `n`, `at`, `q` and `rail`, before Lime's block, handed `{ n, rail, picked, setCur }`. It reads its own `at`.
+- **A "nothing picked yet" state in a shared hook**: `Testimonials`' `cur` is now `picked ?? 0` over `useState(null)` (the media's
+  sentinel), so every other carousel reads 0 exactly as before (the digest's proof), and this tree rests on `vm.testiRest` until a visitor
+  picks. `testiRestOf` (data.js, beside `mapCueOf`) is 1 while the reviews are the sample ones, absent or stored with at least one sample
+  review's words in its own row (`mediaCueOf`'s rule: with "absent" alone the first edit stored the list and the card jumped to review 1
+  under the typing, which `inline-probe` caught as three WRONG), else 0, clamped to the list by its readers. The canvas always draws the
+  rest; the published card draws the visitor's pick from the first one on.
+- **One review on the card is a head ledger**: `INLINE_HEAD` `Paperback.1.testimonials.quotes.quote` / `.who` / `.role`, `drawnRows`' new
+  testimonials branch naming the resting row (the pricing card's route, section 7).
+- **A per-design seed list** (`QUOTES2_PAPERBACK`): `quotesSeed` gains a first arm (`d === 1 && Paperback`) ahead of the `d !== 0`
+  shared one. The panel's repeater, `sectionVm` and `limits.mjs` call `quotesSeed`, so the three agree.
+- **Per-design seeds** in `sectionVm` **and** `fieldSeed` (`TESTI2_PAPERBACK`): `what clients say` (`eyebrow`), the heading `Honest
+  feedback from people who booked` (no typed break; `vm.title`, beside the shared `TESTI_HEADING_2` line) and `Book now` (`cta`, the frame's
+  case; an emptied button is not drawn, the field's rule).
+- **A mark keeps a couple's `&`** (`amped` in `sectionVm`, Paperback design 1 alone: two non-empty halves round one `&`, the first initial of
+  each), and every mark carries `markEms` (`figtreeEms`, now exported), so a disc sets `min(the frame's size, the disc less 10 / ems)`: `W&M`
+  shrinks into a 46 disc, `IK` keeps 16.
+- **The form's seal is shared**: `PaperbackStarSeal2({ s, words, style })` draws the pink disc, the ring, the white disc and the star, and
+  the form's call site is byte-for-byte its old markup (the digest's proof). Both read `ringText` (`TESTI_RING_PAPERBACK` the seed of each),
+  whose `in` is `{ Paperback: [0, 1], '*': [] }` now.
+- **Drawn stars as a run**: each `★` (and `☆`, hollow) is an svg cell one advance wide (the frame's tracked Inter: 1.165 / 1.204 / 1.129 em),
+  anything else typed set beside them in Figtree; the run is `role="img"` with the typed text as its name while live. `INLINE_OFF`
+  `Paperback.1.testimonials.stars`: the canvas has no type to open it on; the panel edits it.
+- **The rail's sizing**: at 1440 and 768 the tiles are a column, each `flex: 1 1 <floor>` (the current one 6 more), stretched to the card's
+  height, so three seeded tiles are the frame's 125.05 / 131.05 / 125.05 (136.94 / 142.94 / 136.94) and eight floor out and grow the card;
+  at 390 a wrapping row whose `flex-grow` is each tile's share of the frame's free room (37.25 idle, 78.94 current), so three tiles are the
+  frame's 93.44 / 141.13 / 93.44 and eight wrap to two rows.
+- **Fields**: `eyebrow` (*Script line*, new, `{ Paperback: [1], '*': [] }`); `ringText` widens to `{ Paperback: [0, 1], '*': [] }`; `heading`,
+  `sub`, `quotes`, `stars` and `cta` read layout 2 as before. `quotes`' hint gained Paperback copy (the tiles keep a couple's `&`; layout 1's
+  date line is its script). Caps at design 1 under Paperback: `eyebrow` 43, heading 46, sub 111, `quotes.who` 48, `quotes.role` 54,
+  `quotes.quote` the shared 190, `stars` 42, `cta` 61 (its `chars` per template now), `ringText` 29 (`notes/testimonials.md`, *Paperback ·
+  layout 2*). `INLINE_OFF` gains `Paperback.1.testimonials.ringText` and `.stars`; `INLINE_HEAD` gains `.quotes.quote` / `.who` / `.role`.
+  No `PHOTO_OFF` / `PHOTO_HEAD` row, no `SEEDS` entry (the section has no photograph).
+- **Proofs (2026-12-16, uncommitted):** the harness reads **877.86 / 832.88 / 902.33** tall (the frames' 878, 833.02, 902.43), and every
+  box, in frame px, within 0.5 of the frames' at three widths (the 1440 tiles 125.03 / 131.03 / 125.03 beside a 1046.12 × 405.08 card, the
+  quote 243.13 tall; 768's 136.92 / 142.94 / 136.94 beside 623.16 × 437.39; 390's row 93.45 / 141.14 / 93.44 under a 454.16 card; the seal's
+  box at 1225.9, 58.13). The markup is the same with no neighbour and with `&above=form:1`, `form:0`, `map:1`, `calendar:1`, `header:1` and
+  `&below=footer`, at three widths, canvas and live. **Live**: a click on each tile pages the card with the height unchanged; Tab reads the
+  three tiles (`Review by …`, an ink `.hv-focus` ring) and then Book now; Enter and Space page; `aria-pressed` follows. **Stressed** at three
+  widths, canvas and live: three long reviews (the quote at its cap, 190; a 28-character name and a 45-character role, under their caps,
+  which `--check` walks; no change of height: the quote fills the frame's minimum), one review (no rail; 828.16 at 390), eight (920 / 982.19 / 973.7: the tiles floor and the
+  card grows at 1440 and 768, the 390 row wraps to two, `W&M` shrinks into its disc), none (369.41 / 376.59 / 358.61: the head and the
+  pill), every label emptied (573.88 / 591.36 / 644.33: the 1440 head holds the seal's room) and a typed star run (`4.9 ★★★★☆ from 42`);
+  nothing crosses an edge, no error. **A first edit keeps the card**: with review 2's words replaced the canvas stays on review 2 (the
+  `testiRestOf` rule; `inline-probe` read three WRONG under "absent" alone). **The published tab** (the real app, setup card 2): 1920 (a
+  1439.2 stage on a 240.4 surplus), 1440, 768 and 390 at 877.4 / 877.9 / 832.9 / 902.3, the seal at 1920 and 1440 alone, the tiles paging by
+  click at 1440 and 390 with the height steady, Tab ringing the tiles in ink; the pill links `#form`, and `#calendar` with the form deleted;
+  with the testimonials deleted no link to `#testimonials` stands; no request leaves the editor or the tab but Google Fonts'; no error.
+  **`limits.mjs testimonials --themes=6 --designs=1 --upright`**, then `--check` (0 failing) and `--seeds` (0 over), both re-run on the
+  final tree. **`inline-probe --cat testimonials`** at 1440 and 768: PASS, 7 slots hit a width, 0 failing, 0 dead click, 11 off (the ring,
+  the stars, the three `when`, and the two undrawn reviews' quote, name and role); Retro, Lime, Grunge, Editorial and Pop at layout 2,
+  Pop's layout-3 wall, Paperback at layouts 1, 3 and 4, and Paperback's layout-2 form, pricing and map PASS, all re-run on the final tree
+  (the `drawnRows` branch scoped to Paperback's layout 2). **`photo-probe`** on the whole layout-2 page,
+  filled, `--blank` and `--drop`: PASS. **`focus-probe --prime --cat testimonials`** at 1440 and 768: 18 controls, 0 failing, the script
+  line, heading, sub and button boxing their copy, the ring the seal's disc, *Star rating* and the review cells no box; Lime's, Pop's and
+  Retro's layout 2 at 1440 PASS. **`reach.mjs 6`** (11,484 renders) is section 10's run plus the two new probes (`eyebrow` and `cta` at
+  layout 2), and `ringText` at layout 2 (2 of 6: desktop alone); `ONLY=testimonials.` on all ten (3,360 renders) moves `eyebrow` under
+  Paperback alone and `cta` at layout 2 everywhere. **The two-server digest** against `9f148c6`, all ten templates, 1,470 renders a side,
+  every side run alone: canvas and live each differ at `cat=testimonials&arch=1&theme=6` at its three widths alone (the shared `cur`'s null
+  sentinel changes no other render; the form's seal keeps its markup, and its fills, which the digest does not read, are the same three
+  expressions, `s.onScheme[5].bg`, `PB2_INK` and `PAPER_WHITE`, read in the diff). `npm run build`: PASS.
+
+
 ### Open calls — everything the pass hands the user, in one place
 
 *Session 0 hands none.* Calls 1–5 were the user's. It made two choices on the plan's own numbers, and the sections may
@@ -2139,5 +2300,38 @@ revise either: the hero's `heroH` (1080 / 888, the frame's outer height; section
 14. **The mailto's subject is the bare `Enquiry`** (no chip row at this layout); the typed event type is a body line under its label.
 15. **The price, its unit and the bookings line are sample copy** (`£1,200`, `from / event`, `42 bookings`), never derived from the packages
     or the reviews; the stars are drawn while the bookings line is filled, five always.
+
+**Section 11 (the testimonials)**: section call 11 was the user's (four answers, all as recommended). What it decided on its own:
+1. **The third review is ours**: the frame draws `P&S` as a tile and never its review, so `Priya & Sam` · `Wedding, Manchester` ·
+   `“Every guest asked who the DJ was. Five hours and the floor never once emptied.”` · `Reviewed last month` are invented. *Imran K.*'s
+   row is the shared list's own (`Read the room perfectly. Highly professional!`, `Events Manager`, `Reviewed 2 months ago`), given the
+   frame's curly marks, which the shared row does not carry; its `when` is printed by no seat here.
+2. **The script line is a new key, `eyebrow`** (*Script line*), as the form's (section 10): the section's old `kicker` was deleted on
+   2026-11-12. Its cap is 43, one line at 390.
+3. **The stars are free text, each `★` drawn**: `stars` keeps its text box (not a 1–5 toggle), and any other character typed (`4.9`, `from
+   42`) is set in Figtree beside the drawn cells. The panel's *Star rating* box draws no focus box on the canvas (no type to match), and the
+   canvas opens no editor on the run (`INLINE_OFF`). A toggle, or a focus box on the run, is a call for the user.
+4. **The card rests on the frame's lit tile only while any sample review is in its own row** (`testiRestOf`); a list whose every quote is
+   the artist's rests on the first. Rewording the second review alone keeps the card on it.
+5. **The current tile's disc is blush and the card's own disc cyan for the same reviewer**, as the frame draws; idle discs are cyan before
+   the current tile and yellow after it (the frame's three, extended to eight).
+6. **A three-letter mark shrinks into its disc** (`W&M` at 46 sets about 13 where `IK` keeps 16); the frame's marks are two and three
+   letters at one size because its three fit.
+7. **Many reviews**: at 1440 and 768 the tiles keep a floor of the disc and its padding (70 / 63.59, the current tile 6 more) and the card
+   grows past the frame's 405 / 437 with them (eight reviews: 920 / 982 tall sections); at 390 the row wraps at the tiles' floors (eight:
+   two rows, 973.7). The frame's tile sizes hold for three.
+8. **One review draws no rail** (the card takes the row at 1440 and 768, the full column at 390); **none draws no row**, the head and the
+   pill standing (369 / 377 / 359 tall). No *No reviews yet* line, as the shared layout 2.
+9. **The pill reads `Book now`** (the frame's case) at this layout alone, and keeps its link to `vm.bookTo`; its cap is 61, the 390 pill's
+   one line, where the shared cap is 16.
+10. **The seal's room**: while the seal stands (1440) the head keeps 81.3, so an emptied script line, heading and sub still leave the card's
+    corner under the seal's foot; the seal stays when `ringText` is emptied (the disc and the star, bare).
+11. **The heading carries no typed break** at this layout (the shared seed types one after `feedback`), so it breaks where the measure
+    does: two lines at 1440 and 768, three at 390, as the frame.
+12. **The 390 star run sets on one line**, where the frame's box wraps the fifth star (a 73.36 box; a leak), and **the 768 sub sets in the
+    column**, where the frame's text node is 443 `nowrap` in a 436 box.
+13. **The two layout-2 seals are two fields, seeded alike**: the form's `ringText` (*Seal ring text*, section 10) and the testimonials'
+    (*Star badge ring text*, layout 1's field, widened to layout 2) are each their own section's, both seeded `TESTI_RING_PAPERBACK`;
+    rewording one leaves the other. One field for both, or a hint that names the other seal, is a call for the user.
 
 ## Inherited and used
