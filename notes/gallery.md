@@ -376,3 +376,43 @@ Under Lime the head arc is the media's olive `s.box1` (user call, 2026-09-18), u
 - **Not read at this layout**: `railLabel` (no credit line; `in: { Headliner: [1], Paperback: [0], '*': [0, 1] }`), `sourceLabel`, `backLabel`, and the caption's name (`IDENTITY_CHARS.gallery.title` is `null` at design 1).
 - **Caps** (`limits.mjs gallery --themes=6 --designs=1`, then `--check` 0 failing and `--seeds` 0 over): `kicker` **41**, `heading` **19** (768 binds, two lines), `featureTag` **34**, `viewLabel` **15**. Every head field at its cap at once wraps the 768 kicker to two lines (the section 570 → 583.5); each cap is measured beside the others' seeds.
 - **Ledger and proofs.** `INLINE_OFF` gains no row (`inline-probe --cat gallery` at 1440 and 768: PASS, 4 slots hit: the tag, `MTV`, the heading, `View list`); `PHOTO_HEAD` gains `Paperback.1.gallery.images` (`photo-probe` `--check`, `--blank` with 5 appended and `--drop`: PASS, slots 0–4 hit and 5–6 off); `focus-probe --prime --check`: 5 controls, 0 failing. The two-server digest against section 5's commit moved theme 6's gallery at `arch=1` alone.
+
+## Midcentury · layout 2 (plans/midcentury/layout-2.md, section 6, 2026-12-17)
+
+`MidcenturyGallery2` / `MC2_GALLERY` (`EncoreSection.jsx`, between `PaperbackGallery2` and `Gallery`), dispatched from the same arm
+as Paperback's (`if (s.paperback || s.midcentury)`) with the same `g` (`pick`, `setPick`, `src`, `setSrc`); the viewer's `view` is
+the block's own state. Frames `208:23321` / `208:3854` / `208:6860`, a rust band (`SCHEMES_OF.Midcentury[1].gallery`, Scheme 5),
+every ink navy.
+
+- **The stage** is the root (`content-box`, padded by the surplus, `u(v)` in `cqw`; `'gallery'` in `MC2_STAGES`), padded 96 / 49 / 96,
+  77 / 26 / 76.01, 58 / 24 / 57.18. **1440 and 768** are a grid `772.86fr 545.14fr` (`411fr 289fr`), 24 / 16 apart: the large
+  photograph (a minimum 615 / 416 tall, stretched to the right column) and, beside it, the head and a 2 × 2 grid of tiles whose rows
+  are `minmax(263.58 / 151.69, 1fr)`, so the column always ends on the photograph's foot. **390** is the photograph (286.02), 16.8,
+  then the heading and the label on one row; no kicker, no tiles. Bare photographs: no keyline, no radius. An empty slot is a
+  navy cell with the initials in cream.
+- **The large photo** is slot 0 at rest and a visitor's pick live. **Its tag** is `featureTag` (seeded `Featured reel`, not drawn when
+  emptied; Space Mono 11 / 9 / 9 in white on `s.onScheme[5].box1`, at most half the photo's width, wrapping). **Its play disc**
+  (the same lighter rust, 84 / 72 / 59, centred at 46 % of the photo's height) is **drawn only while the gallery's `youtube` link is
+  set** (user call; all three frames draw it): live it mounts the embed in the photo's place (`src === 1`, where the page embeds),
+  else it is an `extLink` anchor. The mark is the video's drawn triangle.
+- **The head** (1440, 768): `kicker` (seeded `MTV`) over the heading (seeded `“Mood Swing”`, League Spartan 44 / 38, fitted by
+  `vm.titleWordEms` against the column less the seed label's width and gap, wrapping between words), with the label at the right.
+  Seeds are `GALLERY2_MIDCENTURY`'s, read by `sectionVm` (`gal2`) and `fieldSeed`. `railLabel` does not reach this design.
+- **The label** is `viewLabel`: `vm.galView[0]` (`View list`) at 1440 and 768, `[1]` (`Gallery`) at 390, a typed value at both; an
+  emptied one reads its seed again, since it is the viewer's only way in. Its `✕` is a drawn cross in a span of its own (the served
+  Space Mono has no `✕`), so the label's node prints the field alone. It takes at most a third of its row.
+- **Four tiles** (1440, 768): slots 1–4, fixed. Live each is a button: it moves its photo into the large seat, stops a playing
+  video and takes a **3 px navy ring inside** (an overlay, user call); a second click hands the large photo back.
+- **The viewer** (live; no frame): every filled slot full screen, Paperback's recipe (a sibling of the stage, since the root is a
+  `containerType` box; focus and scroll lock off a callback ref; Escape, ← / →, a click outside), a navy scrim, rust discs, a cream
+  `n / N`. **Closing hands the focus back to the label** (`opener`, a ref). Its buttons ring in cream (`--hvRing` on the dialog);
+  the stage's pressables ring in navy (`--hvRing` on the root, live alone).
+- **Photos**: `SEEDS.Midcentury.layouts[1].gallery`, seven of the set's own files (the stage photograph, shot 1, the street
+  doorway, the cover, shot 4, then the viewer's and the bio's, which only the viewer shows); no new file. The street file carries a
+  `FOCUS` of `50% 0%`. The canvas draws slots 0–4; the others are ledgered by `PHOTO_HEAD` `Midcentury.1.gallery.images`.
+- **Caps** (`limits.mjs gallery --themes=9 --designs=1`, no flag): `kicker` 32, `heading` 17 (two lines at 768), `featureTag` 29,
+  `viewLabel` 12; `IDENTITY_CHARS.gallery.title` is `null` at design 1. At 768 a kicker and a label both near their caps put the
+  kicker on a second line (accepted, as Paperback's).
+- **Seats**: Blink sets League Spartan 2 px higher than Figma in the 44 px head at 1440 and Space Mono 1 px higher in the tag and
+  the 768 head; `MC2_GALLERY`'s third numbers and the tag's `seat` are a `top` on the ink that moves no box.
+- **Proofs** (2026-12-17): the plan's *Settled in section 6*.

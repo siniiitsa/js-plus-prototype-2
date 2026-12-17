@@ -638,7 +638,13 @@ const SEEDS = {
     // template's armchair portrait (`avatars`). Its five rows' art: the stage's own (so the stage video keeps its picture when a visitor
     // moves it into the list), then the frame's four thumbnails, the podcast desk, the singer (the viewer's), the armchair with the
     // guitar (shot 1) and the street doorway (`midcentury2-street.jpg`, session 0's file, imported here).
+    // The gallery (section 6, user calls, 2026-12-17): the large photo is the stage photograph, the video's own file (the frame's fill is
+    // the same shot cropped at the sides; `midcentury-hero.jpg`, session 0's match, is a 445 px portrait of it), and the four tiles the
+    // frame's: the armchair with the guitar (shot 1), the street doorway, the sofa (the cover) and the studio microphone (shot 4), each
+    // the set's own file (shots 1 and 4 are 184 px in a 267 tile: kept, call 5 A). Slots six and seven, which only `View list` shows,
+    // are the two largest files left, the singer at the microphone (the viewer's) and the armchair (the bio's).
     layouts: { 1: { header: midcentury2Arch, bio: midcentury2Doorway, form: midcentury2Desk, video: midcentury2Stage,
+      gallery: [midcentury2Stage, midcenturyShot1, midcentury2Street, midcenturyCover, midcenturyShot4, midcenturyViewer, midcenturyBio],
       avatars: { video: midcenturyAvatar },
       rowArt: { media: [MIDCENTURY_TRACK_ART[0], midcenturyBio, midcentury2Desk, midcenturyViewer, MIDCENTURY_TRACK_ART[4]],
         video: [midcentury2Stage, midcentury2Desk, midcenturyViewer, midcenturyShot1, midcentury2Street] } } },
@@ -685,6 +691,9 @@ const FOCUS = new Map([
   // Midcentury layout 2's bio (section 2): the wide street shot, whose performer stands right of centre. The x seats the tall 1440
   // cell (385 x 854, a 44 % strip) and the 390 cell on him; the 768 cell is the file's own aspect and crops nothing.
   [midcentury2Doorway, '70% 50%'],
+  // …and its gallery's second tile (section 6): the tall street file (381 x 851) in a near-square tile keeps the head, which a centred
+  // cover cuts at the chin. Only the gallery reads a list slot's focus (`vm.imagesPos`); the video's thumbnails do not.
+  [midcentury2Street, '50% 0%'],
 ])
 
 export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)

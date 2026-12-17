@@ -1710,3 +1710,23 @@ later sections inherit from it:
   no box; read them off the 1× export after the boxes agree.
 - **The served Space Mono holds `…` and `›` but neither `←` / `→` nor `⌕`** (each falls back at a 1 em advance, where the face's is
   0.612): the pager's arrows are `McArrow` and the search glyph is drawn.
+
+### Midcentury · layout 2 · The gallery (section 6, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+`MidcenturyGallery2` / `MC2_GALLERY`, dispatched from `Gallery`'s layout-2 arm (`if (s.paperback || s.midcentury)`) with Paperback's
+`g`. The section's record is `notes/gallery.md`, *Midcentury · layout 2*. What the later sections inherit from it:
+
+- **A seed table of its own even where the words are Paperback's** (`GALLERY2_MIDCENTURY`): `sectionVm` picks the table by template
+  in one arm (`gal2`), so the two templates' seeds can part without touching a reader.
+- **A column that must end on its neighbour's foot is a grid of `minmax(<frame>, 1fr)` rows in a stretched flex column**, not fixed
+  heights: the 768 frame's column is 1 px short of its photograph, and an emptied head or a wrapped heading moves the sum.
+- **Sum the heights both ways per width**: this block lays out with the stated percentages at 1440 and whole pixels at 768 and
+  390, the reverse of the media's and the video's.
+- **A full-screen box is a sibling of the stage** (the root is a `containerType` box) and **hands the focus back to its opener when
+  it shuts** (a `useRef` on the label, called from the close handler; no effect).
+- **The served Space Mono has no `✕` and no `▶`** (0.602 em fallback advances against the face's 0.612; `…`, `›` and `×` are
+  there): both are drawn. A glyph beside a field's words goes in a span of its own, so the node prints the field alone.
+- **Blink seats League Spartan 2 px higher than Figma at 44 px here** (none at 38 or 20), and Space Mono 1 px higher at 9–11 px:
+  the size alone does not say, so scan each head against the 1× export after the boxes agree.
+- **A `FOCUS` row is per file but is read for a photo slot alone** (`vm.imagePos`, `vm.imagesPos`): the video's thumbnails of the
+  same file did not move (the digest's zero rows).

@@ -142,7 +142,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 3 | `media` | `208:22955` | 1440 × 838.3 | `208:3494` · `208:3500` · `208:3553` | 768 × 161.7 · 741.7 · 860 | `208:6521` · `208:6526` · `208:6578` | 390 × 154.5 · 576.4 · 700 | **Cream.** Left: `Top tracks`, **`FIVE WORTH YOUR EAR`** (72, two lines), a rust dot grid, a rust **dome**, **a fan of three square photographs** (the outer two ±7°, the middle upright with a rust play disc), a **navy now-playing bar** (`● Featured`, `SLOW BURN (EDIT)`, `Kai Mercer · Single`, a rust progress with a knob on a cream track, `1:38 / 4:55`). Right: a **three-shape trio** (clay quarter, navy arch, rust disc) + `● Popular`, **`TOP TRACKS`** (43), the trio again right, `5 featured / 5 max`, **five ruled rows** (a numeral at 43: `01` rust, the rest grey; the title 22; the release; the time; a play disc: rust-filled on row 01, outlined on the rest). 768 and 390: head, then fan + bar, then the list | **Done** (2026-12-17; *Settled in section 3*) |
 | 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | **Done** (2026-12-17; *Settled in section 4*) |
 | 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | **Done** (2026-12-17; *Settled in section 5*) |
-| 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | |
+| 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | **Done** (2026-12-17; *Settled in section 6*) |
 | 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | |
 | 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | |
 | 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | |
@@ -530,6 +530,12 @@ are drawn, `…` is typed. `countNote`, `mostLabel` and `eyebrow` are not widene
 
 Pictures: one large and four tiles at 1440 and 768, **one at 390** (Paperback's shape). Read today, not in the frame:
 `railLabel` (`Gallery`, the 768 head row; Paperback's design 1 dropped it).
+
+**Section 6 did** (2026-12-17): `GALLERY2_MIDCENTURY` (the frame's five strings, Paperback's letter for letter, in a table of its
+own), `heading` and `kicker` seeded from it in `sectionVm` and `fieldSeed`, `featureTag` and `viewLabel` (`View list` / `Gallery`
+by the block's width) through the widened `gal2` arm; `kicker`, `featureTag`, `viewLabel` and `youtube` widened to design 1 and
+`railLabel` taken off it (the tree draws no head row over the tiles). The `▶︎` and the `✕` are drawn, not typed. Caps at index 1:
+`kicker` 32, `heading` 17, `featureTag` 29, `viewLabel` 12; `IDENTITY_CHARS.gallery.title` `null` there (no name printed).
 
 ### Copy · pricing — `208:23355` / `208:3889` / `208:6878`
 
@@ -958,6 +964,31 @@ tilted case (`placeBox`, `photoBox`).
   the frame's 80 % (layout 1's call again); *`All` leads the chips, lit at rest* (Paperback's answer; the frame draws three chips
   with `Wedding` lit); *the published page shows no count*: the list and pager change, the hidden status line announces it, and
   an empty result is a ruled row.
+
+- **Section 6, the gallery** (2026-12-17): the three nodes (`208:23321` / `208:3854` / `208:6860`; one `use_figma` walk,
+  `get_design_context` on all three) correct the planning table in four places. (1) **Nothing has a keyline or a radius but the
+  disc**: the feature and the four tiles are bare photographs, clipped square. (2) **The grid is `1.42fr 1fr`** (772.86 | 545.14
+  at 1440, 411 | 289 at 768, gap 24 / 16), and **the row's height is the feature's own content** (10 + 26 + 204.89 + 84 + 290.11 =
+  615; 8.59 + 24.8 + 121.97 + 72 + 188.64 = 416), which the right column's head and tiles equal (63.81 + 12 + 539.17; 91 + 10.3 +
+  313.69 is 414.99, a pixel short of the 416 its tiles end on at 492.29). 390 is one column: the photograph 342 × 286.02, 16.8,
+  then the heading and `Gallery ✕` on one centred row (19 tall). (3) **The tiles overrun their rows**: each image is 264 (152)
+  tall in a 263.56 / 263.59 (151.69) row, 12 (10.3) apart both ways, 266.57 (139.35) wide. (4) **The feature is 773 × 615 and the
+  same photograph as the video's stage** (`midcentury2-stage.jpg`), cropped at the sides; the 768 and 390 fills are tighter
+  crops of it. Paddings 96 / 49 / 96 (77 / 26 / 76.01; 58 / 24 / 57.18). The tag: `scheme/5/box1` `#E36E3C`, white `scheme/5/text2`
+  Space Mono 11 / 9 / 9 at 120 / 126.7 / 126.7 %, padded 4 × 8 (3.4 × 6.9; 3 × 5.6), min 26 / 24.8 / 24 tall, 10 / 8.59 / 7 in from
+  the photograph's corner. The disc: `scheme/5/box1`, radius 999, 84 / 72 / 59, its centre at **46 %** of the photograph's height
+  at all three widths (282.89 / 615, 191.36 / 416, 131.56 / 286.02), an Inter `▶︎` at 30 / 26 / 21 in white. The head: `MTV` Space
+  Mono 13 / 11 at 120 / 122.2 %, 6 over the heading, League Spartan Bold 44 / 38 / 20 at 96 / 95.5 / 96 %, +0.5 %, upper-cased (one
+  line at 1440 in a fixed 328.75 box, **two at 768** in 208.89, one at 390); `View list ✕` (`Gallery ✕` at 390) Space Mono 13 / 11 /
+  10 at 120 / 122.2 / 126 %, one text node, top-right (centred on the heading at 390). Every ink on the rust is navy
+  `scheme/2/text2` `#1E3348`; no nested mode. **Heights**: 1440 sums from the stated percentages (15.6 + 6 + 42.24 = 63.84, the
+  node 63.81; whole pixels give 64), 768 from whole pixels (13 + 6 + 72 = 91; the percentages give 92.02), 390 from whole pixels
+  (58 + 286.02 + 16.8 + 19 + 57.18 = 437). **Calls asked** (user, 2026-12-17, all as recommended): *Paperback's four answers as
+  they stand* (`View list` opens every photo full screen on the published page; the phone draws the one photo; the tag is a field
+  and **the disc is drawn only while the gallery's YouTube link is set**, though all three frames draw it; the label is seeded per
+  width); *the large photo is `midcentury2-stage.jpg`*, section 4's file, not the 445 px `midcentury-hero.jpg` session 0 matched
+  and not a new fill; *the two 184 px tiles stay* (call 5 A; no new file); *a visitor's picked tile takes a 3 px navy ring
+  inside*.
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -1644,6 +1675,110 @@ Decided without asking; each can be reopened.
     shorter than the frame's at 1440.
 12. **The 10 px Space Mono at 768 and 390** (chips, numbers, artists) is taken as drawn (open question 9).
 
+### Settled in section 6 — the gallery
+
+Section 6, 2026-12-17, on `midcentury-layout-2` (section 5 is `562d50f`; `origin/main` still `bd1130c`). The section's call
+(decision 6) was asked with the numbers in hand, four questions, all taken as recommended and written under *Seen at planning
+time* with the four corrections to the planning table. Record: `notes/gallery.md`, *Midcentury · layout 2*; `notes/templates.md`,
+*Midcentury · layout 2 · The gallery*.
+
+**Read off the nodes** (`208:23321`, `208:3854`, `208:6860`; one `use_figma` walk, `get_design_context` on all three). The numbers
+are `MC2_GALLERY`'s and are listed under *Seen at planning time*. The block's height sums from the **stated percentages at 1440**
+(15.6 + 6 + 42.24 = 63.84 against the head's 63.81; 63.81 + 12 + 539.17 = 615, the photograph's) and from **whole-pixel boxes at
+768 and 390** (13 + 6 + 72 = 91; 91 + 10.3 + 313.69 = 414.99 against the photograph's 416, so the grid stretches by the pixel;
+58 + 286.02 + 16.8 + 19 + 57.18 = 437). Every ink on the rust seat is navy `scheme/2/text2`; the tag and the disc are the lighter
+rust `scheme/5/box1` with white. No nested mode, no keyline, no radius but the disc's.
+
+**Built.** `MidcenturyGallery2` and `MC2_GALLERY` (`EncoreSection.jsx`, between `PaperbackGallery2` and `Gallery`), dispatched from
+`Gallery`'s layout-2 seam: Paperback's arm is now `if (s.paperback || s.midcentury)` and hands both trees the one `g` (`pick`,
+`src`). `GALLERY2_MIDCENTURY`, the widened `in` rows, hints and caps, the two `fieldSeed` arms, `IDENTITY_CHARS.gallery.title`
+`[42, null]` and the ledger row `PHOTO_HEAD` `Midcentury.1.gallery.images` (`data.js`; `drawnRows`' gallery line was already
+ungated). `sectionVm`'s `gal2` picks the template's table for the kicker, the tag and the label, the heading is seeded beside
+Paperback's, `titleWordEms` joins at design 1, and `'gallery'` is in `MC2_STAGES` (`EncoreBuilder.jsx`).
+`SEEDS.Midcentury.layouts[1].gallery` (seven of the set's own files, no new one) and a `FOCUS` row for the tall street file
+(`photos.js`). No new art: the play mark is the video's triangle, the `✕` a drawn cross.
+
+**The viewer** (no frame draws it): Paperback's recipe (a sibling of the stage, focus and scroll lock off a callback ref with a
+React 19 cleanup, Escape, the arrow keys, a click outside closes) on a 94 % `#15263A` scrim with rust discs, white lucide marks and
+a cream `n / N`. One thing of its own: **closing hands the focus back to the label** (`opener`, a `useRef`; no effect), so a
+keyboard visitor is not dropped at the page's top.
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1440 / 1180): block **806.97 / 568.98 / 436.98**
+against 807 / 569 / 437; the photograph 772.88 × 614.99 at (48.99, 95.99), 411.02 × 416, 342.03 × 286.02; the tiles 266.59 × 263.59
+from (845.85, 171.8) and 139.36 × 152.2 from (452.98, 178.28) (the frame's rows are 151.69: the grid stretches to the photograph's
+foot, the 1 px the 768 column is short by); the tag 99.17 × 25.99 at (58.98, 105.98) against 99.23 × 26 at (59, 106); the heading's
+box 42.24 / 72 / 19 tall; the play mark's centre at (436, 378.9) against the disc's (435.4, 378.9). **Ink against the 1× exports**
+(a pixel scan of five boxes a width, the tag's white inside its own fill, desktop at `deviceScaleFactor: 1440 / 1180`): after the
+seats, the kicker, the heading, the label and the tag are on the frame's rows at 1440 and 768 and within a row at 390, and within
+1–2 columns everywhere (the 390 label 1–2 px right: the import's fixed-width text box). Blink seats League Spartan 2 px higher
+than Figma in the 44 px head at 1440 (none at 38 or 20), and Space Mono 1 px higher in the tag at all three widths and in the 768
+head: each is a `top` on the ink, no box moves. The served Space Mono holds neither `✕` nor `▶` (each falls back, at a 0.602 em
+advance against the face's 0.612), so the cross is drawn, 0.68 em square on the frame's rows.
+
+**Checked by hand** (`&cj=`, canvas and `&live=1`, three widths): 0, 1, 4 and 12 photos and a list with gaps keep the block's
+height (an empty slot is a navy cell with the initials in cream; with no photo the label is a picture); the kicker emptied, the head
+emptied and all four fields emptied (the label reads its seed again; the tiles grow to the photograph's foot); every field at its
+cap in prose and in `W`: nothing leaves the stage or scrolls sideways (the heading fits its widest word; at 768 a 31-character
+kicker beside a 12-character label takes a second line, *For the user* 1).
+
+**Proofs.**
+
+- **Two-server digest**, the old side a worktree at `562d50f` on port 5195, this session's server on 5196 (restarted before its
+  side), themes 0–9, canvas and `&live=1` as two pairs, each side on its own: 1,470 renders a side. **Only `gallery` `arch=1`
+  under theme 9 differs** (three widths, both pairs); themes 0–8 zero rows, Paperback's layout-2 gallery among them (the widened
+  arm and `gal2`); Midcentury `arch=0, 2, 3` zero rows, and the video's rows, which seat the same street file, do not move (the
+  `FOCUS` row is read for a list slot alone). No render-path code changed after the pairs.
+- `limits.mjs gallery --themes=9 --designs=1` (no `--extra-lines` flag): `kicker` 32 (one line of its 208.89 column at 768),
+  `heading` 17 (two lines at 768, the frame's own two; 18 on the one line at 1440), `featureTag` 29 (one line in half the 390
+  photograph), `viewLabel` 12 (its third of the 768 row). `--check`: 0 failing. `--seeds`, with `--designs`, with `--themes`
+  alone and bare: 0 over. The head row two fields share is bounded before measuring (the label at most a third of it, the kicker
+  and heading the rest); nothing is arithmetic or measured by hand. `fieldCap` / `colCaps` / `fieldShown` / `fieldSeed` /
+  `identityCap` compared for every template and design before and after: only Midcentury's design 1 moves (ten rows).
+- `ONLY=gallery. node scripts/reach.mjs 9`: `kicker` at layouts 1, 2 and 4, `railLabel` at 1, `featureTag` and `viewLabel` at 2,
+  `youtube` at 1 and 2; the rows agree.
+- `inline-probe --theme Midcentury --layout 2 --cat gallery --width 1440,768 --check`: PASS, 4 slots a width, 0 failing, 0 dead
+  click, 0 off. No `INLINE_OFF` row was needed, and no two fields share seed words.
+- `focus-probe --prime --check`: PASS, 5 controls a width.
+- `photo-probe` `--check`, `--blank` (5 appended), `--drop`: PASS, 5 slots and 6 clicks a width, 2 off through `PHOTO_HEAD`.
+- **Paperback's gallery re-probed** after the shared arm: `inline-probe` PASS (4 slots), `focus-probe` PASS (5 controls),
+  `photo-probe --check` PASS (5 slots).
+- **The published tab** (`page-check.mjs Midcentury 1`: exit 0, no error, no sideways overflow at 390; and a scripted walk of the
+  real builder to the published tab at 1440, 768, 390 and a 1920 window, every click scoped to `#gallery` and its control's
+  name). The repertoire's cream foot meets the gallery's rust and the gallery's foot pricing's navy with no gap or line (0 px
+  between the boxes at all four). The section is 807 / 569 / 437 tall, 806.5 at 1920 on its 1440 stage between rust gutters.
+  **By pointer**: a tile moves its photo into the large seat and takes the 3 px navy ring, a second click hands it back; the label
+  opens the viewer on the large photo (`1 / 7`, the page's scroll locked), over the pinned bar (the pointer finds the dialog at
+  the bar's seat and the close disc at its own), Next steps, Close shuts and the focus is the label's. **By keyboard**: Tab
+  reaches the label and the four tiles (the label alone at 390), each with the navy 2 px ring 3 px off it; Enter opens the
+  viewer, → steps, Tab rings the close disc in cream, Escape closes it and the ring is back on the label; Space and Enter on a
+  tile pick it and hand it back. **With a YouTube link** (set through the builder's state): the disc is drawn, a click mounts the
+  `youtube-nocookie` player in the photograph's place at 1440 and 390; in the harness a tile stops it, with `&embeds=0` the
+  disc is a link out in a new tab, and by keyboard the disc is the first tab stop (the navy 2 px ring 3 px off it) and Enter
+  mounts the player, at all three widths.
+- `npm run build` passes. The root `index.html` was not refreshed.
+
+**Left for the sweep.** `CLAUDE.md`: `.hv-focus`'s list and the *Accessibility* paragraph name Paperback's layout-2 gallery, not
+Midcentury's; the preview's `transform` note names "the layout-3 gallery viewer (and Paperback layout 2's)"; *twenty things read
+`s.live`* names "layout 3's fullscreen viewer (and Paperback layout 2's)".
+
+### For the user (section 6)
+
+Decided without asking; each can be reopened.
+
+1. **At 768 a kicker near its cap beside a label near its cap takes a second line** (each cap is measured beside the other's
+   seed; one line beside a 12-character label would be 28, not 32). Nothing clips. Paperback's gallery does the same.
+2. **The viewer's look** is the template's, not a frame's: a navy scrim, rust discs with white marks, a cream counter.
+3. **Closing the viewer returns the focus to the label** that opened it (Paperback's leaves it on the page).
+4. **Photos six and seven**, which only `View list` shows, are seeded with the singer at the microphone and the armchair
+   portrait, the two largest files left in the set.
+5. **The street tile is cropped from its top** (`FOCUS`), so the head stays in the near-square tile; a centred crop cut it at the chin.
+6. **The tag takes at most half the photograph's width and the label a third of its row**, each wrapping past it.
+7. **With the kicker or the heading emptied the tiles grow** to keep the column level with the photograph's foot.
+8. **The `✕` and the play mark are drawn**, the cross 0.68 em square; the served Space Mono has neither glyph.
+9. **At a window past 1440 the block keeps its 1440 stage** between rust gutters.
+10. **A long heading may take a second line at 1440 too** (it is fitted to its widest word, then wraps between words).
+11. **The 9 and 10 px Space Mono at 768 and 390** (the tag, the 390 label) is taken as drawn (open question 9).
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -1665,3 +1800,6 @@ Decided without asking; each can be reopened.
 - **Section 5, the repertoire** (*For the user (section 5)*): the hint's `artists…`; a second heading line; the artist's one-line
   cap; the grown cell's air; the empty ruled cells; one chip height and the lit chip's outline; 17 at 768; the rules stopping with
   the stage past 1440; plain running numbers; the empty states' words; the 1440 row floor and the drawn lens; the 10 px type as drawn.
+- **Section 6, the gallery** (*For the user (section 6)*): the 768 kicker's second line beside a long label; the viewer's look;
+  the focus handed back to the label; photos six and seven; the street tile's top crop; the tag's half and the label's third; the
+  tiles growing under an emptied head; the drawn `✕` and play mark; the 1440 stage past 1440; a second heading line; the small type.
