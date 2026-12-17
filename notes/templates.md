@@ -1633,3 +1633,17 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
   `faceTitle` 24, `heroCta` 39, `faceBody` and `placeBody` 150, `cta1` 16. The Location's 24 binds the page's Location while the header is on
   layout 2 (`identityCap`).
 
+### Midcentury · layout 2 · The bio (section 2, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+`MidcenturyBio2`, an own tree at the head of `Bio` on `s.v1 && s.midcentury`; the record is `notes/bio.md`, *Midcentury layout 2*. What the
+later sections inherit from it:
+
+- **A grid block whose seat is the rule colour**: the section's ground (clay here) shows only through the grid's 1 px gaps, and the block's
+  outer 1 px border is `grid/line`. Read which is which off the node (the grid's fill and its stroke), not the picture.
+- **`EYEBROWS_2`** (`data.js`) is where a layout-2 eyebrow seeds: a row there reaches `vm.secEyebrow`, `fieldSeed` and the panel at once. The
+  media's and pricing's design-1 eyebrows can join it.
+- **A frame may crop one photograph differently per width.** A seed is one file with one `FOCUS`, so pick the widest fill and seat the
+  narrowest cell with the focus, and ask the user (the bio's `midcentury2-doorway.jpg`).
+- **A row of the artist's items that falls short closes with plain cream cells at 1440** (user call), layout 1's rule carried over.
+- Shapes that are a box and a radius (the disc, the quarter) are CSS on the frame's numbers; only the triangle is `midcenturyArt.jsx`'s.
+

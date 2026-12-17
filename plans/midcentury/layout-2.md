@@ -138,7 +138,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | *foundation* | `208:22858` | — | `208:3419` | — | `208:6449` | — | `SCHEMES_OF.Midcentury[1]`, the gate and names, the footer row, the widened rows' audit, art, photography, before pictures |**Done** (2026-12-16; *Settled in session 0*) |
 | 1 | `header` | `208:22860` | 1440 × 900 | `208:3421` | 768 × 1024 | `208:6451` | 390 × 844.8 | **Sand `#ECE0CC`.** Bar: `KAI MERCER` (League Spartan, **no mark**), five links centred (`About · Tracks · Media · Shows · Pricing`), a rust-outlined `Book now →`; 768 three links (`About · Tracks · Shows`) and Book now; **390 the name and an outlined `Menu`, no Book now**. Left column: `● Available for bookings` (rust, plain text), **`KAI MERCER`** at 100 in two lines (navy), the line `Selector. House, soul, disco. …`, a rust-filled `Enquire about a date →`, a 4 × 4 rust dot grid at the foot. Centre: the **photograph in an arch** with a navy keyline, standing on a **clay block**. Right: a **navy card** (a rust disc cut by its top-right corner, `THE FACE OF THE ACT`, two lines) over a **pale-blue card** (a cream quarter-disc top-right, `MANCHESTER, UK`, `Available across the UK · 120 mi standard travel radius.`). 768: the copy left and the arch right, the two cards side by side under them. 390: copy left and a narrow arch right, the two cards side by side | **Done** (2026-12-17; *Settled in section 1*) |
-| 2 | `bio` | `208:22924` | 1440 × 856 | `208:3464` | 768 × 1229 | `208:6489` | 390 × 918 | **Clay ground showing as 1 px rules** (`#D9C4A8` hairline round the cells). A **photograph cell** (385 × 854, full height, left); a head cell `■ Three kinds of night` (rust) + **`ONE DJ. THREE ROOMS.`** (68); **three tall cells** (cream / clay / cream), each a shape at the top (a rust disc, a navy quarter, a pale-blue triangle) and, at the foot, a title (`WEDDINGS` / `CLUBS` / `PRIVATE`, 30) and a line. 768: the photograph full width (766 × 751) over the head and three **rows**; 390 the same, stacked. No prose, no chips, **no pill** | |
+| 2 | `bio` | `208:22924` | 1440 × 856 | `208:3464` | 768 × 1229 | `208:6489` | 390 × 918 | **Clay ground showing as 1 px rules** (`#D9C4A8` hairline round the cells). A **photograph cell** (385 × 854, full height, left); a head cell `■ Three kinds of night` (rust) + **`ONE DJ. THREE ROOMS.`** (68); **three tall cells** (cream / clay / cream), each a shape at the top (a rust disc, a navy quarter, a pale-blue triangle) and, at the foot, a title (`WEDDINGS` / `CLUBS` / `PRIVATE`, 30) and a line. 768: the photograph full width (766 × 751) over the head and three **rows**; 390 the same, stacked. No prose, no chips, **no pill** | **Done** (2026-12-17; *Settled in section 2*) |
 | 3 | `media` | `208:22955` | 1440 × 838.3 | `208:3494` · `208:3500` · `208:3553` | 768 × 161.7 · 741.7 · 860 | `208:6521` · `208:6526` · `208:6578` | 390 × 154.5 · 576.4 · 700 | **Cream.** Left: `Top tracks`, **`FIVE WORTH YOUR EAR`** (72, two lines), a rust dot grid, a rust **dome**, **a fan of three square photographs** (the outer two ±7°, the middle upright with a rust play disc), a **navy now-playing bar** (`● Featured`, `SLOW BURN (EDIT)`, `Kai Mercer · Single`, a rust progress with a knob on a cream track, `1:38 / 4:55`). Right: a **three-shape trio** (clay quarter, navy arch, rust disc) + `● Popular`, **`TOP TRACKS`** (43), the trio again right, `5 featured / 5 max`, **five ruled rows** (a numeral at 43: `01` rust, the rest grey; the title 22; the release; the time; a play disc: rust-filled on row 01, outlined on the rest). 768 and 390: head, then fan + bar, then the list | |
 | 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | |
 | 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | |
@@ -196,7 +196,7 @@ Paperback's sections 5, 7, 9 and 10 treated theirs before deciding (open questio
   a block that paints from Scheme 1 keys paints the seat's): each section reads its inks off the bound names.
 - **Colours outside the nine grounds**, all bound, none a leak: `#E36E3C` (`scheme/5/box1`: the gallery's tag and disc,
   the fan's play disc), `#26405A` (`scheme/8/box1`), `#FBF6EC` (`sem/box/1`), `#AA4418` (`text/3`: the rust type on
-  light grounds), `#15263A` (`scheme/4/text2`, `sem/text/1`), `#D9C4A8` (`grid/line`, the bio's hairline). **One
+  light grounds), `#15263A` (`scheme/4/text2`, `sem/text/1`), `#D9C4A8` (`grid/line`, the bio block's outer border; the rules between its cells are the clay ground: section 2). **One
   neutral**: `#808080` (`color/neutral/500`) on the map's four ring / grid strokes: section 9 reads whether it is the
   design or a leak.
 - **Faces**: **League Spartan Bold** (72 runs at 1440) and **Space Mono Regular** (181), both loaded. **No Space Mono
@@ -441,6 +441,10 @@ Read today, **not in the frame**: `tag` (`/Featured`), `para1`, `credit`, **`cta
 `See pricing ↗`, Midcentury's has **no pill**), and the identity `kicker`, `location`, `tags`, `showTags`
 (`IDENTITY_READS.*.bio` reads `[1, …]` for Midcentury). Each leaves Midcentury's design 1. Paperback's cards carry
 numerals `1` `2` `3`; Midcentury's carry none.
+
+*Section 2 (2026-12-17) did the table's actions: `eyebrow` widened to design 1 through a new `EYEBROWS_2` row, `heading` widened
+with its own seed (`BIO2_MIDCENTURY`), `kinds` widened on `KINDS_PAPERBACK` with caps of its own, and `tag`, `para1`, `credit`, `cta`
+and the four identity keys taken out of design 1. The photograph is a new file, not "as is" (*Settled in section 2*).*
 
 ### Copy · media — `208:22955` / `208:3494` + `208:3500` + `208:3553` / `208:6521` + `208:6526` + `208:6578`
 
@@ -774,7 +778,8 @@ What every section session may use, so the sections agree (re-measure each):
   secondary actions. `MidcenturyPill` already draws both.
 - **Chips and tags**: square, 1 px outline or a flat fill. **Discs** only for play, avatars, arrows, bullets, zoom and
   alternate date tiles.
-- **Rules**: 1 px, navy on cream, cream on navy and brown; the bio's cells on `grid/line`.
+- **Rules**: 1 px, navy on cream, cream on navy and brown; the bio's block bordered in `grid/line`, its cells ruled by the clay
+  ground through 1 px gaps (section 2).
 
 ## Per-session procedure
 
@@ -855,6 +860,18 @@ tilted case (`placeBox`, `photoBox`).
 - **Section 1, the header** (2026-12-17): the three nodes agree with the planning table but for two things the pictures did not
   show: the frame's arch raster carries its own alpha (the arch is baked in), and the 390 frame is the only one with a `Menu`
   box, the 768 the only narrow one with Book now. The numbers are under *Settled in section 1*.
+
+- **Section 2, the bio** (2026-12-17): the three nodes (`208:22924` / `208:3464` / `208:6489`) correct the planning table in four
+  places. (1) **The rules are two colours**: the grid's 1 px inside stroke, `grid/line` `#D9C4A8`, is only the block's outer border;
+  the 1 px rules *between* the cells are the grid's own clay fill showing through its gaps, at all three widths. (2) **The
+  photograph is three framings**, not one: a tall 385 × 855 crop at 1440 (head to thighs), a wide 1532 × 1502 shot at 768 (head to
+  pockets, with the street and the brick wall) and 388 × 484 at 390; session 0's `midcentury2-street.jpg` is the 1440 crop alone.
+  (3) **The quarter is a top-left radius, not a true quarter, at 768 and 390** (74 with radius 74; 63.59 with radius 60; 51.8 with
+  radius 48). (4) The grid is `1.1fr 1fr 1fr 1fr` over rows 158.77 / 694.22 at 1440 and one column of 750.97 / 136.67 / 3 × 111.77
+  (482.42 / 156.62 / 3 × 90.98) below; the 768 head cell is 135.67 in its 136.67 row, the import's rounding. Every title and line
+  binds `scheme/2/text2` navy, the clay cell's too; the eyebrow `text3` `#AA4418`. **Calls asked** (user, 2026-12-17): *the bio's
+  seed is the wide fill*, a new file, cropped by a focus at 1440; *one or two cards keep their thirds at 1440 and the row closes
+  with cream cells* (with none, three empty cream cells).
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -1165,6 +1182,86 @@ Decided without asking; each can be reopened.
 10. **The header draws no avatar, Listen, act type or tag chips at layout 2** (the frame has none): `avatar` and `cta2` leave the
     panel there; the act type and tags stay editable from the sections that print them.
 
+### Settled in section 2 — the bio
+
+Section 2, 2026-12-17, on `midcentury-layout-2` (section 1 is `396f1e8`; `origin/main` still `bd1130c`). Two calls asked (the
+photograph; what fewer than three cards draw), both taken as recommended and written under *Seen at planning time*. Record:
+`notes/bio.md`, *Midcentury layout 2*; `notes/templates.md`, *Midcentury · layout 2 · The bio*; `notes/list-editors.md`.
+
+**Read off the nodes** (`208:22924` / `208:3464` / `208:6489`; one `use_figma` walk, `get_design_context` on all three). A grid on
+the clay ground with a 1 px `grid/line` inside stroke and 1 px gaps: `1.1fr 1fr 1fr 1fr` over rows 158.77 / 694.22 at 1440; one
+column of 750.97 / 136.67 / 3 × 111.77 at 768 and 482.42 / 156.62 / 3 × 90.98 at 390. Head: padded 36 (31 / 31 / 30.07 / 31; 25.2 /
+25.2 / 24.44 / 25.2), gap 10 / 8.6 / 8, eyebrow Space Mono 13 / 11 / 10 at 120 / 122.2 / 126 %, heading League Spartan Bold 68 / 58
+/ 48 at 90 / 90.8 / 89.3 %, +0.5 %, upper-cased on the node. Cells: padded 28 × 26 (24.1 × 22.4; 19.6 × 18.2), shape 74 / 63.59 /
+51.8, the quarter's top-left radius 74 / 60 / 48, title 30 / 26 / 21, line Space Mono 14 / 12 / 11 at 150 %, 8 between them; at
+1440 a column spread top and foot, below a row centred with 12 / 10 beside the shape. The triangle's mask is `M37 0L74 74H0Z`.
+**The head's line boxes are whole pixels on the nodes** (eyebrow 16 / 13 / 13, a heading line 61 / 53 / 43), not the stated
+percentages (15.6 / 13.44 / 12.6; 61.2 / 52.66 / 42.86), and `MC2_BIO` carries the boxes: with the percentages the 390 heading's ink
+stood 2 px over the frame's.
+
+**Built.** `MidcenturyBio2` and `MC2_BIO` (`EncoreSection.jsx`), dispatched at the head of `Bio`; `BIO2_MIDCENTURY`, `EYEBROWS_2`
+(read by `eyebrowOf` at design 1), the widened `FIELDS.bio` rows (`eyebrow`, `heading`, `kinds` in; `tag`, `para1`, `credit`, `cta`
+out of design 1), `IDENTITY_READS` / `IDENTITY_CHARS` at the bio's design 1 (all four keys and the name's row off) and the heading's
+`fieldSeed` arm (`data.js`); `vm.bioKinds` for both templates, the heading's seed and its fit at design 1, `'bio'` in `MC2_STAGES`
+(`EncoreBuilder.jsx`); `midcentury2-doorway.jpg`, its seed and its `FOCUS` (`photos.js`). No ledger row was needed.
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1440 / 1180): every box within 0.6 px of its
+node at all three widths; block 856.8 / 1228.9 / 918.0 against 856 / 1229 / 918 (the 1 px rules do not scale with the canvas).
+**Ink** (a row scan of a 1× export of each frame against the render at the frame's width): the heading's lines on the same rows at all
+three widths (65–109; 807–845; 532–563 and 575–606), the eyebrow within 1 px.
+
+**The photograph** (call asked). `midcentury2-doorway.jpg`: the 768 frame's fill (`208:3467`, 1532 × 1502) at 780 × 764, **q70,
+153,618 bytes** (q80 at 900 wide, the size quoted when asking, came to 230 KB: the brick wall is costly), `FOCUS` `70% 50%`.
+`midcentury2-street.jpg` stays on disk for sections 4 and 6 but is **no longer imported** (session 0 seeded it here alone), so the
+build carries the new file in its place: about +61 KB of base64 on section 1's build. `photos/` is 126 files.
+
+**Caps** (`limits.mjs bio --themes=9 --designs=1 --extra-lines=heading,kinds.sub`; `--check` 0 failing, `--seeds` 0 over):
+`eyebrow` 55, `heading` 30, `kinds.title` 18, `kinds.sub` 85. Without the flag the frame's own lines give heading 20 and line 45.
+
+**Proofs.**
+- **Two-server digest**, the old side a worktree at `396f1e8`, 1,470 renders a side, canvas and `&live=1`: the only files that
+  differ are **`bio` at `arch=1`, theme 9, at the three widths**, in both pairs. Themes 0–8 zero rows; Midcentury `arch=0, 2, 3`
+  zero rows. **Four runs in parallel crashed this time** (`Target closed` at 568 renders each); run as two pairs, one pair at a
+  time, they completed and no untouched render wobbled.
+- `reach.mjs 9` (`ONLY=bio.` and `ONLY=who.`): `eyebrow` layouts 1 and 2, `heading` all four, `kinds` layout 2, `para1` 1, 3 and 4;
+  `tag`, `credit` and `cta` reach nothing; the identity keys reach the bio at layouts 3 and 4 alone (the town at 3). The rows agree.
+- `inline-probe --theme Midcentury --layout 2 --cat bio --width 1440,768 --check`: PASS, 8 slots a width, 0 failing, 0 dead click, 0 off.
+- `focus-probe --prime --check`: PASS, 8 controls a width. `photo-probe` `--check`, `--blank`, `--drop`: PASS, 1 slot, 2 clicks.
+- **The published tab** (`page-check.mjs Midcentury 1`: exit 0, no error, headless WebGL warnings only; and a walk of `#bio`): 856 /
+  1229 / 918 tall at 1440 / 768 / 390, no sideways overflow, nothing focusable in it. At a 1920 window the block keeps its 1440
+  stage and the gutters each side are the seat's clay.
+- **The page's identity caps on a card-2 page** (`identityCap` over `pageOrder(1)`, against `396f1e8`): the name 11 and the town 17,
+  unchanged; the act type 40 where the bio's 20 bound it before (the form's cap now binds); the tags none, since nothing draws them.
+- `npm run build` passes. The root `index.html` was not refreshed.
+
+**Left for the sweep.** `CLAUDE.md`: `photos/` is 126 files; no Midcentury layout-2 bio is named. `midcentury2-street.jpg` is
+unimported until section 4 or 6 seeds it; if neither does, delete it.
+
+### For the user (section 2)
+
+Decided without asking; each can be reopened.
+
+1. **The new photograph is 780 × 764 at q70 (154 KB), not the roughly 900 × 882 and 130 KB quoted in the question.** At q80 that
+   size was 230 KB. Published at 1440 the tall cell upscales it 1.12×.
+2. **The focus is `70% 50%`, and the crop is tighter than the frame's at 1440 and at 390.** At 1440 the tall cell shows the
+   performer's head and torso with a strip of the brick wall. At 390 the frame's own fill is a taller shot (the street on the left,
+   the figure down to the thighs); ours is the 768 fill cut to the cell, about 1.25× closer, head to pockets with a sliver of street.
+   Only 768 is the frame's picture exactly. One file cannot hold all three; a taller source photograph would.
+3. **The rules are two colours, as the nodes have them**: the outer border `#D9C4A8`, the rules between cells the clay ground.
+   The session prompt read them as one `#D9C4A8` hairline.
+4. **The act type may now run to 40 characters on a card-2 page** (the form's cap; the bio's 20 no longer applies there).
+   **Caps allow one more line than the frame** for the heading (30, three lines at 390) and a card's line (85, two lines at 390):
+   every cell's height is a minimum, so the extra line grows its cell and moves nothing else. A card's title holds one line (18).
+5. **An emptied eyebrow or heading does not hold its seat** (layout 1's bio does): the head cell keeps its height and the other
+   line moves up.
+6. **A clay band at 1920**: past 1440 the gutters beside the block are the seat's clay, between the sand header and the cream media.
+7. **The tag chips have no box on a card-2 page any more.** Neither the layout-2 header nor this bio draws them, and the panel
+   lists an identity key only in a section that draws it. Their value is kept and comes back with any layout that prints them.
+   (Section 1's item 10 said they stay editable from the sections that print them; on card 2 none does now.) The act type is
+   still edited in the form's panel.
+8. **The 10 and 11 px Space Mono at 768 and 390 is taken as drawn** (open question 9), as section 1 took its 10 px line.
+9. **The repeater's panel words are Paperback's** (*Cards*, *Add card*); only the hint is Midcentury's own.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -1172,3 +1269,6 @@ Decided without asking; each can be reopened.
 - **Section 1, the header** (*For the user (section 1)*): no fixed hero height; the open menu's shape; the `Menu` and 390 Book now
   box sizes; `Top Tracks`; the name as one wrapping run; caps one line past the frame's, and the Location's 24 binding the page;
   the judgement caps; the typed `→` and drawn `●`; the arch file's synthesised corners; no avatar, Listen, act type or chips.
+- **Section 2, the bio** (*For the user (section 2)*): the photograph's size and quality against the quote, and its focus; the
+  two-colour rules; caps one line past the frame's; no held seat for an emptied eyebrow or heading; the clay gutters at 1920; the
+  tag chips with no box on a card-2 page; the narrow frames' 10 and 11 px type as drawn; the repeater's panel words.

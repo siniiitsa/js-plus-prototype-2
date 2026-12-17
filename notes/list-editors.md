@@ -261,3 +261,6 @@ inline editor (`INLINE_ROWS.bio`) and `limits.mjs` (`COLS.kinds`, `seedRows`) al
 seed, an emptied array no cards, and a blank row is dropped before anything numbers or colours a card (cyan, blush, yellow by position).
 **`StepsField` takes its words as a prop** (`words`: the row's noun, its two placeholders and the blank row's line); the default is the
 steps' own, byte for byte, and `KIND_WORDS` says *card*. Rows do not reorder, as the steps' do not.
+**Midcentury's layout 2 reads the same repeater** (plans/midcentury/layout-2.md, section 2, 2026-12-17): `in` and `cols` name `Midcentury: [1]`
+with caps of its own (title 18, line 85), the seed is `KINDS_PAPERBACK` as it stands (the two frames print the same three rows), and `sectionVm`'s
+`vm.bioKinds` block names both templates. Its cells carry no number: a cell's ground and shape follow its order. The field's hint is per template.

@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, VIDEO2_PAPERBACK, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, HERO2_PAPERBACK, paperback2NavFit, HERO2_MIDCENTURY, midcentury2NavFit,
+  headerCta1Seed, HERO2_PAPERBACK, paperback2NavFit, HERO2_MIDCENTURY, midcentury2NavFit, BIO2_MIDCENTURY,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -345,7 +345,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
-const MC2_STAGES = new Set(['header'])
+const MC2_STAGES = new Set(['header', 'bio'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1573,10 +1573,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout-2 bio (plans/paperback/layout-2.md, section 2): its three cards, `c.kinds` or the frame's three (KINDS_PAPERBACK; the
   // `songs` rule, blank rows dropped before anything numbers or colours them; repeaterRows reads the same seed), and its pill's target, the
   // pricing section, else the form, else the calendar (section call 2).
-  if (T.name === 'Paperback' && cat === 'bio' && d === 1) {
+  // Midcentury's layout-2 cells (plans/midcentury/layout-2.md, section 2) are the same rows on the same seed; it draws no pill.
+  if ((T.name === 'Paperback' || T.name === 'Midcentury') && cat === 'bio' && d === 1) {
     vm.bioKinds = (Array.isArray(c.kinds) ? c.kinds : KINDS_PAPERBACK).filter((r) => r && !blankRow(r, KIND_KEYS))
       .map((r) => ({ title: String(r.title ?? '').trim(), sub: String(r.sub ?? '').trim() }))
-    vm.bioCtaTo = firstPresent(BIO2_CTA_TARGETS, navSections)
+    if (T.name === 'Paperback') vm.bioCtaTo = firstPresent(BIO2_CTA_TARGETS, navSections)
   }
   // JP-059 — layout 2's pill over the paragraph; `labelStyle` cases it.
   vm.bioTag = cv('tag', BIO_TAG)
@@ -2009,6 +2010,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && c.heading === undefined && T.name === 'Midcentury' && HEADINGS_MIDCENTURY[cat]) vm.title = cased(HEADINGS_MIDCENTURY[cat])
   // …and Paperback's layout-2 bio head, the frame's `One DJ, three kinds of night.` (section 2; fieldSeed mirrors it).
   if (d === 1 && cat === 'bio' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(BIO2_PAPERBACK.heading)
+  // …and Midcentury's layout-2 bio head, the frame's `One DJ. Three rooms.` (plans/midcentury/layout-2.md, section 2; fieldSeed mirrors it).
+  if (d === 1 && cat === 'bio' && c.heading === undefined && T.name === 'Midcentury') vm.title = cased(BIO2_MIDCENTURY.heading)
   // …and its layout-2 media head, the frame's `Five worth your ear` with no full stop (section 3; fieldSeed mirrors it).
   if (d === 1 && cat === 'media' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(MEDIA2_PAPERBACK.heading)
   // …and its layout-2 gallery head, the frame's `“Mood Swing”` with its quotes, which are the copy's (section 6; fieldSeed mirrors it).
@@ -2100,7 +2103,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // way, per track, as Headliner's is. The gallery's head (wrapping in its column) joined in section 4, the repertoire's count in section 5, and
   // the map's town (one line in the room the radius tag leaves) in section 6, and the pricing's head (three lines in the frame's column) in section 7,
   // and the form's statement (wrapping in the panel, its last word clay; the `.` counts with the word, as it is drawn) in section 9.
-  if (T.name === 'Midcentury' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
+  // Layout 2's bio head (plans/midcentury/layout-2.md, section 2) wraps in the head cell and is fitted the same way.
+  if (T.name === 'Midcentury' && (((cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) || (cat === 'bio' && d === 1))) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
   }
   if (T.name === 'Midcentury' && cat === 'media' && d === 0) {

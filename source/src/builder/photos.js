@@ -144,9 +144,9 @@ import midcenturyShot5 from './photos/midcentury-shot-5.jpg'
 import midcenturyShot6 from './photos/midcentury-shot-6.jpg'
 import midcenturyShot7 from './photos/midcentury-shot-7.jpg'
 import midcenturyViewer from './photos/midcentury-viewer.jpg'
-import midcentury2Street from './photos/midcentury2-street.jpg'
 import midcentury2Desk from './photos/midcentury2-desk.jpg'
 import midcentury2Arch from './photos/midcentury2-arch.jpg'
+import midcentury2Doorway from './photos/midcentury2-doorway.jpg'
 
 const REVIEWERS = [review1, review2, review3]
 
@@ -613,16 +613,20 @@ const SEEDS = {
   // photographs the set does not hold: the street doorway (the bio's cell, the fourth video thumbnail, the second gallery tile) and the
   // podcast desk (the fan's middle card, the first video thumbnail, the form card's avatar), added as `midcentury2-street.jpg` (the bio
   // cell's fill, 381 x 851) and `midcentury2-desk.jpg` (the fan card's, 428 square), each the frame's fill less its transparent margin, at
-  // `sips` q80 as layout 1's. Session 0 writes the single slots: the header's arch is the armchair portrait, the bio's cell the street,
+  // `sips` q80 as layout 1's. Session 0 writes the single slots: the header's arch is the armchair portrait, the bio's cell the street (until section 2, below: the file is unimported since, kept on disk for sections 4 and 6),
   // the form card's avatar the desk. The arch had the 264 px avatar file (the same photograph, upscaled 2.6x published) until section 1
   // (user call, 2026-12-17, reopening call 5 for this one slot): `midcentury2-arch.jpg` is the frame's own fill (208:22912, 342 x 692),
   // whose transparent corners (the arch is baked into the raster) are filled, column by column, with the photograph just under the
   // arc, so the crop editor shows no white; q80, 35,413 bytes. NO `video` ROW YET: a video at layout 1 folds onto
   // design 1 and would read it (section 4's). The lists (the fan's covers, the video's rows, the gallery's order, the form's two
   // photographs) are their sections', through `defaultImages` / `defaultTrackArt` / `formPhotos`.
+  // **The bio's is `midcentury2-doorway.jpg`** (section 2, user call, 2026-12-17): the frames crop the street photograph three ways (a tall
+  // 385 x 855 at 1440, a wide 1532 x 1502 at 768, 388 x 484 at 390), and one file seeds all three widths, so it is the 768 frame's wide
+  // fill (208:3467) at 780 x 764, q70 (153,618 bytes; the brick wall is costly at q80), with a FOCUS that seats the tall 1440 cell on
+  // the performer. `midcentury2-street.jpg`, the 1440 crop, stays for the video's and the gallery's rows (sections 4 and 6).
   Midcentury: {
     photos: MIDCENTURY_PHOTOS, avatar: midcenturyAvatar, photo: midcenturyHero, rowArt: { media: MIDCENTURY_TRACK_ART },
-    layouts: { 1: { header: midcentury2Arch, bio: midcentury2Street, form: midcentury2Desk } },
+    layouts: { 1: { header: midcentury2Arch, bio: midcentury2Doorway, form: midcentury2Desk } },
   },
 }
 
@@ -663,6 +667,9 @@ const FOCUS = new Map([
   [popGallery4, '50% 0%'],
   [popCalendar, '50% 0%'],
   [popAvatar, '50% 0%'],
+  // Midcentury layout 2's bio (section 2): the wide street shot, whose performer stands right of centre. The x seats the tall 1440
+  // cell (385 x 854, a 44 % strip) and the 390 cell on him; the 768 cell is the file's own aspect and crops nothing.
+  [midcentury2Doorway, '70% 50%'],
 ])
 
 export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)

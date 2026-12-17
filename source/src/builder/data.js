@@ -3507,6 +3507,10 @@ export const KINDS_PAPERBACK = [
 ]
 // What `blankRow()` asks of a card (the JP-051 sweep's rule).
 export const KIND_KEYS = ['title', 'sub']
+// Midcentury's layout-2 bio (plans/midcentury/layout-2.md, section 2; 208:22924 · 208:3464 · 208:6489): the frame's words, each through
+// the bio's own key, seeded at design 1 alone in sectionVm and fieldSeed, uncased (the capitals are CSS), not drawn when emptied. The
+// eyebrow's `■` is markup. The three cells are `kinds`, whose frame words are Paperback's own three (KINDS_PAPERBACK), read as they are.
+export const BIO2_MIDCENTURY = { eyebrow: 'Three kinds of night', heading: 'One DJ. Three rooms.' }
 // Paperback's layout-1 words that the frames set as script and chips (QA round 1, session 3, JP-213 / 214 / 215 / 233 / 234; user call,
 // 2026-12-02: call 1 reopened). Each is seeded with the frame's own words, uncased, and not drawn when emptied. `BADGE_PAPERBACK` is the
 // vinyl's ring (1:2369 · 1:10959…: `NOW BOOKING • WEDDINGS • CLUBS •`, drawn at tablet width alone); the separators are typed as middle
@@ -3715,7 +3719,14 @@ export const EYEBROWS = {
     pricing: { k: 'eyebrow', seed: () => 'Pricing' },
   },
 }
-export const eyebrowOf = (cat, themeName, design) => (design === 0 ? EYEBROWS[themeName]?.[cat] : undefined)
+// Layout 2's rows, a table of its own so `eyebrowOf` stays a lookup: Midcentury's bio (section 2 of plans/midcentury/layout-2.md), `■ Three
+// kinds of night`, unnumbered. A row here reaches `vm.secEyebrow`, `fieldSeed` and `eyebrowNo` (inert: no Midcentury row is numbered).
+const EYEBROWS_2 = {
+  Midcentury: {
+    bio: { k: 'eyebrow', seed: () => BIO2_MIDCENTURY.eyebrow },
+  },
+}
+export const eyebrowOf = (cat, themeName, design) => (design === 0 ? EYEBROWS[themeName]?.[cat] : design === 1 ? EYEBROWS_2[themeName]?.[cat] : undefined)
 // Whether a page section takes a number: one of the table's, on design 0, its words not emptied (an absent key is the seed; a
 // row with no `k` always takes one).
 const drawsEyebrow = (sec, themeName) => {
@@ -5236,8 +5247,10 @@ export const FIELDS = {
     // 39 (limits.mjs bio --themes=5 --designs=0, 2026-12-03): 390 binds, where it is one line (1440 55, 768 89).
     // Midcentury's layout-1 `■ KM bio` at the head of the card's first cell (section 2, EYEBROWS). 18 (limits.mjs bio --themes=9
     // --designs=0, 2026-12-12): 768 binds, one line in its 183 column (1440 40, 390 32).
-    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], Midcentury: [0], '*': [] },
-      chars: { Backline: [19], Headliner: [28], Lattice: [39], Paperback: [14], Midcentury: [18] },
+    // Midcentury's layout 2 (section 2 of plans/midcentury/layout-2.md) draws it too, `■ Three kinds of night` over the heading
+    // (BIO2_MIDCENTURY, EYEBROWS_2). 55 (limits.mjs bio --themes=9 --designs=1, 2026-12-17): one line at 390 (1440 127, 768 107).
+    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], Midcentury: [0, 1], '*': [] },
+      chars: { Backline: [19], Headliner: [28], Lattice: [39], Paperback: [14], Midcentury: [18, 55] },
       hint: { '*': 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
           + 'section’s place on the page. Left empty, neither is drawn.',
         Headliner: 'The small words after the orange dash (your initials and “bio” until you type your own). Left empty, the dash '
@@ -5245,14 +5258,14 @@ export const FIELDS = {
         Lattice: 'The small words over the heading (your initials and “bio” until you type your own). On desktop and tablet the '
           + 'last word takes a line of its own. Left empty, they are not drawn.',
         Paperback: 'The handwritten line over the heading. Seeded with your initials and “bio”. Left empty, it is not drawn.',
-        Midcentury: 'The small words after the square, over the heading (your initials and “bio” until you type your own). Left empty, '
-          + 'the square and the words are not drawn.' } },
+        Midcentury: 'The small words after the square, over the heading. Left empty, the square and the words are not drawn.' } },
     // Caps: plans/char-limits.md, session 2. Where 1440 stacks the heading a
     // word a line (Lime's, Editorial's and Pop's layout 1, Pop's layout 4), the
     // head is fitted to its widest word (session 12) and may shrink to 75% of
     // the seed's size, the name's floor; 768 and 390 bind there (notes/bio.md).
     // Paperback's layout 2 prints it too, over the three cards (section 2): seeded `One DJ, three kinds of night.` there (BIO2_PAPERBACK).
-    { k: 'heading',   l: 'Heading', d: 'Reads the room.', in: { Paperback: [0, 1, 2, 3], '*': [0, 2, 3] },
+    // Midcentury's layout 2 prints it too, over the three cells (section 2): seeded `One DJ. Three rooms.` there (BIO2_MIDCENTURY).
+    { k: 'heading',   l: 'Heading', d: 'Reads the room.', in: { Paperback: [0, 1, 2, 3], Midcentury: [0, 1, 2, 3], '*': [0, 2, 3] },
       chars: { Retro: [20, null, 19, 23], Lime: [19, null, 18, 21], Grunge: [21, null, 20, 18],
         Editorial: [15, null, 15, 17], Pop: [17, null, 17, 19],
         // Lattice layout 1 measured 2026-11-19 (scripts/limits.mjs bio --themes=5 --designs=0); 3 and 4 are Pop's until their passes.
@@ -5270,15 +5283,19 @@ export const FIELDS = {
         // Midcentury layout 1 measured in section 2 (limits.mjs bio --themes=9 --designs=0, 2026-12-12): 21 at 1440 and 390, 14 at 768,
         // where a wide seven-letter word reaches the 75 % floor in the 183 column; held at the seed's own 15 (the probe's floor, as
         // Paperback's). 3 and 4 keep Headliner's, which they read until now.
-        Midcentury: [15, null, 20, 18] } },
+        // Layout 2 (section 2 of plans/midcentury/layout-2.md; limits.mjs bio --themes=9 --designs=1 --extra-lines=heading,kinds.sub): 30,
+        // one line past the frame's at 390, where it is three (1440 48, 768 40, each two lines); the frame's own lines hold the seed's 20
+        // exactly. The head cell's height is a minimum, so the extra line grows the cell and moves nothing else.
+        Midcentury: [15, 30, 20, 18] } },
     // Layout 2's pill over the paragraph (JP-059), seeded with the frame's
     // copy and cased as a label; emptied, it is not drawn.
     // Paperback's layout 2 draws none of the placeholder's card (section 2, section call: the frame prints no prose, pill or foot row).
-    { k: 'tag',       l: 'Highlight tag', d: BIO_TAG, in: { Paperback: [], '*': [1] }, chars: [null, 18],
+    // Nor does Midcentury's layout 2 (section 2: a photograph, a head and three cells): its `tag`, `para1`, `credit` and `cta` rows are off there.
+    { k: 'tag',       l: 'Highlight tag', d: BIO_TAG, in: { Paperback: [], Midcentury: [], '*': [1] }, chars: [null, 18],
       hint: 'The small pill over the first paragraph. Left empty, it is not drawn.' },
     // Read at every layout but Paperback's layout 2, whose bio is a heading, three cards and a pill (section 2). An `in` object that does not
     // name a template reads the field, so every other template still reads it at all four.
-    { k: 'para1',     l: 'Paragraph 1', type: 'area', def: 'bioP1', in: { Paperback: [0, 2, 3] }, chars: 390,
+    { k: 'para1',     l: 'Paragraph 1', type: 'area', def: 'bioP1', in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3] }, chars: 390,
       hint: { Paperback: 'Not drawn on layout 2, where the bio is a heading, three cards and a button. It stays saved for the other layouts.' } },
     // Headliner's layout 1 prints it too, as the paragraph under `About` (the lead above the rule is `para1`).
     { k: 'para2',     l: 'Paragraph 2', type: 'area', def: 'bioP2', in: { Headliner: [0, 2, 3], Backline: [0, 2, 3], '*': [2, 3] },
@@ -5286,12 +5303,12 @@ export const FIELDS = {
     // Layout 2's foot row (JP-037): the frame's two-tone line, whose first
     // three words take the accent (`vm.bioCredit`), and the pill beside it.
     // Each drops when emptied, and the row with both.
-    { k: 'credit',    l: 'Footer line', d: BIO_CREDIT, in: { Paperback: [], '*': [1] }, chars: { Paperback: [null, null], '*': [null, 43] },
+    { k: 'credit',    l: 'Footer line', d: BIO_CREDIT, in: { Paperback: [], Midcentury: [], '*': [1] }, chars: { Paperback: [null, null], Midcentury: [null, null], '*': [null, 43] },
       hint: 'The line at the foot of the card. Its first three words take the accent colour.' },
     // Paperback's layout 1 draws it too: the black `Full bio` pill under the About copy (seeded by
     // sectionVm and `fieldSeed`, as the calendar's Lattice `Continue`).
     // Paperback's layout-2 `See pricing` (section 2) is 22, the pill rule (max(2 x 11, 11 + 8); measured 52 at 390).
-    { k: 'cta',       l: 'Button', d: BIO_CTA, in: { Paperback: [0, 1], Backline: [0, 1], '*': [1] }, chars: { Paperback: [16, 22], Backline: [16, 16], '*': [null, 16] },
+    { k: 'cta',       l: 'Button', d: BIO_CTA, in: { Paperback: [0, 1], Backline: [0, 1], Midcentury: [], '*': [1] }, chars: { Paperback: [16, 22], Backline: [16, 16], '*': [null, 16] },
       hint: { '*': 'The button beside the footer line. Left empty, it is not drawn.',
         Paperback: 'The black pill under the About copy (layout 1, a link to the booking section) and the pink pill under the three cards '
           + '(layout 2, a link to the pricing section, else the booking form or calendar). Left empty, it is not drawn.',
@@ -5308,12 +5325,18 @@ export const FIELDS = {
       hint: 'The lilac chip beside the reference number. Left empty, the chip is not drawn.' },
     // Paperback's layout-2 cards (section 2, section call: a repeater of its own, KINDS_PAPERBACK), StepsField's { title, sub } row: the card's
     // title and the line under it. At most three, the frame's columns; numbered and coloured (cyan, blush, yellow) by their order.
-    { k: 'kinds',     l: 'Cards', type: 'kinds', max: 3, in: { Paperback: [1], '*': [] },
+    // Midcentury's layout-2 cells (section 2 of plans/midcentury/layout-2.md) are the same repeater and the same three seeded rows: a cell
+    // takes its ground and shape (cream and a rust disc, clay and a navy quarter, cream and a pale-blue triangle) by its order. Caps (limits.mjs bio --themes=9
+    // --designs=1 --extra-lines=heading,kinds.sub, 2026-12-17): the title 18, one line in the 298 column at 1440 (768 44, 390 24); the
+    // line 85, two lines at 390 where the frame's is one (the frame's one line holds 45; 1440 98, 768 181).
+    { k: 'kinds',     l: 'Cards', type: 'kinds', max: 3, in: { Paperback: [1], Midcentury: [1], '*': [] },
       // limits.mjs bio --themes=6 --designs=1 (2026-12-14): the title one line at 1440 (16; 768 18, 390 35), the line its seed's two at
       // 1440 (59; 768 63, 390 61, one line).
-      cols: { title: { Paperback: [null, 16] }, sub: { Paperback: [null, 59] } },
-      hint: 'The numbered cards under the heading, each a title over a line. A card prints only the lines you fill in; an empty row '
-          + 'isn’t shown, and with none the row of cards goes.' },
+      cols: { title: { Paperback: [null, 16], Midcentury: [null, 18] }, sub: { Paperback: [null, 59], Midcentury: [null, 85] } },
+      hint: { '*': 'The numbered cards under the heading, each a title over a line. A card prints only the lines you fill in; an empty row '
+          + 'isn’t shown, and with none the row of cards goes.',
+        Midcentury: 'The three cells under the heading, each a shape, a title and a line. A cell prints only the lines you fill in; an '
+          + 'empty row isn’t shown: the others close up, and on a wide screen the cells left over stay plain.' } },
     // Layout 3's ID card draws a row of stats, and the frame's first one is
     // "Performing since: June 2021". Seeded with the frame's copy (QA,
     // 2026-09-15 — layout 2's price row and bookings line were the precedent),
@@ -7054,6 +7077,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'heading' && design === 0 && themeName === 'Headliner' && HEADINGS_HEADLINER[cat] ? HEADINGS_HEADLINER[cat]
     : f.k === 'heading' && design === 0 && themeName === 'Midcentury' && HEADINGS_MIDCENTURY[cat] ? HEADINGS_MIDCENTURY[cat]
     : f.k === 'heading' && cat === 'bio' && design === 1 && themeName === 'Paperback' ? BIO2_PAPERBACK.heading
+    : f.k === 'heading' && cat === 'bio' && design === 1 && themeName === 'Midcentury' ? BIO2_MIDCENTURY.heading
     : f.k === 'heading' && cat === 'repertoire' && design === 1 && themeName === 'Paperback' ? REP2_PAPERBACK.heading
     : f.k === 'heading' && cat === 'gallery' && design === 1 && themeName === 'Paperback' ? GALLERY2_PAPERBACK.heading
     : f.k === 'kicker' && cat === 'gallery' && design === 1 && themeName === 'Paperback' ? GALLERY2_PAPERBACK.kicker
@@ -7280,7 +7304,7 @@ export const INLINE_OFF = {
   'Retro.4.header.kicker': 'not drawn: the layout-5 Overlay card prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Retro.4.header.location': 'not drawn: the layout-5 Overlay card prints no location (a shared identity key; the bio and the calendar print it)',
   'Paperback.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the form prints it)',
-  'Midcentury.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the bio’s role line and the form print it)',
+  'Midcentury.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the form prints it)',
   'Paperback.2.header.kicker': 'not drawn: the layout-3 card prints the card line in the kicker’s seat (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.3.header.kicker': 'not drawn: the layout-4 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.2.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
@@ -7548,15 +7572,18 @@ export const IDENTITY_CHARS = {
   // the line stops at its first comma.
   bio: {
     title: { Retro: [null, 55, 19, 48], Lime: [null, 49, 20, 49], Grunge: [null, 65, 18, 60],
-      Editorial: [null, 37, 14, 31], Pop: [null, 37, 17, 39], Paperback: [null, null, 17, 38] },
+      Editorial: [null, 37, 14, 31], Pop: [null, 37, 17, 39], Paperback: [null, null, 17, 38],
+      // Midcentury's layout-2 bio prints no name (section 2 of plans/midcentury/layout-2.md); 3 and 4 are Grunge's, what `specAt` resolved until now.
+      Midcentury: [null, null, 18, 60] },
     // Midcentury's layout-1 bio prints neither (IDENTITY_READS), so its row is empty there and layouts 2 to 4 keep what they read until
     // section 2 (the '*' row's act type; Grunge's town, through `specAt`'s fallback); without it the bio clamped the header's 61 and 55.
     // Paperback's layout-2 bio prints none of the header's keys nor the name (section 2), so its index 1 is null in these rows and `title`'s.
-    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, null, 13, 47], Midcentury: [null, 20, 13, 47], '*': [20, 20, 13, 47] },
+    // Midcentury's layout-2 bio prints none either (section 2 of plans/midcentury/layout-2.md): its index 1 is null in the four rows.
+    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, null, 13, 47], Midcentury: [null, null, 13, 47], '*': [20, 20, 13, 47] },
     location: { Retro: [18, 23, 15], Lime: [24, 26, 25], Grunge: [24, 23, 15], Editorial: [24, 33, 15],
-      Pop: [27, 34, 15], Lattice: [19, 34, 15], Paperback: [18, null, 14], Midcentury: [null, 23, 15] },
-    tags: { chars: { Retro: [null, 22, null, 22], Paperback: [null, null, 22, 22], '*': [null, 22, 22, 22] },
-      count: { Retro: [null, 7, null, 7], Paperback: [null, null, 8, 8], '*': [null, 6, 8, 8] } },
+      Pop: [27, 34, 15], Lattice: [19, 34, 15], Paperback: [18, null, 14], Midcentury: [null, null, 15] },
+    tags: { chars: { Retro: [null, 22, null, 22], Paperback: [null, null, 22, 22], Midcentury: [null, null, 22, 22], '*': [null, 22, 22, 22] },
+      count: { Retro: [null, 7, null, 7], Paperback: [null, null, 8, 8], Midcentury: [null, null, 8, 8], '*': [null, 6, 8, 8] } },
     seal: { Retro: [19, null, 19], Lime: [13, null, 22], Grunge: [14, null, 14], Editorial: [16],
       Pop: [null, null, 12], Paperback: [null, null, 12],
       // Backline's layout-1 stamp prints three fields of its own, not the name (JP-178; FIELDS.bio `stampLead`); layouts 3 and 4 are Pop's, written out.
@@ -7744,10 +7771,11 @@ export const IDENTITY_READS = {
   // Headliner's layout-1 bio prints neither (the frame has no role line), so its layout 1 is off both; so are Backline's and
   // Midcentury's (section 2: the card's cells hold no role line).
   // Paperback's layout-2 bio prints none of the four (section 2: a heading, three cards and a pill), so its design 1 is off all four.
-  kicker: { bio: { Headliner: [1, 2, 3], Backline: [1, 2, 3], Midcentury: [1, 2, 3], Paperback: [0, 2, 3], '*': [0, 1, 2, 3] }, form: [0, 1] },
-  location: { bio: { Headliner: [1, 2], Backline: [1, 2], Midcentury: [1, 2], Paperback: [0, 2], '*': [0, 1, 2] }, calendar: { Retro: [0, 3], Lattice: [0, 3], Backline: [0, 3], '*': [3] } },
-  tags: { bio: { Retro: [1, 3], Paperback: [2, 3], '*': [1, 2, 3] } },
-  showTags: { bio: { Retro: [1, 3], Paperback: [2, 3], '*': [1, 2, 3] } },
+  // So does Midcentury's (section 2 of plans/midcentury/layout-2.md: a photograph, a head and three cells), so its design 1 is off all four too.
+  kicker: { bio: { Headliner: [1, 2, 3], Backline: [1, 2, 3], Midcentury: [2, 3], Paperback: [0, 2, 3], '*': [0, 1, 2, 3] }, form: [0, 1] },
+  location: { bio: { Headliner: [1, 2], Backline: [1, 2], Midcentury: [2], Paperback: [0, 2], '*': [0, 1, 2] }, calendar: { Retro: [0, 3], Lattice: [0, 3], Backline: [0, 3], '*': [3] } },
+  tags: { bio: { Retro: [1, 3], Paperback: [2, 3], Midcentury: [2, 3], '*': [1, 2, 3] } },
+  showTags: { bio: { Retro: [1, 3], Paperback: [2, 3], Midcentury: [2, 3], '*': [1, 2, 3] } },
 }
 
 // The header's `shared` FIELDS entries that section `cat` draws at `design`.

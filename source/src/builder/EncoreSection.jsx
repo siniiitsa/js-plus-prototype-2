@@ -7680,7 +7680,131 @@ function MidcenturyBio({ s }) {
   )
 }
 
+// Midcentury · layout 2 · the bio (plans/midcentury/layout-2.md, section 2; frames 208:22924 · 208:3464 · 208:6489: 1440 x 856, 768 x 1229,
+// 390 x 918): an own tree, hookless, so it stands at the head of `Bio` on `s.v1 && s.midcentury`. A grid of cells on the clay seat: the
+// photograph (the whole height at 1440, a row of its own below), a cream head cell (`■ Three kinds of night`, the eyebrow; `ONE DJ. THREE
+// ROOMS.`, the heading) and three cells, `kinds` (`vm.bioKinds`), each a shape, a title and a line. A cell takes its ground and its shape by
+// its order: cream and a rust disc, clay and a navy quarter, cream and a pale-blue triangle. At 1440 the three are tall columns, the
+// shape at the top and the words at the foot; at 768 and 390 they are rows, the shape beside the words.
+//
+// The rules are two colours, as the frames': the block's 1 px border is `grid/line` (MC_HAIR), and the 1 px rules between the cells are
+// the clay ground showing through the grid's gaps. Borders and gaps are px (Chrome floors a cqw border).
+// Layout 1's stage: the root is the stage (`content-box`, padded by the published tab's surplus; `vm.pad` is `0px`, MC2_STAGES), `u(v)` a
+// frame px in its cqw, the frame's own numbers at all three widths. Every row is a minimum (`minmax(<frame>, auto)`) but the photograph's
+// narrow row, so the seeds give the frame's block and longer copy grows its cell.
+// With one or two cards the 1440 row keeps its thirds and closes with plain cream cells (user call, 2026-12-17); with none it is three.
+// The quarter is a top-left radius on the frame's numbers (74 / 60 / 48 on a 74 / 63.59 / 51.8 box), not a true quarter below desktop.
+// Fields it reads: `image`, `eyebrow` (`vm.secEyebrow`), `heading`, `kinds`. No prose, chips, pill, badge or identity line.
+const MC2_BIO = {
+  desktop: {
+    fw: 1440, cols: 'minmax(0, 1.1fr) repeat(3, minmax(0, 1fr))', rows: [158.77, 694.22],
+    head: { pad: [36, 36, 36, 36], gap: 10, eb: 13, ebLh: 16 / 13, h2: 68, h2Lh: 61 / 68, measure: 980 },
+    cell: { pad: [28, 26], gap: 14, shape: 74, r: 74, inGap: 8, title: 30, titleLh: 1, sub: 14, subLh: 1.5 },
+  },
+  tablet: {
+    fw: 768, photo: 750.97, headH: 136.67, rowH: 111.77,
+    head: { pad: [31, 31, 30.07, 31], gap: 8.6, eb: 11, ebLh: 13 / 11, h2: 58, h2Lh: 53 / 58, measure: 704 },
+    cell: { pad: [24.1, 22.4], gap: 12, shape: 63.59, r: 60, inGap: 8, title: 26, titleLh: 0.992, sub: 12, subLh: 1.5 },
+  },
+  mobile: {
+    fw: 390, photo: 482.42, headH: 156.62, rowH: 90.98,
+    head: { pad: [25.2, 25.2, 24.44, 25.2], gap: 8, eb: 10, ebLh: 13 / 10, h2: 48, h2Lh: 43 / 48, measure: 337.6 },
+    cell: { pad: [19.6, 18.2], gap: 10, shape: 51.8, r: 48, inGap: 8, title: 21, titleLh: 1, sub: 11, subLh: 1.5 },
+  },
+}
+
+function MidcenturyBio2({ s }) {
+  const dev = mc2Dev(s)
+  const P = MC2_BIO[dev]
+  const H = P.head
+  const C = P.cell
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const cream = O[2].bg
+  const desk = dev === 'desktop'
+  const ems = s.titleWordEms
+  const e = s.secEyebrow
+  const kinds = s.bioKinds ?? []
+  const mono = { margin: 0, fontFamily: s.label, fontWeight: 400, letterSpacing: '-0.03em', overflowWrap: 'anywhere' }
+  const box = { flex: 'none', width: u(C.shape), height: u(C.shape) }
+  // the shape, by the cell's order: a rust disc, a navy quarter (its right angle bottom-right), a pale-blue triangle
+  const shape = (i) => (i % 3 === 0
+    ? <span aria-hidden style={{ ...box, borderRadius: '50%', background: O[5].bg }} />
+    : i % 3 === 1
+      ? <span aria-hidden style={{ ...box, borderTopLeftRadius: u(C.r), background: navy }} />
+      : <McTriangle w={C.shape} h={C.shape} fill={O[7].bg} aria-hidden style={box} />)
+  const words = (k) => (
+    <div style={{ ...col(u(C.inGap), { alignItems: 'stretch' }), minWidth: 0, flex: desk ? 'none' : '1 1 0' }}>
+      {!!k.title && (
+        <h3 style={{
+          margin: 0, fontFamily: s.display, fontWeight: 700, fontSize: u(C.title), lineHeight: C.titleLh, letterSpacing: '0.005em',
+          textTransform: 'uppercase', overflowWrap: 'anywhere',
+        }}>{k.title}</h3>
+      )}
+      {!!k.sub && <p style={{ ...mono, fontSize: u(C.sub), lineHeight: C.subLh, whiteSpace: 'pre-line' }}>{k.sub}</p>}
+    </div>
+  )
+  const cellBox = (i) => ({
+    position: 'relative', boxSizing: 'border-box', minWidth: 0, padding: `${u(C.pad[0])} ${u(C.pad[1])}`, background: i % 3 === 1 ? s.bg : cream,
+  })
+  const cells = kinds.map((k, i) => (desk ? (
+    <div key={i} style={{ ...cellBox(i), ...col(u(C.gap), { justifyContent: 'space-between', alignItems: 'stretch' }) }}>
+      {shape(i)}
+      {words(k)}
+    </div>
+  ) : (
+    <div key={i} style={{ ...cellBox(i), ...row(u(C.gap)), minHeight: u(P.rowH) }}>
+      {shape(i)}
+      {words(k)}
+    </div>
+  )))
+  // 1440: a row that the cards do not fill closes with plain cream cells, so no rule ends mid-row
+  const closing = desk ? Array.from({ length: Math.max(0, 3 - kinds.length) }, (_, i) => <div key={`x${i}`} aria-hidden style={{ background: cream }} />) : null
+  const photo = (
+    <div style={{ position: 'relative', overflow: 'hidden', minWidth: 0, background: cream, ...(desk ? { gridRow: '1 / span 2' } : { height: u(P.photo) }) }}>
+      {/* absolute, so the picture's own size never sizes a row */}
+      <div style={{ position: 'absolute', inset: 0 }}><Photo s={s} initialsSize={96} style={{ objectPosition: s.imagePos }} /></div>
+    </div>
+  )
+  const head = (
+    <div style={{
+      ...col(u(H.gap), { alignItems: 'stretch' }), boxSizing: 'border-box', minWidth: 0, minHeight: desk ? undefined : u(P.headH),
+      padding: H.pad.map(u).join(' '), background: cream, ...(desk ? { gridColumn: '2 / span 3' } : null),
+    }}>
+      {e && (
+        <div style={{ ...mono, display: 'flex', alignItems: 'flex-start', fontSize: u(H.eb), lineHeight: H.ebLh, color: O[1].text3 }}>
+          {/* the frame's `■`, drawn: 0.69em square, 0.62em before the words, centred on the first line */}
+          <span aria-hidden style={{ flex: 'none', width: '0.69em', height: '0.69em', margin: `${((H.ebLh - 0.69) / 2).toFixed(3)}em 0.62em 0 0.04em`, background: 'currentColor' }} />
+          <span style={{ minWidth: 0 }}>{e.text}</span>
+        </div>
+      )}
+      {!!s.title && (
+        <h2 style={{
+          margin: 0, fontFamily: s.display, fontWeight: 700, lineHeight: H.h2Lh, letterSpacing: '0.005em', textTransform: 'uppercase',
+          fontSize: ems ? `min(${u(H.h2)}, calc(${u(H.measure)} / ${ems}))` : u(H.h2),
+        }}>{s.title}</h2>
+      )}
+    </div>
+  )
+  return (
+    <div style={{ position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', background: s.bg, color: navy }}>
+      <div style={{
+        display: 'grid', gap: '1px', boxSizing: 'border-box', border: `1px solid ${MC_HAIR}`, background: s.bg,
+        gridTemplateColumns: desk ? P.cols : 'minmax(0, 1fr)',
+        gridTemplateRows: desk ? P.rows.map((r) => `minmax(${u(r)}, auto)`).join(' ') : undefined,
+      }}>
+        {photo}
+        {head}
+        {cells}
+        {closing}
+      </div>
+    </div>
+  )
+}
+
 function Bio({ s }) {
+  if (s.v1 && s.midcentury) return <MidcenturyBio2 s={s} />
   if (s.v0 && s.lattice) return <LatticeBio s={s} />
   if (s.v0 && s.paperback) return <PaperbackBio s={s} />
   if (s.v1 && s.paperback) return <PaperbackBio2 s={s} />
