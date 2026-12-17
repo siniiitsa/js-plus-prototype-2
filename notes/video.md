@@ -1090,3 +1090,54 @@ Design 0 folds onto it (`videoDesign`), so a stored `arch` 0 draws it too.
   390 wraps past 29). Held by judgement: `length` 8 (measures 24, where 768's badge meets the title column), `followCta` 16 (103) and
   `allCta` 16 (68). **The byline's name** is `IDENTITY_CHARS.video.title` 84, measured by hand on the byline's height (two lines at 390),
   since `limits.mjs`'s `who.title` reads the name's own seat and passed it at 124. `--check` 0 failing, `--seeds` 0 over.
+
+## Midcentury · layout 2 (plans/midcentury/layout-2.md, section 4, 2026-12-17)
+
+`MidcenturyVideo2` and `MC2_VIDEO` (`EncoreSection.jsx`), dispatched from `Video` after its hooks and seam, beside Paperback's, with the
+same `g` (`at`, `now`, `playing`, `out`, `startable`, `playsHere`, `frame`, `setCur`, `setPlay`). Frames `208:23109` · `208:3639` ·
+`208:6665` (1440 × 902.06, 768 × 1088.26, 390 × 1108.24).
+
+- **The picture.** A clay band (`SCHEMES_OF.Midcentury[1].video` is 4). A square-cornered player (the stage video's YouTube picture,
+  else the Poster; a rust play disc 84 / 72 / 59), the artist row under it (the `avatar` disc, the stage video's title over its
+  channel's name, a drawn tick and its views line, the rust `Follow →` at 1440 and 768), and the list: `Top music video`, `View all ›`,
+  a navy rule at half strength, and a row a video (a thumbnail with the rust length badge, the title, the release line, the views
+  line). 1440 sets player and list side by side (2.06fr : 1fr), the player taking the list's height; 768 stacks them with the rows two
+  to a line; 390 one to a line. `McMark` stands at the band's bottom-right at 1440 and 390, its quarter the ground's own clay (so two
+  shapes show, as the node has it); 768 draws none.
+- **Paperback's four answers hold** (user call): the list is every video but the stage's, 390 draws the first three; rows carry
+  `meta` and `length` (`videoCols`); the artist row follows the stage video; the transport bar (`02:05`, the rail at 52 %, the stage
+  video's `length`, `HD` and four drawn corners) is the canvas's alone, in cream (user call: the node's `#15263A` is unreadable on
+  the gradient).
+- **One tree, one seat, wherever the video stands** (user call): a video at layout 1 folds onto design 1 and Add section gives
+  `arch` 1 on any page, so a Midcentury video at layouts 1 and 2 is this tree on clay. Layout 4 is still the shared tree in
+  Midcentury's tokens.
+- **Seeds.** The frame's five rows are Paperback's word for word, so `videoSeed('Midcentury', 1)` is `VIDEO_SEED_PAPERBACK2` (rows keep
+  `seed: 'pb2'`; no new tag) and `videoCols` gives `['meta', 'length']`. `listHeading`, `allCta` and `followCta` seed from
+  `VIDEO2_MIDCENTURY` (the same three words in its own table), read by `sectionVm` and `fieldSeed`. `avatar`, `listHeading` and
+  `followCta` gain `Midcentury: [1]`.
+- **Photographs.** The poster is `midcentury2-stage.jpg`, the frame's own 1440 fill (885 × 641, q70, 118,442 bytes; user call:
+  the hero file is a 445-wide portrait of it). The avatar is the template's armchair portrait. Row art: the stage, the desk, the
+  viewer's singer, shot 1 and `midcentury2-street.jpg` (session 0's file, imported here). The 768 and 390 stages are the centred cover
+  of the one file, where the frames crop tighter (390 is a closer portrait).
+- **Glyphs.** `▶︎`, `✔︎` (`McTick`) and `⛶` are drawn. `›` is the `allCta` field's own character and `→` the pill's typed one; both are
+  in the Space Mono the page loads.
+- **Live.** The player and each playable row are `role="button"` spans with a tab stop, as Paperback's are, and here they also
+  draw the page's ring (`.hv-focus`, navy, `--hvRing` on the root; seen on a 768 row, where the 3 px offset stands in the
+  neighbouring cell's margin). Where the tab cannot embed (`&embeds=0` with linked rows, all three widths) the player and each
+  row are `<a target="_blank">` to the video on YouTube, no button is drawn and a click mounts no player. A pressed row moves onto the stage playing and
+  the one it replaced returns to the list. `MidcenturyPill2` took an `ext` prop (an outbound `extLink`) for Follow.
+- **Ledger.** `INLINE_OFF` `Midcentury.1.video.videos.meta` / `.length` `null` (re-opening the `*.*` rows), `INLINE_HEAD`
+  `Midcentury.1.video.videos.desc`; `drawnRows` / `drawnSeq` name Midcentury beside Paperback (stage first, then the list).
+- **Caps** (`limits.mjs video --themes=9 --designs=1`; `--check --extra-lines=videos.desc` 0 failing but the name, below; `--seeds` 0 over):
+  `videos.title` 44 (three lines in the 768 cell's 156 column), `desc` 41 (two lines at 768: it measures 47, one line is 26),
+  `meta` 34 (one line), `listHeading` 22 (one line beside the seeded View all at 1440). Held by judgement, Paperback's numbers:
+  `length` 8 (measures 21), `followCta` 16 (82), `allCta` 16 (55). **The byline's name**, `IDENTITY_CHARS.video.title`, is 55, measured
+  by hand on the byline's height as Paperback's was: with the views line at its own cap the byline is two lines at 390 at 55 and
+  three at 60 (one line at 768 to 50, at 1440 to 55). The probe's `who.title` reads the byline's first wrap (17), which would have
+  cut the name from 26 to 17 on a layout-1 page that adds a video. **`--check` therefore reports `who.title` failing at 390 at 55**
+  (`overlap`: the wrapped name's box takes in the tick and the views line beside it, which is the wrap itself); every other cap passes.
+- **Checked by design**: `fieldCap` / `colCaps` for the video under Midcentury, before and after, differ at design 1 alone (layout 4's
+  rows are what the fallback gave), and `identityCap` over a layout-1 and a card-2 page is unchanged (26 and 15 for the name).
+- **Short lists.** No video: the player keeps its seat with the Poster, no artist row, the head, the rule and `No videos yet.` on the
+  canvas. One video: the stage alone, the list its head and rule.
+

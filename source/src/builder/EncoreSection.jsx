@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -3889,8 +3889,9 @@ const mc2Dev = (s) => (s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop')
 // The frames' button (208:22894 outlined, 208:22905 filled): a square box, the label in Space Mono tracked -3 % and a typed `→` after it
 // (Space Mono's own glyph, as the frame sets it; a span of its own, so the label's node prints the field's copy alone). `P` is the
 // width's box (`MC2_HERO[dev].pill` or `.cta`). Outlined: a 1 px `line`, `ink` type. Filled: `bg`. A link only live (`BookPill`'s rule).
-function MidcenturyPill2({ s, label, to, u, P, bg, line, ink, style }) {
-  const link = s.live && to ? { href: `#${to}` } : null
+function MidcenturyPill2({ s, label, to, ext, u, P, bg, line, ink, style }) {
+  // `ext` is an outbound address instead of `to`'s in-page anchor (`extLink`: live alone, a new tab); with neither it links nowhere.
+  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
   const Tag = link ? 'a' : 'span'
   return (
     <Tag {...link} style={{
@@ -14912,6 +14913,249 @@ function PaperbackVideo2({ s, g }) {
   )
 }
 
+// Midcentury · layout 2's video (plans/midcentury/layout-2.md, section 4; 208:23109 · 208:3639 · 208:6665: 1440 x 902.06, 768 x 1088.26,
+// 390 x 1108.24). A tree of its own, dispatched from `Video` after its hooks with the seam's `at`, `now`, `playing`, `out`, `startable`,
+// `playsHere` and `frame` in `g` (Paperback's bundle), so the published player is the seam's (a click mounts the YouTube embed, or links
+// out where the tab has no http(s) origin) in a new picture: a clay band (Scheme 4) holding a square-cornered player (the picture, a
+// rust play disc), the artist row under it (an avatar disc, the stage video's title over its channel's name, a drawn tick and its views
+// line, and the rust `Follow →` at 1440 and 768) and the list (`Top music video`, `View all ›`, a navy rule at half strength and a row a
+// video: a thumbnail with the rust length badge, the title, the release line and the views line). 1440 sets the player and the list side
+// by side, the player taking the list's height; 768 stacks them with the list two to a line, 390 one to a line. The logo's three shapes
+// stand at the band's bottom-right corner at 1440 and 390 (the quarter is the ground's own clay, as the node has it; the 768 frame's
+// are clipped off its block and not drawn).
+//
+// Paperback's four answers (user call, 2026-12-17): the list draws every video but the stage's (`at`), so a picked row moves onto the
+// stage and the one it replaces returns to the list, and 390 draws the first three; each row carries `meta` and `length`; the artist row
+// follows the stage video; the transport bar (`02:05`, the rail, the stage video's `length`, `HD` and four corners) is the canvas's
+// alone. Its texts are cream, not the node's `#15263A` (a nested Scheme 7 mode, unreadable on the gradient: user call). `▶︎`, `✔︎` and
+// `⛶` are drawn (no face the page loads holds them); `›` is the field's own character and `→` typed, both Space Mono's.
+//
+// Layout 1's stage: the root is the stage (`content-box`, padded by the published tab's surplus; `vm.pad` is `0px`, MC2_STAGES), `u(v)` a
+// frame px in its cqw, the frame's own numbers at all three widths. Heights are minimums. Line heights are the nodes' whole-pixel boxes
+// at 1440 and the stated percentages at 768 and 390, as each block's height sums.
+// Fields it reads: `image`, `avatar`, `videos` (`title`, `desc`, `meta`, `length`), `listHeading`, `allCta`, `followCta`, `channel`.
+const MC2_VIDEO = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [2.06, 1], playerW: 886.69,
+    player: { h: 642.03, disc: { d: 84, play: 30, top: 253.31 } },
+    bar: { pt: 40, pb: 16, px: 22, gap: 14, time: [12, 1.2], rail: 4, knob: 14 },
+    artist: { gap: 14, avatar: 54, textGap: 6, title: [28, 1], by: [12, 14 / 12], pill: { h: 46, pad: 20, size: 15, gap: 10 } },
+    list: { gap: 12, head: [28, 27 / 28], all: [13, 1.2, 8], colGap: 12 },
+    rows: { gap: 12, fr: [1, 1.55], thumbW: 163.89, colGap: 14, h: 155.52, badge: { at: 10, px: 8, py: 4, mh: 26, size: 11, lh: 1.2 },
+      textGap: 6, title: [20, 1.1], rel: [12, 14 / 12], meta: [12, 18 / 12] },
+    // `McMark` at 30 (208:23111 … 23113), its box 90 wide: 44 off the right edge and 20 off the foot
+    mark: { h: 30, right: 44, bottom: 20 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, blockGap: 25.8, playerW: 716,
+    player: { h: 585.06, disc: { d: 72, play: 26, top: 232.81 } },
+    bar: { pt: 34.4, pb: 13.8, px: 18.9, gap: 12, time: [10, 1.236], rail: 3.38, knob: 12 },
+    artist: { gap: 12, avatar: 46.38, textGap: 6, title: [24, 1.004], by: [10, 1.236], pill: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 } },
+    list: { gap: 10.3, head: [24, 0.964], all: [11, 1.222, 6], colGap: 12 },
+    // two to a line with no gap between the two cells (358 each: the thumbnail's 190, 12, the text's 156), 10.3 down
+    rows: { grid: { rowGap: 10.3 }, thumbW: 190, colGap: 12, h: 105, badge: { at: 8.59, px: 6.9, py: 3.4, mh: 24.8, size: 9, lh: 1.267 },
+      textGap: 6, title: [17, 1.113], rel: [10, 1.236], meta: [10, 1.5], metaMin: 16 },
+    mark: null,
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, blockGap: 21, max: 3, playerW: 342,
+    player: { h: 599.73, disc: { d: 59, play: 21, top: 246.36 } },
+    bar: { pt: 28, pb: 11.2, px: 15.4, gap: 9.8, time: [10, 1.2], rail: 3, knob: 10 },
+    artist: { gap: 9.8, avatar: 37.8, textGap: 6, title: [20, 0.98], by: [10, 1.2], pill: null },
+    list: { gap: 8.4, head: [20, 0.96], all: [10, 1.26, 4], colGap: 10 },
+    rows: { gap: 8.4, thumbW: 129.94, colGap: 9.8, h: 89.97, badge: { at: 7, px: 5.6, py: 3, mh: 24, size: 9, lh: 1.267 },
+      textGap: 6, title: [14, 1.1], rel: [10, 1.2], meta: [10, 1.5] },
+    // `McMark` at 21 (208:6741), its box 63 wide: 16.8 off the right edge and 14.02 off the foot
+    mark: { h: 21, right: 16.8, bottom: 14.02 },
+  },
+}
+function MidcenturyVideo2({ s, g }) {
+  const { at, now, playing, out, startable, playsHere, frame, setCur, setPlay } = g
+  const dev = mc2Dev(s)
+  const P = MC2_VIDEO[dev]
+  const Y = P.player
+  const B = P.bar
+  const A = P.artist
+  const L = P.list
+  const R = P.rows
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const white = O[5].tx
+  const cream = O[3].tx
+  const desk = dev === 'desktop'
+  const mono = (size, lh, extra) => ({ margin: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+  const disp = (size, lh, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 700, fontSize: u(size), lineHeight: lh, letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+  // a pressable span (live alone) takes the page's keyboard ring in navy (`.hv-focus`, `--hvRing` on the root)
+  const press = (go) => ({
+    role: 'button', tabIndex: 0, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+
+  // The player: the picture (the stage video's YouTube picture, else the Poster), the rust disc in the frame's seat and, on the canvas,
+  // the transport bar at its foot. Live, it is the seam's: a press mounts the player in the picture's place, or, where the page cannot
+  // embed, the whole box is a link to the video on YouTube. At 1440 it takes the list's height (the frame's 642.03 with the seeds).
+  const D = Y.disc
+  const disc = (
+    <span style={{
+      position: 'absolute', left: '50%', top: u(D.top), transform: 'translateX(-50%)', ...row('0px', { justifyContent: 'center' }),
+      width: u(D.d), height: u(D.d), borderRadius: '50%', background: rust,
+    }}>
+      {/* the frames' `▶︎`: a triangle 0.773 x 0.909 of the glyph's size, 0.04 right of the disc's centre (the media's) */}
+      <svg aria-hidden viewBox="0 0 10 12" preserveAspectRatio="none" style={{ display: 'block', flex: 'none', width: u(0.773 * D.play), height: u(0.909 * D.play), marginLeft: u(0.04 * D.play) }}>
+        <path d="M0 0L10 6L0 12Z" fill={white} />
+      </svg>
+    </span>
+  )
+  const time = { ...mono(B.time[0], B.time[1]), color: cream, flex: 'none', whiteSpace: 'nowrap' }
+  const pct = 0.52
+  const bar = !s.live && (
+    <div aria-hidden style={{
+      position: 'absolute', left: 0, right: 0, bottom: 0, ...row(u(B.gap)), padding: `${u(B.pt)} ${u(B.px)} ${u(B.pb)}`,
+      background: 'linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0))',
+    }}>
+      <span style={time}>02:05</span>
+      <span style={{ position: 'relative', flex: 1, minWidth: 0, height: u(B.rail), background: cream }}>
+        <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${pct * 100}%`, background: rust }} />
+        <span style={{ position: 'absolute', top: '50%', left: `${pct * 100}%`, width: u(B.knob), height: u(B.knob), transform: 'translate(-50%, -50%)', borderRadius: '50%', background: rust }} />
+      </span>
+      {/* the total is the stage video's length; `HD` and the frames' `⛶`, four corners, drawn */}
+      {!!now?.length && <span style={time}>{now.length}</span>}
+      <span style={{ ...time, ...row('0.3em') }}>
+        HD
+        <svg viewBox="0 0 12 12" aria-hidden style={{ display: 'block', width: '0.74em', height: '0.74em', overflow: 'visible' }}>
+          <path d="M1 4V1H4M8 1H11V4M11 8V11H8M4 11H1V8" fill="none" stroke={cream} strokeWidth="1.3" strokeLinecap="square" />
+        </svg>
+      </span>
+    </div>
+  )
+  const stageOut = out(now)
+  const StageTag = stageOut ? 'a' : 'div'
+  const player = (
+    <StageTag
+      {...(stageOut ? { ...stageOut, 'aria-label': `Watch ${now.title || 'the video'} on YouTube` } : null)}
+      {...(startable ? { ...press(() => setPlay(true)), 'aria-label': `Play ${now.title || 'video'}` } : null)}
+      style={{
+        position: 'relative', display: 'block', flex: desk ? '1 0 auto' : 'none', minHeight: u(Y.h), overflow: 'hidden', background: navy,
+        ...(startable || stageOut ? { cursor: 'pointer' } : null), ...(stageOut ? { color: 'inherit', textDecoration: 'none' } : null),
+      }}>
+      {playing ? frame : (
+        <>
+          <span style={{ position: 'absolute', inset: 0 }}>
+            {now?.thumb
+              ? <Photo s={s} initialsSize={44} src={now.thumb} style={ytCover(P.playerW / Y.h)} />
+              : <Photo s={s} initialsSize={44} ink={navy} />}
+          </span>
+          {bar}
+          {playsHere(now) && disc}
+        </>
+      )}
+    </StageTag>
+  )
+
+  // The artist row: the avatar disc, the stage video's title over its byline (the channel oEmbed named for its link, else the artist,
+  // a drawn tick, then its views line), and Follow at the row's top, a link to the channel live (`videoAllHref`), not drawn at 390.
+  const name = now?.by || s.brand
+  const artist = !!now && (
+    <div style={row(u(A.gap), { alignItems: 'center' })}>
+      <span style={{ flex: 'none', width: u(A.avatar), height: u(A.avatar), borderRadius: '50%', overflow: 'hidden', background: O[2].bg }}>
+        <Photo s={s} avatar initialsSize={14} ink={navy} />
+      </span>
+      <div style={col(u(A.textGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+        {!!now.title && <span style={{ ...disp(A.title[0], A.title[1]), overflowWrap: 'anywhere' }}>{now.title}</span>}
+        <span style={{ ...mono(A.by[0], A.by[1]), opacity: 0.8, overflowWrap: 'anywhere' }}>
+          <span>{name}</span><McTick style={{ margin: '0 0 0 0.5em', width: '1em', height: '1em', verticalAlign: '-0.14em' }} />{!!now.meta && <>{' · '}<span>{now.meta}</span></>}
+        </span>
+      </div>
+      {A.pill && !!s.videoFollow && (
+        <MidcenturyPill2 s={s} label={s.videoFollow} ext={s.videoAllHref} u={u} P={A.pill} bg={rust} ink={white} style={{ alignSelf: 'flex-start' }} />
+      )}
+    </div>
+  )
+
+  // The list: the heading and View all (a link to the channel live), the rule, and a row a video but the stage's.
+  const allLink = extLink(s, s.videoAllHref)
+  const allStyle = { ...mono(L.all[0], L.all[1]), flex: 'none', marginLeft: 'auto', paddingTop: u(L.all[2]), color: 'inherit', textDecoration: 'none', whiteSpace: 'nowrap' }
+  const head = (!!s.videoListHeading || !!s.videoAll) && (
+    <div style={row(u(L.colGap), { alignItems: 'flex-start', justifyContent: 'space-between' })}>
+      {!!s.videoListHeading && <h3 style={{ ...disp(L.head[0], L.head[1]), minWidth: 0, overflowWrap: 'anywhere' }}>{s.videoListHeading}</h3>}
+      {!!s.videoAll && (allLink ? <a {...allLink} style={allStyle}>{s.videoAll}</a> : <span style={allStyle}>{s.videoAll}</span>)}
+    </div>
+  )
+  const rest = s.videos.map((v, i) => [v, i]).filter(([, i]) => i !== at).slice(0, P.max ?? Infinity)
+  const K = R.badge
+  const rowOf = ([v, i]) => {
+    // Live, a row that plays puts itself on the stage, playing; where the page cannot embed, it opens on YouTube.
+    const pick = s.live && s.videoEmbeds && v.embed ? () => { setCur(i); setPlay(true) } : null
+    const link = out(v)
+    const RowTag = link ? 'a' : 'div'
+    return (
+      <RowTag key={i}
+        {...(link ? { ...link, 'aria-label': `Watch ${v.title || 'the video'} on YouTube` } : null)}
+        {...(pick ? { ...press(pick), 'aria-label': `Play ${v.title || 'video'}` } : null)}
+        style={{
+          display: 'grid', gridTemplateColumns: R.fr ? `minmax(0, ${R.fr[0]}fr) minmax(0, ${R.fr[1]}fr)` : `${u(R.thumbW)} minmax(0, 1fr)`, columnGap: u(R.colGap),
+          minWidth: 0, minHeight: u(R.h), color: 'inherit', textDecoration: 'none', ...(pick || link ? { cursor: 'pointer' } : null),
+        }}>
+        <span style={{ position: 'relative', alignSelf: 'start', height: u(R.h), overflow: 'hidden', background: O[2].bg }}>
+          <Photo s={s} initialsSize={16} src={v.img} ink={navy} style={v.thumb ? ytCover(R.thumbW / R.h) : undefined} />
+          {!!v.length && (
+            <span style={{
+              position: 'absolute', left: u(K.at), top: u(K.at), boxSizing: 'border-box', minHeight: u(K.mh), padding: `${u(K.py)} ${u(K.px)}`,
+              background: rust, color: white, ...mono(K.size, K.lh), whiteSpace: 'nowrap',
+            }}>{v.length}</span>
+          )}
+        </span>
+        <span style={col(u(R.textGap), { justifyContent: 'center', alignItems: 'stretch', minWidth: 0 })}>
+          {!!v.title && <span style={{ ...disp(R.title[0], R.title[1]), overflowWrap: 'anywhere' }}>{v.title}</span>}
+          {!!v.desc && <span style={{ ...mono(R.rel[0], R.rel[1]), opacity: 0.8, overflowWrap: 'anywhere' }}>{v.desc}</span>}
+          {!!v.meta && <span style={{ ...mono(R.meta[0], R.meta[1]), ...(R.metaMin ? { minHeight: u(R.metaMin) } : null), opacity: 0.7, overflowWrap: 'anywhere' }}>{v.meta}</span>}
+        </span>
+      </RowTag>
+    )
+  }
+  const rows = R.grid ? (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', rowGap: u(R.grid.rowGap), alignItems: 'start' }}>{rest.map(rowOf)}</div>
+  ) : <div style={col(u(R.gap), { alignItems: 'stretch' })}>{rest.map(rowOf)}</div>
+  const list = (
+    <div style={col(u(L.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {head}
+      {/* the frame's rule: 1 px of navy at half strength */}
+      <span aria-hidden style={{ display: 'block', flex: 'none', height: '1px', background: navy, opacity: 0.5 }} />
+      {/* an emptied list keeps its head and rule and says so on the canvas (the seam's message) */}
+      {!s.videos.length && !s.live && <span style={mono(R.rel[0], R.rel[1])}>No videos yet.</span>}
+      {!!rest.length && rows}
+    </div>
+  )
+
+  return (
+    <div style={{
+      position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', background: s.bg, color: navy,
+      overflowX: s.narrow ? 'clip' : undefined, ...(s.live && { '--hvRing': navy }),
+    }}>
+      <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+        {desk ? (
+          <div style={{ display: 'grid', gridTemplateColumns: `minmax(0, ${P.cols[0]}fr) minmax(0, ${P.cols[1]}fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }}>
+            <div style={col(u(A.gap), { alignItems: 'stretch', minWidth: 0 })}>{player}{artist}</div>
+            {list}
+          </div>
+        ) : (
+          <div style={col(u(P.blockGap), { alignItems: 'stretch' })}>
+            <div style={col(u(A.gap), { alignItems: 'stretch' })}>{player}{artist}</div>
+            {list}
+          </div>
+        )}
+        {P.mark && (
+          <McMark height={P.mark.h} quarter={O[4].bg} arch={navy} circle={rust} style={{
+            position: 'absolute', right: u(P.mark.right), bottom: u(P.mark.bottom), width: u(P.mark.h * 3), height: u(P.mark.h), pointerEvents: 'none',
+          }} />
+        )}
+      </div>
+    </div>
+  )
+}
+
 // The video section (plans/video.md, restored from d734992^ onto today's idioms).
 // It exists at layouts 2 and 4 alone — the only Figma pages that draw one — so
 // `sectionVm` folds its design onto 1 (v1, Dashboard player) or 3 (v3, Cinematic
@@ -14960,6 +15204,8 @@ function Video({ s }) {
   )
   // Paperback's layout 2 (section 4): its own picture of the same player and list.
   if (s.v1 && s.paperback) return <PaperbackVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
+  // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 4): the same seam and bundle, its own picture.
+  if (s.v1 && s.midcentury) return <MidcenturyVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // v1 — Video layout 2 · Dashboard player (Figma 964:64645)
   //
   // A stage on the left — the playing video's picture in a deep-rounded card

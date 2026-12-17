@@ -147,6 +147,8 @@ import midcenturyViewer from './photos/midcentury-viewer.jpg'
 import midcentury2Desk from './photos/midcentury2-desk.jpg'
 import midcentury2Arch from './photos/midcentury2-arch.jpg'
 import midcentury2Doorway from './photos/midcentury2-doorway.jpg'
+import midcentury2Stage from './photos/midcentury2-stage.jpg'
+import midcentury2Street from './photos/midcentury2-street.jpg'
 
 const REVIEWERS = [review1, review2, review3]
 
@@ -469,7 +471,7 @@ export const BACKLINE_ART = { grain: backlineGrain }
 export const MIDCENTURY_PHOTOS = {
   header: midcenturyHero,
   bio: midcenturyBio,
-  // No frame draws the video; the hero stands in, as Retro's poster does.
+  // Layout 4's poster (no frame of its own: the hero stands in, as Retro's does); layouts 1 and 2 read `layouts[1].video`, the stage's fill.
   video: midcenturyHero,
   form: midcenturyFormAvatar,
   gallery: [midcenturyShot1, midcenturyViewer, midcenturyShot3, midcenturyShot4, midcenturyShot5, midcenturyShot6, midcenturyShot7],
@@ -617,8 +619,7 @@ const SEEDS = {
   // the form card's avatar the desk. The arch had the 264 px avatar file (the same photograph, upscaled 2.6x published) until section 1
   // (user call, 2026-12-17, reopening call 5 for this one slot): `midcentury2-arch.jpg` is the frame's own fill (208:22912, 342 x 692),
   // whose transparent corners (the arch is baked into the raster) are filled, column by column, with the photograph just under the
-  // arc, so the crop editor shows no white; q80, 35,413 bytes. NO `video` ROW YET: a video at layout 1 folds onto
-  // design 1 and would read it (section 4's). The lists (the fan's covers, the video's rows, the gallery's order, the form's two
+  // arc, so the crop editor shows no white; q80, 35,413 bytes. The video's row is section 4's (below). The lists (the fan's covers, the video's rows, the gallery's order, the form's two
   // photographs) are their sections', through `defaultImages` / `defaultTrackArt` / `formPhotos`.
   // **The bio's is `midcentury2-doorway.jpg`** (section 2, user call, 2026-12-17): the frames crop the street photograph three ways (a tall
   // 385 x 855 at 1440, a wide 1532 x 1502 at 768, 388 x 484 at 390), and one file seeds all three widths, so it is the 768 frame's wide
@@ -629,8 +630,18 @@ const SEEDS = {
     // The media (section 3): the fan's three photographs are tracks 2, 3 and 4, the seats round the resting track three (`mediaCueOf`): the
     // armchair with the guitar (the bio's file), the podcast desk and the singer at the microphone (the viewer's), the frame's left, middle
     // and right; tracks 1 and 5 keep layout 1's covers.
-    layouts: { 1: { header: midcentury2Arch, bio: midcentury2Doorway, form: midcentury2Desk,
-      rowArt: { media: [MIDCENTURY_TRACK_ART[0], midcenturyBio, midcentury2Desk, midcenturyViewer, MIDCENTURY_TRACK_ART[4]] } } },
+    // The video (section 4; a video at layout 1 folds onto design 1 and reads these too: user call, 2026-12-17, the clay tree everywhere):
+    // its poster, the stage's picture until a link gives the stage video a thumbnail, is the frame's own 1440 fill (208:23117, 887 x 643;
+    // user call, reopening call 5 for this slot: `midcentury-hero.jpg` is a 445 x 572 portrait of the same photograph, a 2x upscale of a
+    // tighter slice in the landscape stage), `midcentury2-stage.jpg`, less its transparent margin, 885 x 641 at q70, 118,442 bytes; 768's
+    // fill is a crop of it and 390's a closer portrait, which the centred cover of this one stands in for. Its avatar disc is the
+    // template's armchair portrait (`avatars`). Its five rows' art: the stage's own (so the stage video keeps its picture when a visitor
+    // moves it into the list), then the frame's four thumbnails, the podcast desk, the singer (the viewer's), the armchair with the
+    // guitar (shot 1) and the street doorway (`midcentury2-street.jpg`, session 0's file, imported here).
+    layouts: { 1: { header: midcentury2Arch, bio: midcentury2Doorway, form: midcentury2Desk, video: midcentury2Stage,
+      avatars: { video: midcenturyAvatar },
+      rowArt: { media: [MIDCENTURY_TRACK_ART[0], midcenturyBio, midcentury2Desk, midcenturyViewer, MIDCENTURY_TRACK_ART[4]],
+        video: [midcentury2Stage, midcentury2Desk, midcenturyViewer, midcenturyShot1, midcentury2Street] } } },
   },
 }
 

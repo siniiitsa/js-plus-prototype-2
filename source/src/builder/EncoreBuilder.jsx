@@ -65,7 +65,7 @@ import {
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, PHOTO_HEAD, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, VIDEO2_PAPERBACK, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, VIDEO2_PAPERBACK, VIDEO2_MIDCENTURY, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
   headerCta1Seed, HERO2_PAPERBACK, paperback2NavFit, HERO2_MIDCENTURY, midcentury2NavFit, BIO2_MIDCENTURY,
@@ -345,7 +345,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
-const MC2_STAGES = new Set(['header', 'bio', 'media'])
+const MC2_STAGES = new Set(['header', 'bio', 'media', 'video'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -1704,10 +1704,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout 2 (section 4) seeds the frame's case, `View all ›`, and adds the list's heading and the stage's Follow pill
   // (`listHeading`, `followCta`; VIDEO2_PAPERBACK, fieldSeed mirrors the first), the same shape: uncased, '' (not drawn) when emptied.
   // Follow goes where View all goes (`videoAllHref`).
-  const video2 = T.name === 'Paperback' && d === 1
-  vm.videoAll = cv('allCta', video2 ? VIDEO2_PAPERBACK.allCta : VIDEO_ALL)
-  vm.videoListHeading = cat === 'video' && video2 ? String(cv('listHeading', VIDEO2_PAPERBACK.listHeading)).trim() : ''
-  vm.videoFollow = cat === 'video' && video2 ? String(cv('followCta', VIDEO2_PAPERBACK.followCta)).trim() : ''
+  // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 4) reads the same three keys off its own table, VIDEO2_MIDCENTURY.
+  const video2 = d !== 1 ? null : T.name === 'Paperback' ? VIDEO2_PAPERBACK : T.name === 'Midcentury' ? VIDEO2_MIDCENTURY : null
+  vm.videoAll = cv('allCta', video2 ? video2.allCta : VIDEO_ALL)
+  vm.videoListHeading = cat === 'video' && video2 ? String(cv('listHeading', video2.listHeading)).trim() : ''
+  vm.videoFollow = cat === 'video' && video2 ? String(cv('followCta', video2.followCta)).trim() : ''
   // It goes to `channel` (the artist's YouTube channel, which VideosField
   // fills in); '' leaves it a label, on the canvas always.
   vm.videoAllHref = extUrl(c.channel ?? '')
@@ -7916,8 +7917,8 @@ function drawnRows(sec, k, themeName) {
     return new Set([live[Math.min(testiRestOf(sec.c, themeName, inlineDesign(sec, themeName)), live.length - 1)][1]])
   }
   const seq = drawnSeq(sec, k, themeName)
-  // Paperback's layout-2 video: read only by INLINE_HEAD's description row, which the list draws and the stage does not.
-  if (sec.cat === 'video' && k === 'videos' && themeName === 'Paperback' && inlineDesign(sec, themeName) === 1) return new Set(seq.slice(1))
+  // Paperback's layout-2 video (and Midcentury's): read only by INLINE_HEAD's description row, which the list draws and the stage does not.
+  if (sec.cat === 'video' && k === 'videos' && (themeName === 'Paperback' || themeName === 'Midcentury') && inlineDesign(sec, themeName) === 1) return new Set(seq.slice(1))
   return seq && new Set(seq)
 }
 
@@ -7932,7 +7933,7 @@ function drawnSeq(sec, k, themeName) {
   if (sec.cat === 'video' && k === 'videos') {
     const live = repeaterRows(sec, 'videos', themeName).map((r, i) => [r, i]).filter(([r]) => !blankRow(r, VIDEO_KEYS))
     const hit = live.find(([r]) => youtubeEmbed(extUrl(r?.url ?? ''))) ?? live[0]
-    if (hit && themeName === 'Paperback' && inlineDesign(sec, themeName) === 1) return [hit[1], ...live.filter(([, i]) => i !== hit[1]).map(([, i]) => i)]
+    if (hit && (themeName === 'Paperback' || themeName === 'Midcentury') && inlineDesign(sec, themeName) === 1) return [hit[1], ...live.filter(([, i]) => i !== hit[1]).map(([, i]) => i)]
     return hit ? [hit[1]] : []
   }
   if (sec.cat !== 'repertoire' || k !== 'songs') return null

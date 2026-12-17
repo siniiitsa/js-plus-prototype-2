@@ -140,7 +140,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 1 | `header` | `208:22860` | 1440 × 900 | `208:3421` | 768 × 1024 | `208:6451` | 390 × 844.8 | **Sand `#ECE0CC`.** Bar: `KAI MERCER` (League Spartan, **no mark**), five links centred (`About · Tracks · Media · Shows · Pricing`), a rust-outlined `Book now →`; 768 three links (`About · Tracks · Shows`) and Book now; **390 the name and an outlined `Menu`, no Book now**. Left column: `● Available for bookings` (rust, plain text), **`KAI MERCER`** at 100 in two lines (navy), the line `Selector. House, soul, disco. …`, a rust-filled `Enquire about a date →`, a 4 × 4 rust dot grid at the foot. Centre: the **photograph in an arch** with a navy keyline, standing on a **clay block**. Right: a **navy card** (a rust disc cut by its top-right corner, `THE FACE OF THE ACT`, two lines) over a **pale-blue card** (a cream quarter-disc top-right, `MANCHESTER, UK`, `Available across the UK · 120 mi standard travel radius.`). 768: the copy left and the arch right, the two cards side by side under them. 390: copy left and a narrow arch right, the two cards side by side | **Done** (2026-12-17; *Settled in section 1*) |
 | 2 | `bio` | `208:22924` | 1440 × 856 | `208:3464` | 768 × 1229 | `208:6489` | 390 × 918 | **Clay ground showing as 1 px rules** (`#D9C4A8` hairline round the cells). A **photograph cell** (385 × 854, full height, left); a head cell `■ Three kinds of night` (rust) + **`ONE DJ. THREE ROOMS.`** (68); **three tall cells** (cream / clay / cream), each a shape at the top (a rust disc, a navy quarter, a pale-blue triangle) and, at the foot, a title (`WEDDINGS` / `CLUBS` / `PRIVATE`, 30) and a line. 768: the photograph full width (766 × 751) over the head and three **rows**; 390 the same, stacked. No prose, no chips, **no pill** | **Done** (2026-12-17; *Settled in section 2*) |
 | 3 | `media` | `208:22955` | 1440 × 838.3 | `208:3494` · `208:3500` · `208:3553` | 768 × 161.7 · 741.7 · 860 | `208:6521` · `208:6526` · `208:6578` | 390 × 154.5 · 576.4 · 700 | **Cream.** Left: `Top tracks`, **`FIVE WORTH YOUR EAR`** (72, two lines), a rust dot grid, a rust **dome**, **a fan of three square photographs** (the outer two ±7°, the middle upright with a rust play disc), a **navy now-playing bar** (`● Featured`, `SLOW BURN (EDIT)`, `Kai Mercer · Single`, a rust progress with a knob on a cream track, `1:38 / 4:55`). Right: a **three-shape trio** (clay quarter, navy arch, rust disc) + `● Popular`, **`TOP TRACKS`** (43), the trio again right, `5 featured / 5 max`, **five ruled rows** (a numeral at 43: `01` rust, the rest grey; the title 22; the release; the time; a play disc: rust-filled on row 01, outlined on the rest). 768 and 390: head, then fan + bar, then the list | **Done** (2026-12-17; *Settled in section 3*) |
-| 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | |
+| 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | **Done** (2026-12-17; *Settled in section 4*) |
 | 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | |
 | 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | |
 | 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | |
@@ -493,6 +493,10 @@ shared plain ones and a stored line is split (calls asked). Record: *Settled in 
 
 Pictures: the stage, a round avatar (54 / 46 / 38) and four thumbnails (three at 390). So the frame draws the byline's
 `avatar` (Paperback `[1]`; Midcentury does **not** read it today: widen). `channel` and `image` are read at both.
+
+**Section 4 (2026-12-17) did every row**: `videoSeed` / `videoCols` widened (the frame's five rows are `VIDEO_SEED_PAPERBACK2` word
+for word, so Midcentury reads that list), `avatar`, `listHeading` and `followCta` read at `Midcentury: [1]`, `allCta` reseeded
+`View all ›` through `VIDEO2_MIDCENTURY`. `▶︎`, `✔︎` and `⛶` are drawn; `›` and `→` are typed (Space Mono holds both).
 
 ### Copy · repertoire — `208:23207` / `208:3739` / `208:6745`
 
@@ -897,6 +901,32 @@ tilted case (`placeBox`, `photoBox`).
   track 3, as the bar* (row 03 lit, the fan's middle the desk photograph; the frame lights row 01); *the canvas clock is the
   frame's `1:38 / 4:55`*; *the shared plain titles seed the list* (not the frame's `(Original Mix)` / `(Edit)`); *a stored line
   that ends in a time is split*, the release under the title and the time in its column.
+
+- **Section 4, the video** (2026-12-17): the three nodes (`208:23109` / `208:3639` / `208:6665`; one `use_figma` walk each,
+  `get_design_context` on the desktop block, the tablet list `208:3672` and the mobile player column `208:6667`) correct the planning
+  table in five places. (1) **The corner mark's quarter is the ground's own clay** (`scheme/4/bg` on `scheme/4/bg`), so only the navy
+  arch and the rust disc show; it is `McMark` at 30 (1440: 20 off the foot, its right edge 45.5 off the block's) and at 21 (390:
+  310.2, 1073.22); **768 draws none**: `208:3735` sits at y 1101.96 in a clipped 1088.26 block. (2) **The player has no gradient
+  foot of its own but the bar's** (a black 80 % → 0 gradient, padded 40 / 22 / 16, 34.4 / 18.9 / 13.8, 28 / 15.4 / 11.2), and **the
+  bar's three texts sit under a nested Scheme 7 mode and resolve `#15263A`**, nearly invisible on it; the rail is cream 4 / 3.38 / 3
+  with a rust fill to 52 % and a rust knob 14 / 12 / 10. (3) **The player's height is the list's**: at 1440 the grid is `2.06fr 1fr`
+  (886.69 | 431.31, gap 24), both columns stretched to 710.06 = 27 + 12 + 1 + 12 + 4 × 155.52 + 3 × 12, and the player takes what the
+  14 gap and the 54 artist row leave (642.03); at 768 and 390 it is its own 585.06 / 599.73. (4) **The 768 list is two rows of two
+  358 cells with no gap between the cells** (a 190 × 105 thumbnail, 12, a 156 text column), 10.3 apart, and **its thumbnails are
+  4–5× close-ups**, the importer's raster of that width alone (Paperback's 768 too); 1440 rows are `1fr 1.55fr` at gap 14 (163.89 ×
+  155.52 thumbnails), 390 three rows 129.94 × 89.97 beside 202.26 at 9.8. (5) **`Follow` stands at the artist row's top**
+  (`items-start`), not its centre. Type: titles League Spartan Bold 28 / 24 / 20 (the stage's, 100 / 100.4 / 98 %), 28 / 24 / 20 (the
+  list heading, 96 / 96.4 / 96 %), 20 / 17 / 14 (a row's, 110 / 111.3 / 110 %); Space Mono 12 / 10 / 10 for the byline (80 %), the
+  release (80 %) and the views line (70 %), 13 / 11 / 10 for `View all ›`, 11 / 9 / 9 for the badge, 15 / 13 for `Follow`. Every ink
+  on the clay is navy `scheme/2/text2` `#1E3348`; discs, badges and `Follow` rust with white. The rule is 1 px navy at 50 %. The play
+  disc is 84 / 72 / 59, its top 253.31 / 232.81 / 246.36 down the picture. **Line boxes**: the blocks' heights sum from whole pixels
+  at 1440 (the heading's 27) and from the stated percentages at 768 and 390 (23.13 and 19.19), as the media's.
+  **Calls asked** (user, 2026-12-17, all as recommended): *Paperback's four answers as they stand* (five seeded rows, the first on
+  the stage and the list the rest, three at 390; `meta` / `length`; the artist row follows the stage video; the transport bar on
+  the canvas alone); *the clay tree everywhere*: `SCHEMES_OF.Midcentury[1].video` is 4 and `MidcenturyVideo2` draws every design-1
+  video, on a layout-1 page too (Add section gives it `arch` 1; a stored `arch` 0 folds onto it), which is Paperback's answer (one
+  tree, one seat); *the stage takes the frame's own fill*, a new `midcentury2-stage.jpg` (887 × 643), reopening call 5 A for this
+  slot as session 0's item 2 proposed; *the bar's texts are cream*, not the node's `#15263A`.
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -1392,6 +1422,103 @@ Decided without asking; each can be reopened.
 13. **The canvas editor's rule changed for every template** (above): where two fields print the same words and one is the media's
     list heading, the larger type is the heading's. Nothing else printed that collision today.
 
+### Settled in section 4 — the video
+
+Section 4, 2026-12-17, on `midcentury-layout-2` (section 3 is `e683908`; `origin/main` still `bd1130c`). The section's call
+(decision 6) was asked with the numbers in hand, four questions, all taken as recommended and written under *Seen at planning
+time* with the five corrections to the planning table. Record: `notes/video.md`, *Midcentury · layout 2*; `notes/templates.md`,
+*Midcentury · layout 2 · The video*.
+
+**Read off the nodes** (`208:23109`, `208:3639`, `208:6665`; three `use_figma` walks, `get_design_context` on the desktop block, the
+768 list and the 390 player column). The numbers are `MC2_VIDEO`'s and are listed under *Seen at planning time*. Heights: the 1440
+block sums from whole-pixel boxes (96 + 710.06 + 96), the 768 and 390 blocks from the stated percentages (77 + 643.43 + 25.8 +
+265.02 + 77; 58 + 647.53 + 21 + 323.71 + 58), as the media's did.
+
+**Built.** `MidcenturyVideo2` and `MC2_VIDEO` (`EncoreSection.jsx`), dispatched from `Video` after its hooks and seam, beside
+Paperback's, with the same `g`; `McTick` joins the file's imports and `MidcenturyPill2` takes `ext` (an outbound `extLink`) for
+Follow. `SCHEMES_OF.Midcentury[1].video` is 4; `videoSeed` / `videoCols` widened through one `video2Design` test; `VIDEO2_MIDCENTURY`
+and its `fieldSeed` arm; `FIELDS.video`'s `avatar`, `listHeading`, `followCta` at `Midcentury: [1]`, the caps, Midcentury hints for
+`videos`, `followCta` and `channel`; `IDENTITY_CHARS.video.title`; the ledger rows `INLINE_OFF` `Midcentury.1.video.videos.meta` /
+`.length` (`null`) and `INLINE_HEAD` `Midcentury.1.video.videos.desc` (`data.js`). `video2` reads either template's table, `'video'`
+is in `MC2_STAGES`, and `drawnRows` / `drawnSeq` name Midcentury beside Paperback (`EncoreBuilder.jsx`). `limits.mjs`'s `rowsAt`
+writes a video column into all five rows for Midcentury too. `SEEDS.Midcentury.layouts[1]` gains `video`, `avatars.video` and
+`rowArt.video` (`photos.js`). **One new file**, `midcentury2-stage.jpg` (the 1440 fill `208:23117` less its transparent margin,
+885 × 641, `sips` q70, 118,442 bytes), and `midcentury2-street.jpg` is imported at last; `photos/` is 127.
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1440 / 1180): block **902.21 / 1088.2 / 1107.95**
+against 902.06 / 1088.26 / 1108.24; the player 887.3 × 642.24, 716.03 × 585.05, 342.03 × 599.72; the disc 84 / 72 / 59 at the
+frame's top; the rows 155.52, 105 and 89.97 tall; the mark 90 × 30 at 1306, 852 and 63 × 21 at 310.2, 1073. **Ink** (a row scan of
+each 1× export against the render, desktop at the frame's width): at 1440 every line within one row (the heading 97–116 on
+97–116; the stage title 756–775 against 757–776; a row's title, release and views lines one row high), which is the 0.82 canvas's
+floor; at 768 and 390 the heading, the stage title and the list's lines on the frame's rows and columns, the small lines within a
+row. The 390 `View all ›` stands 3–4 px right of the frame's, whose text box is a fixed width.
+
+**Short lists and emptied labels.** No video: the Poster in the player, no artist row, the head, the rule and `No videos yet.` on
+the canvas (834 / 786 tall). One video: the stage alone. Emptied `listHeading`, `allCta` and `followCta`: none drawn, the rule stays.
+
+**Caps** (`limits.mjs video --themes=9 --designs=1`; `--check --extra-lines=videos.desc` 0 failing but the name's, below; `--seeds` 0 over, at every design):
+`videos.title` 44, `videos.desc` 41 (two lines in the 768 cell; it measures 47, and one line is 26, which the other layouts' sample
+release lines exceed), `videos.meta` 34, `listHeading` 22. **The byline's name is 55, by hand** (`IDENTITY_CHARS.video.title`, Paperback's method): with
+the views line at its cap the byline is two lines at 390 at 55 and three at 60. The probe's `who.title` reads the first wrap, 17,
+and a page-wide 17 would have cut a layout-1 page's name (26) once a video was added. **`--check` therefore reports one failure,
+`who.title` at 390 at 55** (`overlap`: the wrapped name's box takes in the tick and the views line, which is the wrap itself). `fieldCap` / `colCaps` / `identityCap` compared before and after by design: the video's caps move
+at design 1 alone, and the name's page cap is 26 (layout-1 page) and 15 (card 2) as before. **Held by judgement,
+Paperback's numbers**: `length` 8 (measures 21), `followCta` 16 (82), `allCta` 16 (55). **`listHeading` and `allCta` share the head's
+row**: each was measured beside the other's seed, and both at their caps wrap the heading to two lines at 390 (22 characters at
+about 11 px and 16 at 5.8 px against 342), which the block takes.
+
+**Proofs.**
+- **Two-server digest**, the old side a worktree at `e683908` on its own port, 1,470 renders a side, canvas and `&live=1`, as two
+  pairs one side at a time: the only files that differ are **`video` at `arch=0` and `arch=1`, theme 9, at the three widths**, in
+  both pairs (six files a pair), and `arch=0`'s is `arch=1`'s byte for byte: the fold. Themes 0–8 zero rows, Paperback's video
+  among them; Midcentury `arch=2, 3` zero rows; the header (whose pill gained `ext`) zero rows. The caps and the notes were
+  written after the pairs; no render-path code changed after them but the cap numbers.
+- `ONLY=video. node scripts/reach.mjs 9`: `allCta`, `avatar`, `listHeading`, `videos.desc` / `.meta` / `.length` at layouts 1 and 2,
+  `followCta` and `channel` there at the widths that draw them, `heading` at 3 and 4. The rows agree.
+- `inline-probe --theme Midcentury --layout 2 --cat video --width 1440,768 --check`: PASS, 22 slots a width, 0 failing, 0 dead
+  click, 1 off (the stage row's description).
+- `focus-probe --prime --check`: PASS, 29 controls a width.
+- `photo-probe` `--check`, `--blank`, `--drop`: PASS, 2 slots, 5 clicks.
+- **Paperback's video re-probed** after the shared `drawnRows` / `drawnSeq` arms: `inline-probe` PASS (22 slots), `focus-probe`
+  PASS (29 controls).
+- **The published tab** (`page-check.mjs Midcentury 1`: exit 0, no error; and a walk of the real builder to the published tab at
+  1440, 768, 390 and a 1920 window, twice). *Absent* (the seeded rows carry no link, so `videoPlayable` drops the section): the
+  page is header … media, repertoire …, the media's foot meeting the repertoire's head with no gap. *Present* (five rows given
+  YouTube links and a channel through the builder's state): `#video` stands between them on clay, 902.2 / 1088.2 / 1108 tall,
+  both seams straight with no gap, no sideways overflow; the player and every listed row are named buttons (five at 1440 and
+  768, the stage and three rows at 390), Follow and View all go to the channel in a new tab, a pressed row moves onto the stage
+  and mounts the `youtube-nocookie` embed while the one it replaced returns to the list, and a focused button carries
+  `.hv-focus` with `--hvRing` navy. At 1920 the block keeps its 1440 stage between clay gutters.
+- **Where the tab cannot embed** (the harness, `&live=1&embeds=0` with five linked rows, at the three widths): the player and
+  each listed row are `<a target="_blank">` to the video on YouTube at their frame boxes, no `role="button"` is drawn, and a click
+  mounts no player. With embeds, Tab reaches a row and the navy 2 px ring is drawn 3 px off it (seen at 768).
+- `npm run build` passes. The root `index.html` was not refreshed.
+
+**Left for the sweep.** `CLAUDE.md`: Midcentury's layout-2 video is named nowhere (the *Layout folding* paragraph says its video
+"stands on the hero's photograph in their tokens"; the `.hv-focus` list; the `s.live` list's video line is template-neutral).
+
+### For the user (section 4)
+
+Decided without asking; each can be reopened.
+
+1. **The 768 and 390 stages are the centred cover of the one 1440 photograph.** The frames crop tighter there (390 is a closer
+   portrait of the same shot); one Poster field seeds all three widths.
+2. **The 768 thumbnails are the whole pictures**, where the frame shows close-ups of them (its fills are scaled past the box).
+3. **The mark's quarter is not seen**: the node's quarter is the band's own clay, so two shapes show at 1440 and 390, and 768
+   draws none (the frame's are clipped off its block).
+4. **The player and the rows draw a navy keyboard ring** on the published page. Paperback's have the tab stop and no ring.
+5. **The release line may take two lines** (cap 41, Paperback's; one line would be 26 and cut the other layouts' sample lines),
+   and **a title three** in the 768 cell (cap 44).
+6. **`length`, `followCta` and `allCta` keep Paperback's judged caps** (8, 16, 16); the heading and View all at both caps wrap the
+   heading at 390.
+7. **The name caps at 55 in the byline, measured by hand** (two lines at 390 beside the longest views line), not the probe's 17,
+   so no page's name cap moves: 26 on a layout-1 page, 15 on card 2. `limits.mjs --check` flags it at 390 (the wrap reads as an overlap).
+8. **Lines sit within a row of the frame at 1440** (the 0.82 canvas's floor), and the 390 `View all ›` 3–4 px right of the frame's.
+9. **The stage's YouTube picture is cropped at the sides** (YouTube's 4:3 file in a 1.38 box, `ytCover`, as Paperback's), and a
+   list thumbnail the same.
+10. **`VIDEO2_MIDCENTURY` repeats Paperback's three words** in its own table, and the five sample rows are Paperback's list itself.
+11. **The 10 px Space Mono at 768 and 390** (bylines, release and views lines, 9 px badges) is taken as drawn (open question 9).
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -1406,3 +1533,7 @@ Decided without asking; each can be reopened.
   tracks 1 and 5; the narrow head's `#15263A`; the play disc's two rusts; the pause mark; no keyboard; the counter's break and its
   hand-bounded caps; two-line titles and the bar's ellipsis, the name's 15; the 390 heading's 1 px; the bar fill's 33.68 %; the
   8 px type as drawn; the heading's measure; the editor's largest-type rule widened to the list heading.
+- **Section 4, the video** (*For the user (section 4)*): the narrow stages as a cover of the one photograph; whole thumbnails at
+  768; the mark's unseen quarter; keyboard on the player and rows; two-line release lines and three-line titles; Paperback's judged
+  caps kept; the name's hand-measured 55; the 1440 row floor and the 390 View all; YouTube's cropped picture; the shared sample rows; the 10 px
+  type as drawn.

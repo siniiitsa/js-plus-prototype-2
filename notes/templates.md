@@ -1672,3 +1672,20 @@ later sections inherit from it:
   neighbour, so such caps are arithmetic and say so.
 - `McTrio` (the eyebrow's three shapes) and `McMark` (the logo's stepped three) are different drawings; check which a node is by its shapes'
   heights. `McDome dir="down"` is the hanging half-disc. Rules and outlines under a pixel are inset shadows in cqw.
+
+### Midcentury · layout 2 · The video (section 4, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+`MidcenturyVideo2` / `MC2_VIDEO`, after `Video`'s hooks and seam with Paperback's `g`. The section's record is `notes/video.md`,
+*Midcentury · layout 2*. What the later sections inherit from it:
+
+- **A fold is a seat too.** `SCHEMES_OF.Midcentury[1].video` is 4 (clay) and a layout-1 video reads it through `videoDesign`, so the
+  digest moves theme 9's video at `arch=0` and `arch=1` alike (the two byte-identical), and nothing else.
+- **Where the frame's words are Paperback's, read Paperback's seed list** (`VIDEO_SEED_PAPERBACK2`, its `seed` tag kept) and keep only
+  the scalar labels in a `<CAT>2_MIDCENTURY` table.
+- **`MidcenturyPill2` takes `ext`** (an outbound address through `extLink`, live alone) beside `to`.
+- **`McMark` on its own ground**: pass the ground as `quarter` where the node's quarter is the band's colour; the box is 3 × its height.
+- **`.hv-focus` on a `role="button"` span, `--hvRing` on the root** is the ring for a live pressable here (navy on clay).
+- **A probe's seed check reads the other layouts' sample rows too** (`--seeds` tripped on the layout-4 release lines at a one-line
+  cap of 26): give a list line its second line (`--extra-lines`) before cutting a cap under a carried-over seed.
+- **A 1× frame row and the render agree within a row at 1440 and exactly at 768 and 390** with whole-pixel line boxes at 1440 and the
+  stated percentages narrow, again. The 390 `View all ›` stands 3–4 px right of the frame's (the import's fixed-width text box).
