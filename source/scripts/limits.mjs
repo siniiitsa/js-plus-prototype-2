@@ -160,7 +160,10 @@ const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Latt
   'calendar.heading': { Headliner: [0] },
   // Backline's testimonials score steps from 12 to 10 px past three characters, so `4.95/5` clears the stamp's inner ring
   // (plans/backline/layout-1.md, section 10). The step is the page's, so the cap of 4 holds with it.
-  'testimonials.rating': { Backline: [0] } }
+  'testimonials.rating': { Backline: [0] },
+  // Midcentury's layout-2 stat values are fitted to their tile by their widest word (plans/midcentury/layout-2.md, section 9), so a long word sets smaller
+  // instead of breaking inside itself: each takes the name's floor.
+  'map.travelTime': { Midcentury: [1] }, 'map.fee': { Midcentury: [1] } }
 const shrinkFloor = (p, themeName, a) => fitted(p) ? 0.5 : FLOOR[p.key] ?? (FLOOR_AT[`${p.cat}.${p.key}`]?.[themeName]?.includes(a) ? 0.75 : 1)
 // A repeater's list count whose chip row is the union over every row (session 5).
 const UNION_COUNT = new Set(['songs.tags#'])
@@ -338,7 +341,9 @@ const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ 
   : p.f?.type === 'tiers' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 1 ? [D.tierShownOf(D.tiersSeed(themeName, design))]
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
   : p.f?.type === 'socials' ? D.FOOTER_SOCIALS.map((_, i) => i)
-  : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? [0, 1] : [0])
+  // Midcentury's layout-2 map rests on the sample's third gig (`mapCueOf`), so its map card's venue and the travel card's city are row
+  // 2's: that row is written too (plans/midcentury/layout-2.md, section 9).
+  : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? (themeName === 'Midcentury' ? [0, 1, 2] : [0, 1]) : [0])
 // Content a key needs on the page before it prints at all: the calendar's
 // prompt shows only while no day is cued, so the cued day (`open`) is booked,
 // reach.mjs's staging (session 7). A slot's kind is read in its row alone: the

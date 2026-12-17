@@ -145,7 +145,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | **Done** (2026-12-17; *Settled in section 6*) |
 | 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | **Done** (2026-12-17; *Settled in section 7*) |
 | 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | **Done** (2026-12-17; *Settled in section 8*) |
-| 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | |
+| 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | **Done** (2026-12-17; *Settled in section 9*) |
 | 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | |
 | 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | |
 | 12 | `footer` | `208:23799` | 1440 × 503 | `208:4307` | 768 × 781 | `208:7265` | 390 × 700.1 | **Navy.** `KAI MERCER` and a cream rule; a **clay disc**; a vertical rule; eight links in two columns (`About · Top Tracks · Media · Repertoire`, `Shows/coverage · Pricing · Enquiries · Reviews`); a rust `Book now →`; the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (54); a rule; `© 2026 Kai Mercer` · `A JustPay Product`. *Today*: layout 1's cream footer on every page (`MidcenturyFooter`: three link columns, the guest list) — call 3 | |
@@ -614,6 +614,13 @@ Read today, not in the frame: `prompt` (Paperback's design 1 dropped it: no foot
 The map card holds one image fill at each width (615 × 550 / 339 × 587 / 311 × 501): the map picture is a raster in the
 frame (Paperback drew its map as SVG art). Read today, not in the frame: `terms`, `homeCaption`, `venueCaption`.
 
+**Section 9 (2026-12-17):** every row above is done as written, the four *computed* rows on Paperback's answers (the user's
+call): `120 mi`, the real pin count, the featured gig's city under its venue, and the venue's `↗` only for a gig with a link.
+`MAP2_MIDCENTURY` holds the kicker, the heading, the tag, the list label and the two pills' words, read through `map2Seed`
+(`MAP2_SEEDS`) by `sectionVm` and `fieldSeed`; `mapCueOf` rests the sample list on *Private wedding*; `status` and `chipLabel`
+gained design 1, and `terms`, `homeCaption` and `venueCaption` left it. The raster is drawn as SVG, and the `●`, `→`, `↗`,
+`+` and `–` are drawn.
+
 ### Copy · form — `208:23656` / `208:4186` / `208:7147`
 
 | Frame text | PB key | MC reads | Seed today vs frame | Action |
@@ -1064,6 +1071,52 @@ tilted case (`placeBox`, `photoBox`).
   seed with `From` small over the amount); *the half-disc at each frame's own seat* (over the tabs at 1440, at the foot right
   at 768, none at 390); *all rows aligned at 1440*, the lit row's 133 px read as the import's; *390 as the frame*: no disc and
   one tab, so a picked date leads nowhere there (Paperback's open call again).
+
+- **Section 9, the map** (2026-12-17): the three nodes (`208:23513` / `208:4042` / `208:7003`; `use_figma` walks of every
+  node, `get_design_context` on the desktop map art `208:23632` alone, the rotated pins and route read off
+  `absoluteBoundingBox`) correct the planning table in six places. (1) **`#808080` is not on the rings**: `color/neutral/500`
+  is the 1 px foot rule inside each of the four gig rows (0.94 at 768); the rings are navy `scheme/5/stroke/1`, 2 px inside,
+  dashed 4-2 (3.76-1.88 at 768), the outer at 35 %, the middle at 60 %, the disc navy-filled at 90 %. (2) **The raster is only
+  the street drawing**: a sand ground `#ECE0CC` (`scheme/1/bg`), a 2 px grid of 100 x 80 cells (x 1 / 0.93 / 0.7; its lines
+  -8.5 / +16.5 / -16.7 and -43 / -33.7 / +26.7 from the map's centre) and two roads about 8 wide crossing at the centre
+  (27.7 and -65.3 degrees, Paperback's), all `#D9C4A8` (`grid/line`); pixel scans of the three fills. (3) **The 768 rings are
+  not circles**: 753.74 x 707.74, 507.49 x 461.49 and a 284.92 x 238.73 stadium, the pins at 0.345 … 0.57 of the width where
+  1440 and 390 have them at 0.40 / 0.52 / 0.30 / 0.58 / 0.66. (4) **The desktop content grid is absolute at y -3.02**, so the
+  export stands 3 px higher than the flow; the block's 900 is 96 + 708 + 96, where the left column's content is 705.82 and the map
+  card's 707.02 (the fixed frame is 0.98 taller than its content). (5) **The 768 content is 860.73 in the 860 frame** (72.37 +
+  715.99 + 72.37) and its list overruns its fixed 445.51 box by 2.04 (four 102.45 rows end 0.63 under the map card's foot); 390
+  sums exactly (1289.71 = 58 + 536.17 + 19.6 + 618.42 + 57.52). (6) **The sample gigs carry no link**, and the frame draws `↗`
+  (Inter Bold) after all four venues; the 768 frame cuts two venues with an ellipsis in a 170.5 column (the arrow with them).
+  Numbers: padding 96 / 49 (72.37 / 24.44; 58 / 24), columns 659 + 24 + 659 (328.96 + 15.04 + 375.01; one column, 19.6 apart),
+  the left stack's gap 16 / 12.97 / 11.2. **The travel card** navy `scheme/8/bg`, padded 26 (21.05; 18.2) with 25.19 / 19.6 /
+  17.19 at the foot, gap 14 / 11.28 / 9.8: the trio 16 / 14.29 / 12.8 tall (clay, brown, rust) 12 / 9.68 / 8.4 from the kicker
+  (Space Mono 14 / 11 / 10, clay) and the clay tag (26 / 21.77 / 20.4 tall, padded 6 12 / 4.89 9.68 / 4.2 8.4, navy Space Mono
+  13 / 11 / 10, the `●` typed); the heading League Spartan Bold 34 / 27 / 24 in a 33 / 26.32 / 23 box, cream; the places (label
+  Space Mono 11 / 9 / 9 at 75 % in a 13 / 11 / 11 box, 6 / 5.64 / 6 over League Spartan 22 / 13 / 12) either side of a dashed
+  rule (2 px, 4-2, cream at 60 %, 2 / 1.88 / 2 over the row's foot; thirds at 1440, 62.03 wide at 768, 84.13 at 390); three
+  tiles (65 / 53.12 / 48.8 tall, padded 12 / 9.68 / 8.4, 10 / 8.08 / 7 apart: rust with white ink, clay with navy, pale blue
+  with `#15263A`; label 11 / 9 / 9 at 80 %, 4 / 3.76 / 4 over League Spartan 24 / 19 / 17); the pills (rust 46 / 37.6 / 38 tall,
+  outlined 1 px clay 48 / 39.48 / 40, padded 20 / 16.17 / 14, Space Mono 15 / 12 / 12, a Space Mono `→` 10 / 8.08 / 7 after).
+  **The list**: the label Space Mono 12 / 10 / 10 navy at 80 % (3.38 / 3.2 / 2.8 under it), rows 82.06 / 102.45 / 62.59 on a 6 /
+  5.64 / 6 gap, each a date tile 64 / 51.69 / 44.8 (**square rust and round navy in turn**; month Space Mono 11 / 8 / 9 over
+  League Spartan 22 / 18 / 15, cream, 6 / 5.64 / 6 apart), 16 / 12.97 / 11.2 to the venue (League Spartan 24 / 19 / 16 in a
+  clipped 25 / 20.68 / 18 box, navy) over the city and time (Space Mono 12 / 10 / 10 at 80 %, 6 / 5.64 / 6 under), and a navy
+  `In transit` tag (the travel card tag's box, cream ink). **The map card** cream `scheme/2/bg`, padded 22 / 17.76 / 15.4, gap
+  12 / 9.68 / 8.4: `● In transit` in `#AA4418` (`sem/text/3`) and `Updated 2m ago` navy at 70 % (Space Mono 12 / 10 / 10);
+  the venue League Spartan 30 / 24 / 21 in a 29 / 23 / 20 box, 6 / 5.64 / 6 over the place line (Space Mono 12 / 10 / 10 at
+  80 %); the art 615 x 550.02 / 339.44 x 587.44 / 311.2 x 501.3, square, clipped: the rings' centre at (0.46, 0.54) of it, the
+  pale-blue blob at 45 % (246 at 418.19, -66, radii 113 133 98 148; 117.49 at 245.39, -70.27; 124.47 at 211.64, -60.14), the
+  home pin navy 9 / 7.3 / 6.3 over the centre and five rust pins (18 / 15.04 / 13 squares turned 45, radius 8 / 8 / 6 on three
+  corners, a 2 px `#ECE0CC` stroke), the route rust 3 px dashed 6-3, 135 / 64.85 / 68 long at 62 degrees from the third pin's
+  point, the zoom discs navy 34 / 27.26 / 28, 6 / 4.89 / 4.2 apart, 14 / 11.45 / 9.78 from the right and foot (Inter `+` and
+  `–` 12 / 10 / 11, cream); the foot line Space Mono 12 / 10 / 10 navy, `Expand view` 12 / 9 / 10 with an Inter `↗`. The only
+  nested modes are `Device = Mobile` on seven desktop nodes (the heading, the two place values, the tiles, a day): sizes were read off the nodes. **Calls asked**
+  (user, 2026-12-17, all as recommended): *the map is traced art* (the raster drawn as SVG, no raster shipped, no `RealMap`,
+  tile or Photon; live, `+` / `–` scale the drawing and a pin or a row features its gig, the route following); *fixed circles*
+  (the frame's diameters at 1440 and 390, circles on the frame's heights 707.74 / 461.49 / 238.73 at 768 with the pins at the
+  1440 shares; the rings do not follow the radius); *the row rules `#808080` as drawn*, a named literal; *Paperback's four
+  derived answers* (`120 mi` from the page's radius, the real gig count in the foot, the featured gig's city under its venue,
+  and the venue's `↗` only for a gig with a link, so the seeded canvas draws none).
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -2083,6 +2136,170 @@ Decided without asking; each can be reopened.
 17. **The tabs' field defaults name Paperback's table** (`d: CAL2_PAPERBACK.…`, the same words); `fieldSeed` and `sectionVm` read
     `CAL2_MIDCENTURY`, so the two can part by editing that table alone.
 
+### Settled in section 9 — the map
+
+Section 9, 2026-12-17, on `midcentury-layout-2` (section 8 is `7846301`; `origin/main` still `bd1130c`). The section's call
+was asked with the numbers in hand, four questions, all taken as recommended and written under *Seen at planning time* with
+the six corrections to the planning table. Record: `notes/map.md`, *Midcentury · layout 2*; `notes/templates.md`,
+*Midcentury · layout 2 · The map*.
+
+**Read off the nodes** (`208:23513`, `208:4042`, `208:7003`; `use_figma` walks of every node, `get_design_context` on the
+desktop map art alone, pixel scans of the three raster fills). The numbers are `MC2_MAP`'s and are listed under *Seen at
+planning time*. The 1440 block is 96 + 708 + 96, the 390 block sums exactly (1289.71); **the 768 frame clips 860.73 of
+content at its fixed 860**, so the foot padding there is 71, the node's 72.37 less the difference and the list's 0.63
+overrun. The band is pale blue `scheme/7/bg`, the travel card navy, the map card cream on a sand drawing. No section mode;
+the seven nested `Device = Mobile` modes on desktop nodes change text styles only, and every size is the node's.
+
+**Two numbers differ from the planning bullet, both from the 1× export.** The map card's venue stands in a **30** box at
+1440, not the node's 29: with 29 the art drew 1.5 px tall of the export and the venue and place line 1 px high. And the
+desktop content grid, absolute at y −3.02 in the frame, **takes the flow seat** (96 from the band's top), so every desktop
+ink row is 3 px under the export's; the ink check below shifts the export by that 3.
+
+**Built.** `MidcenturyMap2`, `MC2_MAP`, `MC2_MAP_PINS`, `MC2_MAP_AT` and the literal `MC2_MAP_RULE` (`#808080`)
+(`EncoreSection.jsx`, before `EventsMap`), dispatched from `EventsMap`'s layout-2 seam, which now runs for Paperback **or**
+Midcentury and hands both the same `g` (`pages`, `pg`, `first`, `shown`, `feat`, `gig`, `rowsOf`, `onPick`, `zoom`,
+`setZoom`, `setPage`, `stats`, `dir`, `win`). In `data.js`: `MAP2_MIDCENTURY`, `MAP2_SEEDS` (so `map2Seed`, `mapHeadingSeed`
+and `fieldSeed`'s map arm read the template's table), `mapCueOf` for both templates, the `in` rows (`chipLabel` and `status`
+gain design 1, `listLabel` keeps `[0, 1]`, `terms`, `homeCaption` and `venueCaption` lose it), four hints, the caps, and the
+`INLINE_HEAD` and `INLINE_LINES` rows under `Midcentury.1.map.*`. In `EncoreBuilder.jsx`: `vm.mapChip` and `vm.mapFoot` for
+both templates, `'map'` in `MC2_STAGES` and in the design-1 `titleWordEms` list, and **`vm.mapStatEms`** (Midcentury's design 1
+alone: each stat value's widest word in League Spartan ems), which the tree reads to set a long word smaller in its tile
+(`min(the frame's size, tile ÷ ems ÷ 1.06)`) instead of breaking inside it. `limits.mjs`'s `rowsAt` writes rows 0, 1 and
+2 for Midcentury's design 1 (the cue's row, so the featured venue and city are probed; Paperback's `[0, 1]` unchanged), and
+its `FLOOR_AT` gives `map.travelTime` and `map.fee` the fitted seats' 75 % floor there.
+`MidcenturyPill2` gained two props, `drawn` (the arrow as `McArrow` in Space Mono's advance, where the other callers type
+`→`) and `ring` (the `.hv-focus` class on a pill that links); callers that pass neither render as before (the digest's zero
+rows). Art: `McTrio`, `McArrow`, `McArrowNE`, `McPlus`, `McMinus`, all already in `midcenturyArt.jsx`; the street grid and
+the two roads are an inline SVG (`PB2_ROADS`' two angles, the frame's). No raster, no `RealMap`, no tile or Photon request,
+no photograph, no date maths in the tree.
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1440 / 1180): block **899.96 / 859.86 /
+1289.48** against 900 / 860 / 1289.71. **Ink against the 1× exports** (every text leaf's ink box against its region's
+commonest colour, desktop at `deviceScaleFactor: 1440 / 1180` with the export shifted 3 px): every box within 1 px at the
+three widths but for the first desktop row's status tag (1 to 2 px lower at its foot), the 768 venues of rows 3 and 4 (2 px,
+the frame's own wobble between rows) and horizontal differences that are the import's overruns (the tag's words past its
+box, the 768 pills 2 px, the 768 status tag 3 px, `Updated 2m ago` 2 px and `Expand view` at 768). Colour runs across the 1440 export at three
+columns and four rows agree on the card, the tiles, the two pills (146 and 182 wide), the date tiles, the rules, the tag,
+the art box, the grid lines and the roads. **The seeded venues `Hidden Warehouse` and `The Deaf Institute` are cut with an
+ellipsis at 768** (180 and 173 px of words in a 168 box), as the frame cuts its own; **ours cuts `The Deaf Institute` one
+glyph earlier, 12 px**: the frame's venue column is 170.5, because its status tag's words overrun the tag's box by 3 px
+(read off the export: the words end 3 px further right against the same right edge), and ours gives the tag its words'
+width. Seats, each a `top` on the ink after
+the boxes agreed, are the third number of each `[size, line box, seat]` triple in `MC2_MAP`.
+
+**Checked by hand** (`&cj=`, three widths, `&live=1&today=2026-12-17`; the empty list and the long copy again on the final
+tree, canvas and live). **Twelve gigs, half with a tickets link**: three
+pages; the pager (the repertoire's dress) by pointer through *Next*, *Next*, *Previous* and *Page 1*; the block's height the
+same on every page (786.28 / 912.05 / 1332.86 on the harness) with one row on the last; a pin's click features its gig; a
+linked row draws its `↗` and an unlinked one none. **An emptied list**: `No dates yet.` on the map card, no list, no pills,
+no pins, the foot `UK · 120 mi radius`; **the first cut left `Willing to travel to` standing over nothing** and the label now
+goes with the gig (the rule then runs to the card's edge). **Every field typed past its final cap at once, with twelve long
+gigs**: each is cut at a word with `…`, nothing reaches past the root or scrolls sideways (0 px at the three widths), the
+block grows to 806 / 947.8 / 1349.9 on the harness, the tag wraps under the kicker, and the art grows with the left column.
+**That render first showed a stat value broken inside its word at 768** (`KESTRE / L / MOO…`, and `90 minutes` as `90 /
+MINUTE / S`): the tile holds about six capitals at the frame's 19. The value is now fitted by its widest word; measured at
+768, `90 minutes` sets at 16.35 on two lines, `Negotiable` at 11.48 on one, `£12,000` at 18.56 on one, and the seeds at the
+frame's 19 / 17. **The shared rows, measured directly** at and one past each cap: tag 15 and kicker 19 keep the head row at 768 (16
+and 20 break it); both pills at 11 and 15 keep their row (12 and 16 alone do, 13 and 18 do not); the two place labels at
+22 each keep one line (23 takes two at 768); `updated` 38 beside an 11-letter status keeps the head row (39 breaks it at
+390); `expand` 22 keeps its line (24 takes two at 390).
+
+**Proofs.**
+
+- **Two-server digest**, the old side a worktree at `7846301` on port 5192, this session's server on 5191 (restarted
+  before its side, after the last edit), themes 0–9, 1,470 renders a side, canvas and `&live=1` as two pairs, one side at a
+  time: the only files that differ are `cat_map_arch_1_theme_9` at the three widths, in each pair. Themes 0–8 zero rows
+  (Paperback's `arch=1` map among them), Midcentury `arch=0`, `2` and `3` zero rows, and no other Midcentury section at
+  `arch=1`. **Two edits came after** (the stat values' fit, in `EncoreBuilder.jsx` and the tree, and `limits.mjs`'s floor
+  row): this session's server was restarted and theme 9 digested again, both pairs, 147 renders each: the same three files
+  differ from the old side, and each is byte-identical to the first new side's (the seeds set at the frame's size). The
+  audit (unchanged), `--check`, `--seeds`, the three probes, `page-check`, the walks and the build were re-run on that tree
+  and pass as below.
+- **The cap audit** (`fieldShown` / `fieldCap` / `colCaps` / `fieldSeed` / `identityCap`, hints, the seed resolvers and the
+  ledgers, every template × category × design 0–5, 26,259 rows before and 26,262 after, on the final tree): outside
+  Midcentury's map at design 1 the only rows that differ are **four hints** of Midcentury's map at the other designs
+  (`chipLabel`, `venueCta`, `routeCta`, `status`: the words, for fields those designs do not show or show unchanged), plus
+  `mapCueOf`, `mapHeadingSeed` and `map2Seed` for Midcentury at design 1. Every shared cap row is written out to its old
+  length: `heading` `[11, 19, 37, 25]`, `status` `[null, 11, 20]`, `updated` `[null, 38, 34]`, the gig columns' four-index
+  rows.
+- `limits.mjs map --themes=9 --designs=1`: `heading` **19** (32 / 19 / 23), `kicker` **19** (51 / 19 / 28), `listLabel`
+  **52**, `radiusLabel`, `travelTimeLabel` and `feeLabel` **13**, `status` **11** (31 / 11 / 20), `gigs.venue` **18**,
+  `gigs.month` **8**, `gigs.day` **5**; `travelTime` and `fee` **12**, fitted, on two lines
+  (**`--extra-lines=travelTime,fee`**: the probe reads 14 with the 75 % floor, and 8 on one line; 12 is kept by hand, under
+  both the probe and the 13 the fields read before). **Arithmetic, then measured directly** (Space Mono is monospaced; the probe reads each
+  alone on its row): `chipLabel` **15** (probe 39), `homeLabel` and `venueLabel` **22** (24), `venueCta` **11** and
+  `routeCta` **15** (34 each), `updated` **38** (53), `gigs.city` **15** and `gigs.time` **11** (17 and 15; the pair is one
+  29-character line at 768). `expand` keeps the 22 it read. `--check --extra-lines=travelTime,fee`: 0 fail. `--seeds`: 0
+  over, with `--designs=1` and without.
+- `ONLY=map. node scripts/reach.mjs 9`: `kicker`, `chipLabel`, the three stat labels, `homeLabel`, `venueLabel`, `venueCta`
+  and `routeCta` at layout 2 alone; `listLabel` at 1 and 2; `status`, `updated` and `expand` at 2 and 3; `terms` at 1 alone;
+  `homeCaption` and `venueCaption` nowhere. The `in` rows agree.
+- `inline-probe --theme Midcentury --layout 2 --cat map --width 1440,768 --check`: PASS, 38 slots hit a width, 0 WRONG /
+  NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, 3 off (the featured gig's month, day and time, printed
+  nowhere). `focus-probe --prime --check`: PASS, 53 controls a width (its first run lost the 768 pass to a closed browser
+  connection; re-run, it passed). `photo-probe` `--check`, `--blank` and `--drop`: PASS, no slot.
+- **Paperback's layout-2 map re-probed** (the seam, `map2Seed`, `mapHeadingSeed`, `mapCueOf` and `fieldSeed`'s arm are
+  shared): `inline-probe` PASS, 38 slots a width; `focus-probe` PASS, 53 controls a width. Its digest rows are zero.
+- **The published tab** (`page-check.mjs Midcentury 1`: no console error, no warning, 0 px of sideways scroll at 390; then
+  scripted walks at 1440, 768, 390 and a 1920 window, every click scoped to `#map`): the block is 900 / 859.86 / 1289.48 /
+  899.47 tall, straight against the calendar's brown above and the form below, and at 1920 the 1440 stage is centred in
+  pale-blue gutters. A click on each of the four rows features its gig (the map card's venue and the list follow; a pin's
+  click does the same); `+` and `–` scale the drawing between 0.64 and 1.95 and stop there. **By keyboard, 8 stops in order at every
+  width** on the seeded page (`Get directions`, four venues, `Zoom in`, `Zoom out`, `Expand view`; `Venue link` is no stop
+  while the gig has no link), none lost; Enter and Space feature a venue's gig, Space zooms. **15 stops with twelve gigs**
+  on the harness (the tickets arrows and the pager's five among them; the hidden pages take none); Enter on *Page 2* and on
+  *Next page* turns the page and keeps the focus. Every stop's computed ring is 2 px solid, navy, and cream on the two
+  pills; **pictured by viewport**: a venue's, `Zoom in`'s, `Expand view`'s and `Get directions`' at the four widths on the
+  published tab, and a tickets arrow's, `Venue link`'s and the pager's at the three widths on the harness.
+- `npm run build`: clean.
+
+**Two keyboard faults found on the walk and fixed.** (1) **Enter on a venue dropped the focus to the page**: the picked gig
+leaves the list for the map card, so the pressed span unmounts. The venue's own key handler now hands the focus to the
+venue standing at that place in the list (the list keeps its length), on the next frame. Measured: Enter on the second
+venue leaves the focus on the second row, Space on the last on the last. Paperback's rows share the seam and the fault,
+and were left alone. (2) **The two pills took the browser's ring**, navy-blue on the navy card: they take `.hv-focus` in
+cream (`ring`).
+
+**Not observed**: a touch screen, a screen reader, the editor's panel by hand (the three probes drive it), **a link
+followed** (`Venue link`, the tickets arrows and `Expand view` were read by `href`, `target` and `rel` on the harness, not
+activated; `Get directions` was opened, by the walk's fault below), the pins by
+keyboard (they are mouse-only, as Paperback's: the rows are the keyboard's way), a list whose rows share city, month and
+time (the older open faults in `notes/map.md` need them), and a card-2 page with the calendar or the form removed. The
+first two published walks' pin click landed on `Get directions` (a selector fault in the walk, since fixed; the pin was
+walked on the third), which opened Google Maps on a sample gig from the headless browser each time.
+
+### For the user (section 9)
+
+Decided without asking; each can be reopened.
+
+1. **The desktop content takes the flow seat**, 3 px under the frame's absolutely placed grid; the block is still 900.
+2. **The 768 foot padding is 71**, not the node's 72.37: the frame clips its content at 860.
+3. **The map card's venue box is 30 at 1440**, not the node's 29 (the export's rows).
+4. **At 768 the rings are circles** on the frame's heights and the pins stand at the 1440 shares (your call), so the pins
+   are not the 768 frame's own.
+5. **The route runs from the featured pin toward the home pin**, at the frame's length; the frame's is one fixed line at 62°.
+6. **The seeded page draws no `↗`** after a venue (your call: only a gig with a link), where the frame draws four.
+7. **The tag's dot is drawn** in the fallback glyph's cell, so the tag is about 3 px wider than the node; the pills' arrow
+   is drawn in Space Mono's advance.
+8. **`Venue link` with no link is drawn and links nowhere** (a span), as Paperback's.
+9. **A sold-out or past gig still reads `In transit`**; the tree reads neither.
+10. **The pins are mouse-only**; the venue rows are the keyboard's way to the same gigs.
+11. **After a keyboard pick the focus stays at that place in the list**, on the venue that took the row. Paperback's map
+    still drops it.
+12. **The pills' ring is cream**, every other ring in the section navy.
+13. **The two seeded venues cut at 768** stay cut, as the frame's, `The Deaf Institute` one glyph earlier than the frame's
+    (the status tag takes its words' width, 2.5 px more than the import's box); the venue's cap stays 18.
+14. **A stat value is fitted to its tile by its widest word**, down from the frame's size and never up, and wraps between
+    words to a second line (the three tiles grow together); its cap is 12. Twelve `W`s set at 6 px at 768: no floor is set
+    in the tree.
+15. **Caps by arithmetic** for the rows two fields share (tag 15 beside the kicker's seed, the place labels 22 each, the
+    pills 11 and 15, `updated` 38); a kicker and a tag both at their caps wrap the head row.
+16. **With no gigs** the venue place, the pills, the list and the pins go; the status line, `Updated 2m ago` and
+    `Expand view` (linking nowhere) stay.
+17. **`#808080` is a named literal** (`MC2_MAP_RULE`): no scheme holds it.
+18. **The 8 to 12 px Space Mono** (the labels, the month, the foot line) is taken as drawn (open question 9).
+19. **Past 1440** the band is full-bleed and the 1440 stage centred.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -2117,3 +2334,9 @@ Decided without asking; each can be reopened.
   the seats; the line's 20, the tabs' 24, the date label's 7 and the heading's 41; the wrapping head row and labels; the unclamped
   seeded line; the cream ring on the tabs and arrows; a blocked row's dimmed content; a wide mark running into the gap; the empty states; one amount size; the small
   type as drawn; the tabs' defaults naming Paperback's table.
+- **Section 9, the map** (*For the user (section 9)*): the flow seat 3 px under the frame's grid; the 768 foot's 71; the
+  venue box's 30; circles and the 1440 pin shares at 768; the route toward home; no `↗` on the seeded page; the drawn dot
+  and arrows; `Venue link` drawn with no link; `In transit` on a sold-out or past gig; mouse-only pins; the focus kept in
+  the list after a keyboard pick (Paperback's still drops it); the pills' cream ring; the venues cut at 768; the fitted
+  stat values and their 12; the caps by arithmetic and the wrapping head row; the empty state; the `#808080` literal; the small type as drawn;
+  the 1440 stage past 1440.

@@ -345,7 +345,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
-const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar'])
+const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -2127,8 +2127,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Layout 2's bio head (plans/midcentury/layout-2.md, section 2) wraps in the head cell and is fitted the same way, and its media head
   // (section 3) in its column, and its repertoire head (section 5) across the block, and its gallery head (section 6) in the side
   // column less the room the seed label takes, and its pricing head (section 7) in the head's column, and its calendar head (section 8)
-  // in the frame's box beside the two labels.
-  if (T.name === 'Midcentury' && (((cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) || ((cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar') && d === 1))) {
+  // in the frame's box beside the two labels, and its map head (section 9) in the travel card.
+  if (T.name === 'Midcentury' && (((cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) || ((cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map') && d === 1))) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
   }
   if (T.name === 'Midcentury' && cat === 'media' && d === 0) {
@@ -2806,12 +2806,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapKicker = cv('kicker', map2Seed(T.name, d, 'kicker', MAP_KICKER_2))
   vm.mapListLabel = cv('listLabel', map2Seed(T.name, d, 'listLabel', MAP_LIST_LABEL))
   // Paperback's layout-2 travel card tag, `Confirmed` (section call 9 (3)): uncased, '' (not drawn) when emptied.
-  vm.mapChip = cat === 'map' && d === 1 && T.name === 'Paperback' ? cv('chipLabel', map2Seed(T.name, d, 'chipLabel', '')) : ''
+  // Midcentury's layout 2 reads the same two keys and the cue (plans/midcentury/layout-2.md, section 9).
+  vm.mapChip = cat === 'map' && d === 1 && (T.name === 'Paperback' || T.name === 'Midcentury') ? cv('chipLabel', map2Seed(T.name, d, 'chipLabel', '')) : ''
   // The gig its map card rests on while the visitor has picked none (`mapCueOf`: the third on Paperback's layout 2 while the list is the
   // sample, else 0, the seam's page-first), an index into `vm.gigs`.
   vm.mapCue = cat === 'map' ? Math.max(0, Math.min(mapCueOf(c, T.name, d), vm.gigs.length - 1)) : 0
   // …and its foot line, `UK · 5 pins · 120 mi radius` (`mapFootOf`).
-  vm.mapFoot = cat === 'map' && d === 1 && T.name === 'Paperback' ? mapFootOf(c, vm.gigs.length) : ''
+  vm.mapFoot = cat === 'map' && d === 1 && (T.name === 'Paperback' || T.name === 'Midcentury') ? mapFootOf(c, vm.gigs.length) : ''
   // JP-095 (b) · JP-096 — the rest of layout 2's travel card, uncased: the two
   // locations' labels and captions and the stat row's labels, each dropped
   // when emptied, and the two pills, which read their seed again
@@ -2848,6 +2849,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapMarker = mapPlaceLabel(c, 16)
   vm.mapTravelTime = cv('travelTime', MAP_TRAVEL_TIME)
   vm.mapFee = cv('fee', MAP_FEE)
+  // Midcentury's layout-2 stat tiles (plans/midcentury/layout-2.md, section 9): each value's widest word in League Spartan ems, tracked as the tree sets
+  // it, so the tree sets a long word smaller instead of breaking inside it (the 768 tile holds about six capitals at the frame's 19).
+  if (cat === 'map' && d === 1 && T.name === 'Midcentury') {
+    const wordEms = (v) => +Math.max(0, ...String(v ?? '').split(/\s+/).filter(Boolean).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
+    vm.mapStatEms = { radius: wordEms(vm.mapRadius), travelTime: wordEms(vm.mapTravelTime), fee: wordEms(vm.mapFee) }
+  }
   // Layout 3's map panel copy — the frame's own, seeded and emptiable (QA,
   // 2026-09-15). The ring labels run inner ring first.
   vm.mapStatus = cv('status', MAP_STATUS)

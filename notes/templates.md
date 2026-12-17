@@ -1775,3 +1775,29 @@ The section's record is `notes/calendar.md`, *Midcentury · layout 2*. What the 
   1 high at 1440, each a `top` on the ink.
 - **Published keyboard walks**: a clipped screenshot between Tab presses drops the focus at 768 in the popup (Paperback's too).
   Read the order with no pictures, and picture rings by viewport (`captureBeyondViewport: false`).
+
+### Midcentury · layout 2 · The map (section 9, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+`MidcenturyMap2` / `MC2_MAP`, dispatched from `EventsMap`'s layout-2 seam, which now runs for Paperback or Midcentury with one
+`g`. The section's record is `notes/map.md`, *Midcentury · layout 2*. What the later sections inherit from it:
+
+- **The gates of a section built on Paperback's keys, for the map**: the seam's `if (s.paperback || s.midcentury)`, the seed
+  table behind `map2Seed` (`MAP2_SEEDS`), `mapHeadingSeed`, `mapCueOf`, `fieldSeed`'s arm, `vm.mapChip` and `vm.mapFoot`, and
+  `limits.mjs`'s `rowsAt`. Some are spelled `d === 1 && T.name === 'Paperback'`, the other way round: grep both orders.
+- **A raster the frame holds may be only a drawing**: scan its pixels before shipping it. The map's was a grid and two roads
+  in one colour, and is an inline SVG.
+- **An absolutely placed block takes the flow seat**, and the ink check shifts the export by the difference (3 px here).
+- **A control that removes itself from the list it stands in drops the focus**: a pressable whose act unmounts it hands the
+  focus on from its own `onKeyDown`, on the next frame (`requestAnimationFrame`, no effect, no ref). Walk Enter and Space on
+  every pressable and read `document.activeElement` after each.
+- **`--hvRing` is per ground**: the root's navy does not read on a navy card, so a control standing on one sets its own.
+  `MidcenturyPill2` takes `ring` for the class and the caller's `style` for the colour; callers that pass neither are unchanged.
+- **Read a zoom or any transition after it has ended**: a transform read 150 ms after the click is mid-flight.
+- **`cursor` inherits**, so a walk that finds the map's pins by computed `cursor: pointer` also finds a link's arrow: select by
+  the element's own inline style.
+- **A row two fields share is capped by arithmetic in a monospaced face**, then measured at the cap and one past it, both
+  fields at once.
+- **Render every field past its final cap at once, on the final tree, and look at the picture**: the probe's samples carried
+  no space, so a two-line stat value passed `--check` while a real word broke inside itself (`KESTRE / L`). A display value in
+  a narrow tile is fitted by its widest word (a vm key in ems, `min(frame size, tile ÷ ems)` in the tree) and takes
+  `limits.mjs`'s `FLOOR_AT` floor.

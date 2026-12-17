@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -3889,18 +3889,22 @@ const mc2Dev = (s) => (s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop')
 // The frames' button (208:22894 outlined, 208:22905 filled): a square box, the label in Space Mono tracked -3 % and a typed `→` after it
 // (Space Mono's own glyph, as the frame sets it; a span of its own, so the label's node prints the field's copy alone). `P` is the
 // width's box (`MC2_HERO[dev].pill` or `.cta`). Outlined: a 1 px `line`, `ink` type. Filled: `bg`. A link only live (`BookPill`'s rule).
-function MidcenturyPill2({ s, label, to, ext, u, P, bg, line, ink, style }) {
+// `drawn` (the map's, section 9) draws the arrow in the face's own advance instead of typing it: the served Space Mono holds no `→`,
+// and its fallback sets 1 em where the frame's box is the face's 0.582.
+function MidcenturyPill2({ s, label, to, ext, u, P, bg, line, ink, style, drawn, ring }) {
   // `ext` is an outbound address instead of `to`'s in-page anchor (`extLink`: live alone, a new tab); with neither it links nowhere.
   const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
   const Tag = link ? 'a' : 'span'
   return (
-    <Tag {...link} style={{
+    <Tag {...link} className={ring && link ? 'hv-focus' : undefined} style={{
       ...row(u(P.gap), { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
       background: bg, border: line ? `1px solid ${line}` : undefined, color: ink, cursor: 'pointer', textDecoration: 'none',
       fontFamily: s.label, fontWeight: 400, fontSize: u(P.size), letterSpacing: '-0.03em', lineHeight: 'normal', whiteSpace: 'nowrap', ...style,
     }}>
       {!!label && <span style={{ minWidth: 0 }}>{label}</span>}
-      <span aria-hidden style={{ flex: 'none' }}>→</span>
+      {drawn ? (
+        <span aria-hidden style={{ flex: 'none', width: '0.582em', display: 'flex', justifyContent: 'center' }}><McArrow stroke={ink} sw={2.6} style={{ width: '0.6em', height: '0.45em' }} /></span>
+      ) : <span aria-hidden style={{ flex: 'none' }}>→</span>}
     </Tag>
   )
 }
@@ -33223,6 +33227,423 @@ function PaperbackMap2({ s, g }) {
   )
 }
 
+// Midcentury's layout-2 map (plans/midcentury/layout-2.md, section 9; 208:23513 · 208:4042 · 208:7003): a pale blue band (Scheme 7), two
+// columns on a 24 gap at 1440 (659 each) and 768 (328.96 and the rest), one at 390. Left, the navy travel card over the list of the page's
+// other gigs; right, the cream map card. The numbers are the frames' own at all three widths, in px of the frame (`u`), each text a
+// [size, line box, seat] triple. The desktop content grid is absolute in its frame, 3.02 above where the flow puts it: the flow seat is
+// taken. The 768 frame clips (its left column sums 716.63, 0.64 past the map card): the whole boxes are kept and the difference comes
+// off the foot.
+const MC2_MAP = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, left: 659, colGap: 24, stack: 16, cardMin: 708,
+    card: {
+      pad: 26, foot: 25.19, gap: 14, trio: 16, trioGap: 12, kick: [14, 17, 0], chip: [13, 14, 0], chipPad: [6, 12],
+      h2: [34, 33, 0], hw: 607,
+      loc: { label: [11, 13, 1], vgap: 6, value: [22, 22, 0], gap: 0, thirds: true, dash: [2, 4, 2], dashMin: 40 },
+      stat: { pad: 12, gap: 10, label: [11, 13, 1], vgap: 4, value: [24, 24, 1] },
+      pills: { h: 46, pad: 20, gap: 10, size: 15, between: 10 },
+    },
+    list: {
+      gap: 6, label: [12, 14, 1], labelPad: 3.38, minH: 82.06, rule: 1, tile: 64, month: [11, 13, 1.5], tileGap: 6, day: [22, 22, 0.5], rowGap: 16,
+      venue: [24, 25, 2], textGap: 6, meta: [12, 14, 1.5], pill: [13, 14, 1], pillPad: [6, 12], pillW: 0,
+    },
+    pager: { h: 46, gap: 10, size: 15 },
+    map: {
+      // the title's box is 30, not the node's 29: the art stands 110 under the card's top in the export, and 550 tall
+      pad: 22, foot: 22, gap: 12, head: [12, 14, 2], title: [30, 30, 0], titleGap: 6, place: [12, 14, 1], w: 615, h: 550.02, line: [12, 14, 0], expand: 12,
+      zoom: { d: 34, gap: 6, right: 14, bottom: 14, glyph: 12 },
+    },
+    art: { k: 1, grid: [-8.5, -43.5], rings: [664, 433, 224], dash: [4, 2], blob: [246, -49.19, -66, [113, 133, 98, 148]], pin: 18, pinR: 8, c: 7.5, home: 9, route: [3, 135, 6, 3] },
+  },
+  tablet: {
+    fw: 768, top: 72.37, foot: 71, padX: 24.44, left: 328.96, colGap: 15.04, stack: 12.97, cardMin: 0,
+    card: {
+      pad: 21.05, foot: 19.6, gap: 11.28, trio: 14.29, trioGap: 9.68, kick: [11, 14, 0], chip: [11, 12, 0], chipPad: [4.89, 9.68],
+      h2: [27, 26.32, 0], hw: 286.86,
+      loc: { label: [9, 11, 0], vgap: 5.64, value: [13, 13, 1], gap: 8.08, thirds: false, dash: [1.88, 3.76, 1.88], dashMin: 40 },
+      stat: { pad: 9.68, gap: 8.08, label: [9, 11, 0], vgap: 3.76, value: [19, 19, 0] },
+      pills: { h: 37.6, pad: 16.17, gap: 8.08, size: 12, between: 8.08 },
+    },
+    list: {
+      gap: 5.64, label: [10, 12, 1], labelPad: 3.2, minH: 102.45, rule: 0.94, tile: 51.69, month: [8, 11, 1], tileGap: 5.64, day: [18, 18, 0], rowGap: 12.97,
+      venue: [19, 20.68, 1], textGap: 5.64, meta: [10, 12, 1], pill: [11, 12, 0], pillPad: [4.89, 9.68], pillW: 0,
+    },
+    pager: { h: 39.22, gap: 8.43, size: 13 },
+    map: {
+      pad: 17.76, foot: 17.32, gap: 9.68, head: [10, 12, 1], title: [24, 23, -1], titleGap: 5.64, place: [10, 12, 1], w: 339.44, h: 587.44, line: [10, 12, 0], expand: 9,
+      zoom: { d: 27.26, gap: 4.89, right: 11.45, bottom: 11.3, glyph: 10 },
+    },
+    // the frame's rings are squashed (753.74 x 707.74 and so on) and its pins shifted with them: circles on the frame's heights and the
+    // pins at the 1440 shares (user call, 2026-12-17)
+    art: { k: 0.93, grid: [16.5, -33.7], rings: [707.74, 461.49, 238.73], dash: [3.76, 1.88], blob: [117.49, -23.44, -70.27, [54, 60, 48, 70]], pin: 15.04, pinR: 7.52, c: 10.36, home: 7.29, route: [2.82, 64.85, 5.64, 2.82] },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 57.52, padX: 24, left: 0, colGap: 19.6, stack: 11.2, cardMin: 0,
+    card: {
+      pad: 18.2, foot: 17.19, gap: 9.8, trio: 12.8, trioGap: 8.4, kick: [10, 13, 0], chip: [10, 12, 1], chipPad: [4.2, 8.4],
+      h2: [24, 23, 0], hw: 305.6,
+      loc: { label: [9, 11, 1], vgap: 6, value: [12, 12, 1], gap: 7, thirds: false, dash: [2, 4, 2], dashMin: 40 },
+      stat: { pad: 8.4, gap: 7, label: [9, 11, 1], vgap: 4, value: [17, 17, 1] },
+      pills: { h: 38, pad: 14, gap: 7, size: 12, between: 7 },
+    },
+    list: {
+      // the status tag's box is wider than its words (77.92): a minimum
+      gap: 6, label: [10, 12, 1], labelPad: 2.8, minH: 62.59, rule: 1, tile: 44.8, month: [9, 11, 1], tileGap: 6, day: [15, 15, 0], rowGap: 11.2,
+      venue: [16, 18, 3], textGap: 6, meta: [10, 12, 1], pill: [10, 12, 1], pillPad: [4.2, 8.4], pillW: 77.92,
+    },
+    pager: { h: 32.19, gap: 7, size: 11 },
+    map: {
+      pad: 15.4, foot: 14.52, gap: 8.4, head: [10, 12, 1], title: [21, 20, 0], titleGap: 6, place: [10, 12, 1], w: 311.2, h: 501.3, line: [10, 12, 1], expand: 10,
+      zoom: { d: 28, gap: 4.2, right: 9.78, bottom: 9.78, glyph: 11 },
+    },
+    art: { k: 0.7, grid: [-16.7, 26.7], rings: [606, 395, 205], dash: [4, 2], blob: [124.47, -24.91, -60.14, [60, 67, 48, 75]], pin: 13, pinR: 6, c: 8.75, home: 6.3, route: [3, 68, 6, 3] },
+  },
+}
+// The gig pins' seats, as shares of the map's box (the 1440 and 390 frames'; a pin's centre is `c` under its share), in the order of the
+// page's gigs, and the rings' centre. The home pin stands `home` over that centre.
+const MC2_MAP_PINS = [[0.4, 0.44], [0.52, 0.47], [0.3, 0.19], [0.58, 0.59], [0.66, 0.37]]
+const MC2_MAP_AT = [0.46, 0.54]
+// `color/neutral/500`, the list rows' foot rule (208:23580 and its siblings): no scheme holds it (user call, 2026-12-17: as drawn).
+const MC2_MAP_RULE = '#808080'
+
+function MidcenturyMap2({ s, g }) {
+  const { pages, pg, feat, gig, rowsOf, onPick, zoom, setZoom, setPage, stats, dir, win, first, shown } = g
+  const dev = mc2Dev(s)
+  const P = MC2_MAP[dev]
+  const C = P.card
+  const L = P.list
+  const M = P.map
+  const A = P.art
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const white = O[5].tx
+  const clay = O[4].bg
+  const cream = O[3].tx
+  const sand = O[1].bg
+  const blue = O[7].bg
+  const mob = dev === 'mobile'
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const mono = (t, extra) => ({ margin: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '-0.03em', ...extra })
+  const disp = (t, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 700, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+  // The frames type a `●` the served Space Mono lacks: its fallback sets a 0.85em disc and the word 1.46em on (the 1440 export), drawn.
+  const dot = (
+    <span aria-hidden style={{ flex: 'none', width: '1.46em', display: 'flex', alignItems: 'center' }}>
+      <span style={{ width: '0.85em', height: '0.85em', borderRadius: '50%', background: 'currentColor' }} />
+    </span>
+  )
+  const tag = (child, bg, fg, t, [py, px], extra) => (
+    <span style={{
+      ...mono(t), ...row('0px', { flex: 'none' }), boxSizing: 'border-box', padding: `${u(py)} ${u(px)}`, background: bg, color: fg,
+      maxWidth: '100%', overflowWrap: 'anywhere', ...extra,
+    }}>{child}</span>
+  )
+
+  // The travel card: the eyebrow's three shapes and line with the clay tag opposite, the heading (fitted to its widest word), the home
+  // town and the featured gig's city either side of a dashed rule, the three stat tiles and the two buttons. `Max travel` is the radius
+  // the page's other layouts print (`vm.mapRadius`).
+  const head = (!!s.mapKicker || !!s.mapChip) && (
+    <div style={row(u(C.trioGap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(C.gap / 2), minHeight: u(C.chip[1] + 2 * C.chipPad[0]) })}>
+      {!!s.mapKicker ? (
+        <div style={row(u(C.trioGap), { minWidth: 0 })}>
+          <McTrio quarter={clay} arch={O[6].bg} circle={rust} style={{ width: u((C.trio * 52.75) / 16), height: u(C.trio) }} />
+          <span style={mono(C.kick, { minWidth: 0, color: clay, overflowWrap: 'anywhere', ...seat(C.kick) })}>{s.mapKicker}</span>
+        </div>
+      ) : <span />}
+      {!!s.mapChip && tag(<>{dot}<span style={{ minWidth: 0, ...seat(C.chip) }}>{s.mapChip}</span></>, clay, navy, C.chip, C.chipPad, { marginLeft: 'auto' })}
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      ...disp(C.h2, { color: cream, overflowWrap: 'anywhere', ...seat(C.h2) }),
+      fontSize: s.titleWordEms ? `min(${u(C.h2[0])}, calc(${u(C.hw)} / ${s.titleWordEms}))` : u(C.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const Lc = C.loc
+  const place = (lab, value, end) => (
+    <div style={col(u(Lc.vgap), { minWidth: 0, alignItems: end ? 'flex-end' : 'flex-start', textAlign: end ? 'right' : 'left' })}>
+      {!!lab && <span style={mono(Lc.label, { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere', ...seat(Lc.label) })}>{lab}</span>}
+      {!!value && <span style={disp(Lc.value, { maxWidth: '100%', overflowWrap: 'anywhere', ...seat(Lc.value) })}>{value}</span>}
+    </div>
+  )
+  const [dk, dOn, dOff] = Lc.dash
+  // At 1440 the three are the frame's thirds, a longer place taking its words' width; narrow, the places hug and the rule takes the rest.
+  const side = Lc.thirds ? 'minmax(33.333%, auto)' : 'minmax(0, auto)'
+  const places = (
+    <div style={{ display: 'grid', gridTemplateColumns: `${side} minmax(${u(Lc.dashMin)}, 1fr) ${side}`, columnGap: u(Lc.gap), alignItems: 'end', color: cream }}>
+      {place(s.mapHomeLabel, s.mapHome, false)}
+      <span aria-hidden style={{
+        height: u(dk), opacity: 0.6,
+        background: `repeating-linear-gradient(90deg, ${cream} 0 ${u(dOn)}, transparent ${u(dOn)} ${u(dOn + dOff)})`,
+      }} />
+      {gig ? place(s.mapVenueLabel, gig.city, true) : <span aria-hidden />}
+    </div>
+  )
+  const St = C.stat
+  const TILE = { radius: [rust, white], travelTime: [clay, navy], fee: [blue, O[7].tx] }
+  // A value's widest word is fitted to the tile (`vm.mapStatEms`, 6 % over the table for the small sizes), never over the frame's size: at 768 the tile
+  // holds about six capitals, and a longer word would break inside itself.
+  const tileW = ((P.left || P.fw - 2 * P.padX) - 2 * C.pad - (stats.length - 1) * St.gap) / (stats.length || 1) - 2 * St.pad
+  const statFit = (k) => { const e = s.mapStatEms?.[k]; return e ? { fontSize: `min(${u(St.value[0])}, ${u(tileW / (e * 1.06))})` } : null }
+  const statRow = stats.length > 0 && (
+    <div style={{ display: 'grid', columnGap: u(St.gap), gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
+      {stats.map((x) => (
+        <div key={x.k} style={col(u(St.vgap), { boxSizing: 'border-box', padding: u(St.pad), background: TILE[x.k][0], color: TILE[x.k][1], minWidth: 0 })}>
+          {!!x.l && <span style={mono(St.label, { opacity: 0.8, maxWidth: '100%', overflowWrap: 'anywhere', ...seat(St.label) })}>{x.l}</span>}
+          <span style={disp(St.value, { maxWidth: '100%', overflowWrap: 'anywhere', ...seat(St.value), ...statFit(x.k) })}>{x.v}</span>
+        </div>
+      ))}
+    </div>
+  )
+  const Pl = C.pills
+  const pillWrap = { whiteSpace: 'normal', overflowWrap: 'anywhere', maxWidth: '100%' }
+  // Live, a pill that links takes the `.hv-focus` ring in cream: the root's navy would not read on the navy card.
+  const pillRing = s.live ? { ...pillWrap, '--hvRing': cream } : pillWrap
+  const pills = !!gig && (
+    <div style={row(u(Pl.between), { alignItems: 'flex-start', flexWrap: 'wrap', rowGap: u(Pl.between) })}>
+      <MidcenturyPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl} bg={rust} ink={white} drawn ring style={pillRing} />
+      <MidcenturyPill2 s={s} label={s.mapRouteCta} ext={gig.directions} u={u} P={{ ...Pl, h: Pl.h + 2 }} line={clay} ink={cream} drawn ring style={pillRing} />
+    </div>
+  )
+  const travel = (
+    <div style={col(u(C.gap), { alignItems: 'stretch', boxSizing: 'border-box', padding: `${u(C.pad)} ${u(C.pad)} ${u(C.foot)}`, background: navy, color: cream })}>
+      {head}{h2}{places}{statRow}{pills}
+    </div>
+  )
+
+  // The list: the page's other gigs, each on a grey foot rule (inside the row's box, its content centred above it), the date tiles a
+  // rust square and a navy disc in turn. A row features its gig (the seam's `onPick`, live); the venue is the keyboard's way to it, a
+  // pressable beside the tickets arrow (a link, drawn only for a gig with a tickets link: user call), never round it.
+  const row1 = ({ gg, i }, j) => {
+    const tix = extLink(s, gg.url)
+    const Tix = tix ? 'a' : 'span'
+    // A picked gig leaves the list for the map card and the one it replaces takes a row, so the pressed venue unmounts: by keyboard, the
+    // focus is handed to the venue now at that place in the list (the list keeps its length), or the next Tab would start from the page's top.
+    const pick = s.live ? {
+      ...pressable(`Show ${gg.venue || 'this gig'} on the map`, onPick(i)),
+      onKeyDown: (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        e.preventDefault()
+        const rowEl = e.currentTarget.parentElement.parentElement.parentElement, box = rowEl.parentElement, at = [...box.children].indexOf(rowEl)
+        onPick(i)()
+        requestAnimationFrame(() => box.children[Math.min(at, box.children.length - 1)]?.querySelector('[role="button"]')?.focus())
+      },
+    } : null
+    return (
+      <div key={i} onClick={onPick(i)} style={row(u(L.rowGap), {
+        boxSizing: 'border-box', minHeight: u(L.minH), padding: `${u(4)} 0 ${u(4 + L.rule)}`, boxShadow: `inset 0 ${u(-L.rule)} 0 ${MC2_MAP_RULE}`,
+        cursor: s.live ? 'pointer' : undefined,
+      })}>
+        <span style={col(u(L.tileGap), {
+          flex: 'none', boxSizing: 'border-box', width: u(L.tile), height: u(L.tile), justifyContent: 'center', alignItems: 'center', textAlign: 'center',
+          borderRadius: j % 2 ? '50%' : undefined, background: j % 2 ? navy : rust, color: cream, overflow: 'hidden',
+        })}>
+          {!!gg.month && <span style={mono(L.month, { textTransform: 'uppercase', whiteSpace: 'nowrap', ...seat(L.month) })}>{gg.month}</span>}
+          {!!gg.day && <span style={disp(L.day, { whiteSpace: 'nowrap', ...seat(L.day) })}>{gg.day}</span>}
+        </span>
+        <span style={col(u(L.textGap), { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
+          <span style={row('0.5em', { minWidth: 0, maxWidth: '100%' })}>
+            <span {...pick} style={disp(L.venue, { minWidth: 0, height: u(L.venue[1]), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' })}>
+              <span style={seat(L.venue)}>{gg.venue}</span>
+            </span>
+            {!!gg.url && (
+              <Tix {...tix} className={tix ? 'hv-focus' : undefined} aria-label={tix ? `Tickets: ${gg.venue}` : undefined} aria-hidden={tix ? undefined : true}
+                   style={{ display: 'inline-flex', flex: 'none', fontSize: u(L.venue[0]), color: navy }}>
+                <McArrowNE bold stroke={navy} style={{ width: '0.56em', height: '0.56em' }} />
+              </Tix>
+            )}
+          </span>
+          {!!gg.line && <span style={mono(L.meta, { opacity: 0.8, overflowWrap: 'anywhere', ...seat(L.meta) })}>{gg.line}</span>}
+        </span>
+        {!!s.mapStatus && tag(<span style={{ minWidth: 0, ...seat(L.pill) }}>{s.mapStatus}</span>, navy, cream, L.pill, L.pillPad, { maxWidth: '40%', minWidth: L.pillW ? u(L.pillW) : undefined })}
+      </div>
+    )
+  }
+  const listOf = (p) => {
+    const rows = rowsOf(p)
+    return rows.length > 0 && (
+      <div style={col(u(L.gap), { alignItems: 'stretch' })}>
+        {!!s.mapListLabel && (
+          <span style={mono(L.label, { alignSelf: 'flex-start', maxWidth: '100%', opacity: 0.8, paddingBottom: u(L.labelPad), overflowWrap: 'anywhere' })}>
+            <span style={seat(L.label)}>{`${s.mapListLabel} · ${rows.length}`}</span>
+          </span>
+        )}
+        {rows.map(row1)}
+      </div>
+    )
+  }
+  // Live and past one page, the published pager holds the tallest page (JP-172, `heldPages`).
+  const list = s.live && pages > 1 ? heldPages(pages, pg, listOf) : listOf(pg)
+
+  // The pager, the repertoire's dress (section 5): every square a seventh of the row less its gaps, the arrows navy with a cream line
+  // arrow, the current page rust with white type, the rest a 1 px navy outline. The frame draws none (its five gigs are one page).
+  const G = P.pager
+  const onPage = s.live ? (n) => setPage(Number(n) - 1) : undefined
+  const onStep = s.live ? (d) => setPage(Math.max(0, Math.min(pages - 1, pg + d))) : undefined
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: win.labels, active: win.at, onPage, onStep, label: 'Gig pages' })
+  const square = (key, child, bg, fg, line, keys) => (
+    <span key={key} {...keys} style={{
+      ...mono([G.size, G.size]), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`, minWidth: 0,
+      boxSizing: 'border-box', height: u(G.h), border: `1px solid ${line}`, background: bg, color: fg, whiteSpace: 'nowrap', cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const arrow = (d) => <McArrow dir={d} stroke={cream} style={{ width: '0.62em', height: '0.443em' }} />
+  const pager = win.labels.length > 0 && (
+    <div {...group} style={row(u(G.gap))}>
+      {square('prev', arrow('left'), navy, cream, navy, stepKeys(-1))}
+      {win.labels.map((p, i) => square(keyOf(p, i), p, i === win.at ? rust : 'transparent', i === win.at ? white : navy, i === win.at ? rust : navy, pageKeys(p, i === win.at)))}
+      {square('next', arrow('right'), navy, cream, navy, stepKeys(1))}
+    </div>
+  )
+
+  // The map (user call: traced art, no raster, no real map): the frame's raster drawn as vectors (a sand ground, the street grid and two
+  // roads crossing at the map's centre, in `grid/line`), the pale blue blob over the top-right corner, then the dashed rings and the navy
+  // disc centred under the home pin, the dashed route from the featured gig's pin toward home, and the pins, the page's gigs at the
+  // frame's seats. Live, `+` / `–` scale the drawing a quarter a step (the seam's `zoom`, -2 … 3) and a pin features its gig. The
+  // drawing reaches 1.6 maps each way from the centre, so it covers the map zoomed out and grown with the column beside it.
+  const W = M.w
+  const H = M.h
+  const E = 1.6
+  const cw = 100 * A.k
+  const ch = 80 * A.k
+  const [ox, oy] = A.grid
+  const lines = []
+  for (let n = Math.floor((-E * W - ox) / cw); ox + n * cw <= E * W; n++) lines.push(`M${(ox + n * cw).toFixed(2)} ${(-E * H).toFixed(2)}V${(E * H).toFixed(2)}`)
+  for (let n = Math.floor((-E * H - oy) / ch); oy + n * ch <= E * H; n++) lines.push(`M${(-E * W).toFixed(2)} ${(oy + n * ch).toFixed(2)}H${(E * W).toFixed(2)}`)
+  const reach = 2 * E * Math.max(W, H)
+  const roads = PB2_ROADS.map((deg) => {
+    const a = (deg * Math.PI) / 180
+    const [x, y] = [Math.cos(a) * reach, Math.sin(a) * reach]
+    return `M${(-x).toFixed(2)} ${(-y).toFixed(2)}L${x.toFixed(2)} ${y.toFixed(2)}`
+  })
+  const layer = { position: 'absolute', inset: 0, transform: `scale(${s.live ? 1.25 ** zoom : 1})`, transformOrigin: '50% 50%', transition: 'transform .25s ease' }
+  // A pin's centre, in frame px from the rings' centre.
+  const pinAt = (i) => [(MC2_MAP_PINS[i][0] - MC2_MAP_AT[0]) * W, (MC2_MAP_PINS[i][1] - MC2_MAP_AT[1]) * H + A.c]
+  const fi = feat - first
+  const from = gig && fi >= 0 && fi < Math.min(shown.length, MC2_MAP_PINS.length) ? pinAt(fi) : null
+  const R = E * Math.max(W, H)
+  // The route runs from under the pin toward the home pin at the frame's length (135 / 64.85 / 68), never past nine tenths of the way.
+  const [rw, rlen, rOn, rOff] = A.route
+  const route = from && (() => {
+    const [px, py] = [from[0] + 0.08 * A.pin, from[1] + 0.55 * A.pin]
+    const [vx, vy] = [-px, -A.home - py]
+    const t = Math.min(rlen / Math.max(1e-6, Math.hypot(vx, vy)), 0.9)
+    return `M${px.toFixed(2)} ${py.toFixed(2)}L${(px + t * vx).toFixed(2)} ${(py + t * vy).toFixed(2)}`
+  })()
+  const pin = (key, [x, y], bg, onClick) => (
+    <span key={key} aria-hidden onClick={onClick} style={{
+      position: 'absolute', left: u(x), top: u(y), width: u(A.pin), height: u(A.pin), boxSizing: 'border-box',
+      transform: 'translate(-50%, -50%) rotate(45deg)', borderRadius: `${u(A.pinR)} ${u(A.pinR)} 0 ${u(A.pinR)}`,
+      background: bg, boxShadow: `inset 0 0 0 ${u(A.dash[0] / 2)} ${sand}`, cursor: onClick ? 'pointer' : undefined,
+    }} />
+  )
+  const [rOut, rMid, rDisc] = A.rings
+  const sw = A.dash[0] / 2
+  const [bs, br, bt, bR] = A.blob
+  const Z = M.zoom
+  const zoomBtn = (key, Mark, step) => (
+    <span key={key} {...(s.live ? pressable(step > 0 ? 'Zoom in' : 'Zoom out', () => setZoom((v) => Math.max(-2, Math.min(3, v + step)))) : null)} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(Z.d), height: u(Z.d), borderRadius: '50%', background: navy,
+      cursor: s.live ? 'pointer' : undefined, userSelect: 'none',
+    }}>
+      <Mark stroke={cream} style={{ width: u(Z.glyph), height: u(Z.glyph) }} />
+    </span>
+  )
+  const art = (
+    <div style={{
+      position: 'relative', flex: mob ? 'none' : '1 0 auto', minHeight: u(H), height: mob ? u(H) : undefined, overflow: 'hidden', background: sand, isolation: 'isolate',
+    }}>
+      <div aria-hidden style={layer}>
+        <svg viewBox={`${-E * W} ${-E * H} ${2 * E * W} ${2 * E * H}`} style={{
+          position: 'absolute', left: '50%', top: '50%', width: u(2 * E * W), height: u(2 * E * H), transform: 'translate(-50%, -50%)',
+        }}>
+          <path d={lines.join('')} stroke={MC_HAIR} strokeWidth={2 * A.k} />
+          <path d={roads.join('')} stroke={MC_HAIR} strokeWidth={8 * A.k} />
+        </svg>
+      </div>
+      <span aria-hidden style={{
+        position: 'absolute', right: u(br), top: u(bt), width: u(bs), height: u(bs), background: blue, opacity: 0.45,
+        borderRadius: bR.map((v) => u(v)).join(' '),
+      }} />
+      <div style={layer}>
+        <div style={{ position: 'absolute', left: `${MC2_MAP_AT[0] * 100}%`, top: `${MC2_MAP_AT[1] * 100}%`, width: 0, height: 0 }}>
+          <svg aria-hidden viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} style={{
+            position: 'absolute', left: u(-R), top: u(-R), width: u(2 * R), height: u(2 * R), overflow: 'visible', pointerEvents: 'none',
+          }}>
+            <circle r={rOut / 2 - sw / 2} fill="none" stroke={navy} strokeWidth={sw} strokeDasharray={A.dash.join(' ')} opacity="0.35" />
+            <circle r={rMid / 2 - sw / 2} fill="none" stroke={navy} strokeWidth={sw} strokeDasharray={A.dash.join(' ')} opacity="0.6" />
+            <circle r={rDisc / 2} fill={navy} opacity="0.9" />
+            {route && <path d={route} stroke={rust} strokeWidth={rw} strokeDasharray={`${rOn} ${rOff}`} fill="none" />}
+          </svg>
+          {pin('home', [0, -A.home], navy)}
+          {shown.slice(0, MC2_MAP_PINS.length).map((gg, i) => pin(i, pinAt(i), rust, onPick(first + i)))}
+        </div>
+      </div>
+      <div style={col(u(Z.gap), { position: 'absolute', right: u(Z.right), bottom: u(Z.bottom) })}>
+        {zoomBtn('in', McPlus, 1)}{zoomBtn('out', McMinus, -1)}
+      </div>
+    </div>
+  )
+  const Dir = dir ? 'a' : 'span'
+  const mapCard = (
+    <div style={col(u(M.gap), {
+      alignItems: 'stretch', boxSizing: 'border-box', minWidth: 0, minHeight: P.cardMin ? u(P.cardMin) : undefined,
+      padding: `${u(M.pad)} ${u(M.pad)} ${u(M.foot)}`, background: O[2].bg, color: navy,
+    })}>
+      {(!!s.mapStatus || !!s.mapUpdated) && (
+        <div style={row(u(M.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(4), ...mono(M.head) })}>
+          {!!s.mapStatus ? (
+            <span style={row('0px', { minWidth: 0, color: O[1].text3 })}>{dot}<span style={{ minWidth: 0, overflowWrap: 'anywhere', ...seat(M.head) }}>{s.mapStatus}</span></span>
+          ) : <span />}
+          {!!s.mapUpdated && <span style={{ opacity: 0.7, minWidth: 0, marginLeft: 'auto', textAlign: 'right', overflowWrap: 'anywhere', ...seat(M.head) }}>{s.mapUpdated}</span>}
+        </div>
+      )}
+      <div style={col(u(M.titleGap), { minWidth: 0 })}>
+        {gig ? (
+          <>
+            {!!gig.venue && <h3 style={disp(M.title, { overflowWrap: 'anywhere', ...seat(M.title) })}>{gig.venue}</h3>}
+            {!!gig.city && <span style={mono(M.place, { opacity: 0.8, overflowWrap: 'anywhere', ...seat(M.place) })}>{gig.city}</span>}
+          </>
+        ) : <span style={disp(M.title)}>No dates yet.</span>}
+      </div>
+      {art}
+      {(!!s.mapFoot || !!s.mapExpand) && (
+        <div style={row(u(M.gap), { justifyContent: 'space-between', ...mono(M.line) })}>
+          <span style={{ minWidth: 0, overflowWrap: 'anywhere', ...seat(M.line) }}>{s.mapFoot}</span>
+          {!!s.mapExpand && (
+            <Dir {...dir} className={dir ? 'hv-focus' : undefined} style={row('0.62em', {
+              flex: 'none', maxWidth: '60%', fontSize: u(M.expand), color: navy, textDecoration: 'none', cursor: dir ? 'pointer' : undefined,
+            })}>
+              <span style={{ minWidth: 0, overflowWrap: 'anywhere', ...seat(M.line) }}>{s.mapExpand}</span>
+              <McArrowNE stroke={navy} style={{ width: '0.55em', height: '0.55em', position: 'relative', top: '-0.17em' }} />
+            </Dir>
+          )}
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <div style={{
+      position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', color: navy, ...WRAP_LONG,
+      ...(s.live && { '--hvRing': navy }),
+    }}>
+      <div style={{
+        boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(mob
+          ? col(u(P.colGap), { alignItems: 'stretch' })
+          : { display: 'grid', gridTemplateColumns: `${u(P.left)} minmax(0, 1fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }),
+      }}>
+        <div style={col(u(P.stack), { alignItems: 'stretch', minWidth: 0 })}>
+          {travel}{list}{pager}
+        </div>
+        {mapCard}
+      </div>
+    </div>
+  )
+}
+
 function EventsMap({ s }) {
   // The page of gigs, and the gig the visitor has picked out on the map. Both
   // are inert on the editor canvas, where the section is a picture of a website
@@ -34132,7 +34553,9 @@ function EventsMap({ s }) {
     // zoom. It features the gig the visitor picked on the page, else the resting cue (`vm.mapCue`, section call 9 (2): the sample's third)
     // while that is on the page, else the page's first: the seam's `feat` with one more step, worked out here so every other template's
     // is untouched. `rowsOf(p)` is page p's list less its featured gig, for the held pager.
-    if (s.paperback) {
+    // Midcentury's layout-2 map (208:23513 · 208:4042 · 208:7003; plans/midcentury/layout-2.md, section 9) takes the same seam and the
+    // same resting cue, in a block of its own (MidcenturyMap2).
+    if (s.paperback || s.midcentury) {
       const featOf = (p) => {
         const lo = p * perPage
         const hi = Math.min(s.gigs.length, lo + perPage)
@@ -34144,12 +34567,11 @@ function EventsMap({ s }) {
       }
       const pf = featOf(pg)
       const gig = s.gigs[pf]
-      return (
-        <PaperbackMap2 s={s} g={{
-          pages, pg, first, shown, feat: pf, gig, rowsOf, onPick, zoom, setZoom, setPage, stats,
-          dir: gig ? extLink(s, gig.directions) : null, win: pageWindow(pages, pg, true),
-        }} />
-      )
+      const g2 = {
+        pages, pg, first, shown, feat: pf, gig, rowsOf, onPick, zoom, setZoom, setPage, stats,
+        dir: gig ? extLink(s, gig.directions) : null, win: pageWindow(pages, pg, true),
+      }
+      return s.midcentury ? <MidcenturyMap2 s={s} g={g2} /> : <PaperbackMap2 s={s} g={g2} />
     }
 
     // Lime (964:64594 1440 × 867, 986:11862 768 × 823, 986:11881 390 × 1286)
