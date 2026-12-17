@@ -20495,6 +20495,198 @@ function PaperbackRepertoire2({ s, g }) {
   )
 }
 
+// Midcentury · layout 2 · the repertoire (plans/midcentury/layout-2.md, section 5; 208:23207 · 208:3739 · 208:6745: 1440 x 903, 768 x
+// 860, 390 x 654). An own tree on `s.v1 && s.midcentury`, dispatched inside layout 2's seam beside Paperback's and handed the same `g`,
+// so the search, the chips, the pager, their keyboard and rings and the hidden status line are the seam's. Cream (Scheme 2), every ink
+// navy: the heading (the frame's `Repertoire`, REPERTOIRE2_MIDCENTURY, fitted to its widest word), square chips (`All` first and lit
+// rust at rest, the rest a 1 px navy outline: user call, the frame draws three with `Wedding` lit), an underlined search (a drawn `⌕`,
+// the hint the placeholder at the global .45: user call, the frame states 80 %) at the right, under the chips at 390; a ruled table of
+// two columns of five down each column at every width, each cell a small number, the title in League Spartan over the artist; and a
+// pager of seven equal cells (navy arrows, the current page rust). No count is printed (user call): the heading holds still under a
+// chip or a search.
+//
+// The table stands in a negative margin with its cells padded by the same (40 / 33.73 / 28), so its rules run 9 px inside the band at
+// 1440 and past its edges at 768 and 390 (the root clips there). Each cell carries a 1 px top rule, the left cells the centre rule and
+// the table its foot rule; a column shorter than the other is closed with empty ruled cells. A title too long for its column wraps to
+// a second line (user call: the 390 frame cuts `DON'T STOP ME NOW` with an ellipsis, and the 768 frame's cuts are the import's text
+// boxes). Layout 1's stage: the root is the stage (`content-box`, padded by the published surplus; `vm.pad` `0px`, MC2_STAGES), `u(v)`
+// a frame px in its cqw, the frame's own numbers at all three widths; rules and outlines are 1 px, in px. Line boxes are the nodes'
+// whole pixels (each block's height sums from them); the third number of `h2` and `row.title` and the fourth of `row.num` is the ink's
+// seat in that box against the frame's 1x export (Blink seats League Spartan 2 px higher than Figma at 20 and 17, Space Mono's small
+// number 1 px higher), a `top` that moves no box. Fields it reads: `heading`, `songs` (`title`, `artist`, `tags`).
+const MC2_REPERTOIRE = {
+  desktop: {
+    fw: 1440, top: 96, foot: 95.08, padX: 49, gap: 18, h2: [48, 46 / 48],
+    chips: { h: 28, px: 12, gap: 8, size: 13 }, filterGap: 14,
+    search: { w: 429.44, h: 46, gap: 10, size: 15 },
+    bleed: 40, rowH: 103.77, rowPad: 12,
+    row: { gap: 16, num: [12, 14 / 12, 20, 1], title: [20, 22 / 20, 1.5], textGap: 6, artist: [13, 20] },
+    pager: { h: 46, gap: 10, size: 15 },
+  },
+  tablet: {
+    fw: 768, top: 75.51, foot: 74.26, padX: 25.5, gap: 15.2, h2: [40, 39 / 40, -1],
+    chips: { h: 24.2, px: 10.1, gap: 6.77, size: 11 }, filterGap: 11.77,
+    search: { w: 229.46, h: 39.22, gap: 8.43, size: 13 },
+    // the rows stand 109.15 apart under a 108.85 minimum; 109.24 is the table's 547.17 less its foot rule, in five
+    bleed: 33.73, rowH: 109.24, rowPad: 10,
+    row: { gap: 13.53, num: [10, 1.2, 16.67, 1], title: [17, 19 / 17, 2], textGap: 5.88, artist: [11, 16.67] },
+    pager: { h: 39.22, gap: 8.43, size: 13 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, gap: 12.6, h2: [34, 32 / 34],
+    chips: { h: 21.94, px: 8.4, gap: 6, size: 10, under: 7 },
+    search: { w: null, h: 34, gap: 7, size: 12 },
+    bleed: 28, rowH: 74.37, rowPad: 8,
+    row: { gap: 11.2, num: [10, 1.2, 14, 1], title: [14, 15 / 14, 0], textGap: 6, artist: [10, 15] },
+    pager: { h: 32.19, gap: 7, size: 11 },
+  },
+}
+function MidcenturyRepertoire2({ s, g }) {
+  const { title, q, onQuery, active, chipRow, chipKeys, status, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
+  const dev = mc2Dev(s)
+  const P = MC2_REPERTOIRE[dev]
+  const C = P.chips
+  const S = P.search
+  const R = P.row
+  const G = P.pager
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const white = O[5].tx
+  const cream = O[3].tx
+  const rule = `1px solid ${navy}`
+  const mono = (size, lh, extra) => ({ margin: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+  const disp = (size, lh, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 700, fontSize: u(size), lineHeight: lh, letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+
+  // The heading, fitted to its widest word across the block (`vm.titleWordEms`), wrapping between words.
+  const free = P.fw - 2 * P.padX
+  const h2 = String(title || '').trim() ? (
+    <h2 style={{
+      ...disp(P.h2[0], P.h2[1]), overflowWrap: 'anywhere', ...(P.h2[2] && { position: 'relative', top: u(P.h2[2]) }),
+      fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(free)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    }}>{title}</h2>
+  ) : null
+
+  // The chips (the seam's filter: `All`, then the songs' tags): squares, the lit one rust with white type, the rest outlined in navy.
+  const chips = (
+    <div {...chipRow} style={row(u(C.gap), { flex: '0 1 auto', minWidth: 0, flexWrap: 'wrap', rowGap: u(C.gap) })}>
+      {s.repChips.map((f, i) => {
+        const on = i === active
+        return (
+          <span
+            key={i}
+            {...chipKeys(f, i)}
+            style={{
+              ...mono(C.size, 1.1), boxSizing: 'border-box', minHeight: u(C.h), padding: `0 ${u(C.px)}`, display: 'inline-flex', alignItems: 'center',
+              border: `1px solid ${on ? rust : navy}`, background: on ? rust : 'transparent', color: on ? white : navy,
+              whiteSpace: 'nowrap', cursor: s.live ? 'pointer' : undefined,
+            }}
+          >{f.label}</span>
+        )
+      })}
+    </div>
+  )
+  // The search: a navy foot rule, the frames' `⌕` drawn (Space Mono's served subset does not hold it), then the hint, which is the
+  // placeholder at the global .45 (index.css) and the canvas's span the same. Its focus ring is `.hv-search`'s, in the box's navy.
+  const hint = 'Search songs or artists…'
+  const hintType = mono(S.size, 'normal')
+  const search = (
+    <div className="hv-search" style={row(u(S.gap), {
+      boxSizing: 'border-box', minHeight: u(S.h), flex: 'none', width: S.w ? u(S.w) : '100%', maxWidth: '100%', borderBottom: rule, color: navy, overflow: 'hidden',
+    })}>
+      <svg aria-hidden viewBox="0 0 10 10" fill="none" style={{ display: 'block', flex: 'none', width: u(0.573 * S.size), height: u(0.573 * S.size), overflow: 'visible' }}>
+        <circle cx="6.1" cy="3.9" r="3" stroke={navy} strokeWidth="1.1" />
+        <path d="M3.9 6.1L0.8 9.2" stroke={navy} strokeWidth="1.1" />
+      </svg>
+      {s.live ? (
+        <input
+          value={q} placeholder={hint} aria-label="Search songs or artists"
+          onChange={(e) => onQuery(e.target.value)}
+          style={{ ...hintType, color: navy, flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', padding: 0 }}
+        />
+      ) : (
+        <span style={{ ...hintType, opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hint}</span>
+      )}
+    </div>
+  )
+  const filters = dev === 'mobile' ? (
+    <div style={col(u(C.under), { alignItems: 'stretch' })}>{chips}{search}</div>
+  ) : (
+    <div style={row(u(P.filterGap), { justifyContent: 'space-between' })}>{chips}{search}</div>
+  )
+
+  // A cell: the number at 70 %, the title over the artist at 75 %, both wrapping; `left` cells carry the centre rule.
+  // `rowPad` is ours: the frame's cells have no vertical padding (the row's minimum holds the seeded two lines), so a cell grown by wrapped
+  // copy keeps that much air over and under it.
+  const cell = (left) => ({
+    boxSizing: 'border-box', minWidth: 0, padding: `${u(P.rowPad)} ${u(P.bleed)}`, borderTop: rule, ...(left ? { borderRight: rule } : null),
+  })
+  const song = (t, left) => (
+    <div key={t.n} style={row(u(R.gap), cell(left))}>
+      <span style={mono(R.num[0], R.num[1], { flex: 'none', width: u(R.num[2]), opacity: 0.7, whiteSpace: 'nowrap', position: 'relative', top: u(R.num[3]) })}>{t.n}</span>
+      <span style={col(u(R.textGap), { flex: '1 1 0', minWidth: 0, alignItems: 'stretch' })}>
+        {t.title && <span style={{ ...disp(R.title[0], R.title[1]), overflowWrap: 'anywhere', ...(R.title[2] && { position: 'relative', top: u(R.title[2]) }) }}>{t.title}</span>}
+        {t.artist && <span style={mono(R.artist[0], 'normal', { minHeight: u(R.artist[1]), opacity: 0.75, overflowWrap: 'anywhere' })}>{t.artist}</span>}
+      </span>
+    </div>
+  )
+  // One page: the two columns down the grid, the shorter one closed with empty ruled cells, over the table's foot rule.
+  const table = (cols) => {
+    const n = cols[0].length
+    return (
+      <div style={{
+        display: 'grid', gridAutoFlow: 'column', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gridTemplateRows: `repeat(${n}, minmax(${u(P.rowH)}, auto))`,
+        margin: `0 ${u(-P.bleed)}`, borderBottom: rule,
+      }}>
+        {cols.flatMap((c, ci) => [
+          ...c.map((t) => song(t, ci === 0)),
+          ...Array.from({ length: n - c.length }, (_, k) => <div key={`f${ci}.${k}`} aria-hidden style={cell(ci === 0)} />),
+        ])}
+      </div>
+    )
+  }
+  const list = shown.length === 0 ? (
+    <div style={{ margin: `0 ${u(-P.bleed)}`, borderBottom: rule }}>
+      <div style={{ ...row(0, cell(false)), minHeight: u(P.rowH), ...mono(R.artist[0], 'normal') }}>{noSongs ? 'No songs yet.' : 'No songs match that.'}</div>
+    </div>
+  ) : sheets ? heldPages(sheets.length, pg, (p) => table(sheets[p])) : table(columns)
+
+  // The pager: the held window (`1 2 3 … 20`, never more than five labels), every cell a seventh of the row less its gaps (the frame's
+  // seven equal cells; a shorter window stands from the left at the same size), the arrows navy with a cream line arrow (drawn: the
+  // served Space Mono holds no `←` / `→`), the current page rust with white type, the rest a 1 px navy outline.
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: labels, active: at, onPage, onStep, label: 'Song pages' })
+  const square = (key, child, bg, fg, line, keys) => (
+    <span key={key} {...keys} style={{
+      ...mono(G.size, 1), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`, minWidth: 0,
+      boxSizing: 'border-box', height: u(G.h), border: `1px solid ${line}`, background: bg, color: fg, whiteSpace: 'nowrap', cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const arrow = (dir) => <McArrow dir={dir} stroke={cream} style={{ width: '0.62em', height: '0.443em' }} />
+  const pager = labels.length > 0 ? (
+    <div {...group} style={row(u(G.gap))}>
+      {square('prev', arrow('left'), navy, cream, navy, stepKeys(-1))}
+      {labels.map((p, i) => square(keyOf(p, i), p, i === at ? rust : 'transparent', i === at ? white : navy, i === at ? rust : navy, pageKeys(p, i === at)))}
+      {square('next', arrow('right'), navy, cream, navy, stepKeys(1))}
+    </div>
+  ) : null
+
+  return (
+    <div style={{
+      position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', color: navy,
+      overflowX: s.narrow ? 'clip' : undefined, ...(s.live && { '--hvRing': navy }),
+    }}>
+      <div style={col(u(P.gap), { alignItems: 'stretch', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` })}>
+        {h2}
+        {filters}
+        {list}
+        {pager}
+        {status}
+      </div>
+    </div>
+  )
+}
+
 // v0 — Repertoire layout 1 · Two-column dense (§10.2 reference design)
 //
 // The reference frames stand the section on cream under a torn beige edge: a
@@ -21354,7 +21546,9 @@ function Repertoire({ s }) {
     // Paperback's layout 2 (plans/paperback/layout-2.md, section 5; 208:63920 · 208:8694 · 208:12702) is a block of its own, handed the
     // seam: ten a page in two columns down each column at every width (390 too), the pager the held window layout 1's own trees draw
     // (four numbers, `1 2 3 … 20`), and each row told whether it is the artist's first song (`top`), the frame's yellow row and its tag.
-    if (s.paperback) {
+    // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 5; 208:23207 · 208:3739 · 208:6745) takes the same bundle: ten a page in
+    // two columns down each column at every width and the same held window; it reads no `top` and no `count`.
+    if (s.paperback || s.midcentury) {
       const columnsOf = (p) => {
         const list = filtered.slice(p * perPage, (p + 1) * perPage)
         const split = Math.ceil(list.length / 2)
@@ -21372,7 +21566,7 @@ function Repertoire({ s }) {
         onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
         onStep: s.live ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir))) : undefined,
       }
-      return <PaperbackRepertoire2 s={s} g={g} />
+      return s.midcentury ? <MidcenturyRepertoire2 s={s} g={g} /> : <PaperbackRepertoire2 s={s} g={g} />
     }
 
     // Lime — the same component in Lime's mode (964:64589 at 1440, 986:11857 at

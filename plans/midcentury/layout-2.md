@@ -141,7 +141,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 2 | `bio` | `208:22924` | 1440 × 856 | `208:3464` | 768 × 1229 | `208:6489` | 390 × 918 | **Clay ground showing as 1 px rules** (`#D9C4A8` hairline round the cells). A **photograph cell** (385 × 854, full height, left); a head cell `■ Three kinds of night` (rust) + **`ONE DJ. THREE ROOMS.`** (68); **three tall cells** (cream / clay / cream), each a shape at the top (a rust disc, a navy quarter, a pale-blue triangle) and, at the foot, a title (`WEDDINGS` / `CLUBS` / `PRIVATE`, 30) and a line. 768: the photograph full width (766 × 751) over the head and three **rows**; 390 the same, stacked. No prose, no chips, **no pill** | **Done** (2026-12-17; *Settled in section 2*) |
 | 3 | `media` | `208:22955` | 1440 × 838.3 | `208:3494` · `208:3500` · `208:3553` | 768 × 161.7 · 741.7 · 860 | `208:6521` · `208:6526` · `208:6578` | 390 × 154.5 · 576.4 · 700 | **Cream.** Left: `Top tracks`, **`FIVE WORTH YOUR EAR`** (72, two lines), a rust dot grid, a rust **dome**, **a fan of three square photographs** (the outer two ±7°, the middle upright with a rust play disc), a **navy now-playing bar** (`● Featured`, `SLOW BURN (EDIT)`, `Kai Mercer · Single`, a rust progress with a knob on a cream track, `1:38 / 4:55`). Right: a **three-shape trio** (clay quarter, navy arch, rust disc) + `● Popular`, **`TOP TRACKS`** (43), the trio again right, `5 featured / 5 max`, **five ruled rows** (a numeral at 43: `01` rust, the rest grey; the title 22; the release; the time; a play disc: rust-filled on row 01, outlined on the rest). 768 and 390: head, then fan + bar, then the list | **Done** (2026-12-17; *Settled in section 3*) |
 | 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | **Done** (2026-12-17; *Settled in section 4*) |
-| 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | |
+| 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | **Done** (2026-12-17; *Settled in section 5*) |
 | 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | |
 | 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | |
 | 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | |
@@ -512,6 +512,11 @@ for word, so Midcentury reads that list), `avatar`, `listHeading` and `followCta
 
 **Not in this frame** though Paperback's has them: `240 songs · requests welcome` (`countNote`), `★ Most requested` /
 `★ Top` at 768 (`mostLabel`), and the rows' `+`. Leave Midcentury out of `countNote` and `mostLabel`.
+
+**Section 5 did** (2026-12-17): `heading` reseeded `Repertoire` through `REPERTOIRE2_MIDCENTURY` (`sectionVm` and `fieldSeed`), with no
+live count behind it; `songSeed` widened to Midcentury's design 1 (`SONGS_PAPERBACK2`, its `seed` tag kept); `All` leads the chips,
+lit (user call); the search literal stays the code's `Search songs or artists…` (the frame types `artist…`, flagged); `⌕`, `←` and `→`
+are drawn, `…` is typed. `countNote`, `mostLabel` and `eyebrow` are not widened.
 
 ### Copy · gallery — `208:23321` / `208:3854` / `208:6860`
 
@@ -927,6 +932,32 @@ tilted case (`placeBox`, `photoBox`).
   video, on a layout-1 page too (Add section gives it `arch` 1; a stored `arch` 0 folds onto it), which is Paperback's answer (one
   tree, one seat); *the stage takes the frame's own fill*, a new `midcentury2-stage.jpg` (887 × 643), reopening call 5 A for this
   slot as session 0's item 2 proposed; *the bar's texts are cream*, not the node's `#15263A`.
+
+- **Section 5, the repertoire** (2026-12-17): the three nodes (`208:23207` / `208:3739` / `208:6745`; two `use_figma` walks,
+  `get_design_context` on the mobile filters `208:6750`) correct the planning table in five places. (1) **The table is not
+  full-bleed at 1440**: its grid stands in a `−40` margin (`−33.73`, `−28`) with cells padded 40 (33.73, 28), so the rules run
+  9 … 1431 at 1440 and past the block's clipped edges at 768 (−8.24 … 776.24) and 390 (−4 … 394); the centre rule is the left
+  cell's right stroke, at 720 / 384 / 195. Each cell carries a 1 px top rule (0.98 at 768) and the grid a foot rule. (2) **The
+  768 cut is the import's, the 390 cut is real**: the 768 titles' boxes hug a stale width (`DON'T STOP ME NOW` 164.74 where the
+  string sets 166.6, `GET LUCKY` 84.33 against 85.7) in a column with 294.6 of room; at 390 the one seeded title over its column
+  is `DON'T STOP ME NOW`, 137.2 in 117.8. (3) **Two 768 titles are 16, not 17** (`Superstition`, `Mr. Brightside`, at 116 %):
+  the import's shrink, not taken. (4) **The search hint is at 80 %** (`208:23222` / `3755` / `6761`, opacity 0.8 on the navy),
+  under a 1 px navy foot rule and beside a Space Mono `⌕`; 429.44 / 229.46 wide, full width under the chips at 390. (5) **The
+  lit chip has no outline and is 0.2 / 1.54 shorter than its neighbours at 768 / 390** (24 against 24.2; 20.4 against 21.94): the
+  import's, one height taken. Numbers: padding 96 / 49 / 95.08 (75.51 / 25.5 / 74.26; 58 / 24 / 58), gaps 18 / 15.2 / 12.6; the
+  heading League Spartan Bold 48 / 40 / 34 in a 46 / 39 / 32 box; chips Space Mono 13 / 11 / 10 at 110 / 109.8 / 115.5 %, padded
+  6 × 12 (5.1 × 10.1; 4.2 × 8.4), 28 / 24.2 / 21.94 tall, 8 / 6.77 / 6 apart; the search 46 / 39.22 / 34 tall, Space Mono 15 / 13 /
+  12, gap 10 / 8.43 / 7; rows 103.77 / 109.15 / 74.37 (the 768 minimum says 108.85, the rows stand 109.15 apart), a number Space
+  Mono 12 / 10 / 10 at 70 % in a 20 / 16.67 / 14 seat, 16 / 13.53 / 11.2, the title League Spartan Bold 20 / 17 / 14 at 110 %
+  (109.1 % at 768) over 6 / 5.88 / 6 and the artist Space Mono 13 / 11 / 10 at 75 % in a 20 / 16.67 / 15 box; the pager seven
+  equal cells 46 / 39.22 / 32.19 tall, 10 / 8.43 / 7 apart, Space Mono 15 / 13 / 11, the arrows navy with cream glyphs
+  (`scheme/3/text2`), the current page rust with white, the rest a 1 px navy outline. Every ink is navy `scheme/2/text2`; no nested
+  mode. **Heights sum from whole-pixel boxes at all three widths** (903 = 96 + 46 + 18 + 46 + 18 + 519.92 + 18 + 46 + 95.08;
+  859.98; 653.77), not the stated percentages (903.08; 859.86; 654.04). **Calls asked** (user, 2026-12-17, all as recommended):
+  *a long title wraps* to a second line (not the frame's ellipsis, not a smaller size); *the hint stays at the global 45 %*, not
+  the frame's 80 % (layout 1's call again); *`All` leads the chips, lit at rest* (Paperback's answer; the frame draws three chips
+  with `Wedding` lit); *the published page shows no count*: the list and pager change, the hidden status line announces it, and
+  an empty result is a ruled row.
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -1519,6 +1550,100 @@ Decided without asking; each can be reopened.
 10. **`VIDEO2_MIDCENTURY` repeats Paperback's three words** in its own table, and the five sample rows are Paperback's list itself.
 11. **The 10 px Space Mono at 768 and 390** (bylines, release and views lines, 9 px badges) is taken as drawn (open question 9).
 
+### Settled in section 5 — the repertoire
+
+Section 5, 2026-12-17, on `midcentury-layout-2` (section 4 is `fb1eb6f`; `origin/main` still `bd1130c`). The section's call
+(decision 6) was asked with the numbers in hand, four questions, all taken as recommended and written under *Seen at planning
+time* with the five corrections to the planning table. Record: `notes/repertoire.md`, *Midcentury · layout 2*; `notes/templates.md`,
+*Midcentury · layout 2 · The repertoire*.
+
+**Read off the nodes** (`208:23207`, `208:3739`, `208:6745`; three `use_figma` walks, `get_design_context` on the mobile filters).
+The numbers are `MC2_REPERTOIRE`'s and are listed under *Seen at planning time*. Every block's height sums from **whole-pixel
+boxes at all three widths** (903; 859.98; 653.77), where the media's and the video's narrow blocks summed from the stated
+percentages. Every ink is navy `scheme/2/text2` on the cream seat; the lit chip and the current page are `scheme/5` rust with
+white, the arrows `scheme/8` navy with `scheme/3` cream. No nested mode, no mark (session 0's `208:3735` / `208:6741` are the video's).
+
+**Built.** `MidcenturyRepertoire2` and `MC2_REPERTOIRE` (`EncoreSection.jsx`, before layout 1's `v0` block), dispatched inside
+layout 2's seam: Paperback's arm is now `if (s.paperback || s.midcentury)` and hands both trees the one `g` (ten a page, two
+columns down each at every width, the held window, `sheets`). `REPERTOIRE2_MIDCENTURY`, `songSeed` widened, the `fieldSeed` arm,
+the three caps at index 1 and the ledger row `INLINE_OFF` `Midcentury.1.repertoire.songs.length` (`data.js`). `sectionVm`'s
+`rep2mc` seeds the heading and keeps the design out of the count heading and `repCountTitles`; `titleWordEms` joins at design 1;
+`'repertoire'` is in `MC2_STAGES` (`EncoreBuilder.jsx`). No new art, no new file: the pager's arrows are `McArrow`, the search
+glyph is drawn in the tree.
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1440 / 1180): block **903.09 / 859.92 / 653.69**
+against 903 / 860 / 654; the heading's box 49, 96, 46 tall; the chips 28 / 24.2 / 21.94 tall from 168.98; the search 429.43 × 46 at
+961.59; the table 9 … 1431 (−8.23 … 776.24; −4.02 … 394.01), rows 103.77 / 109.23 / 74.36; the first title's box at 252.48 (frame
+252.38), the artist's at 280.45 (280.38). **Ink against the 1× exports** (a pixel scan of seventeen bands a width, desktop at
+`deviceScaleFactor: 1440 / 1180`): the heading's rows equal at 1440 and 390 and, after a −1 seat, at 768; the pager's cells on
+the frame's rows and columns, and its `←` and `1` (scanned inside their fills) within a pixel of the nodes' at all three (the `←`
+8 × 6 at 1440 against our 9 × 5); every rule on its row at 768 and 390, and at 1440 starting on the frame's row and 1.22 frame px
+thick (a 1 px rule on the 0.82 canvas; read off the boxes, 223.97 and 327.74 against 224 and 327.77, not scanned at 4×). Blink sets League Spartan 2 px higher than Figma in the 20 and 17 px title
+boxes and Space Mono's row number 1 px higher, so the table carries a seat for each (a `top`, no box moves); after it the titles,
+the artist and the hint are within a row of the frame's at all three widths (the first title equal at 768 and 390, the tenth a
+row off).
+
+**Checked by hand** (`&cj=`, canvas and `&live=1`): 0 songs (*No songs yet.* in a ruled row, no pager), 3 and 7 (the short right
+column closed with empty ruled cells), 60 (pager `← 1 2 3 … 6 →`, seven cells of 150 / 43 at every page, the block's height held:
+`1 … 4 … 6` in the middle), unclamped 60-character titles and artists and a 40-character heading at 390 (each wraps, rows grow
+together, nothing crosses; `rowPad` keeps air in a grown cell).
+
+**Proofs.**
+
+- **Two-server digest**, the old side a worktree at `fb1eb6f` on port 5191, this session's server on 5192, themes 0–9, canvas and
+  `&live=1` as two pairs, each side on its own: 1,470 renders a side. **Only `repertoire` `arch=1` under theme 9 differs** (three
+  widths, both pairs); themes 0–8 zero rows, Paperback's layout-2 repertoire among them (the widened arm); Midcentury `arch=0, 2, 3`
+  zero rows. No render-path code changed after the pairs.
+- `limits.mjs repertoire --themes=9 --designs=1 --extra-lines=heading,songs.title`: `heading` 31 (two lines, 390 binding; 18 on
+  one), `songs.title` 23 (two lines, 390 binding; 14 on one, under the seed's 17, which wraps there by the call), `songs.artist`
+  20 (one line at 390), tags held by the shared rows (five chips to a row at 390 with `All`). `--check` with the same flags: 0
+  failing. `--seeds`, with and without `--designs`: 0 over. Nothing here is arithmetic or measured by hand; the title stands over
+  the artist, so no row is shared. `fieldCap` / `colCaps` / `identityCap` compared by design before and after: only design 1's
+  three numbers move (38 → 31, 26 → 23, 25 → 20).
+- `ONLY=repertoire. node scripts/reach.mjs 9`: `eyebrow` at layout 1 alone, `sets` and `songs.length` at layout 3 alone; the rows agree.
+- `inline-probe --theme Midcentury --layout 2 --cat repertoire --width 1440,768 --check`: PASS, 21 slots a width, 0 failing, 0
+  dead click, 4 paged, 33 off.
+- `focus-probe --prime --check`: PASS, 46 controls a width.
+- `photo-probe` `--check`, `--blank`, `--drop`: PASS, 0 slots (the section draws no photograph).
+- **Paperback's repertoire re-probed** after the shared arm: `inline-probe` PASS (23 slots), `focus-probe` PASS (48 controls).
+- **The published tab** (`page-check.mjs Midcentury 1`: exit 0, no error, no sideways overflow at 390; and a walk of the real
+  builder to the published tab at 1440, 768, 390 and a 1920 window, twice). *Video absent* (the seeded rows carry no link): the
+  media's cream foot meets the repertoire's head with no gap or line, and the gallery's rust starts on the repertoire's foot row.
+  *Video present* (five rows given YouTube links through the builder's state): `#video` (clay, 902.2 / 1088.2 / 1108) ends on
+  the repertoire's first row at all four widths. The section is 902.9 / 859.9 / 653.7 tall. **By pointer**: `Wedding` leaves 8
+  songs and no pager, the heading still `Repertoire`, the hidden status *8 songs in Wedding*; `All` restores 12 and the pager;
+  typing `queen` leaves two rows, `queenzzz` the ruled *No songs match that.*; the pager's cells and both arrows turn the page in the
+  published tab (1440 and 390), and a 60-song list was walked page by page in the harness. **By keyboard**: the search box rings navy (2 px) while typed in; Shift+Tab reaches the
+  chips, each a tab stop with the navy 2 px ring 3 px off it, Enter lights `Club` (7 songs) and Space `All`; Tab reaches the
+  pager's cells, Enter on `2` turns the page and the status reads *12 songs, page 2 of 2*. At 1920 the block keeps its 1440
+  stage between cream gutters (the heading at 289), so the table's rules end 249 px inside each edge.
+- `npm run build` passes. The root `index.html` was not refreshed.
+
+**Left for the sweep.** `CLAUDE.md`: Midcentury's layout-2 repertoire is named nowhere (the keyboard paragraph's "the repertoire's
+layouts 1 and 2 on every template" already covers it).
+
+### For the user (section 5)
+
+Decided without asking; each can be reopened.
+
+1. **The search hint reads `Search songs or artists…`**, the words every template's search carries (and its accessible name); the
+   frame types `Search songs or artist…`.
+2. **A long heading may take a second line** (cap 31; one line would be 18). The frame's `Repertoire` is one.
+3. **An artist's cap is one line at 390** (20; the seed's longest is 18); past it the line would wrap, not cut.
+4. **A cell grown by wrapped copy keeps 12 / 10 / 8 px of air** over and under it (`rowPad`); the frame's cells have no vertical
+   padding of their own.
+5. **A short right column is closed with empty ruled cells**, so the table stays a rectangle; a list of one song is one cell and
+   an empty one beside it.
+6. **The chips are one height each width** (28 / 24.2 / 21.94), where the frame's lit chip is 0.2 and 1.54 shorter at 768 and
+   390, and the lit chip keeps a 1 px rust outline so no chip changes size when picked.
+7. **Titles are 17 at 768**, where the frame sets two of them at 16 (the import's shrink).
+8. **At a window past 1440 the table's rules stop with the 1440 stage** (9 px inside it), the gutters plain cream.
+9. **The row numbers are plain** (`1` … `10`, running on across pages: `11`, `12`), as the frame's.
+10. **The empty states** are a ruled row reading *No songs match that.* (a search or chip with no match) or *No songs yet.*
+11. **Lines sit within a row of the frame at 1440** (the 0.82 canvas's floor); the search glyph is a drawn 9-unit lens, 1 px
+    shorter than the frame's at 1440.
+12. **The 10 px Space Mono at 768 and 390** (chips, numbers, artists) is taken as drawn (open question 9).
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -1537,3 +1662,6 @@ Decided without asking; each can be reopened.
   768; the mark's unseen quarter; keyboard on the player and rows; two-line release lines and three-line titles; Paperback's judged
   caps kept; the name's hand-measured 55; the 1440 row floor and the 390 View all; YouTube's cropped picture; the shared sample rows; the 10 px
   type as drawn.
+- **Section 5, the repertoire** (*For the user (section 5)*): the hint's `artists…`; a second heading line; the artist's one-line
+  cap; the grown cell's air; the empty ruled cells; one chip height and the lit chip's outline; 17 at 768; the rules stopping with
+  the stage past 1440; plain running numbers; the empty states' words; the 1440 row floor and the drawn lens; the 10 px type as drawn.

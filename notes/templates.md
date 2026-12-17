@@ -1689,3 +1689,24 @@ later sections inherit from it:
   cap of 26): give a list line its second line (`--extra-lines`) before cutting a cap under a carried-over seed.
 - **A 1× frame row and the render agree within a row at 1440 and exactly at 768 and 390** with whole-pixel line boxes at 1440 and the
   stated percentages narrow, again. The 390 `View all ›` stands 3–4 px right of the frame's (the import's fixed-width text box).
+
+### Midcentury · layout 2 · The repertoire (section 5, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+`MidcenturyRepertoire2` / `MC2_REPERTOIRE`, dispatched inside layout 2's seam (`if (s.paperback || s.midcentury)`) with Paperback's
+`g`. The section's record is `notes/repertoire.md`, *Midcentury · layout 2*. What the later sections inherit from it:
+
+- **Widen the seam's arm, do not copy it.** Paperback's layout-2 bundle (ten a page, two columns down each at every width, the held
+  window, `sheets`) is Midcentury's too; the arm names both templates and picks the tree on its last line.
+- **A heading that is the frame's word needs both seeds and no live count.** `REPERTOIRE2_MIDCENTURY.heading` is read by `sectionVm`
+  and `fieldSeed`, and `sectionVm` gives this design **no `repCountTitles`**, or the published heading would turn into `10 Songs` at
+  the first chip while the canvas says `Repertoire`. The digest cannot see that: press a chip in `&live=1` and read the heading.
+- **A ruled table that bleeds is a negative margin with padded cells** (40 / 33.73 / 28): its rules run 9 px inside the band at 1440
+  and past the edges at 768 and 390, where the root clips sideways (`overflowX: clip`, narrow alone). Rules are per-cell top borders,
+  the left cells' right border and the table's foot, so **a short column is closed with empty ruled cells**.
+- **A frame's cut title can be the import's.** A text box narrower than its own string, in a column with room to spare, is a stale
+  hug width, not a design cut (768 here); check the string's set width against the column before asking about it.
+- **Blink seats League Spartan higher than Figma at small sizes** (2 px at 20 and 17, none at 14 or at the 34–48 headings bar 1 px at
+  768), and Space Mono's 10–12 px number 1 px higher. The table's third (fourth) numbers are a `position: relative; top` that moves
+  no box; read them off the 1× export after the boxes agree.
+- **The served Space Mono holds `…` and `›` but neither `←` / `→` nor `⌕`** (each falls back at a 1 em advance, where the face's is
+  0.612): the pager's arrows are `McArrow` and the search glyph is drawn.

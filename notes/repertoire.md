@@ -324,6 +324,43 @@ Lime's block), so the search, the chips, the pager, their keyboard and rings are
   band, the wedge (the media's lilac above it) and the blob's left edge run to the window's edges, no sideways scroll. The digest
   against `2c42f1a` moves theme 6's `repertoire` `arch=1` at the three widths alone, canvas and live.
 
+## Midcentury · layout 2 (plans/midcentury/layout-2.md, section 5, 2026-12-17)
+
+Frames `208:23207` · `208:3739` · `208:6745` (903 / 860 / 654 tall). An own tree, `MidcenturyRepertoire2` (`EncoreSection.jsx`, before
+layout 1's `v0` block), `MC2_REPERTOIRE` its frame numbers, dispatched **inside layout 2's seam** by Paperback's arm, now
+`if (s.paperback || s.midcentury)`: both trees take the one `g`, so the search, the chips, the pager, their keyboard and rings and the
+hidden status line are the seam's, and ten a page in two columns down each column holds at every width.
+
+- **The stage**: `'repertoire'` is in `MC2_STAGES` (`vm.pad` `0px`), the root the stage (`content-box`, padded by `s.surplus`), `u(v)` in
+  `cqw`, insets 96 / 75.51 / 58 (foot 95.08 / 74.26 / 58) and 49 / 25.5 / 24 a side, an 18 / 15.2 / 12.6 gap between its four blocks.
+  Cream (`SCHEMES_OF.Midcentury[1].repertoire`, Scheme 2), every ink navy, straight seams; the narrow root clips sideways.
+- **The heading is the frame's `Repertoire`** (`REPERTOIRE2_MIDCENTURY.heading`, `sectionVm` **and** `fieldSeed`), League Spartan 48 /
+  40 / 34 in a 46 / 39 / 32 box, fitted to its widest word (`vm.titleWordEms`) and wrapping. **No count is printed anywhere** (user
+  call, 2026-12-17): `sectionVm` gives this design no `repCountTitles`, so the published heading holds still under a chip or a search
+  and the status line says the count. `countNote`, `mostLabel` and `eyebrow` are not read.
+- **Chips**: squares, Space Mono 13 / 11 / 10, 28 / 24.2 / 21.94 tall; **`All` first and lit at rest** (user call; the frame draws
+  three with `Wedding` lit), the lit one rust with white type, the rest a 1 px navy outline. Each is a tab stop (`chipKeys`), ringed navy
+  through `--hvRing` on the root.
+- **The search**: a 1 px navy foot rule, 429.44 / 229.46 wide beside the chips and full width under them at 390, a drawn lens (the
+  served Space Mono has no `⌕`), the hint the placeholder **at the global .45** (user call; the frame states 80 %) and the canvas span
+  the same; `.hv-search` rings it in the box's navy.
+- **The table**: a grid in a −40 / −33.73 / −28 margin with cells padded by the same, so its rules run 9 px inside the band at 1440
+  and past the edges narrow. Each cell a 1 px top rule, the left cells the centre rule, the table the foot rule; rows a minimum of
+  103.77 / 109.24 / 74.37; **a short column is closed with empty ruled cells**. A cell is the number (Space Mono 12 / 10 / 10 at 70 %),
+  the title (League Spartan 20 / 17 / 14, upper-cased) over the artist (Space Mono 13 / 11 / 10 at 75 %). **A long title wraps to a
+  second line** (user call: the 390 frame cuts `DON'T STOP ME NOW` with an ellipsis; the 768 frame's cuts are the import's text boxes).
+- **The pager** is the held window in seven equal slots (`calc((100% - 6 gaps) / 7)`, a shorter window standing from the left), 46 /
+  39.22 / 32.19 tall: navy arrows with a cream `McArrow`, the current page rust, the rest outlined; `pagerKeyboard`, the block's
+  height held across pages (`heldPages`). It draws only past ten songs.
+- **Empty**: a ruled row, *No songs yet.* or *No songs match that.*
+- **Caps** (`limits.mjs repertoire --themes=9 --designs=1 --extra-lines=heading,songs.title`, then `--check` 0 failing, `--seeds` 0
+  over): `heading` **31** (two lines at 390; 18 on one), `songs.title` **23** (two lines at 390; 14 on one), `songs.artist` **20**
+  (one line at 390); tags held by the shared rows. Indexes 0, 2 and 3 of the three rows are what they were.
+- **Seeds and ledger**: `songSeed('Midcentury', 1)` is `SONGS_PAPERBACK2` (the frame's ten in order, its three tags, the `seed` tag
+  kept); `INLINE_OFF` `Midcentury.1.repertoire.songs.length`.
+- **Proofs** (2026-12-17): the two-server digest moves theme 9's `repertoire` `arch=1` alone; `inline-probe` 21 slots a width,
+  `focus-probe` 46 controls, `photo-probe` 0 slots, all PASS; the published tab walked at 1440, 768, 390 and 1920 by pointer and keyboard.
+
 ## Inline editing — a repeated set line (JP-173, 2026-11-26)
 
 Layout 3's `mood · length` line was dead on the canvas when a set past the third card repeated a drawn set's line. The fix is the events map's, shared through `LINE_PAIRS` and `pairLine` ([map.md](./map.md), *a pair line repeated past the pager*).

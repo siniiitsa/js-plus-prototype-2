@@ -3504,6 +3504,9 @@ export const MEDIA2_PAPERBACK = {
 // count beside it (`240 songs · requests welcome`: the number is the songs drawn, section call 5 (1)) and the first song's tag (section
 // call 5 (3)), seeded at design 1 alone in sectionVm and fieldSeed.
 export const REP2_PAPERBACK = { heading: 'Repertoire', countNote: 'requests welcome', mostLabel: 'Most requested' }
+// Midcentury's layout-2 repertoire (plans/midcentury/layout-2.md, section 5; 208:23207): the frame's one word, the heading, read by
+// sectionVm and fieldSeed. Its frames print no count, note or tag, so `countNote` and `mostLabel` stay Paperback's.
+export const REPERTOIRE2_MIDCENTURY = { heading: 'Repertoire' }
 // …and its three cards (section call 2: a Paperback-only repeater, `kinds`), in the { title, sub } shape StepsField edits: the frame's three,
 // uncased. An absent key means these, an emptied array no cards (the `songs` rule); the numbers and the colours follow the order.
 export const KINDS_PAPERBACK = [
@@ -3983,7 +3986,8 @@ export const SONGS_PAPERBACK2 = [
   { title: 'September',         artist: 'Earth, Wind & Fire', tags: 'Wedding',                 length: '3:35' },
   { title: 'Rather Be',         artist: 'Clean Bandit',       tags: 'Club',                    length: '3:48' },
 ]
-export const songSeed = (themeName, design) => (themeName === 'Paperback' && design === 1 ? SONGS_PAPERBACK2 : SONGS)
+// Midcentury's layout-2 frames (208:23207) list Paperback's ten word for word, under the same three chips, so it reads the same list.
+export const songSeed = (themeName, design) => ((themeName === 'Paperback' || themeName === 'Midcentury') && design === 1 ? SONGS_PAPERBACK2 : SONGS)
 // What `blankRow()` asks of a SongsField row (the JP-051 sweep). A row holding
 // only a length is a song the artist has started, so it is not blank.
 export const SONG_KEYS = ['title', 'artist', 'tags', 'length']
@@ -5970,8 +5974,10 @@ export const FIELDS = {
         // word fit shrinks it; the seed `240 songs.` is 10). Layouts 2-4 are Pop's until their passes.
         Backline: [13, 25, 17, 10],
         // Midcentury layout 1 measured 2026-12-13 (limits.mjs repertoire --themes=9 --designs=0): 12 at 1440, 15 at 768, 10 at 390 (the count beside
-        // the diamonds, fitted to its widest word). Layouts 2-4 are what `specAt` resolved before (Headliner's row), written out.
-        Midcentury: [10, 38, 25, 20] } },
+        // the diamonds, fitted to its widest word). Layout 2 (its section 5, --extra-lines=heading: the frame's `Repertoire` is one line, and a longer
+        // heading may take a second): 31, 390 binding (61 at 768, 101 at 1440; 18 on one line). Layouts 3-4 are what `specAt` resolved before
+        // (Headliner's row), written out.
+        Midcentury: [10, 31, 25, 20] } },
     // Paperback's layout 2 (plans/paperback/layout-2.md, section 5): its heading is the frame's `Repertoire` (REP2_PAPERBACK, above's
     // `heading`), so the count moves beside it, `12 songs · requests welcome`: the number the songs drawn (live, those the chips and the
     // search leave), the words after the dot this field, uncased and dropped with the dot when emptied (section call 5 (1)). The first
@@ -6004,8 +6010,9 @@ export const FIELDS = {
           // the seed's 17 fits. Layouts 2-4 are Pop's 17 written out.
           Backline: [18, 17, 17, 17],
           // Midcentury layout 1 (section 5, --extra-lines=songs.title: a phrase wraps beside the artist's tag): 61 / 17 / 19, an eighteenth
-          // character takes a third line at 768. Layouts 2-4 Headliner's, written out.
-          Midcentury: [17, 26, 23, 26] },
+          // character takes a third line at 768. Layout 2 (its section 5, --extra-lines=songs.title: a long title wraps to a second line
+          // by the user's call, and the seed's 17 does at 390): 23, 390 binding (104 at 1440, 60 at 768). Layouts 3-4 Headliner's, written out.
+          Midcentury: [17, 23, 23, 26] },
         artist: { Retro: [32, 25, null, 41], Lime: [73, 25, null, 37], Grunge: [74, 25, null, 42],
           Editorial: [35, 25, null, 18], Pop: [18, 25, null, 19],
           // Lattice layout 1: 22 at 768 and 390 (one line beside a 17-character title); 1440 holds 44.
@@ -6017,9 +6024,9 @@ export const FIELDS = {
           Headliner: [29, 25, null, 42],
           // Backline layout 1: 20 at 768 (the artist's room stops at 62 % of the row, then it ellipsises; 22 at 390, 46 at 1440). Layouts 2-4 are Pop's.
           Backline: [20, 25, null, 19],
-          // Midcentury layout 1 (section 5): the tag stops at 60 % of the row, then ellipsises; 22 at 768 and 390 (47 at 1440). Layouts 2-4
-          // Headliner's, written out.
-          Midcentury: [22, 25, null, 42] },
+          // Midcentury layout 1 (section 5): the tag stops at 60 % of the row, then ellipsises; 22 at 768 and 390 (47 at 1440). Layout 2 (its
+          // section 5): 20, one line under the title at 390 (78 at 1440, 45 at 768); the seed's longest is 18. Layouts 3-4 Headliner's, written out.
+          Midcentury: [22, 20, null, 42] },
         length: { Retro: [null, null, 23], Lime: [null, null, 17], Grunge: [null, null, 22], Editorial: [null, null, 17],
           Pop: [null, null, 14], Paperback: [null, null, 10], Headliner: [null, null, 22], Midcentury: [null, null, 22] },
         tags: { list: ',', chars: 18, count: { Editorial: [3, 4, 3, 3], Lattice: [3, 4, 3, 3], Backline: [3, 4, 3, 3], '*': [4, 4, 3, 3] } },
@@ -7123,6 +7130,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'heading' && cat === 'bio' && design === 1 && themeName === 'Paperback' ? BIO2_PAPERBACK.heading
     : f.k === 'heading' && cat === 'bio' && design === 1 && themeName === 'Midcentury' ? BIO2_MIDCENTURY.heading
     : f.k === 'heading' && cat === 'repertoire' && design === 1 && themeName === 'Paperback' ? REP2_PAPERBACK.heading
+    : f.k === 'heading' && cat === 'repertoire' && design === 1 && themeName === 'Midcentury' ? REPERTOIRE2_MIDCENTURY.heading
     : f.k === 'heading' && cat === 'gallery' && design === 1 && themeName === 'Paperback' ? GALLERY2_PAPERBACK.heading
     : f.k === 'kicker' && cat === 'gallery' && design === 1 && themeName === 'Paperback' ? GALLERY2_PAPERBACK.kicker
     : f.k === 'unit' && cat === 'pricing' ? priceUnitSeed(themeName, design)
@@ -7212,6 +7220,7 @@ export const INLINE_OFF = {
   'Lattice.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Paperback.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Paperback.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
+  'Midcentury.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Paperback.2.repertoire.songs.artist': 'not drawn: layout 3 prints a song’s length in the seat the artist holds elsewhere',
   'Paperback.3.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Pop.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
