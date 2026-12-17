@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -11253,6 +11253,265 @@ function MidcenturyMedia({ s, m }) {
   )
 }
 
+// Midcentury · layout 2's media (plans/midcentury/layout-2.md, section 3; 208:22955 · 208:3494 / 3500 / 3553 · 208:6521 / 6526 / 6578:
+// 1440 x 838.28, 768 x 161.69 + 741.73 + 859.99, 390 x 154.47 + 576.4 + 700.02). A tree of its own, dispatched from `Media` after its hooks
+// and seam (`PaperbackMedia2`'s shape), so the published player is the seam's (`onPick`, the one `<audio>`, its source assigned
+// imperatively: notes/media.md) in a new picture. A cream band (Scheme 2) holding the head (`Top tracks`, the eyebrow, plain Space Mono
+// over the heading), a fan of three bare square photographs (no keyline, radius or shadow; the outer two turned 7 degrees and set lower)
+// with a rust play disc on the middle one, a rust dot grid and a rust half-disc hanging flat side up behind them, the navy now-playing
+// bar (`● Featured`, the track, its byline, a cream rail with a rust fill and knob, the clock), and the list: its head (the three-shape
+// trio and `● Popular`, `Top tracks`, `5 featured / 5 max`, the logo's three shapes at its top-right corner) over ruled rows (numeral,
+// title over release, time, a play disc). 1440 sets the head, fan and bar in the left column and the list in the right, foot-aligned; 768
+// and 390 stack the frames' three blocks.
+//
+// The fan is a carousel (the seam's layout-2 rule): three fixed seats, the middle one the player's track (`at`, on the canvas the
+// resting track three of the sample list: user call, 2026-12-17) and its neighbours either side, wrapping; two tracks fill the middle and
+// the right, one the middle. The bar names `at` and the list lights `at`'s row (a rust numeral and a rust disc), so canvas and published
+// page agree at rest. The canvas clock is the frame's `1:38 / 4:55` (`vm.nowPlaying`); live it is the audio's, set as m:ss. `●` and `▶︎`
+// are drawn (the frame sets `▶︎` in Inter, which no face the page loads holds). Rules and outlines under a pixel are inset shadows.
+//
+// Layout 1's stage: the root is the stage (`content-box`, padded by the published tab's surplus; `vm.pad` is `0px`, MC2_STAGES), `u(v)` a
+// frame px in its cqw, the frame's own numbers at all three widths. Every height is a minimum, so the seeds give the frames' blocks and
+// longer copy grows them. Line heights are the nodes' boxes at 1440 (whole pixels) and the stated percentages at 768 and 390, where the
+// blocks' own heights sum from the percentages (129.69 and 130.47 for the head).
+// Fields it reads: `eyebrow`, `heading`, `chipLabel`, `tracks`, `listLabel`, `listHeading`, `countLabel`, `totalLabel`.
+const MC2_MEDIA = {
+  desktop: {
+    fw: 1440, top: 72, foot: 72, padX: 49, colGap: 24, colW: 659, listDrop: 1.12,
+    // The heading's lines stand 68.4 apart in the export (the stated 95 %), in a node 136 tall under a 10 gap: with 68-px lines the second
+    // stood 1.3 px high. So the lines are 0.95, the gap gives 0.4 and the foot 0.4 (`h2Trim`), and the block below stays at 260. On the
+    // 0.82 canvas Blink snaps a line to a CSS pixel (1.22 frame px), so this is the nearest seat: ink 98.3 to 215.5 against the node's 98.62 to 215.87.
+    head: { gap: 9.6, after: 28, eb: 13, ebLh: 14 / 13, h2: 72, h2Lh: 0.95, h2Trim: 0.4, measure: 560 },
+    block: { w: 648.04, pad: [26.27, 26.16, 26.13], gap: 11.73, dots: [31.34, 45.92, 5.49, 16.325], bowl: [500.31, 54.43, 108.85] },
+    fan: { h: 367.9, mid: { w: 203.19, dx: 0, dy: 0 }, side: { w: 181.42, dx: 144.29, dy: 18.9 }, disc: 51.98, play: 19 },
+    bar: { pad: 13.08, h: 48.1, cols: [2.35, 60.75], gap: 11.64, inGap: 5.06, chip: [8, 10 / 8], title: [17, 1], by: [9, 10 / 9], rail: 2.53, knob: 10.13, clock: [9, 10.97 / 9] },
+    list: { pad: [27.28, 27.28, 27.28], gap: 11.19, labelGap: 7.43, trio: 16.02, trioTop: 2.01, trioBox: 20.03, label: [9, 10 / 9], h3: [34, 33 / 34], count: [8, 10 / 8], headGap: 9.96,
+      rowGap: 4.33, rowH: 95.27, rule: 0.72, inGap: 14.87, num: [80.84, 43, 1], title: [22, 23.82 / 22], tsGap: 4.33, sub: [8, 10 / 8],
+      time: [9, 10.83 / 9, 21.65], disc: 29.59, ring: 0.75, play: 11, mark: [561.36, 23.12, 24.82] },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 32, padX: 26,
+    head: { gap: 10, eb: 13, ebLh: 1.1, h2: 52, h2Lh: 0.95, measure: 716 },
+    block: { pad: [77, 26, 77], gap: 13.8, dots: [37.14, 61.78, 6.5, 19.35], bowl: [592.92, 64.5, 129] },
+    fan: { h: 486, mid: { w: 311.98, dx: -0.18, dy: -0.39 }, side: { w: 278.56, dx: 221.55, dy: 29.02 }, disc: 79.81, play: 28.5 },
+    bar: { pad: 15.5, h: 56.94, cols: [2.4, 71.62], gap: 13.8, inGap: 6, chip: [10, 1.2], title: [21, 1], by: [10, 1.2], rail: 3.38, knob: 12, clock: [11, 13 / 11] },
+    list: { pad: [70.67, 23.86, 70.67], gap: 14.23, labelGap: 9.45, trio: 14.41, trioTop: 1.8, trioBox: 18.01, label: [11, 12.85 / 11], h3: [44, 42.29 / 44], count: [10, 11.93 / 10], headGap: 12.67,
+      rowGap: 5.51, rowH: 122.07, listMin: 634.2, rule: 0.92, inGap: 18.91, num: [102.79, 55, 1], title: [28, 31 / 28], tsGap: 5.51, sub: [10, 11.93 / 10],
+      time: [12, 13.77 / 12, 27.53], disc: 37.63, ring: 1, play: 14, mark: [653.2, 20.2, 31.56] },
+  },
+  mobile: {
+    // the node states a 6 gap and a 24 foot; its 1x export sets the heading's ink 1 px lower than that gives (rows 64-87 and 98-121,
+    // the eyebrow's where the numbers put it), so the gap is 7 and the foot 23, the block's height unchanged
+    fw: 390, top: 44, foot: 23, padX: 24,
+    head: { gap: 7, eb: 11, ebLh: 1.1, h2: 36, h2Lh: 0.95, measure: 290 },
+    block: { pad: [58, 24, 58.02], gap: 11.19, dots: [20.83, 58.51, 5.29, 15.755], bowl: [261.61, 52.5, 105] },
+    fan: { h: 371, mid: { w: 235.2, dx: 0, dy: 0.9 }, side: { w: 210, dx: 166, dy: 18.19 }, disc: 50.4, play: 18 },
+    // no rail at 390: an empty seat of 86.88 between the words and the clock
+    bar: { pad: 12.6, h: 53, cols: null, seat: 86.875, clockW: 67.23, gap: 11.2, inGap: 6, chip: [10, 1.2], title: [17, 1], by: [10, 1.2], clock: [10, 1.3] },
+    list: { pad: [55.47, 22.95, 54.73], gap: 12.05, labelGap: 8.03, trio: 12.83, trioTop: 1.6, trioBox: 16.03, label: [10, 1.2], h3: [37, 36.34 / 37], count: [10, 1.2], headGap: 10.71,
+      rowGap: 5.74, rowH: 98.5, listMin: 517.36, rule: 0.96, inGap: 16.07, num: [87.02, 47, 1], title: [24, 25.82 / 24], tsGap: 5.74, sub: [10, 1.2],
+      time: [10, 1.3, 24.86], disc: 32.51, ring: 1, play: 12, mark: [294.42, 15.32, 26.78] },
+  },
+}
+function MidcenturyMedia2({ s, m }) {
+  const { at, count, playing, now, track, audio, onPick } = m
+  const dev = mc2Dev(s)
+  const P = MC2_MEDIA[dev]
+  const H = P.head
+  const K = P.block
+  const F = P.fan
+  const B = P.bar
+  const L = P.list
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const cream = O[3].tx
+  const desk = dev === 'desktop'
+  // the narrow head's two texts sit under a nested Scheme 4 mode in the frames: `#15263A`, where the desktop's are navy
+  const headInk = desk ? navy : O[4].tx
+  const ems = s.titleWordEms
+  const cur = s.live ? { cursor: 'pointer' } : null
+  const mono = (size, lh, extra) => ({ margin: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.03em', ...extra })
+  const disp = (size, lh, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 700, fontSize: u(size), lineHeight: lh, letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+  // the frame's `●`, drawn: 0.77em across, 0.65em before the words (section 1's), centred on its line
+  const dot = (lh) => <span aria-hidden style={{ flex: 'none', width: '0.77em', height: '0.77em', margin: `${((lh - 0.77) / 2).toFixed(3)}em 0.65em 0 0.05em`, borderRadius: '50%', background: 'currentColor' }} />
+  // the frames' `▶︎`: a triangle 0.773 x 0.909 of its type size, 0.03 right of the disc's centre; the pause a visitor's playing track shows
+  // instead is two bars of the same height
+  const glyph = (size, c, pause) => (
+    <svg aria-hidden viewBox="0 0 10 12" preserveAspectRatio="none" style={{ display: 'block', flex: 'none', width: u(0.773 * size), height: u(0.909 * size), marginLeft: pause ? 0 : u(0.04 * size) }}>
+      <path d={pause ? 'M0.5 0H3.8V12H0.5ZM6.2 0H9.5V12H6.2Z' : 'M0 0L10 6L0 12Z'} fill={c} />
+    </svg>
+  )
+  const disc = (d, size, bg, fg, ring, pause) => (
+    <span style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(d), height: u(d), borderRadius: '50%', background: bg,
+      boxShadow: ring ? `inset 0 0 0 ${u(ring)} ${navy}` : undefined,
+    }}>{glyph(size, fg, pause)}</span>
+  )
+
+  // The head: the eyebrow over the heading, which wraps in a measure narrower than the column at 1440 and 390 (560 of 659, 290 of 342), so
+  // the seed breaks after WORTH as the frames type it and no break is stored; it is fitted to its widest word.
+  const eyebrow = !!s.mediaEyebrow && <p style={{ ...mono(H.eb, H.ebLh), opacity: 0.85, overflowWrap: 'anywhere' }}>{s.mediaEyebrow}</p>
+  const h2 = !!s.title && (
+    <h2 style={{ ...disp(H.h2, H.h2Lh), maxWidth: u(H.measure), marginBottom: H.h2Trim ? u(-H.h2Trim) : 0, fontSize: ems ? `min(${u(H.h2)}, calc(${u(H.measure)} / ${ems}))` : u(H.h2) }}>{s.title}</h2>
+  )
+  const head = (eyebrow || h2) && <div style={{ ...col(u(H.gap), { alignItems: 'stretch' }), color: headInk }}>{eyebrow}{h2}</div>
+
+  // The fan: three seats round `at` (the seam's carousel), painted left, right, middle; each a bare square photograph.
+  const n = count
+  const seats = n >= 3 ? [-1, 1, 0] : n === 2 ? [1, 0] : n === 1 ? [0] : []
+  const card = (k) => {
+    const i = (at + k + n) % n
+    const t = s.tracks[i]
+    const C = k === 0 ? F.mid : F.side
+    return (
+      <div key={k} onClick={onPick(i)} style={{
+        position: 'absolute', left: `calc(50% + ${u((k || 1) * C.dx - C.w / 2)})`, top: `calc(50% + ${u(C.dy - C.w / 2)})`, width: u(C.w), height: u(C.w),
+        background: O[4].bg, transform: k ? `rotate(${7 * k}deg)` : undefined, ...cur,
+      }}>
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+          <Photo s={s} slot={`tracks:${t.row}`} initialsSize={k ? 32 : 40} src={t.img} ink={navy} style={{ background: O[4].bg }} />
+        </div>
+        {k === 0 && (
+          <span style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }}>
+            {disc(F.disc, F.play, desk ? rust : O[5].box1, O[5].tx, 0, s.live && playing)}
+          </span>
+        )}
+      </div>
+    )
+  }
+  const fan = <div style={{ position: 'relative', minHeight: u(F.h) }}>{seats.map(card)}</div>
+
+  // The bar: navy, naming the player's track (`now.track`, `at`'s) and its byline, the rail (1440 and 768) and the clock.
+  const pct = n ? now.pct : 0
+  const line = { maxWidth: '100%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }
+  const words = (
+    <div style={col(u(B.inGap), { alignItems: 'stretch', minWidth: 0, minHeight: u(B.h), flex: B.cols ? undefined : '1 1 0' })}>
+      {/* nothing is featured on an empty list: the chip keeps its seat, hidden, so the bar holds its height */}
+      {!!s.mediaChip && (
+        <span aria-hidden={n ? undefined : true} style={{ ...mono(B.chip[0], B.chip[1]), display: 'flex', alignItems: 'flex-start', color: rust, visibility: n ? undefined : 'hidden' }}>
+          {dot(B.chip[1])}<span style={{ ...line, minWidth: 0 }}>{s.mediaChip}</span>
+        </span>
+      )}
+      <span style={{ ...disp(B.title[0], B.title[1]), ...line }}>{now.track}</span>
+      <span style={{ ...mono(B.by[0], B.by[1]), opacity: 0.75, ...line }}>{track?.byline ?? now.by}</span>
+    </div>
+  )
+  const clockText = <span style={{ ...mono(B.clock[0], B.clock[1]), whiteSpace: 'nowrap', flex: 'none', ...(B.clockW ? { minWidth: u(B.clockW) } : null) }}>{`${mss(now.at)} / ${mss(now.of)}`}</span>
+  const bar = (
+    <div style={{ boxSizing: 'border-box', padding: u(B.pad), background: navy, color: cream }}>
+      {B.cols ? (
+        <div style={{ display: 'grid', alignItems: 'center', columnGap: u(B.gap), gridTemplateColumns: `minmax(0, 1fr) minmax(0, ${B.cols[0]}fr) minmax(${u(B.cols[1])}, auto)` }}>
+          {words}
+          <span aria-hidden style={{ position: 'relative', display: 'block', height: u(B.rail), background: cream }}>
+            <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${pct}%`, background: rust }} />
+            <span style={{ position: 'absolute', top: '50%', left: `${pct}%`, width: u(B.knob), height: u(B.knob), transform: 'translate(-50%, -50%)', borderRadius: '50%', background: rust }} />
+          </span>
+          {clockText}
+        </div>
+      ) : (
+        <div style={row(u(B.gap))}>
+          {words}
+          <span aria-hidden style={{ flex: `0 1 ${u(B.seat)}` }} />
+          {clockText}
+        </div>
+      )}
+    </div>
+  )
+
+  // The fan and the bar in their block, the dot grid and the half-disc behind them.
+  const block = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', ...(K.w ? { width: u(K.w), maxWidth: '100%' } : null), padding: `${u(K.pad[0])} ${u(K.pad[1])} ${u(K.pad[2])}` }}>
+      <McDots cols={4} rows={4} pitch={K.dots[3]} d={K.dots[2]} fill={rust} style={{ position: 'absolute', left: u(K.dots[0]), top: u(K.dots[1]), width: u(3 * K.dots[3] + K.dots[2]), height: 'auto', pointerEvents: 'none' }} />
+      <McDome w={K.bowl[2]} dir="down" fill={rust} style={{ position: 'absolute', left: u(K.bowl[0]), top: u(K.bowl[1]), width: u(K.bowl[2]), height: 'auto', pointerEvents: 'none' }} />
+      <div style={col(u(K.gap), { alignItems: 'stretch', position: 'relative' })}>{fan}{bar}</div>
+    </div>
+  )
+
+  // The list: its head (the trio and the label, the heading, the counter at its right foot) over the ruled rows. The counter's numbers
+  // are the tracks drawn, `data-markup`, each word a field beside them.
+  const label = !!s.mediaListLabel && (
+    <span style={{ ...mono(L.label[0], L.label[1]), display: 'flex', alignItems: 'flex-start', minWidth: 0 }}>
+      {dot(L.label[1])}<span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.mediaListLabel}</span>
+    </span>
+  )
+  const labelRow = (
+    <div style={row(u(L.labelGap), { minWidth: 0 })}>
+      {/* the frame's icon box: the trio `trioTop` down in a box `trioBox` tall */}
+      <span aria-hidden style={{ flex: 'none', boxSizing: 'border-box', height: u(L.trioBox), paddingTop: u(L.trioTop) }}>
+        <McTrio height={L.trio} quarter={O[4].bg} arch={navy} circle={rust} style={{ width: u((L.trio * 52.75) / 16), height: u(L.trio) }} />
+      </span>
+      {label}
+    </div>
+  )
+  const h3 = !!s.mediaListHeading && <h3 style={{ ...disp(L.h3[0], L.h3[1]), overflowWrap: 'anywhere' }}>{s.mediaListHeading}</h3>
+  const counter = n > 0 && (s.mediaCountWord || s.mediaTotalWord) && (
+    // It takes the room the heading leaves: a longer counter breaks between its two pairs, right-aligned, before the heading wraps (each
+    // pair holds its line, so the heading gives way only to a pair wider than the room).
+    // The gap between them is the face's space (0.582em at -3%); a second line stands 0.35em under the first, clear of its type's own box.
+    <span style={{ ...mono(L.count[0], L.count[1]), flex: '1 1 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', columnGap: '0.582em', rowGap: '0.35em', opacity: 0.8 }}>
+      <span style={{ whiteSpace: 'nowrap' }}><span data-markup="">{n}</span>{s.mediaCountWord && ` ${s.mediaCountWord}`}</span>
+      <span style={{ whiteSpace: 'nowrap' }}><span data-markup="">{`/ ${n}`}</span>{s.mediaTotalWord && ` ${s.mediaTotalWord}`}</span>
+    </span>
+  )
+  const listHead = (
+    <div style={row(u(L.headGap), { alignItems: 'flex-end', justifyContent: 'space-between' })}>
+      <div style={col(u(L.labelGap), { alignItems: 'flex-start', minWidth: 0, flex: '0 1 auto' })}>{labelRow}{h3}</div>
+      {counter}
+    </div>
+  )
+  const rows = (
+    <div style={{ ...col(u(L.rowGap), { alignItems: 'stretch' }), ...(L.listMin ? { minHeight: u(L.listMin) } : null) }}>
+      {s.tracks.map((t, i) => {
+        const lit = i === at
+        const dur = t.dur && t.dur !== t.rel ? t.dur : ''
+        return (
+          <div key={i} onClick={onPick(i)} style={{ ...row(u(L.inGap)), boxSizing: 'border-box', minHeight: u(L.rowH), boxShadow: `inset 0 ${u(-L.rule)} 0 ${navy}`, ...cur }}>
+            <span style={{ ...disp(L.num[1], L.num[2]), flex: 'none', width: u(L.num[0]), color: lit ? rust : undefined, opacity: lit ? 1 : 0.35 }}>{t.n}</span>
+            <span style={col(u(L.tsGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+              <span style={{ ...disp(L.title[0], L.title[1]), overflowWrap: 'anywhere' }}>{t.name}</span>
+              {!!t.rel && <span style={{ ...mono(L.sub[0], L.sub[1]), opacity: 0.75, overflowWrap: 'anywhere' }}>{t.rel}</span>}
+            </span>
+            {!!dur && <span style={{ ...mono(L.time[0], L.time[1]), flex: 'none', minWidth: u(L.time[2]), whiteSpace: 'nowrap' }}>{dur}</span>}
+            {disc(L.disc, L.play, lit ? rust : 'transparent', lit ? O[5].tx : navy, lit ? 0 : L.ring, lit && s.live && playing)}
+          </div>
+        )
+      })}
+    </div>
+  )
+  const list = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', ...col(u(L.gap), { alignItems: 'stretch' }), padding: `${u(L.pad[0])} ${u(L.pad[1])} ${u(L.pad[2])}` }}>
+      {/* the logo's three shapes at the list's top-right corner (208:23105: `McMark` at 24.82) */}
+      <McMark height={L.mark[2]} quarter={O[4].bg} arch={navy} circle={rust} style={{ position: 'absolute', left: u(L.mark[0]), top: u(L.mark[1]), width: u(L.mark[2] * 3), height: u(L.mark[2]), pointerEvents: 'none' }} />
+      {listHead}
+      {rows}
+    </div>
+  )
+
+  return (
+    <div style={{
+      position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', background: s.bg, color: navy,
+      overflowX: s.narrow ? 'clip' : undefined,
+    }}>
+      {desk ? (
+        <div style={{ ...row(u(P.colGap), { alignItems: 'flex-end' }), padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+          <div style={{ ...col(u(H.after), { alignItems: 'stretch' }), width: u(P.colW), flex: 'none' }}>{head}{block}</div>
+          {/* the frame's list stands 1.12 lower than the fan block's foot (147.51 + 619.89 against 72 + 694.28) */}
+          <div style={{ width: u(P.colW), flex: 'none', marginBottom: u(-P.listDrop) }}>{list}</div>
+        </div>
+      ) : (
+        <div style={col('0px', { alignItems: 'stretch' })}>
+          <div style={{ padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>{head}</div>
+          {block}
+          {list}
+        </div>
+      )}
+      {audio}
+    </div>
+  )
+}
+
 function Media({ s }) {
   // Hooks before the layout branch — the older three-card design plays too.
   // `playing` mirrors the element's own play/pause events rather than being
@@ -11368,6 +11627,10 @@ function Media({ s }) {
   // Paperback layout 2 (208:63670 · 208:8451 · 208:12488): its fan's middle seat is `at`, so the bar and the card agree (section 3).
   if (s.v1 && s.paperback) {
     return <PaperbackMedia2 s={s} m={{ at, count, playing, now, track, audio, onPick }} />
+  }
+  // Midcentury layout 2 (208:22955 · 208:3500 · 208:6526): the same seam, its fan's middle seat `at` (plans/midcentury/layout-2.md, section 3).
+  if (s.v1 && s.midcentury) {
+    return <MidcenturyMedia2 s={s} m={{ at, count, playing, now, track, audio, onPick }} />
   }
   if (s.v0 && s.headliner) {
     return <HeadlinerMedia s={s} m={{ at, count, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />

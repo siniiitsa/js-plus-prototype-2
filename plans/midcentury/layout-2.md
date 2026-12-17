@@ -139,7 +139,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 0 | *foundation* | `208:22858` | — | `208:3419` | — | `208:6449` | — | `SCHEMES_OF.Midcentury[1]`, the gate and names, the footer row, the widened rows' audit, art, photography, before pictures |**Done** (2026-12-16; *Settled in session 0*) |
 | 1 | `header` | `208:22860` | 1440 × 900 | `208:3421` | 768 × 1024 | `208:6451` | 390 × 844.8 | **Sand `#ECE0CC`.** Bar: `KAI MERCER` (League Spartan, **no mark**), five links centred (`About · Tracks · Media · Shows · Pricing`), a rust-outlined `Book now →`; 768 three links (`About · Tracks · Shows`) and Book now; **390 the name and an outlined `Menu`, no Book now**. Left column: `● Available for bookings` (rust, plain text), **`KAI MERCER`** at 100 in two lines (navy), the line `Selector. House, soul, disco. …`, a rust-filled `Enquire about a date →`, a 4 × 4 rust dot grid at the foot. Centre: the **photograph in an arch** with a navy keyline, standing on a **clay block**. Right: a **navy card** (a rust disc cut by its top-right corner, `THE FACE OF THE ACT`, two lines) over a **pale-blue card** (a cream quarter-disc top-right, `MANCHESTER, UK`, `Available across the UK · 120 mi standard travel radius.`). 768: the copy left and the arch right, the two cards side by side under them. 390: copy left and a narrow arch right, the two cards side by side | **Done** (2026-12-17; *Settled in section 1*) |
 | 2 | `bio` | `208:22924` | 1440 × 856 | `208:3464` | 768 × 1229 | `208:6489` | 390 × 918 | **Clay ground showing as 1 px rules** (`#D9C4A8` hairline round the cells). A **photograph cell** (385 × 854, full height, left); a head cell `■ Three kinds of night` (rust) + **`ONE DJ. THREE ROOMS.`** (68); **three tall cells** (cream / clay / cream), each a shape at the top (a rust disc, a navy quarter, a pale-blue triangle) and, at the foot, a title (`WEDDINGS` / `CLUBS` / `PRIVATE`, 30) and a line. 768: the photograph full width (766 × 751) over the head and three **rows**; 390 the same, stacked. No prose, no chips, **no pill** | **Done** (2026-12-17; *Settled in section 2*) |
-| 3 | `media` | `208:22955` | 1440 × 838.3 | `208:3494` · `208:3500` · `208:3553` | 768 × 161.7 · 741.7 · 860 | `208:6521` · `208:6526` · `208:6578` | 390 × 154.5 · 576.4 · 700 | **Cream.** Left: `Top tracks`, **`FIVE WORTH YOUR EAR`** (72, two lines), a rust dot grid, a rust **dome**, **a fan of three square photographs** (the outer two ±7°, the middle upright with a rust play disc), a **navy now-playing bar** (`● Featured`, `SLOW BURN (EDIT)`, `Kai Mercer · Single`, a rust progress with a knob on a cream track, `1:38 / 4:55`). Right: a **three-shape trio** (clay quarter, navy arch, rust disc) + `● Popular`, **`TOP TRACKS`** (43), the trio again right, `5 featured / 5 max`, **five ruled rows** (a numeral at 43: `01` rust, the rest grey; the title 22; the release; the time; a play disc: rust-filled on row 01, outlined on the rest). 768 and 390: head, then fan + bar, then the list | |
+| 3 | `media` | `208:22955` | 1440 × 838.3 | `208:3494` · `208:3500` · `208:3553` | 768 × 161.7 · 741.7 · 860 | `208:6521` · `208:6526` · `208:6578` | 390 × 154.5 · 576.4 · 700 | **Cream.** Left: `Top tracks`, **`FIVE WORTH YOUR EAR`** (72, two lines), a rust dot grid, a rust **dome**, **a fan of three square photographs** (the outer two ±7°, the middle upright with a rust play disc), a **navy now-playing bar** (`● Featured`, `SLOW BURN (EDIT)`, `Kai Mercer · Single`, a rust progress with a knob on a cream track, `1:38 / 4:55`). Right: a **three-shape trio** (clay quarter, navy arch, rust disc) + `● Popular`, **`TOP TRACKS`** (43), the trio again right, `5 featured / 5 max`, **five ruled rows** (a numeral at 43: `01` rust, the rest grey; the title 22; the release; the time; a play disc: rust-filled on row 01, outlined on the rest). 768 and 390: head, then fan + bar, then the list | **Done** (2026-12-17; *Settled in section 3*) |
 | 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | |
 | 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | |
 | 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | |
@@ -469,6 +469,11 @@ and the four identity keys taken out of design 1. The photograph is a new file, 
 
 Three cover pictures at each width (the fan). Not read by Paperback's layout 2 and not in this frame: `ringText`,
 `soundcloud`, `cta`.
+
+*Section 3 (2026-12-17) did every action above: `MEDIA2_MIDCENTURY` (`eyebrow`, `heading` without the full stop, `listLabel`
+`Popular`, `listHeading`, `countLabel` `featured`, `totalLabel`), the eyebrow in `EYEBROWS_2`, the five `in` rows widened to
+design 1, `mediaCueOf` and the clock's gate widened. The heading's break is a measure (560 / 290), not a typed line break. The titles are the
+shared plain ones and a stored line is split (calls asked). Record: *Settled in section 3*.*
 
 ### Copy · video — `208:23109` / `208:3639` / `208:6665`
 
@@ -873,6 +878,26 @@ tilted case (`placeBox`, `photoBox`).
   seed is the wide fill*, a new file, cropped by a focus at 1440; *one or two cards keep their thirds at 1440 and the row closes
   with cream cells* (with none, three empty cream cells).
 
+- **Section 3, the media** (2026-12-17): the seven nodes (`208:22955`; `208:3494` · `208:3500` · `208:3553`; `208:6521` · `208:6526` ·
+  `208:6578`) correct the planning table in six places. (1) **The fan's cards are bare photographs**: no keyline, no radius, no
+  shadow; the outer two are the middle's size less a step (181.42 / 278.56 / 210 against 203.19 / 311.98 / 235.2), turned ∓7° and
+  18.9 / 29.4 / 17.3 lower than it. (2) **The dome is a bowl**: the `-180°` `Icon` is a half-disc with its flat edge up, hanging from the
+  fan block's top edge at the right (108.85 / 129 / 105 wide), not a dome standing on anything. (3) **The head carries no trio and
+  no bullet**: `Top tracks` is plain Space Mono at 85 %; the three-shape trio (`McTrio`, 52.82 × 16.02) stands before `● Popular`
+  alone, and **the mark at the list's top-right is `McMark`** (stepped 24.82 / 23.58 / 19.86, a 73.23 × 24.82 box; 93.11 and 79 wide
+  narrow), not the trio again. (4) **The list heading is 34 at 1440** (44 / 37 narrow), not 43; 43 / 55 / 47 is the row numeral.
+  (5) **The play disc on the fan is `#D2541E` at 1440 and `scheme/5/box1` `#E36E3C` at 768 and 390**; the row discs are rust-filled
+  with a white triangle on the lit row and a 0.75 / 1 / 1 px navy outline elsewhere. (6) **The narrow head's two texts sit under a
+  nested Scheme 4 mode** and resolve `#15263A` where the desktop's are navy `#1E3348`. The bar is navy (`scheme/8/bg`), padded
+  13.08 / 15.5 / 12.6, a grid `1fr 2.35fr 60.75` (`1fr 2.40fr 71.62` at 768; at 390 no rail: the words, an empty 86.88 seat, the
+  clock); the rail 2.53 / 3.38 cream with a rust fill and a 10.13 / 12 rust knob; `1:38 / 4:55` at 33.8 %. Rows 95.27 / 122.07 /
+  98.5 on a 0.72 / 0.92 / 0.96 navy rule, 4.33 / 5.51 / 5.74 apart; the 390 frame wraps two titles to two lines (69.38 title
+  blocks). The heading's break at 1440 and 390 is typed in the node (`FIVE WORTH YOUR EAR` at 72 outruns the 659 column, but
+  the column alone would break after `YOUR`; at 52 it sets 541 of 716 at 768). **Calls asked** (user, 2026-12-17, all as recommended, Paperback's four answers): *the sample page rests on
+  track 3, as the bar* (row 03 lit, the fan's middle the desk photograph; the frame lights row 01); *the canvas clock is the
+  frame's `1:38 / 4:55`*; *the shared plain titles seed the list* (not the frame's `(Original Mix)` / `(Edit)`); *a stored line
+  that ends in a time is split*, the release under the title and the time in its column.
+
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
 ### Settled in session 0 — the foundation
@@ -1262,6 +1287,111 @@ Decided without asking; each can be reopened.
 8. **The 10 and 11 px Space Mono at 768 and 390 is taken as drawn** (open question 9), as section 1 took its 10 px line.
 9. **The repeater's panel words are Paperback's** (*Cards*, *Add card*); only the hint is Midcentury's own.
 
+### Settled in section 3 — the media
+
+Section 3, 2026-12-17, on `midcentury-layout-2` (section 2 is `ce23e08`; `origin/main` still `bd1130c`). The section's call
+(decision 6) was asked with the numbers in hand, four questions, all taken as recommended and written under *Seen at planning
+time* with the six corrections to the planning table. Record: `notes/media.md`, *Midcentury · layout 2*; `notes/templates.md`,
+*Midcentury · layout 2 · The media*.
+
+**Read off the nodes** (`208:22955`; `208:3494` · `208:3500` · `208:3553`; `208:6521` · `208:6526` · `208:6578`; three `use_figma`
+walks, `get_design_context` on the desktop block and the two narrow fan blocks). The numbers are `MC2_MEDIA`'s and are listed
+under *Seen at planning time*. Line boxes: whole pixels on the 1440 nodes (eyebrow 14, the list heading 33; the heading's node
+is 136 tall), and **the stated percentages at 768 and 390**, where the blocks' own heights sum from them (161.69 = 56 + 14.3 + 10
++ 49.4 + 32; 154.47 = 44 + 12.1 + 6 + 68.4 + 24). **The 1440 heading's two lines stand 68.4 apart in the export, not 68**: the
+node's box is whole pixels but its lines are the stated 95 %.
+
+**Built.** `MidcenturyMedia2` and `MC2_MEDIA` (`EncoreSection.jsx`), dispatched from `Media` after its hooks and seam, beside
+Paperback's, with the same `{ at, count, playing, now, track, audio, onPick }`; `McTrio` joins the file's imports. `MEDIA2_MIDCENTURY`,
+the `EYEBROWS_2` row, the `fieldSeed` arm, `mediaCueOf`'s design-1 arm, the widened `FIELDS.media` rows (`eyebrow`, `countLabel` to
+`[0, 1]`; `listLabel`, `listHeading`, `totalLabel` gaining `Midcentury: [1]`; Midcentury hints for four of them), the caps, and
+the ledger rows `INLINE_OFF` `Midcentury.1.media.tracks.sub`, `INLINE_PART` `…countLabel` / `…totalLabel`, `PHOTO_HEAD`
+`Midcentury.1.media.tracks` (`data.js`). `media2`, the sub's split, the clock's literal, the heading's seed and its fit widened to
+Midcentury at design 1, and `'media'` in `MC2_STAGES` (`EncoreBuilder.jsx`). `SEEDS.Midcentury.layouts[1].rowArt.media`
+(`photos.js`): tracks 2, 3 and 4 are `midcentury-bio.jpg`, `midcentury2-desk.jpg` and `midcentury-viewer.jpg`, the frame's left,
+middle and right round the resting track three; tracks 1 and 5 keep layout 1's cover. **No new file**; `photos/` is still 126.
+`drawnRows` needed no change (its media branch reads `mediaCueOf`).
+
+**One shared-editor change.** The eyebrow and the list heading are both exactly `Top tracks`, so a canvas click on either opened
+nothing (Paperback's differ in case, which the *as typed* rule settles). `inlineFieldAt`'s largest-type rule now counts
+`listHeading` beside `heading` and `title`, as `findFieldNode` already ranked it: the 34 px node is the list heading's, the 13 px
+one the eyebrow's. Paperback's layout-2 media was re-probed after it (PASS, 12 slots a width, unchanged).
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1440 / 1180): block **838.2 / 1762.6 / 1430.8**
+against 838.28 / 1763.41 / 1430.89 (the 768 list sums 859.2 where the node says 859.99); every box within 0.4 px of its node: the
+fan container 595.75 × 367.89, the cards 203.19 and 181.42 (311.97 / 278.56; 235.19 / 210) on centres ±144.29 / ±221.55 / ±166,
+the bar 74.21 / 87.97 / 78.19, the rows 95.26 / 122.06 / 98.48, the mark's three shapes 24.81 / 22.33 × 23.57 / 19.85. **Ink** (a
+row scan of each 1× export against the render): at 768 and 390 the heading and the eyebrow on the frame's rows and columns exactly
+(82–116, 29–568; 64–87 and 98–121, 24–223). **The 390 heading stood 1 px high with the node's own gap**, so `MC2_MEDIA.mobile`
+carries a 7 gap and a 23 foot where the node states 6 and 24 (the block's height unchanged). **At 1440 it is within a row, and
+cannot be closer**: the desktop canvas is the frame at 0.82 and Blink seats a line on a CSS pixel there, 1.22 frame px. Rendered at
+the frame's width (device scale 1440 / 1180) the heading's rows are 98–146 and 167–215 against 99–147 and 167–215, and at four
+times that its ink runs 98.3 to 215.5 against the node's 98.62 to 215.87; the eyebrow is one row high (74–82 against 75–83). With
+68-px lines the second line stood 1.3 px high, so the heading's lines are 0.95 and the gap and the foot give 0.4 each
+(`h2Trim`), the block below staying at 260.
+
+**Short lists and long copy.** No track: no card, no counter, the chip hidden in its seat, the bar naming `s.mediaEmpty` at
+`0:00 / 0:00`. One track: the middle card. Two: the middle and the right. The section keeps 838.2 / 1430.8 through all of them (the
+narrow list holds its frame height). Titles and releases wrap in their rows; the bar's three lines are one ellipsised line each.
+
+**Caps** (`limits.mjs media --themes=9 --designs=1`, then `--extra-lines=tracks.title,countLabel,totalLabel`; `--check` with the
+same flag 0 failing, `--seeds` 0 over): `eyebrow` 53, `heading` 22, `chipLabel` 21, `listLabel` 36, `listHeading` 13,
+`tracks.title` 18 (two lines at 390, as the frame wraps two; 11 without the flag), `tracks.sub` 33, the name in the bar's byline
+(`IDENTITY_CHARS.media.title`) 15. **`countLabel` 19 and `totalLabel` 17 are bounded by hand**: the counter breaks between its two
+pairs before the heading wraps and each pair holds its line, so the probe reads 53 / 51 (the heading gives way, and it is not
+the probed seat); the caps are what the 390 row holds beside the seeded heading (127 px, 21 characters with the pair's number).
+
+**Proofs.**
+- **Two-server digest**, the old side a worktree at `ce23e08` on its own port, 1,470 renders a side, canvas and `&live=1`, as two
+  pairs one side at a time: the only files that differ are **`media` at `arch=1`, theme 9, at the three widths**, in both pairs.
+  Themes 0–8 zero rows; Midcentury `arch=0, 2, 3` zero rows; no untouched render wobbled. The pairs were taken before the 390
+  heading's 1 px, a comment and the editor's rule; a canvas re-digest of themes 9 and 6 on the final tree against that after-set
+  differs in the 390 media render alone, and a third of theme 9 after the 1440 heading's line height in the 1440 one as well.
+- `ONLY=media. node scripts/reach.mjs 9`: `eyebrow` and `countLabel` layouts 1 and 2; `chipLabel`, `listLabel`, `listHeading`,
+  `totalLabel` layout 2. The rows agree.
+- `inline-probe --theme Midcentury --layout 2 --cat media --width 1440,768 --check`: PASS, 12 slots a width (the eyebrow, the
+  heading, the chip, the counter's two words, the list's label and heading, five titles), 0 failing, 0 dead click, 5 off.
+- `focus-probe --prime --check`: PASS, 22 controls a width; the eyebrow's box is the 13 px line, the list heading's the 34 px one.
+- `photo-probe` `--check`, `--blank`, `--drop`: PASS, 3 covers a width, 2 off (`PHOTO_HEAD`), 6 clicks.
+- **The published tab** (`page-check.mjs Midcentury 1`: exit 0, no error, headless WebGL warnings only; the player `paused: false`,
+  `moved: true`; and a walk of `#media`): 838.2 / 1762.9 / 1430.8 tall at 1440 / 768 / 390, no sideways overflow, nothing
+  focusable; at rest row 03 lit and the fan bio · desk · viewer; a click on row 01 plays track 1 (`cur` moves: the row, the bar,
+  the fan and the clock), a second click on the playing row pauses, a click on a side card plays that neighbour and the fan wraps.
+  At a 1920 window the block keeps its 1440 stage between cream gutters.
+- `npm run build` passes. The root `index.html` was not refreshed.
+
+**Left for the sweep.** `CLAUDE.md`: Midcentury's layout-2 media is named nowhere (the `PHOTO_HEAD` sentence names Paperback's fan
+alone; the `listHeading` rule in *Clicking text on the canvas*). `midcentury2-street.jpg` is still unimported (sections 4 and 6).
+
+### For the user (section 3)
+
+Decided without asking; each can be reopened.
+
+1. **The fan's right photograph is tighter than the frame's.** The frame crops a wider take of the singer (waist up, the drummer
+   behind); the file on disk, `midcentury-viewer.jpg`, is the gallery viewer's closer crop of it. The brief was layout 1's files
+   plus the desk, so no file was added; the wider fill is on the node if it is wanted.
+2. **Playing track 1 or 5 shows the same cover twice in the fan.** Tracks 1, 4 and 5 shared one picture at layout 1 and only 2, 3
+   and 4 were re-seated here, so the fan round track 1 is cover · cover · armchair. Two more pictures would fix it.
+3. **The narrow head's ink is `#15263A`, as drawn** (a nested Scheme 4 mode on the 768 and 390 head blocks), where 1440 is navy.
+4. **The fan's play disc is two rusts, as the nodes have it**: `#D2541E` at 1440, `#E36E3C` at 768 and 390.
+5. **A playing track shows a pause mark** (two bars) on the fan's disc and its row's disc, published only. The frames draw no
+   playing state.
+6. **No keyboard on the rows or the fan**, as Paperback's media and every other media layout: they are pointer targets.
+7. **The counter breaks between `5 featured` and `/ 5 max`** when the two no longer fit beside the list heading, and the caps on
+   its two words (19 and 17) are arithmetic, not the probe's.
+8. **A track title may take two lines at every width** (cap 18; the frame wraps only at 390), and **the bar cuts a long title,
+   chip or byline with an ellipsis** (one line each). **The name caps at 15 on a card-2 page, where it was 11** (`identityCap`
+   over `pageOrder(1)`): the placeholder media's 11 bound it, and the bar's byline holds 15. The act type stays 40, the town 17.
+9. **The 390 heading sits 1 px lower than the node's numbers give** (gap 7, foot 23), to stand on the export's rows.
+10. **The canvas bar's fill is 33.68 %** (Paperback's literal, shared), 0.4 px short of this frame's 115.09 of 340.39.
+11. **The 8 px Space Mono at 1440** (the chip, the counter, a row's release: 6.6 px on the desktop canvas) and the 10 px at 768
+    and 390 are taken as drawn (open question 9).
+12. **The heading breaks after `WORTH` by a measure, not a typed break**: the head wraps in 560 of the 659 column at 1440 and 290
+    of 342 at 390, which gives the frame's two lines for the seed and lets any other heading wrap as it will (the column alone
+    would break after `YOUR`). 768 is the full 716, one line.
+13. **The canvas editor's rule changed for every template** (above): where two fields print the same words and one is the media's
+    list heading, the larger type is the heading's. Nothing else printed that collision today.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -1272,3 +1402,7 @@ Decided without asking; each can be reopened.
 - **Section 2, the bio** (*For the user (section 2)*): the photograph's size and quality against the quote, and its focus; the
   two-colour rules; caps one line past the frame's; no held seat for an emptied eyebrow or heading; the clay gutters at 1920; the
   tag chips with no box on a card-2 page; the narrow frames' 10 and 11 px type as drawn; the repeater's panel words.
+- **Section 3, the media** (*For the user (section 3)*): the right photograph's tighter crop; one cover twice in the fan round
+  tracks 1 and 5; the narrow head's `#15263A`; the play disc's two rusts; the pause mark; no keyboard; the counter's break and its
+  hand-bounded caps; two-line titles and the bar's ellipsis, the name's 15; the 390 heading's 1 px; the bar fill's 33.68 %; the
+  8 px type as drawn; the heading's measure; the editor's largest-type rule widened to the list heading.

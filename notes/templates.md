@@ -1647,3 +1647,28 @@ later sections inherit from it:
 - **A row of the artist's items that falls short closes with plain cream cells at 1440** (user call), layout 1's rule carried over.
 - Shapes that are a box and a radius (the disc, the quarter) are CSS on the frame's numbers; only the triangle is `midcenturyArt.jsx`'s.
 
+### Midcentury · layout 2 · The media (section 3, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+`MidcenturyMedia2`, an own tree dispatched from `Media` after its hooks and seam on `s.v1 && s.midcentury`; the record is `notes/media.md`,
+*Midcentury · layout 2*. What the later sections inherit from it:
+
+- **A section with hooks dispatches after them**, beside Paperback's line and with the same bundle; only the hookless hero, bio and footer
+  stand at the head.
+- **Paperback's layout-2 keys carry over by widening, not copying**: the `media2`-style gate in `sectionVm` picks the template's own
+  `<CAT>2_` table, the field's `in` and `chars` gain a Midcentury row, and a seed that differs from the field's `d` (Paperback's) goes
+  through `fieldSeed`. Paperback's ledger rows are re-written under `Midcentury.1.`; `inlineRule` does not fall from one template to another.
+- **Read a narrow block's inks off its own mode.** The 768 and 390 head blocks nest a Scheme 4 mode (`#15263A`); the same text at 1440 is navy.
+  The fan's play disc is `#D2541E` at 1440 and `scheme/5/box1` narrow.
+- **Line boxes: whole pixels at 1440, the stated percentages at 768 and 390** here (sum each block's height both ways to tell), then check
+  the ink against the 1× export anyway: the 390 heading still stood 1 px high and its gap carries the pixel, and the 1440 heading's
+  two lines are the stated 95 % apart inside a whole-pixel node. **Scan desktop at the frame's width** (`deviceScaleFactor: 1440 / 1180`,
+  and 4× that for sub-pixel rows): the 1180 canvas reads 1.2 frame px a row and hides a 1 px error. A desktop line seats on a CSS pixel
+  of the 0.82 canvas, so a row either way is the floor.
+- **Two fields with the same seed words** need a rule the click can use. `inlineFieldAt` settles by *as typed*, then by the largest type for
+  `heading` / `title` / `listHeading`; a new pair outside those keys needs a `data-inline` mark or a different seed.
+- **A wrapping run of Space Mono needs a row gap** in a flex row (0.35em): the face's content box is 1.48em, so two lines at 1.2 cross and
+  `limits.mjs` reads *overlap*.
+- **Bound a shared row before measuring** (the counter beside the list heading): the probe passes a field whose growth squeezes its
+  neighbour, so such caps are arithmetic and say so.
+- `McTrio` (the eyebrow's three shapes) and `McMark` (the logo's stepped three) are different drawings; check which a node is by its shapes'
+  heights. `McDome dir="down"` is the hanging half-disc. Rules and outlines under a pixel are inset shadows in cqw.

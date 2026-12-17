@@ -626,7 +626,11 @@ const SEEDS = {
   // the performer. `midcentury2-street.jpg`, the 1440 crop, stays for the video's and the gallery's rows (sections 4 and 6).
   Midcentury: {
     photos: MIDCENTURY_PHOTOS, avatar: midcenturyAvatar, photo: midcenturyHero, rowArt: { media: MIDCENTURY_TRACK_ART },
-    layouts: { 1: { header: midcentury2Arch, bio: midcentury2Doorway, form: midcentury2Desk } },
+    // The media (section 3): the fan's three photographs are tracks 2, 3 and 4, the seats round the resting track three (`mediaCueOf`): the
+    // armchair with the guitar (the bio's file), the podcast desk and the singer at the microphone (the viewer's), the frame's left, middle
+    // and right; tracks 1 and 5 keep layout 1's covers.
+    layouts: { 1: { header: midcentury2Arch, bio: midcentury2Doorway, form: midcentury2Desk,
+      rowArt: { media: [MIDCENTURY_TRACK_ART[0], midcenturyBio, midcentury2Desk, midcenturyViewer, MIDCENTURY_TRACK_ART[4]] } } },
   },
 }
 
