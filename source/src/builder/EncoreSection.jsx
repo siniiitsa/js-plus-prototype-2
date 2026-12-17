@@ -28843,6 +28843,201 @@ function PaperbackCalendar2({ s, g }) {
   )
 }
 
+// Midcentury's layout-2 calendar (plans/midcentury/layout-2.md, section 8; 208:23433 · 208:3963 · 208:6950): a brown band (Scheme 6),
+// straight against pricing above and the map below. A head row (`Book Kai®` in League Spartan, the tabs in Space Mono, the first behind
+// a drawn dot), a cream rule at 50 %, the heading in the frame's box beside the two column labels on its foot (not at 390), and the
+// slots as flat full-width rows 5.4 / 6 / 5.59 apart: the picked one rust with white type and a navy arrow disc, the others navy with
+// cream type, an outlined disc and a cream foot rule (so the picked row is the rule's height shorter, as the frames'). Each row: the
+// mark in a fixed column, the weekday over the kind, `From` small over the amount, the arrow disc. 390 draws one tab, no labels, the
+// short weekday, no `From` and no disc. A rust half-disc, flat edge up, stands at each frame's own seat (user call): 39.6 under the
+// top edge over the tabs at 1440, at the foot right under the list at 768, none at 390. Paperback's four answers hold (user call):
+// the tabs are links, a click on an open row picks it and the rust follows, the arrow is the Book link (`calBookTo`), named by
+// `slotCta`; a blocked row dims and its arrow links nowhere. All four rows are one layout (user call): the 1440 frame's rust row holds
+// its price and disc 133 px in from the others', the import's fixed 736 box.
+//
+// Layout 1's stage: the root is the stage (`content-box`, padded by the published surplus; `vm.pad` `0px`, MC2_STAGES), `u(v)` a frame
+// px in its cqw, the frame's own numbers at all three widths ([size, line box, seat] triples: the nodes' whole-pixel boxes, which is how
+// each block's height sums; the seat a `top` on the ink that moves no box, set from the 1x exports: the small Space Mono lines and the
+// desktop weekday and amount stand 1 to 1.5 lower in the frames than the same box sets them here). Heights are minimums. The desktop band is a 0.9 import
+// (86.4, 19.8, 129.6), taken as drawn. The 768 frame clips its 838.67 of content at 837, so the foot there is 77 less that 1.67.
+// `dome` is [width, left, top] or, at 768, [width, left, , foot]: the bowl keeps to the band's foot when the list grows.
+const MC2_CALENDAR = {
+  desktop: {
+    fw: 1440, top: 86.4, foot: 85.5, padX: 49, gap: 19.8,
+    kick: [27, 27, 0], tab: [13, 15, 0], tabGap: 19.8, rule: 0.9,
+    h2: [54, 52, 0], hw: 756, labels: [12, 14, 1], labelsW: 0, labelGap: 28.8,
+    list: 5.4, dome: [79.2, 1265.8, 39.6],
+    row: {
+      minH: 129.6, rule: 0.9, padX: 19.8, gap: 25.2, mark: [65, 65, 0], markW: 225, midMin: 160, midH: 45,
+      day: [25, 25, 1.5], dayGap: 5.4, kind: [12, 14, 1], lead: [9, 12, 0.5], priceGap: 5.4, amount: [29, 29, 1], disc: 45, arrow: 16,
+    },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 75.33, padX: 26, gap: 18.9,
+    kick: [25, 26, 0], tab: [12, 14, 0], tabGap: 18.9, rule: 1,
+    h2: [52, 50, 0], hw: 533, labels: [11, 13, 1], labelsW: 167, labelGap: 16,
+    list: 6, dome: [75.69, 662.31, null, 20],
+    row: {
+      minH: 107.47, rule: 1, padX: 18.9, gap: 24.1, mark: [46, 46, 0], markW: 215, midMin: 132, midH: 43.52,
+      day: [24, 24, 0], dayGap: 6, kind: [11, 13, 1], lead: [10, 12, 1], priceGap: 6, amount: [27, 28, 0], disc: 43, arrow: 15,
+    },
+  },
+  mobile: {
+    fw: 390, top: 53.99, foot: 53.44, padX: 22.34, gap: 14.34,
+    kick: [20, 20, 0], tab: [10, 12, 0], tabGap: 14.34, rule: 0.93,
+    h2: [39, 38, 0], hw: 345.3, labels: null, labelsW: 0, labelGap: 0,
+    list: 5.59, listMin: 416.11, dome: null,
+    row: {
+      minH: 98.68, rule: 0.93, padX: 14.34, gap: 18.25, mark: [35, 35, 0], markW: 126.54, midMin: 64, midH: 35.37,
+      day: [18, 18, 0], dayGap: 5.59, kind: [10, 12, 1], lead: null, priceGap: 0, amount: [21, 21, 0.5], disc: 0, arrow: 0,
+    },
+  },
+}
+function MidcenturyCalendar2({ s, g }) {
+  const { cur, setSel, blocked } = g
+  const dev = mc2Dev(s)
+  const P = MC2_CALENDAR[dev]
+  const R = P.row
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const white = O[5].tx
+  const cream = O[3].tx
+  const mob = dev === 'mobile'
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const mono = (t, extra) => ({ margin: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '-0.03em', ...extra })
+  const disp = (t, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 700, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+
+  // The head row: the line over the heading and the tabs, apart. The dot marks this section's own tab (drawn: the frame types a `●`
+  // Space Mono lacks, so its fallback glyph sets a 0.77em disc in a 1.39em cell, measured on the exports); 390 draws that tab alone.
+  // Live, each tab is a link to its section. The frames' tab boxes overrun their fixed frames; the tabs here take the flow gap.
+  const tabs = mob ? s.calTabs.filter((t) => t.to === 'calendar') : s.calTabs
+  const headRow = (!!s.calKicker || tabs.length > 0) && (
+    <div style={row(u(P.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(P.gap / 2) })}>
+      {!!s.calKicker && <p style={disp(P.kick, { minWidth: 0, color: cream, overflowWrap: 'anywhere', ...seat(P.kick) })}>{s.calKicker}</p>}
+      {tabs.length > 0 && (
+        <div style={row(u(P.tabGap), { marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end', rowGap: u(P.tabGap / 2), minWidth: 0 })}>
+          {tabs.map((t) => {
+            const href = navHref(s, t.to)
+            const Tag = href ? 'a' : 'span'
+            return (
+              <Tag key={t.to} href={href} className={href ? 'hv-focus' : undefined} style={{
+                ...row('0px'), minWidth: 0, ...mono(P.tab), color: cream, textDecoration: 'none', cursor: href ? 'pointer' : undefined,
+              }}>
+                {t.to === 'calendar' && (
+                  <span aria-hidden style={{ flex: 'none', width: '1.39em', display: 'flex', alignItems: 'center' }}>
+                    <span style={{ width: '0.77em', height: '0.77em', borderRadius: '50%', background: 'currentColor' }} />
+                  </span>
+                )}
+                <span style={{ minWidth: 0, overflowWrap: 'anywhere', ...seat(P.tab) }}>{t.label}</span>
+              </Tag>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+
+  // The heading row: the heading fitted to its widest word in the frame's box, and the two column labels on its foot (not at 390). At
+  // 1440 they hug the right edge; at 768 they are left-aligned in the frame's 167 cell. They keep to the room beside the heading's box,
+  // so long ones wrap there (at the `·`) rather than squeeze the heading; each `↓` is held to its word by a no-break space.
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      ...disp(P.h2, { flex: '0 1 auto', minWidth: 0, maxWidth: u(P.hw), color: cream, overflowWrap: 'anywhere', ...seat(P.h2) }),
+      fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const labels = !!P.labels && (!!s.calDateLabel || !!s.calAvailLabel) && (
+    <div style={mono(P.labels, {
+      marginLeft: 'auto', boxSizing: 'border-box', minWidth: P.labelsW ? u(P.labelsW) : 0, maxWidth: `calc(100% - ${u(P.hw)} - ${u(P.labelGap)})`,
+      color: cream, opacity: 0.8, textAlign: P.labelsW ? 'left' : 'right', overflowWrap: 'anywhere', ...seat(P.labels),
+    })}>
+      {!!s.calDateLabel && <span>{`${s.calDateLabel} ↓`}</span>}
+      {!!s.calDateLabel && !!s.calAvailLabel && <span aria-hidden>{' · '}</span>}
+      {!!s.calAvailLabel && <span>{`${s.calAvailLabel} ↓`}</span>}
+    </div>
+  )
+
+  // The slots. A click on an open row picks it live, and the rust row with its navy disc follows the pick (the cued `open` at rest, the
+  // first row); a second click unpicks. The arrow is the Book link (the form, else pricing; `calBookTo`), named by the Start Enquiry
+  // words, and a click on it picks its row too; a blocked row (booked, or past live) dims and its arrow links nowhere. The keyboard
+  // picks through the row's date, weekday and price, one pressable element beside the arrow (never round it: a link inside a button),
+  // Enter and Space, with the cream `.hv-focus` ring. The rule is the unpicked row's foot, inside its box; its content is centred above it.
+  // The frame's arrow is Inter's `→` (a face the page does not load): McArrow, sized to that glyph's 12 x 10 ink at 16.
+  const rowBox = (lit) => ({
+    boxSizing: 'border-box', minHeight: u(R.minH + (lit ? 0 : R.rule)), padding: `${u(R.padX / 2)} ${u(R.padX)} ${u(R.padX / 2 + (lit ? 0 : R.rule))}`,
+    background: lit ? rust : navy, color: lit ? white : cream, boxShadow: lit ? undefined : `inset 0 -${u(R.rule)} 0 ${cream}`,
+  })
+  const slotRow = (sl, i) => {
+    const shut = blocked(sl)
+    const lit = !!cur && sl.iso === cur
+    const pickable = s.live && !!sl.iso && !shut
+    const toggle = () => setSel((v) => (v === sl.iso ? '' : sl.iso))
+    const pick = pickable ? (e) => (e.target.closest?.('a') ? setSel(sl.iso) : toggle()) : undefined
+    const keys = pickable ? {
+      role: 'button', tabIndex: 0, className: 'hv-focus', 'aria-pressed': lit,
+      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } },
+    } : {}
+    const dim = shut ? { opacity: 0.38 } : null
+    const href = shut ? undefined : navHref(s, s.calBookTo)
+    const Disc = href ? 'a' : 'span'
+    const ink = lit ? white : cream
+    return (
+      <div key={i} onClick={pick} style={{ ...row(u(R.gap)), ...rowBox(lit), cursor: pick ? 'pointer' : undefined }}>
+        <div {...keys} style={row(u(R.gap), { flex: '1 1 0', minWidth: 0 })}>
+          {/* a set width, not a minimum: the widest marks (`NOV 30`, 231 at 1440) run 6 px into the gap and every row's weekday keeps one x */}
+          <span style={disp(R.mark, { flex: 'none', width: u(R.markW), whiteSpace: 'nowrap', ...dim, ...seat(R.mark) })}>{sl.mark}</span>
+          {/* The weekday and kind keep at least `midMin` (a long `Wednesday`, or the 390 kind's word) and a long price wraps beside them. */}
+          <div style={col(u(R.dayGap), { flex: '1 1 0', minWidth: u(R.midMin), minHeight: u(R.midH), alignItems: 'stretch', ...dim })}>
+            {!!(mob ? sl.short : sl.day) && <span style={disp(R.day, { whiteSpace: 'nowrap', ...seat(R.day) })}>{mob ? sl.short : sl.day}</span>}
+            {!!sl.kind && <span style={mono(R.kind, { opacity: 0.8, ...seat(R.kind) })}>{sl.kind}</span>}
+          </div>
+          {(!!sl.priceParts.amount || (!!R.lead && !!sl.priceParts.lead)) && (
+            <div style={col(u(R.priceGap), { flex: '0 1 auto', minWidth: 0, alignItems: 'flex-end', textAlign: 'right', ...dim })}>
+              {!!R.lead && !!sl.priceParts.lead && <span style={mono(R.lead, { opacity: 0.75, ...seat(R.lead) })}>{sl.priceParts.lead}</span>}
+              {!!sl.priceParts.amount && <span style={disp(R.amount, seat(R.amount))}>{sl.priceParts.amount}</span>}
+            </div>
+          )}
+        </div>
+        {!!R.disc && (
+          <Disc {...(href ? { href, 'aria-label': s.calSlotCta || undefined, className: 'hv-focus' } : { 'aria-hidden': true })} style={{
+            ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(R.disc), height: u(R.disc), borderRadius: '50%',
+            background: lit ? navy : undefined, boxShadow: lit ? undefined : `inset 0 0 0 1px ${cream}`, ...dim,
+          }}><McArrow stroke={cream} sw={2} style={{ flex: 'none', width: u(R.arrow * 0.86), height: u(R.arrow * 0.645) }} /></Disc>
+        )}
+      </div>
+    )
+  }
+
+  const D = P.dome
+  return (
+    <div style={{
+      position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', color: cream, ...WRAP_LONG,
+      ...(s.live && { '--hvRing': cream }),
+    }}>
+      {!!D && (
+        <McDome w={D[0]} dir="down" fill={rust} style={{
+          position: 'absolute', left: `calc(${s.surplus} + ${u(D[1])})`, ...(D[2] != null ? { top: u(D[2]) } : { bottom: u(D[3]) }),
+          width: u(D[0]), height: u(D[0] / 2), pointerEvents: 'none',
+        }} />
+      )}
+      <div style={{ position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...col(u(P.gap), { alignItems: 'stretch' }) }}>
+        {headRow}
+        <div aria-hidden style={{ height: u(P.rule), background: cream, opacity: 0.5, flex: 'none' }} />
+        {(h2 || labels) && (
+          <div style={row(u(P.labelGap), { justifyContent: 'space-between', alignItems: 'flex-end' })}>{h2}{labels}</div>
+        )}
+        <div style={col(u(P.list), { alignItems: 'stretch', minHeight: P.listMin ? u(P.listMin) : undefined })}>
+          {s.calSlots.length === 0 ? (
+            <div style={{ ...row('0px'), ...rowBox(false) }}><span style={mono([R.kind[0] * 1.2, R.kind[1] * 1.2], { opacity: 0.8 })}>No dates yet.</span></div>
+          ) : s.calSlots.map(slotRow)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Calendar({ s }) {
   // The month on show, as an offset into `s.calMonths`, and the day the visitor
   // has picked. Both inert on the editor canvas, where the section is a picture
@@ -29614,6 +29809,8 @@ function Calendar({ s }) {
 
     // Paperback's layout 2 is a block of its own (PaperbackCalendar2), after the seam: the pick (`cur`, `setSel`) and the blocked test go
     // over in `g`, so the published row picking is the one seam in a new picture; its arrows link where the foot's pill did (`calBookTo`).
+    // Midcentury's (MidcenturyCalendar2, plans/midcentury/layout-2.md, section 8) takes the same arm and the same bundle.
+    if (s.midcentury) return <MidcenturyCalendar2 s={s} g={{ cur, setSel, blocked }} />
     if (s.paperback) return <PaperbackCalendar2 s={s} g={{ cur, setSel, blocked }} />
 
     // Lime — the slot list frames 964:64593 / 986:11861 / 986:11880, as a block

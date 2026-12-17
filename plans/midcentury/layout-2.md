@@ -144,7 +144,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | **Done** (2026-12-17; *Settled in section 5*) |
 | 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | **Done** (2026-12-17; *Settled in section 6*) |
 | 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | **Done** (2026-12-17; *Settled in section 7*) |
-| 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | |
+| 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | **Done** (2026-12-17; *Settled in section 8*) |
 | 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | |
 | 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | |
 | 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | |
@@ -577,6 +577,10 @@ checked).
 | `Evening` `Full day` `Late` `Wedding` | `slots.kind` | yes | same | as is |
 | `From` over `£1,200` `£2,400` `£1,400` `£2,200`; **390 drops `From`** | `slots.price`, split by `slotPriceParts` | yes | fourth row today `From £2,800`; the frame's `£2,200` is `slotsSeed('Paperback', 1)` | widen `slotsSeed` and the split |
 | `→` (Inter 16 / 15; **not at 390**) | markup; a Book link named by `slotCta` | `slotCta` yes | — | drawn shape |
+
+**Section 8 (2026-12-17):** every row above is done as written; `CAL2_MIDCENTURY` holds the heading and the three tabs, the line
+is `cal2KickerOf`'s, the rows are `CAL_SLOTS2_PAPERBACK`'s through the widened `slotsSeed`, and `prompt` left design 1. The `●`
+and the `→` are drawn.
 
 Read today, not in the frame: `prompt` (Paperback's design 1 dropped it: no foot line).
 
@@ -1027,6 +1031,39 @@ tilted case (`placeBox`, `photoBox`).
   narrow blocks a row: about 879 and 936 against 860 and 898; the chips a `perks` list; a `length` column); *white bullets at
   all three widths*, not 1440's rust on rust; *`Most booked` a flat tag on `badgeRing`, on the Featured package alone*; *the
   arch at 1440 alone, behind the copy*.
+
+- **Section 8, the calendar** (2026-12-17): the three nodes (`208:23433` / `208:3963` / `208:6950`; two `use_figma` walks,
+  `get_design_context` on the desktop band, the tablet heading row `208:3977` and a mobile row `208:6963`) correct the planning
+  table in six places. (1) **The sizes were the marks'**: the heading is League Spartan Bold **54 / 52 / 39** (two lines of 52 in
+  a fixed 756 box at 1440, three of 50 in 533 at 768, three of 38 in 345.3 at 390); 65 / 46 / 35 is the date mark. (2) **The
+  half-disc is a bowl and is not on the top edge**: a `-180°` `Icon` (flat edge up, `scheme/5/bg`), 79.2 × 39.6 at (1265.8, 39.6)
+  at 1440, over the tabs; **at 768 it is at the foot right**, 75.69 × 37.84 at (662.31, 779.16), under the list; **390 draws
+  none**. Both are absolute. (3) **The desktop band is a 0.9 import**: padding 86.4 / 49 / 85.5, gap 19.8, rows 129.6 on a 5.4
+  gap. (4) **The lit row is 0.9 shorter than the others**: rust `scheme/5/bg`, min 129.6 (107.47; 98.68), no rule; the navy rows
+  (`scheme/8/bg`) are 130.5 (108.5; 99.61) with a 0.9 (1; 0.93) cream foot rule inside, their content centred in the 129.6
+  above it. (5) **Row 1 at 1440 is out of line**: its middle box is a fixed 736.2 where the others grow, so its price and disc
+  stand 133.3 left of theirs (the disc at 1192.9 against 1326.2); the 768 frame lines all four up. (6) **Import wobble**: the
+  amounts are 29 in two rows and 28 (at 102.9 %) in two at 1440, 21 and one 20 at 390, in one 29 / 28 / 21 box; the tabs' text
+  boxes (133, 62, 54; 123, 57, 50) overrun their fixed frames (124.2, 58.5, 51.3; 118.62, 55.88, 48.88), so the drawn gaps are
+  11 and 16 where the row says 19.8 (18.9), and `Enquire` ends 1.8 past the content's edge; the 768 labels are left-aligned in
+  a 167 cell (the heading row is a grid `3.19fr 1fr`, gap 16) and their ink ends about 20 short of the right edge, where 1440's
+  hug the right. Numbers: padding 86.4 / 49 / 85.5 (77 / 26 / 77; 53.99 / 22.34 / 53.44), gap 19.8 / 18.9 / 14.34; the kicker
+  League Spartan Bold 27 / 25 / 20 in a 27 / 26 / 20 box; the tabs Space Mono 13 / 12 / 10 in a 15 / 14 / 12 box, 19.8 / 18.9
+  apart, the `●` typed in the first tab's run; the rule 0.9 / 1 / 0.93 cream at 50 %; the labels Space Mono 12 / 11 at 80 % in
+  a 14 / 13 box on the heading's foot; the list's gap 5.4 / 6 / 5.59 (a 416.11 minimum at 390, 1.83 over its rows); a row padded
+  19.8 / 18.9 / 14.34 with gap 25.2 / 24.1 / 18.25: the mark 65 / 46 / 35 in a 225 / 215 column (at 390 it grows, 126.54), the
+  weekday 25 / 24 / 18 over 5.4 / 6 / 5.59 and the kind Space Mono 12 / 11 / 10 at 80 % (a 45 / 43.52 / 35.37 box; the 390
+  column a fixed ~90), `From` Space Mono 9 / 10 at 75 %, right-aligned, 5.4 / 6 over the amount (29 / 27 / 21 in a 29 / 28 / 21
+  box), the disc 45 / 43 (navy-filled on the lit row, a 1 px cream outline elsewhere; an Inter `→` 16 / 15, cream). Inks: white
+  `scheme/5/text2` on the rust row, cream `scheme/3/text2` `#F2EADC` everywhere else; no nested mode. **Heights sum from
+  whole-pixel boxes at all three widths** (900.5 = 86.4 + 27 + 19.8 + 0.9 + 19.8 + 104 + 19.8 + 537.3 + 85.5; 701.49), but **the
+  768 block clips**: its content sums to 838.67 in a fixed 837 frame (the stated percentages give 837.1). **Calls asked** (user,
+  2026-12-17, all as recommended): *Paperback's four answers as they stand* (the tabs are links, three seeded fields, the first
+  alone at 390; the eyebrow seeded `Book <first name>®`; a click on an open row picks it and the rust row with its navy disc
+  follows the pick, the cued date at rest and the first row on a seeded published page, the arrow a Book link; the frame's
+  seed with `From` small over the amount); *the half-disc at each frame's own seat* (over the tabs at 1440, at the foot right
+  at 768, none at 390); *all rows aligned at 1440*, the lit row's 133 px read as the import's; *390 as the frame*: no disc and
+  one tab, so a picked date leads nowhere there (Paperback's open call again).
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -1924,6 +1961,128 @@ Decided without asking; each can be reopened.
     off the computed style and not pictured. The name pills' cream ring was pictured.
 18. **The 390 stars stand 2 px right of the frame's**, and the chips' words 2–3 px right at 768 and 390.
 
+### Settled in section 8 — the calendar
+
+Section 8, 2026-12-17, on `midcentury-layout-2` (section 7 is `aeff454`; `origin/main` still `bd1130c`). The section's call
+(decision 6) was asked with the numbers in hand, four questions, all taken as recommended and written under *Seen at planning
+time* with the six corrections to the planning table. Record: `notes/calendar.md`, *Midcentury · layout 2*; `notes/templates.md`,
+*Midcentury · layout 2 · The calendar*.
+
+**Read off the nodes** (`208:23433`, `208:3963`, `208:6950`; `use_figma` walks, `get_design_context` on the desktop band, the
+tablet heading row `208:3977` and a mobile row `208:6963`). The numbers are `MC2_CALENDAR`'s and are listed under *Seen at planning
+time*. The 1440 and 390 blocks sum from **whole-pixel boxes** (900.5, 701.49); the 768 frame clips 838.67 of content at its fixed
+837, so the foot padding there is 77 less that 1.67. The band is brown `scheme/6/bg`; the picked row rust with white ink and a navy
+disc; the others navy with cream ink, a cream outline disc and a cream foot rule inside the box (so the picked row is the rule's
+height shorter). No nested mode.
+
+**Built.** `MidcenturyCalendar2` and `MC2_CALENDAR` (`EncoreSection.jsx`, after `PaperbackCalendar2`), dispatched from `Calendar`'s
+layout-2 seam ahead of Paperback's line with the same `g` (`cur`, `setSel`, `blocked`). `CAL2_MIDCENTURY` (heading and the three
+tabs), the widened `slotsSeed`, the `in` rows (`eyebrow` and the three tabs gain design 1, `prompt` loses it), hints, caps, the
+`fieldSeed` arms and `INLINE_OFF`'s `Midcentury.1.calendar.slotCta` (`data.js`). In `sectionVm` Paperback's layout-2 arm now picks
+the template's table once (`cal2`) and runs for both: the line, the tabs, the arrows' name, the trimmed labels and the live resting
+cue; the heading is seeded beside Paperback's, `titleWordEms` joins at design 1, `'calendar'` is in `MC2_STAGES`, and the inline
+editor's two-part slot price names both templates (`EncoreBuilder.jsx`). `limits.mjs`'s `PRICE_SEATS` names both. Art: `McDome
+dir="down"` (the node is a plain half-circle) and `McArrow` for the frame's Inter `→`, sized to that glyph's 12 × 10 ink at 16 with
+a 2 px stroke; the tab's dot is drawn. **Glyphs by advance** in the served faces: Space Mono holds `↓`, `·` and `…`, League Spartan
+`®` and `£`. No photograph, no date maths in the tree.
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1440 / 1180, the four seeded rows): block
+**900.44 / 836.84 / 701.44** against 900.5 / 837 / 701.5; the picked row 129.58 / 107.47 / 98.67 and the others 130.5 / 108.47 /
+99.61; the heading 756 × 104 / 533 × 150 / 345.3 × 114; the mark column 225 / 215 / 126.5; the half-disc 79.2 × 39.6 at
+(1265.8, 39.6) and 75.69 × 37.84 at (662.3, 779). **Ink against the 1× exports** (a pixel scan of 26 / 25 / 17 boxes, each against
+its own region's commonest colour, the rows' ink against rust or navy; desktop at `deviceScaleFactor: 1440 / 1180`): after the
+seats every box is on the frame's rows and columns within 1 px, but for **the first tab** (the frame's stands 8 to 10 px right of
+ours at 1440 and its words end 3 px later at 768 and 390: its text boxes overrun the import's fixed frames, and ours takes the
+flow gap), **two desktop amounts and one 390 amount** (2 to 3 px narrower in the frame: the import sets those rows a pixel
+smaller) and **the 390 fourth mark** (2 px lower at its top). Seats: the two labels +1 at 1440 and 768, the 1440 weekday +1.5 and
+amount +1, the kind +1 at every width, `From` +0.5 / +1, the 390 amount +0.5. The dot is 0.77em in a 1.39em cell, measured on
+the exports (the frame's `●` is a fallback glyph, wider than Space Mono's advance).
+
+**Checked by hand** (`&cj=`, three widths). On the canvas: the seeded four rows; an emptied list (`No dates yet.` in one navy
+row); the line, the tabs and the heading emptied (each goes, the rule stays); a row with no kind, with no price and with no date;
+**the widest marks** (`NOV 30` 231.1, `MAR 30` 228.5, `MAY 28` 224.3 against the 225 column at 1440; 163.6 in 215 at 768, 124.5
+in 126.5 at 390). The first cut gave the column a minimum width, and `NOV 30` pushed its row's weekday 6 px right of the others
+at 1440; it is now a set width, the ink runs up to 6 px into the 25.2 gap and every weekday stands at x 319 / 284 / 181.4. **On
+the final tree, `&live=1&today=2026-12-17`**, every field typed past its final cap, one booked day and one typed past date:
+each field is cut at a word with `…`; the three long tabs stay on the line's row at 1440 and wrap under it at 768; the two labels wrap to two
+lines in their cell at 768; the long price sets beside `Wednesday` at 1440 and 768 and breaks to two lines beside `Wed` at 390;
+the heading takes three lines at 768 and four at 390; nothing scrolls sideways. The booked row and the past row each dim their
+content to .38, are no button and carry no link, at all three widths; the two open rows are buttons with `#form` arrows (no
+arrow at 390). A typed `open` in the past cued no row.
+
+**Proofs.**
+
+- **Two-server digest**, the old side a worktree at `aeff454` on port 5198, this session's server on 5199 (restarted before its
+  side), themes 0–9, 1,470 renders a side, canvas and `&live=1` as two pairs, one side at a time: the only files that differ are
+  `cat_calendar_arch_1_theme_9` at the three widths, in each pair. Themes 0–8 zero rows (Paperback's `arch=1` among them),
+  Midcentury `arch=0`, `2` and `3` zero rows. **One edit came after** (the mark column's set width): this session's server was
+  restarted and theme 9 digested again, both pairs, 147 renders each: the same three files differ, and the seeded desktop render
+  is byte-identical to the first new side's. `--check`, `--seeds`, the audit, `inline-probe`, `focus-probe` and the build were
+  re-run on that tree (the audit unchanged, the rest passing as below).
+- **The cap audit** (`fieldShown` / `fieldCap` / `colCaps` / `fieldSeed` / `identityCap`, the seed resolvers and every ledger
+  through `inlineRule`, every template × category × design 0–5, 114,540 rows, before and after on the final tree): the only rows
+  that differ are Midcentury's calendar at design 1 (and `slotsSeed('Midcentury', 1)`). `eyebrow`'s row is written out to six
+  indexes, every other one the 39 it read through `'*'`; `heading`'s is Headliner's `[14, ·, 35, 23]` as `specAt` resolved it.
+- `limits.mjs calendar --themes=9 --designs=1`: `heading` **41** (46 / 46 / 41, three lines at 390), `slots.kind` **15**
+  (124 / 41 / 15), `slots.price` **21** (57 / 21, with the price samples), `availLabel` **15** and `dateLabel` **7** (768, the
+  probe's `overlap` at 8; read as the pair wrapping in the 167 cell, not examined further). **By direct measure**, since the probe reads each seat's own lines and not a row wrap:
+  `eyebrow` **20**, the longest line that keeps the tabs on its row over the probe's three prose samples, the others at their
+  seeds (70 or more / 31 / 20; the probe's own rule reads 30). **By hand**: the three tabs stay at Paperback's **24**, under the
+  direct measure (37 at 390 for the first, 52 and 51 at 768). `slotCta` is not drawn and keeps `'*'`'s 26. `--check`: 0 fail,
+  **no `--extra-lines` flag**. `--seeds`: 0 over, with `--designs=1` and without.
+- `ONLY=calendar. node scripts/reach.mjs 9`: `eyebrow`, `slots` and the three tabs at layout 2 alone (`tabPackages`,
+  `tabEnquire`, `dateLabel` and `availLabel` at 1440 and 768, not 390), `heading` at 2 and 4, `prompt`, `time` and `cta` at 1,
+  3 and 4, `slotCta` in 2 of the 6 renders (the arrows' name, not printed); the rows agree.
+- `inline-probe --theme Midcentury --layout 2 --cat calendar --width 1440,768 --check`: PASS, 19 slots hit a width, 0 WRONG /
+  NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, 1 off (`slotCta`). `focus-probe --prime --check`: PASS, 21 controls
+  a width. `photo-probe` `--check`, `--blank` and `--drop`: PASS, no slot.
+- **Paperback's layout-2 calendar re-probed** (the seam, `sectionVm`'s arm and the price split are shared): `inline-probe` PASS,
+  19 slots a width; `focus-probe` PASS, 21 controls a width. Its digest rows are zero.
+- **The published tab** (`page-check.mjs Midcentury 1`: no console error, the warnings headless WebGL's, 0 px of sideways scroll
+  at 390; then scripted walks at 1440, 768, 390 and a 1920 window, every click scoped to `#calendar`): the block is 900 / 837 /
+  701 / 900 tall, straight against the pricing above (its arch on its own foot) and the map below. At rest the first row is
+  rust (the seeded cue, counted from today). A click on the second and third rows moves the rust and the navy disc; a second
+  click unpicks and the first row is cued again; a click on the fourth arrow picks its row and lands on the form; the three tabs
+  land on the calendar, the pricing and the form. By keyboard, Tab reaches **11 stops in order at 1440, 768 and 1920** (three
+  tabs, then each row and its arrow) **and 5 at 390** (one tab, four rows), none lost; Enter and Space pick and unpick a row,
+  `aria-pressed` follows, Enter on an arrow picks and goes to the form. Every stop's computed ring is 2 px solid cream; **pictured**:
+  a tab's at 1440, a row's at 1440, 768 and 390, an arrow's at 1440 and 768. At 1920 the 1440 stage is centred between brown
+  gutters, the half-disc with it (x 1505). **A walk that takes a clipped screenshot between Tab presses loses the focus at 768**
+  (Paperback's calendar the same): the order was read without pictures, the rings pictured by viewport.
+- `npm run build`: clean.
+
+**Not observed**: a touch screen, a screen reader, the tab's and the arrows' rings at 390 and 1920 as pictures (computed style
+only), the editor's panel by hand (the three probes drive it), and a card-2 page with the form or the pricing removed (the arrows'
+and tabs' fallbacks are `sectionVm`'s, unchanged).
+
+### For the user (section 8)
+
+Decided without asking; each can be reopened.
+
+1. **The tabs take the flow gap from the right edge**, so the first one stands 8 to 10 px left of the 1440 frame's (3 px at 768
+   and 390), whose text boxes overrun their fixed frames.
+2. **The dot and the arrow are drawn**: a 0.77em disc in the fallback glyph's 1.39em cell, and `McArrow` at Inter's 12 × 10 ink.
+3. **The 768 foot padding is 75.33**, not the node's 77: the frame clips its content at 837, and the block is 837.
+4. **At 768 the half-disc keeps 20 from the band's foot** as the list grows; at 1440 it keeps 39.6 from the top. Past 1440 it
+   stays with the 1440 stage.
+5. **The unpicked row's rule is inside its box** (an inset line), and every row height is a minimum: a kind that wraps grows it.
+6. **Seats** of 0.5 to 1.5 px on the small Space Mono lines, the 1440 weekday and amount, set from the exports.
+7. **The line's cap is 20** (what keeps the tabs on its row at 390), under Paperback's 26; **the tabs keep Paperback's 24** by
+   hand; **the date label's is 7** and the heading's 41.
+8. **Several long head-row fields together wrap the tabs under the line**; each cap was measured beside the others' seeds.
+9. **The seeded line is not clamped**: a long first name (`Book <first word>®`) wraps the head row.
+10. **The two labels wrap in their 167 cell at 768** when both are at their caps, growing up from the heading's foot.
+11. **The tabs and the arrows take the cream `.hv-focus` ring** as the rows do (Paperback's links keep the browser's).
+12. **A booked or past row dims its content only**: the navy ground and its rule stay at full strength.
+13. **A mark wider than its column runs into the gap** (up to 6 px of the 25.2 at 1440, `NOV 30`), so the rows stay aligned
+    (the user's call 3) and the mark is not shrunk.
+14. **The empty list** reads `No dates yet.` in one navy row; a row with no date keeps its mark column's room; a row with no kind
+    keeps the weekday at the column's top.
+15. **One size for the amounts** (29 and 21) where the import sets three rows a pixel smaller.
+16. **The 9 to 12 px Space Mono** (`From`, the kind, the labels, the 390 tab) is taken as drawn (open question 9).
+17. **The tabs' field defaults name Paperback's table** (`d: CAL2_PAPERBACK.…`, the same words); `fieldSeed` and `sectionVm` read
+    `CAL2_MIDCENTURY`, so the two can part by editing that table alone.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -1953,3 +2112,8 @@ Decided without asking; each can be reopened.
   the wrapping price row; the tag's and the pill's bounds and the pill label's 1 px; nine features; the heading's 29 and the price's 9;
   the plan button's browser ring; the stars' and chips' 2–3 px; the 1440 stage past 1440; the
   calendar's and form's package list on a card-2 page; the small type as drawn.
+- **Section 8, the calendar** (*For the user (section 8)*): a picked date leading nowhere at 390 (the user's call, kept on this
+  list); the tabs' flow gap; the drawn dot and arrow; the 768 foot's 75.33; the half-disc's two anchors; the rule inside the row;
+  the seats; the line's 20, the tabs' 24, the date label's 7 and the heading's 41; the wrapping head row and labels; the unclamped
+  seeded line; the cream ring on the tabs and arrows; a blocked row's dimmed content; a wide mark running into the gap; the empty states; one amount size; the small
+  type as drawn; the tabs' defaults naming Paperback's table.

@@ -522,3 +522,43 @@ Frames `208:36416` · `208:40304` · `208:42419` (835 / 835 / 681 tall; the harn
 - **Inline editing**: `time` and `cta` are hit at 1440 and 768 (0 WRONG / NOT-RESTORED / MISSING / UNREACHED, 0 dead click); `prompt` is ledgered `Midcentury.0.calendar.prompt` (shows only while no day is cued; the canvas opens with one cued). `focus-probe --prime --check`: 4 controls a width, 0 failing. `photo-probe` (`--check`, `--blank`, `--drop`) and `photo-aspect`: PASS, no slot.
 - **Mouse only** (user call, 2026-12-14): the arrows and days take no keyboard, as every other template's calendar.
 - **Live** (`&live=1`, a real mouse at three widths, seeded and with `today=2026-12-14`): the arrows step June 2025 to July and back, dimmed (.38) and handler-less at the window's ends (June 2025 and May 2027; December 2026 and November 2028 from today); a day picks and the line follows, a second click returns to the cued day (or to the prompt with none); a past day takes no click; Continue links `#form`; no console error. **Today's first paint** is December 2026 with no cue: the prompt in the foot, no rust cell, the back arrow dimmed, two lead blanks.
+
+## Midcentury · layout 2 (plans/midcentury/layout-2.md, section 8, 2026-12-17)
+
+`MidcenturyCalendar2` / `MC2_CALENDAR` (`EncoreSection.jsx`, after `PaperbackCalendar2`), dispatched from `Calendar`'s `s.v1` branch
+ahead of Paperback's line with the same `g` (`cur`, `setSel`, `blocked`). Frames `208:23433` (in the wrapper `208:23430`) /
+`208:3963` / `208:6950`, a brown band (`SCHEMES_OF.Midcentury[1].calendar`, Scheme 6), straight against its neighbours.
+
+- **The stage** is the root (`content-box`, padded by the surplus, `u(v)` in `cqw`; `'calendar'` in `MC2_STAGES`). One column
+  19.8 / 18.9 / 14.34 apart inside 86.4 / 77 / 53.99 over 49 / 26 / 22.34: the head row, a cream rule at 50 %, the heading row,
+  the list. The 1440 band is a 0.9 import, taken as drawn. The 768 foot is 75.33 (the frame clips 838.67 of content at 837).
+- **The head row**: `eyebrow` (`vm.calKicker`, seeded `Book <first name>®` by `cal2KickerOf`, League Spartan 27 / 25 / 20) and the
+  tabs (`vm.calTabs`, Space Mono 13 / 12 / 10), apart; the row wraps the tabs under the line when they do not fit. The first tab
+  carries a drawn dot (0.77em in a 1.39em cell); 390 draws that tab alone. Live each tab is a link (`calendar`, `pricing`,
+  `form`), drawn while its section is on the page. Seeds: `CAL2_MIDCENTURY`, read by `sectionVm` (`cal2`, which picks the table by
+  template for Paperback's whole layout-2 arm) and `fieldSeed`.
+- **The heading row**: the heading (seeded `Find a date that works for your event`, 54 / 52 / 39, fitted by `vm.titleWordEms` in
+  the frame's 756 / 533 / 345.3 box) and, at 1440 and 768, `dateLabel` and `availLabel` as one line (`Date ↓ · Availability ↓`,
+  80 %) on its foot: hugging the right edge at 1440, left-aligned in the frame's 167 cell at 768, wrapping there when long.
+- **The rows** (`vm.calSlots`, 5.4 / 6 / 5.59 apart): the picked one rust with white ink and a navy arrow disc, the others navy
+  with cream ink, an outlined disc and a cream foot rule **inside the box**, so the picked row is the rule's height shorter
+  (129.6 / 130.5 at 1440). Each: the mark in a column of a **set** width (225 / 215 / 126.54; the widest, `NOV 30`, is 231 at 1440 and runs 6 px into the
+  gap, so every row's weekday keeps one x), the weekday over `kind`, `From` small over the
+  amount (`slotPriceParts`), the disc (`McArrow`). **390**: the short weekday, no `From`, no disc. All four rows are one layout
+  (user call: the 1440 frame's first row holds its price 133 px in, the import's). Heights are minimums.
+- **Live** (user call: Paperback's four answers): a click on an open row picks it and the rust follows; a second click unpicks,
+  and the cued day (the first row on a seeded page, counted from today) is rust again. The arrow is the Book link (`calBookTo`:
+  the form, else pricing), named by `slotCta`, and picks its row too. A booked or past row dims its content to .38, is no button
+  and its arrow no link. **At 390 a picked date leads nowhere** (no disc; user call, on the open-calls list). On the canvas it is
+  a picture.
+- **Keyboard**: each row's date, weekday and price is one `role="button"` beside the arrow link (never round it), Enter and
+  Space, `aria-pressed`; the tabs and arrows are links. All take `.hv-focus`, `--hvRing` cream on the root when live.
+- **The half-disc** (`McDome dir="down"`, rust) stands at each frame's own seat (user call): 39.6 under the top edge over the
+  tabs at 1440, 20 over the foot at the right at 768 (so it follows a growing list), none at 390.
+- **Caps** (`limits.mjs calendar --themes=9 --designs=1`, `--check` with no flag): heading 41, kind 15, price 21, availability
+  label 15, date label 7; the line 20 by direct measure (what keeps the tabs on its row at 390: the probe cannot see a row
+  wrap); the tabs 24 by hand (Paperback's, under the direct measure). `prompt` is not read at this design.
+- **Ledger**: `INLINE_OFF` `Midcentury.1.calendar.slotCta` (not printed). The shared `*.1.calendar` rows (`INLINE_PART`
+  `dateLabel`, `INLINE_LINES` `availLabel`) and `findFieldNode`'s begins-with rank for the two labels apply as they stand; the
+  inline editor's two-part slot price names both templates.
+- **Testing**: the live harness needs `&today=` for the rows to count from a day, and `booked` is a list of ISO days.

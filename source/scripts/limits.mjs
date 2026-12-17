@@ -369,9 +369,9 @@ function twinsOf(p, themeName, design) {
 const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0], Lattice: [0] } }
 const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
 // A slot price that sets its leading words small over the amount, and drops them at 390 (Paperback's layout 2, plans/paperback/layout-2.md
-// section 8), is read with prices, digits early, so the cut falls where a real price's does (`From` | `£1,250 for…`). Every other slot price
+// section 8, and Midcentury's, plans/midcentury/layout-2.md section 8), is read with prices, digits early, so the cut falls where a real price's does (`From` | `£1,250 for…`). Every other slot price
 // keeps the prose samples its cap was measured with (these fail six of them at their caps).
-const PRICE_SEATS = { 'calendar.slots.price': { Paperback: [1] } }
+const PRICE_SEATS = { 'calendar.slots.price': { Paperback: [1], Midcentury: [1] } }
 const PRICE_SAMPLES = [
   `From £1,250 for the evening, plus travel beyond fifty miles${PROSE_TAIL}`,
   `From £2,400 – £3,100 depending on the date and the room${PROSE_TAIL}`,

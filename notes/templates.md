@@ -1752,3 +1752,26 @@ later sections inherit from it:
   row's old length, and diff `fieldCap` over every design, not the four on show.
 - **Blink seats here**: Space Mono 1 px high in the tag (1.5 at 390), League Spartan 1 px low in the 25 and 24 px names, Space Mono
   1 px high in the 11 px features, each a `top` on the ink.
+
+### Midcentury · layout 2 · The calendar (section 8, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+`MidcenturyCalendar2` / `MC2_CALENDAR`, dispatched from `Calendar`'s layout-2 arm ahead of Paperback's line with Paperback's `g`.
+The section's record is `notes/calendar.md`, *Midcentury · layout 2*. What the later sections inherit from it:
+
+- **A section built on Paperback's keys has more gates than its tree**: the seam's dispatch, `sectionVm`'s layout-2 arm (pick the
+  seed table once, `cal2`), the `vm.title` seed and `fieldSeed`, the repeater's seed (`slotsSeed`), the inline editor's part
+  split (`inlineSlots`) and `limits.mjs`'s sample gate (`PRICE_SEATS`). Grep `=== 'Paperback' && design === 1` and `vm.paperback &&
+  d === 1` for the category before building.
+- **A frame's typed glyph the face lacks is a fallback, wider than the face's advance** (the tab's `●`): read the cell and the
+  disc off the 1× export, not off the advance.
+- **A fixed frame that clips its content** (the 768 band, 838.67 in 837): keep the whole-pixel boxes and take the difference off
+  the foot padding, so the ink keeps the export's rows.
+- **A row that two fields share and that may wrap has no cap the probe can read**: measure the longest value that keeps the row,
+  over the probe's own prose samples, with the others at their seeds, and say so.
+- **A fixed column of derived text takes a set width, not a minimum** (the date mark): the seed's value fits, another month's
+  does not, and a minimum then moves that one row. Render the widest derived values before calling the rows aligned.
+- **A decoration anchored to the foot** (the 768 half-disc) is placed by `bottom`, so a growing list does not run under it.
+- **Blink seats here**: Space Mono 9 to 12 px 1 px high (the kind, the labels, `From`), League Spartan 25 px 1.5 high and 29 px
+  1 high at 1440, each a `top` on the ink.
+- **Published keyboard walks**: a clipped screenshot between Tab presses drops the focus at 768 in the popup (Paperback's too).
+  Read the order with no pictures, and picture rings by viewport (`captureBeyondViewport: false`).

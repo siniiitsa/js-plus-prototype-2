@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_PAPERBACK,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, MEDIA2_MIDCENTURY, REP2_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, MEDIA2_MIDCENTURY, REP2_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE, FORM2_PAPERBACK, REPERTOIRE2_MIDCENTURY,
@@ -345,7 +345,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
-const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing'])
+const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar'])
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -2039,6 +2039,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 1 && cat === 'pricing' && c.heading === undefined && T.name === 'Midcentury') vm.title = cased(PRICING2_MIDCENTURY.heading)
   // …and its layout-2 calendar head, the frame's `Find a date that works for your event` (section 8; fieldSeed mirrors it).
   if (d === 1 && cat === 'calendar' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(CAL2_PAPERBACK.heading)
+  // …and Midcentury's layout-2 calendar head, the same words (plans/midcentury/layout-2.md, section 8; fieldSeed mirrors it).
+  if (d === 1 && cat === 'calendar' && c.heading === undefined && T.name === 'Midcentury') vm.title = cased(CAL2_MIDCENTURY.heading)
   // …and its layout-2 form head, the frame's `Let's make your night unforgettable`, no break typed and no full stop (section 10; fieldSeed mirrors it).
   if (d === 1 && cat === 'form' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(FORM2_PAPERBACK.heading)
   // Backline's layout-1 pricing head is the frame's `choose the set that's right for your night.` with its full stop (the shared seed has none).
@@ -2124,8 +2126,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // and the form's statement (wrapping in the panel, its last word clay; the `.` counts with the word, as it is drawn) in section 9.
   // Layout 2's bio head (plans/midcentury/layout-2.md, section 2) wraps in the head cell and is fitted the same way, and its media head
   // (section 3) in its column, and its repertoire head (section 5) across the block, and its gallery head (section 6) in the side
-  // column less the room the seed label takes, and its pricing head (section 7) in the head's column.
-  if (T.name === 'Midcentury' && (((cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) || ((cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing') && d === 1))) {
+  // column less the room the seed label takes, and its pricing head (section 7) in the head's column, and its calendar head (section 8)
+  // in the frame's box beside the two labels.
+  if (T.name === 'Midcentury' && (((cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) || ((cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar') && d === 1))) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
   }
   if (T.name === 'Midcentury' && cat === 'media' && d === 0) {
@@ -2623,10 +2626,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // Paperback's layout 2 (plans/paperback/layout-2.md, section 8): the line over the heading, `Book <first name>®` until typed (section
     // call 8 (2); fieldSeed mirrors it), and the tabs beside it (section call 8 (1)): this section, pricing and the form, each drawn while its
     // words are not emptied and (past the first, which is this section) while its section is on the page.
-    if (vm.paperback && d === 1) {
+    // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 8) takes the whole arm, Paperback's four answers as they stand, with
+    // the tabs' seeds from its own table: the line, the tabs, the arrows' name, the trimmed labels and the live resting cue.
+    const cal2 = d !== 1 ? null : vm.paperback ? CAL2_PAPERBACK : vm.midcentury ? CAL2_MIDCENTURY : null
+    if (cal2) {
       vm.calKicker = String(cv('eyebrow', cal2KickerOf(artistName))).trim()
       vm.calTabs = [['tabDates', 'calendar'], ['tabPackages', 'pricing'], ['tabEnquire', 'form']]
-        .map(([k, to]) => ({ label: String(cv(k, CAL2_PAPERBACK[k])).trim(), to }))
+        .map(([k, to]) => ({ label: String(cv(k, cal2[k])).trim(), to }))
         .filter((t) => t.label && (t.to === 'calendar' || navSections.some((n) => n.cat === t.to)))
       // The words name each arrow for screen readers (not printed), so emptied they read their seed again: a link needs a name.
       vm.calSlotCta = String(vm.calSlotCta ?? '').trim() || cased(CAL_SLOT_CTA)
@@ -8033,8 +8039,8 @@ export function inlineSlots(sec, themeName, artistName, all = false) {
           // A price is drawn as three nodes, the lead (£), the numeral and the tail.
           const pp = priceParts(raw)
           for (const sub of ['lead', 'amount', 'tail']) add({ f, k, row: r, col, sub, text: pp[sub] })
-        } else if (k === 'slots' && col === 'price' && themeName === 'Paperback' && design === 1) {
-          // Paperback's layout-2 slot draws a price as two nodes, its leading words small over the rest (`From` / `£1,200`).
+        } else if (k === 'slots' && col === 'price' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 1) {
+          // Paperback's layout-2 slot draws a price as two nodes, its leading words small over the rest (`From` / `£1,200`); Midcentury's too.
           const pp = slotPriceParts(raw)
           for (const sub of ['lead', 'amount']) add({ f, k, row: r, col, sub, text: pp[sub] })
         } else if (pairLine && !inlineRule(INLINE_LINES, themeName, design, `${sec.cat}.${k}.${col}`)) {
