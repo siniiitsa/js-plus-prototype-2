@@ -332,10 +332,10 @@ function queryOf(p, themeName, design, v) {
 // second column's last row stands beside Pop's sun (session 11).
 // A video goes into every row on Paperback's and Midcentury's layout 2 (plans/paperback/layout-2.md, section 4; plans/midcentury/layout-2.md, section 4): row 0 stands on the stage and the
 // others in the list, whose title, release line, views line and length are other seats than the stage's.
-// A package goes into the row the card shows on Paperback's layout 2 (section 7): the Featured one (`tierShownOf`), the Wedding Set.
+// A package goes into the row the card shows on Paperback's and Midcentury's layout 2 (section 7 of each plan): the Featured one (`tierShownOf`), the Wedding Set.
 const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
   : p.f?.type === 'videos' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 1 ? D.VIDEO_SEED_PAPERBACK2.map((_, i) => i)
-  : p.f?.type === 'tiers' && themeName === 'Paperback' && design === 1 ? [D.tierShownOf(D.tiersSeed(themeName, design))]
+  : p.f?.type === 'tiers' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 1 ? [D.tierShownOf(D.tiersSeed(themeName, design))]
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
   : p.f?.type === 'socials' ? D.FOOTER_SOCIALS.map((_, i) => i)
   : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? [0, 1] : [0])

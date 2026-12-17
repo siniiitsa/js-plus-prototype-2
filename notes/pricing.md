@@ -489,3 +489,44 @@ Frames `208:64122` · `208:8896` · `208:12863` (803 / 860 / 898 tall). An **own
 - **Read back** (the harness, seeded): 802.95 / 899.98 / 967.2 against 803 / 860 / 898; with one package (no picker) 802.95 / 860.31 / 898.23. The picker's row is the difference narrow; at 1440 the head column centres beside the card and grows into it.
 - **Caps** (`limits.mjs pricing --themes=6 --designs=1 --upright`, the package columns typed into the **Featured row**, which the card shows: `rowsAt` now names `tierShownOf`'s row at Paperback's layout 2, and `seedOf` reads that row's seed; `COLS.tiers` gained `length`): `eyebrow` **43** (60 / 88 / 43), `heading` **33** (48 / 36 / 33), `reviews` **46**, `rating` **39**, `perks` **50** an item (one pill on the row at 390) and **3** (the user's; the third takes a second row at 390), `cta` **42**, `unit` **25**, `tiers.name` **26**, `tiers.price` **17** (a range in two lines: 21 / 43 with `--extra-lines=tiers.price`; one line holds 8 at 390), `price.num` 7 (unchanged), `tiers.feats` **53** an item and **8** (the frame's column at its own height), `tiers.length` **54**, `badgeRing` 29 (the ring's arc, as at layout 1). `quote` (260) and `blurb` (160) read open and keep the shared numbers. `--check` with `--extra-lines=tiers.price,perks#`: 0 failing (a plain `--check` fails those two by design); `--seeds`: 0 over. **The price row's `rowGap` is 0.2 of the price's size**, so a unit dropped under a long price clears the numeral's text box, which overhangs its .997–1 line; at the seed the unit stands beside the price and the gap is never used.
 - **Ledgers**: `INLINE_OFF` `Paperback.1.pricing.badgeRing` (the seal's svg textPath) and `Paperback.1.pricing.tiers.tags` (not drawn), `*.*.pricing.tiers.length` (only this design prints it) with `Paperback.1.pricing.tiers.length: null`; `INLINE_HEAD` `Paperback.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length` (the packages not shown: `drawnRows` gives the shown package's stored index; the pills print every name, so `name` is not head-ledgered). No `PHOTO_OFF` / `PHOTO_HEAD` row: the layout draws no photo.
+
+## Midcentury · layout 2 (plans/midcentury/layout-2.md, section 7, 2026-12-17)
+
+`MidcenturyPricing2` / `MC2_PRICING` (`EncoreSection.jsx`, after `PaperbackPricing2`), dispatched from the same arm as Paperback's
+(`if (s.paperback || s.midcentury)`, in `Pricing`'s `s.v1` branch) with the same `g` (`chip`, `setChip`). Frames `208:23355` /
+`208:3889` / `208:6878`, a navy band (`SCHEMES_OF.Midcentury[1].pricing`, Scheme 8).
+
+- **The stage** is the root (`content-box`, padded by the surplus, `u(v)` in `cqw`; `'pricing'` in `MC2_STAGES`). **1440** is two
+  equal columns 24 apart inside 96 / 49: the head, centred on the card's height, and the card (a minimum 611 tall). **768 and 390**
+  stack the head over the card under the nodes' symmetric padding (67.16 / 22.68, 58 / 24) with the frames' 860 and 898 as minimum
+  heights, so the picker's row takes the foot's spare room first (the seeded three-package blocks are 879 and 936).
+- **The head**: `McTrio` (the arch brown here) and `eyebrow` (seeded `Pricing`, clay; not drawn when emptied, shapes and all), the
+  heading (seeded `Personalised plans & pricing`, League Spartan 56 / 42 / 39, cream, fitted by `vm.titleWordEms`), `quote`, five
+  drawn clay stars (`McStars`, while there is a rating) and `reviews` · `rating` in spans of their own, then `perks` as square
+  chips by place: brown with white and a drawn turning arrow, clay with navy and `McBolt`, repeating. Seeds are
+  `PRICING2_MIDCENTURY`'s, read by `sectionVm` (`price2`, which picks the table by template for the eyebrow, the tag, the pill and
+  the chips) and `fieldSeed`.
+- **The picker** (user call, 2026-12-17: Paperback's answer; no frame draws it): with two packages or more, every package's name in a
+  square pill of the chips' box, the shown one rust, the others a 1 px cream outline, one line each with an ellipsis. Live it is a
+  `role="group"` of `.hv-focus` spans (`pressable`: Enter and Space, `aria-pressed`, `Show <name>`); `--hvRing` is cream. On the
+  canvas it is a picture.
+- **The card** shows one package: the picked one, else the one ticked Featured, else the first (`vm.tierShown`; the seam's `chip`
+  rests at −1 at this design). Rust, square, upright: a small brown `McArch` and `tiers[].length` (right, 85 %), the name, the blurb,
+  the price as one display run with `unit` after it (a long unit or price wraps the row), a 50 % white rule **at its placeholder's
+  seat** (the 768 and 390 frames draw it 2 and 5.5 px higher, an import artefact), the features behind **white** discs (user call:
+  the 1440 frame's are the card's own rust, so unseen) in a block of the frame's minimum height, and `MidcenturyPill2` outlined in
+  clay (`cta`, to `vm.tierBookTo`), at least the frame's width. No tags, no `featsLabel`, no `note`, no `sub`, no credit photos.
+- **The tag** (`badgeRing`, seeded `Most booked`, flat Space Mono on `s.onScheme[8].box1`) stands on the top-right corner of **the
+  Featured package alone** (user call); one line with an ellipsis, at most half the card, at least the frame's width. It is plain
+  text, so the canvas click edits it (no `INLINE_OFF` row, unlike Paperback's ring).
+- **The arch** (150, rust at 90 %) stands on the band's foot behind the copy **at 1440 alone** (user call), at the stage's x whatever
+  the published surplus.
+- **Seeds and columns are Paperback's, widened**: `tiersSeed`, `tierCols` and the `limits.mjs` row gate name both templates, so the
+  seeded plan is `TIERS2_PAPERBACK`'s Wedding Set at £1,200, Featured. A card-2 Midcentury page's calendar and form read the same
+  list through `pageTiers`.
+- **Caps** (`limits.mjs pricing --themes=9 --designs=1`; `--check` needs `--extra-lines=perks#`, the third chip's second row at
+  390): heading 29, eyebrow 50, name 22, price 9, feature 66 × 9, length 47, unit 52, reviews 47, rating 40, a highlight 40 (three),
+  plan button 37, tag 26. `blurb`, `quote` and the price numeral keep their rows. The reviews and rating share a line that wraps when
+  both are long.
+- **Ledger**: `INLINE_OFF` `Midcentury.1.pricing.tiers.tags` (not drawn) and `.tiers.length: null` (drawn here); `INLINE_HEAD`
+  `Midcentury.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length` (the packages the card does not show).

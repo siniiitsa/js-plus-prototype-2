@@ -32,7 +32,7 @@ import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
-import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick } from './midcenturyArt.jsx'
+import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
@@ -16570,6 +16570,239 @@ function PaperbackPricing2({ s, g }) {
   )
 }
 
+// Midcentury's layout-2 pricing (plans/midcentury/layout-2.md, section 7; 208:23355 · 208:3889 · 208:6878): a navy band (Scheme 8). The
+// head: the three shapes (the arch brown here) and `Pricing` in clay, the cream heading, the quote, five clay stars and `32 reviews ·
+// 4.9`, the highlights as two square chips (brown with a turning arrow, clay with a bolt) and, with two packages or more, a row of
+// outlined name pills that picks the plan (user call: Paperback's answer; no frame draws it). One rust plan card, upright and square:
+// a small brown arch and the length line, the name, the blurb, the price and its unit, a rule, the features behind white discs (user
+// call: white at 1440 too, where the frame's are the card's own rust) and the outlined pill; the navy `Most booked` tag stands on the
+// top-right corner of the package ticked Featured alone (user call; `badgeRing`, flat text here). Two columns at 1440, where a rust
+// arch stands on the band's foot behind the copy (1440 alone, user call); the head over the card at 768 and 390.
+//
+// Layout 1's stage: the root is the stage (`content-box`, padded by the published surplus; `vm.pad` `0px`, MC2_STAGES), `u(v)` a frame
+// px in its cqw, the frame's own numbers at all three widths ([size, line box] pairs: the nodes' whole-pixel boxes, which is how each
+// block's height sums). Heights are minimums: 1440's row is the card's 611, and the narrow blocks keep the frames' 860 and 898 under the
+// nodes' own symmetric padding, so the picker's row takes the spare room at the foot first. `stackGap` is the card's seat (300.21 at 768,
+// 333.8 at 390) less the chips' foot: the chips are one height here, where the import's second is a pixel taller. The stars' gap at 768
+// and 390 is the ink's (the import's Inter run is narrower than its box); the 390 `priceGap` is the node's 6.98 and the 2.1 its
+// 177-wide price box stands past the 58 px run (the ink is 172 wide in the export, as ours), so the unit keeps the frame's x; the pill's and the tag's `w` are the nodes' fixed widths, minimums here. A third number is the ink's seat in its box against the
+// frame's 1x export, a `top` that moves no box.
+const MC2_PRICING = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, minH: 611, gap: 18, headGap: 12,
+    eyebrow: { trio: 16, gap: 12, h: 20, text: [14, 17, 0] }, h2: [56, 54, 0], hw: 659, quote: [16, 21, 0],
+    stars: { size: 18, gap: 12, text: [14, 17, 0] }, chips: { h: 26, px: 12, gap: 10, text: [13, 14, 0] },
+    arch: [547.19, 150],
+    card: {
+      pad: [28, 28, 27, 28], gap: 12, top: { h: 20, arch: 20, len: [12, 14, 0] },
+      name: [34, 33, 0], blurb: [15, 23, 0], price: [84, 84, 0], priceGap: 10.09, unit: [14, 17, 0], unitFoot: 18.1, rule: 1,
+      feats: { minH: 274, gap: 8, rowGap: 10, dot: 12, dotTop: 5.5, text: [15, 19, 0] },
+      pill: { h: 48, w: 253, pad: 20, gap: 10, size: 15 }, tag: { px: 12, py: 6, h: 30, w: 101, text: [12, 14, -1] },
+    },
+  },
+  tablet: {
+    fw: 768, top: 67.16, foot: 67.16, padX: 22.68, stackGap: 41.29, minH: 860, gap: 13.52, headGap: 8.98,
+    eyebrow: { trio: 14.4, gap: 8.98, h: 18.32, text: [10, 13, 0] }, h2: [42, 40, 0], hw: 722.64, quote: [16, 22, 0],
+    stars: { size: 14, gap: 5, text: [10, 13, 0] }, chips: { h: 26.04, px: 12.04, gap: 7.5, text: [13, 14, 0] },
+    card: {
+      pad: [51.02, 21.02, 19.95, 21.02], gap: 8.98, top: { h: 18.32, arch: 17.99, len: [9, 11, 0] },
+      name: [25, 24, -1], blurb: [11, 17, 0], price: [63, 63, 0], priceGap: 7.14, unit: [10, 13, 0], unitFoot: 13.29, rule: 0.87,
+      feats: { minH: 187.52, gap: 6.02, rowGap: 7.5, dot: 8.72, dotTop: 4.88, text: [11, 15, 1] },
+      pill: { h: 36.63, w: 190.14, pad: 15, gap: 7.5, size: 11 }, tag: { px: 8.98, py: 4.54, h: 24.42, w: 75.88, text: [8, 11, -1] },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, stackGap: 40.3, minH: 898, gap: 12.6, headGap: 8.4,
+    eyebrow: { trio: 12.8, gap: 8.4, h: 16, text: [10, 13, 0] }, h2: [39, 38, 0], hw: 342, quote: [15, 20, 0],
+    stars: { size: 13, gap: 6.4, text: [11, 13, 0] }, chips: { h: 24.4, px: 10.4, gap: 7, text: [13, 14, 0] },
+    card: {
+      pad: [39.6, 19.6, 19, 19.6], gap: 8.4, top: { h: 16, arch: 16, len: [10, 12, 1.5] },
+      name: [24, 23, -1], blurb: [11, 18, 0], price: [58, 59, 0], priceGap: 9.1, unit: [10, 13, 0], unitFoot: 13.1, rule: 1,
+      feats: { minH: 192, gap: 6, rowGap: 7, dot: 8, dotTop: 5.5, text: [11, 15, 1] },
+      pill: { h: 40, w: 198, pad: 14, gap: 7, size: 12 }, tag: { px: 8.4, py: 4.2, h: 26, w: 81, text: [10, 12, -1.5] },
+    },
+  },
+}
+function MidcenturyPricing2({ s, g }) {
+  const { chip, setChip } = g
+  const dev = mc2Dev(s)
+  const P = MC2_PRICING[dev]
+  const E = P.eyebrow
+  const C = P.card
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const white = O[5].tx
+  const clay = O[4].bg
+  const brown = O[6].bg
+  const cream = O[3].tx
+  const desk = dev === 'desktop'
+  // `[size, line box, seat]`: the box is the node's whole pixels; the seat a `top` on the ink
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const mono = (t, extra) => ({ margin: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '-0.03em', ...extra })
+  const disp = (t, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 700, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+
+  // The plan on the card: the one a visitor picked, else the package ticked Featured, else the first (`vm.tierShown`). The seam's `chip`
+  // rests at -1 here (`tierRest` is layout 1's), so the canvas and the published page at rest show the same one.
+  const n = s.tiers.length
+  const at = n ? Math.max(0, Math.min(chip >= 0 ? chip : s.tierShown, n - 1)) : -1
+  const t = n ? s.tiers[at] : null
+
+  // The head. The three shapes stand before the words, centred on their row; the heading is fitted to its widest word in the column.
+  const eyebrow = !!s.priceEyebrow && (
+    <div style={row(u(E.gap), { minHeight: u(E.h) })}>
+      <McTrio quarter={clay} arch={brown} circle={rust} style={{ width: u((E.trio * 52.75) / 16), height: u(E.trio) }} />
+      <span style={mono(E.text, { color: clay, minWidth: 0, overflowWrap: 'anywhere', ...seat(E.text) })}>{s.priceEyebrow}</span>
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      ...disp(P.h2, { color: cream, overflowWrap: 'anywhere', ...seat(P.h2) }),
+      fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const quote = !!s.pricingQuote && (
+    <p style={mono(P.quote, { color: cream, whiteSpace: 'pre-line', ...seat(P.quote) })}>{s.pricingQuote}</p>
+  )
+  // The stars line: five drawn stars (the frame's run is Inter, which no loaded face holds) while there is a rating, then the review
+  // count and the rating, each value a span of its own (the panel's focus box finds elements) round the markup's `·`.
+  const St = P.stars
+  const stars = (!!s.pricingRating || !!s.pricingReviews) && (
+    <div style={row(u(St.gap), { flexWrap: 'wrap', rowGap: u(St.gap / 2) })}>
+      {!!s.pricingRating && <McStars fill={clay} style={{ fontSize: u(St.size), verticalAlign: 0, display: 'block' }} />}
+      <span style={mono(St.text, { color: cream, minWidth: 0, ...seat(St.text) })}>
+        {!!s.pricingReviews && <span>{s.pricingReviews}</span>}{!!s.pricingReviews && !!s.pricingRating && ' · '}
+        {!!s.pricingRating && <span>{s.pricingRating}</span>}
+      </span>
+    </div>
+  )
+  // The highlights (`vm.pricePerks`): square chips in the frame's two dresses by place, brown with white and `↻`, clay with navy and
+  // `⚡︎`, repeating. Both glyphs are drawn: the served Space Mono holds no `↻`, and the frame's bolt is the system's emoji.
+  const H = P.chips
+  const chipBox = (extra) => ({
+    ...mono(H.text), ...row('0px', { flex: 'none' }), boxSizing: 'border-box', minHeight: u(H.h), padding: `0 ${u(H.px)}`, maxWidth: '100%', ...extra,
+  })
+  const turn = (c) => (
+    <svg aria-hidden viewBox="0 0 12 12" fill="none" style={{ display: 'block', flex: 'none', width: '0.9em', height: '0.9em', marginRight: '0.264em', overflow: 'visible' }}>
+      <path d="M9.46 4A4 4 0 1 1 6 2" stroke={c} strokeWidth="1" />
+      <path d="M4.8 0.4L6.7 2L4.8 3.6" stroke={c} strokeWidth="1" />
+    </svg>
+  )
+  const perks = s.pricePerks.length > 0 && (
+    <div style={row(u(H.gap), { flexWrap: 'wrap', rowGap: u(H.gap) })}>
+      {s.pricePerks.map((w, i) => (
+        <span key={i} style={chipBox({ background: i % 2 ? clay : brown, color: i % 2 ? navy : white })}>
+          {i % 2 ? <span aria-hidden style={{ flex: 'none', width: '1em', marginRight: '0.157em', display: 'flex', justifyContent: 'center' }}><McBolt fill={navy} style={{ display: 'block', verticalAlign: 0, fontSize: '0.9em' }} /></span> : turn(white)}
+          <span style={{ minWidth: 0, overflowWrap: 'anywhere', ...seat(H.text) }}>{w}</span>
+        </span>
+      ))}
+    </div>
+  )
+  // The picker (user call): every package's name in a square pill of the chips' box, the shown one rust with white, the others a 1 px
+  // cream outline; drawn with two packages or more. Live, a press, Enter or Space shows that package; on the canvas, a picture.
+  const picker = n > 1 && (
+    <div role={s.live ? 'group' : undefined} aria-label={s.live ? 'Package' : undefined} style={row(u(H.gap), { flexWrap: 'wrap', rowGap: u(H.gap) })}>
+      {s.tiers.map((p, i) => (
+        <span key={p.n} {...pressable(`Show ${p.name || `package ${i + 1}`}`, s.live ? () => setChip(i) : undefined, { 'aria-pressed': i === at })} style={chipBox({
+          background: i === at ? rust : 'transparent', color: i === at ? white : cream, boxShadow: `inset 0 0 0 1px ${i === at ? rust : cream}`,
+          cursor: s.live ? 'pointer' : undefined,
+        })}><span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', ...seat(H.text) }}>{p.name || `Package ${i + 1}`}</span></span>
+      ))}
+    </div>
+  )
+  const head = (
+    <div style={col(u(P.gap), { alignItems: 'stretch', justifyContent: 'center', position: 'relative', ...(desk && { flex: '1 1 0', minWidth: 0 }) })}>
+      {(eyebrow || h2) && <div style={col(u(P.headGap), { alignItems: 'stretch' })}>{eyebrow}{h2}</div>}
+      {quote}
+      {stars}
+      {perks}
+      {picker}
+    </div>
+  )
+
+  // The card. The tag stands on the Featured package's top-right corner, one line, at most half the card wide; at 1440 its foot is a
+  // pixel over the length line's top, so that line is anchored to its row's top and a wrapped one grows down, clear of the tag.
+  const Tp = C.top
+  const F = C.feats
+  const G = C.tag
+  const tag = t?.featured && !!s.priceRing && (
+    <span style={{
+      position: 'absolute', top: 0, right: 0, boxSizing: 'border-box', maxWidth: '50%', minWidth: u(G.w), minHeight: u(G.h), padding: `0 ${u(G.px)}`,
+      display: 'flex', alignItems: 'center', background: O[8].box1, color: white, ...mono(G.text),
+    }}><span style={{ minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', ...seat(G.text) }}>{s.priceRing}</span></span>
+  )
+  const cardBox = {
+    position: 'relative', boxSizing: 'border-box', minWidth: 0, background: rust, color: white,
+    padding: C.pad.map(u).join(' '),
+  }
+  const card = t ? (
+    <div style={{ ...cardBox, ...col(u(C.gap), { alignItems: 'stretch' }) }}>
+      <div style={row(u(C.gap), { justifyContent: 'space-between', alignItems: 'flex-start', minHeight: u(Tp.h) })}>
+        <McArch w={20} h={20} fill={brown} style={{ flex: 'none', width: u(Tp.arch), height: u(Tp.arch), marginTop: u((Tp.h - Tp.arch) / 2) }} />
+        {!!t.length && (
+          <span style={mono(Tp.len, { opacity: 0.85, minWidth: 0, textAlign: 'right', overflowWrap: 'anywhere', marginTop: u((Tp.h - Tp.len[1]) / 2), ...seat(Tp.len) })}>{t.length}</span>
+        )}
+      </div>
+      {!!t.name && <h3 style={disp(C.name, { overflowWrap: 'anywhere', ...seat(C.name) })}>{t.name}</h3>}
+      {!!t.blurb && <p style={mono(C.blurb, seat(C.blurb))}>{t.blurb}</p>}
+      {/* The price is one run in the display face: the lead, the numeral and a range's second half, so a long tail wraps at its spaces;
+          the unit stands after it, the frame's distance over the price box's foot. A digit-less price (prose) sets smaller and wraps. */}
+      {(!!t.price || !!s.tierUnit) && (
+        <div style={row(u(C.priceGap), { alignItems: 'flex-end', flexWrap: 'wrap', rowGap: u(C.price[0] * 0.1) })}>
+          {!!t.price && (
+            <div style={{ minWidth: 0, ...disp(t.prose ? [C.price[0] * 0.6, C.price[0] * 0.63] : C.price, { ...(t.prose && { overflowWrap: 'anywhere' }), ...seat(C.price) }) }}>
+              {!!t.lead && <span style={{ display: 'inline-block' }}>{t.lead}</span>}
+              <span style={t.prose ? undefined : { display: 'inline-block', whiteSpace: 'nowrap' }}>{t.amount}</span>
+              {!!t.tail && <span style={{ marginLeft: '0.25em' }}>{t.tail}</span>}
+            </div>
+          )}
+          {!!s.tierUnit && (
+            <span style={mono(C.unit, { opacity: 0.8, paddingBottom: u(C.unitFoot), minWidth: 0, overflowWrap: 'anywhere', ...seat(C.unit) })}>{s.tierUnit}</span>
+          )}
+        </div>
+      )}
+      <div aria-hidden style={{ height: u(C.rule), background: white, opacity: 0.5, flex: 'none' }} />
+      <div style={col(u(F.gap), { alignItems: 'stretch', justifyContent: 'flex-start', minHeight: u(F.minH) })}>
+        {t.feats.map((f, j) => (
+          <div key={j} style={row(u(F.rowGap), { alignItems: 'flex-start' })}>
+            <span aria-hidden style={{ flex: 'none', width: u(F.dot), height: u(F.dot), marginTop: u(F.dotTop), borderRadius: '50%', background: white }} />
+            <span style={mono(F.text, { minWidth: 0, overflowWrap: 'anywhere', ...seat(F.text) })}>{f}</span>
+          </div>
+        ))}
+      </div>
+      {!!s.pricingCta && (
+        <MidcenturyPill2 s={s} label={s.pricingCta} to={s.tierBookTo} u={u} P={C.pill} line={clay} ink={cream}
+          style={{ alignSelf: 'flex-start', justifyContent: 'flex-start', minWidth: u(C.pill.w), maxWidth: '100%', whiteSpace: 'normal' }} />
+      )}
+      {tag}
+    </div>
+  ) : (
+    <div style={{ ...cardBox, ...mono([C.blurb[0] * 1.2, C.blurb[1] * 1.2]) }}>No packages yet.</div>
+  )
+
+  // The arch (1440 alone) stands on the band's foot behind the copy, at the stage's own x whatever the published surplus.
+  return (
+    <div style={{
+      position: 'relative', boxSizing: 'content-box', padding: `0 ${s.surplus}`, containerType: 'inline-size', color: cream, ...WRAP_LONG,
+      ...(s.live && { '--hvRing': cream }),
+    }}>
+      {P.arch && (
+        <McArch w={150} h={150} fill={rust} style={{
+          position: 'absolute', left: `calc(${s.surplus} + ${u(P.arch[0])})`, bottom: 0, width: u(P.arch[1]), height: u(P.arch[1]), opacity: 0.9, pointerEvents: 'none',
+        }} />
+      )}
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(desk ? row(u(P.colGap), { alignItems: 'stretch' }) : { ...col(u(P.stackGap), { alignItems: 'stretch' }), minHeight: u(P.minH) }),
+      }}>
+        {head}
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', ...(desk && { flex: '1 1 0', minWidth: 0, minHeight: u(P.minH) }) }}>{card}</div>
+      </div>
+    </div>
+  )
+}
+
 // Headliner's layout-1 pricing (1:5067 · 1:15838 · 1:16888): a sand band holding a two-line Anton head with the Solo / Trio / Band tabs at its foot,
 // three flat square cards (orange, maroon, teal) of name and unit, price, blurb, a list of numbered rows and a square Book button, and the small print.
 // `fw` the frame's width, `top` the band's vertical inset, `side` its gutter, `h2` the head, `price` the numeral, `blurb` and `sub` the serif sizes,
@@ -17802,7 +18035,11 @@ function Pricing({ s }) {
     const t = s.tiers[sel]
     // Paperback's own tree (plans/paperback/layout-2.md, section 7): the seam's package state, the Book pill's target and the live gate
     // are this section's; the picture, its picker and its resting package (`vm.tierShown`) are Paperback's.
-    if (s.paperback) return <PaperbackPricing2 s={s} g={{ chip, setChip }} />
+    // Midcentury's (MidcenturyPricing2, plans/midcentury/layout-2.md, section 7) takes the same arm and the same bundle.
+    if (s.paperback || s.midcentury) {
+      const g = { chip, setChip }
+      return s.midcentury ? <MidcenturyPricing2 s={s} g={g} /> : <PaperbackPricing2 s={s} g={g} />
+    }
 
     // Lime — the same composition in Lime's mode (964:64591 at 1440, 986:11859
     // at 768, 986:11878 at 390), placed after the seam as the gallery's and

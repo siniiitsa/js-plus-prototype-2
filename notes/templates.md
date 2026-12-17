@@ -1730,3 +1730,25 @@ later sections inherit from it:
   the size alone does not say, so scan each head against the 1× export after the boxes agree.
 - **A `FOCUS` row is per file but is read for a photo slot alone** (`vm.imagePos`, `vm.imagesPos`): the video's thumbnails of the
   same file did not move (the digest's zero rows).
+
+### Midcentury · layout 2 · The pricing (section 7, 2026-12-17; `plans/midcentury/layout-2.md`)
+
+`MidcenturyPricing2` / `MC2_PRICING`, dispatched from `Pricing`'s layout-2 arm (`if (s.paperback || s.midcentury)`) with Paperback's
+`g`. The section's record is `notes/pricing.md`, *Midcentury · layout 2*. What the later sections inherit from it:
+
+- **A `price2`-style arm in `sectionVm`** picks the design's seed table by template once, and every reader below takes it; a key
+  only one table holds (`badgeRing`) falls back with `??`.
+- **A frame's absolutely placed node may sit where no layout puts it** (the rule 2 and 5.5 px over its placeholder at 768 and 390,
+  the tag a pixel past the card): take the flow seat and say so, do not copy the offset.
+- **An import's text box can be wider than its string** (the 768 tag, the pill): a hugging box then comes out narrow. Give it the
+  node's width as a minimum and keep the text at its left.
+- **One chip height where the import's differ by a pixel**; the stack's gap then carries the pixel so the next block keeps its seat.
+- **A frame whose glyph is drawn in the fill of its own ground** (the 1440 bullets, rust on rust) is a call for the user, not a
+  thing to copy.
+- **A repeater's per-design seed, columns and resting row are three gates plus `limits.mjs`'s** (`tiersSeed`, `tierCols`,
+  `tierShownOf` through `vm.tierShown`, and the probe's row): miss the last and the cap probe types into a package the card never
+  draws.
+- **A cap row shared by every template keeps its unreachable indexes** (`badgeRing` at designs 4 and 5): write the array out to the
+  row's old length, and diff `fieldCap` over every design, not the four on show.
+- **Blink seats here**: Space Mono 1 px high in the tag (1.5 at 390), League Spartan 1 px low in the 25 and 24 px names, Space Mono
+  1 px high in the 11 px features, each a `top` on the ink.

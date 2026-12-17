@@ -143,7 +143,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 4 | `video` | `208:23109` | 1440 × 902.1 | `208:3639` | 768 × 1088.3 | `208:6665` | 390 × 1108.2 | **Clay.** A square-cornered **player** (887 × 641; a rust play disc; `02:05`, a rust progress, `03:57`, `HD ⛶` over a gradient foot); under it a round avatar, `LATE LIGHTS — MUSIC VIDEO`, `Kai Mercer ✔︎ · 22.7K followers · 8.1K views`, a rust-filled `Follow →`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, **four rows** (a thumbnail with a rust `03:50` tag, title, release, `25K views · 4 weeks ago`); a two-shape mark bottom-right. 768: the rows a 2 × 2 grid under the player. 390: three rows, **no `Follow`** | **Done** (2026-12-17; *Settled in section 4*) |
 | 5 | `repertoire` | `208:23207` | 1440 × 903 | `208:3739` | 768 × 860 | `208:6745` | 390 × 654 | **Cream.** `REPERTOIRE` (48), three square chips (`Wedding` rust-filled, `Festival`, `Club` outlined), an **underlined search** (`⌕ Search songs or artist…`, a rust rule) right; a **full-bleed ruled table of two columns of five** (a small grey number, the title 20, the artist), a centre rule; a pager of **seven equal cells** (navy `←`, `1` rust, `2`, `3`, `…`, `20` outlined, navy `→`). **Two columns at 768 and at 390**, where the frame's render cuts seeded titles (`DON'T STOP ME NO…` and `GET LUC…` at 768, `DON'T STOP ME…` at 390; the map's `HIDDEN WAREHO…` and `THE DEAF INSTITU…` at 768 too); 390 puts the search under the chips and narrows the pager. No sub line, no pill, no `+` | **Done** (2026-12-17; *Settled in section 5*) |
 | 6 | `gallery` | `208:23321` | 1440 × 807 | `208:3854` | 768 × 569 | `208:6860` | 390 × 437 | **Rust.** A large **feature photograph** (773 × 615; a lighter-rust `Featured reel` tag, a lighter-rust play disc); right `MTV`, **`“MOOD SWING”`** (44, navy), `View list ✕`, **four tiles** 2 × 2. 390: the one photograph, the heading under it and `Gallery ✕`; no tiles | **Done** (2026-12-17; *Settled in section 6*) |
-| 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | |
+| 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | **Done** (2026-12-17; *Settled in section 7*) |
 | 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | |
 | 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | |
 | 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | |
@@ -555,6 +555,9 @@ by the block's width) through the widened `gal2` arm; `kicker`, `featureTag`, `v
 | `Ceremony underscoring` · `Drinks + dinner sets` · `Full evening party` · `MC + first dance edit` | `tiers.feats` | yes | today five features, one matching | widen `tiersSeed` |
 | `Enquire about this set` + `→` | `cta` | yes | `Enquire about a date` · differs | reseed |
 | `Most booked` (plain Space Mono 12 / 8 / 10, white) | `badgeRing` | **no** (`{ Paperback: [0, 1], '*': [] }`) | `Most booked` · same | widen `in`. Here it is a flat label, not a ring of glyphs |
+
+**Section 7 (2026-12-17):** every row above is done as written; `PRICING2_MIDCENTURY` holds the eyebrow, heading, pill, highlights
+and tag, the plan is `TIERS2_PAPERBACK`'s through the widened `tiersSeed` / `tierCols`, and the four keys below left design 1.
 
 Read today, not in the frame: `images` (the block holds no image fill at any width), `note`, `featsLabel`, `sub`.
 Paperback's frame sets a `✓` (Inter) before each feature; this frame has no `✓` text node (a vector, if anything: not
@@ -989,6 +992,41 @@ tilted case (`placeBox`, `photoBox`).
   width); *the large photo is `midcentury2-stage.jpg`*, section 4's file, not the 445 px `midcentury-hero.jpg` session 0 matched
   and not a new fill; *the two 184 px tiles stay* (call 5 A; no new file); *a visitor's picked tile takes a 3 px navy ring
   inside*.
+
+- **Section 7, the pricing** (2026-12-17): the three nodes (`208:23355` / `208:3889` / `208:6878`; one `use_figma` walk each,
+  `get_design_context` on the desktop block) correct the planning table in six places. (1) **The arch is 1440's alone**: a 150 px
+  rust arch at 90 %, `208:23383`, on the band's foot at x 547.19–697.19 inside the left column; the 768 and 390 frames draw none.
+  (2) **The 1440 bullets are invisible**: 12 px discs filled `sem/inactive/bg` `#D2541E` on the card's own `#D2541E`; at 768 and
+  390 they are white (`scheme/5/text3`), 8.72 and 8 px. (3) **The card's padding is 28 at 1440 and 51.02 / 39.6 at its head
+  narrow** (21.02 / 19.6 a side, 19.95 / 19 at the foot), so the tag on its top-right corner (101 × 30, 75.88 × 24.42, 81 × 26;
+  `scheme/8/box1` `#26405A`, white Space Mono 12 / 8 / 10) clears the first row there; at 1440 the tag's foot (126.5) is a pixel
+  over the length line's top (127.5), which it stands beside, not over. (4) **The narrow blocks hold spare room at the foot**:
+  the content ends at 772.42 of 860 and 809.8 of 898 under the node's own symmetric padding (67.16 and 58), so the 860 and 898
+  are heights the content does not fill (20.42 and 30.2 over). (5) **The rule is an absolute node that drifts from its 1 px
+  placeholder** (0.12 above it at 1440, 2.52 at 768, 5.72 at 390): white at 50 %, 1 / 0.87 / 1 px. (6) **The chips are 13 px at
+  all three widths** (padded 6 × 12, 6.02 × 12.04, 5.2 × 10.4; 26 and 27 tall at 1440, the import's pixel), the first brown
+  `scheme/6/bg` (`sem/tag/7/bg` under a nested `Scheme 2` mode) with white, the second clay `scheme/4/bg` with navy
+  `scheme/2/text2`; `↻` is Space Mono's own run inside the first chip's text, `⚡︎` an Inter node. Two more nested modes, both
+  `Device = Mobile` in the desktop master (the stars' frame `208:23371` and the plan name's `208:23391`): open question 1's
+  leaks, the sizes read off the nodes (18 and 34). Layout: at 1440 a row of two 659 columns, gap 24, padded 96 / 49, the left
+  column's 281 px of content centred in 611 (top 261) and the card absolute on the right, 610 tall, centred; narrow, the head
+  (gap 13.52 / 12.6) over the card at 42.04 / 39.2. The head: `McTrio` (16 / 14.4 / 12.8, clay, **brown**, rust) 12 / 8.98 / 8.4
+  before `Pricing` (Space Mono 14 / 10 / 10, clay `#DDA28C`), 12 / 8.98 / 8.4 over the heading (League Spartan Bold 56 / 42 / 39
+  at 96 %, cream `scheme/3/text2`, two lines at 1440 and 390, one at 768), the quote (Space Mono 16 / 16 / 15, cream), the stars
+  (Inter 18 / 14 / 13, clay, +12 %) 12 / 8.98 / 8.4 before `32 reviews · 4.9` (Space Mono 14 / 10 / 11, cream). The card (rust
+  `scheme/5/bg`, every ink white `scheme/5/text2`, gap 12 / 8.98 / 8.4): a brown arch 20 / 17.99 / 16 and the length line (Space
+  Mono 12 / 9 / 10 at 85 %) on one row; the name League Spartan Bold 34 / 25 / 24; the blurb Space Mono 15 / 11 / 11 at 155 /
+  158.5 / 162 % (two lines at 390); the price League Spartan Bold 84 / 63 / 58 with `/event` (Space Mono 14 / 10 / 10 at 80 %)
+  10.09 / 7.14 / 6.98 after it, 18.1 / 13.29 / 13.1 off the price box's foot; the rule; the features (Space Mono 15 / 11 / 11,
+  rows 19 / 15 / 15 on a gap of 8 / 6.02 / 6, the bullet 10 / 7.5 / 7 before the text) in a column at least 274 / 187.52 / 192
+  tall; the pill (253 × 48, 190.14 × 36.63, 198 × 40; a 1 px clay `scheme/5/inactive/border` outline, cream Space Mono 15 / 11 /
+  12 and `→`, padded 20 / 15 / 14, gap 10 / 7.5 / 7). **Heights sum from whole-pixel boxes at all three widths** (the heading's
+  lines 54 / 40 / 38, the quote's 21 / 22 / 20), not the stated percentages (53.76; 40.36; 37.64). **Calls asked** (user,
+  2026-12-17, all as recommended): *Paperback's four answers as they stand* (the frame's plan seeded and ticked Featured, the
+  card opening on the Featured package; a row of name pills under the chips, drawn with two packages or more, which costs the
+  narrow blocks a row: about 879 and 936 against 860 and 898; the chips a `perks` list; a `length` column); *white bullets at
+  all three widths*, not 1440's rust on rust; *`Most booked` a flat tag on `badgeRing`, on the Featured package alone*; *the
+  arch at 1440 alone, behind the copy*.
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -1779,6 +1817,113 @@ Decided without asking; each can be reopened.
 10. **A long heading may take a second line at 1440 too** (it is fitted to its widest word, then wraps between words).
 11. **The 9 and 10 px Space Mono at 768 and 390** (the tag, the 390 label) is taken as drawn (open question 9).
 
+### Settled in section 7 — the pricing
+
+Section 7, 2026-12-17, on `midcentury-layout-2` (section 6 is `d7fd5c1`; `origin/main` still `bd1130c`). The section's call
+(decision 6) was asked with the numbers in hand, four questions, all taken as recommended and written under *Seen at planning
+time* with the six corrections to the planning table. Record: `notes/pricing.md`, *Midcentury · layout 2*; `notes/templates.md`,
+*Midcentury · layout 2 · The pricing*.
+
+**Read off the nodes** (`208:23355`, `208:3889`, `208:6878`; three `use_figma` walks, `get_design_context` on the desktop). The
+numbers are `MC2_PRICING`'s and are listed under *Seen at planning time*. Every block's height sums from **whole-pixel boxes** at
+all three widths. The band is navy `scheme/8/bg`; the card rust with white ink; the eyebrow, stars and second chip clay; the first
+chip brown under a nested `Scheme 2` mode; the tag `scheme/8/box1`; the pill's outline `scheme/5/inactive/border`.
+
+**Built.** `MidcenturyPricing2` and `MC2_PRICING` (`EncoreSection.jsx`, after `PaperbackPricing2`), dispatched from `Pricing`'s
+layout-2 seam: Paperback's arm is now `if (s.paperback || s.midcentury)` and hands both trees the one `g` (`chip`, `setChip`).
+`PRICING2_MIDCENTURY`, the widened `tiersSeed` and `tierCols`, the `in` rows (`eyebrow`, `badgeRing` and `perks` gain design 1;
+`images`, `note`, `featsLabel` and `sub` lose it), hints, caps, the `fieldSeed` arm and the ledger rows (`data.js`). `sectionVm`'s
+`price2` picks the template's table for the eyebrow, the tag, the pill and the chips, the heading is seeded beside Paperback's,
+`titleWordEms` joins at design 1, and `'pricing'` is in `MC2_STAGES` (`EncoreBuilder.jsx`). `limits.mjs`'s row gate names both
+templates. Art: `McTrio`, `McArch` (both arches match their nodes), `McStars`, `McBolt`; the turning arrow is drawn in the tree
+(no art file holds one, and the served Space Mono has no `↻`). No photograph.
+
+**Measured against the frames** (the harness, `getBoundingClientRect()`, desktop × 1440 / 1180, the one-package list the frames
+draw): block **802.96 / 860 / 897.98** against 803 / 860 / 898; the card 659 × 610 at (732, 96.5), 722.64 × 472.21 at y 300.21,
+342 × 476 at y 333.8; the heading 659 × 108 / 722.66 × 40 / 342 × 76; the price 253 × 84 / 190 × 63 / 175 × 59 (the 390 import's box
+is 177). **Ink against the 1× exports** (a pixel scan of 22–27 boxes a width, each against its own region's commonest colour, so
+the card's ink against rust and the tag's against its navy; desktop at `deviceScaleFactor: 1440 / 1180`): after the seats every
+box is on the frame's rows and columns within 1 px (the chips' words, the 768 and 390 stars, price and unit re-scanned with regions
+strictly inside their fills, the price's stopping above the rule), but for **the 390 stars** (2 px right and 1 down: the drawn
+stars' side bearing), **the 768 and 390 chips' words** (2–3 px right of the frame's, whose glyph slots are the fallback faces'), **the rule** (ours 2 px lower at 768 and 6 at 390: it stands at its
+placeholder's seat, where the import draws it over the gap), **the pill's label** (1 px high at 1440 and 390; the shared
+`MidcenturyPill2` takes no seat) and **the first chip's words** (7 px left at 1440: the frame's fallback `↻` is wider than its text
+box, so its words run into the right padding; ours keeps the padding even). Seats: the tag's words −1 / −1 / −1.5, the 768 and 390
+names −1, their features +1, the 390 length +1.5. The 390 price is the node's 58 px (its ink is 172 wide in the export, as ours), though
+its box is 177: the gap to the unit is the node's 6.98 and that 2.1, so the unit keeps the frame's x.
+
+**Checked by hand** (`&cj=`, canvas and `&live=1`, three widths): one package (no picker), the seeded three, a two-package list
+with every field at or past its cap (clamped with `…`; the card grows, nothing leaves the stage or scrolls sideways), an emptied
+list (`No packages yet.`), the eyebrow, quote and highlights emptied (the head re-centres at 1440). Live in the harness at 1440 and
+390: a press on a name pill shows that package and drops the tag from a package that is not Featured; Tab reaches each pill with a
+2 px cream ring; Enter and Space pick; `aria-pressed` follows; the plan button links to `#form`.
+
+**Proofs.**
+
+- **Two-server digest**, the old side a worktree at `d7fd5c1` on port 5198, this session's server on 5199 (restarted before its
+  side), themes 0–9, 1,470 renders a side, canvas and `&live=1` as two pairs, one side at a time: the only files that differ are
+  `cat_pricing_arch_1_theme_9` at the three widths, in each pair. Themes 0–8 zero rows (Paperback's `arch=1` among them),
+  Midcentury `arch=0`, `2` and `3` zero rows. After the digests one comment in `MC2_PRICING`'s head changed and nothing else (a 390 price size tried and reverted to the digested
+  58 / 9.1; `git diff` showed the comment alone). The digest renders a section alone, so the
+  calendar's and form's package list on a card-2 page (*For the user* 14) is outside it.
+- **The cap audit** (`fieldShown` / `fieldCap` / `colCaps` / `fieldSeed` / `identityCap`, `tiersSeed` and `tierCols`, every
+  template × category × design 0–5, before and after on the final tree): the only rows that differ are Midcentury's pricing at
+  design 1. The first cut of `badgeRing`'s row moved its cap at the unreachable designs 4 and 5 of every template; the row is now
+  written out to six indexes and they read 29 again.
+- `limits.mjs pricing --themes=9 --designs=1`: `heading` 29 (two lines at 390, one at 768: desktop 39, tablet 30, mobile 29),
+  `eyebrow` 50, `tiers.name` 22, `tiers.price` 9, `tiers.feats` 66 a line and 9 lines (the 768 and 390 cards), `tiers.length` 47,
+  `unit` 52, `reviews` 47, `rating` 40, `perks` 40 a chip, `cta` 37, `badgeRing` 26; all measured, none arithmetic or by hand.
+  `perks`' count stays the user's 3 (Paperback's) where the probe reads 2 at 390, so **`--check` needs `--extra-lines=perks#`**:
+  with it 0 fail. `tiers.blurb` (160), `quote` (260) and the price numeral (6) keep their rows; the probe reads more. `--seeds`
+  0 over, with `--designs=1`, without it, and over all twelve categories.
+- `ONLY=pricing. node scripts/reach.mjs 9`: `badgeRing`, `perks` and `tiers.length` at layout 2 alone, `eyebrow` at 1 and 2,
+  `featsLabel`, `intro` and `offer` at 3, `sub` and `rowCta` at 1, 3 and 4; the rows agree.
+- `inline-probe --theme Midcentury --layout 2 --cat pricing --width 1440,768 --check`: PASS, 21 slots hit a width, 0 WRONG /
+  NOT-RESTORED / MISSING / UNREACHED / COVERED, 0 dead click, 21 off (the packages the card does not show, and the tags). The tag's
+  words open their box on the canvas. `focus-probe --prime --check`: PASS, 44 controls a width (768 re-run alone after a
+  `Connection closed`). `photo-probe` `--check`, `--blank` and `--drop`: PASS, no slot (the design reads no photo).
+- **Paperback's layout-2 pricing re-probed** (the seam arm and `sectionVm`'s arms are shared): `inline-probe` PASS, 20 slots a
+  width, 22 off; `focus-probe` PASS, 44 controls a width; `photo-probe --check` PASS. Its digest rows are zero.
+- **The published tab** (`page-check.mjs Midcentury 1`: no console error, the warnings headless WebGL's, 0 px of sideways scroll
+  at 390, every pricing pill answering the control probe; then a scripted walk at 1440, 768, 390 and a 1920 window, every click
+  scoped to `#pricing`): the block is 803 / 879 / 936 / 803 tall, flush with the gallery above and the calendar below (0 px each,
+  straight seams, the arch standing on the foot at 1440 and 1920); a press on the third name pill shows the Festival Set without
+  the tag; Shift+Tab and Enter return to the Wedding Set with a 2 px cream ring on the pill (seen in the 1920 picture); Tab
+  reaches the plan button, Enter and a click on it land on the form. At 1920 the card stands at x 972, the 1440 stage centred.
+- `npm run build`: clean.
+
+### For the user (section 7)
+
+Decided without asking; each can be reopened.
+
+1. **The rule stands at its placeholder's seat**, 2 px lower than the 768 frame draws it and about 6 lower at 390 (the import
+   places it absolutely, over the gap above).
+2. **Even padding in the first chip**: the frame's arrow glyph is a fallback wider than its box, so its words sit 7 px further
+   right than ours at 1440.
+3. **The turning arrow and the bolt are drawn**, the bolt navy where the frame's is the system's yellow emoji.
+4. **The picker's look** is the template's, not a frame's: square pills in the chips' box, the shown one rust, the others outlined
+   in cream, a name past its room cut with an ellipsis.
+5. **With the picker the narrow blocks are taller than the frames** (879 against 860, 936 against 898 with the three seeded
+   packages); with one package they are the frames' heights.
+6. **A third highlight makes a second row of chips at 390**; the cap stays three (Paperback's), and `--check` needs
+   `--extra-lines=perks#`.
+7. **The reviews count and the rating share a line** that wraps when both are long (caps 47 and 40, each measured beside the
+   other's seed, as Paperback's).
+8. **A long unit or price wraps the price row** rather than shrinking the price; a price with no digit sets at 60 % and wraps.
+9. **The tag is one line with an ellipsis**, at most half the card wide and never narrower than the frame's.
+10. **The pill is at least the frame's width**, its label at the left; a long label wraps inside it.
+11. **The pill's label sits 1 px higher than the frame's at 1440 and 390**, as the shared pill draws it in the earlier sections.
+12. **Nine features** is the cap: what the 768 and 390 cards hold inside the frames' heights (1440 holds sixteen).
+13. **At a window past 1440 the block keeps its 1440 stage** between navy gutters, the arch with it.
+14. **A card-2 Midcentury page's form reads the pricing's new seed** through `pageTiers`: the published page's form shows
+    `£1,200` (observed). What it showed before this section was not observed; by the code it was layout 1's list.
+15. **The 8 to 11 px Space Mono at 768 and 390** (the tag, the length, the eyebrow, the features) is taken as drawn (open question 9).
+16. **The heading's cap is 29, one over the seed's 28**, and the price's 9 is one line at 390: both are the frames' own line
+    counts, measured without `--extra-lines`, though the tree would wrap either.
+17. **The plan button's focus ring is the browser's own** (`auto 1px`), as the shared pill has it in sections 1–6; it was read
+    off the computed style and not pictured. The name pills' cream ring was pictured.
+18. **The 390 stars stand 2 px right of the frame's**, and the chips' words 2–3 px right at 768 and 390.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -1803,3 +1948,8 @@ Decided without asking; each can be reopened.
 - **Section 6, the gallery** (*For the user (section 6)*): the 768 kicker's second line beside a long label; the viewer's look;
   the focus handed back to the label; photos six and seven; the street tile's top crop; the tag's half and the label's third; the
   tiles growing under an emptied head; the drawn `✕` and play mark; the 1440 stage past 1440; a second heading line; the small type.
+- **Section 7, the pricing** (*For the user (section 7)*): the rule at its placeholder's seat; even chip padding; the drawn arrow
+  and navy bolt; the picker's look and the taller narrow blocks with it; a third highlight's second row; the shared reviews line;
+  the wrapping price row; the tag's and the pill's bounds and the pill label's 1 px; nine features; the heading's 29 and the price's 9;
+  the plan button's browser ring; the stars' and chips' 2–3 px; the 1440 stage past 1440; the
+  calendar's and form's package list on a card-2 page; the small type as drawn.
