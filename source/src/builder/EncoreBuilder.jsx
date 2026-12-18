@@ -55,7 +55,7 @@ import {
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_PAPERBACK,
+  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_SEEDS,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, MEDIA2_MIDCENTURY, REP2_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, TESTI2_SEEDS, QUOTES2_SEEDS, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
@@ -345,10 +345,13 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
-const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials'])
+const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // The layout-2 form's left photograph, seeded (section 10): `midcentury-bio.jpg`, 445 x 558, in the frame's 431.36 x 260 box, the
 // `object-position` that keeps the head and shoulders the frame's fill shows (208:23705).
 const MC2_FORM_FOCUS = '50% 13%'
+// The layout-2 footer's fit (section 12): the statement and the name set in League Spartan, each to its widest word. `spartanEms` is read at 1000 px; the
+// factor held words of 17 to 27 letters on one line at the three widths (plans/midcentury/layout-2.md, *Settled in section 12*); no smaller one was tried.
+const MC2_FOOT_FIT = 1.06
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -3115,9 +3118,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // display face narrower than the frame's. Kept in step with FIELDS.footer's
   // own default, and rendered `pre-wrap` so an edited statement can break too.
   // Paperback's layout-2 footer, *Statement* (design 1; plans/paperback/layout-2.md, section 12), types no break (FOOTER2_PAPERBACK; fieldSeed mirrors it).
-  const foot2 = T.name === 'Paperback' && cat === 'footer' && d === 1
+  // Midcentury's layout-2 footer is a *Statement* too (plans/midcentury/layout-2.md, section 12): `foot2` is the design's seed table, by template
+  // (FOOTER2_SEEDS), and `pbFoot2` what is Paperback's alone (its Bricolage fit and its seal's words).
+  const foot2 = cat === 'footer' && d === 1 ? FOOTER2_SEEDS[T.name] : undefined
+  const pbFoot2 = !!foot2 && T.name === 'Paperback'
   vm.footerStatement = cased(cv('statement', T.name === 'Headliner' ? FOOTER_STATEMENT_HEADLINER : T.name === 'Backline' ? FOOTER_STATEMENT_BACKLINE
-    : foot2 ? FOOTER2_PAPERBACK.statement : FOOTER_STATEMENT))
+    : foot2 ? foot2.statement : FOOTER_STATEMENT))
   // The statement's widest word in the display face's ems × `faceK`
   // (`navFace`'s table) — `wordEms`' rule, for a third hand-scaled Bold that is
   // not `vm.title`: Editorial's footer fits the frame's 57.84 to it rather than
@@ -3142,7 +3148,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Its design 1 (section 12) sets the statement large and the name small, each wrapping between words in its own measure and fitted to its
   // widest word, times 1.18, layout 1's footer's factor (the table is read at 1000 px; see `vm.titleWordEms`): the layout-2 heads' 1.13 broke a
   // cap-length run of `M` onto a second line at all three widths and of `W` at 768 and 390. The clamp's `…` is counted as Bricolage sets it.
-  if (foot2) {
+  if (pbFoot2) {
     const ems = (t) => +(1.18 * Math.max(0, ...String(t || '').split(/\s+/).filter(Boolean)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
     vm.footerWordEms = ems(vm.footerStatement)
@@ -3159,8 +3165,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // Midcentury's layout-1 footer sets the name one word a line (user call, section 11), upper-cased, in League Spartan tracked +0.5 %: the widest
   // word, the header's and the bio's sum, fits the mark cell (MidcenturyFooter).
+  // Its design 1, *Statement* (plans/midcentury/layout-2.md, section 12), sets the statement large and the name small, each wrapping between words in its
+  // own measure and fitted to its widest word (`vm.footerWordEms` the statement's there, `vm.footerNameEms` the name's), the same sum times MC2_FOOT_FIT.
   if (T.name === 'Midcentury') {
-    vm.footerWordEms = +Math.max(0, ...String(vm.brand || '').split(/\s+/).filter(Boolean).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
+    const ems = (t) => Math.max(0, ...String(t || '').split(/\s+/).filter(Boolean).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length))
+    vm.footerWordEms = foot2 ? +(MC2_FOOT_FIT * ems(vm.footerStatement)).toFixed(3) : +ems(vm.brand).toFixed(3)
+    if (foot2) vm.footerNameEms = +(MC2_FOOT_FIT * ems(vm.brand)).toFixed(3)
   }
   // The sitemap is the artist's now, so a row carries where it goes as well as
   // what it says — and it goes to one of two kinds of place, which is BookPill's
@@ -3182,7 +3192,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // A row with neither a label nor an address prints nothing to click, so it is
   // dropped on both surfaces, before the halving below (`blankRow()`, the
   // JP-051 sweep) — unlike a missing section, which the canvas keeps.
-  const linkRows = (Array.isArray(c.links) ? c.links : footerLinksSeed(T.name)).filter((r) => !blankRow(r, LINK_KEYS))
+  const linkRows = (Array.isArray(c.links) ? c.links : footerLinksSeed(T.name, d)).filter((r) => !blankRow(r, LINK_KEYS))
   vm.footerLinks = linkRows.flatMap((r) => {
     // No target reads as 'none', which is what LinksField's select shows for it.
     const to = String(r?.to ?? '').trim() || 'none'
@@ -3210,10 +3220,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // passthrough on the `title` themes. Casing it here would upper-case the
   // footer's pill on Pop — a picture that moved, on a change that was
   // only meant to hand the artist a field for a default they already had.
-  vm.footerCta = cv('cta', foot2 ? FOOTER2_PAPERBACK.cta : footerCtaSeed(T.name))
+  vm.footerCta = cv('cta', foot2 ? foot2.cta : footerCtaSeed(T.name))
   // Midcentury's frames type the credit as Paperback's do (user call, section 11).
   // Paperback's layout-2 footer types the shared credit, capital P and all (section call 12).
-  vm.footerCredit = (T.name === 'Paperback' && !foot2) || T.name === 'Midcentury' ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
+  // …and so does Midcentury's (plans/midcentury/layout-2.md, section 12; 208:23839).
+  vm.footerCredit = (T.name === 'Paperback' || T.name === 'Midcentury') && !foot2 ? FOOTER_CREDIT_PAPERBACK : FOOTER_CREDIT
   // Backline's layout-1 footer (JP-189, JP-190) and Headliner's (JP-210, JP-211): the column heads, the Social column and the guest
   // list, which are uncased and the two blocks' alone to read. A Social row with no name is blank; an address extUrl() refuses, or none, leaves the name as plain words.
   // Midcentury's (section 11) joined them with its own heads, hint and button (`footHeadsSeed`, `guestSeed`) and a third column, the region.
@@ -7904,7 +7915,7 @@ function repeaterRows(sec, k, themeName) {
     // formFieldsSeed() and quotesSeed() are what sectionVm calls too.
     case 'fields': return formFieldsSeed(themeName, design)
     case 'quotes': return quotesSeed(themeName, design)
-    case 'links': return footerLinksSeed(themeName)
+    case 'links': return footerLinksSeed(themeName, design)
     case 'socials': return FOOTER_SOCIALS
     // CAL_SLOTS carries `after` (a day offset), which a rewrite keeps (JP-123).
     // slotsSeed() is what sectionVm calls too (Paperback's layout 2 its own).

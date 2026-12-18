@@ -46877,6 +46877,160 @@ function PaperbackFooter2({ s }) {
   )
 }
 
+// Midcentury · layout 2 · the footer, *Statement* (footer design 1, which setup card 2 alone gives: plans/midcentury/layout-2.md, call 3 and
+// section 12; frames 208:23799 · 208:4307 · 208:7265, 503 / 781.04 / 700.09 tall). Navy (Scheme 8, the footer's own design's seat), every
+// ink the frame's cream (`scheme/3/text2`). The main block holds the frame's height (a minimum: the narrow frames stand mostly empty under the
+// button; user call, 2026-12-18): at 1440 two columns either side of a 1 px cream rule, the left the wordmark row over the statement
+// (space-between), the right the links over the button, at the block's top; at 768 and 390 one column, a 1 px rule between the statement
+// and the links. Then a 1 px rule and the small print, the credit at 80 %. The top row: the name (League Spartan, upper-cased) and a 2 px
+// rule at 60 % on its first line, and at the row's right end a clay disc, art that no field hides (user call, 2026-12-18). A long name
+// first takes the rule's room (down to MC2_FOOT_RULE_MIN), then wraps between words, fitted to its widest word (`vm.footerNameEms`), as
+// the statement is in its column (`vm.footerWordEms`). The links are `vm.footerCols` in two columns read down (the DOM, and so the Tab
+// order, reads the same), each as wide as its words up to an even share. The seam is the footer's: `extLink` / `navHref` per link, the
+// button on `bookTo`, each a link only live; the button always stands here (no guest list), dropped with its label. No state, so it
+// stands at `Footer`'s head. A type triple is [size, line box, seat], the seat a top that moves no box.
+const MC2_FOOTER = {
+  desktop: {
+    fw: 1440, top: 56, foot: 55.41, side: 49, gap: 20, minH: 340.59, cols: { r: 491.59, gap: 56, rule: 1, inner: 26, stack: 16 },
+    mark: { name: [28, 28, 1.2], ruleGap: 12, ruleW: 120, ruleH: 2, discGap: 16 }, disc: 100,
+    h2: [54, 52, 1.2], hw: 737.41,
+    links: { type: [16, 24, 0], colGap: 64, rowGap: 18 },
+    pill: { h: 46, pad: 20, gap: 10, size: 15 },
+    small: { rule: 1, pt: 16, gap: 12, type: [12, 14, 1.2] },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 56, side: 49, gap: 18, minH: 622.64, cols: null, stack: 21.6, rule: 1,
+    mark: { name: [25, 25, 1], ruleGap: 10.8, ruleW: 108, ruleH: 2, discGap: 14.4 }, disc: 90,
+    h2: [49, 47, -1], hw: 670,
+    links: { type: [14, 21, 0], colGap: 57.6, rowGap: 16.2 },
+    pill: { h: 41.375, pad: 18, gap: 9, size: 13 },
+    small: { rule: 1, pt: 14.4, gap: 10.8, type: [11, 13, 1] },
+  },
+  // A scaled import: its rules are 0.881 and 1.761, its sides 43.145.
+  mobile: {
+    fw: 390, top: 49.308, foot: 49.308, side: 43.145, gap: 13.031, minH: 566.161, cols: null, stack: 15.673, rule: 0.881,
+    mark: { name: [18, 18, 0], ruleGap: 7.836, ruleW: 78.365, ruleH: 1.761, discGap: 10.39 }, disc: 66.918,
+    h2: [35, 34, 0], hw: 303.71,
+    links: { type: [11, 16.73, 0], colGap: 41.736, rowGap: 11.711 },
+    pill: { h: 33.459, pad: 13.031, gap: 6.516, size: 11 },
+    small: { rule: 0.881, pt: 10.39, gap: 7.836, type: [9, 11, 0] },
+  },
+}
+const MC2_FOOT_RULE_MIN = 24
+function MidcenturyFooter2({ s }) {
+  const dev = mc2Dev(s)
+  const P = MC2_FOOTER[dev]
+  const M = P.mark
+  const L = P.links
+  const S = P.small
+  const C = P.cols
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const cream = O[3].tx          // #F2EADC: every ink and rule
+  const clay = O[4].bg           // #DDA28C: the disc
+  const rust = O[5].bg           // #D2541E: the button
+  const white = O[5].tx
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const mono = (t, extra) => ({ fontFamily: s.label, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '-0.03em', ...extra })
+
+  // The wordmark: the name, then its rule at 60 % on the name's first line. The name's measure is the row less the disc, the gaps and the
+  // rule at its least.
+  const colW = C ? P.hw : P.fw - 2 * P.side
+  const room = colW - P.disc - M.discGap - M.ruleGap - MC2_FOOT_RULE_MIN
+  const brand = String(s.brand || '').trim()
+  const wordmark = !!brand && (
+    <div style={row(u(M.ruleGap), { flex: '1 1 auto', alignItems: 'flex-start', minWidth: 0 })}>
+      <div style={{
+        flex: 'none', minWidth: 0, maxWidth: u(room), fontFamily: s.display, fontWeight: 700, lineHeight: M.name[1] / M.name[0], letterSpacing: '0.005em',
+        textTransform: 'uppercase', color: cream, overflowWrap: 'anywhere',
+        fontSize: s.footerNameEms ? `min(${u(M.name[0])}, calc(${u(room)} / ${s.footerNameEms}))` : u(M.name[0]),
+      }}><span style={seat(M.name)}>{s.brand}</span></div>
+      <span aria-hidden style={{
+        flex: `0 1 ${u(M.ruleW)}`, minWidth: u(MC2_FOOT_RULE_MIN), height: u(M.ruleH), marginTop: u((M.name[1] - M.ruleH) / 2), background: cream, opacity: 0.6,
+      }} />
+    </div>
+  )
+  const top = (
+    <div style={row(u(M.discGap), { alignItems: 'flex-start', justifyContent: 'space-between', minWidth: 0 })}>
+      {wordmark || <span />}
+      <McCircle aria-hidden fill={clay} style={{ flex: 'none', width: u(P.disc), height: u(P.disc) }} />
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the field is an area).
+  const statement = !!String(s.footerStatement || '').trim() && (
+    <h2 style={{
+      margin: 0, fontFamily: s.display, fontWeight: 700, lineHeight: P.h2[1] / P.h2[0], letterSpacing: '0.005em', textTransform: 'uppercase', color: cream,
+      fontSize: s.footerWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.footerWordEms}))` : u(P.h2[0]),
+      maxWidth: '100%', overflowWrap: 'anywhere', whiteSpace: 'pre-line', ...seat(P.h2),
+    }}>{s.footerStatement}</h2>
+  )
+  // The links, the halved list placed down two columns. An address the artist typed leaves the page in a new tab, a section id scrolls,
+  // and on the canvas both are an <a> with no href at all (`navHref`). Ringed in the root's cream while live.
+  const cols = s.footerCols
+  const links = s.footerLinks.length > 0 && (
+    <div style={{
+      // Each column is its widest label, as the frame's, up to an equal share of the row, so a label at its cap holds with every label at it.
+      display: 'grid', gridTemplateColumns: cols.map(() => `fit-content(calc((100% - ${cols.length - 1} * ${u(L.colGap)}) / ${cols.length}))`).join(' '),
+      gridAutoRows: `minmax(${u(L.type[1])}, auto)`,
+      // Stretched across its column, so the share has a width to read; the tracks still stand at the start.
+      justifyContent: 'start', alignSelf: 'stretch', columnGap: u(L.colGap), rowGap: u(L.rowGap), minWidth: 0, maxWidth: '100%',
+    }}>
+      {cols.map((list, ci) => list.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return (
+          <a key={`${ci}.${i}`} {...(ext || { href: navHref(s, l.to) })} className={s.live ? 'hv-focus' : undefined} style={mono(L.type, {
+            gridColumn: ci + 1, gridRow: i + 1, alignSelf: 'start', minWidth: 0, color: cream, textDecoration: 'none', cursor: 'pointer', overflowWrap: 'anywhere',
+          })}><span style={seat(L.type)}>{l.label}</span></a>
+        )
+      }))}
+    </div>
+  )
+  // The button: the frames' filled rust square, its arrow drawn (the served Space Mono holds no `→`); a long label wraps.
+  const pill = !!s.footerCta && (
+    <MidcenturyPill2 s={s} label={s.footerCta} to={s.bookTo} u={u} P={P.pill} bg={rust} ink={white} drawn ring
+      style={{ alignSelf: 'flex-start', maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', padding: `${u(4)} ${u(P.pill.pad)}` }} />
+  )
+  const main = C ? (
+    <div style={row(u(C.gap), { alignItems: 'stretch', minHeight: u(P.minH), minWidth: 0 })}>
+      <div style={col(u(C.stack), { flex: '1 1 0', minWidth: 0, justifyContent: 'space-between', alignItems: 'stretch' })}>
+        {top}{statement}
+      </div>
+      {/* The rule stands between the columns only while the right one holds something. */}
+      <span aria-hidden style={{ flex: 'none', width: `${C.rule}px`, background: cream, visibility: links || pill ? undefined : 'hidden' }} />
+      <div style={col(u(C.inner), { flex: `0 0 ${u(C.r)}`, minWidth: 0, alignItems: 'flex-start' })}>
+        {links}{pill}
+      </div>
+    </div>
+  ) : (
+    <div style={col(u(P.stack), { minHeight: u(P.minH), minWidth: 0, alignItems: 'stretch' })}>
+      {top}{statement}
+      {/* The rule stands over the links (or the button) only while one of them is drawn. */}
+      {(links || pill) && <span aria-hidden style={{ display: 'block', flex: 'none', height: u(P.rule), background: cream }} />}
+      {links}
+      {!!pill && <div style={{ display: 'flex', minWidth: 0 }}>{pill}</div>}
+    </div>
+  )
+
+  return (
+    // The root is the stage: the published tab's surplus is its padding (`vm.pad` is 0px, MC2_STAGES). `--hvRing` rings the links and the
+    // button in cream on the navy band.
+    <div style={{ position: 'relative', boxSizing: 'content-box', containerType: 'inline-size', padding: `0 ${s.surplus}`, color: cream, ...(s.live && { '--hvRing': cream }) }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG }}>
+        {main}
+        <div style={{ marginTop: u(P.gap) }}>
+          <span aria-hidden style={{ display: 'block', height: u(S.rule), background: cream }} />
+          <div style={row(u(S.gap), { alignItems: 'flex-start', justifyContent: 'space-between', paddingTop: u(S.pt), color: cream })}>
+            {!!s.copyright && (
+              <span style={mono(S.type, { flex: '1 1 0', minWidth: 0, overflowWrap: 'anywhere' })}><span style={seat(S.type)}>{s.copyright}</span></span>
+            )}
+            <span style={mono(S.type, { flex: 'none', marginLeft: 'auto', opacity: 0.8, whiteSpace: 'nowrap' })}><span style={seat(S.type)}>{s.footerCredit}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Midcentury · layout 1 · the footer (plans/midcentury/layout-1.md, section 11; frames 208:36681 · 208:40544 · 208:42651, 411.75 / 752.09 / 983.02 tall).
 // A tree of its own at `Footer`'s head (`Footer` owns no hook); the guest list's state is this block's, as Headliner's and Backline's are. The bio's stage:
 // the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 48 down and 64 / 51 / 38 over the foot.
@@ -47062,7 +47216,8 @@ function Footer({ s }) {
   // Headliner's layout-1 footer is a block of its own (HeadlinerFooter), ahead of Paperback's; its guest list's state is the block's own too.
   // Midcentury's layout-1 footer is a block of its own (MidcenturyFooter), ahead of Backline's; its guest list's state is the block's own.
   // It has two designs (`FOOTER_DESIGNS`, data.js; plans/midcentury/layout-2.md, call 3): layout 1's, *Guest list*, is MidcenturyFooter, and
-  // layout 2's, *Statement*, falls to the tree below in Midcentury's tokens, the placeholder, until its section 12 draws MidcenturyFooter2.
+  // layout 2's, *Statement*, MidcenturyFooter2 (section 12), which holds no state.
+  if (s.limeTree && s.midcentury && s.v1) return <MidcenturyFooter2 s={s} />
   if (s.limeTree && s.midcentury && s.v0) return <MidcenturyFooter s={s} />
   if (s.limeTree && s.backline) return <BacklineFooter s={s} />
   if (s.limeTree && s.headliner) return <HeadlinerFooter s={s} />

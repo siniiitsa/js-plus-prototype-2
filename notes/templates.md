@@ -1840,3 +1840,27 @@ The section's record is `notes/form.md`, *Midcentury · layout 2*. What the late
   card; a row whose current tile is wider takes two grow shares over a common floor.
 - **A pressable that never unmounts hands no focus on**; the walk still reads `document.activeElement` after Enter and after Space, and the
   page's scroll, since Space scrolls unless the handler stops it. Space on a link scrolls and follows nothing: record it.
+
+### Midcentury · layout 2 · The footer (section 12, 2026-12-18; `plans/midcentury/layout-2.md`)
+
+`MidcenturyFooter2` / `MC2_FOOTER`, at `Footer`'s head on `s.limeTree && s.midcentury && s.v1` (hookless), the footer's second design,
+*Statement*. The section's record is `notes/footer.md`, *Midcentury · layout 2 · Statement*. It is the last block of the pass; what the
+proofs and the sweep inherit from it:
+
+- **`s.v1` on the footer is the footer's own design**, not the page's layout: `FOOTER_DESIGNS` folds `arch`, setup card 2 alone writes
+  it, and `seatScheme` seats it (navy on any page). The harness renders it as `cat=footer&arch=1&theme=9`; `&page=` moves nothing.
+- **A *Statement* footer's seeds are one table by template** (`FOOTER2_SEEDS`), and a gate that was `T.name === 'Paperback' && … d === 1`
+  split in two: the table's row (`foot2`) and what is the template's alone (`pbFoot2`). A block that ran for Midcentury at both designs
+  (the name's `vm.footerWordEms`) had to be told the design, or it would have overwritten the statement's fit.
+- **A seed resolver that gains a design argument has callers outside `src/`**: `footerLinksSeed(themeName, design)` is read by
+  `sectionVm`, `repeaterRows` and `limits.mjs` (its `seedRows` and its seed check). Grep `scripts/` too.
+- **A cap row for a field the other design does not read still resolves there**: `statement`'s `Midcentury: [null, 41]` turned design 0's
+  unread 36 into no cap, which the audit showed; the row is `[36, 41]`.
+- **A frame block with a fixed height taller than its content** (the 768 and 390 main block) is a call for the user; taken as a
+  minimum, more links or a longer statement grow into the empty room first.
+- **Decoration no field hides needs no `showBadge` row**: the clay disc reads no key, so a value stored for the other footer cannot hide
+  it without a control.
+- **`--hvRing` on a dark band is the band's ink** (cream on navy), on real `<a>`s as on `role="button"` spans; a link follows on Enter
+  and on a click, and Space on it does nothing (the published walk read `scrollY` and `document.activeElement` unchanged).
+- **A published link's landing is read after the scroll ends**: at 1.1 s the far targets were still in flight (the bio 84 to 190 px
+  short); at 3.5 s each stood 66 or 67 px down, under the pinned bar.

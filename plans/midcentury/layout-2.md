@@ -148,7 +148,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | **Done** (2026-12-17; *Settled in section 9*) |
 | 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | **Done** (2026-12-18; *Settled in section 10*) |
 | 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | **Done** (2026-12-18; *Settled in section 11*) |
-| 12 | `footer` | `208:23799` | 1440 × 503 | `208:4307` | 768 × 781 | `208:7265` | 390 × 700.1 | **Navy.** `KAI MERCER` and a cream rule; a **clay disc**; a vertical rule; eight links in two columns (`About · Top Tracks · Media · Repertoire`, `Shows/coverage · Pricing · Enquiries · Reviews`); a rust `Book now →`; the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (54); a rule; `© 2026 Kai Mercer` · `A JustPay Product`. *Today*: layout 1's cream footer on every page (`MidcenturyFooter`: three link columns, the guest list) — call 3 | |
+| 12 | `footer` | `208:23799` | 1440 × 503 | `208:4307` | 768 × 781 | `208:7265` | 390 × 700.1 | **Navy.** `KAI MERCER` and a cream rule; a **clay disc**; a vertical rule; eight links in two columns (`About · Top Tracks · Media · Repertoire`, `Shows/coverage · Pricing · Enquiries · Reviews`); a rust `Book now →`; the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (54); a rule; `© 2026 Kai Mercer` · `A JustPay Product`. *Today*: layout 1's cream footer on every page (`MidcenturyFooter`: three link columns, the guest list) — call 3 | **Done** (2026-12-18; *Settled in section 12*) |
 | — | — | | | | | | | **Session 13: the proofs** at layout 2 | |
 | — | — | | | | | | | **The sweep** | |
 
@@ -690,6 +690,12 @@ Read at design 0, **not in the frame**: `exploreLabel`, `socialLabel`, `socials`
 `guestCta`, `regionLabel`, `region`, `showBadge`. Each needs `Midcentury: [0]` (or stays there) once a second design
 exists. Paperback's `ringText` (`NOW BOOKING • WEDDINGS • CLUBS •`) has no counterpart.
 
+**Section 12 (2026-12-18):** every row above is done as written. `FOOTER2_MIDCENTURY` holds the statement and the button's
+words, read through `FOOTER2_SEEDS` by `sectionVm` and `fieldSeed`; the links' design-1 seed is
+`footerLinksSeed('Midcentury', 1)`, the shared eight with `Shows`; the credit at this design is the shared literal
+`A JustPay Product`, as the frame types it (design 0 keeps `A JustPay product`). The fields read at design 0 alone
+already carried `Midcentury: [0]`; `showBadge` stays there, since the frame's clay disc is art (user call).
+
 ---
 
 ### Copy · flags
@@ -1193,6 +1199,28 @@ tilted case (`placeBox`, `photoBox`).
   frame's cream (`scheme/2/bg`); no ring, no image fill. **Calls asked** (user, 2026-12-18, both as recommended): *`Summer
   wedding` is the review's own `when` column* (no new field); *the other two reviews' lines are our words in the same voice*,
   `Awards night` (Imran K.) and `Autumn wedding` (Priya & Sam).
+- **Section 12, the footer** (2026-12-18): the three nodes (`208:23799` / `208:4307` / `208:7265`; one `use_figma` walk of
+  every node, `get_design_context` on each block, the three blocks exported at 1× and looked at) agree with the planning
+  table and add the layout. The frame is navy `#1E3348` (`scheme/8/bg`), every ink and rule cream `#F2EADC`
+  (`scheme/3/text2`), no section mode, no effect, no rotation, **no seal and no wave**. Padding 56 / 49 / 55.41 (56 / 49 / 56;
+  49.31 / 43.14 / 49.31), then a **main block held at 340.59 / 622.64 / 566.16** (a minimum: at 768 and 390 its content sums
+  to 445.33 and 368.08, so the frames stand 177 and 198 px empty under the button), 20 / 18 / 13.03, and the small print row
+  (31 / 28.4 / 22.27: a 1 px rule, 0.88 at 390, 16 / 14.4 / 10.39 of padding, `© 2026 Kai Mercer` left and `A JustPay
+  Product` right at 80 %, both Space Mono 12 / 11 / 9 in boxes of 14 / 13 / 11). **At 1440 the block is two columns**, 56
+  apart with a 1 px cream rule between them, as tall as the block: the left (737.41) the top row over the statement, pushed
+  apart; the right (491.59) the links, 26, the button, **at the block's top** (the column hugs 222). **At 768 and 390 one
+  column** with gaps of 21.6 / 15.67: the top row, the statement, a 1 px rule (0.88), the links, the button. The top row:
+  `KAI MERCER` (League Spartan Bold 28 / 25 / 18, +0.5 %, capitals) 12 / 10.8 / 7.84 before a rule 120 × 2 / 108 × 2 / 78.36 ×
+  1.76 at 60 %, centred on the name's box, and at the row's right end a **clay disc** `#DDA28C` (`scheme/4/bg`), 100 / 90 /
+  66.92. The statement: League Spartan Bold 54 / 49 / 35 at 96 / 95.2 / 96.6 %, +0.5 %, capitals, two lines at 1440 and 768
+  (104 and 94 tall), three at 390 (102). The links: Space Mono 16 / 14 / 11 at −3 % in boxes of 24 / 21 / 16.73, two columns
+  64 / 57.6 / 41.74 apart, rows 18 / 16.2 / 11.71 apart, **read down** (`About`, `Top Tracks`, `Media`, `Repertoire`; then
+  `Shows/coverage`, `Pricing`, `Enquiries`, `Reviews`). The button: rust `#D2541E`, square, 46 / 41.38 / 33.46 tall, padded
+  20 / 18 / 13.03, white Space Mono 15 / 13 / 11 and a typed `→` 10 / 9 / 6.52 after. **Heights sum from whole-pixel
+  boxes**: 503 = 56 + 340.59 + 20 + 31 + 55.41; 781.04 = 56 + 622.64 + 18 + 28.4 + 56; 700.08 = 49.31 + 566.16 + 13.03 + 22.27
+  + 49.31. The 768 and 390 credit's text box is narrower than its string (106.81 and 87.17), so its ink runs 1 to 2 px past
+  the row's right edge in the exports. **Calls asked** (user, 2026-12-18, both as recommended): *the clay disc is art, always
+  drawn* (the footer's Show / Hide stays the Guest list footer's alone); *the 768 and 390 block keeps the frame's height*.
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -2633,6 +2661,131 @@ Decided without asking; each can be reopened.
 14. **A picked review went back to the resting one when the published window crossed the desktop width** (1440 → 768 and
     390 → 1920 in the walk; kept from 768 to 390). Not changed in this section.
 
+### Settled in section 12 — the footer
+
+Section 12, 2026-12-18, on `midcentury-layout-2` (section 11 is `4081cda`; `origin/main` fetched, still `bd1130c`). The
+section's call was asked with the numbers in hand, two questions, both taken as recommended and written under *Seen at
+planning time* (the verdict was written after the first render, not before the code). Record: `notes/footer.md`,
+*Midcentury · layout 2 · Statement*; `notes/templates.md`, *Midcentury · layout 2 · The footer*.
+
+**Read off the nodes** (`208:23799`, `208:4307`, `208:7265`; one `use_figma` walk of every node, `get_design_context` on
+each block, the three blocks exported at 1× and opened). The numbers are `MC2_FOOTER`'s and are listed under *Seen at
+planning time*. Heights sum from whole-pixel boxes at all three widths (503; 781.04; 700.08). The band is navy
+(`SCHEMES_OF.Midcentury[1].footer`, seated by the footer's own design since session 0). No section mode.
+
+**Built.** `MidcenturyFooter2` on `s.limeTree && s.midcentury && s.v1`, at `Footer`'s head ahead of layout 1's line (no
+hook, no state). `MC2_FOOTER` holds each width's numbers; `'footer'` joined `MC2_STAGES`. The top row (the name, its 60 %
+rule, `McCircle` in clay), the statement, the links (`vm.footerCols` down two `fit-content` columns), `MidcenturyPill2`
+(`drawn`, `ring`) on `s.bookTo`, the 1 px rules and the small print. The main block holds the frame's height as a minimum.
+The links and the button are `<a>`s: `extLink` / `navHref`, so no `href` on the canvas; `.hv-focus` and a cream `--hvRing`
+while live.
+
+**The data.** `FOOTER2_MIDCENTURY` (`statement`, `cta`) and `FOOTER2_SEEDS = { Paperback, Midcentury }`, read by `sectionVm`
+(`foot2` is now the table's row at design 1, `pbFoot2` Paperback's own Bricolage fit and seal words) and by `fieldSeed`.
+`statement` → `in: { Paperback: [1], Midcentury: [1], '*': [0] }`. `footerLinksSeed(themeName, design)` gives Midcentury's
+design 1 the shared eight in its words (`themedFooterLinks('Midcentury')`: `Shows` for the frame's `Shows/coverage`);
+its four callers pass the design (`sectionVm`, `repeaterRows`, `limits.mjs` twice). Midcentury's name fit
+(`vm.footerWordEms` at layout 1) is told the design: at design 1 `vm.footerWordEms` is the statement's and
+`vm.footerNameEms` the name's, each `spartanEms` plus the tracking times `MC2_FOOT_FIT` 1.06. `vm.footerCredit` is the
+shared `A JustPay Product` at this design (the frame's capital P); layout 1 keeps `A JustPay product`. The guest-list keys
+are still built for Midcentury at both designs and read at design 0 alone. `showBadge` is untouched (`[0]`, user call). No
+ledger row was needed: `inline-probe` reported 0 off and 0 unledgered, and the section draws no photograph.
+
+**Rendered heights**: 502.91 at 1440 (412.11 on the 1180 canvas), 781.00 at 768, 700.02 at 390, against the frames' 503,
+781.04 and 700.09. Canvas and `&live=1` are the same height at each width. Published: 502.95 / 781 / 700.02, and 502.67 in
+a 1920 window, where the band is full-bleed and the 1440 stage centred (the root padded 197 px a side before the zoom).
+
+**Ink against the 1× exports** (row bands scanned in the exports and in renders at `deviceScaleFactor` 1 for 768 and 390,
+1440 / 1180 and 4× that for 1440). Before seating: at 768 the name stood 1 row high, the statement 1 low and the small
+print 1 high; at 390 every band agreed, bar single rows of one line's edge; at 1440 the name stood 1 row high (56.75
+against 58 at 4×), the statement 294.5 / 345.75 against 295 / 347, the copyright 434.5 against 436 and the credit 435.75
+against 437, the links 62.0 / 103.5 / 146.0 / 187.5 against 62 / 104 / 146 / 188. Seats (a `top` that moves no box): +1.2
+on the 1440 name, statement and small print; +1, −1 and +1 at 768; none at 390 and none on the links. After: 768 agrees
+row for row (the small-print rule is drawn on 697–698 where the export inks 696–698); 1440 reads the name 58–78 and the
+statement's first line 295–333 as the export, its second line 346–384 against 347–385, the copyright 435–445 against
+436–446 and the credit 436–448 against 437–448. **The 1440 links carry no seat and the two scans disagree about them**: at
+1440 / 1180 their rows begin at 61 / 103 / 145 / 187 against the export's 62 / 104 / 146 / 188, one row high; at 4× they
+read 62.0 / 103.5 / 146.0 / 187.5. The disc, the rules, the links' columns (899.4 and 1056.5) and the button (232–278) stand
+on the export's rows. The 768 and 390 credit ends at the column's edge (718 / 346) where the export's
+runs to 720 / 348.
+
+**Caps** (`limits.mjs footer --themes=9 --designs=1`, no `--extra-lines` flag): `statement` 41 (43 / 43 / 41; a
+`FLOOR_AT['footer.statement']` row for Midcentury's design 1), link label 20 (22 / 37 / 20), `cta` 41 (49 / 81 / 41),
+`copyright` 39 (173 / 85 / 39), the name (`IDENTITY_CHARS.footer.title`) 33 (73 / 74 / 33). `--check`: 0 capped fields
+fail; `--seeds`: 0 over, and 0 over without `--designs`, both re-run on the final tree. **The audit** (`fieldCap`,
+`colCaps`, `fieldShown`, `fieldReach`, `fieldSeed`, `identityCap`, `sealCap`, hints, `footerLinksSeed`, and the `INLINE_*`,
+`PHOTO_*`, `FOCUS_RING`, `IDENTITY_READS` and `IDENTITY_CHARS` tables, ten templates × twelve categories × designs 0–5,
+86,110 keys, before and after on the final tree): 23 keys differ, all Midcentury's footer. At design 1: `statement` shown
+and reached, its cap none → 41 and its seed without the typed break; the link label 16 → 20; `cta` 25 → 41; `copyright`
+40 → 39; the name 80 → 33 (and at `arch` 5, which folds onto design 1); the links' seed four → eight. At designs 0–5: the
+`links` and `cta` **hints** (reworded to name both footers; twelve keys). No label changed, no ledger moved, and design 0's
+caps are as they were (a first pass had turned design 0's unread statement cap from 36 to none; the row is `[36, 41]`).
+
+**Past the caps, all at once** (statement, button, small print, eight links and the name each typed past its cap, the
+final tree, canvas and live, three widths; six pictures, all six opened, the live ones the same as the canvas ones): each clamps with `…`; the links
+keep two columns; the button stays one line; at 390 the name takes two lines beside a shortened rule; the heights are the
+frames' (502.91 / 781 / 700.02). A statement word wider than its column sets smaller on one line (read at 17, 20, 26 and
+27 letters with the clamp off: 94.3 % of the measure when fitted). **Emptied** (statement, button, links and small print
+together; the links alone; the button and statement; twelve renders, three opened): the rules between the columns and
+over the links leave with what they divide, the small-print rule and the credit stay, the heights do not move.
+
+**Proofs.** (a) The two-server digest (old: a worktree at `4081cda` on 5199; new: 5198, restarted before its side; one
+side at a time; themes 0–9, every category, 1,470 renders a side): canvas pair, 3 files differ; `&live=1` pair, 3 files
+differ; each is `cat=footer&arch=1&theme=9` at one width (94 or 95 rows). Themes 0–8: zero rows. Midcentury's other
+sections, its footer at `arch=0` and the `&page=2` render: zero rows. No 0.1 px noise appeared, so no re-run. (b) above.
+(c) `ONLY=footer. node scripts/reach.mjs 9`: `statement` at layout 2 alone; `copyright` and `cta` at both; the column
+heads, Social, the guest list and `showBadge=hide` at layout 1 alone. `ONLY=who.`: the footer reads no kicker, location
+or tags; `IDENTITY_READS` unchanged. (d) `--theme Midcentury --layout 2 --cat footer --width 1440,768`, one at a time:
+`inline-probe --check` PASS (11 slots hit a width: the statement, eight links, the button, the small print; 0 off; the
+name and the credit unhit, as layout 1's); `focus-probe --prime --check` PASS (19 controls a width, 0 failing);
+`photo-probe` `--check`, `--blank` and `--drop` PASS (0 slots). Paperback's footer re-probed because `foot2`, `fieldSeed`
+and `footerLinksSeed` are shared: layout 1 inline 13 slots, focus 23 controls, photo 1 slot; layout 2 inline 11, focus 21,
+photo 0; all PASS. (e) Published (`page-check.mjs Midcentury 1`: 0 errors, 0 warnings, the nine footer links each scrolled
+to its section; then a scripted walk at 1440, 768, 390 and a 1920 window): each of the eight links and the button **by
+pointer** (each click on its own handle) and **by Enter** scrolled to its section with the focus on that section; read
+again after 3.5 s at 768, every target stood 66 or 67 px down, under the pinned bar (at 1.1 s the far ones were still in
+flight). **Space on a link or on the button did nothing**: `scrollY` and `document.activeElement` unchanged (they are
+links; the page was at its end). **Tab order** from the testimonials' `Book now`: `About`, `Top Tracks`, `Media`,
+`Repertoire`, `Shows`, `Pricing`, `Enquiries`, `Reviews`, `Book now`, then out of the page (the body, then the bar). Each
+stop reads `:focus-visible` with a cream outline (2 px, 3 px off; 1.64 / 2.46 under the desktop zoom). The page ends at
+the footer's foot at each width. **Pictures**: 36 rings, 4 seams and 4 page ends taken by viewport; opened: the ring on
+`Repertoire` and on the button at 1440, on `Shows` at 390, the page's end at 768, the seam above at 1440 and at 1920.
+**Links followed**: all nine at each width, by pointer and by Enter (per width the log holds 18 such lines, each ending on
+its own target's section, 9 Space lines with nothing moved and 9 ring lines in the cream). (f) `npm run build` passes.
+
+**Not observed**: touch; the canvas at widths other than 1180 / 768 / 390; the 30 ring pictures not opened (their outline
+was read as cream at every stop); a link with a web address on the published tab (`extLink` is the shared seam's); the
+footer on a page whose target sections were removed; the Guest list footer on a card-2 page; the panel on screen (the
+field list is read from `fieldShown`); the over-cap and emptied states in the published tab (they were harness renders); a long name with no typed small print
+(the over-cap render typed its own `copyright`, so the derived `© 2026 <name>` at the name's 33 was not pictured).
+In two published pictures a link under the resting pointer drew dimmer (`Repertoire`, and the button); its cause was not
+looked for.
+
+### For the user (section 12)
+
+Asked: the disc is art; the 768 and 390 block keeps the frame's height. Decided without asking; each can be reopened.
+
+1. **The eight links print `Shows`** where the frame types `Shows/coverage` (the template's own label, as the copy table
+   planned). An existing page's stored links are untouched.
+2. **The right column stands at the block's top at 1440**, as the node's boxes do (Paperback's is centred).
+3. **The credit reads `A JustPay Product`** on this footer and `A JustPay product` on the Guest list one, each as its
+   frame types it.
+4. **A long name first shortens its rule (to 24), then wraps**, fitted to its widest word; the footer prints at most 33
+   characters of it (the header's own caps are unchanged).
+5. **The statement keeps a typed line break**; its seed has none, so it wraps as the frame does.
+6. **The `→` is drawn** (Space Mono lacks it).
+7. **The rings are cream** on the navy band, on the links and the button. No `FOCUS_RING` row.
+8. **Space does nothing on the links and the button** (they are links; Enter follows them), as on Paperback's footer.
+9. **The `Footer links` and `Button` hints now describe both footers** for Midcentury, so the Guest list footer's panel
+   reads the longer text too.
+10. **The 1440 statement's second line, the copyright and the credit stand one row above the export's, and so do the eight
+    links at the frame's own scale** (61 / 103 / 145 / 187 against 62 / 104 / 146 / 188; at 4× they read within half a row,
+    so they were left unseated). The canvas seats a line on a whole pixel of its 0.82 scale.
+11. **The 768 and 390 credit ends at the column's edge**; the export's runs 1 to 2 px past it.
+12. **With everything emptied the footer keeps its height**: the name, the disc, the rule and the credit on the navy band.
+13. **Past 1440** the band is full-bleed and the 1440 stage centred.
+14. **The 9 to 12 px Space Mono** (the small print, the 390 links) is taken as drawn (open question 9).
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -2683,3 +2836,10 @@ Decided without asking; each can be reopened.
   navy rings; the top row's kept height; the card growing with more reviews; the card's corner over the 1440 disc when the
   head is emptied; a wrapped eyebrow set left at 390; the panel's `Reviewed 6 days ago` hint; the small type as drawn; the
   1440 stage past 1440; a pick lost when the window crosses the desktop width.
+
+- **Section 12, the footer** (*For the user (section 12)*): `Shows` for the frame's `Shows/coverage`; the right column at
+  the block's top at 1440; `A JustPay Product` here and `product` on the Guest list footer; a long name shortening its rule,
+  then wrapping, 33 characters at most; the statement keeping a typed break; the drawn arrow; the cream rings; Space doing
+  nothing on the links; the two hints reworded for both footers; three 1440 lines and the 1440 links one row above the export's; the narrow
+  credit ending at the column's edge; the emptied footer keeping its height; the 1440 stage past 1440; the small type as
+  drawn.

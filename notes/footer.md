@@ -368,3 +368,64 @@ address plain words, no `<form>`, the input only when `s.live`, the recipient `p
   stock line rule fails it from 19, so check it with `limits.mjs footer --themes=9 --designs=0 --extra-lines=who.title:20`; nothing else
   binds to 124). Other templates' numbers
   are unchanged.
+
+## Midcentury · layout 2 · *Statement* (2026-12-18; `plans/midcentury/layout-2.md`, *Settled in section 12*)
+
+Midcentury's footer has two designs too (`FOOTER_DESIGNS`, the plan's call 3): design 0, *Guest list*, is the block above, and **design 1,
+*Statement***, which setup card 2 alone gives, is **`MidcenturyFooter2`**, dispatched at `Footer`'s head on `s.limeTree && s.midcentury &&
+s.v1`, ahead of `MidcenturyFooter`'s `s.v0` line (hookless: no guest list, no state). Frames `208:23799` · `208:4307` · `208:7265`, **503 /
+781.04 / 700.09** tall. `MC2_FOOTER` holds the per-width numbers; `footer` is in `MC2_STAGES`, the root is the stage (`content-box`,
+padded by `s.surplus`, `u(v)` in `cqw`).
+
+- **The picture**: the navy band (Scheme 8, the footer's own design's seat through `seatScheme`, so `&page=` moves nothing), every ink and
+  rule the frame's cream (`s.onScheme[3].tx`), no seam drawn. **The main block holds the frame's height as a minimum** (340.59 / 622.64 /
+  566.16; user call, 2026-12-18: the 768 and 390 frames stand 177 and 198 px empty under the button, and so does the page). At 1440 two
+  columns either side of a 1 px cream rule: the left (737.41) the top row over the statement, pushed apart; the right (491.59) the links
+  over the button, **at the block's top** (Paperback's are centred). At 768 and 390 one column, a 1 px rule (0.88 at 390) between the
+  statement and the links. Then a 1 px rule and the small print (`copyrightOf`; the credit at 80 %, one size for both).
+- **The top row**: the name in League Spartan Bold 28 / 25 / 18, upper-cased by CSS, then a 2 px cream rule at 60 % (120 / 108 / 78.37) on
+  its first line; at the row's right end **a clay disc** (`McCircle`, `s.onScheme[4].bg`, 100 / 90 / 66.92). **The disc is art** (user
+  call, 2026-12-18): no field hides it, and the footer's `showBadge` stays `[0]` for Midcentury, so a `hide` stored on the *Guest list*
+  footer does not reach it. A long name first takes the rule's room (down to `MC2_FOOT_RULE_MIN`, 24), then wraps between words, fitted
+  to its widest word (`vm.footerNameEms`).
+- **The statement** (`statement`, `in: { Paperback: [1], Midcentury: [1], '*': [0] }`): League Spartan Bold 54 / 49 / 35 in whole-pixel
+  lines of 52 / 47 / 34, upper-cased, `pre-line` (a typed break is kept), fitted to its column by its widest word (`vm.footerWordEms`:
+  `spartanEms` of the capitals plus the +0.5 % tracking, times **`MC2_FOOT_FIT` 1.06**; a fitted word then fills 94.3 % of the measure,
+  on one line at all three widths: read with words of 17, 20, 26 and 27 letters). **Its seed is the frame's**, `Let's make your night
+  unforgettable.`, no typed break (`FOOTER2_MIDCENTURY`): two lines at 1440 and 768, three at 390.
+- **The seeds go through one table**: `FOOTER2_SEEDS = { Paperback, Midcentury }` (`statement`, `cta`), read by `sectionVm` (`foot2` is the
+  template's row at design 1, `pbFoot2` what is Paperback's alone: its Bricolage fit and its seal's words) **and** `fieldSeed`. A third
+  template's *Statement* footer adds a row.
+- **The links**: `vm.footerCols`, two columns read down (the DOM and the Tab order read the same), Space Mono 16 / 14 / 11, 64 / 57.6 /
+  41.74 apart, rows 18 / 16.2 / 11.71 apart; each column `fit-content` of an equal share (Paperback's recipe). **Their seed at this design
+  is the shared eight in Midcentury's words** (`footerLinksSeed(themeName, design)`, which now takes the footer's design: `About`, `Top
+  Tracks`, `Media`, `Repertoire`, `Shows`, `Pricing`, `Enquiries`, `Reviews`; the frame types `Shows/coverage`, the template's label is
+  `Shows`). Design 0 keeps its four. **Every caller passes the design** (`sectionVm`, `repeaterRows`, and `limits.mjs` twice), or the
+  panel, the inline editor and the cap probe read layout 1's four rows.
+- **The button**: `MidcenturyPill2` (rust, square, white Space Mono 15 / 13 / 11, the arrow drawn: `drawn`, `ring`), `cta` seeded `Book now`,
+  to `vm.bookTo`; **always drawn** here, dropped when emptied. The credit is the shared **`A JustPay Product`** (the frame's capital P);
+  layout 1 keeps `A JustPay product`.
+- **The guest list is not read here**: the column heads, Social, the guest list and Region are Midcentury `[0]`, so the panel hides them
+  at *Statement* (their copy stays in `c`). `sectionVm` still builds the guest-list keys for Midcentury at both designs; design 1 reads
+  none. The panel at *Statement* lists Statement, Footer links, Button and Small print. **The `links` and `cta` hints for Midcentury now
+  name both footers** (they print at both designs).
+- **Live**: the links and the button are `<a>`s (`extLink` / `navHref`; no `href` on the canvas) with `.hv-focus`, and the root sets
+  `--hvRing` to the cream. Tab order from the testimonials' button: the first column down, the second column down, the button.
+- **Ink against the 1× exports** (2026-12-18): 768 and 390 agree row for row after seats of +1 (the name), −1 (the statement) and +1 (the
+  small print) at 768 and none at 390; at 1440 (scanned at `deviceScaleFactor` 1440 / 1180, and at 4×) seats of 1.2 on the name, the
+  statement and the small print leave the statement's second line, the copyright and the credit one row high. The 1440 links carry no seat: their rows read 61 / 103 /
+  145 / 187 against the export's 62 / 104 / 146 / 188 at the frame's scale and 62.0 / 103.5 / 146.0 / 187.5 at 4×.
+  The 768 and 390 credit ends at the column's edge where the export's runs 1 to 2 px past it (the import's text box is narrower than its
+  string).
+- **Caps at design 1** (`limits.mjs footer --themes=9 --designs=1`, no `--extra-lines` flag, then `--check`: 0 failing; `--seeds`: 0
+  over, and again without `--designs`): `statement` **41** (43 / 43 / 41, its frame lines; `FLOOR_AT['footer.statement']` gives it the
+  name's floor), link label **20** (22 / 37 / 20), `cta` **41** (49 / 81 / 41: one line), `copyright` **39** (173 / 85 / 39), the name
+  (`IDENTITY_CHARS.footer.title`) **33** (73 / 74 / 33). Design 0's numbers are unchanged (the statement's unread 36 written out).
+- **Emptied**: the statement, the links, the button and the small print each leave alone; the rule between the 1440 columns stands only
+  while the right column holds something, the narrow rule only over the links or the button; the small-print rule and the credit always
+  stand, and the height does not move (the block's minimum).
+- **Proofs** (2026-12-18): the two-server digest moves only `cat=footer&arch=1&theme=9` (three widths, canvas and live; 1,470 renders a
+  side); `inline-probe --cat footer` at 1440 and 768: PASS (11 slots hit, 0 off; the name and the credit unhit, as layout 1's);
+  `focus-probe --prime`: 19 controls, 0 failing; `photo-probe` filled, `--blank` and `--drop`: PASS, no slot; no ledger row.
+  Published heights 502.95 / 781 / 700.02, and at 1920 the band full-bleed with the 1440 stage centred. All nine controls follow by pointer
+  and by Enter and land under the pinned bar; Space on them does nothing.

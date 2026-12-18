@@ -165,7 +165,9 @@ const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Latt
   // instead of breaking inside itself: each takes the name's floor.
   'map.travelTime': { Midcentury: [1] }, 'map.fee': { Midcentury: [1] },
   // …and so is its layout-2 form card's price, in a column at most half the card's head row (section 10).
-  'form.price': { Midcentury: [1] } }
+  'form.price': { Midcentury: [1] },
+  // …and its layout-2 footer's statement, fitted to its column by its widest word (section 12).
+  'footer.statement': { Midcentury: [1] } }
 const shrinkFloor = (p, themeName, a) => fitted(p) ? 0.5 : FLOOR[p.key] ?? (FLOOR_AT[`${p.cat}.${p.key}`]?.[themeName]?.includes(a) ? 0.75 : 1)
 // A repeater's list count whose chip row is the union over every row (session 5).
 const UNION_COUNT = new Set(['songs.tags#'])
@@ -243,7 +245,7 @@ function seedRows(cat, f, themeName, design) {
     }
     case 'tiers': return D.tiersSeed(themeName, design)
     case 'quotes': return D.quotesSeed(themeName, design)
-    case 'links': return D.footerLinksSeed(themeName)
+    case 'links': return D.footerLinksSeed(themeName, design)
     case 'socials': return D.FOOTER_SOCIALS
     case 'slots': return D.slotsSeed(themeName, design)
     case 'stats': return D.MAP_STATS_4
@@ -903,7 +905,7 @@ if (flag('seed-list')) {
       add(D.fieldSeed({ cat, f, themeName: t.name, design: d, artistName: 'Kai Mercer', email: D.FORM_EMAIL }))
     }
     for (let d = 0; d < 4; d++) add([D.tiersSeed(t.name, d), D.slotsSeed(t.name, d), D.gigsSeed(t.name, d), D.quotesSeed(t.name, d), D.formFieldsSeed(t.name, d),
-      D.footerLinksSeed(t.name)])
+      D.footerLinksSeed(t.name, d)])
   }
   add([D.SONGS, D.GIGS, D.QUOTES, D.FOOTER_LINKS, D.FOOTER_SOCIALS, D.CAL_SLOTS, D.MAP_STATS_4, D.FORM_STEPS, D.KINDS_PAPERBACK, D.VIDEO_SEED, D.FORM_FIELDS,
     D.FORM_FIELDS_CARD, D.FORM_FIELDS_4, D.FORM_FIELDS_BACKLINE, D.QUOTES_BACKLINE, D.FOOTER_LINKS_PAPERBACK, D.repSetsOf({}), D.TRACKS, D.TRACKS_PAPERBACK, 'Kai Mercer', D.KICKER_SEED, D.kickerSeed('Paperback'), D.TAG_LABELS, D.TAG_LABELS_PAPERBACK])
