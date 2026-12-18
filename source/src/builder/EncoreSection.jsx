@@ -31,7 +31,7 @@
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
-import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings } from './headlinerArt.jsx'
+import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
@@ -1136,7 +1136,9 @@ function MenuPanel({ s, menu }) {
   const pb2 = s.paperback && s.v1 ? s.pb2Nav : null
   // …and Midcentury's layout 2 (its section 1): Book now and `Close` where the bar's pill and `Menu` pill stand.
   const mc2 = s.midcentury && s.v1 ? s.mc2Nav : null
-  const right = bl || hl || lt || pb || mc || pb2 || mc2
+  // …and Headliner's layout 2 (its section 1), likewise.
+  const hl2 = s.headliner && s.v1 ? s.hl2Nav : null
+  const right = bl || hl || lt || pb || mc || pb2 || mc2 || hl2
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
@@ -1171,6 +1173,10 @@ function MenuPanel({ s, menu }) {
           : mc2 ? <RightMenuRow s={s} menu={menu} P={MC2_HERO[dev]} top={MC2_HERO[dev].top} pillGap={mc2.pillGap}
                                 closer={(u) => <MidcenturyMenuPill s={s} menu={menu} u={u} P={MC2_HERO[dev].pill} closes />}
                                 pill={(u) => <MidcenturyPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={MC2_HERO[dev].pill} line={s.onScheme[5].bg} ink={s.onScheme[1].text3} />} />
+          // Headliner's layout 2: the `Close` box where the `Menu` box stands.
+          : hl2 ? <RightMenuRow s={s} menu={menu} P={HL2_HERO[dev]} top={HL2_HERO[dev].gut} pillGap={hl2.pillGap}
+                                closer={(u) => <HeadlinerMenuBox s={s} menu={menu} u={u} P={HL2_HERO[dev].pill} closes />}
+                                pill={(u) => <HeadlinerPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={HL2_HERO[dev].pill} bg={HL2_INK} ink={s.onScheme[1].bg} />} />
           : (
           <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
             <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
@@ -1186,7 +1192,7 @@ function MenuPanel({ s, menu }) {
       </div>
       <MenuLinks s={s} ink={ink} onClick={menu.toggle} style={
         pb ? { padding: `0 ${gutter(PAPER_HERO[dev])}` } : pb2 ? { padding: `0 ${gutter(PAPER2_HEADER[dev])}` } : bl ? { paddingLeft: gutter(BACKLINE_HERO[dev]) }
-          : mc ? { paddingLeft: gutter(MIDCENTURY_HERO[dev]) } : mc2 ? { paddingLeft: gutter(MC2_HERO[dev]) }
+          : mc ? { paddingLeft: gutter(MIDCENTURY_HERO[dev]) } : mc2 ? { paddingLeft: gutter(MC2_HERO[dev]) } : hl2 ? { paddingLeft: gutter(HL2_HERO[dev]) }
           : hl ? { paddingLeft: gutter(HEADLINER_HERO[dev]) } : lt ? { paddingLeft: gutter(LATTICE_BAR[dev]) } : undefined
       } />
     </div>
@@ -1213,6 +1219,19 @@ function MenuLinks({ s, ink, onClick, label = 'Section links', style }) {
           <a key={l.label} href={navHref(s, l.to)} style={{
             color: ink, cursor: 'pointer', textDecoration: 'none', fontFamily: s.display, fontWeight: 700, fontSize: s.title,
             lineHeight: 1.05, letterSpacing: '0.005em', textTransform: 'uppercase',
+          }}>{l.label}</a>
+        ))}
+      </nav>
+    )
+  }
+  if (s.headliner && s.v1) {
+    // Layout 2's menu (its section 1, user call 2026-12-18: no frame draws it): black Anton capitals on the amber, as layout 1's menu sets its own.
+    return (
+      <nav aria-label={label} onClick={onClick} style={col('16px', { alignItems: 'flex-start', ...style })}>
+        {s.navLinks.map((l) => (
+          <a key={l.label} href={navHref(s, l.to)} style={{
+            color: ink, cursor: 'pointer', textDecoration: 'none', fontFamily: s.label, fontWeight: 400, fontSize: s.dispSm,
+            lineHeight: 1.1, letterSpacing: '0.02em', textTransform: 'uppercase',
           }}>{l.label}</a>
         ))}
       </nav>
@@ -1256,8 +1275,8 @@ function HeaderRoot({ s }) {
   // A bar that draws its links has no button, so no panel either: a menu opened at a narrower width stays shut here.
   const menu = { open: s.live && open && !barIsInline(s), toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
   // Paperback's layout 2 is its own tree (section 1), picked here and not at `HeaderV1`'s head, which `PinnedCentred` renders for its pieces.
-  // Midcentury's layout 2 likewise (its section 1).
-  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
+  // Midcentury's layout 2 likewise (its section 1), and Headliner's (its section 1).
+  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : s.headliner ? HeadlinerHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
   // What the page-level bar watches (`PinnedNav`, EncoreBuilder): a box from the hero's top to the foot of the bar in it, so
   // the pinned bar appears once that bar has left the screen. It stands under the open panel, which is in flow, and out of the
   // root's padding, which every header but a full-bleed layout 1 stands in. It takes no room.
@@ -1265,7 +1284,7 @@ function HeaderRoot({ s }) {
     <div aria-hidden style={{ position: 'relative', height: 0 }}>
       <div data-pin-sentinel="" style={{
         position: 'absolute', left: 0, width: 1, pointerEvents: 'none',
-        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury)) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
+        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury || s.headliner)) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
       }} />
     </div>
   )
@@ -1286,14 +1305,16 @@ function HeaderRoot({ s }) {
   )
 }
 
-const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.mc2Nav?.inline)
+const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.mc2Nav?.inline || s.hl2Nav?.inline)
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
 const PIN_AFTER = [[76, 104, 77], [96, 83, 72], [88, 87, 70], [76, 104, 88], [180, 132, 98], [178, 132, 98]]
 // Midcentury's layout-2 bar ends higher than the row's (92 / 79.4 / 61.6 in its frames): its own heights, so the pinned bar takes over as the bar leaves.
 const PIN_AFTER_MC2 = [76, 80, 62]
-const pinAfter = (s) => (s.midcentury && s.v1 ? PIN_AFTER_MC2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
+// …and Headliner's layout-2 bar (90 / 77.4 / 61.5 in its frames, the first x 0.82).
+const PIN_AFTER_HL2 = [74, 78, 62]
+const pinAfter = (s) => (s.midcentury && s.v1 ? PIN_AFTER_MC2 : s.headliner && s.v1 ? PIN_AFTER_HL2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
 
 function NavLinks({ s, color, pills = false, menu, label }) {
   // Below desktop the link row becomes the burger: on a tablet nine links wrapped
@@ -3555,6 +3576,222 @@ function HeadlinerHero({ s, menu }) {
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+// Headliner · layout 2 (plans/headliner/layout-2.md, section 1; frames 208:11470 · 208:18860 · 208:23842, 900 / 1024 / 856.8 tall): an own tree,
+// hookless, picked by `HeaderRoot`. An amber block: the bar (the name, the links inline at desktop, the solid Book now, the outlined `Menu` box
+// right of it at 768 and 390), then the copy (the maroon availability line with Location after it, the name in Anton 236 / 170 / 98, the Fraunces
+// subtitle, the black button) beside the photograph at 1440 and over it narrow, and under the block a black strip of two numbered cells (`01` the
+// portrait caption, `02` Location and its line). The photograph stands in a black keyline turned 2 degrees against the clock; a block arrow (1440
+// alone) stands right of the name's first line and goes when the copy reaches it (`vm.hl2Arrow`, user call 2026-12-18).
+//
+// The stage pattern, with two stages: the strip runs to the window's edges, so the root bleeds and the block and the strip each inset a
+// container by `s.surplus`, `u(v)` a frame px in its cqw, the frame's own numbers at all three widths. The heights are minimums (`rowH`
+// at 1440, `copyH` and `photoH` narrow, the strip's `h`; shorter copy is centred in them, as the 1440 frame centres its own), so the seeds give the frame's and longer copy grows the hero; no `heroH`. `markY`, `lineY` and
+// `bodyY` lower the ink alone where Blink seats a small run a pixel over Figma's.
+const HL2_INK = '#020202'   // the frames' black (208:11490 …): `sem/active/text` on Schemes 1 to 5, stated once for the type, the buttons and the strip
+const HL2_HERO = {
+  desktop: {
+    fw: 1440, gut: 44, bar: 46, gap: 16, link: 15, pinY: 12, markY: 0.8,
+    pill: { h: 46, pad: 20, size: 15, gap: 10, arrow: 11.94, up: 4.35 }, cta: { h: 46, pad: 20, size: 15, gap: 10, arrow: 11.94, up: 4.35 },
+    cols: 'minmax(0, 778.69fr) minmax(0, 549.31fr)', colGap: 24, rowH: 645,
+    copy: { gap: 16, line: 17, lineLh: 1.2, lineY: 1.3, name: 236, nameLh: 0.962, sub: 18, subLh: 1.5, subW: 468, track: '-0.015em' },
+    photo: [521, 625, 8], arrow: [633.59, 124.5, 110],
+    strip: { h: 105, top: 26, foot: 26, gap: 40, num: 54, numLh: 0.9, side: 18, title: 24, titleLh: 1, body: 14, bodyLh: 1.5, bodyY: 0.8, in: 8, track: '-0.015em' },
+  },
+  tablet: {
+    fw: 768, gut: 37.8, bar: 39.59, gap: 13.8, link: 13, pinY: 11,
+    // the Menu box, which the frame does not draw here, takes Book now's measures
+    pill: { h: 39.59, pad: 17.2, size: 13, gap: 8.6, arrow: 10.25, up: 2.42 }, cta: { h: 39.59, pad: 17.2, size: 13, gap: 8.6, arrow: 10.25, up: 2.42 },
+    rowGap: 34.4, copyH: 471.34,
+    copy: { gap: 13.8, line: 15, lineLh: 1.168, name: 170, nameLh: 0.96, sub: 15, subLh: 1.55, subW: 403, track: '-0.016em' },
+    photo: [668, 263, 6], photoH: 279.89,
+    strip: { h: 109.39, top: 22.4, foot: 22.4, gap: 34.4, num: 46, numLh: 0.908, side: 15.5, title: 21, titleLh: 0.981, body: 12, bodyLh: 1.5, in: 8, track: '-0.015em' },
+  },
+  mobile: {
+    fw: 390, gut: 30.18, bar: 31.36, gap: 10.98, link: 12, pinY: 10, markY: 1.4,
+    // Book now at 390, where the frame draws none: the `Menu` box's measures, so the bar keeps the frame's height
+    pill: { h: 31.36, pad: 9.8, size: 12, gap: 6.86, arrow: 9.8, up: 2.1 }, cta: { h: 37.24, pad: 13.72, size: 12, gap: 6.86, arrow: 9.8, up: 2.1 },
+    rowGap: 27.44, copyH: 310.66,
+    copy: { gap: 10.98, line: 12, lineLh: 1.176, name: 98, nameLh: 0.96, sub: 13, subLh: 1.47, subW: 330.26, track: '-0.015em' },
+    photo: [310.66, 261.86, 5], photoH: 275.38,
+    strip: { h: 140.18, top: 17.84, foot: 17.84, gap: 27.44, num: 37, numLh: 0.901, over: 12.35, title: 17, titleLh: 0.98, body: 11, bodyLh: 1.545, bodyY: 1.4, in: 7.84, track: '-0.016em' },
+  },
+}
+// The menu button's word, which `headliner2NavFit` measures as data.js's `HL2_MENU`: change one, change both.
+const HL2_MENU = 'Menu'
+const hl2Dev = (s) => (s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop')
+
+// The frames' button (208:11490 · 208:11501): a solid square box, the label in Anton tracked .02em, and the `↗`, which served Inter Tight lacks
+// (`HeadlinerGlyph`), in the frame's own box, `up` over the label's centre as the import seats it. `P` is the width's box
+// (`HL2_HERO[dev].pill` or `.cta`). A link only live: to the section `to`, or to the outside address `ext` (`extLink`).
+function HeadlinerPill2({ s, label, to, ext, u, P, bg, ink, style }) {
+  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
+  const Tag = link ? 'a' : 'span'
+  return (
+    <Tag {...link} style={{
+      ...row(u(P.gap), { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
+      background: bg, color: ink, cursor: 'pointer', textDecoration: 'none',
+      fontFamily: s.label, fontWeight: 400, fontSize: u(P.size), letterSpacing: '0.02em', lineHeight: 'normal', textTransform: 'uppercase', whiteSpace: 'nowrap', ...style,
+    }}>
+      {!!label && <span style={{ minWidth: 0 }}>{label}</span>}
+      <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(P.arrow), position: 'relative', top: u(-P.up) }}>
+        <HeadlinerGlyph name="ne" style={{ marginLeft: '0.175em' }} />
+      </span>
+    </Tag>
+  )
+}
+
+// The menu button (208:23850, the 390 frame's): the word `Menu` in a 1 px black outline on the right, after Book now (ahead of the pill in the
+// markup, so Tab reaches it first, and `order: 1` draws it after). On the pinned bar it stays while its list is open and says `Close`; the open
+// menu's own closer (`closes`, `MenuPanel`) is the same box saying `Close`, in the same seat, so Book now does not move.
+function HeadlinerMenuBox({ s, menu, u, P, closes = false }) {
+  const shut = closes || pinnedOpen(menu)
+  return (
+    <span {...(closes ? menuCloser(menu) : menuOpener(menu))} style={{
+      ...row('0px', { justifyContent: 'center' }), order: 1, flex: 'none', boxSizing: 'border-box', minHeight: u(P.h),
+      // `Close` is 0.12em wider than `Menu` in Anton: half of it comes off each side, so the box keeps its width
+      padding: shut ? `0 calc(${u(P.pad)} - 0.06em)` : `0 ${u(P.pad)}`,
+      border: `1px solid ${HL2_INK}`, color: HL2_INK, cursor: 'pointer',
+      fontFamily: s.label, fontWeight: 400, fontSize: u(P.size), letterSpacing: '0.02em', lineHeight: 'normal', textTransform: 'uppercase', whiteSpace: 'nowrap',
+    }}>{shut ? 'Close' : HL2_MENU}</span>
+  )
+}
+
+// The bar's row (208:11476 · 208:18864 · 208:23847), apart from the hero so the pinned bar stands the same one: the name as the wordmark (Anton
+// 26 / 22 / 19, no red square), the links as plain Anton in black between it and Book now (the frame's justify-between) while they fit, else the
+// `Menu` box. `vm.hl2Nav` is the whole fit (`headliner2NavFit`). The name's box clips, with room above and below for accents.
+function HeadlinerBar2({ s, menu, u, P, style }) {
+  const nav = s.hl2Nav
+  return (
+    <div style={{
+      ...style, minHeight: u(P.bar), ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
+    }}>
+      <span style={{
+        flex: '0 1 auto', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', margin: `${u(-6)} 0`, padding: `${u(6)} 0`, position: 'relative', top: u(P.markY ?? 0),
+        fontFamily: s.display, fontWeight: 400, fontSize: u(nav.mark.size), lineHeight: 1, letterSpacing: '-0.005em', textTransform: 'uppercase', color: HL2_INK,
+      }}>{nav.mark.cut ? nav.mark.text : s.brand}</span>
+      {nav.links && (
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(nav.clear)}`, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => (
+            <a key={l.label} href={navHref(s, l.to)} style={{
+              flex: 'none', color: HL2_INK, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap',
+              fontFamily: s.label, fontWeight: 400, fontSize: u(P.link), letterSpacing: '0.02em', lineHeight: 'normal', textTransform: 'uppercase',
+            }}>{l.label}</a>
+          ))}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none' })}>
+        {!nav.inline && <HeadlinerMenuBox s={s} menu={menu} u={u} P={P.pill} />}
+        <HeadlinerPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={P.pill} bg={HL2_INK} ink={s.onScheme[1].bg} />
+      </div>
+    </div>
+  )
+}
+
+function HeadlinerHero2({ s, menu }) {
+  const dev = hl2Dev(s)
+  const P = HL2_HERO[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const sand = O[1].bg
+  const maroon = O[3].bg
+  const desk = dev === 'desktop'
+  const C = P.copy
+  const K = P.strip
+  const [pw, ph, rim] = P.photo
+  const anton = { margin: 0, fontFamily: s.display, fontWeight: 400, letterSpacing: '-0.005em', textTransform: 'uppercase' }
+  const copy = (
+    <div style={{ ...col(u(C.gap), { alignItems: 'flex-start', justifyContent: 'center' }), position: 'relative', minWidth: 0, minHeight: P.copyH ? u(P.copyH) : undefined }}>
+      {/* the availability line: the two fields in spans of their own, the dash and the disc the markup's; an emptied half drops with the dash */}
+      {(!!s.availability || !!s.location) && (
+        <div style={{
+          display: 'flex', alignItems: 'flex-start', maxWidth: '100%', fontFamily: s.label, fontWeight: 400, fontSize: u(C.line), lineHeight: C.lineLh,
+          letterSpacing: '0.02em', textTransform: 'uppercase', color: maroon, overflowWrap: 'anywhere', position: 'relative', top: u(C.lineY ?? 0),
+        }}>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', alignItems: 'center', height: `${C.lineLh}em`, margin: '0 0.33em 0 0.05em' }}>
+            <HeadlinerGlyph name="dot" />
+          </span>
+          <div style={{ minWidth: 0 }}>
+            {!!s.availability && <span>{s.availability}</span>}
+            {!!s.availability && !!s.location && ' — '}
+            {!!s.location && <span>{s.location}</span>}
+          </div>
+        </div>
+      )}
+      <h1 style={{
+        ...anton, maxWidth: '100%', fontSize: u(C.name * Math.max(s.titleK, s.titleFloor)), lineHeight: C.nameLh, color: HL2_INK,
+        overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
+      }}>{s.heroTitle}</h1>
+      {!!s.subtitle && (
+        <p style={{
+          margin: 0, maxWidth: `min(100%, ${u(C.subW)})`, fontFamily: s.serif, fontWeight: 400, fontSize: u(C.sub), lineHeight: C.subLh, letterSpacing: C.track,
+          fontVariationSettings: `'opsz' ${C.sub}`, color: HL2_INK, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+        }}>{s.subtitle}</p>
+      )}
+      {!!s.heroCta && (
+        <HeadlinerPill2 s={s} label={s.heroCta} to={s.bookTo} u={u} P={P.cta} bg={HL2_INK} ink={sand}
+                        style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+      )}
+    </div>
+  )
+  // the photograph (208:11506): the keyline is padding on black, since Chrome floors a cqw border, and the maroon is the ground behind it
+  const photo = (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0, minHeight: P.photoH ? u(P.photoH) : undefined }}>
+      <div style={{
+        flex: 'none', boxSizing: 'border-box', width: u(pw), height: u(ph), padding: u(rim), background: HL2_INK, transform: 'rotate(-2deg)',
+      }}>
+        <div style={{ width: '100%', height: '100%', overflow: 'hidden', background: maroon }}>
+          {/* the seed's own crop (`FOCUS`, photos.js, so the crop editor opens on it); an upload keeps its own place (`Photo`) */}
+          <Photo s={s} initialsSize={64} style={{ objectPosition: s.imagePos }} />
+        </div>
+      </div>
+    </div>
+  )
+  // a cell with neither a title nor a line is not drawn, and the strip counts what it draws
+  const cells = [[s.faceTitle, s.faceBody], [s.location, s.placeBody]].filter(([t, b]) => !!t || !!b)
+  return (
+    <div style={{ position: 'relative', color: HL2_INK, background: s.bg }}>
+      <div style={{ position: 'relative', margin: `0 ${s.surplus}`, containerType: 'inline-size' }}>
+        {s.hl2Arrow && P.arrow && (
+          <HeadlinerBlockArrow fill={HL2_INK} width={P.arrow[2]} style={{
+            position: 'absolute', left: u(P.arrow[0]), top: u(P.arrow[1]), width: u(P.arrow[2]), height: 'auto', pointerEvents: 'none',
+          }} />
+        )}
+        <div style={{ ...col(u(P.gap), { alignItems: 'stretch' }), position: 'relative', padding: u(P.gut) }}>
+          <HeadlinerBar2 s={s} menu={menu} u={u} P={P} />
+          {desk ? (
+            <div style={{ display: 'grid', gridTemplateColumns: P.cols, columnGap: u(P.colGap), alignItems: 'center', minHeight: u(P.rowH) }}>{copy}{photo}</div>
+          ) : <div style={col(u(P.rowGap), { alignItems: 'stretch' })}>{copy}{photo}</div>}
+        </div>
+      </div>
+      {/* the foot strip (208:11508 · 208:18892 · 208:23867) */}
+      {cells.length > 0 && (
+        <div style={{ background: HL2_INK, color: sand, padding: `0 ${s.surplus}` }}>
+          <div style={{ containerType: 'inline-size' }}>
+            <div style={{
+              display: 'grid', boxSizing: 'border-box', minHeight: u(K.h), alignContent: 'start', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: u(K.gap), padding: `${u(K.top)} ${u(P.gut)} ${u(K.foot)}`,
+            }}>
+              {cells.map(([t, b], i) => (
+                <div key={i} style={{ ...(K.over ? col(u(K.over), { alignItems: 'stretch' }) : { display: 'flex', alignItems: 'flex-start', gap: u(K.side) }), minWidth: 0 }}>
+                  <div aria-hidden style={{ ...anton, flex: 'none', fontSize: u(K.num), lineHeight: K.numLh }}>{`0${i + 1}`}</div>
+                  <div style={{ ...col(u(K.in), { alignItems: 'stretch' }), flex: K.over ? 'none' : '1 1 0', minWidth: 0 }}>
+                    {!!t && <h3 style={{ ...anton, fontSize: u(K.title), lineHeight: K.titleLh, overflowWrap: 'anywhere' }}>{t}</h3>}
+                    {!!b && (
+                      <p style={{
+                        margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(K.body), lineHeight: K.bodyLh, letterSpacing: K.track, position: 'relative', top: u(K.bodyY ?? 0),
+                        overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+                      }}>{b}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -47914,6 +48151,21 @@ function PinnedOwnRow({ s, menu }) {
       </div>
     )
   }
+  // Headliner's layout 2 (its section 1): its hero's bar on the amber band, the frame's gutter, a little air above and below. It stands ahead
+  // of the layout-1 row below, which reads `hlNav`.
+  if (s.headliner && s.v1) {
+    const P = HL2_HERO[dev]
+    const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+    return (
+      <div style={{ padding: `0 ${s.surplus}` }}>
+        <div style={{ containerType: 'inline-size' }}>
+          <div style={{ padding: `${u(P.pinY)} ${u(P.gut)}` }}>
+            <HeadlinerBar2 s={s} menu={menu} u={u} P={P} />
+          </div>
+        </div>
+      </div>
+    )
+  }
   // Midcentury's bar is its hero's whole band: the row, the band's height less its hairline (which `StuckBar` draws).
   if (s.midcentury) {
     const P = MIDCENTURY_HERO[dev]
@@ -47977,7 +48229,7 @@ export function StuckBar({ s, menu: host, maxH }) {
         <div data-pin-face="" style={{
           pointerEvents: 'auto', background: t.fill, borderBottom: `1px solid ${t.line}`, boxShadow: PIN_SHADOW,
         }}>
-          {s.v0 || (s.v1 && (s.paperback || s.midcentury)) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
+          {s.v0 || (s.v1 && (s.paperback || s.midcentury || s.headliner)) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
         </div>
       ) : (
         <div style={{ padding: `8px ${box.right} 0 ${box.left}` }}>
@@ -48000,7 +48252,8 @@ export function StuckBar({ s, menu: host, maxH }) {
           marginTop: box ? '8px' : 0, boxSizing: 'border-box', maxHeight: maxH, overflowY: 'auto', overscrollBehavior: 'contain',
           pointerEvents: 'auto', background: ground, color: ink, '--menuInk': ink, boxShadow: PIN_SHADOW,
           borderRadius: box ? (s.btnR === '999px' || s.retro ? '24px' : s.btnR) : 0,
-          padding: box ? '24px' : `22px ${s.padX} 28px`,
+          // Headliner's layout 2 stands the links under its wordmark: the bar's own gutter, as a share of the width (the page's is 10 at 390).
+          padding: box ? '24px' : `22px ${s.headliner && s.v1 ? `${((HL2_HERO[hl2Dev(s)].gut / HL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.padX} 28px`,
         }}>
           <MenuLinks s={s} ink={ink} label={PIN_NAV} />
         </div>
@@ -48013,7 +48266,8 @@ export default function EncoreSection({ s }) {
   // §10.2 — the hero is the one full-bleed composition: the photograph runs to
   // the section edges and the layout supplies its own insets.
   // Paperback's layout-2 hero bleeds as well (section 1): its squiggle runs to the window's edges, and it insets its own stage.
-  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && s.paperback))
+  // So does Headliner's (its section 1): its black foot strip runs to the window's edges.
+  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && (s.paperback || s.headliner)))
   // §10.2 — Retro's events map is the one section painted on a dark ground
   // rather than the page background, so its checkerboard bands and cream type
   // read. Lime's map stands on a light band instead (`limeLight`, below).

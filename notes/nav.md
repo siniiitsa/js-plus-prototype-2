@@ -5,7 +5,8 @@
 > the links inline, the wordmark or globe, the centred name and Listen at layouts 2 and 3, the links capsule, and `navMode`'s
 > default is *Minimal* at designs 1 and 2 again (Paperback's design 1 excepted since its layout-2 pass, 2026-12-14: *Follow my sections*, its
 > own bar `PaperbackBar2`, `notes/templates.md` *Paperback · layout 2 · The header*; Midcentury's design 1 since its section 1, 2026-12-17:
-> `MidcenturyBar2`, *Midcentury · layout 2 · The header*). **That reverses the superseding note below** wherever it says the bar is the
+> `MidcenturyBar2`, *Midcentury · layout 2 · The header*; Headliner's design 1 since its section 1, 2026-12-18: `HeadlinerBar2`, *Headliner ·
+> layout 2*). **That reverses the superseding note below** wherever it says the bar is the
 > hamburger and Book Now "at every width", and reverses its "no wordmark, no globe, no inline links, no centred name, no Listen,
 > no links capsule" and the *no capsule ground* of 2026-11-13 (where the links are drawn). Tablet and phone keep the burger
 > bar. The fits named below as **history** (`navFits`, `navNameFit`, JP-091, JP-101, JP-121) stay history: the new fits are new
@@ -385,3 +386,21 @@ offsets and rects differ by the scale. Not tested: Safari, Firefox, a real touch
   the box reads `Close` while the drop-down is open. The sentinel's height is `PIN_AFTER_MC2` (76 / 80 / 62, the bar's own foot), so the
   pinned bar shows within 5 px of the hero's bar leaving the screen.
 
+## Headliner · layout 2 (section 1, 2026-12-18; `plans/headliner/layout-2.md` call 4)
+
+- **The bar is the frame's at layout 2 alone**: `HeadlinerBar2` (`EncoreSection.jsx`), the name in Anton with no red square, one link a section
+  inline at desktop, a solid black `Book now ↗`, and below desktop (or where the links do not fit) an outlined **`Menu`** box on the right,
+  ahead of Book now in the markup, so Tab reaches it first. Layouts 3 and 4 keep `OWN_BAR.Headliner`.
+- **The fit is `headliner2NavFit`** (`data.js`, over `HL2_NAV`; `midcentury2NavFit`'s shape) → **`vm.hl2Nav`**. Links are inline while name + links +
+  Book now fit the frame's 1352 at a gap no tighter than 18; the name sets down to a floor and is then cut. `sectionVm` keeps `centredNavFit` off the
+  design (`!vm.hl2Nav`), and `barIsInline` reads `s.hl2Nav?.inline`. `HL2_MENU` is declared in both files: change one, change both.
+- **Labels**: `Shows` for the map, `Top Tracks` where the frame reads `Tracks`; one link a section, not the frame's five and three. **390 keeps
+  Book now** at the Menu box's height (31.36), and the 768 Menu takes Book now's (39.58): each frame draws one of the two.
+- **The open menu** (user call, 2026-12-18; no frame draws it) is `MenuPanel`'s right-hand row on the amber: Book now, and a `Close` box exactly in the Menu box's
+  seat (the same width, so neither moves), then `MenuLinks`' Headliner arm at `s.v1`: black Anton capitals.
+- **The pinned bar** redraws `HeadlinerBar2` on the amber band. Its drop-down stands at the bar's own gutter (a share of the width, in `StuckBar`),
+  not the page's `s.padX`, which is 10 at 390 and would stand the links left of the wordmark. The sentinel's height is `PIN_AFTER_HL2` (74 / 78 / 62).
+- **Seen and left: the pinned bar can stay up at the top of the page, on every template.** `PinnedNav`'s observer reads the **first** entry of a batch
+  (`([entry]) =>`). When a re-render and a jump to the top land in one frame the batch is `out, in`, so the stale one wins until the next scroll past
+  the hero. Measured by resizing and scrolling to 0 in one tick: 8 of 30 here, and 7 of 30 for Headliner and 4 of 30 for Paperback on `26dace6`,
+  before this section. The fix is to read the last entry (`entries.at(-1)`).

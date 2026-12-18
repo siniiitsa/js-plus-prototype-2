@@ -1244,6 +1244,36 @@ widened and `chars` split per template.
 - Caps: statement 59, link label and Social name 19 (two lines), heads 15, list heading 49, box hint 40, sign-up button 34, button 41, copyright 39, name 31.
 
 
+### Headliner · layout 2 · The header (section 1, 2026-12-18; `plans/headliner/layout-2.md`)
+
+- **`HeadlinerHero2`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.headliner` (beside `PaperbackHero2` and `MidcenturyHero2`).
+  Frames `208:11470` / `208:18860` / `208:23842` (1440 × 900, 768 × 1024, 390 × 856.8). **The root bleeds** (`bleed` in `EncoreSection`, as
+  Paperback's layout-2 hero), because the black strip runs to the window's edges: the stage is a child, inset by `s.surplus`, so `'header'` is
+  **not** in `HL2_STAGES`. `u(v)` is a frame px in cqw and `HL2_HERO` the frame's own numbers at all three widths.
+- **The heights are minimums** (user call, 2026-12-18; no `vm.heroH` at design 1): `rowH` at 1440, `copyH` and the photograph's box narrow, the strip's
+  `h`. Short copy is centred in them, as the 1440 frame centres its own; longer copy grows the hero.
+- **Amber** (Scheme 4, the section's seat) over a **black strip**. The black is a literal, `HL2_INK` `#020202`, the frame's, and not `s.tx`. The
+  strip prints two cells, `01` `faceTitle` / `faceBody` and `02` the Location / `placeBody`, in sand (`s.onScheme[1].bg`). A cell with neither
+  line is not drawn, and the numerals count the cells that are.
+- **The name is one wrapping run** (`TITLE_SITES.Headliner[1]`: 236 / 170 / 98 at 0.96). `Kai Mercer` is wider than the column at every width, so
+  the frame's typed break is the wrap's. A word wider than the column shrinks the name to the half-size floor, then breaks.
+- **The availability line** is two spans, `availability` and the Location, with the disc and ` — ` the markup's. An emptied half goes with the
+  dash; with both empty there is no line (user call). Both spans are canvas slots, and the Location is also the strip's second title.
+- **The block arrow** (1440 alone, `HeadlinerGlyph`) goes when the name's first line or the availability line reaches it: `headliner2Arrow`
+  (`data.js`) → `vm.hl2Arrow`, arithmetic on the name's fitted size, so it is set after `titleFitK` (user call: the name keeps its size).
+- **The photograph** is the header's `image` in a black rim (8 / 6.88 / 5.49) turned −2°, cropped at **`50% 20%`** at all three widths, fitted against the
+  three renders. The crop is the seed's `FOCUS` row (`photos.js`), read through `s.imagePos`, **not an inline literal**: the crop editor opens a seed at
+  its `FOCUS`, so a literal opened it on the jacket and a 3 px nudge jumped the photograph from 20 % to 49 %. The rim's padding is inside the turned box, so the canvas's photo box turns with it. An uploaded picture keeps its own focus
+  (`headerFocus`, `50% 25%` until placed). Empty, it is the maroon ground and the initials.
+- **`markY`, `lineY` and `bodyY`** lower a run's ink alone, by 0.8 to 1.4 px, where Blink seats a small run above Figma's; no box moves.
+- **The seeds come through `copy2`** (`COPY2`, `data.js`), the one gate `sectionVm` and `fieldSeed` share: this session moved Paperback's and
+  Midcentury's layout-2 header seeds onto it as well, with nothing moved in the digest. A later section adds its category there.
+- **Fields at design 1**: `availability`, `subtitle`, `location`, `placeBody` joined; `avatar` and `cta2` left. `kicker` and `tags` are
+  `INLINE_OFF` rows (`Headliner.1.header.*`), since the shared keys' other readers still host them.
+- **Caps**: title 80, availability 41, subtitle 160, Location 34, `faceTitle` 39, `heroCta` 53, `faceBody` and `placeBody` 150, `cta1` 16
+  (`limits.mjs header --themes=7 --designs=1 --upright --extra-lines=availability,location,faceTitle,heroCta`). `--check` needs the same flags.
+- **The bar**, the open menu and the pinned bar are in `notes/nav.md`, *Headliner · layout 2*.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted

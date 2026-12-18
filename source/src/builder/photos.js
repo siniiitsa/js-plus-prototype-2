@@ -712,6 +712,8 @@ const FOCUS = new Map([
   // …and its gallery's second tile (section 6): the tall street file (381 x 851) in a near-square tile keeps the head, which a centred
   // cover cuts at the chin. Only the gallery reads a list slot's focus (`vm.imagesPos`); the video's thumbnails do not.
   [midcentury2Street, '50% 0%'],
+  // Headliner layout 2's header (section 1): the frames' one crop at 1440, 768 and 390, fitted by scanning y against the three renders.
+  [headliner2Mirror, '50% 20%'],
 ])
 
 export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)

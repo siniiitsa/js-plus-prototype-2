@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, VIDEO2_PAPERBACK, VIDEO2_MIDCENTURY, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, HERO2_PAPERBACK, paperback2NavFit, HERO2_MIDCENTURY, midcentury2NavFit, BIO2_MIDCENTURY,
+  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, BIO2_MIDCENTURY,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -346,7 +346,8 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
-// …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): empty until a section's session draws its `Headliner<Cat>2`.
+// …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): empty until a section's session draws its `Headliner<Cat>2`. The header
+// (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
 const HL2_STAGES = new Set([])
 // The layout-2 form's left photograph, seeded (section 10): `midcentury-bio.jpg`, 445 x 558, in the frame's 431.36 x 260 box, the
 // `object-position` that keeps the head and shoulders the frame's fill shows (208:23705).
@@ -1132,17 +1133,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout-1 hero note (JP-214), bio script eyebrow and note (JP-233, JP-215) and reference chips (JP-234): uncased, '' (not drawn)
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
   vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
-  // Paperback's layout-2 hero (section 1): the name card's availability pill, the face card's script note and the place card's line, the
-  // frame's words until typed over, '' (not drawn) when emptied.
-  if (cat === 'header' && T.name === 'Paperback' && d === 1) {
-    vm.availability = String(cv('availability', HERO2_PAPERBACK.availability)).trim()
-    vm.faceNote = String(cv('faceNote', HERO2_PAPERBACK.faceNote)).trim()
-    vm.placeBody = String(cv('placeBody', HERO2_PAPERBACK.placeBody)).trim()
-  }
-  // Midcentury's layout-2 hero too (its section 1): the availability line and the place card's line (its frames draw no script note).
-  if (cat === 'header' && T.name === 'Midcentury' && d === 1) {
-    vm.availability = String(cv('availability', HERO2_MIDCENTURY.availability)).trim()
-    vm.placeBody = String(cv('placeBody', HERO2_MIDCENTURY.placeBody)).trim()
+  // A layout-2 hero with a tree of its own (`copy2`): the availability line or pill, the place card's line and, Paperback's alone, the face
+  // card's script note, the frame's words until typed over, '' (not drawn) when emptied.
+  const hero2 = cat === 'header' ? copy2('header', T.name, d) : undefined
+  for (const k of hero2 ? ['availability', 'faceNote', 'placeBody'] : []) {
+    if (k in hero2) vm[k] = String(cv(k, hero2[k])).trim()
   }
   // Midcentury's layout-1 booking card (call 8): the lines over and under the year, the same shape.
   vm.bookCard = cat === 'header' ? frameWords(CARD_MIDCENTURY) : null
@@ -1206,7 +1201,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // Paperback's layout-1 vinyl rings the frame's words, not the name (JP-213; fieldSeed mirrors it).
     : T.name === 'Paperback' && cat === 'header' && d === 0 ? BADGE_PAPERBACK
     // …and its layout-2 seal the frame's `MOST BOOKED` (section 1; fieldSeed mirrors it).
-    : T.name === 'Paperback' && cat === 'header' && d === 1 ? HERO2_PAPERBACK.badgeText
+    : hero2?.badgeText !== undefined ? hero2.badgeText
     // Midcentury's layout-1 booking card sets the frame's year there (call 8; fieldSeed mirrors it).
     : T.name === 'Midcentury' && cat === 'header' && d === 0 ? HERO_YEAR_MIDCENTURY
     : clamp ? clampCapped(name, sealCap(cat, theme.name, d)) : name
@@ -1353,6 +1348,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (cat === 'header' && d === 1 && T.name === 'Midcentury') {
     vm.mc2Nav = midcentury2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
+  // …and Headliner's layout 2 (plans/headliner/layout-2.md, section 1): the name alone, the plain links at desktop, the solid Book now and the
+  // outlined `Menu` box (`headliner2NavFit`), in the same place.
+  if (cat === 'header' && d === 1 && T.name === 'Headliner') {
+    vm.hl2Nav = headliner2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
   // spare. NavBar divides the room it has by this, so the links drop below
@@ -1449,8 +1449,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       : T.name === 'Midcentury' && d === 0 ? MIDCENTURY_NAME_ROOM[Z.dev] : undefined
     // Midcentury's hero is a stage whose every length is a share of its width (MidcenturyHero sets the name in `cqw` too), so its
     // fit is read at the frame's own width: a narrower canvas shrinks the cell and the name together.
-    // So is Paperback's layout-2 hero (PaperbackHero2).
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || (T.name === 'Paperback' && d === 1) ? undefined : pageW, tagRoom)
+    // So are Paperback's layout-2 hero (PaperbackHero2) and Headliner's (HeadlinerHero2).
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner') && d === 1) ? undefined : pageW, tagRoom)
+  }
+  // Headliner's layout-2 hero draws its block arrow while the copy leaves it room (section 1, user call 2026-12-18).
+  if (cat === 'header' && d === 1 && T.name === 'Headliner') {
+    vm.hl2Arrow = Z.dev === 'desktop' && headliner2Arrow({
+      name: vm.heroTitle, k: Math.max(vm.titleK, vm.titleFloor), line: [vm.availability, vm.location].filter(Boolean).join(' — '),
+    })
   }
   // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of layouts 1 to 4
   // carries the name and the links again: `navBar`, below the chips, and the newer five's layout-1 fits above (plans/sticky-nav.md).
@@ -1541,7 +1547,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav) {
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav && !vm.hl2Nav) {
     vm.navBar = centredNavFit({
       theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,

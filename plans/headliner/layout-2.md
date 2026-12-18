@@ -6,7 +6,7 @@ Claude Design 26 Nov"**. It runs one unit per session, clearing context between 
 Written 2026-12-18 from a planning read: pictures of every block but a few narrow ones seen only in the whole-master render (too small to read type on), `use_figma` walks of
 all 12 / 14 / 14 blocks (fills and bound variables, modes, padding, effects, rotations, radii, dashes, images, every
 text with its size), and the field reach and seeds of `data.js` run in node. Session 0 (2026-12-18) rendered
-today's placeholder at `theme=7&arch=1` and laid the foundation (*Settled in session 0*); no section is drawn yet.
+today's placeholder at `theme=7&arch=1` and laid the foundation (*Settled in session 0*); section 1, the header, was drawn the same day.
 
 **The links the pass was opened with are layout 1's frames** (`208:45085` · `208:48476` · `208:38608`, "Layout 1 ·
 Headliner Structured"). Layout 1 was fitted from the older `1:4478` · `1:15259` · `1:16314` and closed 2026-11-24, QA
@@ -79,8 +79,8 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 
 | # | Cat | Desktop · size | Tablet · size | Mobile · size | Composition | Status |
 |---|---|---|---|---|---|---|
-| 0 | *foundation* | — | — | — | Seats, gate, footer row, nav default, copy map, faces, art, photographs, before pictures | **done 2026-12-18** (uncommitted on `headliner-layout-2`) |
-| 1 | `header` | `208:11470` · 1440 × 900 | `208:18860` · 768 × 1024 | `208:23842` · 390 × 856.8 | **Amber.** Bar: `KAI MERCER` (no red square), five links centred, black `Book now ↗`; 768 three links and Book now; 390 the name and an outlined `Menu`, no Book now. `● Available for bookings — Manchester, UK` (maroon), **`KAI / MERCER` at 236 / 170 / 98** (black), a black block arrow (none seen at 768 or 390), the Fraunces line, black `Enquire about a date ↗`. **The photograph turned 2°** in an 8 px black border. A **black strip** at the foot, two cells: `01` The face of the act, `02` Manchester, UK | |
+| 0 | *foundation* | — | — | — | Seats, gate, footer row, nav default, copy map, faces, art, photographs, before pictures | **done 2026-12-18** (`26dace6`) |
+| 1 | `header` | `208:11470` · 1440 × 900 | `208:18860` · 768 × 1024 | `208:23842` · 390 × 856.8 | **Amber.** Bar: `KAI MERCER` (no red square), five links centred, black `Book now ↗`; 768 three links and Book now; 390 the name and an outlined `Menu`, no Book now. `● Available for bookings — Manchester, UK` (maroon), **`KAI / MERCER` at 236 / 170 / 98** (black), a black block arrow (none seen at 768 or 390), the Fraunces line, black `Enquire about a date ↗`. **The photograph turned 2°** in an 8 px black border. A **black strip** at the foot, two cells: `01` The face of the act, `02` Manchester, UK | **Done** (2026-12-18; *Settled in section 1*) |
 | 2 | `bio` | `208:11525` · 1440 × 856 | `208:18908` · 768 × 1229 | `208:23884` · 390 × 918 | **Cream.** `Three kinds of night` (orange), **`ONE DJ.`** (120 / 103 / 84), three rows between black rules: an orange `01` `02` `03` (72 / 62 / 50), a title, a line. Right, a photograph **cut to a slanted left edge** (a mask, 538 × 664). Narrow: the photograph on top | |
 | 3 | `media` | `208:11563` · 1440 × 867.5 | `208:18946` · 172.3; `208:18952` · 714.7; `208:18991` · 860 | `208:23922` · 127.1; `208:23928` · 636.4; `208:23967` · 700 | **Ink.** `Top tracks`, **`FIVE WORTH YOUR EAR`** (amber; 83 / 60 / 41), an orange block arrow, a **fan of three square photographs in black on orange** (image in `MULTIPLY` over orange; the outer two ±7°), an orange square play; an **amber player bar** with a black border. Right: an orange arrow + `● Popular`, `TOP TRACKS`, the sand eye, `5 featured / 5 max`, five ruled rows (a big numeral, title, release, time, a square play; row 01 orange, the other numerals dimmed) | |
 | 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | |
@@ -456,9 +456,61 @@ Decided without asking; each can be reopened.
    0.82 of that. The sections follow the frame unless you want a floor.
 5. **Open question 7 stands**: the layout-1 frames you linked are a later copy than the ones layout 1 was fitted from.
 
+### Settled in section 1 — the header
+
+Section 1, 2026-12-18, on `headliner-layout-2` (session 0 is `26dace6`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended: the
+heights are minimums; the open menu is amber with black links; the block arrow goes when the copy reaches it; an emptied half of the availability line leaves the
+other. Record: `notes/templates.md`, *Headliner · layout 2 · The header*; `notes/nav.md`, *Headliner · layout 2*.
+
+**Step 1, the seed gate.** The header's per-template arms became `COPY2` / `copy2` (`data.js`), read by `sectionVm`, `fieldSeed`, `defSeed` and
+`headerCta1Seed`. Proved before Headliner's row went in: 11,635 rows of field reach, caps, seeds and hints identical to the base in node, and 0 of 180 header renders
+different, canvas and live, on all ten themes. **A later section joins by adding its category to `COPY2`.**
+
+**Step 2, the fields.** `availability`, `subtitle`, `location` and `placeBody` read design 1; `avatar` and `cta2` leave it. `reach.mjs 7` agrees with every
+`in` row. Caps and flags are in the notes.
+
+**Step 3, the hero and its bar.** `HeadlinerHero2`, `HeadlinerBar2`, `HeadlinerMenuBox`, `HeadlinerPill2`; `headliner2NavFit` → `vm.hl2Nav`, `headliner2Arrow` → `vm.hl2Arrow`;
+`PIN_AFTER_HL2`. Only the header bleeds, so it does not join `HL2_STAGES`; the later sections do.
+
+**Measured.** Roots 1440 × 899.94, 768 × 1023.97, 390 × 856.31 (the frames 900 / 1024 / 856.8). Every ink edge measured (the wordmark, the availability line, the name,
+the subtitle, both buttons, the strip) is within 1 px of the frame at all three widths. The photograph's crop is `50% 20%` at all three, the best fit of a scan.
+
+**Verify.** On a server of the session's own, one probe at a time:
+
+- *States*: an 80-character name, one 24-letter word, Cyrillic, Japanese, every field at its cap, every field emptied, no photograph, 3 and 0 links: no text past the
+  root, no sideways scroll, the arrow clear of the copy in each. At full caps the hero is 758 (canvas) / 1086 / 957 tall; with every field emptied 651 / 915 / 716, the strip gone.
+- `limits.mjs --check` (with the notes' flags): 0 failing; `--seeds`: 0 over. `inline-probe`: PASS, 9 slots a width, 0 dead clicks. `focus-probe --prime`: PASS, 10
+  controls a width. `photo-probe` `--check`, `--blank`, `--drop`: PASS, no `PHOTO_OFF` row. `photo-aspect`: PASS. By eye, the photo box turns with the photograph, the crop editor
+  opens on the face, and a small nudge stays beside it.
+- `page-check.mjs Headliner 1`: no error, every link lands. The published tab at 1920, 1440, 1280, 1180, 1024, 768, 390 and 360: no sideways scroll, the strip runs to both
+  edges, the pinned bar takes over within 2 px of the hero's bar leaving (6 at 360).
+  With an 80-character name the 1440 bar has the Menu box: its menu, in the hero and pinned, opens with Close in Menu's seat. Tab order, Enter and Escape on the menu hold. Preview too.
+- **The two-server digest** against `26dace6`, ten themes, canvas and live: of 360 header renders only Headliner's `arch=1` and `arch=5` (which folds onto it) move, 12 in all;
+  of 2,580 renders of the other eleven sections none moves. Noise, cleared by a rerun each time: one empty Paperback map render (the page reloaded on an
+  edit), and, in two of the runs, 16 Paperback headers whose Figtree text measured 0.1 px wider on one side.
+- **The cap diff** (node, every field × template × design): only Headliner header rows moved. `npm run build` passes.
+
+### For the user (section 1)
+
+Decided without asking; each can be reopened.
+
+1. **One Location feeds the page**: layout 2's header prints it twice, and its cap here is 34. The panel shows the tightest cap on the page, 17 today, which is the bio
+   placeholder's; section 2 re-measures that. Some caps allow one more line than the frame at 390 (the availability line, the Location, the first strip title).
+   The subtitle's 160 and the two strip lines' 150 are Midcentury's numbers, a judgement and not a measurement.
+2. **An emptied cell of the black strip is not drawn, and the other becomes `01`**, so the strip never shows a lone `02`.
+3. **`Top Tracks`, not the frame's `Tracks`**, and one link a section, not the frame's five and three.
+4. **`Menu` at 768 and Book now at 390 are drawn by no frame**: each takes the height of the other button at its width.
+5. **A short name stays on one line** (`DJ Max`), and at 1440 it then usually reaches the arrow, which goes.
+6. **The photo field still reads** *Background photo, Fills the header behind the type*, which is not what layout 2 does on Headliner, Midcentury or Paperback.
+7. **Two of layout 1's hints changed wording**, because one box now serves both layouts: the Subtitle's and the Location's.
+8. **The black is the frame's `#020202`**, a literal, since no scheme holds it; and three small runs are lowered by about 1 px to meet the frame's ink, measured in headless
+   Chrome alone.
+9. **An existing fault, not this section's, left alone**: after a resize and a jump to the top in the same frame, the pinned bar can stay up over the hero, on any
+   template. The cause and the one-line fix are in `notes/nav.md`, *Headliner · layout 2*. It is shared code, so it is your call.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 
