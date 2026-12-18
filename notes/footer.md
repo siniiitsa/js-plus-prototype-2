@@ -429,3 +429,10 @@ padded by `s.surplus`, `u(v)` in `cqw`).
   `focus-probe --prime`: 19 controls, 0 failing; `photo-probe` filled, `--blank` and `--drop`: PASS, no slot; no ledger row.
   Published heights 502.95 / 781 / 700.02, and at 1920 the band full-bleed with the 1440 stage centred. All nine controls follow by pointer
   and by Enter and land under the pinned bar; Space on them does nothing.
+- **Session 13** (2026-12-18; the plan's *Settled in session 13*), section 12's carried items, **on the harness and in Preview, not the
+  published tab**: the panel lists Statement, Footer links, Button and Small print alone; a web-address row is `https://` in a new tab
+  with `rel="noopener noreferrer"`, a `mailto:` keeps its address, a refused address prints its label with no `href`; with the bio and
+  pricing off the page the footer prints the six links that still have a target at its seeded height; the Guest list footer stands on
+  such a page as layout 1's block (and with `&page=1` is byte-identical to no page). **A 33-character name with no typed small print
+  grows the 390 footer to 711.02** (700.02 seeded): the derived `© 2026 <name>` is 40 characters, is not clamped, and wraps to two
+  lines; nothing overflows.

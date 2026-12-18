@@ -149,7 +149,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | **Done** (2026-12-18; *Settled in section 10*) |
 | 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | **Done** (2026-12-18; *Settled in section 11*) |
 | 12 | `footer` | `208:23799` | 1440 × 503 | `208:4307` | 768 × 781 | `208:7265` | 390 × 700.1 | **Navy.** `KAI MERCER` and a cream rule; a **clay disc**; a vertical rule; eight links in two columns (`About · Top Tracks · Media · Repertoire`, `Shows/coverage · Pricing · Enquiries · Reviews`); a rust `Book now →`; the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (54); a rule; `© 2026 Kai Mercer` · `A JustPay Product`. *Today*: layout 1's cream footer on every page (`MidcenturyFooter`: three link columns, the guest list) — call 3 | **Done** (2026-12-18; *Settled in section 12*) |
-| — | — | | | | | | | **Session 13: the proofs** at layout 2 | |
+| — | — | | | | | | | **Session 13: the proofs** at layout 2 | **Done** 2026-12-18 (no code changed) |
 | — | — | | | | | | | **The sweep** | |
 
 **The ground sequence**, read off each block's bound fill (the same at all three widths):
@@ -2786,6 +2786,123 @@ Asked: the disc is art; the 768 and 390 block keeps the frame's height. Decided 
 13. **Past 1440** the band is full-bleed and the 1440 stage centred.
 14. **The 9 to 12 px Space Mono** (the small print, the 390 links) is taken as drawn (open question 9).
 
+### Settled in session 13 — the proofs
+
+*(2026-12-18, on `midcentury-layout-2` off section 12's `6b0079c`; `origin/main` fetched before and after, still `bd1130c`. The
+whole page on setup card 2 at theme 9, no `--cat`, one probe at a time, on a Vite server of the session's own (port 5193,
+`BASE=`), every output written to a file. **No proof failed and no code changed**, so there was no audit, no digest and no
+build this session: the tree the probes ran on is `6b0079c`'s. The scratch scripts (`fallback.mjs`, `reachcmp.mjs`,
+`reachx.mjs`, `capcmp.mjs`, `hover.mjs`, `carry.mjs`, `walk.mjs`) lived in the job's temporary folder and are not committed.)*
+
+- **`reach.mjs 9`** (11,760 renders), then `ONLY=who.` (2,016): every `in` row and every `IDENTITY_READS` row holds for
+  Midcentury once the probe's layouts are folded as the page folds them (`designOf`) and the header's shared keys are read
+  through `fieldReach`. Of 133 theme-9 rows, nine differ, all of the kinds layout 1's session 12 named:
+  `header.badgeMode=static` moves layout 4 alone (`in` names 1, 4 and 5; `hidden` moves them), **`header.cardLine` still
+  prints at placeholder card 3 with no Midcentury row** (left as found, the layout-3 pass's), and seven column probes against
+  a whole-field row (`map.gigs.soldOut`, `map.gigs.year`, `pricing.tiers.length`, `repertoire.songs.length`,
+  `video.videos.desc` / `.length` / `.meta`). Partial counts, each a row that agrees: the calendar's `availLabel`,
+  `dateLabel`, `tabEnquire` and `tabPackages` 4/6 at layout 2 (the probe prints counts; section 8 read them as 1440 and 768, not 390), `slotCta` 2/6, `email` 3/6 at layout
+  4; `gallery.youtube` 3/6 at layout 1; `header.cta2` 2/6 at layout 3; `video.channel` 3/6 and `video.followCta` 4/6.
+  Identity: the act type reaches the bio at layouts 3 and 4 and the form at 1 and 2, the town the bio at 3 and the calendar
+  at 4, the tags and their switch the bio at 3 and 4; nothing else on a card-2 page reads them. **The other way round**:
+  eleven rows name Midcentury and printed no probe row. Eight are empty rows (`header.align`, `bio.tag` / `.credit` /
+  `.cta`, `pricing.images` / `.note`, `map.homeCaption` / `.venueCaption`), which is agreement. Three have no committed
+  probe and were probed from a scratch copy: `form.photo2` (and `form.photo`) reach layout 2 in 2 of 6 renders (counts only; the photo
+  probe below draws both at 1440 and neither at 768), `footer.regionLabel` and `footer.region` layout 1 alone, as their rows say. **What this check does not cover**: the committed script probes label keys, so 27
+  more rows that carry an `in` and reach Midcentury at some design have no probe at all (`bio.para2`, `.since`;
+  `media.soundcloud`; `pricing.heading`, `.unit`, `.quote`, `.reviews`, `.rating`, `.cta`, `.badgeLabel`;
+  `gallery.instagram`, `.tiktok`; `map.place`, `.miles`, `.travelTime`, `.fee`, `.cta`, `.span`; `testimonials.heading`,
+  `.sub`; `form.para`, `.types`, `.message`, `.price`, `.priceUnit`, `.bookings`, `.available`). Of the fifteen that reach
+  design 1, the thirteen text ones were *seen* by `limits.mjs` at design 1 below (a cap measured on each); `map.place` and
+  `.miles` are not text. The other twelve rest on their sections' own records.
+- **`limits.mjs <cat> --themes=9 --designs=1`**, all twelve categories, each with its section's recorded flags: header
+  `--extra-lines=location,faceTitle,heroCta,availability`; bio `heading,kinds.sub`; media
+  `tracks.title,countLabel,totalLabel`; repertoire `heading,songs.title`; map `travelTime,fee`; video, gallery, pricing,
+  calendar, form, testimonials and footer none. **The measurement (179 rows) changes no cap.** 76 rows equal their cap; 66
+  are unseen at this layout (every section's `who.` rows but the ones below, `repertoire.songs.length`,
+  `pricing.tiers.tags`, `calendar.slotCta`, the map's `place` and `miles`); one more, `calendar.who.title`, reads `8
+  (unseen)` at all three widths and has no cap set (the section prints no name). **Four caps stand above the measure, each as its
+  section recorded**: `video.videos.desc` 41 against 26 (one line; its two lines are the `--check` flag), the video
+  byline's name 55 against 17 (by hand), `pricing.perks#` 3 against 2, `form.heading` 35 against 33 (the seed's floor). The
+  other 32 are caps set below the measure, which cannot overflow: the judgement and shared rows (`header.title` 80,
+  `subtitle` 160, `faceBody` / `placeBody` 150, `cta1` 16; `pricing.tiers.blurb` 160 and `quote` 260; the testimonials'
+  quote 190; `form.promises#` 9; `repertoire.songs.tags` 18 a chip and 4; the price numeral 6 against 8), Paperback's
+  numbers kept (`video.videos.length` 8, `allCta` and `followCta` 16; the calendar's three tabs 24), and the rows the
+  sections bounded by arithmetic or direct measure (`media.countLabel` 19 and `totalLabel` 17; `calendar.eyebrow` 20; the
+  map's `chipLabel` 15, `homeLabel` / `venueLabel` 22, `venueCta` 11, `routeCta` 15, `updated` 38, `expand` 22, `gigs.city`
+  15, `gigs.time` 11, `travelTime` / `fee` 12).
+- **`--check`**, with the flags above and three more (`video --extra-lines=videos.desc`, `pricing --extra-lines=perks#`,
+  `form --extra-lines=heading`): **0 capped fields fail in eleven categories; the video reports one**, `who.title` at 390 at
+  55 (the wrapped byline read as an overlap), the failure section 4 recorded and kept. **`--seeds`**: 0 over, with
+  `--designs=1` and without.
+- **`specAt`'s fallback for Midcentury** (Headliner's row, then Grunge's, then Pop's): of 191 template-keyed specs (255 in
+  all, identity rows included), **8 specs still reach a fallback row** (22 at layout 1's session 12): **Grunge's** 4
+  (`header.cardLine`, `media.cta`, and the identity rows `footer.seal` and `pricing.seal`), **Headliner's** 3
+  (`testimonials.rating`, `form.sub`, `footer.moreLabel`) and **Pop's** 1 (`form.seal`). **Layout 2 draws none of them.**
+  The five field rows have no seat at design 1 and `fieldShown` hides each field there; of the three seal rows only
+  `footer.seal` (a bare 14) resolves at design 1, and `limits.mjs` reads `footer.who.seal` as unseen at all three widths:
+  the Statement footer draws no seal.
+- **`inline-probe --theme Midcentury --layout 2 --width 1440,768 --check`**: **PASS**. At each width **188 slots hit**, 0
+  WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED / UNLEDGERED, 0 not drawn, **0 dead click**, 0 accepted, **4 paged**
+  (the repertoire's eleventh and twelfth songs, title and artist), **79 off**. The totals are the sum of the twelve
+  sections' own slot counts (header 9, bio 8, media 12, video 22, repertoire 21, gallery 4, pricing 21, calendar
+  19, map 38, form 15, testimonials 8, footer 11), so no two sections collide. **The ledger rows, by key**: `INLINE_OFF`
+  `Midcentury.1.header.kicker` (1) and `.header.tags` (6), `.media.tracks.sub` (5), `.repertoire.songs.length` (12; the 21 song
+  tags are off by a row not keyed `Midcentury.1.`), `.pricing.tiers.tags` (6), `.calendar.slotCta` (1), and three `null` rows that switch a column back on
+  (`.video.videos.meta`, `.video.videos.length`, `.pricing.tiers.length`); `INLINE_HEAD` `.video.videos.desc` (1),
+  `.pricing.tiers.price` (2 leads, 2 amounts), `.blurb` (2) and `.feats` (9), and `.pricing.tiers.length` (a row the probe's off list did not print), `.map.gigs.month` / `.day` / `.time` (1
+  each), `.testimonials.quotes.quote` / `.who` / `.role` / `.when` (2 each); `INLINE_PART` `.media.countLabel` and
+  `.totalLabel`; `INLINE_LINES` the map's four gig columns. Unhit nodes (counts only; the probe names none): 74 at 1440 and
+  66 at 768, the media 19, the repertoire 17, the header 11 and 3, the calendar 9, the video 5, the testimonials 4, the map
+  3, pricing, the form and the footer 2 each.
+- **`focus-probe --theme Midcentury --layout 2 --width 1440,768 --prime --check`**: **PASS**, **293 controls a width**, 0
+  failing, 0 shared-line, no section unprimed: header 10, bio 8, media 22, video 29, repertoire 46, gallery 5, pricing 44,
+  calendar 21, map 53, form 20, testimonials 16, footer 19, each its section's own count.
+- **`photo-probe --width 1440,768`** `--check`, `--check --blank` and `--check --drop`, each its own run: all **PASS**.
+  **15 slots and 20 clicks at 1440, 13 and 18 at 768** (the form's `photo` and `photo2` are 1440's alone: *not drawn* at
+  768, drawn at 1440, so not unledgered), 0 WRONG / NOT-RESTORED / MISSING / dead spot / blocked / copy; `--blank` appends
+  5 (the gallery's five drawn tiles). No `PHOTO_OFF` row; **4 slots through `PHOTO_HEAD`** (`Midcentury.1.media.tracks`:
+  rows 0 and 4 filled, 2 and 3 with `--blank`, where the fan rests on another row; `Midcentury.1.gallery.images`: photos
+  six and seven). Pictures that open from part of their box: the fan's middle card (136 of 144 points at 1440, 138 at 768),
+  the video's stage (140), the gallery's first photo (142 and 141) and the bio's photograph at 768 (142); what covers the
+  rest was not looked at.
+- **The fan's two turned cards** (the one tilted case). They carry no copy, so `placeBox` has nothing to turn at this
+  layout. The photo probe opens both from every point of their visible area (`tracks:1` 82 of 82 points at 1440 and 81 of 81 at 768, `tracks:3` 92 of 92 and 91 of 91, the `--check` run's rows) and
+  writes each to its own row. The probe does not read the hover box, so it was measured apart: with the pointer on each
+  card, at 1440 and 768, the box's bounding rectangle is the card's to 0.01 px (152.74 square at 1440, 310.42 at 768, the
+  137 and 279 px cards turned 7°) and its matrix is the card's own (`0.992546, ∓0.121869`); the upright middle card's box
+  carries no transform. One picture opened (1440, the left card): the blue box lies on the turned card's edges.
+- **Carried from section 12, observed here.** *The panel on screen at the Statement footer*: Layout `Statement`, then
+  Statement (`36 / 41`), Footer links (the picture shows its first four rows), Button and Small print; no guest-list, column-head or badge box. *A
+  33-character name with no typed small print at 390* (the harness, canvas and live alike): the name takes three lines
+  beside the shortened rule, the derived `© 2026 <name>` (40 characters, unclamped: the cap is the typed field's) wraps
+  to two lines beside the credit, the footer is **711.02 tall against the seeded 700.02**, and nothing leaves the 390
+  column. *A link with a web address* (the harness, `&live=1`): a schemeless address gets `https://`, `target="_blank"`
+  and `rel="noopener noreferrer"`; a `mailto:` keeps its address with no target; a `javascript:` address prints the label
+  with no `href`; on the canvas no row has an `href`. *A page whose target sections were removed* (the real editor, the
+  bio and pricing taken out of the page's state, then Preview at 1440): the Statement footer prints the six links that
+  still have a target, three a column, at its seeded height, and the bar drops the same two. *The Guest list footer on that
+  same page* (footer `arch` 0, Preview at 1440): cream, layout 1's block, its About column down to `Repertoire` and `FAQ`.
+  On the harness the Guest list footer with `&page=1` is byte-identical to the one with no page, at all three widths.
+- **Not observed**: touch; a screen reader; the canvas at widths other than 1180 / 768 / 390; anything in the published
+  **tab** (Preview and the harness stood in for it: a web-address link followed, the over-cap and the emptied footers, the
+  removed-target page and the Guest list footer there are the sweep's whole-page check); the Guest list footer on a card-2
+  page with every section still on it; the removed-target page at 768 and 390; the link under the resting pointer that drew
+  dimmer in two of section 12's published pictures (not reproduced, cause not looked for); `photo-aspect` at layout 2 (not
+  in this session's list); the hover box on a turned card as a picture at 768 and on the right card (measured only); the panel's focus box on a
+  turned card (a track's art button; `focus-probe` passes it and does not read its geometry); the
+  inline probe's unhit nodes by name.
+
+### For the user (session 13)
+
+Nothing was decided; three things were left as found.
+
+1. **The video's `--check` keeps its one recorded failure** (the byline's name at 390 at 55), section 4's hand-measured cap.
+2. **`header.cardLine` prints on placeholder card 3 with no panel box** under Midcentury, as under Headliner; it wants a cap
+   measured on a fitted card, so it is the layout-3 pass's.
+3. **A name at the Statement footer's 33-character cap with no typed small print grows the 390 footer by 11 px** (the derived
+   copyright line wraps to two lines). Nothing overflows; the derived line is not clamped.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -2843,3 +2960,7 @@ Asked: the disc is art; the 768 and 390 block keeps the frame's height. Decided 
   nothing on the links; the two hints reworded for both footers; three 1440 lines and the 1440 links one row above the export's; the narrow
   credit ending at the column's edge; the emptied footer keeping its height; the 1440 stage past 1440; the small type as
   drawn.
+
+- **Session 13, the proofs** (*For the user (session 13)*): nothing decided. Left as found: the video `--check`'s one recorded
+  failure; `header.cardLine` on placeholder card 3 with no panel box; the 390 Statement footer 11 px taller under a
+  33-character name with no typed small print.

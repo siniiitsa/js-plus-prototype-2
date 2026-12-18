@@ -1864,3 +1864,17 @@ proofs and the sweep inherit from it:
   and on a click, and Space on it does nothing (the published walk read `scrollY` and `document.activeElement` unchanged).
 - **A published link's landing is read after the scroll ends**: at 1.1 s the far targets were still in flight (the bio 84 to 190 px
   short); at 3.5 s each stood 66 or 67 px down, under the pinned bar.
+
+### Midcentury · layout 2 · The proofs (session 13, 2026-12-18; `plans/midcentury/layout-2.md`)
+
+The whole page on setup card 2, no code changed. The record is the plan's *Settled in session 13 — the proofs*. What the sweep inherits:
+
+- **The whole page's counts are the sections' sums** (inline 188 slots a width, 79 off, 4 paged; focus 293 controls; photo 15 slots at
+  1440 and 13 at 768, 4 through `PHOTO_HEAD`): no two sections collide, and a later whole-page run that differs has a cause to find.
+- **Per-category `limits.mjs --designs=1` flags**: header `location,faceTitle,heroCta,availability`; bio `heading,kinds.sub`; media
+  `tracks.title,countLabel,totalLabel`; repertoire `heading,songs.title`; map `travelTime,fee`; and for `--check` alone video
+  `videos.desc`, pricing `perks#`, form `heading`. The video's `--check` fails once by record (`who.title` at 390 at 55).
+- **`specAt`'s fallback reaches 8 specs for Midcentury now** (22 after layout 1), none drawn at layout 2: `header.cardLine`, `media.cta`,
+  `testimonials.rating`, `form.sub`, `footer.moreLabel` and the `footer` / `pricing` / `form` seal rows.
+- **Three `in` rows have no committed reach probe** (`form.photo2`, `footer.regionLabel`, `footer.region`); a scratch probe read them.
+- **`photo-probe` does not read the hover box**: a tilted card's box is measured apart (its rectangle and matrix against the card's).
