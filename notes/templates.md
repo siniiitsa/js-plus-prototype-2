@@ -1414,7 +1414,8 @@ the lower-cased TT2020 name with a mustard full stop, the tagline, the two deriv
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League
-Spartan Bold** upper-cased per site and tracked +0.5 %, labels and body **Space Mono**, tracked −3 %). **Only layout 1 is designed**, one
+Spartan Bold** upper-cased per site and tracked +0.5 %, labels and body **Space Mono**, tracked −3 %). **Layouts 1 and 2 are designed** (layout 2 by `plans/midcentury/layout-2.md`, 2026-12-16 to 12-18: *Midcentury · layout 2*, below; layouts 3–4 are
+Lime's / Pop's placeholder trees in its tokens), layout 1 one
 section at a time; the plan's *Conventions* hold the record (session 0's foundation, then *Settled in section N*), and this file keeps what a
 later session touching a Midcentury section needs. The frames bind Primitives' `scheme/N/*` by name, so every colour is a scheme's, and the
 theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cream; `s.onScheme[n]` for a nested ground).
@@ -1468,7 +1469,7 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
   pixels, and 2 px of cqw computed 1), and `MidcenturyBurger` on the right below desktop. **The 390 bar is the 768's at 0.76** (`mcNav.k`): the
   frame draws no Book now there, and the phone keeps it (call 1). `midcenturyNavFit` → `vm.mcNav` is the fit, in frame px (Space Mono is
   monospaced, `spaceMonoEms`, 0.612 an advance; the name `mcNameEms`). The open menu's row is `RightMenuRow` (its X scaled by `k`), its links
-  League Spartan at the `title` size (no frame draws this menu). Layouts 2–4 read `OWN_BAR.Midcentury` through `OwnMark` / `OwnPill` /
+  League Spartan at the `title` size (no frame draws this menu). Layouts 3–4 (and layout 2 until its own bar, `MidcenturyBar2`, 2026-12-17) read `OWN_BAR.Midcentury` through `OwnMark` / `OwnPill` /
   `ownLinkStyle`.
 
 ### Midcentury · layout 1 · The bio (section 2, 2026-12-12)
@@ -1594,6 +1595,29 @@ theme's numbering is Figma's 1:1 (the page and the header stand on Scheme 2, cre
 - **`McMarkNarrow`** (`midcenturyArt.jsx`) is the tablet and mobile masters' own drawing of the logo; `McMark` stays the desktop one.
 - **Region is two Midcentury fields** (`regionLabel` / `region`, call 8), the box hint draws at .45, the mark follows the footer's Show / Hide, and with no
   enquiry address the Book link takes the guest list's seat in Subscribe's style (user calls, 2026-12-14).
+
+### Midcentury · layout 2 (plans/midcentury/layout-2.md, 2026-12-16 to 12-18)
+
+The second layout-2 pass on a Batch 2 template, and the first built on another template's layout-2 keys. Frames *Layout 2 · Midcentury
+Clay* (`208:22858` / `208:3419` / `208:6449`), no block carrying a mode. The blocks below are one a section, then the proofs and the sweep;
+each section's own record is its `notes/<section>.md`, *Midcentury · layout 2*.
+
+- **Twelve own trees** on `s.v1 && s.midcentury`: `MidcenturyHero2`, `MidcenturyBio2`, `MidcenturyMedia2`, `MidcenturyVideo2`,
+  `MidcenturyRepertoire2`, `MidcenturyGallery2`, `MidcenturyPricing2`, `MidcenturyCalendar2`, `MidcenturyMap2`, `MidcenturyForm2`,
+  `MidcenturyTestimonials2`, `MidcenturyFooter2`, with `MC2_<CAT>` frame tables and layout 1's stage pattern (`MC2_STAGES` arms `vm.pad`).
+  The hooked sections dispatch after their hooks and seam, on the arm Paperback's layout-2 tree stands on and with its bundle.
+- **Paperback's layout-2 keys, widened**: each field's `in` and `chars` gain a Midcentury row, each seed is a `<CAT>2_MIDCENTURY` table (or a
+  `<CAT>2_SEEDS` row) read by `sectionVm` and `fieldSeed`, and the ledger rows are `Midcentury.1.*` (`INLINE_OFF`, `INLINE_HEAD`,
+  `INLINE_PART`, `INLINE_LINES`, `PHOTO_HEAD`).
+- **Seats** (`SCHEMES_OF.Midcentury[1]`): header 9 (sand), bio and video 4 (clay), media, repertoire and testimonials 2 (cream), gallery 5
+  (rust), pricing, form and footer 8 (navy), calendar 6 (brown), map 7 (pale blue). Every seam is straight.
+- **The look**: full-bleed bands, square cards, the photograph in a CSS arch, the `McTrio` eyebrow mark, a three-card fan (the outer two
+  turned 7°), a drawn street map (inline SVG), discs, domes and quarters; no radius but the art's, no shadow, no effect. Every glyph the
+  served Space Mono lacks is drawn (`← → ⌕ ✕ ▶ ●`).
+- **The bar** is `MidcenturyBar2` (`vm.mc2Nav`), the pinned bar's too; **the footer** is the second design, *Statement*.
+- **Photography**: `midcentury2-arch`, `-desk`, `-doorway`, `-stage` and `-street` (473,365 bytes raw) beside layout 1's fourteen;
+  `photos/` is 127 files.
+- **Keyboard** reaches every live control but the media's fan and list (each section's block; CLAUDE.md, *Accessibility*).
 
 ### Midcentury · layout 2 · The header (section 1, 2026-12-17; `plans/midcentury/layout-2.md`)
 
@@ -1878,3 +1902,18 @@ The whole page on setup card 2, no code changed. The record is the plan's *Settl
   `testimonials.rating`, `form.sub`, `footer.moreLabel` and the `footer` / `pricing` / `form` seal rows.
 - **Three `in` rows have no committed reach probe** (`form.photo2`, `footer.regionLabel`, `footer.region`); a scratch probe read them.
 - **`photo-probe` does not read the hover box**: a tilted card's box is measured apart (its rectangle and matrix against the card's).
+
+### Midcentury · layout 2 · The sweep (2026-12-18; `plans/midcentury/layout-2.md`, *The sweep — the record*)
+
+The whole page published from setup card 2 at 1440, 768, 390 and 1920: no fault, no code changed but a comment. What a later pass inherits:
+
+- **A published walk's `requestfailed` on a track's mp3 is the walk's own**: switching or pausing a track aborts the load in flight. Read
+  the `<audio>` element (`currentSrc`, `paused`), and keep console errors apart from failed requests.
+- **A link under a resting pointer draws at 0.72** (`index.css`'s `a:hover { opacity: .72 }`, every template): a picture taken with the
+  pointer parked on a link shows it dimmer. Park the pointer off the page before a picture.
+- **The panel's focus box on a turned card** (a track's *Edit artwork* button) is the card's own box padded 5 px and turned by the
+  card's matrix: measured at 1440 and 768 on both outer fan cards, and seen on the left one at 1440.
+- **A Tab walk from the top of the page met no pinned-bar stop** (the bar is `inert` while the hero's is on screen); its controls are
+  walked from a scrolled page, where tabbing them holds the scroll (JP-252).
+- **The index of a list of buttons shifts when a click replaces one** (the video's stage becomes an iframe): select the next row by name.
+

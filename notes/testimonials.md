@@ -385,7 +385,7 @@ are the plan's.
 
 `MidcenturyTestimonials` (`EncoreSection.jsx`, just before `Testimonials`), an own tree dispatched in `Testimonials` on `s.limeTree && s.midcentury` **after** the seam,
 ahead of Backline's line. Frames `208:36656` · `208:40519` · `208:42631`, all 730 tall. `cur`, `at`, `q`, `paging` and `step` are the seam's, handed over in `g`, so the
-published squares wrap at both ends and are not drawn at one review, as before. Layouts 2–4 are still Lime's tree in Midcentury's tokens.
+published squares wrap at both ends and are not drawn at one review, as before. Layouts 3–4 are still Lime's tree in Midcentury's tokens (layout 2 is `MidcenturyTestimonials2` since 2026-12-18, *Midcentury · layout 2*).
 
 - **Stage**: the bio's (the root is the stage, `content-box`, padded by the published surplus, `vm.pad` `0px` on the Midcentury line in `EncoreBuilder.jsx`), `u(v)` in
   `cqw`, `MIDCENTURY_TESTI` the frame's numbers at all three widths. **A navy band** (Scheme 8, painted by the section's wrapper). The 730 is a floor (`minHeight`)

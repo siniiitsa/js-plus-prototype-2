@@ -150,7 +150,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | **Done** (2026-12-18; *Settled in section 11*) |
 | 12 | `footer` | `208:23799` | 1440 × 503 | `208:4307` | 768 × 781 | `208:7265` | 390 × 700.1 | **Navy.** `KAI MERCER` and a cream rule; a **clay disc**; a vertical rule; eight links in two columns (`About · Top Tracks · Media · Repertoire`, `Shows/coverage · Pricing · Enquiries · Reviews`); a rust `Book now →`; the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (54); a rule; `© 2026 Kai Mercer` · `A JustPay Product`. *Today*: layout 1's cream footer on every page (`MidcenturyFooter`: three link columns, the guest list) — call 3 | **Done** (2026-12-18; *Settled in section 12*) |
 | — | — | | | | | | | **Session 13: the proofs** at layout 2 | **Done** 2026-12-18 (no code changed) |
-| — | — | | | | | | | **The sweep** | |
+| — | — | | | | | | | **The sweep** (*The sweep — the record*, below) | **Done** 2026-12-18 (no fault; one comment changed) |
 
 **The ground sequence**, read off each block's bound fill (the same at all three widths):
 sand (header) · clay (bio, showing as rules) · cream (media) · clay (video) · cream (repertoire) · rust (gallery) · navy
@@ -881,6 +881,163 @@ tilted case (`placeBox`, `photoBox`).
    (group K's column for Midcentury, and a group of its own only for rows three sections met), `plans/README.md`.
 4. **Refresh the root `index.html` and `published.html`** (CLAUDE.md, *Commands*), the two-build digest, and say what
    the file grew by (from 17,253,013 bytes).
+
+### The sweep — the record (2026-12-18)
+
+*(On `midcentury-layout-2` off session 13's `a0d3b7c`; `origin/main` fetched first, still `bd1130c` and an ancestor. Steps 1 to 3 on a
+Vite server of the sweep's own (port 5211), step 5's digest and the shipped-file check on a static server at the repo root (port 8973),
+each stopped by its pid; no worktree was made. **No check failed and no code changed** but one comment (over `specAt`, `data.js`), so
+there was no audit and no two-server digest. The walks are scratch scripts in the job's temporary folder (`walk.mjs`, `extras.mjs`,
+`focusbox.mjs`, `vid2.mjs`, `bd-settle.mjs`), not committed; every output went to a file.)*
+
+**1. The whole-page published check, setup card 2.** Publish → Open, a fresh tab per width, at 1440, 768, 390 and 1920, by real clicks
+and key presses. **No console error and no warning at any width.** (The walk's own listener logged failed requests for the sample
+mp3s: a track switched or paused aborts the load in flight. The `<audio>` element itself played, below.)
+- **The page** (`page-check.mjs Midcentury 1`, then `walk.mjs`): 0 errors, 0 warnings, the tab's title `Kai Mercer`, its address
+  `/published.html`, 11 sections (the seeded video has no YouTube link, so the published page drops it, JP-162). Heights at 1440
+  900 · 856 · 838 · 903 · 807 · 803 · 900 · 900 · 823 · 878 · 503; at 768 1024 · 1229 · 1763 · 860 · 569 · 879 · 837 · 860 · 860 · 833
+  · 781; at 390 845 · 918 · 1431 · 654 · 437 · 936 · 701 · 1289 · 696 · 902 · 700. No sideways overflow at any of the four widths.
+- **The video dropped and playing.** Dropped, the media (cream `rgb(242, 234, 220)`) meets the repertoire (the same cream) with a
+  straight seam. With YouTube links patched into the video's five rows before publishing, the page has 12 sections, the video on clay
+  between them (902 / 1088 / 1108 tall), and every other height is unchanged. Its stage and each row, pressed by name, mount
+  `youtube-nocookie.com/embed/<id>?autoplay=1&rel=0` (five at 1440, four at 390, the last by Enter); the walk blocked YouTube's hosts,
+  so no video was seen to play. The one console warning of those runs is Chrome's *Allow attribute will take precedence over
+  'allowfullscreen'*, the embed's.
+- **Every nav link.** At 1440 and 1920 the hero's bar draws nine links, Book now and *Enquire about a date*; each lands its section
+  within 0.5 px of the pinned bar's foot (largest miss 0.47 at 1440, 0.49 at 1920). At 768 and 390 the bar is the name, Book now and
+  `Menu`: `Menu` opens ten (Book now and nine links) in flow above the hero, the pill in its seat reading `Close`; each link lands
+  within 0.4 px of the pinned bar's foot and closes the menu, and `Close` closes it.
+- **The in-page links** land the same way: pricing's *Enquire about this set*, the calendar's tabs and its four row
+  arrows (no arrow at 390), the testimonials' Book now, the footer's eight links and Book now. 35 landings read at 1440, 36 at 768, 34 at 390.
+- **The pinned bar.** At the top it is `inert` and hidden; scrolled, it shows, and `scroll-padding-top` is its height (76.95 / 66.58 /
+  52.38; 76.94 at 1920, where it spans the window). At 1440 and 1920 its nine links and Book now land; at 768 and 390 its `Menu`
+  (`aria-expanded`, `aria-controls="encore-pin-menu"`, the pill reading `Close`) opens nine links under the bar, each lands and closes
+  it, and its Book now lands the form. **JP-252 holds**: tabbing through its controls (ten at 1440, two narrow) from `scrollY` 3000 never
+  moved the page.
+- **1920**: no sideways overflow; every root is 1920 wide at x 0 and paints its own ground edge to edge; the bar, the cards and every
+  stage keep the 1440 column (the picture, looked at whole); the bio's clay shows either side of its grid (section 2's open call).
+- **Every control of every section**, at all four widths:
+  - the media's five list rows play and pause their own track, and the fan's three cards play (a real `<audio>`, `paused: false`): the
+    outer cards step to the neighbouring track, the middle one pauses and resumes;
+  - the repertoire's chips filter (`All` already lit does nothing), its search finds (`Vale` → `1 song`) and empties (*No songs match
+    that.*), its pager goes to page 2 (songs 11 and 12) and back;
+  - the gallery's four tiles change the large photo (390 has one gallery tab stop, its label), and *View list* opens the viewer on the picked photo
+    (`5 / 7`), which takes ArrowRight and ArrowLeft, wraps, steps by its two buttons, and closes on Escape, on *Close* and on the
+    backdrop, restoring the page's overflow; Escape hands the focus back to the label that opened it (`View every photo`);
+  - pricing's three pills switch the package (£450 · £1,200 · £1,200; `Most booked` on *The Wedding Set* alone);
+  - the calendar's rows pick and unpick (the cue back to the first row), and a row's arrow lands the form;
+  - the map's four venue rows feature their gig, its five pins do the same, and its zoom steps 1.25 · 1.5625 and back to 1 (one more
+    *Zoom out* gives 0.8); *Get directions* and *Expand view* are `target="_blank"` Google Maps links; *Venue link* is a span with no
+    address (section 9's open call);
+  - the form refuses an empty email (`aria-invalid`, the 2 px `rgb(170, 68, 24)` underline, the focus on the box, *Enter a valid email
+    address.*), and a filled one builds `mailto:bookings@kaimercer.co.uk?subject=Enquiry&body=Event date: 24/07/2027 / Event type:
+    Wedding / Your email: …`, then shows *Check your mail app*, whose *Write another* restores the three boxes with their values;
+  - the testimonials' three tiles switch the quote.
+- **The keyboard.**
+  - Tab from the top: **65 stops at 1440 and 1920** (header 11, repertoire 9, gallery 5, pricing 4, calendar 11, map 8, form 4,
+    testimonials 4, footer 9), **57 at 768** (header 3) and **47 at 390** (gallery 1, calendar 5); with the video playable **70, 62 and
+    51**. Every stop draws a ring and is on screen when focused. The rings are the sections' own (`.hv-focus`, navy on light grounds and
+    cream on dark; the form's `.hv-field`; the search's `.hv-search` wrapper), **except the bar's links and Book now, the hero's pill and
+    pricing's pill, which take the browser's default ring** (section 1's *Left for the sweep*: left as found). The walk met no
+    pinned-bar stop from the top; the media's fan and list have none (section 3).
+  - Enter and Space each work every `role="button"`: the repertoire's chips, the gallery's label and tiles, pricing's pills, the
+    calendar's rows, the map's venues and zoom discs, the review tiles; the focus stays in the section after each.
+  - Enter on the form's submit hands the focus to *Write another* (ringed), and Enter there hands it back to *Event date*.
+  - At 768, Enter on `Menu` opens the menu with the focus on `Close`, its links ring in navy (2 px), and Escape closes it and returns
+    the focus to `Menu`; the pinned bar's `Menu` does the same without moving the page.
+
+**2. Session 13's carried items, in the published tab** (a fresh Publish per state, the footer's `c` or the page's sections patched in
+the editor's state first; read at 1440, 768 and 390).
+- **A footer link with a web address, followed**: a schemeless `instagram.com/kaimercer` prints `https://instagram.com/kaimercer`,
+  `target="_blank"`, `rel="noopener noreferrer"`, and a click opened a new tab on Instagram while the published tab stayed where it
+  was; a `mailto:` row keeps its address with no target; a `javascript:` row and a row aimed at *Nothing* print their label with no
+  `href`.
+- **The over-cap Statement footer**: the statement clamps at a word with `…` (`LET US MAKE YOUR NIGHT COMPLETELY AND…`), each link
+  (`A very long footer…`), the button and the small print likewise; the footer keeps its seeded height (502.95 / 781 / 700.02),
+  nothing leaves the column and the page does not overflow.
+- **The emptied Statement footer** (statement, links, button and small print all empty): it prints the name and `A JustPay Product`
+  alone, at the seeded heights, with no link.
+- **The page with its target sections removed** (the bio and pricing): nine sections; the footer prints the six links that still have
+  a target, at its seeded height at all three widths, and the 1440 bar drops the same two. (The narrow menus were not opened on it.)
+- **The Guest list footer on a card-2 page with every section on it** (footer `arch` 0): cream, layout 1's block (*About* with three
+  links and a plain `FAQ`, *Connect*, *Region*, the guest list's box and `Subscribe`, `A JustPay product`), 412.38 / 751.89 / 982.73
+  tall, no overflow; the picture at 1440 was looked at.
+- **A 33-character name with no typed small print**: at 390 the footer is **711.02 tall against the seeded 700.02**, the harness's
+  number; the name sets on two lines there, the derived `© 2026 Kai Mercer and the Night Selector` on
+  two beside the credit, and nothing leaves the column. At 1440 and 768 the name and the line are one line each and the height is the
+  seeded one.
+- **The link that drew dimmer under a resting pointer**: reproduced and explained. `index.css` has `a:hover { opacity: .72 }`, for
+  every template; the link under the pointer reads `opacity: 0.72` and `:hover`, the other eight 1, at 1440 and at 390. Not a fault.
+- **The panel's focus box on a turned fan card**: focusing *Edit artwork for track 2* and *for track 4* (the fan's outer cards while
+  track 3 is cued) draws the box as the card's own box padded 5 px and turned by the card's matrix (`0.992546, ∓0.121869`): its
+  bounding rectangle is 163.89 square round the card's 152.74 at 1440 and 321.56 round 310.42 at 768, offset 5.57 px each way, the
+  padding turned. The middle card's box carries no transform. Tracks 1 and 5 draw no box (the fan does not show them). One picture
+  opened (1440, the left card): the blue box lies on the turned card.
+- **`photo-aspect --theme Midcentury --layout 2 --width 1440,768,390 --check`**: **PASS**, 23 `ok` and 4 *not drawn* (the
+  form's `photo` and `photo2` at 768 and 390), no fallback.
+
+**3. Setup cards 1, 3 and 4** (`page-check.mjs Midcentury 0,2,3`): each publishes eleven sections in its own order with no console
+error (cards 3 and 4 log headless Chrome's WebGL warnings, from the real map). Card 1 got the script's full walk: its ten bar links
+land, the media plays, the form builds its mailto, the 390 burger's ten links land and close, no overflow at 390. **Card 1 is
+byte-identical**: the two-build digest's `CARD=0` walk, below.
+
+**4. The docs.**
+- CLAUDE.md: the root `index.html` line and `photos/` (127 files, ~9.9 MB); the Midcentury paragraph (layouts 1 and 2 designed, row 1
+  of `SCHEMES_OF.Midcentury`, the caps, `OWN_BAR` feeding cards 3–4, and a new *Layout 2* passage); the `--ph` paragraph (a sixth set,
+  the form's 0.675); the sticky cards; the sticky-nav and header-bar bullets (`MidcenturyBar2`); the focus-box ranking (`listHeading`,
+  `followCta`, `dateLabel`) and its record; the inline editor's largest-type rule, its `INLINE_HEAD` map sentence and its record; the
+  `data-markup` counter; `PHOTO_HEAD` and the photo record; the Preview bullet and the `s.live` list (the layout-2 viewer); the video
+  and the footer in *Layout folding*; the `.hv-focus` list and the *Accessibility* paragraph; `specAt`'s count (8); the header `in`
+  paragraph; the notes table's `kinds`.
+- `notes/templates.md`: the Midcentury paragraph's stale *Only layout 1 is designed*, a new overview *Midcentury · layout 2* ahead of
+  its thirteen blocks, and *Midcentury · layout 2 · The sweep*. The eleven sections' notes already carried their *Midcentury · layout
+  2* entries; four stale layout-1 lines were corrected (`notes/footer.md`'s *one design*, `notes/testimonials.md`'s and
+  `notes/templates.md`'s *Layouts 2–4*, `notes/form.md`'s caps line).
+- `plans/CONVENTIONS.md`: group **K**'s fourth column (eleven of its thirteen rows; no slanted seam, no Bricolage), a new group **L**
+  (seven rows, each met by three sections or more) and the preamble paragraph. `plans/README.md`: the layout-2 row and tree line closed.
+- `README.md` (not on the sweep's list): the file count, the build's size, and Midcentury's paragraph and summary line. **Its Paperback
+  paragraph still describes layout 1 alone**, as Paperback's sweep left it; not touched.
+- **The `specAt` comment** (`data.js`, the one source change): Midcentury reaches the fallback chain for the 8 specs session 13 counted.
+- **`midcentury2-street.jpg` is imported** (`photos.js:151`, since section 4; the video's and the gallery's rows seat it), so it stays;
+  `photos/` is 127 files, 10,376,479 bytes.
+
+**5. The refresh.** `npm run build` and `npm run build:standalone`: clean. The two-build digest (`build-digest.mjs` in a scratch copy
+that waits until two reads 600 ms apart agree; the root `index.html?v=old` against `source/dist-standalone/index.html` from one
+origin, the eight walks one after another, `UNSETTLED` 0 in all, the modal offering four cards on all ten templates on both sides):
+- **`CARD=1`** (setup card 2): 31 files a side, **three differ, Midcentury's desktop, tablet and mobile and nothing else**: the
+  layout-2 page, 12 roots a width, 844 / 786 / 735 rows against the placeholder's 683 / 678 / 687. **Themes 0–8: zero rows, Paperback's
+  `arch=1` among them.**
+- **`CARD=2` and `CARD=3`** (setup cards 3 and 4): 31 files a side each, **zero differ**: Midcentury `arch=2, 3` zero rows.
+- **`CARD=0`** (setup card 1): **zero differ between the old build and the new**, Midcentury's `arch=0` included, on the second walk
+  of the new build. The first walk of the new build differed from the old in 18 files (themes 0, 1, 2, 3, 5, 6 and 8; one to 32 rows a
+  file, the row counts equal), every difference a 0.1 px text width; a second walk of the *same* new build differed from the first in
+  the same 18 files and equalled the old build's first walk byte for byte in all 31. So the 18 were that one walk's noise. A second
+  walk of the old build differed from its first in one row (Midcentury's tablet footer, 276.8 against 276.9), the same kind.
+
+Then `cp source/dist-standalone/index.html index.html` and `cp source/public/published.html published.html` (unchanged: `cmp` equal
+before the copy). **The root `index.html` is 18,005,758 bytes, 752,745 more than the 17,253,013 Paperback's sweep left** (CLAUDE.md's
+line updated): the five `midcentury2-*` photographs (473,365 bytes raw, about 631,000 inlined) and the twelve trees. **The shipped file,
+published** (`page-check.mjs Midcentury 1,0` against the served root): setup card 2 opens `/published.html` with 11 sections at step
+1's heights at 1440 and 390, its eleven bar links, nine in-page links and nine footer links land, the media plays, the form builds
+its mailto, the 390 menu's ten links land and close, no overflow, no console error; setup card 1 publishes its eleven sections.
+
+**Not observed**: a touch screen; a screen reader; a real mail handler opening; a YouTube video actually playing (its hosts were
+blocked; the embed's address was read); a browser other than headless Chrome; the tab under `file://`; Shift+Tab; a long page (more
+gigs or songs than the seeds; the repertoire's two seeded pages were paged); the controls of setup cards 3 and 4 (render and publish
+only); the removed-target page's narrow menus; the playable-video page at 1920; the hover and focus-box pictures at 768 (measured
+only); the canvas at widths other than 1180 / 768 / 390.
+
+**For the user** (seen at the sweep, none changed):
+1. **The bar's links and Book now, the hero's pill and pricing's pill take the browser's default focus ring**, where every other
+   control of the page draws the template's (navy or cream, 2 px). Section 1 left it for the sweep; the sweep left it for you.
+2. **Pressing a video row leaves the focus on `<body>`** (read with YouTube blocked), by click or by Enter: a keyboard user starts
+   again from the top unless the real embed takes the focus, which the walk could not see.
+3. **The map's *Zoom out* goes under the resting size** (0.8 after 1).
+4. **A calendar row's arrow lands the form with its date box empty** at 1440 and 768: the picked row is not carried over (the arrow is a Book link, section 8).
+5. **The keyboard reach** the sweep wrote into CLAUDE.md's *Accessibility* paragraph is the sections' own decisions where their
+   *For the user* lists say so; keep, or take any back. The media's fan and list take no keyboard.
+6. **`README.md`'s Paperback paragraph** predates its layout 2 (and its `photos.js` lines the 2026-12-16 counts): a README pass of its
+   own, if wanted.
 
 ## Open questions
 
@@ -2964,3 +3121,9 @@ Nothing was decided; three things were left as found.
 - **Session 13, the proofs** (*For the user (session 13)*): nothing decided. Left as found: the video `--check`'s one recorded
   failure; `header.cardLine` on placeholder card 3 with no panel box; the 390 Statement footer 11 px taller under a
   33-character name with no typed small print.
+
+- **The sweep** (*The sweep — the record*, *For the user*): nothing decided beyond the docs' wording. Left as found: the browser's
+  default ring on the bar's links and the three pills; the focus on `<body>` after a video row; *Zoom out* under the resting size; a row
+  arrow landing an empty date box; README's Paperback paragraph. One wording call: CLAUDE.md's *Accessibility* paragraph now lists
+  layout 2's keyboard reach as the sections decided it.
+

@@ -97,6 +97,12 @@ the seam's state handed over whole, and adds group **K**, below, from its own ru
 [`paperback/layout-2.md`](./paperback/layout-2.md), written at the sweep from the *Settled in section N* blocks, since that plan has no
 *inherits* bullets). Its wedges, hard offset shadows, squiggle fields, ring seals and footer wave stay in its plan and in
 `notes/templates.md`.
+Midcentury's layout-2 pass leaned on it a sixteenth time and is the second **layout-2** pass on a Batch 2 template — the same file, twelve
+own-tree blocks on a template whose layout 1 was already fitted — and the first **built on another template's layout-2 keys**: Paperback's
+fields, seams' bundles and seed mechanism, widened to a second template. No block carries a mode (a seat read off the block's bound fill)
+and every seam is straight. It inherits group **F** whole and group **K** (its fourth column, below), and adds group **L**, below, written
+at the sweep from the *Settled in section N* blocks and `notes/templates.md`'s *Midcentury · layout 2* blocks. Its arch, fan, colour bands
+and drawn street map stay in its plan and in `notes/templates.md`.
 The video section's passes (`plans/video.md`, sessions 1 to 9: one restored section fitted at layouts 2 and 4 of
 all five templates) are not a layout pass and leaned on groups A, B and C as they stood; the nine rows they added,
 each met three times or more, are group E.
@@ -451,23 +457,40 @@ Source: [`paperback/layout-2.md`](./paperback/layout-2.md), *Conventions* (*Sett
 *Inherited and used*). Group **F** applies whole, and from **G** (the template's own layout 1), **H**, **I** and **J** the stage pattern,
 `SCHEMES_OF` / `s.onScheme`, the seeded labels, the probe recipe, the walk of the artist's content and the seam's state handed over whole;
 these are the rows the layout-2 pass added, each met by three sections or more. The cells name the sections whose *Settled* text shows the
-row (searched at the sweep), not every section that may have used it.
+row (searched at the sweep), not every section that may have used it. **Midcentury's layout-2 pass** (the fourth column, written at its sweep,
+2026-12-18, from its *Settled in section N* blocks and `notes/templates.md`'s *Midcentury · layout 2* blocks) leaned on eleven of the thirteen.
 
-| Convention | Where | Leaned on in Paperback layout 2 |
+| Convention | Where | Leaned on in Paperback layout 2 | Leaned on in Midcentury layout 2 |
+|---|---|---|---|
+| *A layout-2 tree is its own `<T><Cat>2` on `s.v1 && s.<t>`, dispatched inside the seam's own `if (s.v1)` branch after the state that design computes (page, pick, cue, `sel`); a hookless section at its head* | paperback/layout-2, *Settled in session 0* (call 1); *Settled in sections 3 and 5* | sections 3, 5, 6, 7, 8, 9, 10, 11 | sections 3, 4, 5, 6, 7, 8, 9, 10, 11 (each on the arm Paperback's tree stands on, with its `g`); 1, 2 and 12 hookless at the head |
+| *The frame's copy is seeded per design: a `<CAT>2_<T>` table read by `sectionVm` **and** `fieldSeed`, uncased, not drawn when emptied (G's seeded-label rule at a design)* | paperback/layout-2, *Settled in section 1* (`HERO2_PAPERBACK`, `DEFS_BY_DESIGN`); each section's *Seeds and fields* | sections 1, 5, 6, 7, 8, 9, 10, 11, 12 | sections 1 (`HERO2_MIDCENTURY`), 2 (`BIO2_`, `EYEBROWS_2`), 3, 4, 5, 6, 7, 8 (`CAL2_`), 9 (`MAP2_SEEDS`), 10 (`FORM2_SEEDS`), 11 (`TESTI2_SEEDS`), 12 (`FOOTER2_SEEDS`) |
+| *A repeater may seed, add columns and rest per design (`videoSeed` / `videoCols`, `songSeed`, `tiersSeed` / `tierCols` / `tierShownOf`, `slotsSeed`, `quotesSeed`, `mapCueOf`), each read alike by `sectionVm`, `repeaterRows` and `limits.mjs`* | paperback/layout-2, *Settled in section 4* | sections 4, 5, 7, 8, 9, 11 | sections 4 (Paperback's list read, `seed: 'pb2'` kept), 5, 7, 8, 11, 12 (`footerLinksSeed(themeName, design)`) |
+| *Rows a canvas draws only some of are a head ledger (`drawnRows` → `INLINE_HEAD`, `PHOTO_HEAD`), never `INLINE_OFF`* | paperback/layout-2, *Settled in sections 3 and 4* | sections 3, 4, 6, 7, 9, 11 | sections 3, 4, 6, 7, 9, 11 |
+| *A frame's resting state (the cued track, the shown package, the cued slot, the featured gig, the lit review) acts on the seeded rows alone, on the canvas and live alike* | paperback/layout-2, *Settled in sections 3, 7 and 8* | sections 3, 7, 8, 9, 11 | sections 3, 7, 8, 9, 11 |
+| *A slanted seam is the lower section's, drawn in `vm.seamAbove` (the neighbour's ground through `seatScheme`, off `above` / `aboveArch`), `null` where the grounds match; art continuing across it takes a key of its own (`vm.blobAbove`)* | paperback/layout-2, *Settled in session 0* (call 4); *Settled in section 6* | sections 3, 4, 5, 6, 7, the sweep (real neighbours, video dropped and played, 1920) | none: every seam is straight, and no tree reads `above` / `aboveArch` |
+| *A fitted Bricolage head at layout 2 takes `titleWordEms` × 1.13 and counts the clamp's `…` tracked* | paperback/layout-2, *Settled in section 2* | sections 2, 6, 10, 11, 12 | not its face: League Spartan heads fit by `spartanEms` (`TITLE_SITES.Midcentury[1]`, section 1), a narrow tile's value by its widest word (section 9) |
+| *Copy that shares a row with a fitted heading is bounded to the room the heading leaves, and its cap is measured on that row* | paperback/layout-2, *Settled in sections 3, 5 and 8* | sections 3, 5, 6, 8 | sections 3 (the counter beside the list heading), 8, 9 (caps by arithmetic: group **L**) |
+| *A glyph no loaded face holds (Figtree, Google's Inter subsets) is drawn as a shape, never named in another face* | paperback/layout-2, open question 2; *Settled in sections 1 and 7* | sections 1 (`↗︎`, `●`), 6 (`✕`), 7 (`✦ ★ ↻ ⚡ ✓`), 11 (the star run) | sections 1 (`●`), 5 (`← → ⌕`), 6 (`✕ ▶`), 7 (the arrow, the bolt), 8, 9, 10 (the arrow, the stars), 11, 12: the served Space Mono holds `…`, `›` and `×` |
+| *An ink keyline is an inset box-shadow; a white keyline on a photograph is padding on a white ground, the picture clipped at the inner radius* | paperback/layout-2, *Settled in sections 2, 3 and 7* | sections 1, 2, 3, 7 | sections 1 (the arch's navy keyline as padding), 3 (rules under a pixel as inset shadows in cqw), 10 (the boxes' foot rule) |
+| *Art that points at copy hangs off the copy's box or row and goes with it; art that decorates the band hangs off the stage* | paperback/layout-2, *Settled in sections 2 and 8* | sections 2, 5, 8 | sections 8 (the 768 half-disc off the foot), 11 (the 1440 disc off the stage's edge) |
+| *A live pick is a `pressable` (`role=button`, Enter and Space, `aria-pressed`, the `.hv-focus` ring through `--hvRing`) beside a link, never round it; a pointer-only twin (a pin, a fan card) stays `aria-hidden`* | paperback/layout-2, *Settled in sections 8 and 9* | sections 5 (the shared chips), 6, 7, 8, 9, 11 | sections 4, 5 (the shared chips and pager), 6, 7, 8, 9, 11; 12's links are real `<a>`s on the same ring |
+| *A field whose word stands inside a longer line gets a `findFieldNode` rank (the value alone, the line it starts, or the largest type), proved by `focus-probe --prime`* | paperback/layout-2, *Settled in sections 3, 4 and 8* | sections 3, 4, 8 | sections 3 (`listHeading`, the largest type), 4, 8 |
+
+## L. A layout-2 page built on another template's layout-2 keys (Midcentury, layout 2)
+
+Source: [`midcentury/layout-2.md`](./midcentury/layout-2.md), *Conventions* (*Settled in session 0*, *Settled in sections 1–12*), and
+`notes/templates.md`, *Midcentury · layout 2* (each block's *What the later sections inherit*). Groups **F** and **K** apply (K's fourth
+column); these are the rows this pass added, each met by three sections or more. The cells name the sections whose record shows the row.
+
+| Convention | Where | Leaned on in Midcentury layout 2 |
 |---|---|---|
-| *A layout-2 tree is its own `<T><Cat>2` on `s.v1 && s.<t>`, dispatched inside the seam's own `if (s.v1)` branch after the state that design computes (page, pick, cue, `sel`); a hookless section at its head* | paperback/layout-2, *Settled in session 0* (call 1); *Settled in sections 3 and 5* | sections 3, 5, 6, 7, 8, 9, 10, 11 |
-| *The frame's copy is seeded per design: a `<CAT>2_<T>` table read by `sectionVm` **and** `fieldSeed`, uncased, not drawn when emptied (G's seeded-label rule at a design)* | paperback/layout-2, *Settled in section 1* (`HERO2_PAPERBACK`, `DEFS_BY_DESIGN`); each section's *Seeds and fields* | sections 1, 5, 6, 7, 8, 9, 10, 11, 12 |
-| *A repeater may seed, add columns and rest per design (`videoSeed` / `videoCols`, `songSeed`, `tiersSeed` / `tierCols` / `tierShownOf`, `slotsSeed`, `quotesSeed`, `mapCueOf`), each read alike by `sectionVm`, `repeaterRows` and `limits.mjs`* | paperback/layout-2, *Settled in section 4* | sections 4, 5, 7, 8, 9, 11 |
-| *Rows a canvas draws only some of are a head ledger (`drawnRows` → `INLINE_HEAD`, `PHOTO_HEAD`), never `INLINE_OFF`* | paperback/layout-2, *Settled in sections 3 and 4* | sections 3, 4, 6, 7, 9, 11 |
-| *A frame's resting state (the cued track, the shown package, the cued slot, the featured gig, the lit review) acts on the seeded rows alone, on the canvas and live alike* | paperback/layout-2, *Settled in sections 3, 7 and 8* | sections 3, 7, 8, 9, 11 |
-| *A slanted seam is the lower section's, drawn in `vm.seamAbove` (the neighbour's ground through `seatScheme`, off `above` / `aboveArch`), `null` where the grounds match; art continuing across it takes a key of its own (`vm.blobAbove`)* | paperback/layout-2, *Settled in session 0* (call 4); *Settled in section 6* | sections 3, 4, 5, 6, 7, the sweep (real neighbours, video dropped and played, 1920) |
-| *A fitted Bricolage head at layout 2 takes `titleWordEms` × 1.13 and counts the clamp's `…` tracked* | paperback/layout-2, *Settled in section 2* | sections 2, 6, 10, 11, 12 |
-| *Copy that shares a row with a fitted heading is bounded to the room the heading leaves, and its cap is measured on that row* | paperback/layout-2, *Settled in sections 3, 5 and 8* | sections 3, 5, 6, 8 |
-| *A glyph no loaded face holds (Figtree, Google's Inter subsets) is drawn as a shape, never named in another face* | paperback/layout-2, open question 2; *Settled in sections 1 and 7* | sections 1 (`↗︎`, `●`), 6 (`✕`), 7 (`✦ ★ ↻ ⚡ ✓`), 11 (the star run) |
-| *An ink keyline is an inset box-shadow; a white keyline on a photograph is padding on a white ground, the picture clipped at the inner radius* | paperback/layout-2, *Settled in sections 2, 3 and 7* | sections 1, 2, 3, 7 |
-| *Art that points at copy hangs off the copy's box or row and goes with it; art that decorates the band hangs off the stage* | paperback/layout-2, *Settled in sections 2 and 8* | sections 2, 5, 8 |
-| *A live pick is a `pressable` (`role=button`, Enter and Space, `aria-pressed`, the `.hv-focus` ring through `--hvRing`) beside a link, never round it; a pointer-only twin (a pin, a fan card) stays `aria-hidden`* | paperback/layout-2, *Settled in sections 8 and 9* | sections 5 (the shared chips), 6, 7, 8, 9, 11 |
-| *A field whose word stands inside a longer line gets a `findFieldNode` rank (the value alone, the line it starts, or the largest type), proved by `focus-probe --prime`* | paperback/layout-2, *Settled in sections 3, 4 and 8* | sections 3, 4, 8 |
+| *A section built on another template's layout-2 keys widens them, never copies: the seam's arm names both templates, the field's `in` and `chars` gain a row, the seed is a table by template (`<CAT>2_SEEDS`) read by `sectionVm` **and** `fieldSeed`, and the ledger rows are re-written under the new template. Grep both spellings of the old gate (`=== 'Paperback' && design === 1`, `d === 1 && T.name === 'Paperback'`) in `data.js`, `EditPanel`, `inlineSlots` and `limits.mjs` before building* | midcentury/layout-2, *Settled in sections 3, 8, 9, 10, 11 and 12* | sections 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
+| *Sum a block's heights both ways per width (whole-pixel line boxes against the stated percentages) before placing type: the import mixes the two between widths and between blocks* | midcentury/layout-2, *Settled in sections 3, 4 and 6* | sections 3, 4, 6 |
+| *After the boxes agree, scan the ink against the 1× export: Blink seats League Spartan and small Space Mono a pixel or two off Figma at some sizes, corrected by a `top` on the ink that moves no box* | midcentury/layout-2, *Settled in sections 5, 6, 7 and 8* | sections 3, 5, 6, 7, 8 |
+| *An import's text box is a fixed width, not the string: narrower than its string it reads as a cut title, wider it leaves a hugging box narrow. Check the string's set width against the column before copying either* | midcentury/layout-2, *Settled in sections 4, 5 and 7* | sections 4, 5, 7 |
+| *A row two fields share has no cap the probe can read: bound the row, cap by arithmetic in the monospaced face, then measure at the cap and one past it with both fields at once, and say so in the record* | midcentury/layout-2, *Settled in sections 3, 8 and 9* | sections 3, 8, 9 |
+| *A pressable that unmounts by its own act hands the focus on (to its opener, or to what replaces it), from the handler, with no effect; walk Enter and Space on every pressable and read `document.activeElement` and `scrollY` after each* | midcentury/layout-2, *Settled in sections 6, 9, 10 and 11* | sections 6, 9, 10, 11 |
+| *`--hvRing` is set per ground, on the root or on the control standing on a nested card: the band's ink on a dark band (cream on navy), navy on a light one* | midcentury/layout-2, *Settled in sections 4, 9 and 12* | sections 4, 6, 9, 10, 12 |
 
 ## What is deliberately not here
 

@@ -7967,7 +7967,9 @@ const specAt = (spec, themeName, design) => {
   // TT2020 sets wide, so expect every cap to come in under Pop's; session 12 measures them, `--themes=8`).
   // Midcentury reads HEADLINER's row, then Grunge's, then Pop's (plans/midcentury/layout-1.md, *Settled in session 0*): a bold,
   // wide display (League Spartan) in square frames is Headliner's case. Every cap it reaches this way is provisional until its
-  // section measures it (`limits.mjs <cat> --themes=9 --designs=0`).
+  // section measures it (`limits.mjs <cat> --themes=9 --designs=0`). After its layout-2 pass eight specs still reach the chain
+  // (counted at that pass's session 13, 2026-12-18; 22 after layout 1), none on a seat its layouts 1 or 2 draw: `header.cardLine`,
+  // `media.cta`, `testimonials.rating`, `form.sub`, `footer.moreLabel` and the footer's, pricing's and form's seal rows.
   return specAt(spec[themeName] ?? spec['*'] ?? (themeName === 'Lattice' || themeName === 'Paperback' || themeName === 'Backline' ? spec.Pop
     : themeName === 'Headliner' ? (spec.Grunge ?? spec.Pop)
       : themeName === 'Midcentury' ? (spec.Headliner ?? spec.Grunge ?? spec.Pop) : undefined), themeName, design)

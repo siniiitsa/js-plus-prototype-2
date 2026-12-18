@@ -334,7 +334,7 @@ list the Book pill takes the seat. `HeadlinerFooter` restates the block rather t
 
 ## Midcentury · layout 1 (2026-12-14; `plans/midcentury/layout-1.md`, *Settled in section 11*)
 
-The footer has one design, so this is every Midcentury page (cards 2–4 too). **`MidcenturyFooter`**, an own tree at `Footer`'s head (hookless
+This was the footer's one design, so every Midcentury page (cards 2–4 too); since layout 2's pass it is the first of two, *Guest list*, on setup cards 1, 3 and 4, and card 2 gives *Statement* (`MidcenturyFooter2`, *Midcentury · layout 2 · Statement*, below). **`MidcenturyFooter`**, an own tree at `Footer`'s head (hookless
 there; the block holds the guest list's state). The seven guest-list and Social fields are Backline's, their `in` widened to
 `{ Backline: [0], Headliner: [0], Midcentury: [0], '*': [] }`, the vm keys the same four (`footerHeads`, `footerSocials`, `footerGuest`,
 `footMailto`) plus **`footerRegion`** (`{ label, rows }`). Backline's rules hold: a head only over a column with rows, a Social name with no

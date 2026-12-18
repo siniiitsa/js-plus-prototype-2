@@ -562,7 +562,7 @@ submit and the sent state are the seam's; the block owns no hook and there is no
 - **Caps** (2026-12-14, `limits.mjs form --themes=9 --designs=0`, then `--check` and `--seeds`: 0 failing, 0 over): `heading` **36** (the seed, a floor: 32 measured at 1440, where a fourth line sets;
   61 / 46 narrow), `fields.label` 36, `fields.placeholder` 30 (the 390 box clips), `typeLabel` / `messageLabel` 36, `message` 30 (one line at 390), `button` **26** (the probe read 31 by the page's
   edge; walked by hand, a 26-letter label ends 3 px inside the 390 cell's content edge with its arrow), `promises[]` 31 (9 rows; 16 measured, open), `types` **6** chips (a third row at 390 past it) of the
-  shared 15, identity `title` 26 and `kicker` 30 (`IDENTITY_CHARS.form`). Layouts 2–4 resolve as they did before the Midcentury rows (Headliner's, or the `'*'` row's where a spec has one).
+  shared 15, identity `title` 26 and `kicker` 30 (`IDENTITY_CHARS.form`). Layouts 2–4 resolve as they did before the Midcentury rows (Headliner's, or the `'*'` row's where a spec has one); layout 2's have since been measured on its own tree (*Midcentury · layout 2*).
 - **`FIELDS.form.image`'s hint** gained a Midcentury line. No ledger row.
 
 ## Midcentury · layout 2 (plans/midcentury/layout-2.md, section 10, 2026-12-18)
