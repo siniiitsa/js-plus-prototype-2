@@ -55,7 +55,7 @@ The hand-written code is `src/builder/` (`EncoreBuilder.jsx`, `EncoreSection.jsx
 shadcn.
 
 `photos.js` is the only module that imports the files in `src/builder/photos/`. Keep those
-imports out of `data.js` — it is documented as pure, import-free data, and the assets are ~9.9 MB (127 files).
+imports out of `data.js` — it is documented as pure, import-free data, and the assets are ~10.4 MB (133 files).
 
 ## The one architectural rule
 
@@ -181,7 +181,7 @@ mutated through a single `patch()` helper.
   where the links are drawn). Layouts 1 and 4: mark and name, every section link, Book Now, on the classic five's capsule (Retro none).
   Layouts 2 and 3: a Music / Gigs / About capsule, the name centred, Listen (`cta2`), Book Now. The newer five draw the same shapes in their
   own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, of which only Paperback's and Midcentury's layout 2 have been fitted: each bar is its frame's, the wordmark and every section link, `PaperbackBar2` and `MidcenturyBar2`). **Tablet and phone are untouched: burger and
-  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Paperback's and Midcentury's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
+  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Paperback's, Midcentury's and Headliner's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
   lists now exist**: `vm.barLinks` (the desktop bar, follows the resolved `navMode`) and `vm.navLinks` (the burger menus,
   follow only a **stored** `navMode`, else every section). Each fit is arithmetic in `data.js` (`classicNavFit`, `centredNavFit`,
   `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer five's `*NavFit` for layout 1, `paperback2NavFit` and `midcentury2NavFit` for their layout 2), carried as `vm.navBar`; the burger takes
@@ -531,7 +531,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   row, `page` being the header's design, so layout 3's page stands it on 2 (taupe) where layouts
   1 and 2 keep row 0's 3; a caller that passes no `page` — the layout picker's thumbnail, the
   harness without `&page=` — sees row 0's ink, and `digest.mjs` renders the footer once more at
-  `page=2`. **A footer with two designs (Paperback's, Midcentury's) is seated by its own design instead** (`seatScheme`; Midcentury layout 2's session 0): Midcentury's *Statement* is navy and its *Guest list* cream on any page, and Paperback's rows agree, so nothing of its moved. `sectionVm` spreads that
+  `page=2`. **A footer with two designs (Paperback's, Midcentury's, Headliner's) is seated by its own design instead** (`seatScheme`; Midcentury layout 2's session 0): Midcentury's *Statement* is navy and its *Guest list* cream on any page, and Paperback's rows agree, so nothing of its moved. `sectionVm` spreads that
   scheme over the theme at its head, so every `T.palette` / `T.sem` / `T.tags` read below it,
   and every key derived from them, is the section's own ground's. The root needs no flag for it;
   only a theme carrying `schemes` moves. **An entry can be a `[desktop, tablet, mobile]` triple**
@@ -757,11 +757,11 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `tierRest`, Backline's two keys), the gallery's current tile is ringed, and the first sample gig is sold out. **Faces:** display and labels **Anton** (already loaded for Retro, no `faceK`),
   UI and body **Inter Tight** (`family=Inter+Tight:wght@400;500;600` in `index.html` and `preview.html`; `published.html` loads
   none), and the serif **`Fraunces Headliner`**, a CSS alias in `index.css` pinning the file Google serves for `Fraunces` at
-  **Light 300, SOFT 0, WONK 1** (opsz live), with **no `Fraunces` entry added to any `<link>`** so Retro's Fraunces Black (900, SOFT 100)
+  **Light 300, SOFT 0, WONK 1** (opsz live; Regular 400 and Light Italic 300 beside it for layout 2's frames, the same family and instance), with **no `Fraunces` entry added to any `<link>`** so Retro's Fraunces Black (900, SOFT 100)
   is untouched (`vm.serif = T.serif ?? T.body`); casing `'title'`. **It carries `schemes`** (`THEMES[7]`: Scheme 1 sand `#EEE3D1`
   as its palette, Schemes 2–7 beside it: cream `#F8F2E7`, maroon `#760000`, amber `#F8A351`, orange `#F85E34`, teal `#3B758B` and
-  `#1E1E1E`; only seven are defined, so a nested node that needs another ground names a literal), `SCHEMES_OF.Headliner` rows 0–3
-  identical (the placeholders copy row 0): the header, media and video stand on 3 (maroon), the bio, repertoire and form on 2 (cream),
+  `#1E1E1E`; only seven are defined, so a nested node that needs another ground names a literal), `SCHEMES_OF.Headliner` rows 0, 2 and 3
+  identical (the placeholders copy row 0; row 1 is its layout-2 frames' seats since that pass's session 0, 2026-12-18, `plans/headliner/layout-2.md`; no section fitted yet): the header, media and video stand on 3 (maroon), the bio, repertoire and form on 2 (cream),
   the gallery and pricing on the theme's own 1 (sand), the calendar on 4 (amber), the testimonials on 5 (orange), the map on 6 (teal)
   and the footer on 7 (`#1E1E1E`), and nested nodes read `s.onScheme[n]`. **The page's own ground is sand** (`pageGround`, equal to
   `palette[0]`). Its Scheme 1 adds a `sem` key and a vm key, **`text1`** (`s.text1`, plumbed beside `text3`: maroon and ink set it amber
@@ -1045,7 +1045,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Layout folding.** Every category offers exactly as many layout choices as it has distinct designs
   (user call, 2026-11-16, a QA ticket: four named layouts per section, Retro's header six). Bio, media,
   pricing and repertoire were the last to offer more (6 / 7 / 8 / 7 rows for four designs) and were cut to
-  `n: 4`, joining the header and footer (always level; Paperback's footer has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`; Midcentury's has the same two since its layout 2's session 0, 2026-12-16, the second drawn by `MidcenturyFooter2` since its section 12, 2026-12-18), `gallery` and `map` (the layout-4 pass),
+  `n: 4`, joining the header and footer (always level; Paperback's footer has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`; Midcentury's has the same two since its layout 2's session 0, 2026-12-16, the second drawn by `MidcenturyFooter2` since its section 12, 2026-12-18; Headliner's has them since its layout 2's session 0, 2026-12-18, the second the shared tree in its tokens, a placeholder, until `plans/headliner/layout-2.md` section 12), `gallery` and `map` (the layout-4 pass),
   `testimonials` (2026-11-11), `video` (level with holes, below) and `calendar` since 2026-11-13: its
   layout 3 was removed (user call; every template), so the picker offers layouts 1, 2 and 4
   (`layoutChoices`) and the layout-5 duplicate went with it (`n: 4`). **Every picker row is named**, in the

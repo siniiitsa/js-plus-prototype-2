@@ -114,6 +114,8 @@ import headlinerShot5 from './photos/headliner-shot-5.jpg'
 import headlinerShot6 from './photos/headliner-shot-6.jpg'
 import headlinerShot7 from './photos/headliner-shot-7.jpg'
 import headlinerViewer from './photos/headliner-viewer.jpg'
+import headliner2Mirror from './photos/headliner2-mirror.jpg'
+import headliner2Guitar from './photos/headliner2-guitar.jpg'
 import backlineHero from './photos/backline-hero.jpg'
 import backlineAvatar from './photos/backline-avatar.jpg'
 import backlineFormAvatar from './photos/backline-form-avatar.jpg'
@@ -606,7 +608,19 @@ const SEEDS = {
     } },
   },
   // The header's avatar card is its own picture, the form's layout-2 stage the hero.
-  Headliner: { photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART } },
+  // Layout 2 (plans/headliner/layout-2.md, call 5, user call, 2026-12-18: reuse a file where it is the same photograph and large enough,
+  // add the rest) re-seats the shoot. The frames' nineteen slots at 1440 are nine photographs, eight of them in layout 1's set, but several
+  // only as 146-176 px thumbnails. Six files join them in `photos/`, 525 KB raw: `headliner2-mirror` (650 x 804) and `-guitar`
+  // (688 x 628), seeded here; `-video` (879 x 633, section 4), `-stage` (765 x 606, the gallery's large photo, section 6), and `-portrait`
+  // (430 x 259) and `-dressing` (318 x 259), the form's pair (section 10), imported by the session that seeds them.
+  // The mirror is layout 3's copy of the same picture (208:17437), larger than this frame's own fill. No node holds the guitar photograph
+  // whole and wide: every bio fill has the mask's slanted corner baked in, so the file is the 768 frame's fill (208:18914) with that
+  // corner filled from the uncut copies (208:17440 and the video's thumbnail), laid over it to the pixel, less a 28 px strip.
+  // The form's card avatar is the street, the hero's own file.
+  Headliner: {
+    photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART },
+    layouts: { 1: { header: headliner2Mirror, bio: headliner2Guitar, form: headlinerHero } },
+  },
   // The header's avatar card is the polaroid's own picture, the form's layout-2 stage the hero.
   Backline: { photos: BACKLINE_PHOTOS, avatar: backlineAvatar, photo: backlineHero, rowArt: { media: BACKLINE_TRACK_ART } },
   // The header's avatar is its own picture (the frame's 132 px disc), the form's layout-2 stage the hero.

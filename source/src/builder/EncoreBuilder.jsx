@@ -346,6 +346,8 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
+// …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): empty until a section's session draws its `Headliner<Cat>2`.
+const HL2_STAGES = new Set([])
 // The layout-2 form's left photograph, seeded (section 10): `midcentury-bio.jpg`, 445 x 558, in the frame's 431.36 x 260 box, the
 // `object-position` that keeps the head and shoulders the frame's fill shows (208:23705).
 const MC2_FORM_FOCUS = '50% 13%'
@@ -751,6 +753,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's layout-2 sections (208:22858 · 208:3419 · 208:6449; plans/midcentury/layout-2.md) are stages of their own (`Midcentury<Cat>2`),
   // layout 1's shape: the root is the stage and pads the surplus itself, so the wrapper pads nothing. A section joins `MC2_STAGES` in its session.
   if (d === 1 && T.name === 'Midcentury' && MC2_STAGES.has(cat)) vm.pad = '0px'
+  // Headliner's layout-2 sections (208:11468 · 208:18858 · 208:23840; plans/headliner/layout-2.md) are stages of their own (`Headliner<Cat>2`),
+  // layout 1's shape: the root is the size container and does not pad the surplus itself, so the wrapper does, as layout 1's arm above. A section joins
+  // `HL2_STAGES` in its session.
+  if (d === 1 && T.name === 'Headliner' && HL2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import

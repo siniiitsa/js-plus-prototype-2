@@ -1362,11 +1362,17 @@ export const SCHEMES_OF = {
   // gallery and the pricing stand on Scheme 1 (the theme's own, sand, so no entry), the bio, the
   // repertoire and the form on 2 (cream), the header, the media and the video (which has no frame
   // and stands beside the media) on 3 (maroon), the calendar on 4 (amber), the testimonials on 5
-  // (orange), the map on 6 (teal) and the footer on 7 (ink). Layouts 2–4 have no frames yet and are
-  // placeholders, so they take row 0's seats, as Lattice's and Paperback's do.
+  // (orange), the map on 6 (teal) and the footer on 7 (ink). Layouts 3 and 4 are placeholders, so
+  // rows 2 and 3 take row 0's seats, as Lattice's do.
+  // Layout 2 (208:11468 · 208:18858 · 208:23840, plans/headliner/layout-2.md, session 0) carries no mode on any block, so each seat is
+  // the block's own fill, read by hex (several bind another name: `sem/inactive/bg` for the amber, `Icon/Default/Default` for the ink), the
+  // same at all three widths: the header, the gallery, the map and the testimonials amber (4), the bio cream (2), the media, the
+  // repertoire, the calendar and the footer ink (7), the video maroon (3), pricing and the form orange (5). The video keeps the seat it
+  // had, so a video on a layout-1 page, which folds onto design 1 (`videoDesign`) and reads this row, does not move. The footer's 7 is
+  // read off its own design (`seatScheme`: a footer with two), and both of Headliner's are ink.
   Headliner: {
     0: { header: 3, media: 3, video: 3, bio: 2, repertoire: 2, form: 2, calendar: 4, testimonials: 5, map: 6, footer: 7 },
-    1: { header: 3, media: 3, video: 3, bio: 2, repertoire: 2, form: 2, calendar: 4, testimonials: 5, map: 6, footer: 7 },
+    1: { header: 4, bio: 2, media: 7, video: 3, repertoire: 7, gallery: 4, pricing: 5, calendar: 7, map: 4, form: 5, testimonials: 4, footer: 7 },
     2: { header: 3, media: 3, video: 3, bio: 2, repertoire: 2, form: 2, calendar: 4, testimonials: 5, map: 6, footer: 7 },
     3: { header: 3, media: 3, video: 3, bio: 2, repertoire: 2, form: 2, calendar: 4, testimonials: 5, map: 6, footer: 7 },
   },
@@ -1522,9 +1528,10 @@ export const minimalNav = (navSections) =>
 // (`vm.navLinks`). A stored value always wins.
 // Paperback's layout 2 is the exception: its frame's bar is one link a section (plans/paperback/layout-2.md, section call 1, user call,
 // 2026-12-14), so *Follow my sections* is its default there, and Minimal stays pickable. Midcentury's layout 2 is the second
-// (plans/midcentury/layout-2.md, call 4, user call, 2026-12-16): the frame's bar prints section links, one a section.
+// (plans/midcentury/layout-2.md, call 4, user call, 2026-12-16): the frame's bar prints section links, one a section. Headliner's is the
+// third (plans/headliner/layout-2.md, call 4, user call, 2026-12-18), on the same grounds.
 export const navModeDefault = (themeName, d) => (
-  (themeName === 'Paperback' || themeName === 'Midcentury') && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
+  (themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner') && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
 
 // Bebas Neue's advance widths in em, capitals only — Lime's label face, which
 // sets every nav label in caps — read off the loaded face with canvas
@@ -3144,8 +3151,10 @@ export const setupHeaderCount = (themeName) => Math.min(SETUP_HEADERS, headerVar
 // the layout-2 footer. The picker offers the designs themselves, 0 and 1, which the row maps to themselves.
 // Midcentury's layout-2 page draws a second too (plans/midcentury/layout-2.md, call 3, user call, 2026-12-16), under the same two names:
 // its layout 1 is the cream three-column footer with the guest list, its layout 2 the navy statement (MidcenturyFooter2, section 12).
-const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0], Midcentury: [0, 1, 0, 0] }
-const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'], Midcentury: ['Guest list', 'Statement'] }
+// Headliner's is the third (plans/headliner/layout-2.md, call 3, user call, 2026-12-18), under the same names: both its footers are ink,
+// layout 1's with the link columns and the guest list, layout 2's the statement beside one column of links (section 12).
+const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0], Midcentury: [0, 1, 0, 0], Headliner: [0, 1, 0, 0] }
+const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'], Midcentury: ['Guest list', 'Statement'], Headliner: ['Guest list', 'Statement'] }
 
 // How many layout choices a category offers under a given theme.
 export const layoutCount = (catId, themeName) =>
@@ -7003,7 +7012,9 @@ export const FIELDS = {
       // Paperback's design 1 measured 2026-12-16 (section 12): 25, a one-line label in a column held to half the row, so every row holds it at once (28 / 44 / 25).
       // Midcentury's design 1 (layout 2's footer, plans/midcentury/layout-2.md, call 3) measured 2026-12-18 (section 12; limits.mjs footer --themes=9 --designs=1):
       // the label 20, and below its `cta` 41, its `copyright` 39 and the identity title's 33.
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19], Backline: [17], Midcentury: [16, 20] } },
+      // Headliner's design 1 (layout 2's footer, plans/headliner/layout-2.md, call 3) carries design 0's 19 until its section 12 measures it; so do its `cta` 41,
+      // its `copyright` 39 and the identity title's 31, below.
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19, 19], Backline: [17], Midcentury: [16, 20] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
@@ -7073,7 +7084,7 @@ export const FIELDS = {
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     // Paperback's design 1 (layout 2's footer) carries design 0's 36 until its section measures it.
     // Paperback's design 1 measured 2026-12-16 (section 12): 55, the pill one line up to its column's width at 390 (67 / 108 / 55), as the testimonials' 61.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41], Backline: [31], Midcentury: [25, 41], '*': [16] },
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41, 41], Backline: [31], Midcentury: [25, 41], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
         Backline: FOOTER_CTA_FALLBACK_HINT,
@@ -7093,7 +7104,7 @@ export const FIELDS = {
       // Lattice's measured: 25 at 390, a one-line copyright beside the credit (75 at 768, 157 at 1440).
       // Paperback's design 1 (layout 2's footer) carries design 0's 34 until its section measures it.
       // Paperback's design 1 measured 2026-12-16 (section 12): 57, one line beside the credit at 390 (221 / 110 / 57).
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39], Backline: [36], Midcentury: [40, 39] } },
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39, 39], Backline: [36], Midcentury: [40, 39] } },
   ],
 }
 
@@ -7867,7 +7878,8 @@ export const IDENTITY_CHARS = {
     // 37, the wordmark beside its rule and the seal, two lines at 390 (83 / 84 / 37), design 0's own number again.
     title: { Retro: [24], Lime: [46], Grunge: [54], Editorial: [39], Pop: [10], Lattice: [39], Paperback: [37, 37],
       // Headliner's layout 1 measured 2026-11-24 (limits.mjs footer --themes=7 --designs=0, `who.title`): the name beside the monogram holds 31 (48 / 66 / 31).
-      Headliner: [31],
+      // Its design 1 (layout 2's footer) carries the 31 until section 12.
+      Headliner: [31, 31],
       // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0, `who.title`): the name in the left column holds 30 at 1440 in two lines (72 at 768, 39 at 390).
       Backline: [30],
       // Midcentury's layout 1 (2026-12-14, section 11) sets the name one word a line (user call), so a word is a line and the probe's line rule

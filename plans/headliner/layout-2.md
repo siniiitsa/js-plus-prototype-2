@@ -1,0 +1,485 @@
+# Headliner layout 2 — section-by-section plan
+
+This is the working checklist for fitting **layout 2 of the Headliner template** to its own Figma frames, from the file
+*JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Layout 2 · Headliner Structured · Desktop / Tablet / Mobile —
+Claude Design 26 Nov"**. It runs one unit per session, clearing context between units; git and this file are the memory.
+Written 2026-12-18 from a planning read: pictures of every block but a few narrow ones seen only in the whole-master render (too small to read type on), `use_figma` walks of
+all 12 / 14 / 14 blocks (fills and bound variables, modes, padding, effects, rotations, radii, dashes, images, every
+text with its size), and the field reach and seeds of `data.js` run in node. Session 0 (2026-12-18) rendered
+today's placeholder at `theme=7&arch=1` and laid the foundation (*Settled in session 0*); no section is drawn yet.
+
+**The links the pass was opened with are layout 1's frames** (`208:45085` · `208:48476` · `208:38608`, "Layout 1 ·
+Headliner Structured"). Layout 1 was fitted from the older `1:4478` · `1:15259` · `1:16314` and closed 2026-11-24, QA
+2026-12-01; the linked frames are a later copy that differs in places (open question 7) and is out of this pass.
+Layout 2's masters were found by name on the same page. The file also holds Headliner's layouts 3 and 4 and a "Layout A ·
+Marquee"; none is in this pass.
+
+**This is the third layout-2 pass on a Batch 2 template.** The page is the same twelve sections in the same order with
+nearly the same words as [`../paperback/layout-2.md`](../paperback/layout-2.md) (closed 2026-12-16) and
+[`../midcentury/layout-2.md`](../midcentury/layout-2.md) (closed 2026-12-18). So the fields, seed mechanisms, live
+controls and ledgers exist; the pass widens them and draws the look. **Midcentury's section is the nearest precedent for
+every section.** This file states what differs.
+
+**Read first, every session:** [`CLAUDE.md`](../../CLAUDE.md), then this file, then
+- [`../midcentury/layout-2.md`](../midcentury/layout-2.md): *Per-session procedure*, *Settled in session 0*, the
+  section's own *Settled in section N* and *For the user*, and its line under *Open calls*.
+- [`layout-1.md`](./layout-1.md): *Headliner's visual language*, the section's *Settled* bullet, *Open calls*; and
+  [`qa-fixes.md`](./qa-fixes.md) for any key a section reuses.
+- [`../CONVENTIONS.md`](../CONVENTIONS.md), groups **A, B, F, G, H, K, L**.
+- `notes/templates.md` (*Headliner*; *Midcentury · layout 2*) and the section's `notes/<section>.md`. The header session
+  also reads `plans/sticky-nav.md`, `header-nav.md` and `header-fit.md`; the video session `notes/video.md`.
+
+Then the memory notes `figma-frame-reading`, `verifying-the-published-tab`, `browser-tool-choice`, `load-figma-fonts`,
+`digest-two-servers`, `limits-own-seat-only`, `ask-question-option-cap`, `fetch-before-ticket-work` and
+`handoff-prompt-on-finishing`.
+
+Branch: **`headliner-layout-2`**, from `origin/main` (`5b4b7ff` at planning; fetch first). Commit or push only when the
+user asks.
+
+## What the pass must deliver
+
+1. **Every layout-2 section looks as close to its frame as reasonably possible** under Headliner, at 1440 (× 0.82 onto
+   the 1180 canvas), 768 and 390.
+2. **Every section works in the published tab**: every control its layout-2 seam owns, the menu, the pinned bar and the
+   keyboard rings.
+3. **Setup card 2 is a fitted Headliner page.** Cards 3 and 4 stay placeholders; card 1 and the template card do not move.
+4. **Nothing else moves.** Themes 0–6, 8 and 9 digest to zero rows, Paperback's and Midcentury's `arch=1` included, and
+   so does Headliner at `arch=0`, `2` and `3`. **Two named exceptions**, both folds onto design 1: the header at `arch=5`
+   (moves in session 0) and Headliner's own video at `arch=0` (moves in section 4, under its call). **The digest cannot see a cap**, and `specAt` sends Midcentury to
+   Headliner's row for some specs: a session that edits a cap also diffs `fieldCap` / `colCaps` for the other templates.
+
+## The Figma source
+
+| Canvas | Master | Size | Blocks under |
+|---|---|---|---|
+| Desktop | `208:11468` | 1440 × 10074.5 | `208:11469` |
+| Tablet | `208:18858` | 768 × 11508 | `208:18859` |
+| Mobile | `208:23840` | 390 × 10600.8 | `208:23841` |
+
+- Desktop: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-11468&m=dev>
+- Tablet: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-18858&m=dev>
+- Mobile: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-23840&m=dev>
+
+**Masters' modes**: `2 · Scheme = Scheme 8`, `0 · Device` per width, `1 · Primitives = Headliner`, and the strays
+`JP Typography = Retro` and `Color = SDS Light`. **No block carries a mode**, so a seat is the block's own fill. Read
+every size, face and colour off the node, never off a text style.
+
+**Nested modes**: `Scheme 4` on the media's player bar (`208:11599`, `208:18978`, `208:23954`); `Device = Mobile` or
+`Tablet` inside the desktop pricing (`208:11958`, `11960`, `11964` · `11985`), map (`208:12122`) and form (`208:12284`).
+The Device ones are suspected leaks: each section decides from the picture.
+
+Structure: **the media is one block at 1440 and three at 768 and 390** (head, fan + bar, list). **The desktop calendar is
+a wrapper** (`208:12024`, no fill) round the real band **`208:12027`**: measure that one. `get_metadata` on a whole master
+overflows; go per block. The Figma tools need `create_session` first.
+
+## The sections
+
+Session 0, twelve sections in page order, session 13 (proofs), the sweep. The page order is `PAGE_ORDERS[1]`, so card 2
+needs no reorder. Compositions are the planning read, **to be re-measured**.
+
+| # | Cat | Desktop · size | Tablet · size | Mobile · size | Composition | Status |
+|---|---|---|---|---|---|---|
+| 0 | *foundation* | — | — | — | Seats, gate, footer row, nav default, copy map, faces, art, photographs, before pictures | **done 2026-12-18** (uncommitted on `headliner-layout-2`) |
+| 1 | `header` | `208:11470` · 1440 × 900 | `208:18860` · 768 × 1024 | `208:23842` · 390 × 856.8 | **Amber.** Bar: `KAI MERCER` (no red square), five links centred, black `Book now ↗`; 768 three links and Book now; 390 the name and an outlined `Menu`, no Book now. `● Available for bookings — Manchester, UK` (maroon), **`KAI / MERCER` at 236 / 170 / 98** (black), a black block arrow (none seen at 768 or 390), the Fraunces line, black `Enquire about a date ↗`. **The photograph turned 2°** in an 8 px black border. A **black strip** at the foot, two cells: `01` The face of the act, `02` Manchester, UK | |
+| 2 | `bio` | `208:11525` · 1440 × 856 | `208:18908` · 768 × 1229 | `208:23884` · 390 × 918 | **Cream.** `Three kinds of night` (orange), **`ONE DJ.`** (120 / 103 / 84), three rows between black rules: an orange `01` `02` `03` (72 / 62 / 50), a title, a line. Right, a photograph **cut to a slanted left edge** (a mask, 538 × 664). Narrow: the photograph on top | |
+| 3 | `media` | `208:11563` · 1440 × 867.5 | `208:18946` · 172.3; `208:18952` · 714.7; `208:18991` · 860 | `208:23922` · 127.1; `208:23928` · 636.4; `208:23967` · 700 | **Ink.** `Top tracks`, **`FIVE WORTH YOUR EAR`** (amber; 83 / 60 / 41), an orange block arrow, a **fan of three square photographs in black on orange** (image in `MULTIPLY` over orange; the outer two ±7°), an orange square play; an **amber player bar** with a black border. Right: an orange arrow + `● Popular`, `TOP TRACKS`, the sand eye, `5 featured / 5 max`, five ruled rows (a big numeral, title, release, time, a square play; row 01 orange, the other numerals dimmed) | |
+| 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | |
+| 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | |
+| 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | |
+| 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | |
+| 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | |
+| 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | |
+| 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | |
+| 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | |
+| 12 | `footer` | `208:12362` · 1440 × 503 | `208:19734` · 768 × 781 | `208:24638` · 390 × 699.7 | **Ink.** `KAI MERCER` and a sand rule, the sand eye, the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (70 / 61 / 44), a vertical rule, eight links in two columns, an orange `Book now ↗`, a rule, the small print. Narrow: stacked, the vertical rule a horizontal one | |
+| 13 | — | | | | **The proofs**, whole page | |
+| — | — | | | | **The sweep** | |
+
+**Grounds in order**: amber · cream · ink · maroon · ink · amber · orange · ink · amber · orange · amber · ink. Every seam
+is straight, so nothing reads `above` or `aboveArch`. With the published page's unplayable video dropped, **the media meets
+the repertoire, both ink**.
+
+**Insets**: text stands 49 in at 1440 (the header 44, the calendar 116), 26 at 768, 24 at 390. Some narrow blocks carry
+import-scaled numbers (768: 23.9, 25.5, 22.7, 24.4; 390: 23, 22.3), so measure each block's own. **Five tablet blocks are
+exactly 860 tall** (the media list, repertoire, pricing, map, form): follow Midcentury's answer unless the picture disagrees.
+
+## The tokens read at planning time
+
+**Seats.** Every ground is an existing scheme of `THEMES[7]` **by hex**; several nodes bind another name (`sem/inactive/bg`,
+`Icon/Default/Default`). Predicted row, session 0 writes it:
+
+`SCHEMES_OF.Headliner[1] = { header: 4, bio: 2, media: 7, video: 3, repertoire: 7, gallery: 4, pricing: 5, calendar: 7,
+map: 4, form: 5, testimonials: 4, footer: 7 }`
+
+Only `bio: 2`, `video: 3` and `footer: 7` match today's row. The video's seat does not change, so a video on a layout-1
+page (which folds onto design 1) is not recoloured by session 0.
+
+**A seat does not give every ink.** Checked against `THEMES[7].schemes`:
+- Sand type on ink, maroon and black is `#EEE3D1`. The `tx` of Schemes 3 and 7 is `#F8F2E7`. Read `s.onScheme[1].bg`.
+- The bio's eyebrow and numerals are orange (`sem/text/3`). Scheme 2's `text3` here is maroon. Read `s.ac`.
+- The media's amber heading is Scheme 7's `text1` and its orange label Scheme 7's `text3`: both hold.
+- The maroon lines on amber (availability, `MTV`, the map's status) are no `text` key of Scheme 4 here: its `tags[0]`.
+- **The cards' black is `#020202`**, not a ground of any scheme (it is the `tx` of Schemes 4 and 5): one named literal.
+- Neutrals: `#5A5348` (placeholders, on cream), `#474747` (the lit chip), `#3D3D3D` (the video's track).
+
+**Faces**
+- **Anton Regular** sets heads, labels, buttons and small type; capitals are a transform, seeds stay mixed case.
+  `antonEms` exists; a head's fit needs a measured per-site factor.
+- **Inter Tight Regular** sets body, and the glyphs `↗︎ ▶︎ ★ ✔︎ ⚡︎ ⌕ + – →` (read the video's `⛶` and the byline's `✔︎` off
+  their own runs). Anton sets `● → ← ↓ › ✕ ↻ … ® “`. Check both
+  served files; **draw what they lack**.
+- **Fraunces Regular** (the hero line, 18 / 15 / 13) and **Fraunces Light Italic** (the pricing and testimonials quotes).
+  `index.css` holds `Fraunces Headliner` at **Light 300 upright only**, so without new files Blink fakes the slant and
+  the Regular draws Light. Decision 6.
+
+**Look**: square corners; black borders of 8 (hero), 4 (video, gallery, map) and 2 px (bar, cards, boxes); no shadow or
+blur. **Rotations**: the hero photograph 2, the plan card 1, its tag −3, the fan ±7, the map's route −62 and pins 45.
+**Blend**: `MULTIPLY` on the fan alone. **Radius 999**: the idle chips, pricing's pills, the map's circles. **Dashes**:
+`[4, 2]` and `[6, 3]`.
+
+**Smallest type**: 8 px in the desktop media and the 390 footer, 9 px in several blocks. Taken as drawn (both earlier
+passes), listed *For the user*.
+
+**Existing art** (`headlinerArt.jsx`): `HeadlinerBlockArrow`, `HeadlinerArrow`, `HeadlinerEye`, `HeadlinerPlay`. Check
+each drawing against these frames: the eye here is an outline with a solid pupil.
+
+**Photographs**: at 1440 nineteen, plus one raster in the map (611 × 545): hero 505 × 609; bio 538 × 664; fan 181, 203,
+181; video 879 × 634, avatar 50, four at 156 × 147; gallery 765 × 607, four at 267 × 263; form 431 × 260, 318 × 260,
+avatar 52. The template has eleven JPEGs (`headliner-*.jpg`).
+
+## The decisions this plan hands over
+
+Session 0 opens on 1–4 in one `AskUserQuestion`, recommended answer first; 5 and 6 at their steps. Each is written back
+here as *settled: …*.
+
+1. **Trees.** *Settled: A (user, 2026-12-18).* **A (recommended)**: an own tree per section, `Headliner<Cat>2`, on `s.v1 && s.headliner`, dispatched beside
+   the `Midcentury<Cat>2` line and handed the same `g`; `HL2_<CAT>` tables and layout 1's stage pattern. B: re-dress
+   Midcentury's trees.
+2. **Copy.** *Settled: A (user, 2026-12-18).* **A (recommended)**: every frame text is a field seeded with the frame's words at layout 2 alone, uncased, not
+   drawn when emptied; counts are computed; a resting state acts only on seeded content. B: today's fields only.
+3. **Footer.** *Settled: A (user, 2026-12-18).* **A (recommended)**: `FOOTER_DESIGNS.Headliner = [0, 1, 0, 0]`, named *Guest list* / *Statement*; card 2
+   gives the second. B: layout 1's footer on every page.
+4. **Bar.** *Settled: A (user, 2026-12-18).* **A (recommended)**: the frame's look at layout 2; one link a section at desktop where they fit; below desktop
+   Book now and the outlined `Menu` box on the right, reading `Close` while open; 390 keeps Book now; `Shows` for the
+   map's link. A `headliner2NavFit` and its own vm key; the pinned bar redraws it. B: the frame's exact five / three /
+   none, with no Book now at 390.
+5. **Photographs.** *Settled: A, six new files (user, 2026-12-18).* **A (recommended)**: reuse a `headliner-*.jpg` where it is the same photograph and large enough for its
+   slot; add the rest as `headliner2-*.jpg`. Midcentury's first answer left its largest slots soft and its sections added
+   files later, so **match and check sizes together**. Say what the build grows by. B: all new.
+6. **Serif.** *Settled: A, both styles (user, 2026-12-18).* **A (recommended)**: add `@font-face` files for Fraunces Regular and Light Italic under Headliner's own
+   family names in `index.css`, with no `Fraunces` entry in any `<link>` (Retro's Black depends on that). Read the frames'
+   SOFT and WONK by eye first. B: keep the Light upright.
+7. **At their sections** (Midcentury's settled answer is the default):
+   - **Header**: the heights as minimums; the open menu's look, which no frame draws.
+   - **Media**: the frame lights row 01 while its bar names `Slow Burn`.
+   - **Video**: **`videoDesign` folds design 0 onto 1**, so a video on a Headliner layout-1 page would draw the new tree.
+   - **Repertoire**: the lit chip's grey square beside pills (design or leak); the search hint's strength, as `#5A5348` on
+     cream is about .64 of the ink where the global is .45; long titles at 390.
+   - **Pricing**: how one card and two pills let a visitor pick among the packages.
+   - **Map**: drawn, not the real map; the raster traced or dropped.
+   - **Form**: the placeholder strength again; the act type under the name is the page's one field (`DJ · Live Act`), where
+     the frame says `Live band` (user call, 2026-12-01).
+
+## The frame's copy, mapped to fields
+
+Computed 2026-12-18 with `fieldReach` and `fieldSeed` at design 1 under Paperback (P), Midcentury (M) and Headliner (H).
+Completed in session 0 (*Settled in session 0*, *The copy*): every text at three widths, the repeater seeds, the caps. Each
+section corrects its own rows.
+
+| Cat | Widen to Headliner design 1 | Reads today, the frame does not draw | Seeds |
+|---|---|---|---|
+| header | `availability`, `subtitle`, `location`, `placeBody` | `avatar`, `cta2` | `HERO2_MIDCENTURY`'s words are the frame's; `cta1` is `Book Now` today, the frame `Book now`. The availability line joins `availability` and `location` with a ` — ` (markup); `location` is the second cell's title too. `01` / `02` are markup. Leave out `faceNote`, `badgeMode`, `badgeText` |
+| bio | `eyebrow`, `heading`, `kinds` | `tag`, `para1`, `credit`, the identity keys, `cta` | Eyebrow as M; **heading its own, `One DJ.`**; `KINDS_PAPERBACK` is the frame's three rows; the numerals are markup by position |
+| media | `eyebrow`, `countLabel`, `listLabel`, `listHeading`, `totalLabel` | — | As M; heading with no full stop. At 390 the frame says `Late Lights` and `Slow Burn`: one title a track, so the longer one stays |
+| video | `avatar`, `listHeading`, `followCta` | — | As M (`View all ›`) |
+| repertoire | — | — | Heading `Repertoire` (H gives `12 Songs`). Leave out `countNote`, `mostLabel` |
+| gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | As M; `viewLabel` is `Gallery` at 390 |
+| pricing | `eyebrow`, `perks`, `badgeRing` | `images`, `note`, `featsLabel`, `sub` | As M; `02` is markup by position |
+| calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | As M |
+| map | `listLabel`, `chipLabel`, `status` | `terms`, `homeCaption`, `venueCaption` | As M (`Venue link`, `Get directions`, `Other upcoming`) |
+| form | `eyebrow`, `photo2` | `note` | As M. Leave out `ringText` |
+| testimonials | `eyebrow` | — | The reviews are `QUOTES2_PAPERBACK` (the frame shows the second; it names the others by initials alone); the eyebrow, heading and button take M's words. **The frame draws stars** where M drew none. Leave out `ringText` |
+| footer | `statement` | — | As M; the frame's eight links. The eye is art: leave out `showBadge`, `ringText` |
+
+**Seed gates.** Paperback's and Midcentury's layout-2 seeds are chosen by template name in `data.js` (the shared seed
+functions and `fieldSeed`) and again in `sectionVm`. Headliner would be a third arm at each. Session 0 proposes **one
+lookup by template** that both readers use, or says why not; it must change no other template's result.
+
+**Ledgers do not fall from one template to another**: each section writes its own `Headliner.1.<cat>.*` rows in
+`INLINE_OFF`, `INLINE_HEAD`, `INLINE_PART`, `INLINE_LINES` and `PHOTO_HEAD`.
+
+## Frame faults, not to copy
+
+- **Song titles and artists cut with `…`** where the cell has room (`SUPERSTITI…`, `GET LUC…` at 1440). The nodes hold
+  the whole words. Print them whole.
+- **`⚡︎` renders as a colour emoji.** Draw a flat bolt.
+- **The 390 fan block (`208:23928`) has no fill** and renders on white; its ground is the ink of its neighbours. The 768
+  one (`208:18952`) binds maroon but renders ink.
+- **The byline's `✔︎` renders near black on maroon.** Read its colour; suspect the glyph's own.
+- **The 768 map's radius is a stadium, not a circle**: a stretched import. Midcentury drew circles.
+
+## Session 0 — the foundation
+
+No section's layout code. Opens on decisions 1–4, then:
+
+1. **Before pictures** of `theme=7&arch=1` at three widths, and the frames beside them.
+2. **Seats**: confirm by hex on the nodes; write `SCHEMES_OF.Headliner[1]`.
+3. **The gate**: `s.v1 && s.headliner`, the `HL2_` names, an empty `HL2_STAGES` with the `vm.pad` arm. Read whether
+   layout 1's roots pad the surplus themselves before choosing `'0px <surplus>'` (its value today) or `'0px'`.
+4. **The footer row**: `FOOTER_DESIGNS`, `FOOTER_LAYOUT_NAMES`, and an audit that every Headliner footer cap, `in` row and
+   seed resolves at design 1 (a one-entry array reads `undefined` there). `reach.mjs`'s footer design count.
+5. **The nav default**: `navModeDefault('Headliner', 1)` → `'sections'`.
+6. **The copy map**, finished: every text at three widths, what each section widens, the seed-gate lookup. Widen nothing.
+7. **Faces** (decision 6), and a check of the glyphs both served files hold.
+8. **Art**: the existing four against these frames; the missing glyphs.
+9. **Photographs** (decision 5): the match table with sizes; the header, bio and form seeds.
+10. **`plans/README.md`**: this pass's row and tree line.
+
+**Verify**: two-server digest, canvas and `&live=1` (the zero-row set is *What the pass must deliver*, 4); every `arch=1`
+row that moves is named, and **the header at `arch=5`, which folds onto design 1**; the cap diff; `npm run build`;
+`limits.mjs footer --themes=7 --seeds`; the four setup cards open and card 2 draws twelve sections at three widths.
+
+## Per-session procedure (sections 1–12)
+
+1. Read the files above, the section's row in the copy map, the seam it hands over, and **`Midcentury<Cat>2` and
+   `Paperback<Cat>2`**, which stand on it.
+2. Load `figma-design-to-code`, run `get_design_context` and a screenshot on the section's three nodes, and read sizes,
+   fills, bound names, rotations and nested modes with `use_figma`. **Ask the section's call** with the numbers in hand.
+3. Widen the rows, write the `<CAT>2_HEADLINER` seeds (read by `sectionVm` **and** `fieldSeed`), draw `Headliner<Cat>2`
+   after the seam, join `HL2_STAGES`, set `--hvRing` / `--boxRing` on the live controls.
+4. **Verify**: `preview.html?cat=…&arch=1&theme=7&w=…` (and `&live=1`) measured against the frame; every state; the
+   longest content; `reach.mjs 7`; `limits.mjs <cat> --themes=7 --designs=1`, then `--check` and `--seeds`;
+   `inline-probe`, `photo-probe` and `focus-probe` with `--theme Headliner --layout 2 --cat <cat> --width 1440,768`; the
+   two-server digest and the cap diff. **The header's photograph and the plan card are turned**: check the canvas editor's
+   box and the photo box there by eye too, and measure caps with `--upright`.
+5. Replace the section's old design-1 records (`in`, caps, ledger rows), which are Grunge's numbers today.
+6. Record it in `notes/<section>.md` (*Headliner · layout 2*) and below (*Settled in section N*, *For the user*). Set its
+   Status. Commit when asked.
+7. **Stop and print the next unit's prompt.** Do not refresh the root `index.html`.
+
+## Session 13 — the proofs
+
+The whole page (setup card 2), one probe at a time on a server of the session's own: `reach.mjs 7`; `limits.mjs --themes=7
+--designs=1` with the recorded flags, `--check` and `--seeds`; a recount of the specs that still reach Headliner's
+`specAt` fallback; `inline-probe --check`; `focus-probe --prime --check`; `photo-probe` `--check`, `--blank`, `--drop`;
+`photo-aspect` at three widths.
+
+## The end-of-pass sweep
+
+1. The published page on card 2 at 1440, 768, 390 and 1920: every link, the pinned bar, the menu, every control, the
+   video dropped and playing, the keyboard.
+2. Cards 1, 3 and 4 publish; card 1 is byte-identical.
+3. `CLAUDE.md`, `notes/templates.md` (*Headliner · layout 2*), the section notes, `CONVENTIONS.md`, `README.md`.
+4. Refresh the root `index.html` and `published.html`, the two-build digest, and what the file grew by (from 18,005,758
+   bytes).
+
+## Open questions
+
+1. *Closed in session 0: leaks; read sizes off the nodes.* The nested `Device` modes in the desktop pricing, map and form: leak or intent.
+2. The five 860-tall tablet blocks.
+3. The lit chip's grey square.
+4. *Closed in session 0: the match table.* The photographs' source size in Figma against their slots.
+5. What the map's raster holds that its vectors do not.
+6. Whether the fan's black-on-orange treatment also covers an artist's own upload (`mix-blend-mode`, as the frame) and an
+   empty slot.
+7. **For the user: the linked layout-1 frames are not the ones layout 1 was fitted from.** At 768 the page is 12299 tall
+   against 12234 and its hero 1024 where the code holds 900; at 390 it is 13003 against 13117. Whether layout 1 should
+   follow them is a separate pass.
+
+## Settled, by session
+
+*(Each session appends: Settled in section N, For the user.)*
+
+### Settled in session 0 — the foundation
+
+Session 0, 2026-12-18, on `headliner-layout-2` (forked from `origin/main` at `5b4b7ff`; main had not moved). Calls 1–4 were asked
+together, 5 and 6 at their steps, and all six were taken as recommended. **No section's layout code was drawn.**
+
+**Seats.** One `use_figma` walk of all 12 / 14 / 14 blocks: no block carries a mode, and every fill confirms the planning table.
+`SCHEMES_OF.Headliner[1]` is `{ header: 4, bio: 2, media: 7, video: 3, repertoire: 7, gallery: 4, pricing: 5, calendar: 7, map: 4,
+form: 5, testimonials: 4, footer: 7 }`; rows 0, 2 and 3 are untouched.
+- **`video: 3` is what row 1 already said**, so a video on a layout-1 page (which folds onto design 1) does not move. Section 4 still
+  owes its call on that fold, because it will draw the new tree there.
+- **The desktop calendar's wrapper `208:12024` has no fill**; the band is `208:12027`. The 390 fan `208:23928` has none either and the
+  768 one `208:18952` binds maroon under an ink child: both are ink (*Frame faults*).
+- Footers with two designs are seated by their own design (`seatScheme`, Midcentury's session 0). Rows 0 and 1 both say 7, so
+  Headliner's footer is ink on any page.
+- **Nested modes**, for the sections: the media's bar carries Scheme 4. `Device` modes inside desktop blocks are leaks (pricing
+  `208:11958`, `208:11960`, `208:11964` Mobile and `208:11985` Tablet; the map's `208:12122` and the form's `208:12284` Tablet): read
+  sizes off the nodes, not the tokens. That closes open question 1.
+- **Inks read at the walk** (each section re-reads its own): sand type `#EEE3D1` is `s.onScheme[1].bg`; black is `#020202`, a literal;
+  the search and form hints are `#5A5348`; the lit chip is `#474747` with orange type; the video's track `#3D3D3D` under white
+  transport type; the pager's current number orange, its strokes sand; the map's roads `#1E1E1E` and `#F85E34`; cream boxes `#F8F2E7`.
+
+**The gate and the names** (call 1). Each section is `Headliner<Cat>2` on `s.v1 && s.headliner`, with `HL2_<CAT>` tables, after its
+section's hooks and seam, beside the `Midcentury<Cat>2` line. `HL2_STAGES` (`EncoreBuilder.jsx`, under `MC2_STAGES`) is **empty**; a
+section adds its category when it draws a stage, and the arm sets **`vm.pad = '0px <surplus>'`**: layout 1's Headliner roots are
+plain `containerType` boxes that do not pad the surplus themselves (only the hero reads `s.surplus`), unlike Midcentury's `'0px'`.
+
+**The footer** (call 3). `FOOTER_DESIGNS.Headliner = [0, 1, 0, 0]`, `FOOTER_LAYOUT_NAMES.Headliner = ['Guest list', 'Statement']`.
+`HeadlinerFooter` now stands on `s.v0`; design 1 falls to the shared tree in Headliner's tokens, the placeholder, until section 12.
+- The audit (a node script printing the panel's reach, caps, column caps and seed of every field, all ten templates × every category
+  × every design, before and after): 10,720 lines, **six differ**, all Headliner's: the nav default and its panel seed, the footer's
+  design count, and three footer specs that read nothing at index 1 and now carry design 0's number until section 12 measures them
+  (the links' label 19, `cta` 41, `copyright` 39). `IDENTITY_CHARS.footer.title` was doubled too (31). **No other template's cap,
+  seed or reach moves**, Midcentury's included, which falls through Headliner's rows.
+- At design 1 the panel lists **Footer links, Button and Small print**. **Section 12 owes**: `statement` (its `in` sends Headliner to
+  `'*': [0]`) and its seed, the links' frame eight, and `sectionVm`'s guest-list block, which is not gated on the design.
+- `scripts/reach.mjs`'s `designsOf` gives theme 7's footer two designs.
+
+**The nav default** (call 4). `navModeDefault('Headliner', 1)` is `'sections'`. Until section 1 it lands on the placeholder's centred
+bar, whose capsule now prints the section links.
+
+**The copy.** Every text node at three widths, size 1440 | 768 | 390 (Anton in CSS capitals; *I* Inter Tight, *Fr* Fraunces). No node is
+hidden. Where a width is missing the frame does not draw the line there.
+
+| Cat | The frame's texts |
+|---|---|
+| header | Kai Mercer 26, 22, 19 · links 15, 12–13, — (1440 About, Tracks, Media, Shows, Pricing; 768 About, Tracks, Shows) · Book now `↗` 15, 13, — · Menu —, —, 12 · `● Available for bookings — Manchester, UK` 17, 15, 12 · the name on two lines 236, 170, 98 · *Fr* the Selector line 18, 15, 13 · Enquire about a date 15, 13, 12 · `01` `02` 54, 46, 37 · The face of the act / Manchester, UK 24, 21, 17 · *I* their two lines 14, 12, 11 |
+| bio | Three kinds of night 15, 13, 10 · One DJ. 120, 103, 84 · numerals 72, 62, 50 · Weddings / Clubs / Private 32, 27, 22 · *I* their lines 15, 13, 11 |
+| media | Top tracks 13, 44, 37 · Five worth your ear 83 (two lines), 60, 41 · `● Featured` 8, 10, 10 · the bar: Slow Burn (Edit) 17, 28, 21, Kai Mercer · Single 9, 10, 10, 1:38 / 4:55 9, 11, 11 · `● Popular` 11, 14, 12 · Top tracks 35, —, — · `5 featured / 5 max` 8, 10, 10 · row numerals 43, 55, 47, titles 22, 28, 24 |
+| video | 02:05, 03:57, HD `⛶` 12, 10, 10 · Late Lights — music video 28, 24, 20 · the byline 12, 10, 10 · Follow `↗` 15, 13, — · Top music video 28, 24, 20 · View all › 13, 11, 10 · rows: 03:50 11, 9, 9, title 20, 17, 14, release 12, 10, 10, *I* meta 12, 10, 10 (three rows at 390) |
+| repertoire | Repertoire 48, 40, 34 · chips 13, 12, 11 · *I* `⌕` and the hint 15, 13, 12 · titles 20, 17, 14, numerals 12, 10, 10, *I* artists 13, 11, 10 · pager 15, 13, 11 |
+| gallery | Featured reel 11, 9, 9 · MTV 13, 11, — · “Mood Swing” 44, 38, 20 · View list `✕` 13, 11, — · Gallery `✕` —, —, 10 |
+| pricing | Pricing 18, 14, 12 · heading 56, 42, 39 · *Fr* quote 22, 16, 15 · stars 18, 14, 13 · 32 reviews · 4.9 14, 10, 11 · Per event, Custom brief 13 · `02` 44, 33, 31 · All-day · 8 — 12 hrs 12, 9, 10 · The Wedding Set 34, 25, 24 · *I* blurb 15, 11, 11 · £1,200 84, 63, 58 · /event 14, 10, 10 · four `→` features · Enquire about this set `↗` 15, 11, 12 · Most booked 15, 11, 11 |
+| calendar | Book Kai® 27, 26, 20 · `●` Available dates 13, 12, 10 · Packages / Enquire 12, 12, — · heading 54, 52, 39 · Date ↓ / Availability ↓ 11, 11, — · date 65, 46, 35, weekday 25, 24, 18 (short at 390), slot 12, 11, 10, From 9, 10, —, price 28, 27, 21, `→` 16, 15, — |
+| map | Travel radius 18, 15, 12 · Venue distance 34, 27, 24 · the card's labels, places, stats, Venue link `↗`, Get directions `↗` · Other upcoming · 4 and its four rows (`In transit`) · the panel: In transit, Updated 2m ago, Private wedding 30, 24, 21, Lake District National Park, `+` `–`, UK · 8 pins · 120 mi radius, Expand view `↗` |
+| form | Book the act 18, 14, 12 · heading 76, 62, 39 · three `→` promises · Kai Mercer 16, 13, 12 · DJ · Live band · £1,200 34, 28, 24 from / event · stars, 42 bookings · Event date / Event type / Your email and their hints (dd / mm / yyyy, Wedding…, you@email.com) · Check availability `↗` 15, 12, 12 |
+| testimonials | What clients say 18, 15, 13 · heading 58, 50, 39 · *I* the line 16, 13, 12 · IK, S&T, P&S 16, 13, 11 · `“` 96, 83, 67 · stars · *Fr* quote 30, 21, 17 · Sarah & Tom 15, 12, 11 · *I* Bride & Groom 13, 11, 10 · Book now `↗` 15, 13, 12 |
+| footer | Kai Mercer 28, 25, 18 · statement 70, 61, 44 · eight links 16, 14, 11 · Book now `↗` 15, 13, 11 · © 2026 Kai Mercer 12, 10, 8 · A JustPay Product 12, 11, 9 |
+
+- **The table above holds**, re-run field by field with `fieldReach` and `fieldSeed` in node. In particular the testimonials' `stars`
+  is already read by Headliner at design 1 (Midcentury's row excludes it), so section 11 widens nothing for it and takes only its cap.
+- **Every widened row needs a cap row of Headliner's own at index 1.** The ones it reads today are Grunge's numbers.
+- **Repeater seeds**: at design 1 Headliner still resolves the shared `videoSeed` / `videoCols`, `tiersSeed` / `tierCols`, `songSeed`,
+  `quotesSeed`, `slotsSeed` and `formFieldsSeed` (`Wedding, party…`), and `Book Now` for the two header and form buttons. Midcentury's
+  arms of all of them hold this frame's words, read as they are; `footerLinksSeed`, `tagLabelsSeed` and `priceUnitSeed` already agree.
+
+**The seed gates: one lookup a category, proposed, not built** (step 6). The last pass got half way there: `MAP2_SEEDS`, `FORM2_SEEDS`,
+`TESTI2_SEEDS`, `QUOTES2_SEEDS`, `FOOTER2_SEEDS`, `EYEBROWS_2` and `DEFS_BY_DESIGN` are keyed by template and read by both
+`sectionVm` and `fieldSeed`, so Headliner joins each with one row. **Eight categories still name templates in both readers**: header,
+bio, media, video, repertoire, gallery, pricing and calendar; so do the repeater functions and the layout flags beside them
+(`media2`, `video2`, `rep2mc`, `gal2`, `cal2`, the track split, `vm.bioKinds`, `NOW_PLAYING_PAPERBACK2`, `drawnRows`, `drawnSeq`, the slot-price split).
+The proposal:
+1. `COPY2 = { <cat>: { Paperback: …, Midcentury: …, Headliner: … } }` in `data.js` over the `<CAT>2_<TEMPLATE>` tables that exist, and
+   `copy2(cat, themeName, design)`, which returns that table at design 1 and `undefined` elsewhere. `sectionVm` takes its seeds from it, and
+   `fieldSeed` gets one line, `copy2(…)?.[f.k]`, in place of its arms for that category.
+2. A repeater's seed and extra columns go in the same way (`LISTS2`), beside the shared functions that already hold the arm.
+3. **A layout flag that means "this category has its own layout-2 tree with these mechanics" reads `!!copy2(cat, …)`**, so a
+   section turns its mechanics on by adding its row, and never before: a page-wide `OWN2 = {Paperback, Midcentury, Headliner}` would
+   switch on every undrawn section at once.
+4. **Each section converts its own category, first thing, and digests it to zero before it adds Headliner's row.** Not done here: the
+   change touches two finished templates in eight categories, and a zero digest is cheapest to read one category at a time.
+- **What does not fit it**: Paperback's and Midcentury's calendar eyebrow (`cal2KickerOf`, a function of the name: the row
+  holds the function); Paperback's `badgeText`; the bio's `cta`, Paperback's alone; `mediaCueOf` and `testiRestOf`, which are positions, not
+  words. The ledgers stay as they are, keyed by template.
+
+**Faces** (call 6). `index.css` gains two styles of the family `Fraunces Headliner`: **Regular 400 upright and Light 300 italic**, three
+subsets each, on the v40 files Google serves; no `<link>` was touched. **All three serif lines match SOFT 0, WONK 1 and automatic
+optical size**, the same instance as layout 1's Light, within 1 px of the frames' own outlines. Sizes / line heights: the hero's Regular
+18, 15, 13 at −1.5 % and 150 %, 155 %, 147 %; pricing's italic 22, 16, 15 at 132 %, 136 %, 135.5 %; the quote's italic 30, 21, 17 at 132 %, 129.5 %, 130.4 %.
+- Layout 1 is safe by construction: its six serif sites all set weight 300 upright, so none resolves to a new file.
+- **Glyphs in the served Latin files**, measured: Anton holds `— · › … “ ” £ ® ↓ © – &` and lacks `● ⛶ ✕ ↻ → ←`; Inter Tight holds
+  `· … – + é ‘ ’` and lacks `↗ ▶ ✔ ⌕ ★ ⚡ →`. Every missing one is drawn.
+
+**Art** (`headlinerArt.jsx`, a *Layout 2* block; pure SVG, no hook). `HeadlinerBlockArrow`, `HeadlinerEye`, `HeadlinerArrow` and
+`HeadlinerPlay` are layout 1's drawings and serve as they stand. New: **`HeadlinerGlyph`** (`ne`, `star`, `arrow`, `thin`, `search`,
+`reload`, `close`, `full`, `dot`, `tick`, `bolt`), each the outline of the frame's own text node in em of its type size, so it stands in a
+line as the glyph does; **`HeadlinerStars`** (1.165em advance); **`HeadlinerPageArrow`** (the pager's two). Rendered beside the
+frame's exports at 3×: the nine outlines match, the star run measures 99.4 × 14.85 at 18 px against the frame's 100 × 15 export, and the
+pager's two were rendered by themselves; section 5 checks them in their cells. `tick` and `bolt` are ours: both render as colour emoji in the frame. Arrow colours: black
+in the header, pricing and form, orange in the media, calendar, map and testimonials.
+- The bio photograph's slanted left edge is 12 % of its width at the foot, at every width (64.56 of 538, 85.92 of 716, 41.04 of 342).
+
+**Photographs** (call 5). Each slot of the 1440 frame, matched by eye, and the file that fills it:
+
+| Slot (1440 box) | Photograph | File | File px | Wired |
+|---|---|---|---|---|
+| header (505 × 609) | into a mirror | **`headliner2-mirror`** | 650 × 804 | now |
+| bio (538 × 664; 716 × 631 at 768) | seated with a guitar | **`headliner2-guitar`** | 688 × 628 | now |
+| form card avatar (52) | on the street | `headliner-hero` | — | now |
+| fan, left · centre · right | orange wall · street · singing | `headliner-bio` · `-hero` · `-viewer` | — | section 3 |
+| video stage (879 × 634) | the video's still | **`headliner2-video`** | 879 × 633 | section 4 |
+| video avatar (50), thumbnails (156 × 147) | avatar; street · singing · mirror · guitar | `headliner-avatar`; `-hero` · `-viewer` · `headliner2-mirror` · `-guitar` | — | section 4 |
+| gallery feature (765 × 607) | singing, wide | **`headliner2-stage`** | 765 × 606 | section 6 |
+| gallery tiles (267 × 263) | mirror · guitar · armchair · dressing room | `headliner2-mirror` · `-guitar` · `headliner-cover` · `headliner2-dressing` | — | section 6 |
+| form photographs (431 × 260, 318 × 260) | portrait · dressing room | **`headliner2-portrait`** · **`headliner2-dressing`** | 430 × 259 · 318 × 259 | section 10 |
+
+- **Six files, 525,401 bytes raw**, about 0.70 MB once inlined. Only the mirror and the guitar (238,049 bytes) are imported today; the
+  other four sit on disk until their sections import them.
+- `SEEDS.Headliner.layouts[1]` is `{ header: mirror, bio: guitar, form: hero }`. **No `video` row**: a video at `arch=0` folds onto design 1 and
+  would read it (section 4).
+- **The guitar file is a composite.** No layer holds the picture whole and wide: it is the 768 frame's fill (`208:18914`), whose
+  slanted corner is baked in, completed from the desktop's copy (`208:17440`) and the video's thumbnail, aligned numerically (mean
+  error 2.7 and 4.6 levels) and cut by the 28 px that no copy holds.
+- Should a slot look soft: larger originals stand in the file's layouts 3 and 4 (street 1328 × 804 `208:17431`, singing 2880 × 1800
+  `208:16919`, portrait 641 × 721 `208:27400`). That closes open question 4.
+- The map's raster is `208:12216`, 611 × 545 (section 9).
+
+**Before pictures.** `shots.mjs` at theme 7, arch 1, from the untouched `origin/main` tree, in the session scratchpad (it goes with the
+session). Each section takes its own at its step 2.
+
+**Verification** (2026-12-18).
+- **Two-server digest** (`origin/main` in a worktree on one fresh Vite server, the working tree on another; the canvas pair, then
+  the `&live=1` pair, one side at a time; 1,470 renders a side): **36 files differ, the same 36 in both pairs, all Headliner's**.
+  Themes 0–6, 8 and 9 are zero, Paperback's and Midcentury's `arch=1` included; Headliner's `arch=0`, `2` and `3` are zero (its footer at `2` and `3`, which the
+  script does not render, was compared separately, markup and pixels, canvas and live: zero); **the
+  video is unmoved at all four arches**. What moved, each at three widths: the header at `arch=1` and, folding onto it, `arch=5`; the
+  bio, media, repertoire, gallery, pricing, calendar, map, form, testimonials and footer at `arch=1`.
+- **Of those, only the header at desktop and the footer change geometry.** The header: the capsule's links (nine for three) beside its
+  new seat and photograph. The footer: `HeadlinerFooter` → the shared placeholder, 324 → 850 px on the desktop canvas. The other nine
+  keep every box (compared row by row on position and size): they change seat, and the bio and the form their photographs.
+- **Layout 1's serif**: 27 pages of layout 1 and the placeholder layouts 3 and 4, old server against new, screenshots
+  hashed: **0 differ**. The new Regular and Light Italic load through the app's own CSS and measure the frames' widths.
+- **The cap diff**: the audit above. `limits.mjs footer --themes=7 --seeds`: 0 over.
+- `npm run build` passes. `page-check.mjs Headliner 1` (card 2, the full published walk): exit 0, no error; the only warnings are headless
+  WebGL's.
+- **The builder, headless**: the four setup cards open with no error and no throw. Card 1 eleven sections, card 2 **twelve, at Desktop,
+  Tablet and Mobile**, card 3 eleven, card 4 twelve; the footer is *Statement* on card 2 alone. The footer's picker offers two rows,
+  *Guest list* and *Statement*, and switches both ways (299 ↔ 850 px).
+
+**Seen and left** (placeholders, each replaced by its own section): the hero's Enquire pill and face-card line are amber and orange on
+amber at design 1's seat; the footer prints a statement and a seal with no box in the panel.
+
+### For the user (session 0)
+
+Decided without asking; each can be reopened.
+
+1. **The guitar photograph is stitched from three copies.** I told you it would come whole from the Layout 3 frame; that copy is a
+   650 × 804 portrait, too narrow for the 716-wide tablet slot. I can see no seam in it at the
+   tablet size, the largest it is drawn. The six files came to 525 KB, where I had said about 545.
+2. **Card 2's page looks less finished than it did, in one place, until section 12**: its footer was layout 1's fitted one and is
+   now the shared placeholder, because the second design exists but is not drawn. It is tall, about 850 px on the canvas, with the
+   statement set very large over seven lines. Midcentury's pass did the same.
+3. **The tick and the bolt are ours**, because the frame's own are colour emoji.
+4. **The smallest type is 8 px** in the frame (the media's labels at 1440, the copyright at 390), and the desktop canvas draws it at
+   0.82 of that. The sections follow the frame unless you want a floor.
+5. **Open question 7 stands**: the layout-1 frames you linked are a later copy than the ones layout 1 was fitted from.
+
+## Open calls — everything the pass hands the user, in one place
+
+Session 0's are under *For the user (session 0)*. *(Each section adds its own; the sweep collects them here.)*
+
+## The first prompt
+
+```text
+Headliner layout 2, session 0: the foundation.
+
+Read CLAUDE.md, then plans/headliner/layout-2.md (written 2026-12-18, still uncommitted: carry it onto the
+branch), then plans/midcentury/layout-2.md (Session 0, Per-session procedure, Settled in session 0, Open
+calls), plans/headliner/layout-1.md and qa-fixes.md, plans/CONVENTIONS.md groups A, B, F, G, H, K, L, and
+Headliner and Midcentury · layout 2 in notes/templates.md.
+
+Figma file ORILFywSzuadscu6RzskCW, Layout 2 masters: 208:11468 (1440), 208:18858 (768), 208:23840 (390).
+208:45085, 208:48476 and 208:38608 are Layout 1: do not use them.
+
+Fetch, then branch headliner-layout-2 from origin/main. Draw no section in this session.
+
+Ask me decisions 1-4 first (trees, copy, footer, bar) in one question set, the recommended answer first.
+Ask 5 (photographs) and 6 (the Fraunces faces) at their steps. Then do the plan's "Session 0 - the
+foundation", steps 1-10, and its Verify paragraph.
+
+Write the results into the plan under "Settled in session 0" with a "For the user" list, and set the
+Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for
+section 1 (the header) and stop.
+```
