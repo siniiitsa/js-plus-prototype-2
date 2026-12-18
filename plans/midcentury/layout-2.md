@@ -993,6 +993,8 @@ byte-identical**: the two-build digest's `CARD=0` walk, below.
   its thirteen blocks, and *Midcentury · layout 2 · The sweep*. The eleven sections' notes already carried their *Midcentury · layout
   2* entries; four stale layout-1 lines were corrected (`notes/footer.md`'s *one design*, `notes/testimonials.md`'s and
   `notes/templates.md`'s *Layouts 2–4*, `notes/form.md`'s caps line).
+- **Not brought up to date**: `notes/list-editors.md` and `notes/photography.md` have no *Midcentury · layout 2* entry; what they say of
+  Paperback's layout 2 (the per-design repeater seeds, `SEEDS.<T>.layouts[1]`) holds for Midcentury's through the same mechanisms.
 - `plans/CONVENTIONS.md`: group **K**'s fourth column (eleven of its thirteen rows; no slanted seam, no Bricolage), a new group **L**
   (seven rows, each met by three sections or more) and the preamble paragraph. `plans/README.md`: the layout-2 row and tree line closed.
 - `README.md` (not on the sweep's list): the file count, the build's size, and Midcentury's paragraph and summary line. **Its Paperback
@@ -1031,7 +1033,8 @@ only); the canvas at widths other than 1180 / 768 / 390.
 1. **The bar's links and Book now, the hero's pill and pricing's pill take the browser's default focus ring**, where every other
    control of the page draws the template's (navy or cream, 2 px). Section 1 left it for the sweep; the sweep left it for you.
 2. **Pressing a video row leaves the focus on `<body>`** (read with YouTube blocked), by click or by Enter: a keyboard user starts
-   again from the top unless the real embed takes the focus, which the walk could not see.
+   again from the top unless the real embed takes the focus, which the walk could not see. Section 4's record says nothing of the
+   focus after a press, so this is no failed check; group **L**'s hand-on rule (`CONVENTIONS.md`) would cover it if wanted.
 3. **The map's *Zoom out* goes under the resting size** (0.8 after 1).
 4. **A calendar row's arrow lands the form with its date box empty** at 1440 and 768: the picked row is not carried over (the arrow is a Book link, section 8).
 5. **The keyboard reach** the sweep wrote into CLAUDE.md's *Accessibility* paragraph is the sections' own decisions where their
