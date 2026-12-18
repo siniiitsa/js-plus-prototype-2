@@ -1820,3 +1820,23 @@ The section's record is `notes/form.md`, *Midcentury · layout 2*. What the late
 - **Picture the published popup whole, by viewport**: `screenshot({ clip, captureBeyondViewport: false })` on it failed
   with *0 height* for every clip tried, `bringToFront()` or not; a plain `screenshot({ path })` of the viewport worked, after
   scrolling the control to the centre.
+
+### Midcentury · layout 2 · The testimonials (section 11, 2026-12-18; `plans/midcentury/layout-2.md`)
+
+`MidcenturyTestimonials2` / `MC2_TESTIMONIALS`, dispatched from `Testimonials` after the seam and after Paperback's line, with Paperback's bundle
+(`n`, `rail`, `picked`, `setCur`). The section's record is `notes/testimonials.md`, *Midcentury · layout 2*. What the footer inherits from it:
+
+- **The gates of a section built on Paperback's keys, for the testimonials**: `TESTI2_SEEDS` (read by `fieldSeed`, `vm.title`, `vm.testiCta`
+  and `vm.testiEyebrow`) and `QUOTES2_SEEDS` (`quotesSeed`, `testiRestOf`, `sectionVm`'s `testi2` and `drawnRows`). A gate keyed by the table
+  (`!!TESTI2_SEEDS[T.name]`) needs no second edit for a third template; what differs by face stays named (`markEms`).
+- **A frame line with no Paperback key can be an existing repeater column** the other layout already prints (`quotes.when`): seed it per
+  design, cap it at index 1, and add its `INLINE_HEAD` row beside the other columns'.
+- **A field the frame does not draw leaves the design** for this template alone (`stars`: `{ Midcentury: [2], '*': [1, 2] }`), which the cap
+  audit shows as `shown` and `reach` going false.
+- **A row that must not move when its copy is emptied holds its height by the art beside it** (the card's top row, by the quarter).
+- **Art that exists at one width alone lives in that width's table** (`disc: null` at 768 and 390), absolute from the stage's edge with
+  `s.surplus` added, painted before the content; check it in a 1920 window.
+- **Equal tiles beside a card are `flex: 1 1 <floor>`** in a stretched column, the floor the badge and its padding, so more rows grow the
+  card; a row whose current tile is wider takes two grow shares over a common floor.
+- **A pressable that never unmounts hands no focus on**; the walk still reads `document.activeElement` after Enter and after Space, and the
+  page's scroll, since Space scrolls unless the handler stops it. Space on a link scrolls and follows nothing: record it.

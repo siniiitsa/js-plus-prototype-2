@@ -38503,6 +38503,202 @@ function MidcenturyTestimonials({ s, g }) {
   )
 }
 
+// Midcentury's layout-2 testimonials (plans/midcentury/layout-2.md, section 11; frames 208:23750 · 208:4260 · 208:7218, 878 / 832.84 / 902
+// tall): a cream band, everything centred. The head: the three shapes and the line (`eyebrow`), the heading fitted to its widest word in
+// a centred measure, the sub. The review row: at 1440 (1154.11 wide) and 768 (the column) a rail of clay tiles beside the navy card, the
+// tiles sharing its height in equal parts; at 390 the card, then the rail as a row, the current tile taking the larger share. A tile holds
+// a square of the reviewer's initials, `&` kept (`vm.quotes[].mark`): rust before the current one and brown after it, and on the current
+// tile, which is navy, a cream disc. The card: the review's `when` (the frame's `Summer wedding`; user call, 2026-12-18) beside a clay
+// quarter, the quote in Space Mono holding the frame's height, and the foot, a rust square of initials beside the name over the role.
+// No stars (the frame draws none). A rust `Book now` under the row, its arrow drawn; at 1440 alone a 130 clay disc over the band's
+// right-hand corner. The seam's `picked` and `setCur` come over (null until the visitor picks; the card rests on `vm.testiRest`, the
+// frame's lit second tile while any sample review is still in its own row), paged by the tiles alone, pressable while live in a named
+// group. Published with a rail, every review lies in one grid cell, so paging never moves the page. A type triple is [size, line box,
+// seat], the seat a top that moves no box. `floor`: a tile's least main size (the square and its padding), past which the card grows; at
+// 390 `grow` / `onGrow` are each tile's share of the row's free room, so three tiles are the frame's 95.11 / 137.78 / 95.11.
+const MC2_TESTIMONIALS = {
+  desktop: {
+    fw: 1440, top: 96, foot: 95.16, side: 49, gap: 22,
+    head: { inner: 12, row: 19.94, trio: 15.95, trioGap: 12, kick: [14, 17, 0], h2: [58, 56, 0], hw: 860, sub: [16, 25, 1] },
+    row: { w: 1154.11, gap: 16 },
+    rail: { w: 92, gap: 12, padY: 12, padX: 23, badge: 46, mark: [16, 16, 0], floor: 70 },
+    card: {
+      pad: 26, gap: 14, top: 34, topGap: 8, when: [12, 14, 1], quote: [30, 40, 0], quoteMin: 255.89,
+      foot: { gap: 12, badge: 46, mark: [16, 16, 0], nameGap: 6, name: [15, 18, 1], role: [13, 20, -1] },
+    },
+    cta: { h: 46, pad: 20, gap: 10, size: 15 },
+    disc: { size: 130, right: 57.59, top: 52.67 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, side: 26, gap: 18.9,
+    head: { inner: 10.3, row: 18, trio: 14.4, trioGap: 10.3, kick: [12, 14, 1], h2: [50, 48, 0.5], hw: 716, sub: [13, 21, -1] },
+    row: { w: null, gap: 13.8 },
+    rail: { w: 79.09, gap: 10.3, padY: 12, padX: 19.75, badge: 39.59, mark: [13, 13, 0], floor: 63.59 },
+    card: {
+      pad: 22.4, gap: 12, top: 29.19, topGap: 6.9, when: [10, 12, 1.25], quote: [16, 21, 1], quoteMin: 308.27,
+      foot: { gap: 10.3, badge: 39.59, mark: [13, 13, 0], nameGap: 6, name: [13, 15, 0], role: [11, 16, 0] },
+    },
+    cta: { h: 39.59, pad: 17.2, gap: 8.6, size: 13 },
+    disc: null,
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 57.4, side: 24, gap: 15.4, stack: 9.8,
+    head: { inner: 8.4, row: 15.94, trio: 12.75, trioGap: 8.4, kick: [10, 13, 0], h2: [39, 38, 0], hw: 342, sub: [12, 19, 0] },
+    row: null,
+    rail: { gap: 7, h: 64.38, pad: 12, badge: 32.19, mark: [11, 11, 1.5], floor: 56.19, grow: 38.92, onGrow: 81.59 },
+    card: {
+      pad: 18.2, gap: 9.8, top: 23.8, topGap: 6, when: [10, 12, 1], quote: [15, 20, 0], quoteMin: 344.09,
+      foot: { gap: 8.4, badge: 32.19, mark: [11, 11, 1], nameGap: 6, name: [11, 14, 0], role: [10, 15, 0] },
+    },
+    cta: { h: 38, pad: 14, gap: 7, size: 12 },
+    disc: null,
+  },
+}
+function MidcenturyTestimonials2({ s, g }) {
+  const { n, rail, picked, setCur } = g
+  const dev = mc2Dev(s)
+  const P = MC2_TESTIMONIALS[dev]
+  const H = P.head
+  const R = P.rail
+  const C = P.card
+  const F = C.foot
+  const mob = dev === 'mobile'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const white = O[5].tx
+  const clay = O[4].bg
+  const brown = O[6].bg
+  const cream = O[3].tx
+  const paper = O[2].box1        // #FBF6EC (`sem/box/1` under the disc's own mode): the current tile's disc
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const mono = (t, extra) => ({ margin: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '-0.03em', ...extra })
+  // Clamped as the seam clamps it (a review deleted under the visitor); the canvas pins the rest.
+  const at = n ? Math.min(Math.max((s.live ? picked : null) ?? s.testiRest, 0), n - 1) : 0
+  const q = n ? s.quotes[at] : null
+
+  // The head: the three shapes (the arch navy on cream) and the line, the heading fitted to its widest word in its measure, the sub.
+  const eyebrow = !!s.testiEyebrow && (
+    <div style={row(u(H.trioGap), { justifyContent: 'center', minWidth: 0, maxWidth: '100%', minHeight: u(H.row) })}>
+      <McTrio quarter={clay} arch={navy} circle={rust} style={{ width: u((H.trio * 52.75) / 16), height: u(H.trio) }} />
+      <span style={mono(H.kick, { minWidth: 0, overflowWrap: 'anywhere', ...seat(H.kick) })}>{s.testiEyebrow}</span>
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the heading field's hint says so of layout 2).
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, fontFamily: s.display, fontWeight: 700, lineHeight: H.h2[1] / H.h2[0], letterSpacing: '0.005em', textTransform: 'uppercase',
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.hw)} / ${s.titleWordEms}))` : u(H.h2[0]),
+      maxWidth: `min(100%, ${u(H.hw)})`, textAlign: 'center', overflowWrap: 'anywhere', whiteSpace: 'pre-line', ...seat(H.h2),
+    }}>{s.title}</h2>
+  ) : null
+  const sub = !!s.testiSub && (
+    <p style={mono(H.sub, { textAlign: 'center', maxWidth: '100%', overflowWrap: 'anywhere', ...seat(H.sub) })}>{s.testiSub}</p>
+  )
+  const head = (eyebrow || h2 || sub) && (
+    <div style={col(u(H.inner), { alignItems: 'center', width: '100%', minWidth: 0 })}>{eyebrow}{h2}{sub}</div>
+  )
+
+  // The initials: a square (a disc on the current tile), the mark fitted to its room when it is wide (`markEms`: `W&M`).
+  const badge = (bg, ink, size, t, r, round) => (
+    <span style={{
+      flex: 'none', boxSizing: 'border-box', width: u(size), height: u(size), borderRadius: round ? '50%' : 0, background: bg, color: ink,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap',
+      ...mono(t, { letterSpacing: '-0.029em' }), fontSize: r.markEms ? `min(${u(t[0])}, calc(${u(size - 8)} / ${r.markEms}))` : u(t[0]),
+    }}><span style={seat(t)}>{r.mark}</span></span>
+  )
+  // One review: its line beside the clay quarter (the row holds the quarter's height, so an emptied line moves nothing), the quote
+  // (holding the frame's height, and growing into a stretched card), then the foot.
+  const review = (r) => (
+    <div style={col(u(C.gap), { flex: '1 1 auto', alignItems: 'stretch', minWidth: 0 })}>
+      <div style={row(u(C.topGap), { minHeight: u(C.top), minWidth: 0 })}>
+        {!!r.when && <span style={mono(C.when, { flex: '0 1 auto', minWidth: 0, color: cream, overflowWrap: 'anywhere', ...seat(C.when) })}>{r.when}</span>}
+        <span aria-hidden style={{ flex: 'none', marginLeft: 'auto', width: u(C.top), height: u(C.top), background: clay, borderBottomRightRadius: '100%' }} />
+      </div>
+      <p style={mono(C.quote, { flex: '1 0 auto', minHeight: u(C.quoteMin), color: cream, overflowWrap: 'anywhere' })}><span style={seat(C.quote)}>{r.quote}</span></p>
+      {(!!r.who || !!r.role) && (
+        <div style={row(u(F.gap), { minWidth: 0 })}>
+          {badge(rust, cream, F.badge, F.mark, r)}
+          {/* Set left and hugging their words, so the panel's focus box is the line's, not the column's. */}
+          <span style={col(u(F.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start', color: cream })}>
+            {!!r.who && <span style={mono(F.name, { maxWidth: '100%', overflowWrap: 'anywhere', ...seat(F.name) })}>{r.who}</span>}
+            {!!r.role && <span style={mono(F.role, { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere', ...seat(F.role) })}>{r.role}</span>}
+          </span>
+        </div>
+      )}
+    </div>
+  )
+  // Published with a rail, every review in one grid cell (the tallest sets the card; the rest hidden and not read aloud).
+  const body = s.live && rail ? (
+    <div style={{ flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
+      {s.quotes.map((r, i) => (
+        <div key={i} aria-hidden={i !== at || undefined} style={{ gridArea: '1 / 1', minWidth: 0, display: 'flex', visibility: i === at ? undefined : 'hidden' }}>
+          {review(r)}
+        </div>
+      ))}
+    </div>
+  ) : q && review(q)
+  const card = !!q && (
+    <div style={{
+      boxSizing: 'border-box', minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'stretch', ...(mob ? { width: '100%' } : { flex: '1 1 0' }),
+      padding: u(C.pad), background: navy, color: cream,
+    }}>{body}</div>
+  )
+  // A tile: the current one navy round a cream disc, the others clay round a square, rust before the current and brown after it.
+  // A tab stop while live, named by its reviewer.
+  const tile = (r, i) => {
+    const on = i === at
+    const press = pressable(r.who ? `Review by ${r.who}` : `Review ${i + 1}`, s.live ? () => setCur(i) : undefined, { 'aria-pressed': on })
+    return (
+      <span key={i} {...press} style={{
+        boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0,
+        ...(mob
+          ? { flex: `${on ? R.onGrow : R.grow} 1 ${u(R.floor)}`, minWidth: u(R.floor), minHeight: u(R.h), padding: u(R.pad) }
+          : { flex: `1 1 ${u(R.floor)}`, minHeight: u(R.floor), padding: `${u(R.padY)} ${u(R.padX)}` }),
+        background: on ? navy : clay, cursor: press ? 'pointer' : undefined,
+      }}>{on ? badge(paper, navy, R.badge, R.mark, r, true) : badge(i < at ? rust : brown, cream, R.badge, R.mark, r)}</span>
+    )
+  }
+  const tiles = rail && (
+    <div {...(s.live ? { role: 'group', 'aria-label': 'Reviews' } : null)} style={mob
+      ? row(u(R.gap), { flexWrap: 'wrap', alignItems: 'stretch', width: '100%' })
+      : col(u(R.gap), { flex: 'none', width: u(R.w), alignItems: 'stretch' })}>
+      {s.quotes.map(tile)}
+    </div>
+  )
+  // At 390 the card comes first, in the DOM as on the page, so the Tab order reads as the page does.
+  const reviews = !!q && (mob
+    ? <div style={col(u(P.stack), { alignItems: 'stretch', width: '100%' })}>{card}{tiles}</div>
+    : <div style={row(u(P.row.gap), { alignItems: 'stretch', width: P.row.w ? u(P.row.w) : '100%', maxWidth: '100%' })}>{tiles}{card}</div>)
+  // The button: the frames' filled rust square, its arrow drawn (the served Space Mono holds no `→`); a long label wraps.
+  const pill = !!s.testiCta && (
+    <MidcenturyPill2 s={s} label={s.testiCta} to={s.bookTo} u={u} P={P.cta} bg={rust} ink={white} drawn ring
+      style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center', padding: `${u(4)} ${u(P.cta.pad)}` }} />
+  )
+  // The clay disc (1440 alone): absolute, from the stage's right and top, painted first, under the content.
+  const Dc = P.disc
+  const disc = !!Dc && (
+    <span aria-hidden style={{
+      position: 'absolute', right: `calc(${s.surplus} + ${u(Dc.right)})`, top: u(Dc.top), width: u(Dc.size), height: u(Dc.size), borderRadius: '50%',
+      background: clay, pointerEvents: 'none',
+    }} />
+  )
+
+  return (
+    // The root is the stage: the published tab's surplus is its padding (`vm.pad` is 0px, MC2_STAGES). `--hvRing` rings the tiles and
+    // the button in navy on the cream band.
+    <div style={{ position: 'relative', boxSizing: 'content-box', containerType: 'inline-size', padding: `0 ${s.surplus}`, color: navy, ...(s.live && { '--hvRing': navy }) }}>
+      {disc}
+      <div style={col(u(P.gap), { position: 'relative', boxSizing: 'border-box', alignItems: 'center', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG })}>
+        {head}
+        {reviews}
+        {pill}
+      </div>
+    </div>
+  )
+}
+
 // v0 — Testimonials layout 1 · Stacked tag card (§10.2 reference design): one
 // cream quote card standing on two rotated, ink-outlined coloured cards, with
 // the pager arrows thrown out to the page's own gutters.
@@ -39125,6 +39321,8 @@ function Testimonials({ s }) {
     // Paperback's layout 2 is a tree of its own (PaperbackTestimonials2, plans/paperback/layout-2.md, section 11), after the seam:
     // `n` and `rail` go over, with `picked` and `setCur`, since it rests on its own review until the visitor picks one.
     if (s.paperback) return <PaperbackTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
+    // Midcentury's too (MidcenturyTestimonials2, plans/midcentury/layout-2.md, section 11), with the same bundle.
+    if (s.midcentury) return <MidcenturyTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
 
     // Lime (964:64596 · 986:11864 · 986:11883) — the ninth layout-2 block, after
     // the seam: `n`, `at`, `q`, `rail`, `desk` / `tab` / `wide` / `u` and `gap`

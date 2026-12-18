@@ -147,7 +147,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | **Done** (2026-12-17; *Settled in section 8*) |
 | 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | **Done** (2026-12-17; *Settled in section 9*) |
 | 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | **Done** (2026-12-18; *Settled in section 10*) |
-| 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | |
+| 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | **Done** (2026-12-18; *Settled in section 11*) |
 | 12 | `footer` | `208:23799` | 1440 × 503 | `208:4307` | 768 × 781 | `208:7265` | 390 × 700.1 | **Navy.** `KAI MERCER` and a cream rule; a **clay disc**; a vertical rule; eight links in two columns (`About · Top Tracks · Media · Repertoire`, `Shows/coverage · Pricing · Enquiries · Reviews`); a rust `Book now →`; the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (54); a rule; `© 2026 Kai Mercer` · `A JustPay Product`. *Today*: layout 1's cream footer on every page (`MidcenturyFooter`: three link columns, the guest list) — call 3 | |
 | — | — | | | | | | | **Session 13: the proofs** at layout 2 | |
 | — | — | | | | | | | **The sweep** | |
@@ -667,6 +667,12 @@ frame unless drawn as vectors (not checked). No ring: leave Midcentury out of `r
 `Summer wedding` and `quotes.when`: `data.js`'s `EYEBROWS.Midcentury` comment says the layout-1 testimonials' line *is
 the review's `when`*, so `when` is the precedent for this line; the seed word differs (`Reviewed 3 weeks ago`).
 
+**Section 11 (2026-12-18):** every row above is done as written, and `Summer wedding` is the review's `when` (user call),
+the other two rows seeded `Awards night` and `Autumn wedding` (user call: our words). `TESTI2_MIDCENTURY` holds the line,
+the heading and the button's words and `QUOTES2_MIDCENTURY` the three reviews, read through `TESTI2_SEEDS` /
+`QUOTES2_SEEDS` by `sectionVm` and `fieldSeed`. No star is drawn as a vector either, so `stars` left design 1 for
+Midcentury.
+
 ### Copy · footer — `208:23799` / `208:4307` / `208:7265`
 
 The frame is Paperback's *Statement* footer. Midcentury has one footer design.
@@ -1159,6 +1165,34 @@ tilted case (`placeBox`, `photoBox`).
   repertoire's search on the page stays at .45); *a refused box is a 2 px underline in `#AA4418`* (`sem/text/3`), the reason
   under it in the same colour; *the two photographs are the existing files*, `midcentury-bio.jpg` left and
   `midcentury-shot-4.jpg` right (186 px in a 318 × 260 box, soft at 1440: no new file).
+
+- **Section 11, the testimonials** (2026-12-18): the three nodes (`208:23750` / `208:4260` / `208:7218`; one `use_figma` walk
+  of every node, `get_design_context` on each block, the three vectors downloaded and read, the three blocks exported at 1×)
+  correct the planning table in three places. (1) **No stars**: the card holds no star text and no star vector at any width,
+  so `stars` leaves design 1 for Midcentury. (2) **The clay disc is 1440's alone**: a 130 full circle, absolute, 57.59 from the
+  right and 52.67 from the top; 768 and 390 draw none. (3) **The tiles are equal parts of the card's height, the current one
+  no larger**: 130.63 each of 415.91 at 1440 (three and two gaps of 12), 141.72 / 141.75 / 141.75 at 768 (gaps of 10.3); at
+  390 the rail is a row under the card, 64.38 tall, and there the current tile *is* wider, 137.78 against 95.11 (gaps of 7; a
+  floor of 56.19 and grow shares of 81.59 and 38.92). Numbers: padding 96 / 49 / 95.16 (77 / 26 / 77; 58 / 24 / 57.4), the
+  column's gap 22 / 18.9 / 15.4. The head, centred: `McTrio`'s shapes 15.95 / 14.4 / 12.75 tall (clay quarter, navy arch, rust
+  disc) 12 / 10.3 / 8.4 before `What clients say` (Space Mono 14 / 12 / 10, navy, a 17 / 14 / 13 box), 12 / 10.3 / 8.4 over the
+  heading (League Spartan Bold 58 / 50 / 39 at 96 / 95.8 / 96.5 %, +0.5 %, capitals, in a measure of 860 / 716 / 342: two lines
+  of 56 at 1440, two of 48 at 768, three of 38 at 390) and the same over the sub (Space Mono 16 / 13 / 12 in lines of 25 / 21 /
+  19, −3 %; two lines at 390). The review row is 1154.11 wide at 1440 (centred) and the column's width at 768, the rail 92 /
+  79.09 wide, 16 / 13.8 before the card; at 390 the card, 9.8, the rail. A tile is clay `#DDA28C` (the current navy), padded
+  12 / 23 (12 / 19.75; 12 all round), round a badge of 46 / 39.59 / 32.19: **a rust square on the first tile, a cream disc
+  `#FBF6EC` with a navy mark on the current one (the only node carrying a mode), a brown `#6E4A2E` square on the third**; the
+  mark Space Mono 16 / 13 / 11 at −2.9 %, cream. The card is navy, square, padded 26 / 22.4 / 18.2 with gaps of 14 / 12 / 9.8:
+  a top row 34 / 29.19 / 23.8 tall holding `Summer wedding` (Space Mono 12 / 10 / 10, cream) and, at its right, a clay quarter
+  of that size (right angle top-left, the arc bottom-right); the quote Space Mono 30 / 16 / 15 in lines of 40 / 21 / 20, cream,
+  in a paragraph with a minimum height of 255.89 / 308.27 / 344.09; the foot a rust square of the initials (the badge's size and
+  mark) 12 / 10.3 / 8.4 before the name (Space Mono 15 / 13 / 11) over 6 and the role (13 / 11 / 10 at 75 %). The button: rust,
+  square, 46 / 39.59 / 38 tall, padded 20 / 17.2 / 14, white Space Mono 15 / 13 / 12, a `→` 10 / 8.6 / 7 after. **Heights sum
+  from whole-pixel boxes at all three widths**: 878.01 = 96 + 180.94 + 22 + 415.91 + 22 + 46 + 95.16; 832.84 = 77 + 155.6 +
+  18.9 + 445.85 + 18.9 + 39.59 + 77; 902.01 = 58 + 184.74 + 15.4 + 458.89 + 9.8 + 64.38 + 15.4 + 38 + 57.4. The seat is the
+  frame's cream (`scheme/2/bg`); no ring, no image fill. **Calls asked** (user, 2026-12-18, both as recommended): *`Summer
+  wedding` is the review's own `when` column* (no new field); *the other two reviews' lines are our words in the same voice*,
+  `Awards night` (Imran K.) and `Autumn wedding` (Priya & Sam).
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -2467,6 +2501,138 @@ Decided without asking; each can be reopened.
 13. **The 10 to 12 px Space Mono** (labels, the unit, the act type) is taken as drawn (open question 9).
 14. **Past 1440** the band is full-bleed and the 1440 stage centred.
 
+### Settled in section 11 — the testimonials
+
+Section 11, 2026-12-18, on `midcentury-layout-2` (section 10 is `839fe7d`; `origin/main` fetched, still `bd1130c`). The
+section's call was asked with the numbers in hand, two questions, both taken as recommended and written under *Seen at
+planning time* with the three corrections to the planning table. Record: `notes/testimonials.md`, *Midcentury · layout 2*;
+`notes/templates.md`, *Midcentury · layout 2 · The testimonials*.
+
+**Read off the nodes** (`208:23750`, `208:4260`, `208:7218`; one `use_figma` walk of every node, `get_design_context` on
+each block, the three vectors read, the three blocks exported at 1×). The numbers are `MC2_TESTIMONIALS`'s and are listed
+under *Seen at planning time*. Heights sum from whole-pixel boxes at all three widths (878.01; 832.84; 902.01). The band is
+cream (`SCHEMES_OF.Midcentury[1].testimonials`, already seated). No section mode.
+
+**Built.** `MidcenturyTestimonials2` on `s.v1 && s.midcentury`, dispatched from `Testimonials` after the seam and after
+Paperback's line, with the same bundle (`n`, `rail`, `picked`, `setCur`): `cur` and its paging are the seam's, and the
+block owns no hook. `MC2_TESTIMONIALS` holds each width's numbers; `'testimonials'` joined `MC2_STAGES`. The head (`McTrio`
+and the line, the heading fitted by `titleWordEms` in its measure with `pre-line`, the sub); the rail of tiles beside the
+navy card at 1440 and 768 and under it at 390 (the card first in the DOM there); the card's top row (the review's `when`
+and a CSS clay quarter, the row held at the quarter's height so an emptied line moves nothing), the quote holding the
+frame's minimum height, the foot; `MidcenturyPill2` (`drawn`, `ring`) on `s.bookTo`; the 130 clay disc at 1440 alone,
+absolute from the stage's right, painted under the content. A tile's badge goes by position: a rust square before the
+current tile, the cream disc on it, a brown square after it. While live, with more than one review, the tiles are
+`pressable` spans in a `role="group"` named *Reviews* (`aria-pressed`, named *Review by …*) and every review lies in one
+grid cell, the others hidden and `aria-hidden`, so picking moves no box. The canvas is a picture resting on
+`vm.testiRest` (the second sample review).
+
+**Rendered heights**: 877.82 at 1440 (719.33 on the 1180 canvas), 832.73 at 768, 901.91 at 390, against the frames' 878,
+832.84 and 902. Canvas and `&live=1` are the same height at each width. Published: 877.86 / 832.73 / 901.91, and 877.38 in
+a 1920 window.
+
+**Ink against the 1× exports**, on the final tree (the seats in), by the bounding rows of ink of fourteen regions at 1440
+and 768 and seventeen at 390. 768 and 390 at 1×: every region's top and foot within 1 px. 1440 (the canvas scanned at 4×,
+read in frame px): every top and foot within 1 px (the largest: the role's foot 681.25 against 682, the quote's second
+line 421.5–449 against 422–450). The button's ink ends 2.5 / 1 / 2 px short of the frame's on the right at the three
+widths: the arrow is drawn (`McArrow`), the frame's is a typed glyph. The seats that were needed are in the table (the
+third number of a triple); no cause was looked for.
+
+**The calls** (user, 2026-12-18): `Summer wedding` is the review's `when`; the other two rows read `Awards night` and
+`Autumn wedding`.
+
+**Fields, seeds, caps.** `TESTI2_MIDCENTURY` (`eyebrow`, `heading`, `cta`) through `TESTI2_SEEDS`, and
+`QUOTES2_MIDCENTURY` (Paperback's three reviews with the three `when` lines) through `QUOTES2_SEEDS`, read by `sectionVm`
+and `fieldSeed`; `quotesSeed`, `testiRestOf`, the `amped` marks (`markEms` in Space Mono ems at −2.9 % for Midcentury)
+and `drawnRows` widened by table, not by name. `in`: `eyebrow` gained `Midcentury: [1]`; **`stars` lost design 1 for
+Midcentury** (the frame draws none). Caps at index 1, measured with `limits.mjs testimonials --themes=9 --designs=1`
+(desktop / tablet / mobile, the tightest taken): heading 41 (48 / 47 / 41), sub 91 (144 / 94 / 91), eyebrow 50 (156 / 94 /
+50), `quotes.who` 41 (107 / 69 / 41), `quotes.role` 45 (123 / 82 / 45), `quotes.when` 47 (136 / 93 / 47), cta 43 (147 / 88
+/ 43); `quotes.quote` held to the shared 190 (measured open at 400). No fitted value was added beyond the heading and the
+marks, so no `FLOOR_AT` row. **`--check` passes with no `--extra-lines` flag** (0 failing); `--seeds` 0 over, with and
+without `--designs`. The identity probes (`who.kicker`, `who.location`, `who.tags`, `who.title`, `who.seal`) are *unseen*
+at this layout: the section prints no identity copy, and `IDENTITY_CHARS` was not touched. The audit of `fieldCap` /
+`colCaps` / `fieldShown` / `fieldSeed` / hints / identity caps / repeater seeds / every ledger over all ten templates and
+designs 0–5, before, after the data patch and again on the final tree: **27 keys differ, all Midcentury's testimonials**.
+At design 1 they are the changes above (with the seeds `What clients say`, the heading without its typed break, `Book
+now`, the three reviews, and the rest index 1); at designs 0 and 2–5 only the hint text of the hidden `eyebrow` and of
+`quotes`. The audit does not read labels: **`eyebrow`'s panel label changed for Paperback too** (below).
+
+**Every field one past its cap at once**, final tree, canvas and live, three widths, all six pictures opened: everything
+wraps inside its own box and nothing overlaps. At 1440 and 768 the heights do not move; at 390 the section grows from
+901.91 to 945.14 (the eyebrow, the `when` line, the name, the role and the button each take a second line). A wrapped
+eyebrow at 390 is set left beside the shapes. **States** (live, three widths rendered): eight reviews (the card grows with
+the rail at 1440 and 768, 1105.93 and 967.63; at 390 the tiles wrap to two rows, 973.28; desktop and mobile opened), one
+review (no rail; 877.82 / 832.73 / 824.92; not opened), none (the head and the button; not opened), the four labels emptied
+(the row and the disc alone; desktop opened: the card's corner covers part of the 1440 disc).
+
+**reach.mjs** (theme 9): `ONLY=testimonials.` lists `cta` and `eyebrow` at layout 2 and `rating` and `stars` at layout 3,
+so `stars` no longer at layout 2; `ONLY=who.` lists nothing for the testimonials.
+
+**Ledgers**: four `INLINE_HEAD` rows, `Midcentury.1.testimonials.quotes.quote` / `.who` / `.role` / `.when` (the card
+shows one review). No `INLINE_OFF`, `PHOTO_OFF` or `FOCUS_RING` row.
+
+**Probes** (`--theme Midcentury --layout 2 --cat testimonials --width 1440,768`, one at a time, each to a file):
+`inline-probe --check` PASS, 8 slots hit a width, 0 failing, 0 dead click, 8 off (the two undrawn reviews' four columns),
+and `4 unhit` printed at each width (the probe's count of text that opens no box; Paperback's run prints the same 4; not named);
+`focus-probe --prime --check` PASS, 16 controls a width; `photo-probe` `--check`, `--blank` and `--drop` PASS with **0
+slots** (the section has no picture). **Paperback's layout-2 testimonials re-probed** after the shared edits (the seed
+tables, `testi2`, `drawnRows`, the label): inline PASS (7 hit, 11 off), focus PASS (18 controls), the three photo probes
+PASS (0 slots).
+
+**Digest**, two servers (`839fe7d` in a worktree on 5197, this tree on 5196, restarted before its side), canvas and
+`&live=1` as two pairs, one side at a time, 1,470 renders a side, themes 0–9. Each pair: 1,467 files identical, 3 differ,
+Midcentury's testimonials at arch 1 at the three widths. So themes 0–8 are zero rows, Midcentury's arch 0, 2 and 3 are zero
+rows, and no re-digest was needed. No edit to `source/` followed the digest.
+
+**Published tab** (`page-check.mjs Midcentury 1`: no console error or warning, eleven sections; then a scripted walk at
+1440, 768, 390 and a 1920 window, no error). Seams: the form above and the footer below meet the section with a 0 px gap at
+all four widths (pictured; the 1440 one above was opened); the page is not wider than its window. **Each tile by pointer**
+(a trusted click at its centre) picks its review: `aria-pressed` moves, the card shows that review, the focus is on the
+tile, no ring. **Each tile by keyboard** (the second and third reached by a Tab from the tile before it, itself focused by script; the
+first by Shift+Tab from the second), **Enter and Space each** (another review picked by pointer in
+between): the review is picked, `document.activeElement` is still that tile, the page does not scroll, and the outline is
+`rgb(30, 51, 72)` solid (navy; 2 px, 1.64 in the zoomed desktop tab). The tiles never unmount, so no focus is handed on.
+**The button** (`Book now → #form`): Tab from the last tile reaches it, ringed navy; **Space does not follow it and scrolls
+the page** (229 / 240 / 258 / 139 px: it is a link, as every layout's); Enter and a click each scroll to the form (to 6831
+at 1440, under the pinned bar) with the focus on the form's section and no hash written. Across the walk's resizes the pick (the third review each time) was kept from 768 to 390, with the focus, and
+was back on the resting second review after 1440 → 768 and after 390 → 1920, the focus on the body; no cause was looked
+for. At 1920 the band is full-bleed and the 1440 stage centred, the disc at the stage's right. **Pictures**: 16
+rings, 8 seams and 4 sections taken by viewport; opened: the ring on the current tile at 1440, on the first tile at 390, on
+the button at 768, the section at 1920 and the seam above at 1440. **Links followed**: the section's one link, `#form`, by
+Enter and by click at each width.
+
+**Not observed**: touch; the canvas at widths other than 1180 / 768 / 390; the ring pictures not opened (their outline was
+read as navy at every stop); a card-2 page with the form or the footer removed; a review with an emptied `when`, name or
+role on the published tab (the harness renders of one review had both emptied); the Tab order into the section from the
+form's submit; the panel on screen (in the code `QuotesField` draws the date-line box in every row at every layout, capped
+by `caps.when`, its placeholder `Reviewed 6 days ago`). `npm run build` passes.
+
+### For the user (section 11)
+
+Decided without asking; each can be reopened.
+
+1. **The three sample reviews are Paperback's** (Imran K., Sarah & Tom, Priya & Sam), which the frame's tiles agree with
+   (`IK`, `S&T`, `P&S`), resting on the second.
+2. **No stars at this layout**: the frame draws none, so the `Stars` field is hidden here for Midcentury.
+3. **A tile's badge goes by position**, not by row: rust before the current tile, the cream disc on it, brown after it. So
+   with the first review picked, both others are brown; with the third picked, both others are rust.
+4. **The `eyebrow` field's panel label is now `Line over the heading`** for every template that reads it, so Paperback's
+   testimonials panel reads that too where it said `Script line`. Its hint is per template.
+5. **The `→` is drawn** (Space Mono lacks it), 1 to 2.5 px narrower than the frame's typed one.
+6. **The rings are navy** on the cream band, on the tiles and the button; the current tile is navy too, and its ring
+   stands 3 px off it on the cream. No `FOCUS_RING` row.
+7. **The top row keeps its height with the line emptied**, so the quote does not move up.
+8. **More reviews grow the card** at 1440 and 768 (each tile at least its badge and padding); at 390 the tiles wrap to more
+   rows.
+9. **With the head emptied the card's corner covers part of the 1440 disc.** Left as it is.
+10. **A wrapped line over the heading at 390 is set left** beside the three shapes, not centred.
+11. **The panel's date-line box still hints `Reviewed 6 days ago`** (the shared repeater's placeholder), where this
+    layout's lines read like `Summer wedding`.
+12. **The 10 to 12 px Space Mono** (the date line, the role) is taken as drawn (open question 9).
+13. **Past 1440** the band is full-bleed and the 1440 stage centred.
+14. **A picked review went back to the resting one when the published window crossed the desktop width** (1440 → 768 and
+    390 → 1920 in the walk; kept from 768 to 390). Not changed in this section.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -2512,3 +2678,8 @@ Decided without asking; each can be reopened.
   the head row's wraps at 390; the focus handed to `Write another` after Enter and back (Paperback's does not); the drawn arrow and
   stars; the navy rings; the card not sticky; `Book now` behind an emptied submit; a long hint cut at 390; the
   small type as drawn; the 1440 stage past 1440.
+- **Section 11, the testimonials** (*For the user (section 11)*): Paperback's three sample reviews; no stars at this layout;
+  the badges coloured by position; `eyebrow`'s panel label renamed for Paperback's testimonials too; the drawn arrow; the
+  navy rings; the top row's kept height; the card growing with more reviews; the card's corner over the 1440 disc when the
+  head is emptied; a wrapped eyebrow set left at 390; the panel's `Reviewed 6 days ago` hint; the small type as drawn; the
+  1440 stage past 1440; a pick lost when the window crosses the desktop width.

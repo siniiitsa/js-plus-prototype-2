@@ -415,3 +415,31 @@ published squares wrap at both ends and are not drawn at one review, as before. 
   its 730). Layouts 2–4 as `specAt` resolved them before (Headliner's `who`, `'*'`'s `role`, `when` and `quote`). Re-checked together at their caps (a 190-letter
   quote, 42-letter `W` and `M` tags, a 36-letter `when`): no overflow, no square meets the copy, at three widths, canvas and live. `in` rows unchanged
   (layout 1 reads `quotes` alone). Ledgers: none.
+
+## Midcentury · layout 2 (plans/midcentury/layout-2.md, section 11, 2026-12-18)
+
+`MidcenturyTestimonials2` (`EncoreSection.jsx`, before the layout-1 `Testimonials`; dispatched on `s.v1 && s.midcentury`, after the seam and after Paperback's line, with the same bundle `n`, `rail`,
+`picked`, `setCur`). Frames `208:23750` · `208:4260` · `208:7218` (878 / 832.84 / 902 tall; rendered 877.82 / 832.73 / 901.91). `cur` and its paging are the seam's; the block owns no hook.
+
+- **Stage**: the root is the stage (`content-box`, padded by `s.surplus`), `MC2_TESTIMONIALS` holds each width's numbers, `u(v)` in `cqw`; `'testimonials'` is in `MC2_STAGES`. Cream (the seat
+  `SCHEMES_OF.Midcentury[1]` already gave it); the card and the current tile navy (`s.onScheme[8].bg`), the tiles clay, the badges rust / brown / the cream `s.onScheme[2].box1`.
+- **Composition**: a centred head (`McTrio` and `eyebrow`, the heading fitted by `titleWordEms` in a measure of 860 / 716 / 342, the sub); at 1440 (a 1154.11 row) and 768 a rail of tiles left of the
+  card, the tiles sharing the card's height equally; at 390 the card, then the rail as a wrapping row where the current tile takes the larger share (`grow` / `onGrow` over a `floor`). The card: the
+  review's `when` beside a clay quarter (the row holds the quarter's height, so an emptied line moves nothing), the quote with the frame's minimum height, a rust square of the initials beside the name
+  over the role. `MidcenturyPill2` (`drawn`, `ring`) on `s.bookTo` under the row. **A 130 clay disc at 1440 alone**, absolute from the stage's right, under the content.
+- **No stars**: the frame draws none, so `stars` is `in: { Midcentury: [2], '*': [1, 2] }`.
+- **A badge goes by position**: rust before the current tile, the cream disc on it, brown after it.
+- **Copy**: `TESTI2_MIDCENTURY` (`eyebrow` `What clients say`, `heading`, `cta` `Book now`) through `TESTI2_SEEDS`, and `QUOTES2_MIDCENTURY` through `QUOTES2_SEEDS`: Paperback's three reviews with
+  `when` reading `Awards night` / `Summer wedding` / `Autumn wedding` (user calls, 2026-12-18: the frame's `Summer wedding` is the review's `when`; the other two are our words). `sectionVm` and
+  `fieldSeed` read the same tables; `quotesSeed`, `testiRestOf` (the second sample review), the `&`-keeping marks and `drawnRows` go by table. `markEms` is Space Mono's at −2.9 % for Midcentury.
+  `eyebrow`'s panel label is `Line over the heading` for Paperback too, its hint per template.
+- **Live**: with more than one review the tiles are `pressable` spans in a `role="group"` named *Reviews* (`aria-pressed`, *Review by …*), ringed navy through `--hvRing` on the root, and every review
+  lies in one grid cell (the others `visibility: hidden` and `aria-hidden`), so picking moves no box. The tiles never unmount, so no focus is handed on. Enter and Space each pick; Space on `Book now`
+  (a link) scrolls the page and follows nothing.
+- **Caps** (index 1, `limits.mjs testimonials --themes=9 --designs=1`, desktop / tablet / mobile): heading **41** (48 / 47 / 41), sub **91** (144 / 94 / 91), eyebrow **50** (156 / 94 / 50), `who`
+  **41** (107 / 69 / 41), `role` **45** (123 / 82 / 45), `when` **47** (136 / 93 / 47), cta **43** (147 / 88 / 43), `quote` the shared **190** (open at 400). `--check` with no `--extra-lines` flag;
+  `--seeds` 0 over. No identity copy is printed (the `who.*` probes are unseen). Every field one past its cap at once: all wraps inside its box; only 390 grows (901.91 to 945.14).
+- **Ledgers**: `INLINE_HEAD` `Midcentury.1.testimonials.quotes.quote` / `.who` / `.role` / `.when` (the card shows one review). Probes: inline 8 slots a width with 8 off, focus 16 controls a width,
+  photo 0 slots.
+- **States**: one review draws no rail; none draws the head and the button; eight grow the card with the rail at 1440 and 768 and wrap the tiles to two rows at 390. With the head emptied the card's
+  corner covers part of the 1440 disc (left as it is).
