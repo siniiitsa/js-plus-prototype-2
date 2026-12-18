@@ -565,6 +565,32 @@ submit and the sent state are the seam's; the block owns no hook and there is no
   shared 15, identity `title` 26 and `kicker` 30 (`IDENTITY_CHARS.form`). Layouts 2–4 resolve as they did before the Midcentury rows (Headliner's, or the `'*'` row's where a spec has one).
 - **`FIELDS.form.image`'s hint** gained a Midcentury line. No ledger row.
 
+## Midcentury · layout 2 (plans/midcentury/layout-2.md, section 10, 2026-12-18)
+
+`MidcenturyForm2` (`EncoreSection.jsx`, before the Headliner layout-1 form; dispatched from `EnquiryForm` on `s.v1 && s.midcentury`, after the seam and after Paperback's line). Frames `208:23656` ·
+`208:4186` · `208:7147` (823 / 860 / 695.6 tall; rendered 822.95 / 859.91 / 695.55). The seam's `g` again: the boxes, the date mask, the refusal, the `role="alert"` line, the mailto submit and the
+sent state are the seam's; the block owns no hook and there is no `<form>`.
+
+- **Stage**: the root is the stage (`content-box`, padded by `s.surplus`), `MC2_FORM` holds each width's numbers, `u(v)` in `cqw`; `'form'` is in `MC2_STAGES`. Navy (the seat
+  `SCHEMES_OF.Midcentury[1]` already gave it), the card cream (`s.onScheme[2]`).
+- **Composition**: at 1440 a copy column and a fixed 545.14 card on the row's foot; at 768 and 390 the card under the copy, centred in a seat with a minimum height. **The card is not sticky.** The two
+  photographs (`photo` left, `photo2` right; `SEEDS.Midcentury.layouts[1].formPhotos`, the bio's file at a seeded focus `50% 13%`, `vm.formPhotoPos`, and shot 4) and `McDots` are 1440's alone. The
+  avatar disc is the form's `image`.
+- **Copy**: `FORM2_MIDCENTURY` (`eyebrow`, `heading`, `cta`) through `FORM2_SEEDS`, read by `sectionVm` and `fieldSeed`. `eyebrow` (panel label `Line over the heading`, for Paperback too; hint per
+  template) and `photo2` read design 1; `note` does not. `formFieldsSeed` gives the card Paperback's three rows (`Wedding…`). The name and act type are the page's (`s.brand`, `s.kicker`); the
+  frame's `DJ · Live band` is not seeded. Each line is uncased and not drawn when emptied; an emptied submit reads `formBtnSeed`'s `Book now`.
+- **Boxes**: a label over a box with no side padding and a 1 px navy foot rule at 90 % (`MC2_FORM_RULE`, an inset shadow). **`--ph: 0.675`** on the live boxes and the canvas spans
+  (`MC2_FORM_PH`, the frame's; user call, 2026-12-18). A refused box is a 2 px `#AA4418` underline (`s.onScheme[2].text3`) with the reason under it in the same colour (user call).
+- **Keyboard**: the boxes take `.hv-field` through the seam's `cp`, the submit and `Write another` `.hv-focus`, with `--hvRing` navy on the card. The filled submit's act unmounts it, so its
+  `onClick` (keyboard alone, `e.detail === 0`) hands the focus to `Write another` on the next frame, and that one's `onKeyDown` hands it to the first box. No effect, no ref.
+- **Fitted**: the heading by `titleWordEms`; the price by `vm.formPriceEms`, `min(frame size, half the card ÷ ems)`, with `limits.mjs`'s `FLOOR_AT` row `form.price`. The price column is
+  right-aligned and at most half the row.
+- **Caps** (index 1): heading 35 (the seed's floor; 768 measures 33, `--check` takes `--extra-lines=heading`), promises 51, `fields.label` 52, `fields.placeholder` 43, eyebrow 50, price 11,
+  priceUnit 26, bookings 39, cta 37; `IDENTITY_CHARS.form` title 25, kicker 30. At 390 a name and a price both at their caps wrap the name to three lines.
+- **Glyphs drawn**: the submit's arrow (`McArrow`), the five stars (`McStars`), the promises' discs.
+- **Proofs**: `inline-probe` 15 slots a width, `focus-probe --prime` 20 controls, `photo-probe` 3 slots at 1440 and 1 at 768 with `--blank` and `--drop`; no ledger row. The published walk is in
+  the plan's *Settled in section 10*.
+
 ## Focus ring (2026-12-07)
 
 Every published box takes a 2px ring, 2px outside it, on `:focus-visible` (a text box matches on a click too).

@@ -163,7 +163,9 @@ const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Latt
   'testimonials.rating': { Backline: [0] },
   // Midcentury's layout-2 stat values are fitted to their tile by their widest word (plans/midcentury/layout-2.md, section 9), so a long word sets smaller
   // instead of breaking inside itself: each takes the name's floor.
-  'map.travelTime': { Midcentury: [1] }, 'map.fee': { Midcentury: [1] } }
+  'map.travelTime': { Midcentury: [1] }, 'map.fee': { Midcentury: [1] },
+  // …and so is its layout-2 form card's price, in a column at most half the card's head row (section 10).
+  'form.price': { Midcentury: [1] } }
 const shrinkFloor = (p, themeName, a) => fitted(p) ? 0.5 : FLOOR[p.key] ?? (FLOOR_AT[`${p.cat}.${p.key}`]?.[themeName]?.includes(a) ? 0.75 : 1)
 // A repeater's list count whose chip row is the union over every row (session 5).
 const UNION_COUNT = new Set(['songs.tags#'])

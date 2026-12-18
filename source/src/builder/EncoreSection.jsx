@@ -41758,6 +41758,298 @@ function PaperbackForm2({ s, g }) {
   )
 }
 
+// Midcentury's layout-2 form (plans/midcentury/layout-2.md, section 10; frames 208:23656 · 208:4186 · 208:7147, 823 / 860 / 695.59
+// tall): a navy band. At 1440 a copy column (the three shapes and the line, the heading in three lines, the promises in a row behind rust
+// discs, two square photographs, 1.36fr and 1fr) beside a 545.14 cream card on the row's foot, a 4 x 4 clay dot grid over the card;
+// at 768 and 390 the copy (the promises a column, no photograph, no dots) over the card, centred in a seat with a minimum. The card:
+// the avatar disc, the name over the act type, the price over its unit on the right, five rust stars and the bookings line, a navy rule
+// at half strength, three boxes that are a label over an underline, and the rust submit. A type triple is [size, line box, seat], the
+// seat a top that moves no box, read off the 1x exports after the boxes agreed. The price column's text is right-aligned in the flow (the
+// import sets it left in a fixed 103 / 83.53 / 72 box, 2 to 4 px left of this at 768 and 390, where the box is wider than the string). The
+// promises' discs sit `drop` under their row's centre (2 at 1440; scaled narrow). `seat`: the card's minimum seat, narrow.
+const MC2_FORM = {
+  desktop: {
+    fw: 1440, top: 136, foot: 136, padX: 49, colGap: 24, right: 545.14, stack: 0, seat: 0,
+    head: { gap: 18, inner: 12, row: 20, trio: 16, trioGap: 12, kick: [14, 17, 0], h2: [76, 68, 0], hw: 772.86 },
+    prom: { row: true, gap: 22, disc: 12, drop: 2, discGap: 10, text: [15, 19, 0] },
+    photos: { gap: 24, h: 260, fr: [1.36, 1] },
+    dots: { right: 525.86, top: 69.63, pitch: 22.5, d: 7.56 },
+    card: {
+      pad: 28, foot: 28, gap: 12, rule: 1,
+      top: { gap: 12, avatar: 56, nameGap: 6, name: [16, 19, 1.5], role: [12, 14, 0.5], priceW: 103, price: [34, 34, 0.5], unit: [11, 13, 1.5] },
+      stars: { h: 15, gap: 8, size: 15, text: [12, 14, 1.5] },
+      field: { gap: 6, label: [12, 14, 0], h: 46, line: 1, ph: 15 },
+      cta: { h: 46, pad: 20, gap: 10, size: 15 },
+    },
+  },
+  tablet: {
+    fw: 768, top: 73.09, foot: 72.69, padX: 44.18, colGap: 0, right: 0, stack: 39.2, seat: 459.41,
+    head: { gap: 14.71, inner: 9.78, row: 17.99, trio: 14.39, trioGap: 9.78, kick: [11, 14, 0], h2: [62, 56, 0.75], hw: 679.63 },
+    prom: { row: false, gap: 6.55, disc: 9.49, drop: 1.58, discGap: 8.16, text: [12, 16, 0.75] },
+    photos: null, dots: null,
+    card: {
+      pad: 22.88, foot: 21.32, gap: 9.78, rule: 0.95,
+      top: { gap: 9.78, avatar: 45.56, nameGap: 5.7, name: [13, 16, 0], role: [10, 12, 0], priceW: 83.53, price: [27, 28, 0], unit: [9, 11, 0] },
+      stars: { h: 12.34, gap: 6.55, size: 12, text: [10, 12, 0] },
+      field: { gap: 5.7, label: [10, 12, 1], h: 37.97, line: 0.95, ph: 12 },
+      cta: { h: 37.97, pad: 16.33, gap: 8.16, size: 12 },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 57.68, padX: 24, colGap: 0, right: 0, stack: 33.6, seat: 338.31,
+    head: { gap: 12.6, inner: 8.4, row: 16, trio: 12.8, trioGap: 8.4, kick: [10, 13, 0], h2: [39, 38, 0], hw: 342 },
+    prom: { row: false, gap: 6, disc: 8, drop: 1.33, discGap: 7, text: [11, 15, 1] },
+    photos: null, dots: null,
+    card: {
+      pad: 19.6, foot: 19, gap: 8.4, rule: 1,
+      top: { gap: 8.4, avatar: 39, nameGap: 6, name: [12, 14, 0.75], role: [10, 12, 1.25], priceW: 72, price: [23, 24, 1.5], unit: [10, 12, 1] },
+      stars: { h: 12, gap: 6, size: 12, text: [10, 12, 0.5] },
+      field: { gap: 6, label: [10, 12, 0.5], h: 34, line: 1, ph: 12 },
+      cta: { h: 38, pad: 14, gap: 7, size: 12 },
+    },
+  },
+}
+// The frame's hint is the card's navy at 75 % inside a box at 90 % (208:23731 > 208:23732), 0.675 (user call, 2026-12-18): `index.css`'s
+// `--ph` and the canvas span draw the same. The box's foot rule is the navy at that 90 %.
+const MC2_FORM_PH = 0.675
+const MC2_FORM_RULE = 0.9
+
+function MidcenturyForm2({ s, g }) {
+  const { at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const dev = mc2Dev(s)
+  const P = MC2_FORM[dev]
+  const H = P.head
+  const Pr = P.prom
+  const C = P.card
+  const T = C.top
+  const F = C.field
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const navy = O[8].bg
+  const rust = O[5].bg
+  const white = O[5].tx
+  const clay = O[4].bg
+  const cream = O[3].tx
+  const paper = O[2].bg
+  // A refused box's rule and reason (user call, 2026-12-18): the scheme's rust for type on cream, `sem/text/3`.
+  const refused = O[2].text3
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const mono = (t, extra) => ({ margin: 0, fontFamily: s.label, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '-0.03em', ...extra })
+  const disp = (t, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 700, fontSize: u(t[0]), lineHeight: t[1] / t[0], letterSpacing: '0.005em', textTransform: 'uppercase', ...extra })
+
+  // The head: the three shapes (the arch brown on the navy band) and the line in clay, the heading fitted to its widest word.
+  const eyebrow = !!s.formEyebrow && (
+    <div style={row(u(H.trioGap), { minWidth: 0, minHeight: u(H.row) })}>
+      <McTrio quarter={clay} arch={O[6].bg} circle={rust} style={{ width: u((H.trio * 52.75) / 16), height: u(H.trio) }} />
+      <span style={mono(H.kick, { minWidth: 0, color: clay, overflowWrap: 'anywhere', ...seat(H.kick) })}>{s.formEyebrow}</span>
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the heading field's hint says so of layout 2).
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      ...disp(H.h2, { color: cream, overflowWrap: 'anywhere', whiteSpace: 'pre-line', ...seat(H.h2) }),
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.hw)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const promises = s.formPromises.length > 0 && (
+    <div style={Pr.row
+      ? row(u(Pr.gap), { flexWrap: 'wrap', rowGap: u(Pr.gap / 4), alignItems: 'flex-start' })
+      : col(u(Pr.gap), { alignItems: 'stretch' })}>
+      {s.formPromises.map((p, i) => (
+        <div key={i} style={row(u(Pr.discGap), { minWidth: 0, alignItems: 'flex-start' })}>
+          <span aria-hidden style={{
+            flex: 'none', width: u(Pr.disc), height: u(Pr.disc), borderRadius: '50%', background: rust,
+            marginTop: u((Pr.text[1] - Pr.disc) / 2 + Pr.drop),
+          }} />
+          <span style={mono(Pr.text, { color: cream, minWidth: 0, overflowWrap: 'anywhere', ...seat(Pr.text) })}>{p}</span>
+        </div>
+      ))}
+    </div>
+  )
+  // The two photographs (1440 alone): square, no keyline, 1.36fr and 1fr. The left seed's crop is `vm.formPhotoPos`.
+  const Ph = P.photos
+  const photo = (slot, src, pos) => (
+    <div style={{ position: 'relative', minWidth: 0, height: u(Ph.h), overflow: 'hidden', background: paper }}>
+      <Photo s={s} slot={slot} src={src ?? null} ink={navy} initialsSize={Math.round(44 * 0.82)} style={pos ? { objectPosition: pos } : undefined} />
+    </div>
+  )
+  const photos = !!Ph && (
+    <div style={{ display: 'grid', gridTemplateColumns: Ph.fr.map((f) => `minmax(0, ${f}fr)`).join(' '), columnGap: u(Ph.gap) }}>
+      {photo('photo', s.formPhoto, s.formPhotoPos)}
+      {photo('photo2', s.formPhoto2)}
+    </div>
+  )
+  const head = (
+    <div style={col(u(H.gap), { alignItems: 'stretch', minWidth: 0, ...(desk ? { flex: '1 1 0', justifyContent: 'flex-end' } : null) })}>
+      {(eyebrow || h2) && <div style={col(u(H.inner), { alignItems: 'stretch', minWidth: 0 })}>{eyebrow}{h2}</div>}
+      {promises}
+      {photos}
+    </div>
+  )
+
+  // The card's head row: the avatar disc, the name over the act type (hugging their words, so the panel's focus box is the line's),
+  // the price over its unit, right-aligned in a column the frame's width at least and half the row at most (Paperback's rule, so a
+  // price of two short words stays on a line at 390). The price is fitted to its widest word in that half (`vm.formPriceEms`), never
+  // broken inside one.
+  const nameLine = String(s.brand || '').trim()
+  const roleLine = String(s.kicker || '').trim()
+  const cardW = (desk ? P.right : P.fw - 2 * P.padX) - 2 * C.pad
+  const priceRoom = cardW / 2
+  const top = (
+    <div style={row(u(T.gap), { minWidth: 0, alignItems: 'center' })}>
+      <span style={{ display: 'block', flex: 'none', width: u(T.avatar), height: u(T.avatar), borderRadius: '50%', overflow: 'hidden', background: O[1].bg }}>
+        <Photo s={s} ink={navy} initialsSize={Math.round(T.avatar * 0.36 * (desk ? 0.82 : 1))} />
+      </span>
+      <span style={col(u(T.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
+        {nameLine && <span style={mono(T.name, { maxWidth: '100%', overflowWrap: 'anywhere', ...seat(T.name) })}>{nameLine}</span>}
+        {roleLine && <span style={mono(T.role, { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere', ...seat(T.role) })}>{roleLine}</span>}
+      </span>
+      {(!!s.formPrice || !!s.formPriceUnit) && (
+        <span style={col(u(T.nameGap), { flex: '0 1 auto', minWidth: u(T.priceW), maxWidth: '50%', alignItems: 'flex-end', textAlign: 'right' })}>
+          {!!s.formPrice && (
+            <span style={{
+              ...disp(T.price, { maxWidth: '100%', overflowWrap: 'anywhere', ...seat(T.price) }),
+              fontSize: s.formPriceEms ? `min(${u(T.price[0])}, ${u(priceRoom / s.formPriceEms)})` : u(T.price[0]),
+            }}>{s.formPrice}</span>
+          )}
+          {!!s.formPriceUnit && <span style={mono(T.unit, { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere', ...seat(T.unit) })}>{s.formPriceUnit}</span>}
+        </span>
+      )}
+    </div>
+  )
+  // Five drawn stars in rust (no served face holds the frame's Inter star) while the bookings line is filled.
+  const St = C.stars
+  const stars = !!s.formBookings && (
+    <div style={row(u(St.gap), { minWidth: 0, minHeight: u(St.h) })}>
+      <span aria-hidden style={{ display: 'flex', flex: 'none', fontSize: u(St.size), color: rust }}><McStars style={{ display: 'block' }} /></span>
+      <span style={mono(St.text, { minWidth: 0, overflowWrap: 'anywhere', ...seat(St.text) })}>{s.formBookings}</span>
+    </div>
+  )
+  const rule = <span aria-hidden style={{ display: 'block', flex: 'none', height: u(C.rule), background: navy, opacity: 0.5 }} />
+
+  // One box: no ground, no side padding, a foot rule inside it (an inset shadow: the navy at 90 %, 1 px stated in px; refused, 2 px of the rust for
+  // type, colour and weight at once), the hint at MC2_FORM_PH. The 90 % is the rule's alone: on the box it would dim what is typed.
+  const ruleInk = `color-mix(in srgb, ${navy} ${MC2_FORM_RULE * 100}%, transparent)`
+  const box = (bad, extra) => ({
+    boxSizing: 'border-box', width: '100%', margin: 0, height: u(F.h), padding: 0, border: 'none', outline: 'none', borderRadius: 0,
+    background: 'transparent', color: navy, boxShadow: bad ? `inset 0 -2px 0 ${refused}` : `inset 0 -1px 0 ${ruleInk}`,
+    ...mono([F.ph, F.ph]), lineHeight: 'normal', ...extra,
+  })
+  const hint = (t) => (
+    <span style={{ opacity: MC2_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
+  )
+  // The prompt line, under the box `errKey` names (layout 1's rule: the reason beside the box that takes the focus).
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={mono(F.label, { color: refused, overflowWrap: 'break-word' })}>{errText}</span>
+  )
+  const field = (f, i) => {
+    const bad = !!(errs && errs.f[i])
+    return (
+      <div key={i} style={col(u(F.gap), { alignItems: 'stretch', minWidth: 0 })}>
+        {!!f.label && <span style={mono(F.label, { overflowWrap: 'anywhere', ...seat(F.label) })}>{f.label}</span>}
+        {s.live ? (
+          <input
+            {...cp(i)}
+            value={at(i)} placeholder={f.placeholder} aria-label={f.label || f.placeholder}
+            onChange={(e) => setAt(i, e.target.value)}
+            type={f.kind === 'email' ? 'email' : 'text'}
+            inputMode={f.kind === 'number' || f.kind === 'date' ? 'numeric' : undefined}
+            aria-invalid={bad || undefined}
+            style={{ ...box(bad), '--ph': MC2_FORM_PH }}
+          />
+        ) : (
+          <span style={box(bad, { display: 'flex', alignItems: 'center' })}>{hint(f.placeholder)}</span>
+        )}
+        {errLine(i)}
+      </div>
+    )
+  }
+  // The submit: the frames' filled button across the card, the arrow drawn in the face's own advance (the served Space Mono holds no
+  // `→`). The seam's `Pill` is the mailto anchor, the refusing button or the inert span; a long label wraps.
+  const Ct = C.cta
+  const pill = (extra) => ({
+    ...row(u(Ct.gap), { justifyContent: 'center' }), boxSizing: 'border-box', width: '100%', minHeight: u(Ct.h), padding: `${u(4)} ${u(Ct.pad)}`,
+    background: rust, color: white, textDecoration: 'none', textAlign: 'center', ...mono([Ct.size, Ct.size]), lineHeight: 'normal',
+    overflowWrap: 'anywhere', ...extra,
+  })
+  const arrow = (
+    <span aria-hidden style={{ flex: 'none', width: '0.582em', display: 'flex', justifyContent: 'center', position: 'relative', top: '0.09em' }}><McArrow stroke={white} sw={2.6} style={{ width: '0.6em', height: '0.45em' }} /></span>
+  )
+  // A sent form swaps the boxes and the submit for the confirmation, so the pressed submit unmounts: by keyboard the focus is handed
+  // to Write another, and from Write another back to the first box, or the next Tab would start from the page's top. The pointer's
+  // click leaves the mail app in front either way.
+  const handOn = (e, sel) => {
+    const cardEl = e.currentTarget.closest('[data-mc2-form]')
+    requestAnimationFrame(() => cardEl?.querySelector(sel)?.focus())
+  }
+  const submit = (
+    <Pill {...pillLink} onClick={onSubmit ? (e) => { const ok = !!pillLink?.href; onSubmit(e); if (ok && e.detail === 0) handOn(e, '[role="button"]') } : undefined}
+          className={s.live ? 'hv-focus' : undefined} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
+      <span style={{ minWidth: 0 }}>{s.formCta}</span>
+      {arrow}
+    </Pill>
+  )
+  // The confirmation: the card's form half alone changes (the head row, the stars and the rule stand). No frame draws it: the title is
+  // the price's face and size, the lines the boxes' (Paperback's, and Retro's, same invention). `sent` is only ever set under s.live.
+  const again = pressable(s.formAgain, () => setSent(false))
+  const sentPanel = (
+    <div style={col(u(C.gap), { alignItems: 'flex-start' })}>
+      <h3 style={disp(T.price, { overflowWrap: 'anywhere' })}>{s.formSentTitle}</h3>
+      <p style={mono([F.ph, F.ph * 1.4])}>{s.formSentBody}</p>
+      {/* Plain text, Retro's reason: the fallback for a browser that opened nothing. */}
+      <span style={mono([F.ph, F.ph * 1.4], { overflowWrap: 'anywhere' })}>{s.formEmail}</span>
+      <span {...again} onKeyDown={again ? (e) => { if (e.key === 'Enter' || e.key === ' ') { again.onKeyDown(e); handOn(e, 'input') } } : undefined}
+            style={pill({ cursor: 'pointer', width: 'auto' })}>
+        <span style={{ minWidth: 0 }}>{s.formAgain}</span>
+        {arrow}
+      </span>
+    </div>
+  )
+  // `--hvRing`: the submit and Write another ring in navy on the cream card, where `currentColor` is their white type.
+  const card = (
+    <div data-mc2-form="" style={col(u(C.gap), {
+      boxSizing: 'border-box', width: '100%', minWidth: 0, padding: `${u(C.pad)} ${u(C.pad)} ${u(C.foot)}`, background: paper, color: navy,
+      alignItems: 'stretch', ...(s.live && { '--hvRing': navy }),
+    })}>
+      {top}
+      {stars}
+      {rule}
+      {sent ? sentPanel : (
+        <>
+          {s.formFields.map(field)}
+          {submit}
+        </>
+      )}
+    </div>
+  )
+  // The dot grid (1440 alone): absolute, from the band's right and top, painted before the card, which a longer form climbs over.
+  const Dg = P.dots
+  const dots = !!Dg && (
+    <McDots pitch={Dg.pitch} d={Dg.d} fill={clay} style={{
+      position: 'absolute', right: `calc(${s.surplus} + ${u(Dg.right)})`, top: u(Dg.top), width: u(3 * Dg.pitch + Dg.d), height: u(3 * Dg.pitch + Dg.d), pointerEvents: 'none',
+    }} />
+  )
+
+  return (
+    // The root is the stage: the published tab's surplus is its padding (`vm.pad` is 0px, MC2_STAGES).
+    <div style={{ position: 'relative', boxSizing: 'content-box', containerType: 'inline-size', padding: `0 ${s.surplus}`, color: cream }}>
+      {dots}
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...WRAP_LONG,
+        ...(desk ? row(u(P.colGap), { alignItems: 'flex-end' }) : col(u(P.stack), { alignItems: 'stretch' })),
+      }}>
+        {head}
+        {desk ? (
+          <div style={{ flex: 'none', width: u(P.right), minWidth: 0 }}>{card}</div>
+        ) : (
+          <div style={{ display: 'flex', alignItems: 'center', minWidth: 0, minHeight: u(P.seat) }}>{card}</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 // Headliner's layout-1 form (plans/headliner/layout-1.md, section 9; frames 1:5385 · 1:16159 · 1:17207, 714.05 / 1066.11 / 1309.13 tall): one flat square card, 48.96 / 26.11 / 24 in
 // from the edges of the cream page and nothing centred in a taller box (96 / 76.99 / 58 round it), a maroon context panel and a sand form half side by side at 1440 (447.344 | the
 // rest) and stacked at 768 and 390. No radius, no shadow, no bubble and no wave field. The panel: a 52 square avatar beside the name and the role, the head in Anton (64 / 48 / 38,
@@ -42523,6 +42815,10 @@ function EnquiryForm({ s }) {
   // Paperback's layout 2 (plans/paperback/layout-2.md, section 10), the same seam in its own picture; no chip row and no message box.
   if (s.v1 && s.paperback) {
     return <PaperbackForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+  }
+  // …and Midcentury's (plans/midcentury/layout-2.md, section 10).
+  if (s.v1 && s.midcentury) {
+    return <MidcenturyForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
 
   // Lime — the split frames 964:58596 / 986:39885 / 986:39897, as a block

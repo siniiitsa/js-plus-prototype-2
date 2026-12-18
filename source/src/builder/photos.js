@@ -646,6 +646,10 @@ const SEEDS = {
     layouts: { 1: { header: midcentury2Arch, bio: midcentury2Doorway, form: midcentury2Desk, video: midcentury2Stage,
       gallery: [midcentury2Stage, midcenturyShot1, midcentury2Street, midcenturyCover, midcenturyShot4, midcenturyViewer, midcenturyBio],
       avatars: { video: midcenturyAvatar },
+      // The form (section 10, user call, 2026-12-18): its two photographs under the promises, 1440 alone, are the set's own files, the
+      // armchair (the bio's, 445 x 558, its top band in the 431 x 260 box: `vm.formPhotoPos`) and the studio microphone (shot 4, 186 px
+      // in a 318 x 260 box, soft: no new file). The card's avatar is the podcast desk (`form`, session 0).
+      formPhotos: { photo: midcenturyBio, photo2: midcenturyShot4 },
       rowArt: { media: [MIDCENTURY_TRACK_ART[0], midcenturyBio, midcentury2Desk, midcenturyViewer, MIDCENTURY_TRACK_ART[4]],
         video: [midcentury2Stage, midcentury2Desk, midcenturyViewer, midcenturyShot1, midcentury2Street] } } },
   },

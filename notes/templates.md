@@ -1801,3 +1801,22 @@ The section's record is `notes/calendar.md`, *Midcentury · layout 2*. What the 
   no space, so a two-line stat value passed `--check` while a real word broke inside itself (`KESTRE / L`). A display value in
   a narrow tile is fitted by its widest word (a vm key in ems, `min(frame size, tile ÷ ems)` in the tree) and takes
   `limits.mjs`'s `FLOOR_AT` floor.
+
+### Midcentury · layout 2 · The form (section 10, 2026-12-18; `plans/midcentury/layout-2.md`)
+
+`MidcenturyForm2` / `MC2_FORM`, dispatched from `EnquiryForm` after the seam and after Paperback's line, with the seam's `g`.
+The section's record is `notes/form.md`, *Midcentury · layout 2*. What the later sections inherit from it:
+
+- **The gates of a section built on Paperback's keys, for the form**: `FORM2_SEEDS` (read by `fieldSeed`, `vm.title`,
+  `vm.formCta` and `vm.formEyebrow`), `formFieldsSeed`, `formBtnSeed`, and the `in` rows of `eyebrow`, `photo2` and `note`.
+  What is Paperback's alone stays gated by name (`vm.formRingWords`).
+- **A field's label is shared by every template that reads it**: widening a key whose label names one template's look
+  (`Script line`) means renaming it for both, with a per-template hint. The cap audit does not read labels; say so.
+- **A seeded picture can take its own crop** without a new file: a vm key holding the `object-position` while the slot is
+  unset (`vm.formPhotoPos`), dropped once the artist uploads.
+- **The seam's pressable is unmounted by its own act twice over** (the submit, then `Write another`): each hands the focus
+  on, the submit (Enter; Space does nothing on a link) from `onClick` when `e.detail === 0`, since the seam's `<a href>` has no `onKeyDown` of its own.
+- **A cap can be the seed's length** where the frame itself wraps the seed: record the `--extra-lines` flag.
+- **Picture the published popup whole, by viewport**: `screenshot({ clip, captureBeyondViewport: false })` on it failed
+  with *0 height* for every clip tried, `bringToFront()` or not; a plain `screenshot({ path })` of the viewport worked, after
+  scrolling the control to the centre.

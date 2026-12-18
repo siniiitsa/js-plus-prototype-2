@@ -146,7 +146,7 @@ pictures, **to be re-measured**; the placeholder today is Lime's / Pop's layout-
 | 7 | `pricing` | `208:23355` | 1440 × 803 | `208:3889` | 768 × 860 | `208:6878` | 390 × 898 | **Navy.** Left: the trio + `Pricing` (clay), **`PERSONALISED PLANS & PRICING`** (56, cream), the quote, `★★★★★ 32 reviews · 4.9`, two square chips (`↻ Per event` brown, `⚡ Custom brief` clay); a **rust arch** standing on the band's foot. Right: **one rust plan card**, upright: a small brown arch, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** `/event`, a rule, four features (round bullets at 768 and 390), an outlined `Enquire about this set →`, and a **navy `Most booked` tag** on its top-right corner. 768 and 390: the card under the copy | **Done** (2026-12-17; *Settled in section 7*) |
 | 8 | `calendar` | `208:23433` (in the wrapper `208:23430`) | 1440 × 900.5 | `208:3963` | 768 × 837 | `208:6950` | 390 × 701.5 | **Brown `#6E4A2E`**, a full-bleed band at every width. `BOOK KAI®`, tabs `● Available dates · Packages · Enquire`, a rust **dome** hanging from the top-right, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (65), `Date ↓ · Availability ↓`; **four slot rows** (`JUN 12` at 65, `THURSDAY` / `Evening`, `From` / `£1,200`, an arrow disc): **row 1 rust with a navy disc, the rest navy with outlined discs**, cream rules between. 390: `THU`, no `From`, no discs, one tab | **Done** (2026-12-17; *Settled in section 8*) |
 | 9 | `map` | `208:23513` | 1440 × 900 | `208:4042` | 768 × 860 | `208:7003` | 390 × 1289.7 | **Pale blue `#A7BFCB`.** Left a **navy travel card**: the trio + `Travel radius`, a clay `● Confirmed` tag, `VENUE DISTANCE`, `Based in` / `MANCHESTER, UK` — a dashed line — `Willing to travel to` / `LAKE DISTRICT`, three stat tiles (rust `100 MI`, clay `~2 HRS`, pale blue `£1,200`), a rust `Venue link →`, an outlined `Get directions →`; `Other upcoming · 4`; **four ruled gig rows** (a date tile, **square rust and round navy alternating**; the venue `↗`; `Manchester · 22:00`; a navy `In transit` tag). Right a **cream map card**: `● In transit`, `Updated 2m ago`, `PRIVATE WEDDING`, `Lake District National Park`, **a drawn map** (one image fill 615 × 550 under vector work: a sand street grid, two dashed rings, a navy disc, rust pins, a dashed rust route, a pale-blue blob, navy `+` / `–` discs), `UK · 8 pins · 120 mi radius`, `Expand view ↗`. 768 two columns; 390 stacked | **Done** (2026-12-17; *Settled in section 9*) |
-| 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | |
+| 10 | `form` | `208:23656` | 1440 × 823 | `208:4186` | 768 × 860 | `208:7147` | 390 × 695.6 | **Navy.** Left: the trio + `Book the act` (clay), **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76, cream, three lines), three promises led by rust dots, **two photographs** (431 × 260, 318 × 260; **1440 only**); a clay dot grid top-centre. Right a **cream card**, upright: a round avatar, `Kai Mercer` / `DJ · Live band`, `£1,200` / `from / event`, `★★★★★ 42 bookings`, a rule, three **underlined** boxes (`Event date` `dd / mm / yyyy`, `Event type` `Wedding…`, `Your email` `you@email.com`), a rust `Check availability →`. 768 and 390: the card under the copy, no photographs | **Done** (2026-12-18; *Settled in section 10*) |
 | 11 | `testimonials` | `208:23750` | 1440 × 878 | `208:4260` | 768 × 832.8 | `208:7218` | 390 × 902 | **Cream.** Centred: the trio + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58, two lines), the sub; a **clay disc** top-right. A **rail of three tiles** (clay / **navy, the current** / clay, each an initials badge: a rust square, a cream disc, a brown square) left of a **navy quote card**: `Summer wedding`, the quote in **Space Mono 30**, a clay quarter top-right, an initials square, `Sarah & Tom` / `Bride & Groom`; a rust `Book now →` centred under it. 390: the card, then the rail as a row | |
 | 12 | `footer` | `208:23799` | 1440 × 503 | `208:4307` | 768 × 781 | `208:7265` | 390 × 700.1 | **Navy.** `KAI MERCER` and a cream rule; a **clay disc**; a vertical rule; eight links in two columns (`About · Top Tracks · Media · Repertoire`, `Shows/coverage · Pricing · Enquiries · Reviews`); a rust `Book now →`; the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (54); a rule; `© 2026 Kai Mercer` · `A JustPay Product`. *Today*: layout 1's cream footer on every page (`MidcenturyFooter`: three link columns, the guest list) — call 3 | |
 | — | — | | | | | | | **Session 13: the proofs** at layout 2 | |
@@ -642,6 +642,12 @@ So `photo` (read) and `photo2` (Paperback `[1]`; **not** read by Midcentury: wid
 Paperback's. Which field feeds the avatar disc (`image`, read at `[0, 1]`) was not traced. Read today, not in the
 frame: `note` (`No charge to enquire`). `ringText` is Paperback's: this frame has **no ring**.
 
+**Section 10 (2026-12-18):** every row above is done as written. `FORM2_MIDCENTURY` holds the eyebrow, the heading and the
+submit's words, read through `FORM2_SEEDS` by `sectionVm` and `fieldSeed`; `eyebrow` and `photo2` gained Midcentury's design
+1 and `note` left it; `formFieldsSeed` gives design 1 Paperback's card rows (`Wedding…`). The act type stays the page's
+(`DJ · Live act`, Paperback's answer), the avatar disc is the form's `image` (the podcast desk), the stars and the `→` are
+drawn, and the hints join at `--ph: 0.675` (the user's call).
+
 ### Copy · testimonials — `208:23750` / `208:4260` / `208:7218`
 
 | Frame text | PB key | MC reads | Seed today vs frame | Action |
@@ -1117,6 +1123,42 @@ tilted case (`placeBox`, `photoBox`).
   1440 shares; the rings do not follow the radius); *the row rules `#808080` as drawn*, a named literal; *Paperback's four
   derived answers* (`120 mi` from the page's radius, the real gig count in the foot, the featured gig's city under its venue,
   and the venue's `↗` only for a gig with a link, so the seeded canvas draws none).
+
+- **Section 10, the form** (2026-12-18): the three nodes (`208:23656` / `208:4186` / `208:7147`; one `use_figma` walk of every
+  node, `get_design_context` on the desktop block and the tablet card seat `208:4217`, pixel scans of the 1440 export) correct
+  the planning table in six places. (1) **The card is not beside the copy's centre, and not sticky**: at 1440 the row is
+  `items-end`, a 772.86 copy column (551 tall: 236 + 18 + 19 + 18 + 260) and a fixed 545.14 card, 444 tall, **on the row's
+  foot** (its top at 243, 107 under the copy's); no node states `sticky`. At 768 and 390 the card stands under the copy,
+  centred in a seat with a minimum (459.41 holding a 366.66 card; 338.31 holding 338). (2) **The dot grid is 1440's alone**:
+  sixteen 7.56 clay discs at a pitch of 22.5 in a 75.06 box, absolute, 525.86 from the right and 69.63 from the top (over the
+  card, clear of it by 98); 768 and 390 draw none. (3) **The promises lose their dots' frame at no width**: a rust disc 12 /
+  9.49 / 8 (`sem/inactive/bg`, `scheme/5/bg`), 2 px low in its seat, 10 / 8.16 / 7 before the line; a row 22 apart at 1440, a
+  column 6.55 / 6 apart narrow. (4) **The boxes have no side padding**: a 46 / 37.97 / 34 box at 90 % with a 1 px (0.95 at
+  768) navy foot rule inside, the hint at 75 % inside it, flush left, so **the hint is navy at 0.675** (scanned: `99,110,120`
+  on the cream, the rule `51,69,87`) and the rule at 0.9; the label Space Mono 12 / 10 / 10 at full navy, 6 / 5.7 / 6 over
+  the box. (5) **The rule under the stars is navy at 50 %** (`scheme/5/stroke/1`, `136,143,146` on the export), 1 / 0.95 / 1.
+  (6) **The price column is a fixed 103 / 83.53 / 72** with the unit right-aligned by a left padding (26 / 17.09 / 2), under a
+  nested `Device = Mobile` mode at 1440 (open question 1: the sizes are the nodes', 34 and 11). Numbers: padding 136 / 49
+  (73.09 / 44.18 / 72.69; 58 / 24 / 57.68), the row's gap 24, the stack's 39.2 / 33.6; the head: `McTrio` 16 / 14.39 / 12.8
+  (clay, brown, rust) 12 / 9.78 / 8.4 before `Book the act` (Space Mono 14 / 11 / 10 at 120 / 124.3 / 126 %, clay), 12 / 9.78 /
+  8.4 over the heading (League Spartan Bold 76 / 62 / 39 at 90 / 90.1 / 96.5 %, +0.5 %, cream `scheme/3/text2`, three lines of
+  68 in 772.86 at 1440, two of 56 at 768, three of 38 at 390), 18 / 14.71 / 12.6 to the promises (Space Mono 15 / 12 / 11 at
+  130 / 132.7 / 135.9 %, cream) and 18 to the photographs (a grid `1.36fr 1fr`, gap 24, 260 tall, square, no keyline: 431.36
+  and 317.5 wide). The card: cream `scheme/2/bg`, square, padded 28 (22.88 with 21.32 at the foot; 19.6 with 19), gap 12 /
+  9.78 / 8.4; the avatar disc 56 / 45.56 / 39, 12 / 9.78 / 8.4 before the name (Space Mono 16 / 13 / 12 in a 19 / 16 / 14 box)
+  over 6 / 5.7 / 6 and the act type (12 / 10 / 10 at 75 % in a 14 / 12 / 12 box); the price League Spartan Bold 34 / 27 / 23
+  in a 34 / 28 / 24 box over 6 / 5.7 / 6 and the unit (Space Mono 11 / 9 / 10 at 75 %, a 13 / 11 / 12 box); the stars Inter
+  15 / 12 / 12 at +12 % in rust (`comp/tag/bg`, `sem/tag/3/bg`), 8 / 6.55 / 6 before `42 bookings` (Space Mono 12 / 10 / 10);
+  the hint Space Mono 15 / 12 / 12 at line-height auto; the submit rust `scheme/5/bg`, 46 / 37.97 / 38 tall, padded 20 /
+  16.33 / 14, white `scheme/5/text2` Space Mono 15 / 12 / 12 and a typed `→` 10 / 8.16 / 7 after. **Heights sum from
+  whole-pixel boxes at all three widths**: 823 = 136 + 551 + 136; 859.97 = 73.09 + 215.58 + 39.2 + 459.41 + 72.69 (the 860
+  is the seat's minimum, not a block height); 695.59 = 58 + 208 + 33.6 + 338.31 + 57.68. **The photographs** are the armchair
+  shot wide (the bio's file's top band) and the studio microphone (shot 4), and the avatar the podcast desk at all three
+  widths. **Calls asked** (user, 2026-12-18, all as recommended): *the price, its unit and the bookings line are the form's
+  own fields* (Paperback's answer; not read off the Featured package); *the hints join at `--ph: 0.675`*, the frame's (the
+  repertoire's search on the page stays at .45); *a refused box is a 2 px underline in `#AA4418`* (`sem/text/3`), the reason
+  under it in the same colour; *the two photographs are the existing files*, `midcentury-bio.jpg` left and
+  `midcentury-shot-4.jpg` right (186 px in a 318 × 260 box, soft at 1440: no new file).
 
 *(Each session appends: *Settled in session 0*, *Settled in section N*, *For the user (section N)*.)*
 
@@ -2300,6 +2342,131 @@ Decided without asking; each can be reopened.
 18. **The 8 to 12 px Space Mono** (the labels, the month, the foot line) is taken as drawn (open question 9).
 19. **Past 1440** the band is full-bleed and the 1440 stage centred.
 
+### Settled in section 10 — the form
+
+Section 10, 2026-12-18, on `midcentury-layout-2` (section 9 is `1ed2df3`; `origin/main` still `bd1130c`). The section's call
+was asked with the numbers in hand, four questions, all taken as recommended and written under *Seen at planning time* with
+the six corrections to the planning table. Record: `notes/form.md`, *Midcentury · layout 2*; `notes/templates.md`,
+*Midcentury · layout 2 · The form*.
+
+**Read off the nodes** (`208:23656`, `208:4186`, `208:7147`; one `use_figma` walk of every node, `get_design_context` on the
+desktop block and the tablet card seat, pixel scans of the 1440 export). The numbers are `MC2_FORM`'s and are listed under
+*Seen at planning time*. Heights sum from whole-pixel boxes at all three widths (823; 859.97; 695.59). The band is navy
+(`SCHEMES_OF.Midcentury[1].form`, already seated), the card cream (`s.onScheme[2]`). No section mode.
+
+**Built.** `MidcenturyForm2` on `s.v1 && s.midcentury`, dispatched from `EnquiryForm` after the seam and after Paperback's
+line, with the seam's `g` (`at`, `errs`, `errKey`, `errText`, `sent`, `Pill`, `pillLink`, `onSubmit`, `cp`, `pid`): the
+typed boxes, the date mask, the refusal, the `role="alert"` line, the mailto submit and the sent state are the seam's. The
+block owns no hook and **there is no `<form>`** (the published walk counted 0). `MC2_FORM` holds each width's numbers;
+`'form'` joined `MC2_STAGES`. Left: `McTrio` and the clay eyebrow, the heading (fitted by `titleWordEms`, `pre-line`), the
+promises with drawn rust discs (a row at 1440, a column narrow), and at 1440 alone the two photographs and `McDots`. Right
+at 1440, under the copy narrow: the cream card, with the avatar disc, the name and the page's act type, the price column,
+five drawn stars and the bookings line, a navy rule at 50 %, three label-over-underline boxes and the rust submit with a
+drawn arrow. **The card is not sticky** (no node states it; the walk read `position: static`).
+
+**Rendered heights**: 822.95 at 1440 (674.34 on the 1180 canvas), 859.91 at 768, 695.55 at 390, against the frames' 823,
+860 and 695.6. Canvas and `&live=1` are the same height at each width.
+
+**Ink against the 1× exports**, on the final tree (the ink seats in), by the vertical bands of ink in each picture. 390:
+every band within 1 px. 768: the copy column and the card within 1 px, the stars' row excepted (its top 454 against 452:
+drawn stars for Inter's glyphs). 1440 (the canvas scanned at 4×, canvas and live the same to the hundredth, read in frame
+px): the copy column within 1 px; in the card the labels' tops are 381.97 / 460.07 / 536.95 against 382 / 460 / 538, the
+hints' tops 416.14 / 495.76 / 573.86 against 415 / 494 / 572 with their feet within 0.6, the rules 444.20 / 522.31 / 599.19
+against 444 / 522 / 600, and the head row, the stars and the submit within 1.2. The DOM boxes of the three labels stand
+77.95 apart (379.11, 457.06, 535.00), so the third label's ink sits about 1 px high in its box on the 1180 canvas and the
+hints' ink starts 1 to 2 px lower than the export's; no cause was established and nothing was changed for it.
+
+**The calls** (user, 2026-12-18): the price, unit and bookings are the form's own fields; `--ph: 0.675` (`MC2_FORM_PH`,
+on the live boxes and the canvas spans; computed `::placeholder` opacity read 0.675 on the published tab); a refused box is
+a 2 px `#AA4418` underline with the reason under it in the same colour (read on the published tab: `rgb(170, 68, 24) 0px
+-2px 0px 0px inset`); the two photographs are `midcentury-bio.jpg` (seeded focus `50% 13%`, `vm.formPhotoPos`, dropped once
+the artist uploads) and `midcentury-shot-4.jpg`, through `SEEDS.Midcentury.layouts[1].formPhotos`. No new file.
+
+**Fields, seeds, caps.** `FORM2_MIDCENTURY` (`eyebrow`, `heading`, `cta`) through `FORM2_SEEDS`, read by `sectionVm` and
+`fieldSeed`; `formFieldsSeed` and `formBtnSeed` widened. `in`: `eyebrow` and `photo2` gained `Midcentury: [1]`, `note` lost
+design 1 for Midcentury. Caps at index 1, measured with `limits.mjs form --themes=9 --designs=1` (desktop / tablet /
+mobile, the tightest taken): heading 35 (46 / 33 / 41: **the seed's 35 is the floor**, two more than 768 measures, since the
+seed wraps to the frame's own two lines there), promises 51 a line (count left at 9), `fields.label` 52,
+`fields.placeholder` 43, eyebrow 50, price 11, priceUnit 26, bookings 39, cta 37; identity `title` 25 and `kicker` 30
+(`IDENTITY_CHARS.form`). The price is fitted by its widest word (`vm.formPriceEms`, `min(frame size, half the card ÷ ems)`)
+with a `FLOOR_AT` row, `'form.price': { Midcentury: [1] }`. **`--check` passes with `--extra-lines=heading`** (the one flag);
+`--seeds` 0 over, with and without `--designs`. The audit of `fieldCap` / `colCaps` / `fieldShown` / `fieldSeed` / hints /
+identity caps / every ledger over all ten templates and designs 0–5, before and after and again on the final tree: **only
+Midcentury's form rows differ**. At design 1 they are the changes above (and the hidden `button`'s seed, `Book now`, and
+`note` no longer shown); at designs 0 and 2–4 only the hint text of the hidden `photo` and `eyebrow`; arch 5 folds to
+design 1. The audit does not read labels: **`eyebrow`'s panel label changed for Paperback too** (below).
+
+**Every field one past its cap at once**, final tree, canvas and live, three widths, pictures looked at: everything wraps or
+cuts inside its own box and nothing overlaps; the card grows. At 390 the name takes three lines and the act type two beside
+an 11-character price; a hint one past its cap is cut at 390, by the box when live and with an ellipsis on the canvas.
+Looked at: the desktop live, the tablet canvas and both mobile pictures; the desktop canvas file is byte-for-byte the
+size of the live one and the tablet pair likewise, and all three pairs have the same heights.
+
+**reach.mjs** (theme 9): `ONLY=form.` lists `cta` and `eyebrow` at layout 2 and `promises` at layouts 1 and 2, and no longer
+`note` at layout 2; `ONLY=who.` lists the form's `kicker` at layouts 1 and 2, as `IDENTITY_READS` has it, and no location,
+tags or seal in the form.
+
+**Ledgers**: none. No `INLINE_OFF`, `INLINE_HEAD`, `PHOTO_OFF` or `FOCUS_RING` row.
+
+**Probes** (`--theme Midcentury --layout 2 --cat form --width 1440,768`, one at a time): `inline-probe --check` PASS, 15
+slots hit a width, 0 failing, 0 dead click, 0 off (the name and the act type are identity copy and open nothing);
+`focus-probe --prime --check` PASS, 20 controls a width; `photo-probe` `--check`, `--blank` and `--drop` PASS, 3 slots and 4
+clicks at 1440, 1 slot at 768 (`photo` and `photo2` are 1440's alone). The first inline run lost its 768 pass to a closed
+connection and the second hung; the third passed. **Paperback's layout-2 form re-probed** after the shared edits
+(`FORM2_SEEDS`, the `formRingWords` gate, the label): inline, focus and the three photo probes all PASS.
+
+**Digest**, two servers (`1ed2df3` in a worktree on 5191, this tree on 5192, restarted before its side), canvas and
+`&live=1` as two pairs, one side at a time, 1,470 renders a side. Live: 3 files differ, Midcentury's form at arch 1 at the
+three widths. Canvas: those 3, plus 82 Paperback and 3 Headliner files in the first run, in renders this section does not
+touch (one was read: 0.1 px text widths); **both servers restarted and themes 6 and 7 re-digested: 0 of 294 differ**. So themes 0–8 are
+zero rows and Midcentury moves at the form's arch 1 alone. No edit to `source/` followed the digest.
+
+**Published tab** (`page-check.mjs Midcentury 1`: no console error or warning, eleven sections, the form's refused and filled
+submits; then a scripted walk at 1440, 768, 390 and a 1920 window). Seams: the map above and the testimonials below meet the
+form with a 0 px gap at all four widths, pictured at 1440 and 390; the page is not wider than its window. Tab order in the
+section: date, type, email, submit (from the map's `Expand view`, on to the testimonials); each box takes the `.hv-field`
+ring and the submit `.hv-focus`, both navy, pictured by viewport at each width (looked at: the box ring at 768, the submit ring at 1920, the refused card at
+1440 and 390, the sent panel at 1440 and 768; the other pictures were taken and not opened; the outline was read as navy
+at every stop at all four widths). Empty: the submit has no `href`
+(`role="button"`, `tabindex` 0); Enter on it, Space on it with a bad email typed, and a click each leave no `href`, print
+`Enter a valid email address.`, mark the email box `aria-invalid` and put the focus in it. Filled (date typed through the
+mask as `24/12/2027`): the `href` is `mailto:bookings@kaimercer.co.uk?subject=Enquiry&body=Event date: … Event type: … Your
+email: …` (read, percent-encoded). Enter inside a box does nothing (no sent panel, the URL unchanged). **Enter on the
+filled submit shows the sent panel and the focus lands on `Write another`; Space there brings the boxes back, their values
+kept, with the focus in the first box.** **Space on the filled submit does nothing** (it is a link, as every layout's; read on the harness with `&live=1`). By
+pointer the same two presses work and the focus is left on the body. At 1920 the
+band is full-bleed and the 1440 stage centred. **Links followed: none.** The mailto was read off the `href`; the filled
+submit was pressed (the headless browser has no mail handler, and the tab's URL did not change).
+
+**Not observed**: a real browser's mail handler opening; touch; the canvas at widths other than 1180 / 768 / 390; a form
+with more than three boxes or with a message box at this layout beyond the cap renders; the form with no enquiry address;
+a card-2 page with the map or the testimonials removed. `npm run build` passes.
+
+### For the user (section 10)
+
+Decided without asking; each can be reopened.
+
+1. **The act type under the name is the page's** (`DJ · Live act`), where the frame prints `DJ · Live band`. Paperback's
+   answer.
+2. **The right photograph is soft at 1440**: `midcentury-shot-4.jpg` is 186 px wide in a 318 × 260 box (your call: no new
+   file).
+3. **The price column is right-aligned** and at most half the row; the import's is a fixed-width box with left padding,
+   which draws the same for the seed.
+4. **The `eyebrow` field's panel label is now `Line over the heading`** for every template that reads it, so Paperback's
+   reads that too where it said `Script line`. Its hint is per template.
+5. **The heading's cap is 35**, the seed's length: 768 measures 33, where the seed wraps to the frame's own two lines.
+6. **At 390 a name and a price both at their caps** take the name to three lines and the act type to two.
+7. **After Enter on the filled submit the focus goes to `Write another`, and from there (Enter or Space) to the first
+   box.** Space does nothing on the filled submit, a link. By pointer the focus is left where the browser puts it.
+   Paperback's form has no such hand-off in its code.
+8. **The `→` and the five stars are drawn** (Space Mono lacks the arrow; the frame's stars are Inter's).
+9. **The rings are navy** on the cream card (`--hvRing` on the card); no `FOCUS_RING` row.
+10. **The card is not sticky** at any width; the frame states none.
+11. **An emptied submit reads `Book now`** (`formBtnSeed`, Paperback's word).
+12. **A hint past its cap is cut at 390**: by its box on the published page, with an ellipsis on the canvas.
+13. **The 10 to 12 px Space Mono** (labels, the unit, the act type) is taken as drawn (open question 9).
+14. **Past 1440** the band is full-bleed and the 1440 stage centred.
+
 ## Open calls — everything the pass hands the user, in one place
 
 *(Empty at planning. Each unit appends what it decided on its own.)*
@@ -2340,3 +2507,8 @@ Decided without asking; each can be reopened.
   the list after a keyboard pick (Paperback's still drops it); the pills' cream ring; the venues cut at 768; the fitted
   stat values and their 12; the caps by arithmetic and the wrapping head row; the empty state; the `#808080` literal; the small type as drawn;
   the 1440 stage past 1440.
+- **Section 10, the form** (*For the user (section 10)*): the page's act type under the name; the soft right photograph;
+  the right-aligned price column; `eyebrow`'s panel label renamed for Paperback too; the heading's 35 as the seed's floor;
+  the head row's wraps at 390; the focus handed to `Write another` after Enter and back (Paperback's does not); the drawn arrow and
+  stars; the navy rings; the card not sticky; `Book now` behind an emptied submit; a long hint cut at 390; the
+  small type as drawn; the 1440 stage past 1440.
