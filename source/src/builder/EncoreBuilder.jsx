@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_SEEDS,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, MEDIA2_MIDCENTURY, REP2_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_PAPERBACK, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, MEDIA2_MIDCENTURY, REP2_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, TESTI2_SEEDS, QUOTES2_SEEDS, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE, FORM2_SEEDS, REPERTOIRE2_MIDCENTURY,
@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, VIDEO2_PAPERBACK, VIDEO2_MIDCENTURY, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, BIO2_MIDCENTURY,
+  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -346,9 +346,9 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
-// …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): empty until a section's session draws its `Headliner<Cat>2`. The header
+// …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
-const HL2_STAGES = new Set([])
+const HL2_STAGES = new Set(['bio'])
 // The layout-2 form's left photograph, seeded (section 10): `midcentury-bio.jpg`, 445 x 558, in the frame's 431.36 x 260 box, the
 // `object-position` that keeps the head and shoulders the frame's fill shows (208:23705).
 const MC2_FORM_FOCUS = '50% 13%'
@@ -1592,16 +1592,17 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // nothing. A line of three words or fewer is all lead. The pill is uncased.
   const credit = String(cv('credit', BIO_CREDIT) ?? '').trim().split(/\s+/).filter(Boolean)
   vm.bioCredit = { lead: credit.slice(0, 3).join(' '), rest: credit.slice(3).join(' ') }
-  vm.bioCta = cv('cta', d === 0 && (T.name === 'Paperback' || T.name === 'Backline') ? BIO_CTA_PAPERBACK
-    : d === 1 && cat === 'bio' && T.name === 'Paperback' ? BIO2_PAPERBACK.cta : BIO_CTA)
+  // A layout-2 bio with a tree of its own (`copy2`): its words, undefined everywhere else.
+  const bio2 = cat === 'bio' ? copy2('bio', T.name, d) : undefined
+  vm.bioCta = cv('cta', d === 0 && (T.name === 'Paperback' || T.name === 'Backline') ? BIO_CTA_PAPERBACK : bio2?.cta ?? BIO_CTA)
   // Paperback's layout-2 bio (plans/paperback/layout-2.md, section 2): its three cards, `c.kinds` or the frame's three (KINDS_PAPERBACK; the
   // `songs` rule, blank rows dropped before anything numbers or colours them; repeaterRows reads the same seed), and its pill's target, the
   // pricing section, else the form, else the calendar (section call 2).
   // Midcentury's layout-2 cells (plans/midcentury/layout-2.md, section 2) are the same rows on the same seed; it draws no pill.
-  if ((T.name === 'Paperback' || T.name === 'Midcentury') && cat === 'bio' && d === 1) {
+  if (bio2) {
     vm.bioKinds = (Array.isArray(c.kinds) ? c.kinds : KINDS_PAPERBACK).filter((r) => r && !blankRow(r, KIND_KEYS))
       .map((r) => ({ title: String(r.title ?? '').trim(), sub: String(r.sub ?? '').trim() }))
-    if (T.name === 'Paperback') vm.bioCtaTo = firstPresent(BIO2_CTA_TARGETS, navSections)
+    if (bio2.cta) vm.bioCtaTo = firstPresent(BIO2_CTA_TARGETS, navSections)
   }
   // JP-059 — layout 2's pill over the paragraph; `labelStyle` cases it.
   vm.bioTag = cv('tag', BIO_TAG)
@@ -2040,10 +2041,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && c.heading === undefined && T.name === 'Headliner' && HEADINGS_HEADLINER[cat]) vm.title = cased(HEADINGS_HEADLINER[cat])
   // …and Midcentury's media head (208:35851), the same words with no full stop (section 3; fieldSeed mirrors it).
   if (d === 0 && c.heading === undefined && T.name === 'Midcentury' && HEADINGS_MIDCENTURY[cat]) vm.title = cased(HEADINGS_MIDCENTURY[cat])
-  // …and Paperback's layout-2 bio head, the frame's `One DJ, three kinds of night.` (section 2; fieldSeed mirrors it).
-  if (d === 1 && cat === 'bio' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(BIO2_PAPERBACK.heading)
-  // …and Midcentury's layout-2 bio head, the frame's `One DJ. Three rooms.` (plans/midcentury/layout-2.md, section 2; fieldSeed mirrors it).
-  if (d === 1 && cat === 'bio' && c.heading === undefined && T.name === 'Midcentury') vm.title = cased(BIO2_MIDCENTURY.heading)
+  // …and a layout-2 bio's with a tree of its own, its frame's words (`copy2`; fieldSeed reads the same table).
+  if (bio2 && c.heading === undefined) vm.title = cased(bio2.heading)
   // …and its layout-2 media head, the frame's `Five worth your ear` with no full stop (section 3; fieldSeed mirrors it).
   if (d === 1 && cat === 'media' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(MEDIA2_PAPERBACK.heading)
   // …and Midcentury's layout-2 media head, the same words (plans/midcentury/layout-2.md, section 3; fieldSeed mirrors it).
@@ -2118,6 +2117,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // repertoire's count (`240 SONGS`: its widest word, against the room the head box leaves it); the map's town is the widest word against the room the pill leaves, and the pricing's head the same against the room the tabs leave.
   if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005))).toFixed(3)
+  }
+  // Layout 2's bio head (plans/headliner/layout-2.md, section 2) wraps in its column and is fitted the same way, with two widths the table
+  // has not (measured against it, 2026-12-19): the clamp's `…` is 0.703 em, and a Greek or Cyrillic letter, which another face draws,
+  // 0.73. Both count 0.489 there, and the second pushed the 390 page sideways.
+  if (T.name === 'Headliner' && cat === 'bio' && d === 1) {
+    vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005)
+      + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0))).toFixed(3)
   }
   // The player card's title stands beside the transport, in a column 134 wide at 390, so it is fitted to its widest word by
   // the same rule (JP-206: the cued track is now the second, whose `Manchester` broke inside the word there).

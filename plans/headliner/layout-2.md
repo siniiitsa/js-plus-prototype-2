@@ -81,7 +81,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 |---|---|---|---|---|---|---|
 | 0 | *foundation* | — | — | — | Seats, gate, footer row, nav default, copy map, faces, art, photographs, before pictures | **done 2026-12-18** (`26dace6`) |
 | 1 | `header` | `208:11470` · 1440 × 900 | `208:18860` · 768 × 1024 | `208:23842` · 390 × 856.8 | **Amber.** Bar: `KAI MERCER` (no red square), five links centred, black `Book now ↗`; 768 three links and Book now; 390 the name and an outlined `Menu`, no Book now. `● Available for bookings — Manchester, UK` (maroon), **`KAI / MERCER` at 236 / 170 / 98** (black), a black block arrow (none seen at 768 or 390), the Fraunces line, black `Enquire about a date ↗`. **The photograph turned 2°** in an 8 px black border. A **black strip** at the foot, two cells: `01` The face of the act, `02` Manchester, UK | **Done** (2026-12-18; *Settled in section 1*) |
-| 2 | `bio` | `208:11525` · 1440 × 856 | `208:18908` · 768 × 1229 | `208:23884` · 390 × 918 | **Cream.** `Three kinds of night` (orange), **`ONE DJ.`** (120 / 103 / 84), three rows between black rules: an orange `01` `02` `03` (72 / 62 / 50), a title, a line. Right, a photograph **cut to a slanted left edge** (a mask, 538 × 664). Narrow: the photograph on top | |
+| 2 | `bio` | `208:11525` · 1440 × 856 | `208:18908` · 768 × 1229 | `208:23884` · 390 × 918 | **Cream.** `Three kinds of night` (orange), **`ONE DJ.`** (120 / 103 / 84), three rows between black rules: an orange `01` `02` `03` (72 / 62 / 50), a title, a line. Right, a photograph **cut to a slanted left edge** (a mask, 538 × 664). Narrow: the photograph on top | **Done** (2026-12-19; *Settled in section 2*) |
 | 3 | `media` | `208:11563` · 1440 × 867.5 | `208:18946` · 172.3; `208:18952` · 714.7; `208:18991` · 860 | `208:23922` · 127.1; `208:23928` · 636.4; `208:23967` · 700 | **Ink.** `Top tracks`, **`FIVE WORTH YOUR EAR`** (amber; 83 / 60 / 41), an orange block arrow, a **fan of three square photographs in black on orange** (image in `MULTIPLY` over orange; the outer two ±7°), an orange square play; an **amber player bar** with a black border. Right: an orange arrow + `● Popular`, `TOP TRACKS`, the sand eye, `5 featured / 5 max`, five ruled rows (a big numeral, title, release, time, a square play; row 01 orange, the other numerals dimmed) | |
 | 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | |
 | 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | |
@@ -494,8 +494,8 @@ the subtitle, both buttons, the strip) is within 1 px of the frame at all three 
 
 Decided without asking; each can be reopened.
 
-1. **One Location feeds the page**: layout 2's header prints it twice, and its cap here is 34. The panel shows the tightest cap on the page, 17 today, which is the bio
-   placeholder's; section 2 re-measures that. Some caps allow one more line than the frame at 390 (the availability line, the Location, the first strip title).
+1. **One Location feeds the page**: layout 2's header prints it twice, and its cap here is 34. The panel shows the tightest cap on the page, 17 today, which is the **map**
+   placeholder's (corrected in section 2: the bio's own was 23, and is now none); section 9 re-measures it. Some caps allow one more line than the frame at 390 (the availability line, the Location, the first strip title).
    The subtitle's 160 and the two strip lines' 150 are Midcentury's numbers, a judgement and not a measurement.
 2. **An emptied cell of the black strip is not drawn, and the other becomes `01`**, so the strip never shows a lone `02`.
 3. **`Top Tracks`, not the frame's `Tracks`**, and one link a section, not the frame's five and three.
@@ -508,9 +508,55 @@ Decided without asking; each can be reopened.
 9. **An existing fault, not this section's, left alone**: after a resize and a jump to the top in the same frame, the pinned bar can stay up over the hero, on any
    template. The cause and the one-line fix are in `notes/nav.md`, *Headliner · layout 2*. It is shared code, so it is your call.
 
+### Settled in section 2 — the bio
+
+Section 2, 2026-12-19, on `headliner-layout-2` (section 1 is `659a56d`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended: the heading may
+take three lines at 390; fewer rows stay at the foot at 1440; the photograph keeps its file at 768; the Location cap is left to section 9. Record: `notes/bio.md`, *Headliner layout 2*;
+`notes/templates.md`, *Headliner · layout 2 · The bio*.
+
+**Step 1, the seed gate.** The bio's arms became a `COPY2.bio` row, read by `sectionVm` and `fieldSeed`, and `eyebrowOf` at design 1 reads the same table's `eyebrow`. `COPY2` moved below
+the `<CAT>2_` tables it names. Proved before Headliner's row went in: 13,380 rows of reach, caps, seeds, hints and identity caps identical in node, and 0 of 240 bio renders different,
+canvas and live, ten themes.
+
+**Step 2, the fields.** `eyebrow`, `heading` and `kinds` read design 1; `tag`, `para1`, `credit`, `cta` and the four identity keys leave it. `reach.mjs 7` agrees with every `in` row and with
+`IDENTITY_READS`. Caps: heading 23, eyebrow 49, row title 27, row line 106. No ledger row was needed.
+
+**A premise corrected**: the page's 17-character Location cap was never the bio's (23); it is the map placeholder's. The panel still shows 17, until section 9.
+
+**Step 3, the tree.** `HeadlinerBio2`, the first entry of `HL2_STAGES`; a `FOCUS` row `42% 0%` for `headliner2Guitar`; `vm.titleWordEms` for the head, with `…` and Greek or Cyrillic letters measured.
+
+**Measured.** Roots 1440 × 855.98, 768 × 1229.05, 390 × 917.91 (the frames 856 / 1229 / 918). Every ink edge (eyebrow, heading, numerals, titles, lines) is within 1 px of the frame at all three widths,
+the photograph's box within 0.1.
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*: every field at and past its cap, a 25-letter word, Cyrillic, Japanese, typed line breaks, each field emptied, all emptied, no photograph, 2, 1 and 0 rows, a blank row: no text past its
+  column, no sideways scroll. The Cyrillic heading did both at 390 until the fit was corrected.
+- `limits.mjs --check` (with the notes' flags): 0 failing; `--seeds`: 0 over. `inline-probe`: PASS, 8 slots a width, 0 dead clicks. `focus-probe --prime`: PASS, 8 controls a width. `photo-probe`
+  `--blank` and `--drop`: PASS; `--check` failed once at 768 on its positive control (the header's photo, *dialog frames null*, the known load flake) and passed twice on rerun. `photo-aspect`: PASS.
+- `page-check.mjs Headliner 1`: no error, no sideways scroll at 390. The published tab at 1920, 1440, 1280, 1180, 1024, 768, 390 and 360: no sideways scroll, the section's content held to 1440 past it. By eye
+  on the canvas: the hover box, the crop editor opening on the drawn crop, a small nudge staying beside it, and the layout picker's *Feature card* thumbnail.
+- **The two-server digest** against `659a56d`, ten themes, every category: canvas 3 of 1,470 renders differ, live 3 of 1,470, all of them Headliner's bio at `arch=1`.
+- **The cap diff** (node, every field × template × design): only Headliner bio rows moved. `npm run build` passes.
+
+### For the user (section 2)
+
+Decided without asking; each can be reopened.
+
+1. **A heading of short words can take a fourth line at 390** (`One DJ. Three rooms now`): the cap of 23 is measured on ordinary prose, which holds three.
+2. **The numerals follow the rows**: with a row removed, the rest renumber from `01`.
+3. **With the eyebrow and heading both emptied the 1440 rows still stand at the foot**, under an empty head.
+4. **Card 2 has no box for the tag chips now**, as on Midcentury: neither the header nor the bio draws them. The value is kept, and a layout that draws them brings the box back. The act type's box
+   is the form's alone, so its cap there goes from 20 to 40.
+5. **The rules are 3 px on the canvas too**, not scaled with the type, so on the desktop canvas they read slightly heavier than the frame; the published 1440 page is exact.
+6. **The smallest type is the frame's**: the rows' lines are 11 px and the eyebrow 10 px on a phone.
+7. **`headliner2-guitar` carries its crop with it** (`42% 0%`). Any later section that seeds the same file should look at it there.
+8. **The panel's label for the rows is still *Cards***, the field's shared name, over a hint that calls them rows.
+9. **The artist's name is capped at 11 characters on card 2 today**, by the media's placeholder (the header holds 80). Section 3 re-measures it; the Location's 17 waits for the map, section 9.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

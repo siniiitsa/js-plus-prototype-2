@@ -8045,7 +8045,109 @@ function MidcenturyBio2({ s }) {
   )
 }
 
+// Headliner · layout 2 · the bio (plans/headliner/layout-2.md, section 2; frames 208:11525 · 208:18908 · 208:23884: 1440 x 856, 768 x 1229,
+// 390 x 918): an own tree, hookless, so it stands at the head of `Bio` on `s.v1 && s.headliner`. Cream (Scheme 2). At 1440 a copy column (the
+// orange eyebrow and the black heading at its head, three ruled rows at its foot) beside a photograph whose left edge slants in by 12 % of its
+// width at the foot; at 768 and 390 the photograph on top and the copy under it.
+//
+// The rows are `kinds` (`vm.bioKinds`), each a numeral, a title and a line; the numeral is its place. With fewer than three, the 1440 rows stay
+// at the foot (user call, 2026-12-18). The rule is the frames' 3 px, unscaled: a cqw border is floored and reads 2 on the canvas, and the
+// published tab's zoom gives 3 at every width. `ebY`, `h2Y` and `subY` lower a run's ink alone, by the pixel Blink seats it above the frame's.
+// Layout 1's stage: a size container (`vm.pad` carries the surplus, HL2_STAGES), `u(v)` a frame px in its cqw, the frame's own numbers at all
+// three widths. The photograph's height is a minimum at 1440, so longer copy grows the section and the photograph with it.
+// `clip-path` cuts the photograph and its maroon ground together, so a removed photo keeps the shape.
+// Fields it reads: `image`, `eyebrow` (`vm.secEyebrow`), `heading`, `kinds`. No prose, chips, pill, badge or identity line.
+const HL2_BIO = {
+  desktop: {
+    fw: 1440, pad: [96, 49], cols: 'minmax(0, 1.41fr) minmax(0, 1fr)', gap: 44, photoH: 664, measure: 759.81,
+    eb: 15, ebLh: 1.2, ebLs: '0.02em', headGap: 8, h2: 120, h2Lh: 0.97, copyGap: 8,
+    row: { gap: 8, pad: 16, in: 24, numW: 108, num: 72, numLh: 0.9, wordGap: 8, title: 32, titleLh: 1, sub: 15, subLh: 1.5, subLs: '-0.015em' },
+  },
+  tablet: {
+    fw: 768, pad: [77, 26], gap: 37.8, photoH: 630.72, measure: 716,
+    eb: 13, ebLh: 1.191, ebLs: '0.02em', headGap: 8, h2: 103, h2Lh: 0.972, h2Y: 1.2, copyGap: 8,
+    row: { gap: 8, pad: 13.8, in: 20.6, numW: 92.84, num: 62, numLh: 0.899, wordGap: 8, title: 27, titleLh: 1.019, sub: 13, subLh: 1.488, subLs: '-0.015em' },
+  },
+  mobile: {
+    fw: 390, pad: [58, 24], gap: 30.8, photoH: 426.05, measure: 342,
+    eb: 10, ebLh: 1.26, ebLs: '0.021em', ebY: 1.1, headGap: 8, h2: 84, h2Lh: 0.97, copyGap: 8,
+    row: { gap: 8, pad: 11.2, in: 16.8, numW: 75.59, num: 50, numLh: 0.907, wordGap: 8, title: 22, titleLh: 1.018, sub: 11, subLh: 1.568, subLs: '-0.018em', subY: 1.1 },
+  },
+}
+
+function HeadlinerBio2({ s }) {
+  const dev = hl2Dev(s)
+  const P = HL2_BIO[dev]
+  const R = P.row
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const desk = dev === 'desktop'
+  const ems = s.titleWordEms
+  const e = s.secEyebrow
+  const kinds = s.bioKinds ?? []
+  const anton = { margin: 0, fontFamily: s.display, fontWeight: 400, letterSpacing: '-0.005em', textTransform: 'uppercase' }
+  const photo = (
+    <div style={{
+      position: 'relative', minWidth: 0, overflow: 'hidden', background: O[3].bg, clipPath: 'polygon(0 0, 100% 0, 100% 100%, 12% 100%)',
+      ...(desk ? { minHeight: u(P.photoH) } : { height: u(P.photoH) }),
+    }}>
+      {/* absolute, so the picture's own size never sizes the row */}
+      <div style={{ position: 'absolute', inset: 0 }}>
+        <Photo s={s} initialsSize={96} ink={O[1].bg} style={s.image ? { objectPosition: s.imagePos } : { background: 'transparent' }} />
+      </div>
+    </div>
+  )
+  const copy = (
+    <div style={{ ...col(u(P.copyGap), { alignItems: 'stretch' }), minWidth: 0 }}>
+      {(!!e || !!s.title) && (
+        <div style={col(u(P.headGap), { alignItems: 'stretch' })}>
+          {!!e && (
+            <div style={{
+              fontFamily: s.label, fontWeight: 400, fontSize: u(P.eb), lineHeight: P.ebLh, letterSpacing: P.ebLs, textTransform: 'uppercase', color: s.ac,
+              overflowWrap: 'anywhere', position: 'relative', top: u(P.ebY ?? 0),
+            }}>{e.text}</div>
+          )}
+          {!!s.title && (
+            <h2 style={{
+              ...anton, color: HL2_INK, position: 'relative', top: u(P.h2Y ?? 0), overflowWrap: 'anywhere', lineHeight: P.h2Lh, fontSize: ems ? `min(${u(P.h2)}, calc(${u(P.measure)} / ${ems}))` : u(P.h2),
+            }}>{s.title}</h2>
+          )}
+        </div>
+      )}
+      {kinds.length > 0 && (
+        <div style={{ ...col(u(R.gap), { alignItems: 'stretch' }), marginTop: 'auto' }}>
+          {kinds.map((k, i) => (
+            <div key={i} style={{ ...row(u(R.in)), padding: `${u(R.pad)} 0`, borderTop: `3px solid ${HL2_INK}` }}>
+              <div aria-hidden style={{ ...anton, flex: 'none', width: u(R.numW), fontSize: u(R.num), lineHeight: R.numLh, color: s.ac }}>{`0${i + 1}`}</div>
+              <div style={{ ...col(u(R.wordGap), { alignItems: 'stretch' }), flex: '1 1 0', minWidth: 0 }}>
+                {!!k.title && <h3 style={{ ...anton, color: HL2_INK, fontSize: u(R.title), lineHeight: R.titleLh, overflowWrap: 'anywhere' }}>{k.title}</h3>}
+                {!!k.sub && (
+                  <p style={{
+                    margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(R.sub), lineHeight: R.subLh, letterSpacing: R.subLs, color: s.tx,
+                    position: 'relative', top: u(R.subY ?? 0), overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+                  }}>{k.sub}</p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: s.tx }}>
+      <div style={{
+        boxSizing: 'border-box', padding: P.pad.map(u).join(' '),
+        ...(desk ? { display: 'grid', gridTemplateColumns: P.cols, columnGap: u(P.gap) } : col(u(P.gap), { alignItems: 'stretch' })),
+      }}>
+        {desk ? <>{copy}{photo}</> : <>{photo}{copy}</>}
+      </div>
+    </div>
+  )
+}
+
 function Bio({ s }) {
+  if (s.v1 && s.headliner) return <HeadlinerBio2 s={s} />
   if (s.v1 && s.midcentury) return <MidcenturyBio2 s={s} />
   if (s.v0 && s.lattice) return <LatticeBio s={s} />
   if (s.v0 && s.paperback) return <PaperbackBio s={s} />

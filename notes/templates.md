@@ -1274,6 +1274,15 @@ widened and `chars` split per template.
   (`limits.mjs header --themes=7 --designs=1 --upright --extra-lines=availability,location,faceTitle,heroCta`). `--check` needs the same flags.
 - **The bar**, the open menu and the pinned bar are in `notes/nav.md`, *Headliner · layout 2*.
 
+### Headliner · layout 2 · The bio (section 2, 2026-12-19)
+
+- **`HeadlinerBio2`**, an own tree at the head of `Bio`; the record is `notes/bio.md`, *Headliner layout 2*. Cream (Scheme 2), `One DJ.` in black Anton (120 / 103 / 84), three rows under
+  3 px black rules with orange `01` `02` `03`, and the guitar photograph with its left edge slanted in by 12 % of its width at the foot (a `clip-path` over picture and maroon ground).
+- **The first section in `HL2_STAGES`**: `vm.pad` carries the surplus, so a layout-2 tree here must not pad `s.surplus` itself. Only the header bleeds.
+- **A rule stays in plain px** (a cqw border is floored), the numerals are markup by position, and the photograph's crop is a `FOCUS` row, not an inline literal.
+- **The bio's seeds joined `COPY2`** (Paperback's and Midcentury's moved onto it first, nothing moved in the digest). `eyebrowOf` at design 1 reads `copy2(cat)?.eyebrow`, so a section whose
+  table holds an `eyebrow` gets its `vm.secEyebrow` and panel seed from that one row; `EYEBROWS_2` keeps only the media, until section 3 moves it.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted

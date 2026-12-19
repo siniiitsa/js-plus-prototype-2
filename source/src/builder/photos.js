@@ -714,6 +714,9 @@ const FOCUS = new Map([
   [midcentury2Street, '50% 0%'],
   // Headliner layout 2's header (section 1): the frames' one crop at 1440, 768 and 390, fitted by scanning y against the three renders.
   [headliner2Mirror, '50% 20%'],
+  // …and its bio (section 2): the x is the crop the 1440 and 390 frames share, fitted by scanning both against the file (the mean error of a
+  // channel 6.7 and 5.6 levels, 27 centred); the y keeps the hair, which a centred cover cuts at 768, where the slot is the wider one.
+  [headliner2Guitar, '42% 0%'],
 ])
 
 export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)
