@@ -617,9 +617,16 @@ const SEEDS = {
   // whole and wide: every bio fill has the mask's slanted corner baked in, so the file is the 768 frame's fill (208:18914) with that
   // corner filled from the uncut copies (208:17440 and the video's thumbnail), laid over it to the pixel, less a 28 px strip.
   // The form's card avatar is the street, the hero's own file.
+  // The media (section 3; user call, 2026-12-19: reuse the three files): the fan's three photographs are tracks 2, 3 and 4, the seats round the
+  // resting track three (`mediaCueOf`): the orange wall (layout 1's bio), the street (the hero) and the singer (the viewer's), the frame's left,
+  // middle and right. The first two are cropped 19 % and 16 % closer than the frame's fills. Tracks 1 and 5, which a visitor turns
+  // to the front, are the mirror and the guitar: their layout-1 covers are 176 px with a white edge baked in, which the multiply prints as orange.
   Headliner: {
     photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART },
-    layouts: { 1: { header: headliner2Mirror, bio: headliner2Guitar, form: headlinerHero } },
+    layouts: { 1: {
+      header: headliner2Mirror, bio: headliner2Guitar, form: headlinerHero,
+      rowArt: { media: [headliner2Mirror, headlinerBio, headlinerHero, headlinerViewer, headliner2Guitar] },
+    } },
   },
   // The header's avatar card is the polaroid's own picture, the form's layout-2 stage the hero.
   Backline: { photos: BACKLINE_PHOTOS, avatar: backlineAvatar, photo: backlineHero, rowArt: { media: BACKLINE_TRACK_ART } },

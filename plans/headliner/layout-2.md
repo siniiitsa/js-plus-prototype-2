@@ -82,7 +82,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 0 | *foundation* | — | — | — | Seats, gate, footer row, nav default, copy map, faces, art, photographs, before pictures | **done 2026-12-18** (`26dace6`) |
 | 1 | `header` | `208:11470` · 1440 × 900 | `208:18860` · 768 × 1024 | `208:23842` · 390 × 856.8 | **Amber.** Bar: `KAI MERCER` (no red square), five links centred, black `Book now ↗`; 768 three links and Book now; 390 the name and an outlined `Menu`, no Book now. `● Available for bookings — Manchester, UK` (maroon), **`KAI / MERCER` at 236 / 170 / 98** (black), a black block arrow (none seen at 768 or 390), the Fraunces line, black `Enquire about a date ↗`. **The photograph turned 2°** in an 8 px black border. A **black strip** at the foot, two cells: `01` The face of the act, `02` Manchester, UK | **Done** (2026-12-18; *Settled in section 1*) |
 | 2 | `bio` | `208:11525` · 1440 × 856 | `208:18908` · 768 × 1229 | `208:23884` · 390 × 918 | **Cream.** `Three kinds of night` (orange), **`ONE DJ.`** (120 / 103 / 84), three rows between black rules: an orange `01` `02` `03` (72 / 62 / 50), a title, a line. Right, a photograph **cut to a slanted left edge** (a mask, 538 × 664). Narrow: the photograph on top | **Done** (2026-12-19; *Settled in section 2*) |
-| 3 | `media` | `208:11563` · 1440 × 867.5 | `208:18946` · 172.3; `208:18952` · 714.7; `208:18991` · 860 | `208:23922` · 127.1; `208:23928` · 636.4; `208:23967` · 700 | **Ink.** `Top tracks`, **`FIVE WORTH YOUR EAR`** (amber; 83 / 60 / 41), an orange block arrow, a **fan of three square photographs in black on orange** (image in `MULTIPLY` over orange; the outer two ±7°), an orange square play; an **amber player bar** with a black border. Right: an orange arrow + `● Popular`, `TOP TRACKS`, the sand eye, `5 featured / 5 max`, five ruled rows (a big numeral, title, release, time, a square play; row 01 orange, the other numerals dimmed) | |
+| 3 | `media` | `208:11563` · 1440 × 867.5 | `208:18946` · 172.3; `208:18952` · 714.7; `208:18991` · 860 | `208:23922` · 127.1; `208:23928` · 636.4; `208:23967` · 700 | **Ink.** `Top tracks`, **`FIVE WORTH YOUR EAR`** (amber; 83 / 60 / 41), an orange block arrow, a **fan of three square photographs in black on orange** (image in `MULTIPLY` over orange; the outer two ±7°), an orange square play; an **amber player bar** with a black border. Right: an orange arrow + `● Popular`, `TOP TRACKS`, the sand eye, `5 featured / 5 max`, five ruled rows (a big numeral, title, release, time, a square play; row 01 orange, the other numerals dimmed) | **Done** (2026-12-19; *Settled in section 3*) |
 | 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | |
 | 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | |
 | 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | |
@@ -552,11 +552,64 @@ Decided without asking; each can be reopened.
 6. **The smallest type is the frame's**: the rows' lines are 11 px and the eyebrow 10 px on a phone.
 7. **`headliner2-guitar` carries its crop with it** (`42% 0%`). Any later section that seeds the same file should look at it there.
 8. **The panel's label for the rows is still *Cards***, the field's shared name, over a hint that calls them rows.
-9. **The artist's name is capped at 11 characters on card 2 today**, by the media's placeholder (the header holds 80). Section 3 re-measures it; the Location's 17 waits for the map, section 9.
+9. **The artist's name is capped at 11 characters on card 2 today**, by the media's placeholder (the header holds 80). Section 3 re-measures it; the Location's 17 waits for the map, section 9. *(Section 3: the media holds 58.)*
+
+### Settled in section 3 — the media
+
+Section 3, 2026-12-19, on `headliner-layout-2` (section 2 is `b6e0c6b`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended: **track 03 rests everywhere**
+(bar, middle photograph and lit row) on the sample list; **black on orange belongs to the card**, so an upload takes it and an empty card is orange with black initials; **the fan reuses three files**
+(`headliner-bio`, `-hero`, `-viewer`), the left one's crop moved up; **the frame's longer titles**, at every width, in this layout only. Record: `notes/media.md`, *Headliner · layout 2*; `notes/templates.md`,
+*Headliner · layout 2 · The media*.
+
+**Step 1, the seed gate.** The media's arms in `sectionVm` and `fieldSeed` became a `COPY2.media` row, and `EYEBROWS_2` is gone: `eyebrow2Of` reads `copy2(cat)?.eyebrow` alone. Proved before Headliner's row went in:
+11,635 rows of reach, caps, seeds, hints and identity caps identical in node; 0 of 882 renders different (Paperback, Headliner and Midcentury, every category, canvas and live), and 0 of 144 more with the
+media's copy typed and with it emptied. **One row moved in `eyebrowOf`**, the one expected: Paperback's media at design 1 has an eyebrow now. The section below it counts one higher for it, which prints nowhere, since
+no Paperback eyebrow is numbered.
+
+**Step 2, the fields.** `eyebrow`, `countLabel`, `listLabel`, `listHeading` and `totalLabel` read design 1; `reach.mjs 7` agrees with every `in` row. Caps: eyebrow 69, heading 19, track tag 66, list label 41, list
+heading 17, both counter words 18, track title 30, its line 37. **The artist's name holds 58 here, where the placeholder's 11 bound the whole page.** Ledger rows `Headliner.1.media.*`: `tracks.sub` off, the two counter words as
+parts, the fan's photographs by head.
+
+**A rule the longer titles met**: a first edit stores the list that was showing, and it goes to every layout, so each layout's cap must hold it. `tracks.title` is 26 at layouts 1, 3 and 4 (17 / 21 / 17 before). Nothing drawn there
+moves until an artist types a longer title.
+
+**Step 3, the tree.** `HeadlinerMedia2`, after the media's hooks and seam; `media` joins `HL2_STAGES`. `headliner2-mirror` and `headliner2-guitar` (with its `42% 0%`) seat tracks 1 and 5, because layout 1's covers there are
+176 px with a white edge, which the multiply printed as an orange strip.
+
+**Measured.** Roots 867.6 / 1746.7 / 1463.2 (the frames 867.55 / 1747.02 / 1463.47). The ink of 67 marks at the three widths is within 2 px of the exports; the 768 counter stands 3 px right.
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*: every field at and past its cap, all-`W` copy, a 42-letter word, Cyrillic, each label emptied, 0, 1, 2, 3 and 8 tracks, no photographs, an upload: no text past its box, no sideways scroll.
+  Four faults found and fixed on the way: the middle card's initials cut by its play square, a three-line title at 390 sitting on its rule, a long counter squeezing the list label, and the orange strip above.
+- *Live*, three widths: the middle card plays and pauses, the side cards step, a row cues, each loading its own track; the canvas answers no click. In the published tab the audio really ran.
+- `limits.mjs --check` (with `--upright`): 0 failing; `--seeds`: 0 over. `inline-probe`: PASS, 12 slots a width, 0 dead clicks. `photo-probe` `--check`, `--blank`, `--drop`: PASS first time, 3 slots a width. `focus-probe --prime`: PASS,
+  22 controls a width. `photo-aspect`: PASS.
+- `page-check.mjs Headliner 1`: no error. The published tab at 1900, 1440, 1240, 1180, 1024, 768, 390 and 360: no sideways scroll, the content held to 1440 past it. The
+  layout picker's *Card fan* thumbnail draws the fan in orange too. By eye on the canvas: the hover box turned with the left card, the crop editor, an upload in orange.
+- **The two-server digest** against `b6e0c6b`, ten themes, every category: canvas 3 of 1,470 renders differ, live 3 of 1,470, all of them Headliner's media at `arch=1`.
+- **The cap diff** (node, every field × template × design): only Headliner's media rows moved, and no Midcentury row falls to the new numbers. `npm run build` passes.
+
+### For the user (section 3)
+
+Decided without asking; each can be reopened.
+
+1. **The left and middle photographs sit about 19 % and 16 % closer than the frame's**, because the files reused are tighter crops of the same shots. The theatre sign stays cut at the top (your call).
+2. **The crop editor opens centred on the left photograph**, not on the crop the page draws, so its first nudge jumps. Setting it for the file would move layout 3's bio, which draws the same picture.
+3. **Tracks 1 and 5 use the header's mirror and the bio's guitar photographs.** They come to the fan only when a visitor plays 1, 2, 4 or 5.
+4. **The longer titles reach layout 1's limit.** The samples there still read `Late Lights` and `Slow Burn`, by your call, but a track title may now be 26 characters at layouts 1, 3 and 4 (17 / 21 / 17 before),
+   because an edited list is kept when the layout changes. On layout 1 a cued title that long takes three lines in the player card and its photograph gets shorter.
+5. **The 390 page prints the longer titles** too, so `Late Lights (Original Mix)` takes two lines there, as the frame's `Manchester at 3am` does. A title near the cap of 30 can take a third.
+6. **The progress fill is 33.68 % of its rail on the canvas**, the number Paperback and Midcentury share; the frame draws 34.07 %, and 20.5 % on the phone under the same `1:38 / 4:55`.
+7. **A playing track's squares show two bars**, published page only. The frames draw no pause.
+8. **The cards and rows take no keyboard**, as on Paperback's and Midcentury's fans.
+9. **The heading breaks by a measure, not a stored line break**: `Five worth / your ear` at 1440, one line narrow. A typed heading holds 19 characters on one phone line.
+10. **The counter's words are capped at 18 by hand**, layout 1's number for the same field. The row would hold about 31 beside the sample heading.
+11. **The small type is the frame's**: the releases, the byline and the counter are 8 to 9 px at 1440 and 10 on a phone.
 
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

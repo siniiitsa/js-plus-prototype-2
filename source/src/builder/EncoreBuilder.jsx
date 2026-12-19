@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_SEEDS,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, MEDIA2_PAPERBACK, MEDIA2_MIDCENTURY, REP2_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, TESTI2_SEEDS, QUOTES2_SEEDS, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE, FORM2_SEEDS, REPERTOIRE2_MIDCENTURY,
@@ -348,7 +348,10 @@ const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery',
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
-const HL2_STAGES = new Set(['bio'])
+const HL2_STAGES = new Set(['bio', 'media'])
+// The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
+// wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
+const HL2_FAN_POS = '50% 13%'
 // The layout-2 form's left photograph, seeded (section 10): `midcentury-bio.jpg`, 445 x 558, in the frame's 431.36 x 260 box, the
 // `object-position` that keeps the head and shoulders the frame's fill shows (208:23705).
 const MC2_FORM_FOCUS = '50% 13%'
@@ -1151,17 +1154,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.paperRef = cat === 'bio' ? frameWords(REF_PAPERBACK) : null
   // Paperback's layout-1 media scripts and ring (JP-233 `Top tracks`, JP-235 `featured`, JP-217) and the repertoire's (JP-218, JP-219; session 4): the
   // same shape, uncased and '' (not drawn) when emptied. The counter's numbers are BacklineMedia's kind, composed where it draws; only the word is a field.
-  // Paperback's layout 2 seeds its own words (MEDIA2_PAPERBACK, section 3; fieldSeed mirrors them), and adds the list's head: the script
-  // `popular` (`listLabel`), `Top tracks` (`listHeading`) and the counter's second word (`totalLabel`), the same shape.
-  // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 3) reads the same keys off its own table, MEDIA2_MIDCENTURY (its
-  // eyebrow's seed stands in EYEBROWS_2 as well, which is where fieldSeed and the panel read it).
-  const media2 = (T.name === 'Paperback' || T.name === 'Midcentury') && d === 1
-  const M2 = T.name === 'Midcentury' ? MEDIA2_MIDCENTURY : MEDIA2_PAPERBACK
-  vm.mediaEyebrow = cat === 'media' ? String(cv('eyebrow', media2 ? M2.eyebrow : MEDIA_EYEBROW_PAPERBACK)).trim() : ''
-  vm.mediaCountWord = cat === 'media' ? String(cv('countLabel', media2 ? M2.countLabel : MEDIA_COUNT_PAPERBACK)).trim() : ''
-  vm.mediaListLabel = cat === 'media' && media2 ? String(cv('listLabel', M2.listLabel)).trim() : ''
-  vm.mediaListHeading = cat === 'media' && media2 ? String(cv('listHeading', M2.listHeading)).trim() : ''
-  vm.mediaTotalWord = cat === 'media' && media2 ? String(cv('totalLabel', M2.totalLabel)).trim() : ''
+  // A layout-2 media with a tree of its own (`copy2`) seeds its frame's words, and adds the list's head: the label (`listLabel`), the heading
+  // (`listHeading`) and the counter's second word (`totalLabel`), the same shape.
+  const media2 = cat === 'media' ? copy2('media', T.name, d) : undefined
+  vm.mediaEyebrow = cat === 'media' ? String(cv('eyebrow', media2 ? media2.eyebrow : MEDIA_EYEBROW_PAPERBACK)).trim() : ''
+  vm.mediaCountWord = cat === 'media' ? String(cv('countLabel', media2 ? media2.countLabel : MEDIA_COUNT_PAPERBACK)).trim() : ''
+  vm.mediaListLabel = media2 ? String(cv('listLabel', media2.listLabel)).trim() : ''
+  vm.mediaListHeading = media2 ? String(cv('listHeading', media2.listHeading)).trim() : ''
+  vm.mediaTotalWord = media2 ? String(cv('totalLabel', media2.totalLabel)).trim() : ''
   vm.mediaRing = cat === 'media' ? String(cv('ringText', MEDIA_RING_PAPERBACK)).trim() : ''
   vm.repEyebrow = cat === 'repertoire' ? String(cv('eyebrow', REP_EYEBROW_PAPERBACK)).trim() : ''
   vm.repRing = cat === 'repertoire' ? String(cv('ringText', REP_RING_PAPERBACK)).trim() : ''
@@ -1697,13 +1697,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (Array.isArray(c.tracks)) {
     // `row` is the track's place in `c.tracks`, which blank rows leave gaps in: the canvas editor's photo mark
     // names the row the panel edits, not the rank the page prints.
-    // Paperback's layout 2 splits a line that ends in a running time (`splitTrackSub`, section call 3 (4)), so its row prints the release
-    // under the title and the time in its column, as the seeded rows do; `sub` stays the whole line. Everywhere else `rel` is `sub`.
-    // Midcentury's layout 2 splits it the same way (user call, 2026-12-17; plans/midcentury/layout-2.md, section 3).
-    const split = (T.name === 'Paperback' || T.name === 'Midcentury') && d === 1
+    // A layout 2 with a tree of its own (`media2`) splits a line that ends in a running time (`splitTrackSub`; Paperback's section call 3
+    // (4), and Midcentury's user call, 2026-12-17), so its row prints the release under the title and the time in its column, as the
+    // seeded rows do; `sub` stays the whole line. Everywhere else `rel` is `sub`.
     vm.tracks = c.tracks.map((t, row) => ({ t, row })).filter(({ t }) => !blankRow(t, TRACK_KEYS)).map(({ t, row }, i) => {
       const sub = (t?.sub ?? '').trim()
-      const [rel, dur] = split ? splitTrackSub(sub) : [sub, sub]
+      const [rel, dur] = media2 ? splitTrackSub(sub) : [sub, sub]
       return { row, n: '0' + (i + 1), name: cased(t?.title ?? ''), dur, sub, rel, byline: byline(rel),
                img: t?.image ?? null, src: uploadedAudio(t) || extUrl(t?.audio ?? '', true) || null }
     })
@@ -1714,8 +1713,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     }))
   }
   vm.tracks3 = vm.tracks.slice(0, 3)
+  if (media2 && T.name === 'Headliner') vm.tracks = vm.tracks.map((t) => ({ ...t, fanPos: t.img && t.img === seedArt[1] ? HL2_FAN_POS : seedFocus(t.img) }))
   // The track the player rests on (`mediaCueOf`, data.js): the second on layout 1 of Backline, Paperback, Headliner, Lattice and
-  // Midcentury and the third on Paperback's layout 2, while the list is still the sample one. `Media` reads it while the visitor has
+  // Midcentury and the third on layout 2 of Paperback, Midcentury and Headliner, while the list is still the sample one. `Media` reads it while the visitor has
   // chosen nothing.
   vm.mediaCue = cat === 'media' ? mediaCueOf(c, T.name, d) : 0
 
@@ -1776,7 +1776,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // this `by` only when there is no track to name.
   vm.mediaEmpty = 'No tracks yet.'
   vm.nowPlaying = vm.tracks.length
-    ? { ...((T.name === 'Paperback' || T.name === 'Midcentury') && d === 1 ? NOW_PLAYING_PAPERBACK2 : NOW_PLAYING), by }
+    ? { ...(media2 ? NOW_PLAYING_PAPERBACK2 : NOW_PLAYING), by }
     : { at: '00:00', of: '00:00', pct: 0, by }
 
   // pricing — the artist's own packages, else the seeded ones. The `songs`
@@ -2043,11 +2043,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && c.heading === undefined && T.name === 'Midcentury' && HEADINGS_MIDCENTURY[cat]) vm.title = cased(HEADINGS_MIDCENTURY[cat])
   // …and a layout-2 bio's with a tree of its own, its frame's words (`copy2`; fieldSeed reads the same table).
   if (bio2 && c.heading === undefined) vm.title = cased(bio2.heading)
-  // …and its layout-2 media head, the frame's `Five worth your ear` with no full stop (section 3; fieldSeed mirrors it).
-  if (d === 1 && cat === 'media' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(MEDIA2_PAPERBACK.heading)
-  // …and Midcentury's layout-2 media head, the same words (plans/midcentury/layout-2.md, section 3; fieldSeed mirrors it).
-  if (d === 1 && cat === 'media' && c.heading === undefined && T.name === 'Midcentury') vm.title = cased(MEDIA2_MIDCENTURY.heading)
-  // …and its layout-2 gallery head, the frame's `“Mood Swing”` with its quotes, which are the copy's (section 6; fieldSeed mirrors it).
+  // …and a layout-2 media's, the frame's `Five worth your ear` with no full stop, the same way.
+  if (media2 && c.heading === undefined) vm.title = cased(media2.heading)
+  // …and Paperback's layout-2 gallery head, the frame's `“Mood Swing”` with its quotes, which are the copy's (section 6; fieldSeed mirrors it).
   if (d === 1 && cat === 'gallery' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(GALLERY2_PAPERBACK.heading)
   // …and Midcentury's layout-2 gallery head, the same words (plans/midcentury/layout-2.md, section 6; fieldSeed mirrors it).
   if (d === 1 && cat === 'gallery' && c.heading === undefined && T.name === 'Midcentury') vm.title = cased(GALLERY2_MIDCENTURY.heading)
@@ -2118,10 +2116,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005))).toFixed(3)
   }
-  // Layout 2's bio head (plans/headliner/layout-2.md, section 2) wraps in its column and is fitted the same way, with two widths the table
+  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns and are fitted the same way, with two widths the table
   // has not (measured against it, 2026-12-19): the clamp's `…` is 0.703 em, and a Greek or Cyrillic letter, which another face draws,
   // 0.73. Both count 0.489 there, and the second pushed the 390 page sideways.
-  if (T.name === 'Headliner' && cat === 'bio' && d === 1) {
+  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005)
       + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0))).toFixed(3)
   }

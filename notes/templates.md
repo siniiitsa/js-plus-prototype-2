@@ -1281,7 +1281,16 @@ widened and `chars` split per template.
 - **The first section in `HL2_STAGES`**: `vm.pad` carries the surplus, so a layout-2 tree here must not pad `s.surplus` itself. Only the header bleeds.
 - **A rule stays in plain px** (a cqw border is floored), the numerals are markup by position, and the photograph's crop is a `FOCUS` row, not an inline literal.
 - **The bio's seeds joined `COPY2`** (Paperback's and Midcentury's moved onto it first, nothing moved in the digest). `eyebrowOf` at design 1 reads `copy2(cat)?.eyebrow`, so a section whose
-  table holds an `eyebrow` gets its `vm.secEyebrow` and panel seed from that one row; `EYEBROWS_2` keeps only the media, until section 3 moves it.
+  table holds an `eyebrow` gets its `vm.secEyebrow` and panel seed from that one row (`EYEBROWS_2` is gone since section 3).
+
+### Headliner · layout 2 · The media (section 3, 2026-12-19)
+
+- **`HeadlinerMedia2`**, dispatched from `Media` after its hooks and seam; the record is `notes/media.md`, *Headliner · layout 2*. Ink (Scheme 7), `Five worth your ear` in amber Anton (83 / 60 / 41),
+  an orange block arrow, a fan of three square photographs, an amber player bar with a 2 px black border, and five ruled rows with big numerals under a sand eye.
+- **Black on orange is drawn, not baked**: greyscale and contrast on the picture, multiplied on the card's orange, so an upload takes it. **A file with a light edge shows an orange strip there**: look at any
+  small layout-1 file before it goes on such a card.
+- **A crop only one seat needs is not a `FOCUS` row** where another layout draws the same file: `fanPos` in `sectionVm` (Midcentury's `formPhotoPos` is the same device).
+- **The media's seeds joined `COPY2`** (Paperback's and Midcentury's first, nothing moved in the digest), which retired `EYEBROWS_2`.
 
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
@@ -1703,8 +1712,8 @@ later sections inherit from it:
 
 - **A grid block whose seat is the rule colour**: the section's ground (clay here) shows only through the grid's 1 px gaps, and the block's
   outer 1 px border is `grid/line`. Read which is which off the node (the grid's fill and its stroke), not the picture.
-- **`EYEBROWS_2`** (`data.js`) is where a layout-2 eyebrow seeds: a row there reaches `vm.secEyebrow`, `fieldSeed` and the panel at once. The
-  media's and pricing's design-1 eyebrows can join it.
+- **A layout-2 eyebrow seeds in its section's `COPY2` row** (`data.js`; it was `EYEBROWS_2` until Headliner's layout-2 section 3): an `eyebrow` there
+  reaches `vm.secEyebrow`, `fieldSeed` and the panel at once.
 - **A frame may crop one photograph differently per width.** A seed is one file with one `FOCUS`, so pick the widest fill and seat the
   narrowest cell with the focus, and ask the user (the bio's `midcentury2-doorway.jpg`).
 - **A row of the artist's items that falls short closes with plain cream cells at 1440** (user call), layout 1's rule carried over.

@@ -31,7 +31,7 @@
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
-import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph } from './headlinerArt.jsx'
+import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerEye, HeadlinerPlay } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
@@ -11856,6 +11856,241 @@ function MidcenturyMedia2({ s, m }) {
   )
 }
 
+// Headliner · layout 2 · the media (plans/headliner/layout-2.md, section 3; 208:11563 · 208:18946 / 18952 / 18991 · 208:23922 / 23928 / 23967:
+// 1440 x 867.55, 768 x 172.3 + 714.73 + 859.99, 390 x 127.09 + 636.36 + 700.02). An own tree, dispatched from `Media` after its hooks and
+// seam beside Midcentury's, whose structure it takes: the published player is the seam's (`onPick`, the one `<audio>`, its source assigned
+// imperatively: notes/media.md). Ink (Scheme 7): the amber eyebrow and heading, an orange block arrow, a fan of three square photographs in
+// black on orange (the outer two turned 7 degrees and set lower) with an orange play square on the middle one, the amber player bar with a
+// black keyline, and the list: an orange arrow and `● Popular`, `Top tracks`, the sand eye, `5 featured / 5 max`, and ruled rows (numeral,
+// title over release, time, a play square). 1440 sets the head, fan and bar left and the list right, foot-aligned; 768 and 390 stack the blocks.
+//
+// The fan is a carousel of three fixed seats, the middle one the player's track (`at`, on the sample list track three: user call, 2026-12-19)
+// and its neighbours either side, wrapping; two tracks fill the middle and the right, one the middle. The bar names `at` and the list lights
+// `at`'s row, where the frame lights row 01 under a bar naming Slow Burn. The canvas clock is the frame's (`vm.nowPlaying`); live it is the audio's.
+// **The treatment is the card's, not the file's** (user call, 2026-12-19): the photograph is greyscale at 1.2 contrast (fitted to the frame's
+// own baked greys on all three) multiplied over orange, an upload too; a card with no photo is the orange with ink initials.
+//
+// The stage is layout 1's (`vm.pad` carries the surplus, HL2_STAGES), `u(v)` a frame px in its cqw, the frame's own numbers at all three
+// widths, every height a minimum. The rules and keylines are plain px: a cqw border is floored, and reads 1 on the canvas.
+// Fields it reads: `eyebrow`, `heading`, `chipLabel`, `tracks`, `listLabel`, `listHeading`, `countLabel`, `totalLabel`.
+const HL2_MEDIA = {
+  desktop: {
+    fw: 1440, top: 71.26, foot: 72, padX: 49, colGap: 24, colW: 659, listDrop: 2.54,
+    // the seed is 659.0 wide on one line in a 659 column: the measure breaks it after WORTH, as the frame types it
+    head: { gap: 10, after: 28, eb: 13, ebLh: 14 / 13, ebY: 1.22, h2: 83, h2Lh: 1, measure: 500 },
+    block: { w: 648.04, pad: [26.27, 26.16, 26.13], gap: 11.73, arrow: [25.92, 46.31, 87.07] },
+    fan: { h: 364.52, mid: { w: 203.19, dx: 0, dy: 0 }, side: { w: 181.42, dx: 144.29, dy: 18.91 }, sq: 51.98, play: 14.5 },
+    bar: { pad: 14.83, h: 48.1, gap: 11.64, inGap: 5.06, wordW: 112.23, chip: [8, 10.13 / 8], title: [17, 1], by: [9, 10.85 / 9], rail: 7.6, clock: [9, 10.97 / 9] },
+    list: { pad: [27.28, 27.28, 27.28], gap: 11.19, labelGap: 7.43, arrow: 23.95, arrowBox: 19.96, inLabel: 6.21, label: [11, 13.42 / 11], h3: [35, 1], count: [8, 10 / 8], headGap: 9.96,
+      rowGap: 4.33, rowH: 95.27, rule: '1.5px', inGap: 14.87, num: [80.84, 43, 1], title: [22, 23.82 / 22], tsGap: 4.33, sub: [8, 10 / 8],
+      time: [9, 10.83 / 9], sq: 29.59, ring: '1.5px', play: 8.5, eye: [563.19, 28.88, 68.47] },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 32, padX: 26,
+    head: { gap: 10, eb: 13, ebLh: 1.1, ebY: 1, h2: 60, h2Lh: 1, measure: 716 },
+    block: { pad: [77, 26, 77], gap: 13.8, arrow: [30.72, 62.24, 103.19] },
+    fan: { h: 455, mid: { w: 323.42, dx: -0.17, dy: 0.78 }, side: { w: 288.77, dx: 229.67, dy: 30.08 }, sq: 82.74, play: 27 },
+    bar: { pad: 17.5, h: 56.94, gap: 13.8, inGap: 6, wordW: 133.47, chip: [10, 1.2], title: [21, 20.59 / 21], by: [10, 1.236], rail: 8.59, clock: [11, 13.44 / 11] },
+    list: { pad: [70.67, 23.86, 70.67], gap: 14.23, labelGap: 9.45, arrow: 21.57, arrowBox: 18.36, inLabel: 7.89, label: [14, 17.44 / 14], h3: [44, 44.05 / 44], count: [10, 11.93 / 10], headGap: 12.67,
+      rowGap: 5.51, rowH: 122.07, listMin: 632.39, rule: '2px', inGap: 18.91, num: [102.79, 55, 1], title: [28, 30.29 / 28], tsGap: 5.51, sub: [10, 11.93 / 10],
+      time: [12, 13.77 / 12], sq: 37.63, ring: '2px', play: 11.2, eye: [657.05, 73.2, 87.08] },
+  },
+  mobile: {
+    fw: 390, top: 44, foot: 24, padX: 24,
+    head: { gap: 6, eb: 11, ebLh: 1.1, ebY: 1, h2: 41, h2Lh: 1, measure: 342 },
+    block: { pad: [58, 24, 57.8], gap: 11.19, arrow: [15.59, 38.87, 84] },
+    fan: { h: 374, mid: { w: 235.2, dx: 0, dy: 0.4 }, side: { w: 210, dx: 166, dy: 18.2 }, sq: 50.4, play: 16.8 },
+    // the bar is a column here: the words, the rail the bar's own width, the clock
+    bar: { pad: 17.5, h: 56.94, stack: 11, inGap: 6, chip: [10, 1.2], title: [21, 20.59 / 21], by: [10, 1.236], rail: 8, clock: [11, 13.44 / 11] },
+    list: { pad: [55.47, 22.95, 55.47], gap: 12.05, labelGap: 8.03, arrow: 19.23, arrowBox: 16.03, inLabel: 6.69, label: [12, 14.34 / 12], h3: [37, 37.3 / 37], count: [10, 12.43 / 10], headGap: 10.71,
+      rowGap: 5.74, rowH: 98.5, listMin: 515.46, rule: '2px', inGap: 16.07, num: [87.02, 47, 1], title: [24, 25.82 / 24], tsGap: 5.74, sub: [10, 12.43 / 10],
+      time: [10, 12.43 / 10], sq: 32.51, ring: '2px', play: 9.6, eye: [295.64, 56.69, 73.9] },
+  },
+}
+const HL2_FAN_INK = { filter: 'grayscale(1) contrast(1.2)', mixBlendMode: 'multiply' }
+
+function HeadlinerMedia2({ s, m }) {
+  const { at, count, playing, now, track, audio, onPick } = m
+  const dev = hl2Dev(s)
+  const P = HL2_MEDIA[dev]
+  const H = P.head
+  const K = P.block
+  const F = P.fan
+  const B = P.bar
+  const L = P.list
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const amber = s.text1
+  const orange = s.text3
+  const sand = s.onScheme[1].bg
+  const bar4 = s.onScheme[4]   // the player bar's own scheme (208:11599): amber, black, orange
+  const desk = dev === 'desktop'
+  const ems = s.titleWordEms
+  const cur = s.live ? { cursor: 'pointer' } : null
+  const anton = (size, lh, ls, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: ls, textTransform: 'uppercase', ...extra })
+  const big = (size, lh, extra) => anton(size, lh, '-0.005em', extra)
+  const small = (size, lh, extra) => anton(size, lh, '0.02em', extra)
+  // the frames' `▶︎`, or the two bars a visitor's playing track shows instead
+  const glyph = (w, fill, pause) => (pause ? (
+    <svg aria-hidden viewBox="0 0 10 12" style={{ display: 'block', flex: 'none', width: u(w), height: 'auto' }}><path d="M0.5 0H3.8V12H0.5ZM6.2 0H9.5V12H6.2Z" fill={fill} /></svg>
+  ) : <HeadlinerPlay fill={fill} style={{ flex: 'none', width: u(w), height: 'auto' }} />)
+  const square = (d, w, bg, fg, ring, pause) => (
+    <span style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(d), height: u(d), background: bg,
+      border: ring ? `${ring} solid ${fg}` : undefined,
+    }}>{glyph(w, fg, pause)}</span>
+  )
+
+  // the frames' `●` and the space after it, with the side bearings the drawn disc has not
+  const dot = <span style={{ flex: 'none', whiteSpace: 'pre' }}><HeadlinerGlyph name="dot" style={{ margin: '0 0.08em 0 0.05em' }} />{' '}</span>
+
+  // The head: the eyebrow over the heading (its ink lowered the pixel Blink seats it high, `ebY`), fitted to its widest word.
+  const eyebrow = !!s.mediaEyebrow && <p style={small(H.eb, H.ebLh, { opacity: 0.85, overflowWrap: 'anywhere', position: 'relative', top: u(H.ebY) })}>{s.mediaEyebrow}</p>
+  const h2 = !!s.title && (
+    <h2 style={big(H.h2, H.h2Lh, { maxWidth: u(H.measure), overflowWrap: 'anywhere', fontSize: ems ? `min(${u(H.h2)}, calc(${u(H.measure)} / ${ems}))` : u(H.h2) })}>{s.title}</h2>
+  )
+  const head = (eyebrow || h2) && <div style={{ ...col(u(H.gap), { alignItems: 'stretch' }), color: amber }}>{eyebrow}{h2}</div>
+
+  // The fan, painted left, right, middle. Each card is orange under its photograph, isolated so the multiply stops at the card.
+  const n = count
+  const seats = n >= 3 ? [-1, 1, 0] : n === 2 ? [1, 0] : n === 1 ? [0] : []
+  const card = (k) => {
+    const i = (at + k + n) % n
+    const t = s.tracks[i]
+    const C = k === 0 ? F.mid : F.side
+    return (
+      <div key={k} onClick={onPick(i)} style={{
+        position: 'absolute', left: `calc(50% + ${u((k || 1) * C.dx - C.w / 2)})`, top: `calc(50% + ${u(C.dy - C.w / 2)})`, width: u(C.w), height: u(C.w),
+        background: orange, isolation: 'isolate', transform: k ? `rotate(${7 * k}deg)` : undefined, ...cur,
+      }}>
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+          <Photo s={s} slot={`tracks:${t.row}`} initialsSize={k ? 40 : 48} src={t.img} ink={HL2_INK}
+            style={t.img ? { ...HL2_FAN_INK, objectPosition: t.fanPos } : {
+              // the middle card's initials stand over the play square, which would cut them; the box stays the card's, which the crop frame reads
+              background: 'transparent', boxSizing: 'border-box', ...(k ? null : { paddingBottom: `calc(50% + ${u(F.sq / 2)})` }),
+            }} />
+        </div>
+        {k === 0 && (
+          <span style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }}>
+            {square(F.sq, F.play, orange, HL2_INK, undefined, s.live && playing)}
+          </span>
+        )}
+      </div>
+    )
+  }
+  const fan = <div style={{ position: 'relative', minHeight: u(F.h) }}>{seats.map(card)}</div>
+
+  // The bar names the player's track (`now.track`, `at`'s) and its byline. The words take what they need up to 46 % of it, then an ellipsis.
+  const line = { maxWidth: '100%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }
+  const words = (
+    <div style={col(u(B.inGap), { alignItems: 'stretch', justifyContent: 'center', minWidth: B.wordW ? u(B.wordW) : 0, minHeight: u(B.h) })}>
+      {/* nothing is featured on an empty list: the chip keeps its seat, hidden, so the bar holds its height */}
+      {!!s.mediaChip && (
+        <span aria-hidden={n ? undefined : true} style={small(B.chip[0], B.chip[1], { display: 'flex', color: bar4.text3, visibility: n ? undefined : 'hidden' })}>
+          {dot}
+          <span style={{ ...line, minWidth: 0 }}>{s.mediaChip}</span>
+        </span>
+      )}
+      <span style={big(B.title[0], B.title[1], line)}>{now.track}</span>
+      <span style={small(B.by[0], B.by[1], { opacity: 0.75, ...line })}>{track?.byline ?? now.by}</span>
+    </div>
+  )
+  const rail = (
+    <span aria-hidden style={{ display: 'block', height: u(B.rail), background: bar4.tx }}>
+      <span style={{ display: 'block', width: `${n ? now.pct : 0}%`, height: '100%', background: bar4.ac }} />
+    </span>
+  )
+  const clockText = <span style={small(B.clock[0], B.clock[1], { whiteSpace: 'nowrap' })}>{`${mss(now.at)} / ${mss(now.of)}`}</span>
+  const bar = (
+    <div style={{ boxSizing: 'border-box', border: `2px solid ${bar4.tx}`, padding: `calc(${u(B.pad)} - 2px)`, background: bar4.bg, color: bar4.tx }}>
+      <div style={B.stack ? col(u(B.stack), { alignItems: 'stretch' }) : {
+        display: 'grid', alignItems: 'center', columnGap: u(B.gap), gridTemplateColumns: 'fit-content(46%) minmax(0, 1fr) auto',
+      }}>{words}{rail}{clockText}</div>
+    </div>
+  )
+
+  const block = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', ...(K.w ? { width: u(K.w), maxWidth: '100%' } : null), padding: `${u(K.pad[0])} ${u(K.pad[1])} ${u(K.pad[2])}` }}>
+      <HeadlinerBlockArrow fill={orange} style={{ position: 'absolute', left: u(K.arrow[0]), top: u(K.arrow[1]), width: u(K.arrow[2]), height: 'auto', pointerEvents: 'none' }} />
+      <div style={col(u(K.gap), { alignItems: 'stretch', position: 'relative' })}>{fan}{bar}</div>
+    </div>
+  )
+
+  // The list: its head over the ruled rows. The counter's numbers are the tracks drawn, `data-markup`, each word a field beside them.
+  const labelRow = (
+    <div style={row(u(L.inLabel), { minWidth: 0, minHeight: u(L.arrowBox), color: orange, maxWidth: u(L.eye[0] - L.pad[1] - 12) })}>
+      <HeadlinerBlockArrow fill={orange} style={{ flex: 'none', width: u(L.arrow), height: 'auto' }} />
+      {!!s.mediaListLabel && (
+        <span style={small(L.label[0], L.label[1], { display: 'flex', minWidth: 0 })}>
+          {dot}
+          <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.mediaListLabel}</span>
+        </span>
+      )}
+    </div>
+  )
+  const h3 = !!s.mediaListHeading && <h3 style={big(L.h3[0], L.h3[1], { flex: '0 1 auto', minWidth: 0, overflowWrap: 'anywhere' })}>{s.mediaListHeading}</h3>
+  const counter = n > 0 && (s.mediaCountWord || s.mediaTotalWord) && (
+    // Midcentury's: a longer counter breaks between its two pairs, right-aligned, before the heading wraps.
+    <span style={small(L.count[0], L.count[1], { flex: '1 1 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', columnGap: '0.25em', rowGap: '0.35em', opacity: 0.8 })}>
+      <span style={{ whiteSpace: 'nowrap' }}><span data-markup="">{n}</span>{s.mediaCountWord && ` ${s.mediaCountWord}`}</span>
+      <span style={{ whiteSpace: 'nowrap' }}><span data-markup="">{`/ ${n}`}</span>{s.mediaTotalWord && ` ${s.mediaTotalWord}`}</span>
+    </span>
+  )
+  // the label keeps a line of its own, so a long counter cannot narrow it
+  const listHead = (
+    <div style={col(u(L.labelGap), { alignItems: 'stretch' })}>
+      {labelRow}
+      <div style={row(u(L.headGap), { alignItems: 'flex-end', justifyContent: 'space-between' })}>{h3}{counter}</div>
+    </div>
+  )
+  const rows = (
+    <div style={{ ...col(u(L.rowGap), { alignItems: 'stretch' }), ...(L.listMin ? { minHeight: u(L.listMin) } : null) }}>
+      {s.tracks.map((t, i) => {
+        const lit = i === at
+        const dur = t.dur && t.dur !== t.rel ? t.dur : ''
+        return (
+          <div key={i} onClick={onPick(i)} style={{ ...row(u(L.inGap)), boxSizing: 'border-box', minHeight: u(L.rowH), padding: `${u(8)} 0`, borderBottom: `${L.rule} solid ${sand}`, ...cur }}>
+            <span style={big(L.num[1], L.num[2], { flex: 'none', width: u(L.num[0]), color: lit ? orange : undefined, opacity: lit ? 1 : 0.35 })}>{t.n}</span>
+            <span style={col(u(L.tsGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+              <span style={big(L.title[0], L.title[1], { overflowWrap: 'anywhere' })}>{t.name}</span>
+              {!!t.rel && <span style={small(L.sub[0], L.sub[1], { opacity: 0.75, overflowWrap: 'anywhere' })}>{t.rel}</span>}
+            </span>
+            {!!dur && <span style={small(L.time[0], L.time[1], { flex: 'none', whiteSpace: 'nowrap' })}>{dur}</span>}
+            {square(L.sq, L.play, lit ? orange : 'transparent', lit ? HL2_INK : sand, lit ? undefined : L.ring, lit && s.live && playing)}
+          </div>
+        )
+      })}
+    </div>
+  )
+  // `HeadlinerEye`'s box stands 2.23 of its 88 outside the lens, whose own box the frame's numbers are
+  const eyeK = L.eye[2] / 88
+  const list = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', color: sand, ...col(u(L.gap), { alignItems: 'stretch' }), padding: `${u(L.pad[0])} ${u(L.pad[1])} ${u(L.pad[2])}` }}>
+      <HeadlinerEye ink={sand} glint={s.tx} style={{ position: 'absolute', left: u(L.eye[0] - 2.23 * eyeK), top: u(L.eye[1] - 2.23 * eyeK), width: u(92.46 * eyeK), height: 'auto', pointerEvents: 'none' }} />
+      {listHead}
+      {rows}
+    </div>
+  )
+
+  return (
+    // the narrow fan's side cards run past the page's edges, as the frames'
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: sand, overflowX: s.narrow ? 'clip' : undefined }}>
+      {desk ? (
+        <div style={{ ...row(u(P.colGap), { alignItems: 'flex-end' }), padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+          <div style={{ ...col(u(H.after), { alignItems: 'stretch' }), width: u(P.colW), flex: 'none' }}>{head}{block}</div>
+          <div style={{ width: u(P.colW), flex: 'none', marginBottom: u(-P.listDrop) }}>{list}</div>
+        </div>
+      ) : (
+        <div style={col('0px', { alignItems: 'stretch' })}>
+          <div style={{ padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>{head}</div>
+          {block}
+          {list}
+        </div>
+      )}
+      {audio}
+    </div>
+  )
+}
+
 function Media({ s }) {
   // Hooks before the layout branch — the older three-card design plays too.
   // `playing` mirrors the element's own play/pause events rather than being
@@ -11975,6 +12210,10 @@ function Media({ s }) {
   // Midcentury layout 2 (208:22955 · 208:3500 · 208:6526): the same seam, its fan's middle seat `at` (plans/midcentury/layout-2.md, section 3).
   if (s.v1 && s.midcentury) {
     return <MidcenturyMedia2 s={s} m={{ at, count, playing, now, track, audio, onPick }} />
+  }
+  // Headliner layout 2 (208:11563 · 208:18952 · 208:23928): the same seam again (plans/headliner/layout-2.md, section 3).
+  if (s.v1 && s.headliner) {
+    return <HeadlinerMedia2 s={s} m={{ at, count, playing, now, track, audio, onPick }} />
   }
   if (s.v0 && s.headliner) {
     return <HeadlinerMedia s={s} m={{ at, count, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />
