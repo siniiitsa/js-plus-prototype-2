@@ -31,7 +31,7 @@
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
-import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerEye, HeadlinerPlay } from './headlinerArt.jsx'
+import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, backlineNotch } from './backlineArt.jsx'
 import {
@@ -21723,6 +21723,192 @@ function MidcenturyRepertoire2({ s, g }) {
   )
 }
 
+// Headliner's layout-2 repertoire (208:11798 · 208:19177 · 208:24131; plans/headliner/layout-2.md, section 5; notes/repertoire.md): one ink
+// block at every width, drawn inside layout 2's seam with Midcentury's bundle: the heading (the frame's `Repertoire`, `copy2`, fitted to its
+// widest word), chips (`All` first and lit at rest: user call, the frame draws three with `Wedding` lit; the lit one the frame's grey square
+// with orange type, the rest sand pills in outline), a cream search in a black rule at the right, under the chips at 390 (the hint is the
+// placeholder at the global .45: user call, the frame's own is about .52); a ruled sand table of two columns of five down each column at
+// every width, each cell a small number and the title in Anton over the artist; and a pager of seven equal cells (sand arrows, the
+// current page orange). No count is printed (user call): the heading holds still under a chip or a search.
+//
+// The table bleeds and is closed as Midcentury's is, its rules 2 px and its cells padded by the bleed; a long title wraps to a second line and its row
+// grows (user call: the frames' `SUPERSTITI…` and `MR. BRIGHTSI…` are the import's text boxes, the nodes hold the whole words). The stage
+// is `vm.pad`'s (HL2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, rules and outlines in px.
+// The frame's heights (904 / 860 / 654) are its content's own sum, so the rows' minimums give them and longer copy grows the block. The last
+// number of `title` and `artist`, and the pager's `y` and `arrowY`, seat the ink in its box against the frame's export, a `top` that moves no
+// box. Fields it reads: `heading`, `songs` (`title`, `artist`, `tags`).
+const HL2_CHIP = '#474747'   // the frames' lit chip (208:11802): `color/neutral/700`, no scheme holds it
+const HL2_REPERTOIRE = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, gap: 18, h2: [48, 1],
+    chips: { h: 28.3, px: 12, gap: 8, size: 13 }, filterGap: 14,
+    search: { w: 429.44, h: 46, px: 14, gap: 10, size: 15 },
+    bleed: 40, rowH: 103.2, rowPad: 12,
+    row: { gap: 16, num: [12, 14 / 12, 20], title: [20, 1.1, 0], textGap: 6, artist: [13, 16, 0.6] },
+    pager: { h: 46, gap: 10, size: 15, y: 0.5, arrow: 38.06 },
+  },
+  tablet: {
+    fw: 768, top: 75.51, foot: 75.02, padX: 25.5, gap: 15.2, h2: [40, 40.2 / 40],
+    chips: { h: 27.46, px: 11.67, gap: 6.77, size: 13 }, filterGap: 11.77,
+    search: { w: 229.46, h: 39.22, px: 11.77, gap: 8.43, size: 13 },
+    bleed: 33.73, rowH: 108.65, rowPad: 10,
+    row: { gap: 13.53, num: [10, 11.77 / 10, 16.67], title: [17, 18.63 / 17, 1.6], textGap: 5.88, artist: [11, 13.73, 0] },
+    pager: { h: 39.22, gap: 8.43, size: 13, arrowY: 0.64 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, gap: 12.6, h2: [34, 33.59 / 34],
+    chips: { h: 26.69, px: 10.4, gap: 6, size: 13, under: 7 },
+    search: { w: null, h: 34, px: 9.8, gap: 7, size: 12 },
+    bleed: 28, rowH: 72.95, rowPad: 8,
+    row: { gap: 11.2, num: [10, 1.2, 14], title: [14, 15.38 / 14, 0], textGap: 6, artist: [10, 12, -0.8] },
+    pager: { h: 32.19, gap: 7, size: 11, arrowY: 0.5 },
+  },
+}
+function HeadlinerRepertoire2({ s, g }) {
+  const { title, q, onQuery, active, chipRow, chipKeys, status, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
+  const dev = hl2Dev(s)
+  const P = HL2_REPERTOIRE[dev]
+  const C = P.chips
+  const S = P.search
+  const R = P.row
+  const G = P.pager
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const sand = s.onScheme[1].bg
+  const cream = s.onScheme[2].bg
+  const orange = s.onScheme[5].bg
+  const rule = `2px solid ${sand}`
+  const seat = (y) => (y ? { position: 'relative', top: u(y) } : null)
+  const anton = (size, lh, ls, y, extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: ls, textTransform: 'uppercase', ...seat(y), ...extra,
+  })
+  const inter = (size, y, extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(size), lineHeight: 'normal', letterSpacing: '-0.015em', ...seat(y), ...extra })
+
+  // The heading, fitted to its widest word across the block (`vm.titleWordEms`), wrapping between words.
+  const free = P.fw - 2 * P.padX
+  const h2 = String(title || '').trim() ? (
+    <h2 style={{
+      ...anton(P.h2[0], P.h2[1], '-0.005em'), color: sand, overflowWrap: 'anywhere',
+      fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(free)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    }}>{title}</h2>
+  ) : null
+
+  // The chips (the seam's filter: `All`, then the songs' tags). The lit one is the frames' borderless square, the others' 1 px made up in its padding.
+  const chips = (
+    <div {...chipRow} style={row(u(C.gap), { flex: '0 1 auto', minWidth: 0, flexWrap: 'wrap', rowGap: u(C.gap) })}>
+      {s.repChips.map((f, i) => {
+        const on = i === active
+        return (
+          <span
+            key={i}
+            {...chipKeys(f, i)}
+            style={{
+              ...anton(C.size, 1.1, '0.02em'), boxSizing: 'border-box', minHeight: u(C.h), display: 'inline-flex', alignItems: 'center',
+              ...(on ? { padding: `0 calc(${u(C.px)} + 1px)`, background: HL2_CHIP, color: orange }
+                : { padding: `0 ${u(C.px)}`, border: `1px solid ${sand}`, borderRadius: 999, color: sand }),
+              whiteSpace: 'nowrap', cursor: s.live ? 'pointer' : undefined,
+            }}
+          >{f.label}</span>
+        )
+      })}
+    </div>
+  )
+  // The search: a cream box in the frames' 2 px black, the frames' `⌕` drawn (served Inter Tight does not hold it), then the hint, which is
+  // the placeholder at the global .45 (index.css) and the canvas's span the same. The box is painted in its rule's colour and the cream laid
+  // inside, so no light hairline shows round it on the scaled canvas. Its ring is sand on the ink (`FOCUS_RING`): the box's own ink would not show.
+  const hint = 'Search songs or artists…'
+  const hintType = inter(S.size)
+  const search = (
+    <div className="hv-search" style={{ boxSizing: 'border-box', display: 'flex', flex: 'none', width: S.w ? u(S.w) : '100%', maxWidth: '100%', minHeight: u(S.h), padding: 2, background: HL2_INK }}>
+      <div style={row(u(S.gap), { boxSizing: 'border-box', flex: 1, minWidth: 0, padding: `0 ${u(S.px)}`, background: cream, color: HL2_INK, overflow: 'hidden' })}>
+        <HeadlinerGlyph name="search" fill="#5A5348" style={{ fontSize: u(S.size) }} />
+        {s.live ? (
+          <input
+            value={q} placeholder={hint} aria-label="Search songs or artists"
+            onChange={(e) => onQuery(e.target.value)}
+            style={{ ...hintType, color: HL2_INK, flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', padding: 0 }}
+          />
+        ) : (
+          <span style={{ ...hintType, opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hint}</span>
+        )}
+      </div>
+    </div>
+  )
+  const filters = dev === 'mobile' ? (
+    <div style={col(u(C.under), { alignItems: 'stretch' })}>{chips}{search}</div>
+  ) : (
+    <div style={row(u(P.filterGap), { justifyContent: 'space-between' })}>{chips}{search}</div>
+  )
+
+  // A cell: the number at 70 %, the title over the artist at 75 %, both wrapping; `left` cells carry the centre rule. `rowPad` is ours, as
+  // Midcentury's: the air a cell grown by wrapped copy keeps over and under it.
+  const cell = (left) => ({
+    boxSizing: 'border-box', minWidth: 0, padding: `${u(P.rowPad)} ${u(P.bleed)}`, borderTop: rule, ...(left ? { borderRight: rule } : null),
+  })
+  const song = (t, left) => (
+    <div key={t.n} style={row(u(R.gap), cell(left))}>
+      <span style={anton(R.num[0], R.num[1], '0.02em', 0, { flex: 'none', width: u(R.num[2]), opacity: 0.7, whiteSpace: 'nowrap' })}>{t.n}</span>
+      <span style={col(u(R.textGap), { flex: '1 1 0', minWidth: 0, alignItems: 'stretch' })}>
+        {t.title && <span style={anton(R.title[0], R.title[1], '-0.005em', R.title[2], { overflowWrap: 'anywhere' })}>{t.title}</span>}
+        {t.artist && <span style={inter(R.artist[0], R.artist[2], { minHeight: u(R.artist[1]), opacity: 0.75, overflowWrap: 'anywhere' })}>{t.artist}</span>}
+      </span>
+    </div>
+  )
+  // One page: the two columns down the grid, the shorter one closed with empty ruled cells, over the table's foot rule.
+  const table = (cols) => {
+    const n = cols[0].length
+    return (
+      <div style={{
+        display: 'grid', gridAutoFlow: 'column', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gridTemplateRows: `repeat(${n}, minmax(${u(P.rowH)}, auto))`,
+        margin: `0 ${u(-P.bleed)}`, borderBottom: rule,
+      }}>
+        {cols.flatMap((c, ci) => [
+          ...c.map((t) => song(t, ci === 0)),
+          ...Array.from({ length: n - c.length }, (_, k) => <div key={`f${ci}.${k}`} aria-hidden style={cell(ci === 0)} />),
+        ])}
+      </div>
+    )
+  }
+  const list = shown.length === 0 ? (
+    <div style={{ margin: `0 ${u(-P.bleed)}`, borderBottom: rule }}>
+      <div style={{ ...row(0, cell(false)), minHeight: u(P.rowH), ...inter(R.artist[0]) }}>{noSongs ? 'No songs yet.' : 'No songs match that.'}</div>
+    </div>
+  ) : sheets ? heldPages(sheets.length, pg, (p) => table(sheets[p])) : table(columns)
+
+  // The pager: the held window (`1 2 3 … 20`, never more than five labels), every cell a seventh of the row less its gaps (the frame's seven
+  // equal cells; a shorter window stands from the left at the same size), the arrows black on sand, the current page black on orange, the rest
+  // a 2 px sand outline. The arrow is the 1440 frame's long vector there and the short one (`HL_GLYPHS.arrow`) the narrow frames type.
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: labels, active: at, onPage, onStep, label: 'Song pages' })
+  const square = (key, child, bg, fg, line, keys) => (
+    <span key={key} {...keys} style={{
+      ...anton(G.size, 1, '0.02em'), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`, minWidth: 0,
+      boxSizing: 'border-box', height: u(G.h), border: `2px solid ${line}`, background: bg, color: fg, whiteSpace: 'nowrap', cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const arrow = (dir) => (G.arrow
+    ? <HeadlinerPageArrow dir={dir} fill={HL2_INK} style={{ flex: 'none', width: u(G.arrow), height: 'auto' }} />
+    : <HeadlinerGlyph name="arrow" style={{ ...seat(G.arrowY), transform: dir === 'left' ? 'scaleX(-1)' : undefined }} />)
+  const pager = labels.length > 0 ? (
+    <div {...group} style={row(u(G.gap))}>
+      {square('prev', arrow('left'), sand, HL2_INK, sand, stepKeys(-1))}
+      {labels.map((p, i) => square(keyOf(p, i), G.y ? <span style={seat(G.y)}>{p}</span> : p, i === at ? orange : 'transparent', i === at ? HL2_INK : sand, i === at ? orange : sand, pageKeys(p, i === at)))}
+      {square('next', arrow('right'), sand, HL2_INK, sand, stepKeys(1))}
+    </div>
+  ) : null
+
+  return (
+    // the narrow table runs past the page's edges, as the frames'
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: sand, overflowX: s.narrow ? 'clip' : undefined, ...(s.live && { '--hvRing': sand }) }}>
+      <div style={col(u(P.gap), { alignItems: 'stretch', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` })}>
+        {h2}
+        {filters}
+        {list}
+        {pager}
+        {status}
+      </div>
+    </div>
+  )
+}
+
 // v0 — Repertoire layout 1 · Two-column dense (§10.2 reference design)
 //
 // The reference frames stand the section on cream under a torn beige edge: a
@@ -22583,8 +22769,9 @@ function Repertoire({ s }) {
     // seam: ten a page in two columns down each column at every width (390 too), the pager the held window layout 1's own trees draw
     // (four numbers, `1 2 3 … 20`), and each row told whether it is the artist's first song (`top`), the frame's yellow row and its tag.
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 5; 208:23207 · 208:3739 · 208:6745) takes the same bundle: ten a page in
-    // two columns down each column at every width and the same held window; it reads no `top` and no `count`.
-    if (s.paperback || s.midcentury) {
+    // two columns down each column at every width and the same held window; it reads no `top` and no `count`. Headliner's layout 2
+    // (plans/headliner/layout-2.md, section 5; 208:11798 · 208:19177 · 208:24131) takes it as Midcentury's does.
+    if (s.paperback || s.midcentury || s.headliner) {
       const columnsOf = (p) => {
         const list = filtered.slice(p * perPage, (p + 1) * perPage)
         const split = Math.ceil(list.length / 2)
@@ -22602,7 +22789,7 @@ function Repertoire({ s }) {
         onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
         onStep: s.live ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir))) : undefined,
       }
-      return s.midcentury ? <MidcenturyRepertoire2 s={s} g={g} /> : <PaperbackRepertoire2 s={s} g={g} />
+      return s.headliner ? <HeadlinerRepertoire2 s={s} g={g} /> : s.midcentury ? <MidcenturyRepertoire2 s={s} g={g} /> : <PaperbackRepertoire2 s={s} g={g} />
     }
 
     // Lime — the same component in Lime's mode (964:64589 at 1440, 986:11857 at

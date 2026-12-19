@@ -1308,6 +1308,17 @@ later sections inherit from it:
 - **The probe's `box` on a two-line Anton title is its letters box** (1.5 em in a 1.1 line), not the letters: count the lines by hand before cutting a cap.
 - `HeadlinerPill2`'s `ext` takes the outbound Follow; `HL2_HERO[dev].pill` is the same button's box in the video at 1440 and 768.
 
+### Headliner · layout 2 · The repertoire (section 5, 2026-12-19)
+
+`HeadlinerRepertoire2` / `HL2_REPERTOIRE`, inside layout 2's seam with Midcentury's `g`. The record is `notes/repertoire.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **`HL2_INK` on ink does not show** (1.24:1): a black box on a Scheme 7 section reads by its fill, and its focus ring is sand. `--hvRing` is sand on
+  the root, and a text box's goes through `FOCUS_RING` (`--boxRing`).
+- **`HL2_CHIP` (`#474747`)** is the frames' lit neutral, stated once.
+- **The narrow frames' chips and small labels are set at mixed sizes in one row** (11, 12 and 13): the import's shrink. Take the bound `size/*` token, one size a width.
+- **Two page arrows**: `HeadlinerPageArrow` at 1440, `HeadlinerGlyph name="arrow"` narrow (mirrored for `←`), both filled with `HL2_INK` on sand. The first one's default fill is sand.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted

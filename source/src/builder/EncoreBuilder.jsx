@@ -56,10 +56,10 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_SEEDS,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, REP2_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, TESTI2_SEEDS, QUOTES2_SEEDS, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
-  PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE, FORM2_SEEDS, REPERTOIRE2_MIDCENTURY,
+  PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE, FORM2_SEEDS,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, PHOTO_HEAD, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
@@ -348,7 +348,7 @@ const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery',
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
-const HL2_STAGES = new Set(['bio', 'media', 'video'])
+const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire'])
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
 const HL2_FAN_POS = '50% 13%'
@@ -1983,7 +1983,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // absent key, so only an absent key falls back and no null sentinel is needed.
   // A row with nothing in it is dropped first (`blankRow()`, the JP-051 sweep),
   // or it would be an empty clickable row the heading's count claims as a song.
-  // Paperback's layout 2 seeds its own twelve (`songSeed`, SONGS_PAPERBACK2: the frame's ten and its three tags).
+  // A layout 2 with a tree of its own seeds its frame's ten and two more (`songSeed`, SONGS_PAPERBACK2, with the frame's three tags).
   const songList = (Array.isArray(c.songs) ? c.songs : songSeed(T.name, d)).filter((t) => !blankRow(t, SONG_KEYS))
   vm.songs = songList.map((t, i) => ({
     n: i + 1,
@@ -2007,22 +2007,19 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The heading counts the list unless the artist has written their own, so it
   // cannot go on claiming 240 songs over a list of twelve. EditPanel resolves
   // the same fallback, or the panel and the canvas would disagree.
-  // Paperback's layout 2 heads the list with the frame's `Repertoire` (REP2_PAPERBACK; fieldSeed mirrors it) and prints the count beside it
-  // instead (section call 5 (1)): `vm.repCounts`, the same cased strings indexed by the match count, and `vm.repNote`, the words after its
-  // dot, uncased, '' (dropped with the dot) when emptied. `vm.repMost` is the first song's tag (section call 5 (3)), the same shape.
-  const rep2 = cat === 'repertoire' && T.name === 'Paperback' && d === 1
-  if (rep2) {
+  // A layout 2 with a tree of its own (`copy2`; fieldSeed reads the same table) heads the list with the frame's `Repertoire` and no count: no
+  // `repCountTitles`, so the published heading holds still under a chip or a search, and the seam's hidden status line says the count (user
+  // call, Midcentury, 2026-12-17). Paperback's, the one whose table has a `countNote`, prints the count beside it instead (section call 5 (1)):
+  // `vm.repCounts`, the same cased strings indexed by the match count, and `vm.repNote`, the words after its dot, uncased, '' (dropped with the
+  // dot) when emptied. `vm.repMost` is the first song's tag (section call 5 (3)), the same shape.
+  const rep2 = cat === 'repertoire' ? copy2('repertoire', T.name, d) : undefined
+  if (rep2?.countNote !== undefined) {
     vm.repCounts = Array.from({ length: vm.songs.length + 1 }, (_, n) => cased(`${n} ${repCountWord(T.name, d)}`))
-    vm.repNote = String(cv('countNote', REP2_PAPERBACK.countNote)).trim()
-    vm.repMost = String(cv('mostLabel', REP2_PAPERBACK.mostLabel)).trim()
-    if (c.heading === undefined) vm.title = cased(REP2_PAPERBACK.heading)
+    vm.repNote = String(cv('countNote', rep2.countNote)).trim()
+    vm.repMost = String(cv('mostLabel', rep2.mostLabel)).trim()
   }
-  // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 5) heads the list with the frame's `Repertoire` too (REPERTOIRE2_MIDCENTURY;
-  // fieldSeed mirrors it), and prints no count at all (user call, 2026-12-17): no `repCountTitles`, so the published heading holds still under
-  // a chip or a search, and the seam's hidden status line says the count.
-  const rep2mc = cat === 'repertoire' && T.name === 'Midcentury' && d === 1
-  if (rep2mc && c.heading === undefined) vm.title = cased(REPERTOIRE2_MIDCENTURY.heading)
-  if (cat === 'repertoire' && c.heading === undefined && !rep2 && !rep2mc) {
+  if (rep2 && c.heading === undefined) vm.title = cased(rep2.heading)
+  if (cat === 'repertoire' && c.heading === undefined && !rep2) {
     vm.title = cased(`${vm.songs.length} ${repCountWord(T.name, d)}`)
     // The live page counts the list the chip and the search leave, so the cased
     // heading for every possible match count is sent as data, indexed by the
@@ -2128,10 +2125,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005))).toFixed(3)
   }
-  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns and are fitted the same way, with two widths the table
+  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns, and its repertoire head (section 5) across the block, and are fitted the same way, with two widths the table
   // has not (measured against it, 2026-12-19): the clamp's `…` is 0.703 em, and a Greek or Cyrillic letter, which another face draws,
   // 0.73. Both count 0.489 there, and the second pushed the 390 page sideways.
-  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media') && d === 1) {
+  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'repertoire') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005)
       + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0))).toFixed(3)
   }

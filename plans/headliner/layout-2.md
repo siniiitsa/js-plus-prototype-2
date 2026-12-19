@@ -84,7 +84,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 2 | `bio` | `208:11525` · 1440 × 856 | `208:18908` · 768 × 1229 | `208:23884` · 390 × 918 | **Cream.** `Three kinds of night` (orange), **`ONE DJ.`** (120 / 103 / 84), three rows between black rules: an orange `01` `02` `03` (72 / 62 / 50), a title, a line. Right, a photograph **cut to a slanted left edge** (a mask, 538 × 664). Narrow: the photograph on top | **Done** (2026-12-19; *Settled in section 2*) |
 | 3 | `media` | `208:11563` · 1440 × 867.5 | `208:18946` · 172.3; `208:18952` · 714.7; `208:18991` · 860 | `208:23922` · 127.1; `208:23928` · 636.4; `208:23967` · 700 | **Ink.** `Top tracks`, **`FIVE WORTH YOUR EAR`** (amber; 83 / 60 / 41), an orange block arrow, a **fan of three square photographs in black on orange** (image in `MULTIPLY` over orange; the outer two ±7°), an orange square play; an **amber player bar** with a black border. Right: an orange arrow + `● Popular`, `TOP TRACKS`, the sand eye, `5 featured / 5 max`, five ruled rows (a big numeral, title, release, time, a square play; row 01 orange, the other numerals dimmed) | **Done** (2026-12-19; *Settled in section 3*) |
 | 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | **Done** (2026-12-19; *Settled in section 4*) |
-| 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | |
+| 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | **Done** (2026-12-19; *Settled in section 5*) |
 | 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | |
 | 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | |
 | 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | |
@@ -192,7 +192,7 @@ section corrects its own rows.
 | bio | `eyebrow`, `heading`, `kinds` | `tag`, `para1`, `credit`, the identity keys, `cta` | Eyebrow as M; **heading its own, `One DJ.`**; `KINDS_PAPERBACK` is the frame's three rows; the numerals are markup by position |
 | media | `eyebrow`, `countLabel`, `listLabel`, `listHeading`, `totalLabel` | — | As M; heading with no full stop. At 390 the frame says `Late Lights` and `Slow Burn`: one title a track, so the longer one stays |
 | video | `avatar`, `listHeading`, `followCta` | — | As M (`View all ›`). **Done, section 4**: `VIDEO2_HEADLINER`, a `COPY2.video` row |
-| repertoire | — | — | Heading `Repertoire` (H gives `12 Songs`). Leave out `countNote`, `mostLabel` |
+| repertoire | — | — | Heading `Repertoire` (H gives `12 Songs`). Leave out `countNote`, `mostLabel`. **Done, section 5**: `REPERTOIRE2_HEADLINER`, a `COPY2.repertoire` row |
 | gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | As M; `viewLabel` is `Gallery` at 390 |
 | pricing | `eyebrow`, `perks`, `badgeRing` | `images`, `note`, `featsLabel`, `sub` | As M; `02` is markup by position |
 | calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | As M |
@@ -339,7 +339,7 @@ hidden. Where a width is missing the frame does not draw the line there.
 | bio | Three kinds of night 15, 13, 10 · One DJ. 120, 103, 84 · numerals 72, 62, 50 · Weddings / Clubs / Private 32, 27, 22 · *I* their lines 15, 13, 11 |
 | media | Top tracks 13, 44, 37 · Five worth your ear 83 (two lines), 60, 41 · `● Featured` 8, 10, 10 · the bar: Slow Burn (Edit) 17, 28, 21, Kai Mercer · Single 9, 10, 10, 1:38 / 4:55 9, 11, 11 · `● Popular` 11, 14, 12 · Top tracks 35, —, — · `5 featured / 5 max` 8, 10, 10 · row numerals 43, 55, 47, titles 22, 28, 24 |
 | video | 02:05, 03:57, HD `⛶` 12, 10, 10 · Late Lights — music video 28, 24, 20 · the byline 12, 10, 10 · Follow `↗` 15, 13, — · Top music video 28, 24, 20 · View all › 13, 11, 10 · rows: 03:50 11, 9, 9, title 20, 17, 14, release 12, 10, 10, *I* meta 12, 10, 10 (three rows at 390) |
-| repertoire | Repertoire 48, 40, 34 · chips 13, 12, 11 · *I* `⌕` and the hint 15, 13, 12 · titles 20, 17, 14, numerals 12, 10, 10, *I* artists 13, 11, 10 · pager 15, 13, 11 |
+| repertoire | Repertoire 48, 40, 34 · chips 13 at every width (the narrow frames mix 10 to 13 in one row: section 5) · *I* `⌕` and the hint 15, 13, 12 · titles 20, 17, 14, numerals 12, 10, 10, *I* artists 13, 11, 10 · pager 15, 13, 11 |
 | gallery | Featured reel 11, 9, 9 · MTV 13, 11, — · “Mood Swing” 44, 38, 20 · View list `✕` 13, 11, — · Gallery `✕` —, —, 10 |
 | pricing | Pricing 18, 14, 12 · heading 56, 42, 39 · *Fr* quote 22, 16, 15 · stars 18, 14, 13 · 32 reviews · 4.9 14, 10, 11 · Per event, Custom brief 13 · `02` 44, 33, 31 · All-day · 8 — 12 hrs 12, 9, 10 · The Wedding Set 34, 25, 24 · *I* blurb 15, 11, 11 · £1,200 84, 63, 58 · /event 14, 10, 10 · four `→` features · Enquire about this set `↗` 15, 11, 12 · Most booked 15, 11, 11 |
 | calendar | Book Kai® 27, 26, 20 · `●` Available dates 13, 12, 10 · Packages / Enquire 12, 12, — · heading 54, 52, 39 · Date ↓ / Availability ↓ 11, 11, — · date 65, 46, 35, weekday 25, 24, 18 (short at 390), slot 12, 11, 10, From 9, 10, —, price 28, 27, 21, `→` 16, 15, — |
@@ -654,9 +654,52 @@ Decided without asking; each can be reopened.
 7. **Layout 4's video title cap is still Grunge's 49** where the phone holds 39. It was so before; the longest sample title is 25. It belongs to layout 4's pass.
 8. **Midcentury's 1440 player shows about 9 px of YouTube's black bar, top and bottom, with six videos.** It is in that template already and was left alone here; a one-line fix. Paperback's does not.
 
+### Settled in section 5 — the repertoire
+
+Section 5, 2026-12-19, on `headliner-layout-2` (section 4 is `bdd7d0b`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended, each Midcentury's answer: **`All` first and lit at rest, the lit chip
+the frame's grey square** (`#474747`, orange type, 2.94:1) beside sand pills; **the search hint at the site-wide .45** (3.26:1 on the cream); **a long title wraps to a second line**; **no count printed anywhere**. Record: `notes/repertoire.md`,
+*Headliner · layout 2*; `notes/templates.md`, *Headliner · layout 2 · The repertoire*.
+
+**Two readings of the plan corrected.** The hint is not about .64 of the ink: the node itself sits at 80 %, so it is `#7A7368`, about .52 (4.21:1). And 860 at 768 is no imposed height: 904, 860 and 654 are each the content's own sum, so the rows' minimums give them.
+
+**Step 1, the seed gate.** `sectionVm`'s two arms, both `fieldSeed` lines and `songSeed` became a `COPY2.repertoire` row; the count beside the heading is drawn by the table that holds a `countNote`, Paperback's. Proved before Headliner's row went in: 12,019 rows of reach, caps,
+seeds, hints, identity caps, songs and ledgers identical in node, none moved; 0 of 882 renders different (Paperback, Headliner and Midcentury, every category, canvas and live), 0 of 168 (the other seven templates' repertoire), 0 of 240 with the copy typed and 0 of 240 with it
+emptied, all ten templates; and a chip pressed on the published Paperback and Midcentury reads the same on both servers, which the digest cannot see.
+
+**Step 2, the fields.** `REPERTOIRE2_HEADLINER`, and `SONGS_PAPERBACK2` through `songSeed`. Caps at design 1: heading 42 (was Grunge's 38), title 33 (26), artist 26 (25), 390 binding each. The longest seeds, 17 and 18, fit layouts 1, 3 and 4 as well. One ledger row, the songs' length. `reach.mjs 7`
+agrees: neither `countNote` nor `mostLabel` reads.
+
+**Step 3, the tree.** `HeadlinerRepertoire2`, in the seam's arm with Midcentury's bundle; `repertoire` joins `HL2_STAGES`. No new art: the narrow frames' short arrow is the `arrow` already in `HL_GLYPHS`.
+
+**Measured.** Roots 741.1 on the canvas (903.9 published at 1440) / 859.9 / 653.9 (the frames 904 / 860 / 654). The heading, numbers, titles, artists, page numbers, arrows and rules are within 1 px of the exports, the `…`, the last page and the right arrow too (read on a list of 60, which fills the frame's seven cells).
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*, three widths: 0, 1, 4, 7, 11, 12 and 60 songs, every field at its cap, all-`W` copy, real long titles, Cyrillic (a one-word heading too), the heading emptied, a title or an artist alone: no sideways scroll, nothing past the root.
+- *Live*, three widths: with 60 songs the pager, its seven cells and the block's height hold through every page (a wrapped title on one of them); a chip and a search page afresh and the heading holds still; a search with no match draws one ruled row and no pager.
+- *The published tab*, 1920, 1440, 1180, 1024, 768, 390 and 360, no sideways scroll and no gap above: with a playable video the repertoire stands under its maroon, without one **the media meets it, both ink**. Nine tab stops at 1440, 768 and 390 (four chips, the search, four pager
+  buttons), each ringed sand; Enter and Space work.
+- `limits.mjs` `--check`: 0 failing (Paperback's and Midcentury's too), `--seeds`: 0 over. `inline-probe`: PASS, 21 slots a width, 0 dead clicks (Midcentury 21 and Paperback 23, PASS). `focus-probe --prime`: PASS, 46 controls a width (Midcentury 46, Paperback 48, PASS). `photo-probe` `--check`, `--blank`, `--drop`: PASS,
+  no slot to hit. `page-check.mjs Headliner 1` ran with no error. `npm run build` passes.
+- **The two-server digest** against `bdd7d0b`: ten themes, every category: canvas 3 of 1,470 renders differ, live 3 of 1,470, all of them Headliner's repertoire at `arch=1`, the three widths.
+- **The cap diff** (node, every field × template × design): only Headliner's layout-2 heading and songs rows moved, with its song seed and its one ledger row.
+
+### For the user (section 5)
+
+Decided without asking; each can be reopened.
+
+1. **With no playable video, the media and the repertoire run together on the published page**, both ink, with only their own space between them. The frames always draw the video there. Midcentury's pair does the same, in cream.
+2. **The search box's 2 px black border barely shows on the ink** (1.24:1), as in the frame: the box reads by its cream fill. Its keyboard ring is sand, so that one is plain.
+3. **All chips are one size, 13, at every width.** The 768 and 390 frames set one row at 10 to 13, which is the import's shrink.
+4. **The lit chip's orange type is 2.94:1 on the grey**, under the 4.5:1 reading standard. It came with the look you chose; black on orange, the pager's, would be 6.56:1.
+5. **The page arrows are long at 1440 and short at 768 and 390**, as the frames draw them.
+6. **The sample list has two pages, so its pager is four cells from the left**, not the frame's seven across. The cells keep the frame's size and fill the row from five pages up.
+7. **A song title may run to 33 characters here and 17 at layout 1**, so a long one typed here is shortened there.
+8. **At 390 the widest copy takes more than two lines**: a 33-character title all in wide capitals, or in Cyrillic, runs to three or four, and the row grows. Ordinary English titles of that length take two.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

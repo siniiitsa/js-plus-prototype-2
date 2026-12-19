@@ -361,6 +361,38 @@ hidden status line are the seam's, and ten a page in two columns down each colum
 - **Proofs** (2026-12-17): the two-server digest moves theme 9's `repertoire` `arch=1` alone; `inline-probe` 21 slots a width,
   `focus-probe` 46 controls, `photo-probe` 0 slots, all PASS; the published tab walked at 1440, 768, 390 and 1920 by pointer and keyboard.
 
+## Headliner · layout 2 (plans/headliner/layout-2.md, section 5, 2026-12-19)
+
+Frames `208:11798` · `208:19177` · `208:24131` (904 / 860 / 654 tall). An own tree, `HeadlinerRepertoire2` (`EncoreSection.jsx`, after
+Midcentury's), `HL2_REPERTOIRE` its frame numbers, dispatched **inside layout 2's seam** by the same arm, now
+`if (s.paperback || s.midcentury || s.headliner)`, on the same `g`: what Midcentury's section above says of the seam, the held pager, the
+closed short column and the empty row holds here. What differs:
+
+- **The stage** is `vm.pad`'s: `'repertoire'` is in `HL2_STAGES`, so the tree does **not** pad `s.surplus` itself, as Midcentury's does. Insets
+  96 / 75.51 / 58 (foot 96 / 75.02 / 58) and 49 / 25.5 / 24 a side, an 18 / 15.2 / 12.6 gap. Ink (`SCHEMES_OF.Headliner[1].repertoire`, Scheme 7);
+  its type is sand, `s.onScheme[1].bg`, since the seat's own `tx` is cream.
+- **The seeds come through `copy2`** (`COPY2.repertoire`), with Paperback's and Midcentury's: the heading in `sectionVm` and `fieldSeed`, and
+  `songSeed` gives the twelve of `SONGS_PAPERBACK2` to any template with a row. **A table with a `countNote` is what prints the count**
+  (`vm.repCounts`, `repNote`, `repMost`), Paperback's alone. **No count is printed here** (user call): no `repCountTitles`, the heading holds still, the status line says it.
+- **Chips**: `All` first and lit at rest (user call; the frame draws three with `Wedding` lit). The lit one is the frames' **`#474747` square
+  with orange type** (`HL2_CHIP`, no scheme holds it; 2.94:1), without a border, its neighbours' 1 px made up in the padding; the others 1 px sand pills. Anton 13
+  at every width: the narrow frames set one row at 11 / 12 / 13 and 10 / 13 / 13, the import's shrink.
+- **The search** is a cream box (`s.onScheme[2].bg`) in a 2 px `HL2_INK` rule, painted as a black box with the cream laid inside, so no light hairline
+  shows at the 0.82 canvas. The lens is `HeadlinerGlyph name="search"` in `#5A5348`. **The hint is at the global .45** (user call; 3.26:1; the frame's `#5A5348` at 80 % is
+  about .52, 4.21:1). **Its ring is sand**, `FOCUS_RING.Headliner.repertoire[1]`: the box's own black does not show on the ink.
+- **The table**: 2 px sand rules in px, the bleed 40 / 33.73 / 28, rows a minimum of 103.2 / 108.65 / 72.95. Number Anton 12 / 10 / 10 at 70 %, title Anton
+  20 / 17 / 14, artist Inter Tight 13 / 11 / 10 at 75 %. **A long title wraps to a second line** (user call). Anton is narrow, so every seeded title stands on one line at 390 (the longest 103
+  in 118); the frames' `SUPERSTITI…`, `MR. BRIGHTSI…` and the 768 hint's `artist…` are the import's text boxes.
+- **The height is the content's**: 904, 860 and 654 are each the frame's own sum, so the rows' minimums give them and nothing imposes one.
+- **The pager**: seven equal slots, sand arrows with black signs, the current page black on orange, the rest a 2 px sand outline. The arrow is the long
+  `HeadlinerPageArrow` (38 px) at 1440 and the short `HeadlinerGlyph name="arrow"` narrow, each as its frame draws it.
+- **Caps** (`limits.mjs repertoire --themes=7 --designs=1 --extra-lines=heading,songs.title`; `--check` 0 failing, `--seeds` 0 over), 390 binding each: `heading` **42**
+  (two lines; 23 on one), `songs.title` **33** (two lines; 19 on one), `songs.artist` **26** (one line). The seeds' longest, 17 and 18, also fit layouts 1, 3 and 4
+  (17 / 23 / 26 and 29 / – / 42), which a first edit carries the list to.
+- **Ledger**: `INLINE_OFF` `Headliner.1.repertoire.songs.length`. `countNote`, `mostLabel` and `eyebrow` are not read.
+- **Proofs** (2026-12-19): `inline-probe` 21 slots a width, `focus-probe` 46 controls, `photo-probe` 0 slots, all PASS; nine tab stops on the published tab at
+  1440, 768 and 390, each ringed sand (read the search's ring off the `.hv-search` wrapper, not the focused input).
+
 ## Inline editing — a repeated set line (JP-173, 2026-11-26)
 
 Layout 3's `mood · length` line was dead on the canvas when a set past the third card repeated a drawn set's line. The fix is the events map's, shared through `LINE_PAIRS` and `pairLine` ([map.md](./map.md), *a pair line repeated past the pager*).
