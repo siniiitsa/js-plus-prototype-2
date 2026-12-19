@@ -83,7 +83,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 1 | `header` | `208:11470` · 1440 × 900 | `208:18860` · 768 × 1024 | `208:23842` · 390 × 856.8 | **Amber.** Bar: `KAI MERCER` (no red square), five links centred, black `Book now ↗`; 768 three links and Book now; 390 the name and an outlined `Menu`, no Book now. `● Available for bookings — Manchester, UK` (maroon), **`KAI / MERCER` at 236 / 170 / 98** (black), a black block arrow (none seen at 768 or 390), the Fraunces line, black `Enquire about a date ↗`. **The photograph turned 2°** in an 8 px black border. A **black strip** at the foot, two cells: `01` The face of the act, `02` Manchester, UK | **Done** (2026-12-18; *Settled in section 1*) |
 | 2 | `bio` | `208:11525` · 1440 × 856 | `208:18908` · 768 × 1229 | `208:23884` · 390 × 918 | **Cream.** `Three kinds of night` (orange), **`ONE DJ.`** (120 / 103 / 84), three rows between black rules: an orange `01` `02` `03` (72 / 62 / 50), a title, a line. Right, a photograph **cut to a slanted left edge** (a mask, 538 × 664). Narrow: the photograph on top | **Done** (2026-12-19; *Settled in section 2*) |
 | 3 | `media` | `208:11563` · 1440 × 867.5 | `208:18946` · 172.3; `208:18952` · 714.7; `208:18991` · 860 | `208:23922` · 127.1; `208:23928` · 636.4; `208:23967` · 700 | **Ink.** `Top tracks`, **`FIVE WORTH YOUR EAR`** (amber; 83 / 60 / 41), an orange block arrow, a **fan of three square photographs in black on orange** (image in `MULTIPLY` over orange; the outer two ±7°), an orange square play; an **amber player bar** with a black border. Right: an orange arrow + `● Popular`, `TOP TRACKS`, the sand eye, `5 featured / 5 max`, five ruled rows (a big numeral, title, release, time, a square play; row 01 orange, the other numerals dimmed) | **Done** (2026-12-19; *Settled in section 3*) |
-| 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | |
+| 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | **Done** (2026-12-19; *Settled in section 4*) |
 | 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | |
 | 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | |
 | 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | |
@@ -191,7 +191,7 @@ section corrects its own rows.
 | header | `availability`, `subtitle`, `location`, `placeBody` | `avatar`, `cta2` | `HERO2_MIDCENTURY`'s words are the frame's; `cta1` is `Book Now` today, the frame `Book now`. The availability line joins `availability` and `location` with a ` — ` (markup); `location` is the second cell's title too. `01` / `02` are markup. Leave out `faceNote`, `badgeMode`, `badgeText` |
 | bio | `eyebrow`, `heading`, `kinds` | `tag`, `para1`, `credit`, the identity keys, `cta` | Eyebrow as M; **heading its own, `One DJ.`**; `KINDS_PAPERBACK` is the frame's three rows; the numerals are markup by position |
 | media | `eyebrow`, `countLabel`, `listLabel`, `listHeading`, `totalLabel` | — | As M; heading with no full stop. At 390 the frame says `Late Lights` and `Slow Burn`: one title a track, so the longer one stays |
-| video | `avatar`, `listHeading`, `followCta` | — | As M (`View all ›`) |
+| video | `avatar`, `listHeading`, `followCta` | — | As M (`View all ›`). **Done, section 4**: `VIDEO2_HEADLINER`, a `COPY2.video` row |
 | repertoire | — | — | Heading `Repertoire` (H gives `12 Songs`). Leave out `countNote`, `mostLabel` |
 | gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | As M; `viewLabel` is `Gallery` at 390 |
 | pricing | `eyebrow`, `perks`, `badgeRing` | `images`, `note`, `featsLabel`, `sub` | As M; `02` is markup by position |
@@ -607,9 +607,56 @@ Decided without asking; each can be reopened.
 10. **The counter's words are capped at 18 by hand**, layout 1's number for the same field. The row would hold about 31 beside the sample heading.
 11. **The small type is the frame's**: the releases, the byline and the counter are 8 to 9 px at 1440 and 10 on a phone.
 
+### Settled in section 4 — the video
+
+Section 4, 2026-12-19, on `headliner-layout-2` (section 3 is `4f2b8d7`, the digest's baseline). Three calls asked with the numbers in hand, all taken as recommended: **the new tree draws on layout-1 pages too**
+(`videoDesign` folds design 0 onto 1; those pages showed the shared rounded player, 869 / 1025 / 852 tall, with another performer's thumbnails, and now draw this one at 902 / 1047 / 1108); **a phone's poster is
+`headliner-bio.jpg`**, the same shot in portrait; **the behaviour is Paperback's and Midcentury's**. Record: `notes/video.md`, *Headliner · layout 2*; `notes/templates.md`, *Headliner · layout 2 · The video*.
+
+**Step 1, the seed gate.** `video2` in `sectionVm`, `video2Design` (so `videoSeed` and `videoCols`) and both `fieldSeed` lines became a `COPY2.video` row. Proved before Headliner's row went in: 11,675 rows of reach, caps,
+seeds, hints, identity caps and the two video resolvers identical in node, none moved; 0 of 882 renders different (Paperback, Headliner and Midcentury, every category, canvas and live), 0 of 168 (the other seven templates' video)
+and 0 of 240 with the video's copy typed and emptied, all ten templates.
+
+**Step 2, the fields.** `avatar`, `listHeading` and `followCta` read design 1, and the rows gain `meta` and `length`; `reach.mjs 7` agrees with every `in` row. Caps: title 46, release 41, views 34, length 8, list heading 27, both
+buttons 16, the byline's name 58 (the media's). The seeded title of 25 fits layout 4's 49 and its measured 39.
+
+**Step 3, the tree.** `HeadlinerVideo2`, after the video's hooks and seam; `video` joins `HL2_STAGES`. The tick is drawn in the line's sand: its run is sand in the file, and the near black is the import's emoji font.
+
+**Step 4, the photographs.** `headliner2-video.jpg` imported; the avatar and the four thumbnails reuse the bundle. White edges found on the avatar and the viewer, scaled past.
+
+**Measured.** Roots 902.3 (published at 1440) / 1046.8 / 1107.9 (the frames 902 / 1046.93 / 1108.04). The ink of 34 marks at the three widths is within 2 px of the exports.
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*: every field at its cap, all-`W` copy, Cyrillic, each label emptied, 0, 1, 2, 3, 5 and 6 videos, a list with one linked row among the samples, rows with a title alone, no poster, no avatar: no sideways scroll, nothing past the root. Three faults found and fixed:
+  a light hairline round the black keylines, the initials cut by the play square, and YouTube's black bar in the six-video player.
+- *Live*, three widths: with links the player and each row are buttons; where the tab cannot embed they are links to YouTube; the canvas has neither.
+- *The published tab*: with no playable link the section is gone and **the media meets the repertoire, both ink**, at every width. With links: no sideways scroll at 1920, 1440, 1180, 1024, 768, 390 and 360; Enter on a row
+  plays it on the stage and returns the old one to the list; Follow and View all open the channel in a new tab. Tab from above the section: 7 stops at 1440 and 768,
+  5 at 390, each ringed. A layout-1 page with a video added, the same.
+- `limits.mjs --seeds`: 0 over. **`--check` is not clean, and session 13 should expect three lines at design 1**: `videos.title` 46 at 768, `videos.desc` 41 at 1440, `who.title` 58 at 390. No flag clears them; each was counted by
+  hand and the notes say why. The fold repeats `who.title` at layout 1, and the layout-4 placeholder's two were there before. `inline-probe`: PASS, 22 slots a width, 0 dead
+  clicks (and on Midcentury's video, whose `drawnRows` gate moved to `copy2`: PASS, 22). `photo-probe` `--check`, `--blank`, `--drop`: PASS first time, 2 slots a width. `focus-probe --prime`: PASS, 29 controls a width. `photo-aspect`: PASS. `page-check.mjs Headliner 1` ran with no error.
+- **The two-server digest** against `4f2b8d7`, ten themes, every category: canvas 6 of 1,470 renders differ,
+  live 6 of 1,470, all of them Headliner's video at `arch=0` and `arch=1` (the fold), three widths each.
+- **The cap diff** (node, every field × template × design): only Headliner's video rows moved. `npm run build` passes.
+
+### For the user (section 4)
+
+Decided without asking; each can be reopened.
+
+1. **The 768 thumbnails show the whole face.** The frame enlarges the same pictures about twice there, so most faces are cut at the eyes or the mouth.
+2. **On the Mobile tab, clicking the sample poster opens the landscape photo**, not the portrait one the phone shows. Applying a crop there uses that tall crop at every width, as it does for any photo.
+3. **At 768 the poster is about 5 % closer than the frame's**: one file serves 1440 and 768.
+4. **Long titles in the list run to two lines** (three for a row of capital `W`s), and the 768 row grows with them; the thumbnail does not.
+5. **The artist's name holds 58 characters on a page with this video**, the media's number, so it adds no new limit on card 2. On a layout-1 page it is new, and looser than that page's own.
+6. **Follow and View all show the browser's own blue focus ring**, faint on maroon, where the player and rows show a sand one. Midcentury's are the same.
+7. **Layout 4's video title cap is still Grunge's 49** where the phone holds 39. It was so before; the longest sample title is 25. It belongs to layout 4's pass.
+8. **Midcentury's 1440 player shows about 9 px of YouTube's black bar, top and bottom, with six videos.** It is in that template already and was left alone here; a one-line fix. Paperback's does not.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

@@ -116,6 +116,7 @@ import headlinerShot7 from './photos/headliner-shot-7.jpg'
 import headlinerViewer from './photos/headliner-viewer.jpg'
 import headliner2Mirror from './photos/headliner2-mirror.jpg'
 import headliner2Guitar from './photos/headliner2-guitar.jpg'
+import headliner2Video from './photos/headliner2-video.jpg'
 import backlineHero from './photos/backline-hero.jpg'
 import backlineAvatar from './photos/backline-avatar.jpg'
 import backlineFormAvatar from './photos/backline-form-avatar.jpg'
@@ -621,11 +622,18 @@ const SEEDS = {
   // resting track three (`mediaCueOf`): the orange wall (layout 1's bio), the street (the hero) and the singer (the viewer's), the frame's left,
   // middle and right. The first two are cropped 19 % and 16 % closer than the frame's fills. Tracks 1 and 5, which a visitor turns
   // to the front, are the mirror and the guitar: their layout-1 covers are 176 px with a white edge baked in, which the multiply prints as orange.
+  // The video (section 4, user calls, 2026-12-19; a video at layout 1 folds onto design 1 and reads these too): its poster is the frame's own 1440
+  // fill, `headliner2-video.jpg` (879 x 633), and on a phone, whose 336 x 594 player would show 41 % of that file's width, layout 1's bio, the same
+  // photograph in portrait (`phone`, below in `defaultImage`). Its avatar is the template's portrait. Its five rows' art: the stage's own, so the
+  // stage video keeps its picture when a visitor moves it into the list, then the frame's four thumbnails, each cropped by `HL2_VIDEO_POS` (sectionVm).
   Headliner: {
     photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART },
     layouts: { 1: {
-      header: headliner2Mirror, bio: headliner2Guitar, form: headlinerHero,
-      rowArt: { media: [headliner2Mirror, headlinerBio, headlinerHero, headlinerViewer, headliner2Guitar] },
+      header: headliner2Mirror, bio: headliner2Guitar, form: headlinerHero, video: headliner2Video,
+      phone: { video: headlinerBio },
+      avatars: { video: headlinerAvatar },
+      rowArt: { media: [headliner2Mirror, headlinerBio, headlinerHero, headlinerViewer, headliner2Guitar],
+        video: [headliner2Video, headlinerHero, headlinerViewer, headliner2Mirror, headliner2Guitar] },
     } },
   },
   // The header's avatar card is the polaroid's own picture, the form's layout-2 stage the hero.
@@ -763,6 +771,8 @@ export const defaultImage = (cat, themeName, key = 'image', design) => {
   if (!seed) return undefined
   // Another section's avatar is a layout's own (`layouts[design].avatars[cat]`: Paperback's layout-2 video, section 4).
   if (key === 'avatar') return cat === 'header' ? (seed.avatars?.[design] ?? seed.avatar) : seed.layouts?.[design]?.avatars?.[cat]
+  // A phone's own file for a layout's single photograph (`layouts[design].phone[cat]`: Headliner's layout-2 video), else undefined.
+  if (key === 'phone') return seed.layouts?.[design]?.phone?.[cat]
   // The form's photographs: a layout's own (`layouts[design].formPhotos`: Paperback's layout 2 draws two, `photo` and `photo2`), else the
   // template's one stage photo, which no layout's `photo2` falls back to.
   if (key === 'photo' || key === 'photo2') {

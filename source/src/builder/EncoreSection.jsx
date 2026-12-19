@@ -15738,6 +15738,221 @@ function MidcenturyVideo2({ s, g }) {
   )
 }
 
+// Headliner · layout 2 · the video (plans/headliner/layout-2.md, section 4; 208:11700 · 208:19076 · 208:24052: 1440 x 902, 768 x 1046.93,
+// 390 x 1108.04). An own tree, dispatched from `Video` after its hooks with the seam's bundle in `g` (Midcentury's), so the published player is
+// the seam's (a press mounts the YouTube embed, or links out where the tab has no http(s) origin) in a new picture: a maroon band (Scheme 3)
+// holding a black-keylined player (the picture, an orange play square, a flat transport bar), the artist row under it (a square avatar in a sand
+// keyline, the stage video's title over its channel's name, a drawn tick and its views line, the orange `Follow ↗` at 1440 and 768) and the
+// list (`Top music video`, `View all ›`, a sand rule, a row a video: a black-keylined thumbnail with the orange length badge, the title, the
+// release line and the views line). 1440 sets the player and the list side by side, the player taking the list's height; 768 stacks them with the
+// list two to a line, 390 one to a line. A video at layout 1 folds onto this design and draws this tree too (user call, 2026-12-19).
+//
+// The behaviour is Paperback's and Midcentury's (user call, 2026-12-19): the list draws every video but the stage's (`at`), so a picked row moves
+// onto the stage and the one it replaces returns to the list, and 390 draws the first three; each row carries `meta` and `length`; the artist
+// row follows the stage video; the transport bar (`02:05`, the rail at 52 %, the stage video's `length`, `HD ⛶`) is the canvas's alone.
+// `▶`, `✔︎`, `⛶` and `↗` are drawn: neither served face holds them. The frames' tick reads near black because its run falls to the import's emoji
+// font; the run's own colour is the line's sand, which the drawn one takes.
+//
+// The stage is layout 1's (`vm.pad` carries the surplus, HL2_STAGES), `u(v)` a frame px in its cqw, the frame's own numbers at all three widths,
+// every height a minimum. The keylines and the rule are plain px, the frame's own at each width (4 at 1440, 3 narrow; the avatar's and the rule 2).
+// Fields it reads: `image`, `avatar`, `videos` (`title`, `desc`, `meta`, `length`), `listHeading`, `allCta`, `followCta`, `channel`.
+const HL2_VIDEO = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [2.06, 1], key: 4,
+    player: { w: 878.69, h: 642, sq: 84, play: 28, at: 249.63 },
+    bar: { pt: 40, pb: 16, px: 22, gap: 14, time: [12, 1.2], rail: 10 },
+    artist: { gap: 14, avatar: 54, textGap: 6, title: [28, 1], by: [12, 1.2], pill: HL2_HERO.desktop.pill },
+    list: { gap: 12, headH: 28.59, head: [28, 1], all: [13, 1.2, 13], allY: 1.6, colGap: 12 },
+    rows: { gap: 12, fr: [1, 1.55], w: 155.89, colGap: 14, h: 154.84, badge: { at: 10, px: 8, py: 4, mh: 26, size: 11, lh: 1.2 },
+      textGap: 6, title: [20, 1.1], rel: [12, 1.2], meta: [12, 15 / 12, -0.015] },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77.28, padX: 26, blockGap: 25.8, key: 3,
+    player: { w: 710, h: 584.39, sq: 72, play: 20.1, at: 230.05 },
+    bar: { pt: 34.4, pb: 13.8, px: 18.9, gap: 12, time: [10, 1.236], rail: 8.59 },
+    artist: { gap: 12, avatar: 46.38, textGap: 6, title: [24, 1.004], by: [10, 1.236], pill: HL2_HERO.tablet.pill },
+    list: { gap: 25.3, headH: 24.44, head: [24, 1.004], all: [11, 1.222, 10], colGap: 12 },
+    // two to a line, no gap between the two 358 cells
+    rows: { gap: 25.3, two: true, thumb: 123, w: 117, colGap: 12, h: 60.87, badge: { at: 8.59, px: 6.9, py: 3.4, mh: 24.8, size: 9, lh: 1.267 },
+      textGap: 6, title: [17, 1.113], titleY: 1.6, rel: [10, 1.236], relY: 0.8, meta: [10, 1.2, -0.017] },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, blockGap: 21, max: 3, key: 3,
+    player: { w: 336, h: 599.73, sq: 59, play: 16.2, at: 243.61 },
+    bar: { pt: 28, pb: 11.2, px: 15.4, gap: 9.8, time: [10, 1.2], rail: 7 },
+    artist: { gap: 9.8, avatar: 37.8, textGap: 6, title: [20, 0.98], by: [10, 1.2], pill: null },
+    list: { gap: 8.4, headH: 20.59, head: [20, 1], all: [10, 1.26, 8], allY: 1.5, allR: 3, colGap: 10 },
+    rows: { gap: 8.4, thumb: 129.94, w: 123.94, colGap: 9.8, h: 89.17, badge: { at: 7, px: 5.6, py: 3, mh: 24, size: 9, lh: 1.267 },
+      textGap: 6, title: [14, 1.1], rel: [10, 1.2], meta: [10, 1.2, -0.015] },
+  },
+}
+function HeadlinerVideo2({ s, g }) {
+  const { at, now, playing, out, startable, playsHere, frame, setCur, setPlay } = g
+  const dev = hl2Dev(s)
+  const P = HL2_VIDEO[dev]
+  const Y = P.player
+  const B = P.bar
+  const A = P.artist
+  const L = P.list
+  const R = P.rows
+  const K = R.badge
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const sand = s.onScheme[1].bg
+  const orange = s.onScheme[5].bg
+  const white = '#ffffff'
+  const desk = dev === 'desktop'
+  const keyline = `${P.key}px solid ${HL2_INK}`
+  const anton = (size, lh, ls, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: ls, textTransform: 'uppercase', ...extra })
+  // what Blink's whole-pixel ascents seat high of the frame's ink, put back without moving a box
+  const down = (v) => (v ? { position: 'relative', top: u(v) } : null)
+  const big = ([size, lh], extra) => anton(size, lh, '-0.005em', { overflowWrap: 'anywhere', ...extra })
+  const small = ([size, lh], extra) => anton(size, lh, '0.02em', extra)
+  // a pressable span (live alone) takes the page's keyboard ring in sand (`.hv-focus`, `--hvRing` on the root)
+  const press = (go) => ({
+    role: 'button', tabIndex: 0, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+  // a seat with no picture: ink initials on the sand. The ground is the picture's, not the keylined box's, or it shows as a hairline round the black
+  const blank = { background: sand }
+
+  // The player. Live, it is the seam's: a press mounts the player in the picture's place, or, where the page cannot embed, the whole box is a
+  // link to the video on YouTube. At 1440 it takes the list's height (the frame's 642 with the seeds).
+  const time = { ...small(B.time), color: white, flex: 'none', whiteSpace: 'nowrap' }
+  const bar = !s.live && (
+    <div aria-hidden style={{
+      position: 'absolute', left: 0, right: 0, bottom: 0, ...row(u(B.gap)), padding: `${u(B.pt)} ${u(B.px)} ${u(B.pb)}`,
+      background: 'linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0))',
+    }}>
+      <span style={time}>02:05</span>
+      <span style={{ flex: 1, minWidth: 0, height: u(B.rail), background: '#3d3d3d' }}>
+        <span style={{ display: 'block', width: '52%', height: '100%', background: orange }} />
+      </span>
+      {/* the total is the stage video's length */}
+      {!!now?.length && <span style={time}>{now.length}</span>}
+      <span style={time}>HD <HeadlinerGlyph name="full" /></span>
+    </div>
+  )
+  const stageOut = out(now)
+  const StageTag = stageOut ? 'a' : 'div'
+  const player = (
+    <StageTag
+      {...(stageOut ? { ...stageOut, 'aria-label': `Watch ${now.title || 'the video'} on YouTube` } : null)}
+      {...(startable ? { ...press(() => setPlay(true)), 'aria-label': `Play ${now.title || 'video'}` } : null)}
+      style={{
+        position: 'relative', display: 'block', boxSizing: 'border-box', flex: desk ? '1 0 auto' : 'none', minHeight: u(Y.h), overflow: 'hidden',
+        border: keyline, background: HL2_INK, color: HL2_INK, textDecoration: 'none', ...(startable || stageOut ? { cursor: 'pointer' } : null),
+      }}>
+      {playing ? frame : (
+        <>
+          <span style={{ position: 'absolute', inset: 0 }}>
+            {/* a sixth video makes the 1440 player narrower than 4:3, so its YouTube picture is scaled for that shape always; with no picture the
+                initials stand over the play square, which would cut them */}
+            {now?.thumb
+              ? <Photo s={s} initialsSize={44} src={now.thumb} style={ytCover(desk ? 1 : Y.w / Y.h)} />
+              : <Photo s={s} initialsSize={44} ink={HL2_INK} style={s.image ? undefined : { ...blank, boxSizing: 'border-box', paddingBottom: u(Y.h - Y.at) }} />}
+          </span>
+          {bar}
+          {playsHere(now) && (
+            <span style={{
+              position: 'absolute', left: '50%', top: u(Y.at), transform: 'translateX(-50%)', ...row('0px', { justifyContent: 'center' }),
+              width: u(Y.sq), height: u(Y.sq), background: orange,
+            }}><HeadlinerPlay fill={HL2_INK} style={{ flex: 'none', width: u(Y.play), height: 'auto' }} /></span>
+          )}
+        </>
+      )}
+    </StageTag>
+  )
+
+  // The artist row: the avatar, the stage video's title over its byline (the channel oEmbed named for its link, else the artist, a drawn tick,
+  // then its views line), and Follow at the row's top, a link to the channel live (`videoAllHref`), not drawn at 390.
+  const artist = !!now && (
+    <div style={row(u(A.gap), { alignItems: 'center' })}>
+      <span style={{ flex: 'none', boxSizing: 'border-box', width: u(A.avatar), height: u(A.avatar), overflow: 'hidden', border: `2px solid ${sand}`, background: sand }}>
+        {/* the template's portrait has a white edge baked into its top and left: scaled past it */}
+        <Photo s={s} avatar initialsSize={14} ink={HL2_INK} style={!s.avatar ? blank : s.videoAvatarSeed ? { transform: 'scale(1.04)' } : undefined} />
+      </span>
+      <div style={col(u(A.textGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+        {!!now.title && <span style={big(A.title)}>{now.title}</span>}
+        <span style={small(A.by, { opacity: 0.8, overflowWrap: 'anywhere' })}>
+          <span>{now.by || s.brand}</span><HeadlinerGlyph name="tick" style={{ width: '0.82em', height: '0.68em', margin: '0 0.2em 0 0.36em' }} />{!!now.meta && <>{' · '}<span>{now.meta}</span></>}
+        </span>
+      </div>
+      {A.pill && !!s.videoFollow && (
+        <HeadlinerPill2 s={s} label={s.videoFollow} ext={s.videoAllHref} u={u} P={A.pill} bg={orange} ink={HL2_INK} style={{ alignSelf: 'flex-start' }} />
+      )}
+    </div>
+  )
+
+  // The list: the heading and View all (a link to the channel live), the rule, and a row a video but the stage's.
+  const allLink = extLink(s, s.videoAllHref)
+  const allStyle = small(L.all, { flex: 'none', marginLeft: 'auto', paddingTop: u(L.all[2]), color: 'inherit', textDecoration: 'none', whiteSpace: 'nowrap', marginRight: L.allR ? u(L.allR) : undefined, ...down(L.allY) })
+  const head = (!!s.videoListHeading || !!s.videoAll) && (
+    <div style={row(u(L.colGap), { alignItems: 'flex-start', justifyContent: 'space-between', minHeight: u(L.headH) })}>
+      {!!s.videoListHeading && <h3 style={big(L.head, { minWidth: 0 })}>{s.videoListHeading}</h3>}
+      {!!s.videoAll && (allLink ? <a {...allLink} style={allStyle}>{s.videoAll}</a> : <span style={allStyle}>{s.videoAll}</span>)}
+    </div>
+  )
+  const rest = s.videos.map((v, i) => [v, i]).filter(([, i]) => i !== at).slice(0, P.max ?? Infinity)
+  const rowOf = ([v, i]) => {
+    // Live, a row that plays puts itself on the stage, playing; where the page cannot embed, it opens on YouTube.
+    const pick = s.live && s.videoEmbeds && v.embed ? () => { setCur(i); setPlay(true) } : null
+    const link = out(v)
+    const RowTag = link ? 'a' : 'div'
+    return (
+      <RowTag key={i}
+        {...(link ? { ...link, 'aria-label': `Watch ${v.title || 'the video'} on YouTube` } : null)}
+        {...(pick ? { ...press(pick), 'aria-label': `Play ${v.title || 'video'}` } : null)}
+        style={{
+          display: 'grid', gridTemplateColumns: R.fr ? `minmax(0, ${R.fr[0]}fr) minmax(0, ${R.fr[1]}fr)` : `${u(R.thumb)} minmax(0, 1fr)`, columnGap: u(R.colGap),
+          minWidth: 0, minHeight: u(R.h), color: 'inherit', textDecoration: 'none', ...(pick || link ? { cursor: 'pointer' } : null),
+        }}>
+        <span style={{ position: 'relative', alignSelf: 'start', boxSizing: 'border-box', height: u(R.h), overflow: 'hidden', border: keyline, background: HL2_INK }}>
+          {/* a seeded picture is scaled past the white edge some of layout 1's small files have baked in */}
+          <Photo s={s} initialsSize={16} src={v.img} ink={HL2_INK}
+            style={!v.img ? blank : v.thumb ? ytCover(R.w / (R.h - 2 * P.key)) : v.pos ? { objectPosition: v.pos, transform: 'scale(1.02)' } : undefined} />
+          {!!v.length && (
+            <span style={{
+              position: 'absolute', left: u(K.at), top: u(K.at), boxSizing: 'border-box', minHeight: u(K.mh), padding: `${u(K.py)} ${u(K.px)}`,
+              background: orange, color: HL2_INK, ...small([K.size, K.lh]), whiteSpace: 'nowrap',
+            }}>{v.length}</span>
+          )}
+        </span>
+        <span style={col(u(R.textGap), { justifyContent: 'center', alignItems: 'stretch', minWidth: 0 })}>
+          {!!v.title && <span style={big(R.title, down(R.titleY))}>{v.title}</span>}
+          {!!v.desc && <span style={small(R.rel, { opacity: 0.8, overflowWrap: 'anywhere', ...down(R.relY) })}>{v.desc}</span>}
+          {!!v.meta && (
+            <span style={{ fontFamily: s.body, fontWeight: 400, fontSize: u(R.meta[0]), lineHeight: R.meta[1], letterSpacing: `${R.meta[2]}em`, opacity: 0.7, overflowWrap: 'anywhere' }}>{v.meta}</span>
+          )}
+        </span>
+      </RowTag>
+    )
+  }
+  const list = (
+    <div style={col(u(L.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {head}
+      <span aria-hidden style={{ display: 'block', flex: 'none', height: '2px', background: sand }} />
+      {/* an emptied list keeps its head and rule and says so on the canvas (the seam's message) */}
+      {!s.videos.length && !s.live && <span style={small(R.rel)}>No videos yet.</span>}
+      {!!rest.length && (
+        <div style={R.two ? { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', rowGap: u(R.gap), alignItems: 'start' } : col(u(R.gap), { alignItems: 'stretch' })}>
+          {rest.map(rowOf)}
+        </div>
+      )}
+    </div>
+  )
+
+  const block = <div style={col(u(A.gap), { alignItems: 'stretch', minWidth: 0 })}>{player}{artist}</div>
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: sand, overflowX: s.narrow ? 'clip' : undefined, ...(s.live && { '--hvRing': sand }) }}>
+      <div style={{ padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+        {desk ? (
+          <div style={{ display: 'grid', gridTemplateColumns: `minmax(0, ${P.cols[0]}fr) minmax(0, ${P.cols[1]}fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }}>{block}{list}</div>
+        ) : <div style={col(u(P.blockGap), { alignItems: 'stretch' })}>{block}{list}</div>}
+      </div>
+    </div>
+  )
+}
+
 // The video section (plans/video.md, restored from d734992^ onto today's idioms).
 // It exists at layouts 2 and 4 alone — the only Figma pages that draw one — so
 // `sectionVm` folds its design onto 1 (v1, Dashboard player) or 3 (v3, Cinematic
@@ -15788,6 +16003,8 @@ function Video({ s }) {
   if (s.v1 && s.paperback) return <PaperbackVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 4): the same seam and bundle, its own picture.
   if (s.v1 && s.midcentury) return <MidcenturyVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
+  // Headliner's (plans/headliner/layout-2.md, section 4): the same again.
+  if (s.v1 && s.headliner) return <HeadlinerVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // v1 — Video layout 2 · Dashboard player (Figma 964:64645)
   //
   // A stage on the left — the playing video's picture in a deep-rounded card

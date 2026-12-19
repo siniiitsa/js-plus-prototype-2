@@ -1292,6 +1292,22 @@ widened and `chars` split per template.
 - **A crop only one seat needs is not a `FOCUS` row** where another layout draws the same file: `fanPos` in `sectionVm` (Midcentury's `formPhotoPos` is the same device).
 - **The media's seeds joined `COPY2`** (Paperback's and Midcentury's first, nothing moved in the digest), which retired `EYEBROWS_2`.
 
+### Headliner · layout 2 · The video (section 4, 2026-12-19)
+
+`HeadlinerVideo2` / `HL2_VIDEO`, after `Video`'s hooks and seam with Midcentury's `g`. The record is `notes/video.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **A phone may have its own seeded file**: `SEEDS[…].layouts[d].phone[cat]`, for a layout whose phone box is a shape the wide file cannot fill. It is the
+  seed's alone; the panel and the photo editor show the wide one.
+- **A crop one seat needs is a vm key** (`fanPos`, `videos[].pos`), never a `FOCUS` row, while the file stands elsewhere.
+- **Paint a keylined box in its border's colour**, or the ground shows round the border as a hairline at the canvas's 0.82.
+- **Scan layout 1's small files for white edges** before seating one in a dark frame (rows and columns 0 to 3 of the raster): the avatar, the viewer and
+  the bio have them.
+- **Blink seats small Anton one or two pixels high** where a line height is a fraction: a table's `titleY`, `relY`, `allY` put the ink back with
+  `position: relative`, which moves no box. Read it off the 1× exports, as the hero's `ebY` was.
+- **The probe's `box` on a two-line Anton title is its letters box** (1.5 em in a 1.1 line), not the letters: count the lines by hand before cutting a cap.
+- `HeadlinerPill2`'s `ext` takes the outbound Follow; `HL2_HERO[dev].pill` is the same button's box in the video at 1440 and 768.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted

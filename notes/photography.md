@@ -287,3 +287,7 @@ Code in `EncoreBuilder.jsx` beside `inlineSlots`: `photoSlots` (exported), `phot
   **Proved by `photo-probe --drop`**: a `DragEvent` carrying a `File` at the aimed points, the `drop` sent only if the `dragover` was cancelled with a drop effect (as a browser does; the probe
   shadows `dropEffect`, which a script-built `DataTransfer` ignores), the dialog titled *Frame your photo*, Escape and Apply as in the click walk; with negative controls (a text drag is not
   cancelled; a file drag over a header link or its copy is cancelled with no effect). Also by hand: a real CDP `Input.dispatchDragEvent` file drag highlights and opens the dialog.
+
+**A phone's own seed** (Headliner layout 2's video, 2026-12-19, user call): `layouts[d].phone[cat]` names a second file for one section's `image` at the mobile width,
+read by `sectionVm` through `defaultImage(cat, name, 'phone', d)` while `c.image` is absent. An upload or a removal acts at every width. The panel's preview and
+the photo editor read the wide file, so on the Mobile tab a click on the poster opens the landscape one, and Apply there bakes a tall crop for every width, as it does for any photo.

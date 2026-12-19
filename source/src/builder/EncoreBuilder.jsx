@@ -65,7 +65,7 @@ import {
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, PHOTO_HEAD, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, VIDEO2_PAPERBACK, VIDEO2_MIDCENTURY, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
   headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow,
@@ -348,10 +348,14 @@ const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery',
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
-const HL2_STAGES = new Set(['bio', 'media'])
+const HL2_STAGES = new Set(['bio', 'media', 'video'])
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
 const HL2_FAN_POS = '50% 13%'
+// The layout-2 video's five seeded thumbnails (section 4), in list order: the stage's photograph, the street, the singer, the mirror and the guitar.
+// Each `object-position` was fitted by scanning the file against the 1440 and 390 frames' own pictures (the x where the box is narrower than the
+// file, the y where it is wider); the 768 frame magnifies the same pictures about twice and cuts the faces, so there the y keeps the whole face instead.
+const HL2_VIDEO_POS = ['64% 0%', '58% 14%', '50% 15%', '50% 24%', '0% 8%']
 // The layout-2 form's left photograph, seeded (section 10): `midcentury-bio.jpg`, 445 x 558, in the frame's 431.36 x 260 box, the
 // `object-position` that keeps the head and shoulders the frame's fill shows (208:23705).
 const MC2_FORM_FOCUS = '50% 13%'
@@ -1211,7 +1215,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // absent", which is what a fresh section carries, so Remove writes `null` as an
   // explicit-clear sentinel: absent → the mock photo, null → the placeholder,
   // string → an upload.
-  vm.image = c.image !== undefined ? (c.image ?? undefined) : defaultImage(cat, T.name, 'image', d)
+  vm.image = c.image !== undefined ? (c.image ?? undefined)
+    // A phone's own crop of the same seeded photograph, where a layout's tall phone box cannot use the wide file (Headliner's layout-2 video: user
+    // call, 2026-12-19). The seed alone: an artist's own picture is drawn at every width, and the panel shows the wide file.
+    : (Z.dev === 'mobile' && defaultImage(cat, T.name, 'phone', d)) || defaultImage(cat, T.name, 'image', d)
   // The artist avatar is a slot of its own — the hero portrait card, the
   // inset-card thumb and the overlay-card circle — on the same three states as
   // vm.image, keyed on `avatar`. Retro seeds it with the §10.2 portrait, which
@@ -1726,8 +1733,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout 2 (section 4) seeds the frame's case, `View all ›`, and adds the list's heading and the stage's Follow pill
   // (`listHeading`, `followCta`; VIDEO2_PAPERBACK, fieldSeed mirrors the first), the same shape: uncased, '' (not drawn) when emptied.
   // Follow goes where View all goes (`videoAllHref`).
-  // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 4) reads the same three keys off its own table, VIDEO2_MIDCENTURY.
-  const video2 = d !== 1 ? null : T.name === 'Paperback' ? VIDEO2_PAPERBACK : T.name === 'Midcentury' ? VIDEO2_MIDCENTURY : null
+  // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 4) and Headliner's (plans/headliner/layout-2.md, section 4) read the same three
+  // keys off their own tables (`COPY2.video`, data.js).
+  const video2 = copy2('video', T.name, d)
   vm.videoAll = cv('allCta', video2 ? video2.allCta : VIDEO_ALL)
   vm.videoListHeading = cat === 'video' && video2 ? String(cv('listHeading', video2.listHeading)).trim() : ''
   vm.videoFollow = cat === 'video' && video2 ? String(cv('followCta', video2.followCta)).trim() : ''
@@ -1763,6 +1771,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       img: thumb || (Number.isInteger(r?.art) ? seedArt[r.art] : null) || null,
     }
   })
+  // Headliner's layout 2 (section 4): where each seeded thumbnail is cropped, undefined for a YouTube picture.
+  // `videoAvatarSeed`: the avatar is the template's own portrait, not an upload.
+  if (video2 && T.name === 'Headliner') vm.videoAvatarSeed = c.avatar === undefined
+  if (video2 && T.name === 'Headliner') vm.videos = vm.videos.map((v) => ({ ...v, pos: v.img && !v.thumb ? HL2_VIDEO_POS[seedArt.indexOf(v.img)] : undefined }))
 
   // The now-playing card is no longer content of its own: it names and shows
   // the track the player is on, which `Media` resolves from `vm.tracks`. What
@@ -7991,8 +8003,8 @@ function drawnRows(sec, k, themeName) {
     return new Set([live[Math.min(testiRestOf(sec.c, themeName, inlineDesign(sec, themeName)), live.length - 1)][1]])
   }
   const seq = drawnSeq(sec, k, themeName)
-  // Paperback's layout-2 video (and Midcentury's): read only by INLINE_HEAD's description row, which the list draws and the stage does not.
-  if (sec.cat === 'video' && k === 'videos' && (themeName === 'Paperback' || themeName === 'Midcentury') && inlineDesign(sec, themeName) === 1) return new Set(seq.slice(1))
+  // Paperback's layout-2 video (Midcentury's and Headliner's too, the templates with a `COPY2.video` row): read only by INLINE_HEAD's description row, which the list draws and the stage does not.
+  if (sec.cat === 'video' && k === 'videos' && copy2('video', themeName, inlineDesign(sec, themeName))) return new Set(seq.slice(1))
   return seq && new Set(seq)
 }
 
@@ -8007,7 +8019,7 @@ function drawnSeq(sec, k, themeName) {
   if (sec.cat === 'video' && k === 'videos') {
     const live = repeaterRows(sec, 'videos', themeName).map((r, i) => [r, i]).filter(([r]) => !blankRow(r, VIDEO_KEYS))
     const hit = live.find(([r]) => youtubeEmbed(extUrl(r?.url ?? ''))) ?? live[0]
-    if (hit && (themeName === 'Paperback' || themeName === 'Midcentury') && inlineDesign(sec, themeName) === 1) return [hit[1], ...live.filter(([, i]) => i !== hit[1]).map(([, i]) => i)]
+    if (hit && copy2('video', themeName, inlineDesign(sec, themeName))) return [hit[1], ...live.filter(([, i]) => i !== hit[1]).map(([, i]) => i)]
     return hit ? [hit[1]] : []
   }
   if (sec.cat !== 'repertoire' || k !== 'songs') return null
