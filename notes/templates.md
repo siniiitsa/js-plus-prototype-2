@@ -1331,6 +1331,18 @@ later sections inherit from it:
 - **Anton's caps at the frames' small sizes have a box wider than their ink**: the import sized the tag's box for Chrome's own metrics, so the 768 tag takes
   its own right padding (`pr`) and the 390 one a wider pair, to keep the orange box the frame's.
 
+### Headliner · layout 2 · The pricing (section 7, 2026-12-20)
+
+`HeadlinerPricing2` / `HL2_PRICING`, inside layout 2's seam with Midcentury's and Paperback's `g`. The record is `notes/pricing.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **A choice row beside outlined pills**: the chosen one is a solid black square with sand type, the others outlined round pills. Sand type on the orange is 2.49:1,
+  so on the orange itself the type is always black (6.56:1).
+- **`HeadlinerPill2` takes `ring`** (the page's own focus ring, in the caller's `--hvRing`). The calendar's, map's and form's buttons should pass it.
+- **Turned boxes**: CSS's sign is Figma's reversed, and a child's turn adds to its parent's.
+- **An imposed frame height is worth asking about**: the spare room at 768 was a seat (the arrow's), not slack.
+- **The small arrow before a section label** is `HeadlinerBlockArrow` at 24 / 21.6 / 19.19.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted

@@ -86,7 +86,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | **Done** (2026-12-19; *Settled in section 4*) |
 | 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | **Done** (2026-12-19; *Settled in section 5*) |
 | 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | **Done** (2026-12-20; *Settled in section 6*) |
-| 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | |
+| 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | **Done** (2026-12-20; *Settled in section 7*) |
 | 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | |
 | 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | |
 | 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | |
@@ -194,7 +194,7 @@ section corrects its own rows.
 | video | `avatar`, `listHeading`, `followCta` | — | As M (`View all ›`). **Done, section 4**: `VIDEO2_HEADLINER`, a `COPY2.video` row |
 | repertoire | — | — | Heading `Repertoire` (H gives `12 Songs`). Leave out `countNote`, `mostLabel`. **Done, section 5**: `REPERTOIRE2_HEADLINER`, a `COPY2.repertoire` row |
 | gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | As M; `viewLabel` is `Gallery` at 390. **Done, section 6**: `GALLERY2_HEADLINER`, a `COPY2.gallery` row; `railLabel` reaches no Headliner layout |
-| pricing | `eyebrow`, `perks`, `badgeRing` | `images`, `note`, `featsLabel`, `sub` | As M; `02` is markup by position |
+| pricing | `eyebrow`, `perks`, `badgeRing` | `images`, `note`, `featsLabel`, `sub` | As M; `02` is markup by position. **Done, section 7**: `PRICING2_HEADLINER`, a `COPY2.pricing` row, which is also the gate of `tiersSeed` and `tierCols` |
 | calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | As M |
 | map | `listLabel`, `chipLabel`, `status` | `terms`, `homeCaption`, `venueCaption` | As M (`Venue link`, `Get directions`, `Other upcoming`) |
 | form | `eyebrow`, `photo2` | `note` | As M. Leave out `ringText` |
@@ -746,9 +746,55 @@ Decided without asking; each can be reopened.
 6. **A heading may run to 22 characters here and 16 at layout 1**, so a long one typed here is shortened there. At 768 one in all wide capitals takes three lines, and one in Cyrillic three or four.
 7. **A label near its cap at 768 wraps onto a second line**, leaving the heading less room.
 
+### Settled in section 7 — the pricing
+
+Section 7, 2026-12-20, on `headliner-layout-2` (section 6 is `84647be`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended: **Midcentury's picker, the shown name a solid black square** and the others
+outlined pills; **at 768 the block grows with the name row and the arrow keeps its seat under the card** (Midcentury gave the spare room to the row); **the tag on the Featured package alone, and the number follows the shown package**; **the heading
+may take a second line at 1440, and longer copy never reaches the arrow**. Record: `notes/pricing.md`, *Headliner · layout 2*; `notes/templates.md`, *Headliner · layout 2 · The pricing*.
+
+**Where the frame differs from Midcentury's.** One black card turned a degree, with sand type and a number; an orange tag hung over its corner; round outlined highlights; a block arrow at 1440 **and 768**; the quote in Fraunces Light Italic; square `→` features; a solid orange button.
+
+**Readings corrected.** (1) Figma's signs are CSS's reversed: the card is `rotate(-1deg)`, and the tag's −3 is `rotate(3deg)` inside it, +2 on the page. (2) **860 and 898 are imposed**: the content sums to 808.7 and 845.8; 803 is the content's own sum. The 51 at
+768 is the arrow's seat. (3) Five text nodes of the desktop block carry leaked Device modes; the sizes are the nodes'. (4) The frame's bolt is the system emoji and exports empty, in a pill 8 px wider than its words need.
+
+**Step 1, the seed gate.** `price2`, the two heading lines, `fieldSeed`'s two lines, `tiersSeed`, `tierCols` and the row gate in `limits.mjs` became one `COPY2.pricing` row. Proved before Headliner's row went in: of 18,575 audit rows none moved, two joined
+(`eyebrowOf` now names Paperback's and Midcentury's layout-2 label, nothing reads it there, as in section 3); 0 of 882 renders different (Paperback, Headliner and Midcentury, every category, canvas and live), 0 of 168 (the other seven templates' pricing), 0 of 240
+with the copy typed and 0 of 240 with it emptied, all ten templates. The name pills, pressed on the live Paperback and Midcentury at three widths, give the same card on both servers, again on the final tree.
+
+**Step 2, the fields.** `PRICING2_HEADLINER`. Caps at design 1 in `notes/pricing.md`; measured, but for the numeral (6), the blurb (160), the quote (260) and the three highlights, which are kept rows, and the eight features, which are the rows the frames' column heights hold. `reach.mjs` agrees with the rows.
+
+**Step 3, the tree.** `HeadlinerPricing2`; `pricing` joins `HL2_STAGES`. No new art. `HeadlinerPill2` gains an optional `ring`.
+
+**Measured.** Roots 658.1 on the canvas (803.0 published at 1440) / 901.4 / 898.0; with one package 860.0 at 768. The copy, stars, card rows, rule, features, tag and arrow are within 1 px of the exports at all three widths (the eyebrow's arrow at 1440, 2). The highlights are the exception: ours are 95 and 111
+wide for the frame's 93.5 and 117.3, with their words at the frame's distance from the left and equal padding.
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*, three widths, canvas and live: 0, 1, 2, 3 and 6 packages, every field at or past its cap, Cyrillic, one 33-letter word, every field emptied: no element past the root's edges, with each package shown in turn. One fault found and fixed: a price range's second line was indented at 390.
+- *The published tab*, 1920, 1440, 1180, 768 and 390: no sideways scroll, no gap under the gallery. **Keyboard**: four stops (three names, the button), black rings on the orange, sand on the card; Enter, Space and a click change the card; the button goes to the form.
+- *The editor's inline box* on the turned card, by eye on the price and the tag and by its matrix on the name, the blurb and a feature: turned with the card, and with the tag.
+- `limits.mjs --check --upright --extra-lines=heading`: 0 failing (without the flag the heading alone, its allowed second line at 1440); `--seeds`: 0 over, all categories. `inline-probe`: PASS, 21 slots a width, 0 dead clicks, 21 off. `photo-probe`: PASS (no photograph).
+  `focus-probe --prime`: PASS, 44 controls a width. Midcentury's and Paperback's caps, inline and focus probes, and Headliner layout 1's inline and focus, PASS as well.
+- `page-check.mjs Headliner 1`: no errors. A production build passes.
+- **The two-server digest** against `84647be`: ten themes, every category: 3 of 1,470 renders differ on the canvas and 3 of 1,470 live, each Headliner's pricing at `arch=1`, the three widths.
+- **The cap diff**: only Headliner's pricing rows moved: layout 2's fields, caps, seeds and ledger, three hints, and the package list its layout-2 page hands the calendar and the form.
+
+### For the user (section 7)
+
+Decided without asking; each can be reopened.
+
+1. **A price holds 10 characters here**, one line at 390, so a range such as `£1,200 – £2,400` is shortened. Layout 1 holds 6. Paperback's layout 2 allows 17, over two lines, and this card would hold that too.
+2. **Two of the three sample packages read £1,200**: The Wedding Set takes the frame's price, and The Festival Set already had it.
+3. **The House Party and The Festival Set have no length line**, only the Wedding Set, as the frame writes one. The card's top right is empty for them.
+4. **The card keeps the frame's height with few features**, so there is empty black under the list, as in the frame. Eight features fit; the list is cut there.
+5. **The highlight pills are equally padded**; the frame's second is 6 px wider on the right, where its bolt failed to import. The bolt is drawn flat and black.
+6. **With no packages the card is a thin black strip** saying `No packages yet.`, on the published page too, as in the other templates.
+7. **A heading may run to 38 characters here and 24 at layout 1**, so a long one typed here is shortened there.
+8. **On a whole page the calendar and the form now list the Wedding Set at £1,200**, since they read the same packages.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 
