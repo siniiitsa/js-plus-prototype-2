@@ -117,6 +117,9 @@ import headlinerViewer from './photos/headliner-viewer.jpg'
 import headliner2Mirror from './photos/headliner2-mirror.jpg'
 import headliner2Guitar from './photos/headliner2-guitar.jpg'
 import headliner2Video from './photos/headliner2-video.jpg'
+import headliner2Stage from './photos/headliner2-stage.jpg'
+import headliner2Dressing from './photos/headliner2-dressing.jpg'
+import headliner2Portrait from './photos/headliner2-portrait.jpg'
 import backlineHero from './photos/backline-hero.jpg'
 import backlineAvatar from './photos/backline-avatar.jpg'
 import backlineFormAvatar from './photos/backline-form-avatar.jpg'
@@ -613,7 +616,7 @@ const SEEDS = {
   // add the rest) re-seats the shoot. The frames' nineteen slots at 1440 are nine photographs, eight of them in layout 1's set, but several
   // only as 146-176 px thumbnails. Six files join them in `photos/`, 525 KB raw: `headliner2-mirror` (650 x 804) and `-guitar`
   // (688 x 628), seeded here; `-video` (879 x 633, section 4), `-stage` (765 x 606, the gallery's large photo, section 6), and `-portrait`
-  // (430 x 259) and `-dressing` (318 x 259), the form's pair (section 10), imported by the session that seeds them.
+  // (430 x 259) and `-dressing` (318 x 259), the form's pair (section 10), which the gallery seats first.
   // The mirror is layout 3's copy of the same picture (208:17437), larger than this frame's own fill. No node holds the guitar photograph
   // whole and wide: every bio fill has the mask's slanted corner baked in, so the file is the 768 frame's fill (208:18914) with that
   // corner filled from the uncut copies (208:17440 and the video's thumbnail), laid over it to the pixel, less a 28 px strip.
@@ -626,10 +629,15 @@ const SEEDS = {
   // fill, `headliner2-video.jpg` (879 x 633), and on a phone, whose 336 x 594 player would show 41 % of that file's width, layout 1's bio, the same
   // photograph in portrait (`phone`, below in `defaultImage`). Its avatar is the template's portrait. Its five rows' art: the stage's own, so the
   // stage video keeps its picture when a visitor moves it into the list, then the frame's four thumbnails, each cropped by `HL2_VIDEO_POS` (sectionVm).
+  // The gallery (section 6): the frames' large photo, the singer mid-song reaching out (`headliner2-stage.jpg`, whole at 1440), then their four tiles: the mirror,
+  // the guitar, the laugh at the microphone (layout 1's cover, whose top row and right column are white: `vm.galTrim`) and the dressing room (the form's
+  // own crop of the photograph, 318 x 259, about 1.2 times closer than the frame's tile, so the hair is cut at the top). Slots six and seven, which
+  // only `View list` shows, are the street and the form's close portrait (user call, 2026-12-20).
   Headliner: {
     photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART },
     layouts: { 1: {
       header: headliner2Mirror, bio: headliner2Guitar, form: headlinerHero, video: headliner2Video,
+      gallery: [headliner2Stage, headliner2Mirror, headliner2Guitar, headlinerCover, headliner2Dressing, headlinerHero, headliner2Portrait],
       phone: { video: headlinerBio },
       avatars: { video: headlinerAvatar },
       rowArt: { media: [headliner2Mirror, headlinerBio, headlinerHero, headlinerViewer, headliner2Guitar],

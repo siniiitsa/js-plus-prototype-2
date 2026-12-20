@@ -85,7 +85,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 3 | `media` | `208:11563` · 1440 × 867.5 | `208:18946` · 172.3; `208:18952` · 714.7; `208:18991` · 860 | `208:23922` · 127.1; `208:23928` · 636.4; `208:23967` · 700 | **Ink.** `Top tracks`, **`FIVE WORTH YOUR EAR`** (amber; 83 / 60 / 41), an orange block arrow, a **fan of three square photographs in black on orange** (image in `MULTIPLY` over orange; the outer two ±7°), an orange square play; an **amber player bar** with a black border. Right: an orange arrow + `● Popular`, `TOP TRACKS`, the sand eye, `5 featured / 5 max`, five ruled rows (a big numeral, title, release, time, a square play; row 01 orange, the other numerals dimmed) | **Done** (2026-12-19; *Settled in section 3*) |
 | 4 | `video` | `208:11700` · 1440 × 902 | `208:19076` · 768 × 1046.9 | `208:24052` · 390 × 1108 | **Maroon.** The player in a 4 px black border, an orange square play, the transport bar; a square avatar, `LATE LIGHTS — MUSIC VIDEO`, the byline, orange `Follow ↗`. Right: `TOP MUSIC VIDEO`, `View all ›`, a rule, four rows (a black-bordered thumbnail with an orange `03:50`). 768: the rows 2 × 2 under the player. 390: three rows, no `Follow` | **Done** (2026-12-19; *Settled in section 4*) |
 | 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | **Done** (2026-12-19; *Settled in section 5*) |
-| 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | |
+| 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | **Done** (2026-12-20; *Settled in section 6*) |
 | 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | |
 | 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | |
 | 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | |
@@ -193,7 +193,7 @@ section corrects its own rows.
 | media | `eyebrow`, `countLabel`, `listLabel`, `listHeading`, `totalLabel` | — | As M; heading with no full stop. At 390 the frame says `Late Lights` and `Slow Burn`: one title a track, so the longer one stays |
 | video | `avatar`, `listHeading`, `followCta` | — | As M (`View all ›`). **Done, section 4**: `VIDEO2_HEADLINER`, a `COPY2.video` row |
 | repertoire | — | — | Heading `Repertoire` (H gives `12 Songs`). Leave out `countNote`, `mostLabel`. **Done, section 5**: `REPERTOIRE2_HEADLINER`, a `COPY2.repertoire` row |
-| gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | As M; `viewLabel` is `Gallery` at 390 |
+| gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | As M; `viewLabel` is `Gallery` at 390. **Done, section 6**: `GALLERY2_HEADLINER`, a `COPY2.gallery` row; `railLabel` reaches no Headliner layout |
 | pricing | `eyebrow`, `perks`, `badgeRing` | `images`, `note`, `featsLabel`, `sub` | As M; `02` is markup by position |
 | calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | As M |
 | map | `listLabel`, `chipLabel`, `status` | `terms`, `homeCaption`, `venueCaption` | As M (`Venue link`, `Get directions`, `Other upcoming`) |
@@ -401,8 +401,8 @@ in the header, pricing and form, orange in the media, calendar, map and testimon
 | fan, left · centre · right | orange wall · street · singing | `headliner-bio` · `-hero` · `-viewer` | — | section 3 |
 | video stage (879 × 634) | the video's still | **`headliner2-video`** | 879 × 633 | section 4 |
 | video avatar (50), thumbnails (156 × 147) | avatar; street · singing · mirror · guitar | `headliner-avatar`; `-hero` · `-viewer` · `headliner2-mirror` · `-guitar` | — | section 4 |
-| gallery feature (765 × 607) | singing, wide | **`headliner2-stage`** | 765 × 606 | section 6 |
-| gallery tiles (267 × 263) | mirror · guitar · armchair · dressing room | `headliner2-mirror` · `-guitar` · `headliner-cover` · `headliner2-dressing` | — | section 6 |
+| gallery feature (765 × 607) | singing, wide | **`headliner2-stage`** | 765 × 606 | done (6) |
+| gallery tiles (267 × 263) | mirror · guitar · armchair · dressing room | `headliner2-mirror` · `-guitar` · `headliner-cover` · `headliner2-dressing` | — | done (6); the dressing room is the form's closer crop |
 | form photographs (431 × 260, 318 × 260) | portrait · dressing room | **`headliner2-portrait`** · **`headliner2-dressing`** | 430 × 259 · 318 × 259 | section 10 |
 
 - **Six files, 525,401 bytes raw**, about 0.70 MB once inlined. Only the mirror and the guitar (238,049 bytes) are imported today; the
@@ -697,9 +697,58 @@ Decided without asking; each can be reopened.
 7. **A song title may run to 33 characters here and 17 at layout 1**, so a long one typed here is shortened there.
 8. **At 390 the widest copy takes more than two lines**: a 33-character title all in wide capitals, or in Cyrillic, runs to three or four, and the row grows. Ordinary English titles of that length take two.
 
+### Settled in section 6 — the gallery
+
+Section 6, 2026-12-20, on `headliner-layout-2` (section 5 is `1d165d6`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended: **Midcentury's behaviour as it stands** (`View list` opens every photo full screen on the
+published page; the phone draws the one photo; `View list` / `Gallery` by width until typed; **the orange play square only while the YouTube link is set**, though all three frames draw it); **a picked tile wears the large photograph's
+black border inside** (10.2:1 on the amber, where layout 1's orange ring is 1.6:1); **a longer heading may take a second line at 768**; **the sample holds seven photos**, the last two the street and the form's close portrait.
+Record: `notes/gallery.md`, *Headliner · layout 2*; `notes/templates.md`, *Headliner · layout 2 · The gallery*; `notes/photography.md`, its last paragraph.
+
+**Where the frame differs from Midcentury's.** The large photograph alone has a black border, 4 px at 1440 and 3 at 768 and 390; the play mark is an orange square (84 / 72 / 59) with a black triangle, not a disc; `MTV` is maroon over a black heading; the tag is
+orange with black type. 390 is the same composition: one photograph, the heading and `Gallery ✕` under it. **One reading of the plan corrected**: the photograph's 765 × 607 is inside its border; the box is 773 × 615.
+
+**Step 1, the seed gate.** `sectionVm`'s two heading lines and `gal2`, and `fieldSeed`'s four lines, became a `COPY2.gallery` row; `gal2` now resolves above the heading. Proved before Headliner's row went in: 12,020 rows of reach, caps, seeds, hints, identity caps
+and ledgers identical in node, none moved; 0 of 882 renders different (Paperback, Headliner and Midcentury, every category, canvas and live), 0 of 168 (the other seven templates' gallery), 0 of 240 with the copy typed and 0 of 240 with it emptied and no
+photos, all ten templates. `View list` pressed on the live (`&live=1`) Paperback and Midcentury at the three widths opens the same dialog on both servers: the same photo, count, buttons and colours.
+
+**Step 2, the fields.** `GALLERY2_HEADLINER`. Caps at design 1: small heading 45, heading 22 (was Grunge's 26; counted by hand: at 23 one of the probe's samples takes a third line at 768), tag 36, label 17, each bound at 768 but the tag, at 390. `IDENTITY_CHARS.gallery.title` is `null` there, since no name is printed. `PHOTO_HEAD` ledgers
+photos six and seven. `reach.mjs` agrees: `railLabel` reads at no Headliner layout, and `kicker`, `featureTag`, `viewLabel` and `youtube` at layout 2.
+
+**Step 3, the photographs.** `headliner2-stage` and `-dressing`, and `-portrait` with them, are imported (178,542 bytes raw; the portrait and the dressing room are section 10's own pair). Scanned for white edges first: the three are clean; **`headliner-cover` has a white top
+row and right column**, so it is drawn at 1.02 (the outer rows scanned in the tile and the large seat, 1440 and 768: no white left). The guitar takes a crop of its own in the 1440 tile (`18% 0%`, fitted against the frame's fill). **The dressing room is not the frame's crop**: the file is the form's, about 1.2 times closer, with the hair cut.
+
+**Step 4, the tree.** `HeadlinerGallery2`, in the seam's arm with Midcentury's bundle; `gallery` joins `HL2_STAGES`. No new art.
+
+**Measured.** Roots 661.3 on the canvas (807.0 published at 1440) / 570.0 / 438.0 (the frames 807 / 570 / 438). The tag, square, triangle, `MTV`, heading, label, `✕`, tiles and border are within 1 px of the exports at all three widths, but for the 1440 triangle's left edge (2 px). The canvas draws the border at a plain 4 px, so at 0.82 the tag stands 1 px further in than the frame's.
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*, three widths, canvas and live: 0, 1, 4 and 12 photos, the first slot emptied, every field past its cap, Cyrillic, one 33-letter word, each field emptied and all of them: nothing past the root, no heading under the label.
+- *The published tab*, 1920 to 360 (ten widths): no sideways scroll, no gap under the repertoire or over the pricing. **Keyboard**: 5 stops at 1440 and 768 and 1 at 390 (one more with a link), each ringed, black on the amber and sand on the photograph;
+  Enter and Space pick a tile and give it back. **The viewer**: opens on the picked photo, counts `n / 7`, ← and → wrap, Escape, the X and a click outside close it, the page does not move and the focus returns to the label.
+- *The video*: with a link the square plays it in the photograph's place and a tile stops it; with no web origin, or a channel address, the square opens YouTube in a new tab; without a link no square is drawn.
+- `limits.mjs` `--check --extra-lines=heading`: 0 failing (Paperback's and Midcentury's too), `--seeds`: 0 over. `inline-probe`: PASS, 4 slots a width, 0 dead clicks. `photo-probe` `--check`, `--blank`, `--drop`: PASS, 5 slots a width, 2 off.
+  `photo-aspect`: PASS at 1440, 768 and 390. `focus-probe --prime`: PASS, 5 controls a width. Midcentury's and Paperback's inline, photo and focus probes, and Headliner layout 1's inline, PASS as well.
+- `page-check.mjs Headliner 1`: no errors. `npm run build` passes.
+- **The two-server digest** against `1d165d6`: ten themes, every category: canvas 4 of 1,470 renders differed, live 3 of 1,470. Three of each are Headliner's gallery at `arch=1`, the three widths. The fourth
+  was Midcentury's layout-1 header at 1440, where the *old* server drew the name in the fallback face (136 px wide for League Spartan's 117.7): run three more times, both servers agree.
+- **The cap diff** (node, every field × template × design): only Headliner's gallery rows moved: layout 2's fields, caps and seeds, three hints, the name's cap and the one ledger row.
+
+### For the user (section 6)
+
+Decided without asking; each can be reopened.
+
+1. **The dressing-room tile is a closer crop than the frame's**, with the top of the hair cut, because the file made for the form is the only one. It shows most at 768, where the frame has the seated figure with the papers and ours the head and shoulders. The frame's tile could be exported as a small file of its own (about 280 × 340).
+2. **In the full-screen viewer the armchair photo shows a thin white line** at its top and right. It is in layout 1's file; the tile and the large photo are drawn past it.
+3. **An empty tile cannot be pressed.** In Midcentury and Paperback it can, and puts the initials in the large photo's place; a one-line fix in each, left alone here.
+4. **The viewer's look has no frame**: black, orange square buttons with black marks, a sand count.
+5. **An empty photo is a maroon square with sand initials**, the ground the frame has under its tiles.
+6. **A heading may run to 22 characters here and 16 at layout 1**, so a long one typed here is shortened there. At 768 one in all wide capitals takes three lines, and one in Cyrillic three or four.
+7. **A label near its cap at 768 wraps onto a second line**, leaving the heading less room.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

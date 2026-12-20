@@ -291,3 +291,9 @@ Code in `EncoreBuilder.jsx` beside `inlineSlots`: `photoSlots` (exported), `phot
 **A phone's own seed** (Headliner layout 2's video, 2026-12-19, user call): `layouts[d].phone[cat]` names a second file for one section's `image` at the mobile width,
 read by `sectionVm` through `defaultImage(cat, name, 'phone', d)` while `c.image` is absent. An upload or a removal acts at every width. The panel's preview and
 the photo editor read the wide file, so on the Mobile tab a click on the poster opens the landscape one, and Apply there bakes a tall crop for every width, as it does for any photo.
+
+**A crop or a trim one seat needs is a vm key** (Headliner layout 2's gallery, 2026-12-20): a `FOCUS` row moves every section that reads a list's or a picture's focus, so the gallery's
+second tile, whose near-square box wants the guitar file further left than the bio's tall one, takes `vm.galTilePos`, beside the media's `fanPos` and the video's `videos[].pos`.
+`vm.galTrim` marks the seeded file with a white edge baked in (`headliner-cover.jpg`: its top row and its right column), which the tree draws at `scale(1.02)`. Both compare the URL with
+the layout's own seed list, so an upload never takes either, and a seed keeps its own when the list is reordered. **Files with a white edge**, scanned at the outer rows and columns: `headliner-cover` (top,
+right), `-viewer` (foot, right), `-bio` (left, right), `-shot-7` (foot, right), `-avatar` (top, left). Clean: `headliner-hero` and the six `headliner2-*`.

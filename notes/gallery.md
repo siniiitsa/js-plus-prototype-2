@@ -416,3 +416,32 @@ every ink navy.
 - **Seats**: Blink sets League Spartan 2 px higher than Figma in the 44 px head at 1440 and Space Mono 1 px higher in the tag and
   the 768 head; `MC2_GALLERY`'s third numbers and the tag's `seat` are a `top` on the ink that moves no box.
 - **Proofs** (2026-12-17): the plan's *Settled in section 6*.
+
+## Headliner · layout 2 (plans/headliner/layout-2.md, section 6, 2026-12-20)
+
+`HeadlinerGallery2` / `HL2_GALLERY` (`EncoreSection.jsx`, between `MidcenturyGallery2` and `Gallery`), dispatched from the same arm as
+Paperback's and Midcentury's with the same `g` (`pick`, `setPick`, `src`, `setSrc`); the viewer's `view` is the block's own state. Frames
+`208:11914` / `208:19294` / `208:24248` (1440 × 807, 768 × 570, 390 × 438), an amber band (Scheme 4), ink the frames' black (`HL2_INK`). It is
+Midcentury's composition and behaviour; what follows is where it differs.
+
+- **The stage** pads no surplus itself (`'gallery'` in `HL2_STAGES`: `vm.pad` carries it). Padded 96 / 49 / 95.61, 77 / 26 / 77, 58 / 24 / 58. The
+  row is the large photograph's 615.39 / 416, a minimum; 1440 sums the head from whole line boxes (16 + 6 + 44), 768 from the stated
+  percentages (13.44 + 6 + 37.81), the reverse of Midcentury's.
+- **The large photograph alone has a border**: black, plain px (4 at 1440, 3 narrow), over a black ground, so no hairline of another
+  colour shows round it at the canvas's 0.82. The tiles are bare. An empty seat is maroon (the frames' own ground under the tiles) with sand initials.
+- **The tag and the play mark are orange with black on them.** The mark is a **square** (84 / 72 / 59, `HeadlinerPlay` in it), at 46 % of
+  the photograph's height, **drawn only while the `youtube` link is set** (user call; all three frames draw it). Its focus ring is sand, since
+  it lies on a photograph; every other pressable rings in black.
+- **The head**: `MTV` in maroon (`s.onScheme[3].bg`, 5.85:1), the heading in black Anton 44 / 38 / 20, `View list` and a drawn `✕`
+  (`HeadlinerGlyph name="close"`: Anton has none). At 768 the seed fits one line with 10 px to spare beside the label, and **a longer heading takes a second** (user call).
+- **A picked tile wears the large photograph's black border inside** (user call): the width's own 4 or 3 px, an overlay. **An empty tile takes
+  no press** (Midcentury's and Paperback's do, and put the initials in the large seat).
+- **The viewer**: black at 94 %, orange square buttons with black marks, a sand `n / N` in Anton; focus goes back to the label on closing.
+- **Photos**: `SEEDS.Headliner.layouts[1].gallery`, seven: `headliner2-stage`, the mirror, the guitar, `headliner-cover`, `headliner2-dressing`, then the
+  street (`headliner-hero`) and `headliner2-portrait`, which only the viewer shows (user call). Slots 5 and 6 are ledgered by `PHOTO_HEAD`.
+- **Two vm keys of its own**, matched by file so a reordered list keeps them: **`vm.galTilePos`** (each tile's crop: the guitar's `18% 0%` at 1440,
+  where the `FOCUS` row's 42 % is the bio's tall seat; `imagesPos` otherwise, and for the large photo) and **`vm.galTrim`** (the cover, whose top row and
+  right column are white: drawn at `scale(1.02)`, past the box). The viewer shows files whole, so the cover's white edge shows there.
+- **Seeds** are `COPY2.gallery`'s, all three templates' (`copy2`, `gal2` in `sectionVm`, which now resolves above the heading line).
+- **Caps** (`limits.mjs gallery --themes=7 --designs=1 --extra-lines=heading`; the flag is the second line at 768): `kicker` 45, `heading` 22,
+  `featureTag` 36, `viewLabel` 17; `IDENTITY_CHARS.gallery.title` is `null` at design 1. `railLabel` reaches no Headliner layout.

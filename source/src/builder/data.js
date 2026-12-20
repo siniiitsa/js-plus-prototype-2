@@ -3765,14 +3765,16 @@ export const galleryOpenSeed = (images, seeds) => (!Array.isArray(images) || ima
 // seeds the eyebrow empty. Layout 4 (Lime's tree in Paperback's tokens) keeps the empty seed.
 export const galleryCreditOf = (name) => `${String(name ?? '').trim()} gallery`.trim()
 export const GALLERY_KICKER_PAPERBACK = 'Media'
-// Paperback's layout-2 gallery (plans/paperback/layout-2.md, section 6; 208:64082): the frame's words, seeded at design 1 alone in sectionVm and
-// fieldSeed: the small line over the heading (`kicker`), the heading with the quotes the frame types, the feature photo's tag (`featureTag`)
+// Paperback's layout-2 gallery (plans/paperback/layout-2.md, section 6; 208:64082): the frame's words, seeded at design 1 alone through
+// `copy2`: the small line over the heading (`kicker`), the heading with the quotes the frame types, the feature photo's tag (`featureTag`)
 // and the label that opens every photo (`viewLabel`, section call 6), which the 390 frame words `Gallery` where 1440 and 768 say `View list`:
 // an untouched label prints each width's word, a typed one the same words at every width, and an emptied one its seed again (it is a control).
 export const GALLERY2_PAPERBACK = { kicker: 'MTV', heading: '“Mood Swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
 // Midcentury's layout-2 gallery (plans/midcentury/layout-2.md, section 6; 208:23321): its frame's words are Paperback's, letter for letter, in a
-// table of its own (call 2 A), read by sectionVm and fieldSeed the same way.
+// table of its own (call 2 A), read through `copy2` the same way.
 export const GALLERY2_MIDCENTURY = { kicker: 'MTV', heading: '“Mood Swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
+// …and Headliner's (plans/headliner/layout-2.md, section 6; 208:11914 · 208:19294 · 208:24248), the same words again.
+export const GALLERY2_HEADLINER = { kicker: 'MTV', heading: '“Mood Swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
 // Midcentury's layout-1 gallery (section 4, user call, 2026-12-13): the italic credit beside the back link is the frame's `Kai Mercer · gallery`,
 // one field (`railLabel`) composed off the artist's name the same way (sectionVm resolves a typed one ahead of it, fieldSeed mirrors both).
 export const galleryCreditMidcenturyOf = (name) => [String(name ?? '').trim(), 'gallery'].filter(Boolean).join(' · ')
@@ -3860,13 +3862,14 @@ export const EYEBROWS = {
 // A template's own words at its layout 2, one table a category by template, for the templates whose layout 2 is an own tree
 // (plans/headliner/layout-2.md, *Settled in session 0*, the seed gates). `copy2` is the one gate: sectionVm takes its seeds from it and
 // fieldSeed its `copy2(…)[f.k]`, so a template joins a category by adding its row here. A category joins in the session that converts
-// it: the header (section 1), the bio (section 2), the media (section 3), the video (section 4) and the repertoire (section 5) so far. It stands below every `<CAT>2_<TEMPLATE>` table, which it reads as it loads.
+// it: the header (section 1), the bio (section 2), the media (section 3), the video (section 4), the repertoire (section 5) and the gallery (section 6) so far. It stands below every `<CAT>2_<TEMPLATE>` table, which it reads as it loads.
 const COPY2 = {
   header: { Paperback: HERO2_PAPERBACK, Midcentury: HERO2_MIDCENTURY, Headliner: HERO2_HEADLINER },
   bio: { Paperback: BIO2_PAPERBACK, Midcentury: BIO2_MIDCENTURY, Headliner: BIO2_HEADLINER },
   media: { Paperback: MEDIA2_PAPERBACK, Midcentury: MEDIA2_MIDCENTURY, Headliner: MEDIA2_HEADLINER },
   video: { Paperback: VIDEO2_PAPERBACK, Midcentury: VIDEO2_MIDCENTURY, Headliner: VIDEO2_HEADLINER },
   repertoire: { Paperback: REP2_PAPERBACK, Midcentury: REPERTOIRE2_MIDCENTURY, Headliner: REPERTOIRE2_HEADLINER },
+  gallery: { Paperback: GALLERY2_PAPERBACK, Midcentury: GALLERY2_MIDCENTURY, Headliner: GALLERY2_HEADLINER },
 }
 // The table at design 1, undefined at every other design, template and category.
 export const copy2 = (cat, themeName, design) => (design === 1 ? COPY2[cat]?.[themeName] : undefined)
@@ -6312,6 +6315,9 @@ export const FIELDS = {
           + 'page its View list label opens every photo.',
         Midcentury: 'One per tile. Layout 1 shows the highlighted one in its viewer, and layout 4 as the large photo beside the others. '
           + 'Layout 2 shows the first as the large photo and the next four as tiles (on a phone, the large one alone); on the published '
+          + 'page its View list label opens every photo.',
+        Headliner: 'One per tile. Layout 1 shows the highlighted one in its viewer, and layout 4 as the large photo beside the others. '
+          + 'Layout 2 shows the first as the large photo and the next four as tiles (on a phone, the large one alone); on the published '
           + 'page its View list label opens every photo.' } },
     // JP-246: Lattice's layout-1 caption for the photo its viewer opens on (galleryOpenSeed). Uncased, not drawn when emptied.
     // The cap is one line of the figcaption beside the arrows at 390 (limits.mjs gallery --themes=5 --designs=0, 2026-12-03).
@@ -6321,11 +6327,13 @@ export const FIELDS = {
     // JP-120 (gallery): the eyebrow over the heading, the frames' word, uncased.
     // Paperback's layout 2 prints it as the frame's `MTV` over the heading (section 6), at 1440 and 768 (the 390 head is one row).
     // Midcentury's layout 2 prints the same `MTV` in the same seat (plans/midcentury/layout-2.md, section 6).
-    { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: { Paperback: [0, 1, 3], Midcentury: [0, 1, 3], '*': [0, 3] },
+    // Headliner's layout 2 prints it too, in maroon (plans/headliner/layout-2.md, section 6).
+    { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: { Paperback: [0, 1, 3], Midcentury: [0, 1, 3], Headliner: [0, 1, 3], '*': [0, 3] },
       // Backline's layout 1 re-measured beside the section number (JP-196, 2026-11-30): 39, 390 binding (41 with the rule alone).
       // Lattice's layout 1 re-measured as the numbered row's words (JP-243): 25, one line at 390.
       // Paperback's layout 2 (section 6, limits.mjs gallery --themes=6 --designs=1): 41, one line over the heading at 768.
-      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, null, null, 51], Paperback: [25, 41, null, 39], Headliner: [45, null, null, 51], Backline: [39, null, null, 51],
+      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, null, null, 51], Paperback: [25, 41, null, 39], Headliner: [45, 45, null, 51], Backline: [39, null, null, 51],
+        // Headliner's layout 2 (plans/headliner/layout-2.md, section 6, limits.mjs gallery --themes=7 --designs=1): 45, one line of its column at 768.
         // Midcentury's layout 1 (section 4, limits.mjs gallery --themes=9 --designs=0): 36, one line at 390; layout 4 is '*''s, as specAt read it before.
         // Its layout 2 (plans/midcentury/layout-2.md, section 6, limits.mjs gallery --themes=9 --designs=1): 32, one line of its 208.89 column at 768.
         Midcentury: [36, 32, null, 51], '*': [55, null, null, 51] },
@@ -6338,14 +6346,15 @@ export const FIELDS = {
           + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.',
         Paperback: 'The handwritten line over the heading in layout 1, and the small line over it in layout 2 (“MTV”; not on a phone). '
           + 'Left empty, it is not drawn.',
-        Headliner: 'The small words after the orange dash over the heading in layout 1 (“Media”). Left empty, the dash and the '
-          + 'words are not drawn. In layout 4 the line is empty by default.' } },
+        Headliner: 'The small words after the orange dash over the heading in layout 1 (“Media”), and the small line over the heading '
+          + 'in layout 2 (“MTV”; not on a phone). Left empty, they are not drawn. In layout 4 the line is empty by default.' } },
     { k: 'heading', l: 'Heading', d: 'See us in action',
       chars: { Retro: [20, 27, 18, 24], Lime: [19, 26, 18, 23], Grunge: [29, 26, 23, 24], Editorial: [16, 26, 11, 20],
         // Paperback's layout 2 (section 6): 19, the seed's two lines at 768 in the room the label leaves (one line at 1440 and 390).
         Pop: [16, 27, 15, 20], Lattice: [16, 27, 15, 20], Paperback: [16, 19, 15, 20],
-        // Headliner's layout 1 measured (limits.mjs gallery --themes=7 --designs=0: 14 at 1440, where a sample's long word shrinks the two-line head); the seed's 16 is the floor. Layouts 2-4 are Grunge's.
-        Headliner: [16, 26, 23, 24],
+        // Headliner's layout 1 measured (limits.mjs gallery --themes=7 --designs=0: 14 at 1440, where a sample's long word shrinks the two-line head); the seed's 16 is the floor. Layouts 3 and 4 are Grunge's.
+        // Its layout 2 (plans/headliner/layout-2.md, section 6, limits.mjs gallery --themes=7 --designs=1 --extra-lines=heading): 22, two lines at 768 beside the label (user call, 2026-12-20); one line at 1440 holds 25.
+        Headliner: [16, 22, 23, 24],
         // Backline's layout 1 (limits.mjs gallery --themes=8 --designs=0): the seed's own 17 (the probe reads 17 at 1440 and 390, where an eighteenth letter sets a third line / a second one); layouts 2-4 are Pop's.
         Backline: [17, 27, 15, 20],
         // Midcentury's layout 1 (limits.mjs gallery --themes=9 --designs=0): the seed's own 16 (the probe reads 15 at 390, where a sixteenth letter of
@@ -6357,7 +6366,8 @@ export const FIELDS = {
     // Paperback's layout 1 (JP-236, session 5): the seed is `{name} gallery` (`galleryCreditOf`), at most 22 characters (the header's title cap is 14); the cap is the credit's
     // 104 / 93 / 85 box at three lines desktop and two narrow, measured at 25 at every width (limits.mjs gallery --themes=6 --designs=0), so it was 18 before.
     // Paperback's layout 2 is its own tree (section 6), which draws no head row over the tiles: layout 1 alone.
-    { k: 'railLabel', l: 'Gallery caption', d: GALLERY_RAIL_LABEL, in: { Headliner: [1], Paperback: [0], Midcentury: [0], '*': [0, 1] },
+    // Headliner's layout 1 prints no credit line and its layout 2 is its own tree (plans/headliner/layout-2.md, section 6), so nothing of its reads it.
+    { k: 'railLabel', l: 'Gallery caption', d: GALLERY_RAIL_LABEL, in: { Headliner: [], Paperback: [0], Midcentury: [0], '*': [0, 1] },
       chars: { Retro: [49, 70], Lime: [55, 64], Editorial: [32, 70], Pop: [49, 70], Lattice: [45, 70], Paperback: [25, 64], Backline: [40, 70],
         // Midcentury's layout 1 (section 4): 42, one line under the back link at 390. Its layout 2 is its own tree (plans/midcentury/layout-2.md,
         // section 6), which draws no head row over the tiles: layout 1 alone, the second number unread.
@@ -6370,16 +6380,18 @@ export const FIELDS = {
         Paperback: 'The handwritten line beside the back link in layout 1. It starts as your name and “gallery”. Left empty, it is not drawn.' } },
     // Paperback's layout 2 (section 6): the indigo tag in the large photo's corner, the frame's words, uncased, not drawn when emptied.
     // 34: one line in the half of the photo it may take, at 390 (limits.mjs gallery --themes=6 --designs=1).
-    { k: 'featureTag', l: 'Large photo tag', d: GALLERY2_PAPERBACK.featureTag, in: { Paperback: [1], Midcentury: [1], '*': [] },
+    { k: 'featureTag', l: 'Large photo tag', d: GALLERY2_PAPERBACK.featureTag, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
       // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 6): 29, one line in half the 390 photograph.
-      chars: { Paperback: [null, 34], Midcentury: [null, 29] },
+      // Headliner's layout 2 (plans/headliner/layout-2.md, section 6): 36, the same.
+      chars: { Paperback: [null, 34], Midcentury: [null, 29], Headliner: [null, 36] },
       hint: 'The small tag in the corner of the large photo. Left empty, it is not drawn.' },
     // …and the label at the head's right that opens every photo on the published page (section call 6). A control: emptied, it reads its
     // seed again (backLabel's rule), and an untouched one prints each width's word (GALLERY2_PAPERBACK). 15: one line in the third of the
     // head's row it may take, at 768.
-    { k: 'viewLabel', l: 'View list label', d: GALLERY2_PAPERBACK.viewLabel, in: { Paperback: [1], Midcentury: [1], '*': [] },
+    { k: 'viewLabel', l: 'View list label', d: GALLERY2_PAPERBACK.viewLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
       // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 6): 12, one line in its third of the 768 row.
-      chars: { Paperback: [null, 15], Midcentury: [null, 12] },
+      // Headliner's layout 2 (plans/headliner/layout-2.md, section 6): 17, the same.
+      chars: { Paperback: [null, 15], Midcentury: [null, 12], Headliner: [null, 17] },
       hint: 'The words beside the ✕ that open every photo, full screen, on the published page. Untouched, they read “View list”, and '
         + '“Gallery” on a phone; what you type shows at every width. Left empty, they read “View list” again.' },
     // JP-120 (gallery): two words that head a control or a row standing
@@ -6396,14 +6408,17 @@ export const FIELDS = {
         Backline: 'The first row, above YouTube, Instagram and TikTok, at every width. Left empty, it shows “Gallery” again.',
         Midcentury: 'The first row, above YouTube, Instagram and TikTok, at every width. Left empty, it shows “Gallery” again.' } },
     // Paperback's layout 2 reads it for the large photo's play disc (section call 6): drawn while a link is set.
-    // Midcentury's layout 2 the same (plans/midcentury/layout-2.md, section 6).
-    { k: 'youtube',   l: 'YouTube link', type: 'url', d: '', in: { Paperback: [0, 1], Midcentury: [0, 1], '*': [0] },
+    // Midcentury's layout 2 the same (plans/midcentury/layout-2.md, section 6), and Headliner's, whose button is a square (plans/headliner/layout-2.md, section 6).
+    { k: 'youtube',   l: 'YouTube link', type: 'url', d: '', in: { Paperback: [0, 1], Midcentury: [0, 1], Headliner: [0, 1], '*': [0] },
       hint: { '*': 'A video, short or playlist link plays inside the section when the YouTube row is clicked on the '
           + 'published page; any other YouTube address opens in a new tab. Leave empty and it stays a picture. Layout 1 only.',
         Paperback: 'A video, short or playlist link plays inside the section when the YouTube row (layout 1) or the play button on the '
           + 'large photo (layout 2) is clicked on the published page; any other address opens in a new tab. In layout 2 the play button '
           + 'is drawn only while a link is set. Leave empty and layout 1’s row stays a picture.',
         Midcentury: 'A video, short or playlist link plays inside the section when the YouTube row (layout 1) or the play button on the '
+          + 'large photo (layout 2) is clicked on the published page; any other address opens in a new tab. In layout 2 the play button '
+          + 'is drawn only while a link is set. Leave empty and layout 1’s row stays a picture.',
+        Headliner: 'A video, short or playlist link plays inside the section when the YouTube row (layout 1) or the play button on the '
           + 'large photo (layout 2) is clicked on the published page; any other address opens in a new tab. In layout 2 the play button '
           + 'is drawn only while a link is set. Leave empty and layout 1’s row stays a picture.' } },
     { k: 'instagram', l: 'Instagram link', type: 'url', d: '', in: [0],
@@ -7411,7 +7426,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Paperback' && design === 0) return BADGE_PAPERBACK
   // Midcentury's layout-1 booking card sets a year there (call 8).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Midcentury' && design === 0) return HERO_YEAR_MIDCENTURY
-  // A template's own layout-2 words (`COPY2`), a category at a time: the header's, the bio's, the media's, the video's and the repertoire's so far.
+  // A template's own layout-2 words (`COPY2`), a category at a time: the header's, the bio's, the media's, the video's, the repertoire's and the gallery's so far.
   const own2 = copy2(cat, themeName, design)
   if (own2 && f.k in own2) return own2[f.k]
   // The act type is the header's alone (`shared`: the gallery's `kicker` is another field).
@@ -7452,10 +7467,6 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
     : f.k === 'heading' && design === 3 && HEADING_4[cat] ? HEADING_4[cat]
     : f.k === 'heading' && design === 0 && themeName === 'Headliner' && HEADINGS_HEADLINER[cat] ? HEADINGS_HEADLINER[cat]
     : f.k === 'heading' && design === 0 && themeName === 'Midcentury' && HEADINGS_MIDCENTURY[cat] ? HEADINGS_MIDCENTURY[cat]
-    : f.k === 'heading' && cat === 'gallery' && design === 1 && themeName === 'Paperback' ? GALLERY2_PAPERBACK.heading
-    : f.k === 'kicker' && cat === 'gallery' && design === 1 && themeName === 'Paperback' ? GALLERY2_PAPERBACK.kicker
-    : f.k === 'heading' && cat === 'gallery' && design === 1 && themeName === 'Midcentury' ? GALLERY2_MIDCENTURY.heading
-    : f.k === 'kicker' && cat === 'gallery' && design === 1 && themeName === 'Midcentury' ? GALLERY2_MIDCENTURY.kicker
     : f.k === 'unit' && cat === 'pricing' ? priceUnitSeed(themeName, design)
     : f.k === 'heading' && cat === 'calendar' && design === 0 && themeName === 'Headliner' ? CAL_HEADING_HEADLINER
     : f.k === 'heading' && cat === 'calendar' && design === 0 && themeName === 'Backline' ? CAL_HEADING_BACKLINE
@@ -7948,6 +7959,8 @@ export const PHOTO_HEAD = {
   'Paperback.1.gallery.images': 'live-only: the canvas draws the first five photos; the others open from View list on the published page',
   // …and Midcentury's layout-2 gallery, the same five (plans/midcentury/layout-2.md, section 6).
   'Midcentury.1.gallery.images': 'live-only: the canvas draws the first five photos; the others open from View list on the published page',
+  // …and Headliner's, the same five (plans/headliner/layout-2.md, section 6).
+  'Headliner.1.gallery.images': 'live-only: the canvas draws the first five photos; the others open from View list on the published page',
 }
 
 export function inlineRule(table, themeName, design, group) {
@@ -8073,7 +8086,8 @@ export const IDENTITY_CHARS = {
     // Midcentury's layout 1 prints it in the credit `{name} · gallery` (section 4): 42 (--keys=who.title; past it the credit outruns its row at 1440).
     // Paperback's layout 2 prints no name (section 6: its own tree, no caption), so no cap there.
     // Midcentury's layout 2 prints none either (plans/midcentury/layout-2.md, section 6).
-    title: { Retro: [80, 27], Pop: [80, 27], Lattice: [85, 26], Paperback: [18, null], Midcentury: [42, null], '*': [106, 26] },
+    // Headliner's layout 2 prints none (plans/headliner/layout-2.md, section 6); its other layouts keep `'*'`'s, which they read until now.
+    title: { Retro: [80, 27], Pop: [80, 27], Lattice: [85, 26], Paperback: [18, null], Midcentury: [42, null], Headliner: [106, null], '*': [106, 26] },
   },
   map: {
     location: { Retro: [null, 18], Lime: [null, 15], Pop: [null, 18], '*': [null, 17] },

@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_SEEDS,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, GALLERY2_PAPERBACK, GALLERY2_MIDCENTURY, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, CAL2_PAPERBACK, CAL2_MIDCENTURY, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, PRICING2_PAPERBACK, PRICING2_MIDCENTURY, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, TESTI2_SEEDS, QUOTES2_SEEDS, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE, FORM2_SEEDS,
@@ -348,7 +348,7 @@ const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery',
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
-const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire'])
+const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery'])
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
 const HL2_FAN_POS = '50% 13%'
@@ -356,6 +356,9 @@ const HL2_FAN_POS = '50% 13%'
 // Each `object-position` was fitted by scanning the file against the 1440 and 390 frames' own pictures (the x where the box is narrower than the
 // file, the y where it is wider); the 768 frame magnifies the same pictures about twice and cuts the faces, so there the y keeps the whole face instead.
 const HL2_VIDEO_POS = ['64% 0%', '58% 14%', '50% 15%', '50% 24%', '0% 8%']
+// The layout-2 gallery's second tile (section 6): the guitar in a near-square tile at 1440 stands further left in its file than the `FOCUS` row's 42 %,
+// the bio's tall seat. At 768 the tile is a portrait too, and the row fits it.
+const HL2_GALLERY_POS = '18% 0%'
 // The layout-2 form's left photograph, seeded (section 10): `midcentury-bio.jpg`, 445 x 558, in the frame's 431.36 x 260 box, the
 // `object-position` that keeps the head and shoulders the frame's fill shows (208:23705).
 const MC2_FORM_FOCUS = '50% 13%'
@@ -2054,11 +2057,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (bio2 && c.heading === undefined) vm.title = cased(bio2.heading)
   // …and a layout-2 media's, the frame's `Five worth your ear` with no full stop, the same way.
   if (media2 && c.heading === undefined) vm.title = cased(media2.heading)
-  // …and Paperback's layout-2 gallery head, the frame's `“Mood Swing”` with its quotes, which are the copy's (section 6; fieldSeed mirrors it).
-  if (d === 1 && cat === 'gallery' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(GALLERY2_PAPERBACK.heading)
-  // …and Midcentury's layout-2 gallery head, the same words (plans/midcentury/layout-2.md, section 6; fieldSeed mirrors it).
-  if (d === 1 && cat === 'gallery' && c.heading === undefined && T.name === 'Midcentury') vm.title = cased(GALLERY2_MIDCENTURY.heading)
-  // …and its layout-2 pricing head, the frame's `Personalised plans & pricing` (section 7; fieldSeed mirrors it).
+  // …and a layout-2 gallery's, the frame's `“Mood Swing”` with its quotes, which are the copy's, the same way.
+  const gal2 = cat === 'gallery' ? copy2('gallery', T.name, d) : undefined
+  if (gal2 && c.heading === undefined) vm.title = cased(gal2.heading)
+  // …and Paperback's layout-2 pricing head, the frame's `Personalised plans & pricing` (section 7; fieldSeed mirrors it).
   if (d === 1 && cat === 'pricing' && c.heading === undefined && T.name === 'Paperback') vm.title = cased(PRICING2_PAPERBACK.heading)
   // …and Midcentury's layout-2 pricing head, the same words (plans/midcentury/layout-2.md, section 7; fieldSeed mirrors it).
   if (d === 1 && cat === 'pricing' && c.heading === undefined && T.name === 'Midcentury') vm.title = cased(PRICING2_MIDCENTURY.heading)
@@ -2125,10 +2127,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005))).toFixed(3)
   }
-  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns, and its repertoire head (section 5) across the block, and are fitted the same way, with two widths the table
+  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns, its repertoire head (section 5) across the block and its gallery head (section 6) beside the label, and are fitted the same way, with two widths the table
   // has not (measured against it, 2026-12-19): the clamp's `…` is 0.703 em, and a Greek or Cyrillic letter, which another face draws,
   // 0.73. Both count 0.489 there, and the second pushed the 390 page sideways.
-  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'repertoire') && d === 1) {
+  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005)
       + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0))).toFixed(3)
   }
@@ -2330,16 +2332,22 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // not drawn; the back link is a control that stands whatever it says, so
   // emptied, it reads its seed again (venueCta's rule), as the open source
   // row's label below does.
-  // Paperback's and Midcentury's layout 2 (each plan's section 6) seed the frame's `MTV`, each from its own table.
-  const gal2 = d !== 1 ? null : T.name === 'Paperback' ? GALLERY2_PAPERBACK : T.name === 'Midcentury' ? GALLERY2_MIDCENTURY : null
+  // A layout 2 with a tree of its own seeds the frame's `MTV`, off its own table (`gal2`, above).
   vm.galKicker = cv('kicker', d === 0 && T.name === 'Paperback' ? GALLERY_KICKER_PAPERBACK : gal2 ? gal2.kicker : GALLERY_KICKER)
-  // Layout 2 of those two (section 6): the large photo's tag, uncased, '' when emptied; and the label that opens every photo, a control,
+  // That layout 2's alone: the large photo's tag, uncased, '' when emptied; and the label that opens every photo, a control,
   // so an emptied one reads its seed again, and an untouched one prints its width's word (`Gallery` at 390, the frame's).
   if (gal2) {
     vm.galTag = String(cv('featureTag', gal2.featureTag)).trim()
     // `[1440 and 768, 390]`, picked by the block's own width (`paper2Dev` / `mc2Dev`), as every reading of the width there is.
     const view = String(c.viewLabel ?? '').trim()
     vm.galView = view ? [view, view] : [gal2.viewLabel, gal2.viewLabelMobile]
+  }
+  // Headliner's (section 6): where each tile is cropped (the large photo reads `imagesPos`), and which seeded file has a white edge baked in
+  // (layout 1's cover, its top row and right column), so the tree scales it past the box. Matched by file, so a reordered list keeps both.
+  if (gal2 && T.name === 'Headliner') {
+    const seeds = defaultImages(cat, T.name, d) ?? []
+    vm.galTilePos = vm.images.map((url, i) => (url && url === seeds[2] && Z.dev === 'desktop' ? HL2_GALLERY_POS : vm.imagesPos[i]))
+    vm.galTrim = vm.images.map((url) => !!url && url === seeds[3])
   }
   vm.galBackLabel = String(cv('backLabel', GALLERY_BACK_LABEL)).trim() || GALLERY_BACK_LABEL
   // The caption of the photo Lattice's layout-1 viewer opens on (JP-246), the one block that reads it.

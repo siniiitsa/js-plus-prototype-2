@@ -1319,6 +1319,18 @@ later sections inherit from it:
 - **The narrow frames' chips and small labels are set at mixed sizes in one row** (11, 12 and 13): the import's shrink. Take the bound `size/*` token, one size a width.
 - **Two page arrows**: `HeadlinerPageArrow` at 1440, `HeadlinerGlyph name="arrow"` narrow (mirrored for `←`), both filled with `HL2_INK` on sand. The first one's default fill is sand.
 
+### Headliner · layout 2 · The gallery (section 6, 2026-12-20)
+
+`HeadlinerGallery2` / `HL2_GALLERY`, inside layout 2's seam with Paperback's and Midcentury's `g`. The record is `notes/gallery.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **Only the photograph that plays wears the border** (4 px at 1440, 3 narrow); the other photographs on the page's bands are bare unless their own node states a stroke.
+- **An empty picture seat on amber is maroon with sand initials**; on maroon (the video) it is sand with black ones.
+- **The focus ring is black on amber and orange, sand on a photograph, ink or maroon.** A control that lies on a photograph sets its own `--hvRing`.
+- **`headliner2-portrait` and `headliner2-dressing` are imported already** (the gallery seats both); the form, section 10, only seeds them.
+- **Anton's caps at the frames' small sizes have a box wider than their ink**: the import sized the tag's box for Chrome's own metrics, so the 768 tag takes
+  its own right padding (`pr`) and the 390 one a wider pair, to keep the orange box the frame's.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted
