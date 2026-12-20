@@ -87,7 +87,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 5 | `repertoire` | `208:11798` · 1440 × 904 | `208:19177` · 768 × 860 | `208:24131` · 390 × 654 | **Ink.** `REPERTOIRE` (48 / 40 / 34), three chips (`Wedding` a grey square with orange type, the others outlined pills), a **cream search box** with a black border; a full-bleed sand-ruled table of two columns of five; a pager of seven equal cells (sand arrows, orange `1`, the rest outlined). Two columns at 390 too | **Done** (2026-12-19; *Settled in section 5*) |
 | 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | **Done** (2026-12-20; *Settled in section 6*) |
 | 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | **Done** (2026-12-20; *Settled in section 7*) |
-| 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | |
+| 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | **Done** (2026-12-20; *Settled in section 8*) |
 | 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | |
 | 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | |
 | 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | |
@@ -195,7 +195,7 @@ section corrects its own rows.
 | repertoire | — | — | Heading `Repertoire` (H gives `12 Songs`). Leave out `countNote`, `mostLabel`. **Done, section 5**: `REPERTOIRE2_HEADLINER`, a `COPY2.repertoire` row |
 | gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | As M; `viewLabel` is `Gallery` at 390. **Done, section 6**: `GALLERY2_HEADLINER`, a `COPY2.gallery` row; `railLabel` reaches no Headliner layout |
 | pricing | `eyebrow`, `perks`, `badgeRing` | `images`, `note`, `featsLabel`, `sub` | As M; `02` is markup by position. **Done, section 7**: `PRICING2_HEADLINER`, a `COPY2.pricing` row, which is also the gate of `tiersSeed` and `tierCols` |
-| calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | As M |
+| calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | As M. **Done, section 8**: `CAL2_HEADLINER`, a `COPY2.calendar` row, which is also the gate of `slotsSeed`; `eyebrow` is a function of the name (`cal2KickerOf`) and stands outside the row |
 | map | `listLabel`, `chipLabel`, `status` | `terms`, `homeCaption`, `venueCaption` | As M (`Venue link`, `Get directions`, `Other upcoming`) |
 | form | `eyebrow`, `photo2` | `note` | As M. Leave out `ringText` |
 | testimonials | `eyebrow` | — | The reviews are `QUOTES2_PAPERBACK` (the frame shows the second; it names the others by initials alone); the eyebrow, heading and button take M's words. **The frame draws stars** where M drew none. Leave out `ringText` |
@@ -792,9 +792,56 @@ Decided without asking; each can be reopened.
 7. **A heading may run to 38 characters here and 24 at layout 1**, so a long one typed here is shortened there.
 8. **On a whole page the calendar and the form now list the Wedding Set at £1,200**, since they read the same packages.
 
+### Settled in section 8 — the calendar
+
+Section 8, 2026-12-20, on `headliner-layout-2` (section 7 is `3f1e856`, the digest's baseline). Three calls asked with the numbers in hand, all taken as recommended: **Midcentury's behaviour as it stands** (a click picks, the orange follows, a
+second click unpicks, the arrow opens the form, the tabs are links, fewer dates make a shorter block); **at 390 a tapped row gains a small arrow to the form** (Midcentury and Paperback leave a picked date leading nowhere on a phone); **a long heading
+may take a third line**. Record: `notes/calendar.md`, *Headliner · layout 2*; `notes/templates.md`, *Headliner · layout 2 · The calendar*.
+
+**Where the frame differs from Midcentury's.** Squares, not discs; an orange block arrow at 1440 alone, not a half-disc at 1440 and 768; a solid sand rule, not one at 50 %; a black foot rule on the picked row, so all four rows are one height; the 768 labels hug the
+right edge, with no 167 cell; the 1440 column stands 116.1 in.
+
+**Readings corrected.** (1) The heading's frame is 756 / 604.89 wide and its text node 507.86 / 462.39: fitted to the frame, the seed breaks in the wrong place. (2) The tabs read 13 and 12 and the amounts 28 and 29 on the nodes, with one box height each: one size each here, 12.6
+and 28.8. (3) The 768 and 390 heights are the content's own sums (837.2, 700.04); nothing is imposed.
+
+**Step 1, the seed gate.** `cal2`, the two heading lines, `fieldSeed`'s four lines, `slotsSeed`, the inline editor's price gate and `PRICE_SEATS` in `limits.mjs` became one `COPY2.calendar` row; the line over the heading stays a function (`cal2KickerOf`), called where the row exists.
+Proved before Headliner's row went in: of 15,192 audit rows none moved; 0 of 882 renders different (Paperback, Headliner and Midcentury, every category, canvas and live), 0 of 168 (the other seven templates' calendar), 0 of 240 with the copy typed and 0 of 240 with it emptied,
+all ten templates. The live Paperback and Midcentury, every row, tab and arrow pressed at three widths: 66 states, 0 different.
+
+**Step 2, the fields.** `CAL2_HEADLINER`; `eyebrow`, `tabDates`, `tabPackages` and `tabEnquire` widened to design 1, `prompt` dropped. Caps in `notes/calendar.md`. `reach.mjs` agrees with the rows.
+
+**Step 3, the tree.** `HeadlinerCalendar2`; `calendar` joins `HL2_STAGES` and the `titleWordEms` list. No new art.
+
+**Measured.** Roots 738.0 on the canvas (900.5 published at 1440) / 836.8 / 699.9. Text, rules, squares and the arrow are within 3 px of the exports at 1440 and 768 (the 1440 labels and the first tab's right edge, 6: the import's advances), and within 1 px at 390.
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*, three widths, canvas and live: 0, 1, 4 and 9 dates, booked and past, a row with no date, kind or price, Cyrillic, one unbroken word, every field emptied, a one-line heading: no element past the root's edges, no two texts over each other, at 390 with a row tapped too. Run again at the final caps.
+- *The published tab*, 1920, 1440, 1181, 1180, 768 and 390: flush under the pricing and over the map, no sideways scroll; a pick, the arrow to the form and a second click at each.
+- **Keyboard**: 11 stops at 1440 and 768, 5 at 390 and 6 after a pick; sand rings on the ink, black on the orange row; Enter and Space pick and unpick.
+- `limits.mjs --check --extra-lines=heading`: 0 failing; `--seeds`: 0 over, all categories. `inline-probe`: PASS, 19 slots a width, 0 dead clicks, 1 off. `focus-probe --prime`: PASS, 21 controls a width. `photo-probe`: PASS (no photograph). Midcentury's and
+  Paperback's caps, inline and focus probes, and Headliner layout 1's inline and focus, PASS as well; the 66 pressed states again, 0 different, on the final tree.
+- `page-check.mjs Headliner 1`: no errors. A production build passes.
+- **The two-server digest** against `3f1e856`: ten themes, every category: 3 of 1,470 renders differ on the canvas and 3 of 1,470 live, each Headliner's calendar at `arch=1`, the three widths; the same three of 120 with
+  the calendar's copy typed and emptied, canvas and live.
+- **The cap diff**: only Headliner's calendar rows moved: layout 2's fields, caps, seeds and ledger, and two hints.
+
+### For the user (section 8)
+
+Decided without asking; each can be reopened.
+
+1. **The phone arrow is our design**, 35 px, the frame's square a size down. Paperback and Midcentury still have none; the same key would give it to them.
+2. **On a phone a long slot name wraps when its price is long too**, and once the row is tapped the price wraps as well. The row keeps its height.
+3. **A price holds 18 characters here** (`From £1,200` is 11), the phone's one line; Midcentury and Paperback allow 21.
+4. **The heading holds 50 characters here and 14 at layout 1**, so a long one typed here is shortened there.
+5. **A one-line heading keeps the room of two at 1440**, so the block arrow stays over the labels; with the heading and both labels emptied the arrow goes too.
+6. **The section's 1440 column is narrower than its neighbours'** (116 px in, where they stand at 49), as the frame draws it.
+7. **A Russian heading at the full 50 characters takes five lines**, not three: Anton has no Cyrillic, so it falls to a wider face. The block grows; nothing collides.
+8. **When the first date is booked or past, no row is orange** until a visitor picks one, as in Midcentury.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

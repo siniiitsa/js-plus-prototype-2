@@ -3804,6 +3804,10 @@ export const CAL2_PAPERBACK = { heading: 'Find a date that works for your event'
 // Midcentury's layout-2 calendar (plans/midcentury/layout-2.md, section 8) prints the same words through the same keys: a table of its own,
 // so the two templates' seeds can part without touching a reader. Its line over the heading is `cal2KickerOf` too.
 export const CAL2_MIDCENTURY = { heading: 'Find a date that works for your event', tabDates: 'Available dates', tabPackages: 'Packages', tabEnquire: 'Enquire' }
+// …and Headliner's (plans/headliner/layout-2.md, section 8; 208:12027 · 208:19405 · 208:24338), the same words again.
+export const CAL2_HEADLINER = { heading: 'Find a date that works for your event', tabDates: 'Available dates', tabPackages: 'Packages', tabEnquire: 'Enquire' }
+// The line over the heading is the one layout-2 word that is a function of the artist's name, so it is no row of these tables (a function there
+// would reach `eyebrow2Of` and fieldSeed as if it were words): sectionVm and fieldSeed call this wherever the template has a `COPY2.calendar` row.
 export const cal2KickerOf = (name) => `Book ${String(name ?? '').trim().split(/\s+/)[0]}®`
 
 // The layout-1 section eyebrows, one table per template that draws them, at its layout 1 alone. One row per category that DRAWS
@@ -3865,7 +3869,7 @@ export const EYEBROWS = {
 // A template's own words at its layout 2, one table a category by template, for the templates whose layout 2 is an own tree
 // (plans/headliner/layout-2.md, *Settled in session 0*, the seed gates). `copy2` is the one gate: sectionVm takes its seeds from it and
 // fieldSeed its `copy2(…)[f.k]`, so a template joins a category by adding its row here. A category joins in the session that converts
-// it: the header (section 1), the bio (section 2), the media (section 3), the video (section 4), the repertoire (section 5), the gallery (section 6) and the pricing (section 7) so far. It stands below every `<CAT>2_<TEMPLATE>` table, which it reads as it loads.
+// it: the header (section 1), the bio (section 2), the media (section 3), the video (section 4), the repertoire (section 5), the gallery (section 6), the pricing (section 7) and the calendar (section 8) so far. It stands below every `<CAT>2_<TEMPLATE>` table, which it reads as it loads.
 const COPY2 = {
   header: { Paperback: HERO2_PAPERBACK, Midcentury: HERO2_MIDCENTURY, Headliner: HERO2_HEADLINER },
   bio: { Paperback: BIO2_PAPERBACK, Midcentury: BIO2_MIDCENTURY, Headliner: BIO2_HEADLINER },
@@ -3874,6 +3878,7 @@ const COPY2 = {
   repertoire: { Paperback: REP2_PAPERBACK, Midcentury: REPERTOIRE2_MIDCENTURY, Headliner: REPERTOIRE2_HEADLINER },
   gallery: { Paperback: GALLERY2_PAPERBACK, Midcentury: GALLERY2_MIDCENTURY, Headliner: GALLERY2_HEADLINER },
   pricing: { Paperback: PRICING2_PAPERBACK, Midcentury: PRICING2_MIDCENTURY, Headliner: PRICING2_HEADLINER },
+  calendar: { Paperback: CAL2_PAPERBACK, Midcentury: CAL2_MIDCENTURY, Headliner: CAL2_HEADLINER },
 }
 // The table at design 1, undefined at every other design, template and category.
 export const copy2 = (cat, themeName, design) => (design === 1 ? COPY2[cat]?.[themeName] : undefined)
@@ -4708,8 +4713,8 @@ export const CAL_SLOTS  = [
 // Paperback's layout 2 (plans/paperback/layout-2.md, section call 8 (4), user call, 2026-12-15): its frame's four rows are these but the
 // Wedding's price, `From £2,200`. The slots an absent `slots` key stands for (`slotsSeed`): sectionVm, `repeaterRows` and limits.mjs call it.
 export const CAL_SLOTS2_PAPERBACK = CAL_SLOTS.map((sl, i) => (i === 3 ? { ...sl, price: 'From £2,200' } : sl))
-// Midcentury's layout 2 draws the same four rows (plans/midcentury/layout-2.md, section 8).
-export const slotsSeed = (themeName, d) => (d === 1 && (themeName === 'Paperback' || themeName === 'Midcentury') ? CAL_SLOTS2_PAPERBACK : CAL_SLOTS)
+// Midcentury's layout 2 draws the same four rows (plans/midcentury/layout-2.md, section 8). The templates are the ones with a `COPY2.calendar` row.
+export const slotsSeed = (themeName, d) => (copy2('calendar', themeName, d) ? CAL_SLOTS2_PAPERBACK : CAL_SLOTS)
 // Every key a slot row carries — what `blankRow()` asks of it. `after` counts
 // (a number, so 0 is not blank): a seeded row whose kind and price are emptied
 // keeps its date, as it did while the date was written out.
@@ -6470,11 +6475,12 @@ export const FIELDS = {
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390. Paperback's layout 2 sets it over the tabs, `Book Kai®`
     // (section call 8 (2)): seeded `cal2KickerOf(name)` in sectionVm and fieldSeed.
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 8) sets it the same way; its row is written out to six designs, every other index the 39 it read through '*'.
-    { k: 'eyebrow', l: 'Section label', d: 'Booking', in: { Backline: [0], Paperback: [1], Midcentury: [1], '*': [] }, chars: { Paperback: [null, 26], Midcentury: [39, 20, 39, 39, 39, 39], '*': 39 },
+    { k: 'eyebrow', l: 'Section label', d: 'Booking', in: { Backline: [0], Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 26], Midcentury: [39, 20, 39, 39, 39, 39], Headliner: [39, 28, 39, 39, 39, 39], '*': 39 },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Paperback: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.',
-        Midcentury: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.' } },
+        Midcentury: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.',
+        Headliner: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.' } },
     // Lattice's layout 1 draws a dotted torus (art, not a photograph) in that seat, so only layout 4's disc reads it.
     { k: 'image',   l: 'Photo', type: 'image', aspect: [1, 1], in: { Lattice: [3], Paperback: [3], Headliner: [3], Backline: [3], Midcentury: [3], '*': [0, 3] },
       hint: 'Fills the polaroid stack beside the month in layout 1, and the small disc on '
@@ -6482,7 +6488,7 @@ export const FIELDS = {
     { k: 'heading', l: 'Heading', d: 'Availability', in: { Lime: [0, 1, 2, 3], Grunge: [0, 1, 2, 3], Editorial: [0, 1, 2, 3], Pop: [0, 1, 2, 3], Lattice: [0, 1, 2, 3], Paperback: [1, 2, 3], Headliner: [0, 1, 2, 3], Backline: [0, 1, 2, 3], '*': [1, 2, 3] },
       // Paperback's layout 1 draws the month as its head, so it reads no heading. Headliner's layout 1 heads the maroon panel with it (`Pick a date.`). Lattice's layout 1 measured (limits.mjs calendar --themes=5 --designs=0); the others are Pop's, provisional.
       chars: { Retro: [null, 25, 36, 18], Lime: [25, 22, 32, 18], Grunge: [28, 24, 35, 23], Editorial: [14, 14, 21, 11], Pop: [13, 20, 24, 15],
-        Lattice: [25, 20, 24, 15], Paperback: [13, 42, 24, 15], Headliner: [14, 24, 35, 23],
+        Lattice: [25, 20, 24, 15], Paperback: [13, 42, 24, 15], Headliner: [14, 50, 35, 23],
         // Backline's layout 1 measured (limits.mjs calendar --themes=8 --designs=0 --upright): 32 binds at 1440, where a longer head makes a third line; layouts 2-4 are Pop's, provisional.
         Backline: [32, 20, 24, 15],
         // Midcentury's layout 2 measured (plans/midcentury/layout-2.md, section 8); layouts 1, 3 and 4 are Headliner's, as specAt resolved them.
@@ -6523,8 +6529,8 @@ export const FIELDS = {
     // JP-095 (a): the line every layout prints while no day is cued. Cased in
     // sectionVm, as the slot line beside it is; emptied, the seed again.
     // Paperback's layout 2 draws no foot (section call 8 (3)), so it has no seat for the prompt.
-    // Midcentury's layout 2 draws none either (plans/midcentury/layout-2.md, section 8).
-    { k: 'prompt',  l: 'Calendar instruction text', d: CAL_PROMPT, in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], '*': [0, 1, 2, 3] },
+    // Midcentury's layout 2 draws none either (plans/midcentury/layout-2.md, section 8), nor does Headliner's (plans/headliner/layout-2.md, section 8).
+    { k: 'prompt',  l: 'Calendar instruction text', d: CAL_PROMPT, in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [33, 24, 39, 50], Lime: [44, 23, 33, 47], Grunge: [44, 24, 36, 50], Editorial: [44, 29, 24, 50], Pop: [31, 32, 24, 50],
         Lattice: [33, 32, 24, 50], Paperback: [36, 22, 24, 44],
         // Headliner's layout 1 measured: 29 at 390, where the foot's line is three lines and a fourth would grow it; layouts 2-4 are Grunge's, written out.
@@ -6573,32 +6579,34 @@ export const FIELDS = {
           + 'while a day is picked. Left empty, neither is drawn.' },
     { k: 'slots',   l: 'Available dates', type: 'slots', max: 8, in: [1],
       // Midcentury's layout 2 measured (plans/midcentury/layout-2.md, section 8).
-      cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 18], Midcentury: [null, 15] },
-        price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 21], Midcentury: [null, 21] } },
+      cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 18], Midcentury: [null, 15], Headliner: [null, 15] },
+        price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 21], Midcentury: [null, 21], Headliner: [null, 18] } },
       hint: 'The dates layout 2 lists, each with what you play and what it starts from. '
           + 'The seeded dates count from the calendar start date (on the published page, from today once that '
           + 'has passed) until you type one; clear it and the row counts again.' },
     // JP-095 (a): the two column labels over that list; the ↓ is the markup's.
     { k: 'dateLabel',  l: 'Dates heading', d: CAL_DATE_LABEL, in: [1],
-      chars: { Paperback: [null, 9], Midcentury: [null, 7], '*': [null, 16] },
+      chars: { Paperback: [null, 9], Midcentury: [null, 7], Headliner: [null, 14], '*': [null, 16] },
       hint: 'The label over the list’s dates. Left empty, it is not drawn.' },
     { k: 'availLabel', l: 'Availability heading', d: CAL_AVAIL_LABEL, in: [1],
-      chars: { Retro: [null, 33], Paperback: [null, 15], Midcentury: [null, 15], '*': [null, 38] },
+      chars: { Retro: [null, 33], Paperback: [null, 15], Midcentury: [null, 15], Headliner: [null, 28], '*': [null, 38] },
       hint: 'The label over what you play each night. Left empty, it is not drawn; with both '
           + 'labels empty, their row goes.' },
     // Paperback's layout 2 prints no pill: the words name each row's arrow for screen readers (section call 8 (3)).
     { k: 'slotCta', l: 'Button (layout 2)', d: CAL_SLOT_CTA, in: [1],
       chars: { Editorial: [null, 25], Paperback: [null, 25], '*': [null, 26] },
       hint: { Paperback: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.',
-        Midcentury: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.' } },
+        Midcentury: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.',
+        Headliner: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.' } },
     // Paperback's layout-2 tabs (section call 8 (1)): links to this section, pricing and the enquiry form, each drawn while its section is on
     // the page and its words are not emptied; 390 draws the first alone, as its frame does.
-    // Midcentury's layout 2 draws the same three (plans/midcentury/layout-2.md, section 8; CAL2_MIDCENTURY holds the same words).
-    { k: 'tabDates', l: 'Tab: dates', d: CAL2_PAPERBACK.tabDates, in: { Paperback: [1], Midcentury: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24] },
+    // Midcentury's layout 2 draws the same three (plans/midcentury/layout-2.md, section 8; CAL2_MIDCENTURY holds the same words), and Headliner's
+    // (plans/headliner/layout-2.md, section 8; CAL2_HEADLINER).
+    { k: 'tabDates', l: 'Tab: dates', d: CAL2_PAPERBACK.tabDates, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24] },
       hint: 'The first tab beside the line over the heading, marked with a dot; it links to this section. Left empty, it is not drawn.' },
-    { k: 'tabPackages', l: 'Tab: packages', d: CAL2_PAPERBACK.tabPackages, in: { Paperback: [1], Midcentury: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24] },
+    { k: 'tabPackages', l: 'Tab: packages', d: CAL2_PAPERBACK.tabPackages, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24] },
       hint: 'The second tab; it links to your pricing and is drawn while pricing is on the page (not on phones). Left empty, it is not drawn.' },
-    { k: 'tabEnquire', l: 'Tab: enquire', d: CAL2_PAPERBACK.tabEnquire, in: { Paperback: [1], Midcentury: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24] },
+    { k: 'tabEnquire', l: 'Tab: enquire', d: CAL2_PAPERBACK.tabEnquire, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24] },
       hint: 'The third tab; it links to the enquiry form and is drawn while the form is on the page (not on phones). Left empty, it is not drawn.' },
     { k: 'types',   l: 'Event types', type: 'area', d: CAL_TYPES.join(', '), in: [3], list: ',',
       chars: { Paperback: [null, null, null, 11], '*': [null, null, null, 13] }, count: [null, null, null, 4],
@@ -7456,22 +7464,18 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Paperback' && design === 0) return BADGE_PAPERBACK
   // Midcentury's layout-1 booking card sets a year there (call 8).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Midcentury' && design === 0) return HERO_YEAR_MIDCENTURY
-  // A template's own layout-2 words (`COPY2`), a category at a time: the header's, the bio's, the media's, the video's, the repertoire's, the gallery's and the pricing's so far.
+  // A template's own layout-2 words (`COPY2`), a category at a time: the header's, the bio's, the media's, the video's, the repertoire's, the gallery's, the pricing's and the calendar's so far.
   const own2 = copy2(cat, themeName, design)
   if (own2 && f.k in own2) return own2[f.k]
+  // …and its calendar's line over the heading, `Book <first name>®`, which follows the name and so is no word of the table (`cal2KickerOf`).
+  if (own2 && f.k === 'eyebrow' && cat === 'calendar') return cal2KickerOf(artistName)
   // The act type is the header's alone (`shared`: the gallery's `kicker` is another field).
   if (f.k === 'kicker' && f.shared) return kickerSeed(themeName)
   if (f.k === 'eyebrow' && cat === 'bio' && (themeName === 'Paperback' || themeName === 'Lattice') && design === 0) return bioEyebrowOf(artistName)
   // The counter's word is per template: one `countLabel` entry in FIELDS, Backline's and Headliner's `d` its default; Paperback's and
   // Midcentury's frames type it lower-case (`vm.mediaCountWord`).
   if (f.k === 'countLabel' && cat === 'media' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 0) return MEDIA_COUNT_PAPERBACK
-  // Paperback's layout-2 calendar (section 8): `Book <first name>®` over the tabs and the frame's heading (the tabs are the fields' own `d`).
-  if (f.k === 'eyebrow' && cat === 'calendar' && themeName === 'Paperback' && design === 1) return cal2KickerOf(artistName)
-  if (f.k === 'heading' && cat === 'calendar' && themeName === 'Paperback' && design === 1) return CAL2_PAPERBACK.heading
-  // …and Midcentury's (plans/midcentury/layout-2.md, section 8): the same line and its own table's heading and tabs.
-  if (f.k === 'eyebrow' && cat === 'calendar' && themeName === 'Midcentury' && design === 1) return cal2KickerOf(artistName)
-  if (cat === 'calendar' && themeName === 'Midcentury' && design === 1 && f.k in CAL2_MIDCENTURY) return CAL2_MIDCENTURY[f.k]
-  // …and its map (section 9): the script, the heading, the list's label and the two pills in the frame's words (`map2Seed`).
+  // Paperback's layout-2 map (section 9): the script, the heading, the list's label and the two pills in the frame's words (`map2Seed`).
   // Midcentury's map reads its own table (plans/midcentury/layout-2.md, section 9).
   if (cat === 'map' && design === 1 && MAP2_SEEDS[themeName] && f.k in MAP2_SEEDS[themeName]) return MAP2_SEEDS[themeName][f.k]
   // …and its form (section 10): the script, the heading with no break or full stop, and the button in the frame's case.
@@ -7626,6 +7630,7 @@ export const INLINE_OFF = {
   // Paperback's layout-2 calendar draws no foot (section call 8 (3)): the prompt is not read there, and the Start Enquiry words name the arrows.
   'Paperback.1.calendar.slotCta': 'not drawn: the name screen readers give each date’s arrow; the panel edits it',
   'Midcentury.1.calendar.slotCta': 'not drawn: the name screen readers give each date’s arrow; the panel edits it',
+  'Headliner.1.calendar.slotCta': 'not drawn: the name screen readers give each date’s arrow; the panel edits it',
   'Pop.1.form.fields.placeholder': 'not drawn: the card’s boxes print the label, and a placeholder only once the label is emptied',
   'Pop.1.testimonials.quotes.when': 'not drawn: layout 2’s card has no seat for it',
   'Paperback.1.testimonials.quotes.when': 'not drawn: layout 2’s card has no seat for it',

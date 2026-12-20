@@ -30491,6 +30491,186 @@ function MidcenturyCalendar2({ s, g }) {
   )
 }
 
+// Headliner's layout-2 calendar (plans/headliner/layout-2.md, section 8; 208:12027 · 208:19405 · 208:24338): an ink band (Scheme 7), straight
+// against the pricing above and the map below. A head row (`Book Kai®`, the tabs, the first behind a drawn dot), a solid sand rule, the
+// heading beside the two column labels on its foot (not at 390), and the slots as ruled rows: the picked one an orange block with black
+// type and a black square under its arrow, the others open on the ink, in sand, with an outlined square. An orange block arrow stands over
+// the labels at 1440 alone. Each row: the mark in a column of a set width, the weekday over the kind, `From` small over the amount, the
+// square. 390 draws one tab, no labels, the short weekday, no `From` and no square.
+//
+// Midcentury's behaviour (`MidcenturyCalendar2`, user call, 2026-12-20): the tabs are links, a click on an open row picks it and the orange
+// follows, the arrow is the Book link (`calBookTo`), named by `slotCta`; a blocked row dims and its arrow links nowhere. **One departure
+// (user call)**: at 390, where the frame's rows have no arrow and a picked date led nowhere, the row a visitor has tapped gains a small
+// black square with the arrow to the form (`g.picked`: their own pick, never the resting cue), so the page at rest is the frame's.
+//
+// The stage is `vm.pad`'s (HL2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, rules and
+// outlines in px. `[size, line height, seat]`: the seat lowers the ink alone, a `top` that moves no box. 900 / 837 / 700 are the content's
+// own sums, so fewer dates make a shorter block. At 1440 the column stands 116.1 in, where the other sections stand at 49: the frame's.
+// `hw` is the heading's own text box, not the wider frame round it: its lines break where the frame's do, and longer copy takes a third
+// (user call). `arrow` is the block arrow's width and its place off the heading row's top right, so it moves with the row; `rowMin` keeps
+// the labels under it, and it over the list, when the heading is one line (a hair under the seed's two, which never move).
+// The import rounds two sizes a pixel apart between like texts (the tabs 13 and 12, the amounts 28 and 29): each is one size here, the one
+// their boxes were cut for (12.6, 28.8).
+const HL2_CALENDAR = {
+  desktop: {
+    fw: 1440, top: 86.4, foot: 86.4, padX: 116.1, gap: 19.8,
+    kick: [27, 1, 0], tab: [12.6, 1.19, 0.7], tabGap: 19.8,
+    h2: [54, 1, 0], hw: 507.86, rowMin: 106, labels: [11, 1.276, 1], labelGap: 28.8, arrow: [125.64, -8.65, -1.57],
+    list: 5.4,
+    row: {
+      minH: 128.7, padX: 19.8, gap: 25.2, mark: [65, 1, 0], markW: 225, midMin: 160, midH: 45,
+      day: [25, 1, 1.3], dayGap: 5.4, kind: [12, 1.17, 0], lead: [9, 1.32, 0], priceGap: 5.4, amount: [28.8, 1.007, 0], sq: 45, thin: 16,
+    },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 76.8, padX: 26, gap: 18.9,
+    kick: [26, 1, 0], tab: [12, 1.198, 0], tabGap: 18.9,
+    h2: [52, 0.992, 1.2], hw: 462.39, rowMin: 0, labels: [11, 1.222, 1], labelGap: 12,
+    list: 6,
+    row: {
+      minH: 119.31, padX: 18.9, gap: 24.1, mark: [46, 1.008, 0], markW: 215, midMin: 132, midH: 43.52,
+      day: [24, 1.004, 0], dayGap: 6, kind: [11, 1.222, 0], lead: [10, 1.2, 0], priceGap: 6, amount: [27, 1.019, 0.3], sq: 43, thin: 15,
+    },
+  },
+  mobile: {
+    fw: 390, top: 53.99, foot: 54.6, padX: 22.34, gap: 14.34,
+    kick: [20, 0.977, 0], tab: [10, 1.21, 0], tabGap: 14.34,
+    h2: [39, 1.003, 0], hw: 345.32, rowMin: 0, labels: null, labelGap: 0,
+    list: 5.59,
+    row: {
+      minH: 107.98, padX: 14.34, gap: 18.25, mark: [35, 1.01, 0], markW: 126.54, midMin: 44, midH: 35.37,
+      day: [18, 1.034, 1.2], dayGap: 5.59, kind: [10, 1.173, 0], lead: null, priceGap: 0, amount: [21, 0.975, 0], sq: 35, thin: 13,
+    },
+  },
+}
+function HeadlinerCalendar2({ s, g }) {
+  const { cur, setSel, blocked, picked } = g
+  const dev = hl2Dev(s)
+  const P = HL2_CALENDAR[dev]
+  const R = P.row
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const sand = s.onScheme[1].bg
+  const orange = s.onScheme[5].bg
+  const mob = dev === 'mobile'
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const anton = (t, ls, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1], letterSpacing: ls, textTransform: 'uppercase', ...seat(t), ...extra })
+  const big = (t, extra) => anton(t, '-0.005em', extra)
+  const small = (t, extra) => anton(t, '0.02em', extra)
+
+  // The head row: the line over the heading and the tabs, apart, the tabs wrapping under the line when they do not fit. The dot marks this
+  // section's own tab (drawn: Anton holds no `●`); 390 draws that tab alone. Live, each tab is a link to its section.
+  const tabs = mob ? s.calTabs.filter((t) => t.to === 'calendar') : s.calTabs
+  const headRow = (!!s.calKicker || tabs.length > 0) && (
+    <div style={row(u(P.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(P.gap / 2) })}>
+      {!!s.calKicker && <p style={big(P.kick, { minWidth: 0, overflowWrap: 'anywhere' })}>{s.calKicker}</p>}
+      {tabs.length > 0 && (
+        <div style={row(u(P.tabGap), { marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end', rowGap: u(P.tabGap / 2), minWidth: 0 })}>
+          {tabs.map((t) => {
+            const href = navHref(s, t.to)
+            const Tag = href ? 'a' : 'span'
+            return (
+              <Tag key={t.to} href={href} className={href ? 'hv-focus' : undefined} style={{
+                ...row('0px'), minWidth: 0, ...small(P.tab), color: sand, textDecoration: 'none', cursor: href ? 'pointer' : undefined,
+              }}>
+                {t.to === 'calendar' && (
+                  <span aria-hidden style={{ flex: 'none', display: 'flex', margin: '0.1em 0.3em 0 0.05em' }}><HeadlinerGlyph name="dot" /></span>
+                )}
+                <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{t.label}</span>
+              </Tag>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+
+  // The heading row: the heading in the frame's text box, fitted to its widest word, and the two labels hugging the right edge on its foot
+  // (not at 390). They keep to the room beside the heading's box, so long ones wrap there rather than squeeze it; each `↓` is held to its
+  // word by a no-break space.
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      ...big(P.h2, { flex: '0 1 auto', minWidth: 0, maxWidth: u(P.hw), overflowWrap: 'anywhere' }),
+      fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const labels = !!P.labels && (!!s.calDateLabel || !!s.calAvailLabel) && (
+    <div style={small(P.labels, {
+      marginLeft: 'auto', minWidth: 0, maxWidth: `calc(100% - ${u(P.hw)} - ${u(P.labelGap)})`, opacity: 0.8, textAlign: 'right', overflowWrap: 'anywhere',
+    })}>
+      {!!s.calDateLabel && <span>{`${s.calDateLabel}\u00a0↓`}</span>}
+      {!!s.calDateLabel && !!s.calAvailLabel && <span aria-hidden>{' · '}</span>}
+      {!!s.calAvailLabel && <span>{`${s.calAvailLabel}\u00a0↓`}</span>}
+    </div>
+  )
+
+  // The slots. A click on an open row picks it live and a second unpicks; the keyboard picks through the row's date, weekday and price, one
+  // pressable element beside the arrow (never round it: a link inside a button), Enter and Space. The ring is sand on the ink and black on
+  // the orange row, whose arrow reads the same property.
+  const rowBox = (lit) => ({
+    boxSizing: 'border-box', minHeight: u(R.minH), padding: `${u(R.padX / 2)} ${u(R.padX)}`, borderBottom: `2px solid ${lit ? HL2_INK : sand}`,
+    ...(lit ? { background: orange, color: HL2_INK, ...(s.live && { '--hvRing': HL2_INK }) } : null),
+  })
+  const slotRow = (sl, i) => {
+    const shut = blocked(sl)
+    const lit = !!cur && sl.iso === cur
+    const pickable = s.live && !!sl.iso && !shut
+    const toggle = () => setSel((v) => (v === sl.iso ? '' : sl.iso))
+    const pick = pickable ? (e) => (e.target.closest?.('a') ? setSel(sl.iso) : toggle()) : undefined
+    const keys = pickable ? {
+      role: 'button', tabIndex: 0, className: 'hv-focus', 'aria-pressed': lit,
+      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } },
+    } : {}
+    const dim = shut ? { opacity: 0.38 } : null
+    const href = shut ? undefined : navHref(s, s.calBookTo)
+    const Square = href ? 'a' : 'span'
+    const day = mob ? sl.short : sl.day
+    return (
+      <div key={i} onClick={pick} style={{ ...row(u(R.gap)), ...rowBox(lit), cursor: pick ? 'pointer' : undefined }}>
+        <div {...keys} style={row(u(R.gap), { flex: '1 1 0', minWidth: 0 })}>
+          <span style={big(R.mark, { flex: 'none', width: u(R.markW), whiteSpace: 'nowrap', ...dim })}>{sl.mark}</span>
+          <div style={col(u(R.dayGap), { flex: '1 1 0', minWidth: u(R.midMin), minHeight: u(R.midH), alignItems: 'stretch', ...dim })}>
+            {!!day && <span style={big(R.day, { whiteSpace: 'nowrap' })}>{day}</span>}
+            {!!sl.kind && <span style={small(R.kind, { opacity: 0.8 })}>{sl.kind}</span>}
+          </div>
+          {(!!sl.priceParts.amount || (!!R.lead && !!sl.priceParts.lead)) && (
+            <div style={col(u(R.priceGap), { flex: '0 1 auto', minWidth: 0, alignItems: 'flex-end', textAlign: 'right', ...dim })}>
+              {!!R.lead && !!sl.priceParts.lead && <span style={small(R.lead, { opacity: 0.75 })}>{sl.priceParts.lead}</span>}
+              {!!sl.priceParts.amount && <span style={big(R.amount)}>{sl.priceParts.amount}</span>}
+            </div>
+          )}
+        </div>
+        {(!mob || (lit && picked && !!href)) && (
+          <Square {...(href ? { href, 'aria-label': s.calSlotCta || undefined, className: 'hv-focus' } : { 'aria-hidden': true })} style={{
+            ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(R.sq), height: u(R.sq), color: sand,
+            ...(lit ? { background: HL2_INK } : { border: `2px solid ${sand}` }), ...dim,
+          }}><HeadlinerGlyph name="thin" style={{ fontSize: u(R.thin) }} /></Square>
+        )}
+      </div>
+    )
+  }
+
+  const A = P.arrow
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: sand, ...WRAP_LONG, ...(s.live && { '--hvRing': sand }) }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...col(u(P.gap), { alignItems: 'stretch' }) }}>
+        {headRow}
+        <div aria-hidden style={{ flex: 'none', height: 2, background: sand }} />
+        {(h2 || labels) && (
+          <div style={row(u(P.labelGap), { position: 'relative', justifyContent: 'space-between', alignItems: 'flex-end', minHeight: P.rowMin ? u(P.rowMin) : undefined })}>
+            {h2}{labels}
+            {A && <HeadlinerBlockArrow fill={orange} style={{ position: 'absolute', top: u(A[1]), right: u(A[2]), width: u(A[0]), height: 'auto', pointerEvents: 'none' }} />}
+          </div>
+        )}
+        <div style={col(u(P.list), { alignItems: 'stretch' })}>
+          {s.calSlots.length === 0 ? (
+            <div style={{ ...row('0px'), ...rowBox(false) }}><span style={small(R.kind, { fontSize: u(R.kind[0] * 1.2), opacity: 0.8 })}>No dates yet.</span></div>
+          ) : s.calSlots.map(slotRow)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Calendar({ s }) {
   // The month on show, as an offset into `s.calMonths`, and the day the visitor
   // has picked. Both inert on the editor canvas, where the section is a picture
@@ -31263,7 +31443,10 @@ function Calendar({ s }) {
     // Paperback's layout 2 is a block of its own (PaperbackCalendar2), after the seam: the pick (`cur`, `setSel`) and the blocked test go
     // over in `g`, so the published row picking is the one seam in a new picture; its arrows link where the foot's pill did (`calBookTo`).
     // Midcentury's (MidcenturyCalendar2, plans/midcentury/layout-2.md, section 8) takes the same arm and the same bundle.
+    // Headliner's (HeadlinerCalendar2, plans/headliner/layout-2.md, section 8) too, with one key of its own: `picked`, whether the lit row is the
+    // visitor's own pick and not the cue, which is what puts an arrow on it at 390.
     if (s.midcentury) return <MidcenturyCalendar2 s={s} g={{ cur, setSel, blocked }} />
+    if (s.headliner) return <HeadlinerCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
     if (s.paperback) return <PaperbackCalendar2 s={s} g={{ cur, setSel, blocked }} />
 
     // Lime — the slot list frames 964:64593 / 986:11861 / 986:11880, as a block

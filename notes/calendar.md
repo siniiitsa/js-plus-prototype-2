@@ -562,3 +562,39 @@ ahead of Paperback's line with the same `g` (`cur`, `setSel`, `blocked`). Frames
   `dateLabel`, `INLINE_LINES` `availLabel`) and `findFieldNode`'s begins-with rank for the two labels apply as they stand; the
   inline editor's two-part slot price names both templates.
 - **Testing**: the live harness needs `&today=` for the rows to count from a day, and `booked` is a list of ISO days.
+
+## Headliner · layout 2 (plans/headliner/layout-2.md, section 8, 2026-12-20)
+
+`HeadlinerCalendar2` / `HL2_CALENDAR` (`EncoreSection.jsx`, after `MidcenturyCalendar2`), dispatched from `Calendar`'s `s.v1` branch beside
+Midcentury's line with its `g` and one key more, `picked` (below). Frames `208:12027` (in the wrapper `208:12024`, no fill) / `208:19405` /
+`208:24338`, an ink band (`SCHEMES_OF.Headliner[1].calendar`, Scheme 7), straight against its neighbours.
+
+- **The gate is `COPY2.calendar`** (Paperback, Midcentury, Headliner). `sectionVm`'s layout-2 arm (`cal2`), the seeded heading, `fieldSeed`, `slotsSeed`,
+  the inline editor's two-part slot price and `limits.mjs`'s price samples all read it, so a later template takes the six by adding a row. **The line over the
+  heading is not in the row**: it is a function of the artist's name (`cal2KickerOf`), and a function there would reach `eyebrow2Of` and `fieldSeed` as if it
+  were words. `sectionVm` and `fieldSeed` call it wherever the template has a row.
+- **The stage** is the root (`u(v)` in `cqw`; `'calendar'` in `HL2_STAGES`), the frame's own numbers at three widths, **rules and outlines 2 px, unscaled**.
+  One column 19.8 / 18.9 / 14.34 apart inside 86.4 / 77 / 53.99 over **116.1** / 26 / 22.34: at 1440 the frame insets this section further than its neighbours (49).
+  Heights are the content's sums, so fewer dates make a shorter block.
+- **The head row**: the line (27 / 26 / 20) and the tabs (12.6 / 12 / 10), the first behind a drawn dot (`HeadlinerGlyph` `dot`: Anton holds no `●`); 390 draws that
+  tab alone. Live each is a link. Under it a solid sand rule.
+- **The heading row**: the heading (54 / 52 / 39) in the frame's **text box**, 507.86 / 462.39 / 345.32 wide, not the wider frame round it, so its lines break where
+  the frame's do; a third line for longer copy (user call). The two labels are one line on its foot, hugging the right edge, at 1440 and 768. **The block
+  arrow** (`HeadlinerBlockArrow`, 125.64 wide, 1440 alone) hangs off this row's top right; `rowMin` 106 keeps the labels under it when the heading is one
+  line. With the heading and both labels emptied the row goes, and the arrow with it.
+- **The rows** (128.7 / 119.31 / 107.98 tall, 5.4 / 6 / 5.59 apart): the picked one orange with `HL2_INK` type and a black square, the others sand on the ink with
+  an outlined square; the foot rule is inside the box, black on the orange. Mark in a column of a set width, weekday over `kind`, `From` over the amount,
+  `HeadlinerGlyph` `thin` in the square (Inter Tight's served file holds no `→`). **390 at rest**: short weekday, no `From`, no square.
+- **Live** (user call: Midcentury's answers): a click picks a row and the orange follows, a second click unpicks; the arrow is the Book link. Booked and past rows dim to .38
+  and link nowhere. On the canvas it is a picture.
+- **At 390 a tapped row gains a 35 px black square with the arrow to the form, and its price moves left** (user call, the one departure from Paperback and Midcentury,
+  where a picked date leads nowhere on a phone). It shows for **the visitor's own pick alone** (`g.picked`, `!!sel && cur === sel`), never the resting cue, so the page at rest is the
+  frame's; unpicking removes it, and with neither a form nor pricing on the page it is not drawn.
+- **Keyboard**: each row's date, weekday and price is one `role="button"` beside the arrow, Enter and Space, `aria-pressed`. `.hv-focus`, `--hvRing` sand on the root and
+  black on the orange row: 11 stops at 1440 and 768, 5 at 390 (6 after a pick).
+- **Caps** (`limits.mjs calendar --themes=7 --designs=1 --check --extra-lines=heading`): heading 50 (three lines, counted; the probe alone allows 59, which runs to four
+  under two samples), kind 15, tabs 24. **Four are set by combinations the probe cannot see**: the line 28 (beside the tab at 390; alone, 34), the
+  labels 14 and 28 (the pair on one line at 768; alone, 33 and 40), price 18 (one line at 390, where the probe finds no seat; 25 without). At 390 a row whose kind and price
+  are both near their caps wraps the kind at rest, and the price too once tapped, inside the row's own height (one unbroken word grows it). **Anton has no Cyrillic**: a heading in it at the cap falls to a
+  wider face and takes five lines; the block grows and nothing collides.
+- **Ledger**: `INLINE_OFF` `Headliner.1.calendar.slotCta`. `prompt` is not read at this design.

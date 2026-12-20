@@ -1343,6 +1343,17 @@ later sections inherit from it:
 - **An imposed frame height is worth asking about**: the spare room at 768 was a seat (the arrow's), not slack.
 - **The small arrow before a section label** is `HeadlinerBlockArrow` at 24 / 21.6 / 19.19.
 
+### Headliner · layout 2 · The calendar (section 8, 2026-12-20)
+
+`HeadlinerCalendar2` / `HL2_CALENDAR`, inside layout 2's seam with Midcentury's `g` and `picked`. The record is `notes/calendar.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **A lit row on a dark band** is a solid orange block with `HL2_INK` type, a black square under its arrow and `--hvRing` black set on the row; the others are sand on the ground.
+- **The square arrow** is a 45 / 43 / 35 box, black fill or a 2 px outline, with `HeadlinerGlyph` `thin` at about .35 of it.
+- **A heading breaks where the frame's does in the frame's text box**, not in the auto-layout frame round it, which here is 250 px wider.
+- **A phone state the frame does not draw** hangs on the visitor's own pick, so the page at rest stays the frame's.
+- **Caps for copy that shares a line** are set by the pair: `limits.mjs` types into one field at a time.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted
