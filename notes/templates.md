@@ -1354,6 +1354,17 @@ later sections inherit from it:
 - **A phone state the frame does not draw** hangs on the visitor's own pick, so the page at rest stays the frame's.
 - **Caps for copy that shares a line** are set by the pair: `limits.mjs` types into one field at a time.
 
+### Headliner · layout 2 · The map (section 9, 2026-12-20)
+
+`HeadlinerMap2` / `HL2_MAP`, inside layout 2's seam with Midcentury's `g`. The record is `notes/map.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **A black card on amber** is `HL2_INK` with sand type; its solid orange, amber and sand tiles all carry black type. **A sand card on amber** has a 2 px black border (the form's and the testimonials' cards are the same two).
+- **The focus ring follows the ground under the control**, not the section: black on the root, `--hvRing` sand set on each control standing on black.
+- **A ring on Anton type belongs on a box, not on the words**: the inline box is 1.5 em tall and reaches into the next line.
+- **An arrow after a name** is drawn over no-break spaces inside the name's own text, or Chrome puts it on a line of its own.
+- **Orange on the orange disc** is 1.17:1: a mark that crosses onto it turns black.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted
@@ -1916,7 +1927,7 @@ The section's record is `notes/calendar.md`, *Midcentury · layout 2*. What the 
 `g`. The section's record is `notes/map.md`, *Midcentury · layout 2*. What the later sections inherit from it:
 
 - **The gates of a section built on Paperback's keys, for the map**: the seam's `if (s.paperback || s.midcentury)`, the seed
-  table behind `map2Seed` (`MAP2_SEEDS`), `mapHeadingSeed`, `mapCueOf`, `fieldSeed`'s arm, `vm.mapChip` and `vm.mapFoot`, and
+  table behind `map2Seed` (`MAP2_SEEDS`; both `COPY2.map` / `copy2` since Headliner’s section 9), `mapHeadingSeed`, `mapCueOf`, `fieldSeed`'s arm, `vm.mapChip` and `vm.mapFoot`, and
   `limits.mjs`'s `rowsAt`. Some are spelled `d === 1 && T.name === 'Paperback'`, the other way round: grep both orders.
 - **A raster the frame holds may be only a drawing**: scan its pixels before shipping it. The map's was a grid and two roads
   in one colour, and is an inline SVG.

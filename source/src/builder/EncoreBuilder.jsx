@@ -44,7 +44,7 @@ import {
   THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TAGS, HERO_CTA, BIO_CREDIT, BIO_CTA,
   FACE_TITLE, FACE_BODY, BIO_TAG,
   BIO_SINCE_LABEL, BIO_ROLE_LABEL, BIO_BASE_LABEL, BIO_ABOUT_LABEL,
-  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel, map2Seed, mapCueOf, testiRestOf, mapFootOf,
+  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel, mapCueOf, testiRestOf, mapFootOf,
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
@@ -348,7 +348,12 @@ const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery',
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
-const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar'])
+const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map'])
+// A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
+// their measured widths (`vm.titleWordEms`, and the map's stat values).
+const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
+// A stat value's word in ems as the layout-2 travel card of each template sets it, for the trees that fit it to its tile (`vm.mapStatEms`): League Spartan tracked 0.5 %.
+const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w) }
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
 const HL2_FAN_POS = '50% 13%'
@@ -2124,12 +2129,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005))).toFixed(3)
   }
-  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns, its repertoire head (section 5) across the block, its gallery head (section 6) beside the label, its pricing head (section 7) in its column and its calendar head (section 8) in the frame's text box, and are fitted the same way, with two widths the table
+  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns, its repertoire head (section 5) across the block, its gallery head (section 6) beside the label, its pricing head (section 7) in its column, its calendar head (section 8) in the frame’s text box and its map head (section 9) in the travel card, and are fitted the same way, with two widths the table
   // has not (measured against it, 2026-12-19): the clamp's `…` is 0.703 em, and a Greek or Cyrillic letter, which another face draws,
   // 0.73. Both count 0.489 there, and the second pushed the 390 page sideways.
-  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar') && d === 1) {
-    vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005)
-      + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0))).toFixed(3)
+  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map') && d === 1) {
+    vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map(hl2WordEms)).toFixed(3)
   }
   // The player card's title stands beside the transport, in a column 134 wide at 390, so it is fitted to its widest word by
   // the same rule (JP-206: the cued track is now the second, whose `Manchester` broke inside the word there).
@@ -2840,18 +2844,18 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `kicker` is layout 2's "Travel radius" alone and `listLabel` layout 1's
   // "Upcoming gigs" alone (JP-090, JP-095 (b); the other layouts' eyebrows and
   // layout 2's list label were removed 2026-11-12).
-  // Paperback's layout 2 seeds both in its frame's words (`map2Seed`: `travel radius`, `Other upcoming`), and prints the list label
-  // again, over the rows under its travel card (section 9).
-  vm.mapKicker = cv('kicker', map2Seed(T.name, d, 'kicker', MAP_KICKER_2))
-  vm.mapListLabel = cv('listLabel', map2Seed(T.name, d, 'listLabel', MAP_LIST_LABEL))
-  // Paperback's layout-2 travel card tag, `Confirmed` (section call 9 (3)): uncased, '' (not drawn) when emptied.
-  // Midcentury's layout 2 reads the same two keys and the cue (plans/midcentury/layout-2.md, section 9).
-  vm.mapChip = cat === 'map' && d === 1 && (T.name === 'Paperback' || T.name === 'Midcentury') ? cv('chipLabel', map2Seed(T.name, d, 'chipLabel', '')) : ''
-  // The gig its map card rests on while the visitor has picked none (`mapCueOf`: the third on Paperback's layout 2 while the list is the
+  // A layout 2 with a tree of its own (`copy2`; fieldSeed reads the same table) seeds both in its frame's words (`Travel radius`, `Other
+  // upcoming`), and prints the list label again, over the rows under its travel card.
+  const map2 = cat === 'map' ? copy2('map', T.name, d) : undefined
+  vm.mapKicker = cv('kicker', map2?.kicker ?? MAP_KICKER_2)
+  vm.mapListLabel = cv('listLabel', map2?.listLabel ?? MAP_LIST_LABEL)
+  // …and its travel card's tag, `Confirmed`: uncased, '' (not drawn) when emptied.
+  vm.mapChip = map2 ? cv('chipLabel', map2.chipLabel) : ''
+  // The gig its map card rests on while the visitor has picked none (`mapCueOf`: the third on those layout 2s while the list is the
   // sample, else 0, the seam's page-first), an index into `vm.gigs`.
   vm.mapCue = cat === 'map' ? Math.max(0, Math.min(mapCueOf(c, T.name, d), vm.gigs.length - 1)) : 0
   // …and its foot line, `UK · 5 pins · 120 mi radius` (`mapFootOf`).
-  vm.mapFoot = cat === 'map' && d === 1 && (T.name === 'Paperback' || T.name === 'Midcentury') ? mapFootOf(c, vm.gigs.length) : ''
+  vm.mapFoot = map2 ? mapFootOf(c, vm.gigs.length) : ''
   // JP-095 (b) · JP-096 — the rest of layout 2's travel card, uncased: the two
   // locations' labels and captions and the stat row's labels, each dropped
   // when emptied, and the two pills, which read their seed again
@@ -2863,8 +2867,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapRadiusLabel = cv('radiusLabel', MAP_RADIUS_LABEL)
   vm.mapTimeLabel = cv('travelTimeLabel', MAP_TIME_LABEL)
   vm.mapFeeLabel = cv('feeLabel', MAP_FEE_LABEL)
-  const mapVenueSeed = map2Seed(T.name, d, 'venueCta', MAP_VENUE_CTA)
-  const mapRouteSeed = map2Seed(T.name, d, 'routeCta', MAP_ROUTE_CTA)
+  const mapVenueSeed = map2?.venueCta ?? MAP_VENUE_CTA
+  const mapRouteSeed = map2?.routeCta ?? MAP_ROUTE_CTA
   vm.mapVenueCta = String(cv('venueCta', mapVenueSeed)).trim() || mapVenueSeed
   vm.mapRouteCta = String(cv('routeCta', mapRouteSeed)).trim() || mapRouteSeed
   // Whether the Venue Link pill's label may wrap: only once it is typed longer
@@ -2888,11 +2892,16 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapMarker = mapPlaceLabel(c, 16)
   vm.mapTravelTime = cv('travelTime', MAP_TRAVEL_TIME)
   vm.mapFee = cv('fee', MAP_FEE)
-  // Midcentury's layout-2 stat tiles (plans/midcentury/layout-2.md, section 9): each value's widest word in League Spartan ems, tracked as the tree sets
-  // it, so the tree sets a long word smaller instead of breaking inside it (the 768 tile holds about six capitals at the frame's 19).
-  if (cat === 'map' && d === 1 && T.name === 'Midcentury') {
-    const wordEms = (v) => +Math.max(0, ...String(v ?? '').split(/\s+/).filter(Boolean).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
+  // A layout-2 travel card whose tree fits its stat values (section 9 of the Midcentury and Headliner plans): each value's widest word in the display face's
+  // ems, tracked as the tree sets it, so a long word sets smaller instead of breaking inside itself (the 768 tile holds about six capitals at the frame's 19).
+  const statEms = map2 && STAT_EMS[T.name]
+  if (statEms) {
+    const wordEms = (v) => +Math.max(0, ...String(v ?? '').split(/\s+/).filter(Boolean).map((w) => statEms(w.toUpperCase()))).toFixed(3)
     vm.mapStatEms = { radius: wordEms(vm.mapRadius), travelTime: wordEms(vm.mapTravelTime), fee: wordEms(vm.mapFee) }
+  }
+  // Headliner's layout-2 list sets each date in a fixed column on one line: the date's ems, so a longer one (`March 12`) sets smaller.
+  if (map2 && T.name === 'Headliner') {
+    vm.gigs = vm.gigs.map((x) => ({ ...x, dateEms: +hl2WordEms([x.month, x.day].filter(Boolean).join(' ')).toFixed(3) }))
   }
   // Layout 3's map panel copy — the frame's own, seeded and emptiable (QA,
   // 2026-09-15). The ring labels run inner ring first.
@@ -7978,7 +7987,7 @@ function drawnRows(sec, k, themeName) {
     const seats = n >= 3 ? [-1, 0, 1] : n === 2 ? [0, 1] : [0]
     return new Set(seats.map((k2) => live[(at + k2 + n) % n][1]))
   }
-  // Paperback's layout-2 map prints every gig of the page in its list but the featured one (`PaperbackMap2`), whose date and time it
+  // A layout-2 map with a `COPY2.map` row prints every gig of the page in its list but the featured one, whose date and time it
   // prints nowhere: on the canvas that is the resting cue (`mapCueOf`, the sample's third, else the first). Read through INLINE_HEAD's
   // rows alone; the venue and the city are drawn for every gig.
   if (sec.cat === 'map' && k === 'gigs') {

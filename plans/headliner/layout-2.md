@@ -88,7 +88,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 6 | `gallery` | `208:11914` · 1440 × 807 | `208:19294` · 768 × 570 | `208:24248` · 390 × 438 | **Amber.** The feature photograph (765 × 607, 4 px black border), an orange `Featured reel` tag, an orange square play; `MTV` (maroon), **`“MOOD SWING”`**, `View list ✕`, four tiles. 390: the one photograph, the heading and `Gallery ✕` under it | **Done** (2026-12-20; *Settled in section 6*) |
 | 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | **Done** (2026-12-20; *Settled in section 7*) |
 | 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | **Done** (2026-12-20; *Settled in section 8*) |
-| 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | |
+| 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | **Done** (2026-12-20; *Settled in section 9*) |
 | 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | |
 | 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | |
 | 12 | `footer` | `208:12362` · 1440 × 503 | `208:19734` · 768 × 781 | `208:24638` · 390 × 699.7 | **Ink.** `KAI MERCER` and a sand rule, the sand eye, the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (70 / 61 / 44), a vertical rule, eight links in two columns, an orange `Book now ↗`, a rule, the small print. Narrow: stacked, the vertical rule a horizontal one | |
@@ -276,10 +276,10 @@ The whole page (setup card 2), one probe at a time on a server of the session's 
 ## Open questions
 
 1. *Closed in session 0: leaks; read sizes off the nodes.* The nested `Device` modes in the desktop pricing, map and form: leak or intent.
-2. The five 860-tall tablet blocks.
+2. The five 860-tall tablet blocks. *The map's is its content's own sum (72.37 + 715.26 + 72.37), not an imposed height; the spare room is inside its rows, and a long venue's second line uses it (section 9). The form's is left.*
 3. The lit chip's grey square.
 4. *Closed in session 0: the match table.* The photographs' source size in Figma against their slots.
-5. What the map's raster holds that its vectors do not.
+5. *Closed in section 9: the `#1E1E1E` ground, the street grid and two roads in `#3A3A3A`, and the orange border; all redrawn as vectors.* What the map's raster holds that its vectors do not.
 6. Whether the fan's black-on-orange treatment also covers an artist's own upload (`mix-blend-mode`, as the frame) and an
    empty slot.
 7. **For the user: the linked layout-1 frames are not the ones layout 1 was fitted from.** At 768 the page is 12299 tall
@@ -495,7 +495,7 @@ the subtitle, both buttons, the strip) is within 1 px of the frame at all three 
 Decided without asking; each can be reopened.
 
 1. **One Location feeds the page**: layout 2's header prints it twice, and its cap here is 34. The panel shows the tightest cap on the page, 17 today, which is the **map**
-   placeholder's (corrected in section 2: the bio's own was 23, and is now none); section 9 re-measures it. Some caps allow one more line than the frame at 390 (the availability line, the Location, the first strip title).
+   placeholder's (corrected in section 2: the bio's own was 23, and is now none). *Section 9 re-measured it: layout 2's map prints its own Town and not the Location, so it caps nothing, and the panel shows the header's own 34.* Some caps allow one more line than the frame at 390 (the availability line, the Location, the first strip title).
    The subtitle's 160 and the two strip lines' 150 are Midcentury's numbers, a judgement and not a measurement.
 2. **An emptied cell of the black strip is not drawn, and the other becomes `01`**, so the strip never shows a lone `02`.
 3. **`Top Tracks`, not the frame's `Tracks`**, and one link a section, not the frame's five and three.
@@ -839,9 +839,58 @@ Decided without asking; each can be reopened.
 7. **A Russian heading at the full 50 characters takes five lines**, not three: Anton has no Cyrillic, so it falls to a wider face. The block grows; nothing collides.
 8. **When the first date is booked or past, no row is orange** until a visitor picks one, as in Midcentury.
 
+### Settled in section 9 — the map
+
+Section 9, 2026-12-20, on `headliner-layout-2` (section 8 is `eda2461`, the digest's baseline). Three calls asked with the numbers in hand, all taken as recommended: **Midcentury's behaviour as it stands** (the card rests on *Private wedding*, a row or a pin features its gig,
+the drawn map and its `+` / `–`, `Venue link` drawn without a link but leading nowhere, `↗` after a venue only with one, the 768 radius a circle and not the frame's oval, the computed `5 pins` and `120 mi`); **the route is black on the orange disc** (orange is 1.17:1 there, black 5.61:1);
+**a long venue takes a second line**. Record: `notes/map.md`, *Headliner · layout 2*; `notes/templates.md`, *Headliner · layout 2 · The map*.
+
+**Where the frame differs from Midcentury's.** A black travel card with three solid tiles in orange, amber and sand, where Midcentury's is navy; a sand map card with a black border; a black map in an orange border, its disc solid orange where Midcentury's is a tint; no date tiles, the date set large
+beside the venue; 2 px black rules; the status plain, with no tag round it.
+
+**Readings corrected.** (1) **860 at 768 is not imposed** (open question 2): 72.37 + 715.26 + 72.37 is the content's own sum. The spare room is in the rows, 101.51 tall for about 38 of type (81.9 for about 45 at 1440), which is where the second venue line goes. (2) **The raster holds only the ground, the street
+grid, two roads and the orange border** (open question 5). (3) The frame's `Confirmed` overhangs the card's inner edge by 4 to 6 px at 1440 and 768, and its `In transit` the column by 1.6 at 768: kept inside here. (4) The nested *Tablet* mode at 1440 is a leak; sizes were read off the nodes.
+
+**Step 1, the seed gate.** `MAP2_SEEDS` and `map2Seed`, `mapHeadingSeed`, `mapCueOf`, `fieldSeed`'s line, the kicker, list label, tag, foot and pill seeds became one `COPY2.map` row. `mapStatEms` stays a small table of its own, since it is a face's widths.
+Proved before Headliner's row went in: 0 of 15,193 audit rows moved; 0 of 720 map renders different (ten templates, canvas and live, as seeded, typed and emptied). The live Paperback and Midcentury, rows, zoom and links pressed: 300 states, 0 different.
+
+**Step 2, the fields.** `MAP2_HEADLINER`; `listLabel`, `chipLabel` and `status` widened to design 1, `terms`, `homeCaption` and `venueCaption` dropped there. Caps in `notes/map.md`. Typed into one at a time, every field moves the render exactly where the panel shows it.
+
+**Step 3, the tree.** `HeadlinerMap2`; `map` joins `HL2_STAGES` and the `titleWordEms` list. The art is drawn in the tree; no new file.
+
+**Measured.** Roots 737.5 on the canvas (900 published at 1440) / 860.1 / 1291.3. Ink within 1 px of the exports at 1440 and 390, and within 4 at 768 (`Expand view` 4 right, the heading, `Get directions` and the updated label 2).
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*, three widths, canvas and live: 0, 1, 2, 4 and 12 gigs, links, sold out, long venues, Cyrillic, every box at its cap in capitals, every field emptied, no fee, only a fee, gigs with nothing but a venue, no Town (the sample town stands, never the Location): no element past the root's edges. Run again at the final caps.
+- *Live*: every row and all five pins feature their gig, zoom runs 0.64 to 1.95, the links and their targets read without being followed, and the height holds on every page of twelve gigs.
+- **Keyboard**: 8 stops on the seed, 16 with twelve gigs, each ringed; Enter and Space feature a gig and keep the focus in the list. **One fault found and fixed**: the ring round a venue ran across the town under it.
+- *The published tab*, 1920, 1440, 1181, 1180, 768 and 390: flush under the calendar and over the form, no sideways scroll, no errors; a row, the zoom and the directions link at each.
+- `limits.mjs --check`: 0 failing; `--seeds`: 0 over. `reach.mjs` agrees with the rows. `inline-probe`: PASS, 38 slots a width, 0 dead clicks, 3 off. `focus-probe --prime`: PASS, 53 controls a width. `photo-probe`: PASS (no photograph).
+- **The two-server digest** against `eda2461`: ten themes, every category: 3 of 1,470 renders differ on the canvas and 3 of 1,470 live, each Headliner's map at `arch=1`, the three widths; the same three of 120 with
+  the map's copy typed and emptied, canvas and live.
+- The 300 pressed states of the live Paperback and Midcentury again, 0 different, on the final tree; their layout-2 map's caps, inline and focus probes, and Midcentury's and Headliner's layout-1 map caps, PASS. `page-check.mjs Headliner 1`: no errors. A production build passes.
+- **The cap diff**: only Headliner's map rows moved: layout 2's fields, caps, seeds and ledger, five hints, and the map's Location cap.
+
+### For the user (section 9)
+
+Decided without asking; each can be reopened.
+
+1. **The kicker, tag, pills and place labels share their lines**, so each pair has a cap that lets both be full: 21 and 12, 12 and 16, 24 and 24 characters.
+2. **On a phone a long venue grows its row** by about 18 px; the other two widths hold their height.
+3. **A Russian or Greek venue is wider than a Latin one**, since Anton has neither alphabet: at 768 a 14-letter town on both sides of the travel card breaks inside the word, and the buttons may take two rows. Nothing overlaps; the block grows.
+4. **`In transit` stands on every gig**, a sold-out or past one too, as in Midcentury. It is one box in the panel.
+5. **The pins are mouse-only**; by keyboard the list does the same thing.
+6. **The panel's hint for *Map label* changed** on Headliner's other layouts too, because one box serves both. So did four hints whose boxes only layout 2 shows.
+7. **The pager is our design**, the repertoire's: the frame draws five gigs and no pager.
+8. **Featuring a gig with a two-line name makes the drawn map shorter by one title line**, so the page under it does not move.
+9. **A longer month sets its date smaller** (`SEPT 30`), where the frame has room for three letters at its size.
+10. **`Confirmed` ends inside the card**; the frame lets it hang 4 to 6 px over the card's inner edge at 1440 and 768.
+11. **The header's Location box now takes 34 characters on this page**, up from 17, since the map no longer prints it. The calendar, bio and map do not shorten it at layout 2.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

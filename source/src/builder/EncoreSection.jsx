@@ -35276,6 +35276,401 @@ function MidcenturyMap2({ s, g }) {
   )
 }
 
+// Headliner's layout-2 map (plans/headliner/layout-2.md, section 9; 208:12109 · 208:19486 · 208:24391): the amber band (Scheme 4), two columns
+// at 1440 (659 each) and 768 (328.96 and the rest), one at 390. Left, the black travel card (the orange block arrow and its line, the dot and
+// its word, the heading, the two places either side of a dashed rule, three solid tiles, the two buttons) over the list of the page's other
+// gigs: the date and the venue in Anton on 2 px black rules, the status plain at the right. Right, the sand map card in a 2 px black border,
+// its drawn black map in an orange one. Behaviour is Midcentury's (user call, 2026-12-20).
+//
+// The stage is `vm.pad`'s (HL2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, rules and borders in
+// px. `[size, line box, seat]`: the seat lowers the ink alone. The columns' heights are the content's own sums (708 / 715.26), so 860 at 768
+// is no imposed height, but the rows carry the slack (101.51 for 38 of type there, 81.9 for 45 at 1440): **a long venue takes a second line in
+// it** (user call), and only a 390 row grows. `cardMin` is the map card's, and the art gives up one title line before the card grows, so
+// a two-line venue does not move the page.
+const HL2_MAP = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, left: 659, colGap: 24, stack: 16, cardMin: 708,
+    card: {
+      pad: 26, foot: 25.19, gap: 14, arrow: 23.98, headGap: 10, kick: [18, 21.6, 1.7], chip: [13, 16, 0], h2: [34, 34, 0], hw: 607,
+      loc: { label: [11, 13, 0], vgap: 6, value: [22, 22, 0], gap: 0, side: 177.33, dash: [2, 4, 2], dashMin: 40 },
+      stat: { pad: 12, gap: 10, label: [11, 13, 0], vgap: 4, value: [24, 24, 0] },
+      pills: { h: 46, pad: 20, gap: 10, size: 15, arrow: 11.94, up: 4.35, between: 10 },
+    },
+    list: {
+      gap: 6, label: [12, 14, -1], labelPad: 3.38, minH: 81.9, pad: 0.5, date: [40, 40, 0], dateW: 130, rowGap: 16,
+      venue: [32, 25, -1], wrap: 31, textGap: 6, meta: [12, 14, 0], status: [12, 14, 0],
+    },
+    pager: { h: 46, gap: 10, size: 15, y: 0.5, arrow: 38.06 },
+    map: {
+      pad: 22, gap: 12, head: [12, 14, 0], title: [30, 30, 0], titleGap: 6, place: [12, 14, 0], w: 603, h: 536.81, line: [12, 14, 0],
+      zoom: { d: 34, gap: 6, right: 10, bottom: 10, glyph: 12 },
+    },
+    // `c` seats a pin under its share of the art, `home` over the rings' centre (Midcentury's `MC2_MAP_PINS` and `MC2_MAP_AT`, the same seats)
+    art: { border: 4, k: 1, grid: [-2.75, 29.35], rings: [648, 423, 219], sw: 2, blob: [241.19, -48.24, -64.4, [111, 130, 96, 145]], pin: 18, pinR: 8, c: 7.5, home: 9, route: [3, 133, 6, 3] },
+  },
+  tablet: {
+    fw: 768, top: 72.37, foot: 72.37, padX: 24.44, left: 328.96, colGap: 15.04, stack: 12.97, cardMin: 715.26,
+    card: {
+      pad: 21.05, foot: 21.05, gap: 11.28, arrow: 21.62, headGap: 8.08, kick: [15, 18, 0], chip: [11, 14, 0], h2: [27, 27.26, 0], hw: 286.86,
+      loc: { label: [9, 10.34, 0], vgap: 5.64, value: [13, 13, 0], gap: 8.08, side: 0, dash: [1.88, 3.76, 1.88], dashMin: 40 },
+      stat: { pad: 9.68, gap: 8.08, label: [9, 10.34, 0], vgap: 3.76, value: [19, 19, 0] },
+      pills: { h: 39, pad: 16.17, gap: 8.08, size: 12, arrow: 9.6, up: 2.3, between: 8.08 },
+    },
+    list: {
+      gap: 5.64, label: [10, 12, 0], labelPad: 3.2, minH: 101.51, pad: 4, date: [21, 20.68, 0], dateW: 67.67, rowGap: 12.97,
+      venue: [19, 20.68, 0], wrap: 20.68, textGap: 5.64, meta: [10, 11.28, 0], status: [10, 12, 0],
+    },
+    pager: { h: 39.22, gap: 8.43, size: 13, arrowY: 0.64 },
+    map: {
+      pad: 17.76, gap: 9.68, head: [10, 11.28, 0], title: [24, 24.44, 0], titleGap: 5.64, place: [10, 11.28, 0], w: 330.1, h: 576.3, line: [9, 11, 0],
+      zoom: { d: 27.26, gap: 4.89, right: 8.7, bottom: 8.1, glyph: 10 },
+    },
+    // The frame's rings are squashed (741.53 x 695.53 and so on) and its pins shifted with them: circles on the frame's heights and the pins at the
+    // 1440 shares (user call, 2026-12-20)
+    art: { border: 3, k: 0.86, grid: [7.2, -17.25], rings: [695.53, 453.97, 234.04], sw: 1.88, blob: [113.73, -22.68, -69.7, [52, 61, 45, 68]], pin: 15.04, pinR: 6.7, c: 10.36, home: 7.29, route: [2.82, 62.03, 5.64, 2.82] },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, left: 0, colGap: 19.6, stack: 11.2, cardMin: 651.13,
+    card: {
+      pad: 18.2, foot: 18.2, gap: 9.8, arrow: 19.2, headGap: 7, kick: [12, 15.11, 1], chip: [10, 12.59, 0], h2: [24, 23.8, 0], hw: 305.6,
+      loc: { label: [9, 11.38, 0], vgap: 6, value: [12, 12, 0], gap: 7, side: 0, dash: [2, 4, 2], dashMin: 40 },
+      stat: { pad: 8.4, gap: 7, label: [9, 11.38, 0], vgap: 4, value: [17, 17, 0] },
+      pills: { h: 38, pad: 14, gap: 7, size: 12, arrow: 9.8, up: 2.1, between: 7 },
+    },
+    list: {
+      gap: 6, label: [10, 12, 0], labelPad: 2.8, minH: 54.42, pad: 8.4, date: [18, 18.19, 1], dateW: 58.8, rowGap: 11.2,
+      venue: [16, 17.63, 0], wrap: 17.63, textGap: 6, meta: [10, 12, 0], status: [10, 12, 0],
+    },
+    pager: { h: 32.19, gap: 7, size: 11, arrowY: 0.5 },
+    map: {
+      pad: 15.4, gap: 8.4, head: [10, 12, 0], title: [21, 21, 0], titleGap: 6, place: [10, 12, 0], w: 301.2, h: 522.13, line: [10, 12, 0],
+      zoom: { d: 28, gap: 4.2, right: 6.78, bottom: 6.78, glyph: 11 },
+    },
+    art: { border: 3, k: 0.7, grid: [-11.6, -17.57], rings: [631, 411, 213], sw: 2, blob: [120.47, -24.1, -62.7, [60, 60, 48, 72]], pin: 13, pinR: 6, c: 8.75, home: 6.3, route: [3, 66, 6, 3] },
+  },
+}
+// The raster's two colours (the grid and the roads are one): no scheme holds the line's.
+const HL2_MAP_LINE = '#3A3A3A'
+
+function HeadlinerMap2({ s, g }) {
+  const { pages, pg, feat, gig, rowsOf, onPick, zoom, setZoom, setPage, stats, dir, win, first, shown } = g
+  const dev = hl2Dev(s)
+  const P = HL2_MAP[dev]
+  const C = P.card
+  const L = P.list
+  const M = P.map
+  const A = P.art
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const sand = O[1].bg
+  const maroon = O[3].bg
+  const amber = O[4].bg
+  const orange = O[5].bg
+  const night = O[7].bg
+  const mob = dev === 'mobile'
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const anton = (t, ls, extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(t[0]), lineHeight: +(t[1] / t[0]).toFixed(4), letterSpacing: ls, textTransform: 'uppercase', ...seat(t), ...extra,
+  })
+  const big = (t, extra) => anton(t, '-0.005em', extra)
+  const small = (t, extra) => anton(t, '0.02em', extra)
+  const any = { minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere' }
+  // The frames type a `●` Anton lacks: drawn, as the calendar's tab.
+  const dotted = (t, words, color, style) => (
+    <span style={{ ...row('0px'), ...small(t), color, minWidth: 0, ...style }}>
+      <span aria-hidden style={{ flex: 'none', display: 'flex', margin: '0.1em 0.3em 0 0.05em' }}><HeadlinerGlyph name="dot" /></span>
+      <span style={any}>{words}</span>
+    </span>
+  )
+
+  // The travel card. The heading and the stat values are fitted to their widest word. `Max travel` is the radius the page's other layouts print.
+  const head = (!!s.mapKicker || !!s.mapChip) && (
+    <div style={row(u(C.headGap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(C.gap / 2), minHeight: u(C.kick[1]) })}>
+      {!!s.mapKicker && (
+        <div style={row(u(C.headGap), { minWidth: 0 })}>
+          <HeadlinerBlockArrow fill={orange} style={{ flex: 'none', width: u(C.arrow), height: 'auto' }} />
+          <span style={small(C.kick, any)}>{s.mapKicker}</span>
+        </div>
+      )}
+      {!!s.mapChip && dotted(C.chip, s.mapChip, sand, { marginLeft: 'auto' })}
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      ...big(C.h2, { overflowWrap: 'anywhere' }),
+      fontSize: s.titleWordEms ? `min(${u(C.h2[0])}, calc(${u(C.hw)} / ${s.titleWordEms}))` : u(C.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const Lc = C.loc
+  const place = (lab, value, end) => (
+    <div style={col(u(Lc.vgap), { minWidth: 0, alignItems: end ? 'flex-end' : 'flex-start', textAlign: end ? 'right' : 'left' })}>
+      {!!lab && <span style={small(Lc.label, { ...any, opacity: 0.75 })}>{lab}</span>}
+      {!!value && <span style={big(Lc.value, any)}>{value}</span>}
+    </div>
+  )
+  // At 1440 the two places take the frame's equal columns, a longer one its words' width; narrow, they hug and the rule takes the rest.
+  const side = `minmax(${Lc.side ? u(Lc.side) : 0}, auto)`
+  const [dk, dOn, dOff] = Lc.dash
+  const places = (
+    <div style={{ display: 'grid', gridTemplateColumns: `${side} minmax(${u(Lc.dashMin)}, 1fr) ${side}`, columnGap: u(Lc.gap), alignItems: 'end' }}>
+      {place(s.mapHomeLabel, s.mapHome, false)}
+      <span aria-hidden style={{
+        height: u(dk), opacity: 0.6, background: `repeating-linear-gradient(90deg, ${sand} 0 ${u(dOn)}, transparent ${u(dOn)} ${u(dOn + dOff)})`,
+      }} />
+      {gig ? place(s.mapVenueLabel, gig.city, true) : <span aria-hidden />}
+    </div>
+  )
+  // The tiles: equal boxes inside their borders, the sand one's 2 px black border (unseen on the black card) outside its share, so it reads
+  // 4 px smaller with its words 2 lower, as the frame draws it (user call).
+  const St = C.stat
+  const TILE = { radius: orange, travelTime: amber, fee: sand }
+  const edged = stats.some((x) => x.k === 'fee') ? 4 : 0
+  const tileW = ((P.left || P.fw - 2 * P.padX) - 2 * C.pad - (stats.length - 1) * St.gap - edged) / (stats.length || 1) - 2 * St.pad
+  const statFit = (k) => { const e = s.mapStatEms?.[k]; return e ? { fontSize: `min(${u(St.value[0])}, ${u(tileW / (e * 1.03))})` } : null }
+  const statRow = stats.length > 0 && (
+    <div style={row(u(St.gap), { alignItems: 'stretch' })}>
+      {stats.map((x) => (
+        <div key={x.k} style={col(u(St.vgap), {
+          flex: '1 1 0', boxSizing: 'content-box', minWidth: 0, padding: u(St.pad), background: TILE[x.k], color: HL2_INK, ...(x.k === 'fee' && { border: `2px solid ${HL2_INK}`, backgroundClip: 'padding-box' }),
+        })}>
+          {!!x.l && <span style={small(St.label, { ...any, opacity: 0.8 })}>{x.l}</span>}
+          <span style={{ ...big(St.value, any), ...statFit(x.k) }}>{x.v}</span>
+        </div>
+      ))}
+    </div>
+  )
+  const Pl = C.pills
+  const pillWrap = { whiteSpace: 'normal', overflowWrap: 'anywhere', maxWidth: '100%', '--hvRing': sand }
+  const pills = !!gig && (
+    <div style={row(u(Pl.between), { alignItems: 'flex-start', flexWrap: 'wrap', rowGap: u(Pl.between) })}>
+      <HeadlinerPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl} bg={orange} ink={HL2_INK} ring style={pillWrap} />
+      <HeadlinerPill2 s={s} label={s.mapRouteCta} ext={gig.directions} u={u} P={Pl} ink={sand} ring style={{ ...pillWrap, boxSizing: 'content-box', border: `1px solid ${sand}` }} />
+    </div>
+  )
+  const travel = (
+    <div style={col(u(C.gap), { alignItems: 'stretch', boxSizing: 'border-box', padding: `${u(C.pad)} ${u(C.pad)} ${u(C.foot)}`, background: HL2_INK, color: sand })}>
+      {head}{h2}{places}{statRow}{pills}
+    </div>
+  )
+
+  // The list: a row features its gig (the seam's `onPick`, live); the venue is the keyboard's way to it, a pressable beside the tickets arrow
+  // (a link, drawn only for a gig with one: user call), never round it: a sheet over the venue's own box, whose ring
+  // clears the line under it, where a ring round the words themselves (Anton's inline box is 1.5em tall) ran across it. A long venue wraps on a roomier line than the frame's one, whose box the
+  // negative margins give back; a long date sets smaller in its column (`gigs[].dateEms`).
+  const row1 = ({ gg, i }) => {
+    const tix = extLink(s, gg.url)
+    const Tix = tix ? 'a' : 'span'
+    // A picked gig leaves the list for the map card and the one it replaces takes a row, so the pressed venue unmounts: by keyboard, the
+    // focus is handed to the venue now at that place in the list (Midcentury's hand-on).
+    const pick = s.live ? {
+      ...pressable(`Show ${gg.venue || 'this gig'} on the map`, onPick(i)),
+      onKeyDown: (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        e.preventDefault()
+        const rowEl = e.currentTarget.parentElement.parentElement.parentElement, box = rowEl.parentElement, at = [...box.children].indexOf(rowEl)
+        onPick(i)()
+        requestAnimationFrame(() => box.children[Math.min(at, box.children.length - 1)]?.querySelector('[role="button"]')?.focus())
+      },
+    } : null
+    const pull = (L.venue[1] - L.wrap) / 2
+    return (
+      <div key={i} onClick={onPick(i)} style={row(u(L.rowGap), {
+        boxSizing: 'border-box', minHeight: u(L.minH), padding: `${u(L.pad)} 0`, borderBottom: `2px solid ${HL2_INK}`, cursor: s.live ? 'pointer' : undefined,
+      })}>
+        <span style={{ ...big(L.date, { flex: 'none', width: u(L.dateW), whiteSpace: 'nowrap' }), fontSize: gg.dateEms ? `min(${u(L.date[0])}, ${u(L.dateW / (gg.dateEms * 1.02))})` : u(L.date[0]) }}>
+          {!!gg.month && <span>{gg.month}</span>}{!!gg.month && !!gg.day && ' '}{!!gg.day && <span>{gg.day}</span>}
+        </span>
+        <span style={col(u(L.textGap), { flex: '1 1 0', minWidth: 0, justifyContent: 'center', alignItems: 'stretch' })}>
+          <span style={big([L.venue[0], L.wrap, 0], { display: 'block', position: 'relative', alignSelf: 'flex-start', maxWidth: '100%', margin: pull ? `${u(pull)} 0` : 0, overflowWrap: 'anywhere' })}>
+            <span style={seat(L.venue)}>{gg.venue}</span>
+            {pick && <span {...pick} style={{ position: 'absolute', inset: `${u(-pull)} 0`, cursor: 'pointer' }} />}
+            {/* The arrow stands on no-break spaces, so it stays with the venue's last word: an inline svg alone may break onto a line of its own. */}
+            {!!gg.url && (
+              <Tix {...tix} className={tix ? 'hv-focus' : undefined} aria-label={tix ? `Tickets: ${gg.venue}` : undefined} aria-hidden={tix ? undefined : true}
+                   style={{ position: 'relative', zIndex: 1, color: HL2_INK, textDecoration: 'none' }}>
+                {'\u00a0\u00a0\u00a0\u00a0'}<HeadlinerGlyph name="ne" style={{ position: 'absolute', left: '0.36em', bottom: '0.51em' }} />
+              </Tix>
+            )}
+          </span>
+          {!!gg.line && <span style={small(L.meta, { ...any, opacity: 0.8 })}>{gg.line}</span>}
+        </span>
+        {!!s.mapStatus && <span style={small(L.status, { flex: 'none', maxWidth: '30%', opacity: 0.8, textAlign: 'right', overflowWrap: 'anywhere' })}>{s.mapStatus}</span>}
+      </div>
+    )
+  }
+  const listOf = (p) => {
+    const rows = rowsOf(p)
+    return rows.length > 0 && (
+      <div style={col(u(L.gap), { alignItems: 'stretch' })}>
+        {!!s.mapListLabel && <span style={small(L.label, { alignSelf: 'flex-start', maxWidth: '100%', opacity: 0.8, paddingBottom: u(L.labelPad), overflowWrap: 'anywhere' })}>{`${s.mapListLabel} · ${rows.length}`}</span>}
+        {rows.map(row1)}
+      </div>
+    )
+  }
+  // Live and past one page, the published pager holds the tallest page (JP-172, `heldPages`).
+  const list = s.live && pages > 1 ? heldPages(pages, pg, listOf) : listOf(pg)
+
+  // The pager, the repertoire's dress (section 5) on the amber: sand arrows on black squares, the current page black on orange, the rest, and it, in
+  // a 2 px black outline. The frame draws none (its five gigs are one page).
+  const G = P.pager
+  const onPage = s.live ? (n) => setPage(Number(n) - 1) : undefined
+  const onStep = s.live ? (d) => setPage(Math.max(0, Math.min(pages - 1, pg + d))) : undefined
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: win.labels, active: win.at, onPage, onStep, label: 'Gig pages' })
+  const square = (key, child, bg, fg, keys) => (
+    <span key={key} {...keys} style={{
+      ...small([G.size, G.size, 0]), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`, minWidth: 0,
+      boxSizing: 'border-box', height: u(G.h), border: `2px solid ${HL2_INK}`, background: bg, color: fg, whiteSpace: 'nowrap', cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const arrow = (d) => (G.arrow
+    ? <HeadlinerPageArrow dir={d} fill={sand} style={{ flex: 'none', width: u(G.arrow), height: 'auto' }} />
+    : <HeadlinerGlyph name="arrow" style={{ position: 'relative', top: u(G.arrowY), transform: d === 'left' ? 'scaleX(-1)' : undefined }} />)
+  const pager = win.labels.length > 0 && (
+    <div {...group} style={row(u(G.gap))}>
+      {square('prev', arrow('left'), HL2_INK, sand, stepKeys(-1))}
+      {win.labels.map((p, i) => square(keyOf(p, i), p, i === win.at ? orange : 'transparent', HL2_INK, pageKeys(p, i === win.at)))}
+      {square('next', arrow('right'), HL2_INK, sand, stepKeys(1))}
+    </div>
+  )
+
+  // The map, Midcentury's drawn one in this frame's colours: what the raster holds (the ground, the street grid, two roads crossing at the
+  // map's centre) as vectors, the maroon blob over the top-right corner, then the two orange rings and the disc centred under the home pin, the
+  // dashed route from the featured gig's pin toward home, and the pins. Live, `+` / `–` scale the drawing a quarter a step (the seam's
+  // `zoom`, -2 … 3) and a pin features its gig. **The route is orange off the disc and black on it** (user call: orange on the orange disc is
+  // 1.17:1, black 5.6:1): the resting gig's pin stands off it, so the page at rest is the frame's.
+  const W = M.w
+  const H = M.h
+  const E = 1.6
+  const cw = 100 * A.k
+  const ch = 80 * A.k
+  const [ox, oy] = A.grid
+  const lines = []
+  for (let n = Math.floor((-E * W - ox) / cw); ox + n * cw <= E * W; n++) lines.push(`M${(ox + n * cw).toFixed(2)} ${(-E * H).toFixed(2)}V${(E * H).toFixed(2)}`)
+  for (let n = Math.floor((-E * H - oy) / ch); oy + n * ch <= E * H; n++) lines.push(`M${(-E * W).toFixed(2)} ${(oy + n * ch).toFixed(2)}H${(E * W).toFixed(2)}`)
+  const reach = 2 * E * Math.max(W, H)
+  const roads = PB2_ROADS.map((deg) => {
+    const a = (deg * Math.PI) / 180
+    const [x, y] = [Math.cos(a) * reach, Math.sin(a) * reach]
+    return `M${(-x).toFixed(2)} ${(-y).toFixed(2)}L${x.toFixed(2)} ${y.toFixed(2)}`
+  })
+  const layer = { position: 'absolute', inset: 0, transform: `scale(${s.live ? 1.25 ** zoom : 1})`, transformOrigin: '50% 50%', transition: 'transform .25s ease' }
+  // A pin's centre, in frame px from the rings' centre.
+  const pinAt = (i) => [(MC2_MAP_PINS[i][0] - MC2_MAP_AT[0]) * W, (MC2_MAP_PINS[i][1] - MC2_MAP_AT[1]) * H + A.c]
+  const fi = feat - first
+  const from = gig && fi >= 0 && fi < Math.min(shown.length, MC2_MAP_PINS.length) ? pinAt(fi) : null
+  const R = E * Math.max(W, H)
+  const [rOut, rMid, rDisc] = A.rings
+  const [rw, rlen, rOn, rOff] = A.route
+  const route = from && (() => {
+    const [px, py] = [from[0] + 0.08 * A.pin, from[1] + 0.55 * A.pin]
+    const [vx, vy] = [-px, -A.home - py]
+    const t = Math.min(rlen / Math.max(1e-6, Math.hypot(vx, vy)), 0.9)
+    return { d: `M${px.toFixed(2)} ${py.toFixed(2)}L${(px + t * vx).toFixed(2)} ${(py + t * vy).toFixed(2)}`, on: Math.hypot(px, py) < rDisc / 2 }
+  })()
+  const pin = (key, [x, y], bg, onClick) => (
+    <span key={key} aria-hidden onClick={onClick} style={{
+      position: 'absolute', left: u(x), top: u(y), width: u(A.pin), height: u(A.pin), boxSizing: 'border-box',
+      transform: 'translate(-50%, -50%) rotate(45deg)', borderRadius: `${u(A.pinR)} ${u(A.pinR)} 0 ${u(A.pinR)}`,
+      background: bg, boxShadow: `inset 0 0 0 ${u(A.sw)} ${night}`, cursor: onClick ? 'pointer' : undefined,
+    }} />
+  )
+  const [bs, br, bt, bR] = A.blob
+  const Z = M.zoom
+  const zoomBtn = (key, d, step) => (
+    <span key={key} {...(s.live ? pressable(step > 0 ? 'Zoom in' : 'Zoom out', () => setZoom((v) => Math.max(-2, Math.min(3, v + step)))) : null)} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(Z.d), height: u(Z.d), background: HL2_INK, cursor: s.live ? 'pointer' : undefined, userSelect: 'none',
+    }}>
+      <svg aria-hidden viewBox="0 0 12 12" fill="none" style={{ display: 'block', width: u(Z.glyph), height: u(Z.glyph) }}><path d={d} stroke={sand} strokeWidth="1.1" /></svg>
+    </span>
+  )
+  const art = (
+    <div style={{
+      position: 'relative', flex: '1 0 auto', boxSizing: 'content-box', minHeight: u(H - M.title[1]), border: `${A.border}px solid ${orange}`, overflow: 'hidden', background: night, isolation: 'isolate',
+      ...(s.live && { '--hvRing': sand }),
+    }}>
+      <div aria-hidden style={layer}>
+        <svg viewBox={`${-E * W} ${-E * H} ${2 * E * W} ${2 * E * H}`} style={{
+          position: 'absolute', left: '50%', top: '50%', width: u(2 * E * W), height: u(2 * E * H), transform: 'translate(-50%, -50%)',
+        }}>
+          <path d={lines.join('')} stroke={HL2_MAP_LINE} strokeWidth={2} />
+          <path d={roads.join('')} stroke={HL2_MAP_LINE} strokeWidth={8 * A.k} />
+        </svg>
+      </div>
+      <span aria-hidden style={{
+        position: 'absolute', right: u(br), top: u(bt), width: u(bs), height: u(bs), background: maroon, opacity: 0.45, borderRadius: bR.map((v) => u(v)).join(' '),
+      }} />
+      <div style={layer}>
+        <div style={{ position: 'absolute', left: `${MC2_MAP_AT[0] * 100}%`, top: `${MC2_MAP_AT[1] * 100}%`, width: 0, height: 0 }}>
+          <svg aria-hidden viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} style={{
+            position: 'absolute', left: u(-R), top: u(-R), width: u(2 * R), height: u(2 * R), overflow: 'visible', pointerEvents: 'none',
+          }}>
+            <circle r={(rOut - A.sw) / 2} fill="none" stroke={orange} strokeWidth={A.sw} opacity="0.35" />
+            <circle r={(rMid - A.sw) / 2} fill="none" stroke={orange} strokeWidth={A.sw} opacity="0.6" />
+            <circle r={rDisc / 2} fill={orange} opacity="0.9" />
+            {route && <path d={route.d} stroke={route.on ? HL2_INK : orange} strokeWidth={rw} strokeDasharray={`${rOn} ${rOff}`} fill="none" />}
+          </svg>
+          {pin('home', [0, -A.home], sand)}
+          {shown.slice(0, MC2_MAP_PINS.length).map((gg, i) => pin(i, pinAt(i), orange, onPick(first + i)))}
+        </div>
+      </div>
+      <div style={col(u(Z.gap), { position: 'absolute', right: u(Z.right), bottom: u(Z.bottom) })}>
+        {zoomBtn('in', 'M2.8 6H9.2M6 2.8V9.2', 1)}{zoomBtn('out', 'M2.8 6H9.2', -1)}
+      </div>
+    </div>
+  )
+  const Dir = dir ? 'a' : 'span'
+  const mapCard = (
+    <div style={col(u(M.gap), {
+      alignItems: 'stretch', boxSizing: 'border-box', minWidth: 0, minHeight: u(P.cardMin), padding: u(M.pad), border: `2px solid ${HL2_INK}`, background: sand, color: HL2_INK,
+    })}>
+      {(!!s.mapStatus || !!s.mapUpdated) && (
+        <div style={row(u(M.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(4) })}>
+          {!!s.mapStatus && dotted(M.head, s.mapStatus, maroon)}
+          {!!s.mapUpdated && <span style={small(M.head, { ...any, opacity: 0.7, marginLeft: 'auto', textAlign: 'right' })}>{s.mapUpdated}</span>}
+        </div>
+      )}
+      <div style={col(u(M.titleGap), { minWidth: 0, alignItems: 'stretch' })}>
+        {gig ? (
+          <>
+            {!!gig.venue && <h3 style={big(M.title, { overflowWrap: 'anywhere' })}>{gig.venue}</h3>}
+            {!!gig.city && <span style={small(M.place, { ...any, opacity: 0.8 })}>{gig.city}</span>}
+          </>
+        ) : <span style={big(M.title)}>No dates yet.</span>}
+      </div>
+      {art}
+      {(!!s.mapFoot || !!s.mapExpand) && (
+        <div style={row(u(M.gap), { justifyContent: 'space-between' })}>
+          <span style={small(M.line, any)}>{s.mapFoot}</span>
+          {!!s.mapExpand && (
+            <Dir {...dir} className={dir ? 'hv-focus' : undefined} style={small(M.line, {
+              ...row('0.5em', { flex: 'none' }), maxWidth: '60%', color: HL2_INK, textDecoration: 'none', cursor: dir ? 'pointer' : undefined,
+            })}>
+              <span style={any}>{s.mapExpand}</span>
+              <HeadlinerGlyph name="ne" style={{ position: 'relative', top: '-0.1em' }} />
+            </Dir>
+          )}
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: HL2_INK, ...WRAP_LONG, ...(s.live && { '--hvRing': HL2_INK }) }}>
+      <div style={{
+        boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(mob
+          ? col(u(P.colGap), { alignItems: 'stretch' })
+          : { display: 'grid', gridTemplateColumns: `${u(P.left)} minmax(0, 1fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }),
+      }}>
+        <div style={col(u(P.stack), { alignItems: 'stretch', minWidth: 0 })}>
+          {travel}{list}{pager}
+        </div>
+        {mapCard}
+      </div>
+    </div>
+  )
+}
+
 function EventsMap({ s }) {
   // The page of gigs, and the gig the visitor has picked out on the map. Both
   // are inert on the editor canvas, where the section is a picture of a website
@@ -36186,8 +36581,9 @@ function EventsMap({ s }) {
     // while that is on the page, else the page's first: the seam's `feat` with one more step, worked out here so every other template's
     // is untouched. `rowsOf(p)` is page p's list less its featured gig, for the held pager.
     // Midcentury's layout-2 map (208:23513 · 208:4042 · 208:7003; plans/midcentury/layout-2.md, section 9) takes the same seam and the
-    // same resting cue, in a block of its own (MidcenturyMap2).
-    if (s.paperback || s.midcentury) {
+    // same resting cue, in a block of its own (MidcenturyMap2), and so does Headliner's (208:12109 · 208:19486 · 208:24391; plans/headliner/layout-2.md,
+    // section 9; HeadlinerMap2).
+    if (s.paperback || s.midcentury || s.headliner) {
       const featOf = (p) => {
         const lo = p * perPage
         const hi = Math.min(s.gigs.length, lo + perPage)
@@ -36203,7 +36599,7 @@ function EventsMap({ s }) {
         pages, pg, first, shown, feat: pf, gig, rowsOf, onPick, zoom, setZoom, setPage, stats,
         dir: gig ? extLink(s, gig.directions) : null, win: pageWindow(pages, pg, true),
       }
-      return s.midcentury ? <MidcenturyMap2 s={s} g={g2} /> : <PaperbackMap2 s={s} g={g2} />
+      return s.headliner ? <HeadlinerMap2 s={s} g={g2} /> : s.midcentury ? <MidcenturyMap2 s={s} g={g2} /> : <PaperbackMap2 s={s} g={g2} />
     }
 
     // Lime (964:64594 1440 × 867, 986:11862 768 × 823, 986:11881 390 × 1286)
