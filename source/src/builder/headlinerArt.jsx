@@ -94,13 +94,14 @@ export function HeadlinerBlockArrow({ dir = 'right', width = 150, fill = '#02020
 
 /** The eye: a lens (stroke 4.4625), a pupil and a highlight arc (stroke 2.55), drawn in an 88 x 28.7 box
  *  at 1 (gallery 96 x 51 frame: the glyph at x 4, y 11.2). `ink` the lens and pupil, `glint` the arc. */
-export function HeadlinerEye({ width = 88, ink = '#3B758B', glint = '#F8F2E7', style, ...rest }) {
+// `round`: the lens's two corners joined round and the glint's ends capped round, as Headliner layout 2's footer eye is drawn (208:12374 · 208:12376).
+export function HeadlinerEye({ width = 88, ink = '#3B758B', glint = '#F8F2E7', round = false, style, ...rest }) {
   return (
     <svg viewBox="-2.23 -2.23 92.46 33.16" width={width * 92.46 / 88} height={width * 33.16 / 88} fill="none" aria-hidden="true"
       style={{ display: 'block', overflow: 'visible', ...style }} {...rest}>
-      <path d="M0 14.34C15.3 -4.78 72.67 -4.78 87.97 14.34C72.67 33.47 15.3 33.47 0 14.34Z" stroke={ink} strokeWidth="4.4625" />
+      <path d="M0 14.34C15.3 -4.78 72.67 -4.78 87.97 14.34C72.67 33.47 15.3 33.47 0 14.34Z" stroke={ink} strokeWidth="4.4625" {...(round && { strokeLinejoin: 'round' })} />
       <circle cx="44.04" cy="14.34" r="10.84" fill={ink} />
-      <path d="M44.05 7.9C40.65 12.15 40.65 16.4 44.05 20.65" stroke={glint} strokeWidth="2.55" />
+      <path d="M44.05 7.9C40.65 12.15 40.65 16.4 44.05 20.65" stroke={glint} strokeWidth="2.55" {...(round && { strokeLinecap: 'round' })} />
     </svg>
   )
 }

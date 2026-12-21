@@ -49563,6 +49563,166 @@ function MidcenturyFooter2({ s }) {
   )
 }
 
+// Headliner · layout 2 · the footer, *Statement* (plans/headliner/layout-2.md, section 12; frames 208:12362 · 208:19734 · 208:24638, 503 / 781.04 /
+// 699.65 tall): the footer's second design, which setup card 2 alone gives. Hookless, so it stands at `Footer`'s head on `s.v1`. The ink band
+// (Scheme 7, the footer's own design's seat), every ink and rule the frames' sand (`s.onScheme[1].bg`). The import is Midcentury's (`MC2_FOOTER`):
+// at 1440 two columns either side of a 2 px rule, the left the top row over the statement, pushed apart, the right the links over the button at the
+// block's top; at 768 and 390 one column, a 2 px rule between the statement and the links. Then a 2 px rule and the small print. The top row: the
+// name in Anton, its 60 % rule on the name's line, and at the row's right end the sand eye (`HeadlinerEye`, art: no field hides it, user call,
+// 2026-12-21), the media's drawing with the frame's round joins and caps. The statement in Anton 70 / 61 / 44, fitted to its widest word
+// (`vm.footerWordEms`); eight links in two columns read down; the orange `Book now ↗` (`HeadlinerPill2`, black type, the arrow drawn). The main
+// block holds the frame's height as a minimum (user call, 2026-12-21: the 768 and 390 frames stand 175 and 141 empty under the button). The small
+// print sets one size a width, the credit's (user call: the narrow frames set the copyright a size smaller in a line box of the same height).
+// A type triple is [size, line height, seat], the line height the text node's box over its size where the frame lays out on the box (the 390
+// statement's 132 for three lines, 1.0, though its node states 100.7 %; a link's `AUTO`), the seat a top that moves no box. The button's `up` seats the drawn `↗` as the
+// import does: the arrow's box centre over the label's, plus 0.123em, the hero's rule. Rules are
+// the frames' 2 px, unscaled (a cqw border is floored; the 390 frame's 1.761 is the import's scale). The stage is `vm.pad`'s (HL2_STAGES): the
+// root pads nothing.
+const HL2_FOOTER = {
+  desktop: {
+    fw: 1440, top: 56, foot: 55.41, side: 49, gap: 20, minH: 339.59, cols: { r: 491.19, gap: 56, inner: 26 }, stack: 16,
+    mark: { name: [28, 1, 0], ruleGap: 12, ruleW: 120, rowGap: 16 }, eye: { box: 120, h: 64, top: 14, lens: 110.4 },
+    h2: [70, 1, 0], hw: 736.81,
+    links: { type: [16, 24 / 16, 0], ls: '0.02em', row: 24, colGap: 64, rowGap: 18 },
+    pill: { h: 46, pad: 20, size: 15, gap: 10, arrow: 11.94, up: 4.35 },
+    small: { pt: 16, gap: 12, type: [12, 14 / 12, 0] },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 56, side: 49, gap: 18, minH: 621.64, cols: null, stack: 21.6,
+    mark: { name: [25, 1.008, 0], ruleGap: 10.8, ruleW: 108, rowGap: 14.4 }, eye: { box: 108, h: 57.59, top: 12.6, lens: 99.35 },
+    h2: [61, 1.003, 0], hw: 670,
+    links: { type: [14, 21 / 14, 0], ls: '0.021em', row: 22, colGap: 57.6, rowGap: 16.2 },
+    pill: { h: 41.375, pad: 18, size: 13, gap: 9, arrow: 10.75, up: 3.6 },
+    small: { pt: 14.4, gap: 10.8, type: [11, 1.178, 0] },
+  },
+  mobile: {
+    fw: 390, top: 49.308, foot: 49.308, side: 43.145, gap: 13.031, minH: 565.281, cols: null, stack: 15.673,
+    mark: { name: [18, 1.013, 1.5], ruleGap: 7.836, ruleW: 78.365, rowGap: 10.39 }, eye: { box: 79.245, h: 42.264, top: 9.246, lens: 72.91 },
+    h2: [44, 1, 0], hw: 303.71,
+    links: { type: [11, 16.73 / 11, 0], ls: '0.02em', row: 16.73, colGap: 41.736, rowGap: 11.711 },
+    pill: { h: 33.459, pad: 13.031, size: 11, gap: 6.516, arrow: 8.805, up: 2.78 },
+    small: { pt: 10.39, gap: 7.836, type: [9, 1.174, 0] },
+  },
+}
+const HL2_FOOT_RULE_MIN = 24
+function HeadlinerFooter2({ s }) {
+  const dev = hl2Dev(s)
+  const P = HL2_FOOTER[dev]
+  const M = P.mark
+  const E = P.eye
+  const L = P.links
+  const S = P.small
+  const C = P.cols
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const sand = O[1].bg           // #EEE3D1: every ink and rule
+  const cream = O[2].bg          // #F8F2E7: the eye's glint
+  const orange = O[5].bg         // #F85E34: the button
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const anton = (t, ls, extra) => ({ fontFamily: s.display, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1], letterSpacing: ls, textTransform: 'uppercase', ...extra })
+
+  // The wordmark: the name, then its rule at 60 % on the name's line. The name's measure is the row less the eye, the gaps and the rule at its least.
+  const colW = C ? P.hw : P.fw - 2 * P.side
+  const room = colW - E.box - M.rowGap - M.ruleGap - HL2_FOOT_RULE_MIN
+  const brand = String(s.brand || '').trim()
+  const wordmark = !!brand && (
+    <div style={row(u(M.ruleGap), { flex: '1 1 auto', alignItems: 'flex-start', minWidth: 0 })}>
+      <div style={anton(M.name, '-0.005em', {
+        flex: 'none', minWidth: 0, maxWidth: u(room), color: sand, overflowWrap: 'anywhere',
+        fontSize: s.footerNameEms ? `min(${u(M.name[0])}, calc(${u(room)} / ${s.footerNameEms}))` : u(M.name[0]),
+      })}><span style={seat(M.name)}>{s.brand}</span></div>
+      <span aria-hidden style={{
+        flex: `0 1 ${u(M.ruleW)}`, minWidth: u(HL2_FOOT_RULE_MIN), height: '2px', marginTop: `calc(${u(M.name[0] * M.name[1] / 2)} - 1px)`, background: sand, opacity: 0.6,
+      }} />
+    </div>
+  )
+  // The eye: the lens's own box is the frame's numbers; `HeadlinerEye`'s svg stands 2.23 of its 88 outside it.
+  const k = E.lens / 88
+  const top = (
+    <div style={row(u(M.rowGap), { alignItems: 'flex-start', justifyContent: 'space-between', minWidth: 0 })}>
+      {wordmark || <span />}
+      <span aria-hidden style={{ flex: 'none', position: 'relative', width: u(E.box), height: u(E.h) }}>
+        <HeadlinerEye ink={sand} glint={cream} round style={{
+          position: 'absolute', left: u((E.box - E.lens) / 2 - 2.23 * k), top: u(E.top - 2.23 * k), width: u(92.46 * k), height: 'auto',
+        }} />
+      </span>
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the field is an area).
+  const statement = !!String(s.footerStatement || '').trim() && (
+    <h2 style={anton(P.h2, '-0.005em', {
+      margin: 0, color: sand, maxWidth: '100%', overflowWrap: 'anywhere', whiteSpace: 'pre-line', ...seat(P.h2),
+      fontSize: s.footerWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.footerWordEms}))` : u(P.h2[0]),
+    })}>{s.footerStatement}</h2>
+  )
+  // The links, the halved list placed down two columns (the DOM and the Tab order read the same). An address the artist typed leaves the page in
+  // a new tab, a section id scrolls, and on the canvas both are an <a> with no href at all (`navHref`). Ringed in sand while live.
+  const cols = s.footerCols
+  const links = s.footerLinks.length > 0 && (
+    <div style={{
+      // Each column is its widest label, as the frame's, up to an equal share of the row, so a label at its cap holds with every label at it.
+      display: 'grid', gridTemplateColumns: cols.map(() => `fit-content(calc((100% - ${cols.length - 1} * ${u(L.colGap)}) / ${cols.length}))`).join(' '),
+      gridAutoRows: `minmax(${u(L.row)}, auto)`,
+      // Stretched across its column, so the share has a width to read; the tracks still stand at the start.
+      justifyContent: 'start', alignSelf: 'stretch', columnGap: u(L.colGap), rowGap: u(L.rowGap), minWidth: 0, maxWidth: '100%',
+    }}>
+      {cols.map((list, ci) => list.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return (
+          <a key={`${ci}.${i}`} {...(ext || { href: navHref(s, l.to) })} className={s.live ? 'hv-focus' : undefined} style={anton(L.type, L.ls, {
+            gridColumn: ci + 1, gridRow: i + 1, alignSelf: 'start', minWidth: 0, color: sand, textDecoration: 'none', cursor: 'pointer', overflowWrap: 'anywhere',
+          })}><span style={seat(L.type)}>{l.label}</span></a>
+        )
+      }))}
+    </div>
+  )
+  // The button: the frames' orange square, black Anton and the drawn `↗`, on the page's booking anchor; a long label wraps.
+  const pill = !!s.footerCta && (
+    <HeadlinerPill2 s={s} label={s.footerCta} to={s.bookTo} u={u} P={P.pill} bg={orange} ink={HL2_INK} ring
+      style={{ alignSelf: 'flex-start', maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+  )
+  const rule = (extra) => <span aria-hidden style={{ display: 'block', flex: 'none', background: sand, ...extra }} />
+  const main = C ? (
+    <div style={row(u(C.gap), { alignItems: 'stretch', minHeight: u(P.minH), minWidth: 0 })}>
+      <div style={col(u(P.stack), { flex: '1 1 0', minWidth: 0, justifyContent: 'space-between', alignItems: 'stretch' })}>
+        {top}{statement}
+      </div>
+      {/* The rule stands between the columns only while the right one holds something. */}
+      {rule({ width: '2px', visibility: links || pill ? undefined : 'hidden' })}
+      <div style={col(u(C.inner), { flex: `0 0 ${u(C.r)}`, minWidth: 0, alignItems: 'flex-start' })}>
+        {links}{pill}
+      </div>
+    </div>
+  ) : (
+    <div style={col(u(P.stack), { minHeight: u(P.minH), minWidth: 0, alignItems: 'stretch' })}>
+      {top}{statement}
+      {/* The rule stands over the links (or the button) only while one of them is drawn. */}
+      {(links || pill) && rule({ height: '2px' })}
+      {links}
+      {!!pill && <div style={{ display: 'flex', minWidth: 0 }}>{pill}</div>}
+    </div>
+  )
+
+  return (
+    // The root is the stage, and the wrapper pads the published tab's surplus round it (`vm.pad`, HL2_STAGES). `--hvRing` rings the links and the
+    // button in sand on the ink band.
+    <div style={{ position: 'relative', boxSizing: 'border-box', containerType: 'inline-size', color: sand, ...(s.live && { '--hvRing': sand }) }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG }}>
+        {main}
+        <div style={{ marginTop: u(P.gap) }}>
+          {rule({ height: '2px' })}
+          <div style={row(u(S.gap), { alignItems: 'flex-start', justifyContent: 'space-between', paddingTop: u(S.pt), color: sand })}>
+            {!!s.copyright && (
+              <span style={anton(S.type, '0.02em', { flex: '1 1 0', minWidth: 0, overflowWrap: 'anywhere' })}><span style={seat(S.type)}>{s.copyright}</span></span>
+            )}
+            <span style={anton(S.type, '0.02em', { flex: 'none', marginLeft: 'auto', opacity: 0.8, whiteSpace: 'nowrap' })}><span style={seat(S.type)}>{s.footerCredit}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Midcentury · layout 1 · the footer (plans/midcentury/layout-1.md, section 11; frames 208:36681 · 208:40544 · 208:42651, 411.75 / 752.09 / 983.02 tall).
 // A tree of its own at `Footer`'s head (`Footer` owns no hook); the guest list's state is this block's, as Headliner's and Backline's are. The bio's stage:
 // the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 48 down and 64 / 51 / 38 over the foot.
@@ -49753,7 +49913,8 @@ function Footer({ s }) {
   if (s.limeTree && s.midcentury && s.v0) return <MidcenturyFooter s={s} />
   if (s.limeTree && s.backline) return <BacklineFooter s={s} />
   // It has two designs since layout 2's session 0 (`FOOTER_DESIGNS`, data.js; plans/headliner/layout-2.md, call 3): layout 1's, *Guest list*, is
-  // HeadlinerFooter, and layout 2's, *Statement*, falls to the tree below in Headliner's tokens, the placeholder, until its section 12 draws HeadlinerFooter2.
+  // HeadlinerFooter, and layout 2's, *Statement*, HeadlinerFooter2 (section 12), which holds no state.
+  if (s.limeTree && s.headliner && s.v1) return <HeadlinerFooter2 s={s} />
   if (s.limeTree && s.headliner && s.v0) return <HeadlinerFooter s={s} />
   // Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): layout 1's, *Guest list*, is
   // PaperbackFooter, and layout 2's, *Statement*, PaperbackFooter2 (section 12), which holds no state.

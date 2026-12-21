@@ -55,7 +55,7 @@ import {
   MAP_STATUS, MAP_UPDATED, MAP_EXPAND,
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
-  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_SEEDS,
+  footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
@@ -348,7 +348,7 @@ const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery',
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
-const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials'])
+const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -377,6 +377,20 @@ const FORM2_PRICE_EMS = { Midcentury: (w) => 1.06 * (spartanEms(w.toUpperCase())
 // The layout-2 footer's fit (section 12): the statement and the name set in League Spartan, each to its widest word. `spartanEms` is read at 1000 px; the
 // factor held words of 17 to 27 letters on one line at the three widths (plans/midcentury/layout-2.md, *Settled in section 12*); no smaller one was tried.
 const MC2_FOOT_FIT = 1.06
+// Headliner's layout-2 footer's (section 12): Anton's table is read at 1000 px, and the desktop canvas sets a fitted word wider than it (0.82 of the frame's
+// size): at 1 a 41-letter run of `M` broke onto a second line there; at 1.03 it, a run of `W` and two real Russian words of 24 letters hold one line at
+// all three widths. A run of only Ж, Ш and Щ (the fallback face's widest) still breaks inside itself, as the other layout-2 heads' do.
+const HL2_FOOT_FIT = 1.03
+// A word in ems as each layout-2 footer, *Statement*, sets its statement and its name (each plan's section 12), by template, for the fit to its widest
+// word (`vm.footerWordEms`, `vm.footerNameEms`). Paperback's: Bricolage less the frames' -3.5 % tracking, its clamp's `…` as Bricolage sets it, times
+// 1.18, layout 1's footer's factor (the layout-2 heads' 1.13 broke a cap-length run of `M` onto a second line at all three widths and of `W` at 768
+// and 390; the table is read at 1000 px). Midcentury's: League Spartan in capitals plus its +0.5 % tracking, times MC2_FOOT_FIT.
+const FOOT2_EMS = {
+  Paperback: (w) => 1.18 * (bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)),
+  Midcentury: (w) => MC2_FOOT_FIT * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length),
+  // Headliner's (plans/headliner/layout-2.md, section 12): Anton tracked -0.5 %, its heads' measure (`hl2WordEms`), times HL2_FOOT_FIT.
+  Headliner: (w) => HL2_FOOT_FIT * hl2WordEms(w),
+}
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
 // rule, below. The section's own seat and the ground of the section above it (`vm.seamAbove`) both read it, so the two cannot drift.
@@ -3167,13 +3181,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // column is built round, and it does not fall out of the measure alone in a
   // display face narrower than the frame's. Kept in step with FIELDS.footer's
   // own default, and rendered `pre-wrap` so an edited statement can break too.
-  // Paperback's layout-2 footer, *Statement* (design 1; plans/paperback/layout-2.md, section 12), types no break (FOOTER2_PAPERBACK; fieldSeed mirrors it).
-  // Midcentury's layout-2 footer is a *Statement* too (plans/midcentury/layout-2.md, section 12): `foot2` is the design's seed table, by template
-  // (FOOTER2_SEEDS), and `pbFoot2` what is Paperback's alone (its Bricolage fit and its seal's words).
-  const foot2 = cat === 'footer' && d === 1 ? FOOTER2_SEEDS[T.name] : undefined
-  const pbFoot2 = !!foot2 && T.name === 'Paperback'
-  vm.footerStatement = cased(cv('statement', T.name === 'Headliner' ? FOOTER_STATEMENT_HEADLINER : T.name === 'Backline' ? FOOTER_STATEMENT_BACKLINE
-    : foot2 ? foot2.statement : FOOTER_STATEMENT))
+  // A layout-2 footer, *Statement* (design 1: Paperback's, Midcentury's, each plan's section 12), types no break: `foot2` is its `COPY2.footer` row
+  // (`copy2`, which fieldSeed reads too), undefined at every other design and template.
+  const foot2 = cat === 'footer' ? copy2('footer', T.name, d) : undefined
+  vm.footerStatement = cased(cv('statement', foot2 ? foot2.statement : T.name === 'Headliner' ? FOOTER_STATEMENT_HEADLINER : T.name === 'Backline' ? FOOTER_STATEMENT_BACKLINE
+    : FOOTER_STATEMENT))
   // The statement's widest word in the display face's ems × `faceK`
   // (`navFace`'s table) — `wordEms`' rule, for a third hand-scaled Bold that is
   // not `vm.title`: Editorial's footer fits the frame's 57.84 to it rather than
@@ -3195,17 +3207,6 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Paperback') {
     vm.footerWordEms = +(1.18 * Math.max(0, ...String(vm.brand || '').split(/\s+/).filter(Boolean).map((w) => bricolageEms(w) - 0.035 * [...w].length))).toFixed(3)
   }
-  // Its design 1 (section 12) sets the statement large and the name small, each wrapping between words in its own measure and fitted to its
-  // widest word, times 1.18, layout 1's footer's factor (the table is read at 1000 px; see `vm.titleWordEms`): the layout-2 heads' 1.13 broke a
-  // cap-length run of `M` onto a second line at all three widths and of `W` at 768 and 390. The clamp's `…` is counted as Bricolage sets it.
-  if (pbFoot2) {
-    const ems = (t) => +(1.18 * Math.max(0, ...String(t || '').split(/\s+/).filter(Boolean)
-      .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
-    vm.footerWordEms = ems(vm.footerStatement)
-    vm.footerNameEms = ems(vm.brand)
-    // The seal's words (section call 12), in capitals by the svg; emptied, the disc and the vinyl stay, bare.
-    vm.footerRingWords = String(cv('ringText', BADGE_PAPERBACK)).trim()
-  }
   // Backline's layout-1 footer sets the artist's name in TT2020, which is monospaced, so the widest word is a character count (`ttEms`). The
   // template's dot is a run of its own that stays with the last word (BacklineFooter), so the last word is measured with it.
   if (T.name === 'Backline') {
@@ -3217,11 +3218,18 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // word, the header's and the bio's sum, fits the mark cell (MidcenturyFooter).
   // Its design 1, *Statement* (plans/midcentury/layout-2.md, section 12), sets the statement large and the name small, each wrapping between words in its
   // own measure and fitted to its widest word (`vm.footerWordEms` the statement's there, `vm.footerNameEms` the name's), the same sum times MC2_FOOT_FIT.
-  if (T.name === 'Midcentury') {
-    const ems = (t) => Math.max(0, ...String(t || '').split(/\s+/).filter(Boolean).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length))
-    vm.footerWordEms = foot2 ? +(MC2_FOOT_FIT * ems(vm.footerStatement)).toFixed(3) : +ems(vm.brand).toFixed(3)
-    if (foot2) vm.footerNameEms = +(MC2_FOOT_FIT * ems(vm.brand)).toFixed(3)
+  if (T.name === 'Midcentury' && !foot2) {
+    vm.footerWordEms = +Math.max(0, ...String(vm.brand || '').split(/\s+/).filter(Boolean).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
   }
+  // A layout-2 footer, *Statement*, sets the statement large and the name small, each wrapping between words in its own measure and fitted to its
+  // widest word in its face's ems (`FOOT2_EMS`): `vm.footerWordEms` the statement's there, `vm.footerNameEms` the name's.
+  if (foot2) {
+    const fit = (t) => +Math.max(0, ...String(t || '').split(/\s+/).filter(Boolean).map(FOOT2_EMS[T.name])).toFixed(3)
+    vm.footerWordEms = fit(vm.footerStatement)
+    vm.footerNameEms = fit(vm.brand)
+  }
+  // Paperback's seal's words (its section call 12), in capitals by the svg; emptied, the disc and the vinyl stay, bare. Only its row carries the key.
+  if (foot2?.ringText !== undefined) vm.footerRingWords = String(cv('ringText', foot2.ringText)).trim()
   // The sitemap is the artist's now, so a row carries where it goes as well as
   // what it says — and it goes to one of two kinds of place, which is BookPill's
   // own `ext ? … : to` seam moved down to the row. 'link' takes the row's own
@@ -3288,7 +3296,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       .filter((r) => !blankRow(r, SOCIAL_KEYS))
       .map((r) => ({ label: String(r.label).trim(), url: extUrl(r.url) }))
     // Headliner's three columns are 100.65 wide on narrow frames: one link size, fitted to the widest word (HeadlinerFooter).
-    if (T.name === 'Headliner') vm.footerWordEms = +headlinerFootEms([...vm.footerLinks, ...vm.footerSocials].map((l) => l.label)).toFixed(3)
+    // Not on its layout-2 footer, *Statement*, whose `vm.footerWordEms` is the statement's (above).
+    if (T.name === 'Headliner' && !foot2) vm.footerWordEms = +headlinerFootEms([...vm.footerLinks, ...vm.footerSocials].map((l) => l.label)).toFixed(3)
     // The list is mailed to the page's one enquiry address (`email`: pageEmail(), already through emailAddr()). With none, or with
     // the button emptied, there is no list and the Book pill takes its seat.
     const seeds = guestSeed(T.name)

@@ -91,7 +91,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | **Done** (2026-12-20; *Settled in section 9*) |
 | 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | **Done** (2026-12-21; *Settled in section 10*) |
 | 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | **Done** (2026-12-21; *Settled in section 11*) |
-| 12 | `footer` | `208:12362` · 1440 × 503 | `208:19734` · 768 × 781 | `208:24638` · 390 × 699.7 | **Ink.** `KAI MERCER` and a sand rule, the sand eye, the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (70 / 61 / 44), a vertical rule, eight links in two columns, an orange `Book now ↗`, a rule, the small print. Narrow: stacked, the vertical rule a horizontal one | |
+| 12 | `footer` | `208:12362` · 1440 × 503 | `208:19734` · 768 × 781 | `208:24638` · 390 × 699.7 | **Ink.** `KAI MERCER` and a sand rule, the sand eye, the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (70 / 61 / 44), a vertical rule, eight links in two columns, an orange `Book now ↗`, a rule, the small print. Narrow: stacked, the vertical rule a horizontal one | **Done** (2026-12-21; *Settled in section 12*) |
 | 13 | — | | | | **The proofs**, whole page | |
 | — | — | | | | **The sweep** | |
 
@@ -1025,9 +1025,91 @@ Decided without asking; each can be reopened.
 7. **The panel's hints changed on Headliner's other layouts too**: *Reviews* (now says layout 2 has no seat for the date) at every layout, *Star rating* at layouts 2 and 3; *Line over the heading* shows at layout 2 alone.
 8. **The quote's optical size is pinned to the frame's** (30 / 21 / 17), so the desktop canvas sets it as the frame does; layout 1's quote already did.
 
+### Settled in section 12 — the footer
+
+Section 12, 2026-12-21, on `headliner-layout-2` (section 11 committed first as `e9d3ca9`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended: **the eye is
+art**, always drawn, with no field and no `showBadge` row at layout 2; **the heights stay minimums** (the main block holds 339.59 / 621.64 / 565.28, the frame's); **one small-print size a width,
+12 / 11 / 9** (the credit's); and **Midcentury's other answers** (the statement fitted to its widest word, the frame's seed without a typed break and a typed break kept; the eight links in two
+columns read down, `Shows` for `Shows/coverage`; the 1440 rule between the columns only while the right one holds something, a narrow rule over the links; the right column at the block's
+top; the name's 60 % rule giving way to a long name down to 24; the orange `Book now ↗`, always drawn, dropped when emptied; the credit `A JustPay Product`; a sand ring, Space follows
+nothing; plain 2 px rules at all three widths). Record: `notes/footer.md`, *Headliner · layout 2 · Statement*; `notes/templates.md`, *Headliner · layout 2 · The footer*.
+
+**Where the frame differs from Midcentury's.** Anton everywhere where Midcentury's sets League Spartan and Space Mono; **2 px** rules where Midcentury's are 1 px; **the sand eye** (art, the
+media's drawing with round joins and caps) where Midcentury's has a clay disc; an **orange** button with black type where Midcentury's is rust with white; the right column at the block's top,
+as Midcentury's.
+
+**Readings.** (1) All three nodes stand under the Layout 2 masters (`208:11468`, `208:18858`, `208:23840`); the band is `#1E1E1E` at all three, Scheme 7. (2) No node carries an explicit
+variable mode. (3) **The heights are imposed**: 503 = 56 + 339.59 + 20 + 32 + 55.41, 781.04 = 56 + 621.64 + 18 + 29.4 + 56 and 699.65 = 49.31 + 565.28 + 13.03 + 22.72 + 49.31, where the
+main block's content is 204 / 446.31 / 374.3: its height is a minimum at all three widths, so the narrow frames stand 175 and 191 empty under the button. (4) The 390 statement's node
+states a line height of 100.7 % but the frame lays its three lines out on a 132 box (the links stand at 107.25 + 132 + 15.67 + 1.76 + 15.67 = 272.35): the box is the line height, 1.0,
+section 10's rule; the 390 name's 101.3 % sits in an 18 box that sets nothing. (5) The narrow frames set the copyright a size under the credit
+(10 / 8 against 11 / 9) in line boxes of the same height. (6) The 768 links' first column is 65.52 wide, where the served Anton sets `Top Tracks` at 63.86.
+
+**Step 1, the seed gate.** `FOOTER2_SEEDS` became `COPY2.footer` (`FOOTER2_PAPERBACK`, `FOOTER2_MIDCENTURY`, moved above `COPY2`): `foot2` is `copy2('footer', …)`; Paperback's row carries
+`ringText` (the seal's words, `BADGE_PAPERBACK`), which gates its own reader, and Midcentury's `linkRows` (a function: the rows are built below the table), which `footerLinksSeed` reads
+first; `pbFoot2` and Midcentury's design-1 fit became `FOOT2_EMS`, one ems function a template, giving the same numbers; `fieldSeed`'s footer line went, its `copy2` line covering it.
+`footerCtaSeed` and the `limits.mjs` rows name no design-1 arm and stayed. Proved before Headliner's row went in: 29,602 audit rows, only `copy2` joining for Paperback's and Midcentury's
+footer at design 1; **0 of 441** renders of themes 6, 7 and 9 in every category different, canvas and live; 0 of 63 of the other seven templates' footers, canvas and live; 0 of 90 with the
+footer's copy typed (links with a web address and a plain row among them) and 0 of 90 emptied, canvas and live, ten templates. The live Paperback and Midcentury *Statement* footers pressed
+on both servers (the links and the Book pill listed, Tab through each, Space and Enter on each, three widths): 228 lines, identical.
+
+**Step 2, the fields.** `FOOTER2_HEADLINER` in `COPY2.footer` (`statement`, `cta`; the links are layout 1's eight); `statement` reads Headliner `[0, 1]`; the `cta` hint names both footers;
+`FOOT2_EMS.Headliner` (`hl2WordEms` times `HL2_FOOT_FIT` 1.03); the guest-list block's `vm.footerWordEms` gated to `!foot2`; `FLOOR_AT['footer.statement']` gains Headliner `[1]`. No
+ledger row: the inline probe found none to write.
+
+**Step 3, the tree.** `HeadlinerFooter2` / `HL2_FOOTER` at `Footer`'s head; `footer` joins `HL2_STAGES` (the root pads nothing). `HeadlinerEye` takes `round` (default off, so the media's eye
+is unchanged); `HeadlinerPill2` orange with `HL2_INK` type and its ring.
+
+**Measured.** Roots 412.5 on the canvas (503.35 at 1440: each rule 2 px is 2.44 frame px there) / 780.97 / 699.81. Every box against its node: within 0.5 px at 1440 and 768, but the 768
+links' second column (1.7 left, reading (6)); at 390 the column under the rule 0.24 lower (the plain 2 px rule against the import's 1.761). **The ink against the 1× exports**, region by region:
+1440 to the pixel (name, eye, statement, rules, links, small print); 768 within 1 px but that column (2 px left) and the credit's end (the column's edge, 717, where the export's runs to 719);
+390 within 1 px after one seat, **the name 1.5 lower** (its ink stood 2 px high). Fixed on the way: the 390 name's and the 768 credit's line heights (1.013, 1.178: a box over a rounded size had stood in
+for the node's), and the 390 button's arrow seat (2.78, read off the nodes' centres, where the 768 value scaled had been written). The 390 statement keeps 1.0 (reading (4)).
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*, three widths, canvas and live: every field past its cap at once, in Latin and in Cyrillic (the clamp's `…`; Cyrillic sets in the fallback face and wraps more, the 390 root
+  710.4); everything emptied; no links; no button; neither (the 1440 rule hides, the narrow one goes); no name (the eye alone on the row, `© 2026`); one link; a typed break: no element
+  past the root's edges, nothing clipped, the height the frame's minimum but for the Cyrillic. **The fit**: a 41-letter `M` run, a `W` run and two Russian words of 24 letters hold one
+  line at all three widths; a run of Ж, Ш and Щ alone breaks inside itself.
+- *Live*: Tab from the testimonials' button: About … Reviews down the two columns, then `Book now`, each ringed in sand (`--hvRing`); Space on a link does not follow it; Enter does, and
+  the page settles with the section 71 px down, the pinned bar's `scroll-padding-top` (70.95: the bio, the map, the form). On the harness: a web-address row is `https://` in a new tab with
+  `rel="noopener noreferrer"`, a `mailto:` keeps its address, a refused address (`javascript:`) and a plain row print with no `href` and take no Tab stop, a row whose section is missing
+  drops; the canvas draws every row with no `href` and no Tab stop. The button's black label against the exports: within 1 px at all three widths, the arrow's top too.
+- *The published tab* (`page-check.mjs Headliner 1` and a walk of its own): every footer link and `Book now` scroll to their sections; directly under the testimonials at 1180, 1440,
+  1920, 768 and 390 (heights 412.5 / 503.4 / 503.1 / 781 / 699.8); at 1920 the wrapper pads 197 (240 after the zoom) and the stage is the frame's 1440, **the root pads nothing**; no
+  sideways scroll. Cards 1, 3 and 4 publish the *Guest list* footer (its email box, no statement). The editor's one console error (a `margin` / `marginTop` mix on a rerender) is the
+  baseline's too.
+- `limits.mjs footer --themes=7 --designs=1 --check`: 0 failing, no `--extra-lines` flag; `--seeds`: 0 over (and without `--themes`). `reach.mjs 7` (`ONLY=footer.`) agrees with the rows:
+  `statement`, `cta` and `copyright` at both layouts, the guest list, heads, Social and `showBadge` at layout 1. `inline-probe --cat footer`: PASS, 11 slots a width, 0 dead clicks (the name and
+  the credit unhit, as Midcentury's). `focus-probe --prime --cat footer`: PASS, 19 controls a width. `photo-probe` (layout 2, whole): PASS. `photo-aspect`: PASS at the three widths.
+- **The two-server digest** against `e9d3ca9`, ten themes, every category: **3 of 1,470 renders differ on the canvas**, Headliner's footer at `arch=1`, the three widths. The live pass
+  first showed 93 of 1,470, 90 of them Paperback's and Headliner's other sections moving 0.1 px (font-load noise on a long run, as section 11's); rerun on both servers for themes 6 and 7,
+  **3 of 294** differ, the same three. With the footer's copy typed and emptied, ten templates: 3 of 90 each way, canvas and live, the same section (the typed live pass first showed 8 of
+  Paperback's footers 0.1 px off as well; rerun alone, 0 of 9). The 228 pressed lines of the live Paperback and Midcentury *Statement* footers again on the final tree: identical to the baseline.
+- **On the final tree** (after the 390 name's seat and the statement's line height): `--check` 0 failing, `--seeds` 0 over, the states clean, the 390 boxes and ink as above; the footer digest
+  again, ten templates: 3 of 90 differ, canvas and live (a canvas pass showed Paperback's nine 0.1 px off too; rerun alone, 0 of 9); Headliner's media, whose eye shares `HeadlinerEye`: 0 of
+  12, canvas and live.
+- **The cap diff** (29,602 audit rows): 14 keys move, all Headliner's footer (design 1's `statement`, link label, `cta`, `copyright` caps and seeds and its `copy2` row, the `cta` hint at every
+  design, `IDENTITY_CHARS.footer.title`), plus step 1's two `copy2` joins.
+
+### For the user (section 12)
+
+Decided without asking; each can be reopened.
+
+1. **One stored Statement for both of Headliner's footers**: the key is the same, so a tagline typed on the *Guest list* footer shows on *Statement*, clamped at 44 (each design's seed is its own).
+2. **The 390 name is seated 1.5 px lower** than its box, where its ink stood against the export's.
+3. **The small print's line heights are the credit's** (1.2 / 1.178 / 1.174), with the size you chose.
+4. **The statement's fit is 1.03 of Anton's table**; a word of only Ж, Ш and Щ breaks inside itself, as the other layout-2 heads' do.
+5. **Russian sets in the fallback face** (Anton holds none) and wraps more: at the caps the 390 footer grows to 710.
+6. **The button's hint changed on Headliner's *Guest list* footer too**: it now says the *Statement* footer always shows the button.
+7. **The 768 links' second column stands 1.7 px left of the frame's**: each column is its widest label as the served Anton sets it.
+8. **The name's cap is 42**, two lines at 390 (Midcentury's is 33).
+9. **The guest-list keys are still built at layout 2** (inert, as Midcentury's): nothing reads them there.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*, section 11's under *For the user (section 11)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*, section 11's under *For the user (section 11)*, section 12's under *For the user (section 12)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

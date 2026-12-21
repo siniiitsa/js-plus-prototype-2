@@ -395,7 +395,10 @@ padded by `s.surplus`, `u(v)` in `cqw`).
   unforgettable.`, no typed break (`FOOTER2_MIDCENTURY`): two lines at 1440 and 768, three at 390.
 - **The seeds go through one table**: `FOOTER2_SEEDS = { Paperback, Midcentury }` (`statement`, `cta`), read by `sectionVm` (`foot2` is the
   template's row at design 1, `pbFoot2` what is Paperback's alone: its Bricolage fit and its seal's words) **and** `fieldSeed`. A third
-  template's *Statement* footer adds a row.
+  template's *Statement* footer adds a row. **Since Headliner's section 12 (2026-12-21) that table is `COPY2.footer`** (`copy2('footer', …)`,
+  the other categories' lookup): `foot2` is its row, `pbFoot2` is gone (Paperback's row carries `ringText`, which gates the seal's words; the
+  statement and name fits are `FOOT2_EMS`, one function a template), and Midcentury's row carries its links' seed as `linkRows`, which
+  `footerLinksSeed` reads first.
 - **The links**: `vm.footerCols`, two columns read down (the DOM and the Tab order read the same), Space Mono 16 / 14 / 11, 64 / 57.6 /
   41.74 apart, rows 18 / 16.2 / 11.71 apart; each column `fit-content` of an equal share (Paperback's recipe). **Their seed at this design
   is the shared eight in Midcentury's words** (`footerLinksSeed(themeName, design)`, which now takes the footer's design: `About`, `Top
@@ -436,3 +439,54 @@ padded by `s.surplus`, `u(v)` in `cqw`).
   such a page as layout 1's block (and with `&page=1` is byte-identical to no page). **A 33-character name with no typed small print
   grows the 390 footer to 711.02** (700.02 seeded): the derived `© 2026 <name>` is 40 characters, is not clamped, and wraps to two
   lines; nothing overflows.
+
+## Headliner · layout 2 · *Statement* (2026-12-21; `plans/headliner/layout-2.md`, *Settled in section 12*)
+
+Headliner's footer has two designs (`FOOTER_DESIGNS`, its plan's call 3): design 0, *Guest list*, is `HeadlinerFooter` (above), and **design 1,
+*Statement***, which setup card 2 alone gives, is **`HeadlinerFooter2`**, dispatched at `Footer`'s head on `s.limeTree && s.headliner && s.v1`,
+ahead of `HeadlinerFooter`'s `s.v0` line (hookless: no guest list, no state). Frames `208:12362` · `208:19734` · `208:24638`, **503 / 781.04 /
+699.65** tall, all three under the Layout 2 masters, no node carrying a mode. `HL2_FOOTER` holds the per-width numbers; `footer` is in
+`HL2_STAGES`, so **the root is the stage and pads nothing** (the wrapper pads the published surplus, `vm.pad`): at 1920 the band is full-bleed
+and the stage the frame's 1440, 240 in from each side.
+
+- **The picture**: the ink band (`#1E1E1E`, Scheme 7, confirmed by hex at all three widths; the footer's own design's seat through
+  `seatScheme`, so `&page=` moves nothing), every ink and rule the frames' sand (`s.onScheme[1].bg`), the eye's glint cream (`s.onScheme[2].bg`).
+  **The main block holds the frame's height as a minimum** (339.59 / 621.64 / 565.28; user call, 2026-12-21: its content is 204 / 446 / 374, so the
+  768 and 390 frames stand 175 and 191 empty under the button, as Midcentury's). At 1440 two columns either side of a **2 px** sand rule: the
+  left (736.81) the top row over the statement, pushed apart; the right (491.19) the links over the button, **at the block's top**. At 768 and 390
+  one column, a 2 px rule between the statement and the links. Then a 2 px rule and the small print. **Every rule is a plain 2 px** (user call:
+  the 390 frame's 1.761 is the import's scale), so the desktop canvas draws 2.44 frame px a rule.
+- **The top row**: the name in Anton 28 / 25 / 18, tracked −0.5 %, upper-cased by CSS, then a 2 px sand rule at 60 % (120 / 108 / 78.37) on its
+  line's middle; at the row's right end **the sand eye** (`HeadlinerEye`, the media's drawing, with `round`: the frame's round join on the lens and
+  round caps on the glint; 110.4 / 99.35 / 72.91 wide in a 120 / 108 / 79.25 box, 14 / 12.6 / 9.25 from its top). **The eye is art** (user call,
+  2026-12-21): no field hides it, `showBadge` stays `[0]` for Headliner, so a `hide` stored on the *Guest list* footer does not reach it. A long name
+  first takes the rule's room (down to `HL2_FOOT_RULE_MIN`, 24), then wraps between words, fitted to its widest word (`vm.footerNameEms`).
+  The 390 name is seated 1.5 lower (its ink against the export's).
+- **The statement** (`statement`, now `in: { …, Headliner: [0, 1] }`; design 0 prints the tagline in the same key): Anton 70 / 61 / 44 at the
+  frame's line heights (1.0 / 1.003 / 1.0: the 390 node states 100.7 %, but the frame lays its three lines on a 132 box, which its links' position proves), tracked −0.5 %, `pre-line` (a typed break is kept), fitted to its column by its widest word (`vm.footerWordEms`: `hl2WordEms` times
+  **`HL2_FOOT_FIT` 1.03**; at 1 the desktop canvas broke a 41-letter run of `M`). Its seed is the frame's, `Let's make your night unforgettable.`,
+  no typed break: two lines at 1440 and 768, three at 390.
+- **The seeds**: `FOOTER2_HEADLINER` (`statement`, `cta`) in **`COPY2.footer`**, which section 12's step 1 made of `FOOTER2_SEEDS` (Paperback's
+  and Midcentury's, above). The links' seed is layout 1's eight (`FOOTER_LINKS_HEADLINER`, `Shows` for the frame's `Shows/coverage`); the
+  credit the shared **`A JustPay Product`**, the frame's.
+- **The links**: `vm.footerCols`, two columns read down, Anton 16 / 14 / 11 tracked 2 / 2.1 / 2 %, rows 24 / 22 / 16.73 tall and 18 / 16.2 / 11.71
+  apart, columns 64 / 57.6 / 41.74 apart, each `fit-content` of an equal share. The 768 second column stands 1.7 px left of the frame's (Figma's
+  `Top Tracks` box is wider than the served Anton sets it).
+- **The button**: `HeadlinerPill2`, orange (`s.onScheme[5].bg`) with black Anton (`HL2_INK`) 15 / 13 / 11 and the drawn `↗`, the box 46 / 41.38 /
+  33.46 tall, `cta` seeded `Book now`, to `vm.bookTo`; **always drawn**, dropped when emptied, a long label wraps.
+- **The small print**: the copyright and the credit (at 80 %) in Anton at **one size a width, 12 / 11 / 9** (user call: the narrow frames set the
+  copyright a size under the credit in a line box of the same height), line heights 1.2 / 1.178 / 1.174, space-between.
+- **The guest list is not read here**: the column heads, Social and the guest list are Headliner `[0]`; `sectionVm` still builds those keys at both
+  designs, but **its `vm.footerWordEms` for layout 1's links is gated to `!foot2`**, or it would overwrite the statement's fit. The panel at
+  *Statement* lists Statement, Footer links, Button and Small print. **The `cta` hint for Headliner now names both footers**, at every design.
+- **Live**: the links and the button are `<a>`s (`extLink` / `navHref`; no `href` on the canvas) with `.hv-focus`, the root setting `--hvRing` to the
+  sand; Tab from the testimonials' button runs the first column down, the second, then the button, each ringed in sand. Space on a link does not
+  follow it.
+- **Caps at design 1** (`limits.mjs footer --themes=7 --designs=1`, no `--extra-lines` flag; `FLOOR_AT['footer.statement']` gains Headliner `[1]`):
+  `statement` **44** (46 / 48 / 44), link label **26** (30 / 48 / 26, one line), `cta` **53** (64 / 107 / 53), `copyright` **56** (238 / 119 / 56, beside the
+  credit), the name (`IDENTITY_CHARS.footer.title`) **42** (88 / 99 / 42, two lines at 390). `--check`: 0 failing; `--seeds`: 0 over. Design 0's
+  numbers are unchanged.
+- **Proofs** (2026-12-21): the two-server digest against `e9d3ca9` moves only `cat=footer&arch=1&theme=7` (three widths, canvas and live; 1,470
+  renders a side, the live pass rerun for themes 6 and 7 past font-load noise); `inline-probe --cat footer` at 1440 and 768: PASS (11 slots hit, 0
+  off; the name and the credit unhit); `focus-probe --prime`: 19 controls, 0 failing; `photo-probe` and `photo-aspect`: PASS; no ledger row. Published
+  heights 412.5 (1180) / 503.4 / 781 / 699.8, at 1920 the band full-bleed round the 1440 stage; all nine controls follow to their sections.

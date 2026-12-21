@@ -1392,6 +1392,22 @@ later sections inherit from it:
 - **Line heights are the text nodes'** again: the 768 eyebrow's 19-tall box in an 18.59 row sets the row (`text: [15, 18.59 / 15]`), and the 390 head's sub stands 9.27 under the heading, not 8.4
   (`subTop`, read off the inner container's 141.97).
 
+### Headliner · layout 2 · The footer (section 12, 2026-12-21)
+
+`HeadlinerFooter2` / `HL2_FOOTER`, the footer's second design, *Statement*, at `Footer`'s head on `s.v1` (hookless). The record is `notes/footer.md`, *Headliner · layout 2 · Statement*. It is
+the last block of the pass; what the proofs and the sweep inherit from it:
+
+- **`COPY2.footer`** replaces `FOOTER2_SEEDS`, the last old gate: every layout-2 category's seeds are now one `copy2(cat, template, design)` lookup. Two keys no field has ride in a row
+  and gate their own readers, so no template is named: Paperback's `ringText` (its seal's words) and Midcentury's `linkRows` (a function, since the links are built below the table;
+  `footerLinksSeed` reads it first). The fits went the same way: `FOOT2_EMS`, one ems function a template, in place of `pbFoot2` and Midcentury's own branch.
+- **A block that runs at both designs must be told the design**: Headliner's guest-list block set `vm.footerWordEms` for layout 1's links, which would have overwritten the statement's
+  fit at layout 2 (`!foot2`), the same trap Midcentury's section 12 met.
+- **Where a node's line height and the frame's layout disagree, the layout wins**: the 390 statement's node states 100.7 % while the frame lays its three lines out on a 132 box (the
+  links' position proves it), so its line height is 1.0, section 10's rule (a frame's box heights are its line heights).
+- **A fit read off Anton's table needs a factor on the desktop canvas** (0.82 of the frame's size): `HL2_FOOT_FIT` 1.03, where 1 broke a 41-letter `M` run. A run of only Ж, Ш and Щ
+  (the fallback face's widest) still breaks inside itself, as the other layout-2 heads' do.
+- **The pill's `up` is the arrow's box centre over the label's, plus 0.123 em** (the hero's rule): 4.35 / 3.6 / 2.78, read off the nodes; the 390 value is not the 768 one scaled.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted
@@ -2022,7 +2038,7 @@ proofs and the sweep inherit from it:
 
 - **`s.v1` on the footer is the footer's own design**, not the page's layout: `FOOTER_DESIGNS` folds `arch`, setup card 2 alone writes
   it, and `seatScheme` seats it (navy on any page). The harness renders it as `cat=footer&arch=1&theme=9`; `&page=` moves nothing.
-- **A *Statement* footer's seeds are one table by template** (`FOOTER2_SEEDS`), and a gate that was `T.name === 'Paperback' && … d === 1`
+- **A *Statement* footer's seeds are one table by template** (`FOOTER2_SEEDS`; `COPY2.footer` since Headliner's section 12), and a gate that was `T.name === 'Paperback' && … d === 1`
   split in two: the table's row (`foot2`) and what is the template's alone (`pbFoot2`). A block that ran for Midcentury at both designs
   (the name's `vm.footerWordEms`) had to be told the design, or it would have overwritten the statement's fit.
 - **A seed resolver that gains a design argument has callers outside `src/`**: `footerLinksSeed(themeName, design)` is read by
