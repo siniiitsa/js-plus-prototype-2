@@ -40813,7 +40813,7 @@ function HeadlinerTestimonials2({ s, g }) {
     }}>{s.title}</h2>
   ) : null
   const sub = !!s.testiSub && (
-    <p style={inter(H.sub, '-0.015em', { textAlign: 'center', maxWidth: '100%', overflowWrap: 'anywhere', ...(H.subTop && h2 && { marginTop: u(H.subTop) }) })}>{s.testiSub}</p>
+    <p style={inter(H.sub, '-0.015em', { textAlign: 'center', maxWidth: '100%', overflowWrap: 'anywhere', marginTop: H.subTop && h2 ? u(H.subTop) : 0 })}>{s.testiSub}</p>
   )
   const head = (eyebrow || h2 || sub) && (
     <div style={col(u(H.inner), { alignItems: 'center', width: '100%', minWidth: 0 })}>{eyebrow}{h2}{sub}</div>

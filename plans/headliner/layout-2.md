@@ -92,7 +92,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | **Done** (2026-12-21; *Settled in section 10*) |
 | 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | **Done** (2026-12-21; *Settled in section 11*) |
 | 12 | `footer` | `208:12362` · 1440 × 503 | `208:19734` · 768 × 781 | `208:24638` · 390 × 699.7 | **Ink.** `KAI MERCER` and a sand rule, the sand eye, the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (70 / 61 / 44), a vertical rule, eight links in two columns, an orange `Book now ↗`, a rule, the small print. Narrow: stacked, the vertical rule a horizontal one | **Done** (2026-12-21; *Settled in section 12*) |
-| 13 | — | | | | **The proofs**, whole page | |
+| 13 | — | | | | **The proofs**, whole page | **Done** (2026-12-21; *Settled in session 13*; one fault fixed, uncommitted) |
 | — | — | | | | **The sweep** | |
 
 **Grounds in order**: amber · cream · ink · maroon · ink · amber · orange · ink · amber · orange · amber · ink. Every seam
@@ -1079,7 +1079,7 @@ for the node's), and the 390 button's arrow seat (2.78, read off the nodes' cent
 - *The published tab* (`page-check.mjs Headliner 1` and a walk of its own): every footer link and `Book now` scroll to their sections; directly under the testimonials at 1180, 1440,
   1920, 768 and 390 (heights 412.5 / 503.4 / 503.1 / 781 / 699.8); at 1920 the wrapper pads 197 (240 after the zoom) and the stage is the frame's 1440, **the root pads nothing**; no
   sideways scroll. Cards 1, 3 and 4 publish the *Guest list* footer (its email box, no statement). The editor's one console error (a `margin` / `marginTop` mix on a rerender) is the
-  baseline's too.
+  baseline's too. *Session 13 traced it: it was true of this section's baseline, `e9d3ca9`, which already held section 11's tree; the error is the testimonials' sub line (section 11), logged on a resize between 390 and 768, and is fixed there.*
 - `limits.mjs footer --themes=7 --designs=1 --check`: 0 failing, no `--extra-lines` flag; `--seeds`: 0 over (and without `--themes`). `reach.mjs 7` (`ONLY=footer.`) agrees with the rows:
   `statement`, `cta` and `copyright` at both layouts, the guest list, heads, Social and `showBadge` at layout 1. `inline-probe --cat footer`: PASS, 11 slots a width, 0 dead clicks (the name and
   the credit unhit, as Midcentury's). `focus-probe --prime --cat footer`: PASS, 19 controls a width. `photo-probe` (layout 2, whole): PASS. `photo-aspect`: PASS at the three widths.
@@ -1107,9 +1107,102 @@ Decided without asking; each can be reopened.
 8. **The name's cap is 42**, two lines at 390 (Midcentury's is 33).
 9. **The guest-list keys are still built at layout 2** (inert, as Midcentury's): nothing reads them there.
 
+### Settled in session 13 — the proofs
+
+*(2026-12-21, on `headliner-layout-2` off section 12's `8b14f81`, the digest's baseline; `origin/main` fetched first, still `5b4b7ff`, an ancestor. The whole page on
+setup card 2 at theme 7, no `--cat`, one probe at a time on a Vite server of the session's own (port 5198, `BASE=`, restarted once before the digest), every output written to
+a file. The scratch scripts (`reachcmp.mjs`, `fallback.mjs`, `capcmp.mjs`, `margin.mjs`, `margin2.mjs`, `tilt.mjs`, `carry.mjs`) lived in the job's temporary folder
+and are not committed. **One fault was found and fixed** (below), so a digest, a build and the testimonials' probes were run again; nothing else changed. The whole-page
+probes above the fault (`reach`, `limits`, `inline`, `focus`, `photo`, `photo-aspect`, `page-check`) ran on `8b14f81`'s tree, before the fix; the zero digest after it carries them over.)*
+
+- **`reach.mjs 7`** (11,760 renders; the `who.*` probes are among them). Compared in node with every `in` row and `IDENTITY_READS`, the probe's layouts folded through
+  `designOf`: **every row agrees, in both directions, but rows of four known kinds**: the probes that printed (132 for theme 7) and the 98 probe and section pairs that moved nothing, each against its row. `header.badgeMode=static` moves no layout (Headliner's numeral has no ring to stop; `badgeOptsFor` offers Visible / Hidden),
+  where the row names layouts 1 and 5; **`header.cardLine` prints at placeholder card 3 with no Headliner row** (Midcentury's case, the layout-3 pass's); seven column probes against a
+  whole-field row (`map.gigs.soldOut`, `.year`, `pricing.tiers.length`, `repertoire.songs.length`, `video.videos.desc` / `.length` / `.meta` at layouts the column does not reach);
+  and the `tiers` probe, which has no field. Partial counts on rows that agree: the calendar's `availLabel`, `dateLabel`, `tabEnquire` and `tabPackages` 4/6 at layout 2 (1440 and
+  768) and `slotCta` 2/6, `email` 3/6 at layout 4; `gallery.youtube` 3/6 at layout 1; `header.cta2` 2/6 at layout 3, `header.subtitle` 2/6 at layouts 1 and 5; `video.channel` 3/6
+  and `video.followCta` 4/6 at layouts 1 and 2. The identity probes: the act type reaches the bio at layouts 3 and 4 and the form at 1 and 2, the town the bio at 3 and the
+  calendar at 4, the tags and their switch the bio at 3 and 4: nothing else on a card-2 page. **Rows with no probe**: of the eleven rows naming Headliner that printed nothing,
+  nine are empty rows (agreement); `bio.para2` has no committed probe; `form.photo2` (and `photo`) is shown by the photo probe below, drawn at 1440 and not at 768.
+- **`limits.mjs <cat> --themes=7 --designs=1`**, all twelve categories, each with its section's flags (header `--upright --extra-lines=availability,location,faceTitle,heroCta`; bio
+  `heading:2,kinds.sub`; media and pricing `--upright`; repertoire `heading,songs.title`; gallery and calendar `heading`; map `gigs.venue,travelTime,fee`; video, form,
+  testimonials and footer none). **The measurement (180 rows) changes no cap.** 58 rows equal their cap and 67 are unseen at this layout (the seals, the identity rows the sections
+  do not print, the derived and live-only copy); `calendar.slotCta` (26) is set and unseen (the arrow's screen-reader name), and `calendar.who.title` reads `8 (unseen)` with no cap
+  (the section prints no name), as Midcentury's. **Four caps stand above the measure, each as its section recorded**: `pricing.heading` 38 against 28 (the second line at 1440, the
+  `--check` flag) and section 4's three (`videos.title` 46 against 31, `videos.desc` 41 against 5, the byline's name 58 against 34). The other 50 are caps set below the measure,
+  which cannot overflow: the judgement and shared rows (`header.title` 80, `subtitle` 160, `faceBody` / `placeBody` 150, `cta1` 16, `heroCta` 53; `pricing.tiers.blurb` 160, `quote`
+  260, `feats#` 8, `perks#` 3, the numeral 6; the quote 190; `form.promises#` 9), the caps a shared line sets (the form's price, unit, name and act type; the map's kicker, chip,
+  labels, pills, status, stats and gig columns; the calendar's labels, tabs, kind and price; the media's counter words), and the rows the sections bounded by hand.
+- **`--check`**, the same flags with `pricing --extra-lines=heading`: **0 capped fields fail in eleven categories; the video reports three**, exactly section 4's (`videos.desc` 41 at
+  1440, `videos.title` 46 at 768, `who.title` 58 at 390), and the measurement reads them as `notes/video.md` accounts for them: the title stops at 31 at 768 (`box`, Anton's letter
+  box past its line), the description at 5 at 1440 (`overlap`, the title's letter box over the release line) and the name at 34 at 390 (the byline's first wrap). **`--seeds`**: 0 over, with `--themes=7 --designs=1` and over every template.
+- **`specAt`'s fallback for Headliner** (Grunge's row, then Pop's), counted in node over every spec (255 in all, 191 keyed by template): **6 specs still land on a fallback row**,
+  **Grunge's** 5 (`header.cardLine`, `media.cta`, and the identity rows `bio.seal`, `footer.seal`, `pricing.seal`) and **Pop's** 1 (`form.seal`), and 7 more name neither and
+  resolve to nothing (`repertoire.countNote`, `.mostLabel`, `gallery.openCaption`, `footer.regionLabel`, `footer.region`'s two, `calendar.seal`). **CLAUDE.md's eighteen is out of
+  date**; on `origin/main` the same count gives 44 (the layout-2 rows this pass wrote took the rest). **Neither fitted layout draws any of the six**: the two field rows are
+  read by no Headliner design (`fieldShown` hides them), every `who.seal` is unseen at design 1 above, and layout 1's QA sweep recorded every seal row as one its layout 1
+  does not read. A later spec on a field Headliner draws needs its own row.
+- **`inline-probe --theme Headliner --layout 2 --width 1440,768 --check`**: **PASS**. At each width **187 slots hit**, 0 WRONG / NOT-RESTORED / MISSING / UNREACHED / COVERED /
+  UNLEDGERED, 0 not drawn, **0 dead click**, 0 accepted, **4 paged** (the repertoire's eleventh and twelfth songs, title and artist), **81 off**. 187 is the sum of the twelve
+  sections' own counts (header 9, bio 8, media 12, video 22, repertoire 21, gallery 4, pricing 21, calendar 19, map 38, form 15, testimonials 7, footer 11), so no two sections
+  collide; the per-section click counts the probe prints are higher where a slot is drawn twice (the header's name and Location, the media's cued title, pricing's shown name, the map's `In transit` on every row).
+  The `off` rows are the sections' ledgers: the header's kicker and tags, the media's track lines, the stage's description, the songs' lengths and tags, the three hidden packages'
+  price, blurb and features and every package's tags, the calendar's `slotCta`, the featured gig's date and time, the stars and the hidden reviews and every `when`. Unhit nodes
+  (counts only): 78 at 1440 and 70 at 768: the media 19, the repertoire 17, the header 12 and 4, the calendar 9, the testimonials 5, the video 4, the bio and the map 3, pricing, the
+  form and the footer 2.
+- **`focus-probe --theme Headliner --layout 2 --width 1440,768 --prime --check`**: **PASS**, **294 controls a width**, every one `ok`, 0 shared-line, none unprimed: header 10, bio 8,
+  media 22, video 29, repertoire 46, gallery 5, pricing 44, calendar 21, map 53, form 20, testimonials 17, footer 19, each its section's own count.
+- **`photo-probe --width 1440,768`** `--check`, `--check --blank` and `--check --drop`, each its own run: all **PASS** first time. **15 slots and 20 clicks at 1440, 13 and 18 at
+  768** (the form's `photo` and `photo2` are 1440's alone: *not drawn* at 768), 0 WRONG / NOT-RESTORED / MISSING / dead spot / blocked / copy; `--blank` appends 5 (the gallery's five
+  drawn tiles). No `PHOTO_OFF` row; **4 slots through `PHOTO_HEAD`** (the fan's tracks 1 and 5, the gallery's photos six and seven). Pictures that open from part of their box: the
+  fan's middle card (128 of 144 points: the play square), the video's stage (130: the play square and the transport), the gallery's large photograph (143 and 142). The probe names what covers the rest only by tag (`span`, `svg`, `path`); it was not looked at further.
+- **`photo-aspect --theme Headliner --layout 2 --width 1440,768,390 --check`**: **PASS**, 23 slots framed by the canvas's own box, the form's two photographs *not drawn* at 768 and 390.
+- **The turned cards** (the real editor at a 1600 window, Desktop and Tablet tabs). *The hover box* on the header photograph (−2°) and the fan's two outer cards (∓7°): its bounding
+  rectangle is the picture's to 0 px at both widths and its matrix the card's own (`0.999391, ∓0.0349` and `0.992546, ∓0.121869`); the upright middle card's box carries none. *The
+  inline editor* on the plan card (−1°): the price, the name, the blurb and a feature open a box carrying the card's matrix (`0.999848, −0.017452`), and the tag a box carrying
+  the composed +2° (`0.999392, 0.0349`: its +3° inside the card's −1°). Pictured at both widths and opened by eye (the header photograph at 1440 and 768, the left fan card at 768, the price at 1440 and 768, the name at 1440, the tag at 1440 and 768): each
+  box lies on its card's edges (the header's inside the black frame, the left fan card's hidden part under the middle card, the tag's round its words). The first pictures were
+  beyond-viewport clips and showed the canvas re-laid (no box, the wrong section); they were retaken as viewport clips, the numbers unchanged.
+- **`page-check.mjs Headliner 1,0,2,3`**: card 2 walked whole: the bar's nine links, its Book now and the hero's pill land; pricing's, the calendar's and the testimonials' anchors land; the
+  media plays; the form's refusal (the maroon ring) and the mailto; the footer's eight links and its Book now; the burger's ten at 390; 0 overflow at 390. Cards 1, 3 and 4 publish eleven sections each
+  (card 4's video dropped, no playable link) with no error; their only warnings are headless WebGL's. **Card 2 logged one editor console error**, React's *Removing a style
+  property during rerender (marginTop) when a conflicting property is set (margin)*: the fault below.
+- **The fault, fixed.** The testimonials' sub line (`HeadlinerTestimonials2`, section 11) spread `marginTop` over `margin: 0` at 390 alone, so a resize from 390 to 768 (the published tab, Preview,
+  or the canvas's device switch) removed `marginTop` while `margin` stood unchanged, and React cleared the line's top margin without setting the shorthand again. It drew no
+  differently, because the page's reset holds a `<p>` at 0 (computed `0px` after the switch), but it was an error in the console. It was found by replaying the walk's resizes with
+  `console.error` hooked, then comparing every element's inline style before and after each resize. **The line now always names `marginTop`** (`u(H.subTop)` at 390 under a heading,
+  `0` otherwise), so its keys do not change between widths. **Re-proved**: the replay (published 1440 → 1180 → 1024 → 768 → 390 → 360 → 768 → 1440 → 1920 with scrolls, then the
+  canvas Tablet / Mobile / Desktop twice over) logs 0 errors; `page-check.mjs Headliner 1` 0 errors, the whole walk as before; **the two-server digest** against `8b14f81` (a worktree
+  on a second server), ten themes, every category, one side at a time: **0 of 1,470 renders differ on the canvas and 0 of 1,470 live**, no empty render; the testimonials'
+  `inline-probe` (7 slots a width), `focus-probe --prime` (17) and `limits --check` (0 failing) again; `npm run build` passes. No `data.js` line moved, so no cap, seed, reach or
+  ledger can have moved.
+- **Carried from section 12, in the published tab** (the real editor, card 2, `st` patched through the fiber tree, Publish, Open, trusted clicks). *A footer of six rows*, a web
+  address (`example.test/zz`), a `mailto:`, a `javascript:` address, `About` (the bio), a plain row and one aimed at the dropped video: at 1440, 768 and 390 the web row is
+  `https://example.test/zz` with `target="_blank"` and `rel="noopener noreferrer"`, the `mailto:` keeps its address with no target, the refused and the plain rows print with no
+  `href`, the video's row is dropped; Tab from the testimonials' button goes Site → Mail → About → Book now. Pressed: the web row opens one new tab at its address, the `mailto:`
+  and the refused and plain rows leave the page where it is (pressed before `About`, scrollY unmoved; the mailto's click not prevented by the page), and `About` settles at
+  829, the bio's top (899.97) less the pinned bar's `scroll-padding-top` (70.95). On the canvas every row draws with no `href`. *On the harness* (`preview.html?cat=footer&arch=1&theme=7`, the same six rows through `&cj=`): live at three widths the
+  same `href`s, target and rel, the video's row dropped, and Tab stops at Site, Mail, About and Book now alone; on the canvas all six draw as `<a>` with no `href` and no stop.
+  *A page with the bio and pricing removed*: the Statement footer prints the six links that still have a target, three a column, at the frame's heights (503.4 / 781.0 / 699.8); the
+  desktop bar and the 390 menu drop the same two; no sideways scroll at any width. *The Guest list footer on cards 1, 3 and 4* against `origin/main` (`5b4b7ff`, a worktree on a
+  second server, the same script): **its markup identical and every box equal** at 1440, 768 and 390 on all three cards (395.25 / 491.91 / 654.81 tall), email box and no statement. On the harness the Guest list footer (`arch=0`) with `&page=1` is byte-identical to the one with no page, at all three widths.
+- **Not observed**: touch; a screen reader; the canvas at widths other than 1088 / 768 / 390; the turned cards' hover box at 390 (the editor draws no photo handlers on a phone) and
+  the inline box at 390 (none on a phone); the panel's focus box on a turned card (`focus-probe` passes it and does not read its geometry); Preview (the published tab and the
+  harness stood in for it); the 768 menu on the removed-sections page (its 390 menu was read); the `mailto:` row handing over to a mail client (headless has none); a footer address that is a section removed after publishing; the
+  inline probe's unhit nodes by name; the margin fault's like in Paperback's and Midcentury's trees (their sweeps' page-checks logged none; not looked for here).
+
+### For the user (session 13)
+
+1. **One fault was fixed without asking**: the console error in the editor on card 2 (the testimonials' sub line, a resize between 390 and 768). Nothing on the page moved; the
+   change is one line in `HeadlinerTestimonials2` and is uncommitted.
+2. **Section 12's note that the error was the baseline's** was true of that baseline, which already held section 11's tree: section 11 brought it in. Section 12's record now says so.
+3. **The video's `--check` keeps section 4's three recorded failures**: `videos.desc` 41 at 1440, `videos.title` 46 at 768 and the byline's name 58 at 390, each a hand-measured cap.
+4. **`header.cardLine` prints on placeholder card 3 with no panel box** under Headliner, as under Midcentury; it wants a cap measured on a fitted card, so it is the layout-3 pass's.
+5. **CLAUDE.md says eighteen specs reach Headliner's fallback**: six do now (none drawn by layouts 1 or 2), and seven more name no row at all. The sweep corrects the line.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*, section 11's under *For the user (section 11)*, section 12's under *For the user (section 12)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*, section 11's under *For the user (section 11)*, section 12's under *For the user (section 12)*, session 13's under *For the user (session 13)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 
