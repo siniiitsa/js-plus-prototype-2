@@ -89,7 +89,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 7 | `pricing` | `208:11950` · 1440 × 803 | `208:19331` · 768 × 860 | `208:24267` · 390 × 898 | **Orange.** A black arrow + `Pricing`, **`PERSONALISED PLANS & PRICING`** (56 / 42 / 39), the italic quote, `★★★★★ 32 reviews · 4.9`, two outlined pills, a large block arrow (none at 390). **One black plan card turned 1°**: `02`, `All-day · 8 — 12 hrs`, `THE WEDDING SET`, the blurb, **`£1,200`** (84 / 63 / 58) `/event`, a rule, four `→` features, an orange button; an orange `Most booked` tag at −3° on its corner | **Done** (2026-12-20; *Settled in section 7*) |
 | 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | **Done** (2026-12-20; *Settled in section 8*) |
 | 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | **Done** (2026-12-20; *Settled in section 9*) |
-| 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | |
+| 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | **Done** (2026-12-21; *Settled in section 10*) |
 | 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | |
 | 12 | `footer` | `208:12362` · 1440 × 503 | `208:19734` · 768 × 781 | `208:24638` · 390 × 699.7 | **Ink.** `KAI MERCER` and a sand rule, the sand eye, the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (70 / 61 / 44), a vertical rule, eight links in two columns, an orange `Book now ↗`, a rule, the small print. Narrow: stacked, the vertical rule a horizontal one | |
 | 13 | — | | | | **The proofs**, whole page | |
@@ -276,7 +276,7 @@ The whole page (setup card 2), one probe at a time on a server of the session's 
 ## Open questions
 
 1. *Closed in session 0: leaks; read sizes off the nodes.* The nested `Device` modes in the desktop pricing, map and form: leak or intent.
-2. The five 860-tall tablet blocks. *The map's is its content's own sum (72.37 + 715.26 + 72.37), not an imposed height; the spare room is inside its rows, and a long venue's second line uses it (section 9). The form's is left.*
+2. The five 860-tall tablet blocks. *The map's is its content's own sum (72.37 + 715.26 + 72.37), not an imposed height; the spare room is inside its rows, and a long venue's second line uses it (section 9). The form's is imposed: its content sums to 791 (73.09 + 235.4 + 39.2 + 370.19 + 73.09), and the card's seat has a 438.53 minimum with the card centred in it, about 34 above and below, the room a refusal line or the sent panel grows into without moving the page (section 10, kept as a minimum).*
 3. The lit chip's grey square.
 4. *Closed in session 0: the match table.* The photographs' source size in Figma against their slots.
 5. *Closed in section 9: the `#1E1E1E` ground, the street grid and two roads in `#3A3A3A`, and the orange border; all redrawn as vectors.* What the map's raster holds that its vectors do not.
@@ -888,9 +888,80 @@ Decided without asking; each can be reopened.
 10. **`Confirmed` ends inside the card**; the frame lets it hang 4 to 6 px over the card's inner edge at 1440 and 768.
 11. **The header's Location box now takes 34 characters on this page**, up from 17, since the map no longer prints it. The calendar, bio and map do not shorten it at layout 2.
 
+### Settled in section 10 — the form
+
+Section 10, 2026-12-21, on `headliner-layout-2` (section 9 is `b6d6d3a`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended: **Midcentury's answers as
+they stand**, adjusted for this frame (price, unit and bookings the form's own fields; `--ph: 0.66`, the frame's `#5A5348` on cream as a share of the ink, 6.8:1; the two photographs Headliner's own
+`headliner2-portrait` and `headliner2-dressing`, the frame's crops, no position, the avatar the seeded street; the card not sticky; the act type the page's, not the frame's `Live band`);
+**a refused box turns maroon, 3 px** (its 2 px border and a 1 px inset; the reason maroon under it: 10.65:1 on cream, 9.35:1 on sand, where orange is 2.49:1); **at 1440 the band grows rather than let the card
+reach the block arrow** (the card's top stays 24 under the arrow's foot); **the 768 seat is kept** as a minimum. Record: `notes/form.md`, *Headliner · layout 2*; `notes/templates.md`, *Headliner · layout 2 · The form*.
+
+**Where the frame differs from Midcentury's.** An orange band, where Midcentury's is navy; a sand card with a 2 px black border; labels over **boxed** cream inputs (2 px black), where Midcentury's
+boxes are a bare underline; a **square** avatar in a black frame, not a disc; a black block arrow at the top right and the two photographs at 1440 alone, with no dot grid; the promises behind drawn
+`→` in a row at 1440 and stacked narrow; black type on the orange submit.
+
+**Readings.** (1) All three nodes stand under the Layout 2 masters (`208:11468`, `208:18858`, `208:23840`); the band is `#F85E34` at all three, Scheme 5. (2) The one nested mode at 1440 (`208:12284`,
+the price) is a leak; sizes were read off the nodes. (3) **860 at 768 is imposed** (open question 2, above). (4) The import lays the card's 2 px border out inside its padding, and the narrow cards
+are 1.4 and 0.6 shorter than their contents, so the last inset is squeezed (`foot`: 23.51 and 21 under 24.88 and 21.6). (5) The frame's `from / event` is padded from the left in a fixed column, 2.6 px
+left of right-aligned at 768; it is right-aligned here, as Midcentury's.
+
+**Step 1, the seed gate.** `FORM2_SEEDS` became one `COPY2.form` row a template (`FORM2_PAPERBACK`, which also carries its `ringText`, and `FORM2_MIDCENTURY`), moved above `COPY2`. The seeded heading,
+`form2` / `vm.formCta` / `vm.formEyebrow`, `vm.formRingWords` (now the row's `ringText`, so no name is tested), `formFieldsSeed`, `formBtnSeed` and `fieldSeed`'s line read it; the price fit became
+`FORM2_PRICE_EMS`, a table by face. Proved before Headliner's row went in: 18,189 audit rows, only `copy2` and `eyebrowOf` joining for Paperback's and Midcentury's form at design 1 (neither tree draws
+`secEyebrow`); **0 of 441** renders of themes 6, 7 and 9 in every category different, canvas and live; 0 of 84 of the other seven templates' forms, canvas and live; 0 of 120 with the form's copy typed and
+0 of 120 emptied, canvas and live, ten templates. The live Paperback and Midcentury forms pressed on both servers (typing, an empty and a bad submit, the date mask, a filled submit, the sent state and
+back): 42 states, identical.
+
+**Step 2, the fields.** `FORM2_HEADLINER`; `eyebrow` and `photo2` widened to design 1 (`photo2`'s hint and `photo`'s now Headliner's), `note` dropped there, no `ringText`. `fields` has a Headliner hint
+(the label over the box and the hint in it). Caps in `notes/form.md`; `FLOOR_AT` `form.price` gains Headliner; `FOCUS_RING.Headliner.form[1]` is `#020202`. `SEEDS.Headliner.layouts[1].formPhotos`.
+
+**Step 3, the tree.** `HeadlinerForm2` / `HL2_FORM`; `form` joins `HL2_STAGES` and the `titleWordEms` list. No new art or file.
+
+**Measured.** Roots 699.8 on the canvas (854 at 1440) / 859.9 / 671.3. Sixteen text boxes a width against the frame's nodes, after two fixes (the 1440 labels' line heights, 14 at 12 and not
+1.2, and the narrow cards' `foot`): within 0.6 px at 1440, within 1.0 at 390, and at 768 within 0.9 but for `from / event`, 2.3 px right (right-aligned, below) and `42 bookings`, 1.3 px left
+(the frame's stars set 0.1 em wider there).
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*, three widths, canvas and live: every field one past its cap at once, in Latin and in Cyrillic (Anton has none; the fallback face sets it): no element past the root's edges; the only cut
+  is the Cyrillic hint at 390, an ellipsis inside its box. Run at the final caps.
+- *Live*: the date mask, an empty and a bad submit (the maroon box and its line), a filled submit (the mailto with the three answers), the sent panel, and back. At 1440 and 768 the page holds its height
+  through all of them; at 390 a refusal adds 18.5. The sent panel holds the height everywhere.
+- **Keyboard**: three boxes and the submit, each ringed black; Enter on a filled submit hands the focus to `Write another`, and that back to the first box. With no enquiry address the submit is an
+  inert span: no ring class, no pointer, no tab stop.
+- *The published tab* (`page-check.mjs Headliner 1`): a straight seam under the amber map at 1440 and 390, the refusal and the mailto, no console errors, no overflow at 390. At 1180, 1440 and 1920
+  the form keeps the frame's 854 and its geometry (the 1920 page adds 240 each side). **One fault found and fixed**: copied from Midcentury, the root padded the surplus the wrapper already pads,
+  so at 1920 the form laid out narrower and 568 tall. The harness has no surplus, so no digest could show it.
+- `limits.mjs --check`: 0 failing, no `--extra-lines` flag; `--seeds`: 0 over, every category. `reach.mjs` agrees with the rows. `inline-probe`: PASS, 15 slots a width, 0 dead clicks, 0 off (the name and
+  act type are the header's copy). `focus-probe --prime`: PASS, 20 controls a width. `photo-probe`: PASS, 3 slots at 1440 and 1 at 768, with `--blank` and `--drop`. `photo-aspect`: PASS at the three widths.
+- **The two-server digest** against `b6d6d3a`: ten themes, every category: 3 of 1,470 renders differ on the canvas and 3 of 1,470 live, each Headliner's form at `arch=1`, the three widths. After the
+  surplus fix the form's three renders differ from that run only in the root's background, the band's own orange the wrapper already painted.
+- The 42 pressed states of the live Paperback and Midcentury again on the final tree: identical to the baseline. Their layout-2 form on the final tree: `limits --check` 0 failing (Paperback
+  `--upright`, Midcentury `--extra-lines=heading`); `inline-probe` PASS, 15 slots a width each; `focus-probe --prime` PASS, 21 and 20 controls.
+- *Sparse and emptied*, three widths, canvas and live: every line emptied (the submit reads `Book now`), no field, one field, and no photographs (initials on maroon). **One fault found and
+  fixed**: with no copy above the card the 768 and 390 heads stood empty, and the stack's 39.2 / 33.6 gap with them; narrow, an empty head is no longer drawn.
+- *The arrow*: six fields push the card's top to 203, 24 under the arrow's foot at 179, and the band grows to 1,062 (1,084 refused), the copy column still on the row's foot.
+- **The cap diff**: only Headliner's form rows moved: layout 2's fields, caps, seeds, the hints of `photo`, `photo2`, `eyebrow` and `fields`, the identity caps, and the ring colour; plus the two
+  `copy2` / `eyebrow` joins of step 1.
+
+### For the user (section 10)
+
+Decided without asking; each can be reopened.
+
+1. **The price holds 11 characters and its unit 26**, Midcentury's numbers, though alone they measure 14 and 33: the name and the act type share their rows and keep their room.
+2. **The name holds 23 characters on the card and the act type 28**, measured beside a full price and unit. Past 23 the card's name ends in `…`; the page's name is unchanged.
+3. **The act type's panel box takes 28 characters on a Headliner layout-2 page**, down from 40, since the form is the only section there that prints it.
+4. **On a phone a refusal grows the page by 18.5 px**: the card's seat there is the card itself. At 768 and 1440 the seat absorbs it.
+5. **A Russian or Greek hint is cut with `…` at 390** on the canvas, and by the box when live, where a Latin one at the cap fits. Anton has neither alphabet.
+6. **The panel's hint for *Fields* changed on Headliner's other layouts too**, because one box serves them all; so did the hints of *Stage photo* and *Line over the heading*, which only layout 2 shows.
+7. **`from / event` is right-aligned**; the frame starts it 2.6 px further left at 768.
+8. **The sent panel is our design**, Midcentury's: no frame draws one.
+9. **Midcentury's panel hint for *Fields* describes the wrong layout at its layout 2** (it says the label sits inside the box): found here, not changed.
+10. **With no enquiry address, Midcentury's inert submit still carries the ring class**; it takes no tab stop, so nothing shows. Found here, not changed.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

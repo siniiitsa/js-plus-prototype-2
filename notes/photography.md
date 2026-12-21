@@ -42,6 +42,9 @@ another `notes/` file.
   photo arm, which takes `photo2` and falls back to the template's own `photo` seed for `photo` alone; `sectionVm` passes the design for
   both (`vm.formPhoto`, `vm.formPhoto2`). `photo2` is a Paperback-only field (`in: { Paperback: [1], '*': [] }`); no `PHOTO_OFF` row, since
   `photo-probe` counts a slot drawn at one width.
+  Midcentury's layout 2 (2026-12-18) and Headliner's (2026-12-21, section 10 of `plans/headliner/layout-2.md`) join `photo2`'s `in` and seed
+  both keys the same way: Headliner's `formPhotos` are the gallery's `headliner2-portrait` (left) and `headliner2-dressing` (right), the frame's own
+  crops, so no position; its card's avatar is the form's `image`, the street (`headliner-hero`).
   `Photo` also takes `ink`, the initials placeholder's colour, defaulting to `s.muted`: `muted`
   and `soft` are rgba of the **page's** text colour, so a section standing on its own sheet has
   to pass a pair that reads there (`Pager`'s `idle` precedent — additive, every earlier caller

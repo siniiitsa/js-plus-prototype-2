@@ -640,6 +640,10 @@ const SEEDS = {
       gallery: [headliner2Stage, headliner2Mirror, headliner2Guitar, headlinerCover, headliner2Dressing, headlinerHero, headliner2Portrait],
       phone: { video: headlinerBio },
       avatars: { video: headlinerAvatar },
+      // The form (section 10, user call, 2026-12-21): its two photographs under the promises, 1440 alone, are the frame's own crops, the portrait
+      // (430 x 259 in the 431.36 x 260 box) and the dressing room (318 x 259 in 317.5 x 260), the gallery's files; no crop row. The card's avatar
+      // is the street (`form`, session 0).
+      formPhotos: { photo: headliner2Portrait, photo2: headliner2Dressing },
       rowArt: { media: [headliner2Mirror, headlinerBio, headlinerHero, headlinerViewer, headliner2Guitar],
         video: [headliner2Video, headlinerHero, headlinerViewer, headliner2Mirror, headliner2Guitar] },
     } },

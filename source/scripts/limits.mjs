@@ -166,8 +166,8 @@ const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Latt
   'map.travelTime': { Midcentury: [1], Headliner: [1] }, 'map.fee': { Midcentury: [1], Headliner: [1] },
   // Headliner's layout-2 gig dates are fitted to their column (`vm.gigs[].dateEms`).
   'map.gigs.month': { Headliner: [1] }, 'map.gigs.day': { Headliner: [1] },
-  // …and so is its layout-2 form card's price, in a column at most half the card's head row (section 10).
-  'form.price': { Midcentury: [1] },
+  // …and so is its layout-2 form card's price, in a column at most half the card's head row (section 10), and Headliner's (section 10 of its plan).
+  'form.price': { Midcentury: [1], Headliner: [1] },
   // …and its layout-2 footer's statement, fitted to its column by its widest word (section 12).
   'footer.statement': { Midcentury: [1] } }
 const shrinkFloor = (p, themeName, a) => fitted(p) ? 0.5 : FLOOR[p.key] ?? (FLOOR_AT[`${p.cat}.${p.key}`]?.[themeName]?.includes(a) ? 0.75 : 1)

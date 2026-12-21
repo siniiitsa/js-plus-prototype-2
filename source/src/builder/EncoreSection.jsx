@@ -44276,6 +44276,295 @@ function MidcenturyForm2({ s, g }) {
   )
 }
 
+// Headliner's layout-2 form (plans/headliner/layout-2.md, section 10; frames 208:12239 · 208:19617 · 208:24521, 854 / 860 / 671.3 tall): an
+// orange band. At 1440 a copy column (the block arrow and the line, the heading in two lines, the promises in a row behind drawn arrows, two
+// photographs on maroon, 1.36fr and 1fr) beside a 545.14 sand card on the row's foot, and a black block arrow from the band's top right; at 768
+// and 390 the copy (the promises a column, no photograph, no block arrow) over the card, centred in a seat with a minimum (768's 860 is the
+// content's 791 and this seat, `seat`; at 390 the seat is the card). The card: a 2 px black border, a square avatar in a 2 px black frame, the
+// name over the act type, the price over its unit on the right, five drawn stars and the bookings line, a 2 px black rule, three labels over
+// boxed cream inputs (2 px black), and the orange submit with its `↗`. A type triple is [size, line height, seat], the line height the frame's
+// text box over its size. Each pad includes the card's border, which the import lays out inside its box; `foot` is the card's last inset,
+// which the narrow frames squeeze under the head's (their cards are 1.4 and 0.6 shorter than their contents). `clear` (1440): the card's top never rises within 24 of the block arrow's foot (user
+// call, 2026-12-21); past that the band grows downward, and on the seeds nothing moves.
+const HL2_FORM = {
+  desktop: {
+    fw: 1440, top: 176, foot: 176, padX: 49, colGap: 24, right: 545.14, clear: 27, stack: 0, seat: 0,
+    arrow: { right: 44, top: 95, w: 120 },
+    head: { gap: 18, inner: 12, eb: { h: 22, arrow: 24, gap: 10, text: [18, 1.2, 0] }, h2: [76, 0.974, 0], hw: 772.86 },
+    prom: { row: true, gap: 22, h: 24, arrow: 16, box: 10.81, aGap: 10, text: [15, 1.3, 0] },
+    photos: { gap: 24, h: 260, fr: [1.36, 1] },
+    card: {
+      pad: 30, foot: 30, gap: 12,
+      top: { gap: 12, avatar: 56, nameGap: 6, name: [16, 1.1875, 0], role: [12, 1.1667, 0], priceW: 85, price: [34, 1, 0], unit: [11, 1.1818, 0] },
+      stars: { h: 15, gap: 8, size: 15, text: [12, 1.1667, 0] },
+      field: { gap: 6, label: [12, 1.1667, 0], h: 46, pad: 16, ph: 15 },
+      cta: { h: 46, pad: 20, gap: 10, size: 15, arrow: 11.94, up: 4.35 },
+    },
+  },
+  tablet: {
+    fw: 768, top: 73.09, foot: 73.09, padX: 44.18, colGap: 0, right: 0, clear: 0, stack: 39.2, seat: 438.53,
+    arrow: null,
+    head: { gap: 14.71, inner: 9.78, eb: { h: 18, arrow: 21.59, gap: 8.16, text: [14, 1.286, 0] }, h2: [62, 0.972, 0], hw: 679.63 },
+    prom: { row: false, gap: 6.55, h: 20, arrow: 13, box: 8.54, aGap: 8.16, text: [12, 1.333, 0] },
+    photos: null,
+    card: {
+      pad: 24.88, foot: 23.51, gap: 9.78,
+      top: { gap: 9.78, avatar: 45.56, nameGap: 5.7, name: [13, 1.231, 0], role: [10, 1.139, 0], priceW: 69.29, price: [28, 0.983, 0], unit: [9, 1.266, 0] },
+      stars: { h: 12.34, gap: 6.55, size: 12, text: [10, 1.139, 0] },
+      field: { gap: 5.7, label: [10, 1.139, 0], h: 37.97, pad: 13.39, ph: 12 },
+      cta: { h: 37.97, pad: 16.33, gap: 8.16, size: 12, arrow: 9.49, up: 3.48 },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, colGap: 0, right: 0, clear: 0, stack: 33.6, seat: 343.31,
+    arrow: null,
+    head: { gap: 12.6, inner: 8.4, eb: { h: 16, arrow: 19.19, gap: 7, text: [12, 1.259, 0] }, h2: [39, 1.005, 0], hw: 342 },
+    prom: { row: false, gap: 6, h: 17, arrow: 11, box: 7.56, aGap: 7, text: [11, 1.364, 0] },
+    photos: null,
+    card: {
+      pad: 21.6, foot: 21, gap: 8.4,
+      top: { gap: 8.4, avatar: 39, nameGap: 6, name: [12, 1.167, 0], role: [10, 1.2, 0], priceW: 59, price: [24, 1, 0], unit: [10, 1.2, 0] },
+      stars: { h: 12, gap: 6, size: 12, text: [10, 1.2, 0] },
+      field: { gap: 6, label: [10, 1.2, 0], h: 34, pad: 11.8, ph: 12 },
+      cta: { h: 38, pad: 14, gap: 7, size: 12, arrow: 10, up: 3.48 },
+    },
+  },
+}
+// The frame's hint is `#5A5348` on the cream box (208:12276), which is the ink at 0.66 by luminance (6.8:1; user call, 2026-12-21): `index.css`'s
+// `--ph` and the canvas span draw the same.
+const HL2_FORM_PH = 0.66
+
+function HeadlinerForm2({ s, g }) {
+  const { at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const dev = hl2Dev(s)
+  const P = HL2_FORM[dev]
+  const H = P.head
+  const E = H.eb
+  const Pr = P.prom
+  const C = P.card
+  const T = C.top
+  const F = C.field
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const sand = O[1].bg
+  const cream = O[2].bg
+  const maroon = O[3].bg   // the photographs' ground, and a refused box and its reason (user call, 2026-12-21: 10.65:1 on cream, 9.35:1 on sand)
+  const orange = O[5].bg
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const anton = (t, ls, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1], letterSpacing: ls, textTransform: 'uppercase', ...seat(t), ...extra })
+  const small = (t, extra) => anton(t, '0.02em', extra)
+  const inter = (t, extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1], letterSpacing: '-0.015em', ...seat(t), ...extra })
+
+  // The head: the block arrow and the line, the heading fitted to its widest word in the frame's text box (`vm.titleWordEms`).
+  const eyebrow = !!s.formEyebrow && (
+    <div style={row(u(E.gap), { minWidth: 0, minHeight: u(E.h) })}>
+      <HeadlinerBlockArrow fill={HL2_INK} style={{ flex: 'none', width: u(E.arrow), height: 'auto' }} />
+      <span style={small(E.text, { minWidth: 0, overflowWrap: 'anywhere' })}>{s.formEyebrow}</span>
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the heading field's hint says so of layout 2).
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      ...anton(H.h2, '-0.005em'), overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.hw)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  // The promises, each behind the frame's `→` (drawn: served Anton holds no arrow), a row at 1440 and a column narrow.
+  const promises = s.formPromises.length > 0 && (
+    <div style={Pr.row
+      ? row(u(Pr.gap), { flexWrap: 'wrap', rowGap: u(Pr.gap / 4), alignItems: 'flex-start' })
+      : col(u(Pr.gap), { alignItems: 'stretch' })}>
+      {s.formPromises.map((p, i) => (
+        <div key={i} style={row(u(Pr.aGap), { minWidth: 0, alignItems: 'flex-start' })}>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', alignItems: 'center', width: u(Pr.box), height: u(Pr.h) }}>
+            <HeadlinerGlyph name="arrow" style={{ fontSize: u(Pr.arrow) }} />
+          </span>
+          <span style={inter(Pr.text, { minWidth: 0, overflowWrap: 'anywhere', paddingTop: `calc((${u(Pr.h)} - ${u(Pr.text[0] * Pr.text[1])}) / 2)` })}>{p}</span>
+        </div>
+      ))}
+    </div>
+  )
+  // The two photographs (1440 alone), on the frame's maroon, square-cornered, 1.36fr and 1fr: the frame's own crops (no `object-position`).
+  const Ph = P.photos
+  const photo = (slot, src) => (
+    <div style={{ position: 'relative', minWidth: 0, height: u(Ph.h), overflow: 'hidden', background: maroon }}>
+      <Photo s={s} slot={slot} src={src ?? null} ink={sand} initialsSize={Math.round(44 * 0.82)} />
+    </div>
+  )
+  const photos = !!Ph && (
+    <div style={{ display: 'grid', gridTemplateColumns: Ph.fr.map((f) => `minmax(0, ${f}fr)`).join(' '), columnGap: u(Ph.gap) }}>
+      {photo('photo', s.formPhoto)}
+      {photo('photo2', s.formPhoto2)}
+    </div>
+  )
+  // Narrow, a head with nothing in it is not drawn, or the stack's gap stands over the card; at 1440 it stays, the column that seats the card on the right.
+  const head = (desk || eyebrow || h2 || promises) ? (
+    <div style={col(u(H.gap), { alignItems: 'stretch', minWidth: 0, ...(desk ? { flex: '1 1 0', justifyContent: 'flex-end' } : null) })}>
+      {(eyebrow || h2) && <div style={col(u(H.inner), { alignItems: 'stretch', minWidth: 0 })}>{eyebrow}{h2}</div>}
+      {promises}
+      {photos}
+    </div>
+  ) : null
+
+  // The card's head row: the square avatar in its 2 px frame, the name over the act type (hugging their words, so the panel's focus box is
+  // the line's), the price over its unit, right-aligned in a column the frame's width at least and half the row at most (Midcentury's rule).
+  // The price is fitted to its widest word in that half (`vm.formPriceEms`), never broken inside one.
+  const nameLine = String(s.brand || '').trim()
+  const roleLine = String(s.kicker || '').trim()
+  const cardW = (desk ? P.right : P.fw - 2 * P.padX) - 2 * C.pad
+  const priceRoom = cardW / 2
+  const top = (
+    <div style={row(u(T.gap), { minWidth: 0, alignItems: 'center' })}>
+      <span style={{ display: 'block', flex: 'none', boxSizing: 'border-box', width: u(T.avatar), height: u(T.avatar), border: `2px solid ${HL2_INK}`, overflow: 'hidden', background: maroon }}>
+        <Photo s={s} ink={sand} initialsSize={Math.round(T.avatar * 0.36 * (desk ? 0.82 : 1))} />
+      </span>
+      <span style={col(u(T.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
+        {nameLine && <span style={small(T.name, { maxWidth: '100%', overflowWrap: 'anywhere' })}>{nameLine}</span>}
+        {roleLine && <span style={small(T.role, { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere' })}>{roleLine}</span>}
+      </span>
+      {(!!s.formPrice || !!s.formPriceUnit) && (
+        <span style={col(u(T.nameGap), { flex: '0 1 auto', minWidth: u(T.priceW), maxWidth: '50%', alignItems: 'flex-end', textAlign: 'right' })}>
+          {!!s.formPrice && (
+            <span style={{
+              ...anton(T.price, '-0.005em', { maxWidth: '100%', overflowWrap: 'anywhere' }),
+              fontSize: s.formPriceEms ? `min(${u(T.price[0])}, ${u(priceRoom / s.formPriceEms)})` : u(T.price[0]),
+            }}>{s.formPrice}</span>
+          )}
+          {!!s.formPriceUnit && <span style={small(T.unit, { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere' })}>{s.formPriceUnit}</span>}
+        </span>
+      )}
+    </div>
+  )
+  // Five drawn stars (no served face holds the frame's Inter star) while the bookings line is filled, set in the frame's advance.
+  const St = C.stars
+  const stars = !!s.formBookings && (
+    <div style={row(u(St.gap), { minWidth: 0, minHeight: u(St.h) })}>
+      <HeadlinerStars style={{ display: 'block', fontSize: u(St.size), margin: '0 0.237em 0 0.065em' }} />
+      <span style={small(St.text, { minWidth: 0, overflowWrap: 'anywhere' })}>{s.formBookings}</span>
+    </div>
+  )
+  const rule = <span aria-hidden style={{ display: 'block', flex: 'none', height: 2, background: HL2_INK }} />
+
+  // One box: cream inside a 2 px black border, the hint at HL2_FORM_PH. Refused (user call, 2026-12-21): the border turns maroon and a 1 px
+  // inset of it joins, 3 px in all, so colour and weight both say it; the reason is maroon under the box.
+  const box = (bad, extra) => ({
+    boxSizing: 'border-box', width: '100%', margin: 0, height: u(F.h), padding: `0 calc(${u(F.pad)} - 2px)`, outline: 'none', borderRadius: 0,
+    border: `2px solid ${bad ? maroon : HL2_INK}`, boxShadow: bad ? `inset 0 0 0 1px ${maroon}` : 'none', background: cream, color: HL2_INK,
+    ...inter([F.ph, 1]), lineHeight: 'normal', ...extra,
+  })
+  const hint = (t) => (
+    <span style={{ opacity: HL2_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
+  )
+  // The prompt line, under the box `errKey` names (layout 1's rule: the reason beside the box that takes the focus).
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={small(F.label, { lineHeight: 1.3, color: maroon, overflowWrap: 'break-word' })}>{errText}</span>
+  )
+  const field = (f, i) => {
+    const bad = !!(errs && errs.f[i])
+    return (
+      <div key={i} style={col(u(F.gap), { alignItems: 'stretch', minWidth: 0 })}>
+        {!!f.label && <span style={small(F.label, { overflowWrap: 'anywhere' })}>{f.label}</span>}
+        {s.live ? (
+          <input
+            {...cp(i)}
+            value={at(i)} placeholder={f.placeholder} aria-label={f.label || f.placeholder}
+            onChange={(e) => setAt(i, e.target.value)}
+            type={f.kind === 'email' ? 'email' : 'text'}
+            inputMode={f.kind === 'number' || f.kind === 'date' ? 'numeric' : undefined}
+            aria-invalid={bad || undefined}
+            style={{ ...box(bad), '--ph': HL2_FORM_PH }}
+          />
+        ) : (
+          <span style={box(bad, { display: 'flex', alignItems: 'center' })}>{hint(f.placeholder)}</span>
+        )}
+        {errLine(i)}
+      </div>
+    )
+  }
+  // The submit: the frames' orange button across the card, black Anton and the `↗` drawn (`HeadlinerPill2`'s glyph and seat). The seam's
+  // `Pill` is the mailto anchor, the refusing button or the inert span (no address); a long label wraps.
+  const Ct = C.cta
+  const pill = (extra) => ({
+    ...row(u(Ct.gap), { justifyContent: 'center' }), boxSizing: 'border-box', width: '100%', minHeight: u(Ct.h), padding: `${u(4)} ${u(Ct.pad)}`,
+    background: orange, color: HL2_INK, textDecoration: 'none', textAlign: 'center', ...small([Ct.size, 'normal', 0]), overflowWrap: 'anywhere', ...extra,
+  })
+  const arrow = (
+    <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(Ct.arrow), position: 'relative', top: u(-Ct.up) }}>
+      <HeadlinerGlyph name="ne" style={{ marginLeft: '0.175em' }} />
+    </span>
+  )
+  // A sent form swaps the boxes and the submit for the confirmation, so the pressed submit unmounts: by keyboard the focus is handed to
+  // Write another, and from Write another back to the first box (Midcentury's hand-off), or the next Tab would start from the page's top.
+  const handOn = (e, sel) => {
+    const cardEl = e.currentTarget.closest('[data-hl2-form]')
+    requestAnimationFrame(() => cardEl?.querySelector(sel)?.focus())
+  }
+  const submit = (
+    <Pill {...pillLink} onClick={onSubmit ? (e) => { const ok = !!pillLink?.href; onSubmit(e); if (ok && e.detail === 0) handOn(e, '[role="button"]') } : undefined}
+          className={s.live && onSubmit ? 'hv-focus' : undefined} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
+      <span style={{ minWidth: 0 }}>{s.formCta}</span>
+      {arrow}
+    </Pill>
+  )
+  // The confirmation: the card's form half alone changes (the head row, the stars and the rule stand). No frame draws it: the title is the
+  // price's face and size, the lines the boxes' (Midcentury's, same invention). `sent` is only ever set under s.live.
+  const again = pressable(s.formAgain, () => setSent(false))
+  const sentPanel = (
+    <div style={col(u(C.gap), { alignItems: 'flex-start' })}>
+      <h3 style={anton(T.price, '-0.005em', { overflowWrap: 'anywhere' })}>{s.formSentTitle}</h3>
+      <p style={inter([F.ph, 1.4])}>{s.formSentBody}</p>
+      {/* Plain text, Retro's reason: the fallback for a browser that opened nothing. */}
+      <span style={inter([F.ph, 1.4], { overflowWrap: 'anywhere' })}>{s.formEmail}</span>
+      <span {...again} onKeyDown={again ? (e) => { if (e.key === 'Enter' || e.key === ' ') { again.onKeyDown(e); handOn(e, 'input') } } : undefined}
+            className={again ? 'hv-focus' : undefined} style={pill({ cursor: 'pointer', width: 'auto' })}>
+        <span style={{ minWidth: 0 }}>{s.formAgain}</span>
+        {arrow}
+      </span>
+    </div>
+  )
+  const card = (
+    <div data-hl2-form="" style={col(u(C.gap), {
+      boxSizing: 'border-box', width: '100%', minWidth: 0, padding: `calc(${u(C.pad)} - 2px) calc(${u(C.pad)} - 2px) calc(${u(C.foot)} - 2px)`, border: `2px solid ${HL2_INK}`, background: sand,
+      color: HL2_INK, alignItems: 'stretch',
+    })}>
+      {top}
+      {stars}
+      {rule}
+      {sent ? sentPanel : (
+        <>
+          {s.formFields.map(field)}
+          {submit}
+        </>
+      )}
+    </div>
+  )
+  // The block arrow (1440 alone): absolute from the band's right and top, behind the card, which `clear` keeps off it.
+  const A = P.arrow
+  const blockArrow = !!A && (
+    <HeadlinerBlockArrow fill={HL2_INK} style={{ position: 'absolute', right: u(A.right), top: u(A.top), width: u(A.w), height: 'auto', pointerEvents: 'none' }} />
+  )
+
+  return (
+    // The root is the stage, and the wrapper pads the published tab's surplus round it (`vm.pad`, HL2_STAGES). `--hvRing` rings the submit and
+    // Write another in black on the orange and the sand (`.hv-focus`); the boxes ring in the same black (`FOCUS_RING`, `.hv-field`).
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: HL2_INK, ...(s.live && { '--hvRing': HL2_INK }) }}>
+      {blockArrow}
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...WRAP_LONG,
+        ...(desk ? row(u(P.colGap), { alignItems: 'flex-end' }) : col(u(P.stack), { alignItems: 'stretch' })),
+      }}>
+        {head}
+        {desk ? (
+          <div style={{ flex: 'none', width: u(P.right), minWidth: 0, marginTop: u(P.clear) }}>{card}</div>
+        ) : (
+          <div style={{ display: 'flex', alignItems: 'center', minWidth: 0, minHeight: u(P.seat) }}>{card}</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 // Headliner's layout-1 form (plans/headliner/layout-1.md, section 9; frames 1:5385 · 1:16159 · 1:17207, 714.05 / 1066.11 / 1309.13 tall): one flat square card, 48.96 / 26.11 / 24 in
 // from the edges of the cream page and nothing centred in a taller box (96 / 76.99 / 58 round it), a maroon context panel and a sand form half side by side at 1440 (447.344 | the
 // rest) and stacked at 768 and 390. No radius, no shadow, no bubble and no wave field. The panel: a 52 square avatar beside the name and the role, the head in Anton (64 / 48 / 38,
@@ -45045,6 +45334,10 @@ function EnquiryForm({ s }) {
   // …and Midcentury's (plans/midcentury/layout-2.md, section 10).
   if (s.v1 && s.midcentury) {
     return <MidcenturyForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+  }
+  // …and Headliner's (plans/headliner/layout-2.md, section 10).
+  if (s.v1 && s.headliner) {
+    return <HeadlinerForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
 
   // Lime — the split frames 964:58596 / 986:39885 / 986:39897, as a block

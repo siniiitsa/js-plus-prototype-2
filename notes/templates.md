@@ -1365,6 +1365,20 @@ later sections inherit from it:
 - **An arrow after a name** is drawn over no-break spaces inside the name's own text, or Chrome puts it on a line of its own.
 - **Orange on the orange disc** is 1.17:1: a mark that crosses onto it turns black.
 
+### Headliner · layout 2 · The form (section 10, 2026-12-21)
+
+`HeadlinerForm2` / `HL2_FORM`, dispatched from `EnquiryForm` after Midcentury's line, with the seam's `g`. The record is `notes/form.md`, *Headliner · layout 2*. What the later sections inherit
+from it:
+
+- **`COPY2.form`** replaces `FORM2_SEEDS`; with it, every layout-2 seed gate the pass named is one lookup a category except the testimonials' and the footer's (`TESTI2_SEEDS`,
+  `FOOTER2_SEEDS`), which sections 11 and 12 fold in. A key only one template's row carries (`ringText`) gates its own reader, so no name is tested.
+- **Headliner's layout-2 roots pad nothing**: the wrapper pads the published surplus (`HL2_STAGES`). A tree copied from Midcentury's, whose root pads it, doubles it, which no canvas digest shows
+  (the harness's surplus is 0): check the published tab at 1920.
+- **A sand card on orange** has a 2 px black border inside its padding; type on it and on the orange is black (orange on sand is 2.49:1). A refusal is maroon, which reads on sand, cream and
+  orange alike.
+- **A frame's box heights are its line heights**: Anton's labels sit in 14-tall boxes at 12 (1.1667), not 1.2. Read them off the text nodes, or a card of ten lines drifts a pixel and a half.
+- **A narrow frame may squeeze its card's last inset** (the 768 and 390 cards are 1.4 and 0.6 shorter than their contents): `foot` holds it apart from `pad`.
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted
@@ -1954,7 +1968,7 @@ The section's record is `notes/form.md`, *Midcentury · layout 2*. What the late
 
 - **The gates of a section built on Paperback's keys, for the form**: `FORM2_SEEDS` (read by `fieldSeed`, `vm.title`,
   `vm.formCta` and `vm.formEyebrow`), `formFieldsSeed`, `formBtnSeed`, and the `in` rows of `eyebrow`, `photo2` and `note`.
-  What is Paperback's alone stays gated by name (`vm.formRingWords`).
+  What is Paperback's alone stays gated by name (`vm.formRingWords`). *Since Headliner's section 10 the seed gate is `COPY2.form`, and the ring words are a key of Paperback's row.*
 - **A field's label is shared by every template that reads it**: widening a key whose label names one template's look
   (`Script line`) means renaming it for both, with a per-template hint. The cap audit does not read labels; say so.
 - **A seeded picture can take its own crop** without a new file: a vm key holding the `object-position` while the slot is
