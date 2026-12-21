@@ -341,7 +341,7 @@ are the plan's.
 ## Headliner — layout 1 (plans/headliner/layout-1.md, section 10, 2026-11-24)
 
 `HeadlinerTestimonials` (`EncoreSection.jsx`, dispatched in `Testimonials` on `s.limeTree && s.headliner` **after** the seam, ahead of Paperback's and Lattice's). Frames `1:5460` · `1:16233` · `1:17282` (all 730 tall).
-`cur`, `at`, `q`, `go`, `paging` and `step` are the seam's; the block takes `{ q, paging, step }` in `g`, so the published arrows wrap at both ends and are not drawn at one review, as before. Layouts 2–4 are still Lime's tree in Headliner's tokens.
+`cur`, `at`, `q`, `go`, `paging` and `step` are the seam's; the block takes `{ q, paging, step }` in `g`, so the published arrows wrap at both ends and are not drawn at one review, as before. Layouts 2–4 were still Lime's tree in Headliner's tokens (layout 2 is its own since 2026-12-21, `HeadlinerTestimonials2`, below; layouts 3–4 still are).
 
 - **Stage**: `HEADLINER_TESTI` holds each width's `fw`, gutter, figure width and the two type sizes; `u(v)` is a frame px in `cqw` of a `containerType: inline-size` stage; `vm.pad = '0px <surplus>'` (`testimonials` joins the Headliner pad line in `EncoreBuilder.jsx`). **The 730 box centres its content at every width** (171.93 + 386.14 + 171.93; 177.24 + 375.52 + 177.24; 167.75 + 394.5 + 167.75), so the stage is `minHeight: u(730)` with `align-items: center`: a longer review grows the section past 730 and the content stays centred in it. The ground is Scheme 5's orange, the section's own (no card, so `vm.pageBg` / `cardOnPage` are not wanted).
 - **The figure is one column on a 24 gap**, centred: the **mark** (a maroon Anton `“`, 220 / 136 / 88 at lh .5 em, in a 100-tall seat at every width: art, not a field, drawn also on an empty list), `quotes.when` (Anton 16 at +.02em, lh 16.8), the **quote** (Anton 86.4 / 54 / 38, lh .98, -0.005em, upper-cased by the block, `#020202`) and the **two pills** (28 tall, radius 999, Anton 13 at +.02em, padding 4 / 12, 8 apart, wrapping: `who` `#760000`, `role` `#1E1E1E`, both with sand type). The pills **are the attribution**: the frame draws no byline line, so `vm.quotes[].byline` is not read and `who` / `role` are bare slots for the inline editor.
@@ -482,3 +482,12 @@ published squares wrap at both ends and are not drawn at one review, as before. 
 - **States**: every field one past its cap at once, Latin and Cyrillic (Anton and the Fraunces file have no Cyrillic; the fallback faces set it): nothing past the root's edges, nothing clipped; 1440
   holds its height, 768 grows to 853 (903 Cyrillic) and 390 to 961 (1,078). One review draws no rail; none draws the head and the button; eight grow the card with the rail at 1440 and 768 (952 on
   the canvas) and wrap the tiles to two rows at 390; a review with no name marks its tile with its number. Emptied, nothing but the band's padding stands.
+- **The sub line names `marginTop` at every width** (session 13's fix, 2026-12-21; `plans/headliner/layout-2.md`, *Settled in session 13*): `u(H.subTop)` at 390 under a
+  heading, `0` otherwise, beside the `margin: 0` that `inter()` sets. Section 11 spread `marginTop` in at 390 alone, so a resize from 390 to 768 removed the key while
+  `margin` stood unchanged: React cleared the line's top margin without setting the shorthand again and logged *Removing a style property during rerender (marginTop)
+  when a conflicting property is set (margin)*. It drew no differently (the page's reset holds a `<p>` at 0), but a style's keys must be the same at every width when it
+  also sets their shorthand. A key whose value is `undefined` at some widths is present, so React does not warn, but it writes `''` for it, at the first paint as on
+  an update, clearing what the shorthand set; the sweep found that form in `HeadlinerVideo2`'s *View all* (`marginRight` beside
+  `margin: 0`, set at 390 alone), where the cleared `margin-right` falls back to a `<span>`'s 0, so nothing draws differently and nothing
+  is logged (`notes/templates.md`, *Headliner ·
+  layout 2 · The sweep*).

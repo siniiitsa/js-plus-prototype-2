@@ -290,7 +290,7 @@ Call 1 A is reopened for the footer: the frame's three heads, its Social column 
 
 ## Headliner · layout 1 · the column heads, Social and the guest list (JP-210, JP-211; 2026-12-01; `plans/headliner/qa-fixes.md`, session 6)
 
-The footer has one design, so this is every Headliner page. The seven fields are Backline's (the section above), their `in` widened to
+The footer had one design then, so this was every Headliner page (since layout 2's pass, 2026-12-21, it is the *Guest list* design, design 0; setup card 2's *Statement* is `HeadlinerFooter2`, below). The seven fields are Backline's (the section above), their `in` widened to
 `{ Backline: [0], Headliner: [0], '*': [] }`, and the vm keys are the same four: `footerHeads`, `footerSocials`, `footerGuest`, `footMailto`.
 Its rules hold here too: a head only over a column with rows; a Social name with no address is plain words; no `<form>`; the input only when
 `s.live`; the recipient is `pageEmail()`; a refused address leaves the `<a>` with no `href`; Enter in the box clicks that `<a>`; with no

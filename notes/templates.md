@@ -1108,7 +1108,7 @@ file, so its record is below.
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner
-serif). **Only layout 1 is designed**, one section at a time; the plan's *Conventions → Settled in session 0* and *Settled in sections 1–11*
+serif). **Layouts 1 and 2 are designed**, each one section at a time (layout 2 by its own pass, *Headliner · layout 2* below); layout 1's plan's *Conventions → Settled in session 0* and *Settled in sections 1–11*
 hold the record (and [`plans/headliner/qa-fixes.md`](../plans/headliner/qa-fixes.md) the 2026-12-01 QA fixes, which reopen part of it), and
 this file keeps what a later session touching a Headliner section needs.
 
@@ -1243,6 +1243,32 @@ widened and `chars` split per template.
 - A red `#CE1F1A` 40 square monogram (`vm.monogram`, shared with the header since JP-200: the first three letters of the name's first and last word, composed in `sectionVm`; hidable by the footer's `showBadge`) beside the name in Anton, the **tagline in Fraunces Headliner 300 in the `statement`'s seat** (seeded per template: `FOOTER_STATEMENT_HEADLINER`), the frame's three columns in Anton under their orange heads, the guest list, and the rule over the copyright and the credit. **Since JP-210 and JP-211 (2026-12-01)** the heads, the Social column and the newsletter are drawn (until then two derived columns, a Book button in the newsletter's seat and empty padding where the heads go). The sand `HeadlinerPill` Book button now takes the list's seat only when there is no list. The block holds the guest list's state (`notes/footer.md`, *Headliner · layout 1 · the column heads, Social and the guest list*).
 - Caps: statement 59, link label and Social name 19 (two lines), heads 15, list heading 49, box hint 40, sign-up button 34, button 41, copyright 39, name 31.
 
+
+### Headliner · layout 2 (plans/headliner/layout-2.md, 2026-12-18 to 12-21)
+
+The third layout-2 pass on a Batch 2 template, after Paperback's and Midcentury's, on their keys. Frames *Layout 2 · Headliner Structured*
+(`208:11468` / `208:18858` / `208:23840`), no block carrying a mode. The blocks below are one a section, then the sweep; each section's own
+record is its `notes/<section>.md`, *Headliner · layout 2*.
+
+- **Twelve own trees** on `s.v1 && s.headliner`: `HeadlinerHero2`, `HeadlinerBio2`, `HeadlinerMedia2`, `HeadlinerVideo2`,
+  `HeadlinerRepertoire2`, `HeadlinerGallery2`, `HeadlinerPricing2`, `HeadlinerCalendar2`, `HeadlinerMap2`, `HeadlinerForm2`,
+  `HeadlinerTestimonials2`, `HeadlinerFooter2`, with `HL2_<CAT>` frame tables and layout 1's stage pattern (`HL2_STAGES` arms
+  `vm.pad = '0px <surplus>'`; the hero's root bleeds, its stage a child). The hooked sections dispatch after their hooks and seam, beside
+  Midcentury's line and with its bundle.
+- **Paperback's and Midcentury's layout-2 keys, widened**: each field's `in` and `chars` gain a Headliner row, every seed is one
+  `copy2(cat, template, design)` lookup over `COPY2` (`data.js`), which `sectionVm` and `fieldSeed` both read (the pass moved the other two
+  templates' seeds onto it, a category at a time, each digested to zero), and the ledger rows are `Headliner.1.*` (`INLINE_OFF`, `INLINE_HEAD`,
+  `INLINE_PART`, `INLINE_LINES`, `PHOTO_HEAD`).
+- **Seats** (`SCHEMES_OF.Headliner[1]`): header, gallery, map and testimonials 4 (amber), bio 2 (cream), media, repertoire, calendar and
+  footer 7 (`#1E1E1E`), video 3 (maroon), pricing and form 5 (orange). Every seam is straight.
+- **The look**: layout 1's brutalism in Anton capitals on full-bleed bands, a black `#020202` (`HL2_INK`, a literal) for cards, rims and
+  squares, square corners, four turned pieces (the hero's photograph −2°, the fan's outer cards ∓7°, the plan card −1° and its tag +3°),
+  Fraunces Headliner Regular 400 and Light Italic 300 for the hero's line, pricing's quote and the reviews. Every glyph the served Anton and
+  Inter Tight lack is drawn (`HeadlinerGlyph`, `HeadlinerStars`, `HeadlinerPageArrow` in `headlinerArt.jsx`).
+- **The bar** is `HeadlinerBar2` (`vm.hl2Nav`), the pinned bar's too (`PIN_AFTER_HL2`); **the footer** is the second design, *Statement*.
+- **Photography**: `headliner2-mirror`, `-guitar`, `-video`, `-stage`, `-portrait` and `-dressing` (525,401 bytes raw) beside layout 1's
+  eleven; `photos/` is 133 files.
+- **Keyboard** reaches every live control but the media's fan and list (each section's block; CLAUDE.md, *Accessibility*).
 
 ### Headliner · layout 2 · The header (section 1, 2026-12-18; `plans/headliner/layout-2.md`)
 
@@ -1407,6 +1433,25 @@ the last block of the pass; what the proofs and the sweep inherit from it:
 - **A fit read off Anton's table needs a factor on the desktop canvas** (0.82 of the frame's size): `HL2_FOOT_FIT` 1.03, where 1 broke a 41-letter `M` run. A run of only Ж, Ш and Щ
   (the fallback face's widest) still breaks inside itself, as the other layout-2 heads' do.
 - **The pill's `up` is the arrow's box centre over the label's, plus 0.123 em** (the hero's rule): 4.35 / 3.6 / 2.78, read off the nodes; the 390 value is not the 768 one scaled.
+
+### Headliner · layout 2 · The sweep (2026-12-21; `plans/headliner/layout-2.md`, *The sweep — the record*)
+
+The whole page published from setup card 2 at 1440, 768, 390 and 1920: no fault, no code changed but a comment. What a later pass inherits:
+
+- **A style object's keys must be the same at every width when it also sets their shorthand** (session 13's fault, `notes/testimonials.md`):
+  a longhand spread in at one width (`...(cond && { marginTop })`) beside `margin` makes React log *Removing a style property during
+  rerender* on the resize that drops it. Name the key at every width (`marginTop: cond ? v : 0`); a key whose value is `undefined` is
+  present and does not warn, but React writes `''` for it, at the first paint as on an update, clearing what the shorthand set, so it
+  must fall back to what the element draws anyway (`HeadlinerVideo2`'s *View all*, `marginRight` at 390 alone, falls back to a span's 0).
+- **To find that fault, replay the resizes with every section scrolled through, and prove the replay on the tree that had it**:
+  published 1440 → 1180 → 1024 → 768 → 390 → 360 → 768 → 390 → 1440 → 1920 → 768, then the canvas's device tabs, reading
+  `console.error` in the editor and the tab. Section 12's tree logs the error three times; session 13's, Paperback's and Midcentury's
+  log none. React's warning is a format string: read its arguments (`m.args()`), not `m.text()`, to see the property.
+- **A control focused from script is not `:focus-visible`** after the page has seen a pointer, so a ring check that calls `.focus()` on
+  the first control reads no ring. Reach the first control by a real Tab or Shift+Tab.
+- **A Tab walk reads a ring on the stop or on one of its three nearest ancestors**, against a snapshot taken before the focus. The
+  sections' rings are `.hv-focus` (sand or `#020202` by ground); the bar's links, Book now and *Enquire about a date* take the
+  browser's default ring (`outline-style: auto`), on the hero's bar and the pinned bar alike.
 
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 

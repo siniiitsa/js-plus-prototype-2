@@ -8254,7 +8254,11 @@ const specAt = (spec, themeName, design) => {
   // Paperback reads needs a Paperback row, or it falls through to Pop's silently.
   // Headliner reads GRUNGE's row (and Pop's where Grunge has none): its display is Anton, the face Grunge sets,
   // and its brutalist frames are nearer Grunge's than Pop's (plans/headliner/layout-1.md, *Settled in session 0*).
-  // Every cap it reaches this way is provisional until its own pass measures it (`limits.mjs --themes=7`).
+  // Every cap it reaches this way is provisional until its own pass measures it (`limits.mjs --themes=7`). Since its
+  // layout-2 pass (counted at its session 13 and sweep, 2026-12-21) six specs still land on a row this way, none on a seat
+  // its layouts 1 or 2 draw: Grunge's `header.cardLine`, `media.cta` and the bio's, footer's and pricing's seal rows, and
+  // Pop's form seal row. Seven more name no row it reaches and resolve to no cap (`repertoire.countNote` / `.mostLabel`,
+  // `gallery.openCaption`, the footer's `regionLabel` and `region`, `calendar.who.seal`).
   // Backline reads POP's row where a spec names neither it nor '*' (session 0, plans/backline/layout-1.md:
   // TT2020 sets wide, so expect every cap to come in under Pop's; session 12 measures them, `--themes=8`).
   // Midcentury reads HEADLINER's row, then Grunge's, then Pop's (plans/midcentury/layout-1.md, *Settled in session 0*): a bold,

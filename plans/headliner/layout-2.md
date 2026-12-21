@@ -92,8 +92,8 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | **Done** (2026-12-21; *Settled in section 10*) |
 | 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | **Done** (2026-12-21; *Settled in section 11*) |
 | 12 | `footer` | `208:12362` · 1440 × 503 | `208:19734` · 768 × 781 | `208:24638` · 390 × 699.7 | **Ink.** `KAI MERCER` and a sand rule, the sand eye, the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (70 / 61 / 44), a vertical rule, eight links in two columns, an orange `Book now ↗`, a rule, the small print. Narrow: stacked, the vertical rule a horizontal one | **Done** (2026-12-21; *Settled in section 12*) |
-| 13 | — | | | | **The proofs**, whole page | **Done** (2026-12-21; *Settled in session 13*; one fault fixed, uncommitted) |
-| — | — | | | | **The sweep** | |
+| 13 | — | | | | **The proofs**, whole page | **Done** (2026-12-21; *Settled in session 13*; one fault fixed; `9151eee`) |
+| — | — | | | | **The sweep** (*The sweep — the record*, below) | **Done** 2026-12-21 (no fault; one comment changed) |
 
 **Grounds in order**: amber · cream · ink · maroon · ink · amber · orange · ink · amber · orange · amber · ink. Every seam
 is straight, so nothing reads `above` or `aboveArch`. With the published page's unplayable video dropped, **the media meets
@@ -277,10 +277,10 @@ The whole page (setup card 2), one probe at a time on a server of the session's 
 
 1. *Closed in session 0: leaks; read sizes off the nodes.* The nested `Device` modes in the desktop pricing, map and form: leak or intent.
 2. The five 860-tall tablet blocks. *The map's is its content's own sum (72.37 + 715.26 + 72.37), not an imposed height; the spare room is inside its rows, and a long venue's second line uses it (section 9). The form's is imposed: its content sums to 791 (73.09 + 235.4 + 39.2 + 370.19 + 73.09), and the card's seat has a 438.53 minimum with the card centred in it, about 34 above and below, the room a refusal line or the sent panel grows into without moving the page (section 10, kept as a minimum).*
-3. The lit chip's grey square.
+3. *Closed in section 5, a user call: the frame's grey square (`#474747`, orange type) beside sand pills.* The lit chip's grey square.
 4. *Closed in session 0: the match table.* The photographs' source size in Figma against their slots.
 5. *Closed in section 9: the `#1E1E1E` ground, the street grid and two roads in `#3A3A3A`, and the orange border; all redrawn as vectors.* What the map's raster holds that its vectors do not.
-6. Whether the fan's black-on-orange treatment also covers an artist's own upload (`mix-blend-mode`, as the frame) and an
+6. *Closed in section 3: black on orange belongs to the card, so an upload takes it and an empty card is orange with black initials.* Whether the fan's black-on-orange treatment also covers an artist's own upload (`mix-blend-mode`, as the frame) and an
    empty slot.
 7. **For the user: the linked layout-1 frames are not the ones layout 1 was fitted from.** At 768 the page is 12299 tall
    against 12234 and its hero 1024 where the code holds 900; at 390 it is 13003 against 13117. Whether layout 1 should
@@ -1194,15 +1194,164 @@ probes above the fault (`reach`, `limits`, `inline`, `focus`, `photo`, `photo-as
 ### For the user (session 13)
 
 1. **One fault was fixed without asking**: the console error in the editor on card 2 (the testimonials' sub line, a resize between 390 and 768). Nothing on the page moved; the
-   change is one line in `HeadlinerTestimonials2` and is uncommitted.
+   change is one line in `HeadlinerTestimonials2`, committed with the session as `9151eee`.
 2. **Section 12's note that the error was the baseline's** was true of that baseline, which already held section 11's tree: section 11 brought it in. Section 12's record now says so.
 3. **The video's `--check` keeps section 4's three recorded failures**: `videos.desc` 41 at 1440, `videos.title` 46 at 768 and the byline's name 58 at 390, each a hand-measured cap.
 4. **`header.cardLine` prints on placeholder card 3 with no panel box** under Headliner, as under Midcentury; it wants a cap measured on a fitted card, so it is the layout-3 pass's.
 5. **CLAUDE.md says eighteen specs reach Headliner's fallback**: six do now (none drawn by layouts 1 or 2), and seven more name no row at all. The sweep corrects the line.
 
+### The sweep — the record (2026-12-21)
+
+*(On `headliner-layout-2` at session 13's `9151eee`; `origin/main` fetched first, still `5b4b7ff` and the merge-base. Steps 1 to 3 on a
+Vite server of the sweep's own (port 5221); the positive control for the resize replay on a second Vite server (port 5222) over a
+worktree at section 12's `8b14f81`, before session 13's fix; step 5's digest on a static server (port 8981) over a scratch folder
+holding the builds. Each server was stopped by its task id and both worktrees were removed. **No check failed and no code changed**
+but one comment (over `specAt`, `data.js`), so there was no audit and no two-server digest. The walks are scratch scripts in the job's
+temporary folder (`walk.mjs`, `spot.mjs`, `spot2.mjs`, `replay.mjs`, `pinfirst.mjs`, `wide.mjs`, `bd.mjs`, `fb.mjs`), not committed; every output
+went to a file.)*
+
+**1. The whole-page published check, setup card 2.** Publish → Open, a fresh tab per width, at 1440, 768, 390 and 1920, by real clicks
+and key presses. **No console error and no warning at any width.** (The walk blocked YouTube's hosts, and its listener logged those
+refused requests; nothing else.)
+- **The page** (`page-check.mjs Headliner 1`, then `walk.mjs`): 0 errors, 0 warnings, the tab's title `Kai Mercer`, 11 sections (the
+  seeded video has no YouTube link, so the published page drops it, JP-162). Heights at 1440 900 · 856 · 867 · 904 · 807 · 803 · 901 ·
+  900 · 854 · 878 · 503; at 768 1024 · 1229 · 1747 · 860 · 570 · 901 · 837 · 860 · 860 · 833 · 781; at 390 856 · 918 · 1463 · 654 · 438
+  · 898 · 700 · 1291 · 671 · 902 · 700. No sideways overflow at any of the four widths.
+- **The video dropped and playing.** Dropped, the media (ink `rgb(30, 30, 30)`) meets the repertoire (the same ink) with a straight
+  seam. With YouTube links patched into the video's five rows before publishing, the page has 12 sections, the video on maroon
+  between them (902 / 1047 / 1108 tall), and every other height is unchanged. Its stage and every row mount
+  `youtube-nocookie.com/embed/<id>?autoplay=1&rel=0`: the walk pressed the stage and the rows after it by index, which skipped
+  *Manchester at 3am* once the stage became an iframe and the list shifted (Midcentury's sweep's warning), so a spot pressed that row by
+  name, by Space, at all three widths (`…abcdefghij1`). No video was seen to play.
+- **Every nav link.** At 1440 and 1920 the hero's bar draws nine links, Book now and *Enquire about a date*; each lands its section
+  within 0.5 px of the pinned bar's foot (largest miss 0.42 at 1440, 0.48 at 1920). At 768 and 390 the bar is the name, `Menu` and
+  Book now: `Menu` opens ten (Book now and nine links) in flow above the hero, `Close` in its seat; each link lands within 0.47 px and
+  closes the menu.
+- **The in-page links** land the same way: pricing's *Enquire about this set*, the calendar's three tabs and four *Start Enquiry*
+  arrows, the testimonials' Book now, the footer's eight links and Book now: 18 landings at 1440, 768 and 1920, 12 at 390, where the
+  calendar draws its *Available dates* tab alone and no row arrows (section 8).
+- **The pinned bar.** At the top it is `inert` and hidden; scrolled, it shows, and `scroll-padding-top` is its height (70.95 / 62.58 /
+  52.33; 70.94 at 1920, where it spans the window). At 1440 and 1920 its nine links and Book now land; at 768 and 390 its `Menu`
+  (`aria-expanded`, `aria-controls="encore-pin-menu"`, reading `Close`) opens nine links under the bar, each lands and closes it, and
+  its Book now lands the form. **JP-252 holds**: tabbing through its controls (ten at 1440, two narrow) from `scrollY` 3000 never
+  moved the page.
+- **1920**: no sideways overflow; every root is 1920 wide at x 0 and paints its own ground edge to edge, and every section's stage is
+  the 1440 column (x 240, 1439 wide); the header and pricing pictures were looked at.
+- **Every control of every section**, by the walk at all four widths and a spot (`spot2.mjs`) at 1440, 768 and 390:
+  - the media's five list rows and three fan cards play (a real `<audio>`, `paused: false`); the playing one pauses;
+  - the repertoire's chips filter (`All` already lit does nothing; a filter of four songs drops the pager), its search finds (`Vale` →
+    `1 song`) and empties (*No songs match that.*, drawn as a table row with the rows' bleed, clipped by the root; a 1×1
+    `role="status"` line repeats it), and Enter on its pager's *Page 2* turns the page with the focus kept on it;
+  - the gallery's tiles change the large photo (390 draws none: one gallery tab stop, its label), and *View every photo* opens the
+    viewer on the picked photo (`1 / 7` at rest, `3 / 7` after tile 3), which takes ArrowRight and ArrowLeft, wraps, and closes on
+    Escape, on *Close* and on the backdrop, and steps by *Next photo* and *Previous photo*, handing the focus back to *View every photo*
+    and restoring the page's overflow;
+  - pricing's three pills switch the package (Space too);
+  - the calendar's rows pick (row 1, the resting cue, already picked); at 390 a row's arrow comes and goes with the pick, by click,
+    Enter and Space; at 1440 and 768 every row always draws its arrow (`notes/calendar.md`);
+  - the map's four venue rows feature their gig, its pins and date nodes do the same (`page-check.mjs`), and its zoom discs step;
+  - the form refuses an empty email (`aria-invalid`, the focus on the box, *Enter a valid email address.*), and a filled one builds
+    `mailto:bookings@kaimercer.co.uk?subject=Enquiry&body=Event date: 24/07/2027 / Event type: Wedding / Your email: …`, then shows
+    the sent panel with *Write another*;
+  - the testimonials' three tiles switch the quote (Space too).
+- **The keyboard.**
+  - Tab from the top: **65 stops at 1440 and 1920** (header 11, repertoire 9, gallery 5, pricing 4, calendar 11, map 8, form 4,
+    testimonials 4, footer 9), **57 at 768** (header 3) and **47 at 390** (gallery 1, calendar 5); with the video playable **70, 62 and
+    51** (the video 5, 5 and 4). **Every stop draws a ring and is on screen when focused.** The rings are the sections' own (`.hv-focus`,
+    sand or `#020202` by ground, 2 px; the form's `.hv-field`), **except the bar's nine links, Book now and the hero's *Enquire about a
+    date*, which take the browser's default ring** (section 1 left them so), and the pinned bar's links and Book now, the same.
+  - The walk read the pinned bar's first control as unringed: an artefact of focusing it from script, where `:focus-visible` does not
+    apply. Reached by Shift+Tab it rings (`About` the default ring at 1440; `Open menu` 2 px `#020202` at 768 and 390).
+  - Enter works every `role="button"` (Space checked on the video's rows, pricing's pills and the review tiles): the repertoire's chips, the gallery's label and tiles, pricing's pills, the calendar's rows, the
+    map's venues and zoom discs, the review tiles, the video's rows.
+  - At 768 and 390, Enter on `Menu` opens the menu with the focus on `Close`, Tab reaches Book now (ringed 2 px `#020202`), and Escape
+    closes it and returns the focus to `Menu`.
+
+**2. Session 13's fault, looked for in Paperback's and Midcentury's layout-2 trees.** A style key present at one width and absent at
+another beside its shorthand makes React log *Removing a style property during rerender* when a resize drops it.
+- **Read**: every conditional spread (`...(cond && { … })`) and every `key: cond ? v : undefined` in the `Paperback*2`, `Midcentury*2`
+  and `Headliner*2` trees, each checked against the shorthands in the same style object. None in Paperback's or Midcentury's trees
+  spreads a longhand beside its shorthand. **One lookalike**: `HeadlinerVideo2`'s *View all* sets `marginRight: u(allR)` at 390 alone
+  and `undefined` elsewhere, beside the `margin: 0` its face helper sets. A key whose value is `undefined` is present, so React does
+  not warn; but React writes `''` for it, at the first paint as on an update, so it clears the `margin-right` the shorthand set.
+- **Replayed** (`replay.mjs`, card 2 with the video playable, every section scrolled through at each step): published resizes 1440 →
+  1180 → 1024 → 768 → 390 → 360 → 768 → 390 → 1440 → 1920 → 768, then the canvas's Tablet, Mobile, Desktop, Mobile, Tablet and
+  Desktop tabs, with `console.error` read in the editor and the tab. **Paperback, Midcentury and Headliner: no error** (12 sections
+  each). **The positive control**, Headliner on section 12's tree (port 5222), logged *Removing a style property during rerender
+  (marginTop) when a conflicting property is set (margin)* three times: on the published 390 → 768 resize and on the canvas's
+  Desktop and Tablet tabs. So the replay sees the fault where it is, and session 13's fix holds.
+- *View all*'s inline margin through the replay: `0px 0.7692cqw 0px auto` at 390 and 360; at 1440 (from the first paint), 1180, 1024,
+  768 and 1920 the inline `margin-right` is empty (so the shorthand reads empty too) and computes `0px`, the span's own. Nothing draws
+  differently, since a span's margin is 0 anyway.
+
+**3. Setup cards 1, 3 and 4** (`page-check.mjs Headliner 0,2,3`): each publishes eleven sections in its own order with no console
+error (cards 3 and 4 log headless Chrome's WebGL warnings, from the real map). Card 1 got the script's full walk: its bar links land,
+the media plays, the form builds its mailto, the 390 burger's links land and close, no overflow at 390. **Card 1 is byte-identical**:
+the two-build digest's `CARD=0` walk, below.
+
+**4. The docs.**
+- CLAUDE.md: the root `index.html` line; the Headliner paragraph (layouts 1 and 2 designed, row 1 of `SCHEMES_OF.Headliner`, the caps,
+  and a new *Layout 2* passage); `specAt`'s count (*eighteen* became six on a row, none drawn by layouts 1 or 2, and seven on none);
+  the `--ph` paragraph (a seventh set, the form's 0.66); the sticky cards; the sticky-nav and header-bar bullets (`HeadlinerBar2`,
+  `headliner2NavFit`, `PIN_AFTER_HL2`); the focus-box ranking (`listHeading`) and its record; the inline editor's largest-type rule,
+  its `INLINE_HEAD` map sentence and its record; the `data-markup` counter; `PHOTO_HEAD` and the photo record; the Preview bullet and
+  the `s.live` list (the layout-2 viewer); the video and the footer in *Layout folding*; the `.hv-focus` list and the *Accessibility*
+  paragraph; the header `in` paragraph; the notes table (`StepsField`). `photos/` stands at 133 files (10,901,880 bytes), as the
+  line already said.
+- `notes/templates.md`: the Headliner paragraph (layouts 1 and 2 designed) and a *Headliner · layout 2* overview block ahead of the
+  sections' blocks, and *Headliner · layout 2 · The sweep* after them.
+- The section notes: each already held its *Headliner · layout 2* block. `notes/testimonials.md` gained the line that the sub line
+  names `marginTop` at every width (session 13's fix), and three stale lines were corrected (the footer's *one design*, the
+  testimonials' *layouts 2–4 are Lime's tree*, the calendar's placeholder layout 2).
+- `plans/CONVENTIONS.md`: a preamble paragraph for this pass (groups F, K and L inherited, no new group, no Headliner column).
+- `README.md`: the designed layouts, the Headliner paragraph (a *Layout 2* passage), the header `in` placeholders, the file count
+  (133) and the build size.
+- `data.js`: the comment over `specAt`'s Headliner fallback (the six and the seven).
+
+**5. The refresh and the digest.**
+- **The build**: `npm run build` and `npm run build:standalone` pass. The standalone file is **18,827,848 bytes, 822,090 more than
+  the 18,005,758** Midcentury's layout-2 sweep left: six `headliner2-*` JPEGs (525,401 bytes raw) inlined, and the rest code.
+  `published.html` is unchanged (477 bytes). Both were copied to the root.
+- **Against the session-13 commit**, the task's baseline: the root `index.html` at `9151eee` is origin/main's (`git diff --quiet origin/main
+  -- index.html published.html`), so the digest of the root file below is the digest against that commit's shipped file; and `9151eee` built in a worktree gives a standalone file **byte-identical** to the sweep's (the
+  sweep's one source change is a comment, which the build strips), so the two-build digest against it is zero by construction.
+- **Against the root file it replaces** (origin/main's, Midcentury's sweep), `build-digest.mjs` (a copy that waits for each
+  canvas to settle) at `CARD=0`, `1`, `2` and `3`, one walk at a time, every template at Desktop, Tablet and Mobile (31 files a card):
+  **setup card 2 (`CARD=1`) differs in Headliner's three widths alone** (683 / 680 / 687 lines), the pass's own. **Setup cards 3
+  and 4 are identical.** **Setup card 1 is byte-identical** once noise is set aside. The first walk differed in two more files, each by a
+  0.1 px width: card 1's Midcentury tablet (one word of the footer, 276.8 against 276.9) and card 2's Paperback mobile (three media nodes, 172.9 against
+  172.8). Re-walked on both builds, each page is identical between them, and the diff between a first and a second walk of one build is
+  those same lines by the same 0.1 px: rendering noise, not the pass. Midcentury's card-1 mobile does the same on both builds (four
+  spans at 72.4 or 72.5) without ever differing between them.
+- **The shipped file** (`page-check.mjs Headliner 1,0,2,3` against the root served on port 8982): every card publishes eleven sections
+  with no console error, the tab at `/published.html`; card 2's walk lands every bar link and anchor, plays the media, builds the form's
+  mailto, shows no resize warning and no overflow at 390, and its burger's links land.
+
+**Not observed.** The external links were read, not followed (the gallery's social rows, the map's directions, the footer's web rows):
+section 12 and Midcentury's sweep followed the same `extLink` path. The over-cap and emptied *Statement* footer, a page with sections
+removed and the *Guest list* footer on card 2 were proved in section 12 and session 13, not again here. No video was seen to play
+(YouTube's hosts blocked). Touch, and a real phone, were not tried.
+
+### For the user (the sweep)
+
+1. **The bar's links, Book now and the hero's *Enquire about a date* take the browser's default focus ring**, on the hero's bar and the
+   pinned bar, where every other stop on the page takes the section's own (sand or black, 2 px). Section 1 left them so, as Midcentury's
+   layout 2 left its bar. Giving them `.hv-focus` is a small change if you want one ring throughout.
+2. **`HeadlinerVideo2`'s *View all* names `marginRight` at 390 alone**, `undefined` elsewhere, beside `margin: 0`: the form of session
+   13's fault that React does not warn on. Away from 390 the span's inline `margin-right` is cleared, from the first paint; a span's
+   margin is 0 anyway, so nothing draws differently and the replay logged nothing. Left as written.
+3. **The only source change is a comment** (over `specAt` in `data.js`: Headliner's six specs on a row and seven on none). No code was
+   changed by the sweep.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*, section 11's under *For the user (section 11)*, section 12's under *For the user (section 12)*, session 13's under *For the user (session 13)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*, section 11's under *For the user (section 11)*, section 12's under *For the user (section 12)*, session 13's under *For the user (session 13)*, the sweep's under *For the user (the sweep)*. Collected at the sweep (2026-12-21): every list is in place, and the items that stay open for the user are these.
+
+- **The bar's focus ring** (section 1; the sweep, 1): the hero's and the pinned bar's links, Book now and *Enquire about a date* take the browser's default ring; every other stop takes the section's own. Midcentury's layout 2 left its bar the same.
+- **The video's three hand-measured caps** whose `--check` stays failing by record (section 4; session 13, 3).
+- **`header.cardLine` on placeholder card 3** with no panel box (session 13, 4): the layout-3 pass's.
+- **The linked layout-1 frames are not the ones layout 1 was fitted from** (open question 7): whether layout 1 follows them is a separate pass.
+- Open questions 3 and 6 were closed in their sections (5, by a user call; 3, *Settled in section 3*), and are marked so above.
 
 ## The first prompt
 

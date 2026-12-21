@@ -469,7 +469,7 @@ wedge**: the calendar meets pricing straight, so `vm.seamAbove` is not read (its
 - **The focus box**: `Date` is a word of the `Available dates` tab, which stands first, so `findFieldNode` takes the match that begins
   with the value for `dateLabel` and `availLabel` (`Date ↓`); elsewhere the first match already begins with it, so nothing else moves.
 - **The placeholder layout 2 elsewhere is not this layout's**: Lattice's, Headliner's, Backline's and Midcentury's (Lime's *Date table* in
-  their tokens) fail `inline-probe --cat calendar` (`calendar.prompt`, drawn and in no ledger) and `limits.mjs --check --keys=slots.price`
+  their tokens; Midcentury's and Headliner's layout 2 have their own trees since, 2026-12-17 and 12-20) fail `inline-probe --cat calendar` (`calendar.prompt`, drawn and in no ledger) and `limits.mjs --check --keys=slots.price`
   (their fallback caps, at 390), identically before this section.
 
 ## Headliner · layout 1 (plans/headliner/layout-1.md, section 8, 2026-11-24)
