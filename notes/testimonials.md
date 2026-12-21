@@ -443,3 +443,42 @@ published squares wrap at both ends and are not drawn at one review, as before. 
   photo 0 slots.
 - **States**: one review draws no rail; none draws the head and the button; eight grow the card with the rail at 1440 and 768 and wrap the tiles to two rows at 390. With the head emptied the card's
   corner covers part of the 1440 disc (left as it is).
+
+## Headliner · layout 2 (plans/headliner/layout-2.md, section 11, 2026-12-21)
+
+`HeadlinerTestimonials2` / `HL2_TESTIMONIALS` (`EncoreSection.jsx`, before the layout-1 `Testimonials`; dispatched on `s.v1 && s.headliner` after Midcentury's line, with the same bundle `n`,
+`rail`, `picked`, `setCur`). Frames `208:12316` · `208:19688` · `208:24593` (878 / 833 / 902.4 tall; rendered 877.8 / 832.8 / 902.1). `cur` and its paging are the seam's; the block owns no hook.
+
+- **Stage**: `'testimonials'` is in `HL2_STAGES`, so **the root pads nothing** (the wrapper pads the published surplus); `u(v)` in `cqw` of the root. Amber, Scheme 4 (`#F8A351`, the seat session 0
+  gave it, confirmed by hex at all three widths). The card and the current tile are `HL2_INK`, the other tiles cream (`s.onScheme[2].bg`), the card's type and the current square sand
+  (`s.onScheme[1].bg`), the eyebrow's block arrow orange (`s.onScheme[5].bg`). Rules and borders are plain px: the squares' 2 px outline, the cream tiles' 6 / 5 / 4 px black foot.
+- **Composition** (Midcentury's, redressed; user call, 2026-12-21): a centred head (`HeadlinerBlockArrow` and `eyebrow` in Anton, the heading fitted by `titleWordEms` in a measure of 860 / 716 / 342,
+  the sub in Inter Tight); at 1440 (a 1154.11 row) and 768 a rail of tiles left of the card, sharing its height; at 390 the card, then the rail as a wrapping row where the current tile takes the
+  larger share (`grow` 38.92 / `onGrow` 81.59 over a `floor` of 56.19: the frame's 95.11 / 137.78 / 95.11). A tile is content-box, so a cream tile's foot adds to it and the current one stands that
+  much shorter (131.05 / 125.06 / 131.06 at 1440). No colour goes by position: the current tile is black round a sand square, the others cream round a black one.
+- **The card**: the top row holds the frame's height (46 / 39.59 / 32.19) with both its marks gone, so an emptied run moves nothing. The big `“` is art (`aria-hidden`), sand Anton at 96 / 83 / 67 in
+  the frame's clip box (44.06 / 37.89 / 30.84 wide). The quote is **Fraunces Light Italic** (`s.serif`, italic 300) in sand, at 30 / 21 / 17 with the frame's line heights (1.32 / 1.295 / 1.304) and
+  its minimum height (239.22 / 294.64 / 336.47), `opsz` pinned to the frame's size (the desktop canvas draws at 0.82, and `opsz` auto would set it wider). The foot: a sand-outlined square of the
+  initials beside the name (Anton) over the role (Inter Tight at 0.75). `HeadlinerPill2` (`HL2_INK`, sand, `ring`) on `s.bookTo` under the row.
+- **The stars are drawn** (user call, 2026-12-21): `stars` reads at layout 2 (as it already did by the `'*'` row), each `★` / `☆` a sand svg in a cell one tracked advance wide (1.165 em), its ink the
+  frame's glyph's (0.857 em tall from the box's top; served Inter Tight holds neither), anything else typed set as type beside them; the run is named by its text while live. Emptied, no run is drawn
+  and the `“` keeps its row. `INLINE_OFF` `Headliner.1.testimonials.stars` (the canvas cannot edit a shape).
+- **No seat for the date** (user call, 2026-12-21): `quotes.when` is not drawn at layout 2 (`INLINE_OFF` `Headliner.1.testimonials.quotes.when`; the *Reviews* hint says layouts 2, 3 and 4 have no
+  seat for it).
+- **The quote is fitted to its widest word** (user call, 2026-12-21): `vm.quotes[].wordEms` is `0.85 × frauncesEms` (Fraunces' table is Retro's Black; the Light Italic measured 0.61 to 0.91 of it over
+  Latin words, digits, an address and Cyrillic, ordinary words 0.72 to 0.84), and the size is `min(frame size, measure ÷ wordEms)`, the measure the card's content width (994.11 / 578.31 / 305.6).
+  Only a word wider than the measure shrinks it; one of the few that outrun 0.85 (`QQQQ…`) breaks inside itself.
+- **Copy**: `TESTI2_HEADLINER` (`eyebrow` `What clients say`, `heading` `Honest feedback from people who booked`, `cta` `Book now`, `reviews` Paperback's three, the frame's `IK` / `S&T` / `P&S`), the
+  `COPY2.testimonials` row `sectionVm` and `fieldSeed` both read; the tree sets all but the sub, quote and role in capitals. `markEms` is Anton's at +2 %. The seeds rest on the second review
+  (`testiRestOf`), the frame's lit `S&T`.
+- **Live**: with more than one review the tiles are `pressable` spans in a `role="group"` named *Reviews* (`aria-pressed`, *Review by …*), ringed `HL2_INK` through `--hvRing` on the root, and every
+  review lies in one grid cell, so picking moves no box (the height held through every click and key at three widths). Enter and Space each pick; Tab runs the tiles, then `Book now`. At 390 the
+  card comes first in the DOM, as on the page.
+- **Caps** (index 1, `limits.mjs testimonials --themes=7 --designs=1`, desktop / tablet / mobile): heading **59** (64 / 63 / 59), sub **131** (204 / 131 / 133), eyebrow **54** (165 / 104 / 54), `who`
+  **54** (142 / 100 / 54), `role` **63** (174 / 115 / 63), stars **49** (157 / 103 / 49), cta **55** (196 / 116 / 55), `quote` the shared **190** (open at 400). No copy shares a line with other copy
+  (the `“` beside the stars is art). `--check` 0 failing with no `--extra-lines` flag; `--seeds` 0 over. No identity copy is printed (the `who.*` probes are unseen).
+- **Ledgers**: `INLINE_HEAD` `Headliner.1.testimonials.quotes.quote` / `.who` / `.role` (the card shows one review). Probes: inline 7 slots a width with 10 off (the initials and the `“` unhit by
+  design), focus 17 controls a width (`--prime`), photo 0 slots.
+- **States**: every field one past its cap at once, Latin and Cyrillic (Anton and the Fraunces file have no Cyrillic; the fallback faces set it): nothing past the root's edges, nothing clipped; 1440
+  holds its height, 768 grows to 853 (903 Cyrillic) and 390 to 961 (1,078). One review draws no rail; none draws the head and the button; eight grow the card with the rail at 1440 and 768 (952 on
+  the canvas) and wrap the tiles to two rows at 390; a review with no name marks its tile with its number. Emptied, nothing but the band's padding stands.

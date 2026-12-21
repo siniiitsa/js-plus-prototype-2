@@ -40727,6 +40727,215 @@ function MidcenturyTestimonials2({ s, g }) {
   )
 }
 
+// Headliner's layout-2 testimonials (plans/headliner/layout-2.md, section 11; frames 208:12316 · 208:19688 · 208:24593, 878 / 833 / 902.4 tall):
+// an amber band, everything centred. The head: the orange block arrow and the line (`eyebrow`), the heading fitted to its widest word in a
+// centred measure, the sub. The review row: at 1440 (1154.11 wide) and 768 (the column) a rail of tiles beside the black card, sharing its
+// height; at 390 the card, then the rail as a row, the current tile taking the larger share. A tile is cream with a thick black foot round a
+// black-outlined square of the reviewer's initials (`&` kept, `vm.quotes[].mark`), the current one black round a sand one, with no foot, so
+// it stands that much shorter in the column. The card: the big sand Anton `“` (art) and the drawn stars (`stars`) on its top row, the quote
+// in Fraunces Light Italic holding the frame's height, and the foot, a sand-outlined square of initials beside the name over the role. No
+// seat for the review's `when` (user call, 2026-12-21). A black `Book now ↗` under the row. The seam's `picked` and `setCur` come over (null
+// until the visitor picks; the card rests on `vm.testiRest`, the frame's lit second tile while any sample review is still in its own row),
+// paged by the tiles alone, pressable while live in a named group. Published with a rail, every review lies in one grid cell, so paging
+// never moves the page. A type triple is [size, line height, seat], the line height the frame's text box over its size (a quote's lines
+// the frame's stated ratio), the seat a top that moves no box. The stage is `vm.pad`'s (HL2_STAGES): the root pads nothing. A tile's
+// box is content-box, so the tiles' content shares the column and a cream tile's foot adds to it (131.05 / 125.06 / 131.06 at 1440); at
+// 390 `grow` / `onGrow` are each tile's share of the row's free room over its `floor`, so three tiles are the frame's 95.11 / 137.78 / 95.11.
+const HL2_TESTIMONIALS = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, side: 49, gap: 22,
+    head: { inner: 12, eb: { h: 22, arrow: 24.02, gap: 10, text: [18, 22 / 18, 0] }, h2: [58, 1, 0], hw: 860, sub: [16, 22.77 / 16, 0] },
+    row: { w: 1154.11, gap: 16 },
+    rail: { w: 92, gap: 12, padY: 12, padX: 23, sq: 46, mark: [16, 0.975, 0], foot: 6 },
+    card: {
+      pad: 26, gap: 14, top: 46, qmark: [96, 0.7, 0], qmarkW: 44.06, stars: [14, 1.165], quote: [30, 1.32, 0], quoteMin: 239.22, qw: 994.11,
+      foot: { gap: 12, sq: 46, mark: [16, 0.975, 0], nameGap: 6, name: [15, 1.2, 0], role: [13, 16 / 13, 0] },
+    },
+    cta: { h: 46, pad: 20, size: 15, gap: 10, arrow: 11.94, up: 4.35 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, side: 26, gap: 18.9,
+    head: { inner: 10.3, eb: { h: 18.59, arrow: 21.61, gap: 8.6, text: [15, 18.59 / 15, 0] }, h2: [50, 0.998, 0], hw: 716, sub: [13, 20 / 13, 0] },
+    row: { w: null, gap: 13.8 },
+    rail: { w: 79.09, gap: 10.3, padY: 12, padX: 19.75, sq: 39.59, mark: [13, 1.038, 0], foot: 5 },
+    card: {
+      pad: 22.4, gap: 12, top: 39.59, qmark: [83, 0.697, 0], qmarkW: 37.89, stars: [12, 1.165], quote: [21, 1.295, 0], quoteMin: 294.64, qw: 578.31,
+      foot: { gap: 10.3, sq: 39.59, mark: [13, 1.038, 0], nameGap: 6, name: [12, 15.48 / 12, 0], role: [11, 13 / 11, 0] },
+    },
+    cta: { h: 39.59, pad: 17.2, size: 13, gap: 8.6, arrow: 10.25, up: 2.42 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, side: 24, gap: 15.4, stack: 9.8,
+    head: { inner: 8.4, eb: { h: 15.11, arrow: 19.16, gap: 7, text: [13, 15.11 / 13, 0] }, h2: [39, 1.005, 0], hw: 342, sub: [12, 18 / 12, 0], subTop: 0.87 },
+    row: null,
+    rail: { gap: 7, h: 64.38, pad: 12, sq: 32.19, mark: [11, 0.991, 0], foot: 4, floor: 56.19, grow: 38.92, onGrow: 81.59 },
+    card: {
+      pad: 18.2, gap: 9.8, top: 32.19, qmark: [67, 0.702, 0], qmarkW: 30.84, stars: [12, 1.165], quote: [17, 1.304, 0], quoteMin: 336.47, qw: 305.6,
+      foot: { gap: 8.4, sq: 32.19, mark: [11, 0.991, 0], nameGap: 6, name: [11, 1.255, 0], role: [10, 12 / 10, 0] },
+    },
+    cta: { h: 38, pad: 14, size: 12, gap: 7, arrow: 9.55, up: 3.48 },
+  },
+}
+function HeadlinerTestimonials2({ s, g }) {
+  const { n, rail, picked, setCur } = g
+  const dev = hl2Dev(s)
+  const P = HL2_TESTIMONIALS[dev]
+  const H = P.head
+  const E = H.eb
+  const R = P.rail
+  const C = P.card
+  const F = C.foot
+  const mob = dev === 'mobile'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const sand = O[1].bg
+  const cream = O[2].bg
+  const orange = O[5].bg
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const anton = (t, ls, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1], letterSpacing: ls, textTransform: 'uppercase', ...seat(t), ...extra })
+  const inter = (t, ls, extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1], letterSpacing: ls, ...seat(t), ...extra })
+  // Clamped as the seam clamps it (a review deleted under the visitor); the canvas pins the rest.
+  const at = n ? Math.min(Math.max((s.live ? picked : null) ?? s.testiRest, 0), n - 1) : 0
+  const q = n ? s.quotes[at] : null
+
+  // The head: the orange block arrow and the line, the heading fitted to its widest word in its centred measure, the sub.
+  const eyebrow = !!s.testiEyebrow && (
+    <div style={row(u(E.gap), { justifyContent: 'center', minWidth: 0, maxWidth: '100%', minHeight: u(E.h) })}>
+      <HeadlinerBlockArrow fill={orange} style={{ flex: 'none', width: u(E.arrow), height: 'auto' }} />
+      <span style={anton(E.text, '0.02em', { minWidth: 0, overflowWrap: 'anywhere', textAlign: 'center' })}>{s.testiEyebrow}</span>
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the heading field's hint says so of layout 2).
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      ...anton(H.h2, '-0.005em'), textAlign: 'center', overflowWrap: 'anywhere', whiteSpace: 'pre-line', maxWidth: `min(100%, ${u(H.hw)})`,
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.hw)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+  const sub = !!s.testiSub && (
+    <p style={inter(H.sub, '-0.015em', { textAlign: 'center', maxWidth: '100%', overflowWrap: 'anywhere', ...(H.subTop && h2 && { marginTop: u(H.subTop) }) })}>{s.testiSub}</p>
+  )
+  const head = (eyebrow || h2 || sub) && (
+    <div style={col(u(H.inner), { alignItems: 'center', width: '100%', minWidth: 0 })}>{eyebrow}{h2}{sub}</div>
+  )
+
+  // The initials in an outlined square (2 px, plain px), the mark fitted to its room when it is wide (`markEms`: `W&M`).
+  const square = (ink, size, t, r) => (
+    <span style={{
+      flex: 'none', boxSizing: 'border-box', width: u(size), height: u(size), border: `2px solid ${ink}`, color: ink,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap',
+      ...anton(t, '0.02em'), fontSize: r.markEms ? `min(${u(t[0])}, calc(${u(size - 12)} / ${r.markEms}))` : u(t[0]),
+    }}><span style={seat(t)}>{r.mark}</span></span>
+  )
+  // The stars: each `★` (and `☆`, hollow) drawn in a cell one tracked advance wide (served Inter Tight holds neither), its ink the frame's
+  // glyph's (0.857em tall from the box's top), anything else typed set as type beside them. The run is named by its text while live.
+  const starRun = (text) => {
+    const parts = String(text).split(/([★☆])/).filter(Boolean)
+    return (
+      <span {...(s.live ? { role: 'img', 'aria-label': text } : null)} style={row('0px', {
+        flex: '0 1 auto', flexWrap: 'wrap', justifyContent: 'flex-end', minWidth: 0, fontSize: u(C.stars[0]), lineHeight: 1, color: sand,
+      })}>
+        {parts.map((p, i) => (p === '★' || p === '☆' ? (
+          <span key={i} aria-hidden style={{ display: 'block', flex: 'none', width: `${C.stars[1]}em`, height: '1em' }}>
+            <svg viewBox="0 0 24 24" style={{ display: 'block', width: '1.066em', height: '1.066em', margin: '-0.071em 0 0 0.023em', overflow: 'visible' }}>
+              <path d="M12 1.6l3.1 6.4 7 1-5.1 4.9 1.2 7L12 17.6l-6.2 3.3 1.2-7L1.9 9l7-1z" fill={p === '★' ? sand : 'none'}
+                {...(p === '☆' ? { stroke: sand, strokeWidth: 1.6, strokeLinejoin: 'round' } : null)} />
+            </svg>
+          </span>
+        ) : (
+          <span key={i} aria-hidden style={{ fontFamily: s.body, whiteSpace: 'pre-wrap', minWidth: 0, overflowWrap: 'anywhere' }}>{p}</span>
+        )))}
+      </span>
+    )
+  }
+  // One review: the top row (the `“` and the stars; it holds its height with both gone, so the quote does not move), the quote (holding the
+  // frame's height, and growing into a stretched card; fitted to its widest word, `vm.quotes[].wordEms`), then the foot.
+  const review = (r) => (
+    <div style={col(u(C.gap), { flex: '1 1 auto', alignItems: 'stretch', minWidth: 0 })}>
+      <div style={row(u(10), { alignItems: 'flex-start', justifyContent: 'space-between', minHeight: u(C.top), minWidth: 0 })}>
+        <span aria-hidden style={{ flex: 'none', width: u(C.qmarkW), height: u(C.top), overflow: 'hidden' }}>
+          <span style={anton(C.qmark, '-0.005em', { display: 'block', color: sand, whiteSpace: 'nowrap' })}>“</span>
+        </span>
+        {!!s.testiStars && starRun(s.testiStars)}
+      </div>
+      <p style={{
+        margin: 0, flex: '1 0 auto', minHeight: u(C.quoteMin), fontFamily: s.serif, fontStyle: 'italic', fontWeight: 300, lineHeight: C.quote[1], color: sand,
+        fontSize: r.wordEms ? `min(${u(C.quote[0])}, calc(${u(C.qw)} / ${r.wordEms}))` : u(C.quote[0]), fontVariationSettings: `'opsz' ${C.quote[0]}`,
+        overflowWrap: 'anywhere', ...seat(C.quote),
+      }}>{r.quote}</p>
+      {(!!r.who || !!r.role) && (
+        <div style={row(u(F.gap), { minWidth: 0 })}>
+          {square(sand, F.sq, F.mark, r)}
+          {/* Set left and hugging their words, so the panel's focus box is the line's, not the column's. */}
+          <span style={col(u(F.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start', color: sand })}>
+            {!!r.who && <span style={anton(F.name, '0.02em', { maxWidth: '100%', overflowWrap: 'anywhere' })}>{r.who}</span>}
+            {!!r.role && <span style={inter(F.role, '-0.015em', { opacity: 0.75, maxWidth: '100%', overflowWrap: 'anywhere' })}>{r.role}</span>}
+          </span>
+        </div>
+      )}
+    </div>
+  )
+  // Published with a rail, every review in one grid cell (the tallest sets the card; the rest hidden and not read aloud).
+  const body = s.live && rail ? (
+    <div style={{ flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
+      {s.quotes.map((r, i) => (
+        <div key={i} aria-hidden={i !== at || undefined} style={{ gridArea: '1 / 1', minWidth: 0, display: 'flex', visibility: i === at ? undefined : 'hidden' }}>
+          {review(r)}
+        </div>
+      ))}
+    </div>
+  ) : q && review(q)
+  const card = !!q && (
+    <div style={{
+      boxSizing: 'border-box', minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'stretch', ...(mob ? { width: '100%' } : { flex: '1 1 0' }),
+      padding: u(C.pad), background: HL2_INK, color: sand,
+    }}>{body}</div>
+  )
+  // A tile: the current one black round a sand square, the others cream round a black one over a black foot (plain px). Content-box, so
+  // the tiles' content shares the column and a foot adds to its tile. A tab stop while live, named by its reviewer.
+  const tile = (r, i) => {
+    const on = i === at
+    const press = pressable(r.who ? `Review by ${r.who}` : `Review ${i + 1}`, s.live ? () => setCur(i) : undefined, { 'aria-pressed': on })
+    return (
+      <span key={i} {...press} style={{
+        boxSizing: 'content-box', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0,
+        ...(mob
+          ? { boxSizing: 'border-box', flex: `${on ? R.onGrow : R.grow} 1 ${u(R.floor)}`, minWidth: u(R.floor), minHeight: u(R.h), padding: u(R.pad) }
+          : { flex: '1 1 0', minHeight: u(R.sq), padding: `${u(R.padY)} ${u(R.padX)}` }),
+        background: on ? HL2_INK : cream, borderBottom: on ? undefined : `${R.foot}px solid ${HL2_INK}`, cursor: press ? 'pointer' : undefined,
+      }}>{square(on ? sand : HL2_INK, R.sq, R.mark, r)}</span>
+    )
+  }
+  const tiles = rail && (
+    <div {...(s.live ? { role: 'group', 'aria-label': 'Reviews' } : null)} style={mob
+      ? row(u(R.gap), { flexWrap: 'wrap', alignItems: 'stretch', width: '100%' })
+      : col(u(R.gap), { flex: 'none', width: u(R.w), alignItems: 'stretch' })}>
+      {s.quotes.map(tile)}
+    </div>
+  )
+  // At 390 the card comes first, in the DOM as on the page, so the Tab order reads as the page does.
+  const reviews = !!q && (mob
+    ? <div style={col(u(P.stack), { alignItems: 'stretch', width: '100%' })}>{card}{tiles}</div>
+    : <div style={row(u(P.row.gap), { alignItems: 'stretch', width: P.row.w ? u(P.row.w) : '100%', maxWidth: '100%' })}>{tiles}{card}</div>)
+  // The button: the frames' black box, sand type and the drawn `↗`, on the page's booking anchor; a long label wraps.
+  const pill = !!s.testiCta && (
+    <HeadlinerPill2 s={s} label={s.testiCta} to={s.bookTo} u={u} P={P.cta} bg={HL2_INK} ink={sand} ring
+      style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center' }} />
+  )
+
+  return (
+    // The root is the stage, and the wrapper pads the published tab's surplus round it (`vm.pad`, HL2_STAGES). `--hvRing` rings the tiles and
+    // the button in black on the amber band (the current tile's ring stands off it on the amber).
+    <div style={{ position: 'relative', boxSizing: 'border-box', containerType: 'inline-size', color: HL2_INK, ...(s.live && { '--hvRing': HL2_INK }) }}>
+      <div style={col(u(P.gap), { boxSizing: 'border-box', alignItems: 'center', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG })}>
+        {head}
+        {reviews}
+        {pill}
+      </div>
+    </div>
+  )
+}
+
 // v0 — Testimonials layout 1 · Stacked tag card (§10.2 reference design): one
 // cream quote card standing on two rotated, ink-outlined coloured cards, with
 // the pager arrows thrown out to the page's own gutters.
@@ -41351,6 +41560,8 @@ function Testimonials({ s }) {
     if (s.paperback) return <PaperbackTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
     // Midcentury's too (MidcenturyTestimonials2, plans/midcentury/layout-2.md, section 11), with the same bundle.
     if (s.midcentury) return <MidcenturyTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
+    // Headliner's too (HeadlinerTestimonials2, plans/headliner/layout-2.md, section 11), with the same bundle.
+    if (s.headliner) return <HeadlinerTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
 
     // Lime (964:64596 · 986:11864 · 986:11883) — the ninth layout-2 block, after
     // the seam: `n`, `at`, `q`, `rail`, `desk` / `tab` / `wide` / `u` and `gap`

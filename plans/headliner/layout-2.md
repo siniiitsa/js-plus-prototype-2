@@ -90,7 +90,7 @@ needs no reorder. Compositions are the planning read, **to be re-measured**.
 | 8 | `calendar` | **`208:12027`** · 1440 × 900 | `208:19405` · 768 × 837 | `208:24338` · 390 × 700 | **Ink.** `BOOK KAI®`, `● Available dates · Packages · Enquire`, a rule, **`FIND A DATE THAT WORKS FOR YOUR EVENT`** (54 / 52 / 39), an orange block arrow (1440 alone), `Date ↓ · Availability ↓`, four rows (`JUN 12` at 65 / 46 / 35, weekday, slot, `From` / price, a square arrow). Row 1 orange with a black square, the others outlined, sand rules. 390: `THU`, no `From`, no arrows, one tab | **Done** (2026-12-20; *Settled in section 8*) |
 | 9 | `map` | `208:12109` · 1440 × 900 | `208:19486` · 768 × 860 | `208:24391` · 390 × 1291.2 | **Amber.** A **black travel card**: an orange arrow + `Travel radius`, `● Confirmed`, `VENUE DISTANCE`, the two places and a dashed line, three stat tiles (orange, amber, sand), `Venue link ↗`, `Get directions ↗`; `Other upcoming · 4`; four black-ruled rows (date, venue `↗`, `Manchester · 22:00`, plain `In transit`). Right, a **sand card** with a black border: the status, `PRIVATE WEDDING`, a **drawn dark map** in a 4 px orange border (grid, two roads, a solid orange radius disc, rings, pins, a maroon quarter disc), `+` / `–`, the foot line | **Done** (2026-12-20; *Settled in section 9*) |
 | 10 | `form` | `208:12239` · 1440 × 854 | `208:19617` · 768 × 860 | `208:24521` · 390 × 671.3 | **Orange.** A black arrow + `Book the act`, **`LET'S MAKE YOUR NIGHT UNFORGETTABLE`** (76 / 62 / 39), three `→` promises (**a row at 1440**, stacked narrow), two photographs (431 × 260, 318 × 260) and a black block arrow top right, all three at 1440 alone. A **sand card** with a black border: a square avatar, name and role, `£1,200` `from / event`, stars and `42 bookings`, a rule, three **boxed cream** inputs under labels, an orange `Check availability ↗` across the card | **Done** (2026-12-21; *Settled in section 10*) |
-| 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | |
+| 11 | `testimonials` | `208:12316` · 1440 × 878 | `208:19688` · 768 × 833 | `208:24593` · 390 × 902.4 | **Amber.** Centred: an orange arrow + `What clients say`, **`HONEST FEEDBACK FROM PEOPLE WHO BOOKED`** (58 / 50 / 39), the line. A rail of three tiles (cream with a thick black foot, the current one black; initials in an outlined square) and a **black quote card**: a big sand `“`, five stars, the quote in Fraunces Light Italic 30 / 21 / 17, initials, name, role. A black `Book now ↗` under it. 390: the card, then the rail as a row, the button last | **Done** (2026-12-21; *Settled in section 11*) |
 | 12 | `footer` | `208:12362` · 1440 × 503 | `208:19734` · 768 × 781 | `208:24638` · 390 × 699.7 | **Ink.** `KAI MERCER` and a sand rule, the sand eye, the statement **`LET'S MAKE YOUR NIGHT UNFORGETTABLE.`** (70 / 61 / 44), a vertical rule, eight links in two columns, an orange `Book now ↗`, a rule, the small print. Narrow: stacked, the vertical rule a horizontal one | |
 | 13 | — | | | | **The proofs**, whole page | |
 | — | — | | | | **The sweep** | |
@@ -959,9 +959,75 @@ Decided without asking; each can be reopened.
 9. **Midcentury's panel hint for *Fields* describes the wrong layout at its layout 2** (it says the label sits inside the box): found here, not changed.
 10. **With no enquiry address, Midcentury's inert submit still carries the ring class**; it takes no tab stop, so nothing shows. Found here, not changed.
 
+### Settled in section 11 — the testimonials
+
+Section 11, 2026-12-21, on `headliner-layout-2` (section 10 committed first as `7a55fd8`, the digest's baseline). Four calls asked with the numbers in hand, all taken as recommended: **Midcentury's rail
+and card, redressed** (the tiles share the card's height, a cream tile adding its foot; the current tile black round a sand square, the others cream round a black one, no colour by position; the 390
+row with the larger share for the current tile; the canvas resting on `S&T`; pressable tiles in a *Reviews* group while live; the card holding the frame's quote height and growing); **the stars
+drawn** (`stars` reads at layout 2, each `★` an svg cell one advance wide, Paperback's run; emptied, no run, and the `“` keeps its row); **no seat for the date**, ledgered; **the quote shrinks to its
+widest word** (min of the frame's size and the measure over the word's ems, a measured factor over Fraunces' table). Record: `notes/testimonials.md`, *Headliner · layout 2*; `notes/templates.md`,
+*Headliner · layout 2 · The testimonials*.
+
+**Where the frame differs from Midcentury's.** Amber, where Midcentury's is cream; a **black** card with sand type and a big Anton `“` where Midcentury's is navy with a `when` line and a clay
+quarter; **stars**, which Midcentury's frame does not draw; the quote in Fraunces Light Italic; square tiles of initials in a 2 px outline, cream with a thick black foot and the current one black,
+where Midcentury's colour their badges by position; no disc behind the row; the eyebrow after an orange block arrow; a black square `Book now ↗`.
+
+**Readings.** (1) All three nodes stand under the Layout 2 masters (`208:11468`, `208:18858`, `208:23840`); the band is `#F8A351` at all three, Scheme 4. (2) **No node carries an explicit variable
+mode**: no Device leak at 1440. (3) **833 at 768 is the content's own sum** (77 + 159 + 18.9 + 442.63 + 18.9 + 39.59 + 77 = 833.02); nothing is imposed but the quote's minimum height (294.64), which
+the other two widths impose as well (239.22, 336.47). (4) The quote mark's text box (45 × 67 at 1440) overflows its clip frame (44.06 × 46); the frame shows its top. (5) The 768 eyebrow's text box
+(19) overflows its row (18.59), and the 390 heading's wrapper stands 0.87 taller than its text (141.97 for the eyebrow, gap and heading), so the sub stands 9.27 under it, not 8.4.
+
+**Step 1, the seed gate.** `TESTI2_SEEDS` and `QUOTES2_SEEDS` became one `COPY2.testimonials` row a template (`TESTI2_PAPERBACK`, `TESTI2_MIDCENTURY`, each carrying its reviews as `reviews`), moved
+above `COPY2`. `vm.title`, `testi2` / `vm.testiCta` / `vm.testiEyebrow`, `quotesSeed`, `testiRestOf`, `drawnRows` and `fieldSeed`'s line read it; `markEms` became `TESTI2_MARK_EMS`, a table by
+face. `vm.testiRingWords` names no template and stayed. Proved before Headliner's row went in: 18,309 audit rows, only `copy2` and `eyebrowOf` joining for Paperback's and Midcentury's testimonials at
+design 1 (neither tree draws `secEyebrow`); **0 of 441** renders of themes 6, 7 and 9 in every category different, canvas and live; 0 of 84 of the other seven templates' testimonials, canvas and live;
+0 of 120 with the section's copy typed and 0 of 120 emptied, canvas and live, ten templates. The live Paperback and Midcentury rails pressed on both servers (each tile clicked, then Enter, Tab,
+Space and Shift+Tab, at three widths): 78 states, identical.
+
+**Step 2, the fields.** `TESTI2_HEADLINER` in `COPY2.testimonials`; `eyebrow` widened to Headliner's design 1, with its own hint; Headliner hints for `stars` and `quotes`; `TESTI2_MARK_EMS.Headliner`
+(Anton at +2 %); `testimonials` joins the `titleWordEms` list; the quote's `wordEms` (0.85 of `frauncesEms`, measured over 29 words, the Light Italic 0.61 to 0.91 of the table). Ledgers:
+`INLINE_OFF` `Headliner.1.testimonials.stars` and `.quotes.when`, `INLINE_HEAD` `.quotes.quote` / `.who` / `.role`. Caps in `notes/testimonials.md`.
+
+**Step 3, the tree.** `HeadlinerTestimonials2` / `HL2_TESTIMONIALS`; `testimonials` joins `HL2_STAGES`. No new art or file: `HeadlinerBlockArrow`, `HeadlinerPill2` and a drawn star.
+
+**Measured.** Roots 719.3 on the canvas (877.8 at 1440) / 832.8 / 902.1. Every text box against the frame's nodes (twelve to fourteen a width): within 0.5 px at all three widths, after four fixes: **the quote mark
+sat 44 frame px low** (its clip box's width had gone into the type triple's seat), the stars were drawn 2 px short (the glyph's ink is 0.857 em, read off the export), the 768 eyebrow row took its
+text's 19 (the row's 18.59 now sets it) and the 390 sub stood 0.9 high. The ink of each against the 1× export: within 1 px but for the names and roles at 1440 (their glyphs 1 to 2 px higher in
+boxes that agree) and two regions a neighbouring line's ink reaches.
+
+**Verify.** On servers of the session's own, one probe at a time:
+
+- *States*, three widths, canvas and live: every field one past its cap at once, in Latin and in Cyrillic: no element past the root's edges, nothing clipped, no quote shrunk. One review, eight,
+  none, every line emptied, and a sparse page (no eyebrow, sub or stars; a review with no name). Run at the final caps.
+- *Live*: each tile clicked, then Enter, Tab, Space and Shift+Tab, at three widths: the card follows, `aria-pressed` with it, the height never moves, and the focus ring is `#020202` on every tile and
+  on `Book now`.
+- *The published tab* at 1180, 1440 and 1920: directly under the form (its foot is the section's top), the card at the frame's 251 (491 at 1920, 240 of surplus), nothing past the section's edges,
+  no sideways scroll; the root pads nothing.
+- `limits.mjs --check`: 0 failing, no `--extra-lines` flag; `--seeds`: 0 over. `reach.mjs` agrees with the rows (`eyebrow` and `cta` layout 2, `stars` layouts 2 and 3). `inline-probe`: PASS, 7 slots
+  a width, 10 off, 0 dead clicks. `focus-probe --prime`: PASS, 17 controls a width. `photo-probe`: PASS, no slot. `photo-aspect`: PASS at the three widths.
+- **The two-server digest** against `7a55fd8`: ten themes, every category: **3 of 1,470 renders differ on the canvas**, Headliner's testimonials at `arch=1`, the three widths. The live pass
+  first showed 93 of 1,470, 90 of them Paperback's and Headliner's other sections moving 0.1 px (font-load noise on a long run); rerun on both servers for themes 6 and 7, **3 of 294** differ, the
+  same three. With the copy typed and emptied, ten templates: 3 of 120 each way, canvas and live, the same section. The other seven templates' testimonials: 0 of 84, canvas and live.
+- The 78 pressed states of the live Paperback and Midcentury rails again on the final tree: identical to the baseline.
+- **The cap diff**: only Headliner's testimonials rows moved: layout 2's caps, seeds and `copy2` row, the hints of `eyebrow`, `stars` and `quotes` at every design, and the five ledger rows; plus the
+  two `copy2` / `eyebrow` joins of step 1.
+
+### For the user (section 11)
+
+Decided without asking; each can be reopened.
+
+1. **Eight reviews make the card taller at 1440 and 768** (952 on the desktop canvas): each tile keeps the frame's height, so the rail sets the row. At 390 the tiles wrap to a second row.
+2. **A review with no name marks its tile with its number**, Midcentury's rule.
+3. **The quote's fit is 0.85 of Fraunces' table**: no seeded or ordinary word shrinks it; a word wider than the card does, and the few glyphs wider than that factor (`QQQQ…`) break inside the word.
+4. **Russian and Greek set in the fallback faces**: neither Anton nor the served Fraunces Light Italic holds them.
+5. **Stars with typed words beside them** set the words in Inter Tight after the drawn stars, right-aligned in the corner; the run's cap (49) is the 390 corner's one line.
+6. **The heading's seed is the frame's words without a typed break**; the fit wraps it as the frame does. A break the artist types is kept.
+7. **The panel's hints changed on Headliner's other layouts too**: *Reviews* (now says layout 2 has no seat for the date) at every layout, *Star rating* at layouts 2 and 3; *Line over the heading* shows at layout 2 alone.
+8. **The quote's optical size is pinned to the frame's** (30 / 21 / 17), so the desktop canvas sets it as the frame does; layout 1's quote already did.
+
 ## Open calls — everything the pass hands the user, in one place
 
-Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*. *(Each section adds its own; the sweep collects them here.)*
+Session 0's are under *For the user (session 0)*, section 1's under *For the user (section 1)*, section 2's under *For the user (section 2)*, section 3's under *For the user (section 3)*, section 4's under *For the user (section 4)*, section 5's under *For the user (section 5)*, section 6's under *For the user (section 6)*, section 7's under *For the user (section 7)*, section 8's under *For the user (section 8)*, section 9's under *For the user (section 9)*, section 10's under *For the user (section 10)*, section 11's under *For the user (section 11)*. *(Each section adds its own; the sweep collects them here.)*
 
 ## The first prompt
 

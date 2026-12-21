@@ -57,7 +57,7 @@ import {
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE, FOOTER2_SEEDS,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
-  TESTI_HEADING_2, TESTI2_PAPERBACK, TESTI2_SEEDS, QUOTES2_SEEDS, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
+  TESTI_HEADING_2, TESTI2_PAPERBACK, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
@@ -348,11 +348,14 @@ const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery',
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
-const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form'])
+const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
 // A stat value's word in ems as the layout-2 travel card of each template sets it, for the trees that fit it to its tile (`vm.mapStatEms`): League Spartan tracked 0.5 %.
+// The layout-2 tiles' initials in their face's ems (`vm.quotes[].markEms`), by template: Paperback's Figtree Bold (the '*' row), Midcentury's Space
+// Mono at the frames' -2.9 %, Headliner's Anton at its +2 % (section 11 of plans/headliner/layout-2.md).
+const TESTI2_MARK_EMS = { '*': (m) => figtreeEms(m, 0), Midcentury: (m) => spaceMonoEms(m, -0.029), Headliner: (m) => antonEms(m, 0.02) }
 const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w) }
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
@@ -2042,8 +2045,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // display head; the other layouts keep the shared default. EditPanel mirrors
   // it. The stars sit in its card's corner.
   // Paperback's layout 2 (section 11) types no break: its frames break it by the measure (TESTI2_PAPERBACK; fieldSeed mirrors it).
-  // Midcentury's (plans/midcentury/layout-2.md, section 11) reads its own table, the same words.
-  if (cat === 'testimonials' && d === 1 && c.heading === undefined) vm.title = cased(TESTI2_SEEDS[T.name]?.heading ?? TESTI_HEADING_2)
+  // Midcentury's (plans/midcentury/layout-2.md, section 11) reads its own table, the same words: each template's `COPY2.testimonials` row.
+  if (cat === 'testimonials' && d === 1 && c.heading === undefined) vm.title = cased(copy2('testimonials', T.name, d)?.heading ?? TESTI_HEADING_2)
   // Layouts 3 and 4's heads, each page's own (JP-070; QA, 2026-09-15).
   // EditPanel mirrors both tables. Both come after the song count, so the
   // repertoire's "Curated sets" and "Repertoire" win there (JP-070, JP-081);
@@ -2133,10 +2136,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => antonEms(w, -0.005))).toFixed(3)
   }
-  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns, its repertoire head (section 5) across the block, its gallery head (section 6) beside the label, its pricing head (section 7) in its column, its calendar head (section 8) in the frame’s text box, its map head (section 9) in the travel card and its form head (section 10) in its column, and are fitted the same way, with two widths the table
+  // Layout 2's bio and media heads (plans/headliner/layout-2.md, sections 2 and 3) wrap in their columns, its repertoire head (section 5) across the block, its gallery head (section 6) beside the label, its pricing head (section 7) in its column, its calendar head (section 8) in the frame’s text box, its map head (section 9) in the travel card, its form head (section 10) in its column and its testimonials head (section 11) in its centred measure, and are fitted the same way, with two widths the table
   // has not (measured against it, 2026-12-19): the clamp's `…` is 0.703 em, and a Greek or Cyrillic letter, which another face draws,
   // 0.73. Both count 0.489 there, and the second pushed the 390 page sideways.
-  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form') && d === 1) {
+  if (T.name === 'Headliner' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map(hl2WordEms)).toFixed(3)
   }
   // The player card's title stands beside the transport, in a column 134 wide at 390, so it is fitted to its widest word by
@@ -2930,7 +2933,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // rail and an empty cell — counted in the stat — to layout 3's wall.
   const quoteList = (Array.isArray(c.quotes) ? c.quotes : quotesSeed(T.name, d)).filter((r) => !blankRow(r, QUOTE_KEYS))
   // …and Midcentury's (plans/midcentury/layout-2.md, section 11): the same tiles, its own seed tables.
-  const testi2 = cat === 'testimonials' && d === 1 && !!TESTI2_SEEDS[T.name]
+  // The templates with a `COPY2.testimonials` row (data.js), one table a template: its words and its reviews.
+  const testi2 = cat === 'testimonials' ? copy2('testimonials', T.name, d) : undefined
   // A name of two halves joined by `&` keeps it (`Sarah & Tom` → `S&T`): each half's first initial, upper-cased; '' when either half is empty.
   const amped = (who) => {
     const halves = who.split('&').map((h) => initialsOf(h.replace(/[^\p{L}\p{N}\s]/gu, ' ')).slice(0, 1))
@@ -2972,6 +2976,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         // (1000 / 539.8 / 342): the bio's `titleWordEms` rule, per row.
         : T.name === 'Midcentury' && d === 0
         ? +Math.max(0, ...quote.split(/\s+/).map((w) => spartanEms(w.toUpperCase()) + 0.005 * [...w].length)).toFixed(3)
+        // Headliner's layout-2 quote is Fraunces Light Italic, fitted to its widest word against the card's measure (user call, 2026-12-21):
+        // Fraunces' table is Retro's Black, and the Light Italic sets 0.61 to 0.91 of it (measured 2026-12-21 over Latin words, digits, an
+        // address and Cyrillic; ordinary words 0.72 to 0.84), so 0.85 of it: a word that only `QQQQ` outruns breaks inside itself instead.
+        : T.name === 'Headliner' && d === 1
+        ? +(0.85 * Math.max(0, ...quote.split(/\s+/).map(frauncesEms))).toFixed(3)
         : undefined,
       who,
       role,
@@ -2991,7 +3000,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Paperback's layout-2 tiles keep the frame's `&` (`S&T`, section call 11), and are fitted to their disc by the mark's width in Figtree
   // Bold's ems (`markEms`).
   // Midcentury's are Space Mono at the frames' -2.9 %.
-  if (testi2) vm.quotes.forEach((r) => { r.markEms = +(T.name === 'Midcentury' ? spaceMonoEms(r.mark, -0.029) : figtreeEms(r.mark, 0)).toFixed(3) })
+  if (testi2) vm.quotes.forEach((r) => { r.markEms = +(TESTI2_MARK_EMS[T.name] ?? TESTI2_MARK_EMS['*'])(r.mark).toFixed(3) })
   // The review the card rests on (`testiRestOf`, data.js): the frame's lit tile, the second, while the reviews are the sample ones (section
   // call 11), else the first. Read by Paperback's layout 2 alone, which clamps it to the list; every other layout rests on 0 as before.
   vm.testiRest = cat === 'testimonials' ? testiRestOf(c, T.name, d) : 0
@@ -3000,9 +3009,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // stage photo reaches one layout. The line is prose and stays uncased; the pill
   // keeps the uncased label every other Book Now on the page draws.
   vm.testiSub = cv('sub', DEFS.testiSub)
-  vm.testiCta = cv('cta', testi2 ? TESTI2_SEEDS[T.name].cta : 'Book Now')
+  vm.testiCta = cv('cta', testi2 ? testi2.cta : 'Book Now')
   // Paperback's layout-2 script over the heading (section 11), uncased and dropped when emptied.
-  vm.testiEyebrow = testi2 ? String(cv('eyebrow', TESTI2_SEEDS[T.name].eyebrow)).trim() : ''
+  vm.testiEyebrow = testi2 ? String(cv('eyebrow', testi2.eyebrow)).trim() : ''
 
   // form
   vm.formPara = cv('para', DEFS.formPara)
@@ -8010,7 +8019,7 @@ function drawnRows(sec, k, themeName) {
   // Paperback's layout-2 card prints one review's quote, name and role (`PaperbackTestimonials2`): on the canvas the resting one
   // (`testiRestOf`, the sample's second, else the first). Read through INLINE_HEAD's rows alone; the tiles print every review's initials.
   // Midcentury's layout-2 card is the same (plans/midcentury/layout-2.md, section 11), its date line included.
-  if (sec.cat === 'testimonials' && k === 'quotes' && QUOTES2_SEEDS[themeName] && inlineDesign(sec, themeName) === 1) {
+  if (sec.cat === 'testimonials' && k === 'quotes' && copy2('testimonials', themeName, inlineDesign(sec, themeName))) {
     const live = repeaterRows(sec, 'quotes', themeName).map((t, i) => [t, i]).filter(([t]) => !blankRow(t, QUOTE_KEYS))
     if (!live.length) return new Set()
     return new Set([live[Math.min(testiRestOf(sec.c, themeName, inlineDesign(sec, themeName)), live.length - 1)][1]])

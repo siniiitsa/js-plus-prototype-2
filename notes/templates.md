@@ -1379,6 +1379,19 @@ from it:
 - **A frame's box heights are its line heights**: Anton's labels sit in 14-tall boxes at 12 (1.1667), not 1.2. Read them off the text nodes, or a card of ten lines drifts a pixel and a half.
 - **A narrow frame may squeeze its card's last inset** (the 768 and 390 cards are 1.4 and 0.6 shorter than their contents): `foot` holds it apart from `pad`.
 
+### Headliner · layout 2 · The testimonials (section 11, 2026-12-21)
+
+`HeadlinerTestimonials2` / `HL2_TESTIMONIALS`, dispatched from `Testimonials` after Midcentury's line, with the seam's `g`. The record is `notes/testimonials.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **`COPY2.testimonials`** replaces `TESTI2_SEEDS` and `QUOTES2_SEEDS` (a row's `reviews` is a key no field has, so `fieldSeed` never returns it); only the footer's gate (`FOOTER2_SEEDS`) is left
+  for section 12 to fold in.
+- **A type triple's third slot is a seat**, read by `seat()`: a box's width put there moves the text down by it (the `“` sat 44 frame px low until its width moved to `qmarkW`).
+- **Fraunces' `opsz` is pinned to the frame's size** wherever it sets at desktop: the canvas draws the 1440 frame at 0.82, and `opsz` auto sets the quote 6 to 7 px a line wider than the frame.
+- **The served faces hold no `★`**: a star run is drawn, a cell a tracked advance wide, the glyph's ink measured off the frame's export (0.857 em from the box's top).
+- **Line heights are the text nodes'** again: the 768 eyebrow's 19-tall box in an 18.59 row sets the row (`text: [15, 18.59 / 15]`), and the 390 head's sub stands 9.27 under the heading, not 8.4
+  (`subTop`, read off the inner container's 141.97).
+
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted
@@ -1987,7 +2000,8 @@ The section's record is `notes/form.md`, *Midcentury · layout 2*. What the late
 
 - **The gates of a section built on Paperback's keys, for the testimonials**: `TESTI2_SEEDS` (read by `fieldSeed`, `vm.title`, `vm.testiCta`
   and `vm.testiEyebrow`) and `QUOTES2_SEEDS` (`quotesSeed`, `testiRestOf`, `sectionVm`'s `testi2` and `drawnRows`). A gate keyed by the table
-  (`!!TESTI2_SEEDS[T.name]`) needs no second edit for a third template; what differs by face stays named (`markEms`).
+  (`!!TESTI2_SEEDS[T.name]`) needs no second edit for a third template; what differs by face stays named (`markEms`). **Both are folded into `COPY2.testimonials`** since Headliner's
+  layout 2, section 11 (2026-12-21): one row a template (`TESTI2_PAPERBACK`, `TESTI2_MIDCENTURY`, `TESTI2_HEADLINER`), the reviews its `reviews` key, and `markEms` a table by face (`TESTI2_MARK_EMS`).
 - **A frame line with no Paperback key can be an existing repeater column** the other layout already prints (`quotes.when`): seed it per
   design, cap it at index 1, and add its `INLINE_HEAD` row beside the other columns'.
 - **A field the frame does not draw leaves the design** for this template alone (`stars`: `{ Midcentury: [2], '*': [1, 2] }`), which the cap
