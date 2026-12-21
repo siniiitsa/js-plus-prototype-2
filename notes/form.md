@@ -438,7 +438,7 @@ mailto `Pill` and sent state go over in `g`; the tree is only the picture. Secti
   `TESTI_RING_PAPERBACK`); emptied, the seal stays bare.
 - **Fields at design 1 under Paperback**: `photo` and `photo2` (the two pictures, 1440 alone; `notes/photography.md`), `eyebrow` (*Script line*,
   new), `heading`, `promises`, `fields`, `price`, `priceUnit`, `bookings`, `cta`, `ringText` (new), `email`. `note` leaves design 1 (`in:
-  { Paperback: [2], '*': [1, 2] }`). Seeds through `FORM2_PAPERBACK` in `sectionVm` and `fieldSeed`; an emptied `cta` reads `Book now`
+  { Paperback: [2], '*': [1, 2] }`). Seeds through `FORM2_PAPERBACK` (its `COPY2.form` row since Headliner's section 10; `ringText` rides in it) in `sectionVm` and `fieldSeed`; an emptied `cta` reads `Book now`
   (`formBtnSeed`).
 - **Caps** (2026-12-16, `limits.mjs form --themes=6 --designs=1 --upright`, then `--check`, 0 failing, and `--seeds`, 0 over): heading 36 (the
   1440 measure's two lines), `eyebrow` 39 (one line at 390), promises 56 a line (one line at 390) and 5 rows (measured open, held at layout
@@ -576,7 +576,7 @@ sent state are the seam's; the block owns no hook and there is no `<form>`.
 - **Composition**: at 1440 a copy column and a fixed 545.14 card on the row's foot; at 768 and 390 the card under the copy, centred in a seat with a minimum height. **The card is not sticky.** The two
   photographs (`photo` left, `photo2` right; `SEEDS.Midcentury.layouts[1].formPhotos`, the bio's file at a seeded focus `50% 13%`, `vm.formPhotoPos`, and shot 4) and `McDots` are 1440's alone. The
   avatar disc is the form's `image`.
-- **Copy**: `FORM2_MIDCENTURY` (`eyebrow`, `heading`, `cta`) through `FORM2_SEEDS`, read by `sectionVm` and `fieldSeed`. `eyebrow` (panel label `Line over the heading`, for Paperback too; hint per
+- **Copy**: `FORM2_MIDCENTURY` (`eyebrow`, `heading`, `cta`), its `COPY2.form` row (through `FORM2_SEEDS` until Headliner's section 10 folded the gate in), read by `sectionVm` and `fieldSeed`. `eyebrow` (panel label `Line over the heading`, for Paperback too; hint per
   template) and `photo2` read design 1; `note` does not. `formFieldsSeed` gives the card Paperback's three rows (`Wedding…`). The name and act type are the page's (`s.brand`, `s.kicker`); the
   frame's `DJ · Live band` is not seeded. Each line is uncased and not drawn when emptied; an emptied submit reads `formBtnSeed`'s `Book now`.
 - **Boxes**: a label over a box with no side padding and a 1 px navy foot rule at 90 % (`MC2_FORM_RULE`, an inset shadow). **`--ph: 0.675`** on the live boxes and the canvas spans
@@ -590,6 +590,38 @@ sent state are the seam's; the block owns no hook and there is no `<form>`.
 - **Glyphs drawn**: the submit's arrow (`McArrow`), the five stars (`McStars`), the promises' discs.
 - **Proofs**: `inline-probe` 15 slots a width, `focus-probe --prime` 20 controls, `photo-probe` 3 slots at 1440 and 1 at 768 with `--blank` and `--drop`; no ledger row. The published walk is in
   the plan's *Settled in section 10*.
+
+## Headliner · layout 2 (plans/headliner/layout-2.md, section 10, 2026-12-21)
+
+`HeadlinerForm2` / `HL2_FORM` (`EncoreSection.jsx`, after `MidcenturyForm2`; dispatched from `EnquiryForm` on `s.v1 && s.headliner`, after Midcentury's line). Frames `208:12239` · `208:19617` ·
+`208:24521` (854 / 860 / 671.3 tall; rendered 854 / 859.9 / 671.3). The seam's `g`, as Midcentury's: the boxes, the date mask, the refusal, the `role="alert"` line, the mailto submit and the sent
+state are the seam's; the block owns no hook and there is no `<form>`.
+
+- **The seed gate** (step 1): `FORM2_SEEDS` is gone. Each template's layout-2 words are its `COPY2.form` row (`copy2('form', T, d)`), read by `sectionVm` (the heading, `vm.formCta`,
+  `vm.formEyebrow`), `fieldSeed`, `formFieldsSeed` and `formBtnSeed`. `vm.formRingWords` reads the row's `ringText`, which only Paperback's carries. The price fit is a table by face,
+  `FORM2_PRICE_EMS` (`EncoreBuilder.jsx`): Midcentury's League Spartan, Headliner's `hl2WordEms`; Paperback has none and sets its price at the frame's size. Proved to move nothing before
+  Headliner's row went in (the plan's *Settled in section 10*).
+- **Stage**: the root is the stage, and the wrapper pads the published surplus (`'form'` joins `HL2_STAGES`; the root itself pads nothing, Headliner's rule, where Midcentury's root pads it).
+  Orange (Scheme 5, `SCHEMES_OF.Headliner[1]` already). The card sand (`s.onScheme[1]`), a 2 px `HL2_INK` border, which the import lays out inside its padding (each `pad` includes it).
+- **Composition**: at 1440 a copy column and a fixed 545.14 card on the row's foot; the card's column carries `marginTop: u(27)`, so its top never rises within 24 of the block arrow's foot (user
+  call, 2026-12-21): past that the band grows downward. The block arrow (120, from the band's top right) and the two photographs are 1440's alone. At 768 and 390 the card sits under the copy,
+  centred in a seat with a minimum (438.53 / 343.31). The 768 frame's 860 is the content's 791 plus that seat, the room a refusal line or the sent panel grows into (open question 2, closed).
+  **The card is not sticky.** Narrow, a head with no eyebrow, heading or promise is not drawn, so no stack gap stands over the card.
+- **Photographs**: `photo` (left) and `photo2` (right) are `headliner2-portrait` and `headliner2-dressing` (`SEEDS.Headliner.layouts[1].formPhotos`, the frame's own crops, no position), on
+  maroon. The avatar is the form's `image`, the seeded street (`headliner-hero`), square, in a 2 px black frame.
+- **Copy**: `FORM2_HEADLINER` (`Book the act`, the heading, `Check availability`). `eyebrow` and `photo2` read design 1; `note` does not. The card's three rows are Paperback's (`Wedding…`). The name
+  and the act type are the page's (`s.brand`, `s.kicker`): the frame's `DJ · Live band` is not seeded. All copy is set in capitals by the tree except the promises and the hints.
+- **Boxes**: a label over a cream box in a 2 px black border. **`--ph: 0.66`** on the live boxes and the canvas spans (`HL2_FORM_PH`, the frame's `#5A5348` on cream, 6.8:1; user call). **A
+  refused box** turns its border maroon and adds a 1 px maroon inset, 3 px in all, with the reason in maroon Anton under it (user call: 10.65:1 on cream, 9.35:1 on sand; orange would be 2.49).
+- **Keyboard**: the boxes take `.hv-field`, ringed black (`FOCUS_RING.Headliner.form[1]`, now `#020202`); the submit and `Write another` take `.hv-focus` with `--hvRing` black on the root,
+  each ring on the button's box, not on Anton's words. The hand-off is Midcentury's (`[data-hl2-form]`). With no enquiry address the submit is an inert span: no class, no pointer, no stop.
+- **Fitted**: the heading by `titleWordEms` against the frame's text box (`hw`); the price by `vm.formPriceEms`, half the card's width, with `FLOOR_AT` `form.price: { Headliner: [1] }`.
+- **Glyphs drawn**: the eyebrow's block arrow, the promises' `→` (`HeadlinerGlyph` `arrow`), the stars (`HeadlinerStars`), the submit's `↗` (`ne`).
+- **Caps** (index 1, `limits.mjs form --themes=7 --designs=1`): heading 38, promises 70 a line (9 rows), `fields.label` 67, `fields.placeholder` 53, eyebrow 59, price 11, priceUnit 26 (alone
+  14 and 33; kept at Midcentury's so the name keeps its room), bookings 50, cta 47; `IDENTITY_CHARS.form` title 23 and kicker 28, measured with an 11-character price and a 26-character unit
+  beside them. `--check` passes with no `--extra-lines` flag.
+- **Proofs**: `inline-probe` 15 slots a width (the name and act type are the header's copy, unhit), `focus-probe --prime` 20 controls, `photo-probe` 3 slots at 1440 and 1 at 768 with `--blank` and
+  `--drop`; no ledger row.
 
 ## Focus ring (2026-12-07)
 

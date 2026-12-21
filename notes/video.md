@@ -1141,3 +1141,47 @@ same `g` (`at`, `now`, `playing`, `out`, `startable`, `playsHere`, `frame`, `set
 - **Short lists.** No video: the player keeps its seat with the Poster, no artist row, the head, the rule and `No videos yet.` on the
   canvas. One video: the stage alone, the list its head and rule.
 
+
+## Headliner · layout 2 (plans/headliner/layout-2.md, section 4, 2026-12-19)
+
+`HeadlinerVideo2` and `HL2_VIDEO` (`EncoreSection.jsx`), dispatched from `Video` after its hooks and seam, beside Midcentury's, with the
+same `g`. Frames `208:11700` · `208:19076` · `208:24052` (1440 × 902, 768 × 1046.93, 390 × 1108.04).
+
+- **The picture.** A maroon band (`SCHEMES_OF.Headliner[1].video` is 3). A player in a black keyline (4 px at 1440, 3 narrow; the stage
+  video's YouTube picture, else the Poster; an orange play square 84 / 72 / 59), the artist row (a square avatar in a 2 px sand keyline, the
+  stage video's title over its channel's name, a drawn tick and its views line, the orange `Follow ↗` at 1440 and 768), and the list:
+  `Top music video`, `View all ›`, a 2 px sand rule, and a row a video (a black-keylined thumbnail with the orange length badge, the title,
+  the release line, all Anton capitals, and the views line in Inter Tight as typed). 1440 sets player and list side by side (2.06fr : 1fr), the
+  player taking the list's height; 768 stacks them with the rows two to a line; 390 one to a line. Sand is `s.onScheme[1].bg`: the
+  seat's own `s.tx` is the cream.
+- **Paperback's and Midcentury's behaviour holds** (user call, 2026-12-19): the list is every video but the stage's, 390 draws the first three and
+  no Follow; rows carry `meta` and `length`; the artist row follows the stage video; the transport bar is the canvas's alone.
+- **One tree wherever the video stands** (user call): a video at layout 1 folds onto design 1, so a layout-1 page's is this tree too. It was the
+  shared rounded player with Retro's thumbnails, another performer's. Layout 4 is still the shared tree in Headliner's tokens.
+- **The gate is a `COPY2.video` row** (data.js). `copy2('video', …)` is what `video2` in `sectionVm`, `video2Design` (so `videoSeed` and
+  `videoCols`), `fieldSeed`'s generic line, `drawnRows` and `drawnSeq` read: a later template joins all of them by writing its row. Still by name:
+  `limits.mjs`'s `rowsAt`, the `in` and cap rows, the ledgers and the hints.
+- **Photographs.** The poster is the frame's own fill, `headliner2-video.jpg` (879 × 633, 108,810 bytes). **On a phone it is `headliner-bio.jpg`**, the
+  same shot in portrait (user call): the 336 × 594 player would show 41 % of the landscape file's width. The device is
+  `layouts[d].phone[cat]` in `SEEDS`, read by `defaultImage(…, 'phone', d)` at `vm.image` while the width is mobile and the key is absent;
+  an artist's own picture is drawn at every width. The panel and the photo editor show the landscape file. Row art: the stage's, the street, the singer, the mirror, the guitar.
+- **Thumbnail crops** are `HL2_VIDEO_POS` (EncoreBuilder.jsx), carried as `vm.videos[].pos`, not `FOCUS` rows, because the files stand in other
+  sections. They match the 1440 and 390 frames. **The 768 frame blows the same pictures up about twice and cuts the faces**: ours show the whole face.
+- **White edges.** `headliner-avatar` has two white rows at its top and left, `headliner-viewer` one at its right and bottom: a seeded avatar is
+  scaled 1.04 (`vm.videoAvatarSeed`) and a seeded thumbnail 1.02, inside their clipped boxes. An upload is not.
+- **Keylined boxes are painted black, not sand**: a ground under a border shows as a light hairline round it at the canvas scale. The sand of an
+  empty seat is its picture's. With no Poster the player's initials stand over the play square, which would cut them.
+- **YouTube pictures at 1440 are always scaled for a 4:3 box** (`ytCover(1)`): a sixth video makes the player 1.09 : 1, where the frame's own ratio leaves
+  YouTube's black bar at the top. Midcentury's still passes the frame's ratio and shows about 9 px of it, top and bottom, with six videos; Paperback's does not.
+- **Glyphs.** `▶`, `✔︎`, `⛶` and `↗` are drawn (neither served face holds them). The frames' tick reads near black because its run falls to the import's
+  emoji font; the run's own fill is the sand, which ours takes.
+- **Live.** As Midcentury's. Tab reaches the player, Follow, View all and each row in that order (7 stops at 1440 and 768, 5 at 390, with five videos); the player and
+  rows take the sand ring (`.hv-focus`), Follow, View all and, where the tab cannot embed, the player's and rows' links the browser's default one, as Midcentury's do.
+- **Ledger.** `INLINE_OFF` `Headliner.1.video.videos.meta` / `.length` `null`, `INLINE_HEAD` `Headliner.1.video.videos.desc`.
+- **Caps** (`limits.mjs video --themes=7 --designs=1`): `videos.title` 46, `desc` 41 (45 is one line at 390), `meta` 34 (46), `listHeading` 27 (31 at
+  1440, beside View all), `length` 8 (24), `followCta` 16 (109), `allCta` 16 (72), and the byline's name 58, the media's own number. `--seeds`: 0 over.
+  **`--check` is not clean here: three lines of design 1 fail, no flag clears them, and each was read by hand.** `videos.title` at 768: the probe stops at 31, where the second line begins, because Anton's
+  letters box stands 4 px past its line's; the letters do not, and 46 characters of words are two lines at every width (a run of `W`
+  three). `videos.desc` at 1440 (`overlap`): the title's letters box over the release line, the same artefact; 45 is one line. The name at 390: 34 is the byline's first wrap; at 58 it is two lines in words (80 still is), three only as a run of `W`. The layout-4 `heading`
+  and `videos.title` fail on the placeholder as they did before (its title measures 39 under Grunge's 49; the longest seed is 25).
+- **Short lists.** As Midcentury's: none keeps the Poster, the head, the rule and `No videos yet.` (canvas); one keeps the head and rule.

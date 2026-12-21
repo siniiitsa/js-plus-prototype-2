@@ -114,6 +114,12 @@ import headlinerShot5 from './photos/headliner-shot-5.jpg'
 import headlinerShot6 from './photos/headliner-shot-6.jpg'
 import headlinerShot7 from './photos/headliner-shot-7.jpg'
 import headlinerViewer from './photos/headliner-viewer.jpg'
+import headliner2Mirror from './photos/headliner2-mirror.jpg'
+import headliner2Guitar from './photos/headliner2-guitar.jpg'
+import headliner2Video from './photos/headliner2-video.jpg'
+import headliner2Stage from './photos/headliner2-stage.jpg'
+import headliner2Dressing from './photos/headliner2-dressing.jpg'
+import headliner2Portrait from './photos/headliner2-portrait.jpg'
 import backlineHero from './photos/backline-hero.jpg'
 import backlineAvatar from './photos/backline-avatar.jpg'
 import backlineFormAvatar from './photos/backline-form-avatar.jpg'
@@ -606,7 +612,42 @@ const SEEDS = {
     } },
   },
   // The header's avatar card is its own picture, the form's layout-2 stage the hero.
-  Headliner: { photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART } },
+  // Layout 2 (plans/headliner/layout-2.md, call 5, user call, 2026-12-18: reuse a file where it is the same photograph and large enough,
+  // add the rest) re-seats the shoot. The frames' nineteen slots at 1440 are nine photographs, eight of them in layout 1's set, but several
+  // only as 146-176 px thumbnails. Six files join them in `photos/`, 525 KB raw: `headliner2-mirror` (650 x 804) and `-guitar`
+  // (688 x 628), seeded here; `-video` (879 x 633, section 4), `-stage` (765 x 606, the gallery's large photo, section 6), and `-portrait`
+  // (430 x 259) and `-dressing` (318 x 259), the form's pair (section 10), which the gallery seats first.
+  // The mirror is layout 3's copy of the same picture (208:17437), larger than this frame's own fill. No node holds the guitar photograph
+  // whole and wide: every bio fill has the mask's slanted corner baked in, so the file is the 768 frame's fill (208:18914) with that
+  // corner filled from the uncut copies (208:17440 and the video's thumbnail), laid over it to the pixel, less a 28 px strip.
+  // The form's card avatar is the street, the hero's own file.
+  // The media (section 3; user call, 2026-12-19: reuse the three files): the fan's three photographs are tracks 2, 3 and 4, the seats round the
+  // resting track three (`mediaCueOf`): the orange wall (layout 1's bio), the street (the hero) and the singer (the viewer's), the frame's left,
+  // middle and right. The first two are cropped 19 % and 16 % closer than the frame's fills. Tracks 1 and 5, which a visitor turns
+  // to the front, are the mirror and the guitar: their layout-1 covers are 176 px with a white edge baked in, which the multiply prints as orange.
+  // The video (section 4, user calls, 2026-12-19; a video at layout 1 folds onto design 1 and reads these too): its poster is the frame's own 1440
+  // fill, `headliner2-video.jpg` (879 x 633), and on a phone, whose 336 x 594 player would show 41 % of that file's width, layout 1's bio, the same
+  // photograph in portrait (`phone`, below in `defaultImage`). Its avatar is the template's portrait. Its five rows' art: the stage's own, so the
+  // stage video keeps its picture when a visitor moves it into the list, then the frame's four thumbnails, each cropped by `HL2_VIDEO_POS` (sectionVm).
+  // The gallery (section 6): the frames' large photo, the singer mid-song reaching out (`headliner2-stage.jpg`, whole at 1440), then their four tiles: the mirror,
+  // the guitar, the laugh at the microphone (layout 1's cover, whose top row and right column are white: `vm.galTrim`) and the dressing room (the form's
+  // own crop of the photograph, 318 x 259, about 1.2 times closer than the frame's tile, so the hair is cut at the top). Slots six and seven, which
+  // only `View list` shows, are the street and the form's close portrait (user call, 2026-12-20).
+  Headliner: {
+    photos: HEADLINER_PHOTOS, avatar: headlinerAvatar, photo: headlinerHero, rowArt: { media: HEADLINER_TRACK_ART },
+    layouts: { 1: {
+      header: headliner2Mirror, bio: headliner2Guitar, form: headlinerHero, video: headliner2Video,
+      gallery: [headliner2Stage, headliner2Mirror, headliner2Guitar, headlinerCover, headliner2Dressing, headlinerHero, headliner2Portrait],
+      phone: { video: headlinerBio },
+      avatars: { video: headlinerAvatar },
+      // The form (section 10, user call, 2026-12-21): its two photographs under the promises, 1440 alone, are the frame's own crops, the portrait
+      // (430 x 259 in the 431.36 x 260 box) and the dressing room (318 x 259 in 317.5 x 260), the gallery's files; no crop row. The card's avatar
+      // is the street (`form`, session 0).
+      formPhotos: { photo: headliner2Portrait, photo2: headliner2Dressing },
+      rowArt: { media: [headliner2Mirror, headlinerBio, headlinerHero, headlinerViewer, headliner2Guitar],
+        video: [headliner2Video, headlinerHero, headlinerViewer, headliner2Mirror, headliner2Guitar] },
+    } },
+  },
   // The header's avatar card is the polaroid's own picture, the form's layout-2 stage the hero.
   Backline: { photos: BACKLINE_PHOTOS, avatar: backlineAvatar, photo: backlineHero, rowArt: { media: BACKLINE_TRACK_ART } },
   // The header's avatar is its own picture (the frame's 132 px disc), the form's layout-2 stage the hero.
@@ -698,6 +739,11 @@ const FOCUS = new Map([
   // …and its gallery's second tile (section 6): the tall street file (381 x 851) in a near-square tile keeps the head, which a centred
   // cover cuts at the chin. Only the gallery reads a list slot's focus (`vm.imagesPos`); the video's thumbnails do not.
   [midcentury2Street, '50% 0%'],
+  // Headliner layout 2's header (section 1): the frames' one crop at 1440, 768 and 390, fitted by scanning y against the three renders.
+  [headliner2Mirror, '50% 20%'],
+  // …and its bio (section 2): the x is the crop the 1440 and 390 frames share, fitted by scanning both against the file (the mean error of a
+  // channel 6.7 and 5.6 levels, 27 centred); the y keeps the hair, which a centred cover cuts at 768, where the slot is the wider one.
+  [headliner2Guitar, '42% 0%'],
 ])
 
 export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)
@@ -737,6 +783,8 @@ export const defaultImage = (cat, themeName, key = 'image', design) => {
   if (!seed) return undefined
   // Another section's avatar is a layout's own (`layouts[design].avatars[cat]`: Paperback's layout-2 video, section 4).
   if (key === 'avatar') return cat === 'header' ? (seed.avatars?.[design] ?? seed.avatar) : seed.layouts?.[design]?.avatars?.[cat]
+  // A phone's own file for a layout's single photograph (`layouts[design].phone[cat]`: Headliner's layout-2 video), else undefined.
+  if (key === 'phone') return seed.layouts?.[design]?.phone?.[cat]
   // The form's photographs: a layout's own (`layouts[design].formPhotos`: Paperback's layout 2 draws two, `photo` and `photo2`), else the
   // template's one stage photo, which no layout's `photo2` falls back to.
   if (key === 'photo' || key === 'photo2') {

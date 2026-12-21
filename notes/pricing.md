@@ -530,3 +530,31 @@ Frames `208:64122` · `208:8896` · `208:12863` (803 / 860 / 898 tall). An **own
   both are long.
 - **Ledger**: `INLINE_OFF` `Midcentury.1.pricing.tiers.tags` (not drawn) and `.tiers.length: null` (drawn here); `INLINE_HEAD`
   `Midcentury.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length` (the packages the card does not show).
+
+## Headliner · layout 2 (plans/headliner/layout-2.md, section 7, 2026-12-20)
+
+`HeadlinerPricing2` / `HL2_PRICING` (`EncoreSection.jsx`, just before `Pricing`), from the same arm of `Pricing`'s `s.v1` branch as Midcentury's and
+Paperback's, with the same `g` (`chip`, `setChip`). Frames `208:11950` / `208:19331` / `208:24267`, an orange band (Scheme 5). The behaviour is
+Midcentury's (above); what is Headliner's own:
+
+- **The stage** is `vm.pad`'s (`'pricing'` in `HL2_STAGES`), so the root pads no surplus. Rules and outlines are plain px.
+- **Heights.** 803 at 1440 is the content's own sum. **860 and 898 are imposed**: the content sums to 808.7 and 845.8. At 768 the spare 51 is the block
+  arrow's seat under the card, so it is kept as the foot (118.46) and the name row grows the block to 901.4 (user call); one package gives 860. At 390
+  there is no arrow and the name row fits the spare, so 898 holds.
+- **The 1440 arrow** (150 x 105, absolute, under the copy). The head stands in a grid row between two equal spaces, the lower at least `clear` (101), so
+  longer copy rises and then grows the block and never reaches the arrow (user call). It is CSS alone, no estimate of wrapped lines.
+- **The picker** (user call): the highlights are already outlined round pills, so the other packages' names are the same outline and **the shown one is a
+  solid black square with sand type**, the repertoire's lit chip against its outlined ones. Two packages or more. Live: a `role="group"`, Enter, Space.
+- **The number** (`02`, Anton 44 / 33 / 31) is markup: the shown package's place in the list, two digits (user call). It follows a visitor's pick.
+- **The card** is black, sand type, `rotate(-1deg)` (Figma's `1`: its signs are CSS's reversed). **The tag** (`badgeRing`) is inside it at
+  `rotate(3deg)`, so +2 on the page; on the Featured package alone, one line, at most half the card.
+- **Glyphs** are drawn: `HeadlinerGlyph` `reload`, `bolt` (flat; the frame's is the system emoji), `arrow`, `ne`; `HeadlinerStars`; `HeadlinerBlockArrow`.
+- **The quote** is `s.serif` italic 300 with `opsz` pinned to the frame's size (22 / 16 / 15).
+- **The focus ring** is black on the orange (`--hvRing` on the root) and sand on the card (set again on it). `HeadlinerPill2` takes `ring` for it: without
+  it the pill keeps the browser's ring, as the header's and the video's do.
+- **A price range's second half** follows a real space, not a margin, so it is not indented where it wraps (Paperback's and Midcentury's keep the margin).
+- **Seeds**: `PRICING2_HEADLINER`, a `COPY2.pricing` row. `copy2('pricing', …)` is also the gate of `tiersSeed`, `tierCols` and the `limits.mjs` row, so a
+  template joins all of them by its row. A card-2 page's calendar and form read the same £1,200 list (`pageTiers`).
+- **Caps** (`limits.mjs pricing --themes=7 --designs=1 --upright`; `--check` needs `--extra-lines=heading`): heading 38 (two lines at 1440 and 390, one at
+  768), eyebrow 59, name 30, price 10 (numeral 6, layout 1's), feature 62 x 8, length 59, unit 33, reviews 65, rating 58, a highlight 51 (three), plan button 47, tag 33.
+- **Ledger**: `INLINE_OFF` `Headliner.1.pricing.tiers.tags` and `.tiers.length: null`; `INLINE_HEAD` `Headliner.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length`.

@@ -103,6 +103,12 @@ fields, seams' bundles and seed mechanism, widened to a second template. No bloc
 and every seam is straight. It inherits group **F** whole and group **K** (its fourth column, below), and adds group **L**, below, written
 at the sweep from the *Settled in section N* blocks and `notes/templates.md`'s *Midcentury · layout 2* blocks. Its arch, fan, colour bands
 and drawn street map stay in its plan and in `notes/templates.md`.
+Headliner's layout-2 pass leaned on it a seventeenth time and is the third **layout-2** pass on a Batch 2 template, built on Paperback's and
+Midcentury's layout-2 keys as Midcentury's was on Paperback's (group **L**'s first row, met again in every section), with one step more: the
+per-template seed tables became one gate, `copy2(cat, template, design)` over `COPY2`, each category converted and digested to zero in the
+session that drew it. No block carries a mode and every seam is straight. It inherits groups **F**, **K** and **L** as they stand; **K** and
+**L** carry no Headliner column (the sweep did not search its records row by row). Its turned photograph, fan and plan card, black cards and
+rims, and drawn glyphs stay in its plan and in `notes/templates.md`.
 The video section's passes (`plans/video.md`, sessions 1 to 9: one restored section fitted at layouts 2 and 4 of
 all five templates) are not a layout pass and leaned on groups A, B and C as they stood; the nine rows they added,
 each met three times or more, are group E.

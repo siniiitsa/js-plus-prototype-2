@@ -1108,7 +1108,7 @@ file, so its record is below.
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner
-serif). **Only layout 1 is designed**, one section at a time; the plan's *Conventions → Settled in session 0* and *Settled in sections 1–11*
+serif). **Layouts 1 and 2 are designed**, each one section at a time (layout 2 by its own pass, *Headliner · layout 2* below); layout 1's plan's *Conventions → Settled in session 0* and *Settled in sections 1–11*
 hold the record (and [`plans/headliner/qa-fixes.md`](../plans/headliner/qa-fixes.md) the 2026-12-01 QA fixes, which reopen part of it), and
 this file keeps what a later session touching a Headliner section needs.
 
@@ -1243,6 +1243,215 @@ widened and `chars` split per template.
 - A red `#CE1F1A` 40 square monogram (`vm.monogram`, shared with the header since JP-200: the first three letters of the name's first and last word, composed in `sectionVm`; hidable by the footer's `showBadge`) beside the name in Anton, the **tagline in Fraunces Headliner 300 in the `statement`'s seat** (seeded per template: `FOOTER_STATEMENT_HEADLINER`), the frame's three columns in Anton under their orange heads, the guest list, and the rule over the copyright and the credit. **Since JP-210 and JP-211 (2026-12-01)** the heads, the Social column and the newsletter are drawn (until then two derived columns, a Book button in the newsletter's seat and empty padding where the heads go). The sand `HeadlinerPill` Book button now takes the list's seat only when there is no list. The block holds the guest list's state (`notes/footer.md`, *Headliner · layout 1 · the column heads, Social and the guest list*).
 - Caps: statement 59, link label and Social name 19 (two lines), heads 15, list heading 49, box hint 40, sign-up button 34, button 41, copyright 39, name 31.
 
+
+### Headliner · layout 2 (plans/headliner/layout-2.md, 2026-12-18 to 12-21)
+
+The third layout-2 pass on a Batch 2 template, after Paperback's and Midcentury's, on their keys. Frames *Layout 2 · Headliner Structured*
+(`208:11468` / `208:18858` / `208:23840`), no block carrying a mode. The blocks below are one a section, then the sweep; each section's own
+record is its `notes/<section>.md`, *Headliner · layout 2*.
+
+- **Twelve own trees** on `s.v1 && s.headliner`: `HeadlinerHero2`, `HeadlinerBio2`, `HeadlinerMedia2`, `HeadlinerVideo2`,
+  `HeadlinerRepertoire2`, `HeadlinerGallery2`, `HeadlinerPricing2`, `HeadlinerCalendar2`, `HeadlinerMap2`, `HeadlinerForm2`,
+  `HeadlinerTestimonials2`, `HeadlinerFooter2`, with `HL2_<CAT>` frame tables and layout 1's stage pattern (`HL2_STAGES` arms
+  `vm.pad = '0px <surplus>'`; the hero's root bleeds, its stage a child). The hooked sections dispatch after their hooks and seam, beside
+  Midcentury's line and with its bundle.
+- **Paperback's and Midcentury's layout-2 keys, widened**: each field's `in` and `chars` gain a Headliner row, every seed is one
+  `copy2(cat, template, design)` lookup over `COPY2` (`data.js`), which `sectionVm` and `fieldSeed` both read (the pass moved the other two
+  templates' seeds onto it, a category at a time, each digested to zero), and the ledger rows are `Headliner.1.*` (`INLINE_OFF`, `INLINE_HEAD`,
+  `INLINE_PART`, `INLINE_LINES`, `PHOTO_HEAD`).
+- **Seats** (`SCHEMES_OF.Headliner[1]`): header, gallery, map and testimonials 4 (amber), bio 2 (cream), media, repertoire, calendar and
+  footer 7 (`#1E1E1E`), video 3 (maroon), pricing and form 5 (orange). Every seam is straight.
+- **The look**: layout 1's brutalism in Anton capitals on full-bleed bands, a black `#020202` (`HL2_INK`, a literal) for cards, rims and
+  squares, square corners, four turned pieces (the hero's photograph −2°, the fan's outer cards ∓7°, the plan card −1° and its tag +3°),
+  Fraunces Headliner Regular 400 and Light Italic 300 for the hero's line, pricing's quote and the reviews. Every glyph the served Anton and
+  Inter Tight lack is drawn (`HeadlinerGlyph`, `HeadlinerStars`, `HeadlinerPageArrow` in `headlinerArt.jsx`).
+- **The bar** is `HeadlinerBar2` (`vm.hl2Nav`), the pinned bar's too (`PIN_AFTER_HL2`); **the footer** is the second design, *Statement*.
+- **Photography**: `headliner2-mirror`, `-guitar`, `-video`, `-stage`, `-portrait` and `-dressing` (525,401 bytes raw) beside layout 1's
+  eleven; `photos/` is 133 files.
+- **Keyboard** reaches every live control but the media's fan and list (each section's block; CLAUDE.md, *Accessibility*).
+
+### Headliner · layout 2 · The header (section 1, 2026-12-18; `plans/headliner/layout-2.md`)
+
+- **`HeadlinerHero2`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.headliner` (beside `PaperbackHero2` and `MidcenturyHero2`).
+  Frames `208:11470` / `208:18860` / `208:23842` (1440 × 900, 768 × 1024, 390 × 856.8). **The root bleeds** (`bleed` in `EncoreSection`, as
+  Paperback's layout-2 hero), because the black strip runs to the window's edges: the stage is a child, inset by `s.surplus`, so `'header'` is
+  **not** in `HL2_STAGES`. `u(v)` is a frame px in cqw and `HL2_HERO` the frame's own numbers at all three widths.
+- **The heights are minimums** (user call, 2026-12-18; no `vm.heroH` at design 1): `rowH` at 1440, `copyH` and the photograph's box narrow, the strip's
+  `h`. Short copy is centred in them, as the 1440 frame centres its own; longer copy grows the hero.
+- **Amber** (Scheme 4, the section's seat) over a **black strip**. The black is a literal, `HL2_INK` `#020202`, the frame's, and not `s.tx`. The
+  strip prints two cells, `01` `faceTitle` / `faceBody` and `02` the Location / `placeBody`, in sand (`s.onScheme[1].bg`). A cell with neither
+  line is not drawn, and the numerals count the cells that are.
+- **The name is one wrapping run** (`TITLE_SITES.Headliner[1]`: 236 / 170 / 98 at 0.96). `Kai Mercer` is wider than the column at every width, so
+  the frame's typed break is the wrap's. A word wider than the column shrinks the name to the half-size floor, then breaks.
+- **The availability line** is two spans, `availability` and the Location, with the disc and ` — ` the markup's. An emptied half goes with the
+  dash; with both empty there is no line (user call). Both spans are canvas slots, and the Location is also the strip's second title.
+- **The block arrow** (1440 alone, `HeadlinerGlyph`) goes when the name's first line or the availability line reaches it: `headliner2Arrow`
+  (`data.js`) → `vm.hl2Arrow`, arithmetic on the name's fitted size, so it is set after `titleFitK` (user call: the name keeps its size).
+- **The photograph** is the header's `image` in a black rim (8 / 6.88 / 5.49) turned −2°, cropped at **`50% 20%`** at all three widths, fitted against the
+  three renders. The crop is the seed's `FOCUS` row (`photos.js`), read through `s.imagePos`, **not an inline literal**: the crop editor opens a seed at
+  its `FOCUS`, so a literal opened it on the jacket and a 3 px nudge jumped the photograph from 20 % to 49 %. The rim's padding is inside the turned box, so the canvas's photo box turns with it. An uploaded picture keeps its own focus
+  (`headerFocus`, `50% 25%` until placed). Empty, it is the maroon ground and the initials.
+- **`markY`, `lineY` and `bodyY`** lower a run's ink alone, by 0.8 to 1.4 px, where Blink seats a small run above Figma's; no box moves.
+- **The seeds come through `copy2`** (`COPY2`, `data.js`), the one gate `sectionVm` and `fieldSeed` share: this session moved Paperback's and
+  Midcentury's layout-2 header seeds onto it as well, with nothing moved in the digest. A later section adds its category there.
+- **Fields at design 1**: `availability`, `subtitle`, `location`, `placeBody` joined; `avatar` and `cta2` left. `kicker` and `tags` are
+  `INLINE_OFF` rows (`Headliner.1.header.*`), since the shared keys' other readers still host them.
+- **Caps**: title 80, availability 41, subtitle 160, Location 34, `faceTitle` 39, `heroCta` 53, `faceBody` and `placeBody` 150, `cta1` 16
+  (`limits.mjs header --themes=7 --designs=1 --upright --extra-lines=availability,location,faceTitle,heroCta`). `--check` needs the same flags.
+- **The bar**, the open menu and the pinned bar are in `notes/nav.md`, *Headliner · layout 2*.
+
+### Headliner · layout 2 · The bio (section 2, 2026-12-19)
+
+- **`HeadlinerBio2`**, an own tree at the head of `Bio`; the record is `notes/bio.md`, *Headliner layout 2*. Cream (Scheme 2), `One DJ.` in black Anton (120 / 103 / 84), three rows under
+  3 px black rules with orange `01` `02` `03`, and the guitar photograph with its left edge slanted in by 12 % of its width at the foot (a `clip-path` over picture and maroon ground).
+- **The first section in `HL2_STAGES`**: `vm.pad` carries the surplus, so a layout-2 tree here must not pad `s.surplus` itself. Only the header bleeds.
+- **A rule stays in plain px** (a cqw border is floored), the numerals are markup by position, and the photograph's crop is a `FOCUS` row, not an inline literal.
+- **The bio's seeds joined `COPY2`** (Paperback's and Midcentury's moved onto it first, nothing moved in the digest). `eyebrowOf` at design 1 reads `copy2(cat)?.eyebrow`, so a section whose
+  table holds an `eyebrow` gets its `vm.secEyebrow` and panel seed from that one row (`EYEBROWS_2` is gone since section 3).
+
+### Headliner · layout 2 · The media (section 3, 2026-12-19)
+
+- **`HeadlinerMedia2`**, dispatched from `Media` after its hooks and seam; the record is `notes/media.md`, *Headliner · layout 2*. Ink (Scheme 7), `Five worth your ear` in amber Anton (83 / 60 / 41),
+  an orange block arrow, a fan of three square photographs, an amber player bar with a 2 px black border, and five ruled rows with big numerals under a sand eye.
+- **Black on orange is drawn, not baked**: greyscale and contrast on the picture, multiplied on the card's orange, so an upload takes it. **A file with a light edge shows an orange strip there**: look at any
+  small layout-1 file before it goes on such a card.
+- **A crop only one seat needs is not a `FOCUS` row** where another layout draws the same file: `fanPos` in `sectionVm` (Midcentury's `formPhotoPos` is the same device).
+- **The media's seeds joined `COPY2`** (Paperback's and Midcentury's first, nothing moved in the digest), which retired `EYEBROWS_2`.
+
+### Headliner · layout 2 · The video (section 4, 2026-12-19)
+
+`HeadlinerVideo2` / `HL2_VIDEO`, after `Video`'s hooks and seam with Midcentury's `g`. The record is `notes/video.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **A phone may have its own seeded file**: `SEEDS[…].layouts[d].phone[cat]`, for a layout whose phone box is a shape the wide file cannot fill. It is the
+  seed's alone; the panel and the photo editor show the wide one.
+- **A crop one seat needs is a vm key** (`fanPos`, `videos[].pos`), never a `FOCUS` row, while the file stands elsewhere.
+- **Paint a keylined box in its border's colour**, or the ground shows round the border as a hairline at the canvas's 0.82.
+- **Scan layout 1's small files for white edges** before seating one in a dark frame (rows and columns 0 to 3 of the raster): the avatar, the viewer and
+  the bio have them.
+- **Blink seats small Anton one or two pixels high** where a line height is a fraction: a table's `titleY`, `relY`, `allY` put the ink back with
+  `position: relative`, which moves no box. Read it off the 1× exports, as the hero's `ebY` was.
+- **The probe's `box` on a two-line Anton title is its letters box** (1.5 em in a 1.1 line), not the letters: count the lines by hand before cutting a cap.
+- `HeadlinerPill2`'s `ext` takes the outbound Follow; `HL2_HERO[dev].pill` is the same button's box in the video at 1440 and 768.
+
+### Headliner · layout 2 · The repertoire (section 5, 2026-12-19)
+
+`HeadlinerRepertoire2` / `HL2_REPERTOIRE`, inside layout 2's seam with Midcentury's `g`. The record is `notes/repertoire.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **`HL2_INK` on ink does not show** (1.24:1): a black box on a Scheme 7 section reads by its fill, and its focus ring is sand. `--hvRing` is sand on
+  the root, and a text box's goes through `FOCUS_RING` (`--boxRing`).
+- **`HL2_CHIP` (`#474747`)** is the frames' lit neutral, stated once.
+- **The narrow frames' chips and small labels are set at mixed sizes in one row** (11, 12 and 13): the import's shrink. Take the bound `size/*` token, one size a width.
+- **Two page arrows**: `HeadlinerPageArrow` at 1440, `HeadlinerGlyph name="arrow"` narrow (mirrored for `←`), both filled with `HL2_INK` on sand. The first one's default fill is sand.
+
+### Headliner · layout 2 · The gallery (section 6, 2026-12-20)
+
+`HeadlinerGallery2` / `HL2_GALLERY`, inside layout 2's seam with Paperback's and Midcentury's `g`. The record is `notes/gallery.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **Only the photograph that plays wears the border** (4 px at 1440, 3 narrow); the other photographs on the page's bands are bare unless their own node states a stroke.
+- **An empty picture seat on amber is maroon with sand initials**; on maroon (the video) it is sand with black ones.
+- **The focus ring is black on amber and orange, sand on a photograph, ink or maroon.** A control that lies on a photograph sets its own `--hvRing`.
+- **`headliner2-portrait` and `headliner2-dressing` are imported already** (the gallery seats both); the form, section 10, only seeds them.
+- **Anton's caps at the frames' small sizes have a box wider than their ink**: the import sized the tag's box for Chrome's own metrics, so the 768 tag takes
+  its own right padding (`pr`) and the 390 one a wider pair, to keep the orange box the frame's.
+
+### Headliner · layout 2 · The pricing (section 7, 2026-12-20)
+
+`HeadlinerPricing2` / `HL2_PRICING`, inside layout 2's seam with Midcentury's and Paperback's `g`. The record is `notes/pricing.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **A choice row beside outlined pills**: the chosen one is a solid black square with sand type, the others outlined round pills. Sand type on the orange is 2.49:1,
+  so on the orange itself the type is always black (6.56:1).
+- **`HeadlinerPill2` takes `ring`** (the page's own focus ring, in the caller's `--hvRing`). The calendar's, map's and form's buttons should pass it.
+- **Turned boxes**: CSS's sign is Figma's reversed, and a child's turn adds to its parent's.
+- **An imposed frame height is worth asking about**: the spare room at 768 was a seat (the arrow's), not slack.
+- **The small arrow before a section label** is `HeadlinerBlockArrow` at 24 / 21.6 / 19.19.
+
+### Headliner · layout 2 · The calendar (section 8, 2026-12-20)
+
+`HeadlinerCalendar2` / `HL2_CALENDAR`, inside layout 2's seam with Midcentury's `g` and `picked`. The record is `notes/calendar.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **A lit row on a dark band** is a solid orange block with `HL2_INK` type, a black square under its arrow and `--hvRing` black set on the row; the others are sand on the ground.
+- **The square arrow** is a 45 / 43 / 35 box, black fill or a 2 px outline, with `HeadlinerGlyph` `thin` at about .35 of it.
+- **A heading breaks where the frame's does in the frame's text box**, not in the auto-layout frame round it, which here is 250 px wider.
+- **A phone state the frame does not draw** hangs on the visitor's own pick, so the page at rest stays the frame's.
+- **Caps for copy that shares a line** are set by the pair: `limits.mjs` types into one field at a time.
+
+### Headliner · layout 2 · The map (section 9, 2026-12-20)
+
+`HeadlinerMap2` / `HL2_MAP`, inside layout 2's seam with Midcentury's `g`. The record is `notes/map.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **A black card on amber** is `HL2_INK` with sand type; its solid orange, amber and sand tiles all carry black type. **A sand card on amber** has a 2 px black border (the form's and the testimonials' cards are the same two).
+- **The focus ring follows the ground under the control**, not the section: black on the root, `--hvRing` sand set on each control standing on black.
+- **A ring on Anton type belongs on a box, not on the words**: the inline box is 1.5 em tall and reaches into the next line.
+- **An arrow after a name** is drawn over no-break spaces inside the name's own text, or Chrome puts it on a line of its own.
+- **Orange on the orange disc** is 1.17:1: a mark that crosses onto it turns black.
+
+### Headliner · layout 2 · The form (section 10, 2026-12-21)
+
+`HeadlinerForm2` / `HL2_FORM`, dispatched from `EnquiryForm` after Midcentury's line, with the seam's `g`. The record is `notes/form.md`, *Headliner · layout 2*. What the later sections inherit
+from it:
+
+- **`COPY2.form`** replaces `FORM2_SEEDS`; with it, every layout-2 seed gate the pass named is one lookup a category except the testimonials' and the footer's (`TESTI2_SEEDS`,
+  `FOOTER2_SEEDS`), which sections 11 and 12 fold in. A key only one template's row carries (`ringText`) gates its own reader, so no name is tested.
+- **Headliner's layout-2 roots pad nothing**: the wrapper pads the published surplus (`HL2_STAGES`). A tree copied from Midcentury's, whose root pads it, doubles it, which no canvas digest shows
+  (the harness's surplus is 0): check the published tab at 1920.
+- **A sand card on orange** has a 2 px black border inside its padding; type on it and on the orange is black (orange on sand is 2.49:1). A refusal is maroon, which reads on sand, cream and
+  orange alike.
+- **A frame's box heights are its line heights**: Anton's labels sit in 14-tall boxes at 12 (1.1667), not 1.2. Read them off the text nodes, or a card of ten lines drifts a pixel and a half.
+- **A narrow frame may squeeze its card's last inset** (the 768 and 390 cards are 1.4 and 0.6 shorter than their contents): `foot` holds it apart from `pad`.
+
+### Headliner · layout 2 · The testimonials (section 11, 2026-12-21)
+
+`HeadlinerTestimonials2` / `HL2_TESTIMONIALS`, dispatched from `Testimonials` after Midcentury's line, with the seam's `g`. The record is `notes/testimonials.md`, *Headliner · layout 2*. What the
+later sections inherit from it:
+
+- **`COPY2.testimonials`** replaces `TESTI2_SEEDS` and `QUOTES2_SEEDS` (a row's `reviews` is a key no field has, so `fieldSeed` never returns it); only the footer's gate (`FOOTER2_SEEDS`) is left
+  for section 12 to fold in.
+- **A type triple's third slot is a seat**, read by `seat()`: a box's width put there moves the text down by it (the `“` sat 44 frame px low until its width moved to `qmarkW`).
+- **Fraunces' `opsz` is pinned to the frame's size** wherever it sets at desktop: the canvas draws the 1440 frame at 0.82, and `opsz` auto sets the quote 6 to 7 px a line wider than the frame.
+- **The served faces hold no `★`**: a star run is drawn, a cell a tracked advance wide, the glyph's ink measured off the frame's export (0.857 em from the box's top).
+- **Line heights are the text nodes'** again: the 768 eyebrow's 19-tall box in an 18.59 row sets the row (`text: [15, 18.59 / 15]`), and the 390 head's sub stands 9.27 under the heading, not 8.4
+  (`subTop`, read off the inner container's 141.97).
+
+### Headliner · layout 2 · The footer (section 12, 2026-12-21)
+
+`HeadlinerFooter2` / `HL2_FOOTER`, the footer's second design, *Statement*, at `Footer`'s head on `s.v1` (hookless). The record is `notes/footer.md`, *Headliner · layout 2 · Statement*. It is
+the last block of the pass; what the proofs and the sweep inherit from it:
+
+- **`COPY2.footer`** replaces `FOOTER2_SEEDS`, the last old gate: every layout-2 category's seeds are now one `copy2(cat, template, design)` lookup. Two keys no field has ride in a row
+  and gate their own readers, so no template is named: Paperback's `ringText` (its seal's words) and Midcentury's `linkRows` (a function, since the links are built below the table;
+  `footerLinksSeed` reads it first). The fits went the same way: `FOOT2_EMS`, one ems function a template, in place of `pbFoot2` and Midcentury's own branch.
+- **A block that runs at both designs must be told the design**: Headliner's guest-list block set `vm.footerWordEms` for layout 1's links, which would have overwritten the statement's
+  fit at layout 2 (`!foot2`), the same trap Midcentury's section 12 met.
+- **Where a node's line height and the frame's layout disagree, the layout wins**: the 390 statement's node states 100.7 % while the frame lays its three lines out on a 132 box (the
+  links' position proves it), so its line height is 1.0, section 10's rule (a frame's box heights are its line heights).
+- **A fit read off Anton's table needs a factor on the desktop canvas** (0.82 of the frame's size): `HL2_FOOT_FIT` 1.03, where 1 broke a 41-letter `M` run. A run of only Ж, Ш and Щ
+  (the fallback face's widest) still breaks inside itself, as the other layout-2 heads' do.
+- **The pill's `up` is the arrow's box centre over the label's, plus 0.123 em** (the hero's rule): 4.35 / 3.6 / 2.78, read off the nodes; the 390 value is not the 768 one scaled.
+
+### Headliner · layout 2 · The sweep (2026-12-21; `plans/headliner/layout-2.md`, *The sweep — the record*)
+
+The whole page published from setup card 2 at 1440, 768, 390 and 1920: no fault, no code changed but a comment. What a later pass inherits:
+
+- **A style object's keys must be the same at every width when it also sets their shorthand** (session 13's fault, `notes/testimonials.md`):
+  a longhand spread in at one width (`...(cond && { marginTop })`) beside `margin` makes React log *Removing a style property during
+  rerender* on the resize that drops it. Name the key at every width (`marginTop: cond ? v : 0`); a key whose value is `undefined` is
+  present and does not warn, but React writes `''` for it, at the first paint as on an update, clearing what the shorthand set, so it
+  must fall back to what the element draws anyway (`HeadlinerVideo2`'s *View all*, `marginRight` at 390 alone, falls back to a span's 0).
+- **To find that fault, replay the resizes with every section scrolled through, and prove the replay on the tree that had it**:
+  published 1440 → 1180 → 1024 → 768 → 390 → 360 → 768 → 390 → 1440 → 1920 → 768, then the canvas's device tabs, reading
+  `console.error` in the editor and the tab. Section 12's tree logs the error three times; session 13's, Paperback's and Midcentury's
+  log none. React's warning is a format string: read its arguments (`m.args()`), not `m.text()`, to see the property.
+- **A control focused from script is not `:focus-visible`** after the page has seen a pointer, so a ring check that calls `.focus()` on
+  the first control reads no ring. Reach the first control by a real Tab or Shift+Tab.
+- **A Tab walk reads a ring on the stop or on one of its three nearest ancestors**, against a snapshot taken before the focus. The
+  sections' rings are `.hv-focus` (sand or `#020202` by ground); the bar's links, Book now and *Enquire about a date* take the
+  browser's default ring (`outline-style: auto`), on the hero's bar and the pinned bar alike.
 
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
@@ -1664,8 +1873,8 @@ later sections inherit from it:
 
 - **A grid block whose seat is the rule colour**: the section's ground (clay here) shows only through the grid's 1 px gaps, and the block's
   outer 1 px border is `grid/line`. Read which is which off the node (the grid's fill and its stroke), not the picture.
-- **`EYEBROWS_2`** (`data.js`) is where a layout-2 eyebrow seeds: a row there reaches `vm.secEyebrow`, `fieldSeed` and the panel at once. The
-  media's and pricing's design-1 eyebrows can join it.
+- **A layout-2 eyebrow seeds in its section's `COPY2` row** (`data.js`; it was `EYEBROWS_2` until Headliner's layout-2 section 3): an `eyebrow` there
+  reaches `vm.secEyebrow`, `fieldSeed` and the panel at once.
 - **A frame may crop one photograph differently per width.** A seed is one file with one `FOCUS`, so pick the widest fill and seat the
   narrowest cell with the focus, and ask the user (the bio's `midcentury2-doorway.jpg`).
 - **A row of the artist's items that falls short closes with plain cream cells at 1440** (user call), layout 1's rule carried over.
@@ -1806,7 +2015,7 @@ The section's record is `notes/calendar.md`, *Midcentury · layout 2*. What the 
 `g`. The section's record is `notes/map.md`, *Midcentury · layout 2*. What the later sections inherit from it:
 
 - **The gates of a section built on Paperback's keys, for the map**: the seam's `if (s.paperback || s.midcentury)`, the seed
-  table behind `map2Seed` (`MAP2_SEEDS`), `mapHeadingSeed`, `mapCueOf`, `fieldSeed`'s arm, `vm.mapChip` and `vm.mapFoot`, and
+  table behind `map2Seed` (`MAP2_SEEDS`; both `COPY2.map` / `copy2` since Headliner’s section 9), `mapHeadingSeed`, `mapCueOf`, `fieldSeed`'s arm, `vm.mapChip` and `vm.mapFoot`, and
   `limits.mjs`'s `rowsAt`. Some are spelled `d === 1 && T.name === 'Paperback'`, the other way round: grep both orders.
 - **A raster the frame holds may be only a drawing**: scan its pixels before shipping it. The map's was a grid and two roads
   in one colour, and is an inline SVG.
@@ -1833,7 +2042,7 @@ The section's record is `notes/form.md`, *Midcentury · layout 2*. What the late
 
 - **The gates of a section built on Paperback's keys, for the form**: `FORM2_SEEDS` (read by `fieldSeed`, `vm.title`,
   `vm.formCta` and `vm.formEyebrow`), `formFieldsSeed`, `formBtnSeed`, and the `in` rows of `eyebrow`, `photo2` and `note`.
-  What is Paperback's alone stays gated by name (`vm.formRingWords`).
+  What is Paperback's alone stays gated by name (`vm.formRingWords`). *Since Headliner's section 10 the seed gate is `COPY2.form`, and the ring words are a key of Paperback's row.*
 - **A field's label is shared by every template that reads it**: widening a key whose label names one template's look
   (`Script line`) means renaming it for both, with a per-template hint. The cap audit does not read labels; say so.
 - **A seeded picture can take its own crop** without a new file: a vm key holding the `object-position` while the slot is
@@ -1852,7 +2061,8 @@ The section's record is `notes/form.md`, *Midcentury · layout 2*. What the late
 
 - **The gates of a section built on Paperback's keys, for the testimonials**: `TESTI2_SEEDS` (read by `fieldSeed`, `vm.title`, `vm.testiCta`
   and `vm.testiEyebrow`) and `QUOTES2_SEEDS` (`quotesSeed`, `testiRestOf`, `sectionVm`'s `testi2` and `drawnRows`). A gate keyed by the table
-  (`!!TESTI2_SEEDS[T.name]`) needs no second edit for a third template; what differs by face stays named (`markEms`).
+  (`!!TESTI2_SEEDS[T.name]`) needs no second edit for a third template; what differs by face stays named (`markEms`). **Both are folded into `COPY2.testimonials`** since Headliner's
+  layout 2, section 11 (2026-12-21): one row a template (`TESTI2_PAPERBACK`, `TESTI2_MIDCENTURY`, `TESTI2_HEADLINER`), the reviews its `reviews` key, and `markEms` a table by face (`TESTI2_MARK_EMS`).
 - **A frame line with no Paperback key can be an existing repeater column** the other layout already prints (`quotes.when`): seed it per
   design, cap it at index 1, and add its `INLINE_HEAD` row beside the other columns'.
 - **A field the frame does not draw leaves the design** for this template alone (`stars`: `{ Midcentury: [2], '*': [1, 2] }`), which the cap
@@ -1873,7 +2083,7 @@ proofs and the sweep inherit from it:
 
 - **`s.v1` on the footer is the footer's own design**, not the page's layout: `FOOTER_DESIGNS` folds `arch`, setup card 2 alone writes
   it, and `seatScheme` seats it (navy on any page). The harness renders it as `cat=footer&arch=1&theme=9`; `&page=` moves nothing.
-- **A *Statement* footer's seeds are one table by template** (`FOOTER2_SEEDS`), and a gate that was `T.name === 'Paperback' && … d === 1`
+- **A *Statement* footer's seeds are one table by template** (`FOOTER2_SEEDS`; `COPY2.footer` since Headliner's section 12), and a gate that was `T.name === 'Paperback' && … d === 1`
   split in two: the table's row (`foot2`) and what is the template's alone (`pbFoot2`). A block that ran for Midcentury at both designs
   (the name's `vm.footerWordEms`) had to be told the design, or it would have overwritten the statement's fit.
 - **A seed resolver that gains a design argument has callers outside `src/`**: `footerLinksSeed(themeName, design)` is read by

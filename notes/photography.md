@@ -42,6 +42,9 @@ another `notes/` file.
   photo arm, which takes `photo2` and falls back to the template's own `photo` seed for `photo` alone; `sectionVm` passes the design for
   both (`vm.formPhoto`, `vm.formPhoto2`). `photo2` is a Paperback-only field (`in: { Paperback: [1], '*': [] }`); no `PHOTO_OFF` row, since
   `photo-probe` counts a slot drawn at one width.
+  Midcentury's layout 2 (2026-12-18) and Headliner's (2026-12-21, section 10 of `plans/headliner/layout-2.md`) join `photo2`'s `in` and seed
+  both keys the same way: Headliner's `formPhotos` are the gallery's `headliner2-portrait` (left) and `headliner2-dressing` (right), the frame's own
+  crops, so no position; its card's avatar is the form's `image`, the street (`headliner-hero`).
   `Photo` also takes `ink`, the initials placeholder's colour, defaulting to `s.muted`: `muted`
   and `soft` are rgba of the **page's** text colour, so a section standing on its own sheet has
   to pass a pair that reads there (`Pager`'s `idle` precedent — additive, every earlier caller
@@ -287,3 +290,13 @@ Code in `EncoreBuilder.jsx` beside `inlineSlots`: `photoSlots` (exported), `phot
   **Proved by `photo-probe --drop`**: a `DragEvent` carrying a `File` at the aimed points, the `drop` sent only if the `dragover` was cancelled with a drop effect (as a browser does; the probe
   shadows `dropEffect`, which a script-built `DataTransfer` ignores), the dialog titled *Frame your photo*, Escape and Apply as in the click walk; with negative controls (a text drag is not
   cancelled; a file drag over a header link or its copy is cancelled with no effect). Also by hand: a real CDP `Input.dispatchDragEvent` file drag highlights and opens the dialog.
+
+**A phone's own seed** (Headliner layout 2's video, 2026-12-19, user call): `layouts[d].phone[cat]` names a second file for one section's `image` at the mobile width,
+read by `sectionVm` through `defaultImage(cat, name, 'phone', d)` while `c.image` is absent. An upload or a removal acts at every width. The panel's preview and
+the photo editor read the wide file, so on the Mobile tab a click on the poster opens the landscape one, and Apply there bakes a tall crop for every width, as it does for any photo.
+
+**A crop or a trim one seat needs is a vm key** (Headliner layout 2's gallery, 2026-12-20): a `FOCUS` row moves every section that reads a list's or a picture's focus, so the gallery's
+second tile, whose near-square box wants the guitar file further left than the bio's tall one, takes `vm.galTilePos`, beside the media's `fanPos` and the video's `videos[].pos`.
+`vm.galTrim` marks the seeded file with a white edge baked in (`headliner-cover.jpg`: its top row and its right column), which the tree draws at `scale(1.02)`. Both compare the URL with
+the layout's own seed list, so an upload never takes either, and a seed keeps its own when the list is reordered. **Files with a white edge**, scanned at the outer rows and columns: `headliner-cover` (top,
+right), `-viewer` (foot, right), `-bio` (left, right), `-shot-7` (foot, right), `-avatar` (top, left). Clean: `headliner-hero` and the six `headliner2-*`.

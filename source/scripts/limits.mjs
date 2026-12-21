@@ -161,13 +161,15 @@ const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Latt
   // Backline's testimonials score steps from 12 to 10 px past three characters, so `4.95/5` clears the stamp's inner ring
   // (plans/backline/layout-1.md, section 10). The step is the page's, so the cap of 4 holds with it.
   'testimonials.rating': { Backline: [0] },
-  // Midcentury's layout-2 stat values are fitted to their tile by their widest word (plans/midcentury/layout-2.md, section 9), so a long word sets smaller
+  // Midcentury's and Headliner's layout-2 stat values are fitted to their tile by their widest word (section 9 of each plan), so a long word sets smaller
   // instead of breaking inside itself: each takes the name's floor.
-  'map.travelTime': { Midcentury: [1] }, 'map.fee': { Midcentury: [1] },
-  // …and so is its layout-2 form card's price, in a column at most half the card's head row (section 10).
-  'form.price': { Midcentury: [1] },
+  'map.travelTime': { Midcentury: [1], Headliner: [1] }, 'map.fee': { Midcentury: [1], Headliner: [1] },
+  // Headliner's layout-2 gig dates are fitted to their column (`vm.gigs[].dateEms`).
+  'map.gigs.month': { Headliner: [1] }, 'map.gigs.day': { Headliner: [1] },
+  // …and so is its layout-2 form card's price, in a column at most half the card's head row (section 10), and Headliner's (section 10 of its plan).
+  'form.price': { Midcentury: [1], Headliner: [1] },
   // …and its layout-2 footer's statement, fitted to its column by its widest word (section 12).
-  'footer.statement': { Midcentury: [1] } }
+  'footer.statement': { Midcentury: [1], Headliner: [1] } }
 const shrinkFloor = (p, themeName, a) => fitted(p) ? 0.5 : FLOOR[p.key] ?? (FLOOR_AT[`${p.cat}.${p.key}`]?.[themeName]?.includes(a) ? 0.75 : 1)
 // A repeater's list count whose chip row is the union over every row (session 5).
 const UNION_COUNT = new Set(['songs.tags#'])
@@ -337,17 +339,17 @@ function queryOf(p, themeName, design, v) {
 // A footer link goes into every row: the rows are halved into two columns side
 // by side, so a label in one column pushes or is pushed by the other, and the
 // second column's last row stands beside Pop's sun (session 11).
-// A video goes into every row on Paperback's and Midcentury's layout 2 (plans/paperback/layout-2.md, section 4; plans/midcentury/layout-2.md, section 4): row 0 stands on the stage and the
+// A video goes into every row on Paperback's, Midcentury's and Headliner's layout 2 (plans/paperback/layout-2.md, section 4; plans/midcentury/layout-2.md, section 4): row 0 stands on the stage and the
 // others in the list, whose title, release line, views line and length are other seats than the stage's.
-// A package goes into the row the card shows on Paperback's and Midcentury's layout 2 (section 7 of each plan): the Featured one (`tierShownOf`), the Wedding Set.
+// A package goes into the row the card shows on the layout 2s with a `COPY2.pricing` row (Paperback's, Midcentury's, Headliner's; section 7 of each plan): the Featured one (`tierShownOf`), the Wedding Set.
 const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
-  : p.f?.type === 'videos' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 1 ? D.VIDEO_SEED_PAPERBACK2.map((_, i) => i)
-  : p.f?.type === 'tiers' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 1 ? [D.tierShownOf(D.tiersSeed(themeName, design))]
+  : p.f?.type === 'videos' && ['Paperback', 'Midcentury', 'Headliner'].includes(themeName) && design === 1 ? D.VIDEO_SEED_PAPERBACK2.map((_, i) => i)
+  : p.f?.type === 'tiers' && D.copy2('pricing', themeName, design) ? [D.tierShownOf(D.tiersSeed(themeName, design))]
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
   : p.f?.type === 'socials' ? D.FOOTER_SOCIALS.map((_, i) => i)
-  // Midcentury's layout-2 map rests on the sample's third gig (`mapCueOf`), so its map card's venue and the travel card's city are row
-  // 2's: that row is written too (plans/midcentury/layout-2.md, section 9).
-  : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? (themeName === 'Midcentury' ? [0, 1, 2] : [0, 1]) : [0])
+  // Midcentury's and Headliner's layout-2 maps rest on the sample's third gig (`mapCueOf`), so their map card's venue and the travel card's city
+  // are row 2's: that row is written too (section 9 of each plan; Paperback's caps were measured on the first two).
+  : p.cat === 'map' && p.f?.type === 'gigs' && design === 1 ? (themeName === 'Midcentury' || themeName === 'Headliner' ? [0, 1, 2] : [0, 1]) : [0])
 // Content a key needs on the page before it prints at all: the calendar's
 // prompt shows only while no day is cued, so the cued day (`open`) is booked,
 // reach.mjs's staging (session 7). A slot's kind is read in its row alone: the
@@ -377,16 +379,15 @@ function twinsOf(p, themeName, design) {
 // missing from the seat.
 const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0], Lattice: [0] } }
 const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
-// A slot price that sets its leading words small over the amount, and drops them at 390 (Paperback's layout 2, plans/paperback/layout-2.md
-// section 8, and Midcentury's, plans/midcentury/layout-2.md section 8), is read with prices, digits early, so the cut falls where a real price's does (`From` | `£1,250 for…`). Every other slot price
+// A slot price that sets its leading words small over the amount, and drops them at 390 (the layout 2s with a `COPY2.calendar` row: Paperback's,
+// Midcentury's and Headliner's, section 8 of each plan), is read with prices, digits early, so the cut falls where a real price's does (`From` | `£1,250 for…`). Every other slot price
 // keeps the prose samples its cap was measured with (these fail six of them at their caps).
-const PRICE_SEATS = { 'calendar.slots.price': { Paperback: [1], Midcentury: [1] } }
 const PRICE_SAMPLES = [
   `From £1,250 for the evening, plus travel beyond fifty miles${PROSE_TAIL}`,
   `From £2,400 – £3,100 depending on the date and the room${PROSE_TAIL}`,
   `Starting at £900 + VAT for a two-hour set and an encore${PROSE_TAIL}`,
 ]
-const priceSeat = (p, themeName, design) => !!PRICE_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
+const priceSeat = (p, themeName, design) => p.cat === 'calendar' && p.key === 'slots.price' && !!D.copy2('calendar', themeName, design)
 // The value at length n: the text, a list whose item 0 is the text, or a list
 // of n items cut from the seed's own (cycled).
 function valueAt(p, seed, si, n, themeName, design) {
