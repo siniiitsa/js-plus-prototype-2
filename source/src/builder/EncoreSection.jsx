@@ -4655,15 +4655,15 @@ const bl2Label = (s, size, u) => ({
 
 // The frames' button (208:50642 · 208:50657): a solid ink box, Archivo Condensed Bold tracked .05em in cream, and the `→` its face lacks
 // (`BacklineGlyph`), centred in the frame's own arrow box. `P` is the width's box (`BL2_HERO[dev].pill` or `.cta`). `ext` is an outbound address
-// (the video's Follow), `to` a section of the page.
-function BacklinePill2({ s, label, to, ext, u, P, ring, style }) {
+// (the video's Follow), `to` a section of the page. `bg` and `ink` are another box's (the testimonials' mustard).
+function BacklinePill2({ s, label, to, ext, u, P, bg, ink, ring, style }) {
   const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
   const Tag = link ? 'a' : 'span'
   const card = s.onScheme[5]
   return (
     <Tag {...link} className={ring && link ? 'hv-focus' : undefined} style={{
       ...row(u(P.gap), { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
-      background: s.onScheme[7].activeBg, color: card.bg, cursor: 'pointer', textDecoration: 'none',
+      background: bg ?? s.onScheme[7].activeBg, color: ink ?? card.bg, cursor: 'pointer', textDecoration: 'none',
       ...bl2Label(s, P.size, u), lineHeight: 'normal', whiteSpace: 'nowrap', ...style,
     }}>
       {!!label && <span style={{ minWidth: 0 }}>{label}</span>}
@@ -43069,6 +43069,229 @@ function HeadlinerTestimonials2({ s, g }) {
   )
 }
 
+// Backline's layout-2 testimonials (plans/backline/layout-2.md, section 11; frames 208:51607 · 208:50479 · 208:58595, 932.98 / 833 / 903.02 tall): an own
+// tree of `Testimonials`, after its hook and seam, handed Headliner's bundle. The cream band (Scheme 5) under the torn head of the section above
+// (`vm.seamAbove`), everything centred: `№ —` and the line, the heading with its moss full stop, the sub, and at 1440 alone the mustard review stamp. The
+// review row: at 1440 (1154.11 wide) and 768 (the column) a rail of tiles beside the card, sharing its height; at 390 the card, then the rail as a row, the
+// current tile taking the larger share. A tile holds a dashed ring round the reviewer's initials (`&` kept, `vm.quotes[].mark`); the current one is bare
+// paper in a dashed olive outline, as the card is, the others solid khaki (user call, 2026-12-22). The card, under a strip of khaki tape: `re:` and the
+// review's `when` beside the drawn stars (`stars`), the quote holding the frame's height, and a ring of initials beside the name over the role. A mustard
+// `Book now` under the row.
+//
+// The 1440 frame's row clips the tape at the card's edge, where the narrow two hang it over: drawn whole at every width. Every tile keeps the outline's 1 px
+// as a transparent border, so a pick moves nothing. The stamp prints the section's own `ringLead`, `ringTail` and `rating`, layout 1's fields (user call,
+// 2026-12-22): emptied whole, or with no review to score, it is not drawn. A pair is [size, line height]; The role's frame box (`foot.roleH`) is
+// shorter than its line, which hangs out of it above and below, so the pair is centred on the box: the overhang is two negative margins.
+const BL2_TESTIMONIALS = {
+  desktop: {
+    fw: 1440, top: 155, foot: 95.39, side: 49, gap: 22,
+    head: { inner: 12, eb: [13, 1.25], h2: [56, 1], hw: 860, sub: [16, 1.55, -0.03] },
+    row: { w: 1154.11, gap: 16 },
+    rail: { w: 92, gap: 12, padY: 12, ring: 46, mark: 16 },
+    card: {
+      pad: 26, gap: 14, topH: 14.4, when: [12, 1.2], stars: 14, quote: [30, 1.32], quoteMin: 273.22, qw: 994.11, tape: [24, -7, 86, 24],
+      foot: { gap: 12, ring: 46, mark: 16, nameGap: 6, name: [15, 1.2], role: [13, 1.2], roleH: 10 },
+    },
+    cta: { h: 46, pad: 20, size: 15, gap: 10, arrow: 15.75 },
+    stamp: { x: 1308, y: 130.23, size: 102.8 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, side: 26, gap: 18.9,
+    head: { inner: 10.3, eb: [11, 1.222], h2: [50, 1], hw: 716, sub: [13, 1.645, -0.035] },
+    row: { w: null, gap: 13.8 },
+    rail: { w: 79.09, gap: 10.3, padY: 12, ring: 39.59, mark: 13 },
+    card: {
+      pad: 22.4, gap: 12, topH: 12.34, when: [10, 1.236], stars: 12, quote: [16, 1.319], quoteMin: 323.69, qw: 576.31, tape: [20.58, -7.2, 74, 21],
+      foot: { gap: 10.3, ring: 39.59, mark: 13, nameGap: 6, name: [13, 1.191], role: [11, 1.2], roleH: 9 },
+    },
+    cta: { h: 39.59, pad: 17.2, size: 13, gap: 8.6, arrow: 13.55 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, side: 24, gap: 15.4, stack: 9.8,
+    head: { inner: 8.4, eb: [10, 1.26], h2: [39, 1.005], hw: 342, sub: [12, 1.615, -0.033] },
+    row: null,
+    rail: { gap: 7, h: 64.38, pad: 12, ring: 32.19, mark: 11, floor: 56.19, grow: 38.36, onGrow: 82.71 },
+    card: {
+      pad: 18.2, gap: 9.8, topH: 12, when: [10, 1.2], stars: 12, quote: [15, 1.322], quoteMin: 356.14, qw: 303.6, tape: [16.9, -7.1, 60, 17],
+      foot: { gap: 8.4, ring: 32.19, mark: 11, nameGap: 6, name: [11, 1.255], role: [10, 1.2], roleH: 9 },
+    },
+    cta: { h: 38, pad: 14, size: 12, gap: 7, arrow: 12.61 },
+  },
+}
+function BacklineTestimonials2({ s, g }) {
+  const { n, rail, picked, setCur } = g
+  const id = useId().replace(/:/g, '')
+  const dev = hl2Dev(s)
+  const P = BL2_TESTIMONIALS[dev]
+  const H = P.head
+  const R = P.rail
+  const C = P.card
+  const F = C.foot
+  const mob = dev === 'mobile'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = O[7].activeBg    // #23240F
+  const khaki = O[7].bg
+  const olive = O[2].bg        // #4C4E29
+  const mustard = O[4].bg
+  const any = { minWidth: 0, overflowWrap: 'anywhere' }
+  const type = ([size, lh], ls, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: ls, ...extra })
+  const label = ([size, lh], extra) => ({ ...bl2Label(s, size, u), lineHeight: lh, ...extra })
+  // the frames' 1 px dashes, over a box that keeps them as a transparent border
+  const outline = (
+    <svg aria-hidden style={{ position: 'absolute', left: -1, top: -1, width: 'calc(100% + 2px)', height: 'calc(100% + 2px)', pointerEvents: 'none' }}>
+      <rect x="0.5" y="0.5" style={{ width: 'calc(100% - 1px)', height: 'calc(100% - 1px)' }} fill="none" stroke={olive} strokeDasharray="2 1" />
+    </svg>
+  )
+  // Clamped as the seam clamps it (a review deleted under the visitor); the canvas pins the rest.
+  const at = n ? Math.min(Math.max((s.live ? picked : null) ?? s.testiRest, 0), n - 1) : 0
+  const q = n ? s.quotes[at] : null
+
+  // `№` is an N and the ordinal, as the media's: the served Archivo has no U+2116.
+  const eyebrow = !!s.testiEyebrow && (
+    <div style={label(H.eb, { ...any, maxWidth: '100%', textAlign: 'center' })}>
+      <span data-markup="" style={{ whiteSpace: 'pre' }}>
+        N<span style={{ textDecoration: 'underline', textDecorationThickness: '0.09em', textUnderlineOffset: '-0.24em', textDecorationSkipInk: 'none', letterSpacing: 0 }}>º</span>{' — '}
+      </span>
+      <span>{s.testiEyebrow}</span>
+    </div>
+  )
+  // The heading, fitted to its widest word in its centred measure (`vm.titleWordEms`), its typed last full stop in moss. `pre-line`: a break the artist types is kept.
+  const title = String(s.title ?? '').trim()
+  const h2 = !!title && (
+    <h2 style={type(H.h2, BL_TRACK, {
+      textTransform: 'lowercase', textAlign: 'center', overflowWrap: 'anywhere', whiteSpace: 'pre-line', maxWidth: `min(100%, ${u(H.hw)})`,
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.hw)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    })}>{title.endsWith('.') ? <>{title.slice(0, -1)}<span style={{ color: BL2_MOSS }}>.</span></> : title}</h2>
+  )
+  const sub = !!s.testiSub && <p style={type(H.sub, `${H.sub[2]}em`, { ...any, maxWidth: '100%', textAlign: 'center' })}>{s.testiSub}</p>
+  const head = (eyebrow || h2 || sub) && (
+    <div style={col(u(H.inner), { alignItems: 'center', width: '100%', minWidth: 0 })}>{eyebrow}{h2}{sub}</div>
+  )
+
+  // The initials in their dashed ring, fitted to its room when they are wide (`markEms`: `W&M`).
+  const ring = (size, mark, r) => (
+    <span style={{ position: 'relative', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: u(size), height: u(size), whiteSpace: 'nowrap' }}>
+      <svg aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
+        <circle cx="50%" cy="50%" style={{ r: `calc(${u(size / 2)} - 0.5px)` }} fill="none" stroke={ink} strokeDasharray="2 1" />
+      </svg>
+      <span style={label([mark, 1], { fontSize: r.markEms ? `min(${u(mark)}, calc(${u(size - 10)} / ${r.markEms}))` : u(mark), marginRight: '-0.05em' })}>{r.mark}</span>
+    </span>
+  )
+  // The stars: each `★` (and `☆`, hollow) the frames' own glyph (BacklineGlyph) in a cell one tracked advance wide, anything else typed set as type
+  // beside them. The run keeps its line beside a long date line, which wraps instead. It is named by its text while live.
+  const starRun = (text) => (
+    <span {...(s.live ? { role: 'img', 'aria-label': text } : null)} style={row('0px', {
+      flex: 'none', flexWrap: 'wrap', justifyContent: 'flex-end', maxWidth: '65%', marginLeft: 'auto', fontSize: u(C.stars), lineHeight: 1,
+    })}>
+      {String(text).split(/([★☆])/).filter(Boolean).map((p, i) => (p === '★' || p === '☆' ? (
+        <span key={i} aria-hidden style={{ display: 'block', flex: 'none', boxSizing: 'border-box', width: '1.166em', height: '1em', padding: '0.06em 0 0 0.08em' }}>
+          <BacklineGlyph name="star" fill={p === '★' ? ink : 'none'} style={{ display: 'block', ...(p === '☆' && { stroke: ink, strokeWidth: 0.06, strokeLinejoin: 'round' }) }} />
+        </span>
+      ) : (
+        <span key={i} aria-hidden style={label([C.when[0], 1.2], { ...any, whiteSpace: 'pre-wrap' })}>{p}</span>
+      )))}
+    </span>
+  )
+  const hang = u((F.roleH - F.role[0] * F.role[1]) / 2)
+  // One review: the top row (it holds its height with both its marks gone, so the quote does not move), the quote (holding the frame's height, growing into a
+  // stretched card, and fitted to its widest word, `vm.quotes[].wordEms`: user call, 2026-12-22), then the foot. `re:` goes with an emptied `when`.
+  const review = (r) => (
+    <div style={col(u(C.gap), { flex: '1 1 auto', alignItems: 'stretch', minWidth: 0 })}>
+      <div style={row(u(10), { alignItems: 'flex-start', minHeight: u(C.topH), minWidth: 0 })}>
+        {!!r.when && <span style={label(C.when, { ...any, flex: '0 1 auto' })}><span data-markup="" style={{ whiteSpace: 'pre' }}>{'re: '}</span><span>{r.when}</span></span>}
+        {!!s.testiStars && starRun(s.testiStars)}
+      </div>
+      <p style={type(C.quote, '-0.03em', {
+        flex: '1 0 auto', minHeight: u(C.quoteMin), overflowWrap: 'anywhere', fontSize: r.wordEms ? `min(${u(C.quote[0])}, calc(${u(C.qw)} / ${r.wordEms}))` : u(C.quote[0]),
+      })}>{r.quote}</p>
+      {(!!r.who || !!r.role) && (
+        <div style={row(u(F.gap), { minWidth: 0 })}>
+          {ring(F.ring, F.mark, r)}
+          {/* Set left and hugging their words, so the panel's focus box is the line's, not the column's. */}
+          <span style={col(u(F.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
+            {!!r.who && <span style={label(F.name, { ...any, maxWidth: '100%' })}>{r.who}</span>}
+            {!!r.role && <span style={type(F.role, '-0.03em', { ...any, maxWidth: '100%', opacity: 0.75, marginTop: hang, marginBottom: hang })}>{r.role}</span>}
+          </span>
+        </div>
+      )}
+    </div>
+  )
+  // Published with a rail, every review in one grid cell (the tallest sets the card; the rest hidden and not read aloud).
+  const body = s.live && rail ? (
+    <div style={{ flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
+      {s.quotes.map((r, i) => (
+        <div key={i} aria-hidden={i !== at || undefined} style={{ gridArea: '1 / 1', minWidth: 0, display: 'flex', visibility: i === at ? undefined : 'hidden' }}>{review(r)}</div>
+      ))}
+    </div>
+  ) : q && review(q)
+  const [tx, ty, tw, th] = C.tape
+  const card = !!q && (
+    <div style={{
+      position: 'relative', boxSizing: 'border-box', minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'stretch', ...(mob ? { width: '100%' } : { flex: '1 1 0' }),
+      border: '1px solid transparent', padding: u(C.pad),
+    }}>
+      {outline}
+      {body}
+      <div aria-hidden style={{ position: 'absolute', left: u(tx), top: u(ty), width: u(tw), height: u(th), background: khaki, transform: 'rotate(-5deg)', pointerEvents: 'none' }} />
+    </div>
+  )
+  // A tab stop while live, named by its reviewer.
+  const tile = (r, i) => {
+    const on = i === at
+    const press = pressable(r.who ? `Review by ${r.who}` : `Review ${i + 1}`, s.live ? () => setCur(i) : undefined, { 'aria-pressed': on })
+    return (
+      <span key={i} {...press} style={{
+        position: 'relative', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${on ? 'transparent' : khaki}`,
+        ...(mob
+          ? { flex: `${on ? R.onGrow : R.grow} 1 ${u(R.floor)}`, minWidth: u(R.floor), minHeight: u(R.h) }
+          : { flex: '1 1 0', minWidth: 0, minHeight: u(R.ring + 2 * R.padY) }),
+        background: on ? undefined : khaki, cursor: press ? 'pointer' : undefined,
+      }}>{on && outline}{ring(R.ring, R.mark, r)}</span>
+    )
+  }
+  const tiles = rail && (
+    <div {...(s.live ? { role: 'group', 'aria-label': 'Reviews' } : null)} style={mob
+      ? row(u(R.gap), { flexWrap: 'wrap', alignItems: 'stretch', width: '100%' })
+      : col(u(R.gap), { flex: 'none', width: u(R.w), alignItems: 'stretch' })}>
+      {s.quotes.map(tile)}
+    </div>
+  )
+  // At 390 the card comes first, in the DOM as on the page, so the Tab order reads as the page does.
+  const reviews = !!q && (mob
+    ? <div style={col(u(P.stack), { alignItems: 'stretch', width: '100%' })}>{card}{tiles}</div>
+    : <div style={row(u(P.row.gap), { alignItems: 'stretch', width: P.row.w ? u(P.row.w) : '100%', maxWidth: '100%' })}>{tiles}{card}</div>)
+  // The button, on the page's booking anchor; a long label wraps.
+  const pill = !!s.testiCta && (
+    <BacklinePill2 s={s} label={s.testiCta} to={s.bookTo} u={u} P={P.cta} bg={mustard} ink={ink} ring
+      style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center' }} />
+  )
+
+  const M = P.stamp
+  const { ringLead, ringTail } = s.testiRing
+  const rating = String(s.testiRating ?? '').trim()
+  return (
+    <div style={{
+      position: 'relative', containerType: 'inline-size', overflow: 'hidden', background: s.bg, color: ink,
+      margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}`, ...(s.live && { '--hvRing': ink }),
+    }}>
+      <BacklineGrain src={s.backlineGrain} size={u(192)} tone="cream" />
+      <div style={col(u(P.gap), { position: 'relative', boxSizing: 'border-box', alignItems: 'center', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG })}>
+        {head}
+        {reviews}
+        {pill}
+        {!!M && !!q && (!!ringLead || !!ringTail || !!rating) && (
+          <BacklineScoreRings
+            lead={ringLead} tail={ringTail} note={rating && `${rating}/5`} noteFont={s.body} ink={mustard} font={s.label} track={1.9} id={`bl2-testi-${id}`} size={u(M.size)}
+            style={{ position: 'absolute', left: u(M.x - M.size / 2), top: u(M.y - M.size / 2), transform: 'rotate(14deg)' }}
+          />
+        )}
+      </div>
+      {!!s.seamAbove && <BacklineSeam cat="testimonials" dev={dev} ground={s.seamGround} colour={s.seamAbove} below={s.bg} grain={s.backlineGrain} u={u} id={`bl2-testi-seam-${id}`} />}
+    </div>
+  )
+}
+
 // v0 — Testimonials layout 1 · Stacked tag card (§10.2 reference design): one
 // cream quote card standing on two rotated, ink-outlined coloured cards, with
 // the pager arrows thrown out to the page's own gutters.
@@ -43695,6 +43918,8 @@ function Testimonials({ s }) {
     if (s.midcentury) return <MidcenturyTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
     // Headliner's too (HeadlinerTestimonials2, plans/headliner/layout-2.md, section 11), with the same bundle.
     if (s.headliner) return <HeadlinerTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
+    // Backline's too (BacklineTestimonials2, plans/backline/layout-2.md, section 11), with the same bundle.
+    if (s.backline) return <BacklineTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
 
     // Lime (964:64596 · 986:11864 · 986:11883) — the ninth layout-2 block, after
     // the seam: `n`, `at`, `q`, `rail`, `desk` / `tab` / `wide` / `u` and `gap`

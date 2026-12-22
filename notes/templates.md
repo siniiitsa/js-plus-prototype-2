@@ -1726,6 +1726,15 @@ The section's own record is `notes/form.md`, *Backline · layout 2*. What later 
 - **The mustard stamp stands straight on the band** (`BacklineScoreRings`, 102.8, +12°), and a card under it is centred between two springs, the upper with a minimum, so a longer card grows the band and never meets the stamp.
 - **A typed last full stop in moss** (`BL2_MOSS`), as the bio's and pricing's heads.
 
+### Backline · layout 2 · The testimonials (section 11, 2026-12-22)
+
+The section's own record is `notes/testimonials.md`, *Backline · layout 2*. What the footer can take:
+
+- **The wide typewriter face**, eleven sections of eleven; `display`'s gate now names the testimonials. The footer's gate is its own (`displayNarrow` reaches it at layout 1), so measure its ink too.
+- **`BacklinePill2` takes `bg` and `ink`**: the mustard button is `bg={O[4].bg} ink={O[7].activeBg}`, `ring` for the page's keyboard ring, and a wrap style for a long label.
+- **`unbrokenRuns(text)`** (`data.js`) splits copy where a line may break: at spaces, and between any two Han, kana or Hangul characters. Fit a wrapping line by it, not by `split(/\s+/)`.
+- **A frame's text box can be shorter than its line** (the role's, 10 for 15.6): centre the line on the box with negative margins above and below.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

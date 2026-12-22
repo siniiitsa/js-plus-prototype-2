@@ -77,7 +77,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390** (torn at 1440 too, user call). `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | done 2026-12-22 |
 | 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | done 2026-12-22 |
 | 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | done 2026-12-22 |
-| 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | to do |
+| 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | done 2026-12-22 |
 | 12 | `footer` | `208:51680` · 1440 × 517 | `208:50525` · 768 × 781.04 | `208:58639` · 390 × 699.65 | **Dark olive**, torn cream head. `kai mercer` and a rule, a ring stamp (`Manchester ★ DJ · Selector ★`, `est. 21`), the statement, a vertical dotted rule, eight links in two columns, a mustard `Book now →`, a dotted rule, the small print. Narrow: stacked | to do |
 | 13 | — | | | | **The proofs**, whole page | to do |
 | — | — | | | | **The sweep** | to do |
@@ -610,6 +610,34 @@ The published tab at 1920, 1440, 768 and 390: no sideways scroll, no page error,
 - **The sent panel is our design** (no frame draws one): the title in the typewriter face, the address in olive, *Write another*.
 - **Japanese and Cyrillic fall to another typeface.** At the caps labels and buttons wrap onto more lines, a hint is cut at its box’s edge, and a long Japanese heading or price with no spaces sets very small.
 - **Small type, as drawn**: 9 to 12 px labels at 768 and 390.
+
+### Settled in section 11 — the testimonials
+
+Section 11, 2026-12-22, on `backline-layout-2` over `166f50f`. Four calls, all taken as recommended: **the rail and the button behave as Headliner's**; **a long quote keeps its size and shrinks only for one long word**; **the stamp prints the
+section's own `ringLead` / `ringTail` / `rating`**; **the current tile is as the frame draws it**, with an ink ring for the keyboard. Record: `notes/testimonials.md`, *Backline · layout 2*, and `notes/templates.md`, *Backline · layout 2 · The testimonials*.
+
+**Readings.** (1) **The wide typewriter face**, eleven sections of eleven (heading ink at 768: frame 110–189, wide 111–189, narrow 108–186; at 390: 87–187, 87–187, 84–184). (2) The role's box is shorter than its line, which is centred on it.
+(3) The 1440 frame clips the tape at the card's edge, the narrow two do not: drawn whole. (4) Japanese counted as one word set a review at 8 px on a phone: `unbrokenRuns` lets it wrap, in this section's quote and heading alone.
+
+**Measured.** Roots 932.94 / 833.14 / 902.92, against 932.98 / 833 / 903.02. Text, stars, stamp, card, tiles and button within 1 px of the exports.
+
+**Verify.** Two-server digest against `166f50f`, ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's testimonials at `arch` 1**; no noise in Paperback or Headliner this time. The cap diff (shown, caps, columns, seeds, hints, identity caps; ten themes, six designs):
+Backline's testimonials at design 1 alone, and hints that Backline's panel shows; identity caps unchanged. No review, 1, 3, 5, 8 and 12, all emptied, a typed star run, every field at its cap in Latin, `W`s, Cyrillic and Japanese at once, at three widths, canvas and live: no text past the section or over other text, no sideways scroll, and one height through every pick.
+The seam under the form, the bio, the pale video, the media and the header, and none under the same ground. The published tab at 1920, 1440, 768 and 390: tiles by click, Enter and Space, four ringed stops in the page's order, *Book now* to the form, no page error; with the form deleted and the page republished, *Book now* goes to the calendar, and with neither it is plain text (harness).
+`reach.mjs` (`ONLY=testimonials.` and `ONLY=who.`) agrees with the `in` rows; `limits.mjs` `--check` and `--seeds` at layout 2: 0. `inline-probe` (8 slots a width), `focus-probe --prime` (20 controls), `photo-probe` (no slot; `--check`, `--blank`, `--drop`) and `photo-aspect`: PASS; inline and focus at layout 1 too. `page-check.mjs Backline 1`: no errors. `vite build` passes. The footer below still opens on the placeholder's edge (section 12).
+
+### For the user (section 11)
+
+- **With no enquiry form on the page, *Book now* goes to the calendar**, as Headliner's and this template's other booking buttons do, and is plain text only when the page has neither. The question put to you said plain text.
+- **The tape is drawn whole on a computer screen**, where that frame cuts it at the card's edge; the tablet and phone frames hang it over.
+- **The two reviews the frame does not show are ours**: only Sarah & Tom's is drawn, so Imran K.'s and Priya & Sam's words and their *Awards night* and *Autumn wedding* are samples.
+- **The stamp and the rating are drawn on a computer screen only**, as in the frames, and share their words with layout 1.
+- **The current tile is told apart by its missing fill alone**, as drawn. Khaki on cream is a faint contrast (about 1.6:1); the dashed outline is strong.
+- **A long date line takes two lines on a phone** in Cyrillic or Japanese; the stars keep theirs.
+- **Japanese wraps here at full size**, our call: the headings of the pass's earlier sections shrink it to one line instead (section 10's note). Keep it and give them the same fix, or reverse it.
+- **The quote marks are curly**, the samples' own, where the frame types straight ones.
+- **Found, not touched**: layout 1's reviewer name and role fail their own 40-character check on a phone, in the last commit as well.
+- **Small type, as drawn**: 10 to 13 px labels at 768 and 390.
 
 *(Each session appends: Settled in section N, For the user.)*
 

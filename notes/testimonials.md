@@ -491,3 +491,27 @@ published squares wrap at both ends and are not drawn at one review, as before. 
   `margin: 0`, set at 390 alone), where the cleared `margin-right` falls back to a `<span>`'s 0, so nothing draws differently and nothing
   is logged (`notes/templates.md`, *Headliner ·
   layout 2 · The sweep*).
+
+## Backline · layout 2 (plans/backline/layout-2.md, section 11, 2026-12-22)
+
+`BacklineTestimonials2` / `BL2_TESTIMONIALS`, dispatched from `Testimonials` after Headliner's line with the seam's bundle (`{ n, rail, picked, setCur }`). Frames `208:51607` · `208:50479` ·
+`208:58595` (932.98 / 833 / 903.02 tall; ours 932.94 / 833.14 / 902.92 at the frames' widths). Cream (`O[5]`) under the torn head of the section above (`vm.seamAbove`).
+
+- **The rail is the only control** (user call, 2026-12-22, Headliner's behaviour): a tile shows its review by click, Enter or Space; one review draws no rail. The canvas and the first load rest on
+  `vm.testiRest` (the sample's second). Live, every review lies in one grid cell, so a pick moves nothing on the page.
+- **The current tile is as drawn** (user call, 2026-12-22): bare paper in a dashed olive outline, the others solid khaki; `aria-pressed` says it, and the keyboard's ring is ink (`--hvRing`) outside it.
+  Every tile keeps a 1 px border, so a pick changes no box.
+- **The stamp prints the section's own fields** (user call, 2026-12-22): `ringLead`, `ringTail` and `rating` (`5` prints `5/5`), layout 1's, so they survive a layout switch. At 1440 alone. All three
+  emptied, or no review at all, and it is not drawn.
+- **The quote keeps the frame's size** (user call, 2026-12-22): the card holds the frame's height and grows only if it must; the type shrinks only for one word wider than the card
+  (`vm.quotes[].wordEms`, TT2020 at −3 %). **Han, kana and Hangul are not counted as one word** (`unbrokenRuns`, `data.js`), in the quote and in this heading: a Japanese review has no spaces, and
+  counted as one word it set at 8 px on a phone.
+- **`re:` is markup** beside the review's `when` (a `data-markup` span), and goes with it; the row keeps its height, so the quote does not move. The stars keep their line and a long date line wraps.
+- **The role's frame box is shorter than its line** (10 for 15.6): two negative margins centre the line on it, or the name and role sit 3 to 4 px high.
+- **The tape is drawn whole at 1440**, where the frame's own wrapper clips it at the card's edge; the 768 and 390 frames hang it over, as ours does at every width.
+- **Book now** goes to `vm.bookTo`: the enquiry form, else the calendar, else plain text.
+- **Copy**: `TESTI2_BACKLINE` (`COPY2.testimonials`): the shared words with the heading's full stop, drawn in `BL2_MOSS`, and Midcentury's three reviews, whose `when` is the frame's `Summer wedding`.
+- **Caps** (index 1, `limits.mjs testimonials --themes=8 --designs=1 --upright`, desktop / tablet / mobile): heading **46** (59 / 54 / 46), sub **105** (162 / 107 / 105), eyebrow **60** (161 / 118 / 60),
+  `who` **44** (117 / 75 / 44), `role` **50** (138 / 92 / 50), `when` **37** (139 / 90 / 37), stars **35** (101 / 69 / 36), cta **45** (161 / 96 / 45), `ringLead` 10, `ringTail` 12, `rating` 4 (layout 1's; the probe reads it open, since the art squeezes it, and `4.95/5` clears the inner ring), `quote` the shared **190**
+  (open at 400). `--check` and `--seeds`: 0. Layout 1's `who` and `role` fail `--check` at 390 by themselves, before this section as after it (the plan's *For the user*).
+- **Ledgers**: `INLINE_OFF` `Backline.1.testimonials.ringLead` / `.ringTail` / `.rating` / `.stars`; `INLINE_HEAD` `Backline.1.testimonials.quotes.quote` / `.who` / `.role` / `.when`.
