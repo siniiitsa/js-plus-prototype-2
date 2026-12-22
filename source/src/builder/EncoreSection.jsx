@@ -32234,6 +32234,181 @@ function HeadlinerCalendar2({ s, g }) {
   )
 }
 
+// Backline · layout 2 · the calendar (plans/backline/layout-2.md, section 8; frames 208:51272 in the wrapper 208:51269 · 208:50178 · 208:58323). A pale band
+// (Scheme 9) under a torn head: `book <first name>®` and the tabs, a dashed rule, a typewriter heading with the two labels at the right of its foot, and the
+// dates, each a paper strip turned its own way (-0.4, +0.4, -0.3, +0.3 degrees, repeating). The picked strip is mustard with no shadow; the others are pale with
+// a khaki edge and one. Each: the date in a column of a set width, the weekday over the kind, `From` small over the amount, a round ink arrow.
+// 390 draws one tab, no labels, the short weekday, no `From` and no arrow.
+//
+// User calls, 2026-12-22: **the 1440 band is torn too**, where its frame meets the pricing straight; **Headliner's behaviour** (`HeadlinerCalendar2`): the tabs are
+// links, a click on an open strip picks it and the mustard follows, a second unpicks, the arrow is the Book link (`calBookTo`), named by `slotCta`, and at 390
+// the strip a visitor has tapped gains a small arrow to the form (`g.picked`: their own pick, never the resting cue); **a booked or past strip's words at .52**,
+// as layout 1's (the small labels too, not .52 of their own .8); heights are minimums, and the heading may take one line more than the frame's.
+//
+// The stage is `vm.pad`'s (BL2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, rules and edges 1 px. 900 / 837 / 700
+// are the content's own sums. The frames' picked strip has no edge and so is 2 px shorter than the others; all are one height here (their mean), or a pick would
+// move the list. `hw` is the heading's own text box, not the wider frame round it, so its lines break where the frame's do. A strip turns about its
+// centre, and at 1440 hangs from its higher top corner (`hang`), 3.5 to 4.7 lower, which is where that import stands it.
+// Fields it reads: `eyebrow` (`vm.calKicker`), `tabDates` / `tabPackages` / `tabEnquire`, `heading`, `dateLabel`, `availLabel`, `slots`, `slotCta` (a name, not printed).
+const BL2_CALENDAR = {
+  desktop: {
+    fw: 1440, top: 86.4, foot: 86.4, padX: 44.1, gap: 19.8,
+    kick: [27, 1], tab: [12.6, 1.2], tabGap: 19.8, h2: [54, 1], hw: 556.68, labels: [12, 1.17], labelGap: 12.6,
+    list: 10.8, shadow: [7.2, 19.8], hang: true,
+    strip: {
+      minH: 124.65, padX: 19.8, gap: 25.2, mark: [65, 1], markW: 225, midMin: 160, day: [25, 1.008], dayGap: 5.4, kind: [12, 1.17],
+      lead: [10, 1.188], priceGap: 5.4, amount: [28.8, 1], disc: 45, thin: 16,
+    },
+  },
+  tablet: {
+    fw: 768, top: 75.61, foot: 78, padX: 26, gap: 18.9,
+    kick: [26, 0.992], tab: [12, 1.2], tabGap: 18.9, h2: [52, 0.992], hw: 580, labels: [11, 1.222], labelGap: 12,
+    list: 10.3, shadow: [6.9, 18.9],
+    strip: {
+      minH: 116.5, padX: 18.9, gap: 24.1, mark: [46, 1], markW: 215, midMin: 132, day: [24, 1], dayGap: 6, kind: [11, 1.222],
+      lead: [10, 1.2], priceGap: 6, amount: [27, 1.037], disc: 43, thin: 15,
+    },
+  },
+  mobile: {
+    fw: 390, top: 53.99, foot: 52.9, padX: 22.34, gap: 14.34,
+    kick: [20, 0.977], tab: [10, 1.21], tabGap: 14.34, h2: [39, 1.0026], hw: 345.3, labels: null, labelGap: 0,
+    list: 7.82, shadow: [5.21, 14.34],
+    strip: {
+      minH: 97.275, padX: 14.34, gap: 18.25, tight: 10, mark: [35, 1.01], markW: 126.6, midMin: 44, day: [18, 1.034], dayGap: 5.59, kind: [10, 1.173],
+      lead: null, priceGap: 0, amount: [21, 0.975], disc: 34, thin: 13,
+    },
+  },
+}
+const BL2_STRIP_TURN = [-0.4, 0.4, -0.3, 0.3]
+
+function BacklineCalendar2({ s, g }) {
+  const { cur, setSel, blocked, picked } = g
+  const id = useId().replace(/:/g, '')
+  const dev = hl2Dev(s)
+  const P = BL2_CALENDAR[dev]
+  const R = P.strip
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const mob = dev === 'mobile'
+  const O = s.onScheme
+  const ink = O[7].activeBg    // #23240F
+  const cream = O[5].bg
+  const type = ([size, lh], extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: BL_TRACK, textTransform: 'lowercase', ...extra })
+  const label = ([size, lh], extra) => ({ ...bl2Label(s, size, u), lineHeight: lh, ...extra })
+
+  // The head row: the line over the heading and the tabs, apart, the tabs wrapping under the line when they do not fit. The dot marks this section's own tab.
+  const tabs = mob ? s.calTabs.filter((t) => t.to === 'calendar') : s.calTabs
+  const headRow = (!!s.calKicker || tabs.length > 0) && (
+    <div style={row(u(P.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(P.gap / 2), minHeight: u(P.kick[0] * P.kick[1]) })}>
+      {!!s.calKicker && <p style={type(P.kick, { minWidth: 0, overflowWrap: 'anywhere' })}>{s.calKicker}</p>}
+      {tabs.length > 0 && (
+        <div style={row(u(P.tabGap), { marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end', rowGap: u(P.tabGap / 2), minWidth: 0 })}>
+          {tabs.map((t) => {
+            const href = navHref(s, t.to)
+            const Tag = href ? 'a' : 'span'
+            return (
+              <Tag key={t.to} href={href} className={href ? 'hv-focus' : undefined} style={{
+                ...row('0px'), minWidth: 0, ...label(P.tab), color: ink, textDecoration: 'none', cursor: href ? 'pointer' : undefined,
+              }}>
+                {t.to === 'calendar' && (
+                  <svg aria-hidden viewBox="0 0 8 8" style={{ flex: 'none', display: 'block', overflow: 'visible', width: '0.8em', height: '0.8em', marginRight: '0.3em' }}><circle cx="4" cy="4" r="4" fill="currentColor" /></svg>
+                )}
+                <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{t.label}</span>
+              </Tag>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+
+  // The heading row: the heading, fitted to its widest word (`vm.titleWordEms`), and the two labels hugging the right edge on its foot (not at 390). They keep
+  // to the room beside the heading's box; each `↓` is held to its word by a no-break space.
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={type(P.h2, {
+      flex: '0 1 auto', minWidth: 0, maxWidth: u(P.hw), overflowWrap: 'anywhere', fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    })}>{s.title}</h2>
+  ) : null
+  const labels = !!P.labels && (!!s.calDateLabel || !!s.calAvailLabel) && (
+    <div style={label(P.labels, {
+      flex: 'none', marginLeft: 'auto', maxWidth: `calc(100% - ${u(P.hw)} - ${u(P.labelGap)})`, opacity: 0.8, textAlign: 'right', overflowWrap: 'anywhere',
+    })}>
+      {!!s.calDateLabel && <span>{`${s.calDateLabel}\u00a0↓`}</span>}
+      {!!s.calDateLabel && !!s.calAvailLabel && <span aria-hidden>{' · '}</span>}
+      {!!s.calAvailLabel && <span>{`${s.calAvailLabel}\u00a0↓`}</span>}
+    </div>
+  )
+
+  // The strips. The keyboard picks through a strip's date, weekday and price, one pressable element beside the arrow (never round it: a link inside a button).
+  // At 390 the arrow a pick brings stands on closer gaps, so the weekday keeps its place and the price alone moves.
+  const strip = (i, lit) => {
+    const turn = BL2_STRIP_TURN[i % 4]
+    return {
+      boxSizing: 'border-box', minHeight: u(R.minH), padding: `${u(R.padX / 2)} ${u(R.padX)}`, transform: `rotate(${turn}deg)`, transformOrigin: !P.hang ? undefined : turn < 0 ? '100% 0' : '0 0',
+      ...(lit ? { background: O[4].bg, border: `1px solid ${O[4].bg}` }
+        : { background: s.bg, border: `1px solid ${O[7].bg}`, boxShadow: `0 ${u(P.shadow[0])} ${u(P.shadow[1])} rgba(35, 36, 15, 0.18)` }),
+    }
+  }
+  const slotRow = (sl, i) => {
+    const shut = blocked(sl)
+    const lit = !!cur && sl.iso === cur
+    const pickable = s.live && !!sl.iso && !shut
+    const toggle = () => setSel((v) => (v === sl.iso ? '' : sl.iso))
+    const pick = pickable ? (e) => (e.target.closest?.('a') ? setSel(sl.iso) : toggle()) : undefined
+    const keys = pickable ? {
+      role: 'button', tabIndex: 0, className: 'hv-focus', 'aria-pressed': lit,
+      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } },
+    } : {}
+    const dim = shut ? { opacity: 0.52 } : null
+    const href = shut ? undefined : navHref(s, s.calBookTo)
+    const Disc = href ? 'a' : 'span'
+    const day = mob ? sl.short : sl.day
+    const arrow = !mob || (lit && picked && !!href)
+    const near = mob && arrow ? u(R.tight) : u(R.gap)
+    return (
+      <div key={i} onClick={pick} style={{ ...row(near), ...strip(i, lit), cursor: pick ? 'pointer' : undefined }}>
+        <div {...keys} style={row(near, { flex: '1 1 0', minWidth: 0 })}>
+          <span style={type(R.mark, { flex: 'none', width: u(R.markW), marginRight: near === u(R.gap) ? undefined : u(R.gap - R.tight), whiteSpace: 'nowrap', ...dim })}>{sl.mark}</span>
+          <div style={col(u(R.dayGap), { flex: '1 1 0', minWidth: u(R.midMin), alignItems: 'stretch', ...dim })}>
+            {!!day && <span style={type(R.day, { whiteSpace: 'nowrap' })}>{day}</span>}
+            {!!sl.kind && <span style={label(R.kind, { opacity: shut ? undefined : 0.8 })}>{sl.kind}</span>}
+          </div>
+          {(!!sl.priceParts.amount || (!!R.lead && !!sl.priceParts.lead)) && (
+            <div style={col(u(R.priceGap), { flex: '0 1 auto', minWidth: 0, alignItems: 'flex-end', textAlign: 'right', ...dim })}>
+              {!!R.lead && !!sl.priceParts.lead && <span style={label(R.lead, { opacity: shut ? undefined : 0.75 })}>{sl.priceParts.lead}</span>}
+              {!!sl.priceParts.amount && <span style={type(R.amount)}>{sl.priceParts.amount}</span>}
+            </div>
+          )}
+        </div>
+        {arrow && (
+          <Disc {...(href ? { href, 'aria-label': s.calSlotCta || undefined, className: 'hv-focus' } : { 'aria-hidden': true })} style={{
+            ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(R.disc), height: u(R.disc), borderRadius: 999, background: ink, color: cream, ...dim,
+          }}><BacklineGlyph name="thin" style={{ fontSize: u(R.thin) }} /></Disc>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <div style={{
+      position: 'relative', containerType: 'inline-size', overflow: 'hidden', background: s.bg, color: ink, ...WRAP_LONG,
+      margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}`, ...(s.live && { '--hvRing': ink }),
+    }}>
+      <BacklineGrain src={s.backlineGrain} size={u(192)} tone="pale" />
+      <div style={{ position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...col(u(P.gap), { alignItems: 'stretch' }) }}>
+        {headRow}
+        <svg aria-hidden style={{ flex: 'none', display: 'block', width: '100%', height: 1, opacity: 0.7 }}><line x1="0" y1="0.5" x2="100%" y2="0.5" stroke={ink} strokeDasharray="2 1" /></svg>
+        {(h2 || labels) && <div style={row(u(P.labelGap), { justifyContent: 'space-between', alignItems: 'flex-end' })}>{h2}{labels}</div>}
+        <div style={col(u(P.list), { alignItems: 'stretch' })}>
+          {s.calSlots.length === 0 ? (
+            <div style={{ ...row('0px'), ...strip(0, false) }}><span style={type(R.day, { textTransform: 'none' })}>No dates yet.</span></div>
+          ) : s.calSlots.map(slotRow)}
+        </div>
+      </div>
+      {!!s.seamAbove && <BacklineSeam cat="calendar" dev={dev} ground={s.seamGround} colour={s.seamAbove} below={s.bg} grain={s.backlineGrain} u={u} id={`bl2-cal-seam-${id}`} />}
+    </div>
+  )
+}
+
 function Calendar({ s }) {
   // The month on show, as an offset into `s.calMonths`, and the day the visitor
   // has picked. Both inert on the editor canvas, where the section is a picture
@@ -33008,7 +33183,9 @@ function Calendar({ s }) {
     // Midcentury's (MidcenturyCalendar2, plans/midcentury/layout-2.md, section 8) takes the same arm and the same bundle.
     // Headliner's (HeadlinerCalendar2, plans/headliner/layout-2.md, section 8) too, with one key of its own: `picked`, whether the lit row is the
     // visitor's own pick and not the cue, which is what puts an arrow on it at 390.
+    // Backline's (BacklineCalendar2, plans/backline/layout-2.md, section 8) takes Headliner's bundle.
     if (s.midcentury) return <MidcenturyCalendar2 s={s} g={{ cur, setSel, blocked }} />
+    if (s.backline) return <BacklineCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
     if (s.headliner) return <HeadlinerCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
     if (s.paperback) return <PaperbackCalendar2 s={s} g={{ cur, setSel, blocked }} />
 

@@ -1698,6 +1698,15 @@ The section's own record is `notes/pricing.md`, *Backline · layout 2*. What lat
 - **A turned card's offsets in the file are the turn's**: children that drift left down the card, or a right-hand label a few px lower, are one straight row before the 1° turn.
 - **`BacklinePill2` takes `ring`** for the section's own focus ring.
 
+### Backline · layout 2 · The calendar (section 8, 2026-12-22)
+
+The section's own record is `notes/calendar.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, eight sections of eight; `display`'s gate now names the calendar.
+- **A paper strip**: the seat's own pale, a 1 px khaki edge, `rgba(35, 36, 15, .18)` 7.2 down and 19.8 soft. The picked one is mustard, its edge in its own colour so the box does not change size.
+- **How the import stands a turned box differs by width**: at 1440 its bounding box starts at the wrapper's top, at 768 and 390 it turns about its centre. Compare both ends against the render.
+- **The dashed rule** is an svg line, `strokeDasharray="2 1"` at .7. **`●`** is a drawn disc; `®` and `↓` are in the served faces; `→` is `BacklineGlyph` `thin`.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

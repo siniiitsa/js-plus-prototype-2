@@ -124,7 +124,7 @@ export const BACKLINE_STRIPS = {
 // The strip a ground is torn from. Layout 1's grounds reach a layout-2 seam only where the page mixes layouts; no frame draws those, so they borrow one.
 const GROUND_STRIP = { khaki: 'khaki', dark: 'dark', cream: 'cream', pale: 'pale', olive2: 'olive', olive: 'olive', paper: 'pale', moss: 'olive', mustard: 'cream' }
 // How far along its strip each head starts, [1440, 768, 390], in strip px: head[x] = strip[x / scale + start]. Read off the 31 rasters. The 1440
-// calendar has no torn edge (its node is not there); 0 is a start for a desktop that draws one.
+// calendar's frame has no torn edge (its node is not there); it is torn all the same (user call, section 8), from 0, a start of our own.
 const SEAM_START = {
   bio: [1292, 117, 513], media: [497, 1424, 775], video: [0, 1059, 609], repertoire: [1438, 1190, 938], gallery: [0, 1323, 1269], pricing: [1191, 1207, 1351],
   calendar: [0, 942, 1284], map: [147, 427, 967], form: [942, 1355, 653], testimonials: [793, 1338, 834], footer: [0, 677, 371],

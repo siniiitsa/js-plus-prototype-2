@@ -598,3 +598,23 @@ Midcentury's line with its `g` and one key more, `picked` (below). Frames `208:1
   are both near their caps wraps the kind at rest, and the price too once tapped, inside the row's own height (one unbroken word grows it). **Anton has no Cyrillic**: a heading in it at the cap falls to a
   wider face and takes five lines; the block grows and nothing collides.
 - **Ledger**: `INLINE_OFF` `Headliner.1.calendar.slotCta`. `prompt` is not read at this design.
+
+## Backline · layout 2 (plans/backline/layout-2.md, section 8, 2026-12-22)
+
+`BacklineCalendar2` / `BL2_CALENDAR` (`EncoreSection.jsx`, after `HeadlinerCalendar2`), dispatched from `Calendar`'s `s.v1` branch with Headliner's `g`. Frames `208:51272` (in the
+wrapper `208:51269`) / `208:50178` / `208:58323`: a pale band (`SCHEMES_OF.Backline[1].calendar`, Scheme 9) with the dates as four turned paper strips.
+
+- **It joined by adding `CAL2_BACKLINE` to `COPY2.calendar`**; the line over the heading is `cal2KickerOf`'s, as Headliner's.
+- **The head is torn at all three widths** (user call), where the 1440 frame meets the pricing straight. `vm.seamAbove` colours it, khaki when no neighbour is named and none under a pale one. The desktop's
+  start on its strip (`SEAM_START.calendar[0]`, 0) is our own; its lowest tooth stops about 28 px over the first line.
+- **The stage** is the root (`'calendar'` in `BL2_STAGES`), the frame's own numbers at three widths, rules and edges 1 px. Heights are the content's sums, so fewer dates make a shorter block.
+- **The strips** turn −0.4 / +0.4 / −0.3 / +0.3 degrees and repeat. They turn about their centre; at 1440 they hang from their higher top corner (`hang`), 3.5 to 4.7 px lower, which is where that import stands them.
+  The picked one is mustard with no shadow. **All are one height** (124.65 / 116.5 / 97.275, the mean of the frames' two, whose picked strip has no border), or a pick would move the list.
+- **The heading** keeps to the frame's text box (556.68 / 580 / 345.3), so its lines break where the frame's do, and is fitted to its widest word (`vm.titleWordEms`).
+- **Live** (user call: Headliner's answers): a click picks a strip and the mustard follows, a second unpicks; the tabs are links; the arrow is the Book link. At 390 only the strip the visitor picked (`g.picked`)
+  gains a 34 px arrow to the form. **Booked and past strips dim to .52** (user call, layout 1's value: about 3.2:1; the small labels drop their own .8 and .75 there, or they would go under it), link nowhere and cannot be picked. The template's sample dates move with today, so they are never past.
+- **Keyboard**: 11 stops at 1440 and 768, 5 at 390 (6 after a pick), ringed in ink on pale and on mustard. The canvas keeps none.
+- **Packages is a link to the pricing section** and prints no list here; the strips' prices are the dates' own.
+- **Caps** (`limits.mjs calendar --themes=8 --designs=1 --upright --check --extra-lines=heading,dateLabel,availLabel,slots.price`): heading 55 (57 at 390, on four lines), kind 15, tabs 24. Three are set by what the probe cannot see:
+  the line 23 (alone it holds 34 at 390), the labels 14 and 24 (together at most three lines of words at 768, four of `W`s), the price 18 (two lines at 390). An 18-character price in Japanese grows its strip by 41 px at 390 once tapped, the one copy at a cap that moves the list.
+- **Ledger**: `INLINE_OFF` `Backline.1.calendar.slotCta`. `prompt` is no longer read at this design; `eyebrow` is layout 1's words too, one copy.

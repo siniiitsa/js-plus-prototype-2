@@ -74,7 +74,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 5 | `repertoire` | `208:51010` · 1440 × 954 | `208:49915` · 768 × 859.99 | `208:58089` · 390 × 654 | **Khaki**, torn pale head. `repertoire.`, three chips (`Wedding` solid ink, the others dotted), a search on a dotted underline; a full-bleed dotted table of two columns of five; a pager of seven pills (ink arrows, mustard `1`, the rest dotted). Two columns at 390 too | **done** 2026-12-22 |
 | 6 | `gallery` | `208:51126` · 1440 × 890 | `208:50032` · 768 × 570 | `208:58206` · 390 × 437.99 | **Dark olive**, torn khaki head. The keylined feature photograph, a mustard `Featured reel` tag, a round play; `MTV` (mustard), `“mood swing”`, `View list ✕`, four taped tiles. 390: the one photograph, the heading and `Gallery ✕` | **done** 2026-12-22 |
 | 7 | `pricing` | `208:51171` · 1440 × 803 | `208:50078` · 768 × 860 | `208:58226` · 390 × 847.22 | **Khaki**, torn dark head. `Nº — Pricing`, `personalised plans & pricing.` with a **hand-drawn ring round the last word** (none at 390), the quote, stars, `32 reviews · 4.9`, a dotted `Per event` and an olive `Custom brief`. **One turned cream rate card** with a dotted edge: `Rate card 02`, `All-day · 8 — 12 hrs`, `the wedding set`, the blurb, `£1,200 /event`, a dotted rule, four `[x]` features, an ink button, a ring stamp | **done** 2026-12-22 |
-| 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390.** `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | to do |
+| 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390** (torn at 1440 too, user call). `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | done 2026-12-22 |
 | 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | to do |
 | 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | to do |
 | 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | to do |
@@ -268,7 +268,7 @@ off the node, never off the token**.
 - **Fit against the exports**: the contour within 0.4 px at 1440 on the three heads compared, with a residual of about .7 px rms. Against the rasters every narrow head but one is within .25 px; the 768 bio is 1 px high.
 - **Grain**: khaki .066, dark .111, pale .08, cream .09, and `olive2` .091, since layout 2's olive band is quieter than layout 1's (.175). Use `tone="olive2"` on the bio and the form.
 - **Neighbours**: `BL2_TEAR` is the frame's own neighbour, for a caller that names none. All 1,584 combinations of section, width, neighbour and layout give a colour with its kind, or no seam.
-- The calendar's row is the narrow frames' khaki; at 1440 its frame has no tear, so **section 8 decides the desktop**.
+- The calendar's row is the narrow frames' khaki; at 1440 its frame has no tear, so section 8 decides the desktop (settled there: torn too).
 
 **The gate**: `BL2_STAGES` (empty; a section joins it for `vm.pad = '0px <surplus>'`), and `displayNarrow` at design 1.
 
@@ -515,6 +515,35 @@ The focus probe's own ledger gained a row for the three stamp fields, which shar
 - **The bolt is drawn flat**; the frame's is the system's colour emoji.
 - **At 768 the ring takes in the full stop**, which the frame's crosses.
 - **Low contrast, as drawn**: the olive `Nº — Pricing` is 3.44:1 on the khaki and the mustard stamp 1.74:1 on the card. The type is small too: 9 to 11 px on the card at 768 and 390.
+
+### Settled in section 8 — the calendar
+
+Section 8, 2026-12-22, on `backline-layout-2` over `643e4de` (section 7, committed). Four calls, all taken as recommended: **the 1440 band is torn too**, in the colour of the section above; **Headliner's behaviour** (a click picks, a second
+unpicks, the arrow opens the form, and a phone's picked strip gains one); **booked and past dates at 52 %**, layout 1's value; **heights as minimums**, with one more heading line than the frame's. Record: `notes/calendar.md`, *Backline · layout 2*, and
+`notes/templates.md`, *Backline · layout 2 · The calendar*.
+
+**Readings.** (1) **The wide typewriter face**, eight sections of eight (frame top 151 / 111 at 768 / 390, wide 150 / 111, narrow 147 / 108). (2) The 1440 import hangs each turned strip from its higher top corner; the narrow two turn about the centre.
+(3) The picked strip is 2 px shorter in the file, having no border; ours are one height, so a pick moves nothing.
+
+**Measured.** Roots 737 on the canvas (899.3 at 1440) / 837.1 / 700.2, against 900 / 837 / 700. Ink against the exports: strips, prices and discs within 3 px, the heading within 2, the tabs within 4 (7 at 1440, where the file sets two of the three a fraction larger; their dot is drawn, where the file types `●`).
+
+**Verify.** Two-server digest against `643e4de`, ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's calendar at `arch` 1**. The cap diff (caps, columns, seeds, `fieldShown`, ledgers, hints): Backline's calendar alone, at design 1 but for two reworded hints, which its other layouts' rows carry too.
+0, 1, 2, 4 and 8 dates, booked, past, no date, no kind, no price, copy at every cap, `W`s, Cyrillic, Japanese, all emptied, a one-line heading, at three widths, canvas and live: no text past its strip or over another. Live at three widths: a strip by click, Enter and Space;
+the arrow and the tabs reach `#form` and `#pricing`; a booked or past strip takes no pick and has no link; each stop ringed; the canvas keeps no tab stop. The seam under khaki, dark olive, olive, paper, moss and mustard neighbours, none on pale, khaki when none is named.
+`reach.mjs` agrees with every `in` row and `IDENTITY_READS`; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe` (19 slots a width), `photo-probe` (no photograph; `--check`, `--blank`, `--drop`), `focus-probe --prime` (21 controls) and `photo-aspect`: all PASS; layout 1's calendar
+passes the inline and focus probes too, its *Booking* field being shared. The published tab at 1920, 1440, 768 and 390: no sideways scroll, no page error, no gap at either seam. `page-check.mjs Backline 1`: no errors. `vite build` passes. The map below still meets it straight, until section 9 tears it.
+
+### For the user (section 8)
+
+- **The Packages tab only jumps to the pricing section**; no price list shows here. The four strips carry their own prices, so a new £1,200 in pricing does not change them.
+- **There is no email link in this section**: an arrow opens the enquiry form, and it does not carry the picked date across.
+- **What you type in `Booking` is shared with layout 1**, where it stands beside the section number. The panel's hint now says so at both layouts.
+- **On a phone the arrow appears only on the date a visitor taps**, and the price moves left to make room. A price range takes two lines on a phone, tapped or not.
+- **A price is cut past 18 characters** (`£2,000 – £3,500` fits), a date's kind past 15, the heading past 55.
+- **Cyrillic and Japanese fall to another typeface**, wider than the typewriter one; a long heading takes one more line on the wide screens and nothing collides.
+- **The tear at 1440 is ours, not the frame's**, so there is no drawing to compare its outline with.
+- **The two small labels wrap at 768 once either is longer than the sample words**, to three lines at their caps: only 124 px stands beside the heading there.
+- **Small type, as drawn**: 10 to 12 px labels, and `From` at 75 % ink.
 
 *(Each session appends: Settled in section N, For the user.)*
 
