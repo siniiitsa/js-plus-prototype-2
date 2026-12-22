@@ -85,7 +85,7 @@ on white (`PAPER2_FORM_PH`; user call, 2026-12-16, `plans/paperback/layout-2.md`
 (`MC2_FORM_PH`; user call, 2026-12-18, `plans/midcentury/layout-2.md` section 10); its layout-2 repertoire search stays at .45 (user call). Headliner's layout-2 form sets `--ph: 0.66` on its boxes and canvas spans, the frame's `#5A5348` on the cream box
 (`HL2_FORM_PH`; user call, 2026-12-21, `plans/headliner/layout-2.md` section 10); its layout-2 repertoire search stays at .45 (user call, section 5). Every
 other placeholder is a hint at .45, so a box joins by a call, not by the rule alone: **Headliner's layout-1 repertoire search and form boxes
-draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms. **So do Midcentury's layout-1 repertoire search and form boxes** (user calls, 2026-12-13 and 12-14; each frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
+draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms, and so does its layout-2 repertoire search (user call, 2026-12-22). **So do Midcentury's layout-1 repertoire search and form boxes** (user calls, 2026-12-13 and 12-14; each frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
 
 Every section is projected through **`sectionVm()`** into a flat, fully-resolved view-model
 before rendering, so `EncoreSection` does zero colour maths. `sectionVm` takes `themeIdx` as an
@@ -122,7 +122,7 @@ as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's 
 repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
 section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
 **Backline's layout 2 is the fourth** (its session 0, 2026-12-22, `plans/backline/layout-2.md`): every section but the header opens under a torn edge in `vm.seamAbove`,
-and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. Only the header (section 1, no seam), the bio (section 2), the media (section 3) and the video (section 4) are fitted yet, 2026-12-22. **The narrow media tells its neighbour from the olive its head stands on**, not from its dark seat, and tears a second time inside (`notes/media.md`).
+and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. Only the header (section 1, no seam), the bio (section 2), the media (section 3), the video (section 4) and the repertoire (section 5) are fitted yet, 2026-12-22. **The narrow media tells its neighbour from the olive its head stands on**, not from its dark seat, and tears a second time inside (`notes/media.md`).
 The gallery reads it twice (section 6): **`vm.blobAbove`** is true where the section above is the layout-2 repertoire (or no caller
 names it), and only then does the gallery's wedge carry the foot of the repertoire's blob.
 
@@ -809,7 +809,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   and the sweep's published walk is the plan's *The sweep — the record*. Setup card 2 is a fitted page; the calls the pass made on its own are the
   plan's *Open calls*.
 - **Backline is the ninth template and the fourth own-tree one: eleven blocks, none widening a Lime block**
-  (`plans/backline/layout-1.md`, `notes/templates.md` *Backline*; 2026-11-24 to 11-25; **only layout 1 is designed**, and layout 2's own pass is under way (`plans/backline/layout-2.md`; session 0, the foundation, section 1, the header (`BacklineHero2`), section 2, the bio (`BacklineBio2`), section 3, the media (`BacklineMedia2`), and section 4, the video (`BacklineVideo2`), 2026-12-22) —
+  (`plans/backline/layout-1.md`, `notes/templates.md` *Backline*; 2026-11-24 to 11-25; **only layout 1 is designed**, and layout 2's own pass is under way (`plans/backline/layout-2.md`; session 0, the foundation, section 1, the header (`BacklineHero2`), section 2, the bio (`BacklineBio2`), section 3, the media (`BacklineMedia2`), section 4, the video (`BacklineVideo2`), and section 5, the repertoire (`BacklineRepertoire2`), 2026-12-22) —
   layouts 2–4 and the four header cards 2–4 are Lime's / Pop's trees in Backline's tokens, the placeholders, which render and
   publish; the frames are *JustPay — Batch 2*, "Backline Evolved — Claude Design", the same HTML-to-Figma file, and **they bind
   no variables or modes**: each section's only fill is a grain raster, so every colour is sampled from a render). `sectionVm`
@@ -851,7 +851,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `Courier Prime` and `monospace`; **monospaced at 0.547 em**, so a head's fit is arithmetic, `ttEms`, and it has no arrow,
   star, cross or bullet: those are SVG; **written twice, each face with one set of vertical metrics in both tables**
   (`scripts/tt2020-metrics.mjs`, JP-177), because the font's two sets disagree between operating systems: `TT2020 Base` for desktop and
-  `TT2020 Base Narrow` (`THEMES[8].displayNarrow`) for layouts 1 and 2 (**not layout 2's header, bio, media or video**, whose narrow frames measure as the 1440 one) and the footer at 768 and 390, whose frames set every typewriter line
+  `TT2020 Base Narrow` (`THEMES[8].displayNarrow`) for layouts 1 and 2 (**not layout 2's header, bio, media, video or repertoire**, whose narrow frames measure as the 1440 one) and the footer at 768 and 390, whose frames set every typewriter line
   0.0635em above its box. Never write that raise as an offset; `notes/templates.md`, *Backline*), labels **`Archivo Backline`** (a CSS alias pinning Archivo at width 75, weight 700), UI
   Archivo, body Inter. **It carries `schemes`** (`THEMES[8]`: Scheme 1 paper `#EAECD7` as its palette, Schemes 2–5 beside it:
   dark olive `#4C4E29`, moss `#A7A03B`, mustard `#D2BD21` and the paper card `#F5F6E8`, and layout 2's 6, 7 and 9: dark `#363719`, khaki `#C7C59F`, pale `#EDEFDA`), `SCHEMES_OF.Backline` rows 0, 2 and 3 identical (row 1 is layout 2's own seats):
@@ -1125,7 +1125,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   tabs, rows and arrows, its map's venue rows and zoom discs, its form's submit, its review tiles and its footer's links (2026-12-18 to 12-21, each section's own decision
   unless its *For the user* list says asked: the plan's *Open calls*; the sweep's published keyboard walk, 65 tab stops at 1440 and 1920, 70 with a playable video, 57 at 768
   (62) and 47 at 390 (51), each ringed; the bar's links, Book now and the hero's *Enquire about a date* take the browser's default ring). Its media fan and list take no keyboard.
-  **And Backline's layout 2, so far**: its video player and rows (section 4, 2026-12-22).
+  **And Backline's layout 2, so far**: its video player and rows, and its repertoire's chips and pager (sections 4 and 5, 2026-12-22).
 
 ## Per-section notes — read before touching the section
 

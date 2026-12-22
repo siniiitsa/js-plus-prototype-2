@@ -71,7 +71,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 2 | `bio` | `208:50679` · 1440 × 956 | `208:49588` · 768 × 1229 | `208:57809` · 390 × 918 | **Olive**, torn khaki head. A turned, taped photograph; `03 ┈┈ Three kinds of night` (mustard); `one dj, three rooms.` with a mustard dot; **three pale ticket strips**, each stepped further in and turned its own way, with a dashed stub reading `No. 001` … `003` upright. A mustard ring stamp top right (`Five stars ★ Hosts agree ★`, `5/5`), over the head at 768; none at 390. Narrow: the photograph on top | **done** 2026-12-22 |
 | 3 | `media` | `208:50751` · 1440 × 891.67 | `208:49662` (head) · 163.3 · `208:49668` · 752.73 · `208:49733` · 897.01 | `208:57856` (head) · 156.63 · `208:57862` · 576.4 · `208:57926` · 700.02 | **Dark olive** at 1440, torn olive head. `Nº — Top tracks`, `five worth your ear.` (moss at 1440, cream with a moss stop narrow), a ring stamp **at all three widths**, a **fan of three polaroids** (outer two turned), a round mustard play, a **pale player strip** (`● Featured`, the track, a bar with a tick, `1:38 / 4:55`; **no progress line at 390**). Right: `Nº — ● Popular`, `top tracks.`, `5 featured / 5 max`, five dotted-ruled rows, `01` and its play mustard, the rest dimmed. **Narrow: the head and fan stand on the bio's olive with no tear; the list is dark olive under one** | **done** 2026-12-22 |
 | 4 | `video` | `208:50909` · 1440 × 902 | `208:49812` · 768 × 1037.04 | `208:58006` · 390 × 1108 | **Pale**, torn dark head. The player in a white keyline with a shadow, a round mustard play, a dashed track; a small turned avatar, `late lights — music video`, the byline, ink `Follow →`. Right: `top music video`, `View all ›`, four keylined thumbnails with a mustard `03:50`. 768: rows 2 × 2. 390: three rows, no `Follow`, a portrait player | **done** 2026-12-22 |
-| 5 | `repertoire` | `208:51010` · 1440 × 954 | `208:49915` · 768 × 859.99 | `208:58089` · 390 × 654 | **Khaki**, torn pale head. `repertoire.`, three chips (`Wedding` solid ink, the others dotted), a search on a dotted underline; a full-bleed dotted table of two columns of five; a pager of seven pills (ink arrows, mustard `1`, the rest dotted). Two columns at 390 too | to do |
+| 5 | `repertoire` | `208:51010` · 1440 × 954 | `208:49915` · 768 × 859.99 | `208:58089` · 390 × 654 | **Khaki**, torn pale head. `repertoire.`, three chips (`Wedding` solid ink, the others dotted), a search on a dotted underline; a full-bleed dotted table of two columns of five; a pager of seven pills (ink arrows, mustard `1`, the rest dotted). Two columns at 390 too | **done** 2026-12-22 |
 | 6 | `gallery` | `208:51126` · 1440 × 890 | `208:50032` · 768 × 570 | `208:58206` · 390 × 437.99 | **Dark olive**, torn khaki head. The keylined feature photograph, a mustard `Featured reel` tag, a round play; `MTV` (mustard), `“mood swing”`, `View list ✕`, four taped tiles. 390: the one photograph, the heading and `Gallery ✕` | to do |
 | 7 | `pricing` | `208:51171` · 1440 × 803 | `208:50078` · 768 × 860 | `208:58226` · 390 × 847.22 | **Khaki**, torn dark head. `Nº — Pricing`, `personalised plans & pricing.` with a **hand-drawn ring round the last word** (none at 390), the quote, stars, `32 reviews · 4.9`, a dotted `Per event` and an olive `Custom brief`. **One turned cream rate card** with a dotted edge: `Rate card 02`, `All-day · 8 — 12 hrs`, `the wedding set`, the blurb, `£1,200 /event`, a dotted rule, four `[x]` features, an ink button, a ring stamp | to do |
 | 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390.** `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | to do |
@@ -433,6 +433,33 @@ one the section is dropped and the media meets the khaki repertoire straight, un
 - **On a layout-1 page the section after the video tears in olive**, not in the video's pale: layout 1's tears are fixed colours. It was so before this session.
 - **The sample `03:50`, `22.7K followers · 8.1K views` and the rest are sample copy**: pasting a link clears that row's description, views line and length.
 - **The smallest type is small at 1440**, as drawn: the length badge is 11 px and the views line 12, about 9 and 10 on the canvas.
+
+### Settled in section 5 — the repertoire
+
+Section 5, 2026-12-22, on `backline-layout-2` over `d4985b0` (section 4, committed). Four calls, all taken as recommended: **heights as minimums**; **the hint at the site-wide .45**; **`All` first and lit, with real pages** (`← 1 2 →` on the
+sample's twelve songs, at the frame's pill size, from the left); **long titles whole, on two lines**. Record: `notes/repertoire.md`, *Backline · layout 2*, and `notes/templates.md`, *Backline · layout 2 · The repertoire*.
+
+**Readings.** (1) **The wide typewriter face**, five sections of five. (2) The heading's full stop is `#2F3016` on a `#23240F` word: drawn as one run. (3) The table bleeds past the text column by 40 / 33.74 / 28, so it is not quite full-bleed at 1440 (9 px a side) and
+runs off the page narrow. (4) The one 12 px chip at 768 and the cut titles are the import's.
+
+**Measured.** Roots 954.1 / 859.9 / 653.9, the frames'. Ink against the exports: within 1.6 px on the heading, rows, hint, rules and pager at three widths; the torn edge within 1 px at eleven points a width.
+
+**Verify.** Two-server digest against `d4985b0`, ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's repertoire at `arch` 1**. The cap diff (caps, columns, seeds, `fieldShown`, ledgers): Backline's repertoire at design 1 alone.
+0, 1, 4, 7, 11, 12 and 60 songs, copy at every cap, `W`s, Cyrillic, Japanese, twelve long tags, no heading, titles or artists alone, at three widths, canvas and live: no text past its box, no sideways scroll. Live at three widths with 60 songs: the root's height and
+the arrows' seats are the same on all six pages; a chip, a search inside it and no result; nine tab stops, each ringed in ink; Enter and Space work, and the focus stays on the arrow. The seam under pale, dark-olive, olive, cream, moss, paper and mustard neighbours, none on khaki, pale when none is named.
+`reach.mjs` agrees with every `in` row; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe`, `photo-probe` (`--check`, `--blank`, `--drop`) and `focus-probe --prime`: all PASS. The published tab at 1920, 1440, 768 and 390, with a playable video and without: no sideways scroll, no page error, a pale
+tear or a dark one. `page-check.mjs Backline 1`: no errors. `vite build` passes. The gallery below still meets it straight, until section 6 tears it.
+
+### For the user (section 5)
+
+- **The search hint is faint** on the khaki, 2.41:1 at the site-wide .45, your call; `--ph: 0.8` would give the frame's 5.64:1.
+- **The current page's mustard is close to the khaki in lightness** (1.07:1), as drawn; its ink outline and number carry it.
+- **Small targets on a phone**, as drawn: the chips are 27 px tall and the page pills 32.
+- **With two pages the pager is four pills from the left**, not the frame's full row of seven; five page labels fill it.
+- **Past 1440 the table's rules stop at the page column** while the khaki runs on to the window's edges.
+- **A long title is cut sooner on other layouts** (30 characters here, 18 at layout 1 and 17 at 3 and 4); the copy is kept.
+- **Only a song's first three tags count at this layout** (it was four; three at Backline's other layouts already): a fourth makes no chip, and that song does not come up under it. The stored tags are kept, and the row still shows every tag
+  the songs use between them, wrapping when it must.
 
 *(Each session appends: Settled in section N, For the user.)*
 

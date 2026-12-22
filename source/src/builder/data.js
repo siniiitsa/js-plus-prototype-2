@@ -3725,6 +3725,9 @@ export const REPERTOIRE2_MIDCENTURY = { heading: 'Repertoire' }
 // Headliner's layout-2 repertoire (plans/headliner/layout-2.md, section 5; 208:11798 · 208:19177 · 208:24131): the same one word. Its list
 // holds the same twelve (`songSeed`: its frames print the ten in the same order, over the same three tags).
 export const REPERTOIRE2_HEADLINER = { heading: 'Repertoire' }
+// Backline's layout-2 repertoire (plans/backline/layout-2.md, section 5; 208:51010 · 208:49915 · 208:58089): the same word with the full stop its
+// frames type, over the same twelve songs and three tags.
+export const REPERTOIRE2_BACKLINE = { heading: 'Repertoire.' }
 // …and its three cards (section call 2: a Paperback-only repeater, `kinds`), in the { title, sub } shape StepsField edits: the frame's three,
 // uncased. An absent key means these, an emptied array no cards (the `songs` rule); the numbers and the colours follow the order.
 export const KINDS_PAPERBACK = [
@@ -4069,7 +4072,7 @@ const COPY2 = {
   bio: { Paperback: BIO2_PAPERBACK, Midcentury: BIO2_MIDCENTURY, Headliner: BIO2_HEADLINER, Backline: BIO2_BACKLINE },
   media: { Paperback: MEDIA2_PAPERBACK, Midcentury: MEDIA2_MIDCENTURY, Headliner: MEDIA2_HEADLINER, Backline: MEDIA2_BACKLINE },
   video: { Paperback: VIDEO2_PAPERBACK, Midcentury: VIDEO2_MIDCENTURY, Headliner: VIDEO2_HEADLINER, Backline: VIDEO2_BACKLINE },
-  repertoire: { Paperback: REP2_PAPERBACK, Midcentury: REPERTOIRE2_MIDCENTURY, Headliner: REPERTOIRE2_HEADLINER },
+  repertoire: { Paperback: REP2_PAPERBACK, Midcentury: REPERTOIRE2_MIDCENTURY, Headliner: REPERTOIRE2_HEADLINER, Backline: REPERTOIRE2_BACKLINE },
   gallery: { Paperback: GALLERY2_PAPERBACK, Midcentury: GALLERY2_MIDCENTURY, Headliner: GALLERY2_HEADLINER },
   pricing: { Paperback: PRICING2_PAPERBACK, Midcentury: PRICING2_MIDCENTURY, Headliner: PRICING2_HEADLINER },
   calendar: { Paperback: CAL2_PAPERBACK, Midcentury: CAL2_MIDCENTURY, Headliner: CAL2_HEADLINER },
@@ -6432,8 +6435,9 @@ export const FIELDS = {
         // Layouts 3-4 are Grunge's, written out.
         Headliner: [8, 42, 25, 20],
         // Backline layout 1 measured 2026-11-24 (limits.mjs repertoire --themes=8 --designs=0): 15 at 1440, 19 at 768, 13 at 390 (the count wraps and the
-        // word fit shrinks it; the seed `240 songs.` is 10). Layouts 2-4 are Pop's until their passes.
-        Backline: [13, 25, 17, 10],
+        // word fit shrinks it; the seed `240 songs.` is 10). Layout 2 (plans/backline/layout-2.md, section 5, --extra-lines=heading: it wraps between words):
+        // 39, two lines at 390 (105 at 1440, 64 at 768). Layouts 3-4 are Pop's until their passes.
+        Backline: [13, 39, 17, 10],
         // Midcentury layout 1 measured 2026-12-13 (limits.mjs repertoire --themes=9 --designs=0): 12 at 1440, 15 at 768, 10 at 390 (the count beside
         // the diamonds, fitted to its widest word). Layout 2 (its section 5, --extra-lines=heading: the frame's `Repertoire` is one line, and a longer
         // heading may take a second): 31, 390 binding (61 at 768, 101 at 1440; 18 on one line). Layouts 3-4 are what `specAt` resolved before
@@ -6469,8 +6473,9 @@ export const FIELDS = {
           // by the user's call): 33, 390 binding (139 at 1440, 79 at 768; one line holds 19 at 390). Layouts 3-4 are Grunge's, written out.
           Headliner: [17, 33, 23, 26],
           // Backline layout 1 (--extra-lines=songs.title, the frame wraps a phrase to two lines): 60 at 1440, 18 at 768 (a third line), 20 at 390;
-          // the seed's 17 fits. Layouts 2-4 are Pop's 17 written out.
-          Backline: [18, 17, 17, 17],
+          // the seed's 17 fits. Layout 2 (plans/backline/layout-2.md, section 5, --extra-lines=songs.title: a long title wraps to a second line by the
+          // user's call): 30, 390 binding (112 at 1440, 62 at 768). Layouts 3-4 are Pop's 17 written out.
+          Backline: [18, 30, 17, 17],
           // Midcentury layout 1 (section 5, --extra-lines=songs.title: a phrase wraps beside the artist's tag): 61 / 17 / 19, an eighteenth
           // character takes a third line at 768. Layout 2 (its section 5, --extra-lines=songs.title: a long title wraps to a second line
           // by the user's call, and the seed's 17 does at 390): 23, 390 binding (104 at 1440, 60 at 768). Layouts 3-4 Headliner's, written out.
@@ -6485,14 +6490,15 @@ export const FIELDS = {
           // Headliner layout 1: 29 at 768 (78 at 1440, 32 at 390); an artist past what stands beside its title drops under it (JP-136).
           // Layout 2 (its section 5): 26, one line under the title at 390 (110 at 1440, 63 at 768).
           Headliner: [29, 26, null, 42],
-          // Backline layout 1: 20 at 768 (the artist's room stops at 62 % of the row, then it ellipsises; 22 at 390, 46 at 1440). Layouts 2-4 are Pop's.
-          Backline: [20, 25, null, 19],
+          // Backline layout 1: 20 at 768 (the artist's room stops at 62 % of the row, then it ellipsises; 22 at 390, 46 at 1440). Layout 2 (its
+          // section 5): 22, one line under the title at 390 (88 at 1440, 51 at 768). Layouts 3-4 are Pop's.
+          Backline: [20, 22, null, 19],
           // Midcentury layout 1 (section 5): the tag stops at 60 % of the row, then ellipsises; 22 at 768 and 390 (47 at 1440). Layout 2 (its
           // section 5): 20, one line under the title at 390 (78 at 1440, 45 at 768); the seed's longest is 18. Layouts 3-4 Headliner's, written out.
           Midcentury: [22, 20, null, 42] },
         length: { Retro: [null, null, 23], Lime: [null, null, 17], Grunge: [null, null, 22], Editorial: [null, null, 17],
           Pop: [null, null, 14], Paperback: [null, null, 10], Headliner: [null, null, 22], Midcentury: [null, null, 22] },
-        tags: { list: ',', chars: 18, count: { Editorial: [3, 4, 3, 3], Lattice: [3, 4, 3, 3], Backline: [3, 4, 3, 3], '*': [4, 4, 3, 3] } },
+        tags: { list: ',', chars: 18, count: { Editorial: [3, 4, 3, 3], Lattice: [3, 4, 3, 3], Backline: [3, 3, 3, 3], '*': [4, 4, 3, 3] } },
       },
       hint: 'Tags become the filter chips above the list. Layout 4 draws no chips: it indexes the whole list A–Z instead. '
           + 'Layout 3 groups the songs into one set per tag and shows each song’s length in place of its artist; '
@@ -7813,6 +7819,7 @@ export const INLINE_OFF = {
   'Paperback.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Midcentury.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Headliner.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
+  'Backline.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Paperback.2.repertoire.songs.artist': 'not drawn: layout 3 prints a song’s length in the seat the artist holds elsewhere',
   'Paperback.3.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Pop.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
