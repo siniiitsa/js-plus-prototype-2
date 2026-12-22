@@ -1743,6 +1743,14 @@ The section's own record is `notes/footer.md`, *Backline · layout 2 · Statemen
 - **Three ring stamps**: the bio's of layout 1 (`BacklineStamp`), the review stamp (`BacklineScoreRings`) and the footer's (`BacklineNameStamp`), whose numbers are per width.
 - **A 4x export (`download_assets`, `defaultScale: 4`) unwrapped to polar coordinates** gives a ring's letter angles and radii to a quarter of a degree; `get_screenshot` does not go past 1x.
 
+### Backline · layout 2 · The proofs (session 13, 2026-12-23)
+
+The whole page passed with no fault and no source edit; the record and the per-section `limits.mjs` flags are in `plans/backline/layout-2.md`, *Settled in session 13*.
+
+- **Counts**: `inline-probe` 189 slots at 1440 and 768 (4 paged, 98 off, no dead click); `focus-probe --prime` 313 controls at 1440, 768 and 390; `photo-probe` 15 slots at 1440 and 13 at 768, `--blank` and `--drop` too; `photo-aspect` at three widths; `limits.mjs` `--check` and `--seeds` 0.
+- **Layout 1 again**: 187 slots, 293 controls, 16 photo slots. Its testimonials' `--check` needs `--upright --extra-lines=testimonials.quotes.who,testimonials.quotes.role,quotes.who,quotes.role`, or the reviewer's name and role read as failing at 390.
+- **`pricing.tiers.price`'s numeral cap is Pop's 7**, the one fallback a fitted Backline layout draws; at layout 2 it binds (8 measured).
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

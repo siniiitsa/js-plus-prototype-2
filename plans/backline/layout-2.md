@@ -79,7 +79,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | done 2026-12-22 |
 | 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | done 2026-12-22 |
 | 12 | `footer` | `208:51680` · 1440 × 517 | `208:50525` · 768 × 781.04 | `208:58639` · 390 × 699.65 | **Dark olive**, torn cream head. `kai mercer` and a rule, a ring stamp (`Manchester ★ DJ · Selector ★`, `est. 21`), the statement, a vertical dotted rule, eight links in two columns, a mustard `Book now →`, a dotted rule, the small print. Narrow: stacked | done 2026-12-22 |
-| 13 | — | | | | **The proofs**, whole page | to do |
+| 13 | — | | | | **The proofs**, whole page | done 2026-12-23 |
 | — | — | | | | **The sweep** | to do |
 
 ## What is different about this pass
@@ -636,7 +636,7 @@ The seam under the form, the bio, the pale video, the media and the header, and 
 - **A long date line takes two lines on a phone** in Cyrillic or Japanese; the stars keep theirs.
 - **Japanese wraps here at full size**, our call: the headings of the pass's earlier sections shrink it to one line instead (section 10's note). Keep it and give them the same fix, or reverse it.
 - **The quote marks are curly**, the samples' own, where the frame types straight ones.
-- **Found, not touched**: layout 1's reviewer name and role fail their own 40-character check on a phone, in the last commit as well.
+- **Found, not touched**: layout 1's reviewer name and role fail their own 40-character check on a phone, in the last commit as well. *(Session 13: not a fault, the check needs its `--extra-lines` flags.)*
 - **Small type, as drawn**: 10 to 13 px labels at 768 and 390.
 
 ### Settled in section 12 — the footer
@@ -667,11 +667,97 @@ With no form *Book now* goes to the calendar; with no form, calendar or pricing 
 - **Japanese wraps in the statement and the name**, as in section 11.
 - **Small type, as drawn**: 8 px small print and 6 / 5 px stamp lettering on a phone.
 
-*(Each session appends: Settled in section N, For the user.)*
+### Settled in session 13 — the proofs
+
+2026-12-23, on `backline-layout-2` at `262432b` (section 12, committed), `origin/main` fetched first and an ancestor. The whole page on setup card 2 at theme 8, on a Vite server of the session's own. **No fault was found and no source file was edited**, so no digest was needed.
+Photo-probe ran alone, one run at a time; the others ran side by side.
+
+| Probe | 1440 | 768 | 390 |
+|---|---|---|---|
+| `inline-probe --check` | 189 slots hit, 0 failing, 0 dead clicks, 4 paged, 98 off | the same | — |
+| `focus-probe --prime --check` | 313 controls, 0 failing (12 shared-line) | 313, 0 (7) | 313, 0 (6) |
+| `photo-probe` `--check`, `--blank`, `--drop` | 15 slots, 20 clicks, 0 failing; `--blank` appends 5 | 13 slots, 19 clicks, 0; 5 | — |
+| `photo-aspect --check` | 9 slots, PASS | 7, PASS | 7, PASS |
+
+- **By section**, inline slots: header 10, bio 8, media 12, video 22, repertoire 21, gallery 4, pricing 21, calendar 19, map 38, form 15, testimonials 8, footer 11, each its section's own count. Focus controls: 11, 11, 25, 29, 46, 5, 47, 21, 53, 23, 20, 22. The shared lines are the stamps' fields, which share one disc.
+  The *unhit under an overlay* nodes (6 and 4) fail nothing. The photo slots off are four, through `PHOTO_HEAD`: the fan's two resting tracks and the gallery's photos six and seven; the form's two polaroids are 1440's alone.
+- **`limits.mjs <cat> --themes=8 --designs=1`, the flags**, the same for the measurement and `--check`:
+
+  | Section | Flags |
+  |---|---|
+  | header | `--upright --extra-lines=availability,location,faceTitle,heroCta,openStamp` |
+  | bio | `--upright --extra-lines=heading,kinds.sub` |
+  | media, video, gallery, form, testimonials | `--upright` |
+  | repertoire | `--extra-lines=heading,songs.title` |
+  | pricing | `--upright --extra-lines=tiers.price` |
+  | calendar | `--upright --extra-lines=heading,dateLabel,availLabel,slots.price` |
+  | map | `--extra-lines=gigs.venue,travelTime,fee` |
+  | footer | none |
+
+  `--check`: 0 failing in all twelve. `--seeds`: 0 over. The measurement (199 rows): 76 equal their cap, 56 caps stand below it, 67 are unseen at this layout, **none stands above it**.
+- **Layout 1's reviewer name and role are not a fault** (section 11's note). They hold 40 characters on two lines at 390 since JP-188, so their `--check` wants `--upright --extra-lines=testimonials.quotes.who,testimonials.quotes.role,quotes.who,quotes.role` (`qa-fixes.md`): 2 failing without it, 0 with it.
+- **`reach.mjs 8`** (12,384 renders) agrees with every `in` row and `IDENTITY_READS`, but for rows whose probe cannot see them: `bio.badgeMode=static` (the stamp has no ring to stop), the column probes against a whole-field row (`map.gigs.soldOut` / `.year`, `pricing.tiers.length`, `repertoire.songs.length`, `video.videos.*`), and the `tiers` probe, which has no field.
+  `bio.refNo` has two `FIELDS` rows, Paperback's and Backline's; the second agrees. Checked by hand at layout 2: a second gig's year moves its weekday, `pricing.unit` (no probe) is drawn at three widths, `form.photo` and `photo2` at 1440 alone, and a sold-out gig draws nothing, where the panel offers no tick (`sellsOut`).
+- **The `specAt` fallback**: 7 specs still reach Pop's row: `header.badgeText`, `pricing.tiers.price`'s numeral, `repertoire.songs.length`, `repertoire.sets.mood`, `form.sub` and the footer's and form's seal. Nine more name no row and resolve to no cap (`media.cta`, `repertoire.countNote` / `.mostLabel`, `gallery.openCaption`, the footer's `regionLabel` and `region` with its count, the calendar's and pricing's seal).
+  **Layouts 1 and 2 draw one of the seven, the price's numeral.** Its 7 equals layout 1's measure, where the whole price's cap of 7 hides it. At layout 2 it binds, since the price holds 14 there; the probe measures 8.
+- **Layout 1, whole again**: `inline-probe` 187 slots a width, 0 failing, the one known dead click (`12`), 16 paged, 52 off; `focus-probe --prime` 293 controls at each of three widths, 0 failing; `photo-probe` 16 slots a width, 19 and 25 clicks, `--blank` (7 appended) and `--drop`; `photo-aspect`: all PASS.
+- **Turned pieces** (the real editor, Desktop and Tablet): the hover box lies on the header, bio and polaroid photographs to 0 px with the card's own matrix; the inline box opens with the matrix of `Dates open`, the plan card, a calendar strip and the form card.
+- **`page-check.mjs Backline 1,0,2,3`**: card 2 walked whole, every link landing, no sideways scroll, 0 errors; cards 1, 3 and 4 publish without errors. **A resize replay** (six device switches, then the published tab over ten widths, 360 to 1920) logs no console error; Headliner's one fault was of that kind.
+- **Not observed**: touch, a screen reader, YouTube playing, the hover box on the fan's two outer cards (photo-probe opens both).
+
+### For the user (session 13)
+
+- **Nothing failed and nothing was changed.** The page is as section 12 left it.
+- **Layout 1's reviewer lines are fine**: the check was run without its flag.
+- **A price's number is cut past 7 characters** (`£12,500.00`), one number for the whole template.
 
 ## Open calls — everything the pass hands the user, in one place
 
-*(Collected at the sweep.)*
+Merged from every *For the user* list of sessions 0 to 13 (2026-12-23). Repeats are one line, and what a later session settled is left out. The numbers in brackets are the sessions. The lists themselves stay above as the record.
+
+### Needs a decision
+
+1. **Japanese and other unspaced text (10, 11, 12).** The testimonials' quote and heading and the footer's statement and name wrap at full size (`unbrokenRuns`). The earlier sections' headings, and the form's price, shrink to one line instead, very small when long.
+   Recommended: wrap everywhere, as a small change of its own. The other choice is to reverse sections 11 and 12.
+2. **The act type's length on a card-2 page (10).** A Kicker may hold 31 characters. Past 18 it can take a second line on a phone when the price beside it is long too. Keep 31, or cap at 18 for one line always.
+3. **The sample track titles (3), never asked.** The 390 frame shortens two of them; ours are the long ones at every width, as on Headliner, so the first takes three lines on a phone and the media stands 1445 for the frame's 1433. It also raised a title's cap from 17 to 26 at layouts 1, 3 and 4. Keep, or go back (section 3 says how).
+4. ***Book now* with no enquiry form (11, 12).** In the testimonials it goes to the calendar; the question put to you said plain text. The footer's goes to the calendar, then pricing. Recommended: keep, since the template's other booking buttons do the same.
+5. **A video on a layout-1 page (4).** It draws the new pale tree, but the section after it still tears in olive, because layout 1's tears are fixed colours. Leave it, or let layout 1's tears follow the section above.
+6. **Larger photographs (0, 1, 6).** Most files are only as large as their slot, so they look soft on dense screens; the header's tablet picture is a tighter crop than the frame's, and the `session` tile is soft at 1440. Only larger originals fix it.
+
+### To check before a real artist publishes
+
+- **The rating and the footer stamp are claims (2, 3, 7, 10, 11, 12).** `Five stars, hosts agree, 5/5` is edited apart in the bio, the media, pricing, the form and the testimonials (your call); the bio's and the testimonials' words are shared with their layout 1. The footer's `Manchester`, `DJ · Selector` and `est. 21` are its own words and do not follow the header. A stamp goes when all its lines are emptied; there is no Show / Hide.
+- **Samples that are ours (4, 11).** Imran K.'s and Priya & Sam's reviews with their event names, and the video's lengths, views and followers.
+- **Typed copy that follows nothing (1, 2, 9).** The place note's `120 mi`, the words beside the bio's counted number, and `In transit`, which stands on every gig.
+- **Two of the three sample packages cost £1,200 (7)**, and the calendar's four strips carry prices of their own (8).
+
+### Where ours differs from the frames
+
+- **Header (1):** nine links where the frame draws five; 390 keeps *Book now* beside `Menu`; a one-word name takes one line; the pinned bar has no grain.
+- **Seams (0, 3, 8):** the 1440 calendar's tear, and the narrow media's under a neighbour that is not olive, are our drawings. Cream over pale and olive over dark olive are faint.
+- **Media and video (3, 4):** track 03 is lit, not 01 (your call). With few videos the 1440 list is short or empty. The avatar shows two of the four men (your call).
+- **Repertoire and gallery (5, 6):** the pager starts from the left with real pages; past 1440 the table's rules stop at the page column; a song's first three tags count; the gallery's play needs a YouTube link (your call); a picked photo is cropped to the large card.
+- **Pricing (7):** at 390 the section is 920 tall with three packages, 847 with one, and a pick can move the page below by 18 px; no `Most booked` tag; the bolt is flat.
+- **Calendar and map (8, 9):** the arrow does not carry the date to the form; on a phone it shows only on the tapped date; the Packages tab only jumps to pricing. The map is a drawing, its page numbers (from the sixth gig) are our design, and its pins take the mouse only.
+- **Form (10):** `DJ · Live Act` is the page's own Kicker; the sent panel is our design; the line under the button is not drawn; more than about five boxes makes the 1440 band taller.
+- **Testimonials and footer (10, 11, 12):** the review stamp shows at 1440 alone, in the form too; the tape is whole; the footer's rules go when there is nothing beside them; its last full stop is mustard only when typed.
+
+### Limits worth knowing
+
+- **Shorter caps than at layout 1:** the page's name 24 and the act type 31 on a page with this form; the gallery's heading 19 and `View list` 13; pricing's heading 31 and price 14; the map's heading 21, buttons 11 and 14, tile labels 13; the calendar's heading 55 and price 18. What is past a cap is cut on the page and kept in the panel.
+- **A price's number is cut past 7 characters (13)**, so `£12,500.00` is shortened on the page; layout 2 has room for 8. One number holds for the whole template, your standing rule.
+- **At the caps some copy takes more lines (8, 9):** the calendar's two labels and the map's venues and tiles at 768.
+- **Small type and faint colours, as drawn:** 5 to 12 px labels in most sections at 768 and 390, 8 px in the media at 1440; the search hint is 2.41:1 (your call), `№ — Pricing` 3.44:1, the pricing stamp 1.74:1, the current review tile about 1.6:1.
+- **Small targets on a phone, as drawn (1, 5, 6):** the bar's two buttons and the chips 27 px, the pager 32, `Gallery` a 10 px label.
+- **Cyrillic and Japanese fall to another typeface**, wider than the typewriter one.
+- **The panel's *Sold out* tick is not offered at this layout (13)**, which draws no such mark.
+- **Several panel hints reworded for Backline** also show at its other layouts (7, 8, 9, 10).
+- **Not seen playing:** YouTube could not be reached from the test machine; the player was seen mounted (4).
+
+### Outside this pass
+
+- **Other templates' players can show pause bars on a track with no audio (3)**, when it is picked while another plays. Backline's layout 2 is guarded; the shared fix wants its own ticket.
 
 ## The first prompt
 
