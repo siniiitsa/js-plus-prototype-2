@@ -351,7 +351,7 @@ const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'ga
 const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Backline's layout 2 (plans/backline/layout-2.md, session 0): each section adds its own as it draws its `Backline<Cat>2`. The header
 // (section 1) never joins: its khaki band and grain run to the window's edges, so it bleeds and insets its own stage.
-const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar'])
+const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -359,7 +359,7 @@ const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length
 // The layout-2 tiles' initials in their face's ems (`vm.quotes[].markEms`), by template: Paperback's Figtree Bold (the '*' row), Midcentury's Space
 // Mono at the frames' -2.9 %, Headliner's Anton at its +2 % (section 11 of plans/headliner/layout-2.md).
 const TESTI2_MARK_EMS = { '*': (m) => figtreeEms(m, 0), Midcentury: (m) => spaceMonoEms(m, -0.029), Headliner: (m) => antonEms(m, 0.02) }
-const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w) }
+const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w) }
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
 const HL2_FAN_POS = '50% 13%'
@@ -531,8 +531,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // theme typography
     // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
     // with those metrics (`displayNarrow`, no other theme's). Layouts 1 and 2 (plans/backline/layout-2.md, session 0): the placeholder cards have no frames.
-    // Layout 2's header, bio, media, video, repertoire, gallery, pricing and calendar are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 8).
-    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery' && cat !== 'pricing' && cat !== 'calendar')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
+    // Layout 2's header, bio, media, video, repertoire, gallery, pricing, calendar and map are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 9).
+    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery' && cat !== 'pricing' && cat !== 'calendar' && cat !== 'map')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -2226,9 +2226,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
   }
-  // Its layout-2 bio, media, repertoire, gallery, pricing and calendar heads (sections 2, 3 and 5 to 8 of plans/backline/layout-2.md) wrap in their columns and are fitted the same way, a letter TT2020 lacks counted at
+  // Its layout-2 bio, media, repertoire, gallery, pricing, calendar and map heads (sections 2, 3 and 5 to 9 of plans/backline/layout-2.md) wrap in their columns and are fitted the same way, a letter TT2020 lacks counted at
   // the fallback face's width.
-  if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar') && d === 1) {
+  if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map(bl2NameEms)).toFixed(3)
   }
   // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is
@@ -2976,9 +2976,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const wordEms = (v) => +Math.max(0, ...String(v ?? '').split(/\s+/).filter(Boolean).map((w) => statEms(w.toUpperCase()))).toFixed(3)
     vm.mapStatEms = { radius: wordEms(vm.mapRadius), travelTime: wordEms(vm.mapTravelTime), fee: wordEms(vm.mapFee) }
   }
-  // Headliner's layout-2 list sets each date in a fixed column on one line: the date's ems, so a longer one (`March 12`) sets smaller.
-  if (map2 && T.name === 'Headliner') {
-    vm.gigs = vm.gigs.map((x) => ({ ...x, dateEms: +hl2WordEms([x.month, x.day].filter(Boolean).join(' ')).toFixed(3) }))
+  // Headliner's and Backline's layout-2 lists set each date in a fixed column on one line: the date's ems, so a longer one (`March 12`) sets smaller.
+  const dateEms = map2 && { Headliner: hl2WordEms, Backline: bl2NameEms }[T.name]
+  if (dateEms) {
+    vm.gigs = vm.gigs.map((x) => ({ ...x, dateEms: +dateEms([x.month, x.day].filter(Boolean).join(' ')).toFixed(3) }))
   }
   // Layout 3's map panel copy — the frame's own, seeded and emptiable (QA,
   // 2026-09-15). The ring labels run inner ring first.
@@ -4832,12 +4833,13 @@ const NO_WEEKDAY_HINT = 'No weekday and no Upcoming / Past: the date needs a rea
 // (QA 1amvuf5xxq2, pass 2: `201` typed into the year said nothing outside layout 3). The year is read by
 // layout 3 alone, so its consequence is named there only.
 const gigYearOk = (y) => /^\d{4}$/.test(String(y ?? '').trim()) && +String(y).trim() >= MIN_YEAR
-function gigDateNote(g, design) {
+// Backline's layout 2 prints the weekday over each date in its list (section 9 of plans/backline/layout-2.md) and no Upcoming / Past.
+function gigDateNote(g, design, weekday) {
   const filled = [g.month, g.day, g.year].some((v) => String(v ?? '').trim())
   if (!filled || gigStamp(g.year, g.month, g.day) != null) return ''
   const y = String(g.year ?? '').trim()
   if (y && (!/^\d{4}$/.test(y) || +y < MIN_YEAR)) return `The year needs four digits, ${MIN_YEAR} or later.`
-  return design === 2 ? NO_WEEKDAY_HINT : 'That date is not a real day: check the month and day.'
+  return design === 2 ? NO_WEEKDAY_HINT : weekday ? 'No weekday: the date needs a real day and a four-digit year.' : 'That date is not a real day: check the month and day.'
 }
 
 // The events map's town (user call, 2026-11-09): a type-ahead over real places.
@@ -4954,7 +4956,7 @@ function MilesField({ value, onChange }) {
   )
 }
 
-function GigsField({ caps, value, max, design, sellOut, onChange }) {
+function GigsField({ caps, value, max, design, weekday, sellOut, onChange }) {
   const list = Array.isArray(value) ? value : []
 
   // Month, day and year take what a date reads (gigPart); a refused key leaves the box as it was.
@@ -5075,10 +5077,10 @@ function GigsField({ caps, value, max, design, sellOut, onChange }) {
         )}
         {blankRow(g, GIG_KEYS) ? (
           <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{BLANK_GIG_HINT}</p>
-        ) : gigDateNote(g, design) && (
+        ) : gigDateNote(g, design, weekday) && (
           // Only once a date box is filled, so a new row holding a venue alone is not scolded
           // mid-edit. The row still shows, without a weekday or a pill where those are read.
-          <p role="status" style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{gigDateNote(g, design)}</p>
+          <p role="status" style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{gigDateNote(g, design, weekday)}</p>
         )}
       </div>
     </div>
@@ -6645,7 +6647,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                       ) : f.type === 'miles' ? (
                         <MilesField value={mapMilesOf(sec.c)} onChange={(v) => set(v)} />
                       ) : f.type === 'gigs' ? (
-                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} sellOut={sellsOut(themeName, design)} onChange={(v) => set(v)} />
+                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} weekday={themeName === 'Backline' && design === 1} sellOut={sellsOut(themeName, design)} onChange={(v) => set(v)} />
                       ) : f.type === 'tiers' ? (
                         <TiersField caps={caps} value={tiersVal(f.k)} max={f.max} onChange={(v) => set(v)} cols={tierCols(themeName, design)} />
                       ) : f.type === 'formFields' ? (

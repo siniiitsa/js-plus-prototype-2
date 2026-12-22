@@ -1707,6 +1707,15 @@ The section's own record is `notes/calendar.md`, *Backline · layout 2*. What la
 - **How the import stands a turned box differs by width**: at 1440 its bounding box starts at the wrapper's top, at 768 and 390 it turns about its centre. Compare both ends against the render.
 - **The dashed rule** is an svg line, `strokeDasharray="2 1"` at .7. **`●`** is a drawn disc; `®` and `↓` are in the served faces; `→` is `BacklineGlyph` `thin`.
 
+### Backline · layout 2 · The map (section 9, 2026-12-22)
+
+The section's own record is `notes/map.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, nine sections of nine; `display`'s gate now names the map.
+- **Cards on the dark band**: pale with a khaki edge (the travel card), cream with a dashed ink edge (the map card). **`--hvRing` is set per card**, cream on the band and ink on either.
+- **The dark ground's dashed pill** is cream, 1 px, `2 1`; the current one is ink on mustard.
+- **A white rim round a turned picture**: the art turns inside its own box, and controls over it stand outside the turned one.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

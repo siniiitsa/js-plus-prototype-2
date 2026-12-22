@@ -75,7 +75,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 6 | `gallery` | `208:51126` · 1440 × 890 | `208:50032` · 768 × 570 | `208:58206` · 390 × 437.99 | **Dark olive**, torn khaki head. The keylined feature photograph, a mustard `Featured reel` tag, a round play; `MTV` (mustard), `“mood swing”`, `View list ✕`, four taped tiles. 390: the one photograph, the heading and `Gallery ✕` | **done** 2026-12-22 |
 | 7 | `pricing` | `208:51171` · 1440 × 803 | `208:50078` · 768 × 860 | `208:58226` · 390 × 847.22 | **Khaki**, torn dark head. `Nº — Pricing`, `personalised plans & pricing.` with a **hand-drawn ring round the last word** (none at 390), the quote, stars, `32 reviews · 4.9`, a dotted `Per event` and an olive `Custom brief`. **One turned cream rate card** with a dotted edge: `Rate card 02`, `All-day · 8 — 12 hrs`, `the wedding set`, the blurb, `£1,200 /event`, a dotted rule, four `[x]` features, an ink button, a ring stamp | **done** 2026-12-22 |
 | 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390** (torn at 1440 too, user call). `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | done 2026-12-22 |
-| 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | to do |
+| 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | done 2026-12-22 |
 | 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | to do |
 | 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | to do |
 | 12 | `footer` | `208:51680` · 1440 × 517 | `208:50525` · 768 × 781.04 | `208:58639` · 390 × 699.65 | **Dark olive**, torn cream head. `kai mercer` and a rule, a ring stamp (`Manchester ★ DJ · Selector ★`, `est. 21`), the statement, a vertical dotted rule, eight links in two columns, a mustard `Book now →`, a dotted rule, the small print. Narrow: stacked | to do |
@@ -544,6 +544,39 @@ passes the inline and focus probes too, its *Booking* field being shared. The pu
 - **The tear at 1440 is ours, not the frame's**, so there is no drawing to compare its outline with.
 - **The two small labels wrap at 768 once either is longer than the sample words**, to three lines at their caps: only 124 px stands beside the heading there.
 - **Small type, as drawn**: 10 to 12 px labels, and `From` at 75 % ink.
+
+### Settled in section 9 — the map
+
+Section 9, 2026-12-22, on `backline-layout-2` over `643e4de` with section 8 still uncommitted. Four calls, all taken as recommended: **Headliner's behaviour**; **true circles at 768**; **a long venue takes a second line**; **the route cream on
+the disc, ink off it**. Record: `notes/map.md`, *Backline · layout 2*, and `notes/templates.md`, *Backline · layout 2 · The map*.
+
+**Readings.** (1) **The wide typewriter face**, nine sections of nine (heading ink at 768: frame 133.5–149, wide 132–147.5, narrow 131–146.5). (2) The disc, the rings and the pins share one centre, at .46 / .54 of the art; the shares are `MC2_MAP_PINS`.
+(3) The art turns about its centre at every width; the 768 file hangs it about 1.8 px off that. (4) At 1440 and 768 the khaki tag's right padding is narrower in the file than its left (9 and 4.7 against 12 and 9.68): drawn so (`chip.pr`).
+
+**Measured.** Roots 808.0 on the canvas (986 at 1440) / 860.5 / 1292.0, against 986 / 859.83 / 1291.86. Text, tiles, pills, tags and discs within 1 px of the exports.
+
+**Verify.** Two-server digest against the tree as section 8 left it (uncommitted, over `643e4de`), ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's map at `arch` 1**. The first live pass also flagged 90 Paperback and Headliner files, by .1 px of text width; both themes re-run live on both trees differ in 0 of 294, and the first pass of the new tree differs from its own re-run, so it was the run and not the code. The cap diff (caps, columns, seeds, `fieldShown`, ledgers, hints): Backline's map alone, at design 1 but for five reworded hints, which its other layouts' rows carry too.
+After it only `BacklineMap2`'s own numbers moved (the khaki tag, the 768 zoom discs, the status tag's padding). The map of Paperback, Headliner and Midcentury at `arch=1` with long dates and stat values, live: the same bytes on both trees.
+No gigs, 1, 5 and 12, linked, sold out and past, no year, all emptied, at three widths, live; every field at its cap in Latin, `W`s, Cyrillic and Japanese at once, at three widths, canvas and live: no text past its card or over another, no sideways scroll. Live at three widths: rows, pins, tickets, both pills, Expand view, zoom .64 to 1.95, the pager, and the focus handed on by
+Enter and Space from the first, a middle and the last venue; each stop ringed; the canvas keeps no control. The seam under pale, khaki and olive neighbours, none on dark olive, pale when none is named.
+`reach.mjs` (`ONLY=map.` and `ONLY=who.`) agrees with the `in` rows; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe`, `photo-probe` (no photograph; `--check`, `--blank`, `--drop`), `focus-probe --prime` and `photo-aspect`: all PASS. The published tab at 1920, 1440, 768 and 390: no sideways scroll, no page error, no gap at either seam. `page-check.mjs Backline 1`: no errors. `vite build` passes.
+`limits.mjs` names Backline in the map's rows and floors at design 1.
+
+### For the user (section 9)
+
+- **The page numbers under the list are our design**: the frames show five gigs, which need none. They appear from the sixth gig.
+- **`In transit` stands on every gig**, sold out or past too: it is one field for the whole section, as on Headliner.
+- **The weekday is worked out from the date.** A date with no real day or no four-digit year prints without one, and the panel says so under that gig.
+- **The map is a drawing, not a real place.** The pins do not stand where the towns are, and `+` / `–` only enlarge the drawing. `Get directions` and `Expand view` open Google Maps.
+- **The foot line counts the page's own gigs and radius** (`UK · 5 pins · 120 mi radius`), where the frame types 8 pins; the first tile says 120 mi, where the frame types 100.
+- **The featured town reads `Lake District`**, the gig's own Town, where the map card's frame types `Lake District National Park`.
+- **Pins work by mouse only**; the keyboard features a gig from its row.
+- **At their caps some copy takes more room at 768**: a 31-letter venue beside a long status takes three lines, and so can a travel time or fee of three words. On a phone a two-line venue makes its row taller.
+- **Short caps, set by the 768 frame**: the heading 21, the two buttons 11 and 14, the three tile labels 13. What is past them is cut on the page and kept in the panel.
+- **The header's Location is no longer shortened by this section**, which prints the map's own Town.
+- **Five hints in the map's panel are reworded for Backline** (the gigs, the card's tag, the status and the two buttons), and its other layouts show those they share.
+- **Japanese and Cyrillic fall to another typeface.** At the caps their rows and buttons wrap onto more lines, and a Japanese date, travel time or fee near its cap sets very small, since it shrinks to stay on one line.
+- **Small type, as drawn**: 9 to 12 px labels at 768 and 390.
 
 *(Each session appends: Settled in section N, For the user.)*
 
