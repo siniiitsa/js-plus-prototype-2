@@ -661,8 +661,8 @@ const SEEDS = {
   // Layout 2 (plans/backline/layout-2.md, call 6, user call, 2026-12-22: reuse a file where it is the same photograph and large enough, add the
   // rest). Only the video's avatar is (a crop of `backline-bio.jpg`): the other slots' pictures are in layout 1's set as 174 px thumbnails, in sepia or not at all. Nine files
   // join it in `photos/`, 450,242 bytes raw, each the largest fill the file holds, less its soft edge rows: `backline2-studio` (555 x 519, the header), `-sofa`
-  // (576 x 722, the bio) and `-meadow` (410 x 215, the form), seeded here, with the media's `-wall` (867 x 621, the fan's left
-  // card and the video's stage), `-hills` (396 x 354, the fan's centre; the meadow's photograph, cropped taller), `-sunset` (753 x 594, the fan's right and the gallery's large photo)
+  // (576 x 722, the bio) and `-meadow` (410 x 215, the form's left polaroid), seeded here, with the media's `-wall` (867 x 621, the fan's left
+  // card and the video's stage), `-hills` (396 x 354, the fan's centre; the meadow's photograph, cropped taller; the form's avatar too), `-sunset` (753 x 594, the fan's right and the gallery's large photo)
   // `-lounge` (494 x 486) and `-overcast` (288 x 270; the video's rows and the gallery's tiles), and `-session` (298 x 215; a gallery tile,
   // and the form's second polaroid, for section 10).
   Backline: {
@@ -673,8 +673,11 @@ const SEEDS = {
       // The video (section 4, user calls, 2026-12-22; a video at layout 1 folds onto design 1 and reads these too): the wall fills the player at every
       // width (its centred cover at 390 is the frame's two men). The rows are the stage's own picture, for a stage video moved into the list, then the
       // frame's four; the avatar is a crop of layout 1's bio, two of the men where the frame's shows four. Crops: `BL2_VIDEO_POS` (EncoreBuilder.jsx).
-      header: backline2Studio, bio: backline2Sofa, form: backline2Meadow, video: backline2Wall,
+      header: backline2Studio, bio: backline2Sofa, form: backline2Hills, video: backline2Wall,
       avatars: { video: backlineBio },
+      // The form (section 10): the left polaroid is the meadow and the right the session, as the frame's; the card's avatar is the meadow's taller crop, whose
+      // square holds all four of them, as the frame's squeezed fill does.
+      formPhotos: { photo: backline2Meadow, photo2: backline2Session },
       rowArt: { media: [backline2Studio, backline2Wall, backline2Hills, backline2Sunset, backline2Lounge],
         video: [backline2Wall, backline2Hills, backline2Sunset, backline2Overcast, backline2Lounge] },
       // The gallery (section 6, user call, 2026-12-22): the frame's large photo and its four tiles in reading order, then two only the viewer shows.

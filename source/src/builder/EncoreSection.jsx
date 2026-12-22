@@ -47518,6 +47518,318 @@ function MidcenturyForm({ s, g }) {
   )
 }
 
+// Backline · layout 2 · the form (plans/backline/layout-2.md, section 10; 208:51497 · 208:50406 · 208:58522, 888 / 860 / 697.92 tall): an own tree of
+// `EnquiryForm`, after its hooks and seam, handed Headliner's `g`: the boxes, the date mask, the refusal, the `role="alert"` line, the mailto submit and the
+// sent state are the seam's. The olive band (Scheme 2, the quiet `olive2` grain) under the torn head of the section above (`vm.seamAbove`): `№ —` and the
+// line in mustard, the heading with its moss full stop, the promises ticked `[x]` (a row at 1440, a column narrow), and at 1440 alone two taped polaroids
+// and the mustard rating stamp. The cream card is turned a degree against the clock in a dashed olive outline: the tilted avatar, the name over the act type, the
+// price over its unit, the stars and the bookings line, a dashed rule, three labels over boxes that are only a dashed underline, and the ink submit across it.
+// Every turned piece turns about its centre, at the three widths.
+//
+// The heights are minimums: the row's 696 at 1440, the card's seat narrow (user call, 2026-12-22). At 1440 the card is centred in the row, but its top stops
+// `clear` under the row's, just below the stamp; past that the band grows down (user call). `foot` is the card's last inset, which the narrow frames squeeze.
+// Fields it reads: `eyebrow` (`vm.formEyebrow`), `heading`, `promises`, `photo`, `photo2`, `image`, `price`, `priceUnit`, `bookings`, `fields`, `cta`,
+// `stampLead` / `stampTail` / `stampNote` (`vm.stamp`; all emptied, no stamp), and the page's name and act type.
+const BL2_FORM = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, cols: 'minmax(0, 772.86fr) minmax(0, 545.14fr)', gap: 24, seat: 696, clear: 120, cardW: 545.14,
+    head: { gap: 18, inner: 12, eb: [13, 1.2], h2: [72, 0.92], hw: 772.86 },
+    prom: { row: true, gap: 22, h: 19, box: 23.25, rowGap: 10, text: [15, 1.3] },
+    photos: { cols: 'minmax(0, 430.86fr) minmax(0, 318fr)', gap: 24, h: 260, pad: [10, 10, 34], shadow: [8, 22], tape: [86, 24, -7] },
+    stamp: { x: 1344.8, y: 144.6, size: 102.8 },
+    card: {
+      pad: 29, foot: 29, gap: 12,
+      top: { gap: 12, avatar: 56, rim: 3, shadow: [2, 6], nameGap: 6, name: [16, 1.2], role: [12, 1.2], price: [34, 1], unit: [11, 1.2] },
+      stars: { h: 15, gap: 8, size: 15, w: 87, text: [12, 1.2] },
+      field: { gap: 6, label: [12, 14 / 12], h: 46, ph: 15 },
+      cta: { h: 46, pad: 20, gap: 10, size: 15, arrow: 16 },
+    },
+  },
+  tablet: {
+    fw: 768, top: 73.59, foot: 73.43, padX: 44.18, stack: 39.2, seat: 462.26, cardW: 679.63,
+    head: { gap: 14.71, inner: 9.78, eb: [11, 1.122], h2: [62, 0.92], hw: 679.63 },
+    prom: { gap: 6.55, h: 16, box: 18.98, rowGap: 8.16, text: [12, 1.333] },
+    card: {
+      pad: 23.83, foot: 22.83, gap: 9.78,
+      top: { gap: 9.78, avatar: 45.56, rim: 2.75, shadow: [1.9, 5.7], nameGap: 5.7, name: [13, 1.231], role: [10, 1.139], price: [28, 0.983], unit: [9, 1.266] },
+      stars: { h: 12.34, gap: 6.55, size: 12, w: 71.19, text: [9, 1.266] },
+      field: { gap: 5.7, label: [10, 1.139], h: 37.97, ph: 12 },
+      cta: { h: 37.97, pad: 16.33, gap: 8.16, size: 12, arrow: 13.29 },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 57.8, padX: 24, stack: 33.6, seat: 340.31, cardW: 342,
+    head: { gap: 12.6, inner: 8.4, eb: [10, 1.259], h2: [39, 1], hw: 342 },
+    prom: { gap: 6, h: 15, box: 17.06, rowGap: 7, text: [11, 1.364] },
+    card: {
+      pad: 20.6, foot: 20, gap: 8.4,
+      top: { gap: 8.4, avatar: 39, rim: 3, shadow: [2, 6], nameGap: 6, name: [12, 1.2], role: [10, 1.2], price: [24, 1], unit: [10, 1.2] },
+      stars: { h: 12, gap: 6, size: 12, w: 70, text: [10, 1.2] },
+      field: { gap: 6, label: [10, 1.2], h: 34, ph: 12 },
+      cta: { h: 38, pad: 14, gap: 7, size: 12, arrow: 13 },
+    },
+  },
+}
+// The frame's hint is the ink at .75 on the cream (208:51588), 6.6:1 (user call, 2026-12-22): `index.css`'s `--ph` and the canvas span draw the same.
+const BL2_FORM_PH = 0.75
+
+function BacklineForm2({ s, g }) {
+  const { at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const id = useId().replace(/:/g, '')
+  const dev = hl2Dev(s)
+  const P = BL2_FORM[dev]
+  const H = P.head
+  const Pr = P.prom
+  const C = P.card
+  const T = C.top
+  const F = C.field
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = O[7].activeBg    // #23240F
+  const cream = O[5].bg
+  const mustard = O[4].bg
+  const olive = O[2].bg        // #4C4E29
+  const green = O[1].text3     // #6F630A: a refused box's line and its reason (user call, 2026-12-22: 5.6:1 on the cream)
+  const any = { minWidth: 0, overflowWrap: 'anywhere' }
+  const type = ([size, lh], ls, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: ls, ...extra })
+  const label = ([size, lh], extra) => ({ ...bl2Label(s, size, u), lineHeight: lh, ...extra })
+  const shade = ([y, blur], a) => `0 ${u(y)} ${u(blur)} rgba(${BL_INK}, ${a})`
+  // The frames' 1 px dashes: a rule (the card's own at .7, the boxes' underlines whole), and the card's outline over a transparent border.
+  const dashes = (style) => <svg aria-hidden style={{ flex: 'none', display: 'block', width: '100%', height: 1, ...style }}><line x1="0" y1="0.5" x2="100%" y2="0.5" stroke={ink} strokeDasharray="2 1" /></svg>
+  const outline = (
+    <svg aria-hidden style={{ position: 'absolute', left: -1, top: -1, width: 'calc(100% + 2px)', height: 'calc(100% + 2px)', pointerEvents: 'none' }}>
+      <rect x="0.5" y="0.5" style={{ width: 'calc(100% - 1px)', height: 'calc(100% - 1px)' }} fill="none" stroke={olive} strokeDasharray="2 1" />
+    </svg>
+  )
+
+  // `№` is an N and the ordinal, as the media's: the served Archivo has no U+2116.
+  const eyebrow = !!s.formEyebrow && (
+    <div style={label(H.eb, { color: mustard, ...any })}>
+      <span data-markup="" style={{ whiteSpace: 'pre' }}>
+        N<span style={{ textDecoration: 'underline', textDecorationThickness: '0.09em', textUnderlineOffset: '-0.24em', textDecorationSkipInk: 'none', letterSpacing: 0 }}>º</span>{' — '}
+      </span>
+      <span>{s.formEyebrow}</span>
+    </div>
+  )
+  // The heading, fitted to its widest word in the column (`vm.titleWordEms`), its typed last full stop in moss. `pre-line`: a break the artist types is kept.
+  const title = String(s.title ?? '').trim()
+  const h2 = !!title && (
+    <h2 style={type(H.h2, BL_TRACK, {
+      textTransform: 'lowercase', overflowWrap: 'anywhere', whiteSpace: 'pre-line', fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.hw)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    })}>{title.endsWith('.') ? <>{title.slice(0, -1)}<span style={{ color: BL2_MOSS }}>.</span></> : title}</h2>
+  )
+  const promises = s.formPromises.length > 0 && (
+    <div style={Pr.row ? row(u(Pr.gap), { flexWrap: 'wrap', rowGap: u(Pr.gap / 4), alignItems: 'flex-start' }) : col(u(Pr.gap), { alignItems: 'stretch' })}>
+      {s.formPromises.map((p, i) => (
+        <div key={i} style={row(u(Pr.rowGap), { alignItems: 'flex-start', minWidth: 0, minHeight: u(Pr.h) })}>
+          <span aria-hidden style={type(Pr.text, '-0.03em', { flex: 'none', width: u(Pr.box), whiteSpace: 'nowrap' })}>[x]</span>
+          <span style={type(Pr.text, '-0.03em', any)}>{p}</span>
+        </div>
+      ))}
+    </div>
+  )
+  // The two polaroids (1440 alone), turned 2 degrees either way, each with a khaki tape over the middle of its head.
+  const Ph = P.photos
+  const polaroid = (slot, src, turn) => (
+    <div style={{
+      position: 'relative', boxSizing: 'border-box', minWidth: 0, height: u(Ph.h), padding: `${u(Ph.pad[0])} ${u(Ph.pad[1])} ${u(Ph.pad[2])}`, background: '#FFFFFF',
+      transform: `rotate(${turn}deg)`, boxShadow: shade(Ph.shadow, 0.25),
+    }}>
+      <div style={{ width: '100%', height: '100%', overflow: 'hidden', background: O[9].bg }}>
+        <Photo s={s} slot={slot} src={src ?? null} ink={ink} initialsSize={Math.round(44 * 0.82)} />
+      </div>
+      <div aria-hidden style={{
+        position: 'absolute', left: `calc(50% - ${u(Ph.tape[0] / 2)})`, top: u(Ph.tape[2]), width: u(Ph.tape[0]), height: u(Ph.tape[1]), background: O[7].bg, transform: 'rotate(-4deg)', pointerEvents: 'none',
+      }} />
+    </div>
+  )
+  const photos = !!Ph && (
+    <div style={{ display: 'grid', gridTemplateColumns: Ph.cols, columnGap: u(Ph.gap) }}>
+      {polaroid('photo', s.formPhoto, 2)}
+      {polaroid('photo2', s.formPhoto2, -2)}
+    </div>
+  )
+  // Narrow, a head with nothing in it is not drawn, or the stack's gap stands over the card.
+  const head = (desk || eyebrow || h2 || promises) ? (
+    <div style={col(u(H.gap), { alignItems: 'stretch', minWidth: 0, justifyContent: desk ? 'center' : 'flex-start' })}>
+      {(eyebrow || h2) && <div style={col(u(H.inner), { alignItems: 'stretch', minWidth: 0 })}>{eyebrow}{h2}</div>}
+      {promises}
+      {photos}
+    </div>
+  ) : null
+
+  // The card's head row: the tilted avatar, the name over the act type (each hugging its words, so the panel's focus box is the line's), and the price over
+  // its unit, right-aligned in half the row at most. The price is fitted to its widest word in that half (`vm.formPriceEms`), never broken inside one.
+  const nameLine = String(s.brand || '').trim()
+  const roleLine = String(s.kicker || '').trim()
+  const priceRoom = (P.cardW - 2 * C.pad) / 2
+  const top = (
+    <div style={row(u(T.gap), { minWidth: 0, alignItems: 'center' })}>
+      <span style={{
+        display: 'block', flex: 'none', boxSizing: 'border-box', width: u(T.avatar), height: u(T.avatar), padding: u(T.rim), background: '#FFFFFF', transform: 'rotate(-3deg)', boxShadow: shade(T.shadow, 0.3),
+      }}>
+        <span style={{ display: 'block', width: '100%', height: '100%', overflow: 'hidden', background: O[9].bg }}>
+          <Photo s={s} ink={ink} initialsSize={Math.round(T.avatar * 0.36 * (desk ? 0.82 : 1))} />
+        </span>
+      </span>
+      <span style={col(u(T.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
+        {nameLine && <span style={label(T.name, { ...any, maxWidth: '100%' })}>{nameLine}</span>}
+        {roleLine && <span style={label(T.role, { ...any, maxWidth: '100%', opacity: 0.75 })}>{roleLine}</span>}
+      </span>
+      {(!!s.formPrice || !!s.formPriceUnit) && (
+        <span style={col(u(T.nameGap), { flex: '0 1 auto', minWidth: 0, maxWidth: '50%', alignItems: 'flex-end', textAlign: 'right' })}>
+          {!!s.formPrice && (
+            <span style={type(T.price, BL_TRACK, {
+              ...any, maxWidth: '100%', fontSize: s.formPriceEms ? `min(${u(T.price[0])}, ${u(priceRoom / s.formPriceEms)})` : u(T.price[0]),
+            })}>{s.formPrice}</span>
+          )}
+          {!!s.formPriceUnit && <span style={label(T.unit, { ...any, maxWidth: '100%', opacity: 0.75 })}>{s.formPriceUnit}</span>}
+        </span>
+      )}
+    </div>
+  )
+  // Five drawn stars while the bookings line is filled, in the frame's box.
+  const St = C.stars
+  const stars = !!s.formBookings && (
+    <div style={row(u(St.gap), { minWidth: 0, minHeight: u(St.h) })}>
+      <span aria-hidden style={{ flex: 'none', boxSizing: 'border-box', width: u(St.w), paddingLeft: u(St.size * 0.08) }}><BacklineStars style={{ display: 'block', fontSize: u(St.size) }} /></span>
+      <span style={label(St.text, any)}>{s.formBookings}</span>
+    </div>
+  )
+
+  // One box: no box at all but its dashed underline, drawn over the input's foot by its wrapper, so a browser's autofill ground cannot cover it. Refused
+  // (user call, 2026-12-22), the dashes turn to a solid 2 px olive line and the reason stands under it in the same olive.
+  const boxed = (bad, child) => (
+    <span style={{ position: 'relative', display: 'block', minWidth: 0, height: u(F.h) }}>
+      {child}
+      {bad
+        ? <span aria-hidden style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 2, background: green, pointerEvents: 'none' }} />
+        : dashes({ position: 'absolute', left: 0, bottom: 0, pointerEvents: 'none' })}
+    </span>
+  )
+  const boxType = type([F.ph, 'normal'], '-0.03em', {
+    boxSizing: 'border-box', width: '100%', height: '100%', padding: 0, border: 'none', borderRadius: 0, outline: 'none', background: 'transparent', color: ink,
+  })
+  // The prompt line, under the box `errKey` names (layout 1's rule: the reason beside the box that takes the focus).
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={type([F.ph, 1.3], '-0.03em', { ...any, color: green })}>{errText}</span>
+  )
+  const field = (f, i) => {
+    const bad = !!(errs && errs.f[i])
+    return (
+      <div key={i} style={col(u(F.gap), { alignItems: 'stretch', minWidth: 0 })}>
+        {!!f.label && <span style={label(F.label, any)}>{f.label}</span>}
+        {boxed(bad, s.live ? (
+          <input
+            {...cp(i)}
+            value={at(i)} placeholder={f.placeholder} aria-label={f.label || f.placeholder}
+            onChange={(e) => setAt(i, e.target.value)}
+            type={f.kind === 'email' ? 'email' : 'text'}
+            inputMode={f.kind === 'number' || f.kind === 'date' ? 'numeric' : undefined}
+            aria-invalid={bad || undefined}
+            style={{ ...boxType, display: 'block', '--ph': BL2_FORM_PH }}
+          />
+        ) : (
+          <span style={{ ...boxType, display: 'flex', alignItems: 'center' }}>
+            <span style={{ opacity: BL2_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.placeholder}</span>
+          </span>
+        ))}
+        {errLine(i)}
+      </div>
+    )
+  }
+  // The submit: `BacklinePill2`'s ink box across the card. The seam's `Pill` is the mailto anchor, the refusing button or the inert span (no address), so
+  // it is drawn here; a long label wraps.
+  const Ct = C.cta
+  const pill = (extra) => ({
+    ...row(u(Ct.gap), { justifyContent: 'center' }), boxSizing: 'border-box', width: '100%', minHeight: u(Ct.h), padding: `${u(4)} ${u(Ct.pad)}`,
+    background: ink, color: cream, textDecoration: 'none', textAlign: 'center', ...label([Ct.size, 'normal']), overflowWrap: 'anywhere', ...extra,
+  })
+  const arrow = <span aria-hidden style={{ flex: 'none', display: 'flex', justifyContent: 'center', width: u(Ct.arrow) }}><BacklineGlyph name="arrow" /></span>
+  // A sent form swaps the boxes and the submit for the confirmation, so the pressed submit unmounts: by keyboard the focus is handed to Write another, and
+  // from Write another back to the first box (Headliner's hand-off).
+  const handOn = (e, sel) => {
+    const cardEl = e.currentTarget.closest('[data-bl2-form]')
+    requestAnimationFrame(() => cardEl?.querySelector(sel)?.focus())
+  }
+  const submit = (
+    <Pill {...pillLink} onClick={onSubmit ? (e) => { const ok = !!pillLink?.href; onSubmit(e); if (ok && e.detail === 0) handOn(e, '[role="button"]') } : undefined}
+          className={s.live && onSubmit ? 'hv-focus' : undefined} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
+      <span style={{ minWidth: 0 }}>{s.formCta}</span>
+      {arrow}
+    </Pill>
+  )
+  // The confirmation: the card's form half alone changes. No frame draws it: the title is the price's face and size, the lines the boxes'.
+  // `sent` is only ever set under s.live.
+  const again = pressable(s.formAgain, () => setSent(false))
+  const sentPanel = (
+    <div style={col(u(C.gap), { alignItems: 'flex-start', minWidth: 0 })}>
+      <h3 style={type(T.price, BL_TRACK, { ...any, textTransform: 'lowercase' })}>{s.formSentTitle}</h3>
+      <p style={type([F.ph, 1.5], '-0.03em', any)}>{s.formSentBody}</p>
+      {/* Plain text, Retro's reason: the fallback for a browser that opened nothing. */}
+      <span style={type([F.ph, 1.5], '-0.03em', { ...any, color: green })}>{s.formEmail}</span>
+      <span {...again} onKeyDown={again ? (e) => { if (e.key === 'Enter' || e.key === ' ') { again.onKeyDown(e); handOn(e, 'input') } } : undefined}
+            className={again ? 'hv-focus' : undefined} style={pill({ cursor: 'pointer', width: 'auto' })}>
+        <span style={{ minWidth: 0 }}>{s.formAgain}</span>
+        {arrow}
+      </span>
+    </div>
+  )
+  const card = (
+    <div data-bl2-form="" style={col(u(C.gap), {
+      position: 'relative', flex: 'none', alignItems: 'stretch', boxSizing: 'border-box', width: '100%', minWidth: 0, border: '1px solid transparent', background: cream, color: ink,
+      padding: `calc(${u(C.pad)} - 1px) calc(${u(C.pad)} - 1px) calc(${u(C.foot)} - 1px)`, transform: 'rotate(-1deg)',
+    })}>
+      {outline}
+      {top}
+      {stars}
+      {dashes({ opacity: 0.7 })}
+      {sent ? sentPanel : (
+        <>
+          {s.formFields.map(field)}
+          {submit}
+        </>
+      )}
+    </div>
+  )
+
+  const M = P.stamp
+  const { stampLead, stampTail, stampNote } = s.stamp
+  const stamped = !!M && (!!stampLead || !!stampTail || !!stampNote)
+  return (
+    <div style={{
+      position: 'relative', containerType: 'inline-size', overflow: 'hidden', background: s.bg, color: cream, ...WRAP_LONG,
+      margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}`, ...(s.live && { '--hvRing': ink }),
+    }}>
+      <BacklineGrain src={s.backlineGrain} size={u(192)} tone="olive2" />
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(desk ? { display: 'grid', gridTemplateColumns: P.cols, columnGap: u(P.gap), gridTemplateRows: `minmax(${u(P.seat)}, auto)` } : col(u(P.stack), { alignItems: 'stretch' })),
+      }}>
+        {head}
+        {desk ? (
+          // centred between two equal springs, the upper one never shorter than `clear` while the stamp stands over it
+          <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            <span aria-hidden style={{ flex: '1 0 0px', minHeight: stamped ? u(P.clear) : 0 }} />
+            {card}
+            <span aria-hidden style={{ flex: '1 0 0px' }} />
+          </div>
+        ) : (
+          <div style={{ display: 'flex', alignItems: 'center', minWidth: 0, minHeight: u(P.seat) }}>{card}</div>
+        )}
+        {stamped && (
+          <BacklineScoreRings
+            lead={stampLead} tail={stampTail} note={stampNote} noteFont={s.body} ink={mustard} font={s.label} track={1.9} id={`bl2-form-${id}`} size={u(M.size)}
+            style={{ position: 'absolute', left: u(M.x - M.size / 2), top: u(M.y - M.size / 2), transform: 'rotate(12deg)' }}
+          />
+        )}
+      </div>
+      {!!s.seamAbove && <BacklineSeam cat="form" dev={dev} ground={s.seamGround} colour={s.seamAbove} below={s.bg} grain={s.backlineGrain} u={u} id={`bl2-form-seam-${id}`} />}
+    </div>
+  )
+}
+
 function EnquiryForm({ s }) {
   // What the visitor has typed, gated on `s.live` throughout: on the canvas
   // every box is the span it has always been (§12.7), because a live field
@@ -47682,6 +47994,10 @@ function EnquiryForm({ s }) {
   // …and Headliner's (plans/headliner/layout-2.md, section 10).
   if (s.v1 && s.headliner) {
     return <HeadlinerForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+  }
+  // …and Backline's (plans/backline/layout-2.md, section 10).
+  if (s.v1 && s.backline) {
+    return <BacklineForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
 
   // Lime — the split frames 964:58596 / 986:39885 / 986:39897, as a block

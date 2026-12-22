@@ -351,7 +351,7 @@ const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'ga
 const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Backline's layout 2 (plans/backline/layout-2.md, session 0): each section adds its own as it draws its `Backline<Cat>2`. The header
 // (section 1) never joins: its khaki band and grain run to the window's edges, so it bleeds and insets its own stage.
-const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map'])
+const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -380,7 +380,8 @@ const MC2_FORM_FOCUS = '50% 13%'
 // A price word in ems as each layout-2 card with a `COPY2.form` row sets its price, for the trees that fit it to half the head row (`vm.formPriceEms`):
 // Midcentury's League Spartan in capitals, tracked as the tree sets it, 6 % over the table (the map's stat tiles' allowance). A template with
 // no entry (Paperback) sets its price at the frame's size. Headliner's is Anton tracked -0.5 % (`hl2WordEms`, the stat tiles' and the heads').
-const FORM2_PRICE_EMS = { Midcentury: (w) => 1.06 * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length), Headliner: (w) => hl2WordEms(w) }
+// Backline's is TT2020 at the heads' tracking (`bl2NameEms`).
+const FORM2_PRICE_EMS = { Midcentury: (w) => 1.06 * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length), Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w) }
 // The layout-2 footer's fit (section 12): the statement and the name set in League Spartan, each to its widest word. `spartanEms` is read at 1000 px; the
 // factor held words of 17 to 27 letters on one line at the three widths (plans/midcentury/layout-2.md, *Settled in section 12*); no smaller one was tried.
 const MC2_FOOT_FIT = 1.06
@@ -531,8 +532,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // theme typography
     // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
     // with those metrics (`displayNarrow`, no other theme's). Layouts 1 and 2 (plans/backline/layout-2.md, session 0): the placeholder cards have no frames.
-    // Layout 2's header, bio, media, video, repertoire, gallery, pricing, calendar and map are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 9).
-    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery' && cat !== 'pricing' && cat !== 'calendar' && cat !== 'map')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
+    // Layout 2's header, bio, media, video, repertoire, gallery, pricing, calendar, map and form are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 10).
+    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery' && cat !== 'pricing' && cat !== 'calendar' && cat !== 'map' && cat !== 'form')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -1175,9 +1176,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   const ebText = eb?.k ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
   vm.secNum = eb?.no ? String(secNo ?? eb.no).padStart(eb.digits ?? 2, '0') : ''
   vm.secEyebrow = ebText ? { no: vm.secNum, text: ebText } : null
-  // Backline's layout-2 bio seeds the three keys with its own words (BIO2_BACKLINE), and its layout-2 media and pricing each carry a
-  // stamp of their own (MEDIA2_BACKLINE, PRICING2_BACKLINE).
-  const stamp2 = cat === 'bio' || cat === 'media' || cat === 'pricing' ? copy2(cat, T.name, d) : undefined
+  // Backline's layout-2 bio seeds the three keys with its own words (BIO2_BACKLINE), and its layout-2 media, pricing and form each carry a
+  // stamp of their own (MEDIA2_BACKLINE, PRICING2_BACKLINE, FORM2_BACKLINE).
+  const stamp2 = cat === 'bio' || cat === 'media' || cat === 'pricing' || cat === 'form' ? copy2(cat, T.name, d) : undefined
   vm.stamp = cat === 'bio' || stamp2?.stampLead ? frameWords(Object.fromEntries(Object.entries(STAMP_BACKLINE).map(([k, v]) => [k, stamp2?.[k] ?? v]))) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
   // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.
@@ -2226,9 +2227,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
   }
-  // Its layout-2 bio, media, repertoire, gallery, pricing, calendar and map heads (sections 2, 3 and 5 to 9 of plans/backline/layout-2.md) wrap in their columns and are fitted the same way, a letter TT2020 lacks counted at
+  // Its layout-2 bio, media, repertoire, gallery, pricing, calendar, map and form heads (sections 2, 3 and 5 to 10 of plans/backline/layout-2.md) wrap in their columns and are fitted the same way, a letter TT2020 lacks counted at
   // the fallback face's width.
-  if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map') && d === 1) {
+  if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map(bl2NameEms)).toFixed(3)
   }
   // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is

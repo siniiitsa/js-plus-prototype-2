@@ -194,6 +194,8 @@ const PROBES = [
   // line under it, whose layout-2 reach moved under Paperback.
   { name: 'form.eyebrow', cats: ['form'], param: 'cj', value: { eyebrow: Z } },
   { name: 'form.ringText', cats: ['form'], param: 'cj', value: { ringText: Z } },
+  // Backline's layout-2 stamp (plans/backline/layout-2.md, section 10).
+  ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `form.${k}`, cats: ['form'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'form.cta', cats: ['form'], param: 'cj', value: { cta: Z } },
   { name: 'form.note', cats: ['form'], param: 'cj', value: { note: Z } },
   // Paperback's layout-2 testimonials (plans/paperback/layout-2.md, section 11): its script line (new) and the pill under the card.

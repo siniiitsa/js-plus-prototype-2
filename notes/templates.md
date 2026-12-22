@@ -1716,6 +1716,16 @@ The section's own record is `notes/map.md`, *Backline · layout 2*. What later s
 - **The dark ground's dashed pill** is cream, 1 px, `2 1`; the current one is ink on mustard.
 - **A white rim round a turned picture**: the art turns inside its own box, and controls over it stand outside the turned one.
 
+### Backline · layout 2 · The form (section 10, 2026-12-22)
+
+The section's own record is `notes/form.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, ten sections of ten; `display`'s gate now names the form.
+- **A taped polaroid**: white, 10 px sides and a 34 px foot, `rgba(35, 36, 15, .25)` 8 down and 22 soft, an 86 × 24 khaki tape over the middle of its head, turned −4° inside the polaroid.
+- **A dotted underline on a live box** is an svg line over the box's foot, in a wrapper round the input: an input holds no svg, and its own background is covered by the browser's autofill.
+- **The mustard stamp stands straight on the band** (`BacklineScoreRings`, 102.8, +12°), and a card under it is centred between two springs, the upper with a minimum, so a longer card grows the band and never meets the stamp.
+- **A typed last full stop in moss** (`BL2_MOSS`), as the bio's and pricing's heads.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

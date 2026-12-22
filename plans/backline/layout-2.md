@@ -76,7 +76,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 7 | `pricing` | `208:51171` · 1440 × 803 | `208:50078` · 768 × 860 | `208:58226` · 390 × 847.22 | **Khaki**, torn dark head. `Nº — Pricing`, `personalised plans & pricing.` with a **hand-drawn ring round the last word** (none at 390), the quote, stars, `32 reviews · 4.9`, a dotted `Per event` and an olive `Custom brief`. **One turned cream rate card** with a dotted edge: `Rate card 02`, `All-day · 8 — 12 hrs`, `the wedding set`, the blurb, `£1,200 /event`, a dotted rule, four `[x]` features, an ink button, a ring stamp | **done** 2026-12-22 |
 | 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390** (torn at 1440 too, user call). `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | done 2026-12-22 |
 | 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | done 2026-12-22 |
-| 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | to do |
+| 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | done 2026-12-22 |
 | 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | to do |
 | 12 | `footer` | `208:51680` · 1440 × 517 | `208:50525` · 768 × 781.04 | `208:58639` · 390 × 699.65 | **Dark olive**, torn cream head. `kai mercer` and a rule, a ring stamp (`Manchester ★ DJ · Selector ★`, `est. 21`), the statement, a vertical dotted rule, eight links in two columns, a mustard `Book now →`, a dotted rule, the small print. Narrow: stacked | to do |
 | 13 | — | | | | **The proofs**, whole page | to do |
@@ -576,6 +576,39 @@ Enter and Space from the first, a middle and the last venue; each stop ringed; t
 - **The header's Location is no longer shortened by this section**, which prints the map's own Town.
 - **Five hints in the map's panel are reworded for Backline** (the gigs, the card's tag, the status and the two buttons), and its other layouts show those they share.
 - **Japanese and Cyrillic fall to another typeface.** At the caps their rows and buttons wrap onto more lines, and a Japanese date, travel time or fee near its cap sets very small, since it shrinks to stay on one line.
+- **Small type, as drawn**: 9 to 12 px labels at 768 and 390.
+
+### Settled in section 10 — the form
+
+Section 10, 2026-12-22, on `backline-layout-2` over `36b268f`. Four calls, all taken as recommended: **the hint at 75 %, the frame's**; **a refused box's dotted line turns to a solid 2 px olive one**; **the band grows down, so the card never
+slides under the stamp**; **the stamp's words are three fields**. Record: `notes/form.md`, *Backline · layout 2*, and `notes/templates.md`, *Backline · layout 2 · The form*.
+
+**Readings.** (1) **The wide typewriter face**, ten sections of ten (heading ink at 768: frame 106–163, wide 105–162, narrow 101–158; at 390 the wide face is the frame's to the pixel). (2) Every turned piece turns about its centre at the three widths.
+(3) The heading's full stop is a run of its own in `BL2_MOSS` at every width. (4) The avatar's fill is the meadow squeezed into a square; ours is the meadow's taller crop (`backline2-hills`), which holds the four men unsqueezed.
+(5) The narrow frames squeeze the card's last inset by about 1 px (`card.foot`).
+
+**Measured.** Roots 887.97 / 860.34 / 697.25, against 888 / 860 / 697.92. Text, stars, stamp, card and polaroids within 2 px of the exports; the frame's `from / event` stands 3 px left of the price's edge at 768, ours on it.
+
+**Verify.** Two-server digest against `36b268f`, ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's form at `arch` 1**. The live pass also flagged 90 Paperback and Headliner files, section 9's noise again: both themes re-run live on both trees differ in 0 of 294. The cap diff (`fieldShown`, caps, columns, identity caps; ten themes, six designs): Backline's form at design 1 alone, and the three new stamp fields.
+Every field at its cap in Latin, `W`s, Cyrillic and Japanese at once, seven boxes, no stamp, all emptied and blank photographs, at three widths, canvas and live, eight boxes refused at their caps included: no text past its card, no sideways scroll, the card's top at least 5 px under the stamp's box.
+Live at three widths: the date mask, a refused and a filled submit (address, subject and body read off the `mailto:`), the sent panel and *Write another* by keyboard with the focus handed on, no address (an inert span), the rings on the turned card, four tab stops, no `<form>`.
+The seam under the map, another dark neighbour, a pale one, a khaki one, and none on olive.
+`reach.mjs` (`ONLY=form.` and `ONLY=who.`) agrees with the `in` rows; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe` (15 slots a width), `focus-probe --prime` (23 controls), `photo-probe` (3 slots at 1440, 1 at 768; `--check`, `--blank`, `--drop`) and `photo-aspect`: all PASS.
+The published tab at 1920, 1440, 768 and 390: no sideways scroll, no page error, no gap at either seam. `page-check.mjs Backline 1`: no errors. `vite build` passes. The testimonials below still opens on the placeholder's straight edge (section 11).
+`limits.mjs` names Backline in `form.price`'s floor at design 1, `focus-probe.mjs` the form's stamp in its ledger, and `reach.mjs` probes the three stamp fields.
+
+### For the user (section 10)
+
+- **The act type reads `DJ · Live Act`**, the page's own Kicker, where the card's frame types `DJ · Live band`.
+- **The page's name is now cut at 24 characters on a Backline page using this form** (it was 30, set by the footer), because on a phone it stands beside the longest price. The Kicker's cap goes from 40 to 31 on the same page.
+- **Past 18 characters the act type can take a second line on a phone**, when the price and its note are at their longest too. The card grows by that line. A Kicker cap of 18 instead of 31 would keep it to one line always: your call.
+- **The stamp and the two photographs are drawn on a computer screen only**, as in the frames; their panel fields say so.
+- **The avatar shows the four men unsqueezed**, where the frame squeezes the wide picture into the square.
+- **With more than about five boxes the desktop band grows taller**, below the stamp.
+- **The line under the button (`note`) is not drawn**, as the frames have none, so its field leaves the panel at this layout.
+- **The hint of *Form fields* is reworded for Backline**, and its other layouts show it too.
+- **The sent panel is our design** (no frame draws one): the title in the typewriter face, the address in olive, *Write another*.
+- **Japanese and Cyrillic fall to another typeface.** At the caps labels and buttons wrap onto more lines, a hint is cut at its box’s edge, and a long Japanese heading or price with no spaces sets very small.
 - **Small type, as drawn**: 9 to 12 px labels at 768 and 390.
 
 *(Each session appends: Settled in section N, For the user.)*
