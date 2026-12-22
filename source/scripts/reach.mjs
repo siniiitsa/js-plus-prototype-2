@@ -92,6 +92,8 @@ const PROBES = [
   { name: 'header.availability', cats: ['header'], param: 'cj', value: { availability: Z } },
   { name: 'header.faceNote', cats: ['header'], param: 'cj', value: { faceNote: Z } },
   { name: 'header.placeBody', cats: ['header'], param: 'cj', value: { placeBody: Z } },
+  // Backline layout 2's hero (section 1): the turned stamp beside the button.
+  { name: 'header.openStamp', cats: ['header'], param: 'cj', value: { openStamp: Z } },
   // JP-061: the layout-3 portrait card's line, which was the kicker's there.
   { name: 'header.cardLine', cats: ['header'], param: 'cj', value: { cardLine: Z } },
   { name: 'bio.credit', cats: ['bio'], param: 'cj', value: { credit: Z } },

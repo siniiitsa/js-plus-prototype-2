@@ -1620,6 +1620,29 @@ two abutting cards turned apart (-0.6 and +0.4 degrees), a dark olive panel (`BL
 the lower-cased TT2020 name with a mustard full stop, the tagline, the two derived link columns and Social under mustard heads, the guest list (or, with no enquiry address or no sign-up label, the Book pill) in a cream `BacklinePill` allowed to grow, a dashed rule and the small print. No seal or photograph. On this seat `s.tx` is the cream and `s.box1` is olive.
 **`BACKLINE_TEARS` has ten keys**: `footer` is the tenth, traced from its own master (no window of the other nine matches it) and raised 0.5 px on a render. This closes layout 1: all eleven sections are Backline's own blocks.
 
+### Backline · layout 2 · The header (section 1, 2026-12-22; `plans/backline/layout-2.md`)
+
+- **`BacklineHero2` / `BL2_HERO`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.backline`. Frames `208:50597` / `208:49538` / `208:57766`
+  (1440 × 900, 768 × 1024.04, 390 × 843.78). A khaki band (Scheme 7) with its grain and **no torn head**; the bar; one cream sheet (Scheme 5) with a shadow. **The root bleeds**
+  (`bleed`), so the grain reaches the window's edges, and the stage is a child inset by `s.surplus`: `'header'` is **not** in `BL2_STAGES`. The grain's box paints the khaki itself,
+  because a size container is a stacking context and the `overlay` would otherwise have nothing to blend with.
+- **The heights are minimums** (user call, 2026-12-22; no `vm.heroH` at design 1): `rowH` at 1440, `copyH` narrow. Short copy is centred, longer copy grows the sheet.
+- **The typewriter face here is the wide one at every width.** The 768 and 390 frames seat the name and the wordmark as the 1440 one does: with the narrow face (JP-177) the 768 name
+  stood 8 px high and the 390 one 4. `display`'s gate in `sectionVm` leaves this header out; **the other layout-2 sections still take the narrow face, unmeasured: each checks its own largest line**.
+- **The name breaks after its first word at every width** (`TITLE_SITES.Backline[1]`: 128 / 104 / 59 at 0.92, `il` 0), as the frames type it. The last word and the moss dot are one `nowrap` run
+  until the size floor, where a word too long for the column may break. `bl2NameEms` measures it, so Cyrillic and CJK count at their fallback width. The dot sits 0.02em under the baseline (`BacklineDot`'s `drop`).
+- **`openStamp`** is a field of its own (user call), seeded `Dates open`, read at Backline's layout 2 alone, dropped when emptied: a 2 px box and its words in the frame's moss `#A9A23A`
+  (`BL2_MOSS`), turned −7°. About 2.4 : 1 on the cream, known and accepted. The mustard stamp the frame hides behind the sheet (`208:50599`) is not drawn.
+- **The photograph** is the header's `image` in a white card turned 1.5° under a khaki strip of tape. Only 768 crops the file, at `50% 8%` (its `FOCUS` row), which keeps the four faces; that frame
+  shows a wider picture than the seeded file holds.
+- **The two notes** print `faceTitle` / `faceBody` and the Location / `placeBody`, turned −1° and +1°. A note with neither line is not drawn, and one alone takes the row. Their 1 px rule is dashed
+  `2,1`, an svg rect with a transparent border holding its room, since no CSS border style draws that pattern. **The later sections' 2,1 dashes can take the same.**
+- **Fields at design 1**: `availability`, `subtitle`, `location`, `placeBody`, `openStamp` joined; `avatar` and `cta2` left. `kicker` and `tags` are `Backline.1.header.*` rows of `INLINE_OFF`. Seeds: `HERO2_BACKLINE`
+  in `COPY2.header`.
+- **Caps**: title 80, availability 48, subtitle 160, Location 34, `faceTitle` 34, `heroCta` 40, `openStamp` 24, `faceBody` and `placeBody` 150, `cta1` 16
+  (`limits.mjs header --themes=8 --designs=1 --upright --extra-lines=availability,location,faceTitle,heroCta,openStamp`). `--check` needs the same flags.
+- **The bar**, the open menu and the pinned bar are in `notes/nav.md`, *Backline · layout 2*.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

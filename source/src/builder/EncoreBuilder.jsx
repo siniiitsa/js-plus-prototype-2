@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow,
+  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, bl2NameEms,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -349,7 +349,8 @@ const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'ga
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
 const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
-// …and Backline's layout 2 (plans/backline/layout-2.md, session 0): empty until a section's session draws its `Backline<Cat>2`.
+// …and Backline's layout 2 (plans/backline/layout-2.md, session 0): empty until a section's session draws its `Backline<Cat>2`. The header
+// (section 1) never joins: its khaki band and grain run to the window's edges, so it bleeds and insets its own stage.
 const BL2_STAGES = new Set([])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
@@ -526,7 +527,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // theme typography
     // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
     // with those metrics (`displayNarrow`, no other theme's). Layouts 1 and 2 (plans/backline/layout-2.md, session 0): the placeholder cards have no frames.
-    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || d === 1) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
+    // Layout 2's header is out: its 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, its section 1).
+    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -1197,9 +1199,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
   vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
   // A layout-2 hero with a tree of its own (`copy2`): the availability line or pill, the place card's line and, Paperback's alone, the face
-  // card's script note, the frame's words until typed over, '' (not drawn) when emptied.
+  // card's script note, and Backline's alone, the words of its turned stamp: the frame's words until typed over, '' (not drawn) when emptied.
   const hero2 = cat === 'header' ? copy2('header', T.name, d) : undefined
-  for (const k of hero2 ? ['availability', 'faceNote', 'placeBody'] : []) {
+  for (const k of hero2 ? ['availability', 'faceNote', 'placeBody', 'openStamp'] : []) {
     if (k in hero2) vm[k] = String(cv(k, hero2[k])).trim()
   }
   // Midcentury's layout-1 booking card (call 8): the lines over and under the year, the same shape.
@@ -1416,6 +1418,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (cat === 'header' && d === 1 && T.name === 'Headliner') {
     vm.hl2Nav = headliner2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
+  // …and Backline's layout 2 (plans/backline/layout-2.md, section 1): the name and its dot, the plain links at desktop, the ink Book now and the
+  // outlined `Menu` box (`backline2NavFit`), in the same place.
+  if (cat === 'header' && d === 1 && T.name === 'Backline') {
+    vm.bl2Nav = backline2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
   // spare. NavBar divides the room it has by this, so the links drop below
@@ -1500,20 +1507,21 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // no Headliner site reads, and no 0.75 (that is Grunge's stand-in for Stones Crush).
       : T.name === 'Headliner' ? (x) => antonEms(x, -0.005)
       // Backline's is TT2020, monospaced: 0.502 em a character (0.547 less the frames' -0.045em), no table.
-      : T.name === 'Backline' ? ttEms
+      // Layout 2's name counts the letters TT2020 lacks at the fallback face's width, since its last word may not break from the dot.
+      : T.name === 'Backline' ? (d === 1 ? bl2NameEms : ttEms)
       // Midcentury's is League Spartan Bold, upper-cased by CSS and tracked +0.005em, which its table (read at none) lacks.
       : T.name === 'Midcentury' ? (x) => spartanEms(x.toUpperCase()) + 0.005 * [...x].length : (navFace ?? frauncesEms)
     const words = vm.brand.split(/\s+/).filter(Boolean).map((w) => face(w))
-    // Layout 1's name ends in the template's dot (a cell of its own, BacklineHero), which stays with the last word.
-    if (T.name === 'Backline' && d === 0 && words.length) words[words.length - 1] += ttEms('.')
+    // Layouts 1 and 2 end the name in the template's dot (a cell of its own, BacklineHero, BacklineHero2), which stays with the last word.
+    if (T.name === 'Backline' && (d === 0 || d === 1) && words.length) words[words.length - 1] += ttEms('.')
     // Headliner's desktop name leaves the tagline over it its room (JP-199).
     // Midcentury's name stands in a fixed cell, which holds it to one line at 1440 and 390 and two at 768 (MIDCENTURY_NAME_ROOM).
     const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM
       : T.name === 'Midcentury' && d === 0 ? MIDCENTURY_NAME_ROOM[Z.dev] : undefined
     // Midcentury's hero is a stage whose every length is a share of its width (MidcenturyHero sets the name in `cqw` too), so its
     // fit is read at the frame's own width: a narrower canvas shrinks the cell and the name together.
-    // So are Paperback's layout-2 hero (PaperbackHero2) and Headliner's (HeadlinerHero2).
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner') && d === 1) ? undefined : pageW, tagRoom)
+    // So are Paperback's layout-2 hero (PaperbackHero2), Headliner's (HeadlinerHero2) and Backline's (BacklineHero2).
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline') && d === 1) ? undefined : pageW, tagRoom)
   }
   // Headliner's layout-2 hero draws its block arrow while the copy leaves it room (section 1, user call 2026-12-18).
   if (cat === 'header' && d === 1 && T.name === 'Headliner') {
@@ -1610,7 +1618,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav && !vm.hl2Nav) {
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav && !vm.hl2Nav && !vm.bl2Nav) {
     vm.navBar = centredNavFit({
       theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,

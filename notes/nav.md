@@ -404,3 +404,17 @@ offsets and rects differ by the scale. Not tested: Safari, Firefox, a real touch
   (`([entry]) =>`). When a re-render and a jump to the top land in one frame the batch is `out, in`, so the stale one wins until the next scroll past
   the hero. Measured by resizing and scrolling to 0 in one tick: 8 of 30 here, and 7 of 30 for Headliner and 4 of 30 for Paperback on `26dace6`,
   before this section. The fix is to read the last entry (`entries.at(-1)`).
+
+## Backline · layout 2 (section 1, 2026-12-22; `plans/backline/layout-2.md` call 4)
+
+- **The bar is the frame's at layout 2 alone**: `BacklineBar2` (`EncoreSection.jsx`), the name as `BacklineWordmark` with its dot in the ink, one link
+  a section inline at desktop, a solid ink `Book now →`, and below desktop (or where the links do not fit) an outlined **`Menu`** box on the right, ahead of
+  Book now in the markup, so Tab reaches it first. Layouts 3 and 4 keep `OWN_BAR.Backline`.
+- **The fit is `backline2NavFit`** (`data.js`, over `BL2_NAV`; `headliner2NavFit`'s shape) → **`vm.bl2Nav`**. The nine seeded links stand at the frame's own gap,
+  28; a longer name closes it to 18, then sets down to 18 px, and then the links go behind `Menu`. `sectionVm` keeps `centredNavFit` off the design
+  (`!vm.bl2Nav`), and `barIsInline` reads `s.bl2Nav?.inline`. `BL2_MENU` is declared in both files: change one, change both.
+- **390 keeps Book now**, where its frame draws `Menu` alone, at the Menu box's height (27.44); the 768 Menu takes Book now's (39.59), where its frame draws none.
+- **The open menu** (user call, 2026-12-22; no frame draws it) is `MenuPanel`'s right-hand row on the khaki **with the band's grain**: Book now, a `Close` box in the
+  Menu box's seat, then `MenuLinks`' Backline arm, lower-case typewriter in ink. The grain is a `z-index: -1` child of the panel, which is a stacking context.
+- **The pinned bar** redraws `BacklineBar2` on a flat khaki band, with no grain, as layout 1's has none. Its drop-down stands at the bar's own gutter. The sentinel's height is
+  `PIN_AFTER_BL2` (74 / 78 / 58).

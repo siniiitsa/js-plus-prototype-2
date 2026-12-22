@@ -66,8 +66,8 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 
 | # | Cat | Desktop | Tablet | Mobile | Composition | Status |
 |---|---|---|---|---|---|---|
-| 0 | *foundation* | — | — | — | Access, seats and schemes, tears, gate, footer row, nav default, copy map, art, photographs | done 2026-12-22, uncommitted |
-| 1 | `header` | `208:50597` · 1440 × 900 | `208:49538` · 768 × 1024.04 | `208:57766` · 390 × 843.78 | **Khaki.** Bar on the band: `kai mercer.`, five links centred, ink `Book now →`; 768 three links and Book now; 390 the name and an outlined `Menu`. Under it **one cream sheet** with a shadow, split by a hairline at 1440. Left: `● Available for bookings`, the name on two lines with a moss dot, the Selector line, ink `Enquire about a date →`, a turned moss-outlined stamp **`Dates open`**. Right: a **taped, turned photograph** with a white keyline, then two dotted-edge notes turned either way: The face of the act; Manchester, UK. Narrow: stacked, the notes side by side | to do |
+| 0 | *foundation* | — | — | — | Access, seats and schemes, tears, gate, footer row, nav default, copy map, art, photographs | done 2026-12-22 (`89266d9`) |
+| 1 | `header` | `208:50597` · 1440 × 900 | `208:49538` · 768 × 1024.04 | `208:57766` · 390 × 843.78 | **Khaki.** Bar on the band: `kai mercer.`, five links centred, ink `Book now →`; 768 three links and Book now; 390 the name and an outlined `Menu`. Under it **one cream sheet** with a shadow, split by a hairline at 1440. Left: `● Available for bookings`, the name on two lines with a moss dot, the Selector line, ink `Enquire about a date →`, a turned moss-outlined stamp **`Dates open`**. Right: a **taped, turned photograph** with a white keyline, then two dotted-edge notes turned either way: The face of the act; Manchester, UK. Narrow: stacked, the notes side by side | done 2026-12-22 |
 | 2 | `bio` | `208:50679` · 1440 × 956 | `208:49588` · 768 × 1229 | `208:57809` · 390 × 918 | **Olive**, torn khaki head. A turned, taped photograph; `03 ┈┈ Three kinds of night` (mustard); `one dj, three rooms.` with a mustard dot; **three pale ticket strips**, each stepped further in and turned its own way, with a dashed stub reading `No. 001` … `003` upright. A mustard ring stamp top right (`Five stars ★ Hosts agree ★`, `5/5`), over the head at 768; none at 390. Narrow: the photograph on top | to do |
 | 3 | `media` | `208:50751` · 1440 × 891.67 | `208:49662` (head) · 163.3 · `208:49668` · 752.73 · `208:49733` · 897.01 | `208:57856` (head) · 156.63 · `208:57862` · 576.4 · `208:57926` · 700.02 | **Dark olive** at 1440, torn olive head. `Nº — Top tracks`, `five worth your ear.` (moss at 1440, cream narrow), a ring stamp, a **fan of three polaroids** (outer two turned), a round mustard play, a **pale player strip** (`● Featured`, the track, a bar with a tick, `1:38 / 4:55`). Right: `Nº — ● Popular`, `top tracks.`, `5 featured / 5 max`, five dotted-ruled rows, `01` and its play mustard, the rest dimmed. **Narrow: the head and fan stand on the bio's olive with no tear; the list is dark olive under one** | to do |
 | 4 | `video` | `208:50909` · 1440 × 902 | `208:49812` · 768 × 1037.04 | `208:58006` · 390 × 1108 | **Pale**, torn dark head. The player in a white keyline with a shadow, a round mustard play, a dashed track; a small turned avatar, `late lights — music video`, the byline, ink `Follow →`. Right: `top music video`, `View all ›`, four keylined thumbnails with a mustard `03:50`. 768: rows 2 × 2. 390: three rows, no `Follow`, a portrait player | to do |
@@ -324,6 +324,36 @@ with no console error, and card 2 draws twelve sections at 1440, 768 and 390.
 - **A video on a Backline layout-1 page changed colour** (pale, where it was olive), because it folds onto layout 2's seat. Section 4 asks whether it takes the new tree too.
 - **The tear's fibre differs from layout 1's**, because the two sets of frames differ: here it is the torn paper's own colour, with no dark shadow under it.
 - **Cream over pale and olive over dark olive are faint seams** wherever a page puts them together. The frames themselves have olive over dark olive, between the bio and the media.
+
+### Settled in section 1 — the header
+
+Section 1, 2026-12-22, on `backline-layout-2` (session 0 was already committed as `89266d9`, the digest's baseline). Four calls, all taken as recommended: **heights as minimums** (900 / 1024 / 844);
+**the open menu** the khaki band with its grain, ink typewriter links in lower case, `Close` in Menu's seat; **`Dates open` a new field** (`openStamp`); **the stamp in the frame's moss**, `#A9A23A`,
+its 2.4 : 1 on the cream accepted. Record: `notes/templates.md`, *Backline · layout 2 · The header*, and `notes/nav.md`, *Backline · layout 2*.
+
+**Readings.** (1) **Session 0's rule for the typewriter face does not hold here**: the 768 and 390 frames seat the name and the wordmark on the 1440 metrics. With the narrow face the 768 name's ink
+stood at y 163 where the frame's is at 171, and the 390 name at 127 against 131; with the wide one, 170 and 130. The small lines cannot tell the two apart (0 to 1 px either way). The header alone is taken off
+`displayNarrow`; the gate still holds for the other sections at design 1, so **each section measures its largest typewriter line first**. (2) `kai mercer.` in the bar is one typed run in ink, its full stop too. (3) The
+right column opens 24 after the left one's rule. (4) The notes' edge is `2,1`. (5) The 768 frame's photograph is a wider crop, held in the file at 628 × 322 alone.
+
+**Measured.** Roots 737.5 on the canvas (900 at a 1440 window) / 1024.3 / 844.3. The ink against the 1× exports is within 2 px at every place read (the wordmark, the name, the dot, the line, the first note).
+The narrow pills are 2 px wider than the nodes': the same words set that much wider here.
+
+**Verify.** Two-server digest against `89266d9`, ten themes, 1,470 renders on the canvas and 1,470 live: **12 move, Backline's header at `arch=1` and `arch=5`**, three widths, both sides. The cap diff: that header's rows
+and the new `openStamp`, shown at Backline's layout 2 alone. Three widths of long names, one long word, Cyrillic, Japanese, emptied fields, no photograph, full caps in prose and in `W`, 0 / 1 / 3 links: nothing
+past its box, no sideways scroll. `reach.mjs` (the header's probes, `openStamp` among them) agrees with every `in` row; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe` 10 slots a width, `photo-probe` 1 slot
+(`--check`, `--blank`, `--drop`), `focus-probe --prime` 11 controls a width, `photo-aspect` at three: all PASS. The published tab at 1920, 1440, 768 and 390: the menu by Enter and Escape with focus back on `Menu`,
+the pinned bar and its drop-down, a link landing under the bar, a visible ring at every stop walked, no error. `page-check.mjs Backline 1`: no errors. `vite build` passes.
+
+### For the user (section 1)
+
+- **Session 0's raised typewriter face is wrong for this header**, and may be for other layout-2 sections. Each one will be measured.
+- **The tablet photograph is a tighter crop than the frame's.** The Figma file holds that wider picture only at 628 px. A larger original would let 768 match.
+- **390 shows Book now beside Menu**, where the frame draws Menu alone, and both are 27 px tall, the frame's height: small for a thumb. The header's main button is 37.
+- **The bar carries nine links** where the 1440 frame draws five.
+- **A one-word name gets one line**, and the first word always stands alone, so `The Midnight Garden…` opens on a line reading `the`.
+- **The place note does not follow the events map**: its `120 mi` is typed, as on the other three templates.
+- **The pinned bar has no grain**, as layout 1's has none.
 
 *(Each session appends: Settled in section N, For the user.)*
 

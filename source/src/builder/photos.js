@@ -756,6 +756,9 @@ const FOCUS = new Map([
   // …and its bio (section 2): the x is the crop the 1440 and 390 frames share, fitted by scanning both against the file (the mean error of a
   // channel 6.7 and 5.6 levels, 27 centred); the y keeps the hair, which a centred cover cuts at 768, where the slot is the wider one.
   [headliner2Guitar, '42% 0%'],
+  // Backline layout 2's header (section 1): only the 768 card crops the file (626 x 321 of a 555 x 519 picture), and a centred cover cuts three
+  // of the four heads off. The 768 frame shows a wider picture, which the Figma file holds at 628 x 322 alone.
+  [backline2Studio, '50% 8%'],
 ])
 
 export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)

@@ -122,7 +122,7 @@ as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's 
 repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
 section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
 **Backline's layout 2 is the fourth** (its session 0, 2026-12-22, `plans/backline/layout-2.md`): every section but the header opens under a torn edge in `vm.seamAbove`,
-and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. No section is fitted yet.
+and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. Only the header is fitted yet (its section 1, 2026-12-22), and it draws no seam.
 The gallery reads it twice (section 6): **`vm.blobAbove`** is true where the section above is the layout-2 repertoire (or no caller
 names it), and only then does the gallery's wedge carry the foot of the repertoire's blob.
 
@@ -183,11 +183,11 @@ mutated through a single `patch()` helper.
   inline links, no wordmark or globe, no centred name, no Listen, no links capsule (and 2026-11-13's *no capsule ground*,
   where the links are drawn). Layouts 1 and 4: mark and name, every section link, Book Now, on the classic five's capsule (Retro none).
   Layouts 2 and 3: a Music / Gigs / About capsule, the name centred, Listen (`cta2`), Book Now. The newer five draw the same shapes in their
-  own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, of which only Paperback's, Midcentury's and Headliner's layout 2 have been fitted: each bar is its frame's, the wordmark and every section link, `PaperbackBar2`, `MidcenturyBar2` and `HeadlinerBar2`). **Tablet and phone are untouched: burger and
+  own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, of which only Paperback's, Midcentury's and Headliner's layout 2, and Backline's layout-2 header, have been fitted: each bar is its frame's, the wordmark and every section link, `PaperbackBar2`, `MidcenturyBar2`, `HeadlinerBar2` and `BacklineBar2`). **Tablet and phone are untouched: burger and
   Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Paperback's, Midcentury's, Headliner's and Backline's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
   lists now exist**: `vm.barLinks` (the desktop bar, follows the resolved `navMode`) and `vm.navLinks` (the burger menus,
   follow only a **stored** `navMode`, else every section). Each fit is arithmetic in `data.js` (`classicNavFit`, `centredNavFit`,
-  `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer five's `*NavFit` for layout 1, `paperback2NavFit`, `midcentury2NavFit` and `headliner2NavFit` for their layout 2), carried as `vm.navBar`; the burger takes
+  `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer five's `*NavFit` for layout 1, `paperback2NavFit`, `midcentury2NavFit`, `headliner2NavFit` and `backline2NavFit` for their layout 2), carried as `vm.navBar`; the burger takes
   over where the links do not fit. **"The menu never covers the page" no longer holds on a scrolled page**: the **pinned bar**
   (`StuckBar`, exported from `EncoreSection.jsx`; its host `PinnedNav` and `scrollPortOf` in `EncoreBuilder.jsx`, `vm.stuck`) is a
   separate page-level `position: sticky` bar at **every width, published tab and Preview only** (the canvas never sticks it), shown
@@ -231,6 +231,7 @@ mutated through a single `patch()` helper.
   **So does Headliner's layout 2** (`HeadlinerBar2`, `vm.hl2Nav`, `headliner2NavFit`; its section 1): the name in Anton with no red square, one link a section inline at
   desktop while they fit, a solid black `Book now ↗`, and an outlined `Menu` box on the right at 768 and 390, ahead of Book now in the markup (`Close` in its seat while open);
   390 keeps Book now, where its frame draws none. Its pinned bar's sentinel is `PIN_AFTER_HL2`.
+  **So does Backline's layout 2** (`BacklineBar2`, `vm.bl2Nav`, `backline2NavFit`, `PIN_AFTER_BL2`; its section 1): the name in the typewriter face with an ink dot, a solid ink `Book now →`, the same `Menu` box; 390 keeps Book now.
   Each fit is arithmetic in `data.js` (`backlineNavFit` → `vm.blNav`, `headlinerNavFit` → `vm.hlNav`, `latticeNavFit` → `vm.ltNav`,
   `paperbackNavFit` → `vm.pbNav`, `midcenturyNavFit` → `vm.mcNav`; `notes/templates.md`, *Backline*, *Headliner*, *Lattice*, *Paperback* and *Midcentury*, *The header*). Lattice's bar stands the frame's 20 from the top (JP-240), so
   the canvas's section toolbar covers Book Now's words and the panel edits them (`INLINE_OFF` `Lattice.0.header.cta1`). **Paperback's layout 1 has one more line of its own**
@@ -808,7 +809,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   and the sweep's published walk is the plan's *The sweep — the record*. Setup card 2 is a fitted page; the calls the pass made on its own are the
   plan's *Open calls*.
 - **Backline is the ninth template and the fourth own-tree one: eleven blocks, none widening a Lime block**
-  (`plans/backline/layout-1.md`, `notes/templates.md` *Backline*; 2026-11-24 to 11-25; **only layout 1 is designed**, and layout 2's own pass is under way (`plans/backline/layout-2.md`; session 0, the foundation, 2026-12-22) —
+  (`plans/backline/layout-1.md`, `notes/templates.md` *Backline*; 2026-11-24 to 11-25; **only layout 1 is designed**, and layout 2's own pass is under way (`plans/backline/layout-2.md`; session 0, the foundation, and section 1, the header (`BacklineHero2`), 2026-12-22) —
   layouts 2–4 and the four header cards 2–4 are Lime's / Pop's trees in Backline's tokens, the placeholders, which render and
   publish; the frames are *JustPay — Batch 2*, "Backline Evolved — Claude Design", the same HTML-to-Figma file, and **they bind
   no variables or modes**: each section's only fill is a grain raster, so every colour is sampled from a render). `sectionVm`
@@ -850,7 +851,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `Courier Prime` and `monospace`; **monospaced at 0.547 em**, so a head's fit is arithmetic, `ttEms`, and it has no arrow,
   star, cross or bullet: those are SVG; **written twice, each face with one set of vertical metrics in both tables**
   (`scripts/tt2020-metrics.mjs`, JP-177), because the font's two sets disagree between operating systems: `TT2020 Base` for desktop and
-  `TT2020 Base Narrow` (`THEMES[8].displayNarrow`) for layouts 1 and 2 and the footer at 768 and 390, whose frames set every typewriter line
+  `TT2020 Base Narrow` (`THEMES[8].displayNarrow`) for layouts 1 and 2 (**not layout 2's header**, whose narrow frames measure as the 1440 one) and the footer at 768 and 390, whose frames set every typewriter line
   0.0635em above its box. Never write that raise as an offset; `notes/templates.md`, *Backline*), labels **`Archivo Backline`** (a CSS alias pinning Archivo at width 75, weight 700), UI
   Archivo, body Inter. **It carries `schemes`** (`THEMES[8]`: Scheme 1 paper `#EAECD7` as its palette, Schemes 2–5 beside it:
   dark olive `#4C4E29`, moss `#A7A03B`, mustard `#D2BD21` and the paper card `#F5F6E8`, and layout 2's 6, 7 and 9: dark `#363719`, khaki `#C7C59F`, pale `#EDEFDA`), `SCHEMES_OF.Backline` rows 0, 2 and 3 identical (row 1 is layout 2's own seats):
