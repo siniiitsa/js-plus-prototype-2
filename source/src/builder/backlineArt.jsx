@@ -550,9 +550,67 @@ export function BacklineScoreRings({ lead, tail, note, noteFont, ink, font, trac
 
 /* ---- Layout 2 (plans/backline/layout-2.md, session 0; desktop master 208:50595) ---- */
 
+// The footer's name stamp (section 12; 208:51690 · 208:50534 · 208:58649): two rings about one centre, the whole of it turned 10 degrees clockwise, with
+// `lead` (MANCHESTER) and `tail` (DJ · SELECTOR) between them in capitals, a star after each, and `note` (est. 21) in the middle as typed. Each width states
+// its own numbers in frame px (`P`: `box`, the rings' [radius, stroke], the letters' baseline radius `base`, size `fs` and tracking, the star's radius, the
+// note's size), since the import set its type by steps, not to scale. The angles are the 4x renders', less the turn: the lead's ink runs -85.3 to 17.8 degrees
+// from the top and the tail's 49.5 to 162.8, with the stars at 33 and 177.7, so the lower left stands bare. A word is centred on its seed's seat and may take
+// the arc up to its stars; one estimated wider than that (`nsWide`, by letter class, since nothing here can measure) is squeezed onto it. `data-fit` states
+// that room for `scripts/limits.mjs` (its only reader). An emptied word is not drawn; the rings and the stars are art and stay.
+// `id` makes the arc paths unique (the caller passes a `useId()`); `size` is the box (a CSS length).
+const NS_ARCS = [[-92.2, 24.7], [41.6, 170.6]]
+const nsEm = (c) => (/[MW]/.test(c) ? 0.78 : /[ I1.,:;'’!|·]/.test(c) ? 0.25 : /[Ѐ-ӿ]/.test(c) ? 0.8 : /[ᄀ-ￜ]/.test(c) ? 1 : 0.56)
+const nsWide = (word, fs, track) => [...word].reduce((n, c) => n + nsEm(c) * fs + track, 0)
+export function BacklineNameStamp({ lead, tail, note, noteFont, ink, font, P, size, id = 'bl-nstamp', style, ...rest }) {
+  const c = P.box / 2
+  const at = (r, deg) => [(c + r * Math.sin((deg * Math.PI) / 180)).toFixed(3), (c - r * Math.cos((deg * Math.PI) / 180)).toFixed(3)]
+  const star = (deg) => {
+    const [cx, cy] = at(P.base + 0.343 * P.fs, deg)
+    return Array.from({ length: 10 }, (_, i) => {
+      const r = i % 2 ? P.star * 0.4 : P.star
+      const a = ((deg + i * 36) * Math.PI) / 180
+      return `${(+cx + r * Math.sin(a)).toFixed(2)},${(+cy - r * Math.cos(a)).toFixed(2)}`
+    }).join(' ')
+  }
+  const noteRoom = 2 * (P.inner[0] - P.inner[1]) * 0.92
+  const noteWide = nsWide(String(note ?? '').toUpperCase(), P.note, 0)
+  return (
+    <svg aria-hidden="true" viewBox={`0 0 ${P.box} ${P.box}`} fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
+      <defs>{NS_ARCS.map(([a, b], i) => <path key={i} id={`${id}-${i}`} d={`M${at(P.base, a).join(' ')}A${P.base} ${P.base} 0 0 1 ${at(P.base, b).join(' ')}`} />)}</defs>
+      <g transform={`rotate(10 ${c} ${c})`}>
+        <circle cx={c} cy={c} r={P.outer[0]} stroke={ink} strokeWidth={P.outer[1]} />
+        <circle cx={c} cy={c} r={P.inner[0]} stroke={ink} strokeWidth={P.inner[1]} />
+        <polygon points={star(33)} fill={ink} />
+        <polygon points={star(177.7)} fill={ink} />
+        {[lead, tail].map((w, i) => {
+          const word = String(w ?? '').trim().toUpperCase()
+          if (!word) return null
+          const [a, b] = NS_ARCS[i]
+          const room = (P.base * (b - a) * Math.PI) / 180
+          const squeeze = nsWide(word, P.fs, P.track) > room
+          return (
+            <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: P.fs, letterSpacing: `${P.track}px` }}>
+              <textPath
+                href={`#${id}-${i}`} startOffset="50%" textAnchor="middle" textLength={squeeze ? room.toFixed(2) : undefined}
+                lengthAdjust={squeeze ? 'spacingAndGlyphs' : undefined} data-fit={room.toFixed(2)}
+              >{word}</textPath>
+            </text>
+          )
+        })}
+        {!!note && (
+          <text
+            x={c - 0.09 * P.note} y={c + 0.65 * P.note} textAnchor="middle" fill={ink} data-fit={noteRoom.toFixed(2)} textLength={noteWide > noteRoom ? noteRoom.toFixed(2) : undefined}
+            lengthAdjust="spacingAndGlyphs" style={{ fontFamily: noteFont, fontWeight: 400, fontSize: P.note }}
+          >{note}</text>
+        )}
+      </g>
+    </svg>
+  )
+}
+
 // What the frames draw that layout 1's kit already holds: the tape (`BacklineTape`, khaki here), and the `Five stars ★ Hosts agree ★` stamp of the bio, the
 // media, pricing, the form and the testimonials (`BacklineScoreRings`: the same rings, inner over outer .435, stroke .088 of the outer radius; the
-// middle word is the section's). The footer's name stamp is a third set of rings (inner over outer .634: 208:51691) and is its section's to add.
+// middle word is the section's). The footer's name stamp is a third set of rings (inner over outer .629: 208:51691): `BacklineNameStamp`, above.
 // `[x]`, `№ —` and `·` are typed. Below are the signs the served TT2020, Archivo and Inter files do not hold.
 
 // Each sign is the outline of the frame's own text node, in em of its font size: `w` x `h` the ink's box, `drop` how far it hangs under the baseline.

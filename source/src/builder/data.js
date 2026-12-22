@@ -4097,6 +4097,12 @@ export const FOOTER2_MIDCENTURY = { statement: "Let's make your night unforgetta
 // is the shared `FOOTER_CREDIT` (the frame's), and its links its layout 1's eight (`FOOTER_LINKS_HEADLINER`, `Shows` for the frame's `Shows/coverage`),
 // so the row carries no `linkRows`.
 export const FOOTER2_HEADLINER = { statement: "Let's make your night unforgettable.", cta: 'Book now' }
+// …and Backline's (plans/backline/layout-2.md, section 12; 208:51680 · 208:50525 · 208:58639): the same two, the statement in lower case by the tree, its
+// links layout 1's eight (`FOOTER_LINKS_BACKLINE`, `Shows` for the frame's `Shows/coverage`; user call, 2026-12-22), and the ring stamp by the name: three
+// texts of the footer's own (user call), as the bio's, the media's, pricing's and the form's are.
+export const FOOTER2_BACKLINE = {
+  statement: "Let's make your night unforgettable.", cta: 'Book now', stampLead: 'Manchester', stampTail: 'DJ · Selector', stampNote: 'est. 21',
+}
 // A template's own words at its layout 2, one table a category by template, for the templates whose layout 2 is an own tree
 // (plans/headliner/layout-2.md, *Settled in session 0*, the seed gates). `copy2` is the one gate: sectionVm takes its seeds from it and
 // fieldSeed its `copy2(…)[f.k]`, so a template joins a category by adding its row here. A category joins in the session that converts
@@ -4113,7 +4119,7 @@ const COPY2 = {
   map: { Paperback: MAP2_PAPERBACK, Midcentury: MAP2_MIDCENTURY, Headliner: MAP2_HEADLINER, Backline: MAP2_BACKLINE },
   form: { Paperback: FORM2_PAPERBACK, Midcentury: FORM2_MIDCENTURY, Headliner: FORM2_HEADLINER, Backline: FORM2_BACKLINE },
   testimonials: { Paperback: TESTI2_PAPERBACK, Midcentury: TESTI2_MIDCENTURY, Headliner: TESTI2_HEADLINER, Backline: TESTI2_BACKLINE },
-  footer: { Paperback: FOOTER2_PAPERBACK, Midcentury: FOOTER2_MIDCENTURY, Headliner: FOOTER2_HEADLINER },
+  footer: { Paperback: FOOTER2_PAPERBACK, Midcentury: FOOTER2_MIDCENTURY, Headliner: FOOTER2_HEADLINER, Backline: FOOTER2_BACKLINE },
 }
 // The table at design 1, undefined at every other design, template and category.
 export const copy2 = (cat, themeName, design) => (design === 1 ? COPY2[cat]?.[themeName] : undefined)
@@ -4769,8 +4775,6 @@ export const FOOTER_TARGETS = [
   { v: 'link', l: 'Web address' },
 ]
 
-// The Book button's hint where it stands only in the guest list's place.
-const FOOTER_CTA_FALLBACK_HINT = 'Shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.'
 // Not a field: it is the platform's byline, not the artist's.
 export const FOOTER_CREDIT = 'A JustPay Product'
 // Paperback's footer sets the credit as its frame does, `A JustPay product` (JP-228, QA round 1). The constant above is the platform's and
@@ -7570,13 +7574,23 @@ export const FIELDS = {
     // Headliner's design 1, *Statement* (plans/headliner/layout-2.md, section 12), sets it in Anton at the left column's foot (under the top row narrow),
     // seeded FOOTER2_HEADLINER's; its design 0 prints the tagline in the same key (FOOTER_STATEMENT_HEADLINER). Its design 1 measured 2026-12-21 (limits.mjs footer
     // --themes=7 --designs=1, the fitted floor, FLOOR_AT): 44 (46 / 48 / 44).
-    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [1], Midcentury: [1], Headliner: [0, 1], '*': [0] },
-      chars: { Grunge: [45], Lattice: [37], Paperback: [null, 44], Headliner: [59, 44], Backline: [74, 74], Midcentury: [36, 41], '*': [36] } },
+    // Backline's design 1, *Statement* (plans/backline/layout-2.md, section 12), sets it in TT2020 in the same seats, seeded FOOTER2_BACKLINE's, and measured
+    // 2026-12-22 (limits.mjs footer --themes=8 --designs=1, the fitted floor): 41, the frame's two lines at 1440 and 768 and three at 390 (42 / 41 / 47).
+    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [1], Midcentury: [1], Headliner: [0, 1], Backline: [0, 1], '*': [0] },
+      chars: { Grunge: [45], Lattice: [37], Paperback: [null, 44], Headliner: [59, 44], Backline: [74, 41], Midcentury: [36, 41], '*': [36] } },
     // Paperback's design-1 seal (section call 12): the words round the turned white disc by the name, the header vinyl's layout-1 words, in
     // capitals by the svg, the typed `·` set as the frame's bullet. Emptied, the disc and its vinyl stay, bare; the Seal select hides it all.
     // Its cap is the seed's 30, the frame's floor: prose of 30 capitals runs 284 on the arc the seed's 282.1 fills (29 / 29 / 33 measured).
     { k: 'ringText', l: 'Seal ring text', d: BADGE_PAPERBACK, in: { Paperback: [1], '*': [] }, chars: 30, stamp: 'fit',
       hint: 'The words round the seal by your name, in capitals. Left empty, the seal is bare. The Seal select below hides the whole seal.' },
+    // Backline's design-1 stamp (plans/backline/layout-2.md, section 12; user call, 2026-12-22): three texts of the footer's own, at all three widths.
+    // Measured 2026-12-22 (limits.mjs footer --themes=8 --designs=1): 11, 13 and 13, the arcs' and the inner ring's room.
+    { k: 'stampLead', l: 'Stamp, first words', d: FOOTER2_BACKLINE.stampLead, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 11] }, stamp: true,
+      hint: 'The first words round the stamp by your name, in capitals. Empty all three stamp lines and it is not drawn.' },
+    { k: 'stampTail', l: 'Stamp, second words', d: FOOTER2_BACKLINE.stampTail, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 13] }, stamp: true,
+      hint: 'The second words round the stamp, in capitals. Left empty, they are not drawn.' },
+    { k: 'stampNote', l: 'Stamp, middle', d: FOOTER2_BACKLINE.stampNote, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 13] }, stamp: true,
+      hint: 'The words in the middle of the stamp, as typed. Left empty, they are not drawn.' },
     // Paperback's footer photograph, the tilted keyline card between the name and the right-hand edge. Seeded (PAPERBACK_PHOTOS.footer);
     // no other template's footer draws a photograph, so no other template offers the box.
     { k: 'image', l: 'Photo', type: 'image', aspect: [5, 4], in: { Paperback: [0], '*': [] },
@@ -7594,7 +7608,9 @@ export const FIELDS = {
       // the label 20, and below its `cta` 41, its `copyright` 39 and the identity title's 33.
       // Headliner's design 1 (layout 2's footer, plans/headliner/layout-2.md, section 12) measured 2026-12-21 (limits.mjs footer --themes=7 --designs=1): the label 26
       // (30 / 48 / 26: one line, its column an equal share of the row), and below its `cta` 53, its `copyright` 56 and the identity title's 42.
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19, 26], Backline: [17, 17], Midcentury: [16, 20] } },
+      // Backline's design 1 (layout 2's footer, plans/backline/layout-2.md, section 12) measured 2026-12-22 (limits.mjs footer --themes=8 --designs=1): the label 22
+      // (24 / 40 / 22), and below its `cta` 43 (53 / 88 / 43), its `copyright` 51 (193 / 96 / 51) and the identity title's 39.
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19, 26], Backline: [17, 22], Midcentury: [16, 20] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
@@ -7664,10 +7680,10 @@ export const FIELDS = {
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     // Paperback's design 1 (layout 2's footer) carries design 0's 36 until its section measures it.
     // Paperback's design 1 measured 2026-12-16 (section 12): 55, the pill one line up to its column's width at 390 (67 / 108 / 55), as the testimonials' 61.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41, 53], Backline: [31, 31], Midcentury: [25, 41], '*': [16] },
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41, 53], Backline: [31, 43], Midcentury: [25, 41], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
-        Backline: FOOTER_CTA_FALLBACK_HINT,
+        Backline: 'On the Statement footer, always shown. On the Guest list footer, shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
         Paperback: 'On the Statement footer, always shown. On the Guest list footer, shown only in the guest list’s place: when the page has no Enquiry Form (or its address is empty), or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
         // …and on its *Statement* footer (layout 2's, plans/headliner/layout-2.md, section 12) always shown, the orange button under the links.
         Headliner: 'On the Statement footer, always shown. On the Guest list footer, shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
@@ -7686,7 +7702,7 @@ export const FIELDS = {
       // Paperback's design 1 (layout 2's footer) carries design 0's 34 until its section measures it.
       // Paperback's design 1 measured 2026-12-16 (section 12): 57, one line beside the credit at 390 (221 / 110 / 57).
       // Headliner's design 1 measured 2026-12-21 (section 12): 56, one line beside the credit at 390 (238 / 119 / 56).
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39, 56], Backline: [36, 36], Midcentury: [40, 39] } },
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39, 56], Backline: [36, 51], Midcentury: [40, 39] } },
   ],
 }
 
@@ -8181,6 +8197,9 @@ export const INLINE_OFF = {
   'Midcentury.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Headliner.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-211); the panel edits it',
   'Midcentury.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book link shows only with no Enquiry Form address or an emptied sign-up button (plans/midcentury/layout-1.md, section 11); the panel edits it',
+  'Backline.1.footer.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.footer.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.footer.stampNote': 'text in the middle of the stamp (an svg text): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-190); the panel edits it',
   // Paperback's footer (JP-227): the Book pill stands in the guest list's place alone, as Backline's does; and the testimonials disc's ring (JP-226), an svg textPath at tablet and phone width alone.
   'Paperback.0.footer.cta': 'not drawn while the guest list stands, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-227); the panel edits it',
@@ -8523,8 +8542,8 @@ export const IDENTITY_CHARS = {
       // Its design 1 (layout 2's footer, section 12) measured 2026-12-21 (--designs=1): 42, the name beside its rule and the eye, two lines at 390 (88 / 99 / 42).
       Headliner: [31, 42],
       // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0, `who.title`): the name in the left column holds 30 at 1440 in two lines (72 at 768, 39 at 390).
-      // Its design 1 (layout 2's footer, plans/backline/layout-2.md, call 3) carries design 0's 30 until its section 12 measures it; so do its `links.label` 17, `cta` 31, `copyright` 36 and `statement` 74.
-      Backline: [30, 30],
+      // Its design 1 (layout 2's footer, plans/backline/layout-2.md, section 12) measured 2026-12-22 (--designs=1): 39, the name beside its rule and the stamp, two lines at 390 (79 / 79 / 39).
+      Backline: [30, 39],
       // Midcentury's layout 1 (2026-12-14, section 11) sets the name one word a line (user call), so a word is a line and the probe's line rule
       // reads 19 (three words of prose). Nothing else binds up to 124 (a word wider than the cell shrinks to it), so the cap is a judgement:
       // the largest of the header's own Title caps (64 at layout 1, 80 at cards 2–4: the footer stands on every page), so the footer never

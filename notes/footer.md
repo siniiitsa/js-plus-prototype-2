@@ -490,3 +490,36 @@ and the stage the frame's 1440, 240 in from each side.
   renders a side, the live pass rerun for themes 6 and 7 past font-load noise); `inline-probe --cat footer` at 1440 and 768: PASS (11 slots hit, 0
   off; the name and the credit unhit); `focus-probe --prime`: 19 controls, 0 failing; `photo-probe` and `photo-aspect`: PASS; no ledger row. Published
   heights 412.5 (1180) / 503.4 / 781 / 699.8, at 1920 the band full-bleed round the 1440 stage; all nine controls follow to their sections.
+
+## Backline · layout 2 · *Statement* (2026-12-22; `plans/backline/layout-2.md`, *Settled in section 12*)
+
+Backline's footer has two designs (`FOOTER_DESIGNS`, its plan's call 3): design 0, *Guest list*, is `BacklineFooter` (above), and **design 1, *Statement***,
+which setup card 2 alone gives, is **`BacklineFooter2`**, dispatched at `Footer`'s head on `s.limeTree && s.backline && s.v1` (its one hook, the svg ids', is
+its own; no guest list, no state). Frames `208:51680` · `208:50525` · `208:58639`, **517 / 781.04 / 699.65** tall. `BL2_FOOTER` holds the per-width numbers;
+`footer` is in `BL2_STAGES`, and the root bleeds back through `vm.pad`, as the pass's other bands do.
+
+- **The picture**: the dark olive band (Scheme 6, the design's own seat, on any page) under the torn seam (`vm.seamAbove`, `BL2_TEAR.footer`), grain `dark`, every ink and
+  rule cream (`s.onScheme[5].bg`). The import is Midcentury's: at 1440 the top row over the statement, pushed apart, a dotted 1 px rule, and the links over
+  the button at the block's top; at 768 and 390 one column with the rule between the statement and the links. Then a dotted rule and the small print. **The
+  main block holds the frame's height as a minimum** (340.59 / 622.64 / 566.16; user call), so 194 and 213 stand empty under the button at 768 and 390. The 1440
+  content starts 14 lower than the frame's padding says (its content frame stands at y 14): `top` is 70. Every rule is an svg line dashed `2 1` at 1 px (the
+  390 frame's .88 is the import's scale); the vertical one hides while the right column is empty, the narrow one while there is neither link nor button.
+- **The typewriter face is the wide one at every width** (the twelfth section of twelve): the statement's ink top in its box is 14.75 at 768 and 12.5 at 390 in the frame, 15 and 12.5
+  in `TT2020 Base`, 12 and 10.5 in the narrow face. `display`'s gate names the footer at design 1; **design 0 keeps the narrow face**. The 390 name is seated 1.25 lower.
+- **The top row**: the name (28 / 25 / 18), a 2 px rule at 60 % (120 / 108 / 78.37), and at the row's right end the ring stamp. A long name first takes the rule's
+  room (down to `BL2_FOOT_RULE_MIN`, 24), then wraps beside the stamp, fitted to its longest unbroken run (`vm.footerNameEms`). With no stamp the name takes its room.
+- **The stamp** is `BacklineNameStamp` (`backlineArt.jsx`), a third set of rings: box 108 / 97.19 / 72.2, turned **+10°**, each width stating its own radii, letter size
+  and tracking, since the import stepped its type. Its words are **three fields of the footer's own** (user call), `stampLead` / `stampTail` / `stampNote`, seeded
+  `Manchester` / `DJ · Selector` / `est. 21` in `FOOTER2_BACKLINE` and read through `vm.stamp`, which is null at design 0. An emptied word is not drawn; all three emptied, no stamp. There is no Show / Hide.
+- **The statement** (`statement`, now `in: { …, Backline: [0, 1] }`): 48 / 45 / 33 in lower case by CSS, `pre-line`, held to the frame's 575 / 517.5 / 303.71, its own
+  last full stop mustard at all three widths. It wraps at its size and shrinks for one long run alone (`vm.footerWordEms`, by `unbrokenRuns`, so Japanese wraps).
+  **The `vm.footerWordEms` block for layout 1's name is gated to `!foot2`.**
+- **The links** are layout 1's eight (`Shows` for the frame's `Shows/coverage`; user call), Archivo Condensed Bold 16 / 14 / 11, two columns read down, each `fit-content` of an equal
+  share. **The button** is `BacklinePill2` in mustard with ink type, to `vm.bookTo` (the form, else the calendar, else pricing, else plain), dropped when emptied. **The small
+  print** is one size a width, 12 / 11 / 8 (user call: the 768 frame sets the copyright at 10).
+- **Live**: links and button carry `.hv-focus` and the root sets `--hvRing` to the cream.
+- **Caps at design 1** (`limits.mjs footer --themes=8 --designs=1`; `FLOOR_AT['footer.statement']` gains Backline `[1]`): `statement` **41** (42 / 41 / 47), link label **22**
+  (24 / 40 / 22), `cta` **43** (53 / 88 / 43), `copyright` **51** (193 / 96 / 51), the name **39** (79 / 79 / 39), the stamp **11 / 13 / 13**. Design 0's are unchanged.
+- **Ledger**: `INLINE_OFF`'s three `Backline.1.footer.stamp*` rows; `focus-probe` boxes the three on the one disc.
+- **Proofs** (2026-12-22): the two-server digest against `ec9d718` moves only `cat=footer&arch=1&theme=8` (three widths, canvas and live; 1,470 renders a side); `inline-probe --cat footer`: PASS
+  (11 slots hit a width, 3 off); `focus-probe --prime`: 22 controls, 0 failing; `photo-probe` and `photo-aspect`: PASS. Published heights 517.3 (1920) / 517.6 / 781 / 699.7.

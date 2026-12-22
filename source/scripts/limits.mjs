@@ -169,7 +169,7 @@ const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Latt
   // …and so is its layout-2 form card's price, in a column at most half the card's head row (section 10), and Headliner's and Backline's (section 10 of each plan).
   'form.price': { Midcentury: [1], Headliner: [1], Backline: [1] },
   // …and its layout-2 footer's statement, fitted to its column by its widest word (section 12).
-  'footer.statement': { Midcentury: [1], Headliner: [1] } }
+  'footer.statement': { Midcentury: [1], Headliner: [1], Backline: [1] } }
 const shrinkFloor = (p, themeName, a) => fitted(p) ? 0.5 : FLOOR[p.key] ?? (FLOOR_AT[`${p.cat}.${p.key}`]?.[themeName]?.includes(a) ? 0.75 : 1)
 // A repeater's list count whose chip row is the union over every row (session 5).
 const UNION_COUNT = new Set(['songs.tags#'])

@@ -33,7 +33,7 @@ import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
-import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, BacklineSeam, BacklineGlyph, BacklineStars, BacklinePencilRing, backlineNotch } from './backlineArt.jsx'
+import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, BacklineNameStamp, BacklineSeam, BacklineGlyph, BacklineStars, BacklinePencilRing, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Star, Plus, X, Search, User,
@@ -52397,6 +52397,180 @@ function HeadlinerFooter2({ s }) {
   )
 }
 
+// Backline · layout 2 · the footer, *Statement* (plans/backline/layout-2.md, section 12; frames 208:51680 · 208:50525 · 208:58639, 517 / 781.04 /
+// 699.65 tall): the footer's second design, which setup card 2 alone gives. It stands at `Footer`'s head on `s.v1` (its one hook, the ids', is its own).
+// The dark olive band (Scheme 6, the footer's own design's seat) under the torn seam in the ground of the section above (`vm.seamAbove`; the frame's is the
+// testimonials' cream), with every ink and rule cream (`s.onScheme[5].bg`). The import is Midcentury's (`MC2_FOOTER`): at 1440 two columns either side of a
+// dotted 1 px rule, the left the top row over the statement, pushed apart, the right the links over the button at the block's top; at 768 and 390 one
+// column, the rule between the statement and the links. Then a dotted rule and the small print. The top row: the name in TT2020 (the wide face at every
+// width, measured), its 60 % rule on the name's line, and at the row's right end the mustard ring stamp (`BacklineNameStamp`: the footer's own three words;
+// all emptied, no stamp, and the name takes its room). The statement in TT2020 48 / 45 / 33 in lower case, its own last full stop mustard, fitted to its widest
+// word (`vm.footerWordEms`); eight links in two columns read down; the mustard `Book now` (`BacklinePill2`, ink type). The main block holds the frame's height as a
+// minimum (user call, 2026-12-22: the 768 and 390 frames stand 194 and 213 empty under the button), and the small print sets one size a width, the
+// credit's (user call: the 768 frame sets the copyright at 10 beside an 11).
+// A type triple is [size, line height, seat], the seat a top that moves no box. `top` at 1440 is the frame's 56 plus the 14 its content frame stands
+// down. The stage is `vm.pad`'s (BL2_STAGES), and the root bleeds back through it, so the grain and the tear reach the window's edges.
+const BL2_FOOTER = {
+  desktop: {
+    fw: 1440, top: 70, foot: 55.41, side: 49, gap: 20, minH: 340.59, cols: { r: 491.594, gap: 56, inner: 26 }, stack: 16,
+    mark: { name: [28, 1, 0], ruleGap: 12, ruleW: 120, rowGap: 16 },
+    stamp: { box: 108, outer: [47.25, 2.75], inner: [29.7, 1.25], base: 39.4, fs: 9, track: 2.2, star: 4.2, note: 8 },
+    h2: [48, 1, 0], hw: 575,
+    links: { type: [16, 17 / 16], row: 17, colGap: 64, rowGap: 18 },
+    pill: { h: 46, pad: 20, size: 15, gap: 10, arrow: 15.75 },
+    small: { pt: 16, gap: 12, type: [12, 1.2] },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 56, side: 49, gap: 18, minH: 622.64, cols: null, stack: 21.6,
+    mark: { name: [25, 1.008, 0], ruleGap: 10.8, ruleW: 108, rowGap: 14.4 },
+    stamp: { box: 97.188, outer: [42.3, 2.5], inner: [26.6, 1.25], base: 34.4, fs: 9, track: 1.28, star: 4.2, note: 7 },
+    h2: [45, 1, 0], hw: 517.5,
+    links: { type: [14, 16 / 14], row: 16, colGap: 57.6, rowGap: 16.2 },
+    pill: { h: 41.375, pad: 18, size: 13, gap: 9, arrow: 14.188 },
+    small: { pt: 14.4, gap: 10.8, type: [11, 1.178] },
+  },
+  mobile: {
+    fw: 390, top: 49.308, foot: 49.308, side: 43.145, gap: 13.031, minH: 566.16, cols: null, stack: 15.673,
+    mark: { name: [18, 1.013, 1.25], ruleGap: 7.836, ruleW: 78.365, rowGap: 10.39 },
+    stamp: { box: 72.2, outer: [31.37, 1.75], inner: [19.72, 1], base: 25.4, fs: 6, track: 1.3, star: 2.75, note: 5 },
+    h2: [33, 1, 0], hw: 303.71,
+    links: { type: [11, 12.327 / 11], row: 12.327, colGap: 41.736, rowGap: 11.711 },
+    pill: { h: 33.459, pad: 13.031, size: 11, gap: 6.516, arrow: 11.446 },
+    small: { pt: 10.39, gap: 7.836, type: [8, 1.321] },
+  },
+}
+const BL2_FOOT_RULE_MIN = 24
+function BacklineFooter2({ s }) {
+  const id = useId().replace(/:/g, '')
+  const dev = hl2Dev(s)
+  const P = BL2_FOOTER[dev]
+  const M = P.mark
+  const L = P.links
+  const S = P.small
+  const C = P.cols
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const cream = O[5].bg          // #F5F6E8: every ink and rule
+  const mustard = O[4].bg        // the stamp, the statement's full stop and the button
+  const ink = O[7].activeBg      // #23240F: the button's type
+  const seat = (t) => (t[2] ? { position: 'relative', top: u(t[2]) } : null)
+  const type = (t, extra) => ({ fontFamily: s.display, fontWeight: 400, fontSize: u(t[0]), lineHeight: t[1], letterSpacing: BL_TRACK, textTransform: 'lowercase', ...extra })
+  const label = (t, extra) => ({ ...bl2Label(s, t[0], u), lineHeight: t[1], ...extra })
+
+  const { stampLead, stampTail, stampNote } = s.stamp
+  const stamped = !!stampLead || !!stampTail || !!stampNote
+  // The wordmark: the name, then its rule at 60 % on the name's line. The name's measure is the row less the stamp, the gaps and the rule at its least.
+  const colW = C ? P.fw - 2 * P.side - C.r - 2 * C.gap - 1 : P.fw - 2 * P.side
+  const room = colW - (stamped ? P.stamp.box + M.rowGap : 0) - M.ruleGap - BL2_FOOT_RULE_MIN
+  const brand = String(s.brand || '').trim()
+  const wordmark = !!brand && (
+    <div style={row(u(M.ruleGap), { flex: '1 1 auto', alignItems: 'flex-start', minWidth: 0 })}>
+      <div style={type(M.name, {
+        flex: 'none', minWidth: 0, maxWidth: u(room), color: cream, overflowWrap: 'anywhere',
+        fontSize: s.footerNameEms ? `min(${u(M.name[0])}, calc(${u(room)} / ${s.footerNameEms}))` : u(M.name[0]),
+      })}><span style={seat(M.name)}>{s.brand}</span></div>
+      <span aria-hidden style={{
+        flex: `0 1 ${u(M.ruleW)}`, minWidth: u(BL2_FOOT_RULE_MIN), height: '2px', marginTop: `calc(${u(M.name[0] * M.name[1] / 2)} - 1px)`, background: cream, opacity: 0.6,
+      }} />
+    </div>
+  )
+  const top = (
+    <div style={row(u(M.rowGap), { alignItems: 'flex-start', justifyContent: 'space-between', minWidth: 0 })}>
+      {wordmark || <span />}
+      {stamped && (
+        <BacklineNameStamp
+          lead={stampLead} tail={stampTail} note={stampNote} noteFont={s.body} ink={mustard} font={s.label} P={P.stamp} id={`bl2-foot-${id}`} size={u(P.stamp.box)}
+          style={{ flex: 'none' }}
+        />
+      )}
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the field is an area).
+  const words = String(s.footerStatement || '').trim()
+  const statement = !!words && (
+    <h2 style={type(P.h2, {
+      margin: 0, color: cream, maxWidth: u(P.hw), overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+      fontSize: s.footerWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.footerWordEms}))` : u(P.h2[0]),
+    })}>{words.endsWith('.') ? <>{words.slice(0, -1)}<span style={{ color: mustard }}>.</span></> : words}</h2>
+  )
+  // The links, the halved list placed down two columns (the DOM and the Tab order read the same). An address the artist typed leaves the page in
+  // a new tab, a section id scrolls, and on the canvas both are an <a> with no href at all (`navHref`). Ringed in cream while live.
+  const cols = s.footerCols
+  const links = s.footerLinks.length > 0 && (
+    <div style={{
+      // Each column is its widest label, as the frame's, up to an equal share of the row, so a label at its cap holds with every label at it.
+      display: 'grid', gridTemplateColumns: cols.map(() => `fit-content(calc((100% - ${cols.length - 1} * ${u(L.colGap)}) / ${cols.length}))`).join(' '),
+      gridAutoRows: `minmax(${u(L.row)}, auto)`,
+      // Stretched across its column, so the share has a width to read; the tracks still stand at the start.
+      justifyContent: 'start', alignSelf: 'stretch', columnGap: u(L.colGap), rowGap: u(L.rowGap), minWidth: 0, maxWidth: '100%',
+    }}>
+      {cols.map((list, ci) => list.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return (
+          <a key={`${ci}.${i}`} {...(ext || { href: navHref(s, l.to) })} className={s.live ? 'hv-focus' : undefined} style={label(L.type, {
+            gridColumn: ci + 1, gridRow: i + 1, alignSelf: 'start', minWidth: 0, color: cream, textDecoration: 'none', cursor: 'pointer', overflowWrap: 'anywhere',
+          })}>{l.label}</a>
+        )
+      }))}
+    </div>
+  )
+  // The button, on the page's booking anchor; a long label wraps.
+  const pill = !!s.footerCta && (
+    <BacklinePill2 s={s} label={s.footerCta} to={s.bookTo} u={u} P={P.pill} bg={mustard} ink={ink} ring
+      style={{ alignSelf: 'flex-start', maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+  )
+  // The frames' 1 px rules, dashed 2,1, which no CSS border style draws; unscaled at 390 too (the frame's .88 is the import's scale).
+  const rule = (extra) => (
+    <svg aria-hidden style={{ display: 'block', flex: 'none', width: '100%', height: 1, pointerEvents: 'none', ...extra }}>
+      <line x1="0" y1="0.5" x2="100%" y2="0.5" stroke={cream} strokeDasharray="2 1" />
+    </svg>
+  )
+  const main = C ? (
+    <div style={row(u(C.gap), { alignItems: 'stretch', minHeight: u(P.minH), minWidth: 0 })}>
+      <div style={col(u(P.stack), { flex: '1 1 0', minWidth: 0, justifyContent: 'space-between', alignItems: 'stretch' })}>
+        {top}{statement}
+      </div>
+      {/* The rule stands between the columns only while the right one holds something. */}
+      <div aria-hidden style={{ position: 'relative', flex: 'none', width: 1, visibility: links || pill ? undefined : 'hidden' }}>
+        <svg style={{ position: 'absolute', left: 0, top: 0, width: 1, height: '100%', pointerEvents: 'none' }}>
+          <line x1="0.5" y1="0" x2="0.5" y2="100%" stroke={cream} strokeDasharray="2 1" />
+        </svg>
+      </div>
+      <div style={col(u(C.inner), { flex: `0 0 ${u(C.r)}`, minWidth: 0, alignItems: 'flex-start' })}>
+        {links}{pill}
+      </div>
+    </div>
+  ) : (
+    <div style={col(u(P.stack), { minHeight: u(P.minH), minWidth: 0, alignItems: 'stretch' })}>
+      {top}{statement}
+      {/* The rule stands over the links (or the button) only while one of them is drawn. */}
+      {(links || pill) && rule()}
+      {links}
+      {!!pill && <div style={{ display: 'flex', minWidth: 0 }}>{pill}</div>}
+    </div>
+  )
+
+  return (
+    <div style={{
+      position: 'relative', containerType: 'inline-size', overflow: 'hidden', background: s.bg, color: cream,
+      margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}`, ...(s.live && { '--hvRing': cream }),
+    }}>
+      <BacklineGrain src={s.backlineGrain} size={u(192)} tone="dark" />
+      <div style={{ position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG }}>
+        {main}
+        <div style={{ marginTop: u(P.gap) }}>
+          {rule()}
+          <div style={row(u(S.gap), { alignItems: 'flex-start', justifyContent: 'space-between', paddingTop: u(S.pt) })}>
+            {!!s.copyright && <span style={label(S.type, { flex: '1 1 0', minWidth: 0, overflowWrap: 'anywhere' })}>{s.copyright}</span>}
+            <span style={label(S.type, { flex: 'none', marginLeft: 'auto', opacity: 0.8, whiteSpace: 'nowrap' })}>{s.footerCredit}</span>
+          </div>
+        </div>
+      </div>
+      {!!s.seamAbove && <BacklineSeam cat="footer" dev={dev} ground={s.seamGround} colour={s.seamAbove} below={s.bg} grain={s.backlineGrain} u={u} id={`bl2-foot-seam-${id}`} />}
+    </div>
+  )
+}
+
 // Midcentury · layout 1 · the footer (plans/midcentury/layout-1.md, section 11; frames 208:36681 · 208:40544 · 208:42651, 411.75 / 752.09 / 983.02 tall).
 // A tree of its own at `Footer`'s head (`Footer` owns no hook); the guest list's state is this block's, as Headliner's and Backline's are. The bio's stage:
 // the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 48 down and 64 / 51 / 38 over the foot.
@@ -52586,7 +52760,8 @@ function Footer({ s }) {
   if (s.limeTree && s.midcentury && s.v1) return <MidcenturyFooter2 s={s} />
   if (s.limeTree && s.midcentury && s.v0) return <MidcenturyFooter s={s} />
   // It has two designs since layout 2's session 0 (`FOOTER_DESIGNS`, data.js; plans/backline/layout-2.md, call 3): layout 1's, *Guest list*, is
-  // BacklineFooter, and layout 2's, *Statement*, falls to the tree below in Backline's tokens, the placeholder, until its section 12 draws BacklineFooter2.
+  // BacklineFooter, and layout 2's, *Statement*, BacklineFooter2 (section 12), whose one hook is its own.
+  if (s.limeTree && s.backline && s.v1) return <BacklineFooter2 s={s} />
   if (s.limeTree && s.backline && s.v0) return <BacklineFooter s={s} />
   // It has two designs since layout 2's session 0 (`FOOTER_DESIGNS`, data.js; plans/headliner/layout-2.md, call 3): layout 1's, *Guest list*, is
   // HeadlinerFooter, and layout 2's, *Statement*, HeadlinerFooter2 (section 12), which holds no state.

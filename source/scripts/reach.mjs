@@ -252,6 +252,8 @@ const PROBES = [
   { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '', guestButton: '' }, value: { guestCta: '', guestButton: '', cta: 'ZZ' } },
   // Paperback's layout-2 footer, *Statement* (section 12): the statement, the seal's words and its Show / Hide, beside the shared copyright.
   ...['statement', 'ringText', 'copyright'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: Z } })),
+  // Backline's layout-2 footer stamp (section 12): three words of its own.
+  ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'footer.showBadge=hide', cats: ['footer'], param: 'cj', value: { showBadge: 'hide' } },
   { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },

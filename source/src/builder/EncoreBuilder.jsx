@@ -351,7 +351,7 @@ const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'ga
 const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Backline's layout 2 (plans/backline/layout-2.md, session 0): each section adds its own as it draws its `Backline<Cat>2`. The header
 // (section 1) never joins: its khaki band and grain run to the window's edges, so it bleeds and insets its own stage.
-const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials'])
+const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -398,6 +398,8 @@ const FOOT2_EMS = {
   Midcentury: (w) => MC2_FOOT_FIT * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length),
   // Headliner's (plans/headliner/layout-2.md, section 12): Anton tracked -0.5 %, its heads' measure (`hl2WordEms`), times HL2_FOOT_FIT.
   Headliner: (w) => HL2_FOOT_FIT * hl2WordEms(w),
+  // Backline's (plans/backline/layout-2.md, section 12): TT2020, monospaced, with the fallback's width for a letter it lacks; its -4.5 % tracking is the slack.
+  Backline: bl2NameEms,
 }
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
@@ -532,8 +534,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // theme typography
     // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
     // with those metrics (`displayNarrow`, no other theme's). Layouts 1 and 2 (plans/backline/layout-2.md, session 0): the placeholder cards have no frames.
-    // Layout 2's header, bio, media, video, repertoire, gallery, pricing, calendar, map, form and testimonials are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 11).
-    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery' && cat !== 'pricing' && cat !== 'calendar' && cat !== 'map' && cat !== 'form' && cat !== 'testimonials')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
+    // Layout 2's header, bio, media, video, repertoire, gallery, pricing, calendar, map, form, testimonials and footer are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 12). Layout 1's footer (design 0) keeps the narrow face.
+    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery' && cat !== 'pricing' && cat !== 'calendar' && cat !== 'map' && cat !== 'form' && cat !== 'testimonials' && cat !== 'footer')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -1176,9 +1178,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   const ebText = eb?.k ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
   vm.secNum = eb?.no ? String(secNo ?? eb.no).padStart(eb.digits ?? 2, '0') : ''
   vm.secEyebrow = ebText ? { no: vm.secNum, text: ebText } : null
-  // Backline's layout-2 bio seeds the three keys with its own words (BIO2_BACKLINE), and its layout-2 media, pricing and form each carry a
-  // stamp of their own (MEDIA2_BACKLINE, PRICING2_BACKLINE, FORM2_BACKLINE).
-  const stamp2 = cat === 'bio' || cat === 'media' || cat === 'pricing' || cat === 'form' ? copy2(cat, T.name, d) : undefined
+  // Backline's layout-2 bio seeds the three keys with its own words (BIO2_BACKLINE), and its layout-2 media, pricing, form and footer each carry a
+  // stamp of their own (MEDIA2_BACKLINE, PRICING2_BACKLINE, FORM2_BACKLINE, FOOTER2_BACKLINE).
+  const stamp2 = cat === 'bio' || cat === 'media' || cat === 'pricing' || cat === 'form' || cat === 'footer' ? copy2(cat, T.name, d) : undefined
   vm.stamp = cat === 'bio' || stamp2?.stampLead ? frameWords(Object.fromEntries(Object.entries(STAMP_BACKLINE).map(([k, v]) => [k, stamp2?.[k] ?? v]))) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
   // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.
@@ -3272,7 +3274,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // Backline's layout-1 footer sets the artist's name in TT2020, which is monospaced, so the widest word is a character count (`ttEms`). The
   // template's dot is a run of its own that stays with the last word (BacklineFooter), so the last word is measured with it.
-  if (T.name === 'Backline') {
+  // Its design 1, *Statement* (plans/backline/layout-2.md, section 12), is measured with the other layout-2 footers, below.
+  if (T.name === 'Backline' && !foot2) {
     const words = String(vm.brand || '').split(/\s+/).filter(Boolean)
     if (words.length) words[words.length - 1] += '.'
     vm.footerWordEms = +Math.max(0, ...words.map((w) => ttEms(w))).toFixed(3)
@@ -3287,7 +3290,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // A layout-2 footer, *Statement*, sets the statement large and the name small, each wrapping between words in its own measure and fitted to its
   // widest word in its face's ems (`FOOT2_EMS`): `vm.footerWordEms` the statement's there, `vm.footerNameEms` the name's.
   if (foot2) {
-    const fit = (t) => +Math.max(0, ...String(t || '').split(/\s+/).filter(Boolean).map(FOOT2_EMS[T.name])).toFixed(3)
+    // Backline's by its unbroken runs, so a Japanese statement or name wraps between its signs instead of setting as one long word.
+    const runs = (t) => (T.name === 'Backline' ? unbrokenRuns(t) : t.split(/\s+/).filter(Boolean))
+    const fit = (t) => +Math.max(0, ...runs(String(t || '')).map(FOOT2_EMS[T.name])).toFixed(3)
     vm.footerWordEms = fit(vm.footerStatement)
     vm.footerNameEms = fit(vm.brand)
   }

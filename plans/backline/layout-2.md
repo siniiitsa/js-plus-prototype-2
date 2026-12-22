@@ -78,7 +78,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | done 2026-12-22 |
 | 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | done 2026-12-22 |
 | 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | done 2026-12-22 |
-| 12 | `footer` | `208:51680` · 1440 × 517 | `208:50525` · 768 × 781.04 | `208:58639` · 390 × 699.65 | **Dark olive**, torn cream head. `kai mercer` and a rule, a ring stamp (`Manchester ★ DJ · Selector ★`, `est. 21`), the statement, a vertical dotted rule, eight links in two columns, a mustard `Book now →`, a dotted rule, the small print. Narrow: stacked | to do |
+| 12 | `footer` | `208:51680` · 1440 × 517 | `208:50525` · 768 × 781.04 | `208:58639` · 390 × 699.65 | **Dark olive**, torn cream head. `kai mercer` and a rule, a ring stamp (`Manchester ★ DJ · Selector ★`, `est. 21`), the statement, a vertical dotted rule, eight links in two columns, a mustard `Book now →`, a dotted rule, the small print. Narrow: stacked | done 2026-12-22 |
 | 13 | — | | | | **The proofs**, whole page | to do |
 | — | — | | | | **The sweep** | to do |
 
@@ -279,7 +279,7 @@ numbers until then. `statement`'s `in` still names design 0 alone: section 12 wi
 
 **Art** (`backlineArt.jsx`): `BacklineGlyph` (`arrow` (with `flip` for the pager's `←`), `thin`, `ne`, `play`, `star`, `search`, `close`, `reload`, `full`, `tick`, `bolt`, in em of the font size), `BacklineStars`, `BacklinePencilRing`. The tick and the bolt
 are drawn flat, since both are colour emoji in the file. Reused: `BacklineTape` (khaki here) and `BacklineScoreRings` for the five rating stamps. `[x]`, `№` and `·` are typed.
-**Left to their sections:** the footer stamp's rings (outer r 47.25 stroke 2.75, inner r 29.7 stroke 1.25, on the 108 disc, turned −10° in the frame; section 12) and the map drawing (section 9; `208:51473`, 613 × 547: a light street grid, two khaki roads, rings 636 / 415 / 215 dashed 4,2).
+**Left to their sections:** the footer stamp's rings (outer r 47.25 stroke 2.75, inner r 29.7 stroke 1.25, on the 108 disc, turned −10° in the frame, which is clockwise on the page; section 12, which found 97.19 and 72.2 at 768 and 390) and the map drawing (section 9; `208:51473`, 613 × 547: a light street grid, two khaki roads, rings 636 / 415 / 215 dashed 4,2).
 
 **Photographs**: nine files join `photos/`, **450,242 bytes raw, about 600 KB on the single-file build** when all are imported. The header, bio and form are seeded; the other six wait on disk, unimported.
 
@@ -310,7 +310,7 @@ The video's 48 px avatar is a crop of layout 1's `backline-bio.jpg`. A few galle
 - **map**: `№ — Travel radius` and `● Confirmed` 13, 11, 10 · `venue distance` T 34, 27, 24 · labels 11, 8–9, 9 · places T 22, 13, 12 · tile labels 11, 9, 9 (Max travel 100 mi, Travel time ~2 hrs, Booking fee £1,200), values T 24, 19, 17 · buttons 15, 12, 12 · `Other upcoming · 4` 12, 10, 10 · weekdays 11, 9, 9, dates T 22, 18, 15 · venues T 24, 18, 15 with `↗` · their towns 12, 10, 10 · `In transit` 13, 10, 10 · the panel: `Updated 2m ago` 12, 10, 10; `private wedding` T 30, 24, 21; `Lake District National Park` 12, 10, 10; the foot line 12, 10, 10. The map +0.6° with a 10 px white rim; an olive radius disc; a mustard corner disc 237 across at 45 %; six pins 18 across, turned 45°.
 - **form**: `№ — Book the act` 13, 11, 10 mustard · heading T 72, 62, 39 · promises T 15, 12, 11 (Replies within 24 hrs; Free, no-obligation quote; Covers 120 mi from Manchester) · name 16, 13, 12 · `DJ · Live band` 12, 10, 10 · `£1,200` T 34, 28, 24 · `from / event` 11, 9, 10 · stars 15, 12, 12 · `42 bookings` 12, 9, 10 · labels 12, 10, 10 · hints T 15, 12, 12 at 75 % (`dd / mm / yyyy`, `Wedding…`, `you@email.com`) · button 15, 12, 12 · stamp 120, 1440 alone. Card −1°; polaroids 431 × 260 and 318 × 260, 1440 alone.
 - **testimonials**: `№ — What clients say` 13, 11, 10 · heading T 56, 50, 39 · line T 16, 13, 12 ("Real words from couples, planners and venues across the North West.") · tiles IK, S&T, P&S 16, 13, 11 · `re: Summer wedding` 12, 10, 10 · stars 14, 12, 12 · quote T 30, 16, 15 · name 15, 13, 11 · role T 13, 11, 10 · `Book now →` 15, 13, 12 mustard · stamp 120, 1440 alone.
-- **footer**: `kai mercer` T 28, 25, 18 over a 120 × 2 rule · stamp 108 at all three (`Manchester ★ DJ · Selector ★`, `est. 21`) · statement T 48, 45, 33 ("let's make your night unforgettable.") · eight links A 16, 14, 11 (About, Shows/coverage, Top Tracks, Pricing, Media, Enquiries, Repertoire, Reviews) · `Book now →` 15, 13, 11 mustard · `© 2026 Kai Mercer` 12, 10, 8 · `A JustPay Product` 12, 11, 8.
+- **footer**: `kai mercer` T 28, 25, 18 over a 120 × 2 rule · stamp 108, 97.19, 72.2 (`Manchester ★ DJ · Selector ★`, `est. 21`) · statement T 48, 45, 33 ("let's make your night unforgettable.") · eight links A 16, 14, 11 (About, Shows/coverage, Top Tracks, Pricing, Media, Enquiries, Repertoire, Reviews) · `Book now →` 15, 13, 11 mustard · `© 2026 Kai Mercer` 12, 10, 8 · `A JustPay Product` 12, 11, 8.
 
 **Verify.** Two-server digest against `f9f2448`, all ten themes, 1,470 renders on the canvas and 1,470 live: **zero rows on themes 0–7 and 9 and on Backline at `arch=0`, `2` and `3`**, but for the two named folds. 42 renders move on each side, three widths
 of fourteen: every category at `arch=1` (seats, narrow face, footer design, seeds), the header at `arch=5` and the video at `arch=0`. **Layout 1 in pixels**: 36 pictures on the canvas and 36 live, 33 byte-identical each, the three that differ being that video.
@@ -638,6 +638,34 @@ The seam under the form, the bio, the pale video, the media and the header, and 
 - **The quote marks are curly**, the samples' own, where the frame types straight ones.
 - **Found, not touched**: layout 1's reviewer name and role fail their own 40-character check on a phone, in the last commit as well.
 - **Small type, as drawn**: 10 to 13 px labels at 768 and 390.
+
+### Settled in section 12 — the footer
+
+Section 12, 2026-12-22, on `backline-layout-2` over `ec9d718`. Four calls, all taken as recommended: **the stamp's words are three fields of the footer's own** (`stampLead` / `stampTail` / `stampNote`, seeded with the frame's text, no stamp when all three are emptied);
+**a long statement keeps its size and wraps, a long name takes the rule's room (120 down to 24) and then wraps**; **the frames' heights are minimums**, so 194 and 213 stand empty under the button at 768 and 390; and **the rest as the other *Statement* footers** (`Shows`, *Book now* always drawn, small print one size a width, 12 / 11 / 8).
+Record: `notes/footer.md`, *Backline · layout 2 · Statement*, and `notes/templates.md`, *Backline · layout 2 · The footer*.
+
+**Readings.** (1) **The wide typewriter face**, twelve sections of twelve (statement ink top in its box: frame 14.75 / 12.5 at 768 / 390, wide 15 / 12.5, narrow 12 / 10.5). Layout 1's footer keeps the narrow face. (2) The stamp is 108 / 97.19 / 72.2, not 108 at all three, and
+turned clockwise (Figma's −10° is CSS's +10°). (3) The statement's last full stop is mustard at all three widths. (4) The 1440 content frame stands 14 down, so its top is 70.
+
+**Measured.** Roots 517.56 / 780.97 / 699.70, against 517 / 781.04 / 699.65.
+
+**Verify.** Two-server digest against `ec9d718`, ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's footer at `arch` 1**; no noise. The cap diff (shown, caps, columns, seeds, hints, identity caps; ten themes, six designs): Backline's footer at design 1 alone, and the *Button* hint, which now names both footers; the name's cap there is 39.
+0, 1, 3, 8 and 10 links (the field's most), a long name, a long statement, one 34-letter word, a typed break, every field at its cap in Latin, `W`s, Cyrillic and Japanese at once, no stamp, one stamp word, all emptied, at three widths, canvas and live: no text past the section or over other text.
+The seam under the testimonials and the pale calendar, none under the map (the same ground), and the frame's cream with no neighbour named. The published tab at 1920, 1440, 768 and 390: no gap at the seam, no sideways scroll, no page error; eight links and *Book now* by mouse and Enter, each ringed in cream, each landing under the pinned bar.
+With no form *Book now* goes to the calendar; with no form, calendar or pricing it is plain text. `reach.mjs` (`ONLY=footer.` and `ONLY=who.`) agrees with the `in` rows; `limits.mjs` `--check` at both designs and `--seeds`: 0. `inline-probe` (11 slots a width, 3 off; the one node *unhit under an overlay* is the stamp, which takes no click), `focus-probe --prime` (22 controls), `photo-probe` (no slot; `--check`, `--blank`, `--drop`) and `photo-aspect`: PASS, at layout 1 too.
+`page-check.mjs Backline 1`: no errors. `vite build` passes.
+
+### For the user (section 12)
+
+- **"est. 21", "Manchester" and "DJ · Selector" are claims nothing on the page backs.** They are the footer's own words, so changing the town or act type in the header does not change the stamp.
+- **The stamp has no Show / Hide**: emptying its three lines removes it. Emptying one leaves the rings and both stars.
+- **With no enquiry form *Book now* goes to the calendar, then to pricing**, and is plain text only with none of the three.
+- **The full stop is mustard only when the statement ends in one** the artist typed; a `!` or `?` stays cream.
+- **The vertical rule goes when the right column is empty**, and the narrow rule when there is neither link nor button. Our call; no frame shows it.
+- **Rules are 1 px at every width**, where the 390 frame's .88 is its import's scale.
+- **Japanese wraps in the statement and the name**, as in section 11.
+- **Small type, as drawn**: 8 px small print and 6 / 5 px stamp lettering on a phone.
 
 *(Each session appends: Settled in section N, For the user.)*
 

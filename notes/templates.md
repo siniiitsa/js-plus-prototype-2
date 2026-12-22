@@ -1735,6 +1735,14 @@ The section's own record is `notes/testimonials.md`, *Backline · layout 2*. Wha
 - **`unbrokenRuns(text)`** (`data.js`) splits copy where a line may break: at spaces, and between any two Han, kana or Hangul characters. Fit a wrapping line by it, not by `split(/\s+/)`.
 - **A frame's text box can be shorter than its line** (the role's, 10 for 15.6): centre the line on the box with negative margins above and below.
 
+### Backline · layout 2 · The footer (section 12, 2026-12-22)
+
+The section's own record is `notes/footer.md`, *Backline · layout 2 · Statement*. The last tree of the pass:
+
+- **The wide typewriter face in all twelve sections.** `displayNarrow` now reaches layout 1 alone, the footer's design 0 included.
+- **Three ring stamps**: the bio's of layout 1 (`BacklineStamp`), the review stamp (`BacklineScoreRings`) and the footer's (`BacklineNameStamp`), whose numbers are per width.
+- **A 4x export (`download_assets`, `defaultScale: 4`) unwrapped to polar coordinates** gives a ring's letter angles and radii to a quarter of a degree; `get_screenshot` does not go past 1x.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League
