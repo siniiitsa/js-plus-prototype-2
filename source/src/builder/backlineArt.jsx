@@ -602,7 +602,7 @@ export function BacklinePencilRing({ colour, stroke = 4.25, style, ...rest }) {
     <svg viewBox="0 0 247.6 77.36" preserveAspectRatio="none" fill="none" aria-hidden="true" style={{ display: 'block', overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
       <path
         d="M146.15 2.75C67.13 -1.07 -0.61 12.91 2.21 38.31C5.03 63.71 75.59 76.42 143.33 75.15C211.07 73.88 250.58 59.9 244.94 37.04C239.29 12.91 180.02 1.48 106.64 5.29"
-        stroke={colour} strokeWidth={stroke} strokeLinecap="round" vectorEffect="non-scaling-stroke"
+        stroke={colour} strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ strokeWidth: stroke }}
       />
     </svg>
   )

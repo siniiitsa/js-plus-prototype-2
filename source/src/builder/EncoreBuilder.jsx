@@ -351,7 +351,7 @@ const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'ga
 const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Backline's layout 2 (plans/backline/layout-2.md, session 0): each section adds its own as it draws its `Backline<Cat>2`. The header
 // (section 1) never joins: its khaki band and grain run to the window's edges, so it bleeds and insets its own stage.
-const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery'])
+const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -531,8 +531,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // theme typography
     // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
     // with those metrics (`displayNarrow`, no other theme's). Layouts 1 and 2 (plans/backline/layout-2.md, session 0): the placeholder cards have no frames.
-    // Layout 2's header, bio, media, video, repertoire and gallery are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 6).
-    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
+    // Layout 2's header, bio, media, video, repertoire, gallery and pricing are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 7).
+    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery' && cat !== 'pricing')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -1175,8 +1175,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   const ebText = eb?.k ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
   vm.secNum = eb?.no ? String(secNo ?? eb.no).padStart(eb.digits ?? 2, '0') : ''
   vm.secEyebrow = ebText ? { no: vm.secNum, text: ebText } : null
-  // Backline's layout-2 bio seeds the three keys with its own words (BIO2_BACKLINE), and its layout-2 media carries a stamp of its own (MEDIA2_BACKLINE).
-  const stamp2 = cat === 'bio' || cat === 'media' ? copy2(cat, T.name, d) : undefined
+  // Backline's layout-2 bio seeds the three keys with its own words (BIO2_BACKLINE), and its layout-2 media and pricing each carry a
+  // stamp of their own (MEDIA2_BACKLINE, PRICING2_BACKLINE).
+  const stamp2 = cat === 'bio' || cat === 'media' || cat === 'pricing' ? copy2(cat, T.name, d) : undefined
   vm.stamp = cat === 'bio' || stamp2?.stampLead ? frameWords(Object.fromEntries(Object.entries(STAMP_BACKLINE).map(([k, v]) => [k, stamp2?.[k] ?? v]))) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
   // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.
@@ -1244,6 +1245,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // corner tag's words (`badgeRing`, flat text there), the card's pill and the chips under the stars line.
   const price2 = cat === 'pricing' ? copy2('pricing', T.name, d) : undefined
   vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', price2 ? price2.eyebrow : PRICING_EYEBROW_PAPERBACK)).trim() : ''
+  // Backline's layout 2 prints words before the card's number instead of the tag (`rateLabel`, plans/backline/layout-2.md, section 7).
+  vm.rateLabel = price2?.rateLabel ? String(cv('rateLabel', price2.rateLabel)).trim() : ''
   vm.priceRing = cat === 'pricing' ? String(cv('badgeRing', price2?.badgeRing ?? PRICING_RING_PAPERBACK)).trim() : ''
   // Paperback's layout-1 calendar scripts (JP-225), testimonials ring (JP-226; session 6): the same shape, uncased and '' (not drawn) when emptied.
   vm.calFootNote = cat === 'calendar' ? String(cv('footNote', CAL_FOOT_NOTE_PAPERBACK)).trim() : ''
@@ -2223,9 +2226,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
   }
-  // Its layout-2 bio, media, repertoire and gallery heads (sections 2, 3, 5 and 6 of plans/backline/layout-2.md) wrap in their columns and are fitted the same way, a letter TT2020 lacks counted at
+  // Its layout-2 bio, media, repertoire, gallery and pricing heads (sections 2, 3 and 5 to 7 of plans/backline/layout-2.md) wrap in their columns and are fitted the same way, a letter TT2020 lacks counted at
   // the fallback face's width.
-  if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery') && d === 1) {
+  if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map(bl2NameEms)).toFixed(3)
   }
   // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is

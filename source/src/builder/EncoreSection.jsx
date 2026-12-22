@@ -33,7 +33,7 @@ import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
-import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, BacklineSeam, BacklineGlyph, backlineNotch } from './backlineArt.jsx'
+import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, BacklineSeam, BacklineGlyph, BacklineStars, BacklinePencilRing, backlineNotch } from './backlineArt.jsx'
 import {
   Play, Pause, SkipBack, SkipForward, Check, ChevronLeft, ChevronRight,
   ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Star, Plus, X, Search, User,
@@ -4656,12 +4656,12 @@ const bl2Label = (s, size, u) => ({
 // The frames' button (208:50642 · 208:50657): a solid ink box, Archivo Condensed Bold tracked .05em in cream, and the `→` its face lacks
 // (`BacklineGlyph`), centred in the frame's own arrow box. `P` is the width's box (`BL2_HERO[dev].pill` or `.cta`). `ext` is an outbound address
 // (the video's Follow), `to` a section of the page.
-function BacklinePill2({ s, label, to, ext, u, P, style }) {
+function BacklinePill2({ s, label, to, ext, u, P, ring, style }) {
   const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
   const Tag = link ? 'a' : 'span'
   const card = s.onScheme[5]
   return (
-    <Tag {...link} style={{
+    <Tag {...link} className={ring && link ? 'hv-focus' : undefined} style={{
       ...row(u(P.gap), { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
       background: s.onScheme[7].activeBg, color: card.bg, cursor: 'pointer', textDecoration: 'none',
       ...bl2Label(s, P.size, u), lineHeight: 'normal', whiteSpace: 'nowrap', ...style,
@@ -19171,6 +19171,245 @@ function HeadlinerPricing2({ s, g }) {
   )
 }
 
+// Backline's layout-2 pricing (plans/backline/layout-2.md, section 7; 208:51171 · 208:50078 · 208:58226): khaki paper under a torn head. The eyebrow after
+// `№ —`, a typewriter heading with a pencil ring round its last word (1440 and 768), the quote, the stars line, two highlight chips and the packages' names;
+// beside them (under them, narrow) a cream rate card in a dashed olive outline, turned a degree, with its number, its length, the plan, a price in a large
+// numeral, a list ticked `[x]`, the ink pill and the mustard rating stamp.
+//
+// The packages (user calls, 2026-12-22): the card opens on the one ticked Featured, else the first (`vm.tierShown`), and a row of the names under the highlights
+// picks another, the shown one solid ink and the others dashed (the repertoire's chips); one package draws no row. `02` is markup, the shown package's place
+// in the list, and goes with its words. The stamp stands on every package, at the card's foot at 1440 and 768 and beside the price at 390, where the price keeps clear of it.
+//
+// The stage is `vm.pad`'s (BL2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths. Heights are minimums: 803 is the
+// content's own sum, 860 at 768 is imposed and its spare 50 takes the row of names, and 390 has no spare, so the row grows it.
+// Fields it reads: `eyebrow`, `heading`, `quote`, `reviews`, `rating`, `perks`, `tiers` (`name`, `price`, `blurb`, `feats`, `length`, the Featured
+// tick), `unit`, `cta`, `rateLabel`, `stampLead` / `stampTail` / `stampNote` (`vm.stamp`; all emptied, no stamp).
+const BL2_PRICING = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, rowH: 611, hw: 659, gap: 18, headGap: 12, eb: [13, 1.2], h2: 56, quote: [16, 1.32],
+    // the ring's overhang round the last word's line box, in em of the heading: top, right, bottom, left
+    ring: { stroke: 4.25, out: [0.133, 0.045, 0.173, 0.2855] },
+    stars: { size: 18, w: 104.84, gap: 12, text: [14, 1.2] }, chips: { gap: 10, h: 28.3, px: 12, size: 13, bolt: 14 },
+    card: {
+      pad: 28, gap: 12, top: [12, 1.2], name: [34, 1], blurb: [15, 1.55], price: [84, 1], priceGap: 9.91, unit: [14, 1.2], unitFoot: 8.1,
+      feats: { minH: 278, gap: 8, h: 19, box: 23, rowGap: 10, text: [15, 1.3] }, pill: { h: 46, pad: 20, size: 15, gap: 10, arrow: 16 },
+      stamp: { size: 72, right: 38.9, bottom: 39.4, room: 90 },
+    },
+  },
+  tablet: {
+    fw: 768, top: 67.16, foot: 67.16, padX: 22.68, stackGap: 42.04, minH: 860, hw: 722.64, gap: 13.52, headGap: 8.98, eb: [10, 1.172], h2: 42, quote: [16, 1.36],
+    ring: { stroke: 2, out: [0.3276, 0.24, 0.2876, 0.24] },
+    stars: { size: 14, w: 78.5, gap: 8.98, text: [10, 1.256] }, chips: { gap: 7.5, h: 27.91, px: 12.04, size: 13, bolt: 14 },
+    card: {
+      pad: 21.02, gap: 8.98, top: [9, 1.2], name: [25, 1.019], blurb: [11, 1.585], price: [63, 1], priceGap: 7.97, unit: [10, 1.256], unitFoot: 7.1,
+      feats: { minH: 196.24, gap: 6.02, h: 15, box: 17.44, rowGap: 7.5, text: [11, 1.33] }, pill: { h: 34.89, pad: 15, size: 12, gap: 7.5, arrow: 12.21 },
+      stamp: { size: 54, right: 24.8, bottom: 24, room: 66 },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, stackGap: 39.2, hw: 342, gap: 12.6, headGap: 8.4, eb: [10, 1.26], h2: 39, quote: [15, 1.355],
+    stars: { size: 13, w: 73.36, gap: 8.4, text: [11, 1.2] }, chips: { gap: 7, h: 26.69, px: 10.4, size: 13, bolt: 14 },
+    card: {
+      pad: 19.6, gap: 8.4, top: [10, 1.2], name: [24, 0.992], blurb: [11, 1.62], price: [59, 1], priceGap: 7.43, unit: [10, 1.26], unitFoot: 6.1,
+      feats: { minH: 211, gap: 6, h: 15, box: 17, rowGap: 7, text: [11, 1.359] }, pill: { h: 38, pad: 14, size: 12, gap: 7, arrow: 13 },
+      // beside the price: from its row's top right
+      stamp: { size: 50, right: -2.8, top: 0.8, room: 55 },
+    },
+  },
+}
+function BacklinePricing2({ s, g }) {
+  const { chip, setChip } = g
+  const id = useId().replace(/:/g, '')
+  const dev = hl2Dev(s)
+  const P = BL2_PRICING[dev]
+  const C = P.card
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const desk = dev === 'desktop'
+  const O = s.onScheme
+  const ink = O[7].activeBg    // #23240F
+  const cream = O[5].bg
+  const olive = O[2].bg        // #4C4E29
+  const green = O[1].text3     // #6F630A
+  const type = ([size, lh], ls, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: ls, ...extra })
+  const label = ([size, lh], extra) => ({ ...bl2Label(s, size, u), lineHeight: lh, ...extra })
+  // the frames' 1 px dashes, over a box that keeps them as a transparent border (the repertoire's `outline`)
+  const outline = (colour) => (
+    <svg aria-hidden style={{ position: 'absolute', left: -1, top: -1, width: 'calc(100% + 2px)', height: 'calc(100% + 2px)', pointerEvents: 'none' }}>
+      <rect x="0.5" y="0.5" style={{ width: 'calc(100% - 1px)', height: 'calc(100% - 1px)' }} fill="none" stroke={colour} strokeDasharray="2 1" />
+    </svg>
+  )
+
+  const n = s.tiers.length
+  const at = n ? Math.max(0, Math.min(chip >= 0 ? chip : s.tierShown, n - 1)) : -1
+  const t = n ? s.tiers[at] : null
+
+  // `№` is an N and the ordinal, as the media's: the served Archivo has no U+2116.
+  const eyebrow = !!s.priceEyebrow && (
+    <div style={label(P.eb, { color: green, overflowWrap: 'anywhere' })}>
+      <span data-markup="" style={{ whiteSpace: 'pre' }}>
+        N<span style={{ textDecoration: 'underline', textDecorationThickness: '0.09em', textUnderlineOffset: '-0.24em', textDecorationSkipInk: 'none', letterSpacing: 0 }}>º</span>{' — '}
+      </span>
+      <span>{s.priceEyebrow}</span>
+    </div>
+  )
+  // The heading, fitted to its widest word in the column (`vm.titleWordEms`). The ring is the last word's, stop and all, so it follows the word onto another
+  // line and into a smaller size (user call, 2026-12-22): its overhangs are in em.
+  const title = String(s.title ?? '').trim()
+  const cut = title.search(/\S+$/)
+  const Q = P.ring
+  const h2 = !!title && (
+    <h2 style={type([P.h2, 1], BL_TRACK, {
+      textTransform: 'lowercase', overflowWrap: 'anywhere', fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2),
+    })}>
+      {Q ? (
+        <>
+          {title.slice(0, cut)}
+          <span style={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}>
+            {title.slice(cut)}
+            <BacklinePencilRing colour={desk ? olive : ink} stroke={u(Q.stroke)} data-underprint="" style={{
+              position: 'absolute', left: `${-Q.out[3]}em`, top: `${-Q.out[0]}em`, width: `calc(100% + ${(Q.out[1] + Q.out[3]).toFixed(4)}em)`, height: `calc(100% + ${(Q.out[0] + Q.out[2]).toFixed(4)}em)`,
+            }} />
+          </span>
+        </>
+      ) : title}
+    </h2>
+  )
+  const quote = !!s.pricingQuote && <p style={type(P.quote, '-0.03em', { overflowWrap: 'anywhere', whiteSpace: 'pre-line' })}>{s.pricingQuote}</p>
+  // The stars stand while there is a rating; the count and the rating are spans of their own round the markup's `·`.
+  const St = P.stars
+  const stars = (!!s.pricingRating || !!s.pricingReviews) && (
+    <div style={row(u(St.gap), { flexWrap: 'wrap', rowGap: u(St.gap / 2), minHeight: u(St.size) })}>
+      {!!s.pricingRating && <span aria-hidden style={{ flex: 'none', boxSizing: 'border-box', width: u(St.w), paddingLeft: u(St.size * 0.08) }}><BacklineStars fill={green} style={{ display: 'block', fontSize: u(St.size) }} /></span>}
+      <span style={label(St.text, { minWidth: 0, overflowWrap: 'anywhere' })}>
+        {!!s.pricingReviews && <span>{s.pricingReviews}</span>}{!!s.pricingReviews && !!s.pricingRating && ' · '}
+        {!!s.pricingRating && <span>{s.pricingRating}</span>}
+      </span>
+    </div>
+  )
+  // The highlights (`vm.pricePerks`), dashed with the turning arrow and olive with the bolt by place, repeating; and the names under them in the same box.
+  const H = P.chips
+  const chipBox = (fill, fg) => ({
+    ...row('0px', { flex: 'none' }), position: 'relative', boxSizing: 'border-box', minHeight: u(H.h), maxWidth: '100%', border: `1px solid ${fill ?? 'transparent'}`,
+    padding: `0 calc(${u(H.px)} - 1px)`, background: fill, color: fg,
+  })
+  const perks = s.pricePerks.length > 0 && (
+    <div style={row(u(H.gap), { flexWrap: 'wrap', rowGap: u(H.gap) })}>
+      {s.pricePerks.map((w, i) => (
+        <span key={i} style={i % 2 ? chipBox(olive, O[9].bg) : chipBox(undefined, ink)}>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', fontSize: u(H.size), ...(i % 2 ? { width: u(H.bolt) } : { margin: '0 0.35em 0 0.19em' }) }}>
+            <BacklineGlyph name={i % 2 ? 'bolt' : 'reload'} />
+          </span>
+          <span style={label([H.size, 1.1], { minWidth: 0, overflowWrap: 'anywhere' })}>{w}</span>
+          {i % 2 === 0 && outline(ink)}
+        </span>
+      ))}
+    </div>
+  )
+  const nameOf = (p, i) => p.name || `Package ${i + 1}`
+  const picker = n > 1 && (
+    <div role={s.live ? 'group' : undefined} aria-label={s.live ? 'Package' : undefined} style={row(u(H.gap), { flexWrap: 'wrap', rowGap: u(H.gap) })}>
+      {s.tiers.map((p, i) => (
+        <span key={p.n} {...pressable(`Show ${nameOf(p, i)}`, s.live ? () => setChip(i) : undefined, { 'aria-pressed': i === at })}
+              style={{ ...(i === at ? chipBox(ink, cream) : chipBox(undefined, ink)), cursor: s.live ? 'pointer' : undefined }}>
+          <span style={label([H.size, 1.1], { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' })}>{nameOf(p, i)}</span>
+          {i !== at && outline(ink)}
+        </span>
+      ))}
+    </div>
+  )
+  const head = (
+    <div style={col(u(P.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {(eyebrow || h2) && <div style={col(u(P.headGap), { alignItems: 'stretch' })}>{eyebrow}{h2}</div>}
+      {quote}
+      {stars}
+      {perks}
+      {picker}
+    </div>
+  )
+
+  const F = C.feats
+  const M = C.stamp
+  const { stampLead, stampTail, stampNote } = s.stamp
+  const stamped = !!stampLead || !!stampTail || !!stampNote
+  const rings = (
+    <BacklineScoreRings
+      lead={stampLead} tail={stampTail} note={stampNote} noteFont={s.body} ink={O[4].bg} font={s.label} track={1.9} id={`bl2-price-${id}`} size={u(M.size)}
+      style={{ position: 'absolute', right: u(M.right), ...(M.top === undefined ? { bottom: u(M.bottom) } : { top: u(M.top) }), transform: 'rotate(14deg)' }}
+    />
+  )
+  const cardBox = { position: 'relative', boxSizing: 'border-box', minWidth: 0, background: cream, border: '1px solid transparent', transform: 'rotate(1deg)', padding: u(C.pad) }
+  const card = t ? (
+    <div style={{ ...cardBox, ...col(u(C.gap), { alignItems: 'stretch' }) }}>
+      {outline(olive)}
+      {(!!s.rateLabel || !!t.length) && (
+        <div style={row(u(C.gap), { justifyContent: 'space-between', alignItems: 'flex-start' })}>
+          {!!s.rateLabel && <span style={label(C.top, { minWidth: 0, overflowWrap: 'anywhere' })}><span>{s.rateLabel}</span><span data-markup="">{` ${String(at + 1).padStart(2, '0')}`}</span></span>}
+          {!!t.length && <span style={label(C.top, { marginLeft: 'auto', opacity: 0.85, minWidth: 0, textAlign: 'right', overflowWrap: 'anywhere' })}>{t.length}</span>}
+        </div>
+      )}
+      {!!t.name && <h3 style={type(C.name, BL_TRACK, { textTransform: 'lowercase', overflowWrap: 'anywhere' })}>{t.name}</h3>}
+      {!!t.blurb && <p style={type(C.blurb, '-0.03em', { overflowWrap: 'anywhere' })}>{t.blurb}</p>}
+      {/* The price is one run: the lead, the numeral and a range's second half, so a long tail wraps at its spaces; the unit stands after it, over the
+          price box's foot. A price of words alone (prose) sets smaller and wraps. */}
+      {(!!t.price || !!s.tierUnit || (stamped && M.top !== undefined)) && (
+        <div style={{ position: 'relative', ...(M.top !== undefined && stamped && { minHeight: u(M.size), paddingRight: u(M.room) }) }}>
+          <div style={row(u(C.priceGap), { alignItems: 'flex-end', flexWrap: 'wrap', rowGap: u(C.price[0] * 0.1) })}>
+            {!!t.price && (
+              <div style={type(t.prose ? [C.price[0] * 0.6, 1.05] : C.price, BL_TRACK, { minWidth: 0, ...(t.prose && { overflowWrap: 'anywhere' }) })}>
+                {!!t.lead && <span style={{ display: 'inline-block' }}>{t.lead}</span>}
+                <span style={t.prose ? undefined : { display: 'inline-block', whiteSpace: 'nowrap' }}>{t.amount}</span>
+                {!!t.tail && <>{' '}<span>{t.tail}</span></>}
+              </div>
+            )}
+            {!!s.tierUnit && <span style={label(C.unit, { opacity: 0.8, paddingBottom: u(C.unitFoot), minWidth: 0, overflowWrap: 'anywhere' })}>{s.tierUnit}</span>}
+          </div>
+          {stamped && M.top !== undefined && rings}
+        </div>
+      )}
+      <svg aria-hidden style={{ flex: 'none', display: 'block', width: '100%', height: 1, opacity: 0.7 }}><line x1="0" y1="0.5" x2="100%" y2="0.5" stroke={ink} strokeDasharray="2 1" /></svg>
+      {/* The list keeps clear of a stamp at the card's foot, which stands a little over the pill's row. */}
+      <div style={col(u(F.gap), { alignItems: 'stretch', minHeight: u(F.minH), ...(stamped && M.top === undefined && { paddingRight: u(M.room) }) })}>
+        {t.feats.map((f, j) => (
+          <div key={j} style={row(u(F.rowGap), { alignItems: 'flex-start', minHeight: u(F.h) })}>
+            <span aria-hidden data-markup="" style={type(F.text, '-0.03em', { flex: 'none', width: u(F.box), whiteSpace: 'nowrap' })}>[x]</span>
+            <span style={type(F.text, '-0.03em', { minWidth: 0, overflowWrap: 'anywhere' })}>{f}</span>
+          </div>
+        ))}
+      </div>
+      {/* The pill's row keeps clear of the stamp, and keeps the stamp's height while the pill is emptied. */}
+      {(!!s.pricingCta || (stamped && M.top === undefined)) && (
+        <div style={{ display: 'flex', minHeight: u(C.pill.h), ...(stamped && M.top === undefined && { paddingRight: u(M.room) }) }}>
+          {!!s.pricingCta && (
+            <BacklinePill2 s={s} label={s.pricingCta} to={s.tierBookTo} u={u} P={C.pill} ring
+              style={{ flex: '0 1 auto', minWidth: 0, maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+          )}
+        </div>
+      )}
+      {stamped && M.top === undefined && rings}
+    </div>
+  ) : (
+    <div style={{ ...cardBox, ...type([C.blurb[0] * 1.2, C.blurb[1]], '-0.03em') }}>{outline(olive)}No packages yet.</div>
+  )
+
+  return (
+    <div style={{
+      position: 'relative', containerType: 'inline-size', overflow: 'hidden', background: s.bg, color: ink,
+      margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}`, ...(s.live && { '--hvRing': ink }),
+    }}>
+      <BacklineGrain src={s.backlineGrain} size={u(192)} tone="khaki" />
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(desk ? { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', columnGap: u(P.colGap), alignItems: 'center', gridTemplateRows: `minmax(${u(P.rowH)}, auto)` }
+          : col(u(P.stackGap), { alignItems: 'stretch', minHeight: P.minH && u(P.minH) })),
+      }}>
+        {head}
+        <div style={{ minWidth: 0 }}>{card}</div>
+      </div>
+      {!!s.seamAbove && <BacklineSeam cat="pricing" dev={dev} ground={s.seamGround} colour={s.seamAbove} below={s.bg} grain={s.backlineGrain} u={u} id={`bl2-price-seam-${id}`} />}
+    </div>
+  )
+}
+
 function Pricing({ s }) {
   // The selected filter chip, gated on `s.live` below like Repertoire's: it is
   // a real control in the published tab and inert on the editor canvas, which
@@ -19932,9 +20171,10 @@ function Pricing({ s }) {
     // are this section's; the picture, its picker and its resting package (`vm.tierShown`) are Paperback's.
     // Midcentury's (MidcenturyPricing2, plans/midcentury/layout-2.md, section 7) takes the same arm and the same bundle.
     // Headliner's (HeadlinerPricing2, plans/headliner/layout-2.md, section 7) too.
-    if (s.paperback || s.midcentury || s.headliner) {
+    // Backline's (BacklinePricing2, plans/backline/layout-2.md, section 7) too.
+    if (s.paperback || s.midcentury || s.headliner || s.backline) {
       const g = { chip, setChip }
-      const Own = s.midcentury ? MidcenturyPricing2 : s.headliner ? HeadlinerPricing2 : PaperbackPricing2
+      const Own = s.backline ? BacklinePricing2 : s.midcentury ? MidcenturyPricing2 : s.headliner ? HeadlinerPricing2 : PaperbackPricing2
       return <Own s={s} g={g} />
     }
 

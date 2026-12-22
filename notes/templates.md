@@ -1688,6 +1688,16 @@ The section's own record is `notes/gallery.md`, *Backline · layout 2*. What lat
 - **Tape on a small card is a plain khaki rectangle**, opaque, −4°; the torn-ended `BacklineTape` is the larger strips'.
 - **A white card turned mustard** is this layout's mark for a visitor's pick.
 
+### Backline · layout 2 · The pricing (section 7, 2026-12-22)
+
+The section's own record is `notes/pricing.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, seven sections of seven; `display`'s gate now names pricing.
+- **A chip**: 28.3 / 27.9 / 26.7 tall, Archivo 13, dashed in ink or filled in olive with pale type (7.4:1); solid ink with cream type is this layout's lit one.
+- **`BacklinePencilRing`** goes on an inline block round the word, its overhangs in em, so it moves with the word.
+- **A turned card's offsets in the file are the turn's**: children that drift left down the card, or a right-hand label a few px lower, are one straight row before the 1° turn.
+- **`BacklinePill2` takes `ring`** for the section's own focus ring.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

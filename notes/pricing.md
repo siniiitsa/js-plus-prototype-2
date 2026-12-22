@@ -558,3 +558,29 @@ Midcentury's (above); what is Headliner's own:
 - **Caps** (`limits.mjs pricing --themes=7 --designs=1 --upright`; `--check` needs `--extra-lines=heading`): heading 38 (two lines at 1440 and 390, one at
   768), eyebrow 59, name 30, price 10 (numeral 6, layout 1's), feature 62 x 8, length 59, unit 33, reviews 65, rating 58, a highlight 51 (three), plan button 47, tag 33.
 - **Ledger**: `INLINE_OFF` `Headliner.1.pricing.tiers.tags` and `.tiers.length: null`; `INLINE_HEAD` `Headliner.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length`.
+
+## Backline · layout 2 (plans/backline/layout-2.md, section 7, 2026-12-22)
+
+`BacklinePricing2` / `BL2_PRICING` (`EncoreSection.jsx`, just before `Pricing`), from the same arm of `Pricing`'s `s.v1` branch as Headliner's, Midcentury's and
+Paperback's, with the same `g` (`chip`, `setChip`). Frames `208:51171` / `208:50078` / `208:58226`, khaki paper (Scheme 7) under a torn head. The behaviour is
+Midcentury's (above); what is Backline's own:
+
+- **The stage** is `vm.pad`'s (`'pricing'` in `BL2_STAGES`); the grain and the tear run to the window's edges. The dashes (2, 1) are svg strokes at a plain 1 px.
+- **Heights are minimums** (user call). 803 at 1440 is the content's own sum. 860 at 768 is imposed over 810 of content, and the spare takes the row of names. 390 has no
+  spare: one package gives the frame's 847, two 886, and the three seeded names, which need two rows there, **920**.
+- **The picker** (user call): a row of every package's name under the highlights, in their box, from two packages up: the shown one solid ink with cream type, the others dashed. Live: a
+  `role="group"`, Enter, Space. The card opens on the Featured package, else the first (`vm.tierShown`).
+- **The pencil ring** (user call) stands round the heading's **last word, stop and all**, on an inline block of its own, so it follows the word onto another line and into a smaller size:
+  its overhangs are in em. Olive, 4.25 at 1440; ink, 2 at 768; none at 390. The 768 frame's ring crosses the stop; ours takes it in. It is `data-underprint`.
+- **`Rate card 02`**: the words are a field (`rateLabel`, `vm.rateLabel`), the number markup, the shown package's place in the list. The number goes with emptied words.
+- **The stamp** (user call) is on every package: at the card's foot right at 1440 and 768, where the plan button and the features keep clear of it, and beside the price at 390, where the price row keeps
+  55 px for it and a long price wraps. Its three texts are pricing's own fields (`stampLead`, `stampTail`, `stampNote`, `vm.stamp`); all three emptied, no stamp and no room kept.
+- **It draws no** corner tag (`badgeRing`), reviewer photos, line beside the button, features heading or small print, so `images`, `note`, `featsLabel` and `sub` leave the panel here.
+- **The blurb is one run**; the 1440 and 768 frames break it after `last`, over the price's box, an import fault.
+- **The unit** is `/event`, the shared seed. A price of words alone sets at .6 and wraps.
+- **The focus ring** is ink (`--hvRing`), 8.95:1 on the khaki and 14.45:1 on the card. `BacklinePill2` takes `ring` for it; without it the pill keeps the browser's ring.
+- **Seeds**: `PRICING2_BACKLINE`, a `COPY2.pricing` row, which also gates `tiersSeed`, `tierCols` and the `limits.mjs` row. A card-2 page's calendar and form read the same £1,200 list.
+- **Caps** (`limits.mjs pricing --themes=8 --designs=1 --upright`; `--check` needs `--extra-lines=tiers.price`): heading 31, eyebrow 60, name 24, price 14 (two lines at 390), feature 48 x 9, length 42,
+  unit 45, rate label 37, reviews 58, rating 46, a highlight 42 (three), plan button 39, stamp 10 / 12 / 5. `blurb`, `quote` and the price numeral keep their rows.
+- **Ledger**: `INLINE_OFF` `Backline.1.pricing.tiers.tags`, `.tiers.length: null`, `.stampLead` / `.stampTail` / `.stampNote`; `INLINE_HEAD` `Backline.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length`.
+  `focus-probe.mjs`'s own ledger names the three stamp fields, which share one disc, as the media's do.

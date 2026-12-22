@@ -68,6 +68,8 @@ const PROBES = [
   // and three keys it has no seat for (the reviewers' faces, the line beside the plan's pill, the small print).
   { name: 'pricing.perks', cats: ['pricing'], param: 'cj', value: { perks: 'ZZ' } },
   { name: 'pricing.tiers.length', cats: ['pricing'], param: 'cj', base: { tiers: [{ name: 'ZA', price: '£1' }] }, value: { tiers: [{ name: 'ZA', price: '£1', length: 'ZZ' }] } },
+  // Backline's layout-2 card (plans/backline/layout-2.md, section 7): the words before its number and its stamp's three texts.
+  ...['rateLabel', 'stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `pricing.${k}`, cats: ['pricing'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'pricing.images', cats: ['pricing'], param: 'cj', value: { images: [] } },
   { name: 'pricing.note', cats: ['pricing'], param: 'cj', value: { note: 'ZZ' } },
   { name: 'pricing.sub', cats: ['pricing'], param: 'cj', value: { sub: 'ZZ' } },

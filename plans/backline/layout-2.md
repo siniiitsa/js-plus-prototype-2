@@ -73,7 +73,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 4 | `video` | `208:50909` · 1440 × 902 | `208:49812` · 768 × 1037.04 | `208:58006` · 390 × 1108 | **Pale**, torn dark head. The player in a white keyline with a shadow, a round mustard play, a dashed track; a small turned avatar, `late lights — music video`, the byline, ink `Follow →`. Right: `top music video`, `View all ›`, four keylined thumbnails with a mustard `03:50`. 768: rows 2 × 2. 390: three rows, no `Follow`, a portrait player | **done** 2026-12-22 |
 | 5 | `repertoire` | `208:51010` · 1440 × 954 | `208:49915` · 768 × 859.99 | `208:58089` · 390 × 654 | **Khaki**, torn pale head. `repertoire.`, three chips (`Wedding` solid ink, the others dotted), a search on a dotted underline; a full-bleed dotted table of two columns of five; a pager of seven pills (ink arrows, mustard `1`, the rest dotted). Two columns at 390 too | **done** 2026-12-22 |
 | 6 | `gallery` | `208:51126` · 1440 × 890 | `208:50032` · 768 × 570 | `208:58206` · 390 × 437.99 | **Dark olive**, torn khaki head. The keylined feature photograph, a mustard `Featured reel` tag, a round play; `MTV` (mustard), `“mood swing”`, `View list ✕`, four taped tiles. 390: the one photograph, the heading and `Gallery ✕` | **done** 2026-12-22 |
-| 7 | `pricing` | `208:51171` · 1440 × 803 | `208:50078` · 768 × 860 | `208:58226` · 390 × 847.22 | **Khaki**, torn dark head. `Nº — Pricing`, `personalised plans & pricing.` with a **hand-drawn ring round the last word** (none at 390), the quote, stars, `32 reviews · 4.9`, a dotted `Per event` and an olive `Custom brief`. **One turned cream rate card** with a dotted edge: `Rate card 02`, `All-day · 8 — 12 hrs`, `the wedding set`, the blurb, `£1,200 /event`, a dotted rule, four `[x]` features, an ink button, a ring stamp | to do |
+| 7 | `pricing` | `208:51171` · 1440 × 803 | `208:50078` · 768 × 860 | `208:58226` · 390 × 847.22 | **Khaki**, torn dark head. `Nº — Pricing`, `personalised plans & pricing.` with a **hand-drawn ring round the last word** (none at 390), the quote, stars, `32 reviews · 4.9`, a dotted `Per event` and an olive `Custom brief`. **One turned cream rate card** with a dotted edge: `Rate card 02`, `All-day · 8 — 12 hrs`, `the wedding set`, the blurb, `£1,200 /event`, a dotted rule, four `[x]` features, an ink button, a ring stamp | **done** 2026-12-22 |
 | 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390.** `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | to do |
 | 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | to do |
 | 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | to do |
@@ -485,6 +485,36 @@ button and arrow key, wraps, and shuts by `✕`, Escape and a press outside, wit
 - **The heading holds 19 characters here** (17 at layout 1, 15 and 20 at 3 and 4), and `View list` 13; a longer one is cut on the page and kept in the panel.
 - **The label over the small photos is gone from this layout**: *Gallery caption* now shows at layout 1 alone.
 - **Small targets on a phone**, as drawn: `Gallery ✕` is a 10 px label.
+
+### Settled in section 7 — pricing
+
+Section 7, 2026-12-22, on `backline-layout-2` over `5f67fb7` (section 6, committed). Four calls, all taken as recommended: **a row of the packages' names** under the highlights, the shown one solid ink, the card opening on Featured; **heights as minimums**,
+the row using 768's spare; **the pencil ring follows the last word**, stop and all; **the stamp on every package**, its three texts pricing's own. Record: `notes/pricing.md`, *Backline · layout 2*, and `notes/templates.md`, *Backline · layout 2 · The pricing*.
+
+**Readings.** (1) **The wide typewriter face**, seven sections of seven (frame top 96 / 87 at 768 / 390, wide 96 / 87, narrow 93 / 84). (2) The blurb's break after `last` and the olive chip's 4.5 px wider right edge (a colour emoji's advance) are the import's, and so is the 768 plan button's tight right side: ours is 5 px wider, padded evenly.
+
+**Measured.** Roots 658.2 on the canvas (803 at 1440) / 860 / 919.9; with one package 803 / 860 / 847, the frames'. Ink against the exports, one package: within 2 px at the three widths, on the head, the stars, the card's lines, the price and the stamp; the pencil ring within 4 at 1440.
+
+**Verify.** Two-server digest against `5f67fb7`, ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's pricing at `arch` 1**. The cap diff (caps, columns, seeds, `fieldShown`, ledgers, hints): Backline's pricing alone, at design 1 but for three reworded hints, which its other layouts show too.
+0, 1, 2, 3 and 6 packages, copy at every cap, `W`s, Cyrillic, Japanese, all emptied, no stamp and no button, at three widths, canvas and live: no text past its box or the card, none under the stamp. Live at three widths: a name by click, Enter and Space moves the card and its number; Book goes to `#form`; each stop ringed in ink; the canvas keeps no tab stop.
+The seam under dark-olive, olive, pale, paper and mustard neighbours, none on khaki, dark olive when none is named. `reach.mjs` agrees with every `in` row it probes; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe` (21 slots a width), `photo-probe` (no photograph; `--check`, `--blank`, `--drop`), `focus-probe --prime` (47 controls) and `photo-aspect`: all PASS.
+The focus probe's own ledger gained a row for the three stamp fields, which share one disc. The published tab at 1920, 1440, 768 and 390: no sideways scroll, no page error, no gap at either seam. `page-check.mjs Backline 1`: no errors. `vite build` passes. The calendar below still meets it straight, until section 8 settles its seam.
+
+### For the user (section 7)
+
+- **At 390 the section is 920 tall with the three sample packages**, not the 886 I quoted when you chose the heights: the three names need two rows. One package is the frame's 847, two are 886.
+- **Two of the three sample packages now cost £1,200**: the layout's Wedding Set takes the frame's price, and the Festival Set already had it. A card-2 page's calendar and form read the same list.
+- **The heading holds 31 characters here** (45 at layout 1), and a package nine features; what is past them is cut on the page and kept in the panel.
+- **The quote keeps the seed's curly marks**, where the frame types straight ones; every template shares that seed.
+- **A price is cut past 14 characters at every width** (`£1,200 – 1,800` fits, `£2,000 – £3,500` does not), because on a phone the stamp stands beside it.
+- **The stamp's words are a third separate copy** (the bio, the media and here), so a changed rating is changed three times.
+- **On a phone a pick can move the page below**: a package whose blurb takes two lines is 18 px taller (the Festival Set, 938 against 920).
+- **`Rate card` loses its number when emptied**: the two go together.
+- **No `Most booked` tag here**: the frame draws none, so the Featured tick only picks the package the card opens on.
+- **The card keeps its height with few features**, as drawn, so there is empty paper over the button.
+- **The bolt is drawn flat**; the frame's is the system's colour emoji.
+- **At 768 the ring takes in the full stop**, which the frame's crosses.
+- **Low contrast, as drawn**: the olive `Nº — Pricing` is 3.44:1 on the khaki and the mustard stamp 1.74:1 on the card. The type is small too: 9 to 11 px on the card at 768 and 390.
 
 *(Each session appends: Settled in section N, For the user.)*
 
