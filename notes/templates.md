@@ -1679,6 +1679,15 @@ The section's own record is `notes/repertoire.md`, *Backline · layout 2*. What 
 - **A dashed outline on a round-ended pill** is an svg rect whose `rx` is `calc(<half the height> - 0.5px)`, never a huge number (Blink clamps `rx` and `ry` apart and draws an ellipse); a dashed rule is a 1 px svg line laid on the edge.
 - **A frame's table can be wider than its page** narrow: bleed it and let the root's `overflow: hidden` clip, as the frame does.
 
+### Backline · layout 2 · The gallery (section 6, 2026-12-22)
+
+The section's own record is `notes/gallery.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, six sections of six; `display`'s gate now names the gallery.
+- **On dark olive the keyboard ring is cream** (11.2:1; ink is 1.3:1, mustard 6.4:1): the map and the footer stand on the same ground.
+- **Tape on a small card is a plain khaki rectangle**, opaque, −4°; the torn-ended `BacklineTape` is the larger strips'.
+- **A white card turned mustard** is this layout's mark for a visitor's pick.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

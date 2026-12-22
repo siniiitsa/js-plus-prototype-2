@@ -72,7 +72,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 3 | `media` | `208:50751` · 1440 × 891.67 | `208:49662` (head) · 163.3 · `208:49668` · 752.73 · `208:49733` · 897.01 | `208:57856` (head) · 156.63 · `208:57862` · 576.4 · `208:57926` · 700.02 | **Dark olive** at 1440, torn olive head. `Nº — Top tracks`, `five worth your ear.` (moss at 1440, cream with a moss stop narrow), a ring stamp **at all three widths**, a **fan of three polaroids** (outer two turned), a round mustard play, a **pale player strip** (`● Featured`, the track, a bar with a tick, `1:38 / 4:55`; **no progress line at 390**). Right: `Nº — ● Popular`, `top tracks.`, `5 featured / 5 max`, five dotted-ruled rows, `01` and its play mustard, the rest dimmed. **Narrow: the head and fan stand on the bio's olive with no tear; the list is dark olive under one** | **done** 2026-12-22 |
 | 4 | `video` | `208:50909` · 1440 × 902 | `208:49812` · 768 × 1037.04 | `208:58006` · 390 × 1108 | **Pale**, torn dark head. The player in a white keyline with a shadow, a round mustard play, a dashed track; a small turned avatar, `late lights — music video`, the byline, ink `Follow →`. Right: `top music video`, `View all ›`, four keylined thumbnails with a mustard `03:50`. 768: rows 2 × 2. 390: three rows, no `Follow`, a portrait player | **done** 2026-12-22 |
 | 5 | `repertoire` | `208:51010` · 1440 × 954 | `208:49915` · 768 × 859.99 | `208:58089` · 390 × 654 | **Khaki**, torn pale head. `repertoire.`, three chips (`Wedding` solid ink, the others dotted), a search on a dotted underline; a full-bleed dotted table of two columns of five; a pager of seven pills (ink arrows, mustard `1`, the rest dotted). Two columns at 390 too | **done** 2026-12-22 |
-| 6 | `gallery` | `208:51126` · 1440 × 890 | `208:50032` · 768 × 570 | `208:58206` · 390 × 437.99 | **Dark olive**, torn khaki head. The keylined feature photograph, a mustard `Featured reel` tag, a round play; `MTV` (mustard), `“mood swing”`, `View list ✕`, four taped tiles. 390: the one photograph, the heading and `Gallery ✕` | to do |
+| 6 | `gallery` | `208:51126` · 1440 × 890 | `208:50032` · 768 × 570 | `208:58206` · 390 × 437.99 | **Dark olive**, torn khaki head. The keylined feature photograph, a mustard `Featured reel` tag, a round play; `MTV` (mustard), `“mood swing”`, `View list ✕`, four taped tiles. 390: the one photograph, the heading and `Gallery ✕` | **done** 2026-12-22 |
 | 7 | `pricing` | `208:51171` · 1440 × 803 | `208:50078` · 768 × 860 | `208:58226` · 390 × 847.22 | **Khaki**, torn dark head. `Nº — Pricing`, `personalised plans & pricing.` with a **hand-drawn ring round the last word** (none at 390), the quote, stars, `32 reviews · 4.9`, a dotted `Per event` and an olive `Custom brief`. **One turned cream rate card** with a dotted edge: `Rate card 02`, `All-day · 8 — 12 hrs`, `the wedding set`, the blurb, `£1,200 /event`, a dotted rule, four `[x]` features, an ink button, a ring stamp | to do |
 | 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390.** `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | to do |
 | 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | to do |
@@ -157,7 +157,7 @@ seeds stay mixed case and the tree lower-cases by CSS**, as layout 1.
 | media | `eyebrow`, `countLabel`, `listLabel`, `listHeading`, `totalLabel` | — | Heading keeps its full stop. **New: the stamp** |
 | video | `avatar`, `listHeading`, `followCta` | — | `View all ›` |
 | repertoire | — | — | `Repertoire.` (today `12 Songs`) |
-| gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | `“Mood swing”`; `Gallery` at 390 |
+| gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` (layout 1 alone since section 6) | `“Mood swing”`; `Gallery` at 390 |
 | pricing | `eyebrow`, `perks` | `images`, `note`, `featsLabel`, `sub` | `Personalised plans & pricing.`; `Enquire about this set`. The frame has no `Most booked` tag: leave `badgeRing` out, or let it hold the stamp. **New: `Rate card`** (number by position) |
 | calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | Headliner's |
 | map | `listLabel`, `chipLabel`, `status` | `terms`, `homeCaption`, `venueCaption` | `Venue distance`; `Venue link`; `Get directions` |
@@ -460,6 +460,31 @@ tear or a dark one. `page-check.mjs Backline 1`: no errors. `vite build` passes.
 - **A long title is cut sooner on other layouts** (30 characters here, 18 at layout 1 and 17 at 3 and 4); the copy is kept.
 - **Only a song's first three tags count at this layout** (it was four; three at Backline's other layouts already): a fourth makes no chip, and that song does not come up under it. The stored tags are kept, and the row still shows every tag
   the songs use between them, wrapping when it must.
+
+### Settled in section 6 — the gallery
+
+Section 6, 2026-12-22, on `backline-layout-2` over `0e93010` (section 5, committed). Four calls, all taken as recommended: **heights as minimums**, the heading on up to two lines at 768 and the tag on one; **the photographs** the frame's five plus `wall` and
+`hills`, which only the viewer shows; **the play only once a YouTube link is set**, playing in the large photo's place, and `View list` / `Gallery` opening every photo full screen; **no tile lit at rest**, a pick's white card turning mustard. Record: `notes/gallery.md`,
+*Backline · layout 2*, and `notes/templates.md`, *Backline · layout 2 · The gallery*.
+
+**Readings.** (1) **The wide typewriter face**, six sections of six. (2) The tapes are plain khaki rectangles turned −4°, not the torn strip. (3) The 768 tag broken over two lines, out of its box, is the import's.
+
+**Measured.** Roots 729.3 on the canvas (890 at 1440) / 570 / 438, the frames'. Ink against the exports: within 1 px at 1440 and 768 and 2 at 390; the tag sets 3 to 4 px wider narrow.
+
+**Verify.** Two-server digest against `0e93010`, ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's gallery at `arch` 1**. The cap diff (caps, columns, seeds, `fieldShown`, ledgers, hints): Backline's gallery alone, at design 1 but for three reworded hints, which its other layouts show too.
+0, 1, 5, 7 and 12 photos, an empty first slot and holes, copy at every cap, `W`s, Cyrillic, Japanese, one long word, each line emptied and all of them, at three widths, canvas and live: no text past its box or over another, no sideways scroll. Live at three widths: tiles by click, Enter and Space and back again; the viewer opens on the picked photo, steps by
+button and arrow key, wraps, and shuts by `✕`, Escape and a press outside, with the focus back on its label and the page unmoved; each stop ringed in cream; the video embeds, and links out where it cannot; one photo gets no arrows. The seam under khaki, pale, olive, moss, cream and paper neighbours, none on dark olive, khaki when none is named.
+`reach.mjs` agrees with every `in` row; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe`, `photo-probe` (`--check`, `--blank`, `--drop`), `focus-probe --prime` and `photo-aspect`: all PASS. The published tab at 1920, 1440, 768 and 390: no sideways scroll, no page error, no gap at either seam, a YouTube link typed in the panel plays.
+`page-check.mjs Backline 1`: no errors. `vite build` passes. Pricing below still meets it straight, until section 7 tears it.
+
+### For the user (section 6)
+
+- **The play button is missing until the artist adds a YouTube link**, your call; all three frames draw it.
+- **The `session` tile is a little soft at 1440**: its file is 215 px tall and the tile shows it at 243. It is softer still when picked into the large place.
+- **A pick crops to the large card's shape**, so `lounge` and `overcast` lose the sides or foot they show as tiles; the viewer shows each photo whole.
+- **The heading holds 19 characters here** (17 at layout 1, 15 and 20 at 3 and 4), and `View list` 13; a longer one is cut on the page and kept in the panel.
+- **The label over the small photos is gone from this layout**: *Gallery caption* now shows at layout 1 alone.
+- **Small targets on a phone**, as drawn: `Gallery ✕` is a 10 px label.
 
 *(Each session appends: Settled in section N, For the user.)*
 

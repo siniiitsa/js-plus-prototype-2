@@ -300,3 +300,5 @@ second tile, whose near-square box wants the guitar file further left than the b
 `vm.galTrim` marks the seeded file with a white edge baked in (`headliner-cover.jpg`: its top row and its right column), which the tree draws at `scale(1.02)`. Both compare the URL with
 the layout's own seed list, so an upload never takes either, and a seed keeps its own when the list is reordered. **Files with a white edge**, scanned at the outer rows and columns: `headliner-cover` (top,
 right), `-viewer` (foot, right), `-bio` (left, right), `-shot-7` (foot, right), `-avatar` (top, left). Clean: `headliner-hero` and the six `headliner2-*`.
+- **Layout 2's gallery** (2026-12-22) takes seven of the `backline2-*` files: sunset, overcast, lounge, studio and session on the page, wall and hills in the viewer alone. `-overcast` and `-lounge` carry a `FOCUS` of `50% 0%`,
+  for the wider seat a pick moves them to; the digest shows no other section moved by it.

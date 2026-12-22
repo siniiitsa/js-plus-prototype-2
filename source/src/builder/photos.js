@@ -144,6 +144,7 @@ import backline2Hills from './photos/backline2-hills.jpg'
 import backline2Sunset from './photos/backline2-sunset.jpg'
 import backline2Lounge from './photos/backline2-lounge.jpg'
 import backline2Overcast from './photos/backline2-overcast.jpg'
+import backline2Session from './photos/backline2-session.jpg'
 import midcenturyHero from './photos/midcentury-hero.jpg'
 import midcenturyAvatar from './photos/midcentury-avatar.jpg'
 import midcenturyFormAvatar from './photos/midcentury-form-avatar.jpg'
@@ -662,8 +663,8 @@ const SEEDS = {
   // join it in `photos/`, 450,242 bytes raw, each the largest fill the file holds, less its soft edge rows: `backline2-studio` (555 x 519, the header), `-sofa`
   // (576 x 722, the bio) and `-meadow` (410 x 215, the form), seeded here, with the media's `-wall` (867 x 621, the fan's left
   // card and the video's stage), `-hills` (396 x 354, the fan's centre; the meadow's photograph, cropped taller), `-sunset` (753 x 594, the fan's right and the gallery's large photo)
-  // `-lounge` (494 x 486) and `-overcast` (288 x 270; the video's rows). One waits on disk, unimported, for its sections: `-session` (298 x 215; the
-  // gallery's tiles, the form's second polaroid).
+  // `-lounge` (494 x 486) and `-overcast` (288 x 270; the video's rows and the gallery's tiles), and `-session` (298 x 215; a gallery tile,
+  // and the form's second polaroid, for section 10).
   Backline: {
     photos: BACKLINE_PHOTOS, avatar: backlineAvatar, photo: backlineHero, rowArt: { media: BACKLINE_TRACK_ART },
     // The media (section 3): the fan's three photographs are tracks 2, 3 and 4, the seats round the resting track three (`mediaCueOf`): the wall, the
@@ -676,6 +677,8 @@ const SEEDS = {
       avatars: { video: backlineBio },
       rowArt: { media: [backline2Studio, backline2Wall, backline2Hills, backline2Sunset, backline2Lounge],
         video: [backline2Wall, backline2Hills, backline2Sunset, backline2Overcast, backline2Lounge] },
+      // The gallery (section 6, user call, 2026-12-22): the frame's large photo and its four tiles in reading order, then two only the viewer shows.
+      gallery: [backline2Sunset, backline2Overcast, backline2Lounge, backline2Studio, backline2Session, backline2Wall, backline2Hills],
     } },
   },
   // The header's avatar is its own picture (the frame's 132 px disc), the form's layout-2 stage the hero.
@@ -775,6 +778,10 @@ const FOCUS = new Map([
   // Backline layout 2's header (section 1): only the 768 card crops the file (626 x 321 of a 555 x 519 picture), and a centred cover cuts three
   // of the four heads off. The 768 frame shows a wider picture, which the Figma file holds at 628 x 322 alone.
   [backline2Studio, '50% 8%'],
+  // …and two of its gallery's (section 6), for the large seat a visitor's pick moves them to, wider than the files: a centred cover trims the hair.
+  // The tiles are narrower than the files, so the y does nothing there. The video's rows carry a crop of their own and never read this.
+  [backline2Lounge, '50% 0%'],
+  [backline2Overcast, '50% 0%'],
 ])
 
 export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)
