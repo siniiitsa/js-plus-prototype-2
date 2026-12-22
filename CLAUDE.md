@@ -71,7 +71,7 @@ Two styling systems, deliberately (README §"Two styling systems, deliberately")
   `useRef` — and no effect.
 
 Do not try to unify them. Only `.hv-indent`, `.hv-acbord` and `.hv-acfill` cross the boundary,
-because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips, Paperback's layout-2 gallery tiles, plan pills, calendar rows, venue rows and review tiles, Midcentury's layout-2 `Menu` box, video player and rows, gallery label and tiles, plan pills, calendar tabs, rows and arrows, venue rows, zoom discs and map links, form submit, review tiles and footer links, and Headliner's layout-2 video player and rows, gallery label and tiles, plan pills, calendar tabs, rows and arrows, venue rows, zoom discs and map links, form submit, review tiles, pricing's and the testimonials' pills and footer links), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
+because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips, Paperback's layout-2 gallery tiles, plan pills, calendar rows, venue rows and review tiles, Midcentury's layout-2 `Menu` box, video player and rows, gallery label and tiles, plan pills, calendar tabs, rows and arrows, venue rows, zoom discs and map links, form submit, review tiles and footer links, Backline's layout-2 video player and rows, and Headliner's layout-2 video player and rows, gallery label and tiles, plan pills, calendar tabs, rows and arrows, venue rows, zoom discs and map links, form submit, review tiles, pricing's and the testimonials' pills and footer links), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
 property the same way (JP-093, user call, 2026-10-01): `index.css`'s `::placeholder` is
 `opacity: var(--ph, .45)`, and a box whose frame states its placeholder's strength sets `--ph`
 inline. Seven sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
@@ -122,7 +122,7 @@ as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's 
 repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
 section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
 **Backline's layout 2 is the fourth** (its session 0, 2026-12-22, `plans/backline/layout-2.md`): every section but the header opens under a torn edge in `vm.seamAbove`,
-and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. Only the header (section 1, no seam), the bio (section 2) and the media (section 3) are fitted yet, 2026-12-22. **The narrow media tells its neighbour from the olive its head stands on**, not from its dark seat, and tears a second time inside (`notes/media.md`).
+and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. Only the header (section 1, no seam), the bio (section 2), the media (section 3) and the video (section 4) are fitted yet, 2026-12-22. **The narrow media tells its neighbour from the olive its head stands on**, not from its dark seat, and tears a second time inside (`notes/media.md`).
 The gallery reads it twice (section 6): **`vm.blobAbove`** is true where the section above is the layout-2 repertoire (or no caller
 names it), and only then does the gallery's wedge carry the foot of the repertoire's blob.
 
@@ -809,7 +809,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   and the sweep's published walk is the plan's *The sweep — the record*. Setup card 2 is a fitted page; the calls the pass made on its own are the
   plan's *Open calls*.
 - **Backline is the ninth template and the fourth own-tree one: eleven blocks, none widening a Lime block**
-  (`plans/backline/layout-1.md`, `notes/templates.md` *Backline*; 2026-11-24 to 11-25; **only layout 1 is designed**, and layout 2's own pass is under way (`plans/backline/layout-2.md`; session 0, the foundation, section 1, the header (`BacklineHero2`), section 2, the bio (`BacklineBio2`), and section 3, the media (`BacklineMedia2`), 2026-12-22) —
+  (`plans/backline/layout-1.md`, `notes/templates.md` *Backline*; 2026-11-24 to 11-25; **only layout 1 is designed**, and layout 2's own pass is under way (`plans/backline/layout-2.md`; session 0, the foundation, section 1, the header (`BacklineHero2`), section 2, the bio (`BacklineBio2`), section 3, the media (`BacklineMedia2`), and section 4, the video (`BacklineVideo2`), 2026-12-22) —
   layouts 2–4 and the four header cards 2–4 are Lime's / Pop's trees in Backline's tokens, the placeholders, which render and
   publish; the frames are *JustPay — Batch 2*, "Backline Evolved — Claude Design", the same HTML-to-Figma file, and **they bind
   no variables or modes**: each section's only fill is a grain raster, so every colour is sampled from a render). `sectionVm`
@@ -851,7 +851,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `Courier Prime` and `monospace`; **monospaced at 0.547 em**, so a head's fit is arithmetic, `ttEms`, and it has no arrow,
   star, cross or bullet: those are SVG; **written twice, each face with one set of vertical metrics in both tables**
   (`scripts/tt2020-metrics.mjs`, JP-177), because the font's two sets disagree between operating systems: `TT2020 Base` for desktop and
-  `TT2020 Base Narrow` (`THEMES[8].displayNarrow`) for layouts 1 and 2 (**not layout 2's header, bio or media**, whose narrow frames measure as the 1440 one) and the footer at 768 and 390, whose frames set every typewriter line
+  `TT2020 Base Narrow` (`THEMES[8].displayNarrow`) for layouts 1 and 2 (**not layout 2's header, bio, media or video**, whose narrow frames measure as the 1440 one) and the footer at 768 and 390, whose frames set every typewriter line
   0.0635em above its box. Never write that raise as an offset; `notes/templates.md`, *Backline*), labels **`Archivo Backline`** (a CSS alias pinning Archivo at width 75, weight 700), UI
   Archivo, body Inter. **It carries `schemes`** (`THEMES[8]`: Scheme 1 paper `#EAECD7` as its palette, Schemes 2–5 beside it:
   dark olive `#4C4E29`, moss `#A7A03B`, mustard `#D2BD21` and the paper card `#F5F6E8`, and layout 2's 6, 7 and 9: dark `#363719`, khaki `#C7C59F`, pale `#EDEFDA`), `SCHEMES_OF.Backline` rows 0, 2 and 3 identical (row 1 is layout 2's own seats):
@@ -1100,7 +1100,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   **The categories are the sections on Retro layout 1's Figma page** (`964:58575`), **plus `video`**:
   `tags` and `audio` were removed from the project, every layout, because that page draws none of
   them. `video` was removed with them and came back (`plans/video.md`, user calls 2026-10-27)
-  because the frames draw it at **layouts 2 and 4 of the first five templates** (Lattice's and Backline's layout-1 frames draw no video at all, so it stands on the hero's photograph in their tokens when added; Midcentury's and Headliner's layout-1 frames draw none either), **and at Paperback's, Midcentury's and Headliner's layout 2**, own trees (`PaperbackVideo2`, `MidcenturyVideo2`, `HeadlinerVideo2`), which that template's video at layouts 1 and 2 draws (`videoDesign` folds design 0 onto 1; Midcentury's stands on clay and Headliner's on maroon on any page; at layouts 3 and 4 it is the shared layout-4 tree in the template's tokens). It is the one
+  because the frames draw it at **layouts 2 and 4 of the first five templates** (Lattice's layout-1 frames draw no video at all, so it stands on the hero's photograph in its tokens when added; Midcentury's, Headliner's and Backline's layout-1 frames draw none either), **and at Paperback's, Midcentury's, Headliner's and Backline's layout 2**, own trees (`PaperbackVideo2`, `MidcenturyVideo2`, `HeadlinerVideo2`, `BacklineVideo2`), which that template's video at layouts 1 and 2 draws (`videoDesign` folds design 0 onto 1; Midcentury's stands on clay, Headliner's on maroon and Backline's on pale on any page; at layouts 3 and 4 it is the shared layout-4 tree in the template's tokens). It is the one
   **layout-bound** category: `NVAR.video = 4` with designs 0 and 2 empty (`videoDesign()` folds them onto
   1 and 3), the sidebar's `LayoutPicker` offers only layouts 2 and 4 (`layoutChoices`), and the setup
   modal's cards 2 and 4 insert it after the media player and cards 1 and 3 drop it (`pickHeader`,
@@ -1125,6 +1125,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   tabs, rows and arrows, its map's venue rows and zoom discs, its form's submit, its review tiles and its footer's links (2026-12-18 to 12-21, each section's own decision
   unless its *For the user* list says asked: the plan's *Open calls*; the sweep's published keyboard walk, 65 tab stops at 1440 and 1920, 70 with a playable video, 57 at 768
   (62) and 47 at 390 (51), each ringed; the bar's links, Book now and the hero's *Enquire about a date* take the browser's default ring). Its media fan and list take no keyboard.
+  **And Backline's layout 2, so far**: its video player and rows (section 4, 2026-12-22).
 
 ## Per-section notes — read before touching the section
 

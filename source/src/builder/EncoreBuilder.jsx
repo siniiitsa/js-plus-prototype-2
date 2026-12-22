@@ -351,7 +351,7 @@ const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'ga
 const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Backline's layout 2 (plans/backline/layout-2.md, session 0): each section adds its own as it draws its `Backline<Cat>2`. The header
 // (section 1) never joins: its khaki band and grain run to the window's edges, so it bleeds and insets its own stage.
-const BL2_STAGES = new Set(['bio', 'media'])
+const BL2_STAGES = new Set(['bio', 'media', 'video'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -367,6 +367,10 @@ const HL2_FAN_POS = '50% 13%'
 // Each `object-position` was fitted by scanning the file against the 1440 and 390 frames' own pictures (the x where the box is narrower than the
 // file, the y where it is wider); the 768 frame magnifies the same pictures about twice and cuts the faces, so there the y keeps the whole face instead.
 const HL2_VIDEO_POS = ['64% 0%', '58% 14%', '50% 15%', '50% 24%', '0% 8%']
+// …and Backline's (section 4 of plans/backline/layout-2.md): one crop for the five seeded pictures. The x is the 1440 frame's centred
+// cover; the y, which only the wider narrow boxes use, keeps the heads. The avatar's is the square of `backline-bio.jpg` round its two faces.
+const BL2_VIDEO_POS = '50% 0%'
+const BL2_VIDEO_AVATAR_POS = '50% 18%'
 // The layout-2 gallery's second tile (section 6): the guitar in a near-square tile at 1440 stands further left in its file than the `FOCUS` row's 42 %,
 // the bio's tall seat. At 768 the tile is a portrait too, and the row fits it.
 const HL2_GALLERY_POS = '18% 0%'
@@ -528,7 +532,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
     // with those metrics (`displayNarrow`, no other theme's). Layouts 1 and 2 (plans/backline/layout-2.md, session 0): the placeholder cards have no frames.
     // Layout 2's header, bio and media are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 3).
-    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
+    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -1843,6 +1847,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `videoAvatarSeed`: the avatar is the template's own portrait, not an upload.
   if (video2 && T.name === 'Headliner') vm.videoAvatarSeed = c.avatar === undefined
   if (video2 && T.name === 'Headliner') vm.videos = vm.videos.map((v) => ({ ...v, pos: v.img && !v.thumb ? HL2_VIDEO_POS[seedArt.indexOf(v.img)] : undefined }))
+  // Backline's (section 4) the same, and the crop of its seeded avatar.
+  if (video2 && T.name === 'Backline') {
+    vm.videoAvatarPos = c.avatar === undefined ? BL2_VIDEO_AVATAR_POS : undefined
+    vm.videos = vm.videos.map((v) => ({ ...v, pos: v.img && !v.thumb && seedArt.includes(v.img) ? BL2_VIDEO_POS : undefined }))
+  }
 
   // The now-playing card is no longer content of its own: it names and shows
   // the track the player is on, which `Media` resolves from `vm.tracks`. What

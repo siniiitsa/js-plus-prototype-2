@@ -1662,6 +1662,15 @@ The section's own record is `notes/media.md`, *Backline · layout 2*. What later
 - **`№` is not in the served Archivo**: an N and an underlined `º`, `data-markup`. The `●` is a drawn disc whose svg needs `overflow: visible`, or it is clipped square at the canvas's sizes.
 - **A dashed rule is an svg stroke**: `strokeDasharray` takes cqw through `style`. A repeating gradient sets uneven dashes at these sizes.
 
+### Backline · layout 2 · The video (section 4, 2026-12-22)
+
+The section's own record is `notes/video.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, four sections of four; `display`'s gate now names the video.
+- **A white photograph card** is a white box with the frame's padding and `lift([y, blur])`, a `#23240F` shadow at 30 %, and the picture clipped in a child, so a YouTube frame or a crop never covers the white.
+- **`BacklinePill2`'s `ext`** makes the pill an outbound link; `to` stays a section of the page.
+- **Two cells the frame butts together** need an inset on the text of the left one, or long copy touches the right one's card.
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

@@ -4654,9 +4654,10 @@ const bl2Label = (s, size, u) => ({
 })
 
 // The frames' button (208:50642 · 208:50657): a solid ink box, Archivo Condensed Bold tracked .05em in cream, and the `→` its face lacks
-// (`BacklineGlyph`), centred in the frame's own arrow box. `P` is the width's box (`BL2_HERO[dev].pill` or `.cta`).
-function BacklinePill2({ s, label, to, u, P, style }) {
-  const link = s.live && to ? { href: `#${to}` } : null
+// (`BacklineGlyph`), centred in the frame's own arrow box. `P` is the width's box (`BL2_HERO[dev].pill` or `.cta`). `ext` is an outbound address
+// (the video's Follow), `to` a section of the page.
+function BacklinePill2({ s, label, to, ext, u, P, style }) {
+  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
   const Tag = link ? 'a' : 'span'
   const card = s.onScheme[5]
   return (
@@ -16598,6 +16599,235 @@ function HeadlinerVideo2({ s, g }) {
   )
 }
 
+// Backline · layout 2 · the video (plans/backline/layout-2.md, section 4; 208:50909 · 208:49812 · 208:58006: 1440 x 902, 768 x 1037.04, 390 x 1108). An
+// own tree, dispatched from `Video` after its hooks with the seam's bundle in `g` (Headliner's), so the published player is the seam's (a press mounts
+// the YouTube embed, or links out where the tab has no http(s) origin) in a new picture: a pale band (Scheme 9) under the torn head of the section above
+// (`vm.seamAbove`), holding a player in a white card with a soft shadow (the picture, a round mustard play, a dashed transport bar), the artist row under
+// it (a small white-edged photograph turned -3 degrees, the stage video's title over its channel's name, a drawn tick and its views line, an ink
+// `Follow →` at 1440 and 768) and the list (`top music video`, `View all ›`, a dashed rule, a row a video: a white-carded thumbnail with the mustard
+// length badge, the title, the release line and the views line). 1440 sets the player and the list side by side, the player taking the list's height;
+// 768 stacks them with the list two to a line, 390 one to a line. A video at layout 1 folds onto this design and draws this tree too (user call, 2026-12-22).
+//
+// The behaviour is the other three templates' (user call): the list draws every video but the stage's (`at`), so a picked row moves onto the stage and the
+// one it replaces returns to the list, and 390 draws the first three; the artist row follows the stage video; the transport bar is the canvas's alone.
+//
+// Every height is a minimum (user call). Layout 1's stage: `vm.pad` carries the surplus (BL2_STAGES) and the root bleeds back through it, so the grain and
+// the tear reach the window's edges; `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths. `BL2_PLAY_AT` is the disc's centre, a
+// share of the picture's height at every width. The typewriter face is the wide one at every width (`display`, EncoreBuilder.jsx).
+// Fields it reads: `image`, `avatar`, `videos` (`title`, `desc`, `meta`, `length`), `listHeading`, `allCta`, `followCta`, `channel`.
+const BL2_PLAY_AT = '46%'
+const BL2_VIDEO = {
+  desktop: {
+    fw: 1440, top: 136, foot: 55.37, padX: 49, colGap: 24, cols: [886.69, 431.31],
+    player: { h: 642.63, p: 10, shadow: [8, 22], ratio: 1.392, disc: 84, play: 30 },
+    bar: { pt: 40, pb: 16, px: 22, gap: 14, time: [12, 1.2], tick: [4, 20] },
+    artist: { gap: 14, avatar: 54, turnShadow: [2, 6], textGap: 6, title: [28, 1], by: [12, 1.2], pill: BL2_HERO.desktop.pill },
+    list: { gap: 12, headH: 28, head: [28, 1], all: [13, 1.2, 12], colGap: 12 },
+    rows: { gap: 12, cols: [163.89, 253.42], colGap: 14, h: 155.25, p: 10, ratio: 1.064, badge: { at: 10, px: 8, py: 4, mh: 26, size: 11, lh: 1.2 },
+      textGap: 6, title: [20, 1.1], rel: [12, 1.2], meta: 12 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77.9, padX: 26, blockGap: 25.8,
+    player: { h: 584.42, p: 8.6, shadow: [6.9, 18.9], ratio: 1.232, disc: 72, play: 26 },
+    bar: { pt: 34.4, pb: 13.8, px: 18.9, gap: 12, time: [10, 1.236], tick: [3, 17] },
+    artist: { gap: 12, avatar: 46, turnShadow: [2, 6], textGap: 6, title: [24, 1.004], by: [10, 1.236], pill: BL2_HERO.tablet.pill },
+    list: { gap: 10.3, headH: 24.09, head: [24, 1.004], all: [11, 1.222, 9], colGap: 12 },
+    // two to a line, no gap between the two 358 cells, so a long line keeps `inset` clear of the next cell's card
+    rows: { gap: 10.3, two: true, inset: 10, cols: [111, 235], colGap: 12, h: 79, p: 8.6, ratio: 1.518, badge: { at: 8.59, px: 6.9, py: 3.4, mh: 17.8, size: 9, lh: 1.222 },
+      textGap: 6, title: [17, 1.113], rel: [10, 1.236], meta: 10 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 57.94, padX: 24, blockGap: 21, max: 3,
+    player: { h: 599.73, p: 7, shadow: [5.6, 15.4], ratio: 0.56, disc: 59, play: 21 },
+    bar: { pt: 28, pb: 11.2, px: 15.4, gap: 9.8, time: [10, 1.2], tick: [3, 14] },
+    artist: { gap: 9.8, avatar: 38, turnShadow: [2, 6], textGap: 6, title: [20, 0.98], by: [10, 1.2], pill: null },
+    list: { gap: 8.4, headH: 20, head: [20, 1], all: [10, 1.2, 8], colGap: 10 },
+    rows: { gap: 8.4, cols: [129.94, 202.26], colGap: 9.8, h: 89.69, p: 7, ratio: 1.532, badge: { at: 7, px: 5.6, py: 3, mh: 24, size: 9, lh: 1.267 },
+      textGap: 6, title: [14, 1.1], rel: [10, 1.2], meta: 10 },
+  },
+}
+function BacklineVideo2({ s, g }) {
+  const id = useId().replace(/:/g, '')
+  const { at, now, playing, out, startable, playsHere, frame, setCur, setPlay } = g
+  const dev = hl2Dev(s)
+  const P = BL2_VIDEO[dev]
+  const Y = P.player
+  const B = P.bar
+  const A = P.artist
+  const L = P.list
+  const R = P.rows
+  const K = R.badge
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const desk = dev === 'desktop'
+  const mustard = O[4].bg
+  const cream = O[5].bg
+  const ink = O[7].activeBg    // #23240F
+  const white = '#FFFFFF'
+  const type = ([size, lh], extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 400, fontSize: u(size), lineHeight: lh, letterSpacing: BL_TRACK, textTransform: 'lowercase', overflowWrap: 'anywhere', ...extra })
+  const small = ([size, lh], extra) => ({ ...bl2Label(s, size, u), lineHeight: lh, ...extra })
+  const lift = ([y, blur]) => `0 ${u(y)} ${u(blur)} rgba(35, 36, 15, 0.3)`
+  // a pressable span (live alone) takes the page's keyboard ring in ink (`.hv-focus`, `--hvRing` on the root)
+  const press = (go) => ({
+    role: 'button', tabIndex: 0, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+  // a seat with no picture: ink initials on the band's own pale, inside its white card
+  const blank = { background: s.bg }
+
+  // The player. Live, it is the seam's: a press mounts the player in the picture's place, inside the card, or, where the page cannot embed, the whole
+  // card is a link to the video on YouTube.
+  const time = small(B.time, { color: s.bg, flex: 'none', whiteSpace: 'nowrap', letterSpacing: '0.038em' })
+  const bar = !s.live && (
+    <span aria-hidden style={{
+      position: 'absolute', left: 0, right: 0, bottom: 0, ...row(u(B.gap)), padding: `${u(B.pt)} ${u(B.px)} ${u(B.pb)}`,
+      background: 'linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0))',
+    }}>
+      <span style={time}>02:05</span>
+      <span style={{ position: 'relative', flex: 1, minWidth: 0, height: u(4) }}>
+        <svg style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }}>
+          <line x1="0" y1="50%" x2="100%" y2="50%" stroke={white} style={{ strokeWidth: u(2), strokeDasharray: `${u(4)} ${u(2)}` }} />
+        </svg>
+        <span style={{ position: 'absolute', left: 0, top: 0, width: '52%', height: '100%', background: mustard }} />
+        {/* the frames hang the tick 1 px under the line's middle */}
+        <span style={{ position: 'absolute', left: '52%', top: u(3 - B.tick[1] / 2), width: u(B.tick[0]), height: u(B.tick[1]), background: white, transform: 'translateX(-25%)' }} />
+      </span>
+      {/* the total is the stage video's length */}
+      {!!now?.length && <span style={time}>{now.length}</span>}
+      <span style={time}>HD <BacklineGlyph name="full" /></span>
+    </span>
+  )
+  const stageOut = out(now)
+  const StageTag = stageOut ? 'a' : 'div'
+  const player = (
+    <StageTag
+      {...(stageOut ? { ...stageOut, 'aria-label': `Watch ${now.title || 'the video'} on YouTube` } : null)}
+      {...(startable ? { ...press(() => setPlay(true)), 'aria-label': `Play ${now.title || 'video'}` } : null)}
+      style={{
+        display: 'flex', boxSizing: 'border-box', flex: desk ? '1 0 auto' : 'none', minHeight: u(Y.h), padding: u(Y.p), background: white, color: ink,
+        boxShadow: lift(Y.shadow), textDecoration: 'none', ...(startable || stageOut ? { cursor: 'pointer' } : null),
+      }}>
+      <span style={{ position: 'relative', display: 'block', flex: 1, minWidth: 0, overflow: 'hidden' }}>
+        {playing ? frame : (
+          <>
+            <span style={{ position: 'absolute', inset: 0 }}>
+              {/* a sixth video makes the 1440 player narrower than 4:3, so its YouTube picture is scaled for that shape always; with no picture the
+                  initials stand over the play disc, which would cut them */}
+              {now?.thumb
+                ? <Photo s={s} initialsSize={44} src={now.thumb} style={ytCover(desk ? 1 : Y.ratio)} />
+                : <Photo s={s} initialsSize={44} ink={ink} style={s.image ? undefined : { ...blank, boxSizing: 'border-box', paddingBottom: u(Y.disc * 2.4) }} />}
+            </span>
+            {bar}
+            {playsHere(now) && (
+              <span style={{
+                position: 'absolute', left: '50%', top: BL2_PLAY_AT, transform: 'translate(-50%, -50%)', ...row('0px', { justifyContent: 'center' }),
+                width: u(Y.disc), height: u(Y.disc), borderRadius: '50%', background: mustard, fontSize: u(Y.play),
+              }}><BacklineGlyph name="play" /></span>
+            )}
+          </>
+        )}
+      </span>
+    </StageTag>
+  )
+
+  // The artist row: the avatar, the stage video's title over its byline (the channel oEmbed named for its link, else the artist, a drawn tick,
+  // then its views line), and Follow at the row's top, a link to the channel live (`videoAllHref`), not drawn at 390.
+  const artist = !!now && (
+    <div style={row(u(A.gap), { alignItems: 'center' })}>
+      <span style={{
+        flex: 'none', boxSizing: 'border-box', width: u(A.avatar), height: u(A.avatar), padding: u(3), background: white, transform: 'rotate(-3deg)',
+        boxShadow: lift(A.turnShadow),
+      }}>
+        <span style={{ display: 'block', width: '100%', height: '100%', overflow: 'hidden' }}>
+          <Photo s={s} avatar initialsSize={14} ink={ink} style={s.avatar ? { objectPosition: s.videoAvatarPos } : blank} />
+        </span>
+      </span>
+      <div style={col(u(A.textGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+        {!!now.title && <span style={type(A.title)}>{now.title}</span>}
+        <span style={small(A.by, { opacity: 0.8, overflowWrap: 'anywhere' })}>
+          <span>{now.by || s.brand}</span><BacklineGlyph name="tick" style={{ margin: '0 0.2em 0 0.36em' }} />{!!now.meta && <>{' · '}<span>{now.meta}</span></>}
+        </span>
+      </div>
+      {A.pill && !!s.videoFollow && <BacklinePill2 s={s} label={s.videoFollow} ext={s.videoAllHref} u={u} P={A.pill} style={{ alignSelf: 'flex-start' }} />}
+    </div>
+  )
+
+  // The list: the heading and View all (a link to the channel live), the dashed rule, and a row a video but the stage's.
+  const allLink = extLink(s, s.videoAllHref)
+  const allStyle = small(L.all, { flex: 'none', marginLeft: 'auto', paddingTop: u(L.all[2]), color: 'inherit', textDecoration: 'none', whiteSpace: 'nowrap' })
+  const head = (!!s.videoListHeading || !!s.videoAll) && (
+    <div style={row(u(L.colGap), { alignItems: 'flex-start', justifyContent: 'space-between', minHeight: u(L.headH) })}>
+      {!!s.videoListHeading && <h3 style={type(L.head, { minWidth: 0 })}>{s.videoListHeading}</h3>}
+      {!!s.videoAll && (allLink ? <a {...allLink} style={allStyle}>{s.videoAll}</a> : <span style={allStyle}>{s.videoAll}</span>)}
+    </div>
+  )
+  const rest = s.videos.map((v, i) => [v, i]).filter(([, i]) => i !== at).slice(0, P.max ?? Infinity)
+  const rowOf = ([v, i]) => {
+    // Live, a row that plays puts itself on the stage, playing; where the page cannot embed, it opens on YouTube.
+    const pick = s.live && s.videoEmbeds && v.embed ? () => { setCur(i); setPlay(true) } : null
+    const link = out(v)
+    const RowTag = link ? 'a' : 'div'
+    return (
+      <RowTag key={i}
+        {...(link ? { ...link, 'aria-label': `Watch ${v.title || 'the video'} on YouTube` } : null)}
+        {...(pick ? { ...press(pick), 'aria-label': `Play ${v.title || 'video'}` } : null)}
+        style={{
+          display: 'grid', gridTemplateColumns: `minmax(0, ${R.cols[0]}fr) minmax(0, ${R.cols[1]}fr)`, columnGap: u(R.colGap),
+          minWidth: 0, minHeight: u(R.h), color: 'inherit', textDecoration: 'none', ...(pick || link ? { cursor: 'pointer' } : null),
+        }}>
+        <span style={{ alignSelf: 'start', boxSizing: 'border-box', height: u(R.h), padding: u(R.p), background: white, boxShadow: lift(Y.shadow) }}>
+          <span style={{ position: 'relative', display: 'block', height: '100%', overflow: 'hidden' }}>
+            <Photo s={s} initialsSize={16} src={v.img} ink={ink} style={!v.img ? blank : v.thumb ? ytCover(R.ratio) : v.pos ? { objectPosition: v.pos } : undefined} />
+            {!!v.length && (
+              <span style={small([K.size, K.lh], {
+                position: 'absolute', left: u(K.at), top: u(K.at), boxSizing: 'border-box', minHeight: u(K.mh), padding: `${u(K.py)} ${u(K.px)}`,
+                background: mustard, color: '#000000', letterSpacing: '0.038em', whiteSpace: 'nowrap',
+              })}>{v.length}</span>
+            )}
+          </span>
+        </span>
+        <span style={col(u(R.textGap), { justifyContent: 'center', alignItems: 'stretch', minWidth: 0, ...(R.inset && { paddingRight: u(R.inset) }) })}>
+          {!!v.title && <span style={type(R.title)}>{v.title}</span>}
+          {!!v.desc && <span style={small(R.rel, { opacity: 0.8, overflowWrap: 'anywhere' })}>{v.desc}</span>}
+          {/* the frames clip this line's descenders (`1 dav ago`), an import artefact: drawn whole */}
+          {!!v.meta && <span style={type([R.meta, 0.837], { letterSpacing: '-0.03em', textTransform: 'none', opacity: 0.7 })}>{v.meta}</span>}
+        </span>
+      </RowTag>
+    )
+  }
+  const list = (
+    <div style={col(u(L.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {head}
+      <svg aria-hidden style={{ display: 'block', flex: 'none', width: '100%', height: 1, opacity: 0.7 }}>
+        <line x1="0" y1="0.5" x2="100%" y2="0.5" stroke={ink} strokeDasharray="2 1" />
+      </svg>
+      {/* an emptied list keeps its head and rule and says so on the canvas (the seam's message) */}
+      {!s.videos.length && !s.live && <span style={small(R.rel)}>No videos yet.</span>}
+      {!!rest.length && (
+        <div style={R.two ? { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', rowGap: u(R.gap), alignItems: 'start' } : col(u(R.gap), { alignItems: 'stretch' })}>
+          {rest.map(rowOf)}
+        </div>
+      )}
+    </div>
+  )
+
+  const block = <div style={col(u(A.gap), { alignItems: 'stretch', minWidth: 0 })}>{player}{artist}</div>
+  return (
+    <div style={{
+      position: 'relative', containerType: 'inline-size', overflow: 'hidden', background: s.bg, color: ink,
+      margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}`, ...(s.live && { '--hvRing': ink }),
+    }}>
+      <BacklineGrain src={s.backlineGrain} size={u(192)} tone="pale" />
+      <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+        {desk ? (
+          <div style={{ display: 'grid', gridTemplateColumns: `minmax(0, ${P.cols[0]}fr) minmax(0, ${P.cols[1]}fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }}>{block}{list}</div>
+        ) : <div style={col(u(P.blockGap), { alignItems: 'stretch' })}>{block}{list}</div>}
+      </div>
+      {!!s.seamAbove && <BacklineSeam cat="video" dev={dev} ground={s.seamGround} colour={s.seamAbove} below={s.bg} grain={s.backlineGrain} u={u} id={`bl2-video-seam-${id}`} />}
+    </div>
+  )
+}
+
 // The video section (plans/video.md, restored from d734992^ onto today's idioms).
 // It exists at layouts 2 and 4 alone — the only Figma pages that draw one — so
 // `sectionVm` folds its design onto 1 (v1, Dashboard player) or 3 (v3, Cinematic
@@ -16650,6 +16880,8 @@ function Video({ s }) {
   if (s.v1 && s.midcentury) return <MidcenturyVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // Headliner's (plans/headliner/layout-2.md, section 4): the same again.
   if (s.v1 && s.headliner) return <HeadlinerVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
+  // Backline's (plans/backline/layout-2.md, section 4): the same again.
+  if (s.v1 && s.backline) return <BacklineVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // v1 — Video layout 2 · Dashboard player (Figma 964:64645)
   //
   // A stage on the left — the playing video's picture in a deep-rounded card

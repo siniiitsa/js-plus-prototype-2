@@ -143,6 +143,7 @@ import backline2Wall from './photos/backline2-wall.jpg'
 import backline2Hills from './photos/backline2-hills.jpg'
 import backline2Sunset from './photos/backline2-sunset.jpg'
 import backline2Lounge from './photos/backline2-lounge.jpg'
+import backline2Overcast from './photos/backline2-overcast.jpg'
 import midcenturyHero from './photos/midcentury-hero.jpg'
 import midcenturyAvatar from './photos/midcentury-avatar.jpg'
 import midcenturyFormAvatar from './photos/midcentury-form-avatar.jpg'
@@ -661,15 +662,20 @@ const SEEDS = {
   // join it in `photos/`, 450,242 bytes raw, each the largest fill the file holds, less its soft edge rows: `backline2-studio` (555 x 519, the header), `-sofa`
   // (576 x 722, the bio) and `-meadow` (410 x 215, the form), seeded here, with the media's `-wall` (867 x 621, the fan's left
   // card and the video's stage), `-hills` (396 x 354, the fan's centre; the meadow's photograph, cropped taller), `-sunset` (753 x 594, the fan's right and the gallery's large photo)
-  // and `-lounge` (494 x 486). The rest wait on disk, unimported, for their sections: `-overcast` (288 x 270) and `-session` (298 x 215; the video's rows, the
+  // `-lounge` (494 x 486) and `-overcast` (288 x 270; the video's rows). One waits on disk, unimported, for its sections: `-session` (298 x 215; the
   // gallery's tiles, the form's second polaroid).
   Backline: {
     photos: BACKLINE_PHOTOS, avatar: backlineAvatar, photo: backlineHero, rowArt: { media: BACKLINE_TRACK_ART },
     // The media (section 3): the fan's three photographs are tracks 2, 3 and 4, the seats round the resting track three (`mediaCueOf`): the wall, the
     // hills and the sunset, the frame's left, middle and right. Tracks 1 and 5, which a visitor turns to the front, are the studio and the lounge.
     layouts: { 1: {
-      header: backline2Studio, bio: backline2Sofa, form: backline2Meadow,
-      rowArt: { media: [backline2Studio, backline2Wall, backline2Hills, backline2Sunset, backline2Lounge] },
+      // The video (section 4, user calls, 2026-12-22; a video at layout 1 folds onto design 1 and reads these too): the wall fills the player at every
+      // width (its centred cover at 390 is the frame's two men). The rows are the stage's own picture, for a stage video moved into the list, then the
+      // frame's four; the avatar is a crop of layout 1's bio, two of the men where the frame's shows four. Crops: `BL2_VIDEO_POS` (EncoreBuilder.jsx).
+      header: backline2Studio, bio: backline2Sofa, form: backline2Meadow, video: backline2Wall,
+      avatars: { video: backlineBio },
+      rowArt: { media: [backline2Studio, backline2Wall, backline2Hills, backline2Sunset, backline2Lounge],
+        video: [backline2Wall, backline2Hills, backline2Sunset, backline2Overcast, backline2Lounge] },
     } },
   },
   // The header's avatar is its own picture (the frame's 132 px disc), the form's layout-2 stage the hero.
