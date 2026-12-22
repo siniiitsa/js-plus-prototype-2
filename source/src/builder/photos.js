@@ -139,6 +139,10 @@ import backlineViewer from './photos/backline-viewer.jpg'
 import backline2Studio from './photos/backline2-studio.jpg'
 import backline2Sofa from './photos/backline2-sofa.jpg'
 import backline2Meadow from './photos/backline2-meadow.jpg'
+import backline2Wall from './photos/backline2-wall.jpg'
+import backline2Hills from './photos/backline2-hills.jpg'
+import backline2Sunset from './photos/backline2-sunset.jpg'
+import backline2Lounge from './photos/backline2-lounge.jpg'
 import midcenturyHero from './photos/midcentury-hero.jpg'
 import midcenturyAvatar from './photos/midcentury-avatar.jpg'
 import midcenturyFormAvatar from './photos/midcentury-form-avatar.jpg'
@@ -655,12 +659,18 @@ const SEEDS = {
   // Layout 2 (plans/backline/layout-2.md, call 6, user call, 2026-12-22: reuse a file where it is the same photograph and large enough, add the
   // rest). Only the video's avatar is (a crop of `backline-bio.jpg`): the other slots' pictures are in layout 1's set as 174 px thumbnails, in sepia or not at all. Nine files
   // join it in `photos/`, 450,242 bytes raw, each the largest fill the file holds, less its soft edge rows: `backline2-studio` (555 x 519, the header), `-sofa`
-  // (576 x 722, the bio) and `-meadow` (410 x 215, the form), seeded here. The rest wait on disk, unimported, for their sections: `-wall` (867 x 621, the fan's left
-  // card and the video's stage), `-hills` (396 x 354, the fan's centre; the meadow's photograph, cropped taller), `-sunset` (753 x 594, the fan's right and the gallery's large photo),
-  // `-overcast` (288 x 270), `-lounge` (494 x 486) and `-session` (298 x 215; the video's rows, the gallery's tiles, the form's second polaroid).
+  // (576 x 722, the bio) and `-meadow` (410 x 215, the form), seeded here, with the media's `-wall` (867 x 621, the fan's left
+  // card and the video's stage), `-hills` (396 x 354, the fan's centre; the meadow's photograph, cropped taller), `-sunset` (753 x 594, the fan's right and the gallery's large photo)
+  // and `-lounge` (494 x 486). The rest wait on disk, unimported, for their sections: `-overcast` (288 x 270) and `-session` (298 x 215; the video's rows, the
+  // gallery's tiles, the form's second polaroid).
   Backline: {
     photos: BACKLINE_PHOTOS, avatar: backlineAvatar, photo: backlineHero, rowArt: { media: BACKLINE_TRACK_ART },
-    layouts: { 1: { header: backline2Studio, bio: backline2Sofa, form: backline2Meadow } },
+    // The media (section 3): the fan's three photographs are tracks 2, 3 and 4, the seats round the resting track three (`mediaCueOf`): the wall, the
+    // hills and the sunset, the frame's left, middle and right. Tracks 1 and 5, which a visitor turns to the front, are the studio and the lounge.
+    layouts: { 1: {
+      header: backline2Studio, bio: backline2Sofa, form: backline2Meadow,
+      rowArt: { media: [backline2Studio, backline2Wall, backline2Hills, backline2Sunset, backline2Lounge] },
+    } },
   },
   // The header's avatar is its own picture (the frame's 132 px disc), the form's layout-2 stage the hero.
   // Layout 2 (plans/midcentury/layout-2.md, call 5, user call, 2026-12-16: reuse, add only what has no match) re-seats the shoot. Of the

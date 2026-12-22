@@ -68,8 +68,8 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 |---|---|---|---|---|---|---|
 | 0 | *foundation* | — | — | — | Access, seats and schemes, tears, gate, footer row, nav default, copy map, art, photographs | done 2026-12-22 (`89266d9`) |
 | 1 | `header` | `208:50597` · 1440 × 900 | `208:49538` · 768 × 1024.04 | `208:57766` · 390 × 843.78 | **Khaki.** Bar on the band: `kai mercer.`, five links centred, ink `Book now →`; 768 three links and Book now; 390 the name and an outlined `Menu`. Under it **one cream sheet** with a shadow, split by a hairline at 1440. Left: `● Available for bookings`, the name on two lines with a moss dot, the Selector line, ink `Enquire about a date →`, a turned moss-outlined stamp **`Dates open`**. Right: a **taped, turned photograph** with a white keyline, then two dotted-edge notes turned either way: The face of the act; Manchester, UK. Narrow: stacked, the notes side by side | done 2026-12-22 |
-| 2 | `bio` | `208:50679` · 1440 × 956 | `208:49588` · 768 × 1229 | `208:57809` · 390 × 918 | **Olive**, torn khaki head. A turned, taped photograph; `03 ┈┈ Three kinds of night` (mustard); `one dj, three rooms.` with a mustard dot; **three pale ticket strips**, each stepped further in and turned its own way, with a dashed stub reading `No. 001` … `003` upright. A mustard ring stamp top right (`Five stars ★ Hosts agree ★`, `5/5`), over the head at 768; none at 390. Narrow: the photograph on top | to do |
-| 3 | `media` | `208:50751` · 1440 × 891.67 | `208:49662` (head) · 163.3 · `208:49668` · 752.73 · `208:49733` · 897.01 | `208:57856` (head) · 156.63 · `208:57862` · 576.4 · `208:57926` · 700.02 | **Dark olive** at 1440, torn olive head. `Nº — Top tracks`, `five worth your ear.` (moss at 1440, cream narrow), a ring stamp, a **fan of three polaroids** (outer two turned), a round mustard play, a **pale player strip** (`● Featured`, the track, a bar with a tick, `1:38 / 4:55`). Right: `Nº — ● Popular`, `top tracks.`, `5 featured / 5 max`, five dotted-ruled rows, `01` and its play mustard, the rest dimmed. **Narrow: the head and fan stand on the bio's olive with no tear; the list is dark olive under one** | to do |
+| 2 | `bio` | `208:50679` · 1440 × 956 | `208:49588` · 768 × 1229 | `208:57809` · 390 × 918 | **Olive**, torn khaki head. A turned, taped photograph; `03 ┈┈ Three kinds of night` (mustard); `one dj, three rooms.` with a mustard dot; **three pale ticket strips**, each stepped further in and turned its own way, with a dashed stub reading `No. 001` … `003` upright. A mustard ring stamp top right (`Five stars ★ Hosts agree ★`, `5/5`), over the head at 768; none at 390. Narrow: the photograph on top | **done** 2026-12-22 |
+| 3 | `media` | `208:50751` · 1440 × 891.67 | `208:49662` (head) · 163.3 · `208:49668` · 752.73 · `208:49733` · 897.01 | `208:57856` (head) · 156.63 · `208:57862` · 576.4 · `208:57926` · 700.02 | **Dark olive** at 1440, torn olive head. `Nº — Top tracks`, `five worth your ear.` (moss at 1440, cream with a moss stop narrow), a ring stamp **at all three widths**, a **fan of three polaroids** (outer two turned), a round mustard play, a **pale player strip** (`● Featured`, the track, a bar with a tick, `1:38 / 4:55`; **no progress line at 390**). Right: `Nº — ● Popular`, `top tracks.`, `5 featured / 5 max`, five dotted-ruled rows, `01` and its play mustard, the rest dimmed. **Narrow: the head and fan stand on the bio's olive with no tear; the list is dark olive under one** | **done** 2026-12-22 |
 | 4 | `video` | `208:50909` · 1440 × 902 | `208:49812` · 768 × 1037.04 | `208:58006` · 390 × 1108 | **Pale**, torn dark head. The player in a white keyline with a shadow, a round mustard play, a dashed track; a small turned avatar, `late lights — music video`, the byline, ink `Follow →`. Right: `top music video`, `View all ›`, four keylined thumbnails with a mustard `03:50`. 768: rows 2 × 2. 390: three rows, no `Follow`, a portrait player | to do |
 | 5 | `repertoire` | `208:51010` · 1440 × 954 | `208:49915` · 768 × 859.99 | `208:58089` · 390 × 654 | **Khaki**, torn pale head. `repertoire.`, three chips (`Wedding` solid ink, the others dotted), a search on a dotted underline; a full-bleed dotted table of two columns of five; a pager of seven pills (ink arrows, mustard `1`, the rest dotted). Two columns at 390 too | to do |
 | 6 | `gallery` | `208:51126` · 1440 × 890 | `208:50032` · 768 × 570 | `208:58206` · 390 × 437.99 | **Dark olive**, torn khaki head. The keylined feature photograph, a mustard `Featured reel` tag, a round play; `MTV` (mustard), `“mood swing”`, `View list ✕`, four taped tiles. 390: the one photograph, the heading and `Gallery ✕` | to do |
@@ -301,7 +301,7 @@ The video's 48 px avatar is a crop of layout 1's `backline-bio.jpg`. A few galle
 
 - **header**: `kai mercer.` T 26, 22, 19 · links A 15, 12–13, — (1440 About, Tracks, Media, Shows, Pricing; 768 About, Tracks, Shows) · `Book now →` 15, 13, — · `Menu` —, —, 12 · `● Available for bookings` 13, 11, 10 `#6F630A` · the name T 128, 104, 59 on two lines · the Selector line T 16, 14, 12 · `Enquire about a date →` 15, 13, 12 · `Dates open` 15, 13, 10, moss `#A9A23A`, a 2 px moss box, −7° · notes `The face of the act` / `Manchester, UK` A 13, 11, 10, their bodies T 14, 12, 11 ("Same person you'll meet on the night. Performing since 2021." / "Available across the UK · 120 mi standard travel radius."). Sheet 1342 × 748 at (49, 108), shadow 0 12 30 ink 22 %, its left column 659.5 wide with a 1 px khaki rule. Photo card 579 × 544 at +1.5°, white, the picture 555 × 520, tape 96 × 26 khaki. Notes 282 × 104, pale, dashed olive, −1° and +1°. The mustard sliver is a stamp hidden under the sheet (`208:50599`): draw nothing.
 - **bio**: `03 ········ three kinds of night` A 13, 11, 10 mustard · heading T 54, 46, 38 · `No. 001` to `003` A 13, 11, 10 upright · names T 28, 24, 20 · lines T 14, 12, 11 olive ("Ceremony to last dance, one DJ all day." / "Peak-time sets on vinyl or CDJ." / "House parties to festival stages."). Strips 773, 745 and 717 × 81 at −0.8°, +0.6°, −0.4°; stub 44 with a 2 px olive dash; shadow 0 4 12 black 25 %. Photo card 510 × 637, cream, +2°, its tape +38°. Stamp 104 at 1440, about 54 at 768.
-- **media**: `№ — Top tracks` 13, 13, 11 · `five worth your ear.` T 72 (moss, two lines), 52 (one line), 36 (two lines) · stamp 80 at 1440 · the bar: `● Featured` 8, 10, 10; the track T 17, 21, 17; `Kai Mercer · Single` 9, 10, 10; times 9, 11, 10 · `№ — ● Popular` 8, 10, 10 · `top tracks.` T 34, 44, 37 · `5 featured / 5 max` 8, 10, 10 · numerals T 43, 55, 47 (01 mustard, the rest at 35 %) · titles T 22, 28, 24 · subs 8, 10, 10 · times 9, 12, 11. Fan cards 181, 203, 181 wide at −7°, 0, +7°; play disc 52; row discs 29.6, dashed.
+- **media**: `№ — Top tracks` 13, 13, 11 · `five worth your ear.` T 72 (moss, two lines), 52 (one line), 36 (two lines) · stamp 69, 81, 66 across its rings · the bar: `● Featured` 8, 10, 10; the track T 17, 21, 17; `Kai Mercer · Single` 9, 10, 10; times 9, 11, 10 · `№ — ● Popular` 8, 10, 10 · `top tracks.` T 34, 44, 37 · `5 featured / 5 max` 8, 10, 10 · numerals T 43, 55, 47 (01 mustard, the rest at 35 %) · titles T 22, 28, 24 · subs 8, 10, 10 · times 9, 12, 11. Fan cards 181, 203, 181 wide at −7°, 0, +7°; play disc 52; row discs 29.6, dashed.
 - **video**: times and `HD` 12, 10, 10 · the title T 28, 24, 20 · byline 12, 10, 10 · `Follow →` 15, 13, — · `top music video` T 28, 24, 20 · `View all ›` 13, 11, 10 · `03:50` 11, 9, 9 · row titles T 20, 17, 14 · releases A 12, 10, 10 · meta T 12, 10, 10.
 - **repertoire**: heading T 48, 40, 34 · chips 13, 12–13, 13 · search hint T 15, 13, 12 · numerals A 12, 10, 10 · titles T 20, 17, 14 · artists T 13, 11, 10 · pager 15, 13, 11. The song titles are whole in the nodes.
 - **gallery**: `Featured reel` 11, 10, 10 · `MTV` 13, 11, — · `“mood swing”` T 44, 38, 20 · `View list ✕` 13, 11, — · `Gallery ✕` —, —, 10.
@@ -354,6 +354,60 @@ the pinned bar and its drop-down, a link landing under the bar, a visible ring a
 - **A one-word name gets one line**, and the first word always stands alone, so `The Midnight Garden…` opens on a line reading `the`.
 - **The place note does not follow the events map**: its `120 mi` is typed, as on the other three templates.
 - **The pinned bar has no grain**, as layout 1's has none.
+
+### Settled in section 2 — the bio
+
+Section 2, 2026-12-22, on `backline-layout-2` (section 1 is `7789d03`, the digest's baseline). Four calls, all taken as recommended: **heights as minimums** (956 / 1229 / 918); **the eyebrow's `03` counts the tickets
+drawn**, no number with none; **the heading may take one line more than the frame** (two at 1440 and 768, three at 390); **the 768 stamp keeps the frame's size**. Record: `notes/bio.md`, *Backline layout 2*, and
+`notes/templates.md`, *Backline · layout 2 · The bio*.
+
+**Readings.** (1) **The raised typewriter face does not hold here either**: the heading's ink stands at y 924 at 768 (wide 924, narrow 921) and 583 at 390 (wide 581, narrow 579). The bio is off `displayNarrow`; two sections
+of two now, so the next ones measure first and expect the wide face. (2) The 1440 dot's node says 78 px, but it is drawn at the heading's 54. (3) The turned tickets' words hang low in the frames by width × sin(turn), the
+import's bounding boxes: centred here. (4) The stamp's letters are the condensed label face, spaced 1.9 in its 96 box, where layout 1's stamp has .6 (`BacklineScoreRings`' new `track`, beside `note` and `noteFont`).
+
+**Measured.** Roots 956 at a 1440 window (783.4 on the canvas) / 1228.6 / 918.1. The ink against the 1× exports: within 1 px at 1440, 2 px at 390; at 768 the three tickets stand 4 to 5 px high of the frame's, which is
+reading (3), and everything else is within 1.
+
+**Verify.** Two-server digest against `7789d03`, ten themes, 1,470 renders on the canvas and 1,470 live: **6 move, Backline's bio at `arch=1`**, three widths, both sides. The cap diff: Backline's bio rows alone (a stamp hint, which only Backline shows, is reworded for all). Copy past every cap, one long word, Cyrillic, Japanese,
+line breaks, all emptied, no photograph, 2 / 1 / 0 kinds and blank ones, at three widths: no text past its box (unclamped, a stamp's words can run off its ring; the caps hold them). The seam under the header, dark olive, pale, moss and cream neighbours, none named, and the same
+olive (no tear). `reach.mjs` agrees with every `in` row and `IDENTITY_READS`; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe` 8 slots a width, `photo-probe` 1 slot (`--check`, `--blank`, `--drop`),
+`focus-probe --prime` 11 controls a width, `photo-aspect` at three: all PASS. The published tab at 1920, 1440, 768 and 390: no sideways scroll, no error. `page-check.mjs Backline 1`: no errors. `vite build` passes.
+
+### For the user (section 2)
+
+- **The stamp's words are shared with the bio's layout 1.** Type them on one layout and they show on the other; the samples differ. `Five stars, hosts agree, 5/5` is a claim about reviews that a new artist has to edit.
+- **The number follows the tickets, the words beside it do not**: delete a ticket and the line reads `02 ········ Three kinds of night` until the words are changed.
+- **The 768 stamp's letters are about 5 px**, as drawn. It decorates more than it reads.
+- **No tag chips, Kicker or Location at the bio's layout 2** any more: the frame draws none. They stay in the header.
+- **The torn edge is a little smoother than the frame's**, whose fibres are finer: session 0's strip.
+
+### Settled in section 3 — the media
+
+Section 3, 2026-12-22, on `backline-layout-2` (section 2 uncommitted under it; the digest's baseline is the tree as this session found it). Four calls, all taken as recommended: **track 03 rests everywhere** on the sample
+list (bar, middle card, lit row) and track 01 on an artist's own; **heights as minimums, and no progress line at 390**, as drawn; **`№ — ` is markup with no number**, and **the stamp's three words are the media's own fields**;
+**the narrow head tears only under a ground that is not olive**. Record: `notes/media.md`, *Backline · layout 2*, and `notes/templates.md`, *Backline · layout 2 · The media*.
+
+**Readings.** (1) **The wide typewriter face again**, three sections of three (768 heading ink at y 90: wide 88, narrow 85; 390 at 69: 68 and 65). (2) The plan had the stamp at 1440 alone: the nodes draw it at all three widths.
+(3) The 390 bar's rail seat is empty in the file. (4) The narrow masters' three blocks overlap by 1 to 2 px, so their sum, 1813 / 1433, is what is fitted. (5) `№` is in no served Archivo subset.
+
+**Measured.** Roots 891.5 at a 1440 window (730.5 on the canvas) / 1812.2 / 1445.3; the 390 one is 12 over because the first title takes a third line. 37 marks' ink within 2 px of the exports, the 768 counter 3 right, less the 390
+rows that line moves.
+
+**Verify.** Two-server digest, ten themes, 1,470 renders on the canvas and 1,470 live: **3 a side move, Backline's media at `arch=1`**. The cap diff (caps, columns, seeds, `fieldShown`, `IDENTITY_CHARS`): Backline's media rows alone, `tracks.title` 26 at its
+other three layouts among them (17 before; the digest renders seeds, so only this diff shows it). The `eyebrow` and `countLabel` hints are reworded for Backline, so its layout 1 panel reads them too. No track, 1, 2, 3, 5 and 8, copy past every cap, `W`s, Cyrillic, Japanese, all emptied, no photographs, at three widths: no text past its box. The seam under the bio, khaki, pale, moss and dark-olive neighbours and none named. Live playback at three widths (`notes/media.md`).
+`reach.mjs` agrees with every `in` row; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe`, `photo-probe` (`--check`, `--blank`, `--drop`), `focus-probe --prime` and `photo-aspect`: all PASS. The published tab at 1920, 1440, 768 and 390: no sideways scroll, no error.
+`page-check.mjs Backline 1`: no errors. `vite build` passes. With the unplayable video dropped, the media meets the khaki repertoire straight, until section 5 tears it.
+
+### For the user (section 3)
+
+- **The sample titles are the long ones at every width, and you were not asked.** The 1440 and 768 frames type `late lights (original mix)` and `slow burn (edit)`, the 390 one shortens both; your answer for Headliner was taken here. Two consequences: at 390 the
+  first title takes three lines and the section stands 1445 for the frame's 1433; and a track title may be 26 characters at Backline's layouts 1, 3 and 4 too (17 before), where a long one ends in `…` in its row. To undo it, take Backline out of `tracksSeed`'s
+  design 1 arm and set `tracks.title`'s Backline row back.
+- **The lit row is 03, not the frame's 01**, so the row, the bar and the middle photograph agree (your call).
+- **The media's stamp and the bio's are edited separately.** Both say `Five stars, hosts agree, 5/5`, a claim about reviews a new artist has to edit or empty twice.
+- **The torn head under a neighbour that is not olive is our drawing** at 768 and 390, with 44 / 32 px more room over the eyebrow.
+- **Several labels are very small at 1440**, as drawn: the counter, the release lines and `● Featured` are 8 px, about 6.6 on the canvas.
+- **The other templates' players can show pause bars on a track with no audio**, when it is picked while another plays. Backline's layout 2 is guarded; the shared fix belongs to its own ticket.
 
 *(Each session appends: Settled in section N, For the user.)*
 

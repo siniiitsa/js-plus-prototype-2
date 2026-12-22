@@ -1628,7 +1628,7 @@ the lower-cased TT2020 name with a mustard full stop, the tagline, the two deriv
   because a size container is a stacking context and the `overlay` would otherwise have nothing to blend with.
 - **The heights are minimums** (user call, 2026-12-22; no `vm.heroH` at design 1): `rowH` at 1440, `copyH` narrow. Short copy is centred, longer copy grows the sheet.
 - **The typewriter face here is the wide one at every width.** The 768 and 390 frames seat the name and the wordmark as the 1440 one does: with the narrow face (JP-177) the 768 name
-  stood 8 px high and the 390 one 4. `display`'s gate in `sectionVm` leaves this header out; **the other layout-2 sections still take the narrow face, unmeasured: each checks its own largest line**.
+  stood 8 px high and the 390 one 4. `display`'s gate in `sectionVm` leaves this header out, and the bio (section 2, measured the same way); **the sections after them still take the narrow face, unmeasured: each checks its own largest line**.
 - **The name breaks after its first word at every width** (`TITLE_SITES.Backline[1]`: 128 / 104 / 59 at 0.92, `il` 0), as the frames type it. The last word and the moss dot are one `nowrap` run
   until the size floor, where a word too long for the column may break. `bl2NameEms` measures it, so Cyrillic and CJK count at their fallback width. The dot sits 0.02em under the baseline (`BacklineDot`'s `drop`).
 - **`openStamp`** is a field of its own (user call), seeded `Dates open`, read at Backline's layout 2 alone, dropped when emptied: a 2 px box and its words in the frame's moss `#A9A23A`
@@ -1642,6 +1642,25 @@ the lower-cased TT2020 name with a mustard full stop, the tagline, the two deriv
 - **Caps**: title 80, availability 48, subtitle 160, Location 34, `faceTitle` 34, `heroCta` 40, `openStamp` 24, `faceBody` and `placeBody` 150, `cta1` 16
   (`limits.mjs header --themes=8 --designs=1 --upright --extra-lines=availability,location,faceTitle,heroCta,openStamp`). `--check` needs the same flags.
 - **The bar**, the open menu and the pinned bar are in `notes/nav.md`, *Backline · layout 2*.
+
+### Backline · layout 2 · The bio (section 2, 2026-12-22)
+
+The section's own record is `notes/bio.md`, *Backline layout 2*. What later sections can take:
+
+- **`BacklineScoreRings` takes `note`, `noteFont` and `track`**: the words in the inner ring (squeezed past 33 of the 96 box) and the letters' spacing. Layout 2's stamps set the condensed label face at `track={1.9}`;
+  layout 1's keep .6. The media, pricing, form and testimonials frames draw the same stamp.
+- **A ticket strip** is a pale box turned by `BL2_SLIP_TURN`, its stub's dashed rule a gradient.
+- **A turned node's child offsets are not design.** The import writes the rotated bounding box, so a label inside a turned box reads low by width × sin(turn). Centre it, then compare the picture.
+- **A node's font size can differ from its render** (the 1440 dot: 78 stated, 54 drawn). Measure the ink before copying a size that breaks a line box.
+
+### Backline · layout 2 · The media (section 3, 2026-12-22)
+
+The section's own record is `notes/media.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face again**, three sections of three. `display`'s gate in `sectionVm` names the sections that are off `displayNarrow`; measure, then add yours.
+- **A section can hold a second ground and an inner tear**: `BacklineSeam` in a `position: relative` child, with its own `ground` / `colour` / `below`. `vm.seamAbove` must then be told from the ground at the section's **head**, not from its seat (the `own` line in `sectionVm`'s seam arm).
+- **`№` is not in the served Archivo**: an N and an underlined `º`, `data-markup`. The `●` is a drawn disc whose svg needs `overflow: visible`, or it is clipped square at the canvas's sizes.
+- **A dashed rule is an svg stroke**: `strokeDasharray` takes cqw through `style`. A repeating gradient sets uneven dashes at these sizes.
 
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 

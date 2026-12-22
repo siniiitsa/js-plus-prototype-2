@@ -514,7 +514,11 @@ const srStar = (deg) => {
   }
   return pts.join(' ')
 }
-export function BacklineScoreRings({ lead, tail, ink, font, size, id = 'bl-sring', style, ...rest }) {
+// `note` (the layout-2 bio's `5/5`) is a middle word set in the art itself, Inter 11.85 in the 96 box (11 on the frame's 104 stamp), in the inner ring's room
+// (`data-fit`), squeezed when it would run wider.
+// `track` is the letters' spacing in the 96 box: layout 2's stamps set the condensed label face, 1.9 apart, where layout 1's sets Archivo.
+const SR_NOTE_ROOM = 33
+export function BacklineScoreRings({ lead, tail, note, noteFont, ink, font, track = 0.6, size, id = 'bl-sring', style, ...rest }) {
   const words = [lead, tail].map((w) => String(w ?? '').trim().toUpperCase())
   return (
     <svg aria-hidden="true" viewBox="0 0 96 96" fill="none" style={{ display: 'block', width: size, height: size, overflow: 'visible', pointerEvents: 'none', ...style }} {...rest}>
@@ -531,7 +535,7 @@ export function BacklineScoreRings({ lead, tail, ink, font, size, id = 'bl-sring
         const room = (SR_R * (b - a) * Math.PI) / 180
         const squeeze = srWide(word) > room
         return (
-          <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 10, letterSpacing: '0.6px' }}>
+          <text key={i} fill={ink} style={{ fontFamily: font, fontWeight: 700, fontSize: 10, letterSpacing: `${track}px` }}>
             <textPath
               href={`#${id}-${i}`} startOffset="50%" textAnchor="middle" textLength={squeeze ? room.toFixed(2) : undefined}
               lengthAdjust={squeeze ? 'spacingAndGlyphs' : undefined} data-fit={room.toFixed(2)}
@@ -539,6 +543,7 @@ export function BacklineScoreRings({ lead, tail, ink, font, size, id = 'bl-sring
           </text>
         )
       })}
+      {!!note && <text x="48" y="52.9" textAnchor="middle" fill={ink} data-fit={SR_NOTE_ROOM} textLength={srWide(note.toUpperCase()) > SR_NOTE_ROOM ? SR_NOTE_ROOM : undefined} lengthAdjust="spacingAndGlyphs" style={{ fontFamily: noteFont, fontWeight: 400, fontSize: 11.85 }}>{note}</text>}
     </svg>
   )
 }

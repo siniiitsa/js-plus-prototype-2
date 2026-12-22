@@ -103,6 +103,8 @@ const PROBES = [
   { name: 'bio.cta2', cats: ['bio'], param: 'cj', value: { cta2: Z } },
   // Backline's layout-1 stamp (JP-178) and player labels (JP-179).
   ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // …and its layout-2 media's stamp (plans/backline/layout-2.md, section 3).
+  ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['nowLabel', 'sideLabel', 'trackLabel', 'ticketNo'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Backline's layout-1 setlist card (JP-182) and pricing ticket (JP-185).
   ...['setlistHead', 'sideStamp', 'encore'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
