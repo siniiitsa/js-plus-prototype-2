@@ -1,0 +1,358 @@
+# Backline layout 2 — section-by-section plan
+
+The working checklist for fitting **layout 2 of the Backline template** to its own Figma frames, from *JustPay — Batch 2*
+(`ORILFywSzuadscu6RzskCW`), frames **"Layout 2 · Backline Evolved · Desktop / Tablet / Mobile — Claude Design 26 Nov"**. One unit
+per session, clearing context between units; git and this file are the memory.
+
+Written 2026-12-22 from a planning read off screenshots; **session 0 (the same day) measured every node** through the Figma MCP and corrected the
+tables below. *Settled in session 0* holds the numbers every section starts from: the grounds, the seams, the copy map with its sizes, the photographs.
+
+**This is the fourth layout-2 pass on a Batch 2 template**, after [`../paperback/layout-2.md`](../paperback/layout-2.md),
+[`../midcentury/layout-2.md`](../midcentury/layout-2.md) and [`../headliner/layout-2.md`](../headliner/layout-2.md) (closed
+2026-12-21). It is the same twelve sections in the same order with nearly the same words, so the fields, `COPY2`, the live controls and
+the ledgers exist. The pass widens them and draws the look. **`Headliner<Cat>2` is the nearest precedent for mechanics; Backline's own layout 1
+for the look.** This file states what differs.
+
+**Read first, every session:** [`CLAUDE.md`](../../CLAUDE.md), then this file, then
+- [`../headliner/layout-2.md`](../headliner/layout-2.md): *Per-session procedure*, *Settled in session 0*, the section's own *Settled in
+  section N* and *For the user*.
+- [`layout-1.md`](./layout-1.md): *Backline's visual language*, the section's *Settled* bullet, *Open calls*; and
+  [`qa-fixes.md`](./qa-fixes.md), [`qa-round-3.md`](./qa-round-3.md), [`qa-round-4.md`](./qa-round-4.md) for any key a section reuses
+  (stamps, tickets, eyebrows, the two typewriter faces).
+- [`../CONVENTIONS.md`](../CONVENTIONS.md), groups **A, B, F, G, I, K, L**.
+- `notes/templates.md` (*Backline*; *Headliner · layout 2*) and the section's `notes/<section>.md`. The header session also reads
+  `plans/sticky-nav.md`, `header-nav.md`, `header-fit.md`; the video session `notes/video.md`.
+
+Then the memory notes the Headliner plan lists.
+
+Branch: **`backline-layout-2`**, from `origin/main` (`f9f2448` in the local copy at planning, not fetched; fetch first). Commit or push only when the user asks.
+
+## What the pass must deliver
+
+1. **Every layout-2 section looks as close to its frame as reasonably possible** under Backline, at 1440 (× 0.82 onto the 1180 canvas),
+   768 and 390.
+2. **Every section works in the published tab**: every control its layout-2 seam owns, the menu, the pinned bar, the keyboard rings.
+3. **Setup card 2 is a fitted Backline page.** Cards 3 and 4 stay placeholders; card 1 and the template card do not move. This also
+   closes card 2's faults in layout 1's *Open calls*: the covered player buttons, the stray Lime green, the broken words.
+4. **Nothing else moves.** Themes 0–7 and 9 digest to zero rows, the three finished layout 2s included, and so does Backline at `arch=0`,
+   `2` and `3`. **Two named exceptions**, both folds onto design 1: the header at `arch=5`, and Backline's video at `arch=0` (section 4's
+   call). The digest cannot see a cap, so a session that edits one also diffs `fieldCap` / `colCaps` for every template.
+
+## The Figma source
+
+| Canvas | Master | Size | Blocks under |
+|---|---|---|---|
+| Desktop | `208:50595` | 1440 × 10520.66 | `208:50596` |
+| Tablet | `208:49536` | 768 × 11537.98 | `208:49537` |
+| Mobile | `208:57764` | 390 × 10521.54 | `208:57765` |
+
+- Desktop: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-50595&m=dev>
+- Tablet: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-49536&m=dev>
+- Mobile: <https://www.figma.com/design/ORILFywSzuadscu6RzskCW/JustPay---Batch-2?node-id=208-57764&m=dev>
+
+Neighbouring narrow blocks overlap by 1 or 2 px, so their heights sum to more than the master.
+
+The page also holds Backline's layouts 3 and 4, a later "Layout 1" copy and a "Layout A · Marquee". None is in this pass.
+
+Structure: **the media is one block at 1440 and three at 768 and 390** (head, fan + bar, list). **The desktop calendar `208:51269` is a
+wrapper** (`Container:transform:margin`): the real band is `208:51272`.
+
+**Without the Figma MCP** a session can still look: a `?node-id=<id>` link opens the file zoomed on that node, and the layers panel's rows
+carry the ids. That gives pictures only. **Do not fit a section from screenshots**: the numbers have to come off the nodes.
+
+## The sections
+
+Session 0, twelve sections in page order, session 13 (proofs), the sweep. The order is `PAGE_ORDERS[1]` already.
+
+| # | Cat | Desktop | Tablet | Mobile | Composition | Status |
+|---|---|---|---|---|---|---|
+| 0 | *foundation* | — | — | — | Access, seats and schemes, tears, gate, footer row, nav default, copy map, art, photographs | done 2026-12-22, uncommitted |
+| 1 | `header` | `208:50597` · 1440 × 900 | `208:49538` · 768 × 1024.04 | `208:57766` · 390 × 843.78 | **Khaki.** Bar on the band: `kai mercer.`, five links centred, ink `Book now →`; 768 three links and Book now; 390 the name and an outlined `Menu`. Under it **one cream sheet** with a shadow, split by a hairline at 1440. Left: `● Available for bookings`, the name on two lines with a moss dot, the Selector line, ink `Enquire about a date →`, a turned moss-outlined stamp **`Dates open`**. Right: a **taped, turned photograph** with a white keyline, then two dotted-edge notes turned either way: The face of the act; Manchester, UK. Narrow: stacked, the notes side by side | to do |
+| 2 | `bio` | `208:50679` · 1440 × 956 | `208:49588` · 768 × 1229 | `208:57809` · 390 × 918 | **Olive**, torn khaki head. A turned, taped photograph; `03 ┈┈ Three kinds of night` (mustard); `one dj, three rooms.` with a mustard dot; **three pale ticket strips**, each stepped further in and turned its own way, with a dashed stub reading `No. 001` … `003` upright. A mustard ring stamp top right (`Five stars ★ Hosts agree ★`, `5/5`), over the head at 768; none at 390. Narrow: the photograph on top | to do |
+| 3 | `media` | `208:50751` · 1440 × 891.67 | `208:49662` (head) · 163.3 · `208:49668` · 752.73 · `208:49733` · 897.01 | `208:57856` (head) · 156.63 · `208:57862` · 576.4 · `208:57926` · 700.02 | **Dark olive** at 1440, torn olive head. `Nº — Top tracks`, `five worth your ear.` (moss at 1440, cream narrow), a ring stamp, a **fan of three polaroids** (outer two turned), a round mustard play, a **pale player strip** (`● Featured`, the track, a bar with a tick, `1:38 / 4:55`). Right: `Nº — ● Popular`, `top tracks.`, `5 featured / 5 max`, five dotted-ruled rows, `01` and its play mustard, the rest dimmed. **Narrow: the head and fan stand on the bio's olive with no tear; the list is dark olive under one** | to do |
+| 4 | `video` | `208:50909` · 1440 × 902 | `208:49812` · 768 × 1037.04 | `208:58006` · 390 × 1108 | **Pale**, torn dark head. The player in a white keyline with a shadow, a round mustard play, a dashed track; a small turned avatar, `late lights — music video`, the byline, ink `Follow →`. Right: `top music video`, `View all ›`, four keylined thumbnails with a mustard `03:50`. 768: rows 2 × 2. 390: three rows, no `Follow`, a portrait player | to do |
+| 5 | `repertoire` | `208:51010` · 1440 × 954 | `208:49915` · 768 × 859.99 | `208:58089` · 390 × 654 | **Khaki**, torn pale head. `repertoire.`, three chips (`Wedding` solid ink, the others dotted), a search on a dotted underline; a full-bleed dotted table of two columns of five; a pager of seven pills (ink arrows, mustard `1`, the rest dotted). Two columns at 390 too | to do |
+| 6 | `gallery` | `208:51126` · 1440 × 890 | `208:50032` · 768 × 570 | `208:58206` · 390 × 437.99 | **Dark olive**, torn khaki head. The keylined feature photograph, a mustard `Featured reel` tag, a round play; `MTV` (mustard), `“mood swing”`, `View list ✕`, four taped tiles. 390: the one photograph, the heading and `Gallery ✕` | to do |
+| 7 | `pricing` | `208:51171` · 1440 × 803 | `208:50078` · 768 × 860 | `208:58226` · 390 × 847.22 | **Khaki**, torn dark head. `Nº — Pricing`, `personalised plans & pricing.` with a **hand-drawn ring round the last word** (none at 390), the quote, stars, `32 reviews · 4.9`, a dotted `Per event` and an olive `Custom brief`. **One turned cream rate card** with a dotted edge: `Rate card 02`, `All-day · 8 — 12 hrs`, `the wedding set`, the blurb, `£1,200 /event`, a dotted rule, four `[x]` features, an ink button, a ring stamp | to do |
+| 8 | `calendar` | `208:51272` (in the wrapper `208:51269`) · 1440 × 900 | `208:50178` · 768 × 837 | `208:58323` · 390 × 700.04 | **Pale.** **No tear at 1440, a torn khaki head at 768 and 390.** `book kai®`, `● Available dates · Packages · Enquire`, a dotted rule, `find a date that works for your event`, `Date ↓ · Availability ↓`, **four strips turned alternately**: the first mustard, the others pale with a shadow; date, weekday, slot, `From` / price, a round ink arrow. 390: `thu`, no `From`, no arrows, one tab | to do |
+| 9 | `map` | `208:51356` · 1440 × 986 | `208:50264` · 768 × 859.83 | `208:58381` · 390 × 1291.86 | **Dark olive**, torn pale head. A pale travel card: `Nº — Travel radius`, a khaki `● Confirmed`, `venue distance`, the two places on a dashed line, three stat tiles (mustard, khaki, dotted cream), two ink buttons; `Other upcoming · 4`; four dotted rows with a dotted `In transit`. Right, a cream card: the status, `private wedding`, a **turned, keylined drawn map** (pale streets, two khaki roads, an olive radius disc, dashed rings, a mustard corner disc, ink pins, a dashed route), round `+` / `–`, the foot line | to do |
+| 10 | `form` | `208:51497` · 1440 × 888 | `208:50406` · 768 × 860 | `208:58522` · 390 × 697.92 | **Olive**, torn dark head. `Nº — Book the act` (mustard), `let's make your night unforgettable.`, three `[x]` promises, **two taped, turned polaroids (1440 alone)**, a ring stamp (1440 alone). A turned cream card with a dotted edge: a turned avatar, name, role, `£1,200` `from / event`, stars, `42 bookings`, three labelled inputs on dotted underlines, an ink `Check availability →` across it | to do |
+| 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | to do |
+| 12 | `footer` | `208:51680` · 1440 × 517 | `208:50525` · 768 × 781.04 | `208:58639` · 390 × 699.65 | **Dark olive**, torn cream head. `kai mercer` and a rule, a ring stamp (`Manchester ★ DJ · Selector ★`, `est. 21`), the statement, a vertical dotted rule, eight links in two columns, a mustard `Book now →`, a dotted rule, the small print. Narrow: stacked | to do |
+| 13 | — | | | | **The proofs**, whole page | to do |
+| — | — | | | | **The sweep** | to do |
+
+## What is different about this pass
+
+**1. Three grounds the theme does not have.** Measured on the band rasters, the same at all three widths (session 0):
+
+| Ground | Sections | Nearest existing value | Scheme |
+|---|---|---|---|
+| Khaki `#C7C59F` | header, repertoire, pricing | a tag | **new, 7** |
+| Olive `#4C4E29` | bio, form; the narrow media's head and fan | `#4C4E29` | 2 |
+| Dark olive `#363719` | media, gallery, map, footer | a tag | **new, 6** |
+| Pale `#EDEFDA` | video, calendar | `#EDF0DB` (`box2`) | **new, 9** |
+| Cream `#F5F6E8` | testimonials | `#F5F6E8` | 5 |
+
+The seats, as written (the bands bind nothing; the numbers are explained in *Settled in session 0*):
+
+`SCHEMES_OF.Backline[1] = { header: 7, bio: 2, media: 6, video: 9, repertoire: 7, gallery: 6, pricing: 7, calendar: 9, map: 6, form: 2, testimonials: 5, footer: 6 }`
+
+Layout 1's paper, moss and mustard bands do not appear. **The seat change also recolours a video standing on a layout-1 page** in session 0,
+because that video folds onto design 1; section 4 owes the call. A new scheme is read only through its number, so layout 1 cannot move.
+
+**2. Every seam is torn, in the colour of the section above.** Layout 1 hard-codes each neighbour's colour. Here a section can be moved, a
+neighbour can stand on another layout, and the published page drops an unplayable video, so the dark media then meets the khaki repertoire.
+**The mechanism exists**: `vm.seamAbove`, Paperback's (`EncoreBuilder.jsx`, beside `PAPER2_WEDGE`). Backline joins with a table of the frame's colours for
+callers that name no neighbour. `null` (the same ground above) draws no tear. Two wrinkles:
+- `BacklineTear` also needs the neighbour's **ground kind** (`paper` / `olive` / `moss` / `mustard`), which sets its fringe and strip grain. Khaki, dark olive and
+  pale need calibrated entries in `TEAR_FRINGE`, `STRIP_GRAIN` and `GRAIN_OPACITY`, and the kind has to be derived from the neighbour's seat too.
+- **The narrow media is two grounds in one section** (olive, then dark olive). Its foot, which the video's tear is coloured by, is the dark one, so the seat is
+  6 at every width and the olive is drawn inside. Under a neighbour other than the bio, the narrow head needs a tear of its own.
+
+**3. The contours.** Settled in session 0: five strips, one per ground above, two of them layout 1's. A narrow head is the same strip at **.75 / .5455 scale**, not layout 1's 1:1 crop.
+A section draws `BacklineSeam` and nothing else.
+
+**4. The typewriter face is two faces** (JP-177). Narrow widths use `displayNarrow`. It reaches layout 1 and the footer alone today; session 0 widens the gate to
+design 1. Never write the raise as an offset. TT2020 has no arrow, star, cross or bullet, so each is drawn.
+
+**5. Turned cards carry live controls**: the calendar's strips, the form's inputs, the plan card. Check the canvas editor's box, the photo box and the focus rings on each by
+eye, and measure their caps with `--upright`.
+
+## The decisions this plan hands over
+
+**Settled: 1–6 A, all six** (user calls, 2026-12-22, session 0). 7 is asked section by section.
+
+1. **Trees.** **A (recommended)**: an own tree per section, `Backline<Cat>2`, on `s.v1 && s.backline`, beside the `Headliner<Cat>2` line and handed the same `g`,
+   with `BL2_<CAT>` tables and layout 1's stage pattern. B: re-dress Headliner's trees.
+2. **Copy.** **A (recommended)**: every frame text is a field seeded with the frame's words at layout 2 alone, uncased, not drawn when emptied; counts and positions are
+   computed; a resting state acts only on seeded content. B: today's fields only.
+3. **Footer.** **A (recommended)**: `FOOTER_DESIGNS.Backline = [0, 1, 0, 0]`, *Guest list* / *Statement*; card 2 gives the second. B: layout 1's footer everywhere.
+4. **Bar.** **A (recommended)**: the frame's look, one link a section at desktop where they fit; below desktop Book now and the outlined `Menu` on the right, `Close` while
+   open; 390 keeps Book now; `Shows` for the map. A `backline2NavFit` and its own vm key; the pinned bar redraws it. B: the frame's exact five / three / none.
+5. **The ring stamps.** The same `Five stars ★ Hosts agree ★` / `5/5` stands in five sections (bio, media, pricing, form, testimonials), and the footer has its own. It is a claim about reviews.
+   **A (recommended)**: each section's stamp has its own words, seeded with the frame's, and goes when they are emptied; the testimonials' middle is computed as layout 1's is.
+   B: one set of words, edited once. C: draw it at the testimonials and footer alone.
+6. **Photographs.** **A (recommended)**: reuse a `backline-*.jpg` where it is the same picture and large enough for its slot, add the rest as `backline2-*.jpg`. Match and
+   check sizes together, and say what the build grows by. B: all new.
+7. **At their sections** (Headliner's settled answer is the default):
+   - **Header**: the heights as minimums; the open menu's look, which no frame draws; `Dates open` as a new field.
+   - **Bio**: what its `03` is. Layout 1 numbers its eyebrows by page position, which would print `01`; the other layout-2 eyebrows print a plain `Nº —`. It may count the three kinds.
+   - **Media**: the frame lights row 01 while its bar names `slow burn (edit)`.
+   - **Video**: whether a video on a Backline layout-1 page draws the new tree.
+   - **Calendar**: a torn head at 1440 too, or the frame's straight edge there.
+   - **Pricing**: how one card and two pills let a visitor pick among the packages; the ring round a last word the artist retypes.
+   - **Map**: drawn, not the real map, as the last three passes.
+   - **Form, repertoire**: the placeholder strength (`--ph`); the act type under the name is the page's one field, where the frame says `Live band`.
+
+## The frame's copy, mapped to fields
+
+Computed 2026-12-22 with `fieldReach` and `fieldSeed` at design 1. Session 0 completes it with every text at three widths and the caps. **The frame types its display in lower case;
+seeds stay mixed case and the tree lower-cases by CSS**, as layout 1.
+
+| Cat | Widen to Backline design 1 | Reads today, the frame does not draw | Seeds and new texts |
+|---|---|---|---|
+| header | `availability`, `subtitle`, `location`, `placeBody` | `avatar`, `cta2` | Headliner's words. `cta1` → `Book now`. The availability line has no town here. **New: `Dates open`** |
+| bio | `eyebrow`, `heading`, `kinds` | `tag`, `para1`, `credit`, `cta` | `One DJ, three rooms.` `No. 001` by position. **New here: the stamp** (layout 1's `stampLead` / `stampTail` / `stampNote` exist) |
+| media | `eyebrow`, `countLabel`, `listLabel`, `listHeading`, `totalLabel` | — | Heading keeps its full stop. **New: the stamp** |
+| video | `avatar`, `listHeading`, `followCta` | — | `View all ›` |
+| repertoire | — | — | `Repertoire.` (today `12 Songs`) |
+| gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | `“Mood swing”`; `Gallery` at 390 |
+| pricing | `eyebrow`, `perks` | `images`, `note`, `featsLabel`, `sub` | `Personalised plans & pricing.`; `Enquire about this set`. The frame has no `Most booked` tag: leave `badgeRing` out, or let it hold the stamp. **New: `Rate card`** (number by position) |
+| calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | Headliner's |
+| map | `listLabel`, `chipLabel`, `status` | `terms`, `homeCaption`, `venueCaption` | `Venue distance`; `Venue link`; `Get directions` |
+| form | `eyebrow`, `photo2` | `note` | `Check availability`; the heading's typed break goes. **`ringText` exists** (Paperback's) for the stamp |
+| testimonials | `eyebrow` | — | `Honest feedback from people who booked.` The card's small line is the review's `when`, `Re:` markup: Midcentury's `QUOTES2_MIDCENTURY` holds `Summer wedding`. `ringText` exists |
+| footer | `statement` | — | `Book now`; the eight links. `ringText` and `showBadge` exist (Paperback's) |
+
+A category joins `COPY2` (`data.js`) with one row in its own session, which is also the gate of its repeater seeds and layout flags. **Ledgers do not fall from one template to another**:
+each section writes its own `Backline.1.<cat>.*` rows in `INLINE_OFF`, `INLINE_HEAD`, `INLINE_PART`, `INLINE_LINES` and `PHOTO_HEAD`. **Backline's cap fallback is Pop's row**, so every
+widened key needs a measured Backline number at index 1.
+
+## Frame faults, not to copy
+
+- **Song titles cut with `…`** where the cell has room (`superstiti…`, `get luc…`). Print them whole.
+- **`⚡` renders as a colour emoji.** Draw a flat bolt. Check the byline's tick.
+- **The 768 map's radius is a stadium, not a circle**: a stretched import. The last three passes drew circles.
+- **A mustard sliver at the 1440 header's right edge**, about 140 px down: something behind the sheet, probably a covered stamp. Read the node, draw nothing.
+- **The 768 pricing ring leaves the word's full stop on its line**; at 1440 it takes it in.
+- **Many ticket and label lines are very small** at 1440 (the media's counter and subs). Follow the frame, list them *For the user*.
+
+## Session 0 — the foundation
+
+No section's layout code.
+
+1. **Access.** Confirm a Figma MCP answers on `208:50595`. If none does, stop and say so. Then ask decisions 1–4.
+2. **Before pictures** of `theme=8&arch=1` at three widths, and the frames beside them.
+3. **Measure**: one walk of all 12 / 14 / 14 blocks for size, fill, bound names, modes, rotations, effects, dashes, images and every text with its face and size. Correct the table above.
+   Layout 1's bands were rasters with no variables: if these are too, sample the colours from renders, over many blocks.
+4. **Schemes and seats**: the new schemes in `THEMES[8].schemes`, `SCHEMES_OF.Backline[1]`.
+5. **Tears and grain**: match the eleven masters against the ten contours, trace what is left; calibrate fringe, strip grain and band grain for the three new grounds; the
+   `seamAbove` arm and its ground kind, with the harness's `&above=<cat>:<arch>`.
+6. **The gate**: `s.v1 && s.backline`, the `BL2_` names, an empty `BL2_STAGES` with the `vm.pad` arm (`'0px <surplus>'`, as layout 1's roots); `displayNarrow` at design 1.
+7. **The footer row**: `FOOTER_DESIGNS`, `FOOTER_LAYOUT_NAMES`, `BacklineFooter` onto `s.v0`, `reach.mjs`'s footer design count, and an audit that every Backline footer cap, `in` row and seed
+   resolves at design 1. Rows 0, 2 and 3 keep the footer on 2.
+8. **The nav default**: `navModeDefault('Backline', 1)` → `'sections'`.
+9. **The copy map**, finished: every text at three widths. Widen nothing.
+10. **Art** (`backlineArt.jsx`): what exists against these frames (tape, stamps, notch, strike, score rings), and what is missing (the arrows, `[x]`, cross, bolt, reload, search, the pencil ring, the drawn map). Ask 5.
+11. **Photographs**: the match table with sizes. Ask 6. Wire the header, bio and form seeds.
+12. **`plans/README.md`**: set the row's status.
+
+**Verify**: two-server digest, canvas and `&live=1` (the zero-row set is *What the pass must deliver*, 4); every `arch=1` row that moves is named, the video at `arch=0` and the header at `arch=5` among
+them; layout 1 zero in pixels, since the tear and grain tables are shared; the cap diff; `npm run build`; `limits.mjs footer --themes=8 --seeds`; the four setup cards open and card 2 draws twelve sections
+at three widths.
+
+## Per-session procedure (sections 1–12)
+
+1. Read the files above, the section's row in the copy map, the seam it hands over, and **`Headliner<Cat>2`** (and `Midcentury<Cat>2`), which stand on it, with **`Backline<Cat>`** for the look.
+2. Load the Figma design-to-code skill if the server ships one, read the section's nodes and their screenshots, and check sizes, fills and rotations on the nodes. **Ask the section's call** with the numbers in hand.
+3. Widen the rows, write `<CAT>2_BACKLINE` and its `COPY2` row (read by `sectionVm` **and** `fieldSeed`), draw `Backline<Cat>2` after the seam (the hookless hero, bio and footer at the head), join `BL2_STAGES`,
+   set `--hvRing` / `--boxRing`, and draw the head tear off `vm.seamAbove`, tagged `data-seam`.
+4. **Verify**: `preview.html?cat=…&arch=1&theme=8&w=…` (and `&live=1`) against the frame; every state; the longest content; **the seam under its frame neighbour, a different one, one of the same ground, and
+   none**; `reach.mjs 8`; `limits.mjs <cat> --themes=8 --designs=1 --upright`, then `--check` and `--seeds`; `inline-probe`, `photo-probe` and `focus-probe` with `--theme Backline --layout 2 --cat <cat>
+   --width 1440,768`, one at a time; the two-server digest and the cap diff.
+5. Replace the section's old design-1 records (`in`, caps, ledger rows), which are the placeholder's.
+6. Record it in `notes/<section>.md` (*Backline · layout 2*) and below (*Settled in section N*, *For the user*). Set its Status. Commit when asked.
+7. **Stop and print the next unit's prompt.** Do not refresh the root `index.html`.
+
+## Session 13 — the proofs
+
+Setup card 2, whole, one probe at a time on a server of the session's own: `reach.mjs 8`; `limits.mjs --themes=8 --designs=1` with the recorded flags, `--check` and `--seeds`; a recount of the specs that still reach
+Pop's row; `inline-probe --check`; `focus-probe --prime --check`; `photo-probe` `--check`, `--blank`, `--drop`; `photo-aspect` at three widths.
+
+## The end-of-pass sweep
+
+1. The published page on card 2 at 1440, 768, 390 and 1920: every link, the pinned bar, the menu, every control, the video dropped and playing (**the media-to-repertoire seam both ways**), the keyboard.
+2. Cards 1, 3 and 4 publish; card 1 is byte-identical. A layout-1 page with one section switched to layout 2, and the reverse, for the seams.
+3. `CLAUDE.md`, `notes/templates.md` (*Backline · layout 2*), the section notes, `CONVENTIONS.md`, `README.md`.
+4. Refresh the root `index.html` and `published.html`, the two-build digest, and what the file grew by (from 18,827,848 bytes).
+
+## Open questions — answered in session 0
+
+1. **Bound or not?** The bands are grain rasters and bind nothing, and no block carries a mode. Nested nodes do bind numbered variables, through Figma's own scheme table (below).
+2. **The 1440 calendar's straight head is on the nodes**: no edge vector there, one at 768 (`208:50263`) and 390 (`208:58380`). Section 8 still asks what the desktop draws.
+3. **The photographs**: only one slot reuses a layout 1 file (below).
+4. **The moss media heading at 1440 is bound** (`208:50755`, `208:50757` carry a nested Scheme 3 mode); the narrow heads carry none and are cream.
+
+## Settled, by session
+
+### Settled in session 0 (2026-12-22)
+
+Branch `backline-layout-2` from `origin/main` `f9f2448`. **No section is drawn.** Every number here is off the nodes.
+
+**Decisions 1–6: A, all six** (user calls). 5: each section's stamp has its own words, seeded with the frame's, gone when emptied, the testimonials' middle computed as
+layout 1's. 6: reuse where the picture is the same and large enough, add the rest.
+
+**Schemes and seats** (`data.js`). Three schemes join `THEMES[8].schemes`: **6 dark olive** `#363719`, **7 khaki** `#C7C59F`, **9 pale** `#EDEFDA`. 7 and 9 are Figma's own numbers. Figma's
+dark is its Scheme 3, which our theme already uses for moss, so dark takes 6. Figma's table (Primitives, mode *Backline*), for reading a nested node's binding:
+
+| Figma's scheme | bg | Ours |
+|---|---|---|
+| 1 · 9 | `#EDEFDA` | 9 |
+| 2 | `#F5F6E8` | 5 |
+| 3 | `#363719` (text1 `#A9A23A`, text2 / 3 `#F5F6E8`, boxes `#454625` / `#2C2D13` / `#22230E`, strokes `#4C4E29` / `#A9A23A`) | 6 |
+| 4 | `#A9A23A` | 3 (layout 1's sampled moss, `#A7A03B`) |
+| 5 | `#D4BE1E` | 4 (layout 1's sampled mustard, `#D2BD21`) |
+| 6 | `#2F3016` | none |
+| 7 | `#C7C59F` (text1 `#2F3016`, text2 `#23240F`, text3 `#4C4E29`, boxes `#D4D3B2` / `#B5B38A` / `#A3A178`) | 7 |
+| 8 | `#4C4E29` | 2 |
+
+The header's olive label is `#6F630A`, a colour no scheme holds: a named literal. Desktop blocks carry stray `Device: Mobile` modes (`208:50630`, `50691`, `51183`, `51287`, `51366` …): **read sizes
+off the node, never off the token**.
+
+**The seams** (`backlineArt.jsx`, `EncoreBuilder.jsx`). Every section but the header calls
+`<BacklineSeam cat dev ground={s.seamGround} colour={s.seamAbove} below={s.bg} grain={s.backlineGrain} u id />` when `s.seamAbove` is set, and nothing when it is `null` (the same ground above).
+- **Five strips, chosen by the ground above** (`GROUND_STRIP`): khaki, dark and cream traced here; pale is layout 1's repertoire contour and olive its form contour. The three new ones match none of the ten at any shift (best .74 / .64 / .71).
+  Each section starts the strip at its own point (`SEAM_START`), and narrow heads draw it at .75 and .5455 (`SEAM_SCALE`).
+- **The fibre and the haze are the torn paper's own colour**, not layout 1's paler fibre and black shadow. Layout 1's path in `BacklineTear` runs when no `contour` is passed, and is unchanged.
+- **Fit against the exports**: the contour within 0.4 px at 1440 on the three heads compared, with a residual of about .7 px rms. Against the rasters every narrow head but one is within .25 px; the 768 bio is 1 px high.
+- **Grain**: khaki .066, dark .111, pale .08, cream .09, and `olive2` .091, since layout 2's olive band is quieter than layout 1's (.175). Use `tone="olive2"` on the bio and the form.
+- **Neighbours**: `BL2_TEAR` is the frame's own neighbour, for a caller that names none. All 1,584 combinations of section, width, neighbour and layout give a colour with its kind, or no seam.
+- The calendar's row is the narrow frames' khaki; at 1440 its frame has no tear, so **section 8 decides the desktop**.
+
+**The gate**: `BL2_STAGES` (empty; a section joins it for `vm.pad = '0px <surplus>'`), and `displayNarrow` at design 1.
+
+**The footer**: `FOOTER_DESIGNS.Backline = [0, 1, 0, 0]`. Design 1 draws the shared placeholder until section 12. Its `statement` 74, `links.label` 17, `cta` 31, `copyright` 36 and name 30 caps carry design 0's
+numbers until then. `statement`'s `in` still names design 0 alone: section 12 widens it.
+
+**The nav default** at design 1 is *Follow my sections*.
+
+**Art** (`backlineArt.jsx`): `BacklineGlyph` (`arrow` (with `flip` for the pager's `←`), `thin`, `ne`, `play`, `star`, `search`, `close`, `reload`, `full`, `tick`, `bolt`, in em of the font size), `BacklineStars`, `BacklinePencilRing`. The tick and the bolt
+are drawn flat, since both are colour emoji in the file. Reused: `BacklineTape` (khaki here) and `BacklineScoreRings` for the five rating stamps. `[x]`, `№` and `·` are typed.
+**Left to their sections:** the footer stamp's rings (outer r 47.25 stroke 2.75, inner r 29.7 stroke 1.25, on the 108 disc, turned −10° in the frame; section 12) and the map drawing (section 9; `208:51473`, 613 × 547: a light street grid, two khaki roads, rings 636 / 415 / 215 dashed 4,2).
+
+**Photographs**: nine files join `photos/`, **450,242 bytes raw, about 600 KB on the single-file build** when all are imported. The header, bio and form are seeded; the other six wait on disk, unimported.
+
+| File `backline2-…` | Size | Slots |
+|---|---|---|
+| `studio` | 555 × 519 | header |
+| `sofa` | 576 × 722 | bio |
+| `meadow` | 410 × 215 | form, avatar and left polaroid |
+| `wall` | 867 × 621 | media fan left; video stage |
+| `hills` | 396 × 354 | media fan centre; a video row (the meadow's photograph, cropped taller) |
+| `sunset` | 753 × 594 | media fan right; gallery's large photo; a video row |
+| `overcast` | 288 × 270 | a video row; a gallery tile |
+| `lounge` | 494 × 486 | a video row; a gallery tile |
+| `session` | 298 × 215 | form's right polaroid; a gallery tile |
+
+The video's 48 px avatar is a crop of layout 1's `backline-bio.jpg`. A few gallery tiles show the studio. Each file is the largest fill in the Figma file, so **the header's is upscaled at 768 (a 626 px slot) and most look soft on dense screens**.
+
+**The copy map**, sizes at 1440 | 768 | 390 (`—` not drawn; T is TT2020, A is Archivo Condensed Bold). Display tracks −4.5 %, body −3 %, labels +5 %. Angles are CSS (Figma's sign is the opposite). Dashes: a 1 px rule is `2,1`, a 2 px `4,2`, a 3 px `6,3`.
+
+- **header**: `kai mercer.` T 26, 22, 19 · links A 15, 12–13, — (1440 About, Tracks, Media, Shows, Pricing; 768 About, Tracks, Shows) · `Book now →` 15, 13, — · `Menu` —, —, 12 · `● Available for bookings` 13, 11, 10 `#6F630A` · the name T 128, 104, 59 on two lines · the Selector line T 16, 14, 12 · `Enquire about a date →` 15, 13, 12 · `Dates open` 15, 13, 10, moss `#A9A23A`, a 2 px moss box, −7° · notes `The face of the act` / `Manchester, UK` A 13, 11, 10, their bodies T 14, 12, 11 ("Same person you'll meet on the night. Performing since 2021." / "Available across the UK · 120 mi standard travel radius."). Sheet 1342 × 748 at (49, 108), shadow 0 12 30 ink 22 %, its left column 659.5 wide with a 1 px khaki rule. Photo card 579 × 544 at +1.5°, white, the picture 555 × 520, tape 96 × 26 khaki. Notes 282 × 104, pale, dashed olive, −1° and +1°. The mustard sliver is a stamp hidden under the sheet (`208:50599`): draw nothing.
+- **bio**: `03 ········ three kinds of night` A 13, 11, 10 mustard · heading T 54, 46, 38 · `No. 001` to `003` A 13, 11, 10 upright · names T 28, 24, 20 · lines T 14, 12, 11 olive ("Ceremony to last dance, one DJ all day." / "Peak-time sets on vinyl or CDJ." / "House parties to festival stages."). Strips 773, 745 and 717 × 81 at −0.8°, +0.6°, −0.4°; stub 44 with a 2 px olive dash; shadow 0 4 12 black 25 %. Photo card 510 × 637, cream, +2°, its tape +38°. Stamp 104 at 1440, about 54 at 768.
+- **media**: `№ — Top tracks` 13, 13, 11 · `five worth your ear.` T 72 (moss, two lines), 52 (one line), 36 (two lines) · stamp 80 at 1440 · the bar: `● Featured` 8, 10, 10; the track T 17, 21, 17; `Kai Mercer · Single` 9, 10, 10; times 9, 11, 10 · `№ — ● Popular` 8, 10, 10 · `top tracks.` T 34, 44, 37 · `5 featured / 5 max` 8, 10, 10 · numerals T 43, 55, 47 (01 mustard, the rest at 35 %) · titles T 22, 28, 24 · subs 8, 10, 10 · times 9, 12, 11. Fan cards 181, 203, 181 wide at −7°, 0, +7°; play disc 52; row discs 29.6, dashed.
+- **video**: times and `HD` 12, 10, 10 · the title T 28, 24, 20 · byline 12, 10, 10 · `Follow →` 15, 13, — · `top music video` T 28, 24, 20 · `View all ›` 13, 11, 10 · `03:50` 11, 9, 9 · row titles T 20, 17, 14 · releases A 12, 10, 10 · meta T 12, 10, 10.
+- **repertoire**: heading T 48, 40, 34 · chips 13, 12–13, 13 · search hint T 15, 13, 12 · numerals A 12, 10, 10 · titles T 20, 17, 14 · artists T 13, 11, 10 · pager 15, 13, 11. The song titles are whole in the nodes.
+- **gallery**: `Featured reel` 11, 10, 10 · `MTV` 13, 11, — · `“mood swing”` T 44, 38, 20 · `View list ✕` 13, 11, — · `Gallery ✕` —, —, 10.
+- **pricing**: `№ — Pricing` 13, 10, 10 · heading T 56, 42, 39 · quote T 16, 16, 15 · stars 18, 14, 13 · `32 reviews · 4.9` 14, 10, 11 · the pills 13 at all three · `Rate card 02` and `All-day · 8 — 12 hrs` 12, 9, 10 · the package T 34, 25, 24 · blurb T 15, 11, 11 · `£1,200` T 84, 63, 59 · `/event` 14, 10, 10 · features T 15, 11, 11 (Ceremony underscoring, Drinks + dinner sets, Full evening party, MC + first dance edit) · button 15, 12, 12 · stamp 84. Card +1°, dashed olive; pencil ring 243 × 73, stroke 4.25 `#4C4E29`.
+- **calendar**: `book kai®` T 27, 26, 20 · tabs 12–13, 12, 10 (390 the first alone) · heading T 54, 52, 39 · `Date ↓ · Availability ↓` 12, 11, — · dates T 65, 46, 35 (jun 12, jun 14, jun 20, jul 05) · weekdays T 25, 24, 18 · slots A 12, 11, 10 (Evening, Full day, Late, Wedding) · `From` 10, 10, — · prices T 29, 27, 21 (£1,200, £2,400, £1,400, £2,200) · the arrow 16, 15, — in a 45 ink disc. Strips −0.4°, +0.4°, −0.3°, +0.3°.
+- **map**: `№ — Travel radius` and `● Confirmed` 13, 11, 10 · `venue distance` T 34, 27, 24 · labels 11, 8–9, 9 · places T 22, 13, 12 · tile labels 11, 9, 9 (Max travel 100 mi, Travel time ~2 hrs, Booking fee £1,200), values T 24, 19, 17 · buttons 15, 12, 12 · `Other upcoming · 4` 12, 10, 10 · weekdays 11, 9, 9, dates T 22, 18, 15 · venues T 24, 18, 15 with `↗` · their towns 12, 10, 10 · `In transit` 13, 10, 10 · the panel: `Updated 2m ago` 12, 10, 10; `private wedding` T 30, 24, 21; `Lake District National Park` 12, 10, 10; the foot line 12, 10, 10. The map +0.6° with a 10 px white rim; an olive radius disc; a mustard corner disc 237 across at 45 %; six pins 18 across, turned 45°.
+- **form**: `№ — Book the act` 13, 11, 10 mustard · heading T 72, 62, 39 · promises T 15, 12, 11 (Replies within 24 hrs; Free, no-obligation quote; Covers 120 mi from Manchester) · name 16, 13, 12 · `DJ · Live band` 12, 10, 10 · `£1,200` T 34, 28, 24 · `from / event` 11, 9, 10 · stars 15, 12, 12 · `42 bookings` 12, 9, 10 · labels 12, 10, 10 · hints T 15, 12, 12 at 75 % (`dd / mm / yyyy`, `Wedding…`, `you@email.com`) · button 15, 12, 12 · stamp 120, 1440 alone. Card −1°; polaroids 431 × 260 and 318 × 260, 1440 alone.
+- **testimonials**: `№ — What clients say` 13, 11, 10 · heading T 56, 50, 39 · line T 16, 13, 12 ("Real words from couples, planners and venues across the North West.") · tiles IK, S&T, P&S 16, 13, 11 · `re: Summer wedding` 12, 10, 10 · stars 14, 12, 12 · quote T 30, 16, 15 · name 15, 13, 11 · role T 13, 11, 10 · `Book now →` 15, 13, 12 mustard · stamp 120, 1440 alone.
+- **footer**: `kai mercer` T 28, 25, 18 over a 120 × 2 rule · stamp 108 at all three (`Manchester ★ DJ · Selector ★`, `est. 21`) · statement T 48, 45, 33 ("let's make your night unforgettable.") · eight links A 16, 14, 11 (About, Shows/coverage, Top Tracks, Pricing, Media, Enquiries, Repertoire, Reviews) · `Book now →` 15, 13, 11 mustard · `© 2026 Kai Mercer` 12, 10, 8 · `A JustPay Product` 12, 11, 8.
+
+**Verify.** Two-server digest against `f9f2448`, all ten themes, 1,470 renders on the canvas and 1,470 live: **zero rows on themes 0–7 and 9 and on Backline at `arch=0`, `2` and `3`**, but for the two named folds. 42 renders move on each side, three widths
+of fourteen: every category at `arch=1` (seats, narrow face, footer design, seeds), the header at `arch=5` and the video at `arch=0`. **Layout 1 in pixels**: 36 pictures on the canvas and 36 live, 33 byte-identical each, the three that differ being that video.
+The cap diff (35,096 reads of `fieldCap`, `colCaps`, `fieldSeed` and `fieldShown`, every template and design): five differ, the four footer caps above and the nav default. `vite build` passes; `limits.mjs footer --themes=8 --seeds`: 0 over. The four setup cards open
+with no console error, and card 2 draws twelve sections at 1440, 768 and 390.
+
+### For the user (session 0)
+
+- **The build grows by about 600 KB** once every section has its photographs (on 18.8 MB). Most are only as large as their slot in the frame, so they look soft on dense screens. Larger originals would fix that.
+- **Setup card 2's footer changed already**: it is the shared placeholder of the new second design until section 12, taller than the old one.
+- **A video on a Backline layout-1 page changed colour** (pale, where it was olive), because it folds onto layout 2's seat. Section 4 asks whether it takes the new tree too.
+- **The tear's fibre differs from layout 1's**, because the two sets of frames differ: here it is the torn paper's own colour, with no dark shadow under it.
+- **Cream over pale and olive over dark olive are faint seams** wherever a page puts them together. The frames themselves have olive over dark olive, between the bio and the media.
+
+*(Each session appends: Settled in section N, For the user.)*
+
+## Open calls — everything the pass hands the user, in one place
+
+*(Collected at the sweep.)*
+
+## The first prompt
+
+```text
+Backline layout 2, session 0: the foundation.
+
+Read CLAUDE.md, then plans/backline/layout-2.md (written 2026-12-22, still uncommitted: carry it and the
+plans/README.md edit onto the branch), then plans/headliner/layout-2.md (Session 0, Per-session procedure,
+Settled in session 0, Open calls), plans/backline/layout-1.md, qa-fixes.md, qa-round-3.md and qa-round-4.md,
+plans/CONVENTIONS.md groups A, B, F, G, I, K, L, and Backline and Headliner · layout 2 in notes/templates.md.
+
+Figma file ORILFywSzuadscu6RzskCW, Layout 2 masters: 208:50595 (1440), 208:49536 (768), 208:57764 (390).
+First check that a Figma MCP is connected and answers on 208:50595. If not, stop and tell me: the plan's
+sizes and colours were read off screenshots and must be measured on the nodes before anything is built.
+
+Fetch, then branch backline-layout-2 from origin/main. Draw no section in this session.
+
+Ask me decisions 1-4 first (trees, copy, footer, bar) in one question set, the recommended answer first.
+Ask 5 (the ring stamps) and 6 (photographs) at their steps. Then do the plan's "Session 0 - the
+foundation", steps 1-12, and its Verify paragraph. Layout 1 must not move by a pixel: the tear and grain
+tables it uses are shared.
+
+Write the results into the plan under "Settled in session 0" with a "For the user" list, correct the
+section table, and set the Status. Do not commit or push until I ask. Do not refresh the root index.html.
+Finish with the prompt for section 1 (the header) and stop.
+```

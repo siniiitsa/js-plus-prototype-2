@@ -49911,7 +49911,9 @@ function Footer({ s }) {
   // layout 2's, *Statement*, MidcenturyFooter2 (section 12), which holds no state.
   if (s.limeTree && s.midcentury && s.v1) return <MidcenturyFooter2 s={s} />
   if (s.limeTree && s.midcentury && s.v0) return <MidcenturyFooter s={s} />
-  if (s.limeTree && s.backline) return <BacklineFooter s={s} />
+  // It has two designs since layout 2's session 0 (`FOOTER_DESIGNS`, data.js; plans/backline/layout-2.md, call 3): layout 1's, *Guest list*, is
+  // BacklineFooter, and layout 2's, *Statement*, falls to the tree below in Backline's tokens, the placeholder, until its section 12 draws BacklineFooter2.
+  if (s.limeTree && s.backline && s.v0) return <BacklineFooter s={s} />
   // It has two designs since layout 2's session 0 (`FOOTER_DESIGNS`, data.js; plans/headliner/layout-2.md, call 3): layout 1's, *Guest list*, is
   // HeadlinerFooter, and layout 2's, *Statement*, HeadlinerFooter2 (section 12), which holds no state.
   if (s.limeTree && s.headliner && s.v1) return <HeadlinerFooter2 s={s} />

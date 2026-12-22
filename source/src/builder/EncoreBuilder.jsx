@@ -349,6 +349,8 @@ const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'ga
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
 const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
+// …and Backline's layout 2 (plans/backline/layout-2.md, session 0): empty until a section's session draws its `Backline<Cat>2`.
+const BL2_STAGES = new Set([])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -408,6 +410,19 @@ function seatScheme(theme, cat, d, page, dev) {
 // media's lilac over the video, the video's white over the repertoire, the repertoire's pink over the gallery, the gallery's white
 // over pricing). A caller that names the section above draws that one's instead (`vm.seamAbove`).
 const PAPER2_WEDGE = { media: '#FFFFFF', video: '#9982DE', repertoire: '#FFFFFF', gallery: '#F8158F', pricing: '#FFFFFF' }
+
+// The eleven sections Backline's layout 2 opens under a torn edge (plans/backline/layout-2.md, session 0), with the ground each frame tears: the
+// section above it in the frame's order. A caller that names the section above draws that one's instead (`vm.seamAbove`). The calendar's
+// is the narrow frames'; its 1440 frame meets the pricing straight, and its session (8) says what the desktop draws.
+const BL2_TEAR = {
+  bio: '#C7C59F', media: '#4C4E29', video: '#363719', repertoire: '#EDEFDA', gallery: '#C7C59F', pricing: '#363719',
+  calendar: '#C7C59F', map: '#EDEFDA', form: '#363719', testimonials: '#4C4E29', footer: '#F5F6E8',
+}
+// …and the kind of paper a ground is (`vm.seamGround`), which picks the torn strip, its fringe and its grain (backlineArt.jsx). Layout 2's
+// olive is a quieter paper than layout 1's, so it is a kind of its own.
+const BL_GROUND = {
+  '#C7C59F': 'khaki', '#363719': 'dark', '#EDEFDA': 'pale', '#F5F6E8': 'cream', '#4C4E29': 'olive', '#EAECD7': 'paper', '#A7A03B': 'moss', '#D2BD21': 'mustard',
+}
 
 // One scheme as the flat keys a block reads, for `vm.onScheme`: a node the
 // frames stand on another scheme than its section's. `S` is the theme, or the
@@ -510,8 +525,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
 
     // theme typography
     // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
-    // with those metrics (`displayNarrow`, no other theme's). Layout 1 and the footer: the placeholder cards have no frames.
-    display: T.displayNarrow && Z.dev !== 'desktop' && d === 0 ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
+    // with those metrics (`displayNarrow`, no other theme's). Layouts 1 and 2 (plans/backline/layout-2.md, session 0): the placeholder cards have no frames.
+    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || d === 1) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -725,6 +740,15 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       vm.blobAbove = !!vm.seamAbove && (above && aboveArch !== undefined ? above === 'repertoire' && designOf(above, aboveArch, theme.name) === 1 : true)
     }
   }
+  // Backline's layout-2 seams (plans/backline/layout-2.md, session 0), the same rule: every section but the header opens under a torn edge in
+  // the ground of the section above. `seamGround` is that ground's kind (`BL_GROUND`), for the strip, fringe and grain.
+  if (theme.name === 'Backline' && d === 1 && BL2_TEAR[cat]) {
+    const named = above && aboveArch !== undefined
+    const nd = named ? designOf(above, aboveArch, theme.name) : 1
+    const g = (named ? (seatScheme(theme, above, nd, page, Z.dev) ?? theme).palette[0] : BL2_TEAR[cat]).toUpperCase()
+    vm.seamAbove = g === bg.toUpperCase() ? null : g
+    vm.seamGround = g === '#4C4E29' && nd === 1 ? 'olive2' : BL_GROUND[g]
+  }
   // Pop's layout-1 sections stand on their own frames' insets too (JP-116, user
   // call, 2026-10-08, JP-094's shape at layout 1, reversing the fit's
   // "inherited, not Pop's" in each section). The page frames (964:58623 ·
@@ -794,6 +818,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // layout 1's shape: the root is the size container and does not pad the surplus itself, so the wrapper does, as layout 1's arm above. A section joins
   // `HL2_STAGES` in its session.
   if (d === 1 && T.name === 'Headliner' && HL2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
+  // Backline's layout-2 sections (208:50595 · 208:49536 · 208:57764; plans/backline/layout-2.md) are stages of their own (`Backline<Cat>2`), layout 1's
+  // shape: the root is the size container and the wrapper pads the published tab's surplus. A section joins `BL2_STAGES` in its session.
+  if (d === 1 && T.name === 'Backline' && BL2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import

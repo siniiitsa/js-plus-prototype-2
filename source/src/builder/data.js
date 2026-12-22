@@ -1097,6 +1097,45 @@ export const THEMES = [
           tagFg: ['#23240F', '#23240F', '#23240F', '#F5F6E8', '#23240F', '#23240F', '#F5F6E8'],
         },
       },
+      // Layout 2's three grounds (plans/backline/layout-2.md, session 0, 2026-12-22). Its bands are grain rasters too, so each ground is
+      // the raster's own mean (khaki #C7C59F, dark olive #363719, pale #EDEFDA, the same at 1440, 768 and 390); the nodes inside them DO bind
+      // numbered variables, so the inks, boxes and strokes are Figma's Primitives, mode Backline. 7 and 9 are Figma's own numbers. The dark
+      // olive is Figma's Scheme 3, a number moss holds here, so it takes the free 6 (Figma's own 6, #2F3016, is another colour).
+      // Where the frames' buttons part from Figma's active pair they win: ink on khaki, mustard on the dark olive.
+      6: {
+        palette: ['#363719', '#D4BE1E', '#F5F6E8'],
+        tags: ['#F5F6E8', '#D4BE1E', '#A9A23A', '#4C4E29', '#EDEFDA', '#C7C59F', '#23240F'],
+        sem: {
+          box1: '#454625', box2: '#2C2D13', box3: '#22230E', glow: '#D4BE1E',
+          activeBg: '#D4BE1E', activeFg: '#23240F',
+          inactiveBg: '#454625', inactiveFg: '#F5F6E8', inactiveLine: '#4C4E29',
+          // `text1` is moss, the 1440 media heading's; cream type is `tx` / `text3`.
+          stroke1: '#4C4E29', stroke2: '#A9A23A', hl: '#D4BE1E', text1: '#A9A23A', text3: '#F5F6E8',
+          tagFg: ['#23240F', '#23240F', '#23240F', '#F5F6E8', '#23240F', '#23240F', '#F5F6E8'],
+        },
+      },
+      7: {
+        palette: ['#C7C59F', '#23240F', '#23240F'],
+        tags: ['#F5F6E8', '#D4BE1E', '#A9A23A', '#4C4E29', '#EDEFDA', '#363719', '#23240F'],
+        sem: {
+          box1: '#D4D3B2', box2: '#B5B38A', box3: '#A3A178', glow: '#D4BE1E',
+          activeBg: '#23240F', activeFg: '#F5F6E8',
+          inactiveBg: '#D4D3B2', inactiveFg: '#23240F', inactiveLine: '#4C4E29',
+          stroke1: '#4C4E29', stroke2: '#F5F6E8', hl: '#6F630A', text1: '#2F3016', text3: '#4C4E29',
+          tagFg: ['#23240F', '#23240F', '#23240F', '#F5F6E8', '#23240F', '#F5F6E8', '#F5F6E8'],
+        },
+      },
+      9: {
+        palette: ['#EDEFDA', '#D4BE1E', '#23240F'],
+        tags: ['#F5F6E8', '#D4BE1E', '#A9A23A', '#4C4E29', '#E0E1C4', '#C7C59F', '#23240F'],
+        sem: {
+          box1: '#F5F6E8', box2: '#E0E1C4', box3: '#D2D3B2', glow: '#D4BE1E',
+          activeBg: '#D4BE1E', activeFg: '#23240F',
+          inactiveBg: '#F5F6E8', inactiveFg: '#23240F', inactiveLine: '#4C4E29',
+          stroke1: '#4C4E29', stroke2: '#363719', hl: '#6F630A', text1: '#23240F', text3: '#4C4E29',
+          tagFg: ['#23240F', '#23240F', '#23240F', '#F5F6E8', '#23240F', '#23240F', '#F5F6E8'],
+        },
+      },
     },
   },
   // Midcentury — the tenth template, from the same Batch 2 file (JustPay — Batch 2, ORILFywSzuadscu6RzskCW; frames "Layout 1 ·
@@ -1381,11 +1420,16 @@ export const SCHEMES_OF = {
   // read off the bands' rendered colour (session 0): the bio, the gallery, the pricing and the
   // form stand on Scheme 1 (paper, the theme's own, so no entry), the header, media, video (no
   // frame; beside the media), repertoire, calendar and footer on 2 (dark olive), the map on 3
-  // (moss), the testimonials on 4 (mustard). Layouts 2–4 have no frames yet and are placeholders,
-  // so they take row 0's seats, as Lattice's, Paperback's and Headliner's do.
+  // (moss), the testimonials on 4 (mustard). Layouts 3 and 4 are placeholders, so rows 2 and 3 take row 0's seats, as Lattice's do.
+  // Layout 2 (208:50595 · 208:49536 · 208:57764, plans/backline/layout-2.md, session 0) fills every band with a grain raster too and carries
+  // no mode on any block, so each seat is the raster's own mean, the same at all three widths: the header, the repertoire and pricing khaki
+  // (7), the bio and the form olive (2), the media, the gallery, the map and the footer dark olive (6), the video and the calendar pale (9) and
+  // the testimonials cream (5). The narrow media's head and fan stand on olive over the dark list: the seat is the list's, whose foot the next
+  // seam is coloured by, and the tree paints the olive. A video on a layout-1 page folds onto design 1 (`videoDesign`) and reads this row's
+  // pale. The footer's 6 is read off its own design (`seatScheme`: a footer with two), so *Guest list* keeps the olive on any page.
   Backline: {
     0: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
-    1: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
+    1: { header: 7, bio: 2, media: 6, video: 9, repertoire: 7, gallery: 6, pricing: 7, calendar: 9, map: 6, form: 2, testimonials: 5, footer: 6 },
     2: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
     3: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
   },
@@ -1529,9 +1573,10 @@ export const minimalNav = (navSections) =>
 // Paperback's layout 2 is the exception: its frame's bar is one link a section (plans/paperback/layout-2.md, section call 1, user call,
 // 2026-12-14), so *Follow my sections* is its default there, and Minimal stays pickable. Midcentury's layout 2 is the second
 // (plans/midcentury/layout-2.md, call 4, user call, 2026-12-16): the frame's bar prints section links, one a section. Headliner's is the
-// third (plans/headliner/layout-2.md, call 4, user call, 2026-12-18), on the same grounds.
+// third (plans/headliner/layout-2.md, call 4, user call, 2026-12-18), on the same grounds, and Backline's the fourth
+// (plans/backline/layout-2.md, call 4, user call, 2026-12-22).
 export const navModeDefault = (themeName, d) => (
-  (themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner') && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
+  (themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner' || themeName === 'Backline') && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
 
 // Bebas Neue's advance widths in em, capitals only — Lime's label face, which
 // sets every nav label in caps — read off the loaded face with canvas
@@ -3228,8 +3273,10 @@ export const setupHeaderCount = (themeName) => Math.min(SETUP_HEADERS, headerVar
 // its layout 1 is the cream three-column footer with the guest list, its layout 2 the navy statement (MidcenturyFooter2, section 12).
 // Headliner's is the third (plans/headliner/layout-2.md, call 3, user call, 2026-12-18), under the same names: both its footers are ink,
 // layout 1's with the link columns and the guest list, layout 2's the statement beside one column of links (section 12).
-const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0], Midcentury: [0, 1, 0, 0], Headliner: [0, 1, 0, 0] }
-const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'], Midcentury: ['Guest list', 'Statement'], Headliner: ['Guest list', 'Statement'] }
+// Backline's is the fourth (plans/backline/layout-2.md, call 3, user call, 2026-12-22), under the same names: layout 1's is olive with the
+// link columns and the guest list, layout 2's dark olive, the statement beside two columns of links (section 12).
+const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0], Midcentury: [0, 1, 0, 0], Headliner: [0, 1, 0, 0], Backline: [0, 1, 0, 0] }
+const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'], Midcentury: ['Guest list', 'Statement'], Headliner: ['Guest list', 'Statement'], Backline: ['Guest list', 'Statement'] }
 
 // How many layout choices a category offers under a given theme.
 export const layoutCount = (catId, themeName) =>
@@ -7259,7 +7306,7 @@ export const FIELDS = {
     // seeded FOOTER2_HEADLINER's; its design 0 prints the tagline in the same key (FOOTER_STATEMENT_HEADLINER). Its design 1 measured 2026-12-21 (limits.mjs footer
     // --themes=7 --designs=1, the fitted floor, FLOOR_AT): 44 (46 / 48 / 44).
     { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [1], Midcentury: [1], Headliner: [0, 1], '*': [0] },
-      chars: { Grunge: [45], Lattice: [37], Paperback: [null, 44], Headliner: [59, 44], Backline: [74], Midcentury: [36, 41], '*': [36] } },
+      chars: { Grunge: [45], Lattice: [37], Paperback: [null, 44], Headliner: [59, 44], Backline: [74, 74], Midcentury: [36, 41], '*': [36] } },
     // Paperback's design-1 seal (section call 12): the words round the turned white disc by the name, the header vinyl's layout-1 words, in
     // capitals by the svg, the typed `·` set as the frame's bullet. Emptied, the disc and its vinyl stay, bare; the Seal select hides it all.
     // Its cap is the seed's 30, the frame's floor: prose of 30 capitals runs 284 on the arc the seed's 282.1 fills (29 / 29 / 33 measured).
@@ -7282,7 +7329,7 @@ export const FIELDS = {
       // the label 20, and below its `cta` 41, its `copyright` 39 and the identity title's 33.
       // Headliner's design 1 (layout 2's footer, plans/headliner/layout-2.md, section 12) measured 2026-12-21 (limits.mjs footer --themes=7 --designs=1): the label 26
       // (30 / 48 / 26: one line, its column an equal share of the row), and below its `cta` 53, its `copyright` 56 and the identity title's 42.
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19, 26], Backline: [17], Midcentury: [16, 20] } },
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19, 26], Backline: [17, 17], Midcentury: [16, 20] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
@@ -7352,7 +7399,7 @@ export const FIELDS = {
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     // Paperback's design 1 (layout 2's footer) carries design 0's 36 until its section measures it.
     // Paperback's design 1 measured 2026-12-16 (section 12): 55, the pill one line up to its column's width at 390 (67 / 108 / 55), as the testimonials' 61.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41, 53], Backline: [31], Midcentury: [25, 41], '*': [16] },
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41, 53], Backline: [31, 31], Midcentury: [25, 41], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
         Backline: FOOTER_CTA_FALLBACK_HINT,
@@ -7374,7 +7421,7 @@ export const FIELDS = {
       // Paperback's design 1 (layout 2's footer) carries design 0's 34 until its section measures it.
       // Paperback's design 1 measured 2026-12-16 (section 12): 57, one line beside the credit at 390 (221 / 110 / 57).
       // Headliner's design 1 measured 2026-12-21 (section 12): 56, one line beside the credit at 390 (238 / 119 / 56).
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39, 56], Backline: [36], Midcentury: [40, 39] } },
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39, 56], Backline: [36, 36], Midcentury: [40, 39] } },
   ],
 }
 
@@ -8154,7 +8201,8 @@ export const IDENTITY_CHARS = {
       // Its design 1 (layout 2's footer, section 12) measured 2026-12-21 (--designs=1): 42, the name beside its rule and the eye, two lines at 390 (88 / 99 / 42).
       Headliner: [31, 42],
       // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0, `who.title`): the name in the left column holds 30 at 1440 in two lines (72 at 768, 39 at 390).
-      Backline: [30],
+      // Its design 1 (layout 2's footer, plans/backline/layout-2.md, call 3) carries design 0's 30 until its section 12 measures it; so do its `links.label` 17, `cta` 31, `copyright` 36 and `statement` 74.
+      Backline: [30, 30],
       // Midcentury's layout 1 (2026-12-14, section 11) sets the name one word a line (user call), so a word is a line and the probe's line rule
       // reads 19 (three words of prose). Nothing else binds up to 124 (a word wider than the cell shrinks to it), so the cap is a judgement:
       // the largest of the header's own Title caps (64 at layout 1, 80 at cards 2–4: the footer stands on every page), so the footer never
