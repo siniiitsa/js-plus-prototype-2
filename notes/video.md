@@ -1185,3 +1185,27 @@ same `g`. Frames `208:11700` · `208:19076` · `208:24052` (1440 × 902, 768 × 
   three). `videos.desc` at 1440 (`overlap`): the title's letters box over the release line, the same artefact; 45 is one line. The name at 390: 34 is the byline's first wrap; at 58 it is two lines in words (80 still is), three only as a run of `W`. The layout-4 `heading`
   and `videos.title` fail on the placeholder as they did before (its title measures 39 under Grunge's 49; the longest seed is 25).
 - **Short lists.** As Midcentury's: none keeps the Poster, the head, the rule and `No videos yet.` (canvas); one keeps the head and rule.
+
+## Backline · layout 2 (plans/backline/layout-2.md, section 4, 2026-12-22)
+
+`BacklineVideo2` (`EncoreSection.jsx`, before `Video`; `208:50909` 1440 × 902, `208:49812` 768 × 1037.04, `208:58006` 390 × 1108), dispatched from `Video` after its hooks on `s.v1 && s.backline`
+with Headliner's bundle, `{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }`.
+
+- **The picture.** A pale band (Scheme 9) under the torn head of the section above. The player is a white card (10 / 8.6 / 7 of white) with a soft shadow, a round mustard play (84 / 72 / 59) at 46 % of the picture's height
+  and a dashed transport bar with a white tick. Under it the artist row: a white-edged photograph turned −3°, the stage video's title, the byline with a drawn tick, an ink `Follow →` (1440 and 768). The list: `top music video`,
+  `View all ›`, a dashed ink rule, a row a video (a white-carded thumbnail, a mustard length badge, the title, the release line, the views line as typed). 1440 sets player and list side by side, the player taking the list's
+  height; 768 stacks them, rows two to a line; 390 one to a line.
+- **The other three templates' behaviour** (user call): the list is every video but the stage's, 390 draws the first three and no Follow, a picked row moves onto the stage, the transport bar is the canvas's alone.
+- **One tree wherever the video stands** (user call): a video at layout 1 folds onto design 1 and draws this tree. The layout-1 gallery under it keeps its own fixed olive tear, as before.
+- **Heights are minimums** (user call). A sixth video makes the 1440 section 876 on the canvas where the seeded one is 739.
+- **The wide typewriter face at every width**, measured at 4×: the 768 title's ink top is 679.89 in the frame, 679.39 in the wide face and 678.39 in the narrow. `display`'s gate names the video.
+- **Photographs.** The poster is `backline2-wall.jpg` at every width: its centred crop at 390 is the frame's two men, so there is no phone file. Rows: the wall (for a stage video moved into the list), hills, sunset, overcast
+  (`backline2-overcast.jpg`, imported here), lounge. The avatar is a crop of `backline-bio.jpg`, two men where the frame's shows four (user call). Crops are `BL2_VIDEO_POS` and `BL2_VIDEO_AVATAR_POS`
+  (`EncoreBuilder.jsx`), carried as `videos[].pos` and `vm.videoAvatarPos`, not `FOCUS` rows, since the media's fan uses the same files.
+- **The 768 frame blows its thumbnails up about twice and cuts the heads**: ours show the whole faces (user call).
+- **768 text inset.** The frame leaves no gap between the two row cells, so a long line would touch the next card: `rows.inset` keeps 10 px clear.
+- **`BacklinePill2` takes `ext`**, an outbound address (Follow goes to the List link).
+- **Ledger.** `INLINE_OFF` `Backline.1.video.videos.meta` / `.length` `null`; `INLINE_HEAD` `Backline.1.video.videos.desc`. `limits.mjs`'s `rowsAt` now asks `copy2('video', …)`, so a later template joins by its row.
+- **Caps** (`limits.mjs video --themes=8 --designs=1 --upright`; `--check` 0 failing, `--seeds` 0 over): `videos.title` 46, `desc` 37 (one line at 390), `meta` 34 (39), `length` 8 (14), `listHeading` 22 (25), `allCta` 16 (60),
+  `followCta` 16 (91), and the byline's name 60, by hand: two lines at 390 in words (70 is three), three as a run of `W` from 50.
+- **Live.** Player, Follow, View all, then each row that has a link, in Tab order; the player and rows take the ink ring, Follow and View all the browser's own. Where the tab cannot embed, the player and rows are links to YouTube.

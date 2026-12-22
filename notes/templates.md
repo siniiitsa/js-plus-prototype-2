@@ -1620,6 +1620,137 @@ two abutting cards turned apart (-0.6 and +0.4 degrees), a dark olive panel (`BL
 the lower-cased TT2020 name with a mustard full stop, the tagline, the two derived link columns and Social under mustard heads, the guest list (or, with no enquiry address or no sign-up label, the Book pill) in a cream `BacklinePill` allowed to grow, a dashed rule and the small print. No seal or photograph. On this seat `s.tx` is the cream and `s.box1` is olive.
 **`BACKLINE_TEARS` has ten keys**: `footer` is the tenth, traced from its own master (no window of the other nine matches it) and raised 0.5 px on a render. This closes layout 1: all eleven sections are Backline's own blocks.
 
+### Backline · layout 2 · The header (section 1, 2026-12-22; `plans/backline/layout-2.md`)
+
+- **`BacklineHero2` / `BL2_HERO`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.backline`. Frames `208:50597` / `208:49538` / `208:57766`
+  (1440 × 900, 768 × 1024.04, 390 × 843.78). A khaki band (Scheme 7) with its grain and **no torn head**; the bar; one cream sheet (Scheme 5) with a shadow. **The root bleeds**
+  (`bleed`), so the grain reaches the window's edges, and the stage is a child inset by `s.surplus`: `'header'` is **not** in `BL2_STAGES`. The grain's box paints the khaki itself,
+  because a size container is a stacking context and the `overlay` would otherwise have nothing to blend with.
+- **The heights are minimums** (user call, 2026-12-22; no `vm.heroH` at design 1): `rowH` at 1440, `copyH` narrow. Short copy is centred, longer copy grows the sheet.
+- **The typewriter face here is the wide one at every width.** The 768 and 390 frames seat the name and the wordmark as the 1440 one does: with the narrow face (JP-177) the 768 name
+  stood 8 px high and the 390 one 4. `display`'s gate in `sectionVm` leaves this header out, and the bio (section 2, measured the same way); **the sections after them still take the narrow face, unmeasured: each checks its own largest line**.
+- **The name breaks after its first word at every width** (`TITLE_SITES.Backline[1]`: 128 / 104 / 59 at 0.92, `il` 0), as the frames type it. The last word and the moss dot are one `nowrap` run
+  until the size floor, where a word too long for the column may break. `bl2NameEms` measures it, so Cyrillic and CJK count at their fallback width. The dot sits 0.02em under the baseline (`BacklineDot`'s `drop`).
+- **`openStamp`** is a field of its own (user call), seeded `Dates open`, read at Backline's layout 2 alone, dropped when emptied: a 2 px box and its words in the frame's moss `#A9A23A`
+  (`BL2_MOSS`), turned −7°. About 2.4 : 1 on the cream, known and accepted. The mustard stamp the frame hides behind the sheet (`208:50599`) is not drawn.
+- **The photograph** is the header's `image` in a white card turned 1.5° under a khaki strip of tape. Only 768 crops the file, at `50% 8%` (its `FOCUS` row), which keeps the four faces; that frame
+  shows a wider picture than the seeded file holds.
+- **The two notes** print `faceTitle` / `faceBody` and the Location / `placeBody`, turned −1° and +1°. A note with neither line is not drawn, and one alone takes the row. Their 1 px rule is dashed
+  `2,1`, an svg rect with a transparent border holding its room, since no CSS border style draws that pattern. **The later sections' 2,1 dashes can take the same.**
+- **Fields at design 1**: `availability`, `subtitle`, `location`, `placeBody`, `openStamp` joined; `avatar` and `cta2` left. `kicker` and `tags` are `Backline.1.header.*` rows of `INLINE_OFF`. Seeds: `HERO2_BACKLINE`
+  in `COPY2.header`.
+- **Caps**: title 80, availability 48, subtitle 160, Location 34, `faceTitle` 34, `heroCta` 40, `openStamp` 24, `faceBody` and `placeBody` 150, `cta1` 16
+  (`limits.mjs header --themes=8 --designs=1 --upright --extra-lines=availability,location,faceTitle,heroCta,openStamp`). `--check` needs the same flags.
+- **The bar**, the open menu and the pinned bar are in `notes/nav.md`, *Backline · layout 2*.
+
+### Backline · layout 2 · The bio (section 2, 2026-12-22)
+
+The section's own record is `notes/bio.md`, *Backline layout 2*. What later sections can take:
+
+- **`BacklineScoreRings` takes `note`, `noteFont` and `track`**: the words in the inner ring (squeezed past 33 of the 96 box) and the letters' spacing. Layout 2's stamps set the condensed label face at `track={1.9}`;
+  layout 1's keep .6. The media, pricing, form and testimonials frames draw the same stamp.
+- **A ticket strip** is a pale box turned by `BL2_SLIP_TURN`, its stub's dashed rule a gradient.
+- **A turned node's child offsets are not design.** The import writes the rotated bounding box, so a label inside a turned box reads low by width × sin(turn). Centre it, then compare the picture.
+- **A node's font size can differ from its render** (the 1440 dot: 78 stated, 54 drawn). Measure the ink before copying a size that breaks a line box.
+
+### Backline · layout 2 · The media (section 3, 2026-12-22)
+
+The section's own record is `notes/media.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face again**, three sections of three. `display`'s gate in `sectionVm` names the sections that are off `displayNarrow`; measure, then add yours.
+- **A section can hold a second ground and an inner tear**: `BacklineSeam` in a `position: relative` child, with its own `ground` / `colour` / `below`. `vm.seamAbove` must then be told from the ground at the section's **head**, not from its seat (the `own` line in `sectionVm`'s seam arm).
+- **`№` is not in the served Archivo**: an N and an underlined `º`, `data-markup`. The `●` is a drawn disc whose svg needs `overflow: visible`, or it is clipped square at the canvas's sizes.
+- **A dashed rule is an svg stroke**: `strokeDasharray` takes cqw through `style`. A repeating gradient sets uneven dashes at these sizes.
+
+### Backline · layout 2 · The video (section 4, 2026-12-22)
+
+The section's own record is `notes/video.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, four sections of four; `display`'s gate now names the video.
+- **A white photograph card** is a white box with the frame's padding and `lift([y, blur])`, a `#23240F` shadow at 30 %, and the picture clipped in a child, so a YouTube frame or a crop never covers the white.
+- **`BacklinePill2`'s `ext`** makes the pill an outbound link; `to` stays a section of the page.
+- **Two cells the frame butts together** need an inset on the text of the left one, or long copy touches the right one's card.
+
+### Backline · layout 2 · The repertoire (section 5, 2026-12-22)
+
+The section's own record is `notes/repertoire.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, five sections of five; `display`'s gate now names the repertoire.
+- **A dashed outline on a round-ended pill** is an svg rect whose `rx` is `calc(<half the height> - 0.5px)`, never a huge number (Blink clamps `rx` and `ry` apart and draws an ellipse); a dashed rule is a 1 px svg line laid on the edge.
+- **A frame's table can be wider than its page** narrow: bleed it and let the root's `overflow: hidden` clip, as the frame does.
+
+### Backline · layout 2 · The gallery (section 6, 2026-12-22)
+
+The section's own record is `notes/gallery.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, six sections of six; `display`'s gate now names the gallery.
+- **On dark olive the keyboard ring is cream** (11.2:1; ink is 1.3:1, mustard 6.4:1): the map and the footer stand on the same ground.
+- **Tape on a small card is a plain khaki rectangle**, opaque, −4°; the torn-ended `BacklineTape` is the larger strips'.
+- **A white card turned mustard** is this layout's mark for a visitor's pick.
+
+### Backline · layout 2 · The pricing (section 7, 2026-12-22)
+
+The section's own record is `notes/pricing.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, seven sections of seven; `display`'s gate now names pricing.
+- **A chip**: 28.3 / 27.9 / 26.7 tall, Archivo 13, dashed in ink or filled in olive with pale type (7.4:1); solid ink with cream type is this layout's lit one.
+- **`BacklinePencilRing`** goes on an inline block round the word, its overhangs in em, so it moves with the word.
+- **A turned card's offsets in the file are the turn's**: children that drift left down the card, or a right-hand label a few px lower, are one straight row before the 1° turn.
+- **`BacklinePill2` takes `ring`** for the section's own focus ring.
+
+### Backline · layout 2 · The calendar (section 8, 2026-12-22)
+
+The section's own record is `notes/calendar.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, eight sections of eight; `display`'s gate now names the calendar.
+- **A paper strip**: the seat's own pale, a 1 px khaki edge, `rgba(35, 36, 15, .18)` 7.2 down and 19.8 soft. The picked one is mustard, its edge in its own colour so the box does not change size.
+- **How the import stands a turned box differs by width**: at 1440 its bounding box starts at the wrapper's top, at 768 and 390 it turns about its centre. Compare both ends against the render.
+- **The dashed rule** is an svg line, `strokeDasharray="2 1"` at .7. **`●`** is a drawn disc; `®` and `↓` are in the served faces; `→` is `BacklineGlyph` `thin`.
+
+### Backline · layout 2 · The map (section 9, 2026-12-22)
+
+The section's own record is `notes/map.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, nine sections of nine; `display`'s gate now names the map.
+- **Cards on the dark band**: pale with a khaki edge (the travel card), cream with a dashed ink edge (the map card). **`--hvRing` is set per card**, cream on the band and ink on either.
+- **The dark ground's dashed pill** is cream, 1 px, `2 1`; the current one is ink on mustard.
+- **A white rim round a turned picture**: the art turns inside its own box, and controls over it stand outside the turned one.
+
+### Backline · layout 2 · The form (section 10, 2026-12-22)
+
+The section's own record is `notes/form.md`, *Backline · layout 2*. What later sections can take:
+
+- **The wide typewriter face**, ten sections of ten; `display`'s gate now names the form.
+- **A taped polaroid**: white, 10 px sides and a 34 px foot, `rgba(35, 36, 15, .25)` 8 down and 22 soft, an 86 × 24 khaki tape over the middle of its head, turned −4° inside the polaroid.
+- **A dotted underline on a live box** is an svg line over the box's foot, in a wrapper round the input: an input holds no svg, and its own background is covered by the browser's autofill.
+- **The mustard stamp stands straight on the band** (`BacklineScoreRings`, 102.8, +12°), and a card under it is centred between two springs, the upper with a minimum, so a longer card grows the band and never meets the stamp.
+- **A typed last full stop in moss** (`BL2_MOSS`), as the bio's and pricing's heads.
+
+### Backline · layout 2 · The testimonials (section 11, 2026-12-22)
+
+The section's own record is `notes/testimonials.md`, *Backline · layout 2*. What the footer can take:
+
+- **The wide typewriter face**, eleven sections of eleven; `display`'s gate now names the testimonials. The footer's gate is its own (`displayNarrow` reaches it at layout 1), so measure its ink too.
+- **`BacklinePill2` takes `bg` and `ink`**: the mustard button is `bg={O[4].bg} ink={O[7].activeBg}`, `ring` for the page's keyboard ring, and a wrap style for a long label.
+- **`unbrokenRuns(text)`** (`data.js`) splits copy where a line may break: at spaces, and between any two Han, kana or Hangul characters. Fit a wrapping line by it, not by `split(/\s+/)`.
+- **A frame's text box can be shorter than its line** (the role's, 10 for 15.6): centre the line on the box with negative margins above and below.
+
+### Backline · layout 2 · The footer (section 12, 2026-12-22)
+
+The section's own record is `notes/footer.md`, *Backline · layout 2 · Statement*. The last tree of the pass:
+
+- **The wide typewriter face in all twelve sections.** `displayNarrow` now reaches layout 1 alone, the footer's design 0 included.
+- **Three ring stamps**: the bio's of layout 1 (`BacklineStamp`), the review stamp (`BacklineScoreRings`) and the footer's (`BacklineNameStamp`), whose numbers are per width.
+- **A 4x export (`download_assets`, `defaultScale: 4`) unwrapped to polar coordinates** gives a ring's letter angles and radii to a quarter of a degree; `get_screenshot` does not go past 1x.
+
+### Backline · layout 2 · The proofs (session 13, 2026-12-23)
+
+The whole page passed with no fault and no source edit; the record and the per-section `limits.mjs` flags are in `plans/backline/layout-2.md`, *Settled in session 13*.
+
+- **Counts**: `inline-probe` 189 slots at 1440 and 768 (4 paged, 98 off, no dead click); `focus-probe --prime` 313 controls at 1440, 768 and 390; `photo-probe` 15 slots at 1440 and 13 at 768, `--blank` and `--drop` too; `photo-aspect` at three widths; `limits.mjs` `--check` and `--seeds` 0.
+- **Layout 1 again**: 187 slots, 293 controls, 16 photo slots. Its testimonials' `--check` needs `--upright --extra-lines=testimonials.quotes.who,testimonials.quotes.role,quotes.who,quotes.role`, or the reviewer's name and role read as failing at 390.
+- **`pricing.tiers.price`'s numeral cap is Pop's 7**, the one fallback a fitted Backline layout draws; at layout 2 it binds (8 measured).
+
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 
 The tenth template (`THEMES[9]`, flag `s.midcentury`; frames from the *Batch 2* file, "Layout 1 · Midcentury Clay", display **League

@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow,
+  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, archivoBlEms, bl2NameEms, unbrokenRuns,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -349,14 +349,17 @@ const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'ga
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
 // (section 1) never joins: its foot strip runs to the window's edges, so it bleeds (EncoreSection's `bleed`) and insets its own stages.
 const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
+// …and Backline's layout 2 (plans/backline/layout-2.md, session 0): each section adds its own as it draws its `Backline<Cat>2`. The header
+// (section 1) never joins: its khaki band and grain run to the window's edges, so it bleeds and insets its own stage.
+const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
 // A stat value's word in ems as the layout-2 travel card of each template sets it, for the trees that fit it to its tile (`vm.mapStatEms`): League Spartan tracked 0.5 %.
 // The layout-2 tiles' initials in their face's ems (`vm.quotes[].markEms`), by template: Paperback's Figtree Bold (the '*' row), Midcentury's Space
-// Mono at the frames' -2.9 %, Headliner's Anton at its +2 % (section 11 of plans/headliner/layout-2.md).
-const TESTI2_MARK_EMS = { '*': (m) => figtreeEms(m, 0), Midcentury: (m) => spaceMonoEms(m, -0.029), Headliner: (m) => antonEms(m, 0.02) }
-const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w) }
+// Mono at the frames' -2.9 %, Headliner's Anton at its +2 % (section 11 of plans/headliner/layout-2.md), Backline's Archivo Condensed Bold at +5 % (section 11 of its plan).
+const TESTI2_MARK_EMS = { '*': (m) => figtreeEms(m, 0), Midcentury: (m) => spaceMonoEms(m, -0.029), Headliner: (m) => antonEms(m, 0.02), Backline: (m) => archivoBlEms(m, 0.05) }
+const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w) }
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
 const HL2_FAN_POS = '50% 13%'
@@ -364,6 +367,10 @@ const HL2_FAN_POS = '50% 13%'
 // Each `object-position` was fitted by scanning the file against the 1440 and 390 frames' own pictures (the x where the box is narrower than the
 // file, the y where it is wider); the 768 frame magnifies the same pictures about twice and cuts the faces, so there the y keeps the whole face instead.
 const HL2_VIDEO_POS = ['64% 0%', '58% 14%', '50% 15%', '50% 24%', '0% 8%']
+// …and Backline's (section 4 of plans/backline/layout-2.md): one crop for the five seeded pictures. The x is the 1440 frame's centred
+// cover; the y, which only the wider narrow boxes use, keeps the heads. The avatar's is the square of `backline-bio.jpg` round its two faces.
+const BL2_VIDEO_POS = '50% 0%'
+const BL2_VIDEO_AVATAR_POS = '50% 18%'
 // The layout-2 gallery's second tile (section 6): the guitar in a near-square tile at 1440 stands further left in its file than the `FOCUS` row's 42 %,
 // the bio's tall seat. At 768 the tile is a portrait too, and the row fits it.
 const HL2_GALLERY_POS = '18% 0%'
@@ -373,7 +380,8 @@ const MC2_FORM_FOCUS = '50% 13%'
 // A price word in ems as each layout-2 card with a `COPY2.form` row sets its price, for the trees that fit it to half the head row (`vm.formPriceEms`):
 // Midcentury's League Spartan in capitals, tracked as the tree sets it, 6 % over the table (the map's stat tiles' allowance). A template with
 // no entry (Paperback) sets its price at the frame's size. Headliner's is Anton tracked -0.5 % (`hl2WordEms`, the stat tiles' and the heads').
-const FORM2_PRICE_EMS = { Midcentury: (w) => 1.06 * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length), Headliner: (w) => hl2WordEms(w) }
+// Backline's is TT2020 at the heads' tracking (`bl2NameEms`).
+const FORM2_PRICE_EMS = { Midcentury: (w) => 1.06 * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length), Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w) }
 // The layout-2 footer's fit (section 12): the statement and the name set in League Spartan, each to its widest word. `spartanEms` is read at 1000 px; the
 // factor held words of 17 to 27 letters on one line at the three widths (plans/midcentury/layout-2.md, *Settled in section 12*); no smaller one was tried.
 const MC2_FOOT_FIT = 1.06
@@ -390,6 +398,8 @@ const FOOT2_EMS = {
   Midcentury: (w) => MC2_FOOT_FIT * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length),
   // Headliner's (plans/headliner/layout-2.md, section 12): Anton tracked -0.5 %, its heads' measure (`hl2WordEms`), times HL2_FOOT_FIT.
   Headliner: (w) => HL2_FOOT_FIT * hl2WordEms(w),
+  // Backline's (plans/backline/layout-2.md, section 12): TT2020, monospaced, with the fallback's width for a letter it lacks; its -4.5 % tracking is the slack.
+  Backline: bl2NameEms,
 }
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
@@ -408,6 +418,19 @@ function seatScheme(theme, cat, d, page, dev) {
 // media's lilac over the video, the video's white over the repertoire, the repertoire's pink over the gallery, the gallery's white
 // over pricing). A caller that names the section above draws that one's instead (`vm.seamAbove`).
 const PAPER2_WEDGE = { media: '#FFFFFF', video: '#9982DE', repertoire: '#FFFFFF', gallery: '#F8158F', pricing: '#FFFFFF' }
+
+// The eleven sections Backline's layout 2 opens under a torn edge (plans/backline/layout-2.md, session 0), with the ground each frame tears: the
+// section above it in the frame's order. A caller that names the section above draws that one's instead (`vm.seamAbove`). The calendar's
+// 1440 frame meets the pricing straight; it is torn there too (user call, 2026-12-22, section 8).
+const BL2_TEAR = {
+  bio: '#C7C59F', media: '#4C4E29', video: '#363719', repertoire: '#EDEFDA', gallery: '#C7C59F', pricing: '#363719',
+  calendar: '#C7C59F', map: '#EDEFDA', form: '#363719', testimonials: '#4C4E29', footer: '#F5F6E8',
+}
+// …and the kind of paper a ground is (`vm.seamGround`), which picks the torn strip, its fringe and its grain (backlineArt.jsx). Layout 2's
+// olive is a quieter paper than layout 1's, so it is a kind of its own.
+const BL_GROUND = {
+  '#C7C59F': 'khaki', '#363719': 'dark', '#EDEFDA': 'pale', '#F5F6E8': 'cream', '#4C4E29': 'olive', '#EAECD7': 'paper', '#A7A03B': 'moss', '#D2BD21': 'mustard',
+}
 
 // One scheme as the flat keys a block reads, for `vm.onScheme`: a node the
 // frames stand on another scheme than its section's. `S` is the theme, or the
@@ -510,8 +533,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
 
     // theme typography
     // Backline's 768 and 390 masters set the typewriter face 0.0635em higher in its line than the 1440 one (JP-177), a second face
-    // with those metrics (`displayNarrow`, no other theme's). Layout 1 and the footer: the placeholder cards have no frames.
-    display: T.displayNarrow && Z.dev !== 'desktop' && d === 0 ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
+    // with those metrics (`displayNarrow`, no other theme's). Layouts 1 and 2 (plans/backline/layout-2.md, session 0): the placeholder cards have no frames.
+    // Layout 2's header, bio, media, video, repertoire, gallery, pricing, calendar, map, form, testimonials and footer are out: their 768 and 390 frames seat the typewriter lines as the 1440 one does (measured, sections 1 to 12). Layout 1's footer (design 0) keeps the narrow face.
+    display: T.displayNarrow && Z.dev !== 'desktop' && (d === 0 || (d === 1 && cat !== 'header' && cat !== 'bio' && cat !== 'media' && cat !== 'video' && cat !== 'repertoire' && cat !== 'gallery' && cat !== 'pricing' && cat !== 'calendar' && cat !== 'map' && cat !== 'form' && cat !== 'testimonials' && cat !== 'footer')) ? T.displayNarrow : T.display, label: T.label, body: T.body, dls: T.dls,
     // A stand-in display face's glyphs against the frame's (`faced` in
     // EncoreSection); 1, the identity, wherever the theme states none.
     faceK: T.faceK ?? 1,
@@ -725,6 +749,17 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       vm.blobAbove = !!vm.seamAbove && (above && aboveArch !== undefined ? above === 'repertoire' && designOf(above, aboveArch, theme.name) === 1 : true)
     }
   }
+  // Backline's layout-2 seams (plans/backline/layout-2.md, session 0), the same rule: every section but the header opens under a torn edge in
+  // the ground of the section above. `seamGround` is that ground's kind (`BL_GROUND`), for the strip, fringe and grain.
+  if (theme.name === 'Backline' && d === 1 && BL2_TEAR[cat]) {
+    const named = above && aboveArch !== undefined
+    const nd = named ? designOf(above, aboveArch, theme.name) : 1
+    const g = (named ? (seatScheme(theme, above, nd, page, Z.dev) ?? theme).palette[0] : BL2_TEAR[cat]).toUpperCase()
+    // The narrow media opens on the olive its frames draw inside the dark seat (section 3), so there it is the olive a neighbour is told from.
+    const own = cat === 'media' && Z.dev !== 'desktop' ? '#4C4E29' : bg.toUpperCase()
+    vm.seamAbove = g === own ? null : g
+    vm.seamGround = g === '#4C4E29' && nd === 1 ? 'olive2' : BL_GROUND[g]
+  }
   // Pop's layout-1 sections stand on their own frames' insets too (JP-116, user
   // call, 2026-10-08, JP-094's shape at layout 1, reversing the fit's
   // "inherited, not Pop's" in each section). The page frames (964:58623 ·
@@ -794,6 +829,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // layout 1's shape: the root is the size container and does not pad the surplus itself, so the wrapper does, as layout 1's arm above. A section joins
   // `HL2_STAGES` in its session.
   if (d === 1 && T.name === 'Headliner' && HL2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
+  // Backline's layout-2 sections (208:50595 · 208:49536 · 208:57764; plans/backline/layout-2.md) are stages of their own (`Backline<Cat>2`), layout 1's
+  // shape: the root is the size container and the wrapper pads the published tab's surplus. A section joins `BL2_STAGES` in its session.
+  if (d === 1 && T.name === 'Backline' && BL2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
@@ -1140,7 +1178,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   const ebText = eb?.k ? String(cv(eb.k, eb.seed(typedName))).trim() : ''
   vm.secNum = eb?.no ? String(secNo ?? eb.no).padStart(eb.digits ?? 2, '0') : ''
   vm.secEyebrow = ebText ? { no: vm.secNum, text: ebText } : null
-  vm.stamp = cat === 'bio' ? frameWords(STAMP_BACKLINE) : null
+  // Backline's layout-2 bio seeds the three keys with its own words (BIO2_BACKLINE), and its layout-2 media, pricing, form and footer each carry a
+  // stamp of their own (MEDIA2_BACKLINE, PRICING2_BACKLINE, FORM2_BACKLINE, FOOTER2_BACKLINE).
+  const stamp2 = cat === 'bio' || cat === 'media' || cat === 'pricing' || cat === 'form' || cat === 'footer' ? copy2(cat, T.name, d) : undefined
+  vm.stamp = cat === 'bio' || stamp2?.stampLead ? frameWords(Object.fromEntries(Object.entries(STAMP_BACKLINE).map(([k, v]) => [k, stamp2?.[k] ?? v]))) : null
   vm.player = cat === 'media' ? frameWords(PLAYER_BACKLINE) : null
   // …and the bio's reference chip (JP-197) and the word of the media's counter (JP-198), whose numbers BacklineMedia counts.
   vm.refChip = cat === 'bio' ? frameWords(REF_BACKLINE) : null
@@ -1170,9 +1211,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // when emptied. The eyebrow is the initials and `bio` until typed over (bioEyebrowOf).
   vm.bookingNote = cat === 'header' ? String(cv('bookingNote', BOOKING_NOTE_PAPERBACK)).trim() : ''
   // A layout-2 hero with a tree of its own (`copy2`): the availability line or pill, the place card's line and, Paperback's alone, the face
-  // card's script note, the frame's words until typed over, '' (not drawn) when emptied.
+  // card's script note, and Backline's alone, the words of its turned stamp: the frame's words until typed over, '' (not drawn) when emptied.
   const hero2 = cat === 'header' ? copy2('header', T.name, d) : undefined
-  for (const k of hero2 ? ['availability', 'faceNote', 'placeBody'] : []) {
+  for (const k of hero2 ? ['availability', 'faceNote', 'placeBody', 'openStamp'] : []) {
     if (k in hero2) vm[k] = String(cv(k, hero2[k])).trim()
   }
   // Midcentury's layout-1 booking card (call 8): the lines over and under the year, the same shape.
@@ -1207,6 +1248,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // corner tag's words (`badgeRing`, flat text there), the card's pill and the chips under the stars line.
   const price2 = cat === 'pricing' ? copy2('pricing', T.name, d) : undefined
   vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', price2 ? price2.eyebrow : PRICING_EYEBROW_PAPERBACK)).trim() : ''
+  // Backline's layout 2 prints words before the card's number instead of the tag (`rateLabel`, plans/backline/layout-2.md, section 7).
+  vm.rateLabel = price2?.rateLabel ? String(cv('rateLabel', price2.rateLabel)).trim() : ''
   vm.priceRing = cat === 'pricing' ? String(cv('badgeRing', price2?.badgeRing ?? PRICING_RING_PAPERBACK)).trim() : ''
   // Paperback's layout-1 calendar scripts (JP-225), testimonials ring (JP-226; session 6): the same shape, uncased and '' (not drawn) when emptied.
   vm.calFootNote = cat === 'calendar' ? String(cv('footNote', CAL_FOOT_NOTE_PAPERBACK)).trim() : ''
@@ -1389,6 +1432,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (cat === 'header' && d === 1 && T.name === 'Headliner') {
     vm.hl2Nav = headliner2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
+  // …and Backline's layout 2 (plans/backline/layout-2.md, section 1): the name and its dot, the plain links at desktop, the ink Book now and the
+  // outlined `Menu` box (`backline2NavFit`), in the same place.
+  if (cat === 'header' && d === 1 && T.name === 'Backline') {
+    vm.bl2Nav = backline2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
   // spare. NavBar divides the room it has by this, so the links drop below
@@ -1473,20 +1521,21 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // no Headliner site reads, and no 0.75 (that is Grunge's stand-in for Stones Crush).
       : T.name === 'Headliner' ? (x) => antonEms(x, -0.005)
       // Backline's is TT2020, monospaced: 0.502 em a character (0.547 less the frames' -0.045em), no table.
-      : T.name === 'Backline' ? ttEms
+      // Layout 2's name counts the letters TT2020 lacks at the fallback face's width, since its last word may not break from the dot.
+      : T.name === 'Backline' ? (d === 1 ? bl2NameEms : ttEms)
       // Midcentury's is League Spartan Bold, upper-cased by CSS and tracked +0.005em, which its table (read at none) lacks.
       : T.name === 'Midcentury' ? (x) => spartanEms(x.toUpperCase()) + 0.005 * [...x].length : (navFace ?? frauncesEms)
     const words = vm.brand.split(/\s+/).filter(Boolean).map((w) => face(w))
-    // Layout 1's name ends in the template's dot (a cell of its own, BacklineHero), which stays with the last word.
-    if (T.name === 'Backline' && d === 0 && words.length) words[words.length - 1] += ttEms('.')
+    // Layouts 1 and 2 end the name in the template's dot (a cell of its own, BacklineHero, BacklineHero2), which stays with the last word.
+    if (T.name === 'Backline' && (d === 0 || d === 1) && words.length) words[words.length - 1] += ttEms('.')
     // Headliner's desktop name leaves the tagline over it its room (JP-199).
     // Midcentury's name stands in a fixed cell, which holds it to one line at 1440 and 390 and two at 768 (MIDCENTURY_NAME_ROOM).
     const tagRoom = T.name === 'Headliner' && d === 0 && Z.dev === 'desktop' && (vm.tagline || vm.subtitle) ? HEADLINER_TAG_ROOM
       : T.name === 'Midcentury' && d === 0 ? MIDCENTURY_NAME_ROOM[Z.dev] : undefined
     // Midcentury's hero is a stage whose every length is a share of its width (MidcenturyHero sets the name in `cqw` too), so its
     // fit is read at the frame's own width: a narrower canvas shrinks the cell and the name together.
-    // So are Paperback's layout-2 hero (PaperbackHero2) and Headliner's (HeadlinerHero2).
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner') && d === 1) ? undefined : pageW, tagRoom)
+    // So are Paperback's layout-2 hero (PaperbackHero2), Headliner's (HeadlinerHero2) and Backline's (BacklineHero2).
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline') && d === 1) ? undefined : pageW, tagRoom)
   }
   // Headliner's layout-2 hero draws its block arrow while the copy leaves it room (section 1, user call 2026-12-18).
   if (cat === 'header' && d === 1 && T.name === 'Headliner') {
@@ -1583,7 +1632,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav && !vm.hl2Nav) {
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav && !vm.hl2Nav && !vm.bl2Nav) {
     vm.navBar = centredNavFit({
       theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,
@@ -1751,7 +1800,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.tracks3 = vm.tracks.slice(0, 3)
   if (media2 && T.name === 'Headliner') vm.tracks = vm.tracks.map((t) => ({ ...t, fanPos: t.img && t.img === seedArt[1] ? HL2_FAN_POS : seedFocus(t.img) }))
   // The track the player rests on (`mediaCueOf`, data.js): the second on layout 1 of Backline, Paperback, Headliner, Lattice and
-  // Midcentury and the third on layout 2 of Paperback, Midcentury and Headliner, while the list is still the sample one. `Media` reads it while the visitor has
+  // Midcentury and the third on layout 2 of Paperback, Midcentury, Headliner and Backline, while the list is still the sample one. `Media` reads it while the visitor has
   // chosen nothing.
   vm.mediaCue = cat === 'media' ? mediaCueOf(c, T.name, d) : 0
 
@@ -1804,6 +1853,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `videoAvatarSeed`: the avatar is the template's own portrait, not an upload.
   if (video2 && T.name === 'Headliner') vm.videoAvatarSeed = c.avatar === undefined
   if (video2 && T.name === 'Headliner') vm.videos = vm.videos.map((v) => ({ ...v, pos: v.img && !v.thumb ? HL2_VIDEO_POS[seedArt.indexOf(v.img)] : undefined }))
+  // Backline's (section 4) the same, and the crop of its seeded avatar.
+  if (video2 && T.name === 'Backline') {
+    vm.videoAvatarPos = c.avatar === undefined ? BL2_VIDEO_AVATAR_POS : undefined
+    vm.videos = vm.videos.map((v) => ({ ...v, pos: v.img && !v.thumb && seedArt.includes(v.img) ? BL2_VIDEO_POS : undefined }))
+  }
 
   // The now-playing card is no longer content of its own: it names and shows
   // the track the player is on, which `Media` resolves from `vm.tracks`. What
@@ -2175,6 +2229,12 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => ttEms(w))).toFixed(3)
   }
+  // Its layout-2 bio, media, repertoire, gallery, pricing, calendar, map, form and testimonials heads (sections 2, 3 and 5 to 11 of plans/backline/layout-2.md) wrap in their columns and are fitted the same way, a letter TT2020 lacks counted at
+  // the fallback face's width.
+  if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1) {
+    // The testimonials' alone lets Han, kana and Hangul wrap between any two characters, as its quote does; the others count such a run as one word.
+    vm.titleWordEms = +Math.max(0, ...(cat === 'testimonials' ? unbrokenRuns(vm.title) : vm.title.split(/\s+/)).map(bl2NameEms)).toFixed(3)
+  }
   // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is
   // fitted to its widest word, the header's face rule (section 2). Only the sections with an own tree: Lime's placeholder blocks read the key
   // on the others. The media's head joined in section 3, and its player card's title (the cued track's, centred in the card) is fitted the same
@@ -2229,8 +2289,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Layout 3's stat card prints it with a literal "/5" beside it, and an
   // emptied one gives the seat back to the review count (JP-065). Uncased, as
   // pricing's rating is.
-  // Backline's layout-1 card prints it in the round stamp, seeded with the frame's 5 (mirrored in fieldSeed).
-  vm.testiRating = cv('rating', cat === 'testimonials' && d === 0 && T.name === 'Backline' ? TESTI_RATING_BACKLINE : TESTI_RATING)
+  // Backline's layouts 1 and 2 print it in the round stamp, seeded with the frames' 5 (mirrored in fieldSeed).
+  vm.testiRating = cv('rating', cat === 'testimonials' && d < 2 && T.name === 'Backline' ? TESTI_RATING_BACKLINE : TESTI_RATING)
   // §10.2 layout 3 reads the same tags as a *grouping* rather than as a filter:
   // one card per tag, holding the songs that carry it. `repChips` leads with the
   // All chip, which is a filter reset and not a set, so the cards are the chips
@@ -2920,9 +2980,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const wordEms = (v) => +Math.max(0, ...String(v ?? '').split(/\s+/).filter(Boolean).map((w) => statEms(w.toUpperCase()))).toFixed(3)
     vm.mapStatEms = { radius: wordEms(vm.mapRadius), travelTime: wordEms(vm.mapTravelTime), fee: wordEms(vm.mapFee) }
   }
-  // Headliner's layout-2 list sets each date in a fixed column on one line: the date's ems, so a longer one (`March 12`) sets smaller.
-  if (map2 && T.name === 'Headliner') {
-    vm.gigs = vm.gigs.map((x) => ({ ...x, dateEms: +hl2WordEms([x.month, x.day].filter(Boolean).join(' ')).toFixed(3) }))
+  // Headliner's and Backline's layout-2 lists set each date in a fixed column on one line: the date's ems, so a longer one (`March 12`) sets smaller.
+  const dateEms = map2 && { Headliner: hl2WordEms, Backline: bl2NameEms }[T.name]
+  if (dateEms) {
+    vm.gigs = vm.gigs.map((x) => ({ ...x, dateEms: +dateEms([x.month, x.day].filter(Boolean).join(' ')).toFixed(3) }))
   }
   // Layout 3's map panel copy — the frame's own, seeded and emptiable (QA,
   // 2026-09-15). The ring labels run inner ring first.
@@ -2995,6 +3056,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         // address and Cyrillic; ordinary words 0.72 to 0.84), so 0.85 of it: a word that only `QQQQ` outruns breaks inside itself instead.
         : T.name === 'Headliner' && d === 1
         ? +(0.85 * Math.max(0, ...quote.split(/\s+/).map(frauncesEms))).toFixed(3)
+        // Backline's layout-2 quote is TT2020 at the frames' -0.03em, fitted to its widest word against the card's measure (user call, 2026-12-22): the heads'
+        // count (`bl2NameEms`, tracked -0.045em) opened by .015em a letter. Han, kana and Hangul wrap between any two characters, so they never shrink it.
+        : T.name === 'Backline' && d === 1
+        ? +Math.max(0, ...unbrokenRuns(quote).map((w) => bl2NameEms(w) + 0.015 * [...w].length)).toFixed(3)
         : undefined,
       who,
       role,
@@ -3209,7 +3274,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // Backline's layout-1 footer sets the artist's name in TT2020, which is monospaced, so the widest word is a character count (`ttEms`). The
   // template's dot is a run of its own that stays with the last word (BacklineFooter), so the last word is measured with it.
-  if (T.name === 'Backline') {
+  // Its design 1, *Statement* (plans/backline/layout-2.md, section 12), is measured with the other layout-2 footers, below.
+  if (T.name === 'Backline' && !foot2) {
     const words = String(vm.brand || '').split(/\s+/).filter(Boolean)
     if (words.length) words[words.length - 1] += '.'
     vm.footerWordEms = +Math.max(0, ...words.map((w) => ttEms(w))).toFixed(3)
@@ -3224,7 +3290,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // A layout-2 footer, *Statement*, sets the statement large and the name small, each wrapping between words in its own measure and fitted to its
   // widest word in its face's ems (`FOOT2_EMS`): `vm.footerWordEms` the statement's there, `vm.footerNameEms` the name's.
   if (foot2) {
-    const fit = (t) => +Math.max(0, ...String(t || '').split(/\s+/).filter(Boolean).map(FOOT2_EMS[T.name])).toFixed(3)
+    // Backline's by its unbroken runs, so a Japanese statement or name wraps between its signs instead of setting as one long word.
+    const runs = (t) => (T.name === 'Backline' ? unbrokenRuns(t) : t.split(/\s+/).filter(Boolean))
+    const fit = (t) => +Math.max(0, ...runs(String(t || '')).map(FOOT2_EMS[T.name])).toFixed(3)
     vm.footerWordEms = fit(vm.footerStatement)
     vm.footerNameEms = fit(vm.brand)
   }
@@ -4776,12 +4844,13 @@ const NO_WEEKDAY_HINT = 'No weekday and no Upcoming / Past: the date needs a rea
 // (QA 1amvuf5xxq2, pass 2: `201` typed into the year said nothing outside layout 3). The year is read by
 // layout 3 alone, so its consequence is named there only.
 const gigYearOk = (y) => /^\d{4}$/.test(String(y ?? '').trim()) && +String(y).trim() >= MIN_YEAR
-function gigDateNote(g, design) {
+// Backline's layout 2 prints the weekday over each date in its list (section 9 of plans/backline/layout-2.md) and no Upcoming / Past.
+function gigDateNote(g, design, weekday) {
   const filled = [g.month, g.day, g.year].some((v) => String(v ?? '').trim())
   if (!filled || gigStamp(g.year, g.month, g.day) != null) return ''
   const y = String(g.year ?? '').trim()
   if (y && (!/^\d{4}$/.test(y) || +y < MIN_YEAR)) return `The year needs four digits, ${MIN_YEAR} or later.`
-  return design === 2 ? NO_WEEKDAY_HINT : 'That date is not a real day: check the month and day.'
+  return design === 2 ? NO_WEEKDAY_HINT : weekday ? 'No weekday: the date needs a real day and a four-digit year.' : 'That date is not a real day: check the month and day.'
 }
 
 // The events map's town (user call, 2026-11-09): a type-ahead over real places.
@@ -4898,7 +4967,7 @@ function MilesField({ value, onChange }) {
   )
 }
 
-function GigsField({ caps, value, max, design, sellOut, onChange }) {
+function GigsField({ caps, value, max, design, weekday, sellOut, onChange }) {
   const list = Array.isArray(value) ? value : []
 
   // Month, day and year take what a date reads (gigPart); a refused key leaves the box as it was.
@@ -5019,10 +5088,10 @@ function GigsField({ caps, value, max, design, sellOut, onChange }) {
         )}
         {blankRow(g, GIG_KEYS) ? (
           <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{BLANK_GIG_HINT}</p>
-        ) : gigDateNote(g, design) && (
+        ) : gigDateNote(g, design, weekday) && (
           // Only once a date box is filled, so a new row holding a venue alone is not scolded
           // mid-edit. The row still shows, without a weekday or a pill where those are read.
-          <p role="status" style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{gigDateNote(g, design)}</p>
+          <p role="status" style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{gigDateNote(g, design, weekday)}</p>
         )}
       </div>
     </div>
@@ -6589,7 +6658,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                       ) : f.type === 'miles' ? (
                         <MilesField value={mapMilesOf(sec.c)} onChange={(v) => set(v)} />
                       ) : f.type === 'gigs' ? (
-                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} sellOut={sellsOut(themeName, design)} onChange={(v) => set(v)} />
+                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} weekday={themeName === 'Backline' && design === 1} sellOut={sellsOut(themeName, design)} onChange={(v) => set(v)} />
                       ) : f.type === 'tiers' ? (
                         <TiersField caps={caps} value={tiersVal(f.k)} max={f.max} onChange={(v) => set(v)} cols={tierCols(themeName, design)} />
                       ) : f.type === 'formFields' ? (

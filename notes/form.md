@@ -623,6 +623,27 @@ state are the seam's; the block owns no hook and there is no `<form>`.
 - **Proofs**: `inline-probe` 15 slots a width (the name and act type are the header's copy, unhit), `focus-probe --prime` 20 controls, `photo-probe` 3 slots at 1440 and 1 at 768 with `--blank` and
   `--drop`; no ledger row.
 
+## Backline · layout 2 (plans/backline/layout-2.md, section 10, 2026-12-22)
+
+`BacklineForm2` (`EncoreSection.jsx`), on `s.v1 && s.backline`, dispatched after Headliner's with the same `g`; `BL2_FORM` holds the frames' numbers per width. The boxes, the date mask, the refusal, the mailto
+submit and the sent state are the seam's.
+
+- **Stage**: the root is the stage and bleeds through the published surplus (`'form'` in `BL2_STAGES`). Olive (Scheme 2), grain `olive2`, under the torn ground of the section above (`vm.seamAbove`). The card cream (`s.onScheme[5]`), turned −1° about its
+  centre, its 1 px `2 1` dashed olive edge an svg rect over a transparent border.
+- **Composition**: at 1440 a copy column and the card, both centred in a 696 minimum. **The card stands between two equal springs, the upper at least `clear` (120) while the stamp is drawn** (user call): past that the band grows down. At 768 and 390 the
+  card is centred in a seat with a minimum (462.26 / 340.31). **The card is not sticky.** Narrow, a head with no eyebrow, heading or promise is not drawn.
+- **1440 alone**: the two polaroids (`photo`, `photo2`: the meadow at +2°, the session at −2°) and the stamp. The avatar is the form's `image`, seeded `backline2-hills` (the meadow's taller crop), square, turned −3°.
+- **Copy**: `FORM2_BACKLINE` (`COPY2.form`). `eyebrow` and `photo2` read design 1, `note` does not. The card's three rows are the other layout-2 cards' (`Wedding…`). The name and the act type are the page's (`s.brand`, `s.kicker`).
+  The heading's typed last `.` is moss. The stamp is `stampLead` / `stampTail` / `stampNote` (user call; `vm.stamp`), Backline's design 1 alone; all three emptied, it is not drawn.
+- **Boxes**: a label over a box that is only its dashed underline, an svg over the input's foot (`boxed`), so autofill cannot cover it. **`--ph: 0.75`** on the live boxes and the canvas spans (`BL2_FORM_PH`, 6.6:1; user call).
+  **A refused box** turns the dashes to a solid 2 px olive line (`#6F630A`) with the reason in the same olive under it (user call; 5.6:1).
+- **Keyboard**: the boxes take `.hv-field`, ringed ink (`FOCUS_RING.Backline.form[1]`); the submit and `Write another` take `.hv-focus` with `--hvRing` ink. The hand-off is Headliner's (`[data-bl2-form]`). With no enquiry address the submit is an inert span.
+- **Fitted**: the heading by `titleWordEms` (`bl2NameEms`); the price by `vm.formPriceEms` in half the card's row, with `FLOOR_AT` `form.price: { Backline: [1] }`.
+- **Glyphs drawn**: `№` (an N and an underlined `º`), the stars (`BacklineStars`), the submit's `→`. `[x]` is typed text.
+- **Caps** (index 1, `limits.mjs form --themes=8 --designs=1 --upright`): heading 40, promises 55 a line (9 rows), `fields.label` 55, `fields.placeholder` 48, eyebrow 60, price 12, priceUnit 27, bookings 41, cta 39, stamp 10 / 12 / 5; `IDENTITY_CHARS.form`
+  title 24, measured beside a 12-character price and a 27-character unit (48 alone), and kicker 31 (a second line past 18 at 390 beside that same column).
+- **Proofs**: `inline-probe` 15 slots a width, the three stamp fields ledgered (`Backline.1.form.stamp*`); `focus-probe --prime` 23 controls; `photo-probe` 3 slots at 1440 and 1 at 768, with `--blank` and `--drop`.
+
 ## Focus ring (2026-12-07)
 
 Every published box takes a 2px ring, 2px outside it, on `:focus-visible` (a text box matches on a click too).

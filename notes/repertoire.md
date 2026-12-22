@@ -393,6 +393,37 @@ closed short column and the empty row holds here. What differs:
 - **Proofs** (2026-12-19): `inline-probe` 21 slots a width, `focus-probe` 46 controls, `photo-probe` 0 slots, all PASS; nine tab stops on the published tab at
   1440, 768 and 390, each ringed sand (read the search's ring off the `.hv-search` wrapper, not the focused input).
 
+## Backline · layout 2 (plans/backline/layout-2.md, section 5, 2026-12-22)
+
+Frames `208:51010` · `208:49915` · `208:58089` (954 / 860 / 654 tall). An own tree, `BacklineRepertoire2` (`EncoreSection.jsx`, after Headliner's),
+`BL2_REPERTOIRE` its frame numbers, dispatched **inside layout 2's seam** by the same arm, now `if (s.paperback || s.midcentury || s.headliner ||
+s.backline)`, on the same `g`. What Headliner's section above says of the seam, the held pager, the closed short column, the empty row and the
+content's height holds here. What differs:
+
+- **The stage** is `vm.pad`'s (`'repertoire'` in `BL2_STAGES`); the root bleeds back through the surplus, so the grain and the tear reach the window's
+  edges. Insets 146 / 75.51 / 58 (foot 96 / 75.02 / 58) and 49 / 25.5 / 24 a side. Khaki (`SCHEMES_OF.Backline[1].repertoire`, Scheme 7), all in its ink.
+- **The torn head** is `BacklineSeam` in `vm.seamAbove`: pale under the video (and when no neighbour is named), dark olive under the media (the published
+  page with no playable video), none on khaki.
+- **The typewriter face is the wide one at 768 and 390 too** (heading ink at y 97.26 at 768: wide 96.80, narrow 94.80; 76.05 at 390: 76.07, 74.07), so
+  `display`'s gate names the repertoire.
+- **The heading** is seeded `Repertoire.` (`COPY2.repertoire`, with the songs), lower-cased by CSS, fitted by `vm.titleWordEms`. The frames colour its full
+  stop `#2F3016`, which the eye cannot tell from the ink's `#23240F`: one run.
+- **Every rule is the frames' 1 px dashed `2,1`**, an svg stroke over a transparent border or padding that keeps its pixel. A dashed pill's `rx` is **half its height less half the
+  stroke**: a huge one is clamped per axis and comes out an ellipse.
+- **Chips**: `All` first and lit at rest (user call; the frame draws three with `Wedding` lit): solid ink, cream type, no border. 13 px at every width
+  (one narrow 12 is the import's shrink).
+- **The search** stands on a dashed underline with no box. **The hint is at the global .45** (user call; 2.41:1; the frame's 80 % is 5.64:1). Both rings are the ink.
+- **The table** is wider than the text column by 40 / 33.74 / 28 a side: at 1440 its rules stop 9 px inside the page, narrow they run off it (the root
+  clips them). Rows a minimum of 103.4 / 108.85 / 73.15. **A long title wraps to a second line** (user call); at 390 the seeded `don't stop me now`
+  does, inside its row.
+- **The pager**: each pill a seventh of the row less its gaps, standing from the left (user call: real pages, so the twelve sample songs give `← 1 2 →`; five labels
+  fill the row). Arrows cream on ink, the current page ink on mustard (`s.glow`) in a solid ink rule, the rest dashed.
+- **Caps** (`limits.mjs repertoire --themes=8 --designs=1 --extra-lines=heading,songs.title`; `--check` 0 failing, `--seeds` 0 over), 390 binding each: `heading`
+  **39** (two lines), `songs.title` **30** (two lines), `songs.artist` **22** (one line), a song's `tags` **3** (the count was Pop's 4; three
+  is Backline's at every other layout). The cap is per song: a clamped fourth tag makes no chip and the filter misses that song under it; four tags spread over songs all draw.
+- **Ledger**: `INLINE_OFF` `Backline.1.repertoire.songs.length`. No count is printed; `countNote`, `mostLabel`, `eyebrow` and layout 1's setlist lines are not read.
+- **Proofs** (2026-12-22): `inline-probe` 21 slots a width, `focus-probe` 46 controls, `photo-probe` 0 slots, all PASS; nine tab stops at each width, each ringed.
+
 ## Inline editing — a repeated set line (JP-173, 2026-11-26)
 
 Layout 3's `mood · length` line was dead on the canvas when a set past the third card repeated a drawn set's line. The fix is the events map's, shared through `LINE_PAIRS` and `pairLine` ([map.md](./map.md), *a pair line repeated past the pager*).

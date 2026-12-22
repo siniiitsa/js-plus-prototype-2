@@ -1097,6 +1097,45 @@ export const THEMES = [
           tagFg: ['#23240F', '#23240F', '#23240F', '#F5F6E8', '#23240F', '#23240F', '#F5F6E8'],
         },
       },
+      // Layout 2's three grounds (plans/backline/layout-2.md, session 0, 2026-12-22). Its bands are grain rasters too, so each ground is
+      // the raster's own mean (khaki #C7C59F, dark olive #363719, pale #EDEFDA, the same at 1440, 768 and 390); the nodes inside them DO bind
+      // numbered variables, so the inks, boxes and strokes are Figma's Primitives, mode Backline. 7 and 9 are Figma's own numbers. The dark
+      // olive is Figma's Scheme 3, a number moss holds here, so it takes the free 6 (Figma's own 6, #2F3016, is another colour).
+      // Where the frames' buttons part from Figma's active pair they win: ink on khaki, mustard on the dark olive.
+      6: {
+        palette: ['#363719', '#D4BE1E', '#F5F6E8'],
+        tags: ['#F5F6E8', '#D4BE1E', '#A9A23A', '#4C4E29', '#EDEFDA', '#C7C59F', '#23240F'],
+        sem: {
+          box1: '#454625', box2: '#2C2D13', box3: '#22230E', glow: '#D4BE1E',
+          activeBg: '#D4BE1E', activeFg: '#23240F',
+          inactiveBg: '#454625', inactiveFg: '#F5F6E8', inactiveLine: '#4C4E29',
+          // `text1` is moss, the 1440 media heading's; cream type is `tx` / `text3`.
+          stroke1: '#4C4E29', stroke2: '#A9A23A', hl: '#D4BE1E', text1: '#A9A23A', text3: '#F5F6E8',
+          tagFg: ['#23240F', '#23240F', '#23240F', '#F5F6E8', '#23240F', '#23240F', '#F5F6E8'],
+        },
+      },
+      7: {
+        palette: ['#C7C59F', '#23240F', '#23240F'],
+        tags: ['#F5F6E8', '#D4BE1E', '#A9A23A', '#4C4E29', '#EDEFDA', '#363719', '#23240F'],
+        sem: {
+          box1: '#D4D3B2', box2: '#B5B38A', box3: '#A3A178', glow: '#D4BE1E',
+          activeBg: '#23240F', activeFg: '#F5F6E8',
+          inactiveBg: '#D4D3B2', inactiveFg: '#23240F', inactiveLine: '#4C4E29',
+          stroke1: '#4C4E29', stroke2: '#F5F6E8', hl: '#6F630A', text1: '#2F3016', text3: '#4C4E29',
+          tagFg: ['#23240F', '#23240F', '#23240F', '#F5F6E8', '#23240F', '#F5F6E8', '#F5F6E8'],
+        },
+      },
+      9: {
+        palette: ['#EDEFDA', '#D4BE1E', '#23240F'],
+        tags: ['#F5F6E8', '#D4BE1E', '#A9A23A', '#4C4E29', '#E0E1C4', '#C7C59F', '#23240F'],
+        sem: {
+          box1: '#F5F6E8', box2: '#E0E1C4', box3: '#D2D3B2', glow: '#D4BE1E',
+          activeBg: '#D4BE1E', activeFg: '#23240F',
+          inactiveBg: '#F5F6E8', inactiveFg: '#23240F', inactiveLine: '#4C4E29',
+          stroke1: '#4C4E29', stroke2: '#363719', hl: '#6F630A', text1: '#23240F', text3: '#4C4E29',
+          tagFg: ['#23240F', '#23240F', '#23240F', '#F5F6E8', '#23240F', '#23240F', '#F5F6E8'],
+        },
+      },
     },
   },
   // Midcentury — the tenth template, from the same Batch 2 file (JustPay — Batch 2, ORILFywSzuadscu6RzskCW; frames "Layout 1 ·
@@ -1381,11 +1420,16 @@ export const SCHEMES_OF = {
   // read off the bands' rendered colour (session 0): the bio, the gallery, the pricing and the
   // form stand on Scheme 1 (paper, the theme's own, so no entry), the header, media, video (no
   // frame; beside the media), repertoire, calendar and footer on 2 (dark olive), the map on 3
-  // (moss), the testimonials on 4 (mustard). Layouts 2–4 have no frames yet and are placeholders,
-  // so they take row 0's seats, as Lattice's, Paperback's and Headliner's do.
+  // (moss), the testimonials on 4 (mustard). Layouts 3 and 4 are placeholders, so rows 2 and 3 take row 0's seats, as Lattice's do.
+  // Layout 2 (208:50595 · 208:49536 · 208:57764, plans/backline/layout-2.md, session 0) fills every band with a grain raster too and carries
+  // no mode on any block, so each seat is the raster's own mean, the same at all three widths: the header, the repertoire and pricing khaki
+  // (7), the bio and the form olive (2), the media, the gallery, the map and the footer dark olive (6), the video and the calendar pale (9) and
+  // the testimonials cream (5). The narrow media's head and fan stand on olive over the dark list: the seat is the list's, whose foot the next
+  // seam is coloured by, and the tree paints the olive. A video on a layout-1 page folds onto design 1 (`videoDesign`) and reads this row's
+  // pale. The footer's 6 is read off its own design (`seatScheme`: a footer with two), so *Guest list* keeps the olive on any page.
   Backline: {
     0: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
-    1: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
+    1: { header: 7, bio: 2, media: 6, video: 9, repertoire: 7, gallery: 6, pricing: 7, calendar: 9, map: 6, form: 2, testimonials: 5, footer: 6 },
     2: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
     3: { header: 2, media: 2, video: 2, repertoire: 2, calendar: 2, footer: 2, map: 3, testimonials: 4 },
   },
@@ -1529,9 +1573,10 @@ export const minimalNav = (navSections) =>
 // Paperback's layout 2 is the exception: its frame's bar is one link a section (plans/paperback/layout-2.md, section call 1, user call,
 // 2026-12-14), so *Follow my sections* is its default there, and Minimal stays pickable. Midcentury's layout 2 is the second
 // (plans/midcentury/layout-2.md, call 4, user call, 2026-12-16): the frame's bar prints section links, one a section. Headliner's is the
-// third (plans/headliner/layout-2.md, call 4, user call, 2026-12-18), on the same grounds.
+// third (plans/headliner/layout-2.md, call 4, user call, 2026-12-18), on the same grounds, and Backline's the fourth
+// (plans/backline/layout-2.md, call 4, user call, 2026-12-22).
 export const navModeDefault = (themeName, d) => (
-  (themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner') && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
+  (themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner' || themeName === 'Backline') && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
 
 // Bebas Neue's advance widths in em, capitals only — Lime's label face, which
 // sets every nav label in caps — read off the loaded face with canvas
@@ -2669,6 +2714,59 @@ export function headliner2NavFit({ dev, name, links, cta }) {
   const text = stemmed(keep)
   return { ...bar, mark: { size: +Math.min(F.floor, room / hl2NameEms(text)).toFixed(3), text, cut: true } }
 }
+// Backline's layout-2 header bar (plans/backline/layout-2.md, section 1; 208:50629 · 208:49541 · 208:57769): the name as the wordmark (TT2020 26 /
+// 22 / 19 and its dot, a cell of its own), the artist's links as plain Archivo 15 in ink, one a section (`vm.barLinks`), spread between it and
+// the ink `Book now →` (the frame's justify-between, 28 between links), and, wherever they do not fit, the outlined `Menu` box right of Book now.
+// The frames draw five links at 1440, three at 768 and none and no Book now at 390; the bar keeps every link or none and keeps Book now at 390.
+// In **frame** px, `headliner2NavFit`'s shape. The 390 Book now takes the `Menu` box's measures (27.44 tall, 9.8 a side), the 768 Menu Book now's.
+const BL2_NAV = {
+  desktop: { W: 1440 - 2 * 49, mark: 26, floor: 18, link: 15, gap: 28, gapMin: 18, clear: 28, clearMin: 18, pillGap: 10, pill: { pad: 20, size: 15, gap: 10, arrow: 15.75 } },
+  tablet: { W: 768 - 2 * 26, mark: 22, floor: 16, link: 13, gap: 24.1, gapMin: 16, clear: 20, clearMin: 14, pillGap: 8.6, pill: { pad: 17.2, size: 13, gap: 8.6, arrow: 13.55 } },
+  mobile: { W: 390 - 2 * 23.52, mark: 19, floor: 14, link: 12, gap: 16, gapMin: 10, clear: 10, clearMin: 8, pillGap: 6.86, pill: { pad: 9.8, size: 12, gap: 6.86, arrow: 12.74 } },
+}
+// The menu button's word: EncoreSection's `BL2_MENU` is this word, and `BacklineMenuBox` sets it. Change one, change both.
+export const BL2_MENU = 'Menu'
+// …a letter TT2020 lacks at the width the fallback face draws it (also the hero's name's words, `sectionVm`).
+export const bl2NameEms = (t) => ttEms(t) + wideCount(t) * 0.5 + cyrCount(t) * 0.1
+const bl2LabelEms = (t) => archivoBlEms(t, 0.05) * 1.01
+export function backline2NavFit({ dev, name, links, cta }) {
+  const F = BL2_NAV[dev]
+  const P = F.pill
+  const nameEms = bl2NameEms(name) + ttEms('.')
+  const pillW = 2 * P.pad + bl2LabelEms(cta) * P.size + (cta ? P.gap : 0) + P.arrow
+  const menuW = 2 * P.pad + 2 + bl2LabelEms(BL2_MENU) * P.size
+  const whole = (size) => ({ size: +Math.min(F.mark, size).toFixed(3), text: String(name), cut: false })
+  if (dev === 'desktop' && links.length) {
+    const text = links.reduce((w, l) => w + bl2LabelEms(l) * F.link, 0)
+    const at = (t) => {
+      const gap = F.gap - t * (F.gap - F.gapMin)
+      const clear = F.clear - t * (F.clear - F.clearMin)
+      return { gap, clear, room: F.W - pillW - 2 * clear - text - gap * (links.length - 1) }
+    }
+    const loose = at(0)
+    const tight = at(1)
+    const full = nameEms * F.mark
+    const t = loose.room >= full ? 0 : tight.room >= full ? (full - loose.room) / (tight.room - loose.room) : 1
+    const fit = at(t)
+    if (fit.room >= nameEms * F.floor - 1e-9) {
+      return { inline: true, links: true, gap: +fit.gap.toFixed(3), clear: +fit.clear.toFixed(3), pillGap: F.pillGap, mark: whole(fit.room / nameEms) }
+    }
+  }
+  const inline = dev === 'desktop' && !links.length
+  const room = Math.max(0, F.W - pillW - F.clear - (inline ? 0 : menuW + F.pillGap))
+  const bar = { inline, links: false, gap: F.gap, clear: F.clear, pillGap: F.pillGap }
+  if (nameEms * F.floor <= room) return { ...bar, mark: whole(room / nameEms) }
+  // the four are characters that print: a canvas click and the panel's focus box match a cut name by such a stem
+  const chars = [...String(name)]
+  let keep = 4
+  while (keep < chars.length && chars.slice(0, keep).join('').replace(/\s/g, '').length < 4) keep += 1
+  const stemmed = (k) => `${chars.slice(0, k).join('').trimEnd()}…`
+  // a name no longer than the stem is never cut: it takes the size that fits it
+  if (keep >= chars.length) return { ...bar, mark: { size: +(room / nameEms).toFixed(3), text: String(name), cut: false } }
+  while (keep + 1 < chars.length && bl2NameEms(stemmed(keep + 1)) * F.floor <= room + 1e-9) keep += 1
+  const text = stemmed(keep)
+  return { ...bar, mark: { size: +Math.min(F.floor, room / bl2NameEms(text)).toFixed(3), text, cut: true } }
+}
 // Whether the layout-2 hero draws its block arrow (208:11472, desktop alone; user call, 2026-12-18: dropped where the copy reaches it). It stands
 // 589.59 frame px right of the copy's edge, beside the availability line's foot and the name's first line, so both have to end 20 short of
 // it. `k` is the name's fitted share of its 236 (`titleK`), `line` what the availability line prints after its disc (1.17em with its gap).
@@ -2700,6 +2798,11 @@ const OWN_BAR_K = 0.82
 const OWN_SLACK = 6
 // What a fallback face draws wider than Anton's or TT2020's own advance: an ideograph at a full em, and (TT2020 only) Cyrillic.
 const wideCount = (t) => [...String(t)].filter((ch) => PB_WIDE.test(ch)).length
+// The runs a line cannot break inside: words, and each Han, kana or Hangul character by itself, since those scripts wrap between any two (a Japanese review
+// has no spaces, so split at spaces alone it is one word and sets at 8 px on a phone).
+// (Matched, not split at a lookbehind: an older Safari cannot parse one, and this module loads on every page.)
+const PB_RUN = new RegExp(`${PB_WIDE.source}|(?:(?!${PB_WIDE.source})\\S)+`, 'gu')
+export const unbrokenRuns = (t) => String(t).match(PB_RUN) ?? []
 const cyrCount = (t) => String(t).match(/\p{Script=Cyrillic}/gu)?.length ?? 0
 const OWN_BAR = {
   Lattice: {
@@ -3042,10 +3145,13 @@ export const TITLE_SITES = {
 // 390) and the hero is 975.30 x 0.82 = 799.74 / 914.44 / 880 tall. The seed ("kai mercer" and its dot, 11 cells of 0.502
 // em) is one line at every width (the tablet's 5.52em of 5.73, the phone's 5.52em of 5.61: the dot counts, `ttEms`
 // callers add it to the last word). The photograph, the bar and the chips stand clear of it, so no `room` and no `bs`.
-// Layouts 2-4 are the placeholders: design 1 is its own (its card is taller than Headliner's), 2 and 3 copy Headliner's.
+// Layout 2 (BacklineHero2, plans/backline/layout-2.md section 1): one run at 128 / 104 / 59 frame px (104.96 at 1440 x 0.82) at lh 0.92 in the sheet's
+// copy column (578.5 x 0.82 = 474.37, 647.2, 288.08), in a hero of 900 x 0.82 / 1024 / 843.78. The first word stands on its own line at every width
+// (`il` 0, Paperback's rule: the frames type `kai` over `mercer.` even at 768, where both fit on one). Its stage is in cqw, so no `pageW`.
+// Layouts 3-4 are the placeholders and copy Headliner's.
 TITLE_SITES.Backline = [
   TS([165.31, 125, 61], 0.82, [1, 1, 1], [1100.5, 715.77, 342], [799.74, 914.44, 880]),
-  TS([67, 51, 36], 0.89, [1, 1, 1], [521, 332, 370], [773, 959, 725], [266, Infinity, Infinity]),
+  TS([104.96, 104, 59], 0.92, [0, 0, 0], [474.37, 647.2, 288.08], [738, 1024, 843.78]),
   ...TITLE_SITES.Headliner.slice(2),
 ]
 
@@ -3228,8 +3334,10 @@ export const setupHeaderCount = (themeName) => Math.min(SETUP_HEADERS, headerVar
 // its layout 1 is the cream three-column footer with the guest list, its layout 2 the navy statement (MidcenturyFooter2, section 12).
 // Headliner's is the third (plans/headliner/layout-2.md, call 3, user call, 2026-12-18), under the same names: both its footers are ink,
 // layout 1's with the link columns and the guest list, layout 2's the statement beside one column of links (section 12).
-const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0], Midcentury: [0, 1, 0, 0], Headliner: [0, 1, 0, 0] }
-const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'], Midcentury: ['Guest list', 'Statement'], Headliner: ['Guest list', 'Statement'] }
+// Backline's is the fourth (plans/backline/layout-2.md, call 3, user call, 2026-12-22), under the same names: layout 1's is olive with the
+// link columns and the guest list, layout 2's dark olive, the statement beside two columns of links (section 12).
+const FOOTER_DESIGNS = { Paperback: [0, 1, 0, 0], Midcentury: [0, 1, 0, 0], Headliner: [0, 1, 0, 0], Backline: [0, 1, 0, 0] }
+const FOOTER_LAYOUT_NAMES = { Paperback: ['Guest list', 'Statement'], Midcentury: ['Guest list', 'Statement'], Headliner: ['Guest list', 'Statement'], Backline: ['Guest list', 'Statement'] }
 
 // How many layout choices a category offers under a given theme.
 export const layoutCount = (catId, themeName) =>
@@ -3386,9 +3494,10 @@ export const TRACKS = [
 // TRACKS stand everywhere else, and `tracksSeed()` is the one expression sectionVm, the panel's resolver and limits.mjs all call.
 export const TRACKS_PAPERBACK = TRACKS.map((t, i) => (i === 3 ? ['Echo & the Floor', t[1], t[2]] : t))
 // Headliner's layout 2 sets two titles as its 1440 and 768 frames do (plans/headliner/layout-2.md, section 3; user call, 2026-12-19): `Late Lights
-// (Original Mix)` and `Slow Burn (Edit)`, at every width, though its 390 frame shortens both.
+// (Original Mix)` and `Slow Burn (Edit)`, at every width, though its 390 frame shortens both. Backline's layout-2 frames set the same two, and shorten them the
+// same way at 390 (plans/backline/layout-2.md, section 3), so it reads this list too.
 export const TRACKS_HEADLINER2 = TRACKS.map(([t, ...r], i) => [i === 0 ? 'Late Lights (Original Mix)' : i === 2 ? 'Slow Burn (Edit)' : t, ...r])
-export const tracksSeed = (themeName, d) => (themeName === 'Paperback' && d === 0 ? TRACKS_PAPERBACK : themeName === 'Headliner' && d === 1 ? TRACKS_HEADLINER2 : TRACKS)
+export const tracksSeed = (themeName, d) => (themeName === 'Paperback' && d === 0 ? TRACKS_PAPERBACK : (themeName === 'Headliner' || themeName === 'Backline') && d === 1 ? TRACKS_HEADLINER2 : TRACKS)
 
 // The audio behind the seeded tracks above, one per TRACKS row (a row the artist
 // edits can also carry an uploaded `file`, which plays instead). Unlike the
@@ -3427,7 +3536,7 @@ export const NOW_PLAYING_PAPERBACK2 = { at: '1:38', of: '4:55', pct: 33.68 }
 
 // The track the player rests on while the visitor has chosen nothing (`vm.mediaCue`, read by `Media`): the second on layout 1 of Backline,
 // Paperback, Headliner, Lattice and Midcentury, as their frames light row 02 (JP-180, JP-206, JP-245; Midcentury's section 3), and the third
-// on Paperback's layout 2, Midcentury's and Headliner's, whose bars name track 03 (section call 3 (1); section 3 of each plan), while the list is still the sample one — absent, or stored
+// on Paperback's layout 2, Midcentury's, Headliner's and Backline's, whose bars name track 03 (section call 3 (1); section 3 of each plan), while the list is still the sample one — absent, or stored
 // with at least one sample title still in its own row (user call, 2026-11-27). Not "absent" alone: the first rename or photo stores the
 // whole list, and the card would jump to track one under the artist's hands. A list with every title replaced rests on track one. One
 // expression, so `sectionVm` and the canvas's photo ledger (`drawnRows`, the fan's three covers) cannot drift.
@@ -3435,7 +3544,7 @@ export function mediaCueOf(c, themeName, d) {
   const sample = !Array.isArray(c?.tracks) || c.tracks.some((t, i) => t?.title === tracksSeed(themeName, d)[i]?.[0])
   if (!sample) return 0
   if (d === 0 && (themeName === 'Backline' || themeName === 'Paperback' || themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Midcentury')) return 1
-  return d === 1 && (themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner') ? 2 : 0
+  return d === 1 && (themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner' || themeName === 'Backline') ? 2 : 0
 }
 // A stored track's one release line, split where it ends in a running time (`Single · 5:42` → `Single`, `5:42`), so a list the artist
 // has edited prints as the seeded one does: Paperback's layout 2 alone (section call 3 (4)). A line with no trailing time is the release
@@ -3510,6 +3619,8 @@ export const VIDEO2_MIDCENTURY = { listHeading: 'Top music video', allCta: 'View
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, section 4; 208:11700): the same words, set in capitals by its tree's own CSS. Its row in
 // `COPY2` is also what gives it the five seeded videos and the `meta` and `length` columns (`video2Design`).
 export const VIDEO2_HEADLINER = { listHeading: 'Top music video', allCta: 'View all ›', followCta: 'Follow' }
+// …and Backline's (plans/backline/layout-2.md, section 4; 208:50909), the same words again; its tree lower-cases the heading by CSS.
+export const VIDEO2_BACKLINE = { listHeading: 'Top music video', allCta: 'View all ›', followCta: 'Follow' }
 
 // Whether a video section has a row that can play: a link that names a YouTube
 // video or playlist, which is what `embed` (a web origin) and `href` (the
@@ -3580,6 +3691,15 @@ export const HERO2_HEADLINER = {
   placeBody: 'Available across the UK · 120 mi standard travel radius.',
   cta1: BOOK_NOW_PAPERBACK,
 }
+// Backline's layout-2 header (plans/backline/layout-2.md, section 1; 208:50597 · 208:49538 · 208:57766): the same three lines, and the words of
+// the turned stamp beside the button (`openStamp`, a field of its own: user call, 2026-12-22), not drawn when emptied.
+export const HERO2_BACKLINE = {
+  availability: 'Available for bookings',
+  subtitle: 'Selector. House, soul, disco. Five years of reading rooms and keeping floors moving.',
+  openStamp: 'Dates open',
+  placeBody: 'Available across the UK · 120 mi standard travel radius.',
+  cta1: BOOK_NOW_PAPERBACK,
+}
 // JP-037 — layout 2's copy that was a literal in EncoreSection: the hero's
 // pill, and the bio card's credit line and the pill beside it. Each is the
 // frame's own text (964:64580, 964:64581 and Retro's 964:64638), the credit
@@ -3610,6 +3730,9 @@ export const REPERTOIRE2_MIDCENTURY = { heading: 'Repertoire' }
 // Headliner's layout-2 repertoire (plans/headliner/layout-2.md, section 5; 208:11798 · 208:19177 · 208:24131): the same one word. Its list
 // holds the same twelve (`songSeed`: its frames print the ten in the same order, over the same three tags).
 export const REPERTOIRE2_HEADLINER = { heading: 'Repertoire' }
+// Backline's layout-2 repertoire (plans/backline/layout-2.md, section 5; 208:51010 · 208:49915 · 208:58089): the same word with the full stop its
+// frames type, over the same twelve songs and three tags.
+export const REPERTOIRE2_BACKLINE = { heading: 'Repertoire.' }
 // …and its three cards (section call 2: a Paperback-only repeater, `kinds`), in the { title, sub } shape StepsField edits: the frame's three,
 // uncased. An absent key means these, an emptied array no cards (the `songs` rule); the numbers and the colours follow the order.
 export const KINDS_PAPERBACK = [
@@ -3626,6 +3749,12 @@ export const BIO2_MIDCENTURY = { eyebrow: 'Three kinds of night', heading: 'One 
 // Headliner's layout-2 bio (plans/headliner/layout-2.md, section 2; 208:11525 · 208:18908 · 208:23884): the same eyebrow, its own heading, and
 // the same three rows (KINDS_PAPERBACK) under `01` `02` `03`, which are markup by position.
 export const BIO2_HEADLINER = { eyebrow: 'Three kinds of night', heading: 'One DJ.' }
+// Backline's layout-2 bio (plans/backline/layout-2.md, section 2; 208:50679 · 208:49588 · 208:57809): the same eyebrow, its own heading (lower-cased by
+// CSS, as layout 1's), the same three rows (KINDS_PAPERBACK) on numbered tickets, and the words of its rating stamp, on layout 1's three stamp keys.
+// The eyebrow's `03 ········` is markup: the number of tickets drawn (user call, 2026-12-22).
+export const BIO2_BACKLINE = {
+  eyebrow: 'Three kinds of night', heading: 'One DJ, three rooms.', stampLead: 'Five stars', stampTail: 'Hosts agree', stampNote: '5/5',
+}
 // …and its layout-2 media (section 3; 208:22955 · 208:3494 / 3500 / 3553 · 208:6521 / 6526 / 6578): the frame's words on Paperback's keys,
 // in the frame's own case (`Top tracks`, `Popular`), seeded at design 1 alone through `copy2`. The bullets are markup and the counter's numbers are the tracks drawn. Caps (limits.mjs media --themes=9 --designs=1): eyebrow
 // 53, heading 22, chip 21, list label 36, list heading 13. The counter's two words are bounded by hand, 19 and 17: a pair holds its line and
@@ -3638,6 +3767,13 @@ export const MEDIA2_MIDCENTURY = {
 // six words, in a table of its own so the templates' seeds can part.
 export const MEDIA2_HEADLINER = {
   eyebrow: 'Top tracks', heading: 'Five worth your ear', listLabel: 'Popular', listHeading: 'Top tracks', countLabel: 'featured', totalLabel: 'max',
+}
+// Backline's layout-2 media (plans/backline/layout-2.md, section 3; 208:50751 · 208:49662 / 49668 / 49733 · 208:57856 / 57862 / 57926): the same six
+// words, both headings with the full stop its frames type (the tree tints it moss), and the words of the rating stamp beside the fan, on the bio's
+// three keys but the media's own (user call, 2026-12-22). The `№ — ` before two of them, the bullets and the counter's numbers are markup.
+export const MEDIA2_BACKLINE = {
+  eyebrow: 'Top tracks', heading: 'Five worth your ear.', listLabel: 'Popular', listHeading: 'Top tracks.', countLabel: 'featured', totalLabel: 'max',
+  stampLead: 'Five stars', stampTail: 'Hosts agree', stampNote: '5/5',
 }
 // Paperback's layout-1 words that the frames set as script and chips (QA round 1, session 3, JP-213 / 214 / 215 / 233 / 234; user call,
 // 2026-12-02: call 1 reopened). Each is seeded with the frame's own words, uncased, and not drawn when emptied. `BADGE_PAPERBACK` is the
@@ -3775,6 +3911,8 @@ export const GALLERY2_PAPERBACK = { kicker: 'MTV', heading: '“Mood Swing”', 
 export const GALLERY2_MIDCENTURY = { kicker: 'MTV', heading: '“Mood Swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
 // …and Headliner's (plans/headliner/layout-2.md, section 6; 208:11914 · 208:19294 · 208:24248), the same words again.
 export const GALLERY2_HEADLINER = { kicker: 'MTV', heading: '“Mood Swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
+// …and Backline's (plans/backline/layout-2.md, section 6; 208:51126 · 208:50032 · 208:58206): the same words, the heading lower-cased by the tree.
+export const GALLERY2_BACKLINE = { kicker: 'MTV', heading: '“Mood swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
 // Midcentury's layout-1 gallery (section 4, user call, 2026-12-13): the italic credit beside the back link is the frame's `Kai Mercer · gallery`,
 // one field (`railLabel`) composed off the artist's name the same way (sectionVm resolves a typed one ahead of it, fieldSeed mirrors both).
 export const galleryCreditMidcenturyOf = (name) => [String(name ?? '').trim(), 'gallery'].filter(Boolean).join(' · ')
@@ -3797,6 +3935,13 @@ export const PRICING2_MIDCENTURY = { eyebrow: 'Pricing', heading: 'Personalised 
 // …and Headliner's (plans/headliner/layout-2.md, section 7; 208:11950 · 208:19331 · 208:24267), the same words again. The card's `02` is markup:
 // the shown package's place in the list.
 export const PRICING2_HEADLINER = { eyebrow: 'Pricing', heading: 'Personalised plans & pricing', cta: 'Enquire about this set', perks: 'Per event, Custom brief', badgeRing: 'Most booked' }
+// …and Backline's (plans/backline/layout-2.md, section 7; 208:51171 · 208:50078 · 208:58226): the heading with the full stop the frame types, the words before
+// the card's number (`Rate card 02`; the number is markup, the shown package's place in the list) and its stamp's three texts, pricing's own copies (user call,
+// 2026-12-22). It draws no tag, so no `badgeRing`.
+export const PRICING2_BACKLINE = {
+  eyebrow: 'Pricing', heading: 'Personalised plans & pricing.', cta: 'Enquire about this set', perks: 'Per event, Custom brief', rateLabel: 'Rate card',
+  stampLead: 'Five stars', stampTail: 'Hosts agree', stampNote: '5/5',
+}
 // Paperback's layout-2 calendar (plans/paperback/layout-2.md, section 8; 208:64231): the frame's heading, seeded at design 1 alone in
 // sectionVm and fieldSeed, and its three tabs' words (section call 8 (1): the fields' own `d`). The line over them, `Book Kai®`, is the
 // artist's first name (section call 8 (2)): `cal2KickerOf`, formHeading3's way, so a renamed artist reads `Book Jane®` until it is typed.
@@ -3806,6 +3951,8 @@ export const CAL2_PAPERBACK = { heading: 'Find a date that works for your event'
 export const CAL2_MIDCENTURY = { heading: 'Find a date that works for your event', tabDates: 'Available dates', tabPackages: 'Packages', tabEnquire: 'Enquire' }
 // …and Headliner's (plans/headliner/layout-2.md, section 8; 208:12027 · 208:19405 · 208:24338), the same words again.
 export const CAL2_HEADLINER = { heading: 'Find a date that works for your event', tabDates: 'Available dates', tabPackages: 'Packages', tabEnquire: 'Enquire' }
+// …and Backline's (plans/backline/layout-2.md, section 8; 208:51272 · 208:50178 · 208:58323), set in lower case by the tree.
+export const CAL2_BACKLINE = { heading: 'Find a date that works for your event', tabDates: 'Available dates', tabPackages: 'Packages', tabEnquire: 'Enquire' }
 // The line over the heading is the one layout-2 word that is a function of the artist's name, so it is no row of these tables (a function there
 // would reach `eyebrow2Of` and fieldSeed as if it were words): sectionVm and fieldSeed call this wherever the template has a `COPY2.calendar` row.
 export const cal2KickerOf = (name) => `Book ${String(name ?? '').trim().split(/\s+/)[0]}®`
@@ -3884,6 +4031,12 @@ export const MAP2_HEADLINER = {
   kicker: 'Travel radius', heading: 'Venue distance', chipLabel: 'Confirmed', listLabel: 'Other upcoming',
   venueCta: 'Venue link', routeCta: 'Get directions',
 }
+// …and Backline's (plans/backline/layout-2.md, section 9; 208:51356 · 208:50264 · 208:58381), the same words again: its heads lower-case and its labels in
+// capitals by the tree.
+export const MAP2_BACKLINE = {
+  kicker: 'Travel radius', heading: 'Venue distance', chipLabel: 'Confirmed', listLabel: 'Other upcoming',
+  venueCta: 'Venue link', routeCta: 'Get directions',
+}
 // Paperback's layout-2 form (plans/paperback/layout-2.md, section 10): the frame's words where they are not the shared seeds (the price,
 // its unit, the bookings line and the promises are). `eyebrow` is the script over the heading, a field of its own; the heading has no
 // typed break and no full stop, and the button is in the frame's case. The seal's words are `ringText`'s own default, the testimonials'
@@ -3895,6 +4048,12 @@ export const FORM2_PAPERBACK = { eyebrow: 'book the act', heading: "Let's make y
 export const FORM2_MIDCENTURY = { eyebrow: 'Book the act', heading: "Let's make your night unforgettable", cta: 'Check availability' }
 // …and Headliner's (plans/headliner/layout-2.md, section 10; 208:12239 · 208:19617 · 208:24521), the same words again, set in capitals by the tree.
 export const FORM2_HEADLINER = { eyebrow: 'Book the act', heading: "Let's make your night unforgettable", cta: 'Check availability' }
+// …and Backline's (plans/backline/layout-2.md, section 10; 208:51497 · 208:50406 · 208:58522): the same words with the heading's full stop, which the
+// tree draws in moss, its heading lower-case and its labels in capitals by the tree, and a stamp of its own (`vm.stamp`; user call, 2026-12-22).
+export const FORM2_BACKLINE = {
+  eyebrow: 'Book the act', heading: "Let's make your night unforgettable.", cta: 'Check availability',
+  stampLead: 'Five stars', stampTail: 'Hosts agree', stampNote: '5/5',
+}
 // Paperback's layout 2 (plans/paperback/layout-2.md, section call 11): the frame's three tiles, `IK`, `S&T` and `P&S`, the card on the
 // second. Imran K. is the shared row's words, Sarah & Tom the frame's review (208:64598), and the third couple ours, since the frame
 // prints only their initials; each in the frame's curly marks. `when` has no seat on this card (ledgered).
@@ -3919,6 +4078,12 @@ export const TESTI2_MIDCENTURY = { eyebrow: 'What clients say', heading: 'Honest
 // capitals by the tree, and Paperback's three reviews, the frame's `IK`, `S&T` (lit) and `P&S`. Its card has no seat for `when` (user call,
 // 2026-12-21), so the reviews are Paperback's rows as they stand.
 export const TESTI2_HEADLINER = { eyebrow: 'What clients say', heading: 'Honest feedback from people who booked', cta: 'Book now', reviews: QUOTES2_PAPERBACK }
+// …and Backline's (plans/backline/layout-2.md, section 11; 208:51607 · 208:50479 · 208:58595): the same words with the heading's full stop, which the tree
+// draws in moss, and Midcentury's reviews, since the frame's `re: Summer wedding` is the review's `when` after a word of the markup's. The stamp's score is
+// layout 1's (`rating`); its two phrases are `ringLead` and `ringTail`, whose defaults are the frame's.
+export const TESTI2_BACKLINE = {
+  eyebrow: 'What clients say', heading: 'Honest feedback from people who booked.', cta: 'Book now', rating: '5', reviews: QUOTES2_MIDCENTURY,
+}
 // Paperback's layout-2 footer, *Statement* (footer design 1; plans/paperback/layout-2.md, section 12): the statement as the frame types it,
 // with no break (its measure breaks it) and a full stop, and the pill in the frame's case. Its credit is the shared `FOOTER_CREDIT`, as the
 // frame types it (section call 12), and its seal's words are `ringText`'s own default, `BADGE_PAPERBACK`: a key only this row carries, so it
@@ -3932,23 +4097,29 @@ export const FOOTER2_MIDCENTURY = { statement: "Let's make your night unforgetta
 // is the shared `FOOTER_CREDIT` (the frame's), and its links its layout 1's eight (`FOOTER_LINKS_HEADLINER`, `Shows` for the frame's `Shows/coverage`),
 // so the row carries no `linkRows`.
 export const FOOTER2_HEADLINER = { statement: "Let's make your night unforgettable.", cta: 'Book now' }
+// …and Backline's (plans/backline/layout-2.md, section 12; 208:51680 · 208:50525 · 208:58639): the same two, the statement in lower case by the tree, its
+// links layout 1's eight (`FOOTER_LINKS_BACKLINE`, `Shows` for the frame's `Shows/coverage`; user call, 2026-12-22), and the ring stamp by the name: three
+// texts of the footer's own (user call), as the bio's, the media's, pricing's and the form's are.
+export const FOOTER2_BACKLINE = {
+  statement: "Let's make your night unforgettable.", cta: 'Book now', stampLead: 'Manchester', stampTail: 'DJ · Selector', stampNote: 'est. 21',
+}
 // A template's own words at its layout 2, one table a category by template, for the templates whose layout 2 is an own tree
 // (plans/headliner/layout-2.md, *Settled in session 0*, the seed gates). `copy2` is the one gate: sectionVm takes its seeds from it and
 // fieldSeed its `copy2(…)[f.k]`, so a template joins a category by adding its row here. A category joins in the session that converts
 // it: the header (section 1), the bio (section 2), the media (section 3), the video (section 4), the repertoire (section 5), the gallery (section 6), the pricing (section 7), the calendar (section 8), the map (section 9), the form (section 10), the testimonials (section 11) and the footer (section 12), every category. It stands below every `<CAT>2_<TEMPLATE>` table, which it reads as it loads.
 const COPY2 = {
-  header: { Paperback: HERO2_PAPERBACK, Midcentury: HERO2_MIDCENTURY, Headliner: HERO2_HEADLINER },
-  bio: { Paperback: BIO2_PAPERBACK, Midcentury: BIO2_MIDCENTURY, Headliner: BIO2_HEADLINER },
-  media: { Paperback: MEDIA2_PAPERBACK, Midcentury: MEDIA2_MIDCENTURY, Headliner: MEDIA2_HEADLINER },
-  video: { Paperback: VIDEO2_PAPERBACK, Midcentury: VIDEO2_MIDCENTURY, Headliner: VIDEO2_HEADLINER },
-  repertoire: { Paperback: REP2_PAPERBACK, Midcentury: REPERTOIRE2_MIDCENTURY, Headliner: REPERTOIRE2_HEADLINER },
-  gallery: { Paperback: GALLERY2_PAPERBACK, Midcentury: GALLERY2_MIDCENTURY, Headliner: GALLERY2_HEADLINER },
-  pricing: { Paperback: PRICING2_PAPERBACK, Midcentury: PRICING2_MIDCENTURY, Headliner: PRICING2_HEADLINER },
-  calendar: { Paperback: CAL2_PAPERBACK, Midcentury: CAL2_MIDCENTURY, Headliner: CAL2_HEADLINER },
-  map: { Paperback: MAP2_PAPERBACK, Midcentury: MAP2_MIDCENTURY, Headliner: MAP2_HEADLINER },
-  form: { Paperback: FORM2_PAPERBACK, Midcentury: FORM2_MIDCENTURY, Headliner: FORM2_HEADLINER },
-  testimonials: { Paperback: TESTI2_PAPERBACK, Midcentury: TESTI2_MIDCENTURY, Headliner: TESTI2_HEADLINER },
-  footer: { Paperback: FOOTER2_PAPERBACK, Midcentury: FOOTER2_MIDCENTURY, Headliner: FOOTER2_HEADLINER },
+  header: { Paperback: HERO2_PAPERBACK, Midcentury: HERO2_MIDCENTURY, Headliner: HERO2_HEADLINER, Backline: HERO2_BACKLINE },
+  bio: { Paperback: BIO2_PAPERBACK, Midcentury: BIO2_MIDCENTURY, Headliner: BIO2_HEADLINER, Backline: BIO2_BACKLINE },
+  media: { Paperback: MEDIA2_PAPERBACK, Midcentury: MEDIA2_MIDCENTURY, Headliner: MEDIA2_HEADLINER, Backline: MEDIA2_BACKLINE },
+  video: { Paperback: VIDEO2_PAPERBACK, Midcentury: VIDEO2_MIDCENTURY, Headliner: VIDEO2_HEADLINER, Backline: VIDEO2_BACKLINE },
+  repertoire: { Paperback: REP2_PAPERBACK, Midcentury: REPERTOIRE2_MIDCENTURY, Headliner: REPERTOIRE2_HEADLINER, Backline: REPERTOIRE2_BACKLINE },
+  gallery: { Paperback: GALLERY2_PAPERBACK, Midcentury: GALLERY2_MIDCENTURY, Headliner: GALLERY2_HEADLINER, Backline: GALLERY2_BACKLINE },
+  pricing: { Paperback: PRICING2_PAPERBACK, Midcentury: PRICING2_MIDCENTURY, Headliner: PRICING2_HEADLINER, Backline: PRICING2_BACKLINE },
+  calendar: { Paperback: CAL2_PAPERBACK, Midcentury: CAL2_MIDCENTURY, Headliner: CAL2_HEADLINER, Backline: CAL2_BACKLINE },
+  map: { Paperback: MAP2_PAPERBACK, Midcentury: MAP2_MIDCENTURY, Headliner: MAP2_HEADLINER, Backline: MAP2_BACKLINE },
+  form: { Paperback: FORM2_PAPERBACK, Midcentury: FORM2_MIDCENTURY, Headliner: FORM2_HEADLINER, Backline: FORM2_BACKLINE },
+  testimonials: { Paperback: TESTI2_PAPERBACK, Midcentury: TESTI2_MIDCENTURY, Headliner: TESTI2_HEADLINER, Backline: TESTI2_BACKLINE },
+  footer: { Paperback: FOOTER2_PAPERBACK, Midcentury: FOOTER2_MIDCENTURY, Headliner: FOOTER2_HEADLINER, Backline: FOOTER2_BACKLINE },
 }
 // The table at design 1, undefined at every other design, template and category.
 export const copy2 = (cat, themeName, design) => (design === 1 ? COPY2[cat]?.[themeName] : undefined)
@@ -3960,11 +4131,11 @@ const eyebrow2Of = (cat, themeName) => {
 }
 export const eyebrowOf = (cat, themeName, design) => (design === 0 ? EYEBROWS[themeName]?.[cat] : design === 1 ? eyebrow2Of(cat, themeName) : undefined)
 // Whether a page section takes a number: one of the table's, on design 0, its words not emptied (an absent key is the seed; a
-// row with no `k` always takes one).
+// row with no `k` always takes one). An unnumbered row (Headliner's, every layout 2's) takes none, so a layout-2 section on a layout-1 page is not counted.
 const drawsEyebrow = (sec, themeName) => {
   const e = eyebrowOf(sec.cat, themeName, designOf(sec.cat, sec.arch, themeName))
   const v = e && sec.c?.[e.k]
-  return !!e && (v === undefined || String(v).trim() !== '')
+  return !!e?.no && (v === undefined || String(v).trim() !== '')
 }
 // The number the section at index `at` prints, by page order: one more than the sections above it that draw an eyebrow. It does
 // not ask whether that section draws one itself, so the layout picker can number a layout the section is not on yet.
@@ -4604,8 +4775,6 @@ export const FOOTER_TARGETS = [
   { v: 'link', l: 'Web address' },
 ]
 
-// The Book button's hint where it stands only in the guest list's place.
-const FOOTER_CTA_FALLBACK_HINT = 'Shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.'
 // Not a field: it is the platform's byline, not the artist's.
 export const FOOTER_CREDIT = 'A JustPay Product'
 // Paperback's footer sets the credit as its frame does, `A JustPay product` (JP-228, QA round 1). The constant above is the platform's and
@@ -5167,8 +5336,8 @@ export const FIELDS = {
       hint: 'Fills the header behind the type.' },
     // Every layout reads it but Paperback's layout 2, whose frame draws no portrait (section 1; a template the object does not name reads
     // it). Backline's layout 1 draws it as the polaroid over the name (JP-176, 2026-11-27).
-    // Nor does Midcentury's layout 2 (its section 1: the arch is the one photograph), nor Headliner's (its section 1).
-    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1], in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3] },
+    // Nor does Midcentury's layout 2 (its section 1: the arch is the one photograph), nor Headliner's (its section 1), nor Backline's (its section 1).
+    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1], in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3] },
       hint: 'The portrait card and the small round avatar.' },
     // Kicker and Location are the artist's role and home town, so they also
     // reach the bio, the booking calendar, the enquiry form and the events map
@@ -5266,9 +5435,10 @@ export const FIELDS = {
     // --extra-lines=availability,location,faceTitle,heroCta`, 2026-12-18; 390 binds each): availability 41, Location 34 and `faceTitle` 39 are
     // two lines at 390; `heroCta` 53 is one (two hold 104). The subtitle's 160, `faceBody`'s and `placeBody`'s 150 are block fields the probe leaves
     // open: Midcentury's numbers, a judgement call.
-    { k: 'availability', l: 'Availability pill', d: HERO2_PAPERBACK.availability, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
-      chars: { Paperback: 55, Midcentury: 54, Headliner: 41 },
+    { k: 'availability', l: 'Availability pill', d: HERO2_PAPERBACK.availability, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
+      chars: { Paperback: 55, Midcentury: 54, Headliner: 41, Backline: 48 },
       hint: { '*': 'The small pill over your name. Left empty, it is not drawn.', Midcentury: 'The small line over your name. Left empty, it is not drawn.',
+        Backline: 'The small line over your name. Left empty, it is not drawn.',
         Headliner: 'The small line over your name, with your Location after it. Left empty, the line prints your Location alone.' } },
     // Header-nav ticket (2026-11-11): layout 2 no longer prints the description
     // under the name, so only Retro's layout 5 reads it, and Headliner's layout 1 as
@@ -5276,15 +5446,16 @@ export const FIELDS = {
     // and Paperback's layout 2 under the name on its card (section 1; seeded with the frame's line, `defSeed`).
     { k: 'subtitle',  l: 'Subtitle',         type: 'area', def: 'heroSub',
       // …and Midcentury's layout 2 under the name (its section 1, the same line).
-      in: { Retro: [4], Headliner: [0, 1], Paperback: [1], Midcentury: [1], '*': [] },
+      in: { Retro: [4], Headliner: [0, 1], Paperback: [1], Midcentury: [1], Backline: [1], '*': [] },
       // Paperback's 95 is where the 768 name card grows past its row (364 / 95 / 97 at 1440 / 768 / 390; a block field, so limits.mjs
       // skips its line test and the cap is the frame's height held, measured by the root's height under prose).
       // Midcentury's 160 is a judgement call: its copy column is centred on a row far taller than the seed's copy, so the frame's
       // height holds past 300 characters at every width (measured by the root's height under prose); 160 is about four lines at 1440
       // and eight at 390, which still reads as a line under the name and clears the desktop dot grid.
-      chars: { Retro: [null, null, null, null, 104], Headliner: [139, 160], Paperback: [null, 95], Midcentury: [null, 160] },
+      chars: { Retro: [null, null, null, null, 104], Headliner: [139, 160], Paperback: [null, 95], Midcentury: [null, 160], Backline: [null, 160] },
       hint: { Headliner: 'The small line under layout 1’s tagline, on desktop only, and under your name in layout 2. Left empty, it is not drawn.',
-        Paperback: 'The line under your name. Left empty, it is not drawn.', Midcentury: 'The line under your name. Left empty, it is not drawn.' } },
+        Paperback: 'The line under your name. Left empty, it is not drawn.', Midcentury: 'The line under your name. Left empty, it is not drawn.',
+        Backline: 'The line under your name. Left empty, it is not drawn.' } },
     { k: 'location',  l: 'Location',         d: 'Manchester, UK', shared: true,
       // Header-nav ticket (2026-11-11): no header layout but Retro's 6 prints it
       // any more (layouts 1–4 lost the line, layout 2 its place card and rail).
@@ -5292,14 +5463,14 @@ export const FIELDS = {
       // Paperback's in the dark pill beside it (JP-232).
       // Paperback's layout 2 titles its cyan card with it (section 1).
       // Midcentury's layout 2 titles its pale-blue card with it (its section 1).
-      in: { Retro: [5], Lattice: [0], Paperback: [0, 1], Headliner: [0, 1], Backline: [0], Midcentury: [0, 1], '*': [] },
+      in: { Retro: [5], Lattice: [0], Paperback: [0, 1], Headliner: [0, 1], Backline: [0, 1], Midcentury: [0, 1], '*': [] },
       // Paperback's layout-2 30 is two lines on the card at 1440 and 768 and three at 390, where the seed already wraps (`limits.mjs header
       // --themes=6 --designs=1 --extra-lines=location`: 35 / 47 / 30); one line would hold 19, the seed's own card title length.
-      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Paperback: [53, 30], Headliner: [35, 34], Backline: [31], Midcentury: [55, 24] },
+      chars: { Retro: [null, null, null, null, null, 42], Lattice: [37], Paperback: [53, 30], Headliner: [35, 34], Backline: [31, 34], Midcentury: [55, 24] },
       // Midcentury's layout-2 24 is three lines on the 390 card, where the seed takes two (`limits.mjs header --themes=9 --designs=1
       // --extra-lines=location`: 41 / 39 / 24; the frame's own line count holds 22 / 20 / 18). The card's copy is bottom-anchored
       // in a card far taller than it, so the extra line lifts the title and moves nothing else.
-      hint: { '*': 'Where you are based.', Headliner: 'Where you are based. Layout 2’s header prints it over your name and again at its foot.', Midcentury: 'Where you are based. Layout 2’s header titles its blue card with it.', Backline: 'Where you are based. The calendar’s ticket prints the part before the first comma.',
+      hint: { '*': 'Where you are based.', Headliner: 'Where you are based. Layout 2’s header prints it over your name and again at its foot.', Midcentury: 'Where you are based. Layout 2’s header titles its blue card with it.', Backline: 'Where you are based. Layout 2’s header titles its second note with it; the calendar’s ticket prints the part before the first comma.',
         Lattice: 'Where you are based. Layout 1’s bio foot prints the part before the first comma.',
         Paperback: 'Where you are based. Layout 2’s header titles its blue card with it; layout 1’s bio prints the part before the first comma.' } },
     { k: 'cta1',      l: 'Main button',   d: 'Book Now', chars: { Editorial: [16, 16, 10, 16], '*': 16 } },
@@ -5310,8 +5481,11 @@ export const FIELDS = {
       // Paperback's 42 is its own tree's (section 1): the pink pill holds one line at 390 (60 / 100 / 42), where the placeholder's was 25.
       // Midcentury's 39 is two lines in the 390 button, where one holds the seed's 20 exactly (`--extra-lines=heroCta`: 82 / 87 / 39;
       // one line 42 / 47 / 20). The button wraps instead of leaving its column.
-      chars: { Retro: [null, 34], Lime: [null, 35], Grunge: [null, 40], Editorial: [null, 21], Pop: [null, 25], Lattice: [null, 25], Paperback: [null, 42], Midcentury: [null, 39], Headliner: [null, 53] },
+      chars: { Retro: [null, 34], Lime: [null, 35], Grunge: [null, 40], Editorial: [null, 21], Pop: [null, 25], Lattice: [null, 25], Paperback: [null, 42], Midcentury: [null, 39], Headliner: [null, 53], Backline: [null, 40] },
       hint: 'The button under your name. Left empty, it is not drawn.' },
+    // Backline's layout-2 stamp beside that button (section 1 of plans/backline/layout-2.md, 208:50661): a key of its own, user call, 2026-12-22.
+    { k: 'openStamp', l: 'Stamp beside the button', d: HERO2_BACKLINE.openStamp, in: { Backline: [1], '*': [] }, chars: 24,
+      hint: 'The turned stamp beside the button under your name. Left empty, it is not drawn.' },
     // The rest of layout 2's copy (JP-059, reversing Lime's fit, which kept
     // them literals): the pill over the name and the two cards under the
     // photograph, the place card titled by Location. Each is seeded with the
@@ -5326,23 +5500,25 @@ export const FIELDS = {
     { k: 'faceTitle', l: 'Portrait caption title',  d: FACE_TITLE,
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1] },
       // Midcentury's 24 is the Location's measure, the same title on the other card (`--extra-lines=faceTitle`: 41 / 39 / 24).
-      chars: { Retro: [null, 19], Lime: [null, 20], Grunge: [null, 23], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 19], Paperback: [null, 19], Headliner: [null, 39], Midcentury: [null, 24] },
-      hint: { '*': 'The card beside your portrait, under the photograph. Left empty, it is not drawn.', Headliner: 'The first title at the header’s foot. Left empty, it is not drawn.' } },
+      chars: { Retro: [null, 19], Lime: [null, 20], Grunge: [null, 23], Editorial: [null, 19], Pop: [null, 20], Lattice: [null, 19], Paperback: [null, 19], Headliner: [null, 39], Midcentury: [null, 24], Backline: [null, 34] },
+      hint: { '*': 'The card beside your portrait, under the photograph. Left empty, it is not drawn.', Headliner: 'The first title at the header’s foot. Left empty, it is not drawn.',
+        Backline: 'The title of the first note under the photograph. Left empty, it is not drawn.' } },
     { k: 'faceBody',  l: 'Portrait caption text',   type: 'area', d: FACE_BODY,
       // Paperback's 108 is where its 390 face card grows past its row (347 / 292 / 108; a block field, measured as the subtitle).
       in: { Retro: [1], Lime: [1], Grunge: [1], Editorial: [1], Pop: [1], Lattice: [1], Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1] },
       // Midcentury's 150 (and its `placeBody`'s) is under where the 390 card grows past its row with a two-line title (195 with the
       // seed's; open at 1440 and 768; block fields, measured as the subtitle).
-      chars: { Paperback: [null, 108], Midcentury: [null, 150], Headliner: [null, 150], '*': [null, 180] },
+      chars: { Paperback: [null, 108], Midcentury: [null, 150], Headliner: [null, 150], Backline: [null, 150], '*': [null, 180] },
       hint: 'The line under the portrait caption title. The bio’s Performing since is a separate field, '
           + 'so change both if you name a year here. Left empty, it is not drawn.' },
     // Paperback's layout-2 place card (section 1, 208:63618): the line under Location. The header-nav ticket deleted it (2026-11-11);
     // it returns for Paperback's alone (call 2 A). Its `120 mi` is the artist's copy: it does not follow the events map's radius.
     // 153 is where its 390 card grows past its row (364 / 364 / 153; limits.mjs's own tests hold to 277 at 390).
     // Midcentury's layout 2 prints the same line on its pale-blue card (its section 1, 208:22922), capped as its `faceBody`.
-    { k: 'placeBody', l: 'Place card text', type: 'area', d: HERO2_PAPERBACK.placeBody, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
-      chars: { Paperback: 153, Midcentury: 150, Headliner: 150 },
+    { k: 'placeBody', l: 'Place card text', type: 'area', d: HERO2_PAPERBACK.placeBody, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
+      chars: { Paperback: 153, Midcentury: 150, Headliner: 150, Backline: 150 },
       hint: { '*': 'The line under your location on the blue card. It does not follow the events map, so change both if you name a distance. Left empty, it is not drawn.',
+        Backline: 'The line under your location in the second note. It does not follow the events map, so change both if you name a distance. Left empty, it is not drawn.',
         Headliner: 'The line under your location at the header’s foot. It does not follow the events map, so change both if you name a distance. Left empty, it is not drawn.' } },
     // Named `cta2` on the bio's own content too, which FIELDS.bio.cta2 edits
     // (JP-082): bio layout 4's Listen prints that, not this (JP-059's census).
@@ -5350,8 +5526,8 @@ export const FIELDS = {
     // Every template draws it beside Book Now in the desktop bar of layouts 2 and 3, and Retro in layout 5 at every width.
     // Emptied, the bar draws no link.
     { k: 'cta2',      l: 'Secondary button', d: 'Listen',
-      // Paperback's layout-2 bar draws no Listen (section 1), nor does Midcentury's (its section 1), nor Headliner's (its section 1).
-      in: { Retro: [1, 2, 4], Paperback: [2], Midcentury: [2], Headliner: [2], '*': [1, 2] }, chars: 14,
+      // Paperback's layout-2 bar draws no Listen (section 1), nor does Midcentury's (its section 1), nor Headliner's (its section 1), nor Backline's (its section 1).
+      in: { Retro: [1, 2, 4], Paperback: [2], Midcentury: [2], Headliner: [2], Backline: [2], '*': [1, 2] }, chars: 14,
       hint: {
         Retro: 'The link to your music: beside Book Now on a desktop at layouts 2 and 3, and in the top bar of layout 5.',
         '*': 'The link to your music beside Book Now in the top bar, on a desktop. Left empty, it is not drawn.',
@@ -5471,10 +5647,14 @@ export const FIELDS = {
     // Headliner's layout 2 (section 2 of plans/headliner/layout-2.md) draws it too, in orange over the heading, with no dash (BIO2_HEADLINER).
     // 49 (limits.mjs bio --themes=7 --designs=1, 2026-12-19; 1440 50, 768 49, 390 52): past it the probe reads an overlap with the heading's
     // text box, whose Anton line box stands over its ink; the ink itself is clear, so the cap is a safe one, not the widest.
-    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0], Headliner: [0, 1], Lattice: [0], Paperback: [0], Midcentury: [0, 1], '*': [] },
-      chars: { Backline: [19], Headliner: [28, 49], Lattice: [39], Paperback: [14], Midcentury: [18, 55] },
+    // Backline's layout 2 (section 2 of plans/backline/layout-2.md) draws it too, `03 ········ Three kinds of night` in mustard over the heading, the
+    // number counting the tickets (BIO2_BACKLINE). 56 (limits.mjs bio --themes=8 --designs=1, 2026-12-22): one line at 390 (1440 104, 768 115).
+    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0], Paperback: [0], Midcentury: [0, 1], '*': [] },
+      chars: { Backline: [19, 56], Headliner: [28, 49], Lattice: [39], Paperback: [14], Midcentury: [18, 55] },
       hint: { '*': 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
           + 'section’s place on the page. Left empty, neither is drawn.',
+        Backline: 'The words beside the number (on layout 1, your initials and “bio” until you type your own). The number is the section’s '
+          + 'place on the page on layout 1, and how many tickets are under the heading on layout 2. Left empty, neither is drawn.',
         Headliner: 'The small words after the orange dash on layout 1 (your initials and “bio” until you type your own), and the orange '
           + 'words over the heading on layout 2. Left empty, they are not drawn, nor is the dash.',
         Lattice: 'The small words over the heading (your initials and “bio” until you type your own). On desktop and tablet the '
@@ -5487,7 +5667,7 @@ export const FIELDS = {
     // the seed's size, the name's floor; 768 and 390 bind there (notes/bio.md).
     // Paperback's layout 2 prints it too, over the three cards (section 2): seeded `One DJ, three kinds of night.` there (BIO2_PAPERBACK, `copy2`).
     // Midcentury's layout 2 prints it too, over the three cells (section 2): seeded `One DJ. Three rooms.` there (BIO2_MIDCENTURY).
-    { k: 'heading',   l: 'Heading', d: 'Reads the room.', in: { Paperback: [0, 1, 2, 3], Headliner: [0, 1, 2, 3], Midcentury: [0, 1, 2, 3], '*': [0, 2, 3] },
+    { k: 'heading',   l: 'Heading', d: 'Reads the room.', in: { Paperback: [0, 1, 2, 3], Headliner: [0, 1, 2, 3], Backline: [0, 1, 2, 3], Midcentury: [0, 1, 2, 3], '*': [0, 2, 3] },
       chars: { Retro: [20, null, 19, 23], Lime: [19, null, 18, 21], Grunge: [21, null, 20, 18],
         Editorial: [15, null, 15, 17], Pop: [17, null, 17, 19],
         // Lattice layout 1 measured 2026-11-19 (scripts/limits.mjs bio --themes=5 --designs=0); 3 and 4 are Pop's until their passes.
@@ -5503,7 +5683,9 @@ export const FIELDS = {
         Headliner: [17, 23, 20, 18],
         // Backline layout 1 measured 2026-11-24 (limits.mjs bio --themes=8 --designs=0: 17 at all three widths, where an eighteenth character
         // sets a third line in the turned statement's 4.6em measure); 3 and 4 are Pop's, written out, until their passes.
-        Backline: [17, null, 17, 19],
+        // Layout 2 (section 2 of plans/backline/layout-2.md; limits.mjs bio --themes=8 --designs=1 --upright --extra-lines=heading,kinds.sub): 46, one
+        // line past the frame's at every width, so three at 390 and two above (user call, 2026-12-22; 1440 54, 768 60).
+        Backline: [17, 46, 17, 19],
         // Midcentury layout 1 measured in section 2 (limits.mjs bio --themes=9 --designs=0, 2026-12-12): 21 at 1440 and 390, 14 at 768,
         // where a wide seven-letter word reaches the 75 % floor in the 183 column; held at the seed's own 15 (the probe's floor, as
         // Paperback's). 3 and 4 keep Headliner's, which they read until now.
@@ -5515,11 +5697,11 @@ export const FIELDS = {
     // copy and cased as a label; emptied, it is not drawn.
     // Paperback's layout 2 draws none of the placeholder's card (section 2, section call: the frame prints no prose, pill or foot row).
     // Nor does Midcentury's layout 2 (section 2: a photograph, a head and three cells): its `tag`, `para1`, `credit` and `cta` rows are off there.
-    { k: 'tag',       l: 'Highlight tag', d: BIO_TAG, in: { Paperback: [], Headliner: [], Midcentury: [], '*': [1] }, chars: [null, 18],
+    { k: 'tag',       l: 'Highlight tag', d: BIO_TAG, in: { Paperback: [], Headliner: [], Backline: [], Midcentury: [], '*': [1] }, chars: [null, 18],
       hint: 'The small pill over the first paragraph. Left empty, it is not drawn.' },
     // Read at every layout but Paperback's layout 2, whose bio is a heading, three cards and a pill (section 2). An `in` object that does not
     // name a template reads the field, so every other template still reads it at all four.
-    { k: 'para1',     l: 'Paragraph 1', type: 'area', def: 'bioP1', in: { Paperback: [0, 2, 3], Headliner: [0, 2, 3], Midcentury: [0, 2, 3] }, chars: 390,
+    { k: 'para1',     l: 'Paragraph 1', type: 'area', def: 'bioP1', in: { Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Midcentury: [0, 2, 3] }, chars: 390,
       hint: { Paperback: 'Not drawn on layout 2, where the bio is a heading, three cards and a button. It stays saved for the other layouts.' } },
     // Headliner's layout 1 prints it too, as the paragraph under `About` (the lead above the rule is `para1`).
     { k: 'para2',     l: 'Paragraph 2', type: 'area', def: 'bioP2', in: { Headliner: [0, 2, 3], Backline: [0, 2, 3], '*': [2, 3] },
@@ -5527,16 +5709,16 @@ export const FIELDS = {
     // Layout 2's foot row (JP-037): the frame's two-tone line, whose first
     // three words take the accent (`vm.bioCredit`), and the pill beside it.
     // Each drops when emptied, and the row with both.
-    { k: 'credit',    l: 'Footer line', d: BIO_CREDIT, in: { Paperback: [], Headliner: [], Midcentury: [], '*': [1] }, chars: { Paperback: [null, null], Headliner: [null, null], Midcentury: [null, null], '*': [null, 43] },
+    { k: 'credit',    l: 'Footer line', d: BIO_CREDIT, in: { Paperback: [], Headliner: [], Backline: [], Midcentury: [], '*': [1] }, chars: { Paperback: [null, null], Headliner: [null, null], Backline: [null, null], Midcentury: [null, null], '*': [null, 43] },
       hint: 'The line at the foot of the card. Its first three words take the accent colour.' },
     // Paperback's layout 1 draws it too: the black `Full bio` pill under the About copy (seeded by
     // sectionVm and `fieldSeed`, as the calendar's Lattice `Continue`).
     // Paperback's layout-2 `See pricing` (section 2) is 22, the pill rule (max(2 x 11, 11 + 8); measured 52 at 390).
-    { k: 'cta',       l: 'Button', d: BIO_CTA, in: { Paperback: [0, 1], Headliner: [], Backline: [0, 1], Midcentury: [], '*': [1] }, chars: { Paperback: [16, 22], Backline: [16, 16], '*': [null, 16] },
+    { k: 'cta',       l: 'Button', d: BIO_CTA, in: { Paperback: [0, 1], Headliner: [], Backline: [0], Midcentury: [], '*': [1] }, chars: { Paperback: [16, 22], Backline: [16, null], '*': [null, 16] },
       hint: { '*': 'The button beside the footer line. Left empty, it is not drawn.',
         Paperback: 'The black pill under the About copy (layout 1, a link to the booking section) and the pink pill under the three cards '
           + '(layout 2, a link to the pricing section, else the booking form or calendar). Left empty, it is not drawn.',
-        Backline: 'The ink button under the About copy (layout 1) and the button beside the footer line (layout 2). Left empty, it is not drawn.' } },
+        Backline: 'The ink button under the About copy. Left empty, it is not drawn.' } },
     // Paperback's layout-1 script beside the portrait with its arrow (JP-215, ME_NOTE_PAPERBACK), at 1440 alone, and the two chips
     // under the head / at the foot of its column (JP-234, REF_PAPERBACK; the number is the artist's own text and does not follow the page).
     // Measured (JP-215): 10, the frame's one line before the arrow (17 with a second line). The chips (JP-234): 5 and 18 are held together, so
@@ -5556,14 +5738,19 @@ export const FIELDS = {
     // Headliner's layout-2 rows (section 2 of plans/headliner/layout-2.md) are the same repeater and seeds, numbered `01` `02` `03` in orange by
     // their order. Caps (limits.mjs bio --themes=7 --designs=1 --extra-lines=heading:2,kinds.sub, 2026-12-19): the title 27, one line at 390
     // (1440 46, 768 53); the line 106, two lines at 390 where the frame's is one (one holds 53; 1440 199, 768 221).
-    { k: 'kinds',     l: 'Cards', type: 'kinds', max: 3, in: { Paperback: [1], Headliner: [1], Midcentury: [1], '*': [] },
+    // Backline's layout-2 tickets (section 2 of plans/backline/layout-2.md) are the same repeater and seeds, numbered `No. 001` on their stubs. Caps
+    // (limits.mjs bio --themes=8 --designs=1 --upright --extra-lines=heading,kinds.sub, 2026-12-22): the title 28, one line at 390 (1440 49, 768 53);
+    // the line 91, two lines at 390 where the frame's is one (1440 185, 768 206).
+    { k: 'kinds',     l: 'Cards', type: 'kinds', max: 3, in: { Paperback: [1], Headliner: [1], Backline: [1], Midcentury: [1], '*': [] },
       // limits.mjs bio --themes=6 --designs=1 (2026-12-14): the title one line at 1440 (16; 768 18, 390 35), the line its seed's two at
       // 1440 (59; 768 63, 390 61, one line).
-      cols: { title: { Paperback: [null, 16], Headliner: [null, 27], Midcentury: [null, 18] }, sub: { Paperback: [null, 59], Headliner: [null, 106], Midcentury: [null, 85] } },
+      cols: { title: { Paperback: [null, 16], Headliner: [null, 27], Backline: [null, 28], Midcentury: [null, 18] }, sub: { Paperback: [null, 59], Headliner: [null, 106], Backline: [null, 91], Midcentury: [null, 85] } },
       hint: { '*': 'The numbered cards under the heading, each a title over a line. A card prints only the lines you fill in; an empty row '
           + 'isn’t shown, and with none the row of cards goes.',
         Headliner: 'The ruled rows beside the photo, each an orange number, a title and a line; the numbers follow their order. A row prints '
           + 'only the lines you fill in; an empty one isn’t shown, and the others close up.',
+        Backline: 'The paper tickets under the heading, each a number on its stub, a title and a line; the numbers follow their order. A ticket '
+          + 'prints only the lines you fill in; an empty one isn’t shown, and the others close up.',
         Midcentury: 'The three cells under the heading, each a shape, a title and a line. A cell prints only the lines you fill in; an '
           + 'empty row isn’t shown: the others close up, and on a wide screen the cells left over stay plain.' } },
     // Layout 3's ID card draws a row of stats, and the frame's first one is
@@ -5605,11 +5792,14 @@ export const FIELDS = {
     // stamp's rings and stars stay (Badge hides it). `stamp` marks a text that must fit an arc or a ring: scripts/limits.mjs tests it by
     // the width it would take unsqueezed (`data-fit`). Caps (limits.mjs bio --themes=8 --designs=0, 2026-11-28): the arcs hold 11 and 13
     // (the lower one is its seed's own length; a fourteenth letter is 120 on its 118), the middle 12.
-    { k: 'stampLead', l: 'Stamp, upper arc', d: STAMP_BACKLINE.stampLead, in: { Backline: [0], '*': [] }, stamp: true, chars: 11,
-      hint: 'The first words round the stamp, in capitals: your town, or whatever you like. Left empty, that arc stays bare.' },
-    { k: 'stampTail', l: 'Stamp, lower arc', d: STAMP_BACKLINE.stampTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 13,
+    // Its layout-2 stamp (section 2 of plans/backline/layout-2.md) seeds the three `Five stars`, `Hosts agree` and `5/5` (BIO2_BACKLINE) and is drawn at 1440
+    // and 768 while any of them is typed. Its arcs hold 10 and 12 and its middle 5 (--designs=1, 2026-12-22).
+    { k: 'stampLead', l: 'Stamp, upper arc', d: STAMP_BACKLINE.stampLead, in: { Backline: [0, 1], '*': [] }, stamp: true, chars: { Backline: [11, 10], '*': 11 },
+      hint: 'The first words round the stamp, in capitals. Left empty, that arc stays bare. On layout 2 the stamp shows on desktop and tablet, and '
+        + 'goes when all three of its texts are empty.' },
+    { k: 'stampTail', l: 'Stamp, lower arc', d: STAMP_BACKLINE.stampTail, in: { Backline: [0, 1], '*': [] }, stamp: true, chars: { Backline: [13, 12], '*': 13 },
       hint: 'The second words round the stamp, in capitals. Left empty, that arc stays bare.' },
-    { k: 'stampNote', l: 'Stamp, middle', d: STAMP_BACKLINE.stampNote, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
+    { k: 'stampNote', l: 'Stamp, middle', d: STAMP_BACKLINE.stampNote, in: { Backline: [0, 1], '*': [] }, stamp: true, chars: { Backline: [12, 5], '*': 12 },
       hint: 'The short line in the middle of the stamp. Left empty, the middle stays bare.' },
     // Backline's layout-1 reference chip (JP-197, REF_BACKLINE), uncased (the frame's capitals are CSS), each not drawn when
     // emptied.
@@ -5660,11 +5850,13 @@ export const FIELDS = {
     // Headliner's (JP-205) is the upper line of the pair beside the heading. 23 (--extra-lines=eyebrow,countLabel, 2026-12-01): a
     // long value wraps upward in the pair's 104.
     // Paperback's (QA round 1, JP-233) is a script over the heading, uncased and not drawn when emptied: 39 (the phone binds; 69 / 70 at tablet / desktop).
+    // Backline's layout 2 (plans/backline/layout-2.md, section 3) prints it after `№ — `: 54 (limits.mjs media --themes=8 --designs=1 --upright), one line at 390.
     // Lattice's layout-1 `[ 002 ] —— Top tracks` (JP-242): 25 (--themes=5 --designs=0, 2026-12-03), one line at 390.
     // Paperback's layout 2 (section 3) sets it the same way, a script over the heading, seeded `top tracks` (MEDIA2_PAPERBACK, fieldSeed).
-    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0], Headliner: [0, 1], Lattice: [0], Paperback: [0, 1], Midcentury: [0, 1], '*': [] }, chars: { Backline: [26], Headliner: [23, 69], Lattice: [25], Paperback: [39, 45], Midcentury: [25, 53] },
+    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0], Paperback: [0, 1], Midcentury: [0, 1], '*': [] }, chars: { Backline: [26, 54], Headliner: [23, 69], Lattice: [25], Paperback: [39, 45], Midcentury: [25, 53] },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
+        Backline: 'The words over the heading, after the section number at layout 1 and after “№ —” at layout 2. Left empty, neither is drawn.',
         Headliner: 'The small line with the heading: beside it, over the track count, at layout 1 (under the heading on a phone); over it '
           + 'at layout 2. Left empty, it is not drawn.',
         Paperback: 'The handwritten line over the heading. Left empty, it is not drawn.',
@@ -5682,6 +5874,9 @@ export const FIELDS = {
         // That seed is stored by a first edit and goes with the list to every layout, so layouts 1, 3 and 4 floor at its 26 (17 / 21 / 17 before);
         // each row ellipsises past its room, as it did.
         Headliner: [26, 30, 26, 26],
+        // Backline's layout 2 (limits.mjs media --themes=8 --designs=1 --upright, section 3 of plans/backline/layout-2.md) holds 39 / 35 on one line, and its
+        // 390 row 31 on the three its longest seed takes there; it seeds Headliner's two long titles, so its other layouts floor at 26 the same way.
+        Backline: [26, 30, 26, 26],
         // Midcentury's layout 1 (limits.mjs media --themes=9 --designs=0 --extra-lines=tracks.title,tracks.sub, section 3): its 390 frame wraps a
         // title to two lines (MANCHESTER / AT 3AM) and a release too, so the row allows two there; 29 and 40 keep 1440 and 768 at one line
         // (39 / 32 and 81 / 58 alone). Layout 2 (limits.mjs media --themes=9 --designs=1 --extra-lines=tracks.title, its section 3): the 390
@@ -5692,7 +5887,7 @@ export const FIELDS = {
         // so a row allows two lines there (20; 81 / 67 at 1440 / 768). Its release holds one line: 40 as prose, 38 with a stored time
         // beside it at 390 (a hand probe; the samples cannot end in a time), so 38.
         Paperback: [17, 20, 17, 17], '*': [17, 17, 17, 17] },
-        sub: { Midcentury: [40, 33, 33, 33], Paperback: [33, 38, 33, 33], Headliner: [33, 37, 33, 33], '*': 33 } },
+        sub: { Midcentury: [40, 33, 33, 33], Paperback: [33, 38, 33, 33], Headliner: [33, 37, 33, 33], Backline: [33, 33, 33, 33], '*': 33 } },
       hint: 'Each row is one card in the stack, with its own artwork and audio: upload a recording or paste a link. '
           + "The player shows the track it is on, so track one's artwork is the sleeve." },
     // (The kicker "Top tracks", the "● Popular" list label and the "5 Featured /
@@ -5711,14 +5906,23 @@ export const FIELDS = {
         Headliner: [19, 19, 20, 25],
         // Midcentury's layout 1 (section 3): 19, the seed; a twentieth character sets a second line at 1440 beside the pair, and a third at 390.
         Midcentury: [19, 22, 20, 20], '*': [20, 20, 20, 20] } },
+    // Backline's layout-2 fan carries the bio's rating stamp (plans/backline/layout-2.md, section 3; MEDIA2_BACKLINE): three words of the media's own (user
+    // call, 2026-12-22), read at design 1 alone; all three emptied, no stamp. Capped as the bio's layout-2 stamp, the same rings.
+    { k: 'stampLead', l: 'Stamp, first words', d: 'Five stars', in: { Backline: [1], '*': [] }, chars: { Backline: [null, 10] }, stamp: true,
+      hint: 'The first words round the stamp beside the photos, in capitals. Empty all three stamp lines and the stamp is not drawn.' },
+    { k: 'stampTail', l: 'Stamp, second words', d: 'Hosts agree', in: { Backline: [1], '*': [] }, chars: { Backline: [null, 12] }, stamp: true,
+      hint: 'The second words round the stamp, in capitals. Left empty, they are not drawn.' },
+    { k: 'stampNote', l: 'Stamp, middle', d: '5/5', in: { Backline: [1], '*': [] }, chars: { Backline: [null, 5] }, stamp: true,
+      hint: 'The words in the middle of the stamp, as typed. Left empty, they are not drawn.' },
     // JP-095 (a): the chip on the fan's front card, the frame's word, uncased.
     // Paperback's layout 2 (section 3) prints it over the playing track in the bar under the cards.
     { k: 'chipLabel', l: 'Track tag', d: MEDIA_CHIP_LABEL, in: [1],
-      chars: { Retro: [null, 10], Lime: [null, 9], Paperback: [null, 24], Midcentury: [null, 21], Headliner: [null, 66], '*': [null, 10] },
+      chars: { Retro: [null, 10], Lime: [null, 9], Paperback: [null, 24], Midcentury: [null, 21], Headliner: [null, 66], Backline: [null, 45], '*': [null, 10] },
       hint: { '*': 'The chip on the front card of the fan, after a dot. Left empty, it is not drawn.',
         Paperback: 'The chip over the playing track in the bar under the cards, after a dot. Left empty, it is not drawn.',
         Midcentury: 'The small line over the playing track in the bar under the photos, after a dot. Left empty, it is not drawn.',
-        Headliner: 'The small line over the playing track in the bar under the photos, after a dot. Left empty, it is not drawn.' } },
+        Headliner: 'The small line over the playing track in the bar under the photos, after a dot. Left empty, it is not drawn.',
+        Backline: 'The small line over the playing track in the bar under the photos, after a dot. Left empty, it is not drawn.' } },
     // Retro's layout-1 frame (446:2265) draws the Soundcloud pill, and so does
     // Editorial's (964:58614), so there and on Pop an empty address leaves it a
     // picture — the rule the rest of the file calls the Soundcloud rule. Lime's
@@ -5749,8 +5953,8 @@ export const FIELDS = {
     // --extra-lines=countLabel, 2026-12-03; 390 binds, in the counter's 80 column).
     // Paperback's layout 2 (section call 3 (3)): the first word of the counter over the track list, `5 featured / 5 max`, its second
     // word `totalLabel` (below); seeded `featured` too.
-    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0], Headliner: [0, 1], Lattice: [0], Paperback: [0, 1], Midcentury: [0, 1], '*': [] },
-      chars: { Backline: [18], Headliner: [18, 18], Lattice: [17], Paperback: [9, 36], Midcentury: [23, 19] },
+    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0], Paperback: [0, 1], Midcentury: [0, 1], '*': [] },
+      chars: { Backline: [18, 18], Headliner: [18, 18], Lattice: [17], Paperback: [9, 36], Midcentury: [23, 19] },
       hint: { '*': 'The word after the track count beside the heading, as in “5 / 5 Featured”. The numbers follow your track list. '
           + 'Left empty, or with no tracks, nothing is drawn.',
         Paperback: 'The word after the track count: “5 / 5 featured” beside the heading at layout 1, “5 featured / 5 max” over the track '
@@ -5758,20 +5962,25 @@ export const FIELDS = {
         Midcentury: 'The word after the track count: “5 / 5 featured” beside the heading at layout 1, “5 featured / 5 max” over the track '
           + 'list at layout 2. The numbers follow your track list. Left empty, the word is not drawn; with no tracks, nothing is.',
         Headliner: 'The word after the track count: “5 / 5 featured” beside the heading at layout 1, “5 featured / 5 max” over the track '
-          + 'list at layout 2. The numbers follow your track list. Left empty, the word is not drawn; with no tracks, nothing is.' } },
+          + 'list at layout 2. The numbers follow your track list. Left empty, the word is not drawn; with no tracks, nothing is.',
+        Backline: 'The word after the track count: “5 / 5 Featured” beside the heading at layout 1, “5 featured / 5 max” over the track '
+          + 'list at layout 2. The numbers follow your track list. Left empty at layout 1, or with no tracks, nothing is drawn; at layout 2 only the word goes.' } },
     // Paperback's layout-2 list head (section call 3 (3)): the script over the list (`● popular`, its dot the markup's), the list's own
     // heading and the counter's second word. Seeded with the frame's words (MEDIA2_PAPERBACK), uncased, each not drawn when emptied.
     // Caps (limits.mjs media --themes=6 --designs=1; the turned script `--upright`): each one line at 390, the counter's words wrapping
     // rather than squeeze the heading beside them.
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 3) prints the same three in its own dress: `● Popular` in Space Mono
     // after the three-shape trio (seeded with a capital, MEDIA2_MIDCENTURY, fieldSeed), `Top tracks` and `5 featured / 5 max`.
-    { k: 'listLabel', l: 'List label', d: MEDIA2_PAPERBACK.listLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 29], Midcentury: [null, 36], Headliner: [null, 41] },
+    // Backline's layout 2 (its section 3) prints them after `№ — ` and a drawn dot; label 58 and heading 15 measured (390 binds), the counter's two words held
+    // to 18: by hand, the 390 row holds 22 / 21 of prose beside the seeded heading (14 `W`s; the probe reads 59 / 58, since the heading gives way first).
+    { k: 'listLabel', l: 'List label', d: MEDIA2_PAPERBACK.listLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 29], Midcentury: [null, 36], Headliner: [null, 41], Backline: [null, 58] },
       hint: { '*': 'The handwritten word over the track list’s heading, after a dot. Left empty, it is not drawn.',
         Midcentury: 'The small word over the track list’s heading, after the three shapes and a dot. Left empty, it is not drawn.',
-        Headliner: 'The small word over the track list’s heading, after the arrow and a dot. Left empty, it is not drawn.' } },
-    { k: 'listHeading', l: 'List heading', d: MEDIA2_PAPERBACK.listHeading, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 13], Midcentury: [null, 13], Headliner: [null, 17] },
+        Headliner: 'The small word over the track list’s heading, after the arrow and a dot. Left empty, it is not drawn.',
+        Backline: 'The small word over the track list’s heading, after “№ —” and a dot. Left empty, the line is not drawn.' } },
+    { k: 'listHeading', l: 'List heading', d: MEDIA2_PAPERBACK.listHeading, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 13], Midcentury: [null, 13], Headliner: [null, 17], Backline: [null, 15] },
       hint: 'The heading over the track list. Left empty, it is not drawn.' },
-    { k: 'totalLabel', l: 'Counter total label', d: MEDIA2_PAPERBACK.totalLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 19], Midcentury: [null, 17], Headliner: [null, 18] },
+    { k: 'totalLabel', l: 'Counter total label', d: MEDIA2_PAPERBACK.totalLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 19], Midcentury: [null, 17], Headliner: [null, 18], Backline: [null, 18] },
       hint: 'The word after the second number of the counter over the track list, as in “5 featured / 5 max”. The numbers follow your '
           + 'track list. Left empty, it is not drawn.' },
     // Lime's and Grunge's layout 1 alone: their frames' Book Now pill, on the
@@ -5802,8 +6011,8 @@ export const FIELDS = {
     // layout alone (the video's `avatar` was deleted on 2026-10-28), seeded with the template's portrait (`SEEDS.Paperback.layouts[1]`).
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 4) draws the same disc, seeded with its own portrait.
     // Headliner's layout 2 (plans/headliner/layout-2.md, section 4) draws it square, in a sand keyline.
-    { k: 'avatar',  l: 'Artist photo', type: 'image', aspect: [1, 1], in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
-      hint: { '*': 'The round photo beside the playing video’s title.', Headliner: 'The square photo beside the playing video’s title.' } },
+    { k: 'avatar',  l: 'Artist photo', type: 'image', aspect: [1, 1], in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
+      hint: { '*': 'The round photo beside the playing video’s title.', Backline: 'The small tilted photo beside the playing video’s title.', Headliner: 'The square photo beside the playing video’s title.' } },
     // The eleventh repeater, { url, title, desc } per video. Six, the layout-2
     // frame's six seats; layout 4 plays the same list, one at a time.
     { k: 'videos',  l: 'Videos', type: 'videos', max: 6, in: [1, 3],
@@ -5829,10 +6038,10 @@ export const FIELDS = {
       // of words in every row (by hand: the probe stops at 31, where 768's second line begins, because Anton's letters box stands 4 px
       // past its line's); the release line 41 (45 in one line at 390), the views line 34 (46 at 390; the stage's byline holds it too) and the length 8.
       cols: { title: { Retro: [null, 50, null, 48], Lime: [null, 39, null, 44], Grunge: [null, 46, null, 49],
-        Editorial: [null, 21, null, 27], Pop: [null, 29, null, 31], Paperback: [null, 48, null, 30], Midcentury: [null, 44, null, 49], Headliner: [null, 46, null, 49] },
-        desc: { Paperback: [null, 41, null, 63], Midcentury: [null, 41, null, 63], Headliner: [null, 41, null, 63], '*': [null, 63, null, 63] },
-        meta: { Paperback: [null, 41, null, null], Midcentury: [null, 34, null, null], Headliner: [null, 34, null, null] },
-        length: { Paperback: [null, 8, null, null], Midcentury: [null, 8, null, null], Headliner: [null, 8, null, null] } },
+        Editorial: [null, 21, null, 27], Pop: [null, 29, null, 31], Paperback: [null, 48, null, 30], Midcentury: [null, 44, null, 49], Headliner: [null, 46, null, 49], Backline: [null, 46, null, 31] },
+        desc: { Paperback: [null, 41, null, 63], Midcentury: [null, 41, null, 63], Headliner: [null, 41, null, 63], Backline: [null, 37, null, 63], '*': [null, 63, null, 63] },
+        meta: { Paperback: [null, 41, null, null], Midcentury: [null, 34, null, null], Headliner: [null, 34, null, null], Backline: [null, 34, null, null] },
+        length: { Paperback: [null, 8, null, null], Midcentury: [null, 8, null, null], Headliner: [null, 8, null, null], Backline: [null, 8, null, null] } },
       hint: { '*': 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can '
           + 'change it. Layout 2 lists them beside the player, which shows the playing video’s title '
           + 'and description (with no description, its YouTube channel’s name). Layout 4 plays them '
@@ -5842,6 +6051,10 @@ export const FIELDS = {
           + 'with its Description, Views line and Length (a phone shows three). Pasting a link clears the sample Description, Views line '
           + 'and Length. Layout 4 plays them one at a time under its title, stepped by the arrows. The videos play on the published page.',
         Midcentury: 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can change it. Layout 2 plays the '
+          + 'first on its big player, under its title, its YouTube channel’s name and its Views line, and lists the others beside it, each '
+          + 'with its Description, Views line and Length (a phone shows three). Pasting a link clears the sample Description, Views line '
+          + 'and Length. Layout 4 plays them one at a time under its title, stepped by the arrows. The videos play on the published page.',
+        Backline: 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can change it. Layout 2 plays the '
           + 'first on its big player, under its title, its YouTube channel’s name and its Views line, and lists the others beside it, each '
           + 'with its Description, Views line and Length (a phone shows three). Pasting a link clears the sample Description, Views line '
           + 'and Length. Layout 4 plays them one at a time under its title, stepped by the arrows. The videos play on the published page.',
@@ -5877,21 +6090,23 @@ export const FIELDS = {
     // Measured 27 (27 / 58 / 30: 1440's column beside View all binds; 390 takes a second line past 29).
     // Midcentury's layout 2 (section 4) prints it too, seeded VIDEO2_MIDCENTURY's (the same words), and Headliner's (section 4), in capitals by
     // CSS: 31 / 65 / 34, 1440's column beside View all binding, held to 27.
-    { k: 'listHeading', l: 'List heading', d: VIDEO2_PAPERBACK.listHeading, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 27], Midcentury: [null, 22], Headliner: [null, 27] },
+    { k: 'listHeading', l: 'List heading', d: VIDEO2_PAPERBACK.listHeading, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 27], Midcentury: [null, 22], Headliner: [null, 27], Backline: [null, 22] },
       hint: 'The heading over the list beside the player. Left empty, it is not drawn.' },
     { k: 'allCta',  l: 'List link', d: VIDEO_ALL, in: [1],
       // Paperback's layout 2 seeds the frame's `View all ›` (VIDEO2_PAPERBACK, fieldSeed). It measures 68 (68 / 137 / 69: one line
       // that only squeezes the heading beside it), held to 16 by judgement as everywhere else.
-      chars: { Paperback: [null, 16], Midcentury: [null, 16], Headliner: [null, 16], '*': [null, 16] },
+      chars: { Paperback: [null, 16], Midcentury: [null, 16], Headliner: [null, 16], Backline: [null, 16], '*': [null, 16] },
       hint: 'The link at the head of the list beside the player. Left empty, it is not drawn.' },
     // …and the frame's pink `Follow ↗` beside the stage's title (1440 and 768; section call *Video (4)* (3)): a link to `channel` on the
     // published page, a label with no address, not drawn when emptied.
     // It measures 103 (113 / 103: a one-line pill that only squeezes the title column), held to 16 by judgement, View all's.
     // Midcentury's layout 2 (section 4) draws it as its rust `Follow →` and Headliner's (section 4) as its orange `Follow ↗`, on the same terms.
-    { k: 'followCta', l: 'Follow button', d: VIDEO2_PAPERBACK.followCta, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 16], Midcentury: [null, 16], Headliner: [null, 16] },
+    { k: 'followCta', l: 'Follow button', d: VIDEO2_PAPERBACK.followCta, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 16], Midcentury: [null, 16], Headliner: [null, 16], Backline: [null, 16] },
       hint: { '*': 'The pink button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
           + 'page. Left empty, it is not drawn.',
         Midcentury: 'The button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
+          + 'page. Left empty, it is not drawn.',
+        Backline: 'The button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
           + 'page. Left empty, it is not drawn.',
         Headliner: 'The button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
           + 'page. Left empty, it is not drawn.' } },
@@ -5902,6 +6117,8 @@ export const FIELDS = {
       hint: { '*': 'Where View All goes on the published page: your YouTube channel. It fills itself in from '
           + 'your videos’ channel; change it to any page, or empty it to leave View All a label.',
         Paperback: 'Where View All and Follow go on the published page: your YouTube channel. It fills itself in from your videos’ '
+          + 'channel; change it to any page, or empty it to leave both labels.',
+        Backline: 'Where View All and Follow go on the published page: your YouTube channel. It fills itself in from your videos’ '
           + 'channel; change it to any page, or empty it to leave both labels.',
         Midcentury: 'Where View All and Follow go on the published page: your YouTube channel. It fills itself in from your videos’ '
           + 'channel; change it to any page, or empty it to leave both labels.' } },
@@ -5927,13 +6144,15 @@ export const FIELDS = {
     // (desktop 60, tablet 88, mobile 43), one line.
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 7) draws it after the three shapes over the heading, seeded `Pricing`.
     // Headliner's layout 2 (plans/headliner/layout-2.md, section 7) draws it after the block arrow over the heading, seeded `Pricing`.
-    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0], Headliner: [0, 1], Lattice: [0], Paperback: [0, 1], Midcentury: [0, 1], '*': [] }, chars: { Backline: [34], Headliner: [45, 59], Lattice: [25], Paperback: [17, 43],
+    // Backline's layout 2 (plans/backline/layout-2.md, section 7) draws it after `№ —` over the heading, seeded `Pricing`: 60, one line at 390 (desktop 91, tablet 133).
+    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0], Paperback: [0, 1], Midcentury: [0, 1], '*': [] }, chars: { Backline: [34, 60], Headliner: [45, 59], Lattice: [25], Paperback: [17, 43],
         // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 36, one line at 390.
         // Layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 50, one line beside the three shapes at 390 (desktop 72, tablet 114).
         Midcentury: [36, 50] },
         // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 59, one line beside the arrow at 390 (desktop 78, tablet 112).
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
+        Backline: 'The small words over the heading, after the section’s number (layout 1, which follows its place on the page) or the № sign (layout 2). Left empty, neither the mark nor the words are drawn.',
         Headliner: 'The small words over the heading, after the orange dash (layout 1) or the black arrow (layout 2). Left empty, neither the mark nor the words are drawn.',
         Midcentury: 'The small words over the heading, after the square (layout 1) or the three shapes (layout 2). Left empty, neither the mark nor the words are drawn.',
         Paperback: 'The handwritten line over the heading. Left empty, it is not drawn.' } },
@@ -5960,7 +6179,8 @@ export const FIELDS = {
         // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 38, two lines at 390 and at 1440 (user call; desktop 54 in two lines, 28 in one), one at 768 (40).
         Headliner: [24, 38, 41],
         // Backline layout 1 measured 2026-11-25 (limits.mjs pricing --themes=8 --designs=0 --upright): 45 (45 / 45 / 45 at the three widths: the head is three lines at an 8.2 em measure and the cap is the page's 3-line fill; the seed's 43 fits); layouts 2-3 Pop's.
-        Backline: [45, 42, 28],
+        // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 31, two lines at 390 (desktop 42 in two, tablet 34 in one); the seed's 29 fits.
+        Backline: [45, 31, 28],
         // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 42 (45 / 44 / 42; a 43rd letter takes a fourth line at 390), the seed's own;
         // layouts 2-3 Headliner's, what `specAt` read before, written out.
         // Layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 29, two lines at 390 and one at 768 (desktop 39, tablet 30, mobile 29).
@@ -5984,7 +6204,8 @@ export const FIELDS = {
           // Layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 30, one line at 390 (desktop 41, tablet 65).
           Headliner: [31, 30, 51, 25],
           // Backline layout 1 measured 25 (desktop 39, tablet 25, mobile 25: one line after `Admit one · ` and beside `No. 001`, JP-185; 43 while the name stood alone); the rest Pop's.
-          Backline: [25, 16, 30, 18],
+          // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 24, one line at 390 (desktop 35, tablet 54).
+          Backline: [25, 24, 30, 18],
           // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0) with --extra-lines=tiers.name: 33 (desktop 60, tablet 114, mobile 33; about 19 letters a line
           // beside the shape at 390, so two or three lines, inside the shape's 92); layouts 2-4 Headliner's, as specAt read them before.
           // Layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 22, one line at 390 (desktop 31, tablet 48).
@@ -6007,7 +6228,8 @@ export const FIELDS = {
           // Layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 10, one line at 390 (desktop 16, tablet 25).
           Headliner: [6, 10, 30, 34],
           // Backline layout 1 measured 7 (desktop 7, tablet 9, mobile 15: one run in TT2020 at 96 / 60 / 38, a tail wrapping at its spaces); the rest Pop's.
-          Backline: [7, 34, 25, 23],
+          // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 14 over two lines at 390 (`--extra-lines=tiers.price`; one line holds 7 there beside the stamp, 14 at 1440).
+          Backline: [7, 14, 25, 23],
           // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 9 (desktop 9, tablet 26, mobile 15: one run at 76 / 48 / 38, a tail wrapping at its spaces); layouts 2-4 Headliner's.
           // Layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 9, one line at 390 (desktop 13, tablet 21).
           Midcentury: [9, 9, 30, 34] },
@@ -6038,7 +6260,8 @@ export const FIELDS = {
           // Headliner layout 1 measured 40 (desktop 51, tablet 40, mobile 41: the row's text beside its numeral); the rest the shared row.
           // Backline layout 1 measured 34 (desktop 45, tablet 34, mobile 34: a feature beside its drawn cross, one line); the rest Pop's.
           // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 62, one line at 390 (desktop 94, tablet 146).
-          Backline: [34, 24, 24, 62], Headliner: [40, 62, 24, 62],
+          // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 48, one line at 390 (desktop 73, tablet 114).
+          Backline: [34, 48, 24, 62], Headliner: [40, 62, 24, 62],
           // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 31 (desktop 43, tablet 74, mobile 31: one hairlined row); the rest '*''s.
           // Layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 66, one line at 1440 (tablet 103, mobile 85 over two lines).
           Midcentury: [31, 66, 24, 62], '*': [24, 24, 24, 62] },
@@ -6046,16 +6269,27 @@ export const FIELDS = {
           // each; 236 / 198 / 218 tall); a ninth grows the card. The other designs keep 15 (layout 4's 5).
           // Midcentury layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): nine, the rows the 768 and 390 cards hold in the frames' heights (desktop 16).
           // Headliner layout 2: eight, the rows the 1440 and 768 cards hold in the frames' heights (nine at 390).
-          count: { Paperback: [15, 8, 15, 5], Midcentury: [15, 9, 15, 5], Headliner: [15, 8, 15, 5], '*': [15, 15, 15, 5] } },
+          // Backline layout 2: nine, the rows the 768 card holds in the frame's height (ten at 1440 and 390).
+          count: { Paperback: [15, 8, 15, 5], Midcentury: [15, 9, 15, 5], Headliner: [15, 8, 15, 5], Backline: [15, 9, 15, 5], '*': [15, 15, 15, 5] } },
         // Paperback's layout-2 length line over the plan (`tierCols`, section call 7 (4)); no other design prints it.
         // Measured 54 (desktop 88, tablet 152, mobile 54), one line beside the trophy.
         // Midcentury's layout 2 prints it too, beside the small arch at the card's head: 47, measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1), one line at 390 (desktop 81, tablet 124).
         // And Headliner's, beside the package's number: 59, measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright), one line at 390 (desktop 104, tablet 162).
-        length: { Paperback: [null, 54, null, null], Midcentury: [null, 47, null, null], Headliner: [null, 59, null, null] },
+        // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 42, one line beside the seeded `Rate card 02` at 390 (desktop 79, tablet 129).
+        length: { Paperback: [null, 54, null, null], Midcentury: [null, 47, null, null], Headliner: [null, 59, null, null], Backline: [null, 42, null, null] },
       },
       hint: { Headliner: 'Tags become the filter tabs above the packages in layouts 1 and 3. Layout 2 shows one package at a time: it '
           + 'opens on the package ticked Featured (else the first), which alone carries the corner tag, numbers it by its place in this '
           + 'list, and names them all in a row of pills a visitor picks from; it prints no tags, and only it prints a package’s '
+          + 'Length, at the card’s head. Layout 3 starts '
+          + 'the packages tagged Duo, and layout 2 starts the Wedding Set at £1,200 with its own features; once you edit the list, it is '
+          + 'the same at every layout. Layout 4 prints the tags and the features on the package itself. In layouts 1, 2 and 3, whatever '
+          + 'comes before the price’s first digit — a £, or a word like From — prints beside it, and so does whatever follows its '
+          + 'first number, such as the second half of a range. Tick Featured to give a package layout 3’s Featured badge; with none '
+          + 'ticked, it goes to the last package on show.',
+        Backline: 'Tags become the filter tabs above the packages in layouts 1 and 3. Layout 2 shows one package at a time: it '
+          + 'opens on the package ticked Featured (else the first), numbers its rate card by its place in this '
+          + 'list, and names them all in a row of chips a visitor picks from; it prints no tags, and only it prints a package’s '
           + 'Length, at the card’s head. Layout 3 starts '
           + 'the packages tagged Duo, and layout 2 starts the Wedding Set at £1,200 with its own features; once you edit the list, it is '
           + 'the same at every layout. Layout 4 prints the tags and the features on the package itself. In layouts 1, 2 and 3, whatever '
@@ -6095,6 +6329,8 @@ export const FIELDS = {
       in: { Backline: [1, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [7, 37, 32, 69], Lime: [13, 40, 28, 88], Grunge: [15, 41, 33, 98], Editorial: [12, 37, 29, 53],
         Pop: [11, 39, 27, 51],
+        // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 45, on the line under the price at 390 (desktop 79, tablet 128); the rest Pop's.
+        Backline: [11, 45, 27, 51],
         // Layout 1 measured 29 (desktop 37; tablet and mobile 29): the unit stands in the card's top row, right-aligned.
         Lattice: [29, 39, 27, 51],
         // Paperback layout 1 measured 11 (desktop 11, tablet 17, mobile 17): the unit stands in the card's top row, right-aligned.
@@ -6116,6 +6352,17 @@ export const FIELDS = {
       hint: 'Printed at the top of every package, before its name. Left empty, only the name is printed.' },
     { k: 'noLabel', l: 'Ticket number label', d: TICKET_BACKLINE.noLabel, in: { Backline: [0], '*': [] }, chars: 8,
       hint: 'Printed before each package’s number, which counts its place in your list. Left empty, neither is printed.' },
+    // Backline's layout-2 card (plans/backline/layout-2.md, section 7; PRICING2_BACKLINE), read at design 1 alone: the words before its number, and the rating
+    // stamp's three texts, pricing's own as the media's are its own; all three emptied, no stamp.
+    // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 37, one line beside the seeded length at 390 (desktop 74, tablet 123); the stamp's 10 / 12 / 5 are its arcs' and its middle's.
+    { k: 'rateLabel', l: 'Rate card label', d: PRICING2_BACKLINE.rateLabel, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 37] },
+      hint: 'Printed at the top of the plan card, before the package’s number, which counts its place in your list. Left empty, neither is printed.' },
+    { k: 'stampLead', l: 'Stamp, first words', d: PRICING2_BACKLINE.stampLead, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 10] }, stamp: true,
+      hint: 'The first words round the stamp on the plan card, in capitals. Empty all three stamp lines and the stamp is not drawn.' },
+    { k: 'stampTail', l: 'Stamp, second words', d: PRICING2_BACKLINE.stampTail, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 12] }, stamp: true,
+      hint: 'The second words round the stamp, in capitals. Left empty, they are not drawn.' },
+    { k: 'stampNote', l: 'Stamp, middle', d: PRICING2_BACKLINE.stampNote, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 5] }, stamp: true,
+      hint: 'The words in the middle of the stamp, as typed. Left empty, they are not drawn.' },
     { k: 'intro',   l: 'Intro line', type: 'area', d: PRICING_INTRO_3, in: [2],
       chars: [null, null, 240],
       hint: 'A line under the heading. Layout 3 only.' },
@@ -6133,49 +6380,54 @@ export const FIELDS = {
     // JP-036). None of the five names a layout in its label: the panel
     // lists them at layout 2 alone. The hints say where instead.
     // Paperback's layout 2 (section 7) draws no faces, no line beside its pill, no features heading and no small print: the four leave it.
-    { k: 'images',  l: 'Reviewer photos', type: 'images', max: 3, aspect: [1, 1], in: { Paperback: [], Midcentury: [], Headliner: [], '*': PRICING_CREDIT },
+    { k: 'images',  l: 'Reviewer photos', type: 'images', max: 3, aspect: [1, 1], in: { Paperback: [], Midcentury: [], Headliner: [], Backline: [], '*': PRICING_CREDIT },
       hint: 'Small faces under the plan card’s quote.' },
     { k: 'reviews', l: 'Review count', d: PRICING_REVIEWS, in: PRICING_CREDIT,
       // Paperback layout 2 (section 7) measured 46 (desktop 97, tablet 130, mobile 46): the stars line, with the rating.
       // Midcentury layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 47 (desktop 74, tablet 118); the stars line wraps where the rating is long too.
       // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 65 (desktop 102, tablet 160).
-      chars: { Retro: [null, 54], Paperback: [null, 46], Midcentury: [null, 47], Headliner: [null, 65], '*': [null, 55] },
+      // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 58 (desktop 88, tablet 137).
+      chars: { Retro: [null, 54], Paperback: [null, 46], Midcentury: [null, 47], Headliner: [null, 65], Backline: [null, 58], '*': [null, 55] },
       hint: 'In the credit row under the quote, after the stars.' },
     { k: 'rating',  l: 'Rating', d: PRICING_RATING, in: PRICING_CREDIT,
       // Paperback layout 2 (section 7) measured 39 (desktop 88, tablet 123, mobile 39).
       // Midcentury layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 40 (desktop 67, tablet 111).
       // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 58 (desktop 95, tablet 153).
-      chars: { Paperback: [null, 39], Midcentury: [null, 40], Headliner: [null, 58], '*': [null, 47] },
+      // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 46 (desktop 76, tablet 126).
+      chars: { Paperback: [null, 39], Midcentury: [null, 40], Headliner: [null, 58], Backline: [null, 46], '*': [null, 47] },
       hint: 'The five stars beside it are drawn while this is filled.' },
     // Paperback's layout-2 pills under the stars line (plans/paperback/layout-2.md, section call 7 (3)): the frame's `↻ Per event` and
     // `⚡︎ Custom brief`, a comma list of the artist's words; the glyph and the colour go by place (cyan and ↻, yellow and ⚡, repeating).
     // The same whichever package is shown. Emptied, the row is not drawn.
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 7) draws the same list as square chips, brown with the arrow and clay with the bolt.
-    { k: 'perks', l: 'Highlights', type: 'area', d: PRICING2_PAPERBACK.perks, list: ',', in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
+    { k: 'perks', l: 'Highlights', type: 'area', d: PRICING2_PAPERBACK.perks, list: ',', in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
       // Measured 50 an item (desktop open, tablet 208, mobile 50: one pill on the row). Three is the user's call; the third wraps to a
       // second row at 390.
       // Midcentury layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 40 a chip, one line at 390 (desktop 81, tablet 90); three chips make a second row at 390.
       // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 51 a pill, one line at 390.
-      chars: { Paperback: [null, 50], Midcentury: [null, 40], Headliner: [null, 51] }, count: 3,
+      // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 42 a chip, one line at 390 (desktop 88).
+      chars: { Paperback: [null, 50], Midcentury: [null, 40], Headliner: [null, 51], Backline: [null, 42] }, count: 3,
       rows: { placeholder: 'Highlight', add: 'Add highlight' },
       hint: { '*': 'Short pills under the reviews line, one per row. The first is cyan with a turning arrow, the second yellow with a bolt, and so on.',
         Midcentury: 'Short chips under the reviews line, one per row. The first is brown with a turning arrow, the second clay with a bolt, and so on.',
-        Headliner: 'Short outlined pills under the reviews line, one per row. The first has a turning arrow, the second a bolt, and so on.' } },
+        Headliner: 'Short outlined pills under the reviews line, one per row. The first has a turning arrow, the second a bolt, and so on.',
+        Backline: 'Short chips under the reviews line, one per row. The first is dashed with a turning arrow, the second olive with a bolt, and so on.' } },
     // Named for its card rather than numbered, so it still reads apart from
     // the package button below.
     // Paperback layout 2 (section 7): 42, the pink pill (desktop 65, tablet 123, mobile 42), one line.
     { k: 'cta',     l: 'Plan button', d: PRICING_CTA, in: PRICING_CARD,
       // Midcentury layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 37, one line beside the arrow at 390 (desktop 62, tablet 99).
       // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 47, one line beside the arrow at 390 (desktop 81, tablet 131).
-      chars: { Retro: [null, 40], Lime: [null, 39], Grunge: [null, 40], Editorial: [null, 23], Pop: [null, 27], Paperback: [null, 42], Midcentury: [null, 37], Headliner: [null, 47] },
+      // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 39, one line beside the arrow at 390 (desktop 55, tablet 88).
+      chars: { Retro: [null, 40], Lime: [null, 39], Grunge: [null, 40], Editorial: [null, 23], Pop: [null, 27], Paperback: [null, 42], Midcentury: [null, 37], Headliner: [null, 47], Backline: [null, 39] },
       hint: 'The pill under the price on layout 2’s plan card. Empty it to drop the pill.' },
-    { k: 'note',    l: 'Note beside plan button', d: PRICING_NOTE, in: { Paperback: [], Midcentury: [], Headliner: [], '*': PRICING_CARD },
+    { k: 'note',    l: 'Note beside plan button', d: PRICING_NOTE, in: { Paperback: [], Midcentury: [], Headliner: [], Backline: [], '*': PRICING_CARD },
       chars: { Retro: [null, 54], Paperback: [null, 54], '*': [null, 55] },
       hint: 'Layout 2 only. A phone stacks it under the pill.' },
     // JP-095 (a): the label over the plan card's features, in the frame's
     // capitals. Drawn while the package has features, as the list is. Layout
     // 3 prints it over every package's features too (JP-125, 2026-10-09).
-    { k: 'featsLabel', l: 'Package features heading', d: PRICING_FEATS_LABEL, in: { Paperback: [2], Midcentury: [2], Headliner: [2], '*': [1, 2] },
+    { k: 'featsLabel', l: 'Package features heading', d: PRICING_FEATS_LABEL, in: { Paperback: [2], Midcentury: [2], Headliner: [2], Backline: [2], '*': [1, 2] },
       chars: { Retro: [null, 48, 57], Lime: [null, 68, 51], Pop: [null, 35, 57], Paperback: [null, 61, 51], '*': [null, 68, 55] },
       hint: 'The label over the features, on layout 2’s plan card and on each of layout 3’s '
           + 'packages. Left empty, it is not drawn.' },
@@ -6203,7 +6455,7 @@ export const FIELDS = {
         Midcentury: [25, null, 12, 26] },
       hint: 'The pill on every package. Layout 3 starts from “Book” and layout 4 from '
           + '“Start Enquiry”. Layout 2 has its own plan button. Empty it to drop the pill.' },
-    { k: 'sub',     l: 'Small print', def: 'pricingSub', in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], '*': [0, 1, 2, 3] },
+    { k: 'sub',     l: 'Small print', def: 'pricingSub', in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [133, 67, 67, 67], Grunge: [53, 67, 63, 67], Pop: [80, 67, 63, 67], Lattice: [85, 67, 63, 67], Paperback: [80, 53, 53, 53],
         // Backline layout 1 measured 81 (desktop 167, tablet 88, mobile 81); the rest Pop's.
         Backline: [81, 67, 63, 67],
@@ -6256,8 +6508,9 @@ export const FIELDS = {
         // Layouts 3-4 are Grunge's, written out.
         Headliner: [8, 42, 25, 20],
         // Backline layout 1 measured 2026-11-24 (limits.mjs repertoire --themes=8 --designs=0): 15 at 1440, 19 at 768, 13 at 390 (the count wraps and the
-        // word fit shrinks it; the seed `240 songs.` is 10). Layouts 2-4 are Pop's until their passes.
-        Backline: [13, 25, 17, 10],
+        // word fit shrinks it; the seed `240 songs.` is 10). Layout 2 (plans/backline/layout-2.md, section 5, --extra-lines=heading: it wraps between words):
+        // 39, two lines at 390 (105 at 1440, 64 at 768). Layouts 3-4 are Pop's until their passes.
+        Backline: [13, 39, 17, 10],
         // Midcentury layout 1 measured 2026-12-13 (limits.mjs repertoire --themes=9 --designs=0): 12 at 1440, 15 at 768, 10 at 390 (the count beside
         // the diamonds, fitted to its widest word). Layout 2 (its section 5, --extra-lines=heading: the frame's `Repertoire` is one line, and a longer
         // heading may take a second): 31, 390 binding (61 at 768, 101 at 1440; 18 on one line). Layouts 3-4 are what `specAt` resolved before
@@ -6293,8 +6546,9 @@ export const FIELDS = {
           // by the user's call): 33, 390 binding (139 at 1440, 79 at 768; one line holds 19 at 390). Layouts 3-4 are Grunge's, written out.
           Headliner: [17, 33, 23, 26],
           // Backline layout 1 (--extra-lines=songs.title, the frame wraps a phrase to two lines): 60 at 1440, 18 at 768 (a third line), 20 at 390;
-          // the seed's 17 fits. Layouts 2-4 are Pop's 17 written out.
-          Backline: [18, 17, 17, 17],
+          // the seed's 17 fits. Layout 2 (plans/backline/layout-2.md, section 5, --extra-lines=songs.title: a long title wraps to a second line by the
+          // user's call): 30, 390 binding (112 at 1440, 62 at 768). Layouts 3-4 are Pop's 17 written out.
+          Backline: [18, 30, 17, 17],
           // Midcentury layout 1 (section 5, --extra-lines=songs.title: a phrase wraps beside the artist's tag): 61 / 17 / 19, an eighteenth
           // character takes a third line at 768. Layout 2 (its section 5, --extra-lines=songs.title: a long title wraps to a second line
           // by the user's call, and the seed's 17 does at 390): 23, 390 binding (104 at 1440, 60 at 768). Layouts 3-4 Headliner's, written out.
@@ -6309,14 +6563,15 @@ export const FIELDS = {
           // Headliner layout 1: 29 at 768 (78 at 1440, 32 at 390); an artist past what stands beside its title drops under it (JP-136).
           // Layout 2 (its section 5): 26, one line under the title at 390 (110 at 1440, 63 at 768).
           Headliner: [29, 26, null, 42],
-          // Backline layout 1: 20 at 768 (the artist's room stops at 62 % of the row, then it ellipsises; 22 at 390, 46 at 1440). Layouts 2-4 are Pop's.
-          Backline: [20, 25, null, 19],
+          // Backline layout 1: 20 at 768 (the artist's room stops at 62 % of the row, then it ellipsises; 22 at 390, 46 at 1440). Layout 2 (its
+          // section 5): 22, one line under the title at 390 (88 at 1440, 51 at 768). Layouts 3-4 are Pop's.
+          Backline: [20, 22, null, 19],
           // Midcentury layout 1 (section 5): the tag stops at 60 % of the row, then ellipsises; 22 at 768 and 390 (47 at 1440). Layout 2 (its
           // section 5): 20, one line under the title at 390 (78 at 1440, 45 at 768); the seed's longest is 18. Layouts 3-4 Headliner's, written out.
           Midcentury: [22, 20, null, 42] },
         length: { Retro: [null, null, 23], Lime: [null, null, 17], Grunge: [null, null, 22], Editorial: [null, null, 17],
           Pop: [null, null, 14], Paperback: [null, null, 10], Headliner: [null, null, 22], Midcentury: [null, null, 22] },
-        tags: { list: ',', chars: 18, count: { Editorial: [3, 4, 3, 3], Lattice: [3, 4, 3, 3], Backline: [3, 4, 3, 3], '*': [4, 4, 3, 3] } },
+        tags: { list: ',', chars: 18, count: { Editorial: [3, 4, 3, 3], Lattice: [3, 4, 3, 3], Backline: [3, 3, 3, 3], '*': [4, 4, 3, 3] } },
       },
       hint: 'Tags become the filter chips above the list. Layout 4 draws no chips: it indexes the whole list A–Z instead. '
           + 'Layout 3 groups the songs into one set per tag and shows each song’s length in place of its artist; '
@@ -6376,11 +6631,13 @@ export const FIELDS = {
     // Paperback's layout 2 prints it as the frame's `MTV` over the heading (section 6), at 1440 and 768 (the 390 head is one row).
     // Midcentury's layout 2 prints the same `MTV` in the same seat (plans/midcentury/layout-2.md, section 6).
     // Headliner's layout 2 prints it too, in maroon (plans/headliner/layout-2.md, section 6).
-    { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: { Paperback: [0, 1, 3], Midcentury: [0, 1, 3], Headliner: [0, 1, 3], '*': [0, 3] },
+    // Backline's layout 2 prints it too, in mustard (plans/backline/layout-2.md, section 6).
+    { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: { Paperback: [0, 1, 3], Midcentury: [0, 1, 3], Headliner: [0, 1, 3], Backline: [0, 1, 3], '*': [0, 3] },
       // Backline's layout 1 re-measured beside the section number (JP-196, 2026-11-30): 39, 390 binding (41 with the rule alone).
       // Lattice's layout 1 re-measured as the numbered row's words (JP-243): 25, one line at 390.
       // Paperback's layout 2 (section 6, limits.mjs gallery --themes=6 --designs=1): 41, one line over the heading at 768.
-      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, null, null, 51], Paperback: [25, 41, null, 39], Headliner: [45, 45, null, 51], Backline: [39, null, null, 51],
+      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, null, null, 51], Paperback: [25, 41, null, 39], Headliner: [45, 45, null, 51], Backline: [39, 36, null, 51],
+        // Backline's layout 2 (plans/backline/layout-2.md, section 6, limits.mjs gallery --themes=8 --designs=1 --upright): 36, one line of its column at 768.
         // Headliner's layout 2 (plans/headliner/layout-2.md, section 6, limits.mjs gallery --themes=7 --designs=1): 45, one line of its column at 768.
         // Midcentury's layout 1 (section 4, limits.mjs gallery --themes=9 --designs=0): 36, one line at 390; layout 4 is '*''s, as specAt read it before.
         // Its layout 2 (plans/midcentury/layout-2.md, section 6, limits.mjs gallery --themes=9 --designs=1): 32, one line of its 208.89 column at 768.
@@ -6388,8 +6645,9 @@ export const FIELDS = {
       hint: { '*': 'A small line over the heading. Empty by default; type one to show it.',
         Midcentury: 'The small words after the rust square over the heading in layout 1 (“Media”), and the small line over the heading '
           + 'in layout 2 (“MTV”; not on a phone). Left empty, they are not drawn. In layout 4 the line is empty by default.',
-        Backline: 'The words beside the section number over the heading in layout 1 (“Media”). The number follows the section’s '
-          + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.',
+        Backline: 'The words beside the section number over the heading in layout 1 (“Media”; the number follows the section’s '
+          + 'place on the page), and the small line over the heading in layout 2 (“MTV”; not on a phone). Left empty, they are not drawn. '
+          + 'In layout 4 the line is empty by default.',
         Lattice: 'The words beside the section number over the heading in layout 1 (“Media”). The number follows the section’s '
           + 'place on the page. Left empty, neither is drawn. In layout 4 the line is empty by default.',
         Paperback: 'The handwritten line over the heading in layout 1, and the small line over it in layout 2 (“MTV”; not on a phone). '
@@ -6404,7 +6662,8 @@ export const FIELDS = {
         // Its layout 2 (plans/headliner/layout-2.md, section 6, limits.mjs gallery --themes=7 --designs=1 --extra-lines=heading): 22, two lines at 768 beside the label (user call, 2026-12-20); one line at 1440 holds 25.
         Headliner: [16, 22, 23, 24],
         // Backline's layout 1 (limits.mjs gallery --themes=8 --designs=0): the seed's own 17 (the probe reads 17 at 1440 and 390, where an eighteenth letter sets a third line / a second one); layouts 2-4 are Pop's.
-        Backline: [17, 27, 15, 20],
+        // Its layout 2 (plans/backline/layout-2.md, section 6): 19, the frame's two lines at 768 beside the label; one line at 1440 holds 20.
+        Backline: [17, 19, 15, 20],
         // Midcentury's layout 1 (limits.mjs gallery --themes=9 --designs=0): the seed's own 16 (the probe reads 15 at 390, where a sixteenth letter of
         // the samples sets a second line); layouts 2-4 are Headliner's, as specAt read them before.
         // Its layout 2 (plans/midcentury/layout-2.md, section 6): 17, two lines at 768 beside the label (the frame's own two); one line at 1440 holds 18.
@@ -6415,31 +6674,33 @@ export const FIELDS = {
     // 104 / 93 / 85 box at three lines desktop and two narrow, measured at 25 at every width (limits.mjs gallery --themes=6 --designs=0), so it was 18 before.
     // Paperback's layout 2 is its own tree (section 6), which draws no head row over the tiles: layout 1 alone.
     // Headliner's layout 1 prints no credit line and its layout 2 is its own tree (plans/headliner/layout-2.md, section 6), so nothing of its reads it.
-    { k: 'railLabel', l: 'Gallery caption', d: GALLERY_RAIL_LABEL, in: { Headliner: [], Paperback: [0], Midcentury: [0], '*': [0, 1] },
+    // Backline's layout 2 is its own tree too (plans/backline/layout-2.md, section 6), with no head row: layout 1 alone.
+    { k: 'railLabel', l: 'Gallery caption', d: GALLERY_RAIL_LABEL, in: { Headliner: [], Paperback: [0], Midcentury: [0], Backline: [0], '*': [0, 1] },
       chars: { Retro: [49, 70], Lime: [55, 64], Editorial: [32, 70], Pop: [49, 70], Lattice: [45, 70], Paperback: [25, 64], Backline: [40, 70],
         // Midcentury's layout 1 (section 4): 42, one line under the back link at 390. Its layout 2 is its own tree (plans/midcentury/layout-2.md,
         // section 6), which draws no head row over the tiles: layout 1 alone, the second number unread.
         Midcentury: [42, 70], '*': [55, 70] },
       hint: { '*': 'The line under your name over the large photo in layout 1, and the label over the small '
           + 'photos in layout 2, on a tablet only. Left empty, neither is drawn.',
-        Backline: 'The words on the turned stamp over the large photo in layout 1 (“Contact sheet”), and the label over the small '
-          + 'photos in layout 2, on a tablet only. Left empty, neither is drawn.',
+        Backline: 'The words on the turned stamp over the large photo in layout 1 (“Contact sheet”). Left empty, it is not drawn.',
         Midcentury: 'The italic line beside the back link in layout 1. It starts as your name and “· gallery”. Left empty, it is not drawn.',
         Paperback: 'The handwritten line beside the back link in layout 1. It starts as your name and “gallery”. Left empty, it is not drawn.' } },
     // Paperback's layout 2 (section 6): the indigo tag in the large photo's corner, the frame's words, uncased, not drawn when emptied.
     // 34: one line in the half of the photo it may take, at 390 (limits.mjs gallery --themes=6 --designs=1).
-    { k: 'featureTag', l: 'Large photo tag', d: GALLERY2_PAPERBACK.featureTag, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
+    { k: 'featureTag', l: 'Large photo tag', d: GALLERY2_PAPERBACK.featureTag, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
       // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 6): 29, one line in half the 390 photograph.
       // Headliner's layout 2 (plans/headliner/layout-2.md, section 6): 36, the same.
-      chars: { Paperback: [null, 34], Midcentury: [null, 29], Headliner: [null, 36] },
+      // Backline's layout 2 (plans/backline/layout-2.md, section 6): 26, the same.
+      chars: { Paperback: [null, 34], Midcentury: [null, 29], Headliner: [null, 36], Backline: [null, 26] },
       hint: 'The small tag in the corner of the large photo. Left empty, it is not drawn.' },
     // …and the label at the head's right that opens every photo on the published page (section call 6). A control: emptied, it reads its
     // seed again (backLabel's rule), and an untouched one prints each width's word (GALLERY2_PAPERBACK). 15: one line in the third of the
     // head's row it may take, at 768.
-    { k: 'viewLabel', l: 'View list label', d: GALLERY2_PAPERBACK.viewLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
+    { k: 'viewLabel', l: 'View list label', d: GALLERY2_PAPERBACK.viewLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
       // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 6): 12, one line in its third of the 768 row.
       // Headliner's layout 2 (plans/headliner/layout-2.md, section 6): 17, the same.
-      chars: { Paperback: [null, 15], Midcentury: [null, 12], Headliner: [null, 17] },
+      // Backline's layout 2 (plans/backline/layout-2.md, section 6): 13, the same.
+      chars: { Paperback: [null, 15], Midcentury: [null, 12], Headliner: [null, 17], Backline: [null, 13] },
       hint: 'The words beside the ✕ that open every photo, full screen, on the published page. Untouched, they read “View list”, and '
         + '“Gallery” on a phone; what you type shows at every width. Left empty, they read “View list” again.' },
     // JP-120 (gallery): two words that head a control or a row standing
@@ -6457,10 +6718,14 @@ export const FIELDS = {
         Midcentury: 'The first row, above YouTube, Instagram and TikTok, at every width. Left empty, it shows “Gallery” again.' } },
     // Paperback's layout 2 reads it for the large photo's play disc (section call 6): drawn while a link is set.
     // Midcentury's layout 2 the same (plans/midcentury/layout-2.md, section 6), and Headliner's, whose button is a square (plans/headliner/layout-2.md, section 6).
-    { k: 'youtube',   l: 'YouTube link', type: 'url', d: '', in: { Paperback: [0, 1], Midcentury: [0, 1], Headliner: [0, 1], '*': [0] },
+    { k: 'youtube',   l: 'YouTube link', type: 'url', d: '', in: { Paperback: [0, 1], Midcentury: [0, 1], Headliner: [0, 1], Backline: [0, 1], '*': [0] },
       hint: { '*': 'A video, short or playlist link plays inside the section when the YouTube row is clicked on the '
           + 'published page; any other YouTube address opens in a new tab. Leave empty and it stays a picture. Layout 1 only.',
         Paperback: 'A video, short or playlist link plays inside the section when the YouTube row (layout 1) or the play button on the '
+          + 'large photo (layout 2) is clicked on the published page; any other address opens in a new tab. In layout 2 the play button '
+          + 'is drawn only while a link is set. Leave empty and layout 1’s row stays a picture.',
+        // Backline's layout 2 the same (plans/backline/layout-2.md, section 6).
+        Backline: 'A video, short or playlist link plays inside the section when the YouTube row (layout 1) or the play button on the '
           + 'large photo (layout 2) is clicked on the published page; any other address opens in a new tab. In layout 2 the play button '
           + 'is drawn only while a link is set. Leave empty and layout 1’s row stays a picture.',
         Midcentury: 'A video, short or playlist link plays inside the section when the YouTube row (layout 1) or the play button on the '
@@ -6488,12 +6753,14 @@ export const FIELDS = {
     // Backline's layout-1 section eyebrow (JP-196, EYEBROWS). 39: one line at 390. Paperback's layout 2 sets it over the tabs, `Book Kai®`
     // (section call 8 (2)): seeded `cal2KickerOf(name)` in sectionVm and fieldSeed.
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 8) sets it the same way; its row is written out to six designs, every other index the 39 it read through '*'.
-    { k: 'eyebrow', l: 'Section label', d: 'Booking', in: { Backline: [0], Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 26], Midcentury: [39, 20, 39, 39, 39, 39], Headliner: [39, 28, 39, 39, 39, 39], '*': 39 },
+    { k: 'eyebrow', l: 'Section label', d: 'Booking', in: { Backline: [0, 1], Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Backline: [39, 23, 39, 39], Paperback: [null, 26], Midcentury: [39, 20, 39, 39, 39, 39], Headliner: [39, 28, 39, 39, 39, 39], '*': 39 },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Paperback: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.',
         Midcentury: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.',
-        Headliner: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.' } },
+        Headliner: 'The line over the heading, beside the tabs. Seeded with “Book” and your first name; left empty, it is not drawn.',
+        Backline: 'In layout 1, the words beside the section number, which follows the section’s place on the page. In layout 2, the line over the heading, beside the '
+          + 'tabs, seeded with “Book” and your first name. The two layouts share what you type; left empty, it is not drawn.' } },
     // Lattice's layout 1 draws a dotted torus (art, not a photograph) in that seat, so only layout 4's disc reads it.
     { k: 'image',   l: 'Photo', type: 'image', aspect: [1, 1], in: { Lattice: [3], Paperback: [3], Headliner: [3], Backline: [3], Midcentury: [3], '*': [0, 3] },
       hint: 'Fills the polaroid stack beside the month in layout 1, and the small disc on '
@@ -6503,7 +6770,8 @@ export const FIELDS = {
       chars: { Retro: [null, 25, 36, 18], Lime: [25, 22, 32, 18], Grunge: [28, 24, 35, 23], Editorial: [14, 14, 21, 11], Pop: [13, 20, 24, 15],
         Lattice: [25, 20, 24, 15], Paperback: [13, 42, 24, 15], Headliner: [14, 50, 35, 23],
         // Backline's layout 1 measured (limits.mjs calendar --themes=8 --designs=0 --upright): 32 binds at 1440, where a longer head makes a third line; layouts 2-4 are Pop's, provisional.
-        Backline: [32, 20, 24, 15],
+        // Layout 2 measured (plans/backline/layout-2.md, section 8; --designs=1 --upright --extra-lines=heading): 57 at 390, on four lines, held to 55.
+        Backline: [32, 55, 24, 15],
         // Midcentury's layout 2 measured (plans/midcentury/layout-2.md, section 8); layouts 1, 3 and 4 are Headliner's, as specAt resolved them.
         Midcentury: [14, 41, 35, 23] },
       hint: { Lattice: 'In layout 1, the words beside the section number over the dotted ring. The number follows the section’s '
@@ -6542,8 +6810,8 @@ export const FIELDS = {
     // JP-095 (a): the line every layout prints while no day is cued. Cased in
     // sectionVm, as the slot line beside it is; emptied, the seed again.
     // Paperback's layout 2 draws no foot (section call 8 (3)), so it has no seat for the prompt.
-    // Midcentury's layout 2 draws none either (plans/midcentury/layout-2.md, section 8), nor does Headliner's (plans/headliner/layout-2.md, section 8).
-    { k: 'prompt',  l: 'Calendar instruction text', d: CAL_PROMPT, in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], '*': [0, 1, 2, 3] },
+    // Midcentury's layout 2 draws none either (plans/midcentury/layout-2.md, section 8), nor do Headliner's and Backline's (section 8 of each plan).
+    { k: 'prompt',  l: 'Calendar instruction text', d: CAL_PROMPT, in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [33, 24, 39, 50], Lime: [44, 23, 33, 47], Grunge: [44, 24, 36, 50], Editorial: [44, 29, 24, 50], Pop: [31, 32, 24, 50],
         Lattice: [33, 32, 24, 50], Paperback: [36, 22, 24, 44],
         // Headliner's layout 1 measured: 29 at 390, where the foot's line is three lines and a fourth would grow it; layouts 2-4 are Grunge's, written out.
@@ -6592,17 +6860,17 @@ export const FIELDS = {
           + 'while a day is picked. Left empty, neither is drawn.' },
     { k: 'slots',   l: 'Available dates', type: 'slots', max: 8, in: [1],
       // Midcentury's layout 2 measured (plans/midcentury/layout-2.md, section 8).
-      cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 18], Midcentury: [null, 15], Headliner: [null, 15] },
-        price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 21], Midcentury: [null, 21], Headliner: [null, 18] } },
+      cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 18], Midcentury: [null, 15], Headliner: [null, 15], Backline: [null, 15] },
+        price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 21], Midcentury: [null, 21], Headliner: [null, 18], Backline: [null, 18] } },
       hint: 'The dates layout 2 lists, each with what you play and what it starts from. '
           + 'The seeded dates count from the calendar start date (on the published page, from today once that '
           + 'has passed) until you type one; clear it and the row counts again.' },
     // JP-095 (a): the two column labels over that list; the ↓ is the markup's.
     { k: 'dateLabel',  l: 'Dates heading', d: CAL_DATE_LABEL, in: [1],
-      chars: { Paperback: [null, 9], Midcentury: [null, 7], Headliner: [null, 14], '*': [null, 16] },
+      chars: { Paperback: [null, 9], Midcentury: [null, 7], Headliner: [null, 14], Backline: [null, 14], '*': [null, 16] },
       hint: 'The label over the list’s dates. Left empty, it is not drawn.' },
     { k: 'availLabel', l: 'Availability heading', d: CAL_AVAIL_LABEL, in: [1],
-      chars: { Retro: [null, 33], Paperback: [null, 15], Midcentury: [null, 15], Headliner: [null, 28], '*': [null, 38] },
+      chars: { Retro: [null, 33], Paperback: [null, 15], Midcentury: [null, 15], Headliner: [null, 28], Backline: [null, 24], '*': [null, 38] },
       hint: 'The label over what you play each night. Left empty, it is not drawn; with both '
           + 'labels empty, their row goes.' },
     // Paperback's layout 2 prints no pill: the words name each row's arrow for screen readers (section call 8 (3)).
@@ -6610,16 +6878,17 @@ export const FIELDS = {
       chars: { Editorial: [null, 25], Paperback: [null, 25], '*': [null, 26] },
       hint: { Paperback: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.',
         Midcentury: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.',
-        Headliner: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.' } },
+        Headliner: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.',
+        Backline: 'Not printed: the name screen readers give each date’s arrow, which opens the enquiry form (else pricing). Left empty, the arrows keep the seeded words.' } },
     // Paperback's layout-2 tabs (section call 8 (1)): links to this section, pricing and the enquiry form, each drawn while its section is on
     // the page and its words are not emptied; 390 draws the first alone, as its frame does.
     // Midcentury's layout 2 draws the same three (plans/midcentury/layout-2.md, section 8; CAL2_MIDCENTURY holds the same words), and Headliner's
-    // (plans/headliner/layout-2.md, section 8; CAL2_HEADLINER).
-    { k: 'tabDates', l: 'Tab: dates', d: CAL2_PAPERBACK.tabDates, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24] },
+    // (plans/headliner/layout-2.md, section 8; CAL2_HEADLINER) and Backline's (plans/backline/layout-2.md, section 8; CAL2_BACKLINE).
+    { k: 'tabDates', l: 'Tab: dates', d: CAL2_PAPERBACK.tabDates, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24], Backline: [null, 24] },
       hint: 'The first tab beside the line over the heading, marked with a dot; it links to this section. Left empty, it is not drawn.' },
-    { k: 'tabPackages', l: 'Tab: packages', d: CAL2_PAPERBACK.tabPackages, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24] },
+    { k: 'tabPackages', l: 'Tab: packages', d: CAL2_PAPERBACK.tabPackages, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24], Backline: [null, 24] },
       hint: 'The second tab; it links to your pricing and is drawn while pricing is on the page (not on phones). Left empty, it is not drawn.' },
-    { k: 'tabEnquire', l: 'Tab: enquire', d: CAL2_PAPERBACK.tabEnquire, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24] },
+    { k: 'tabEnquire', l: 'Tab: enquire', d: CAL2_PAPERBACK.tabEnquire, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 24], Midcentury: [null, 24], Headliner: [null, 24], Backline: [null, 24] },
       hint: 'The third tab; it links to the enquiry form and is drawn while the form is on the page (not on phones). Left empty, it is not drawn.' },
     { k: 'types',   l: 'Event types', type: 'area', d: CAL_TYPES.join(', '), in: [3], list: ',',
       chars: { Paperback: [null, null, null, 11], '*': [null, null, null, 13] }, count: [null, null, null, 4],
@@ -6680,8 +6949,11 @@ export const FIELDS = {
           // (the city · time line shares one Inter Tight line that wraps, and the row grows); layouts 2-4 are Grunge's rows, written out, as the earlier Headliner sections' were.
           Headliner: [24, 33, 41, 40],
           // Backline layout 1 measured 2026-11-29 beside the Sold out stamp (JP-184; limits.mjs map --themes=8 --designs=0, which ticks row 0): at 390 the stamp
-          // leaves the venue about 100 px, where it takes two lines (the frame's own first row) and a 20th letter takes a third. Layouts 2-4 are Pop's rows, written out.
-          Backline: [19, 18, 28, 40],
+          // leaves the venue about 100 px, where it takes two lines (the frame's own first row) and a 20th letter takes a third. Layouts 3-4 are Pop's rows, written out.
+          // Layout 2 measured 2026-12-22 on its own tree (plans/backline/layout-2.md, section 9): venue 31, two lines at 768 beside a tickets `↗` (user call:
+          // --extra-lines=gigs.venue; 73 at 1440, 43 at 390); the city 15 and the time 11, which share one line 29 characters long at 768 (the probe reads 21 and
+          // 18, each beside the other's seed); month 5 and day 3, the date set smaller in its column (`gigs[].dateEms`).
+          Backline: [19, 31, 28, 40],
           // Midcentury layout 1 measured 2026-12-13 beside the Sold out tag (plans/midcentury/layout-1.md, section 6; limits.mjs map --themes=9 --designs=0, which
           // ticks row 0): 22 at 390, where the tag leaves the venue about 138 px and it takes the frame's two lines (32 at 1440, 36 at 768). The city and the time
           // share one Space Mono line, allowed a second (--extra-lines=gigs.city,gigs.time; the row grows): 24 and 18, month 9 and day 4 in the 72 tile.
@@ -6693,7 +6965,7 @@ export const FIELDS = {
         city: { Retro: [22, 14, 20, 13], Editorial: [29, 13, 23, 13], Pop: [13, 13, 20, 13], Lattice: [14, 13, 20, 13], Paperback: [17, 23, 20, 13], Headliner: [46, 18, 20, 13],
           // Backline layout 1: the city and the time share one label line that wraps at 390 (the frame's does), so each is capped alone. Beside the Sold out stamp the probe reads 18 for the city
           // (a 19th takes a third line) and 16 for the time, held at the shared rows' 13 (2026-11-29).
-          Backline: [18, 13, 20, 13], Midcentury: [24, 15, 20, 13], '*': [20, 13, 20, 13] },
+          Backline: [18, 15, 20, 13], Midcentury: [24, 15, 20, 13], '*': [20, 13, 20, 13] },
         // Paperback's layout 1 re-measured with the sold-out pill in the seeded first row (session 5, JP-222; limits.mjs map --themes=6 --designs=0): at 390 the pill takes 68.6 of the
         // row, so the `city · time` line wraps past 17 / 11 characters (it was 28 / 23 while the seeded rows drew no chip; a Tickets chip on a linked row would have done the same).
         // No time cap is under 11, `Doors 22:00` (JP-184): Backline's layout-1 seed is stored with the first gig edit and follows the list to every template and layout,
@@ -6711,7 +6983,7 @@ export const FIELDS = {
       // longer counts them: its stat wall is `stats` (JP-077).
       hint: {
         '*': GIGS_HINT,
-        Backline: `${GIGS_HINT} In layout 1, a show ticked Sold out is stamped in place of its Tickets button.`,
+        Backline: `${GIGS_HINT} In layout 1, a show ticked Sold out is stamped in place of its Tickets button. Layout 2 prints the weekday over each date, worked out the same way.`,
         Paperback: `${GIGS_HINT} In layout 1, a show ticked Sold out gets a pink pill in place of its Tickets button.`,
         Headliner: `${GIGS_HINT} In layout 1, a show ticked Sold out has a pill in place of its Tickets button.`,
         Lattice: `${GIGS_HINT} In layout 1, a show ticked Sold out gets an orange pill in place of its Tickets button.`,
@@ -6752,7 +7024,9 @@ export const FIELDS = {
     { k: 'kicker',  l: 'Small heading', d: MAP_KICKER_2, in: [1],
       // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 9; limits.mjs map --themes=9 --designs=1, 2026-12-17): 19, what keeps the clay tag on the
       // eyebrow's row at 768 beside the tag's seed (51 at 1440, 28 at 390).
-      chars: { Retro: [null, 30], Lime: [null, 26], Pop: [null, 30], Paperback: [null, 18], Midcentury: [null, 19], Headliner: [null, 21], '*': [null, 30] },
+      // Backline's (plans/backline/layout-2.md, section 9; limits.mjs map --themes=8 --designs=1 --extra-lines=gigs.venue,travelTime,fee, 2026-12-22) are set by the
+      // same three pairs, at 768: `kicker` 21 beside `chipLabel` 13, `venueCta` 11 beside `routeCta` 14, `homeLabel` beside `venueLabel` at 22 each.
+      chars: { Retro: [null, 30], Lime: [null, 26], Pop: [null, 30], Paperback: [null, 18], Midcentury: [null, 19], Headliner: [null, 21], Backline: [null, 21], '*': [null, 30] },
       hint: { '*': 'The small line over the travel card’s heading. Left empty, it is not drawn.',
         Paperback: 'The handwritten line by the sparkle over the travel card’s heading. Left empty, it is not drawn.',
         Headliner: 'The line beside the orange arrow over the travel card’s heading. Left empty, neither is drawn.' } },
@@ -6760,20 +7034,21 @@ export const FIELDS = {
     // (Layout 2's "Other upcoming · 4", JP-095 (b), was removed 2026-11-12; Paperback's layout 2 draws it again, section 9, over the rows
     // under the travel card, its count the rows drawn.)
     // Midcentury's layout 2 draws it the same way (its section 9), seeded from its own table.
-    { k: 'listLabel', l: 'List heading', d: MAP_LIST_LABEL, in: { Paperback: [0, 1], Midcentury: [0, 1], Headliner: [0, 1], '*': [0] },
-      chars: { Retro: [37], Lime: [40], Grunge: [41], Editorial: [46], Pop: [31], Lattice: [31], Paperback: [30, 67], Headliner: [38, 70], Backline: [39],
+    { k: 'listLabel', l: 'List heading', d: MAP_LIST_LABEL, in: { Paperback: [0, 1], Midcentury: [0, 1], Headliner: [0, 1], Backline: [0, 1], '*': [0] },
+      chars: { Retro: [37], Lime: [40], Grunge: [41], Editorial: [46], Pop: [31], Lattice: [31], Paperback: [30, 67], Headliner: [38, 70], Backline: [39, 54],
         // layout 2 measured 2026-12-17 (its section 9): one line over the list at 768 (90 at 1440, 54 at 390), the count after it
         Midcentury: [27, 52] },
       hint: 'The label over the list of gigs, before its count. Left empty, neither is drawn.' },
     // Paperback's layout-2 travel card tag, the frame's `● Confirmed` (section call 9 (3)): uncased, not drawn when emptied.
     // Midcentury's layout 2 draws the same tag in clay, on the eyebrow's row (its section 9).
-    { k: 'chipLabel', l: 'Travel card tag', d: MAP2_PAPERBACK.chipLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
+    { k: 'chipLabel', l: 'Travel card tag', d: MAP2_PAPERBACK.chipLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
       // Midcentury's is arithmetic (Space Mono is monospaced): 15, what keeps the tag on the eyebrow's row at 768 beside the eyebrow's seed (23 at 390). The probe
       // reads the tag alone, on a row of its own (39).
-      chars: { Paperback: [null, 21], Midcentury: [null, 15], Headliner: [null, 12] },
+      chars: { Paperback: [null, 21], Midcentury: [null, 15], Headliner: [null, 12], Backline: [null, 13] },
       hint: { '*': 'The yellow tag beside the travel card’s heading. Left empty, it is not drawn.',
         Midcentury: 'The clay tag at the top right of the travel card. Left empty, it is not drawn.',
-        Headliner: 'The words after the dot at the top right of the travel card. Left empty, neither is drawn.' } },
+        Headliner: 'The words after the dot at the top right of the travel card. Left empty, neither is drawn.',
+        Backline: 'The khaki tag at the top right of the travel card. Left empty, it is not drawn.' } },
     { k: 'heading', l: 'Heading', d: 'Manchester',
       // Layouts 1 and 2 start from the picked town (mapHeadingSeed).
       chars: { Retro: [20, 20, 39, 25], Lime: [19, 17, 34, 24], Grunge: [16, 20, 37, 25], Editorial: [11, 19, 22, 22],
@@ -6781,7 +7056,7 @@ export const FIELDS = {
         // Headliner layout 1 measured (limits.mjs map --themes=7 --designs=0): 15 at 1440, 12 at 768, 11 at 390 (a twelfth letter wraps the town); layouts 2-4 are Grunge's.
         Headliner: [11, 25, 37, 25],
         // Backline layout 1 measured (limits.mjs map --themes=8 --designs=0): 16 at 1440, 12 at 768, 11 at 390 (a twelfth letter wraps the town; the seed's `manchester.` is exactly 11);
-        // a typed heading prints as typed, and `mapHeadingSeed` seeds the town in this cap less one, plus the stop. Layouts 2-4 are Pop's.
+        // a typed heading prints as typed, and `mapHeadingSeed` seeds the town in this cap less one, plus the stop. Layouts 3-4 are Pop's; layout 2 measured on its own tree (section 9 of its plan), Pop's number again: 21 at 768 (35 / 25).
         Backline: [11, 21, 25, 23],
         // Midcentury layout 1 measured (limits.mjs map --themes=9 --designs=0): 17 at 1440, 12 at 768, 11 at 390 (past it the sample wraps a second line; one word is
         // fitted to the room, never broken). Layouts 3-4 are Headliner's, what `specAt` read before. Layout 2 measured 2026-12-17 on its own tree
@@ -6796,14 +7071,14 @@ export const FIELDS = {
           + 'shows the Location you typed on the header instead.' },
     // Paperback's layout-2 frame prints no terms (its foot is the computed `UK · 5 pins · 120 mi radius`, section 9).
     // Nor does Midcentury's (its section 9).
-    { k: 'terms',   l: 'Travel charges',   d: MAP_TERMS, in: { Paperback: [0], Midcentury: [0], Headliner: [0], '*': [0, 1] },
+    { k: 'terms',   l: 'Travel charges',   d: MAP_TERMS, in: { Paperback: [0], Midcentury: [0], Headliner: [0], Backline: [0], '*': [0, 1] },
       chars: { Retro: [59, 50], Lime: [58, 41], Pop: [45, 51], Lattice: [39, 51], Paperback: [44, 42], Headliner: [58, 51], Backline: [58, 51], Midcentury: [36, 51], '*': [58, 51] } },
     // Midcentury's layout 2 (its section 9, limits.mjs map --themes=9 --designs=1 --extra-lines=travelTime,fee, 2026-12-17): 12 each, by hand. The value is fitted
     // to its tile by its widest word (`vm.mapStatEms`) and may take two lines (the tiles grow together): the probe reads 14 with the 75 % floor, 8 on one line.
     { k: 'travelTime', l: 'Travel time (layout 2)', d: MAP_TRAVEL_TIME, in: [1],
-      chars: { Retro: [null, 11], Paperback: [null, 7], Midcentury: [null, 12], Headliner: [null, 12], '*': [null, 13] } },
+      chars: { Retro: [null, 11], Paperback: [null, 7], Midcentury: [null, 12], Headliner: [null, 12], Backline: [null, 13], '*': [null, 13] } },
     { k: 'fee',        l: 'Booking fee (layout 2)', d: MAP_FEE, in: [1],
-      chars: { Retro: [null, 11], Paperback: [null, 7], Midcentury: [null, 12], Headliner: [null, 12], '*': [null, 13] } },
+      chars: { Retro: [null, 11], Paperback: [null, 7], Midcentury: [null, 12], Headliner: [null, 12], Backline: [null, 13], '*': [null, 13] } },
     // JP-095 (b) · JP-096 (user call, 2026-10-01): layout 2's travel card, the
     // frame's own words, uncased. A label or caption left empty is not drawn; a
     // stat's label goes with its value, as the cell always did; the two pills
@@ -6811,44 +7086,46 @@ export const FIELDS = {
     // The town under it is the map's own (`vm.mapHome`, off `place`), not the header's Location, since 2026-11-09.
     { k: 'homeLabel',   l: 'Home town heading',   d: MAP_HOME_LABEL, in: [1],
       // Midcentury's layout 2 (its section 9): 22 for this and the venue's, arithmetic: the two share the 768 row with the dashed rule's 40 (the probe reads 24, each alone).
-      chars: { Lime: [null, 16], Paperback: [null, 33], Midcentury: [null, 22], Headliner: [null, 24], '*': [null, 18] },
+      chars: { Lime: [null, 16], Paperback: [null, 33], Midcentury: [null, 22], Headliner: [null, 24], Backline: [null, 22], '*': [null, 18] },
       hint: 'The small line over your home town on the travel card. The town is this section’s Town or city. '
           + 'Left empty, it is not drawn.' },
     // Paperback's layout-2 frame prints neither caption (section 9).
     // Nor does Midcentury's (its section 9).
-    { k: 'homeCaption', l: 'Home town caption', d: MAP_HOME_CAPTION, in: { Paperback: [], Midcentury: [], Headliner: [], '*': [1] },
+    { k: 'homeCaption', l: 'Home town caption', d: MAP_HOME_CAPTION, in: { Paperback: [], Midcentury: [], Headliner: [], Backline: [], '*': [1] },
       chars: { Lime: [null, 16], Paperback: [null, 17], '*': [null, 18] },
       hint: 'The small line under your home town. Left empty, it is not drawn.' },
     { k: 'venueLabel',  l: 'Venue heading',  d: MAP_VENUE_LABEL, in: [1],
-      chars: { Paperback: [null, 30], Midcentury: [null, 22], Headliner: [null, 24], '*': [null, 20] },
+      chars: { Paperback: [null, 30], Midcentury: [null, 22], Headliner: [null, 24], Backline: [null, 22], '*': [null, 20] },
       hint: 'The small line over the featured gig’s city. Left empty, it is not drawn.' },
-    { k: 'venueCaption', l: 'Venue caption', d: MAP_VENUE_CAPTION, in: { Paperback: [], Midcentury: [], Headliner: [], '*': [1] },
+    { k: 'venueCaption', l: 'Venue caption', d: MAP_VENUE_CAPTION, in: { Paperback: [], Midcentury: [], Headliner: [], Backline: [], '*': [1] },
       chars: { Lime: [null, 16], Paperback: [null, 17], '*': [null, 18] },
       hint: 'The small line under the featured gig’s city. Left empty, it is not drawn.' },
     { k: 'radiusLabel', l: 'Max travel heading', d: MAP_RADIUS_LABEL, in: [1],
       // Midcentury's layout 2 (its section 9, measured 2026-12-17): 13 for each of the three, one line in the 768 tile (26 at 1440, 15 at 390).
-      chars: { Retro: [null, 14], Lime: [null, 15], Paperback: [null, 17], Midcentury: [null, 13], Headliner: [null, 17], '*': [null, 17] },
+      chars: { Retro: [null, 14], Lime: [null, 15], Paperback: [null, 17], Midcentury: [null, 13], Headliner: [null, 17], Backline: [null, 13], '*': [null, 17] },
       hint: 'Over Coverage on the travel card. Left empty, the value stands alone.' },
     { k: 'travelTimeLabel', l: 'Travel time heading', d: MAP_TIME_LABEL, in: [1],
-      chars: { Retro: [null, 14], Lime: [null, 15], Paperback: [null, 15], Midcentury: [null, 13], Headliner: [null, 17], '*': [null, 17] },
+      chars: { Retro: [null, 14], Lime: [null, 15], Paperback: [null, 15], Midcentury: [null, 13], Headliner: [null, 17], Backline: [null, 13], '*': [null, 17] },
       hint: 'Over Travel time on the travel card. Left empty, the value stands alone.' },
     { k: 'feeLabel',    l: 'Booking fee heading', d: MAP_FEE_LABEL, in: [1],
-      chars: { Retro: [null, 14], Lime: [null, 15], Paperback: [null, 14], Midcentury: [null, 13], Headliner: [null, 17], '*': [null, 17] },
+      chars: { Retro: [null, 14], Lime: [null, 15], Paperback: [null, 14], Midcentury: [null, 13], Headliner: [null, 17], Backline: [null, 13], '*': [null, 17] },
       hint: 'Over Booking fee on the travel card. Left empty, the value stands alone.' },
     { k: 'venueCta',    l: 'Venue link button', d: MAP_VENUE_CTA, in: [1],
       // Midcentury's layout 2 (its section 9): 11 here and 15 for the directions', arithmetic, the two buttons on one row at 768. Measured directly, both at
       // their caps keep the row (each alone holds 12 and 16 beside the other's seed; the probe reads 34 for each, alone on a row of its own).
-      chars: { Retro: [null, 11], Lime: [null, 10], Grunge: [null, 10], Editorial: [null, 19], Pop: [null, 20], Paperback: [null, 16], Midcentury: [null, 11], Headliner: [null, 12] },
+      chars: { Retro: [null, 11], Lime: [null, 10], Grunge: [null, 10], Editorial: [null, 19], Pop: [null, 20], Paperback: [null, 16], Midcentury: [null, 11], Headliner: [null, 12], Backline: [null, 11] },
       hint: { '*': 'Opens the featured gig’s tickets link on the published page. Left empty, it shows “Venue Link” again.',
         Paperback: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.',
         Midcentury: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.',
-        Headliner: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.' } },
+        Headliner: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.',
+        Backline: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.' } },
     { k: 'routeCta',    l: 'Directions button', d: MAP_ROUTE_CTA, in: [1],
-      chars: { Retro: [null, 22], Lime: [null, 17], Grunge: [null, 19], Editorial: [null, 24], Pop: [null, 28], Paperback: [null, 19], Midcentury: [null, 15], Headliner: [null, 16] },
+      chars: { Retro: [null, 22], Lime: [null, 17], Grunge: [null, 19], Editorial: [null, 24], Pop: [null, 28], Paperback: [null, 19], Midcentury: [null, 15], Headliner: [null, 16], Backline: [null, 14] },
       hint: { '*': 'Opens directions to the featured gig on the published page. Left empty, it shows “Get Directions” again.',
         Paperback: 'Opens directions to the featured gig on the published page. Left empty, it shows its first words again.',
         Midcentury: 'Opens directions to the featured gig on the published page. Left empty, it shows its first words again.',
-        Headliner: 'Opens directions to the featured gig on the published page. Left empty, it shows its first words again.' } },
+        Headliner: 'Opens directions to the featured gig on the published page. Left empty, it shows its first words again.',
+        Backline: 'Opens directions to the featured gig on the published page. Left empty, it shows its first words again.' } },
     // Layout 3's foot pill, the frame's "See all gigs", and the only layout that
     // draws one. Live it lifts the pager and lists every gig under the current
     // filter; where the list is already one page it stays a picture (the
@@ -6863,18 +7140,19 @@ export const FIELDS = {
     // Paperback's layout 2 draws it at both its seats (section call 9 (4), reversing 2026-10-14 there alone): the map card's `● In transit`
     // and every row's cyan pill, one field.
     // Midcentury's layout 2 draws it at the same two seats (its section 9): the map card's `● In transit` and every row's navy tag.
-    { k: 'status',  l: 'Map label', d: MAP_STATUS, in: { Paperback: [1, 2], Midcentury: [1, 2], Headliner: [1, 2], '*': [2] },
+    { k: 'status',  l: 'Map label', d: MAP_STATUS, in: { Paperback: [1, 2], Midcentury: [1, 2], Headliner: [1, 2], Backline: [1, 2], '*': [2] },
       // Midcentury's layout 2 (its section 9, measured 2026-12-17): 11, the row's tag beside the venue at 768 (31 at 1440, 20 at 390).
-      chars: { Paperback: [null, 13, 20], Midcentury: [null, 11, 20], Headliner: [null, 11, 20], '*': [null, null, 20] },
+      chars: { Paperback: [null, 13, 20], Midcentury: [null, 11, 20], Headliner: [null, 11, 20], Backline: [null, 12, 20], '*': [null, null, 20] },
       hint: { '*': 'The tag above the featured gig.',
         Paperback: 'The tag over the featured gig on the map card; layout 2 also prints it on every gig in the list. Left empty, it is not drawn.',
         Midcentury: 'The tag over the featured gig on the map card; layout 2 also prints it on every gig in the list. Left empty, it is not drawn.',
-        Headliner: 'The words over the featured gig on the map card; layout 2 also prints them at the end of every gig in the list. Left empty, they are not drawn.' } },
+        Headliner: 'The words over the featured gig on the map card; layout 2 also prints them at the end of every gig in the list. Left empty, they are not drawn.',
+        Backline: 'The words over the featured gig on the map card; layout 2 also prints them in a dotted box on every gig in the list. Left empty, neither is drawn.' } },
     { k: 'updated', l: 'Map caption', d: MAP_UPDATED, in: [1, 2],
       // Midcentury's layout 2 (its section 9): 38, arithmetic, what keeps it on the Map label's row at 390 with that label at its cap (the probe reads 53, alone).
-      chars: { Lime: [null, 31, 31], Paperback: [null, 53, 32], Midcentury: [null, 38, 34], Headliner: [null, 42, 34], '*': [null, 35, 34] } },
+      chars: { Lime: [null, 31, 31], Paperback: [null, 53, 32], Midcentury: [null, 38, 34], Headliner: [null, 42, 34], Backline: [null, 38, 34], '*': [null, 35, 34] } },
     { k: 'expand',  l: 'Map link text', d: MAP_EXPAND, in: [1, 2],
-      chars: { Paperback: [null, 35, 22], Headliner: [null, 28, 22], '*': [null, 22, 22] },
+      chars: { Paperback: [null, 35, 22], Headliner: [null, 28, 22], Backline: [null, 28, 22], '*': [null, 22, 22] },
       hint: 'Opens directions to the gig the panel is showing, on the published page. Leave empty to hide it.' },
     { k: 'span',    l: 'Map side note', d: MAP_SPAN, in: [3],
       chars: { Paperback: [null, null, null, 51], '*': [null, null, null, 58] },
@@ -6893,12 +7171,13 @@ export const FIELDS = {
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 11) sets the line in Space Mono beside the three shapes, seeded `What clients say`:
     // 50, one line at 390 (limits.mjs testimonials --themes=9 --designs=1, 2026-12-18: 156 / 94 / 50).
     // Headliner's layout 2 (plans/headliner/layout-2.md, section 11) sets it in Anton after the orange block arrow, seeded `What clients say`.
-    { k: 'eyebrow', l: 'Line over the heading', d: TESTI2_PAPERBACK.eyebrow, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
+    { k: 'eyebrow', l: 'Line over the heading', d: TESTI2_PAPERBACK.eyebrow, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
       // Headliner's layout 2 measured 2026-12-21: 165 / 104 / 54, the 390 row's one line after the arrow.
-      chars: { Paperback: [null, 43], Midcentury: [null, 50], Headliner: [null, 54] },
+      chars: { Paperback: [null, 43], Midcentury: [null, 50], Headliner: [null, 54], Backline: [null, 60] },
       hint: { '*': 'The handwritten line over the heading. Left empty, it is not drawn.',
         Midcentury: 'The small line over the heading, beside the three shapes. Left empty, it is not drawn.',
-        Headliner: 'The small line over the heading, after the orange arrow. Left empty, it is not drawn.' } },
+        Headliner: 'The small line over the heading, after the orange arrow. Left empty, it is not drawn.',
+        Backline: 'The small line over the heading, after its Nº. Left empty, neither is drawn.' } },
     // A textarea, because layout 2's default breaks onto a second line.
     // Session 9 of the character-limits pass: a display head, held to its
     // frame's lines (not a block), though a textarea for layout 2's typed break.
@@ -6914,7 +7193,10 @@ export const FIELDS = {
         Headliner: [null, 59, 30, 30],
         // Midcentury's layout 2 measured 2026-12-18 (limits.mjs testimonials --themes=9 --designs=1): 48 / 47 / 41, the frame's two lines at 1440
         // and 768 and three at 390; layouts 3 and 4 are Headliner's, what `specAt` resolved until now.
-        Midcentury: [null, 41, 30, 30] },
+        Midcentury: [null, 41, 30, 30],
+        // Backline's layout 2 measured 2026-12-22 (limits.mjs testimonials --themes=8 --designs=1 --upright): 59 / 54 / 46, the frame's two lines
+        // at 1440 and 768 and three at 390; layouts 3 and 4 are Pop's, what `specAt` resolved until now.
+        Backline: [null, 46, 22, 22] },
       hint: 'Layouts 2, 3 and 4 each start from their own heading. A line break you type is '
           + 'kept in layout 2.' },
     // Layout 2 was the first design to head this section, so both of the plain
@@ -6926,7 +7208,7 @@ export const FIELDS = {
       // Paperback's layout 2 measured 2026-12-16: 185 / 111 / 123, the 768 line's one line (the frame sets it on one; the others wrap).
       // Midcentury's layout 2 measured 2026-12-18: 144 / 94 / 91, one line at 1440 and 768 and the frame's two at 390; layout 3 is the '*' row's.
       // Headliner's layout 2 measured 2026-12-21: 204 / 131 / 133, two lines at 768 where the seed's one and the frame's two at 390.
-      chars: { Retro: [null, 114, 86], Lime: [null, 114, 87], Paperback: [null, 111, 67], Midcentury: [null, 91, 67], Headliner: [null, 131, 67], '*': [null, 114, 67] },
+      chars: { Retro: [null, 114, 86], Lime: [null, 114, 87], Paperback: [null, 111, 67], Midcentury: [null, 91, 67], Headliner: [null, 131, 67], Backline: [null, 105, 67], '*': [null, 114, 67] },
       hint: 'The line under the heading in layout 2, and the sentence on the stat '
           + 'card in layout 3.' },
     // The seventh structured editor and the sixth repeater. Replaces a flattened
@@ -6962,15 +7244,17 @@ export const FIELDS = {
         // initials, and `when` over the quote beside the clay quarter (the one layout 2 that draws it). Measured 2026-12-18 (limits.mjs
         // testimonials --themes=9 --designs=1): `who` 41 (107 / 69 / 41), `role` 45 (123 / 82 / 45) and `when` 47 (136 / 93 / 47), each the 390
         // one-line limit; `quote` held to the shared 190 (measured open at 400: the card grows, and the tiles with it).
-        who: { Midcentury: [42, 41, 25, 27], Backline: [40, 32, 15, 27], Retro: [28, 48, 25, 27], Lime: [39, 45, 20, 27], Grunge: [28, 50, 25, 27],
+        // Backline layout 2 measured 2026-12-22 (limits.mjs testimonials --themes=8 --designs=1 --upright): `who` 44 (117 / 75 / 44) and `role` 50
+        // (138 / 92 / 50), once each in the card's foot; `when` 37 (139 / 90 / 37), after `re:` and beside the stars; `quote` the shared 190 (open).
+        who: { Midcentury: [42, 41, 25, 27], Backline: [40, 44, 15, 27], Retro: [28, 48, 25, 27], Lime: [39, 45, 20, 27], Grunge: [28, 50, 25, 27],
           Editorial: [17, 27, 13, 27], Pop: [18, 32, 15, 27], Lattice: [35, 32, 15, 27],
           // Headliner's layout 2 measured 2026-12-21: `who` 54 (142 / 100 / 54) and `role` 63 (174 / 115 / 63), the 390 foot's one line each.
           Paperback: [45, 48, 13, 23], Headliner: [54, 54, 25, 27] },
         quote: { Lime: [66, 190, 190, 190], Grunge: [68, 190, 190, 190], Editorial: [66, 190, 190, 190],
           Lattice: [190, 190, 190, 190], Paperback: [170, 190, 190, 190], Headliner: [190, 190, 190, 190], Midcentury: [190, 190, 190, 190], '*': [190, 190, 190, 190] },
-        role: { Backline: [40, 48, 26, 29], Retro: [28, 48, 26, 29], Lime: [45, 48, 26, 27], Grunge: [28, 48, 26, 29], Lattice: [35, 48, 26, 29],
+        role: { Backline: [40, 50, 26, 29], Retro: [28, 48, 26, 29], Lime: [45, 48, 26, 27], Grunge: [28, 48, 26, 29], Lattice: [35, 48, 26, 29],
           Paperback: [45, 54, 26, 28], Headliner: [54, 63, 26, 29], Midcentury: [42, 45, 26, 29], '*': [26, 48, 26, 29] },
-        when: { Backline: [40], Retro: [30], Pop: [30], Lattice: [21], Paperback: [31], Headliner: [47], Midcentury: [36, 47], '*': [46] },
+        when: { Backline: [40, 37], Retro: [30], Pop: [30], Lattice: [21], Paperback: [31], Headliner: [47], Midcentury: [36, 47], '*': [46] },
       },
       hint: { '*': 'Each row is one review. Layouts 1, 2 and 4 page through them; layout 3 '
           + 'gives each one a card on its wall, and a row with no name or role '
@@ -6996,20 +7280,27 @@ export const FIELDS = {
           + 'gives each one a card on its wall, and a row with no name or role '
           + 'becomes a plain quote card there. The date line is the small line over the quote in layout 1. '
           + "Layout 2's tiles take the name's initials, a couple's & kept (Sarah & Tom reads S&T) — layout 4 "
-          + 'marks its card with initials too; layouts 2, 3 and 4 have no seat for the date.' } },
-    // Backline's layout 1 draws it too, in the card's round stamp (user call, 2026-11-25): seeded 5 there (`TESTI_RATING_BACKLINE`),
+          + 'marks its card with initials too; layouts 2, 3 and 4 have no seat for the date.',
+        // Section 11 of plans/backline/layout-2.md: the tiles keep the `&`, and the card prints the date line after `re:`.
+        Backline: 'Each row is one review. Layouts 1, 2 and 4 page through them; layout 3 '
+          + 'gives each one a card on its wall, and a row with no name or role '
+          + 'becomes a plain quote card there. The date line is the small line over the quote in layouts 1 and 2 '
+          + '(layout 2 starts it as the kind of event and puts “re:” before it). '
+          + "Layout 2's tiles take the name's initials, a couple's & kept (Sarah & Tom reads S&T) — layout 4 "
+          + 'marks its card with initials too; layouts 3 and 4 have no seat for the date.' } },
+    // Backline's layouts 1 and 2 draw it too, in the round stamp (user calls, 2026-11-25 and 2026-12-22): seeded 5 there (`TESTI_RATING_BACKLINE`),
     // and an emptied one leaves the two rings bare. 4 is what the 38px inside the inner ring holds beside the `/5`.
-    { k: 'rating',  l: 'Rating', d: TESTI_RATING, in: { Backline: [0, 2], '*': [2] },
+    { k: 'rating',  l: 'Rating', d: TESTI_RATING, in: { Backline: [0, 1, 2], '*': [2] },
       chars: { Retro: [null, null, 8], Lime: [null, null, 7], Grunge: [null, null, 9], Editorial: [null, null, 5],
-        Pop: [null, null, 7], Lattice: [null, null, 7], Paperback: [null, null, 4], Headliner: [null, null, 9], Backline: [4, null, 7] },
+        Pop: [null, null, 7], Lattice: [null, null, 7], Paperback: [null, null, 4], Headliner: [null, null, 9], Backline: [4, 4, 7] },
       hint: { '*': 'The big number on the stat card, printed out of 5. Empty it to show how many reviews there are instead.',
-        Backline: 'Printed out of 5, in the round stamp (layout 1) and as the big number on the stat card (layout 3). '
+        Backline: 'Printed out of 5, in the round stamp (layouts 1 and 2; layout 2 on a computer screen only) and as the big number on the stat card (layout 3). '
           + 'Emptying it leaves no score in the stamp, and shows the review count on the stat card.' } },
     // Backline's layout-1 stamp (JP-188, RING_BACKLINE): `stamp` marks a field set in an svg that must fit it (limits.mjs judges it by `data-fit`).
     // Measured 2026-11-30 (limits.mjs testimonials --themes=8 --designs=0 --upright): 10 and 12, the arcs' room in prose; the art squeezes wider letters onto the arc.
-    { k: 'ringLead', l: 'Stamp, first phrase', d: RING_BACKLINE.ringLead, in: { Backline: [0], '*': [] }, stamp: true, chars: 10,
-      hint: 'Round the upper left of the review stamp, in capitals. Left empty, it is not drawn.' },
-    { k: 'ringTail', l: 'Stamp, second phrase', d: RING_BACKLINE.ringTail, in: { Backline: [0], '*': [] }, stamp: true, chars: 12,
+    { k: 'ringLead', l: 'Stamp, first phrase', d: RING_BACKLINE.ringLead, in: { Backline: [0, 1], '*': [] }, stamp: true, chars: 10,
+      hint: 'Round the upper left of the review stamp, in capitals. Left empty, it is not drawn. Layout 2 draws the stamp on a computer screen only, and not at all with both phrases and the rating empty.' },
+    { k: 'ringTail', l: 'Stamp, second phrase', d: RING_BACKLINE.ringTail, in: { Backline: [0, 1], '*': [] }, stamp: true, chars: 12,
       hint: 'Round the lower right of the review stamp, in capitals. Left empty, it is not drawn.' },
     // Paperback's layout 1 (JP-226): the words round the star disc, drawn at tablet and phone width alone (the 1440 disc is a plain ring), in capitals by the svg.
     // Its layout 2 (section 11) draws them on the pink seal over the band's right-hand corner, at desktop width alone: the form's seal, glyph for glyph.
@@ -7020,7 +7311,7 @@ export const FIELDS = {
     { k: 'stars',   l: 'Star rating', d: TESTI_STARS, in: { Midcentury: [2], '*': [1, 2] },
       // Paperback's layout 2 measured 2026-12-16: 115 / 76 / 42, the 390 row's one line beside the sparkle (each star a drawn cell).
       // Headliner's layout 2 measured 2026-12-21: 157 / 103 / 49, the run's one line in the card's top corner at 390, beside the quote mark.
-      chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 42, 33], Headliner: [null, 49, 36], '*': [null, 44, 36] },
+      chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 42, 33], Headliner: [null, 49, 36], Backline: [null, 35, 36], '*': [null, 44, 36] },
       hint: { '*': 'Layout 2 prints them in the corner of the card, beside the reviewer; layout 3 beside '
           + 'the faces on its stat card. Empty it to drop them.',
         // Headliner's layout 2 (section 11 of its plan) sets them in the card's top corner, opposite the big quote mark.
@@ -7031,7 +7322,7 @@ export const FIELDS = {
     // Midcentury's layout 2 (section 11 of its plan) seeds the same `Book now`, a square rust button under the card: 43, its one line at
     // 390 (147 / 88 / 43, measured 2026-12-18).
     // Headliner's (section 11 of its plan) the same words, a black box with the drawn `↗`: 55, its one line at 390 (196 / 116 / 55, measured 2026-12-21).
-    { k: 'cta',     l: 'Button', d: 'Book Now', in: [1], chars: { Paperback: [null, 61], Midcentury: [null, 43], Headliner: [null, 55], '*': [null, 16] },
+    { k: 'cta',     l: 'Button', d: 'Book Now', in: [1], chars: { Paperback: [null, 61], Midcentury: [null, 43], Headliner: [null, 55], Backline: [null, 45], '*': [null, 16] },
       hint: 'The pill under the card, which scrolls to wherever the page takes a '
           + 'booking. Emptying it drops the pill. Layout 2 only.' },
   ],
@@ -7052,21 +7343,24 @@ export const FIELDS = {
       hint: { '*': 'The big picture above the heading. Layout 2 only.',
         Paperback: 'The left of the two pictures under the reasons to book. Layout 2 only, and on a computer screen only: tablets and phones show neither.',
         Midcentury: 'The left of the two pictures under the reasons to book. Layout 2 only, and on a computer screen only: tablets and phones show neither.',
-        Headliner: 'The left of the two pictures under the reasons to book. Layout 2 only, and on a computer screen only: tablets and phones show neither.' } },
+        Headliner: 'The left of the two pictures under the reasons to book. Layout 2 only, and on a computer screen only: tablets and phones show neither.',
+        Backline: 'The left of the two taped pictures under the reasons to book. Layout 2 only, and on a computer screen only: tablets and phones show neither.' } },
     // Midcentury's layout 2 draws the same two (plans/midcentury/layout-2.md, section 10).
-    // …and Headliner's (plans/headliner/layout-2.md, section 10).
-    { k: 'photo2',   l: 'Second photo', type: 'image', aspect: [1, 1], in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
+    // …and Headliner's (plans/headliner/layout-2.md, section 10), and Backline's, in taped polaroids (plans/backline/layout-2.md, section 10).
+    { k: 'photo2',   l: 'Second photo', type: 'image', aspect: [1, 1], in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
       hint: 'The right of the two pictures under the reasons to book. On a computer screen only: tablets and phones show neither.' },
     // Paperback's layout-2 script over the heading (section 10), seeded with the frame's words, uncased, not drawn when emptied.
     // 39: one line at 390 (62 / 70 / 39, measured upright: the line is turned 2 degrees), section 10.
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 10) sets the line in Space Mono beside the three shapes, seeded `Book the act`:
     // 50, one line at 390 (limits.mjs form --themes=9 --designs=1, 2026-12-18: 86 / 97 / 50).
     // Headliner's layout 2 (plans/headliner/layout-2.md, section 10) sets it in Anton beside a black block arrow, seeded `Book the act`.
-    { k: 'eyebrow',  l: 'Line over the heading', d: FORM2_PAPERBACK.eyebrow, in: { Paperback: [1], Midcentury: [1], Headliner: [1], '*': [] },
-      chars: { Paperback: [null, 39], Midcentury: [null, 50], Headliner: [null, 59] },
+    { k: 'eyebrow',  l: 'Line over the heading', d: FORM2_PAPERBACK.eyebrow, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
+      // Backline's layout 2 (plans/backline/layout-2.md, section 10; limits.mjs form --themes=8 --designs=1 --upright, 2026-12-22): 60 beside its `№` (one line at 390; 108 / 112 wide).
+      chars: { Paperback: [null, 39], Midcentury: [null, 50], Headliner: [null, 59], Backline: [null, 60] },
       hint: { '*': 'The handwritten line over the heading. Left empty, it is not drawn.',
         Midcentury: 'The small line over the heading, beside the three shapes. Left empty, it is not drawn.',
-        Headliner: 'The small line over the heading, beside the arrow. Left empty, it is not drawn.' } },
+        Headliner: 'The small line over the heading, beside the arrow. Left empty, it is not drawn.',
+        Backline: 'The small line over the heading, after its Nº. Left empty, neither is drawn.' } },
     // A textarea, because the default breaks after "Let's make" — layout 2
     // keeps the break, the others read it as a space. Layout 3 starts from
     // formHeading3(name) and layout 4 from FORM_HEADING_4 — special-cased, as
@@ -7085,6 +7379,7 @@ export const FIELDS = {
       // under the seed's 36, so the seed is the floor and a 34-to-36 character head may set a fourth line there, which the two cards absorb together; layouts 2-4 are Pop's.
       chars: { Retro: [45, 36, 32, 20], Lime: [37, 37, 32, 19], Grunge: [36, 40, 41, 25],
         Editorial: [36, 42, 30, 12], Pop: [36, 40, 30, 17], Lattice: [37, 40, 30, 17], Paperback: [41, 36, 30, 17], Headliner: [36, 38, 41, 25],
+        // Backline's layout 2 (plans/backline/layout-2.md, section 10) measured 40 (40 / 40 / 46: the frame's two lines at 1440 and 768, three at 390).
         Backline: [36, 40, 30, 17],
         // Midcentury's layout 1 measured 2026-12-14 (limits.mjs form --themes=9 --designs=0, every key below): 32 at 1440 (a fourth line past it; 61 at 768, 46 at 390),
         // under the seed's 36, so the seed is the floor (the panel stretched to the form cell has room for the fourth line); layouts 3-4 as specAt resolved them before (Headliner's).
@@ -7111,13 +7406,14 @@ export const FIELDS = {
       // Paperback's layout 1 measured 5 rows (the sixth meets the blob's art at 1440) and 20 a line at 390, under the seed's own 29
       // (the frame's longest, one line there), so the seed is the floor.
       // Headliner's layout 1 measured 39 a line (desktop 48, tablet 95, mobile 39: the row's text beside its numeral) and 9 rows (16 measured, open); layout 2 the shared row.
-      // Backline's layout 1 measured 35 a line (the 390 row wraps past it; 43 / 80 wide) and holds the shared 9 rows (16 measured, open); layout 2 is the '*' row's.
+      // Backline's layout 1 measured 35 a line (the 390 row wraps past it; 43 / 80 wide) and holds the shared 9 rows (16 measured, open). Its layout 2
+      // (plans/backline/layout-2.md, section 10) measured 55 a line (one line at 390; 95 / 105 wide) and keeps the shared 9 (16 measured, open: the 1440 row wraps).
       // Midcentury's layout 1 measured 31 a line (the 390 row wraps past it; 39 / 72 wide) and holds the shared 9 rows (16 measured, open). Its layout 2
       // (plans/midcentury/layout-2.md, section 10) measured 51 a line (one line at 390; 86 / 94 wide) and keeps the shared 9 (16 measured, open: the 1440 row wraps).
       // Headliner's layout 2 (plans/headliner/layout-2.md, section 10) measured 70 a line (one line at 390; 120 / 132 wide) and keeps the shared 9 (16 measured, open).
       // Paperback's layout 2 measured 56 a line (one line at 390; 94 / 103 wide), its own card (plans/paperback/layout-2.md, section 10). The count is open
       // (16 measured: the 1440 row wraps and the narrow column grows), held at layout 1's 5: past three the 1440 row takes a second line.
-      chars: { Retro: [45, 32], Pop: [42, 31], Editorial: [34, 29], Lattice: [33, 34], Paperback: [29, 56], Headliner: [39, 70], Backline: [35, 34], Midcentury: [31, 51], '*': [34, 34] },
+      chars: { Retro: [45, 32], Pop: [42, 31], Editorial: [34, 29], Lattice: [33, 34], Paperback: [29, 56], Headliner: [39, 70], Backline: [35, 55], Midcentury: [31, 51], '*': [34, 34] },
       count: { Editorial: [6, 9], Lattice: [9, 9], Paperback: [5, 5], Backline: [9, 9], '*': [9, 9] },
       rows: { placeholder: 'Promise', add: 'Add promise' },
       hint: 'The ticked list beside the form.' },
@@ -7140,7 +7436,9 @@ export const FIELDS = {
           // Paperback's layout 2 measured 57 (86 / 126 / 57: the label is a line over its box), section 10.
           Editorial: [24, 33, 41, 14], Pop: [32, 33, 40, 19], Lattice: [40, 33, 40, 19], Paperback: [45, 57, 30, 15],
           // Headliner's layout 1 measured 48 (64 / 50 / 48); layouts 3-4 Grunge's, written out. Its layout 2 (section 10) measured 67 (92 / 143 / 67, a line over its box).
-          Headliner: [48, 67, 76, 30], Backline: [41, 33, 40, 19],
+          Headliner: [48, 67, 76, 30],
+          // Backline's layout 2 (section 10) measured 55 (75 / 119 / 55, a line over its box).
+          Backline: [41, 55, 40, 19],
           // Midcentury's layout 1 measured 36 (48 / 38 / 36, a second line past it); layouts 3-4 Headliner's, as specAt resolved them before. Its layout 2 (section 10)
           // measured 52 (70 / 108 / 52: the label is a line over its box).
           Midcentury: [36, 52, 76, 30] },
@@ -7149,8 +7447,8 @@ export const FIELDS = {
           Editorial: [41, null, null, 25], Pop: [35, null, null, 24], Lattice: [36, null, null, 24], Paperback: [34, 42, null, 20],
           // Headliner's layout 1 measured 39 (53 / 41 / 39); layout 4 Grunge's. Its layout 2 draws the hint in its box (section 10): 53, the 390 box's one line (71 / 120 / 53).
           Headliner: [39, 53, null, 24],
-          // Backline's box clips a longer hint at 390 (30; 40 / 32 wide).
-          Backline: [30, null, null, 24],
+          // Backline's box clips a longer hint at 390 (30; 40 / 32 wide). Its layout 2 draws the hint in its box (section 10): 48, the 390 box's one line (62 / 101 / 48).
+          Backline: [30, 48, null, 24],
           // Midcentury's 390 box clips a longer hint (30; 41 / 32 wide); layout 4 Headliner's. Its layout 2 draws the hint in its box (section 10): 43, the 390 box's
           // one line (56 / 90 / 43).
           Midcentury: [30, 43, null, 24] },
@@ -7171,6 +7469,13 @@ export const FIELDS = {
           + 'in every layout.',
         Headliner: 'One box each — two to a row in layouts 1 and 4 (layout 1 stacks them on a phone), '
           + 'one to a row in layouts 2 and 3. Layout 2 sets the label over the box and the hint in it; '
+          + 'layout 3 sets the label inside the box and draws no hint. An odd last box '
+          + 'takes half a row in layout 1 and the whole of one in layout 4. The published '
+          + 'form emails you what the visitor types. Layouts 2 and 3 start on their card’s three '
+          + 'boxes and layout 4 on its own five until you edit them; after that your list shows '
+          + 'in every layout.',
+        Backline: 'One box each — two to a row in layouts 1 and 4 (layout 1 stacks them on a phone), '
+          + 'one to a row in layouts 2 and 3. Layout 2 sets the label over a dotted line and the hint on it; '
           + 'layout 3 sets the label inside the box and draws no hint. An odd last box '
           + 'takes half a row in layout 1 and the whole of one in layout 4. The published '
           + 'form emails you what the visitor types. Layouts 2 and 3 start on their card’s three '
@@ -7225,24 +7530,35 @@ export const FIELDS = {
         // Headliner's layout 2 (plans/headliner/layout-2.md, section 10; limits.mjs form --themes=7 --designs=1, 2026-12-21): the price 11 and its unit 26, Midcentury's, though
         // alone they hold 14 (17 / 26 / 14) and 33 (48 / 78 / 33), so the name and the act type beside them keep their room (the pair, below: IDENTITY_CHARS.form); the
         // bookings line 50 beside the stars (73 / 126 / 50); the button 47 (63 / 110 / 47, a second line past it at 390).
-        Pop: [null, 22, 26], Paperback: [null, 11, 24], Headliner: [null, 11, 39], Midcentury: [null, 11, 39] } },
+        Pop: [null, 22, 26], Paperback: [null, 11, 24], Headliner: [null, 11, 39], Midcentury: [null, 11, 39],
+        // Backline's layout 2 (plans/backline/layout-2.md, section 10; limits.mjs form --themes=8 --designs=1 --upright, 2026-12-22): the price 12 (14 / 22 / 12, fitted), its unit 27
+        // (40 / 65 / 27), the bookings line 41 beside the stars (61 / 116 / 41), the button 39 (52 / 91 / 39, a second line past it at 390). Layout 3's are the numbers specAt resolved
+        // before (Pop's 26 and 26, the '*' rows' 54 and 42), written out.
+        Backline: [null, 12, 26] } },
     { k: 'priceUnit', l: 'Price note (layouts 2 and 3)', d: FORM_PRICE_UNIT, in: [1, 2],
-      chars: { Lime: [null, 43, 54], Paperback: [null, 28, 52], Midcentury: [null, 26, 54], Headliner: [null, 26, 54], '*': [null, 47, 54] } },
+      chars: { Lime: [null, 43, 54], Paperback: [null, 28, 52], Midcentury: [null, 26, 54], Headliner: [null, 26, 54], Backline: [null, 27, 54], '*': [null, 47, 54] } },
     { k: 'bookings',  l: 'Bookings line (layouts 2 and 3)', d: FORM_BOOKINGS, in: [1, 2],
-      chars: { Retro: [null, 35, 41], Lime: [null, 32, 42], Paperback: [null, 40, 40], Midcentury: [null, 39, 42], Headliner: [null, 50, 42], '*': [null, 36, 42] },
+      chars: { Retro: [null, 35, 41], Lime: [null, 32, 42], Paperback: [null, 40, 40], Midcentury: [null, 39, 42], Headliner: [null, 50, 42], Backline: [null, 41, 42], '*': [null, 36, 42] },
       hint: 'The five stars before it are drawn while this is filled.' },
     { k: 'cta',       l: 'Button (layouts 2 and 3)', d: FORM_CTA, in: [1, 2],
       chars: { Retro: [null, 36, 36], Lime: [null, 30, 36], Grunge: [null, 33, 36], Editorial: [null, 18, 22],
-        Pop: [null, 20, 26], Paperback: [null, 38, 26], Headliner: [null, 47, 36], Midcentury: [null, 37, 36] } },
+        Pop: [null, 20, 26], Paperback: [null, 38, 26], Headliner: [null, 47, 36], Midcentury: [null, 37, 36], Backline: [null, 39, 26] } },
     // Paperback's layout-2 card draws no line under its button (section 10).
     // …and nor does Midcentury's (plans/midcentury/layout-2.md, section 10).
-    // …nor Headliner's (plans/headliner/layout-2.md, section 10).
-    { k: 'note',      l: 'Line under the button (layouts 2 and 3)', d: FORM_NOTE, in: { Paperback: [2], Midcentury: [2], Headliner: [2], '*': [1, 2] },
+    // …nor Headliner's (plans/headliner/layout-2.md, section 10), nor Backline's (plans/backline/layout-2.md, section 10).
+    { k: 'note',      l: 'Line under the button (layouts 2 and 3)', d: FORM_NOTE, in: { Paperback: [2], Midcentury: [2], Headliner: [2], Backline: [2], '*': [1, 2] },
       chars: { Lime: [null, 43, 54], Paperback: [null, 45, 52], '*': [null, 47, 54] } },
     // Paperback's layout-2 seal (section call 10 (3)), on the card's corner at desktop alone: the testimonials' layout-1 ring in a field of
     // the form's own, in capitals by the svg, the typed `·` set as the frame's bullet. Emptied, the disc and its star stay, bare.
     { k: 'ringText', l: 'Seal ring text', d: TESTI_RING_PAPERBACK, in: { Paperback: [1], '*': [] }, chars: 29, stamp: 'fit',
       hint: 'The words round the star seal on the form card’s corner, in capitals. On a computer screen only: tablets and phones show no seal. Left empty, the seal is bare.' },
+    // Backline's layout-2 stamp (plans/backline/layout-2.md, section 10; user call, 2026-12-22), over the card at desktop alone: three texts of the form's own.
+    { k: 'stampLead', l: 'Stamp, first words', d: FORM2_BACKLINE.stampLead, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 10] }, stamp: true,
+      hint: 'The first words round the stamp over the form card, in capitals. On a computer screen only: tablets and phones show no stamp. Empty all three stamp lines and it is not drawn.' },
+    { k: 'stampTail', l: 'Stamp, second words', d: FORM2_BACKLINE.stampTail, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 12] }, stamp: true,
+      hint: 'The second words round the stamp, in capitals. Left empty, they are not drawn.' },
+    { k: 'stampNote', l: 'Stamp, middle', d: FORM2_BACKLINE.stampNote, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 5] }, stamp: true,
+      hint: 'The words in the middle of the stamp, as typed. Left empty, they are not drawn.' },
     { k: 'available', l: 'Eyebrow (layout 3)', d: FORM_AVAILABLE, in: [2], chars: { Paperback: [null, null, 54], '*': [null, null, 61] },
       hint: 'The small line above the heading. Leave it empty to hide it.' },
   ],
@@ -7258,13 +7574,23 @@ export const FIELDS = {
     // Headliner's design 1, *Statement* (plans/headliner/layout-2.md, section 12), sets it in Anton at the left column's foot (under the top row narrow),
     // seeded FOOTER2_HEADLINER's; its design 0 prints the tagline in the same key (FOOTER_STATEMENT_HEADLINER). Its design 1 measured 2026-12-21 (limits.mjs footer
     // --themes=7 --designs=1, the fitted floor, FLOOR_AT): 44 (46 / 48 / 44).
-    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [1], Midcentury: [1], Headliner: [0, 1], '*': [0] },
-      chars: { Grunge: [45], Lattice: [37], Paperback: [null, 44], Headliner: [59, 44], Backline: [74], Midcentury: [36, 41], '*': [36] } },
+    // Backline's design 1, *Statement* (plans/backline/layout-2.md, section 12), sets it in TT2020 in the same seats, seeded FOOTER2_BACKLINE's, and measured
+    // 2026-12-22 (limits.mjs footer --themes=8 --designs=1, the fitted floor): 41, the frame's two lines at 1440 and 768 and three at 390 (42 / 41 / 47).
+    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [1], Midcentury: [1], Headliner: [0, 1], Backline: [0, 1], '*': [0] },
+      chars: { Grunge: [45], Lattice: [37], Paperback: [null, 44], Headliner: [59, 44], Backline: [74, 41], Midcentury: [36, 41], '*': [36] } },
     // Paperback's design-1 seal (section call 12): the words round the turned white disc by the name, the header vinyl's layout-1 words, in
     // capitals by the svg, the typed `·` set as the frame's bullet. Emptied, the disc and its vinyl stay, bare; the Seal select hides it all.
     // Its cap is the seed's 30, the frame's floor: prose of 30 capitals runs 284 on the arc the seed's 282.1 fills (29 / 29 / 33 measured).
     { k: 'ringText', l: 'Seal ring text', d: BADGE_PAPERBACK, in: { Paperback: [1], '*': [] }, chars: 30, stamp: 'fit',
       hint: 'The words round the seal by your name, in capitals. Left empty, the seal is bare. The Seal select below hides the whole seal.' },
+    // Backline's design-1 stamp (plans/backline/layout-2.md, section 12; user call, 2026-12-22): three texts of the footer's own, at all three widths.
+    // Measured 2026-12-22 (limits.mjs footer --themes=8 --designs=1): 11, 13 and 13, the arcs' and the inner ring's room.
+    { k: 'stampLead', l: 'Stamp, first words', d: FOOTER2_BACKLINE.stampLead, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 11] }, stamp: true,
+      hint: 'The first words round the stamp by your name, in capitals. Empty all three stamp lines and it is not drawn.' },
+    { k: 'stampTail', l: 'Stamp, second words', d: FOOTER2_BACKLINE.stampTail, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 13] }, stamp: true,
+      hint: 'The second words round the stamp, in capitals. Left empty, they are not drawn.' },
+    { k: 'stampNote', l: 'Stamp, middle', d: FOOTER2_BACKLINE.stampNote, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 13] }, stamp: true,
+      hint: 'The words in the middle of the stamp, as typed. Left empty, they are not drawn.' },
     // Paperback's footer photograph, the tilted keyline card between the name and the right-hand edge. Seeded (PAPERBACK_PHOTOS.footer);
     // no other template's footer draws a photograph, so no other template offers the box.
     { k: 'image', l: 'Photo', type: 'image', aspect: [5, 4], in: { Paperback: [0], '*': [] },
@@ -7282,7 +7608,9 @@ export const FIELDS = {
       // the label 20, and below its `cta` 41, its `copyright` 39 and the identity title's 33.
       // Headliner's design 1 (layout 2's footer, plans/headliner/layout-2.md, section 12) measured 2026-12-21 (limits.mjs footer --themes=7 --designs=1): the label 26
       // (30 / 48 / 26: one line, its column an equal share of the row), and below its `cta` 53, its `copyright` 56 and the identity title's 42.
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19, 26], Backline: [17], Midcentury: [16, 20] } },
+      // Backline's design 1 (layout 2's footer, plans/backline/layout-2.md, section 12) measured 2026-12-22 (limits.mjs footer --themes=8 --designs=1): the label 22
+      // (24 / 40 / 22), and below its `cta` 43 (53 / 88 / 43), its `copyright` 51 (193 / 96 / 51) and the identity title's 39.
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19], Paperback: [47, 25], Headliner: [19, 26], Backline: [17, 22], Midcentury: [16, 20] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
@@ -7352,10 +7680,10 @@ export const FIELDS = {
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     // Paperback's design 1 (layout 2's footer) carries design 0's 36 until its section measures it.
     // Paperback's design 1 measured 2026-12-16 (section 12): 55, the pill one line up to its column's width at 390 (67 / 108 / 55), as the testimonials' 61.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41, 53], Backline: [31], Midcentury: [25, 41], '*': [16] },
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36], Paperback: [36, 55], Headliner: [41, 53], Backline: [31, 43], Midcentury: [25, 41], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
-        Backline: FOOTER_CTA_FALLBACK_HINT,
+        Backline: 'On the Statement footer, always shown. On the Guest list footer, shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
         Paperback: 'On the Statement footer, always shown. On the Guest list footer, shown only in the guest list’s place: when the page has no Enquiry Form (or its address is empty), or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
         // …and on its *Statement* footer (layout 2's, plans/headliner/layout-2.md, section 12) always shown, the orange button under the links.
         Headliner: 'On the Statement footer, always shown. On the Guest list footer, shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
@@ -7374,7 +7702,7 @@ export const FIELDS = {
       // Paperback's design 1 (layout 2's footer) carries design 0's 34 until its section measures it.
       // Paperback's design 1 measured 2026-12-16 (section 12): 57, one line beside the credit at 390 (221 / 110 / 57).
       // Headliner's design 1 measured 2026-12-21 (section 12): 56, one line beside the credit at 390 (238 / 119 / 56).
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39, 56], Backline: [36], Midcentury: [40, 39] } },
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25], Paperback: [34, 57], Headliner: [39, 56], Backline: [36, 51], Midcentury: [40, 39] } },
   ],
 }
 
@@ -7637,6 +7965,7 @@ export const INLINE_OFF = {
   'Paperback.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Midcentury.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Headliner.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
+  'Backline.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Paperback.2.repertoire.songs.artist': 'not drawn: layout 3 prints a song’s length in the seat the artist holds elsewhere',
   'Paperback.3.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Pop.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
@@ -7677,12 +8006,14 @@ export const INLINE_OFF = {
   'Paperback.1.header.tags': 'not drawn: the layout-2 header prints no tag chips (a shared identity key; no layout-2 section prints them)',
   'Midcentury.1.header.tags': 'not drawn: the layout-2 header prints no tag chips (a shared identity key)',
   'Headliner.1.header.tags': 'not drawn: the layout-2 header prints no tag chips (a shared identity key)',
+  'Backline.1.header.tags': 'not drawn: the layout-2 header prints no tag chips (a shared identity key)',
   'Pop.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Pop.1.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   // Paperback's layout-2 calendar draws no foot (section call 8 (3)): the prompt is not read there, and the Start Enquiry words name the arrows.
   'Paperback.1.calendar.slotCta': 'not drawn: the name screen readers give each date’s arrow; the panel edits it',
   'Midcentury.1.calendar.slotCta': 'not drawn: the name screen readers give each date’s arrow; the panel edits it',
   'Headliner.1.calendar.slotCta': 'not drawn: the name screen readers give each date’s arrow; the panel edits it',
+  'Backline.1.calendar.slotCta': 'not drawn: the name screen readers give each date’s arrow; the panel edits it',
   'Pop.1.form.fields.placeholder': 'not drawn: the card’s boxes print the label, and a placeholder only once the label is emptied',
   'Pop.1.testimonials.quotes.when': 'not drawn: layout 2’s card has no seat for it',
   'Paperback.1.testimonials.quotes.when': 'not drawn: layout 2’s card has no seat for it',
@@ -7778,6 +8109,7 @@ export const INLINE_OFF = {
   'Paperback.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the form prints it)',
   'Midcentury.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the form prints it)',
   'Headliner.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the form prints it)',
+  'Backline.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the form prints it)',
   'Paperback.2.header.kicker': 'not drawn: the layout-3 card prints the card line in the kicker’s seat (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.3.header.kicker': 'not drawn: the layout-4 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
   'Paperback.2.header.location': 'not drawn: layouts 1–4 print no location any more (a shared identity key; the bio, the calendar and the map print it)',
@@ -7792,14 +8124,16 @@ export const INLINE_OFF = {
   // The video's two row columns past { url, title, desc } (section 4, `videoCols`): only Paperback's layout 2 prints them, so every
   // other design ledgers them (a list kept from Paperback's layout 2 carries them), and Paperback's layout 2 takes them back with a
   // `null` row, which `inlineRule` returns before the `*` rows: a slot whose rule is falsy is on.
-  '*.*.video.videos.meta': 'not drawn: only Paperback’s, Midcentury’s and Headliner’s layout 2 print a video’s views line',
-  '*.*.video.videos.length': 'not drawn: only Paperback’s, Midcentury’s and Headliner’s layout 2 print a video’s length',
+  '*.*.video.videos.meta': 'not drawn: only Paperback’s, Midcentury’s, Headliner’s and Backline’s layout 2 print a video’s views line',
+  '*.*.video.videos.length': 'not drawn: only Paperback’s, Midcentury’s, Headliner’s and Backline’s layout 2 print a video’s length',
   'Paperback.1.video.videos.meta': null,
   'Paperback.1.video.videos.length': null,
   'Midcentury.1.video.videos.meta': null,
   'Midcentury.1.video.videos.length': null,
   'Headliner.1.video.videos.meta': null,
   'Headliner.1.video.videos.length': null,
+  'Backline.1.video.videos.meta': null,
+  'Backline.1.video.videos.length': null,
   'Lattice.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.2.header.kicker': 'not drawn: the layout-3 card prints the card line in the kicker’s seat (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.3.header.kicker': 'not drawn: the layout-4 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
@@ -7821,6 +8155,7 @@ export const INLINE_OFF = {
   'Backline.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   'Midcentury.0.media.tracks.sub': 'derived value: the seeded page prints the release under the title and the running time at the row’s right, and the whole line only once the list is stored',
   // …and its layout 2 (plans/midcentury/layout-2.md, section 3), Paperback's layout-2 reason: two nodes, a stored line split.
+  'Backline.1.media.tracks.sub': 'derived value: the page prints the release under the title and the running time at the row’s right, a stored line split at its last “ · ” before a time',
   'Headliner.1.media.tracks.sub': 'derived value: the page prints the release under the title and the running time at the row’s right, a stored line split at its last “ · ” before a time',
   'Midcentury.1.media.tracks.sub': 'derived value: the page prints the release under the title and the running time at the row’s right, a stored line split at its last “ · ” before a time',
   // The bio's stamp (JP-178): its three texts are the stamp's svg art, which takes no click and holds no caret.
@@ -7845,6 +8180,13 @@ export const INLINE_OFF = {
   'Backline.0.bio.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampNote': 'text inside the stamp’s svg: the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  // …and its layout-2 media's stamp (section 3), the same svg, drawn at every width.
+  'Backline.1.media.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.media.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.media.stampNote': 'text inside the stamp’s svg: the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.bio.stampLead': 'text on the stamp’s ring (an svg textPath, drawn at desktop and tablet width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.bio.stampTail': 'text on the stamp’s ring (an svg textPath, drawn at desktop and tablet width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.bio.stampNote': 'text inside the stamp’s svg (drawn at desktop and tablet width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.map.stampTail': 'text on the radius stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.map.dotLabel': 'text inside the coverage rings’ svg, which takes no click; the panel edits it, and its focus box lands on the label',
   'Backline.0.header.cta1': 'a node text can never settle (a user call, section 1): the frame sets the Book pill 49 px in from the right edge, and the canvas’s own toolbar (right 8, top 8, about 100 wide) covers its words at the desktop canvas, so a click there lands on the toolbar; the panel edits it (the ledger is per design, so tablet, which would reach it, loses it too)',
@@ -7855,12 +8197,20 @@ export const INLINE_OFF = {
   'Midcentury.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Headliner.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-211); the panel edits it',
   'Midcentury.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book link shows only with no Enquiry Form address or an emptied sign-up button (plans/midcentury/layout-1.md, section 11); the panel edits it',
+  'Backline.1.footer.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.footer.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.footer.stampNote': 'text in the middle of the stamp (an svg text): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.footer.cta': 'not drawn while the guest list stands in its seat, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-190); the panel edits it',
   // Paperback's footer (JP-227): the Book pill stands in the guest list's place alone, as Backline's does; and the testimonials disc's ring (JP-226), an svg textPath at tablet and phone width alone.
   'Paperback.0.footer.cta': 'not drawn while the guest list stands, which is the seeded page: the Book pill shows only with no Enquiry Form address or an emptied sign-up button (JP-227); the panel edits it',
   'Paperback.0.testimonials.ringText': 'text on the star disc’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the disc takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.testimonials.ringLead': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.testimonials.ringTail': 'text on the review stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  // …and its layout 2's (plans/backline/layout-2.md, section 11), whose score is set in the same svg, and its drawn stars.
+  'Backline.1.testimonials.ringLead': 'text on the review stamp’s ring (an svg textPath, drawn at desktop width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.testimonials.ringTail': 'text on the review stamp’s ring (an svg textPath, drawn at desktop width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.testimonials.rating': 'text in the middle of the review stamp (an svg text, drawn at desktop width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.testimonials.stars': 'drawn: each ★ is a shape, not type (no loaded face holds it); the panel edits the run',
   'Backline.0.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   '*.*.pricing.tiers.tags': 'derived value: the filter chips are the distinct tags of every package',
   // Paperback's layout 2 (section 7) prints no tags, and is the one design that prints a package's length (`tierCols`).
@@ -7873,6 +8223,15 @@ export const INLINE_OFF = {
   // …and Headliner's (plans/headliner/layout-2.md, section 7).
   'Headliner.1.pricing.tiers.tags': 'not drawn: layout 2 prints no package tags (they are layout 1’s and 3’s filter tabs)',
   'Headliner.1.pricing.tiers.length': null,
+  // …and Backline's (plans/backline/layout-2.md, section 7), with its stamp's three texts.
+  'Backline.1.pricing.tiers.tags': 'not drawn: layout 2 prints no package tags (they are layout 1’s and 3’s filter tabs)',
+  'Backline.1.pricing.tiers.length': null,
+  'Backline.1.pricing.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.pricing.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.pricing.stampNote': 'text in the middle of the stamp (an svg text): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.form.stampLead': 'text on the stamp’s ring (an svg textPath, drawn at desktop width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.form.stampTail': 'text on the stamp’s ring (an svg textPath, drawn at desktop width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
+  'Backline.1.form.stampNote': 'text in the middle of the stamp (an svg text, drawn at desktop width): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   '*.3.video.videos.desc': 'not drawn: layout 4 prints the playing video’s title alone',
   '*.*.repertoire.songs.tags': 'derived value: the filter chips are the distinct tags of every song',
 }
@@ -7890,6 +8249,7 @@ export const INLINE_HEAD = {
   'Paperback.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list under it prints the others’',
   'Midcentury.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list beside it prints the others’',
   'Headliner.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list beside it prints the others’',
+  'Backline.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list beside it prints the others’',
   '*.3.video.videos.title': 'live-only copy: layout 4’s top bar prints only the video in the player; the others are a skip away',
   '*.2.repertoire.songs': 'live-only copy: this song is behind a card’s View full set, or on a page of the pager',
   // Paperback's layout 2 (section 7) prints one package on its card, the one ticked Featured, else the first (`tierShownOf`); the pills
@@ -7908,6 +8268,11 @@ export const INLINE_HEAD = {
   'Headliner.1.pricing.tiers.blurb': 'live-only copy: the card shows one package; a visitor picks the others by name',
   'Headliner.1.pricing.tiers.feats': 'live-only copy: the card shows one package; a visitor picks the others by name',
   'Headliner.1.pricing.tiers.length': 'live-only copy: the card shows one package; a visitor picks the others by name',
+  // …and Backline's layout 2's.
+  'Backline.1.pricing.tiers.price': 'live-only copy: the card shows one package; a visitor picks the others by name',
+  'Backline.1.pricing.tiers.blurb': 'live-only copy: the card shows one package; a visitor picks the others by name',
+  'Backline.1.pricing.tiers.feats': 'live-only copy: the card shows one package; a visitor picks the others by name',
+  'Backline.1.pricing.tiers.length': 'live-only copy: the card shows one package; a visitor picks the others by name',
   // Paperback's layout-2 map (section 9) prints the featured gig's venue and city on its two cards, and its date and time nowhere: the
   // travel card's tag is `chipLabel` (section call 9 (3)). The list under it prints every other gig whole (`drawnRows`).
   'Paperback.1.map.gigs.month': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
@@ -7921,6 +8286,10 @@ export const INLINE_HEAD = {
   'Headliner.1.map.gigs.month': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
   'Headliner.1.map.gigs.day': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
   'Headliner.1.map.gigs.time': 'not drawn: the featured gig’s time is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
+  // …and Backline's (section 9 of plans/backline/layout-2.md).
+  'Backline.1.map.gigs.month': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
+  'Backline.1.map.gigs.day': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
+  'Backline.1.map.gigs.time': 'not drawn: the featured gig’s time is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
   // Paperback's layout-2 testimonials (section 11) print one review on the card, the resting one (`testiRestOf`: the sample's second, else
   // the first); the tiles print every review's initials, which are no slot.
   'Paperback.1.testimonials.quotes.quote': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
@@ -7934,6 +8303,11 @@ export const INLINE_HEAD = {
   'Headliner.1.testimonials.quotes.quote': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
   'Headliner.1.testimonials.quotes.who': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
   'Headliner.1.testimonials.quotes.role': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  // …and Backline's (plans/backline/layout-2.md, section 11), its date line with it.
+  'Backline.1.testimonials.quotes.quote': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  'Backline.1.testimonials.quotes.who': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  'Backline.1.testimonials.quotes.role': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  'Backline.1.testimonials.quotes.when': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
 }
 // The two marks stand in layout 1's gallery blocks alone; layout 2 draws its
 // `railLabel` once (at 768) and text can tell it from the heading.
@@ -7963,6 +8337,9 @@ export const INLINE_PART = {
   // …and Headliner's (plans/headliner/layout-2.md, section 3).
   'Headliner.1.media.countLabel': true,
   'Headliner.1.media.totalLabel': true,
+  // …and Backline's (plans/backline/layout-2.md, section 3).
+  'Backline.1.media.countLabel': true,
+  'Backline.1.media.totalLabel': true,
   'repertoire.songs.artist': true,
   // Layout 2 prints these inside a longer line: a bullet, an arrow or a count
   // beside the words (`32 reviews · 4.9 ★`, `Expand view→`). The words are
@@ -8031,6 +8408,10 @@ export const INLINE_LINES = {
   'Headliner.1.map.gigs.time': ['{city} · {time}', '{}'],
   'Headliner.1.map.gigs.month': ['{}'],
   'Headliner.1.map.gigs.day': ['{}'],
+  'Backline.1.map.gigs.city': ['{city} · {time}', '{}'],
+  'Backline.1.map.gigs.time': ['{city} · {time}', '{}'],
+  'Backline.1.map.gigs.month': ['{}'],
+  'Backline.1.map.gigs.day': ['{}'],
   // Layout 3 prints each row's pair, `Manchester · 22:00` (the pair's own line, which
   // naming the column here replaces), and the feature card under the list prints the
   // first row's city bare. The card shows one row where four share the city, so the bare
@@ -8060,6 +8441,8 @@ export const PHOTO_HEAD = {
   'Midcentury.1.media.tracks': 'live-only: the fan shows the playing track’s photo and its two neighbours’; the others turn to the front when a visitor plays them',
   // …and Headliner's (plans/headliner/layout-2.md, section 3).
   'Headliner.1.media.tracks': 'live-only: the fan shows the playing track’s photo and its two neighbours’; the others turn to the front when a visitor plays them',
+  // …and Backline's (plans/backline/layout-2.md, section 3).
+  'Backline.1.media.tracks': 'live-only: the fan shows the playing track’s photo and its two neighbours’; the others turn to the front when a visitor plays them',
   // …and Paperback's gallery (section 6) the first five photos, the large one and four tiles (the large one alone at 390, where the canvas takes no photo
   // click); the rest open from `View list`, and a tile's pick into the large seat, on the published page alone.
   'Paperback.1.gallery.images': 'live-only: the canvas draws the first five photos; the others open from View list on the published page',
@@ -8067,6 +8450,8 @@ export const PHOTO_HEAD = {
   'Midcentury.1.gallery.images': 'live-only: the canvas draws the first five photos; the others open from View list on the published page',
   // …and Headliner's, the same five (plans/headliner/layout-2.md, section 6).
   'Headliner.1.gallery.images': 'live-only: the canvas draws the first five photos; the others open from View list on the published page',
+  // …and Backline's, the same five (plans/backline/layout-2.md, section 6).
+  'Backline.1.gallery.images': 'live-only: the canvas draws the first five photos; the others open from View list on the published page',
 }
 
 export function inlineRule(table, themeName, design, group) {
@@ -8118,16 +8503,19 @@ export const IDENTITY_CHARS = {
       Midcentury: [null, null, 18, 60],
       // Headliner's layout-2 bio prints no name and none of the header's keys (section 2 of plans/headliner/layout-2.md): its index 1 is null
       // here and in the three rows below. The other indexes are what `specAt` resolved until now: Grunge's rows and the '*' ones, written out.
-      Headliner: [null, null, 18, 60] },
+      Headliner: [null, null, 18, 60],
+      // Backline's layout-2 bio prints none either (section 2 of plans/backline/layout-2.md): its index 1 is null here and in the rows below; the
+      // others are what `specAt` resolved until then (Pop's title and town, the '*' act type and chips), written out.
+      Backline: [null, null, 17, 39] },
     // Midcentury's layout-1 bio prints neither (IDENTITY_READS), so its row is empty there and layouts 2 to 4 keep what they read until
     // section 2 (the '*' row's act type; Grunge's town, through `specAt`'s fallback); without it the bio clamped the header's 61 and 55.
     // Paperback's layout-2 bio prints none of the header's keys nor the name (section 2), so its index 1 is null in these rows and `title`'s.
     // Midcentury's layout-2 bio prints none either (section 2 of plans/midcentury/layout-2.md): its index 1 is null in the four rows.
-    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, null, 13, 47], Midcentury: [null, null, 13, 47], Headliner: [20, null, 13, 47], '*': [20, 20, 13, 47] },
+    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, null, 13, 47], Midcentury: [null, null, 13, 47], Headliner: [20, null, 13, 47], Backline: [20, null, 13, 47], '*': [20, 20, 13, 47] },
     location: { Retro: [18, 23, 15], Lime: [24, 26, 25], Grunge: [24, 23, 15], Editorial: [24, 33, 15],
-      Pop: [27, 34, 15], Lattice: [19, 34, 15], Paperback: [18, null, 14], Midcentury: [null, null, 15], Headliner: [24, null, 15] },
-    tags: { chars: { Retro: [null, 22, null, 22], Paperback: [null, null, 22, 22], Midcentury: [null, null, 22, 22], Headliner: [null, null, 22, 22], '*': [null, 22, 22, 22] },
-      count: { Retro: [null, 7, null, 7], Paperback: [null, null, 8, 8], Midcentury: [null, null, 8, 8], Headliner: [null, null, 8, 8], '*': [null, 6, 8, 8] } },
+      Pop: [27, 34, 15], Lattice: [19, 34, 15], Paperback: [18, null, 14], Midcentury: [null, null, 15], Headliner: [24, null, 15], Backline: [27, null, 15] },
+    tags: { chars: { Retro: [null, 22, null, 22], Paperback: [null, null, 22, 22], Midcentury: [null, null, 22, 22], Headliner: [null, null, 22, 22], Backline: [null, null, 22, 22], '*': [null, 22, 22, 22] },
+      count: { Retro: [null, 7, null, 7], Paperback: [null, null, 8, 8], Midcentury: [null, null, 8, 8], Headliner: [null, null, 8, 8], Backline: [null, null, 8, 8], '*': [null, 6, 8, 8] } },
     seal: { Retro: [19, null, 19], Lime: [13, null, 22], Grunge: [14, null, 14], Editorial: [16],
       Pop: [null, null, 12], Paperback: [null, null, 12],
       // Backline's layout-1 stamp prints three fields of its own, not the name (JP-178; FIELDS.bio `stampLead`); layouts 3 and 4 are Pop's, written out.
@@ -8154,7 +8542,8 @@ export const IDENTITY_CHARS = {
       // Its design 1 (layout 2's footer, section 12) measured 2026-12-21 (--designs=1): 42, the name beside its rule and the eye, two lines at 390 (88 / 99 / 42).
       Headliner: [31, 42],
       // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0, `who.title`): the name in the left column holds 30 at 1440 in two lines (72 at 768, 39 at 390).
-      Backline: [30],
+      // Its design 1 (layout 2's footer, plans/backline/layout-2.md, section 12) measured 2026-12-22 (--designs=1): 39, the name beside its rule and the stamp, two lines at 390 (79 / 79 / 39).
+      Backline: [30, 39],
       // Midcentury's layout 1 (2026-12-14, section 11) sets the name one word a line (user call), so a word is a line and the probe's line rule
       // reads 19 (three words of prose). Nothing else binds up to 124 (a word wider than the cell shrinks to it), so the cap is a judgement:
       // the largest of the header's own Title caps (64 at layout 1, 80 at cards 2–4: the footer stands on every page), so the footer never
@@ -8175,14 +8564,16 @@ export const IDENTITY_CHARS = {
       // layouts 2 and 3 are Grunge's, written out. Its layout 2 (plans/headliner/layout-2.md, section 10; 2026-12-21) measured by the pair, with an 11-character price and a
       // 26-character unit beside them (the caps): the name 23 (36 / 77 / 23), the act type 28 (48 / 101 / 28, a second line past it at 390). Alone they hold 34 and 41.
       Headliner: [33, 23, 23],
-      // Backline's layout 1 measured 2026-11-25 (limits.mjs form --themes=8 --designs=0, `who.*`): the name beside the polaroid holds 60, the role line 37; layouts 2 and 3 are Pop's.
-      Backline: [60, 54, 11],
+      // Backline's layout 1 measured 2026-11-25 (limits.mjs form --themes=8 --designs=0, `who.*`): the name beside the polaroid holds 60, the role line 37; layout 3 is Pop's.
+      // Its layout 2 (plans/backline/layout-2.md, section 10; 2026-12-22): the name 24, measured with a 12-character price and a 27-character unit beside it (42 / 24; 48 alone), two lines
+      // and no word broken; the act type 31 (46 / 91 / 31), which takes a second line past 18 at 390 beside that longest price column, and the card grows by it.
+      Backline: [60, 24, 11],
       // Midcentury's layout 1 measured 2026-12-14 (limits.mjs form --themes=9 --designs=0, `who.*`): the name beside the avatar holds 26 (34 / 67 / 26), the role line 30
       // (39 / 77 / 30); layout 3 as specAt resolved it before (Headliner's title). Its layout 2 measured 2026-12-18 (plans/midcentury/layout-2.md, section 10,
       // limits.mjs form --themes=9 --designs=1, `who.*`): the name beside the avatar holds 25 (32 / 64 / 25, a second line by the name's allowance), the act
       // type under it 30 (43 / 83 / 30).
       Midcentury: [26, 25, 23] },
-    kicker: { Retro: [43, 38], Pop: [39, 40], Lattice: [33, 40], Paperback: [37, 29], Headliner: [40, 28], Backline: [37, 40], Midcentury: [30, 30], '*': [30, 40] },
+    kicker: { Retro: [43, 38], Pop: [39, 40], Lattice: [33, 40], Paperback: [37, 29], Headliner: [40, 28], Backline: [37, 31], Midcentury: [30, 30], '*': [30, 40] },
     seal: { Pop: [12], Paperback: [12] },
   },
   // Layout 2's caption line ellipsizes at 390 past 26–27 (session 6's re-run;
@@ -8194,12 +8585,13 @@ export const IDENTITY_CHARS = {
     // Paperback's layout 2 prints no name (section 6: its own tree, no caption), so no cap there.
     // Midcentury's layout 2 prints none either (plans/midcentury/layout-2.md, section 6).
     // Headliner's layout 2 prints none (plans/headliner/layout-2.md, section 6); its other layouts keep `'*'`'s, which they read until now.
-    title: { Retro: [80, 27], Pop: [80, 27], Lattice: [85, 26], Paperback: [18, null], Midcentury: [42, null], Headliner: [106, null], '*': [106, 26] },
+    // Backline's layout 2 prints none (plans/backline/layout-2.md, section 6); its other layouts keep `'*'`'s.
+    title: { Retro: [80, 27], Pop: [80, 27], Lattice: [85, 26], Paperback: [18, null], Midcentury: [42, null], Headliner: [106, null], Backline: [106, null], '*': [106, 26] },
   },
   map: {
     // Headliner's layout 2 prints the map's own town, not the header's Location (plans/headliner/layout-2.md, section 9: reach's `who.location` does not move it), so
     // it caps none; layouts 3 and 4 never had one.
-    location: { Retro: [null, 18], Lime: [null, 15], Pop: [null, 18], Headliner: [null, null], '*': [null, 17] },
+    location: { Retro: [null, 18], Lime: [null, 15], Pop: [null, 18], Headliner: [null, null], Backline: [null, null], '*': [null, 17] },
   },
   media: {
     title: { Retro: [91, 11, 20, 30], Lime: [76, 11, 19, 29], Grunge: [40, 11, 21, 31],
@@ -8217,7 +8609,8 @@ export const IDENTITY_CHARS = {
       Headliner: [50, 58, 21, 31],
       // Backline's layout 1 (limits.mjs media --themes=8 --designs=0, 2026-11-24): the player's artist line, one ellipsised line in the title block
       // (236 / 269 / 190 wide), holds 33 / 37 / 26; the others are Pop's until their passes.
-      Backline: [26, 11, 13, 31],
+      // Layout 2's bar (--designs=1, section 3 of plans/backline/layout-2.md) sets it before the release in one ellipsised line, 46 / 51 / 40.
+      Backline: [26, 40, 13, 31],
       // Midcentury's layout 1 (limits.mjs media --themes=9 --designs=0, section 3): the player card's artist line, one ellipsised line,
       // holds 44 / 82 / 38; layout 2's bar (limits.mjs media --themes=9 --designs=1, its section 3) sets it before the release in one
       // ellipsised line, 18 / 20 / 15; layouts 3 and 4 are the Headliner row it fell back to until their passes.
@@ -8237,7 +8630,8 @@ export const IDENTITY_CHARS = {
     // views line at its own cap (34) is two lines at 390 (60 is three); the probe's `who.title` reads the byline's first wrap, 17.
     // Headliner's layout 2 (section 4), the same way: 58, the media's own, is two lines at 390 in words (80 still is; only a run of W takes a
     // third there) and one at 768 and 1440. The probe reads 34, the byline's first wrap at 390.
-    title: { Paperback: [null, 84, null, null], Midcentury: [null, 55, null, null], Headliner: [null, 58, null, null] },
+    // Backline's (section 4 of plans/backline/layout-2.md): 60 is two lines at 390 in words (70 is three) and one at 768 and 1440.
+    title: { Paperback: [null, 84, null, null], Midcentury: [null, 55, null, null], Headliner: [null, 58, null, null], Backline: [null, 60, null, null] },
   },
 }
 const specAt = (spec, themeName, design) => {
@@ -8339,10 +8733,11 @@ export const IDENTITY_READS = {
   // Paperback's layout-2 bio prints none of the four (section 2: a heading, three cards and a pill), so its design 1 is off all four.
   // So does Midcentury's (section 2 of plans/midcentury/layout-2.md: a photograph, a head and three cells), so its design 1 is off all four too.
   // So does Headliner's (section 2 of plans/headliner/layout-2.md: an eyebrow, a heading, three rows and a photograph).
-  kicker: { bio: { Headliner: [2, 3], Backline: [1, 2, 3], Midcentury: [2, 3], Paperback: [0, 2, 3], '*': [0, 1, 2, 3] }, form: [0, 1] },
-  location: { bio: { Headliner: [2], Backline: [1, 2], Midcentury: [2], Paperback: [0, 2], '*': [0, 1, 2] }, calendar: { Retro: [0, 3], Lattice: [0, 3], Backline: [0, 3], '*': [3] } },
-  tags: { bio: { Retro: [1, 3], Paperback: [2, 3], Headliner: [2, 3], Midcentury: [2, 3], '*': [1, 2, 3] } },
-  showTags: { bio: { Retro: [1, 3], Paperback: [2, 3], Headliner: [2, 3], Midcentury: [2, 3], '*': [1, 2, 3] } },
+  // So does Backline's (section 2 of plans/backline/layout-2.md: a photograph, an eyebrow, a heading, three tickets and a stamp).
+  kicker: { bio: { Headliner: [2, 3], Backline: [2, 3], Midcentury: [2, 3], Paperback: [0, 2, 3], '*': [0, 1, 2, 3] }, form: [0, 1] },
+  location: { bio: { Headliner: [2], Backline: [2], Midcentury: [2], Paperback: [0, 2], '*': [0, 1, 2] }, calendar: { Retro: [0, 3], Lattice: [0, 3], Backline: [0, 3], '*': [3] } },
+  tags: { bio: { Retro: [1, 3], Paperback: [2, 3], Headliner: [2, 3], Backline: [2, 3], Midcentury: [2, 3], '*': [1, 2, 3] } },
+  showTags: { bio: { Retro: [1, 3], Paperback: [2, 3], Headliner: [2, 3], Backline: [2, 3], Midcentury: [2, 3], '*': [1, 2, 3] } },
 }
 
 // The header's `shared` FIELDS entries that section `cat` draws at `design`.

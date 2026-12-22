@@ -67,6 +67,10 @@ const sq = (v) => String(v ?? '').replace(/\s+/g, '').replace(/[•·]/g, '·').
 const LEDGER = [
   { cat: 'testimonials', label: /^Stamp, (first|second) phrase$/, why: "Backline's two phrases print round one review stamp, and each boxes the whole disc (a seal is boxed as its disc, JP-148)" },
   { cat: 'media', label: /^Counter (count|total) label$/, why: "layout 3's counter prints `5 Featured / 5 Max` as one line (notes/media.md)" },
+  { cat: 'pricing', label: /^Stamp, (first words|second words|middle)$/, why: "Backline layout 2's three stamp fields print in one stamp, and each boxes the whole disc (a seal is boxed as its disc, JP-148)" },
+  { cat: 'footer', label: /^Stamp, (first words|second words|middle)$/, why: "Backline layout 2's three stamp fields print in one stamp, and each boxes the whole disc (a seal is boxed as its disc, JP-148)" },
+  { cat: 'form', label: /^Stamp, (first words|second words|middle)$/, why: "Backline layout 2's three stamp fields print in one stamp, and each boxes the whole disc (a seal is boxed as its disc, JP-148)" },
+  { cat: 'media', label: /^Stamp, (first words|second words|middle)$/, why: "Backline layout 2's three stamp fields print in one stamp, and each boxes the whole disc (a seal is boxed as its disc, JP-148)" },
   { cat: 'bio', label: /^Stamp, (upper arc|lower arc|middle)$/, why: "Backline's three stamp fields print in one stamp, and each boxes the whole disc (a seal is boxed as its disc, JP-148)" },
   { cat: 'bio', label: /^(Small heading|Kicker|Location)$/, why: 'the role line `DJ · Live Act · Manchester, UK` prints both (the identity fields, CLAUDE.md)' },
 ]

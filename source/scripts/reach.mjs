@@ -17,8 +17,8 @@ import { headlessShell } from './headless-shell.mjs'
 
 const themes = (process.argv[2] || '0,1,2').split(',').map(Number)
 const CATS = { header: 6, bio: 4, media: 4, video: 4, pricing: 4, repertoire: 4, gallery: 4, calendar: 4, map: 4, testimonials: 4, form: 4, footer: 1 }
-// Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): its `arch` 1 is *Statement*. Midcentury's (plans/midcentury/layout-2.md, call 3) and Headliner's (plans/headliner/layout-2.md, call 3) too.
-const designsOf = (c, t) => (c === 'footer' && (t === 6 || t === 7 || t === 9) ? 2 : CATS[c])
+// Paperback's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/paperback/layout-2.md, call 3): its `arch` 1 is *Statement*. Midcentury's (plans/midcentury/layout-2.md, call 3) Headliner's (plans/headliner/layout-2.md, call 3) and Backline's (plans/backline/layout-2.md, call 3) too.
+const designsOf = (c, t) => (c === 'footer' && (t === 6 || t === 7 || t === 8 || t === 9) ? 2 : CATS[c])
 const OTHERS = Object.keys(CATS).filter((c) => c !== 'header')
 const Z = 'ZZSENTINEL'
 const PROBES = [
@@ -68,6 +68,8 @@ const PROBES = [
   // and three keys it has no seat for (the reviewers' faces, the line beside the plan's pill, the small print).
   { name: 'pricing.perks', cats: ['pricing'], param: 'cj', value: { perks: 'ZZ' } },
   { name: 'pricing.tiers.length', cats: ['pricing'], param: 'cj', base: { tiers: [{ name: 'ZA', price: '£1' }] }, value: { tiers: [{ name: 'ZA', price: '£1', length: 'ZZ' }] } },
+  // Backline's layout-2 card (plans/backline/layout-2.md, section 7): the words before its number and its stamp's three texts.
+  ...['rateLabel', 'stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `pricing.${k}`, cats: ['pricing'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'pricing.images', cats: ['pricing'], param: 'cj', value: { images: [] } },
   { name: 'pricing.note', cats: ['pricing'], param: 'cj', value: { note: 'ZZ' } },
   { name: 'pricing.sub', cats: ['pricing'], param: 'cj', value: { sub: 'ZZ' } },
@@ -92,6 +94,8 @@ const PROBES = [
   { name: 'header.availability', cats: ['header'], param: 'cj', value: { availability: Z } },
   { name: 'header.faceNote', cats: ['header'], param: 'cj', value: { faceNote: Z } },
   { name: 'header.placeBody', cats: ['header'], param: 'cj', value: { placeBody: Z } },
+  // Backline layout 2's hero (section 1): the turned stamp beside the button.
+  { name: 'header.openStamp', cats: ['header'], param: 'cj', value: { openStamp: Z } },
   // JP-061: the layout-3 portrait card's line, which was the kicker's there.
   { name: 'header.cardLine', cats: ['header'], param: 'cj', value: { cardLine: Z } },
   { name: 'bio.credit', cats: ['bio'], param: 'cj', value: { credit: Z } },
@@ -101,6 +105,8 @@ const PROBES = [
   { name: 'bio.cta2', cats: ['bio'], param: 'cj', value: { cta2: Z } },
   // Backline's layout-1 stamp (JP-178) and player labels (JP-179).
   ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // …and its layout-2 media's stamp (plans/backline/layout-2.md, section 3).
+  ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
   ...['nowLabel', 'sideLabel', 'trackLabel', 'ticketNo'].map((k) => ({ name: `media.${k}`, cats: ['media'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Backline's layout-1 setlist card (JP-182) and pricing ticket (JP-185).
   ...['setlistHead', 'sideStamp', 'encore'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
@@ -188,6 +194,8 @@ const PROBES = [
   // line under it, whose layout-2 reach moved under Paperback.
   { name: 'form.eyebrow', cats: ['form'], param: 'cj', value: { eyebrow: Z } },
   { name: 'form.ringText', cats: ['form'], param: 'cj', value: { ringText: Z } },
+  // Backline's layout-2 stamp (plans/backline/layout-2.md, section 10).
+  ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `form.${k}`, cats: ['form'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'form.cta', cats: ['form'], param: 'cj', value: { cta: Z } },
   { name: 'form.note', cats: ['form'], param: 'cj', value: { note: Z } },
   // Paperback's layout-2 testimonials (plans/paperback/layout-2.md, section 11): its script line (new) and the pill under the card.
@@ -244,6 +252,8 @@ const PROBES = [
   { name: 'footer.cta', cats: ['footer'], param: 'cj', base: { guestCta: '', guestButton: '' }, value: { guestCta: '', guestButton: '', cta: 'ZZ' } },
   // Paperback's layout-2 footer, *Statement* (section 12): the statement, the seal's words and its Show / Hide, beside the shared copyright.
   ...['statement', 'ringText', 'copyright'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: Z } })),
+  // Backline's layout-2 footer stamp (section 12): three words of its own.
+  ...['stampLead', 'stampTail', 'stampNote'].map((k) => ({ name: `footer.${k}`, cats: ['footer'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'footer.showBadge=hide', cats: ['footer'], param: 'cj', value: { showBadge: 'hide' } },
   { name: 'map.gigs.soldOut', cats: ['map'], param: 'cj',
     base: { gigs: [{ venue: 'Venue', city: 'City', time: '22:00', month: 'Jul', day: '12', year: '', link: '', soldOut: false }] },

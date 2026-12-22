@@ -614,6 +614,31 @@ hands it Midcentury's `g`. Frames `208:12109` / `208:19486` / `208:24391`, the a
 - **The header's Location caps nothing here** (`IDENTITY_CHARS.map.location.Headliner` is `[null, null]`): layout 2 prints the map's own Town. The 17 was the placeholder's, and the page's cap is the header's own 34 now.
 - **Inline editing**: `Headliner.1.map.*` rows in `INLINE_HEAD` (the featured gig's date and time, printed nowhere) and `INLINE_LINES`. `inline-probe` 38 slots a width, `focus-probe --prime` 53 controls, `photo-probe` no slot.
 
+## Backline · layout 2 (plans/backline/layout-2.md, section 9, 2026-12-22)
+
+`BacklineMap2` / `BL2_MAP` (`EncoreSection.jsx`, after `EventsMap`), dispatched from `EventsMap`'s layout-2 seam, which now runs for `s.backline` too and hands it Midcentury's `g`. Frames
+`208:51356` / `208:50264` / `208:58381`, the dark-olive band (Scheme 6), torn in the colour of the section above. **Behaviour is Headliner's** (user call): the card rests on *Private wedding*, a row or a
+pin features its gig, the drawn map zooms, a tickets `↗` only with a link, and the foot line counts the page's own pins and radius.
+
+- **The stage** is the root (`'map'` in `BL2_STAGES`), the frame's own numbers at three widths. Seeded roots 808.0 on the canvas (986 at 1440) / 860.5 / 1292.0.
+- **The wide typewriter face** at every width: the map is off `displayNarrow`. `STAT_EMS.Backline` and `gigs[].dateEms` read `bl2NameEms`.
+- **Three rings**: `--hvRing` is cream on the root and ink on the travel card and the map card.
+- **The list**: the weekday over each date is **worked out** (`gigs[].weekday`), and a date that names no real day prints without one, its column kept. The panel says so under the row (`gigDateNote`'s
+  `weekday`). A long date sets smaller; **a long venue takes a second line** (user call, where the 768 frame cuts it with `…`).
+- **`venueY` seats the venue's line** 1.7 / 2 / 2 lower: the frames' line holds a `↗` from another face, which stretches its box. It is not the typewriter's narrow raise.
+- **The tickets arrow** stands on three no-break spaces, so it never breaks onto a line alone, and lands within 2 px of the frame's.
+- **The art is traced** (no raster, no request): streets at 100 × 80, two roads (28° and −65°) crossing on the rings' centre, the disc, two dashed rings, the mustard corner disc, turned .6° about its centre. The zoom discs stand over it
+  unturned. It gives up one title line before the card grows, so a two-line venue does not move the page.
+- **At 768 the frame squashes the drawing** (stadiums, shifted pins): **true circles**, 231 for the disc, the pins at the 1440 shares (user call).
+- **The route is cream while the picked pin stands on the disc, ink off it** (user call): ink on the disc is about 2.4:1.
+- **The pager is ours** (the frames draw none): the repertoire's, turned for a dark ground: ink arrows on cream, the current page ink on mustard, the rest dashed cream. `heldPages` holds the height (858.1 / 912.7 / 1335.4 on every page
+  of twelve gigs).
+- **Keyboard, live**: the pills, each venue and its tickets, the pager, the zoom discs, `Expand view`; 15 stops with twelve gigs half linked. Enter or Space on a venue hands the focus to the venue now at its place. The pins are mouse-only.
+- **Caps** (`limits.mjs map --themes=8 --designs=1 --check --extra-lines=gigs.venue,travelTime,fee`): `heading` 21, `listLabel` 54, the stat labels 13, `status` 12, `updated` 38, `expand` 28, `travelTime` and `fee` 13, `gigs.venue` 31,
+  `city` 15, `time` 11, `month` 5, `day` 3. **By the pair, at 768**: `kicker` 21 with `chipLabel` 13, `venueCta` 11 with `routeCta` 14, `homeLabel` with `venueLabel` at 22.
+- **The header's Location caps nothing here** (`IDENTITY_CHARS.map.location.Backline` is `[null, null]`): layout 2 prints the map's own Town. `terms`, `homeCaption` and `venueCaption` are not drawn, and not in the panel.
+- **Inline editing**: `Backline.1.map.*` rows in `INLINE_HEAD` (the featured gig's date and time, printed nowhere) and `INLINE_LINES`. `inline-probe` 38 slots a width, `focus-probe --prime` 53 controls, `photo-probe` no slot.
+
 ## Inline editing — a pair line repeated past the pager (JP-173, 2026-11-26)
 
 A gig row's `City · Time` line opened nothing, city and time both, when a row **past the pager** printed the same line as a drawn one. The ticket blamed the city matching the map's town; that is not the cause. The seeded five gigs are one page and every row opens. Renaming the city "fixed" a row only because it made its line unique, and `Lake District` opened for the same reason. The tester's list was longer than the seed (`05 OF 12`).

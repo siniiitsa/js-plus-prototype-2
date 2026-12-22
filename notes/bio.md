@@ -217,3 +217,24 @@ JP-233 (`KM bio`), JP-215 (`that's me!`) and JP-234 (`001` / `Structure · Bio_0
 - **Not drawn**: `tag`, `para1`, `credit`, `cta`, the badge and the header's identity keys. `IDENTITY_READS` drops Headliner's design 1 for the bio on all four, and `IDENTITY_CHARS.bio` has explicit Headliner rows with `null` there (its other indexes are what `specAt` resolved before). **On a card-2 page the tag chips then have no host**, as on Midcentury's: the box is gone, the value kept.
 - **Caps** (`limits.mjs bio --themes=7 --designs=1 --extra-lines=heading:2,kinds.sub`; `--check` needs the same flags, 0 failing; `--seeds` 0 over): `heading` 23 (three lines at 390; a heading of short words, `One DJ. Three rooms now`, can still take a fourth), `kinds.title` 27 (one line at 390), `kinds.sub` 106 (two lines at 390, where the frame's is one), `eyebrow` 49 (a safe cap: past it the probe meets the heading's line box, not its ink).
 - **Proofs**: `inline-probe` 8 slots a width, 0 failing, 0 dead clicks, no ledger row; `focus-probe --prime` 8 controls; `photo-probe` 1 slot, `--blank` and `--drop` too, no `PHOTO_OFF` row.
+
+## Backline layout 2 (2026-12-22, plans/backline/layout-2.md *Settled in section 2*)
+
+- **An own-tree block, `BacklineBio2` / `BL2_BIO`** (`EncoreSection.jsx`), hookless but for a `useId`, at the head of `Bio` on `s.v1 && s.backline` (frames `208:50679` / `208:49588` / `208:57809`:
+  1440 × 956, 768 × 1229, 390 × 918, each a **minimum**, user call). `'bio'` is in `BL2_STAGES`.
+- **Olive** (Scheme 2, grain `olive2`) under a torn head in `vm.seamAbove` (`BacklineSeam`, `data-seam`); no tear where the section above is olive too. At 1440 the photograph stands beside the copy; narrow, over it.
+- **The photograph** is `backline2-sofa.jpg` in a white card turned 2° under a khaki tape. Removed, the card keeps the initials.
+- **The eyebrow's number counts the tickets drawn** (user call), `data-markup` with its eight dots, in mustard: `03 ········`, `02` with two, no number with none. It is not layout 1's page position, so
+  `drawsEyebrow` (`data.js`) skips an `EYEBROWS` row with no number, and a layout-2 bio on a mixed page does not move the layout-1 numbers after it.
+- **The heading** is `heading`, lower case by CSS, its last typed full stop in mustard. It may take one line more than the frame (user call: two at 1440 and 768, three at 390) and shrinks only for a word wider than its column
+  (`vm.titleWordEms`, `bl2NameEms`). The 1440 dot's node says 78 px and renders at the heading's 54: the frame's picture is followed.
+- **The typewriter face is the wide one at every width**, as in the header: the 768 heading's ink stands at y 924 in the frame, 924 wide, 921 narrow; at 390 583, 581, 579. `display`'s gate in `sectionVm` leaves the bio out.
+- **The tickets are `kinds`** (`vm.bioKinds`; Paperback's, Midcentury's and Headliner's repeater and seeds), turned −0.8°, 0.6° and −0.4°, each stepped further in, a dashed rule after the stub. `No. 001` is markup, by place after blank rows drop.
+  The frames hang the turned stubs' words up to 10 px low, an import artefact; they are centred here.
+- **The stamp** is `BacklineScoreRings` with a middle `note`, on layout 1's `stampLead` / `stampTail` / `stampNote`, seeded `Five stars` / `Hosts agree` / `5/5` (`BIO2_BACKLINE`). 89 px at 1440, 52 at 768 (the frame's, its letters about 5 px; user call), none at
+  390. All three emptied, it is not drawn. The words are the same stored keys as layout 1's round stamp, so typed ones cross between the two layouts.
+- **Not drawn**: `tag`, `para1`, `credit`, `cta`, the badge and the header's identity keys. `IDENTITY_READS` drops Backline's design 1 for the bio, so its panel hosts no Kicker, Location or tags at layout 2.
+- **Caps** (`limits.mjs bio --themes=8 --designs=1 --upright --extra-lines=heading,kinds.sub`; `--check` needs the same flags, 0 failing; `--seeds` 0 over): `eyebrow` 56, `heading` 46, `kinds.title` 28 (one line at 390), `kinds.sub` 91
+  (two lines at 390), `stampLead` 10, `stampTail` 12, `stampNote` 5.
+- **Proofs**: `inline-probe` 8 slots a width, 0 failing, 0 dead clicks, the three stamp keys ledgered (`INLINE_OFF` `Backline.1.bio.*`, words in an svg); `focus-probe --prime` 11 controls a width; `photo-probe` 1 slot,
+  `--blank` and `--drop` too, no `PHOTO_OFF` row.

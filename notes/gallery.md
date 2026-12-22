@@ -445,3 +445,26 @@ Midcentury's composition and behaviour; what follows is where it differs.
 - **Seeds** are `COPY2.gallery`'s, all three templates' (`copy2`, `gal2` in `sectionVm`, which now resolves above the heading line).
 - **Caps** (`limits.mjs gallery --themes=7 --designs=1 --extra-lines=heading`; the flag is the second line at 768): `kicker` 45, `heading` 22,
   `featureTag` 36, `viewLabel` 17; `IDENTITY_CHARS.gallery.title` is `null` at design 1. `railLabel` reaches no Headliner layout.
+
+## Backline · layout 2 (plans/backline/layout-2.md, section 6, 2026-12-22)
+
+`BacklineGallery2` / `BL2_GALLERY` (`EncoreSection.jsx`, between `HeadlinerGallery2` and `Gallery`), dispatched from the same arm as the other three with the
+same `g` (`pick`, `setPick`, `src`, `setSrc`); the viewer's `view` is the block's own state. Frames `208:51126` / `208:50032` / `208:58206` (1440 × 890,
+768 × 570, 390 × 438), dark olive (Scheme 6) under a torn khaki head. It is Headliner's composition and behaviour; what follows is where it differs.
+
+- **The stage** is this pass's: the root bleeds through the surplus (`'gallery'` in `BL2_STAGES`), under grain and `BacklineSeam`. Padded 179 / 49 / 95.61, 77 / 26 / 77,
+  58 / 24 / 58; the row is the large card's 615.39 / 416, a minimum (user call). With no tear (a dark-olive neighbour) the paddings stay.
+- **Every photograph is in a white card** (10 / 8.6 / 7 px) with the video's soft shadow (30 % on the large one, 25 % on the tiles). Each tile has **an opaque khaki strip of tape** across its top
+  edge, −4°, a plain rectangle (86 × 24, 74 × 21): not `BacklineTape`, whose ends are torn. It takes no pointer, so a click on it is the tile's.
+- **The tag and the play are mustard**: `featureTag` in black on one line (the 768 import breaks it out of its own box), and a round play (84 / 72 / 59) at 46 % of the photograph's
+  height, **drawn only while the `youtube` link is set** (user call; all three frames draw it).
+- **The head**: `MTV` in mustard, the heading in the wide typewriter face, lower-cased by CSS (seeded `“Mood swing”`), `View list` and a drawn `✕`. The heading may take
+  two lines at 768, the frame's own two (user call). 390 has no small line and no tiles.
+- **No tile is marked at rest; a visitor's pick turns its white card mustard** (user call; 6.4:1 on the olive), and a second press puts it back. An empty tile takes no press.
+- **The ring is cream** (`--hvRing` on the root, live alone, and on the dialog): 11.2:1 on the olive, where ink is 1.3:1. On the play disc it lies on the photograph.
+- **The viewer**: near-black olive at 95 %, round mustard buttons with ink marks, a cream `n / N` in the typewriter face; focus goes back to the label on closing.
+- **An empty seat** is the band's own olive inside its white card, with cream initials.
+- **Photos**: `SEEDS.Backline.layouts[1].gallery`, seven: `backline2-sunset`, `-overcast`, `-lounge`, `-studio`, `-session`, then `-wall` and `-hills`, which only the viewer shows (user call).
+  A centred cover is the frames' crop at every width. `-lounge` and `-overcast` carry a `FOCUS` of `50% 0%`, which acts only in the large seat a pick moves them to. Slots 5 and 6 are ledgered by `PHOTO_HEAD`.
+- **Caps** (`limits.mjs gallery --themes=8 --designs=1 --upright`): `kicker` 36, `heading` 19 (two lines at 768), `featureTag` 26 (390 binds), `viewLabel` 13 (768 binds);
+  `IDENTITY_CHARS.gallery.title` is `null` at design 1. `railLabel` reaches layout 1 alone.
