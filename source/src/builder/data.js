@@ -3738,6 +3738,9 @@ export const VIDEO2_HEADLINER = { listHeading: 'Top music video', allCta: 'View 
 // …and Backline's (plans/backline/layout-2.md, section 4; 208:50909), the same words again; its tree lower-cases the heading by CSS.
 export const VIDEO2_BACKLINE = { listHeading: 'Top music video', allCta: 'View all ›', followCta: 'Follow' }
 
+// …and Lattice's (plans/lattice/layout-2.md, section 4; 208:4577), the same words again, in capitals by its tree's own CSS.
+export const VIDEO2_LATTICE = { listHeading: 'Top music video', allCta: 'View all ›', followCta: 'Follow' }
+
 // Whether a video section has a row that can play: a link that names a YouTube
 // video or playlist, which is what `embed` (a web origin) and `href` (the
 // `file://` link-out) both come from. The published page leaves a section
@@ -4243,7 +4246,7 @@ const COPY2 = {
   header: { Paperback: HERO2_PAPERBACK, Midcentury: HERO2_MIDCENTURY, Headliner: HERO2_HEADLINER, Backline: HERO2_BACKLINE, Lattice: HERO2_LATTICE },
   bio: { Paperback: BIO2_PAPERBACK, Midcentury: BIO2_MIDCENTURY, Headliner: BIO2_HEADLINER, Backline: BIO2_BACKLINE, Lattice: BIO2_LATTICE },
   media: { Paperback: MEDIA2_PAPERBACK, Midcentury: MEDIA2_MIDCENTURY, Headliner: MEDIA2_HEADLINER, Backline: MEDIA2_BACKLINE, Lattice: MEDIA2_LATTICE },
-  video: { Paperback: VIDEO2_PAPERBACK, Midcentury: VIDEO2_MIDCENTURY, Headliner: VIDEO2_HEADLINER, Backline: VIDEO2_BACKLINE },
+  video: { Paperback: VIDEO2_PAPERBACK, Midcentury: VIDEO2_MIDCENTURY, Headliner: VIDEO2_HEADLINER, Backline: VIDEO2_BACKLINE, Lattice: VIDEO2_LATTICE },
   repertoire: { Paperback: REP2_PAPERBACK, Midcentury: REPERTOIRE2_MIDCENTURY, Headliner: REPERTOIRE2_HEADLINER, Backline: REPERTOIRE2_BACKLINE },
   gallery: { Paperback: GALLERY2_PAPERBACK, Midcentury: GALLERY2_MIDCENTURY, Headliner: GALLERY2_HEADLINER, Backline: GALLERY2_BACKLINE },
   pricing: { Paperback: PRICING2_PAPERBACK, Midcentury: PRICING2_MIDCENTURY, Headliner: PRICING2_HEADLINER, Backline: PRICING2_BACKLINE },
@@ -6179,8 +6182,9 @@ export const FIELDS = {
     // layout alone (the video's `avatar` was deleted on 2026-10-28), seeded with the template's portrait (`SEEDS.Paperback.layouts[1]`).
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 4) draws the same disc, seeded with its own portrait.
     // Headliner's layout 2 (plans/headliner/layout-2.md, section 4) draws it square, in a sand keyline.
-    { k: 'avatar',  l: 'Artist photo', type: 'image', aspect: [1, 1], in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
-      hint: { '*': 'The round photo beside the playing video’s title.', Backline: 'The small tilted photo beside the playing video’s title.', Headliner: 'The square photo beside the playing video’s title.' } },
+    // Lattice's (plans/lattice/layout-2.md, section 4) is a rounded square in a pale hairline.
+    { k: 'avatar',  l: 'Artist photo', type: 'image', aspect: [1, 1], in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] },
+      hint: { '*': 'The round photo beside the playing video’s title.', Lattice: 'The small rounded photo beside the playing video’s title.', Backline: 'The small tilted photo beside the playing video’s title.', Headliner: 'The square photo beside the playing video’s title.' } },
     // The eleventh repeater, { url, title, desc } per video. Six, the layout-2
     // frame's six seats; layout 4 plays the same list, one at a time.
     { k: 'videos',  l: 'Videos', type: 'videos', max: 6, in: [1, 3],
@@ -6205,11 +6209,13 @@ export const FIELDS = {
       // Headliner's layout 2 (plans/headliner/layout-2.md, section 4; limits.mjs video --themes=7 --designs=1, 2026-12-19): the title 46, two lines
       // of words in every row (by hand: the probe stops at 31, where 768's second line begins, because Anton's letters box stands 4 px
       // past its line's); the release line 41 (45 in one line at 390), the views line 34 (46 at 390; the stage's byline holds it too) and the length 8.
+      // Lattice's (section 4 of plans/lattice/layout-2.md): the title 40 (52 / 40 / 60), two lines at 768; the release line 41 on two lines (46 there); the views
+      // line 34 (45 / 37 / 63) and the length 8 (17). Its layout 4 is still the placeholder, whose title is Pop's 31 as before.
       cols: { title: { Retro: [null, 50, null, 48], Lime: [null, 39, null, 44], Grunge: [null, 46, null, 49],
-        Editorial: [null, 21, null, 27], Pop: [null, 29, null, 31], Paperback: [null, 48, null, 30], Midcentury: [null, 44, null, 49], Headliner: [null, 46, null, 49], Backline: [null, 46, null, 31] },
-        desc: { Paperback: [null, 41, null, 63], Midcentury: [null, 41, null, 63], Headliner: [null, 41, null, 63], Backline: [null, 37, null, 63], '*': [null, 63, null, 63] },
-        meta: { Paperback: [null, 41, null, null], Midcentury: [null, 34, null, null], Headliner: [null, 34, null, null], Backline: [null, 34, null, null] },
-        length: { Paperback: [null, 8, null, null], Midcentury: [null, 8, null, null], Headliner: [null, 8, null, null], Backline: [null, 8, null, null] } },
+        Editorial: [null, 21, null, 27], Pop: [null, 29, null, 31], Paperback: [null, 48, null, 30], Midcentury: [null, 44, null, 49], Headliner: [null, 46, null, 49], Backline: [null, 46, null, 31], Lattice: [null, 40, null, 31] },
+        desc: { Paperback: [null, 41, null, 63], Midcentury: [null, 41, null, 63], Headliner: [null, 41, null, 63], Backline: [null, 37, null, 63], Lattice: [null, 41, null, 63], '*': [null, 63, null, 63] },
+        meta: { Paperback: [null, 41, null, null], Midcentury: [null, 34, null, null], Headliner: [null, 34, null, null], Backline: [null, 34, null, null], Lattice: [null, 34, null, null] },
+        length: { Paperback: [null, 8, null, null], Midcentury: [null, 8, null, null], Headliner: [null, 8, null, null], Backline: [null, 8, null, null], Lattice: [null, 8, null, null] } },
       hint: { '*': 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can '
           + 'change it. Layout 2 lists them beside the player, which shows the playing video’s title '
           + 'and description (with no description, its YouTube channel’s name). Layout 4 plays them '
@@ -6223,6 +6229,10 @@ export const FIELDS = {
           + 'with its Description, Views line and Length (a phone shows three). Pasting a link clears the sample Description, Views line '
           + 'and Length. Layout 4 plays them one at a time under its title, stepped by the arrows. The videos play on the published page.',
         Backline: 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can change it. Layout 2 plays the '
+          + 'first on its big player, under its title, its YouTube channel’s name and its Views line, and lists the others beside it, each '
+          + 'with its Description, Views line and Length (a phone shows three). Pasting a link clears the sample Description, Views line '
+          + 'and Length. Layout 4 plays them one at a time under its title, stepped by the arrows. The videos play on the published page.',
+        Lattice: 'Paste a YouTube video, short or playlist link; the title fills itself in, and you can change it. Layout 2 plays the '
           + 'first on its big player, under its title, its YouTube channel’s name and its Views line, and lists the others beside it, each '
           + 'with its Description, Views line and Length (a phone shows three). Pasting a link clears the sample Description, Views line '
           + 'and Length. Layout 4 plays them one at a time under its title, stepped by the arrows. The videos play on the published page.',
@@ -6257,23 +6267,25 @@ export const FIELDS = {
     // literal: a field there alone, seeded with the frame's words (VIDEO2_PAPERBACK), uncased, not drawn when emptied.
     // Measured 27 (27 / 58 / 30: 1440's column beside View all binds; 390 takes a second line past 29).
     // Midcentury's layout 2 (section 4) prints it too, seeded VIDEO2_MIDCENTURY's (the same words), and Headliner's (section 4), in capitals by
-    // CSS: 31 / 65 / 34, 1440's column beside View all binding, held to 27.
-    { k: 'listHeading', l: 'List heading', d: VIDEO2_PAPERBACK.listHeading, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 27], Midcentury: [null, 22], Headliner: [null, 27], Backline: [null, 22] },
+    // CSS: 31 / 65 / 34, 1440's column beside View all binding, held to 27. Lattice's (section 4) is 24 / 46 / 19 in its wide face, 390 binding.
+    { k: 'listHeading', l: 'List heading', d: VIDEO2_PAPERBACK.listHeading, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] }, chars: { Paperback: [null, 27], Midcentury: [null, 22], Headliner: [null, 27], Backline: [null, 22], Lattice: [null, 19] },
       hint: 'The heading over the list beside the player. Left empty, it is not drawn.' },
     { k: 'allCta',  l: 'List link', d: VIDEO_ALL, in: [1],
       // Paperback's layout 2 seeds the frame's `View all ›` (VIDEO2_PAPERBACK, fieldSeed). It measures 68 (68 / 137 / 69: one line
       // that only squeezes the heading beside it), held to 16 by judgement as everywhere else.
-      chars: { Paperback: [null, 16], Midcentury: [null, 16], Headliner: [null, 16], Backline: [null, 16], '*': [null, 16] },
+      chars: { Paperback: [null, 16], Midcentury: [null, 16], Headliner: [null, 16], Backline: [null, 16], Lattice: [null, 16], '*': [null, 16] },
       hint: 'The link at the head of the list beside the player. Left empty, it is not drawn.' },
     // …and the frame's pink `Follow ↗` beside the stage's title (1440 and 768; section call *Video (4)* (3)): a link to `channel` on the
     // published page, a label with no address, not drawn when emptied.
     // It measures 103 (113 / 103: a one-line pill that only squeezes the title column), held to 16 by judgement, View all's.
     // Midcentury's layout 2 (section 4) draws it as its rust `Follow →` and Headliner's (section 4) as its orange `Follow ↗`, on the same terms.
-    { k: 'followCta', l: 'Follow button', d: VIDEO2_PAPERBACK.followCta, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] }, chars: { Paperback: [null, 16], Midcentury: [null, 16], Headliner: [null, 16], Backline: [null, 16] },
+    { k: 'followCta', l: 'Follow button', d: VIDEO2_PAPERBACK.followCta, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] }, chars: { Paperback: [null, 16], Midcentury: [null, 16], Headliner: [null, 16], Backline: [null, 16], Lattice: [null, 16] },
       hint: { '*': 'The pink button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
           + 'page. Left empty, it is not drawn.',
         Midcentury: 'The button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
           + 'page. Left empty, it is not drawn.',
+        Lattice: 'The button between four corner marks, beside the playing video’s title (not drawn on a phone). It goes to the List link address on '
+          + 'the published page. Left empty, it is not drawn.',
         Backline: 'The button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
           + 'page. Left empty, it is not drawn.',
         Headliner: 'The button beside the playing video’s title (not drawn on a phone). It goes to the List link address on the published '
@@ -6285,6 +6297,8 @@ export const FIELDS = {
       hint: { '*': 'Where View All goes on the published page: your YouTube channel. It fills itself in from '
           + 'your videos’ channel; change it to any page, or empty it to leave View All a label.',
         Paperback: 'Where View All and Follow go on the published page: your YouTube channel. It fills itself in from your videos’ '
+          + 'channel; change it to any page, or empty it to leave both labels.',
+        Lattice: 'Where View All and Follow go on the published page: your YouTube channel. It fills itself in from your videos’ '
           + 'channel; change it to any page, or empty it to leave both labels.',
         Backline: 'Where View All and Follow go on the published page: your YouTube channel. It fills itself in from your videos’ '
           + 'channel; change it to any page, or empty it to leave both labels.',
@@ -8293,8 +8307,8 @@ export const INLINE_OFF = {
   // The video's two row columns past { url, title, desc } (section 4, `videoCols`): only Paperback's layout 2 prints them, so every
   // other design ledgers them (a list kept from Paperback's layout 2 carries them), and Paperback's layout 2 takes them back with a
   // `null` row, which `inlineRule` returns before the `*` rows: a slot whose rule is falsy is on.
-  '*.*.video.videos.meta': 'not drawn: only Paperback’s, Midcentury’s, Headliner’s and Backline’s layout 2 print a video’s views line',
-  '*.*.video.videos.length': 'not drawn: only Paperback’s, Midcentury’s, Headliner’s and Backline’s layout 2 print a video’s length',
+  '*.*.video.videos.meta': 'not drawn: only Paperback’s, Midcentury’s, Headliner’s, Backline’s and Lattice’s layout 2 print a video’s views line',
+  '*.*.video.videos.length': 'not drawn: only Paperback’s, Midcentury’s, Headliner’s, Backline’s and Lattice’s layout 2 print a video’s length',
   'Paperback.1.video.videos.meta': null,
   'Paperback.1.video.videos.length': null,
   'Midcentury.1.video.videos.meta': null,
@@ -8303,6 +8317,8 @@ export const INLINE_OFF = {
   'Headliner.1.video.videos.length': null,
   'Backline.1.video.videos.meta': null,
   'Backline.1.video.videos.length': null,
+  'Lattice.1.video.videos.meta': null,
+  'Lattice.1.video.videos.length': null,
   'Lattice.1.header.kicker': 'not drawn: the layout-2 header prints no kicker (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.2.header.kicker': 'not drawn: the layout-3 card prints the card line in the kicker’s seat (a shared identity key; the bio’s role line and the form print it)',
   'Lattice.3.header.kicker': 'not drawn: the layout-4 header prints no act type any more (a shared identity key; the bio’s role line and the form print it)',
@@ -8419,6 +8435,7 @@ export const INLINE_HEAD = {
   'Midcentury.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list beside it prints the others’',
   'Headliner.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list beside it prints the others’',
   'Backline.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list beside it prints the others’',
+  'Lattice.1.video.videos.desc': 'not drawn: the video on the stage prints its views line, not its description; the list beside it prints the others’',
   '*.3.video.videos.title': 'live-only copy: layout 4’s top bar prints only the video in the player; the others are a skip away',
   '*.2.repertoire.songs': 'live-only copy: this song is behind a card’s View full set, or on a page of the pager',
   // Paperback's layout 2 (section 7) prints one package on its card, the one ticked Featured, else the first (`tierShownOf`); the pills
@@ -8809,7 +8826,8 @@ export const IDENTITY_CHARS = {
     // Headliner's layout 2 (section 4), the same way: 58, the media's own, is two lines at 390 in words (80 still is; only a run of W takes a
     // third there) and one at 768 and 1440. The probe reads 34, the byline's first wrap at 390.
     // Backline's (section 4 of plans/backline/layout-2.md): 60 is two lines at 390 in words (70 is three) and one at 768 and 1440.
-    title: { Paperback: [null, 84, null, null], Midcentury: [null, 55, null, null], Headliner: [null, 58, null, null], Backline: [null, 60, null, null] },
+    // Lattice's (section 4 of plans/lattice/layout-2.md) is in the wide mono: 48 is two lines at 390 beside the seeded views line (52 is three), and three beside a full one.
+    title: { Paperback: [null, 84, null, null], Midcentury: [null, 55, null, null], Headliner: [null, 58, null, null], Backline: [null, 60, null, null], Lattice: [null, 48, null, null] },
   },
 }
 const specAt = (spec, themeName, design) => {

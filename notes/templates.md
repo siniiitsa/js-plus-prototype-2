@@ -810,6 +810,11 @@ header's crosshair, which goes when the copy reaches it. The darker orange `#C45
 grounds change inside it, so **the root and the list bleed through `s.surplus`**, and the first whose seat turns between widths, so **its nested colours are read off `s.onScheme[n]` and never off `s.tx`**. It is also the first numbered section: the
 `COPY2` row is what wakes `EYEBROW2_NO`'s. `latticeArt.jsx` gained `play`, `pause` and `LatticeDotGrid`. Everything else is in `notes/media.md`, *Lattice · layout 2*.
 
+### Lattice · layout 2 · The video (section 4, 2026-12-23; `plans/lattice/layout-2.md`)
+
+`LatticeVideo2` / `LT2_VIDEO` after `Video`'s hooks, seat 8 (`#111111`) at every width, so also under a video on a layout-1 page. The barcode is now a second section's sign (the media's card, this time bar), and the bracket-cornered button
+is `LatticeBracket2`, for the later sections to reuse. No new photograph and no crop. Everything else is in `notes/video.md`, *Lattice · layout 2*.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

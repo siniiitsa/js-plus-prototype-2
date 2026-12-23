@@ -1209,3 +1209,25 @@ with Headliner's bundle, `{ at, now, playing, out, startable, playsHere, frame, 
 - **Caps** (`limits.mjs video --themes=8 --designs=1 --upright`; `--check` 0 failing, `--seeds` 0 over): `videos.title` 46, `desc` 37 (one line at 390), `meta` 34 (39), `length` 8 (14), `listHeading` 22 (25), `allCta` 16 (60),
   `followCta` 16 (91), and the byline's name 60, by hand: two lines at 390 in words (70 is three), three as a run of `W` from 50.
 - **Live.** Player, Follow, View all, then each row that has a link, in Tab order; the player and rows take the ink ring, Follow and View all the browser's own. Where the tab cannot embed, the player and rows are links to YouTube.
+
+## Lattice · layout 2 (plans/lattice/layout-2.md, section 4, 2026-12-23)
+
+`LatticeVideo2` / `LT2_VIDEO` (`EncoreSection.jsx`, before `Video`; `208:4577` 1440 × 902, `208:9649` 768 × 1061.9, `208:13574` 390 × 1108.05), dispatched from `Video` after its hooks on `s.v1 && s.lattice` with Headliner's
+bundle, `{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }`.
+
+- **The picture.** One near-black band (Scheme 8) with straight seams. The player: a white square play (84 / 72 / 59, radius 2) at 46 % of the picture's height, and a time bar drawn as a barcode, white bars on a 5 px pitch at every width with one orange
+  tick at 52 %. The artist row: a rounded photograph in a pale hairline, the stage video's title, the byline with a drawn tick, and `Follow →` between four corner marks (1440 and 768). The list: `Top music video`, `View all ›`, a 2 px rule, a row
+  a video (a thumbnail with an orange length tag, the title, the release line in mono, the views line in Archivo as typed). 1440 sets player and list side by side, the player taking the list's height; 768 stacks them, two rows to a line; 390 one.
+- **The other four templates' behaviour** (user call): the list is every video but the stage's, 390 draws the first three and no Follow, a picked row moves onto the stage and plays, and the time bar is the canvas's alone.
+- **One tree wherever the video stands** (user call): a video at layout 1 folds onto design 1 and draws this tree, where it stood on Retro's photographs in the placeholder before.
+- **Heights are minimums.** A sixth video makes the 1440 section 878 on the canvas where the seeded one is 739.
+- **The frames' keyline round each picture is the ground's own `#111111`**, so it cannot be seen: it is padding here (4 / 3 / 3), not a border.
+- **The 768 frame blows its thumbnails up about 2.4 times and cuts the heads**; ours show the whole faces, a centred cover (user call). Its first cell is 158 × 90 and the other three 156 × 93: all four take the three's.
+- **Photographs**: `SEEDS.Lattice.layouts[1]`: the hero on the stage, layout 1's bio as the avatar, and `rowArt.video`: the hero (for a stage video moved into the list), the portrait, the fourth, the bio, the hero. All are centred covers, so no
+  crop table and no `pos`.
+- **`LatticeBracket2`** is layout 2's bracket button (`ext` for an outside address, `to` for a section), with the drawn arrow. Pricing, the form and the narrow footer draw the same one. `BracketButton` is layout 1's and types its arrow.
+- **Signs**: `latticeArt.jsx` gained `tick` and `full` (the `⛶`).
+- **Ledger.** `INLINE_OFF` `Lattice.1.video.videos.meta` / `.length` `null`; `INLINE_HEAD` `Lattice.1.video.videos.desc`.
+- **Caps** (`limits.mjs video --themes=5 --designs=1 --extra-lines=videos.desc`; `--check` needs the same flag): `videos.title` 40 (52 / 40 / 60), `desc` 41 (46, on two lines), `meta` 34 (37), `length` 8 (17), `listHeading` 19 (390 binds; 24 at 1440),
+  `allCta` 16 (45), `followCta` 16 (80), the byline's name 48 (two lines at 390 beside the seeded views line, 52 is three; three beside a full one). Layout 4 keeps the numbers it had, two of which (`heading`, `videos.title`) failed `--check` at 390 before this section too.
+- **Live.** Player, Follow, View all, then each row that has a link, in Tab order, every one with the pale ring (`.hv-focus`; Backline's two links keep the browser's own). Where the tab cannot embed, the player and rows are links to YouTube.

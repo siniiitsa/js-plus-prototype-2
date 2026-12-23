@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next. Next: section 4, the video.**
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third. Next: section 5, the repertoire.**
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -27,7 +27,7 @@ Branch: **`lattice-layout-2`**, from `origin/main` `8c4af39`. Commit or push onl
 - Every layout-2 section matches its frame as closely as possible at 1440, 768 and 390, and works when published: menu, pinned bar, players, form, keyboard.
 - Setup card 2 is a fitted Lattice page. Cards 1, 3 and 4 do not move, and neither do the other nine templates.
 - One known exception, because it folds onto layout 2: the header at `arch=5`. A video on a Lattice layout-1 page also folds onto design 1; session 0 did not
-  move it, section 4 will.
+  move it, section 4 did.
 
 ## The Figma source
 
@@ -58,8 +58,8 @@ Every seam is straight, with no grain and no tear; gallery to pricing, and map t
 2. **Bio**: `Three kinds of night` (no number), `One DJ.`; three thick-ruled rows `01` to `03`; the photograph with a slanted left edge **at every width**; the header's thin crosshair, right of the label at 1440.
 3. **Media**: a fan of three rounded photographs (the outer two at 7 degrees), a square white play, a pale player card with a barcode bar (none at 390); five ruled rows,
    the lit one in orange. Settled: track 03 rests lit, and the long titles stand at every width (section 3). QA's question about a player at rest (JP-245, [`qa-fixes.md`](./qa-fixes.md)) still waits on the BA.
-4. **Video**: a player with barcode progress, a bracket-cornered `Follow` (none at 390), four thumbnails with orange time tags (three at 390). Open: a video on a layout-1 page; and the
-   768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does: a plain cover (recommended, the tight crop looks like the import's doing) or the frame's crop.
+4. **Video**: a player with barcode progress, a bracket-cornered `Follow` (none at 390), four thumbnails with orange time tags (three at 390). Settled: a video on a layout-1 page draws
+   this tree too, and the 768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does, are a plain cover (section 4).
 5. **Repertoire**: three chips, a white search box, a full-width two-column table on 2 px rules, a seven-cell pager. Open: `--ph`.
 6. **Gallery**: a feature photograph and four rounded tiles; at 390 the one photograph.
 7. **Pricing**: one near-black plan card turned 1 degree, its `Most booked` tag turned 3, a bracket button. Open: how one card lets a visitor pick among the packages (the
@@ -329,40 +329,73 @@ at 1920, 1440, 1200, 1000, 768 and 390 no sideways scroll, and the narrow ground
 - **The fan and the rows cannot be reached by keyboard**, as on the last four templates' layout 2.
 - **With fewer than five tracks, 1440 keeps the list at the foot of its column**; with six or more, the heading and the fan move down, since both columns end level. The other templates do the same.
 
-## The prompt for section 4
+### Settled in section 4 — the video (2026-12-23)
+
+On `lattice-layout-2`, over `68de183` (the digest's baseline). Three calls, all taken as recommended: **a video on a layout-1 page draws the new tree too**; **the 768 thumbnails show the whole face**, a centred cover; **the other four templates'
+behaviour**, whole (every video but the stage's in the list, three and no Follow on a phone, a pressed row moves onto the stage and plays, the time bar on the canvas alone). Record: `notes/video.md`, *Lattice · layout 2*.
+
+**Readings.** (1) The keyline round every picture is `#111111` on `#111111`: an inset, drawn as padding. (2) The barcode's pitch is 5 px at every width, two of white and three off. (3) The first 768 row's picture is 158 × 90 where the other three are
+156 × 93: all four take the three's. (4) At 390 `View all ›` stops about 12 px short of the rule's end, an import's fixed gap: ours stands on the margin. (5) The 390 byline's own box is two lines tall, and ours wraps into it.
+
+**Measured.** Roots 902.3 / 1061.8 / 1108.0 (902 / 1061.9 / 1108.05). Ink against the 1x exports at three widths: within 2 px everywhere but the display lines, which end 3 to 7 px short (the stand-in face, as in sections 1 to 3), and the 390 `View all` above.
+
+**Fields.** `avatar`, `listHeading` and `followCta` joined at design 1. `VIDEO2_LATTICE` in `COPY2.video`, whose row also brings the five sample videos and the two row columns. Caps: the row's title 40, release line 41, views line 34, length 8, heading 19, View all and Follow 16,
+the artist's name 48. Three ledger rows. **Photographs**: `video`, `avatars.video` and `rowArt.video` in `SEEDS.Lattice.layouts[1]`; none needs a crop. **`LatticeBracket2`** is the frames' bracket button, for pricing, the form and the footer.
+
+**One fault found and fixed**: with no photograph, the initials on a phone touched the play square; they stand higher now.
+
+**Verify.** Said first: only Lattice's video at `arch` 0 and 1 would move, six renders a side. Two-server digest, ten themes, 1,470 renders on the canvas and 1,470 live: **those 12 move and nothing else**. The cap, reach, seed, hint and ledger diff: Lattice's video rows, and the
+wording of two shared ledger notes. Sixteen content states at three widths (0 / 1 / 2 / 3 / 6 videos, every cap filled, all `W`, Cyrillic, Japanese, accents, labels emptied, no photographs, YouTube pictures, no embeds): nothing overlaps or leaves the root.
+`reach.mjs 5` agrees with `in`; `limits.mjs` `--check` at layout 2 and `--seeds`: 0 (layout 4 fails two at 390, and so does the baseline). `inline-probe` 22 slots a width, 1 ledgered; `photo-probe` 2 slots (`--check`, `--blank`, `--drop`); `focus-probe --prime` 29 controls at three widths;
+`photo-aspect`: all PASS. The published tab at 1920, 1440, 1180, 1024, 768, 390 and 360, and a layout-1 page at 1440, 768 and 390: no sideways scroll, no page error; Enter on a row puts it on the stage; Follow and View all open the channel in a new tab; every stop is ringed; with no YouTube link
+the section is not there. **The player was mounted with the right address and not seen playing**: this machine's hosts file blocks YouTube's addresses, so Headliner's video fails here the same way. `page-check.mjs Lattice 1` and `npm run build` pass.
+
+### For the user (section 4)
+
+- **Nobody has watched a video play in it yet.** The machine it was built on blocks YouTube (`/etc/hosts`); the mount is the shared one, untouched. One press on a published page settles it.
+- **The row titles are 11 px and the lines under them 10 to 12**, the frame's sizes, and smaller again on the editor's canvas.
+- **The stage and the last row show the same photograph** on the sample, as the frame does: there are four pictures. Real videos bring their own.
+- **A short list leaves the right column empty at 1440**, since the player keeps the frame's height. The other templates do the same.
+- **The list heading holds 19 letters**, fewer than the other templates' 22 to 27: the wide face fills a phone's line beside `View all`.
+- **On a phone the line under the title wraps** (`… 8.1K / VIEWS`), where the frame lets it run off the edge.
+- **`View all` ends on the margin on a phone**, where the frame stops it 12 px short.
+- **The sample's followers, views and lengths are sample copy.** Pasting a link clears them, and nothing fills them in from YouTube but the title and the channel.
+
+## The prompt for section 5
 
 ```text
-Lattice layout 2, section 4: the video.
+Lattice layout 2, section 5: the repertoire.
 
-Read CLAUDE.md, then plans/lattice/layout-2.md (Decisions 2 and 6, the copy map's video row, The sections item 4,
-Per-session procedure, Settled in session 0 (the video's sizes, photographs and seat) and Settled in sections 1 to 3).
-Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 4" and its "For the user";
-plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/video.md; and Lattice, Headliner layout 2 and Backline layout 2
-in notes/templates.md.
+Read CLAUDE.md, then plans/lattice/layout-2.md (Decision 2, the copy map's repertoire row, The sections item 5, Frame
+faults, Per-session procedure, Settled in session 0 (the repertoire's sizes, seat and type) and Settled in sections 1
+to 4). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 5" and its "For the user";
+plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/repertoire.md; and Lattice, Headliner layout 2 and Backline
+layout 2 in notes/templates.md.
 
-Branch lattice-layout-2. The digest's baseline is section 3's commit, the branch's second.
+Branch lattice-layout-2. The digest's baseline is the tree with section 4 in it: its commit if I have asked for one,
+else a copy of the working tree taken before you start.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4577 (1440), 208:9649 (768), 208:13574 (390). Check that the Figma
+Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4682 (1440), 208:9756 (768), 208:13651 (390). Check that the Figma
 MCP answers first; if it does not, stop and tell me.
 
-Ask me the open calls first, with the numbers in hand: a video on a layout-1 page, which folds onto this design and
-will move; the 768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does (a plain cover is
-recommended); and any the nodes raise.
+Ask me the open calls first, with the numbers in hand: the search hint's strength (--ph: the site-wide .45, which the
+last three templates kept, or the frame's); and any the nodes raise, such as the All chip, which the frame may not
+draw, and how a long title behaves.
 
-Then draw LatticeVideo2 from an LT2_VIDEO table, after the section's hooks and seam, on s.v1 && s.lattice:
-1. VIDEO2_LATTICE and its COPY2.video row; widen avatar, listHeading and followCta; measure every cap, the row's
-   title and lines and the artist's name included.
-2. Join 'video' to LT2_STAGES. The seat stays 8 (#111111) at every width.
-3. The player with barcode progress, the bracket-cornered Follow (none at 390), and the thumbnails with orange time
-   tags (four, three at 390). The video byline's tick is dark on black and its 390 line runs past the margin: frame
-   faults, not to copy. The heights are minimums. Do not change how the YouTube embed is mounted.
-4. The photographs: the stage, the avatar and the rows' art in SEEDS.Lattice.layouts[1], from layout 1's four files,
-   with any crop by slot and width, never a FOCUS row.
-5. The ledger rows: Lattice.1.video.*, as Headliner's.
-Verify with the plan's Per-session procedure, a playable video on the published tab included. Only Lattice's video
-at arch 1, and at the archs that fold onto it, may move in the digest: say which first.
+Then draw LatticeRepertoire2 from an LT2_REPERTOIRE table, after the section's hooks and seam, on s.v1 && s.lattice:
+1. REPERTOIRE2_LATTICE and its COPY2.repertoire row (the frame's songs are the rows Headliner's layout 2 seeds);
+   measure every cap, the song's title, artist, length and tags included.
+2. Join 'repertoire' to LT2_STAGES. The seat is 3 (#262626) at every width.
+3. The three chips at one size, the white search box, the full-width two-column table on 2 px rules and the pager.
+   The heights are minimums. The shared chips, search, pager and keyboard are the seam's: do not change them. Set
+   --hvRing and --boxRing.
+4. The signs the served faces lack (the magnifier, the arrows, the cross) go in latticeArt.jsx.
+5. The ledger rows: Lattice.1.repertoire.*, as Headliner's.
+Verify with the plan's Per-session procedure, plus 60 songs live (the pager and the block's height hold on every page),
+a chip, a search and a search with no match, and the published page with and without a playable video above it. Only
+Lattice's repertoire at arch 1 may move in the digest: say which first.
 
-Record it in notes/video.md, notes/templates.md and the plan ("Settled in section 4", "For the user"), and set the
+Record it in notes/repertoire.md, notes/templates.md and the plan ("Settled in section 5", "For the user"), and set the
 Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for
-section 5, the repertoire, and stop.
+section 6, the gallery, and stop.
 ```

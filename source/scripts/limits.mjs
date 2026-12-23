@@ -339,7 +339,7 @@ function queryOf(p, themeName, design, v) {
 // A footer link goes into every row: the rows are halved into two columns side
 // by side, so a label in one column pushes or is pushed by the other, and the
 // second column's last row stands beside Pop's sun (session 11).
-// A video goes into every row on the layout 2s with a `COPY2.video` row (Paperback's, Midcentury's, Headliner's, Backline's; section 4 of each plan): row 0 stands on the stage and the
+// A video goes into every row on the layout 2s with a `COPY2.video` row (Paperback's, Midcentury's, Headliner's, Backline's, Lattice's; section 4 of each plan): row 0 stands on the stage and the
 // others in the list, whose title, release line, views line and length are other seats than the stage's.
 // A package goes into the row the card shows on the layout 2s with a `COPY2.pricing` row (Paperback's, Midcentury's, Headliner's, Backline's; section 7 of each plan): the Featured one (`tierShownOf`), the Wedding Set.
 const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)

@@ -601,9 +601,13 @@ const SEEDS = {
     // The media (section 3): the fan's three photographs are tracks 2, 3 and 4, the seats round the resting track three (`mediaCueOf`): the hero, the portrait and
     // the fourth, the frame's left, middle and right. Tracks 1 and 5 turn to the front as a visitor plays them, so they are the two that keep neighbours apart:
     // with four pictures for five tracks one pair must meet, and it does round the last (the fourth on both sides).
+    // The video (section 4; a video at layout 1 folds onto design 1 and reads these too): the hero on the stage, layout 1's bio as the avatar, and the rows: the stage's
+    // own picture, for a stage video moved into the list, then the frame's four, whose last is the hero again. Every slot is a centred cover, so none has a crop of its own.
     layouts: { 1: {
-      header: latticeBio, bio: latticeHero, form: latticePortrait,
-      rowArt: { media: [latticeAlt, latticeHero, latticePortrait, latticeAlt, latticeBio] },
+      header: latticeBio, bio: latticeHero, form: latticePortrait, video: latticeHero,
+      avatars: { video: latticeBio },
+      rowArt: { media: [latticeAlt, latticeHero, latticePortrait, latticeAlt, latticeBio],
+        video: [latticeHero, latticePortrait, latticeAlt, latticeBio, latticeHero] },
     } },
   },
   // The header's avatar card is its own picture (43c4de), the form's layout-2 stage the hero; the

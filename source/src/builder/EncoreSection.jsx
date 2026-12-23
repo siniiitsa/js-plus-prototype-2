@@ -17404,6 +17404,229 @@ function BacklineVideo2({ s, g }) {
   )
 }
 
+// Lattice's layout 2 (plans/lattice/layout-2.md, section 4; 208:4577 · 208:9649 · 208:13574, 1440 x 902, 768 x 1061.9, 390 x 1108.05): one near-black band, the
+// player with a white square play and a barcode time bar, the artist row with a bracket-cornered Follow, and the list on a 2 px rule. The numbers are the frame's
+// at all three widths; every height is a minimum. `p` is the frame's keyline round each picture, which is the ground's own near-black, so it is an inset here.
+// `code` is the barcode: its box's height, the bars' thickness and their middle. `rows.inset` keeps a long line off the next cell at 768, where the two cells touch.
+const LT2_VIDEO = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [886.69, 431.31],
+    player: { h: 642, p: 4, ratio: 1.386, sq: 84, play: 27 },
+    bar: { pt: 40, pb: 16, px: 22, gap: 14, time: [12, 1.2], code: [10, 9.1, 4.5] },
+    artist: { gap: 14, avatar: 54, r: 10, textGap: 6, title: [20, 1], by: [12, 1.2], pill: { h: 46, pad: 22, size: 13, gap: 10, arrow: 8.48, mark: 9 } },
+    list: { gap: 12, headH: 20.59, head: [20, 1], all: [13, 1.2, 5], colGap: 12 },
+    rows: { gap: 12, cols: [163.89, 253.42], colGap: 14, h: 156.84, p: 4, ratio: 1.047, badge: { at: 10, px: 8, py: 4, mh: 26, size: 11, lh: 1.2 },
+      textGap: 6, title: [11, 1.148], rel: [12, 1.2], meta: [12, 14 / 12] },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, blockGap: 25.8,
+    player: { h: 584.39, p: 3, ratio: 1.228, sq: 72, play: 23 },
+    bar: { pt: 34.4, pb: 13.8, px: 18.9, gap: 12, time: [10, 1.236], code: [8.59, 6.9, 4.3] },
+    artist: { gap: 12, avatar: 46.38, r: 8, textGap: 6, title: [20, 1], by: [10, 1.236], pill: { h: 39.59, pad: 18.9, size: 11, gap: 8.6, arrow: 8.3, mark: 7.69 } },
+    list: { gap: 10.3, headH: 20.44, head: [20, 1], all: [11, 1.222, 7], colGap: 12 },
+    // the frame's first cell is 158 x 90 where the other three are 156 x 93: all four take the three's
+    rows: { gap: 10.3, two: true, inset: 10, cols: [156, 190], colGap: 12, h: 93, p: 3, ratio: 1.67, badge: { at: 8.59, px: 6.9, py: 3.4, mh: 24.8, size: 9, lh: 1.267 },
+      textGap: 6, title: [11, 1.148], rel: [10, 1.236], meta: [10, 1.1] },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, blockGap: 21, max: 3,
+    player: { h: 568.36, p: 3, ratio: 0.597, sq: 59, play: 19 },
+    bar: { pt: 28, pb: 11.2, px: 15.4, gap: 9.8, time: [10, 1.2], code: [7, 6.1, 3.05] },
+    artist: { gap: 9.8, avatar: 37.8, r: 6, textGap: 6, title: [20, 0.98], by: [10, 1.2], pill: null },
+    list: { gap: 8.4, headH: 20, head: [20, 1], all: [10, 1.26, 7], colGap: 10 },
+    rows: { gap: 8.4, cols: [129.94, 202.26], colGap: 9.8, h: 89.37, p: 3, ratio: 1.487, badge: { at: 7, px: 5.6, py: 3, mh: 24, size: 9, lh: 1.267 },
+      textGap: 6, title: [11, 1.182], rel: [10, 1.2], meta: [10, 1.1] },
+  },
+}
+
+// The frames' other button (208:4606 · 208:9678): the label and the drawn `→` between four corner marks, no ground. `P` is `LatticePill2`'s box with `mark`, a corner's
+// arm. A link only live: to the section `to`, or to the outside address `ext`. Layout 1's `BracketButton` types its arrow and has its own box.
+function LatticeBracket2({ s, label, to, ext, u, P, ink, style }) {
+  const c = ink ?? s.tx
+  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
+  const Tag = link ? 'a' : 'span'
+  const edge = `1px solid ${c}`
+  const mark = (v, h) => ({ position: 'absolute', boxSizing: 'border-box', width: u(P.mark), height: u(P.mark), pointerEvents: 'none', [v]: 0, [h]: 0,
+    ...(v === 'top' ? { borderTop: edge } : { borderBottom: edge }), ...(h === 'left' ? { borderLeft: edge } : { borderRight: edge }) })
+  return (
+    <Tag {...link} className={link ? 'hv-focus' : undefined} style={{
+      ...row(u(P.gap), { justifyContent: 'center' }), position: 'relative', flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
+      color: c, cursor: 'pointer', textDecoration: 'none', ...lt2Mono(s, u(P.size), { whiteSpace: 'nowrap' }), ...style,
+    }}>
+      <span aria-hidden style={mark('top', 'left')} /><span aria-hidden style={mark('top', 'right')} />
+      <span aria-hidden style={mark('bottom', 'left')} /><span aria-hidden style={mark('bottom', 'right')} />
+      <span style={{ minWidth: 0 }}>{label}</span>
+      <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(P.arrow) }}><LatticeGlyph name="arrow" /></span>
+    </Tag>
+  )
+}
+
+function LatticeVideo2({ s, g }) {
+  const { at, now, playing, out, startable, playsHere, frame, setCur, setPlay } = g
+  const dev = hl2Dev(s)
+  const P = LT2_VIDEO[dev]
+  const Y = P.player
+  const B = P.bar
+  const A = P.artist
+  const L = P.list
+  const R = P.rows
+  const K = R.badge
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const desk = dev === 'desktop'
+  const pale = s.tx            // #F2F2F2
+  const orange = O[5].bg       // #ED6D40
+  const ink = O[2].tx          // #111111
+  const light = O[2].box1      // #FAFAFA, the play square
+  const white = '#FFFFFF'      // the time bar's
+  const wide = ([size, lh], extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...extra })
+  const mono = ([size, lh], extra) => lt2Mono(s, u(size), { lineHeight: lh, ...extra })
+  // a pressable box (live alone) takes the page's keyboard ring in the pale ink (.hv-focus, --hvRing on the root)
+  const press = (go) => ({
+    role: 'button', tabIndex: 0, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+  // a seat with no picture: pale initials on the scheme's own box
+  const blank = { background: s.box1 }
+
+  // The player. Live, it is the seam's: a press mounts the player in the picture's place, or, where the page cannot embed, the whole box is a link to the
+  // video on YouTube. At 1440 it takes the list's height (the frame's 642 with the seeds).
+  const time = mono(B.time, { color: white, flex: 'none', whiteSpace: 'nowrap' })
+  const bar = !s.live && (
+    <span aria-hidden style={{
+      position: 'absolute', left: 0, right: 0, bottom: 0, ...row(u(B.gap)), padding: `${u(B.pt)} ${u(B.px)} ${u(B.pb)}`,
+      background: 'linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0))',
+    }}>
+      <span style={time}>02:05</span>
+      <span style={{ position: 'relative', flex: 1, minWidth: 0, height: u(B.code[0]), opacity: 0.95 }}>
+        <svg style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }}>
+          <line x1="0" y1={`${(B.code[2] / B.code[0]) * 100}%`} x2="100%" y2={`${(B.code[2] / B.code[0]) * 100}%`} stroke={white} style={{ strokeWidth: u(B.code[1]), strokeDasharray: `${u(2)} ${u(3)}` }} />
+        </svg>
+        <span style={{ position: 'absolute', left: '52%', top: u(-3), bottom: u(-3), width: u(2), background: orange }} />
+      </span>
+      {/* the total is the stage video's length */}
+      {!!now?.length && <span style={time}>{now.length}</span>}
+      <span style={time}>HD <LatticeGlyph name="full" style={{ verticalAlign: '-0.03em' }} /></span>
+    </span>
+  )
+  const stageOut = out(now)
+  const StageTag = stageOut ? 'a' : 'div'
+  const player = (
+    <StageTag
+      {...(stageOut ? { ...stageOut, 'aria-label': `Watch ${now.title || 'the video'} on YouTube` } : null)}
+      {...(startable ? { ...press(() => setPlay(true)), 'aria-label': `Play ${now.title || 'video'}` } : null)}
+      style={{
+        display: 'flex', boxSizing: 'border-box', flex: desk ? '1 0 auto' : 'none', minHeight: u(Y.h), padding: u(Y.p), color: pale, textDecoration: 'none',
+        ...(startable || stageOut ? { cursor: 'pointer' } : null),
+      }}>
+      <span style={{ position: 'relative', display: 'block', flex: 1, minWidth: 0, overflow: 'hidden' }}>
+        {playing ? frame : (
+          <>
+            <span style={{ position: 'absolute', inset: 0 }}>
+              {/* a sixth video makes the 1440 player narrower than 4:3, so its YouTube picture is scaled for that shape always; with no picture the
+                  initials stand over the play square, which would cut them */}
+              {now?.thumb
+                ? <Photo s={s} initialsSize={44} src={now.thumb} style={ytCover(desk ? 1 : Y.ratio)} />
+                : <Photo s={s} initialsSize={44} ink={pale} style={s.image ? undefined : { ...blank, boxSizing: 'border-box', paddingBottom: u(Y.sq * 2.4 + Y.h * 0.08) }} />}
+            </span>
+            {bar}
+            {playsHere(now) && (
+              <span style={{
+                position: 'absolute', left: '50%', top: '46%', transform: 'translate(-50%, -50%)', ...row('0px', { justifyContent: 'center' }),
+                width: u(Y.sq), height: u(Y.sq), borderRadius: 2, background: light, color: ink, fontSize: u(Y.play),
+              }}><LatticeGlyph name="play" /></span>
+            )}
+          </>
+        )}
+      </span>
+    </StageTag>
+  )
+
+  // The artist row: the avatar, the stage video's title over its byline (the channel oEmbed named for its link, else the artist, a drawn tick,
+  // then its views line), and Follow at the row's top, a link to the channel live (videoAllHref), not drawn at 390.
+  const artist = !!now && (
+    <div style={row(u(A.gap), { alignItems: 'center' })}>
+      <span style={{ flex: 'none', boxSizing: 'border-box', width: u(A.avatar), height: u(A.avatar), overflow: 'hidden', border: `1px solid ${pale}`, borderRadius: u(A.r) }}>
+        <Photo s={s} avatar initialsSize={14} ink={pale} style={s.avatar ? undefined : blank} />
+      </span>
+      <div style={col(u(A.textGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+        {!!now.title && <span style={wide(A.title)}>{now.title}</span>}
+        <span style={mono(A.by, { opacity: 0.8, overflowWrap: 'anywhere' })}>
+          <span>{now.by || s.brand}</span><LatticeGlyph name="tick" style={{ width: '0.85em', height: '0.7em', margin: '0 0.35em 0 0.6em' }} />{!!now.meta && <>{' · '}<span>{now.meta}</span></>}
+        </span>
+      </div>
+      {A.pill && !!s.videoFollow && <LatticeBracket2 s={s} label={s.videoFollow} ext={s.videoAllHref} u={u} P={A.pill} style={{ alignSelf: 'flex-start' }} />}
+    </div>
+  )
+
+  // The list: the heading and View all (a link to the channel live), the rule, and a row a video but the stage's.
+  const allLink = extLink(s, s.videoAllHref)
+  const allStyle = mono(L.all, { flex: 'none', marginLeft: 'auto', paddingTop: u(L.all[2]), color: 'inherit', textDecoration: 'none', whiteSpace: 'nowrap' })
+  const head = (!!s.videoListHeading || !!s.videoAll) && (
+    <div style={row(u(L.colGap), { alignItems: 'flex-start', justifyContent: 'space-between', minHeight: u(L.headH) })}>
+      {!!s.videoListHeading && <h3 style={wide(L.head, { minWidth: 0 })}>{s.videoListHeading}</h3>}
+      {!!s.videoAll && (allLink ? <a {...allLink} className="hv-focus" style={allStyle}>{s.videoAll}</a> : <span style={allStyle}>{s.videoAll}</span>)}
+    </div>
+  )
+  const rest = s.videos.map((v, i) => [v, i]).filter(([, i]) => i !== at).slice(0, P.max ?? Infinity)
+  const rowOf = ([v, i]) => {
+    // Live, a row that plays puts itself on the stage, playing; where the page cannot embed, it opens on YouTube.
+    const pick = s.live && s.videoEmbeds && v.embed ? () => { setCur(i); setPlay(true) } : null
+    const link = out(v)
+    const RowTag = link ? 'a' : 'div'
+    return (
+      <RowTag key={i}
+        {...(link ? { ...link, 'aria-label': `Watch ${v.title || 'the video'} on YouTube` } : null)}
+        {...(pick ? { ...press(pick), 'aria-label': `Play ${v.title || 'video'}` } : null)}
+        style={{
+          display: 'grid', gridTemplateColumns: `minmax(0, ${R.cols[0]}fr) minmax(0, ${R.cols[1]}fr)`, columnGap: u(R.colGap),
+          minWidth: 0, minHeight: u(R.h), color: 'inherit', textDecoration: 'none', ...(pick || link ? { cursor: 'pointer' } : null),
+        }}>
+        <span style={{ alignSelf: 'start', boxSizing: 'border-box', height: u(R.h), padding: u(R.p) }}>
+          <span style={{ position: 'relative', display: 'block', height: '100%', overflow: 'hidden' }}>
+            <Photo s={s} initialsSize={16} src={v.img} ink={pale} style={!v.img ? blank : v.thumb ? ytCover(R.ratio) : undefined} />
+            {!!v.length && (
+              <span style={mono([K.size, K.lh], {
+                position: 'absolute', left: u(K.at), top: u(K.at), boxSizing: 'border-box', minHeight: u(K.mh), padding: `${u(K.py)} ${u(K.px)}`,
+                background: orange, color: ink, whiteSpace: 'nowrap',
+              })}>{v.length}</span>
+            )}
+          </span>
+        </span>
+        <span style={col(u(R.textGap), { justifyContent: 'center', alignItems: 'stretch', minWidth: 0, ...(R.inset && { paddingRight: u(R.inset) }) })}>
+          {!!v.title && <span style={wide(R.title)}>{v.title}</span>}
+          {!!v.desc && <span style={mono(R.rel, { opacity: 0.8, overflowWrap: 'anywhere' })}>{v.desc}</span>}
+          {!!v.meta && <span style={{ fontFamily: s.body, fontWeight: 400, fontSize: u(R.meta[0]), lineHeight: R.meta[1], opacity: 0.7, overflowWrap: 'anywhere' }}>{v.meta}</span>}
+        </span>
+      </RowTag>
+    )
+  }
+  const list = (
+    <div style={col(u(L.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {head}
+      <span aria-hidden style={{ display: 'block', flex: 'none', height: '2px', background: pale }} />
+      {/* an emptied list keeps its head and rule and says so on the canvas (the seam's message) */}
+      {!s.videos.length && !s.live && <span style={mono(R.rel)}>No videos yet.</span>}
+      {!!rest.length && (
+        <div style={R.two ? { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', rowGap: u(R.gap), alignItems: 'start' } : col(u(R.gap), { alignItems: 'stretch' })}>
+          {rest.map(rowOf)}
+        </div>
+      )}
+    </div>
+  )
+
+  const block = <div style={col(u(A.gap), { alignItems: 'stretch', minWidth: 0 })}>{player}{artist}</div>
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: pale, ...(s.live && { '--hvRing': pale }) }}>
+      <div style={{ padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+        {desk ? (
+          <div style={{ display: 'grid', gridTemplateColumns: `minmax(0, ${P.cols[0]}fr) minmax(0, ${P.cols[1]}fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }}>{block}{list}</div>
+        ) : <div style={col(u(P.blockGap), { alignItems: 'stretch' })}>{block}{list}</div>}
+      </div>
+    </div>
+  )
+}
+
 // The video section (plans/video.md, restored from d734992^ onto today's idioms).
 // It exists at layouts 2 and 4 alone — the only Figma pages that draw one — so
 // `sectionVm` folds its design onto 1 (v1, Dashboard player) or 3 (v3, Cinematic
@@ -17458,6 +17681,8 @@ function Video({ s }) {
   if (s.v1 && s.headliner) return <HeadlinerVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // Backline's (plans/backline/layout-2.md, section 4): the same again.
   if (s.v1 && s.backline) return <BacklineVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
+  // Lattice's (plans/lattice/layout-2.md, section 4): the same again.
+  if (s.v1 && s.lattice) return <LatticeVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // v1 — Video layout 2 · Dashboard player (Figma 964:64645)
   //
   // A stage on the left — the playing video's picture in a deep-rounded card
