@@ -24245,6 +24245,172 @@ function BacklineRepertoire2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the repertoire (plans/lattice/layout-2.md, section 5; 208:4682 · 208:9756 · 208:13651: 1440 x 904, 768 x 860, 390 x 654). An own tree on
+// the seam's bundle (`g`): one charcoal band, the heading, the chips beside the pale search box (over it at 390), a two-column table on 2 px pale rules that runs
+// `bleed` past the text column a side (off the page at 768 and 390, which the root clips), and the pager. The numbers are the frame's at all three widths; every height
+// is a minimum. `rowPad` is ours: the air a cell grown by wrapped copy keeps over and under it. `title` is [size, line-height, tracking].
+const LT2_REPERTOIRE = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, gap: 18, h2: [27, 1],
+    chips: { h: 30, px: 11.3, gap: 8, size: 13, mark: 6 }, filterGap: 14,
+    search: { w: 429.44, h: 46, px: 14, gap: 10, size: 15, lens: 8.41 },
+    bleed: 40, rowH: 107.42, rowPad: 12,
+    row: { gap: 16, num: [12, 20], title: [20, 1.1, -0.042], textGap: 6, artist: [13, 14 / 13] },
+    pager: { h: 46, gap: 10, size: 15 },
+  },
+  tablet: {
+    fw: 768, top: 75.51, foot: 75.02, padX: 25.5, gap: 15.2, h2: [23, 22.55 / 23],
+    chips: { h: 29.42, px: 10.98, gap: 6.77, size: 13, mark: 5.1 }, filterGap: 11.77,
+    search: { w: 229.46, h: 39.22, px: 11.77, gap: 8.43, size: 13, lens: 6.86 },
+    bleed: 33.74, rowH: 112.17, rowPad: 10,
+    row: { gap: 13.53, num: [10, 16.67], title: [11, 1.128, -0.039], textGap: 5.88, artist: [11, 12 / 11] },
+    pager: { h: 39.22, gap: 8.43, size: 13 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, gap: 12.6, h2: [20, 1],
+    chips: { h: 27.3, px: 9.1, gap: 6, size: 13, mark: 4.2, under: 7 },
+    search: { w: null, h: 34, px: 9.8, gap: 7, size: 12, lens: 6.73 },
+    bleed: 28, rowH: 75.54, rowPad: 8,
+    row: { gap: 11.2, num: [10, 14], title: [11, 1.15, -0.037], textGap: 6, artist: [10, 1.1] },
+    pager: { h: 32.19, gap: 7, size: 11 },
+  },
+}
+
+function LatticeRepertoire2({ s, g }) {
+  const { title, q, onQuery, active, chipRow, chipKeys, status, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
+  const dev = hl2Dev(s)
+  const P = LT2_REPERTOIRE[dev]
+  const C = P.chips
+  const S = P.search
+  const R = P.row
+  const G = P.pager
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const pale = s.tx                   // #F2F2F2
+  const orange = s.onScheme[5].bg     // #ED6D40
+  const ink = s.onScheme[2].tx        // #111111
+  const rule = `2px solid ${pale}`
+  const wide = ([size, lh, ls], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: ls ? `${ls}em` : LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...extra,
+  })
+  const plain = ([size, lh], extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(size), lineHeight: lh, ...extra })
+
+  // The heading, fitted to its widest word across the block (`vm.titleWordEms`), wrapping between words.
+  const h2 = String(title || '').trim() ? (
+    <h2 style={wide(P.h2, { fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.fw - 2 * P.padX)} / ${s.titleWordEms}))` : u(P.h2[0]) })}>{title}</h2>
+  ) : null
+
+  // The chips (the seam's filter: `All`, then the songs' tags): the lit one a solid orange square-cornered box, the others outlined, a small square before the word.
+  const chips = (
+    <div {...chipRow} style={row(u(C.gap), { flex: '0 1 auto', minWidth: 0, flexWrap: 'wrap', rowGap: u(C.gap) })}>
+      {s.repChips.map((f, i) => {
+        const on = i === active
+        return (
+          <span
+            key={i}
+            {...chipKeys(f, i)}
+            style={{
+              ...lt2Mono(s, u(C.size), { lineHeight: 1.1, whiteSpace: 'nowrap' }), ...row(u(C.mark)), boxSizing: 'border-box', minHeight: u(C.h), padding: `0 ${u(C.px)}`,
+              ...(on ? { background: orange, color: ink } : { border: `1px solid ${pale}`, borderRadius: 3, color: pale }),
+              cursor: s.live ? 'pointer' : undefined,
+            }}
+          >{!on && <LatticeGlyph name="square" />}{f.label}</span>
+        )
+      })}
+    </div>
+  )
+
+  // The search: a pale box in the frames' 2 px near-black, painted as a black box with the pale laid inside, so no light hairline shows round it on the scaled canvas.
+  // The hint is the placeholder at the global .45 (index.css) and the canvas's span the same. Its ring is pale (`FOCUS_RING`): the box's own ink would not show.
+  const hint = 'Search songs or artists…'
+  const hintType = plain([S.size, 'normal'])
+  const search = (
+    <div className="hv-search" style={{ boxSizing: 'border-box', display: 'flex', flex: 'none', width: S.w ? u(S.w) : '100%', maxWidth: '100%', minHeight: u(S.h), padding: 2, background: ink }}>
+      <div style={row(u(S.gap), { boxSizing: 'border-box', flex: 1, minWidth: 0, padding: `0 ${u(S.px)}`, background: s.onScheme[2].box1, color: ink, overflow: 'hidden' })}>
+        <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(S.lens), fontSize: u(S.size) }}><LatticeGlyph name="search" fill="#6B6B6B" style={{ position: 'relative', left: '0.05em' }} /></span>
+        {s.live ? (
+          <input
+            value={q} placeholder={hint} aria-label="Search songs or artists"
+            onChange={(e) => onQuery(e.target.value)}
+            style={{ ...hintType, color: ink, flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', padding: 0 }}
+          />
+        ) : (
+          <span style={{ ...hintType, opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hint}</span>
+        )}
+      </div>
+    </div>
+  )
+  const filters = dev === 'mobile' ? (
+    <div style={col(u(C.under), { alignItems: 'stretch' })}>{chips}{search}</div>
+  ) : (
+    <div style={row(u(P.filterGap), { justifyContent: 'space-between' })}>{chips}{search}</div>
+  )
+
+  // A cell: the number at 70 %, the title over the artist at 75 %, both wrapping; `left` cells carry the centre rule.
+  const cell = (left) => ({
+    boxSizing: 'border-box', minWidth: 0, padding: `${u(P.rowPad)} ${u(P.bleed)}`, borderTop: rule, ...(left ? { borderRight: rule } : null),
+  })
+  const song = (t, left) => (
+    <div key={t.n} style={row(u(R.gap), cell(left))}>
+      <span style={lt2Mono(s, u(R.num[0]), { lineHeight: 1.2, flex: 'none', width: u(R.num[1]), opacity: 0.7, whiteSpace: 'nowrap' })}>{t.n}</span>
+      <span style={col(u(R.textGap), { flex: '1 1 0', minWidth: 0, alignItems: 'stretch' })}>
+        {t.title && <span style={wide(R.title)}>{t.title}</span>}
+        {t.artist && <span style={plain(R.artist, { opacity: 0.75, overflowWrap: 'anywhere' })}>{t.artist}</span>}
+      </span>
+    </div>
+  )
+  // One page: the two columns down the grid, the shorter one closed with empty ruled cells, over the table's foot rule.
+  const table = (cols) => {
+    const n = cols[0].length
+    return (
+      <div style={{
+        display: 'grid', gridAutoFlow: 'column', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gridTemplateRows: `repeat(${n}, minmax(${u(P.rowH)}, auto))`,
+        margin: `0 ${u(-P.bleed)}`, borderBottom: rule,
+      }}>
+        {cols.flatMap((c, ci) => [
+          ...c.map((t) => song(t, ci === 0)),
+          ...Array.from({ length: n - c.length }, (_, k) => <div key={`f${ci}.${k}`} aria-hidden style={cell(ci === 0)} />),
+        ])}
+      </div>
+    )
+  }
+  const list = shown.length === 0 ? (
+    <div style={{ margin: `0 ${u(-P.bleed)}`, borderBottom: rule }}>
+      <div style={{ ...row(0, cell(false)), minHeight: u(P.rowH), ...plain(R.artist) }}>{noSongs ? 'No songs yet.' : 'No songs match that.'}</div>
+    </div>
+  ) : sheets ? heldPages(sheets.length, pg, (p) => table(sheets[p])) : table(columns)
+
+  // The pager: the held window (`1 2 3 … 20`, never more than five labels), every cell a seventh of the row less its gaps (the frame's seven equal ones; a shorter
+  // window stands from the left at the same size): the arrows near-black on pale, the current page near-black on orange, the rest a 2 px pale outline.
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: labels, active: at, onPage, onStep, label: 'Song pages' })
+  const box = (key, child, bg, keys) => (
+    <span key={key} {...keys} style={{
+      ...lt2Mono(s, u(G.size), { lineHeight: 1, whiteSpace: 'nowrap' }), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`, minWidth: 0,
+      boxSizing: 'border-box', height: u(G.h), border: `2px solid ${bg ?? pale}`, background: bg, color: bg ? ink : pale, cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const arrow = (back) => <LatticeGlyph name="arrow" style={{ position: 'relative', top: '0.06em', transform: back ? 'scaleX(-1)' : undefined }} />
+  const pager = labels.length > 0 ? (
+    <div {...group} style={row(u(G.gap))}>
+      {box('prev', arrow(true), pale, stepKeys(-1))}
+      {labels.map((p, i) => box(keyOf(p, i), p, i === at ? orange : undefined, pageKeys(p, i === at)))}
+      {box('next', arrow(false), pale, stepKeys(1))}
+    </div>
+  ) : null
+
+  return (
+    // the narrow table runs past the page's edges, as the frames'
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: pale, overflowX: s.narrow ? 'clip' : undefined, ...(s.live && { '--hvRing': pale }) }}>
+      <div style={col(u(P.gap), { alignItems: 'stretch', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` })}>
+        {h2}
+        {filters}
+        {list}
+        {pager}
+        {status}
+      </div>
+    </div>
+  )
+}
+
 // v0 — Repertoire layout 1 · Two-column dense (§10.2 reference design)
 //
 // The reference frames stand the section on cream under a torn beige edge: a
@@ -25107,8 +25273,9 @@ function Repertoire({ s }) {
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 5; 208:23207 · 208:3739 · 208:6745) takes the same bundle: ten a page in
     // two columns down each column at every width and the same held window; it reads no `top` and no `count`. Headliner's layout 2
     // (plans/headliner/layout-2.md, section 5; 208:11798 · 208:19177 · 208:24131) takes it as Midcentury's does, and so does Backline's
-    // (plans/backline/layout-2.md, section 5; 208:51010 · 208:49915 · 208:58089).
-    if (s.paperback || s.midcentury || s.headliner || s.backline) {
+    // (plans/backline/layout-2.md, section 5; 208:51010 · 208:49915 · 208:58089) and Lattice's (plans/lattice/layout-2.md, section 5; 208:4682 ·
+    // 208:9756 · 208:13651).
+    if (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice) {
       const columnsOf = (p) => {
         const list = filtered.slice(p * perPage, (p + 1) * perPage)
         const split = Math.ceil(list.length / 2)
@@ -25126,7 +25293,7 @@ function Repertoire({ s }) {
         onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
         onStep: s.live ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir))) : undefined,
       }
-      return s.backline ? <BacklineRepertoire2 s={s} g={g} /> : s.headliner ? <HeadlinerRepertoire2 s={s} g={g} /> : s.midcentury ? <MidcenturyRepertoire2 s={s} g={g} /> : <PaperbackRepertoire2 s={s} g={g} />
+      return s.lattice ? <LatticeRepertoire2 s={s} g={g} /> : s.backline ? <BacklineRepertoire2 s={s} g={g} /> : s.headliner ? <HeadlinerRepertoire2 s={s} g={g} /> : s.midcentury ? <MidcenturyRepertoire2 s={s} g={g} /> : <PaperbackRepertoire2 s={s} g={g} />
     }
 
     // Lime — the same component in Lime's mode (964:64589 at 1440, 986:11857 at

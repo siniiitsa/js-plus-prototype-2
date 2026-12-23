@@ -815,6 +815,11 @@ grounds change inside it, so **the root and the list bleed through `s.surplus`**
 `LatticeVideo2` / `LT2_VIDEO` after `Video`'s hooks, seat 8 (`#111111`) at every width, so also under a video on a layout-1 page. The barcode is now a second section's sign (the media's card, this time bar), and the bracket-cornered button
 is `LatticeBracket2`, for the later sections to reuse. No new photograph and no crop. Everything else is in `notes/video.md`, *Lattice · layout 2*.
 
+### Lattice · layout 2 · The repertoire (section 5, 2026-12-23; `plans/lattice/layout-2.md`)
+
+`LatticeRepertoire2` / `LT2_REPERTOIRE` in the seam's layout-2 arm with the other four templates' trees, seat 3 (`#262626`) at every width. Orange marks what is picked (the lit chip, the current page) and pale what can be pressed. The ground is dark and
+the search box pale, so its focus ring comes from `FOCUS_RING`. `latticeArt.jsx` gained `search` and `square`. Everything else is in `notes/repertoire.md`, *Lattice · layout 2*.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

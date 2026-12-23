@@ -424,6 +424,27 @@ content's height holds here. What differs:
 - **Ledger**: `INLINE_OFF` `Backline.1.repertoire.songs.length`. No count is printed; `countNote`, `mostLabel`, `eyebrow` and layout 1's setlist lines are not read.
 - **Proofs** (2026-12-22): `inline-probe` 21 slots a width, `focus-probe` 46 controls, `photo-probe` 0 slots, all PASS; nine tab stops at each width, each ringed.
 
+## Lattice · layout 2 (plans/lattice/layout-2.md, section 5, 2026-12-23)
+
+Frames `208:4682` · `208:9756` · `208:13651` (904 / 860 / 654 tall). An own tree, `LatticeRepertoire2` (`EncoreSection.jsx`, after Backline's), `LT2_REPERTOIRE` its frame numbers, dispatched
+**inside layout 2's seam** by the same arm, now `… || s.backline || s.lattice)`, on the same `g`. What Headliner's section above says of the seam, the held pager, the closed short column, the empty row and the
+content's height holds here. What differs:
+
+- **The ground** is Scheme 3 (`#262626`) at every width, all in its `#F2F2F2`; orange and near-black are read off `s.onScheme[5]` and `[2]`. `'repertoire'` joins `LT2_STAGES`. Insets 96 / 75.51 / 58 (foot 96 / 75.02 / 58) and 49 / 25.5 / 24 a side.
+- **The heading** is seeded `Repertoire` (`COPY2.repertoire`, with the songs), upper-cased by CSS, fitted by `vm.titleWordEms`; Han, kana and Hangul wrap at full size (`unbrokenRuns`).
+- **Chips**: `All` first and lit at rest (user call; the frame draws three with `Wedding` lit). The lit one is solid orange, square, with no border and no mark; the others a 1 px outline at radius 3 with a small square before the word. 13 px at every
+  width (the frame's 9 px `Wedding` is the import's fault). **A chip loses its square when picked, so the ones between it and the last pick move 13 to 15 px.**
+- **The search** is a `#FAFAFA` box in a 2 px `#111111` edge, painted as a dark box with the pale laid inside. **The hint is at the global .45** (user call; 3.0:1; the frame's `#6B6B6B` at 80 % is 3.4:1). The box's own ink would not show as a ring on this
+  ground, so `FOCUS_RING.Lattice.repertoire[1]` is `#F2F2F2`.
+- **The table** is wider than the text column by 40 / 33.74 / 28 a side, on 2 px rules: at 1440 it stops 9 px inside the page, narrow it runs off it (the root clips it). Rows a minimum of 107.42 / 112.17 / 75.54. **A long title wraps to a second line** (user call); at
+  390 the seeded `Don't Stop Me Now` does, inside its row, where the frame cuts it off.
+- **The pager**: each cell a seventh of the row less its gaps, standing from the left, so the twelve sample songs give `← 1 2 →` and five labels fill the row. Arrows near-black on pale, the current page near-black on orange, the rest outlined.
+- **Signs**: `latticeArt.jsx` gained `search` and `square`; the pager's arrows are its `arrow`, mirrored for back. The frame draws no cross.
+- **Caps** (`limits.mjs repertoire --themes=5 --designs=1 --extra-lines=heading,songs.title`; `--check` 0 failing, `--seeds` 0 over), 390 binding each: `heading` **47** (two lines; one holds 25), `songs.title` **29** (two lines; one holds 15), `songs.artist` **25** (one line),
+  a song's `tags` **3** (the count was 4; three is Lattice's at every other layout). A tag stays 18 characters, as everywhere. `songs.length` is not drawn, so it has no number.
+- **Ledger**: `INLINE_OFF` `Lattice.1.repertoire.songs.length`. No count and no section number are printed; `countNote`, `mostLabel` and `eyebrow` are not read.
+- **Proofs**: `inline-probe` 21 slots a width, `focus-probe` 46 controls, `photo-probe` 0 slots, all PASS; every chip, the search and every pager cell is a ringed tab stop.
+
 ## Inline editing — a repeated set line (JP-173, 2026-11-26)
 
 Layout 3's `mood · length` line was dead on the canvas when a set past the third card repeated a drawn set's line. The fix is the events map's, shared through `LINE_PAIRS` and `pairLine` ([map.md](./map.md), *a pair line repeated past the pager*).

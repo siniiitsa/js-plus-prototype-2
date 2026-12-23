@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third. Next: section 5, the repertoire.**
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth. Next: section 6, the gallery.**
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -60,7 +60,7 @@ Every seam is straight, with no grain and no tear; gallery to pricing, and map t
    the lit one in orange. Settled: track 03 rests lit, and the long titles stand at every width (section 3). QA's question about a player at rest (JP-245, [`qa-fixes.md`](./qa-fixes.md)) still waits on the BA.
 4. **Video**: a player with barcode progress, a bracket-cornered `Follow` (none at 390), four thumbnails with orange time tags (three at 390). Settled: a video on a layout-1 page draws
    this tree too, and the 768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does, are a plain cover (section 4).
-5. **Repertoire**: three chips, a white search box, a full-width two-column table on 2 px rules, a seven-cell pager. Open: `--ph`.
+5. **Repertoire**: three chips, a white search box, a full-width two-column table on 2 px rules, a seven-cell pager. The hint stays at .45 (user call).
 6. **Gallery**: a feature photograph and four rounded tiles; at 390 the one photograph.
 7. **Pricing**: one near-black plan card turned 1 degree, its `Most booked` tag turned 3, a bracket button. Open: how one card lets a visitor pick among the packages (the
    last four passes' answer is the default).
@@ -361,41 +361,71 @@ the section is not there. **The player was mounted with the right address and no
 - **`View all` ends on the margin on a phone**, where the frame stops it 12 px short.
 - **The sample's followers, views and lengths are sample copy.** Pasting a link clears them, and nothing fills them in from YouTube but the title and the channel.
 
-## The prompt for section 5
+### Settled in section 5 — the repertoire (2026-12-23)
+
+On `lattice-layout-2`, over `a9d6f3c` (the digest's baseline). Three calls, all taken as recommended: **the search hint stays at the site-wide .45** (3.0:1, the frame's 3.4:1); **`All` stands first and lit**, where the frame draws three chips with `Wedding` lit; **a long
+title wraps to a second line**. Record: `notes/repertoire.md`, *Lattice · layout 2*.
+
+**Readings.** (1) The lit chip has no border, no radius and no square; the others have all three. (2) `Wedding` at 9 px is the import's fault: one size, 13. (3) The table is wider than the text column at every width, and past the page at 768 and 390. (4) The nodes hold no cross,
+so none was drawn. (5) A song's length is not drawn, so it gets a ledger row and no cap.
+
+**Measured.** Roots 904.4 / 859.8 / 653.9 (904 / 860 / 654). Ink against the exports at three widths: within 1 px, but the display lines, which end 1 to 5 px short (the stand-in face, as in sections 1 to 4), and the 768 hint, 3 px longer.
+
+**Fields.** `REPERTOIRE2_LATTICE` in `COPY2.repertoire`, whose row also brings the twelve songs. Caps: heading 47, title 29, artist 25, three tags a song. One ledger row, one `FOCUS_RING` row.
+
+**Verify.** Said first: only Lattice's repertoire at `arch` 1 would move, three renders a side. Two-server digest, ten themes, 1,470 renders on the canvas and 1,470 live: **those 6 move and nothing else**. The cap, reach, seed, hint and ledger diff: Lattice's repertoire at design 1.
+Seventeen content states at three widths, canvas and live (0 / 1 / 4 / 7 / 11 / 12 / 60 songs, every cap filled, all `W`, Cyrillic, Japanese, accents, 36 tags, no tags, no heading, titles alone, artists alone): nothing overlaps or leaves the root. **Live, the block's height and the pager's
+place hold on every page**: on all six of 60 songs, and on a last page of two songs, seeded and at the caps, at three widths. A chip, a search and a search with no match answer by mouse and by keyboard, and every stop is ringed. `reach.mjs` (its repertoire probes) agrees with `in`; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe`, `photo-probe` (`--check`, `--blank`, `--drop`; it has no
+photograph) and `focus-probe --prime`: all PASS. The published tab at 1920, 1440, 1180, 1024, 768, 390 and 360, with a playable video above it and without: no sideways scroll, no gap, no page error. `page-check.mjs Lattice 1` and `vite build` pass.
+
+### For the user (section 5)
+
+- **The chips move a little when one is picked**: the lit chip loses its small square, as the frame draws it, so the ones between it and the last pick shift 13 to 15 px.
+- **The sample shows a short pager**, `← 1 2 →`, standing from the left: twelve songs make two pages. The frame's `1 2 3 … 20` appears with a real list.
+- **Titles are 11 px and artists 10 to 11 px on tablet and phone**, the frame's sizes.
+- **The search box's dark edge hardly shows** on this ground (`#111111` on `#262626`), as drawn.
+- **A title holds 29 characters here and 17 at Lattice's other layouts**, so a long one can be cut when the layout changes. The panel keeps it whole.
+- **A song makes three chips at most**, one fewer than this layout allowed before, and the same as Lattice's others.
+- **The table's lines stop at the page's column** wherever the window is wider than it (past 1440, and between 768 and 1180), and 9 px inside the page at 1440, as drawn.
+- **Small targets on a phone**, as drawn: the chips are 27 px tall and the pages 32.
+
+## The prompt for section 6
 
 ```text
-Lattice layout 2, section 5: the repertoire.
+Lattice layout 2, section 6: the gallery.
 
-Read CLAUDE.md, then plans/lattice/layout-2.md (Decision 2, the copy map's repertoire row, The sections item 5, Frame
-faults, Per-session procedure, Settled in session 0 (the repertoire's sizes, seat and type) and Settled in sections 1
-to 4). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 5" and its "For the user";
-plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/repertoire.md; and Lattice, Headliner layout 2 and Backline
-layout 2 in notes/templates.md.
+Read CLAUDE.md, then plans/lattice/layout-2.md (Decision 2, the copy map's gallery row, The sections item 6, Frame
+faults, Per-session procedure, Settled in session 0 (the gallery's sizes, seat, type and photograph rows) and Settled in
+sections 1 to 5). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 6" and its "For
+the user"; plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/gallery.md; the last paragraphs of
+notes/photography.md; and Lattice, Headliner layout 2 and Backline layout 2 in notes/templates.md.
 
-Branch lattice-layout-2. The digest's baseline is the tree with section 4 in it: its commit if I have asked for one,
+Branch lattice-layout-2. The digest's baseline is the tree with section 5 in it: its commit if I have asked for one,
 else a copy of the working tree taken before you start.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4682 (1440), 208:9756 (768), 208:13651 (390). Check that the Figma
+Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4802 (1440), 208:9877 (768), 208:13772 (390). Check that the Figma
 MCP answers first; if it does not, stop and tell me.
 
-Ask me the open calls first, with the numbers in hand: the search hint's strength (--ph: the site-wide .45, which the
-last three templates kept, or the frame's); and any the nodes raise, such as the All chip, which the frame may not
-draw, and how a long title behaves.
+Ask me the open calls first, with the numbers in hand: whether the play button stands only once a YouTube link is set
+(the last four templates' answer); how a picked tile is marked, with its contrast on the orange; how many photographs
+the sample holds, since the frame's five tiles come from four files; and any the nodes raise.
 
-Then draw LatticeRepertoire2 from an LT2_REPERTOIRE table, after the section's hooks and seam, on s.v1 && s.lattice:
-1. REPERTOIRE2_LATTICE and its COPY2.repertoire row (the frame's songs are the rows Headliner's layout 2 seeds);
-   measure every cap, the song's title, artist, length and tags included.
-2. Join 'repertoire' to LT2_STAGES. The seat is 3 (#262626) at every width.
-3. The three chips at one size, the white search box, the full-width two-column table on 2 px rules and the pager.
-   The heights are minimums. The shared chips, search, pager and keyboard are the seam's: do not change them. Set
-   --hvRing and --boxRing.
-4. The signs the served faces lack (the magnifier, the arrows, the cross) go in latticeArt.jsx.
-5. The ledger rows: Lattice.1.repertoire.*, as Headliner's.
-Verify with the plan's Per-session procedure, plus 60 songs live (the pager and the block's height hold on every page),
-a chip, a search and a search with no match, and the published page with and without a playable video above it. Only
-Lattice's repertoire at arch 1 may move in the digest: say which first.
+Then draw LatticeGallery2 from an LT2_GALLERY table, after the section's hooks and seam, on s.v1 && s.lattice:
+1. GALLERY2_LATTICE and its COPY2.gallery row (MTV, "Mood Swing", Featured reel, View list, Gallery at 390); widen
+   kicker, featureTag, viewLabel and youtube to design 1, take railLabel out, and measure every cap.
+2. Join 'gallery' to LT2_STAGES. The seat is 5 (#ED6D40) at every width; the tag is its box1. Set --hvRing.
+3. The feature photograph and four rounded tiles at 1440 and 768; the one photograph at 390. The heights are minimums.
+   The shared pick, video and full-screen viewer are the seam's: do not change them.
+4. SEEDS.Lattice.layouts[1].gallery, from layout 1's four files (no new one). A crop of its own goes by slot and
+   width, never in FOCUS, which is keyed by file and would move layout 1.
+5. The signs the served faces lack go in latticeArt.jsx. The ledger rows: Lattice.1.gallery.*, and PHOTO_HEAD for the
+   photographs the canvas does not draw, as Headliner's.
+Verify with the plan's Per-session procedure, plus photo-aspect; 0, 1, 5, 7 and 12 photographs and an emptied first
+slot; a tile picked and given back by mouse and keyboard; the viewer (opens on the pick, steps, wraps, shuts by the
+cross, Escape and a press outside); the video with a link, without one and with no web origin; and the published page
+with its two neighbours. Only Lattice's gallery at arch 1 may move in the digest: say which first.
 
-Record it in notes/repertoire.md, notes/templates.md and the plan ("Settled in section 5", "For the user"), and set the
-Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for
-section 6, the gallery, and stop.
+Record it in notes/gallery.md, notes/photography.md, notes/templates.md and the plan ("Settled in section 6", "For the
+user"), and set the Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the
+prompt for section 7, pricing, and stop.
 ```

@@ -86,7 +86,7 @@ on white (`PAPER2_FORM_PH`; user call, 2026-12-16, `plans/paperback/layout-2.md`
 (`HL2_FORM_PH`; user call, 2026-12-21, `plans/headliner/layout-2.md` section 10); its layout-2 repertoire search stays at .45 (user call, section 5). Backline's layout-2 form sets `--ph: 0.75` on its boxes and canvas spans, the frame's ink at 75 % on the cream card
 (`BL2_FORM_PH`; user call, 2026-12-22, `plans/backline/layout-2.md` section 10). Every
 other placeholder is a hint at .45, so a box joins by a call, not by the rule alone: **Headliner's layout-1 repertoire search and form boxes
-draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's layout-1 repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms, and so does its layout-2 repertoire search (user call, 2026-12-22). **So do Midcentury's layout-1 repertoire search and form boxes** (user calls, 2026-12-13 and 12-14; each frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
+draw at .45**, not the frame's `#757575` (about .59 of the ink on the cream), and a `--ph: 0.6` join is the user's call (the plan's *For the user*, sections 5 and 9). **Backline's layout-1 repertoire search and form boxes draw at .45 too** (the form's frame is about .57 of the ink on its card), on the same terms, and so does its layout-2 repertoire search (user call, 2026-12-22), as does Lattice's (user call, 2026-12-23). **So do Midcentury's layout-1 repertoire search and form boxes** (user calls, 2026-12-13 and 12-14; each frame's `#757575` is about .6 of the navy on cream). The footer guest-list boxes draw at .45 as well, where each frame states `#757575` (Backline's, JP-190, on the olive; Headliner's, JP-211, on `#1E1E1E`).
 
 Every section is projected through **`sectionVm()`** into a flat, fully-resolved view-model
 before rendering, so `EncoreSection` does zero colour maths. `sectionVm` takes `themeIdx` as an
@@ -620,7 +620,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Lattice is the sixth template, and the first whose layout-1 page widens no Lime block**
   (`plans/lattice/layout-1.md`, `notes/templates.md` *Lattice*; 2026-11-19 to 11-20; **only layout 1 is
   drawn** — layouts 2–4 and the four header cards are placeholders in Retro's and Lime's arms
-  in its tokens; layout 2's own pass, `plans/lattice/layout-2.md`, has laid its foundation (session 0) and drawn its header (section 1, `LatticeHero2`), bio (section 2, `LatticeBio2`), media (section 3, `LatticeMedia2`) and video (section 4, `LatticeVideo2`), all 2026-12-23; its other sections are the placeholder in layout 2's seats). `sectionVm` carries `lattice: T.name === 'Lattice'`, with `designed` and `limeTree`
+  in its tokens; layout 2's own pass, `plans/lattice/layout-2.md`, has laid its foundation (session 0) and drawn its header (section 1, `LatticeHero2`), bio (section 2, `LatticeBio2`), media (section 3, `LatticeMedia2`), video (section 4, `LatticeVideo2`) and repertoire (section 5, `LatticeRepertoire2`), all 2026-12-23; its other sections are the placeholder in layout 2's seats). `sectionVm` carries `lattice: T.name === 'Lattice'`, with `designed` and `limeTree`
   widened to it (so `limeTree` named five templates, six with Paperback, seven with Headliner, eight with Backline and nine with Midcentury), but **every section has its own tree**: a
   `Lattice*` function (`LatticeHero`, `LatticeBio`, `LatticeMedia`, `LatticeGallery`,
   `LatticeRepertoire`, `LatticeMap`, `LatticePricing`, `LatticeCalendar`, `LatticeForm`,
@@ -1150,7 +1150,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   **And Backline's layout 2**: its video player and rows, its repertoire's chips and pager, its gallery's play, label, tiles and viewer, its pricing's package names, its calendar's tabs, strips and arrows, its map's venue rows, tickets, pills, pager, zoom discs and Expand view, its form's boxes, submit and *Write another*, its review tiles and *Book now*, and its footer's links and *Book now* (sections 4 to 12, 2026-12-22;
   the sweep's published keyboard walk, 65 tab stops at 1440 and 1920, 70 with a playable video, 57 at 768 (62) and 47 at 390 (51), each ringed; the bar's links, Book now and the hero's
   *Enquire about a date* take the browser's default ring). Its media fan and list take no keyboard.
-  **And Lattice's layout 2, as its sections are drawn**: its video's player, `Follow`, `View all` and rows (section 4, 2026-12-23).
+  **And Lattice's layout 2, as its sections are drawn**: its video's player, `Follow`, `View all` and rows (section 4, 2026-12-23), and its repertoire's chips, search and pager (section 5, the same day).
 
 ## Per-section notes — read before touching the section
 
