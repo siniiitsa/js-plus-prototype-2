@@ -842,7 +842,7 @@ Decided without asking; each can be reopened.
 ### Settled in section 9 — the map
 
 Section 9, 2026-12-20, on `headliner-layout-2` (section 8 is `eda2461`, the digest's baseline). Three calls asked with the numbers in hand, all taken as recommended: **Midcentury's behaviour as it stands** (the card rests on *Private wedding*, a row or a pin features its gig,
-the drawn map and its `+` / `–`, `Venue link` drawn without a link but leading nowhere, `↗` after a venue only with one, the 768 radius a circle and not the frame's oval, the computed `5 pins` and `120 mi`); **the route is black on the orange disc** (orange is 1.17:1 there, black 5.61:1);
+the drawn map and its `+` / `–`, `Venue link` drawn without a link but leading nowhere (closed by JP-302: the canvas alone), `↗` after a venue only with one, the 768 radius a circle and not the frame's oval, the computed `5 pins` and `120 mi`); **the route is black on the orange disc** (orange is 1.17:1 there, black 5.61:1);
 **a long venue takes a second line**. Record: `notes/map.md`, *Headliner · layout 2*; `notes/templates.md`, *Headliner · layout 2 · The map*.
 
 **Where the frame differs from Midcentury's.** A black travel card with three solid tiles in orange, amber and sand, where Midcentury's is navy; a sand map card with a black border; a black map in an orange border, its disc solid orange where Midcentury's is a tint; no date tiles, the date set large

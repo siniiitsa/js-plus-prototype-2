@@ -2545,7 +2545,7 @@ Decided without asking; each can be reopened.
 6. **The seeded page draws no `↗`** after a venue (your call: only a gig with a link), where the frame draws four.
 7. **The tag's dot is drawn** in the fallback glyph's cell, so the tag is about 3 px wider than the node; the pills' arrow
    is drawn in Space Mono's advance.
-8. **`Venue link` with no link is drawn and links nowhere** (a span), as Paperback's.
+8. **`Venue link` with no link is drawn and links nowhere** (a span), as Paperback's. **Closed by JP-302 (2026-12-23): without a link the published page does not draw it; the canvas does.**
 9. **A sold-out or past gig still reads `In transit`**; the tree reads neither.
 10. **The pins are mouse-only**; the venue rows are the keyboard's way to the same gigs.
 11. **After a keyboard pick the focus stays at that place in the list**, on the venue that took the row. Paperback's map

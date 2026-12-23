@@ -7114,11 +7114,11 @@ export const FIELDS = {
       // Midcentury's layout 2 (its section 9): 11 here and 15 for the directions', arithmetic, the two buttons on one row at 768. Measured directly, both at
       // their caps keep the row (each alone holds 12 and 16 beside the other's seed; the probe reads 34 for each, alone on a row of its own).
       chars: { Retro: [null, 11], Lime: [null, 10], Grunge: [null, 10], Editorial: [null, 19], Pop: [null, 20], Paperback: [null, 16], Midcentury: [null, 11], Headliner: [null, 12], Backline: [null, 11] },
-      hint: { '*': 'Opens the featured gig’s tickets link on the published page. Left empty, it shows “Venue Link” again.',
-        Paperback: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.',
-        Midcentury: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.',
-        Headliner: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.',
-        Backline: 'Opens the featured gig’s tickets link on the published page. Left empty, it shows its first words again.' } },
+      hint: { '*': 'Opens the featured gig’s tickets link on the published page, which leaves the button out while that gig has no link. Left empty, it shows “Venue Link” again.',
+        Paperback: 'Opens the featured gig’s tickets link on the published page, which leaves the button out while that gig has no link. Left empty, it shows its first words again.',
+        Midcentury: 'Opens the featured gig’s tickets link on the published page, which leaves the button out while that gig has no link. Left empty, it shows its first words again.',
+        Headliner: 'Opens the featured gig’s tickets link on the published page, which leaves the button out while that gig has no link. Left empty, it shows its first words again.',
+        Backline: 'Opens the featured gig’s tickets link on the published page, which leaves the button out while that gig has no link. Left empty, it shows its first words again.' } },
     { k: 'routeCta',    l: 'Directions button', d: MAP_ROUTE_CTA, in: [1],
       chars: { Retro: [null, 22], Lime: [null, 17], Grunge: [null, 19], Editorial: [null, 24], Pop: [null, 28], Paperback: [null, 19], Midcentury: [null, 15], Headliner: [null, 16], Backline: [null, 14] },
       hint: { '*': 'Opens directions to the featured gig on the published page. Left empty, it shows “Get Directions” again.',
