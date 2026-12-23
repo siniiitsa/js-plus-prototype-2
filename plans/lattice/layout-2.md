@@ -1,0 +1,329 @@
+# Lattice layout 2 — section-by-section plan
+
+The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
+(`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
+
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit. Next: section 3, the media.**
+
+Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
+*Settled in session 0* holds what every section starts from.
+
+**This is the fifth layout-2 pass on a Batch 2 template**, after Paperback, Midcentury, Headliner and Backline. The twelve sections stand in the
+same order with nearly the same words, so the fields, `COPY2`, the live controls, the ledgers and the probes exist. The pass widens them and draws
+the look. **`Headliner<Cat>2` is the nearest precedent for mechanics (straight seams, flat bands); Lattice's own layout 1 for the look.**
+
+**Read first, every session:** [`CLAUDE.md`](../../CLAUDE.md), then this file, then
+- [`../headliner/layout-2.md`](../headliner/layout-2.md): the section's own *Settled in section N* and *For the user*; and the same section of
+  [`../backline/layout-2.md`](../backline/layout-2.md), the newest pass.
+- [`layout-1.md`](./layout-1.md) for the look, and [`qa-fixes.md`](./qa-fixes.md) for any key a section reuses (the numbered eyebrow, the counter, the bar).
+- [`../CONVENTIONS.md`](../CONVENTIONS.md), groups **A, B, F, G, I, K, L**.
+- `notes/templates.md` (*Lattice*; *Headliner · layout 2*; *Backline · layout 2*) and the section's `notes/<section>.md`. The header session also reads
+  `plans/sticky-nav.md`, `header-nav.md` and `header-fit.md`; the video session `notes/video.md`.
+
+Branch: **`lattice-layout-2`**, from `origin/main` `8c4af39`. Commit or push only when the user asks.
+
+## Done means
+
+- Every layout-2 section matches its frame as closely as possible at 1440, 768 and 390, and works when published: menu, pinned bar, players, form, keyboard.
+- Setup card 2 is a fitted Lattice page. Cards 1, 3 and 4 do not move, and neither do the other nine templates.
+- One known exception, because it folds onto layout 2: the header at `arch=5`. A video on a Lattice layout-1 page also folds onto design 1; session 0 did not
+  move it, section 4 will.
+
+## The Figma source
+
+Masters: desktop `208:4346` (1440 x 10007.82), tablet `208:9434` (768 x 11306.19), mobile `208:13368` (390 x 10503.72).
+`get_metadata` shows the video, repertoire, footer and narrow calendar bands empty: walk them with `use_figma`, read-only.
+
+| Section | 1440 | 768 | 390 | Ground |
+|---|---|---|---|---|
+| 1 Header | `208:4348` (900) | `208:9436` (1024.02) | `208:13370` (860.04) | teal `#5C939F` |
+| 2 Bio | `208:4403` (856) | `208:9483` (1228.99) | `208:13409` (917.99) | `#F2F2F2` |
+| 3 Media | `208:4442` (804.34) | head `208:9520` (147.09), fan `208:9526` (666.16), list `208:9566` (859.99) | `208:13446` (137.09), `208:13452` (576.19), `208:13491` (699.02) | `#DADADA`; narrow, near-black head and fan over a `#F2F2F2` list |
+| 4 Video | `208:4577` (902) | `208:9649` (1061.9) | `208:13574` (1108.05) | `#111111` |
+| 5 Repertoire | `208:4682` (904.09) | `208:9756` (859.99) | `208:13651` (654) | `#262626` |
+| 6 Gallery | `208:4802` (807) | `208:9877` (570) | `208:13772` (437.99) | orange `#ED6D40` |
+| 7 Pricing | `208:4839` (803) | `208:9913` (860) | `208:13791` (898) | orange |
+| 8 Calendar | `208:4927` (861.1; the band is `208:4930`) | `208:9996` (837) | `208:13875` (699.04) | `#262626` |
+| 9 Map | `208:5010` (900) | `208:10076` (860.02) | `208:13928` (1291.12) | orange |
+| 10 Form | `208:5171` (888) | `208:10238` (716.97) | `208:14089` (622.09) | orange |
+| 11 Testimonials | `208:5259` (877.98) | `208:10318` (833.03) | `208:14169` (903.01) | teal |
+| 12 Footer | `208:5305` (504.3) | `208:10365` (781.04) | `208:14216` (700.09) | `#262626`; `#111111` at 768 |
+
+Every seam is straight, with no grain and no tear; gallery to pricing, and map to form, are one continuous orange.
+
+## The sections
+
+1. **Header**: the bar; the availability line; the name on two lines; the photograph turned 2 degrees in a black frame (border 8 / 6 / 5); a thin crosshair at 1440; a full-width
+   black strip with `01 The face of the act` and `02 Manchester, UK`. No portrait, so the `avatar` slot goes. Open: the menu's look, which no frame draws.
+2. **Bio**: `Three kinds of night` (no number), `One DJ.`; three thick-ruled rows `01` to `03`; the photograph with a slanted left edge **at every width**; the header's thin crosshair, right of the label at 1440.
+3. **Media**: a fan of three rounded photographs (the outer two at 7 degrees), a square white play, a pale player card with a barcode bar (none at 390); five ruled rows,
+   `01` in orange. Open: which row rests lit, since the bar names `Slow Burn (Edit)` (Backline's answer: track 03); and the 390 frame's shorter titles (`Late Lights`, `Slow Burn`), where the
+   other passes keep the long ones at every width. QA's question about a player at rest (JP-245, [`qa-fixes.md`](./qa-fixes.md)) still waits on the BA.
+4. **Video**: a player with barcode progress, a bracket-cornered `Follow` (none at 390), four thumbnails with orange time tags (three at 390). Open: a video on a layout-1 page; and the
+   768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does: a plain cover (recommended, the tight crop looks like the import's doing) or the frame's crop.
+5. **Repertoire**: three chips, a white search box, a full-width two-column table on 2 px rules, a seven-cell pager. Open: `--ph`.
+6. **Gallery**: a feature photograph and four rounded tiles; at 390 the one photograph.
+7. **Pricing**: one near-black plan card turned 1 degree, its `Most booked` tag turned 3, a bracket button. Open: how one card lets a visitor pick among the packages (the
+   last four passes' answer is the default).
+8. **Calendar**: four rounded date strips, the first orange. At 390 short weekdays, no arrows, `● Available dates` alone.
+9. **Map**: a near-black travel card with orange, teal and grey tiles; square and round date badges; a pale card with a drawn map.
+10. **Form**: heading, three promises, two photographs at 1440 alone, a pale card with three boxes and a bracket button. Open: `--ph`.
+11. **Testimonials**: a rail of three initial tiles beside one dark quote card; at 390 the rail is a row under it.
+12. **Footer**: name and rule, a thin circle (a dot grid at 768), the statement, eight links, Book now, small print.
+13. **Proofs**: the whole page through `limits`, `reach`, `inline`, `focus`, `photo` and `photo-aspect` probes.
+14. **Sweep**: the published walk at 1440, 768, 390 and 1920, the docs, then the root `index.html` refresh (now 19,599,364 bytes).
+
+## Decisions
+
+All seven answered as recommended (user calls, 2026-12-23).
+
+1. **Trees**: an own tree per section, `Lattice<Cat>2`, on `s.v1 && s.lattice`.
+2. **Copy**: the frame's words as editable fields, seeded at layout 2 alone, uncased, not drawn when emptied.
+3. **Footer**: a second design for card 2 only; layout 1's left alone.
+4. **Bar**: one link a section where they fit at desktop; below it Book now and an outlined `Menu`; Book now kept at 390, where the frame drops it.
+5. **Section numbers**: count the page, as layout 1 does (the frames print `[ 001 ]` three times, then `007`, `003` and `002`). The media's second label takes the media's own number.
+6. **Photographs**: reuse layout 1's four, draw the map; no new image file.
+7. **The 768 footer**: follow the frame, ground, dot grid and bracketed Book now.
+
+## The frame's copy, mapped to fields
+
+Computed 2026-12-23 with `fieldShown` at design 1 against the four fitted layout 2s. **The frames' sample rows (five tracks, five videos, the songs, the three packages, the four
+strips, the five gigs, the three reviews) are the rows `Headliner`'s layout 2 already seeds, word for word**, so no new sample is written: a section adds Lattice to the seed's gate. The
+capitals in the frames are CSS; seeds stay mixed case.
+
+| Cat | Widen to Lattice design 1 | Shown today, the frame does not draw it (take out) | Seeds (`COPY2.<cat>.Lattice`) |
+|---|---|---|---|
+| header | `availability`, `subtitle`, `placeBody`, and `location`'s row (a shared key: read `fieldReach`) | `avatar`, `cta2` | Headliner's four: `availability`, `subtitle`, `placeBody`, `cta1` `Book now`. The availability line is composed, `● {availability} — {location}` |
+| bio | `heading`, `kinds`, `eyebrow` | `tag`, `para1`, `credit`, `cta` | `Three kinds of night`; `One DJ.` |
+| media | `eyebrow`, `countLabel`, `listLabel`, `listHeading`, `totalLabel` | — | `Top tracks`; `Five worth your ear`; `Popular`; `Top tracks`; `featured`; `max` |
+| video | `avatar`, `listHeading`, `followCta` | — | `Top music video`; `View all ›`; `Follow` |
+| repertoire | — | — | `Repertoire` |
+| gallery | `kicker`, `featureTag`, `viewLabel`, `youtube` | `railLabel` | `MTV`; `“Mood Swing”`; `Featured reel`; `View list`, `Gallery` at 390 |
+| pricing | `eyebrow`, `perks`, `badgeRing` | `images`, `note`, `featsLabel`, `sub` | `Pricing`; `Personalised plans & pricing`; `Enquire about this set`; `Per event, Custom brief`; `Most booked` |
+| calendar | `eyebrow`, `tabDates`, `tabPackages`, `tabEnquire` | `prompt` | Headliner's four. `Book Kai®` is composed from the name, as theirs |
+| map | `listLabel`, `chipLabel`, `status` | `terms`, `homeCaption`, `venueCaption` | Headliner's six; `kicker` `Travel radius` is the numbered label |
+| form | `photo2`, `eyebrow` | `note` | `Book the act`; the heading with no typed break; `Check availability` |
+| testimonials | `eyebrow` | — (`stars` stays) | `What clients say`; the heading; `Book now`; `reviews` `QUOTES2_PAPERBACK` |
+| footer | `statement` | — | `Let's make your night unforgettable.`; `Book now` |
+
+**The act type** under the form's name is the page's own Kicker (`DJ · Live Act`), where the frame says `DJ · Live band`. **The map's link** reads `Shows`, where the footer frame says
+`Shows/coverage` and the bar's `Tracks` is our `Top Tracks`.
+
+**Cap work.** These specs carry no Lattice row and no `'*'`, so today they are silently Pop's; each needs a measured Lattice number at index 1 in its own session: header `availability`,
+`subtitle`, `placeBody`; bio `kinds.title`, `kinds.sub`; media `listLabel`, `listHeading`, `totalLabel`; video `videos.title`, `.meta`, `.length`, `listHeading`, `followCta`; repertoire `songs.title`, `.length`, `.tags`;
+gallery `featureTag`, `viewLabel`; pricing `tiers.price`, `.tags`, `.feats`, `.length`, `perks`, `cta`; calendar `slots.kind`, `slots.price`, the three tabs; map `chipLabel`, `venueCta`, `routeCta`; testimonials `eyebrow`;
+form `eyebrow`, `price`, `cta`. Every other Lattice row's index 1 is the placeholder's number and is re-measured too.
+
+## Frame faults, not to copy
+
+- 1440 map: `Willing to travel to` wraps onto `Lake District`. 768 map: the right card stops 45 px short of the margin.
+- 390: `Manches/ter` breaks inside the word; `Don't stop me now` is cut off; the video byline runs past the margin.
+- The bolt in pricing is a colour emoji; the video byline's tick is dark on black; the dot grids are cut at their edge.
+- The three repertoire chips are set at different sizes (`Wedding` 9 at 1440 and 390, the others 13); `Per event`'s text touches its box at 768 and 390.
+- 7 to 9 px labels in the 1440 media: follow the frame, list them *For the user*.
+
+## Per-session procedure (sections 1–12)
+
+1. Read the files above, the section's rows here, `Headliner<Cat>2` and `Backline<Cat>2` for the mechanics and `Lattice<Cat>` for the look.
+2. Load the Figma skill, read the section's nodes and their screenshots. **Ask the section's open call** with the numbers in hand.
+3. Write `<CAT>2_LATTICE` and its `COPY2` row (read by `sectionVm` **and** `fieldSeed`; the row is also the gate of the repeater seeds and layout flags), widen the `in` and `chars` rows, draw `Lattice<Cat>2`
+   from an `LT2_<CAT>` frame table after the section's hooks and seam (the hookless hero, bio and footer at the head), and join `LT2_STAGES`. Set `--hvRing` / `--boxRing`.
+4. Walk the *Widening checklist* below by grep, not from memory.
+5. **Verify**: `preview.html?cat=…&arch=1&theme=5&w=…` (and `&live=1`) against the frame at three widths; every state; the longest content; `reach.mjs 5`; `limits.mjs <cat> --themes=5 --designs=1` (`--upright`
+   for a turned card), then `--check` and `--seeds`; `inline-probe`, `photo-probe` and `focus-probe` with `--theme Lattice --layout 2 --cat <cat> --width 1440,768`, one at a time; the two-server digest and the cap diff.
+6. Replace the section's old design-1 records (`in`, caps, ledger rows), which are the placeholder's. Ledger rows are `Lattice.1.<cat>.*`; they do not fall from one template to another.
+7. Record it in `notes/<section>.md` (*Lattice · layout 2*) and below (*Settled in section N*, *For the user*). Set its Status. Commit when asked.
+8. **Stop and print the next unit's prompt.** Do not refresh the root `index.html`.
+
+## Settled, by session
+
+### Settled in session 0 (2026-12-23)
+
+**No section is drawn.** Every number is off the nodes. Font sizes are integers in the file. Display is *Lattice Display Medium*, which our `Archivo Lattice` stands in for: on eight heads its
+width table, less the frames' -4.2 % tracking, lands within about 3 % of the frame's ink (`Kai` alone is further off, a three-letter word).
+
+**1. Seats.** `SCHEMES_OF.Lattice[1] = { header: 4, bio: 2, media: [9, 8, 8], video: 8, repertoire: 3, gallery: 5, pricing: 5, calendar: 3, map: 7, form: 5, testimonials: 4, footer: [3, 8, 3] }`.
+The import bound colours by value, so the bound names mislead. Where two schemes share a ground the pick is by a nested colour only one of them holds:
+- header 4, not 6: the availability line is `#262626`, 4's `stroke2` (6's is orange). Gallery 5, not 7: its tag `#F07F57` is 5's `box1`. Map 7, not 5: its square badges `#E7E7E7` are 7's `box1`.
+- media 9, not 1, at 1440, by the bound name (the two differ in tags alone). Narrow, its head's texts state Scheme 8, the only explicit mode on the page; the list's pale ground is `s.onScheme[2]`, painted by the tree.
+- **Ties**, settled by the neighbour: testimonials 4 (as the header), pricing and form 5 (as the gallery and layout 1's orange card). A node that needs the other scheme reads `s.onScheme[n]`.
+- The video keeps 8, so a layout-1 page's video did not move. The footer is seated by its own design.
+
+**2. Wiring**, all of it inert on the placeholder but the seats, the nav default and the footer:
+- `LT2_STAGES` (`EncoreBuilder.jsx`), empty, with its `vm.pad` arm. **The header joins it for its bar and takes no pad**: its strip runs to the window's edges, so it bleeds and insets its own stage.
+- `lattice2NavFit`, `LT2_NAV`, `LT2_MENU`, `lt2NameEms`, `lt2LabelEms` (`data.js`) and `vm.lt2Nav`, set once `LT2_STAGES` holds `'header'`. Checked against the frame: Book now 135.3 and 115.2 wide (135.3 / 116.3),
+  `About` 52.5 (52.5), `Menu` 55.2 (54.9). Against the served faces drawn at 11 to 20 px, the name's sum is 1 % over and the labels' exact, so nothing it calls fitting can overflow. **All nine links fit at 1440 at the frame's gap of 28 with the name at 20**; a 43-letter name takes the burger there and is cut at 390 alone.
+- `PIN_AFTER_LT2 = [74, 78, 58]`; `barIsInline`, `pinAfter` and the sentinel's `top` read `s.lt2Nav`.
+- **Left to section 1**, because each needs its tree: `HeaderRoot`'s pick, `MenuPanel`, `StuckBar`'s `PinnedOwnRow` (its `s.lattice` arm is layout 1's, so `s.lattice && s.v1` goes ahead of it) and the pinned drop-down's padding.
+- `navModeDefault('Lattice', 1)` is `'sections'`.
+- `FOOTER_DESIGNS.Lattice = [0, 1, 0, 0]`, named **Dotted disc** and **Thin circle**: the four templates before it say *Guest list* / *Statement*, but both Lattice footers print the statement and neither has a guest list.
+  `LatticeFooter` and its glow stand on `s.v0`; until section 12, design 1 draws the shared tree. Its caps carry design 0's numbers.
+- **Numbering** (call 5): `EYEBROW2_NO` beside `eyebrow2Of`. The frames number five sections and the seeded page counts them media 001, pricing 002, map 003, form 004, testimonials 005; the bio, repertoire, gallery and calendar
+  print none. An emptied label gives up its number, and a mixed page counts both layouts' (proved by simulation). Each row wakes when its section adds its `COPY2` table.
+
+**3. Glyphs.** The served Azeret Mono and Archivo hold `↓ ↑ › “ ” ’ … · — – £ × © − | [ ]` and lack `→ ← ↗ ✕ ↻ ⚡ ✔ ⛶ ⌕ ■ ● ★ ▶`: **draw all thirteen**. The arrow is the commonest (every button, the promises, the package's list).
+
+**4. Flattened bands: all CSS or SVG, no image.** The band rasters lie under opaque solid frames and show nothing. The narrow media head's (`208:9520`, `208:13446`) is the page's near-black with a faint teal glow at the top right: a CSS gradient.
+The barcode progress (`208:4490`, `4592`, `9562`, `9664`, `13590`), the dot grids (`4576`, `9648`, `13573`, `10374`) and the three map drawings (`5148` 613 x 555, `10215` 291 x 589, `14066` 309 x 501: a `#DADADA` ground, a light grid, two
+diagonal roads) are drawn in code.
+
+**5. Photographs.** Each of the 48 photo fills was set against layout 1's four files, by template search and, for the turned or half-hidden fan cards and the small video rows, by eye. **Every one is one of the four, and none needs a zoom past its cover** except the 768 video rows (section 4's open call, and a tight crop of these files still fills a 150 px slot), so decision 6 stands.
+
+| Slot | 1440 | 768 | 390 | File |
+|---|---|---|---|---|
+| header | 505 x 613 | 656 x 395, **from the top** | 301 x 291, near the top | `latticeBio` |
+| bio | 538 x 664 | 716 x 700 | 342 x 470 | `latticeHero` |
+| media fan, left / middle / right | 181 / 203 / 181 | 290 / 324 / 290 | 210 / 235 / 210 | `latticeHero` / `latticePortrait` / `latticeAlt` |
+| video stage | 879 x 634 | 710 x 578 | 336 x 562 | `latticeHero` |
+| video avatar | 52 | 44 | 36 | `latticeBio` |
+| video rows | 156 x 149 | 150 x 90 | 124 x 83 (three) | `latticePortrait`, `latticeAlt`, `latticeBio`, `latticeHero` |
+| gallery feature | 773 x 615 | 411 x 416 | 342 x 285 | `latticeBio` |
+| gallery tiles | 267 x 269 | 139 x 161 | — | `latticeBio`, `latticeHero`, `latticePortrait`, `latticeAlt` |
+| form pair | 431 x 260, 318 x 260 | — | — | `latticePortrait` (**at 14 % down**), `latticeAlt` |
+| form avatar | 54 | 44 | 37 | `latticePortrait` |
+
+All are centred but the three marked. **`FOCUS` (`photos.js`) is keyed by file, and these files also stand in layout 1**, so those three take a position of their own by slot and width, as `BL2_VIDEO_POS` does; never a `FOCUS` row. The files are 1536 x 1024 (`alt` 1535), so every slot has the pixels. `SEEDS.Lattice.layouts[1]` seats the header, the bio and the form's avatar; `video`, `gallery`, `rowArt` and `formPhotos` are their sections'.
+
+**6. Text sizes**, 1440 / 768 / 390 (La the display face, Az Azeret Mono, Ar Archivo, In a fallback to draw; — not drawn at that width):
+
+- **Header.** Kai Mercer (La) 20+132 / 20+95 / 18+55; About (Az) 15 / 13 / —; Tracks (Az) 15 / 13 / —; Media (Az) 15 / — / —; Shows (Az) 15 / 13 / —; Pricing (Az) 15 / — / —; Book now (Az) 13 / 11 / —; ● Available for bookings — Manchester, UK (Az) 17 / 15 / 12; Selector. House, soul, disco. Five years of reading rooms and keeping floors moving. (Ar) 18 / 15 / 13; Enquire about a date (Az) 13 / 11 / 11; 01 (La) 30 / 26 / 21; The face of the act (La) 20 / 20 / 17; Same person you'll meet on the night. Performing since 2021. (Ar) 14 / 12 / 12; 02 (La) 30 / 26 / 21; Manchester, UK (La) 20 / 20 / 17; Available across the UK · 120 mi standard travel radius. (Ar) 14 / 12 / 12; Menu (Az) — / — / 12
+- **Bio.** Three kinds of night (Az) 15 / 13 / 10; One DJ. (La) 67 / 58 / 47; 01 (La) 40 / 35 / 28; Weddings (La) 20 / 20 / 20; Ceremony to last dance, one DJ all day. (Ar) 15 / 13 / 11; 02 (La) 40 / 35 / 28; Clubs (La) 20 / 20 / 20; Peak-time sets on vinyl or CDJ. (Ar) 15 / 13 / 11; 03 (La) 40 / 35 / 28; Private (La) 20 / 20 / 20; House parties to festival stages. (Ar) 15 / 13 / 11
+- **Media.** [ 001 ] —— Top tracks (Az) 11 / 11 / 11; Five worth / your ear (La) 52 / 37 / 26; ● Featured (Az) 8 / 10 / 10; Slow Burn (Edit) (La) 17+13 / 20+16 / 17; Kai Mercer · Single (Az) 9 / 10 / 10; 1:38 / 4:55 (Az) 9 / 11 / 10; [ 007 ] (Az) 7 / 9 / 9; ● Popular (Az) 7 / 9 / 9; Top tracks (La) 25 / 32 / 27; 5 featured / 5 max (Az) 8 / 10 / 10; 01 (La) 31 / 40 / 34; Late Lights (Original Mix) (La) 13 / 16 / —; Single (Az) 8 / 10 / 10; 5:42 (Az) 9 / 12 / 10; 02 (La) 31 / 40 / 34; Manchester at 3am (La) 13 / 16 / 19; Hidden Sessions Vol. 2 (Az) 8 / 10 / 10; 6:18 (Az) 9 / 12 / 10; 03 (La) 31 / 40 / 34; 4:55 (Az) 9 / 12 / 10; 04 (La) 31 / 40 / 34; Echo & The Floor (La) 13 / 16 / 19; Live at the Deaf Institute (Az) 8 / 10 / 10; 7:01 (Az) 9 / 12 / 10; 05 (La) 31 / 40 / 34; Roomtone (La) 13 / 16 / 19; 5:24 (Az) 9 / 12 / 10; Late Lights (La) — / — / 19; Slow Burn (La) — / — / 19
+- **Video.** 02:05 (Az) 12 / 10 / 10; 03:57 (Az) 12 / 10 / 10; HD ⛶ (Az) 12 / 10 / 10; Late Lights — music video (La) 20 / 20 / 20; Kai Mercer (Az) 12 / 10 / 10; Follow (Az) 13 / 11 / —; Top music video (La) 20 / 20 / 20; View all › (Az) 13 / 11 / 10; 03:50 (Az) 11 / 9 / 9; Manchester at 3am (La) 11 / 11 / 11; Hidden Sessions (Az) 12 / 10 / 10; 25K views · 4 weeks ago (Ar) 12 / 10 / 10; Disco Maghreb (edit) (La) 11 / 11 / 11; Single (Az) 12 / 10 / 10; 1.7K views · 1 day ago (Ar) 12 / 10 / 10; Slow Burn (La) 11 / 11 / 11; 8.1K views · 1 day ago (Ar) 12 / 10 / 10; Echo & The Floor (La) 11 / 11 / —; Live (Az) 12 / 10 / —; 12K views · 2 weeks ago (Ar) 12 / 10 / —
+- **Repertoire.** Repertoire (La) 27 / 23 / 20; Wedding (Az) 9 / 13 / 9; Festival (Az) 13 / 13 / 13; Club (Az) 13 / 13 / 13; ⌕ (Ar) 15 / 13 / 12; Search songs or artists… (Ar) 15 / 13 / 12; 1 (Az) 12+15 / 10+13 / 10+11; Valerie (La) 20 / 11 / 11; Amy Winehouse (Ar) 13 / 11 / 10; 6 (Az) 12 / 10 / 10; Crazy in Love (La) 20 / 11 / 11; Beyoncé (Ar) 13 / 11 / 10; 2 (Az) 12+15 / 10+13 / 10+11; Superstition (La) 20 / 11 / 11; Stevie Wonder (Ar) 13 / 11 / 10; 7 (Az) 12 / 10 / 10; Mr. Brightside (La) 20 / 11 / 11; The Killers (Ar) 13 / 11 / 10; 3 (Az) 12+15 / 10+13 / 10+11; Uptown Funk (La) 20 / 11 / 11; Bruno Mars (Ar) 13 / 11 / 10; 8 (Az) 12 / 10 / 10; I Wanna Dance (La) 20 / 11 / 11; Whitney Houston (Ar) 13 / 11 / 10; 4 (Az) 12 / 10 / 10; Dancing Queen (La) 20 / 11 / 11; ABBA (Ar) 13 / 11 / 10; 9 (Az) 12 / 10 / 10; Don't Stop Me Now (La) 20 / 11 / 11; Queen (Ar) 13 / 11 / 10; 5 (Az) 12 / 10 / 10; Sex on Fire (La) 20 / 11 / 11; Kings of Leon (Ar) 13 / 11 / 10; 10 (Az) 12 / 10 / 10; Get Lucky (La) 20 / 11 / 11; Daft Punk (Ar) 13 / 11 / 10; ← (Az) 15 / 13 / 11; … (Az) 15 / 13 / 11; 20 (Az) 15 / 13 / 11
+- **Gallery.** Featured reel (Az) 11 / 9 / 9; MTV (Az) 13 / 11 / —; “Mood Swing” (La) 32 / 27 / 20; View list ✕ (Az) 13 / 11 / —; Gallery ✕ (Az) — / — / 10
+- **Pricing.** [ 003 ] (Az) 12 / 8 / 10; Pricing (Az) 12 / 8 / 10; Personalised plans & pricing (La) 31 / 24 / 22; “Kai read the room better than any DJ we'd worked with. We had him back twice that year.” (Ar) 16 / 16 / 15; ★★★★★ (In) 18 / 14 / 13; 32 reviews · 4.9 (Az) 14 / 10 / 11; ↻ Per event (Az) 13 / 13 / 13; ⚡︎ (In) 13 / 13 / 13; Custom brief (Az) 13 / 13 / 13; 02 (La) 25 / 18 / 20; All-day · 8 — 12 hrs (Az) 12 / 9 / 10; The Wedding Set (La) 20 / 17 / 20; Ceremony underscoring through to the last dance. (Ar) 15 / 11 / 11; £1,200 (La) 47 / 35 / 32; /event (Az) 14 / 10 / 10; Ceremony underscoring (Ar) 15 / 11 / 11; Drinks + dinner sets (Ar) 15 / 11 / 11; Full evening party (Ar) 15 / 11 / 11; MC + first dance edit (Ar) 15 / 11 / 11; Enquire about this set (Az) 13 / 10 / 11; Most booked (Az) 15 / 11 / 11
+- **Calendar.** Book Kai® (La) 19 / 20 / 18; ● Available dates (Az) 13 / 12 / 10; Packages (Az) 12 / 12 / —; Enquire (Az) 12 / 12 / —; Find a date that works for your event (La) 39 / 37 / 28; Date ↓ · Availability ↓ (Az) 12 / 11 / —; JUN 12 (La) 47 / 33 / 25; Thursday (La) 18 / 14 / —; Evening (Az) 12 / 11 / 10; From (Az) 10 / 10 / —; £1,200 (La) 21 / 20 / 19; JUN 14 (La) 47 / 33 / 25; Saturday (La) 18 / 14 / —; Full day (Az) 12 / 11 / 10; £2,400 (La) 21 / 20 / 19; JUN 20 (La) 47 / 33 / 25; Friday (La) 18 / 14 / —; Late (Az) 12 / 11 / 10; £1,400 (La) 21 / 20 / 19; JUL 05 (La) 47 / 33 / 25; Wedding (Az) 12 / 11 / 10; £2,200 (La) 21 / 20 / 19; Thu (La) — / — / 11; Sat (La) — / — / 11; Fri (La) — / — / 11
+- **Map.** [ 001 ] (Az) 12 / 9 / 10; Travel radius (Az) 12 / 9 / 10; ● Confirmed (Az) 11 / 9 / 10; Venue distance (La) 24 / 20 / 20; Based in (Az) 11 / 9 / 9; Manchester, UK (La) 20 / 13 / 12; Willing to travel to (Az) 11 / 9 / 9; Lake District (La) 20 / 13 / 12; Max travel (Az) 11 / 9 / 9; 100 mi (La) 20 / 19 / 17; Travel time (Az) 11 / 9 / 9; ~2 hrs (La) 20 / 19 / 17; Booking fee (Az) 11 / 9 / 9; £1,200 (La) 20 / 19 / 17; Venue link (Az) 13 / 11 / 11; Get directions (Az) 13 / 11 / 11; Other upcoming · 4 (Az) 12 / 10 / 10; JUL (Az) 11 / 9 / 9; 12 (La) 20 / 18 / 15; Hidden Warehouse (La) 24 / 11 / 11; Manchester · 22:00 (Az) 12 / 10 / 10; In transit (Az) 11 / 9 / 10; 25 (La) 20 / 18 / 15; The Deaf Institute (La) 24 / 11 / 11; Manchester · 21:00 (Az) 12 / 10 / 10; AUG (Az) 11 / 9 / 9; 16 (La) 20 / 18 / 15; Mint Lounge (La) 24 / 11 / 11; Manchester · 23:00 (Az) 12 / 10 / 10; 30 (La) 20 / 18 / 15; Gorilla (La) 24 / 11 / 11; ● In transit (Az) 12 / 10 / 10; Updated 2m ago (Az) 12 / 9 / 10; Private wedding (La) 22 / 19 / 20; Lake District National Park (Az) 12 / 10 / 10; + (In) 11 / 9 / 10; – (In) 11 / 9 / 10; UK · 8 pins · 120 mi radius (Az) 12 / 9 / 10; Expand view (Az) 12 / 9 / 10
+- **Form.** [ 001 ] (Az) 12 / 10 / 10; Book the act (Az) 12 / 9 / 10; Let's make your night unforgettable (La) 43 / 35 / 22; Replies within 24 hrs (Ar) 15 / 12 / 11; Free, no-obligation quote (Ar) 15 / 12 / 11; Covers 120 mi from Manchester (Ar) 15 / 12 / 11; Kai Mercer (Az) 16 / 13 / 12; DJ · Live band (Az) 12 / 10 / 10; £1,200 (La) 20 / 19 / 20; from / event (Az) 11 / 9 / 10; ★★★★★ (In) 15 / 12 / 12; 42 bookings (Az) 12 / 9 / 10; Event date (Az) 12 / 10 / 10; dd / mm / yyyy (Ar) 15 / 12 / 12; Event type (Az) 12 / 10 / 10; Wedding… (Ar) 15 / 12 / 12; Your email (Az) 12 / 10 / 10; you@email.com (Ar) 15 / 12 / 12; Check availability (Az) 13 / 11 / 11
+- **Testimonials.** [ 002 ] (Az) 12 / 10 / 10; What clients say (Az) 12 / 10 / 10; Honest feedback from people who booked (La) 32 / 26 / 22; Real words from couples, planners and venues across the North West. (Ar) 16 / 13 / 12; IK (Az) 16 / 13 / 11; S&T (Az) 16 / 13 / 11; P&S (Az) 16 / 13 / 11; “ (La) 54 / 46 / 38; ★★★★★ (In) 14 / 12 / 12; “Our dance floor was packed from the first song to the last. Absolutely made the wedding.” (Ar) 30 / 16 / 15; Sarah & Tom (Az) 15 / 12 / 11; Bride & Groom (Ar) 13 / 11 / 10; Book now (Az) 13 / 11 / 11
+- **Footer.** Kai Mercer (La) 20 / 20 / 17; Let's make your night unforgettable. (La) 39 / 34 / 25; About (Az) 16 / 14 / 11; Shows/coverage (Az) 16 / 14 / 11; Top Tracks (Az) 16 / 14 / 11; Pricing (Az) 16 / 14 / 11; Media (Az) 16 / 14 / 11; Enquiries (Az) 16 / 14 / 11; Repertoire (Az) 16 / 14 / 11; Reviews (Az) 16 / 14 / 11; Book now (Az) 13 / 12 / 10; © 2026 Kai Mercer (Az) 12 / 10 / 8; A JustPay Product (Az) 12 / 10 / 8
+
+**7. Frame measures the sections start from.**
+- **Header.** Gutter 44 / 37.8 / 30.18. Bar: links 28 apart (24.1 at 768), Book now 135.3 x 46 (116.34 x 39.59), `Menu` 54.88 x 27.76 with a 1 px rule. Name line-height 96.1 %. Enquire button 244.5 x 46 / 210.33 x 39.59 / 195 x 37.24.
+  Photograph with its frame 521 x 629 / 668 x 407 / 311 x 301. Strip 101 / 108.8 / 176.86 tall. Crosshair 110 x 1 by 1 x 37 at 633.59, 144.49, opacity .7, 1440 alone.
+- **390, where it is another composition:** bio photograph on top; media bar 342 x 80.2 with no barcode; repertoire search on its own row, cells 199 x 75.55; pricing card 342 x 504; calendar strips 345 x 107; map travel card 342 x 234 and
+  panel 342 x 621 (rings 605 / 395 / 204); form card 342 x 339 with the promises in one column; quote card 342 x 535 over a tile row 64 tall; footer circle 67.
+
+**Widening checklist.** One pattern misses most sites. Per section, grep all of: `'Backline'` (27 lines in `data.js`, 38 in `EncoreBuilder.jsx`), `Backline: ` (310 and 6: the `in`, `chars` and hint rows), `s.v1 && s.backline` and `s.backline && s.v1` (4 and 5 in
+`EncoreSection.jsx`), and **`|| s.backline)` (6), four of which are the shared arms that dispatch pricing, the repertoire, the gallery and the map to the own trees**, with the pinned bar's two (`PinnedOwnRow`'s gate and the root's `bleed`). By name: `tracksSeed`, `mediaCueOf`, `gigsSeed`, `FOCUS_RING`, `TESTI2_MARK_EMS`, `STAT_EMS`,
+`FORM2_PRICE_EMS`, `FOOT2_EMS`, the `BL2_*_POS` constants, `titleFitK`'s list, the header `avatar`'s `in`, `MenuPanel`, `PinnedOwnRow`.
+
+**Verified.** Written down first: only Lattice `arch=1` and the header at `arch=5` may move. Two-server digest against `8c4af39`, canvas and `&live=1`: 1,470 renders each, 1,436 identical, and the 34 that differ are exactly those (the media at 1440 alone; the video
+nowhere). Cap, reach and seed diff over ten templates: four Lattice changes, the header's `navMode` seed and the footer's design row, its `statement` and Seal select unread at design 1 until section 12. `npm run build` passes. The four setup cards open and publish; card 2 was walked whole:
+every bar, menu, footer and button link lands, the form refuses and fills, no sideways scroll at 390. Cards 3 and 4 log React style warnings in the editor's console; the old commit logs the same (layout 1's plan, *Learned on session 12*: a `background` shorthand beside `backgroundImage` on one root, so a new root should not mix the two).
+The footer's seat was read on mixed pages: design 0 is `#111111` and design 1 `#262626` / `#111111` / `#262626` whatever page it stands on.
+
+### For the user (session 0)
+
+- **Card 2 looks unfinished until its sections are drawn**: the old placeholder in the new colours, teal on orange in places. That is expected.
+- **The footer designs are named *Dotted disc* and *Thin circle*** in the layout picker. Say so if you want other words.
+- **The footer's statement cannot be edited, nor its seal hidden, on card 2 until section 12**, because those two settings are not yet offered for the second design. Both still show.
+- **Some colour picks are ties** (testimonials, pricing, form): two colour schemes give the same ground and nothing in the frame decides. It can only show in small nested details.
+- **Section numbers will read 001 to 005 down the page**, not the frames' repeats, and move when sections are added, removed or reordered (your call 5).
+- **The bar carries nine links** where the 1440 frame draws five, and 390 keeps *Book now* beside `Menu` (your call 4).
+- **The header's portrait slot goes** in section 1, since the frame has none; the 144 px avatar set on 2026-12-10 was for the placeholder.
+- **The same four pictures appear many times down the page**, as in the frames.
+- **Two of QA's questions still wait on the BA**, and touch this layout too: *Live band* or *Live act* under the form's name (JP-228), and what a player that has not played shows (JP-245).
+
+### Settled in section 1 — the header (2026-12-23)
+
+On `lattice-layout-2`, uncommitted, over session 0 (also uncommitted, so the digest's baseline was `8c4af39` plus session 0's own diff). Two calls, both taken as recommended: **the open menu** is the header's teal with near-black
+Azeret Mono capitals; **the name** stands one word to a line when it has two words, and wraps as it fits when it has three. Record: `notes/templates.md`, *Lattice · layout 2 · The header*, and `notes/nav.md`, *Lattice · layout 2*.
+
+**Readings.** (1) The photograph's turn is `rotate(-2deg)` in CSS. (2) The strip's text is `#F2F2F2` and the pills `#FAFAFA`. (3) The 768 picture is cut from the file's top, and a `FOCUS` row is ruled out (session 0, 5), so the header has a crop map
+of its own, `HEADER_FOCUS`, which the crop editor reads too. (4) Azeret Mono's cell at the frames' 5 % tracking is 0.7em, not 0.65.
+
+**Measured.** Roots 899.9 / 1024.0 / 860.0. Against the 1x exports the copy, buttons, photograph, crosshair and strip stand within 2 px. The exception is the display face: about 2 % narrower than the frame's (`Mercer` ends 13 px short at 1440).
+At 390 `The face of the act` takes two lines where the frame takes three.
+
+**Verify.** Two-server digest, ten themes, 1,470 renders on the canvas and 1,470 live: **12 move, Lattice's header at `arch=1` and `arch=5`**, three widths, both sides. The cap, seed and reach diff: Lattice's header rows alone.
+Three widths of long names, one word, one long word, accents, Cyrillic, Japanese, a long line under the name, emptied fields, no photograph, no Location, 0 and 3 links, and every field at its cap at once, in prose and in `W`: no sideways scroll, the hero grows and the strip stays under the photograph. `reach.mjs 5` (`ONLY=header.`) agrees with every `in` row;
+`limits.mjs` `--check` and `--seeds`: 0. `inline-probe` 9 slots a width, `photo-probe` 1 slot (`--check`, `--blank`, `--drop`), `focus-probe --prime` 10 controls at three widths, `photo-aspect`: all PASS.
+`page-check.mjs Lattice 1` (the published tab at 1440 and 390): every bar and menu link scrolls to its section, no errors. `vite build` passes. The open menu, the pinned bar and its drop-down's list were read in the harness (`&live=1`, `&stuck=`).
+
+**The two checks left open were run in section 2's session (2026-12-23), on a local dev server; both pass and nothing needed a fix.**
+- **The published tab by keyboard, 1920 / 1440 / 768 / 390**: 42 / 42 / 34 / 34 Tab stops, all on screen, each with a ring but the placeholder repertoire's search box, whose ring is its wrapper's by `index.css` (read, not seen drawn).
+  Enter opens the menu, focus goes to `Close`, Escape closes it and focus is back on `Menu`. The pinned bar comes on a real scroll, its drop-down opens and closes the same way, tabbing it does not move the page, and `#pricing` lands
+  within 0.5 px of its foot. The strip spans 0 to 1920. One of six walks at 1440 tabbed to the header at the top instead of the pinned bar; five repeats did not, and the cause was not proved (most likely Tab before the bar had come).
+- **The crop editor on the 768 header**: opens on the drawn crop (`50% 0%`); Apply untouched leaves the seed; a 4 px nudge gives `50% 12.94%` and reopens there.
+
+### For the user (section 1)
+
+- **The crosshair disappears when the copy reaches it** (a long Location or availability line, or a long name with a long line under it). My call, by the rule you chose for Headliner's arrow.
+- **A single word of about 20 letters or more breaks inside itself**, because no title goes below half its size (your rule of 2026-11-18, on every template).
+- **390 shows Book now beside Menu**, where the frame draws Menu alone. Both are 28 px tall, the frame's height: small for a thumb. The main button is 37.
+- **The bar carries nine links** where the 1440 frame draws five.
+- **The availability line is grey on teal at about 4.4 : 1**, the frame's own colours, just under the usual 4.5.
+- **A Japanese name shrinks to half size before it wraps**, since it counts as one word. Your call for Backline was to wrap at full size; that covered its headings, and no template's header does it.
+- **Stacked accents can touch**: the frame's tight lines let a cedilla meet the accents of the line under it.
+- **The place note does not follow the events map**: its `120 mi` is typed, as on the other templates.
+
+### Settled in section 2 — the bio (2026-12-23)
+
+On `lattice-layout-2`, uncommitted, over session 0 and section 1 (the digest's baseline was a copy of the tree with both). Four calls, all taken as recommended: **the heading may take one line more than the frame** (two at 1440 and 768, three
+at 390); **the crosshair goes when the copy reaches it** (within 20 px); **with fewer than three rows, 1440 keeps them at the foot**; **Han, kana and Hangul headings wrap at full size**. Record: `notes/bio.md`, *Lattice layout 2*, and
+`notes/templates.md`, *Lattice · layout 2 · The bio*.
+
+**Readings.** (1) The photograph's left edge slants at all three widths, not at 1440 alone, by 12 % of its width. (2) A crosshair stands right of the label at 1440, the header's own mark; this file had missed it. (3) The label and numerals are
+`#C4542C`, not the scheme's orange, and the lines `#161616`; both are read off `s.onScheme` (5's and 3's `box3`).
+
+**Measured.** Roots 856.0 / 1228.9 / 918.0 (856 / 1228.99 / 917.99). All 33 inks stand within 3 px of the 1x exports but the heading's right end, 4 to 5 px short: the display face, as in the header. The row block's ink is 1 to 2 px high at 1440.
+
+**Fields.** `eyebrow`, `heading` and `kinds` joined design 1; `tag`, `para1`, `credit`, `cta` and the four identity keys left it. `IDENTITY_CHARS.bio` has explicit Lattice rows, `null` at index 1 and otherwise what `specAt` resolved before.
+Caps: label 48, heading 24, row title 20, row line 112 (`limits.mjs bio --themes=5 --designs=1 --extra-lines=heading:2,kinds.sub`; `--check` needs the same flags).
+
+**One fault found and fixed**: accented capitals (`ÇÑ`) and Japanese stand taller than the frame's capitals and crossed the crosshair's foot, so a heading that holds them and reaches the mark hides it too.
+
+**Verify.** Two-server digest, ten themes, 1,470 renders on the canvas and 1,470 live: **6 move, Lattice's bio at `arch=1`**, three widths, both sides. The cap, hint, reach and identity-cap diff: Lattice's bio rows alone. The section numbers (`eyebrowNo`) of a pure layout-1 page, a pure layout-2 page and both mixes are what they were: the bio takes none. Nineteen content states at three widths
+(every field at its cap in prose and in `W`, a long word, Cyrillic, Japanese, typed line breaks, each field emptied and all, 2 / 1 / 0 rows, a blank row, no photograph, unclamped copy): nothing leaves its box, no sideways scroll.
+`reach.mjs 5` (`ONLY=bio.`) agrees with `in`; `limits.mjs` `--check` and `--seeds`: 0. `inline-probe` 8 slots a width with no ledger row, `photo-probe` 1 slot (`--check`, `--blank`, `--drop`), `focus-probe --prime` 8 controls at
+three widths, `photo-aspect`: all PASS. The published tab at 1920, 1440, 1280, 1180, 1024, 768, 390 and 360: the pale band reaches both window edges, no sideways scroll, no errors. `page-check.mjs Lattice 1`: every bar and menu link
+lands. `npm run build` passes.
+
+### For the user (section 2)
+
+- **The label and the numerals are about 4 : 1 on the pale ground**, the frame's own colours, under the usual 4.5 for the small label (10 px on a phone).
+- **The rows' lines are 11 px on a phone**, the frame's size.
+- **The crosshair goes once the label passes about 34 letters**; the label itself holds 48. It also goes when a tall heading (accents, Japanese) reaches it. The second half is my call.
+- **One very long word shrinks the heading to fit its line**, with no smallest size: 23 letters set at about 19 px on a phone, where the seed is 47. Headliner's layout 2 does the same.
+- **The numerals follow the rows' order**: remove the first and the next becomes `01`.
+- **On a card-2 page the genre tags have no box to edit them in**, because neither this bio nor the header prints them. The tags are kept and come back with a layout that does. The same is true of the last three templates' layout 2.
+- **The heading's end is 4 to 5 px short of the frame**, the stand-in display face again.
+
+## The prompt for section 3
+
+```text
+Lattice layout 2, section 3: the media.
+
+Read CLAUDE.md, then plans/lattice/layout-2.md (Decisions 5 and 6, the copy map's media row, The sections item 3,
+Per-session procedure, Settled in session 0, section 1 and section 2). Then plans/headliner/layout-2.md and
+plans/backline/layout-2.md, "Settled in section 3" and its "For the user"; plans/CONVENTIONS.md groups A, B, F, G,
+I, K, L; notes/media.md; and Lattice, Headliner layout 2 and Backline layout 2 in notes/templates.md.
+
+Branch lattice-layout-2. Session 0 and sections 1 and 2 are its first commit, the digest's baseline.
+
+Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4442 (1440); 208:9520 head, 208:9526 fan, 208:9566 list (768);
+208:13446 head, 208:13452 fan, 208:13491 list (390). Check that the Figma MCP answers first; if it does not, stop
+and tell me.
+
+Ask me the open calls first, with the numbers in hand: which track rests lit (the bar names Slow Burn (Edit);
+Backline's answer was track 03), the 390 frame's shorter titles (the other passes keep the long ones), and any the
+nodes raise. JP-245, what a player at rest shows, still waits on the BA.
+
+Then draw LatticeMedia2 from an LT2_MEDIA table, after the section's hooks and seam, on s.v1 && s.lattice:
+1. The COPY2.media row; widen eyebrow, countLabel, listLabel, listHeading and totalLabel; measure every cap, the
+   track title, its line and the artist's name included. The label is numbered by the page (EYEBROW2_NO), and the
+   second label takes the media's own number.
+2. Join 'media' to LT2_STAGES.
+3. The fan of three rounded photographs (the outer two at 7 degrees), the square white play, the pale player card
+   with its barcode bar (none at 390), and the five ruled rows. Seats 9 at 1440 and 8 narrow, with the narrow
+   list's pale ground s.onScheme[2]. The heights are minimums. Do not move the audio's imperative src.
+4. The ledger rows: Lattice.1.media.* in INLINE_OFF, INLINE_PART and PHOTO_HEAD, as Headliner's.
+Verify with the plan's Per-session procedure, the player on the published tab included. Only Lattice's media at
+arch 1 may move in the digest, and any later section whose number counts the media: say which first.
+
+Record it in notes/media.md, notes/templates.md and the plan ("Settled in section 3", "For the user"), and set the
+Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for
+section 4, the video, and stop.
+```

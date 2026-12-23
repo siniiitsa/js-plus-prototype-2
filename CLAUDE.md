@@ -51,7 +51,7 @@ blocks Google Fonts and the YouTube iframe (JP-134). `openPublished` detects tha
 ## Source files
 
 The hand-written code is `src/builder/` (`EncoreBuilder.jsx`, `EncoreSection.jsx`, `data.js`,
-`photos.js`, and `paperbackArt.jsx`, `headlinerArt.jsx`, `backlineArt.jsx` and `midcenturyArt.jsx`, Paperback's doodle art, Headliner's line art, Backline's torn seams, grain, tape and stamps, and Midcentury's flat shapes), `src/index.css` (which imports `backline-fonts.css`, Backline's two faces) and `src/App.jsx`. Everything under `src/components/ui/` is stock
+`photos.js`, and `paperbackArt.jsx`, `headlinerArt.jsx`, `backlineArt.jsx`, `midcenturyArt.jsx` and `latticeArt.jsx`, Paperback's doodle art, Headliner's line art, Backline's torn seams, grain, tape and stamps, Midcentury's flat shapes, and Lattice's layout-2 signs), `src/index.css` (which imports `backline-fonts.css`, Backline's two faces) and `src/App.jsx`. Everything under `src/components/ui/` is stock
 shadcn.
 
 `photos.js` is the only module that imports the files in `src/builder/photos/`. Keep those
@@ -66,7 +66,7 @@ Two styling systems, deliberately (README §"Two styling systems, deliberately")
 - **`EncoreSection.jsx`** uses **neither**. Every value is an inline `style={{}}`, because
   section colours are arbitrary runtime hexes (`background: s.bg` where `s.bg` is `#7A58A7`).
   Its only library imports are `lucide-react` and, for the events map, the leaf module `RealMap.jsx`
-  (MapLibre; `notes/map.md`, *The real map*), plus Paperback's `paperbackArt.jsx`, Headliner's `headlinerArt.jsx`, Backline's `backlineArt.jsx` and Midcentury's `midcenturyArt.jsx` (pure SVG functions,
+  (MapLibre; `notes/map.md`, *The real map*), plus Paperback's `paperbackArt.jsx`, Headliner's `headlinerArt.jsx`, Backline's `backlineArt.jsx`, Midcentury's `midcenturyArt.jsx` and Lattice's `latticeArt.jsx` (pure SVG functions,
   no hook, no library: `notes/templates.md`, *Paperback*, *Headliner*, *Backline*); from React it takes `useId`, `useState` and
   `useRef` — and no effect.
 
@@ -184,11 +184,11 @@ mutated through a single `patch()` helper.
   inline links, no wordmark or globe, no centred name, no Listen, no links capsule (and 2026-11-13's *no capsule ground*,
   where the links are drawn). Layouts 1 and 4: mark and name, every section link, Book Now, on the classic five's capsule (Retro none).
   Layouts 2 and 3: a Music / Gigs / About capsule, the name centred, Listen (`cta2`), Book Now. The newer five draw the same shapes in their
-  own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, of which only Paperback's, Midcentury's, Headliner's and Backline's layout 2 have been fitted: each bar is its frame's, the wordmark and every section link, `PaperbackBar2`, `MidcenturyBar2`, `HeadlinerBar2` and `BacklineBar2`). **Tablet and phone are untouched: burger and
-  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Paperback's, Midcentury's, Headliner's and Backline's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
+  own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, of which only Paperback's, Midcentury's, Headliner's and Backline's layout 2 have been fitted, and Lattice's layout-2 header: each bar is its frame's, the wordmark and every section link, `PaperbackBar2`, `MidcenturyBar2`, `HeadlinerBar2`, `BacklineBar2` and `LatticeBar2`). **Tablet and phone are untouched: burger and
+  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Lattice's, Paperback's, Midcentury's, Headliner's and Backline's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
   lists now exist**: `vm.barLinks` (the desktop bar, follows the resolved `navMode`) and `vm.navLinks` (the burger menus,
   follow only a **stored** `navMode`, else every section). Each fit is arithmetic in `data.js` (`classicNavFit`, `centredNavFit`,
-  `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer five's `*NavFit` for layout 1, `paperback2NavFit`, `midcentury2NavFit`, `headliner2NavFit` and `backline2NavFit` for their layout 2), carried as `vm.navBar`; the burger takes
+  `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer five's `*NavFit` for layout 1, `paperback2NavFit`, `midcentury2NavFit`, `headliner2NavFit`, `backline2NavFit` and `lattice2NavFit` for their layout 2), carried as `vm.navBar`; the burger takes
   over where the links do not fit. **"The menu never covers the page" no longer holds on a scrolled page**: the **pinned bar**
   (`StuckBar`, exported from `EncoreSection.jsx`; its host `PinnedNav` and `scrollPortOf` in `EncoreBuilder.jsx`, `vm.stuck`) is a
   separate page-level `position: sticky` bar at **every width, published tab and Preview only** (the canvas never sticks it), shown
@@ -233,6 +233,7 @@ mutated through a single `patch()` helper.
   desktop while they fit, a solid black `Book now ↗`, and an outlined `Menu` box on the right at 768 and 390, ahead of Book now in the markup (`Close` in its seat while open);
   390 keeps Book now, where its frame draws none. Its pinned bar's sentinel is `PIN_AFTER_HL2`.
   **So does Backline's layout 2** (`BacklineBar2`, `vm.bl2Nav`, `backline2NavFit`, `PIN_AFTER_BL2`; its section 1): the name in the typewriter face with an ink dot, a solid ink `Book now →`, the same `Menu` box; 390 keeps Book now.
+  **So does Lattice's layout 2** (`LatticeBar2`, `vm.lt2Nav`, `lattice2NavFit`, `PIN_AFTER_LT2`; its section 1): the name alone in the wide Archivo, a solid pale `Book now →`, the same `Menu` box; 390 keeps Book now.
   Each fit is arithmetic in `data.js` (`backlineNavFit` → `vm.blNav`, `headlinerNavFit` → `vm.hlNav`, `latticeNavFit` → `vm.ltNav`,
   `paperbackNavFit` → `vm.pbNav`, `midcenturyNavFit` → `vm.mcNav`; `notes/templates.md`, *Backline*, *Headliner*, *Lattice*, *Paperback* and *Midcentury*, *The header*). Lattice's bar stands the frame's 20 from the top (JP-240), so
   the canvas's section toolbar covers Book Now's words and the panel edits them (`INLINE_OFF` `Lattice.0.header.cta1`). **Paperback's layout 1 has one more line of its own**
@@ -539,7 +540,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   row, `page` being the header's design, so layout 3's page stands it on 2 (taupe) where layouts
   1 and 2 keep row 0's 3; a caller that passes no `page` — the layout picker's thumbnail, the
   harness without `&page=` — sees row 0's ink, and `digest.mjs` renders the footer once more at
-  `page=2`. **A footer with two designs (Paperback's, Midcentury's, Headliner's, Backline's) is seated by its own design instead** (`seatScheme`; Midcentury layout 2's session 0): Midcentury's *Statement* is navy and its *Guest list* cream on any page, and Paperback's rows agree, so nothing of its moved. `sectionVm` spreads that
+  `page=2`. **A footer with two designs (Lattice's, Paperback's, Midcentury's, Headliner's, Backline's) is seated by its own design instead** (`seatScheme`; Midcentury layout 2's session 0): Midcentury's *Statement* is navy and its *Guest list* cream on any page, and Paperback's rows agree, so nothing of its moved. `sectionVm` spreads that
   scheme over the theme at its head, so every `T.palette` / `T.sem` / `T.tags` read below it,
   and every key derived from them, is the section's own ground's. The root needs no flag for it;
   only a theme carrying `schemes` moves. **An entry can be a `[desktop, tablet, mobile]` triple**
@@ -618,8 +619,8 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   row and prose, and the media's black sleeve well and bar fill under Scheme 2).
 - **Lattice is the sixth template, and the first whose layout-1 page widens no Lime block**
   (`plans/lattice/layout-1.md`, `notes/templates.md` *Lattice*; 2026-11-19 to 11-20; **only layout 1 is
-  designed** — layouts 2–4 and the four header cards are placeholders in Retro's and Lime's arms
-  in its tokens). `sectionVm` carries `lattice: T.name === 'Lattice'`, with `designed` and `limeTree`
+  drawn** — layouts 2–4 and the four header cards are placeholders in Retro's and Lime's arms
+  in its tokens; layout 2's own pass, `plans/lattice/layout-2.md`, has laid its foundation (session 0) and drawn its header (section 1, `LatticeHero2`) and bio (section 2, `LatticeBio2`), all 2026-12-23; its other sections are the placeholder in layout 2's seats). `sectionVm` carries `lattice: T.name === 'Lattice'`, with `designed` and `limeTree`
   widened to it (so `limeTree` named five templates, six with Paperback, seven with Headliner, eight with Backline and nine with Midcentury), but **every section has its own tree**: a
   `Lattice*` function (`LatticeHero`, `LatticeBio`, `LatticeMedia`, `LatticeGallery`,
   `LatticeRepertoire`, `LatticeMap`, `LatticePricing`, `LatticeCalendar`, `LatticeForm`,
@@ -628,7 +629,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   Lattice's. Its frames are an HTML-to-Figma import with no variable modes, so each section's twin was
   settled by composition and geometry; `limeTreeTheme` is **not** widened (its three seeds are
   per-section calls). It **carries `schemes`** (`THEMES[5]`: Scheme 1 `#DADADA` / `#111` as its palette,
-  Schemes 2–9 beside it), and `SCHEMES_OF.Lattice` rows 0–3 are identical (the placeholder layouts copy
+  Schemes 2–9 beside it), and `SCHEMES_OF.Lattice` rows 0, 2 and 3 are identical (row 1 is layout 2's own seats; the placeholder layouts copy
   row 0): the gallery and the calendar stand on 2 (`#F2F2F2`), the testimonials on 5 (`#ED6D40`), the
   header, media, video, repertoire, pricing, form and footer on 8 (`#111`), and the bio and the map on the
   theme's own Scheme 1, and nested nodes read `s.onScheme[n]` (the hero's orange `[1]`, pricing's three cards `[3]` / `[5]` / `[4]`, the gallery's pick ring and the map's pills `[7]`, the calendar's glow `[4]`). **The page's gutter is not a section's ground**:
@@ -1097,7 +1098,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Layout folding.** Every category offers exactly as many layout choices as it has distinct designs
   (user call, 2026-11-16, a QA ticket: four named layouts per section, Retro's header six). Bio, media,
   pricing and repertoire were the last to offer more (6 / 7 / 8 / 7 rows for four designs) and were cut to
-  `n: 4`, joining the header and footer (always level; Paperback's footer has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`; Midcentury's has the same two since its layout 2's session 0, 2026-12-16, the second drawn by `MidcenturyFooter2` since its section 12, 2026-12-18; Headliner's has them since its layout 2's session 0, 2026-12-18, the second drawn by `HeadlinerFooter2` since its section 12, 2026-12-21; Backline's has them since its layout 2's session 0, 2026-12-22, the second drawn by `BacklineFooter2` since its section 12, the same day), `gallery` and `map` (the layout-4 pass),
+  `n: 4`, joining the header and footer (always level; Paperback's footer has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`; Lattice's has two since its layout 2's session 0, 2026-12-23, *Dotted disc* and *Thin circle*, the second drawn by the shared tree until its section 12; Midcentury's has the same two since its layout 2's session 0, 2026-12-16, the second drawn by `MidcenturyFooter2` since its section 12, 2026-12-18; Headliner's has them since its layout 2's session 0, 2026-12-18, the second drawn by `HeadlinerFooter2` since its section 12, 2026-12-21; Backline's has them since its layout 2's session 0, 2026-12-22, the second drawn by `BacklineFooter2` since its section 12, the same day), `gallery` and `map` (the layout-4 pass),
   `testimonials` (2026-11-11), `video` (level with holes, below) and `calendar` since 2026-11-13: its
   layout 3 was removed (user call; every template), so the picker offers layouts 1, 2 and 4
   (`layoutChoices`) and the layout-5 duplicate went with it (`n: 4`). **Every picker row is named**, in the

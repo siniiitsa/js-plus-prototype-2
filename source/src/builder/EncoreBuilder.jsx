@@ -68,9 +68,9 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, archivoBlEms, bl2NameEms, unbrokenRuns,
+  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, lattice2NavFit, lt2NameEms, lt2WordEms, lattice2Cross, lattice2BioCross, archivoBlEms, bl2NameEms, unbrokenRuns,
 } from './data.js'
-import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
+import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerSeedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
 /* ------------------------------------------------------------------ *
  * §5.5 Axis B — canvas device preview sizing
@@ -352,6 +352,9 @@ const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'p
 // …and Backline's layout 2 (plans/backline/layout-2.md, session 0): each section adds its own as it draws its `Backline<Cat>2`. The header
 // (section 1) never joins: its khaki band and grain run to the window's edges, so it bleeds and insets its own stage.
 const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
+// …and Lattice's layout 2 (plans/lattice/layout-2.md, session 0): each section adds its own as it draws its `Lattice<Cat>2`. The header joins in section 1 for its
+// bar's fit (`vm.lt2Nav`) and pads nothing here: its foot strip runs to the window's edges, so it bleeds and insets its own stage.
+const LT2_STAGES = new Set(['header', 'bio'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -832,6 +835,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Backline's layout-2 sections (208:50595 · 208:49536 · 208:57764; plans/backline/layout-2.md) are stages of their own (`Backline<Cat>2`), layout 1's
   // shape: the root is the size container and the wrapper pads the published tab's surplus. A section joins `BL2_STAGES` in its session.
   if (d === 1 && T.name === 'Backline' && BL2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
+  // Lattice's layout-2 sections (208:4346 · 208:9434 · 208:13368; plans/lattice/layout-2.md) are stages of their own (`Lattice<Cat>2`), the same shape. A section
+  // joins `LT2_STAGES` in its session; the header bleeds.
+  if (d === 1 && T.name === 'Lattice' && cat !== 'header' && LT2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
   if (d === 0 && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'calendar' || cat === 'form' || cat === 'testimonials' || cat === 'footer') && T.name === 'Midcentury') vm.pad = '0px'
   // …and the media's (1:419 · 1:9052 · 1:10024): 129.43 top and foot at 1440 (x 0.82, 106.13), 77 at 768
   // and 58 at 390, the same content insets. The 390 master's eyebrow sits 40 under the top (an import
@@ -1306,7 +1312,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Where a seeded photograph keeps its performer (photos.js `FOCUS`, JP-129 …
   // JP-133): an `object-position` string, or undefined for an upload, an
   // empty slot or a file centred already. The sites that read it say so.
-  vm.imagePos = seedFocus(vm.image)
+  vm.imagePos = cat === 'header' ? headerSeedFocus(vm.image) : seedFocus(vm.image)
   // The header's uploaded background, which every width crops around one position.
   vm.imageFocus = cat === 'header' ? headerFocus(vm.image) : undefined
   vm.imagesPos = vm.images.map(seedFocus)
@@ -1437,6 +1443,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (cat === 'header' && d === 1 && T.name === 'Backline') {
     vm.bl2Nav = backline2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
+  // …and Lattice's layout 2 (plans/lattice/layout-2.md, call 4): the name alone, the plain links at desktop, the pale Book now and the outlined `Menu` box
+  // (`lattice2NavFit`), in the same place, from the session that draws its header.
+  if (cat === 'header' && d === 1 && T.name === 'Lattice' && LT2_STAGES.has('header')) {
+    vm.lt2Nav = lattice2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
   // How wide Lime's one row of nav links wants to be, in ems of its own type:
   // every label in Bebas Neue plus the frame's 23/24 gap between each, with 1%
   // spare. NavBar divides the room it has by this, so the links drop below
@@ -1515,7 +1526,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (cat === 'header') {
     // Lattice's title is set 0.004em open (LatticeHero), which its table (measured at no tracking) lacks.
     // Paperback's is set -0.035em (the frames' tracking, which its table, measured at none, lacks).
-    const face = T.name === 'Lattice' ? (x) => latticeEms(x) + 0.004 * [...x].length
+    // Its layout 2's is tracked -4.2 % and capitals (`lt2NameEms`).
+    const face = T.name === 'Lattice' && d === 1 ? lt2NameEms : T.name === 'Lattice' ? (x) => latticeEms(x) + 0.004 * [...x].length
       : T.name === 'Paperback' ? (x) => bricolageEms(x) - 0.035 * [...x].length
       // Headliner's name is Anton at -0.005em (the frame's -1.3392 px at 267.84), at the face's own size: no `navFace`, which
       // no Headliner site reads, and no 0.75 (that is Grunge's stand-in for Stones Crush).
@@ -1535,12 +1547,21 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // Midcentury's hero is a stage whose every length is a share of its width (MidcenturyHero sets the name in `cqw` too), so its
     // fit is read at the frame's own width: a narrower canvas shrinks the cell and the name together.
     // So are Paperback's layout-2 hero (PaperbackHero2), Headliner's (HeadlinerHero2) and Backline's (BacklineHero2).
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline') && d === 1) ? undefined : pageW, tagRoom)
+    // Lattice's layout 2 stands a two-word name one word to a line, and wraps any other (user call, 2026-12-23).
+    if (T.name === 'Lattice' && d === 1) vm.lt2Split = words.length === 2
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Lattice') && d === 1) ? undefined : pageW, tagRoom,
+      vm.lt2Split ? false : undefined)
   }
   // Headliner's layout-2 hero draws its block arrow while the copy leaves it room (section 1, user call 2026-12-18).
   if (cat === 'header' && d === 1 && T.name === 'Headliner') {
     vm.hl2Arrow = Z.dev === 'desktop' && headliner2Arrow({
       name: vm.heroTitle, k: Math.max(vm.titleK, vm.titleFloor), line: [vm.availability, vm.location].filter(Boolean).join(' — '),
+    })
+  }
+  // Lattice's layout-2 hero draws its crosshair while the availability line leaves it room (its section 1).
+  if (cat === 'header' && d === 1 && T.name === 'Lattice') {
+    vm.lt2Cross = Z.dev === 'desktop' && lattice2Cross({
+      name: vm.heroTitle, k: Math.max(vm.titleK, vm.titleFloor), split: vm.lt2Split, sub: vm.subtitle, line: [vm.availability, vm.location].filter(Boolean).join(' — '),
     })
   }
   // Tablet and phone keep the menu button and Book Now alone (header-nav ticket, 2026-11-11). The desktop bar of layouts 1 to 4
@@ -1632,7 +1653,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav && !vm.hl2Nav && !vm.bl2Nav) {
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav && !vm.hl2Nav && !vm.bl2Nav && !vm.lt2Nav) {
     vm.navBar = centredNavFit({
       theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,
@@ -2180,6 +2201,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Lattice's layout-1 bio fits its head to the flank the same way; its alias sets the face 0.004em open.
   if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'gallery' || cat === 'repertoire' || cat === 'map' || cat === 'pricing' || cat === 'form') && d === 0) {
     vm.titleWordEms = +Math.max(0, ...vm.title.split(/\s+/).map((w) => latticeEms(w) + 0.004 * [...w].length)).toFixed(3)
+  }
+  // Its layout-2 bio head (section 2 of plans/lattice/layout-2.md) wraps in its column and is fitted at the frames' -0.042em, a letter the table lacks counted at
+  // its measured width. Han, kana and Hangul wrap between any two characters, so they never shrink it (user call, 2026-12-23). The crosshair beside the label
+  // stands while the label ends short of it, and so does a heading tall enough to touch it (an accent, an ideograph, or any with the label emptied).
+  if (T.name === 'Lattice' && cat === 'bio' && d === 1) {
+    vm.titleWordEms = +Math.max(0, ...unbrokenRuns(vm.title).map(lt2WordEms)).toFixed(3)
+    vm.lt2Cross = lattice2BioCross({ label: vm.secEyebrow?.text, heading: vm.title })
   }
   // Paperback's layout-1 bio head wraps in the frame's 431.34 column (and one line at 768 and 390) and is
   // fitted to its widest word, in Bricolage's ems less the frames' -0.035em tracking (the header's face).

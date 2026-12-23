@@ -147,6 +147,8 @@ another `notes/` file.
   Lattice layout; until then the shared `Shows/Coverage` printed). Headliner's has since JP-212. Paperback's footer seeds `Shows` (JP-228), and its header menu has since JP-230 (QA round 2, 2026-12-04). An artist's own label wins.
 - **The wordmark row is shared with the header** (JP-237, 2026-12-03): `LatticeWordmark`, drawn by this footer and the
   layout-1 header bar (`notes/templates.md`, *Lattice*, *The header*). The footer's picture did not move.
+- **It is design 0 of two** since 2026-12-23 (`FOOTER_DESIGNS`; `plans/lattice/layout-2.md`, call 3, user call): *Dotted disc*, this block, on `s.v0`, its glow with it.
+  Design 1, *Thin circle*, is setup card 2's; it draws the shared tree until that plan's section 12, on `#262626` at 1440 and 390 and `#111111` at 768 (call 7).
 
 ## Paperback — layout 1 (2026-11-21; `plans/paperback/layout-1.md`, *Settled in section 11*)
 

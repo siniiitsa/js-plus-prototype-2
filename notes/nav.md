@@ -405,6 +405,17 @@ offsets and rects differ by the scale. Not tested: Safari, Firefox, a real touch
   the hero. Measured by resizing and scrolling to 0 in one tick: 8 of 30 here, and 7 of 30 for Headliner and 4 of 30 for Paperback on `26dace6`,
   before this section. The fix is to read the last entry (`entries.at(-1)`).
 
+## Lattice · layout 2 (section 1, 2026-12-23; `plans/lattice/layout-2.md` call 4)
+
+- **The bar is the frame's at layout 2 alone**: `LatticeBar2` (`EncoreSection.jsx`), the name alone as the wordmark (no nine-dot mark, no rule), one link a section inline at desktop, a solid pale
+  `Book now →`, and below desktop (or where the links do not fit) an outlined **`Menu`** box on the right, ahead of Book now in the markup, so Tab reaches it first. Layouts 3 and 4 keep `OWN_BAR.Lattice`.
+- **The fit is `lattice2NavFit`** (`data.js`, over `LT2_NAV`; `backline2NavFit`'s shape) → **`vm.lt2Nav`**, set while `LT2_STAGES` holds `'header'`. The nine seeded links stand at the frame's gap, 28. A 43-letter name puts
+  them behind `Menu`; on a phone a long name is cut with `…`. `LT2_MENU` is declared in both files, and Book now's arrow box in `LT2_NAV` and `LT2_HERO`: change one, change both.
+- **390 keeps Book now**, where its frame draws `Menu` alone, at the Menu box's height (27.76); the 768 Menu takes Book now's (39.59), where its frame draws none.
+- **The open menu** (user call, 2026-12-23; no frame draws it) is `MenuPanel`'s right-hand row on the header's teal: Book now, a `Close` box in the Menu box's seat, then `MenuLinks`' Lattice layout-2 arm, near-black Azeret
+  Mono capitals, 18 apart on the bar's gutter. `Close` is one 0.7em cell longer than `Menu`, so half a cell comes off each side and Book now does not move.
+- **The pinned bar** redraws `LatticeBar2` on a flat teal band (`PinnedOwnRow`'s `s.lattice && s.v1` arm, ahead of layout 1's). Its drop-down stands at the bar's own gutter. The sentinel's height is `PIN_AFTER_LT2` (74 / 78 / 58).
+
 ## Backline · layout 2 (section 1, 2026-12-22; `plans/backline/layout-2.md` call 4)
 
 - **The bar is the frame's at layout 2 alone**: `BacklineBar2` (`EncoreSection.jsx`), the name as `BacklineWordmark` with its dot in the ink, one link

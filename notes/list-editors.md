@@ -265,4 +265,4 @@ steps' own, byte for byte, and `KIND_WORDS` says *card*. Rows do not reorder, as
 with caps of its own (title 18, line 85), the seed is `KINDS_PAPERBACK` as it stands (the two frames print the same three rows), and `sectionVm`'s
 `vm.bioKinds` block names both templates. Its cells carry no number: a cell's ground and shape follow its order. The field's hint is per template.
 **Headliner's layout 2 is the third reader** (plans/headliner/layout-2.md, section 2, 2026-12-19): `Headliner: [1]`, caps 27 and 106, the same seed, its rows numbered
-`01` to `03` by their order. `vm.bioKinds` is now set wherever `copy2('bio', …)` has a row, so a fourth template needs no new arm.
+`01` to `03` by their order. `vm.bioKinds` is now set wherever `copy2('bio', …)` has a row, so a fourth template needs no new arm. **Lattice's layout 2** (2026-12-23) reads it so too: `Lattice: [1]`, caps 20 and 112.

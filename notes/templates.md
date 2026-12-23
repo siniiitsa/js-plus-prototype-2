@@ -778,6 +778,32 @@ eyebrows*, under Backline below): `EYEBROWS.Lattice`, `eyebrowNo`, `sectionVm({ 
 - **`KM bio` over the bio's heading is not part of the row**: it is the bio's `eyebrow`, the seed `bioEyebrowOf` composes
   from the name (notes/bio.md).
 
+### Lattice · layout 2 · The header (section 1, 2026-12-23; `plans/lattice/layout-2.md`)
+
+The first drawn section of Lattice's own layout-2 pass; those not named below are still the placeholder in layout 2's seats.
+
+- **`LatticeHero2` / `LT2_HERO`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.lattice`. Frames `208:4348` / `208:9436` / `208:13370` (900 / 1024 / 860). A flat teal band (Scheme 4), the copy beside the
+  photograph at 1440 and over it narrow, a near-black strip at the foot. **The root bleeds**, so the strip reaches the window's edges, and the stage is a child inset by `s.surplus`. `'header'` **is** in `LT2_STAGES`,
+  for the bar's fit alone: it takes no `vm.pad`.
+- **The heights are minimums** (no `vm.heroH` at design 1): `rowH` at 1440, `copyH` / `photoH` narrow, and the strip's.
+- **How the name breaks** (user call, 2026-12-23): two words stand one to a line at every width, as the frames type them even at 768, where both fit on one; one word takes one line; three or more wrap as they fit. The rule is
+  `vm.lt2Split`, and `titleFitK` takes its answer as a last argument, `inline`, over the site's `il` (no other caller passes it). The shared half-size floor holds: a single word too long at half size (about 20 letters) still breaks inside itself.
+- **`TITLE_SITES.Lattice[1]`**: 132 / 95 / 55 frame px at 0.961, measured by `lt2NameEms` (-4.2 %). Our `Archivo Lattice` sets the name 2 % narrower than the frame's custom face, as session 0 found.
+- **The photograph** is a near-black box turned **-2° in CSS** (its right end up). The frame is padding, not a border, since Chrome floors a `cqw` border. The 768 slot shows the file from its top: **`headerSeedFocus`** (`photos.js`,
+  `HEADER_FOCUS`), a crop of the header's own, because the file also stands in layout 1's bio and a `FOCUS` row would move that. The view-model and the crop editor both read it.
+- **The crosshair** (1440 alone) goes when the copy would reach it: `vm.lt2Cross`, `lattice2Cross` in `data.js`, which reads the availability line's width and, where long copy lifts the name beside it, the name's first line.
+- **The arrow and the disc are drawn** (`latticeArt.jsx`, `LatticeGlyph`, traced off the 1440 frame), the served Azeret Mono holding neither. The later sections add their signs there. `LatticePill2` is the solid pale button.
+- **The strip's cells** print `faceTitle` / `faceBody` and the Location / `placeBody`. A cell with neither line is not drawn, the numbers count the drawn ones, and with none the strip goes.
+- **Fields at design 1**: `availability`, `subtitle`, `location`, `placeBody` joined; `avatar` and `cta2` left. `kicker` and `tags` are `Lattice.1.header.*` rows of `INLINE_OFF`. Seeds: `HERO2_LATTICE` in `COPY2.header`.
+- **Caps**: title 80, availability 48 (75 measured, which stands four lines deep at 390 beside a full Location), subtitle 160, Location 31, `faceTitle` 31, `heroCta` 53 (73 measured), `faceBody` 180, `placeBody` 150, `cta1` 16
+  (`limits.mjs header --themes=5 --designs=1 --upright --extra-lines=availability,location,faceTitle,heroCta`). `--check` needs the same flags.
+- **The bar**, the open menu and the pinned bar are in `notes/nav.md`, *Lattice · layout 2*.
+
+### Lattice · layout 2 · The bio (section 2, 2026-12-23; `plans/lattice/layout-2.md`)
+
+`LatticeBio2` / `LT2_BIO` on Scheme 2 (`#F2F2F2`), at the head of `Bio`; the first root padded by `LT2_STAGES`. A label with no number, `One DJ.`, three rows on 3 px rules, and the portrait with a slanted left edge at every width; at 1440 the
+header's crosshair, which goes when the copy reaches it. The darker orange `#C4542C` is `s.onScheme[5].box3`, and small type in it on this ground reads that, not `s.ac`. Everything else is in `notes/bio.md`, *Lattice layout 2*.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

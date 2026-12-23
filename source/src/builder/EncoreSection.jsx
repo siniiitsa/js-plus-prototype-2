@@ -31,6 +31,7 @@
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
+import { LatticeGlyph } from './latticeArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, BacklineNameStamp, BacklineSeam, BacklineGlyph, BacklineStars, BacklinePencilRing, backlineNotch } from './backlineArt.jsx'
@@ -1144,7 +1145,9 @@ function MenuPanel({ s, menu }) {
   const hl2 = s.headliner && s.v1 ? s.hl2Nav : null
   // …and Backline's layout 2 (its section 1), likewise, on the khaki band's own grain (user call, 2026-12-22: no frame draws this menu).
   const bl2 = s.backline && s.v1 ? s.bl2Nav : null
-  const right = bl || hl || lt || pb || mc || pb2 || mc2 || hl2 || bl2
+  // …and Lattice's layout 2 (its section 1), likewise, on the header's teal (user call, 2026-12-23: no frame draws this menu).
+  const lt2 = s.lattice && s.v1 ? s.lt2Nav : null
+  const right = bl || hl || lt || pb || mc || pb2 || mc2 || hl2 || bl2 || lt2
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
@@ -1188,6 +1191,10 @@ function MenuPanel({ s, menu }) {
           : bl2 ? <RightMenuRow s={s} menu={menu} P={BL2_HERO[dev]} top={BL2_HERO[dev].top} pillGap={bl2.pillGap}
                                 closer={(u) => <BacklineMenuBox s={s} menu={menu} u={u} P={BL2_HERO[dev].pill} closes />}
                                 pill={(u) => <BacklinePill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={BL2_HERO[dev].pill} />} />
+          // Lattice's layout 2: the `Close` box where the `Menu` box stands.
+          : lt2 ? <RightMenuRow s={s} menu={menu} P={LT2_HERO[dev]} top={LT2_HERO[dev].gut} pillGap={lt2.pillGap}
+                                closer={(u) => <LatticeMenuBox s={s} menu={menu} u={u} P={LT2_HERO[dev].pill} closes />}
+                                pill={(u) => <LatticePill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={LT2_HERO[dev].pill} />} />
           : (
           <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
             <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
@@ -1204,7 +1211,7 @@ function MenuPanel({ s, menu }) {
       <MenuLinks s={s} ink={ink} onClick={menu.toggle} style={
         pb ? { padding: `0 ${gutter(PAPER_HERO[dev])}` } : pb2 ? { padding: `0 ${gutter(PAPER2_HEADER[dev])}` } : bl ? { paddingLeft: gutter(BACKLINE_HERO[dev]) }
           : mc ? { paddingLeft: gutter(MIDCENTURY_HERO[dev]) } : mc2 ? { paddingLeft: gutter(MC2_HERO[dev]) } : hl2 ? { paddingLeft: gutter(HL2_HERO[dev]) }
-          : bl2 ? { paddingLeft: gutter(BL2_HERO[dev]) }
+          : bl2 ? { paddingLeft: gutter(BL2_HERO[dev]) } : lt2 ? { paddingLeft: gutter(LT2_HERO[dev]) }
           : hl ? { paddingLeft: gutter(HEADLINER_HERO[dev]) } : lt ? { paddingLeft: gutter(LATTICE_BAR[dev]) } : undefined
       } />
     </div>
@@ -1262,6 +1269,16 @@ function MenuLinks({ s, ink, onClick, label = 'Section links', style }) {
       </nav>
     )
   }
+  if (s.lattice && s.v1) {
+    // Layout 2's menu (its section 1, user call 2026-12-23: no frame draws it): the bar's own mono capitals, near-black on the teal.
+    return (
+      <nav aria-label={label} onClick={onClick} style={col('18px', { alignItems: 'flex-start', ...style })}>
+        {s.navLinks.map((l) => (
+          <a key={l.label} href={navHref(s, l.to)} style={lt2Mono(s, s.labelLg, { color: ink, cursor: 'pointer', textDecoration: 'none' })}>{l.label}</a>
+        ))}
+      </nav>
+    )
+  }
   return (
     <nav aria-label={label} onClick={onClick} style={col('18px', { alignItems: 'flex-start', ...style })}>
       {s.navLinks.map((l) => (
@@ -1287,8 +1304,8 @@ function HeaderRoot({ s }) {
   // A bar that draws its links has no button, so no panel either: a menu opened at a narrower width stays shut here.
   const menu = { open: s.live && open && !barIsInline(s), toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
   // Paperback's layout 2 is its own tree (section 1), picked here and not at `HeaderV1`'s head, which `PinnedCentred` renders for its pieces.
-  // Midcentury's layout 2 likewise (its section 1), Headliner's (its section 1) and Backline's (its section 1).
-  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : s.headliner ? HeadlinerHero2 : s.backline ? BacklineHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
+  // Midcentury's layout 2 likewise (its section 1), Headliner's (its section 1), Backline's (its section 1) and Lattice's (its section 1).
+  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : s.headliner ? HeadlinerHero2 : s.backline ? BacklineHero2 : s.lattice ? LatticeHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
   // What the page-level bar watches (`PinnedNav`, EncoreBuilder): a box from the hero's top to the foot of the bar in it, so
   // the pinned bar appears once that bar has left the screen. It stands under the open panel, which is in flow, and out of the
   // root's padding, which every header but a full-bleed layout 1 stands in. It takes no room.
@@ -1296,7 +1313,7 @@ function HeaderRoot({ s }) {
     <div aria-hidden style={{ position: 'relative', height: 0 }}>
       <div data-pin-sentinel="" style={{
         position: 'absolute', left: 0, width: 1, pointerEvents: 'none',
-        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline)) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
+        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline || s.lt2Nav)) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
       }} />
     </div>
   )
@@ -1317,7 +1334,7 @@ function HeaderRoot({ s }) {
   )
 }
 
-const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.mc2Nav?.inline || s.hl2Nav?.inline || s.bl2Nav?.inline)
+const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.mc2Nav?.inline || s.hl2Nav?.inline || s.bl2Nav?.inline || s.lt2Nav?.inline)
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
@@ -1328,7 +1345,9 @@ const PIN_AFTER_MC2 = [76, 80, 62]
 const PIN_AFTER_HL2 = [74, 78, 62]
 // …and Backline's layout-2 bar (90 / 77.4 / 57.6 in its frames, the first x 0.82).
 const PIN_AFTER_BL2 = [74, 78, 58]
-const pinAfter = (s) => (s.midcentury && s.v1 ? PIN_AFTER_MC2 : s.headliner && s.v1 ? PIN_AFTER_HL2 : s.backline && s.v1 ? PIN_AFTER_BL2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
+// …and Lattice's layout-2 bar (90 / 77.4 / 57.9 in its frames, the first x 0.82).
+const PIN_AFTER_LT2 = [74, 78, 58]
+const pinAfter = (s) => (s.midcentury && s.v1 ? PIN_AFTER_MC2 : s.headliner && s.v1 ? PIN_AFTER_HL2 : s.backline && s.v1 ? PIN_AFTER_BL2 : s.lt2Nav ? PIN_AFTER_LT2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
 
 function NavLinks({ s, color, pills = false, menu, label }) {
   // Below desktop the link row becomes the burger: on a tablet nine links wrapped
@@ -4840,6 +4859,205 @@ function BacklineHero2({ s, menu }) {
           }}>{copy}{shots}</div>
         </div>
       </div>
+    </div>
+  )
+}
+
+// Lattice · layout 2 (plans/lattice/layout-2.md, section 1; 208:4348 · 208:9436 · 208:13370, 900 / 1024 / 860 tall): an own tree, hookless, chosen in
+// `HeaderRoot` beside Headliner's. A flat teal band (Scheme 4): the bar, then the copy (the availability line, the name in the wide Archivo, a line,
+// the pale solid button) beside the photograph at 1440 and over it narrow, the photograph in a near-black frame turned 2 degrees; at 1440 a thin
+// crosshair (`vm.lt2Cross`); and at the foot a near-black strip with two numbered cells, as wide as the window.
+// The root bleeds for that strip and the stage is a child inset by `s.surplus`, `u(v)` a frame px in its cqw, the frame's own numbers at all three
+// widths. The heights are minimums (`rowH` at 1440, `copyH`, `photoH` and the strip's `h` narrow), so longer copy grows the hero; no `heroH`.
+const LT2_HERO = {
+  desktop: {
+    fw: 1440, gut: 44, bar: 46, gap: 16, link: 15, pinY: 12,
+    pill: { h: 46, pad: 22, size: 13, gap: 10, arrow: 8.48 }, cta: { h: 46, pad: 22, y: 6, size: 13, gap: 10, arrow: 8.48 },
+    cols: 'minmax(0, 778.69fr) minmax(0, 549.31fr)', colGap: 24, rowH: 649,
+    copy: { gap: 16, line: 17, lineLh: 1.2, name: 132, nameLh: 0.961, sub: 18, subLh: 1.5, subW: 468 },
+    photo: [521, 629, 8], cross: [633.59, 144.49, 110, 37],
+    strip: { h: 101, top: 26, foot: 26, gap: 40, num: 30, numLh: 0.906, side: 18, title: 20, titleLh: 1, body: 14, bodyLh: 1.5, in: 8 },
+  },
+  tablet: {
+    fw: 768, gut: 37.8, bar: 39.59, gap: 13.8, link: 13, pinY: 11,
+    // the Menu box, which the frame does not draw here, takes Book now's measures
+    pill: { h: 39.59, pad: 18.9, size: 11, gap: 8.6, arrow: 8.3 }, cta: { h: 39.59, pad: 18.9, y: 6, size: 11, gap: 8.6, arrow: 9.9 },
+    rowGap: 34.4, copyH: 327.77,
+    copy: { gap: 13.8, line: 15, lineLh: 1.168, name: 95, nameLh: 0.962, sub: 15, subLh: 1.55, subW: 403 },
+    photo: [668, 407, 6], photoH: 424.06,
+    strip: { h: 108.8, top: 22.4, foot: 22.4, gap: 34.4, num: 26, numLh: 0.9, side: 15.5, title: 20, titleLh: 1, body: 12, bodyLh: 1.5, in: 8 },
+  },
+  mobile: {
+    fw: 390, gut: 30.18, bar: 27.76, gap: 10.98, link: 12, pinY: 10,
+    // Book now at 390, where the frame draws none: the `Menu` box's measures, so the bar keeps the frame's height
+    pill: { h: 27.76, pad: 9.8, size: 12, gap: 6.86, arrow: 7.8 }, cta: { h: 37.24, pad: 15.09, y: 6, size: 11, gap: 6.86, arrow: 4.1 },
+    rowGap: 27.44, copyH: 242.06,
+    copy: { gap: 10.98, line: 12, lineLh: 1.176, name: 55, nameLh: 0.958, sub: 13, subLh: 1.47, subW: 330.26 },
+    photo: [310.66, 301.06, 5], photoH: 314.58,
+    strip: { h: 176.86, top: 17.84, foot: 17.84, gap: 27.44, num: 21, numLh: 0.89, over: 12.35, title: 17, titleLh: 0.98, body: 12, bodyLh: 1.409, in: 7.84 },
+  },
+}
+const LT2_TRACK = '-0.042em'    // the display face at every size but the wordmark's 390 (-3.8 %), where the difference is a quarter of a px a letter
+// A label: Azeret Mono capitals at the frames' 5 % tracking, where layout 1's is 4 (`latticeMono`).
+const lt2Mono = (s, size, extra) => latticeMono(s, size, { lineHeight: 'normal', letterSpacing: '0.05em', ...extra })
+
+// The frames' button (208:4369 · 208:4380): a solid pale box, the label and the `→` its face lacks (`LatticeGlyph`). `P` is the width's box
+// (`LT2_HERO[dev].pill` or `.cta`); its `arrow` narrow is what brings the button to the frame's width, not a node's size (at 390 the sign runs past it), and `y` is the air of a
+// label that wraps. A link only live: to the section `to`, or to the outside address `ext`. `ring` gives it the
+// page's own keyboard ring (`.hv-focus`) in place of the browser's.
+function LatticePill2({ s, label, to, ext, u, P, ring, style }) {
+  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
+  const Tag = link ? 'a' : 'span'
+  return (
+    <Tag {...link} className={ring && link ? 'hv-focus' : undefined} style={{
+      ...row(u(P.gap), { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `${u(P.y ?? 0)} ${u(P.pad)}`,
+      background: s.onScheme[2].box1, color: s.onScheme[2].tx, cursor: 'pointer', textDecoration: 'none', ...lt2Mono(s, u(P.size), { whiteSpace: 'nowrap' }), ...style,
+    }}>
+      {!!label && <span style={{ minWidth: 0 }}>{label}</span>}
+      <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(P.arrow) }}><LatticeGlyph name="arrow" /></span>
+    </Tag>
+  )
+}
+
+// The menu button's word, which `lattice2NavFit` measures as data.js's `LT2_MENU`: change one, change both.
+const LT2_MENU = 'Menu'
+// The menu button (208:13377, the 390 frame's): `Menu` in a 1 px outline on the right, after Book now (ahead of the pill in the markup, so Tab
+// reaches it first, and `order: 1` draws it after). While its list is open the pinned bar's, and the open panel's closer (`closes`, `MenuPanel`),
+// say `Close` in the same seat, so Book now does not move.
+function LatticeMenuBox({ s, menu, u, P, closes = false }) {
+  const shut = closes || pinnedOpen(menu)
+  return (
+    <span {...(closes ? menuCloser(menu) : menuOpener(menu))} style={{
+      ...row('0px', { justifyContent: 'center' }), order: 1, flex: 'none', boxSizing: 'border-box', minHeight: u(P.h),
+      // `Close` is one 0.7em cell wider than `Menu`: half of it comes off each side, so the box keeps its width
+      padding: shut ? `0 calc(${u(P.pad)} - 0.35em)` : `0 ${u(P.pad)}`, border: `1px solid ${s.tx}`, color: s.tx, cursor: 'pointer',
+      ...lt2Mono(s, u(P.size), { whiteSpace: 'nowrap' }),
+    }}>{shut ? 'Close' : LT2_MENU}</span>
+  )
+}
+
+// The bar's row (208:4355 · 208:9440 · 208:13374), apart from the hero so the pinned bar stands the same one: the name alone as the wordmark, the links
+// between it and Book now while they fit, else the `Menu` box. `vm.lt2Nav` is the whole fit (`lattice2NavFit`). The name's box clips, with room
+// above and below for accents.
+function LatticeBar2({ s, menu, u, P }) {
+  const nav = s.lt2Nav
+  return (
+    <div style={{ minHeight: u(P.bar), ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined }}>
+      <span style={{
+        flex: '0 1 auto', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', margin: `${u(-6)} 0`, padding: `${u(6)} 0`,
+        fontFamily: s.display, fontWeight: 500, fontSize: u(nav.mark.size), lineHeight: 1, letterSpacing: LT2_TRACK, textTransform: 'uppercase', color: s.tx,
+      }}>{nav.mark.cut ? nav.mark.text : s.brand}</span>
+      {nav.links && (
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(nav.clear)}`, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => (
+            <a key={l.label} href={navHref(s, l.to)} style={lt2Mono(s, u(P.link), {
+              flex: 'none', color: s.tx, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap',
+            })}>{l.label}</a>
+          ))}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none' })}>
+        {!nav.inline && <LatticeMenuBox s={s} menu={menu} u={u} P={P.pill} />}
+        <LatticePill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={P.pill} />
+      </div>
+    </div>
+  )
+}
+
+function LatticeHero2({ s, menu }) {
+  const dev = hl2Dev(s)
+  const P = LT2_HERO[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = s.tx
+  const pale = s.onScheme[2].bg
+  const desk = dev === 'desktop'
+  const C = P.copy
+  const K = P.strip
+  const [pw, ph, rim] = P.photo
+  const wide = { margin: 0, fontFamily: s.display, fontWeight: 500, letterSpacing: LT2_TRACK, textTransform: 'uppercase' }
+  // two words stand one to a line at every width, as the frames type them; any other name wraps (`vm.lt2Split`, user call, 2026-12-23)
+  const name = (s.heroTitle || '').trim()
+  const parts = s.lt2Split ? name.split(/\s+/) : [name]
+  const copy = (
+    <div style={{ ...col(u(C.gap), { alignItems: 'flex-start', justifyContent: 'center' }), position: 'relative', minWidth: 0, minHeight: P.copyH ? u(P.copyH) : undefined }}>
+      {/* the availability line: the two fields in spans of their own, the disc and the dash the markup's; an emptied half drops with the dash */}
+      {(!!s.availability || !!s.location) && (
+        <div style={lt2Mono(s, u(C.line), { maxWidth: '100%', lineHeight: C.lineLh, color: s.stroke2, overflowWrap: 'anywhere' })}>
+          <span aria-hidden style={{ display: 'inline-block', width: '1.38em', letterSpacing: 0 }}><LatticeGlyph name="dot" style={{ marginLeft: '0.05em', verticalAlign: '0.118em' }} /></span>
+          {!!s.availability && <span>{s.availability}</span>}
+          {!!s.availability && !!s.location && ' — '}
+          {!!s.location && <span>{s.location}</span>}
+        </div>
+      )}
+      <h1 style={{
+        ...wide, maxWidth: '100%', fontSize: u(C.name * Math.max(s.titleK, s.titleFloor)), lineHeight: C.nameLh, color: ink,
+        overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
+      }}>{parts.length === 2 ? parts.map((w, i) => <span key={i} style={{ display: 'block' }}>{w}</span>) : name}</h1>
+      {!!s.subtitle && (
+        <p style={{
+          margin: 0, maxWidth: `min(100%, ${u(C.subW)})`, fontFamily: s.body, fontWeight: 400, fontSize: u(C.sub), lineHeight: C.subLh, color: ink,
+          overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+        }}>{s.subtitle}</p>
+      )}
+      {!!s.heroCta && (
+        <LatticePill2 s={s} label={s.heroCta} to={s.bookTo} u={u} P={P.cta} style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+      )}
+    </div>
+  )
+  // the photograph (208:4385): the frame is padding on the ink, since Chrome floors a cqw border, and it turns with the picture
+  const photo = (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0, minHeight: P.photoH ? u(P.photoH) : undefined }}>
+      <div style={{ flex: 'none', boxSizing: 'border-box', width: u(pw), height: u(ph), padding: u(rim), background: ink, transform: 'rotate(-2deg)' }}>
+        <div style={{ width: '100%', height: '100%', overflow: 'hidden', background: s.stroke2 }}>
+          {/* the seed's own crop (`headerSeedFocus`, photos.js, so the crop editor opens on it); an upload keeps its own place (`Photo`) */}
+          <Photo s={s} initialsSize={64} ink={pale} style={s.image ? { objectPosition: s.imagePos } : { background: 'transparent' }} />
+        </div>
+      </div>
+    </div>
+  )
+  // a cell with neither a title nor a line is not drawn, and the strip counts what it draws
+  const cells = [[s.faceTitle, s.faceBody], [s.location, s.placeBody]].filter(([t, b]) => !!t || !!b)
+  return (
+    <div style={{ position: 'relative', color: ink, background: s.bg }}>
+      <div style={{ position: 'relative', margin: `0 ${s.surplus}`, containerType: 'inline-size' }}>
+        {/* the crosshair (208:4350): two hairlines, a T on its side */}
+        {s.lt2Cross && P.cross && (
+          <div aria-hidden style={{
+            position: 'absolute', left: u(P.cross[0]), top: u(P.cross[1]), width: u(P.cross[2]), height: u(P.cross[3]), boxSizing: 'border-box',
+            borderRight: `1px solid ${ink}`, opacity: 0.7, pointerEvents: 'none',
+          }}>
+            <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: ink }} />
+          </div>
+        )}
+        <div style={{ ...col(u(P.gap), { alignItems: 'stretch' }), position: 'relative', padding: u(P.gut) }}>
+          <LatticeBar2 s={s} menu={menu} u={u} P={P} />
+          {desk ? (
+            <div style={{ display: 'grid', gridTemplateColumns: P.cols, columnGap: u(P.colGap), alignItems: 'center', minHeight: u(P.rowH) }}>{copy}{photo}</div>
+          ) : <div style={col(u(P.rowGap), { alignItems: 'stretch' })}>{copy}{photo}</div>}
+        </div>
+      </div>
+      {/* the foot strip (208:4387 · 208:9468 · 208:13394) */}
+      {cells.length > 0 && (
+        <div style={{ background: ink, color: pale, padding: `0 ${s.surplus}` }}>
+          <div style={{ containerType: 'inline-size' }}>
+            <div style={{
+              display: 'grid', boxSizing: 'border-box', minHeight: u(K.h), alignContent: 'start', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: u(K.gap), padding: `${u(K.top)} ${u(P.gut)} ${u(K.foot)}`,
+            }}>
+              {cells.map(([t, b], i) => (
+                <div key={i} style={{ ...(K.over ? col(u(K.over), { alignItems: 'stretch' }) : { display: 'flex', alignItems: 'flex-start', gap: u(K.side) }), minWidth: 0 }}>
+                  <div aria-hidden style={{ ...wide, flex: 'none', fontSize: u(K.num), lineHeight: K.numLh }}>{`0${i + 1}`}</div>
+                  <div style={{ ...col(u(K.in), { alignItems: 'stretch' }), flex: K.over ? 'none' : '1 1 0', minWidth: 0 }}>
+                    {!!t && <h3 style={{ ...wide, fontSize: u(K.title), lineHeight: K.titleLh, overflowWrap: 'anywhere' }}>{t}</h3>}
+                    {!!b && (
+                      <p style={{ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(K.body), lineHeight: K.bodyLh, overflowWrap: 'anywhere', whiteSpace: 'pre-line' }}>{b}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -8520,7 +8738,112 @@ function BacklineBio2({ s }) {
   )
 }
 
+// Lattice · layout 2 · the bio (plans/lattice/layout-2.md, section 2; 208:4403 · 208:9483 · 208:13409, 856 / 1229 / 918 tall): an own tree at the head of
+// `Bio`, no hook. The pale band (Scheme 2) with straight seams: a mono label and the head, three rows on 3 px rules, and a photograph whose left edge
+// slants in by 12 % of its width toward the foot, at every width. At 1440 the copy stands beside it, the rows at the foot, under a thin crosshair right of
+// the label (`vm.lt2Cross`); narrow the photograph is on top and there is no crosshair.
+//
+// The rows are `kinds` (`vm.bioKinds`), each a numeral, a title and a line; the numeral is its place. With fewer than three, the 1440 rows stay at the
+// foot (user call, 2026-12-23). The label and the numerals are the darker orange `#C4542C` (Scheme 5's box 3), not the scheme's `#ED6D40`; the lines are
+// `#161616` (Scheme 3's box 3). The rules are 3 px unscaled (a cqw border is floored).
+// Heights are minimums: the photograph's at 1440 grows with longer copy. `clip-path` cuts the photograph and its dark ground together, so a removed photo
+// keeps the shape. Layout 1's stage: `vm.pad` carries the surplus (LT2_STAGES), `u(v)` a frame px in the root's cqw, the frame's numbers at all three widths.
+// Fields it reads: `image`, `eyebrow` (`vm.secEyebrow`, no number), `heading`, `kinds`. No prose, chips, pill, badge or identity line.
+const LT2_BIO = {
+  desktop: {
+    fw: 1440, pad: [96, 49], cols: 'minmax(0, 759.81fr) minmax(0, 538.19fr)', gap: 44, photoH: 664, measure: 759.81, cross: [432, 87.4, 110, 37],
+    eb: 15, ebLh: 1.2, headGap: 8, h2: 67, h2Lh: 0.963, copyGap: 8,
+    row: { gap: 8, pad: 16, in: 24, numW: 60.44, num: 40, numLh: 0.907, wordGap: 8, title: 20, titleLh: 1, sub: 15, subLh: 1.5 },
+  },
+  tablet: {
+    fw: 768, pad: [77, 26], gap: 37.8, photoH: 700.38, measure: 716,
+    eb: 13, ebLh: 1.191, headGap: 8, h2: 58, h2Lh: 0.957, copyGap: 8,
+    row: { gap: 8, pad: 13.8, in: 20.6, numW: 52.05, num: 35, numLh: 0.892, wordGap: 8, title: 20, titleLh: 1, sub: 13, subLh: 1.488 },
+  },
+  mobile: {
+    fw: 390, pad: [58, 24], gap: 30.8, photoH: 469.63, measure: 342,
+    eb: 10, ebLh: 1.26, headGap: 8, h2: 47, h2Lh: 0.96, copyGap: 8,
+    row: { gap: 8, pad: 11.2, in: 16.8, numW: 42.3, num: 28, numLh: 0.906, wordGap: 8, title: 20, titleLh: 1, sub: 11, subLh: 1.568 },
+  },
+}
+
+function LatticeBio2({ s }) {
+  const dev = hl2Dev(s)
+  const P = LT2_BIO[dev]
+  const R = P.row
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const desk = dev === 'desktop'
+  const ems = s.titleWordEms
+  const e = s.secEyebrow
+  const kinds = s.bioKinds ?? []
+  const orange = s.onScheme[5].box3   // #C4542C
+  const body = s.onScheme[3].box3     // #161616
+  const wide = { margin: 0, fontFamily: s.display, fontWeight: 500, letterSpacing: LT2_TRACK, textTransform: 'uppercase' }
+  const photo = (
+    <div style={{
+      position: 'relative', minWidth: 0, overflow: 'hidden', background: s.stroke2, clipPath: 'polygon(0 0, 100% 0, 100% 100%, 12% 100%)',
+      ...(desk ? { minHeight: u(P.photoH) } : { height: u(P.photoH) }),
+    }}>
+      {/* absolute, so the picture's own size never sizes the row */}
+      <div style={{ position: 'absolute', inset: 0 }}>
+        <Photo s={s} initialsSize={96} ink={s.bg} style={s.image ? { objectPosition: s.imagePos } : { background: 'transparent' }} />
+      </div>
+    </div>
+  )
+  const copy = (
+    <div style={{ ...col(u(P.copyGap), { alignItems: 'stretch' }), minWidth: 0 }}>
+      {(!!e || !!s.title) && (
+        <div style={col(u(P.headGap), { alignItems: 'stretch' })}>
+          {!!e && <div style={lt2Mono(s, u(P.eb), { lineHeight: P.ebLh, color: orange, overflowWrap: 'anywhere' })}>{e.text}</div>}
+          {!!s.title && (
+            <h2 style={{
+              ...wide, color: s.tx, overflowWrap: 'anywhere', lineHeight: P.h2Lh, fontSize: ems ? `min(${u(P.h2)}, calc(${u(P.measure)} / ${ems}))` : u(P.h2),
+            }}>{s.title}</h2>
+          )}
+        </div>
+      )}
+      {kinds.length > 0 && (
+        <div style={{ ...col(u(R.gap), { alignItems: 'stretch' }), marginTop: 'auto' }}>
+          {kinds.map((k, i) => (
+            <div key={i} style={{ ...row(u(R.in)), padding: `${u(R.pad)} 0`, borderTop: `3px solid ${s.tx}` }}>
+              <div aria-hidden style={{ ...wide, flex: 'none', width: u(R.numW), fontSize: u(R.num), lineHeight: R.numLh, color: orange }}>{`0${i + 1}`}</div>
+              <div style={{ ...col(u(R.wordGap), { alignItems: 'stretch' }), flex: '1 1 0', minWidth: 0 }}>
+                {!!k.title && <h3 style={{ ...wide, color: s.tx, fontSize: u(R.title), lineHeight: R.titleLh, overflowWrap: 'anywhere' }}>{k.title}</h3>}
+                {!!k.sub && (
+                  <p style={{
+                    margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(R.sub), lineHeight: R.subLh, color: body, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+                  }}>{k.sub}</p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: s.tx }}>
+      {/* the crosshair (208:4405), the header's: two hairlines, a T on its side */}
+      {P.cross && (
+        <div aria-hidden style={{
+          position: 'absolute', left: u(P.cross[0]), top: u(P.cross[1]), width: u(P.cross[2]), height: u(P.cross[3]), boxSizing: 'border-box',
+          borderRight: `1px solid ${s.tx}`, opacity: 0.7, pointerEvents: 'none', visibility: s.lt2Cross ? undefined : 'hidden',
+        }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: s.tx }} />
+        </div>
+      )}
+      <div style={{
+        boxSizing: 'border-box', padding: P.pad.map(u).join(' '),
+        ...(desk ? { display: 'grid', gridTemplateColumns: P.cols, columnGap: u(P.gap) } : col(u(P.gap), { alignItems: 'stretch' })),
+      }}>
+        {desk ? <>{copy}{photo}</> : <>{photo}{copy}</>}
+      </div>
+    </div>
+  )
+}
+
 function Bio({ s }) {
+  if (s.v1 && s.lattice) return <LatticeBio2 s={s} />
   if (s.v1 && s.backline) return <BacklineBio2 s={s} />
   if (s.v1 && s.headliner) return <HeadlinerBio2 s={s} />
   if (s.v1 && s.midcentury) return <MidcenturyBio2 s={s} />
@@ -52788,7 +53111,9 @@ function Footer({ s }) {
   // PaperbackFooter, and layout 2's, *Statement*, PaperbackFooter2 (section 12), which holds no state.
   if (s.limeTree && s.paperback && s.v1) return <PaperbackFooter2 s={s} />
   if (s.limeTree && s.paperback && s.v0) return <PaperbackFooter s={s} />
-  if (s.limeTree && s.lattice) return <LatticeFooter s={s} />
+  // Lattice's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/lattice/layout-2.md, call 3): layout 1's, *Dotted disc*, is LatticeFooter; layout 2's,
+  // *Thin circle*, draws the shared tree below until its section 12.
+  if (s.limeTree && s.lattice && s.v0) return <LatticeFooter s={s} />
   const scale = s.narrow ? 1 : 0.82
   const u = (v) => `${Math.round(v * scale)}px`
 
@@ -53438,6 +53763,20 @@ function pinCapsuleBox(s) {
 // wide, inset by the published tab's surplus as the stage is. Lattice's bar brings its own and takes the frame's gutter.
 function PinnedOwnRow({ s, menu }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  // Lattice's layout 2 (its section 1): its hero's bar on the teal band, the frame's gutter, a little air above and below, ahead of layout 1's row.
+  if (s.lattice && s.v1) {
+    const P = LT2_HERO[dev]
+    const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+    return (
+      <div style={{ padding: `0 ${s.surplus}` }}>
+        <div style={{ containerType: 'inline-size' }}>
+          <div style={{ padding: `${u(P.pinY)} ${u(P.gut)}` }}>
+            <LatticeBar2 s={s} menu={menu} u={u} P={P} />
+          </div>
+        </div>
+      </div>
+    )
+  }
   if (s.lattice) {
     const F = LATTICE_BAR[dev]
     const k = s.narrow ? 1 : 0.82
@@ -53567,7 +53906,7 @@ export function StuckBar({ s, menu: host, maxH }) {
         <div data-pin-face="" style={{
           pointerEvents: 'auto', background: t.fill, borderBottom: `1px solid ${t.line}`, boxShadow: PIN_SHADOW,
         }}>
-          {s.v0 || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline)) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
+          {s.v0 || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice)) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
         </div>
       ) : (
         <div style={{ padding: `8px ${box.right} 0 ${box.left}` }}>
@@ -53590,8 +53929,8 @@ export function StuckBar({ s, menu: host, maxH }) {
           marginTop: box ? '8px' : 0, boxSizing: 'border-box', maxHeight: maxH, overflowY: 'auto', overscrollBehavior: 'contain',
           pointerEvents: 'auto', background: ground, color: ink, '--menuInk': ink, boxShadow: PIN_SHADOW,
           borderRadius: box ? (s.btnR === '999px' || s.retro ? '24px' : s.btnR) : 0,
-          // Headliner's layout 2, and Backline's, stand the links under the wordmark: the bar's own gutter, as a share of the width (the page's is 10 at 390).
-          padding: box ? '24px' : `22px ${s.headliner && s.v1 ? `${((HL2_HERO[hl2Dev(s)].gut / HL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.backline && s.v1 ? `${((BL2_HERO[hl2Dev(s)].gut / BL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.padX} 28px`,
+          // Headliner's layout 2, Backline's and Lattice's stand the links under the wordmark: the bar's own gutter, as a share of the width (the page's is 10 at 390).
+          padding: box ? '24px' : `22px ${s.headliner && s.v1 ? `${((HL2_HERO[hl2Dev(s)].gut / HL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.backline && s.v1 ? `${((BL2_HERO[hl2Dev(s)].gut / BL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.lattice && s.v1 ? `${((LT2_HERO[hl2Dev(s)].gut / LT2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.padX} 28px`,
         }}>
           <MenuLinks s={s} ink={ink} label={PIN_NAV} />
         </div>
@@ -53604,8 +53943,8 @@ export default function EncoreSection({ s }) {
   // §10.2 — the hero is the one full-bleed composition: the photograph runs to
   // the section edges and the layout supplies its own insets.
   // Paperback's layout-2 hero bleeds as well (section 1): its squiggle runs to the window's edges, and it insets its own stage.
-  // So does Headliner's (its section 1): its black foot strip runs to the window's edges. And Backline's (its section 1): its grain does.
-  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && (s.paperback || s.headliner || s.backline)))
+  // So does Headliner's (its section 1): its black foot strip runs to the window's edges. And Backline's (its section 1): its grain does. And Lattice's (its section 1): its foot strip does.
+  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && (s.paperback || s.headliner || s.backline || s.lattice)))
   // §10.2 — Retro's events map is the one section painted on a dark ground
   // rather than the page background, so its checkerboard bands and cream type
   // read. Lime's map stands on a light band instead (`limeLight`, below).
@@ -53732,7 +54071,7 @@ export default function EncoreSection({ s }) {
       }),
       // …and the footer's teal glow: the frames' one radial gradient, 60% x 55% of the section at 85% / 40%,
       // teal at 14% to nothing at 70%, the same at all three widths (the root's own; the footer draws no dot field).
-      ...(s.ft && s.lattice && {
+      ...(s.ft && s.v0 && s.lattice && {
         backgroundImage: `radial-gradient(ellipse 60% 55% at 85% 40%, ${s.glow}24, ${s.glow}00 70%)`,
       }),
       // …and the form's warm glow: the frames' one radial gradient, 60% x 55% of the section at 20% / 50%,

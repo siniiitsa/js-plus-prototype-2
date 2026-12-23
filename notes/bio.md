@@ -238,3 +238,18 @@ JP-233 (`KM bio`), JP-215 (`that's me!`) and JP-234 (`001` / `Structure · Bio_0
   (two lines at 390), `stampLead` 10, `stampTail` 12, `stampNote` 5.
 - **Proofs**: `inline-probe` 8 slots a width, 0 failing, 0 dead clicks, the three stamp keys ledgered (`INLINE_OFF` `Backline.1.bio.*`, words in an svg); `focus-probe --prime` 11 controls a width; `photo-probe` 1 slot,
   `--blank` and `--drop` too, no `PHOTO_OFF` row.
+
+## Lattice layout 2 (2026-12-23, plans/lattice/layout-2.md *Settled in section 2*)
+
+- **An own-tree block, `LatticeBio2` / `LT2_BIO`** (`EncoreSection.jsx`), hookless, at the head of `Bio` on `s.v1 && s.lattice` (frames `208:4403` / `208:9483` / `208:13409`: 1440 × 856, 768 × 1229, 390 × 918, each a **minimum**).
+  `'bio'` is in `LT2_STAGES`, so `vm.pad` carries the published surplus. It is `HeadlinerBio2`'s composition: a copy column beside the photograph at 1440 (`1.41fr 1fr`, gap 44), the photograph on top narrow.
+- **Pale grey** (Scheme 2), straight seams. Ink `s.tx`; the label and numerals `#C4542C` (`s.onScheme[5].box3`, darker than the scheme's orange); the rows' lines `#161616` (`s.onScheme[3].box3`).
+- **The slant is a `clip-path`**, 12 % of the photograph's width, at all three widths, on the box that holds the `#262626` ground and the picture: a removed photo keeps the shape, with the initials. The file is `latticeHero`, centred, no `FOCUS` row.
+- **The rows are `kinds`**, the numeral their place after blank rows drop. **Fewer rows stay at the foot** at 1440 (user call). The 3 px rule is unscaled, since a `cqw` border is floored.
+- **The crosshair** (1440 alone) is the header's. `vm.lt2Cross` (`lattice2BioCross`, `data.js`) hides it when the label ends within 20 frame px (user call), about 34 letters. Plain capitals clear its foot by 5 px, so the heading hides it only where it
+  stands taller and reaches it: with the label emptied, or with an accent or an ideograph. **It is hidden by `visibility`, not unmounted**: `limits.mjs` read the vanishing node as a broken layout and capped the label at 34.
+- **The heading** takes up to three lines at 390, two above (user call), and shrinks only for a word wider than its column: `vm.titleWordEms` over `lt2WordEms`, the name's table plus the letters it lacks (`…`, `Æ`, `Œ`, wide Cyrillic), measured.
+  Han, kana and Hangul never shrink it (`unbrokenRuns`, user call).
+- **Copy**: `eyebrow` (no number) and `heading` seeded by `BIO2_LATTICE` through `copy2`; each dropped when emptied. **Not drawn**: `tag`, `para1`, `credit`, `cta`, the badge and the header's identity keys (`IDENTITY_READS` and `IDENTITY_CHARS.bio` drop design 1).
+- **Caps** (`limits.mjs bio --themes=5 --designs=1 --extra-lines=heading:2,kinds.sub`; `--check` needs the same flags): `eyebrow` 48 (one line at 390), `heading` 24, `kinds.title` 20 (one line at 390), `kinds.sub` 112 (two lines at 390).
+- **Proofs**: `inline-probe` 8 slots a width, no ledger row; `focus-probe --prime` 8 controls; `photo-probe` 1 slot, `--blank` and `--drop` too.
