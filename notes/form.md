@@ -638,7 +638,7 @@ submit and the sent state are the seam's.
 - **Boxes**: a label over a box that is only its dashed underline, an svg over the input's foot (`boxed`), so autofill cannot cover it. **`--ph: 0.75`** on the live boxes and the canvas spans (`BL2_FORM_PH`, 6.6:1; user call).
   **A refused box** turns the dashes to a solid 2 px olive line (`#6F630A`) with the reason in the same olive under it (user call; 5.6:1).
 - **Keyboard**: the boxes take `.hv-field`, ringed ink (`FOCUS_RING.Backline.form[1]`); the submit and `Write another` take `.hv-focus` with `--hvRing` ink. The hand-off is Headliner's (`[data-bl2-form]`). With no enquiry address the submit is an inert span.
-- **Fitted**: the heading by `titleWordEms` (`bl2NameEms`); the price by `vm.formPriceEms` in half the card's row, with `FLOOR_AT` `form.price: { Backline: [1] }`.
+- **Fitted**: the heading by `titleWordEms` (`bl2NameEms`); the price by `vm.formPriceEms` in half the card's row, with `FLOOR_AT` `form.price: { Backline: [1] }`. Both by their unbroken runs (`unbrokenRuns`; user call, the sweep, 2026-12-23), so a Japanese heading or price wraps at full size (at the caps, 4 / 4 / 5 and 2 / 2 / 2 lines).
 - **Glyphs drawn**: `№` (an N and an underlined `º`), the stars (`BacklineStars`), the submit's `→`. `[x]` is typed text.
 - **Caps** (index 1, `limits.mjs form --themes=8 --designs=1 --upright`): heading 40, promises 55 a line (9 rows), `fields.label` 55, `fields.placeholder` 48, eyebrow 60, price 12, priceUnit 27, bookings 41, cta 39, stamp 10 / 12 / 5; `IDENTITY_CHARS.form`
   title 24, measured beside a 12-character price and a 27-character unit (48 alone), and kicker 31 (a second line past 18 at 390 beside that same column).

@@ -264,7 +264,7 @@ templates and all layouts (Retro's 5 and 6 included); it sticks in the published
 **Reversed calls** (recorded here and in `plans/header-nav.md`): the burger-only bar; no wordmark, centred name or Listen; no
 capsule ground (2026-11-13); and "the menu never covers the page" (the pinned drop-down does). The hero copy removed on
 2026-11-11 (location, kicker, availability, subtitle, place card) **stays removed**. No Figma frame exists for any scrolled
-state, nor for layouts 2–4 of Lattice, Paperback, Headliner and Backline (their 12 bars are our design: `plans/sticky-nav.md`,
+state, nor, as read then, for layouts 2–4 of Lattice, Paperback, Headliner and Backline (Paperback's, Headliner's and Backline's layout-2 bars have since been fitted to their frames; the other bars are our design: `plans/sticky-nav.md`,
 phases 3 and 4, *My calls*, still awaiting sign-off).
 
 ### The desktop bar

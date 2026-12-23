@@ -109,6 +109,12 @@ per-template seed tables became one gate, `copy2(cat, template, design)` over `C
 session that drew it. No block carries a mode and every seam is straight. It inherits groups **F**, **K** and **L** as they stand; **K** and
 **L** carry no Headliner column (the sweep did not search its records row by row). Its turned photograph, fan and plan card, black cards and
 rims, and drawn glyphs stay in its plan and in `notes/templates.md`.
+Backline's layout-2 pass leaned on it an eighteenth time and is the fourth **layout-2** pass on a Batch 2 template, built on Headliner's layout-2
+keys (group **L**'s first row again). Its bands bind nothing, so each ground is sampled from its raster (group **I**'s first row), and **every seam is
+torn in the real neighbour's colour**: Paperback's wedge mechanism (`vm.seamAbove`) with one key more, the neighbour's paper (`vm.seamGround`), which
+picks the strip, the fringe and the grain. It inherits groups **F**, **I**, **K** and **L** as they stand; **K** and **L** carry no Backline column (the
+sweep did not search its records row by row). One rule for a later pass: **fit a wrapping line by `unbrokenRuns`, not by `split(/\s+/)`**, or Japanese,
+which has no spaces, sets as one long word. Its tears, tape, stamps, pencil ring and drawn map stay in its plan and in `notes/templates.md`.
 The video section's passes (`plans/video.md`, sessions 1 to 9: one restored section fitted at layouts 2 and 4 of
 all five templates) are not a layout pass and leaned on groups A, B and C as they stood; the nine rows they added,
 each met three times or more, are group E.

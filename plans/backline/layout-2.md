@@ -4,6 +4,8 @@ The working checklist for fitting **layout 2 of the Backline template** to its o
 (`ORILFywSzuadscu6RzskCW`), frames **"Layout 2 · Backline Evolved · Desktop / Tablet / Mobile — Claude Design 26 Nov"**. One unit
 per session, clearing context between units; git and this file are the memory.
 
+**Status: closed 2026-12-23.** All twelve sections, the proofs and the sweep are done (*The sweep — the record*).
+
 Written 2026-12-22 from a planning read off screenshots; **session 0 (the same day) measured every node** through the Figma MCP and corrected the
 tables below. *Settled in session 0* holds the numbers every section starts from: the grounds, the seams, the copy map with its sizes, the photographs.
 
@@ -80,7 +82,7 @@ Session 0, twelve sections in page order, session 13 (proofs), the sweep. The or
 | 11 | `testimonials` | `208:51607` · 1440 × 932.98 | `208:50479` · 768 × 833 | `208:58595` · 390 × 903.02 | **Cream**, torn olive head. Centred `Nº — What clients say`, `honest feedback from people who booked.`, the line; a ring stamp (1440 alone). A rail of three khaki tiles with dotted ring initials, the current one unfilled; a **dotted-edge card** with tape: `Re: Summer wedding`, five stars, the quote, the initials, name, role. A mustard `Book now →`. 390: the card, then the rail as a row, then the button | done 2026-12-22 |
 | 12 | `footer` | `208:51680` · 1440 × 517 | `208:50525` · 768 × 781.04 | `208:58639` · 390 × 699.65 | **Dark olive**, torn cream head. `kai mercer` and a rule, a ring stamp (`Manchester ★ DJ · Selector ★`, `est. 21`), the statement, a vertical dotted rule, eight links in two columns, a mustard `Book now →`, a dotted rule, the small print. Narrow: stacked | done 2026-12-22 |
 | 13 | — | | | | **The proofs**, whole page | done 2026-12-23 |
-| — | — | | | | **The sweep** | to do |
+| — | — | | | | **The sweep** | done 2026-12-23: **closed** |
 
 ## What is different about this pass
 
@@ -711,11 +713,77 @@ Photo-probe ran alone, one run at a time; the others ran side by side.
 - **Layout 1's reviewer lines are fine**: the check was run without its flag.
 - **A price's number is cut past 7 characters** (`£12,500.00`), one number for the whole template.
 
+### The sweep — the record (2026-12-23)
+
+*(On `backline-layout-2` at session 13's `47da255`. `origin/main` had moved to `d08c9d2`, the merge of this branch as #118: its tree was this branch's, so
+the sweep's changes need a pull request of their own. Two Vite servers of the sweep's own, 5231 on the working tree and 5232 on a worktree at `47da255`, and a static server
+on 8991 for the builds. The walks are scratch scripts, not committed.)*
+
+**The six decisions**, asked first in two sets: 1 **wrap everywhere** (built, below); 2 keep the act type at 31; 3 keep the long track titles; 4 keep *Book
+now*'s fallback; 5 leave layout 1's tears; 6 ship the photographs as they are.
+
+**What was built.**
+- **Decision 1.** `vm.titleWordEms` (nine headings) and Backline's `vm.formPriceEms` count `unbrokenRuns`, so Han, kana and Hangul wrap at the frame's size. At the caps, in
+  Japanese, the bio's 390 heading is 38 px where it was 7.4, the calendar's 39 where it was 6.5; the bands grow by up to 254 px (the calendar at 1440). **Pricing's pencil ring goes when the
+  heading's last word takes more than one line** (`vm.titleTailEms`): a Japanese heading is one word, and the ring went round every line.
+- **A fault the sweep found: two cut dots in the header.** The mustard full stop after the name was flat at its foot and the bullet before *Available for bookings* at
+  its right edge, on the 1440 canvas: each was painted in a box its own size, and the browser snaps such a box to whole pixels. `BacklineDot`'s `drop` arm (layout 2's name alone)
+  has 0.03em of room each way, taken back by its margins, and the bullet's svg shows its overflow, as every later section's does. Neither moved. Layout 1's dots were looked at and are round.
+- **Proofs.** The two-server digest for decision 1 (1,470 renders a side, canvas and live, all ten templates, every layout): **0 differences** on the seeds. With a Japanese heading and price (Midcentury, Headliner,
+  Backline): Backline's layout 2 alone moved. For the dots (180 header renders a side, canvas and live): that one span, on Backline's layout-2 header alone. `limits.mjs --check` for the nine sections and the header, and `--seeds`: 0. `inline-probe` (the header 10 and pricing 21 slots a width) and `focus-probe --prime` (the header 11, pricing and the form 70 controls a width): PASS.
+
+**1. The published page, setup card 2**, at 1920, 1440, 768 and 390, with the video dropped and with five playable rows. No console error, no sideways scroll.
+- **Heights** at 1440: 900 · 956 · 891 · 954 · 890 · 803 · 899 · 986 · 888 · 933 · 518 (the video 902); at 768: 1024 · 1229 · 1812 · 860 · 570 · 860 · 837 · 861 · 860 · 833 · 781
+  (1037); at 390: 844 · 918 · 1445 · 654 · 438 · 920 · 700 · 1292 · 697 · 903 · 700 (1108).
+- **Links.** The bar's nine, `Menu`'s nine and *Book now*, the in-page links (18 landings; 12 at 390) and the pinned bar's all land within 0.52 px of the bar's foot. The pinned bar is 70.95 / 62.58 /
+  48.41 tall, and tabbing through it never moved the page.
+- **Controls.** The media's rows and cards play and pause; every video row mounts its YouTube embed; chips, search, empty search and pager; the gallery's tiles and its viewer (arrows, wrap, Escape,
+  *Close*, backdrop, focus handed back); pricing's names; the calendar's strips; the map's rows and zoom; the review tiles. The form refuses an empty email (*Enter a valid email address.*, the focus on the box) and
+  a filled one builds its mailto and shows the sent panel.
+- **Keyboard: 65 stops at 1440 and 1920, 57 at 768, 47 at 390; with a playable video 70, 62 and 51. Every stop is ringed and on screen.** The bar's links, *Book now* and *Enquire about a date* take the
+  browser's own ring.
+- **Resizes** (1440 → 1180 → 1024 → 768 → 390 → 360 and back, 1920, then the canvas tabs): no React warning; the script's own test error was the only one logged.
+- **The media's seam both ways**: into the repertoire's khaki with the video dropped, into the video's pale with it there; each tears in the media's dark olive.
+
+**2. Mixed seams**, published and looked at, at 1440, 768 and 390: each category on layout 2 in a layout-1 page, each on layout 1 in a layout-2 page, eight moved sections, a video on a layout-1 page.
+No gap and no sideways scroll anywhere.
+- **Every layout-2 seam is right**: its torn paper is the real neighbour's, layout 1's grounds included, and two neighbours on one ground (dark olive on dark olive, olive on olive, pale
+  on pale, khaki on khaki) meet with no tear. The narrow media tells its neighbour from the olive its head stands on.
+- **Every wrong seam is a layout-1 section's** (decision 5: left): its tear keeps the colour of the section that stands above it on layout 1's own page, so beside a layout-2 or moved neighbour a flat strip of another colour shows. Layout 1's
+  header likewise ends in a paper tear over whatever follows, and its bio opens with a straight edge.
+
+**3. The setup modal and the pickers.** Card 2 opens the page it shows. Every section's layout menu was opened: the layout-2 thumbnail is the fitted section, the footer offers *Guest list* and *Statement*, the video its two
+layouts. Cards 1, 3 and 4 publish eleven sections each with no console error.
+
+**4. The docs.** `CLAUDE.md`, `README.md`, `plans/README.md`, `plans/CONVENTIONS.md`, `notes/templates.md` (an overview block and *The sweep*), the eight section notes of decision 1, and `specAt`'s comment
+(seven specs on Pop's row, nine on none).
+
+**5. The refresh.** `npm run build` and `build:standalone` pass. The standalone file is **19,598,961 bytes, 771,113 more than the 18,827,848** Headliner's sweep left: nine `backline2-*` JPEGs (450,242 bytes raw)
+inlined, and the rest code. `published.html` is unchanged. Both were copied to the root.
+- **The two-build digest** against the root file it replaces, every template at Desktop, Tablet and Mobile (31 files a card): **setup cards 1, 3 and 4 are byte-identical**, so card 1 is `origin/main`'s. **Card 2 differs in
+  Backline's three widths**, the pass's own, and by 0.1 px in Paperback's, Headliner's and Midcentury's phone pages. Re-walked twice on both builds, each of those three pages comes out both ways: the old file gives the new file's bytes too, so it is rendering noise.
+- **The shipped file**, served from the root (`page-check.mjs Backline`): every card publishes eleven sections with no console error.
+
+**Not observed.** No video was seen to play (YouTube blocked in the walk). The external links were not followed. No real phone, no touch.
+
+### For the user (the sweep)
+
+1. **Some one-line pieces still shrink for Japanese**, since they have no second line to take: the name in the hero and the bar, the map's stat values and its list's dates.
+2. **Thai, Lao and Khmer still shrink**: they have no spaces either, but they are not in the list of scripts that wrap (`PB_WIDE`), and breaking them well needs a dictionary.
+3. **A long Japanese heading makes its section taller**, by up to about 250 px at the cap.
+4. **A page that mixes layouts 1 and 2 shows wrong strips at layout 1's tears** (your call to leave them). Letting layout 1 read its neighbour, as layout 2 does, would fix all of them in one change.
+5. **The placeholder cards 3 and 4 keep a stray Lime green** (seen in the menus: the map's *Live map* and the testimonials' *Rating summary*). Theirs is the layout-3 pass's.
+6. **The bar's links, *Book now* and *Enquire about a date* take the browser's focus ring**, as on Midcentury and Headliner.
+7. **Photographs to replace when larger originals exist**: the header's tablet crop, the `session` tile at 1440, and most others on dense screens.
+8. **The two header dots were mended without being asked for** (above, *What was built*): `BacklineDot`'s `drop` arm and the bullet's svg, both in `EncoreSection.jsx`. The root `index.html` holds them.
+
 ## Open calls — everything the pass hands the user, in one place
 
 Merged from every *For the user* list of sessions 0 to 13 (2026-12-23). Repeats are one line, and what a later session settled is left out. The numbers in brackets are the sessions. The lists themselves stay above as the record.
 
-### Needs a decision
+### Needs a decision — all six answered at the sweep (2026-12-23)
+
+**1: wrap everywhere (built). 2: keep 31. 3: keep the long titles. 4: keep the fallback. 5: leave layout 1's tears. 6: ship the photographs as they are.** The questions stand below as they were asked; what the sweep adds is in *For the user (the sweep)*.
 
 1. **Japanese and other unspaced text (10, 11, 12).** The testimonials' quote and heading and the footer's statement and name wrap at full size (`unbrokenRuns`). The earlier sections' headings, and the form's price, shrink to one line instead, very small when long.
    Recommended: wrap everywhere, as a small change of its own. The other choice is to reverse sections 11 and 12.

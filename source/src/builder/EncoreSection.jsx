@@ -3809,13 +3809,19 @@ function HeadlinerHero2({ s, menu }) {
 
 // The template's dot after the name (the h1's and the wordmark's): a cell of the face's own advance, the disc 0.134em on the
 // baseline, drawn not typed, so there is no text for the title's slot to miss.
-// `drop` seats it lower (layout 2's name, whose frames type the full stop: its foot is 0.02em under the baseline).
+// `drop` seats it lower (layout 2's name, whose frames type the full stop: its foot is 0.02em under the baseline), and its box stands
+// 0.03em clear of the disc each way, taken back by the margins: a background snaps to whole pixels, which cut the disc's foot flat
+// (the sweep, 2026-12-23; layout 1's dots keep the tight box).
 function BacklineDot({ colour, drop }) {
   return (
     <span aria-hidden style={{
       display: 'inline-block', width: '0.547em', height: '0.134em', marginRight: '-0.045em', ...(drop && { position: 'relative', top: drop }),
       backgroundImage: `radial-gradient(circle closest-side, ${colour} 96%, transparent 100%)`, backgroundSize: '0.134em 0.134em',
       backgroundPosition: 'center', backgroundRepeat: 'no-repeat',
+      ...(drop && {
+        height: '0.194em', marginTop: '-0.03em', marginBottom: '-0.03em',
+        backgroundImage: `radial-gradient(circle 0.067em at center, ${colour} 96%, transparent 100%)`, backgroundSize: '100% 100%',
+      }),
     }} />
   )
 }
@@ -4746,7 +4752,7 @@ function BacklineHero2({ s, menu }) {
         <div style={{ display: 'flex', alignItems: 'flex-start', maxWidth: '100%', ...bl2Label(s, C.line, u), lineHeight: C.lineLh, color: olive, overflowWrap: 'anywhere' }}>
           {/* the frame's `●`, drawn (the served Archivo has none) */}
           <span aria-hidden style={{ flex: 'none', display: 'flex', alignItems: 'center', height: `${C.lineLh}em`, margin: '0 0.27em 0 0.04em' }}>
-            <svg viewBox="0 0 8 8" style={{ display: 'block', width: '0.8em', height: '0.8em' }}><circle cx="4" cy="4" r="4" fill="currentColor" /></svg>
+            <svg viewBox="0 0 8 8" style={{ display: 'block', overflow: 'visible', width: '0.8em', height: '0.8em' }}><circle cx="4" cy="4" r="4" fill="currentColor" /></svg>
           </span>
           <span style={{ minWidth: 0 }}>{s.availability}</span>
         </div>
@@ -19253,10 +19259,11 @@ function BacklinePricing2({ s, g }) {
     </div>
   )
   // The heading, fitted to its widest word in the column (`vm.titleWordEms`). The ring is the last word's, stop and all, so it follows the word onto another
-  // line and into a smaller size (user call, 2026-12-22): its overhangs are in em.
+  // line and into a smaller size (user call, 2026-12-22): its overhangs are in em. A last word that wraps (Japanese, which has no spaces) takes no ring,
+  // which would go round every line of it.
   const title = String(s.title ?? '').trim()
   const cut = title.search(/\S+$/)
-  const Q = P.ring
+  const Q = (s.titleTailEms || 0) <= Math.max(s.titleWordEms || 0, P.hw / P.h2) ? P.ring : undefined
   const h2 = !!title && (
     <h2 style={type([P.h2, 1], BL_TRACK, {
       textTransform: 'lowercase', overflowWrap: 'anywhere', fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2),
@@ -47885,7 +47892,7 @@ function BacklineForm2({ s, g }) {
   ) : null
 
   // The card's head row: the tilted avatar, the name over the act type (each hugging its words, so the panel's focus box is the line's), and the price over
-  // its unit, right-aligned in half the row at most. The price is fitted to its widest word in that half (`vm.formPriceEms`), never broken inside one.
+  // its unit, right-aligned in half the row at most. The price is fitted to its widest word in that half (`vm.formPriceEms`); it breaks inside one only between Han, kana or Hangul signs (`unbrokenRuns`).
   const nameLine = String(s.brand || '').trim()
   const roleLine = String(s.kicker || '').trim()
   const priceRoom = (P.cardW - 2 * C.pad) / 2

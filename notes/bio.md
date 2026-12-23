@@ -227,7 +227,7 @@ JP-233 (`KM bio`), JP-215 (`that's me!`) and JP-234 (`001` / `Structure · Bio_0
 - **The eyebrow's number counts the tickets drawn** (user call), `data-markup` with its eight dots, in mustard: `03 ········`, `02` with two, no number with none. It is not layout 1's page position, so
   `drawsEyebrow` (`data.js`) skips an `EYEBROWS` row with no number, and a layout-2 bio on a mixed page does not move the layout-1 numbers after it.
 - **The heading** is `heading`, lower case by CSS, its last typed full stop in mustard. It may take one line more than the frame (user call: two at 1440 and 768, three at 390) and shrinks only for a word wider than its column
-  (`vm.titleWordEms`, `bl2NameEms`). The 1440 dot's node says 78 px and renders at the heading's 54: the frame's picture is followed.
+  (`vm.titleWordEms`, `bl2NameEms`). The 1440 dot's node says 78 px and renders at the heading's 54: the frame's picture is followed. **Han, kana and Hangul wrap at full size** (`unbrokenRuns`; user call, the sweep, 2026-12-23), so a Japanese heading takes more lines and the band grows (at the cap 46: 4 / 3 / 6 lines).
 - **The typewriter face is the wide one at every width**, as in the header: the 768 heading's ink stands at y 924 in the frame, 924 wide, 921 narrow; at 390 583, 581, 579. `display`'s gate in `sectionVm` leaves the bio out.
 - **The tickets are `kinds`** (`vm.bioKinds`; Paperback's, Midcentury's and Headliner's repeater and seeds), turned −0.8°, 0.6° and −0.4°, each stepped further in, a dashed rule after the stub. `No. 001` is markup, by place after blank rows drop.
   The frames hang the turned stubs' words up to 10 px low, an import artefact; they are centred here.
