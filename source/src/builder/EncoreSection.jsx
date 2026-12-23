@@ -972,6 +972,10 @@ function Wordmark({ s, logo = false, color, glyph, size, gap, clean = false, fit
 // style below states `cursor: 'pointer'` for itself.
 const navHref = (s, to) => (s.live && to ? `#${to}` : undefined)
 
+// The map's layout-2 Venue Link (JP-302): the published page draws it only where the gig has a tickets link, since without one it is
+// a filled button that does nothing. The canvas always draws it, so its label can be edited (JP-162's rule).
+const venueLinkShown = (s, gig) => !s.live || !!gig.url
+
 // navHref's outbound counterpart: an address the artist typed, which leaves the
 // page rather than scrolling it. Same `live` gate — on the canvas a click would
 // navigate the *builder* away from itself — and always a new tab, because
@@ -36373,8 +36377,10 @@ function PaperbackMap2({ s, g }) {
   const Pl = C.pills
   const pills = !!gig && (
     <div style={row(u(Pl.gap), { alignItems: 'flex-start', flexWrap: 'wrap', rowGap: u(Pl.gap) })}>
-      <PaperbackPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl.venue} bg={pink} fg={white} offset={Pl.drop}
-                      style={{ whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center', maxWidth: '100%' }} />
+      {venueLinkShown(s, gig) && (
+        <PaperbackPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl.venue} bg={pink} fg={white} offset={Pl.drop}
+                        style={{ whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center', maxWidth: '100%' }} />
+      )}
       <PaperbackPill2 s={s} label={s.mapRouteCta} ext={gig.directions} u={u} P={{ ...Pl.venue, h: Pl.dir }} bg={white} fg={ink} offset={0}
                       style={{ boxShadow: keyline(2), whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center', maxWidth: '100%' }} />
     </div>
@@ -36781,7 +36787,7 @@ function MidcenturyMap2({ s, g }) {
   const pillRing = s.live ? { ...pillWrap, '--hvRing': cream } : pillWrap
   const pills = !!gig && (
     <div style={row(u(Pl.between), { alignItems: 'flex-start', flexWrap: 'wrap', rowGap: u(Pl.between) })}>
-      <MidcenturyPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl} bg={rust} ink={white} drawn ring style={pillRing} />
+      {venueLinkShown(s, gig) && <MidcenturyPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl} bg={rust} ink={white} drawn ring style={pillRing} />}
       <MidcenturyPill2 s={s} label={s.mapRouteCta} ext={gig.directions} u={u} P={{ ...Pl, h: Pl.h + 2 }} line={clay} ink={cream} drawn ring style={pillRing} />
     </div>
   )
@@ -37190,7 +37196,7 @@ function HeadlinerMap2({ s, g }) {
   const pillWrap = { whiteSpace: 'normal', overflowWrap: 'anywhere', maxWidth: '100%', '--hvRing': sand }
   const pills = !!gig && (
     <div style={row(u(Pl.between), { alignItems: 'flex-start', flexWrap: 'wrap', rowGap: u(Pl.between) })}>
-      <HeadlinerPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl} bg={orange} ink={HL2_INK} ring style={pillWrap} />
+      {venueLinkShown(s, gig) && <HeadlinerPill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl} bg={orange} ink={HL2_INK} ring style={pillWrap} />}
       <HeadlinerPill2 s={s} label={s.mapRouteCta} ext={gig.directions} u={u} P={Pl} ink={sand} ring style={{ ...pillWrap, boxSizing: 'content-box', border: `1px solid ${sand}` }} />
     </div>
   )
@@ -37562,7 +37568,7 @@ function BacklineMap2({ s, g }) {
   const pillWrap = { flex: '0 1 auto', whiteSpace: 'normal', overflowWrap: 'anywhere', maxWidth: '100%', minWidth: 0 }
   const pills = !!gig && (
     <div style={row(u(C.between), { alignItems: 'flex-start', flexWrap: 'wrap', rowGap: u(C.between) })}>
-      <BacklinePill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={C.pills} ring style={pillWrap} />
+      {venueLinkShown(s, gig) && <BacklinePill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={C.pills} ring style={pillWrap} />}
       <BacklinePill2 s={s} label={s.mapRouteCta} ext={gig.directions} u={u} P={C.pills} ring style={pillWrap} />
     </div>
   )
@@ -38987,13 +38993,15 @@ function EventsMap({ s }) {
               768 seed runs 1px into the disc's gap and would break. */}
           {!!g && (
             <div style={row(u(10), { width: '100%', alignItems: 'stretch', ...(ed || pop ? { flexWrap: 'wrap' } : null) })}>
-              <BookPill s={s} ext={g.url} label={s.mapVenueCta} bg={G.pillBg ?? s.bg} fg={G.pillFg ?? s.ac} full={s.mob}
-                        style={{
-                          flex: '1 1 0', minWidth: ed || pop ? 'fit-content' : 0, justifyContent: 'space-between',
-                          ...(s.mapVenueCtaWraps ? { whiteSpace: 'normal', overflowWrap: 'anywhere' } : null),
-                        }} />
+              {venueLinkShown(s, g) && (
+                <BookPill s={s} ext={g.url} label={s.mapVenueCta} bg={G.pillBg ?? s.bg} fg={G.pillFg ?? s.ac} full={s.mob}
+                          style={{
+                            flex: '1 1 0', minWidth: ed || pop ? 'fit-content' : 0, justifyContent: 'space-between',
+                            ...(s.mapVenueCtaWraps ? { whiteSpace: 'normal', overflowWrap: 'anywhere' } : null),
+                          }} />
+              )}
               <Dir {...dir} style={row(0, {
-                flex: '1 1 0', minWidth: ed || pop ? 'fit-content' : 0, minHeight: ed || pop ? u(54) : undefined, justifyContent: 'center',
+                flex: '1 1 0', minWidth: ed || pop ? 'fit-content' : 0, minHeight: ed || pop || !venueLinkShown(s, g) ? u(54) : undefined, justifyContent: 'center',
                 boxShadow: ring(G.pillBg ?? s.bg), borderRadius: '999px', color: G.pillBg ?? s.bg,
                 padding: `0 ${u(12)}`, ...display(s.list, 1.2), whiteSpace: 'normal', overflowWrap: 'anywhere',
                 textAlign: 'center', textDecoration: 'none', cursor: dir ? 'pointer' : undefined,
@@ -39378,9 +39386,9 @@ function EventsMap({ s }) {
 
         {/* The frame's pair of buttons, halving the card's width between them.
             Venue Link is the featured gig's own tickets link and Get Directions
-            a Google Maps route to its venue (`vm.gigs[].directions`); an empty
-            address leaves either the picture it is on the canvas, the
-            Soundcloud rule that layout 1's rows follow. Venue Link draws no
+            a Google Maps route to its venue (`vm.gigs[].directions`); with
+            no tickets link the published page draws no Venue Link (JP-302,
+            `venueLinkShown`), and Get Directions states the pill's 56 itself. Venue Link draws no
             offset block, hence the clear shadow, and sets its type in the
             card's own olive — a Retro literal, so the flat four keep the accent
             pair BookPill defaults to, legible on the dark card by construction
@@ -39398,20 +39406,22 @@ function EventsMap({ s }) {
             the Lime block's rule above. */}
         {!!g && (
           <div style={row(u(10), { width: '100%', alignItems: 'stretch' })}>
-            <BookPill s={s} ext={g.url} label={s.mapVenueCta} glyph="arrow"
-                      disc={desk ? 38 : 46} full={!desk} size={u(T.list)}
-                      shadow="transparent"
-                      style={{
-                        flex: '1 1 0', minWidth: 0, justifyContent: 'space-between',
-                        ...(s.mapVenueCtaWraps ? { whiteSpace: 'normal', overflowWrap: 'anywhere' } : null),
-                        ...(s.retro ? {
-                          fontFamily: s.display, textTransform: 'none', lineHeight: 1.2,
-                          letterSpacing: s.dls, padding: `${u(5)} ${u(5)} ${u(5)} ${u(21)}`,
-                        } : null),
-                      }}
-                      {...(s.retro ? { fg: '#5B5E2E' } : null)} />
+            {venueLinkShown(s, g) && (
+              <BookPill s={s} ext={g.url} label={s.mapVenueCta} glyph="arrow"
+                        disc={desk ? 38 : 46} full={!desk} size={u(T.list)}
+                        shadow="transparent"
+                        style={{
+                          flex: '1 1 0', minWidth: 0, justifyContent: 'space-between',
+                          ...(s.mapVenueCtaWraps ? { whiteSpace: 'normal', overflowWrap: 'anywhere' } : null),
+                          ...(s.retro ? {
+                            fontFamily: s.display, textTransform: 'none', lineHeight: 1.2,
+                            letterSpacing: s.dls, padding: `${u(5)} ${u(5)} ${u(5)} ${u(21)}`,
+                          } : null),
+                        }}
+                        {...(s.retro ? { fg: '#5B5E2E' } : null)} />
+            )}
             <Dir {...dir} style={row(0, {
-              flex: '1 1 0', minWidth: 0, justifyContent: 'center',
+              flex: '1 1 0', minWidth: 0, minHeight: venueLinkShown(s, g) ? undefined : u(56), justifyContent: 'center',
               border: `1px solid ${dirInk}`, borderRadius: '999px', color: dirInk,
               padding: `0 ${u(12)}`, fontFamily: s.display, fontSize: u(T.list),
               lineHeight: 1.2, letterSpacing: s.dls, whiteSpace: 'normal', overflowWrap: 'anywhere',

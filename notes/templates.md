@@ -1063,8 +1063,8 @@ file, so its record is below.
   - the form's boxes and submit;
   - the review tiles.
 
-  Each pick is a `pressable` with the ink `.hv-focus` ring. **Mouse only:** the media's fan cards and list rows, the map's pins, and the
-  map's `Venue link` span (a pointer cursor with no link: the plan's section 9 open calls).
+  Each pick is a `pressable` with the ink `.hv-focus` ring. **Mouse only:** the media's fan cards and list rows, and the map's pins
+  (its `Venue link` is not drawn live without a link, JP-302).
 - **Proofs**:
   - session 13: `inline-probe` 190 / 189 slots hit, 0 failing, 0 dead click, 85 off; `focus-probe --prime` 303 controls a width;
     `photo-probe` 15 / 13 slots with `--blank` and `--drop`; `limits.mjs` 0 failing and 0 over at every design; `reach.mjs 6` unchanged;

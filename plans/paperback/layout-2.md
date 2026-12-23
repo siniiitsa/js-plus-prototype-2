@@ -836,7 +836,7 @@ pinned bar's foot, and the pinned bar shows once scrolled. No console error.
 2. **The gallery viewer's Escape leaves focus on the page's `<body>`**, not on the tile or label that opened it: the shared viewer recipe
    (layout 3's, every template), so a keyboard user starts again from the top.
 3. **The map's `Venue link`** stays a pointer-cursor span that links nowhere while the featured gig has no address (section 9's open call
-   16): the published walk met it on the seeded page.
+   16): the published walk met it on the seeded page. **Closed by JP-302 (2026-12-23): without a link the published page does not draw it; the canvas does.**
 4. **The media's fan cards and list rows take no keyboard** (no tab stop), as every template's media player; the pass did not ask.
 5. **The keyboard reach the sections gave on their own**: the gallery's disc, label and tiles (section 6), pricing's plan pills (7), the
    calendar's open rows (8), the map's venue rows and zoom discs (9) and the form submit's ink ring (10) were each the section's decision,
@@ -2554,7 +2554,7 @@ leaving focus on the page, the map's `Venue link` span, the media's mouse-only r
     (its box is the frame's one clipped line).
 16. **`Venue link` is drawn without an address**, a pill that links nowhere (a span), as every template's layout 2 draws its `BookPill`
     with an empty `url`; the seeded gigs carry none, so the seeded published card shows a pill that does nothing. Not drawing it without
-    an address (the tickets `↗`'s rule), or linking a venue search, is a call for the user.
+    an address (the tickets `↗`'s rule), or linking a venue search, is a call for the user. **Closed by JP-302 (2026-12-23): without a link the published page does not draw it; the canvas does.**
 17. **`travelTime` and `fee` are capped at 7** (the placeholder card's 11): the 768 tile's one line beside its seed (`~2 hrs`, `£1,200`
     are 6). Up to 13 the value takes a second line inside the tile's own height (the direct probe's number), so 13 is the alternative.
 18. **A sold-out or past gig still wears `In transit`** at this layout: the tree reads neither the sold-out tick (layout 1's, whose panel
