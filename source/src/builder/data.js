@@ -8654,7 +8654,12 @@ const specAt = (spec, themeName, design) => {
   // Pop's form seal row. Seven more name no row it reaches and resolve to no cap (`repertoire.countNote` / `.mostLabel`,
   // `gallery.openCaption`, the footer's `regionLabel` and `region`, `calendar.who.seal`).
   // Backline reads POP's row where a spec names neither it nor '*' (session 0, plans/backline/layout-1.md:
-  // TT2020 sets wide, so expect every cap to come in under Pop's; session 12 measures them, `--themes=8`).
+  // TT2020 sets wide, so expect every cap to come in under Pop's; session 12 measures them, `--themes=8`). Since its layout-2
+  // pass (counted at its session 13, 2026-12-23) seven specs still land on that row: `header.badgeText`, `pricing.tiers.price`'s
+  // numeral, `repertoire.songs.length`, `repertoire.sets.mood`, `form.sub` and the footer's and form's seal rows. Its layouts 1 and 2
+  // draw one, the numeral: 7 (8 measured at layout 2, where it binds). Nine more name no row it reaches and resolve to no cap
+  // (`media.cta`, `repertoire.countNote` / `.mostLabel`, `gallery.openCaption`, the footer's `regionLabel` and `region` with its
+  // count, the calendar's and pricing's seal rows).
   // Midcentury reads HEADLINER's row, then Grunge's, then Pop's (plans/midcentury/layout-1.md, *Settled in session 0*): a bold,
   // wide display (League Spartan) in square frames is Headliner's case. Every cap it reaches this way is provisional until its
   // section measures it (`limits.mjs <cat> --themes=9 --designs=0`). After its layout-2 pass eight specs still reach the chain

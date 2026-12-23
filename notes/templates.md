@@ -1456,8 +1456,8 @@ The whole page published from setup card 2 at 1440, 768, 390 and 1920: no fault,
 ## Backline (plans/backline/layout-1.md, 2026-11-24 to 11-25)
 
 The ninth template (`THEMES[8]`, flag `s.backline`; frames from the *Batch 2* file, "Backline Evolved — Claude Design", display **TT2020 Base** (a self-hosted
-typewriter face, OFL), labels **Archivo Backline** (Archivo's wdth 75 / wght 700 alias), body Inter). **Only layout 1 is designed**, one section at a time; the plan's
-*Conventions → Settled in session 0* and *Settled in sections 1–11* hold the record, and this file keeps what a later session touching a Backline section needs.
+typewriter face, OFL), labels **Archivo Backline** (Archivo's wdth 75 / wght 700 alias), body Inter). **Layouts 1 and 2 are designed**, each one section at a time (layout 2 by its own pass, *Backline · layout 2* below); layout 1's plan's
+*Conventions → Settled in session 0* and *Settled in sections 1–11* hold its record, and this file keeps what a later session touching a Backline section needs.
 **QA round 2** (JP-174 … JP-192, 2026-11-27 to 11-30; [`plans/backline/qa-fixes.md`](../plans/backline/qa-fixes.md)) **reopened session 0's call 1 A**: most of the
 stub copy the pass had left out is now drawn, each text a field read at layout 1 alone, seeded with the frame's words, uncased, not drawn when emptied. A value
 that changes (a ticket's number, the cued track's place) is computed. **Frame defaults act only on seeded content**: track two cued, the lit Solo tab and the
@@ -1620,6 +1620,28 @@ two abutting cards turned apart (-0.6 and +0.4 degrees), a dark olive panel (`BL
 the lower-cased TT2020 name with a mustard full stop, the tagline, the two derived link columns and Social under mustard heads, the guest list (or, with no enquiry address or no sign-up label, the Book pill) in a cream `BacklinePill` allowed to grow, a dashed rule and the small print. No seal or photograph. On this seat `s.tx` is the cream and `s.box1` is olive.
 **`BACKLINE_TEARS` has ten keys**: `footer` is the tenth, traced from its own master (no window of the other nine matches it) and raised 0.5 px on a render. This closes layout 1: all eleven sections are Backline's own blocks.
 
+### Backline · layout 2 (plans/backline/layout-2.md, 2026-12-22 to 12-23)
+
+The fourth layout-2 pass on a Batch 2 template, on Headliner's keys. Frames *Layout 2 · Backline Evolved* (`208:50595` / `208:49536` / `208:57764`),
+the bands binding nothing. The blocks below are one a section, then the proofs and the sweep; each section's own record is its `notes/<section>.md`,
+*Backline · layout 2*.
+
+- **Twelve own trees** on `s.v1 && s.backline`: `BacklineHero2`, `BacklineBio2`, `BacklineMedia2`, `BacklineVideo2`, `BacklineRepertoire2`,
+  `BacklineGallery2`, `BacklinePricing2`, `BacklineCalendar2`, `BacklineMap2`, `BacklineForm2`, `BacklineTestimonials2`, `BacklineFooter2`, with
+  `BL2_<CAT>` frame tables and layout 1's stage pattern (`BL2_STAGES` arms `vm.pad = '0px <surplus>'`; the hero's root bleeds, its stage a child).
+- **Headliner's layout-2 keys, widened**: an `in` and `chars` row a field, a `COPY2` row a category, and `Backline.1.*` ledger rows.
+- **Seats** (`SCHEMES_OF.Backline[1]`): header, repertoire and pricing 7 (khaki), bio and form 2 (olive), media, gallery, map and footer 6 (dark
+  olive), video and calendar 9 (pale), testimonials 5 (cream).
+- **Seams**: every section but the header opens with `BacklineSeam` in `vm.seamAbove`, its paper `vm.seamGround`; none where the ground above is the
+  section's own. Five contours, chosen by the ground above, each section starting the strip at its own point; .75 and .5455 scale at 768 and 390.
+- **The look**: turned, taped, white-rimmed photographs, dashed `2 1` rules drawn in svg, mustard ring stamps (each section's words its own), square ink
+  buttons (`BacklinePill2`), a pencil ring, a drawn map. The glyphs TT2020 and the served Archivo lack are drawn (`BacklineGlyph`, `BacklineStars`).
+- **The face is the wide TT2020 at every width**; `displayNarrow` is layout 1's alone.
+- **Unspaced scripts wrap at full size**: `vm.titleWordEms`, `vm.formPriceEms`, `vm.quotes[].wordEms`, `vm.footerWordEms` and `vm.footerNameEms` all count
+  `unbrokenRuns` (user call, the sweep, 2026-12-23).
+- **The bar** is `BacklineBar2` (`vm.bl2Nav`), the pinned bar's too (`PIN_AFTER_BL2`); **the footer** is the second design, *Statement*.
+- **Photography**: nine `backline2-*` files (450,242 bytes raw) beside layout 1's sixteen; `photos/` is 142 files.
+
 ### Backline · layout 2 · The header (section 1, 2026-12-22; `plans/backline/layout-2.md`)
 
 - **`BacklineHero2` / `BL2_HERO`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.backline`. Frames `208:50597` / `208:49538` / `208:57766`
@@ -1750,6 +1772,16 @@ The whole page passed with no fault and no source edit; the record and the per-s
 - **Counts**: `inline-probe` 189 slots at 1440 and 768 (4 paged, 98 off, no dead click); `focus-probe --prime` 313 controls at 1440, 768 and 390; `photo-probe` 15 slots at 1440 and 13 at 768, `--blank` and `--drop` too; `photo-aspect` at three widths; `limits.mjs` `--check` and `--seeds` 0.
 - **Layout 1 again**: 187 slots, 293 controls, 16 photo slots. Its testimonials' `--check` needs `--upright --extra-lines=testimonials.quotes.who,testimonials.quotes.role,quotes.who,quotes.role`, or the reviewer's name and role read as failing at 390.
 - **`pricing.tiers.price`'s numeral cap is Pop's 7**, the one fallback a fitted Backline layout draws; at layout 2 it binds (8 measured).
+
+### Backline · layout 2 · The sweep (2026-12-23; `plans/backline/layout-2.md`, *The sweep — the record*)
+
+The whole page published from setup card 2 at 1440, 768, 390 and 1920, and 31 mixed or reordered pages for the seams. What a later pass inherits:
+
+- **A dot painted in a box its own size is cut flat** where the box falls between pixels (a gradient on a tight span, a circle filling an svg's viewBox). Give the box room and take it back with
+  margins, or let the svg overflow. It shows at some widths and not others, so look at the 1440 editor canvas at 2×, not only the harness.
+- **A layout-2 seam is right beside anything**; a wrong strip on a mixed page is a layout-1 section's fixed-colour tear (left, user call).
+- **Fit a wrapping line by `unbrokenRuns`, and ask what decorates the line**: a mark drawn round the last word (pricing's ring) takes in the whole heading when the heading is one word.
+- **A page-relative clip on a published tab's screenshot can come back as the page's top**: scroll to the seam and clip in the viewport, then look at one picture before trusting the set.
 
 ## Midcentury (plans/midcentury/layout-1.md, 2026-12-11 to 12-14)
 

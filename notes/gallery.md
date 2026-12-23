@@ -452,6 +452,7 @@ Midcentury's composition and behaviour; what follows is where it differs.
 same `g` (`pick`, `setPick`, `src`, `setSrc`); the viewer's `view` is the block's own state. Frames `208:51126` / `208:50032` / `208:58206` (1440 × 890,
 768 × 570, 390 × 438), dark olive (Scheme 6) under a torn khaki head. It is Headliner's composition and behaviour; what follows is where it differs.
 
+- **The heading** is fitted to its longest unbroken run (`vm.titleWordEms`) in the room its label leaves. **Han, kana and Hangul wrap at full size** (`unbrokenRuns`; user call, the sweep, 2026-12-23), so a Japanese heading takes more lines and the band grows (at the cap 19: 2 / 4 / 2 lines; the 768 tiles give up the height).
 - **The stage** is this pass's: the root bleeds through the surplus (`'gallery'` in `BL2_STAGES`), under grain and `BacklineSeam`. Padded 179 / 49 / 95.61, 77 / 26 / 77,
   58 / 24 / 58; the row is the large card's 615.39 / 416, a minimum (user call). With no tear (a dark-olive neighbour) the paddings stay.
 - **Every photograph is in a white card** (10 / 8.6 / 7 px) with the video's soft shadow (30 % on the large one, 25 % on the tiles). Each tile has **an opaque khaki strip of tape** across its top

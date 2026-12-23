@@ -407,7 +407,7 @@ content's height holds here. What differs:
 - **The typewriter face is the wide one at 768 and 390 too** (heading ink at y 97.26 at 768: wide 96.80, narrow 94.80; 76.05 at 390: 76.07, 74.07), so
   `display`'s gate names the repertoire.
 - **The heading** is seeded `Repertoire.` (`COPY2.repertoire`, with the songs), lower-cased by CSS, fitted by `vm.titleWordEms`. The frames colour its full
-  stop `#2F3016`, which the eye cannot tell from the ink's `#23240F`: one run.
+  stop `#2F3016`, which the eye cannot tell from the ink's `#23240F`: one run. **Han, kana and Hangul wrap at full size** (`unbrokenRuns`; user call, the sweep, 2026-12-23), so a Japanese heading takes more lines and the band grows (at the cap 39: 2 / 3 / 4 lines).
 - **Every rule is the frames' 1 px dashed `2,1`**, an svg stroke over a transparent border or padding that keeps its pixel. A dashed pill's `rx` is **half its height less half the
   stroke**: a huge one is clamped per axis and comes out an ellipse.
 - **Chips**: `All` first and lit at rest (user call; the frame draws three with `Wedding` lit): solid ink, cream type, no border. 13 px at every width

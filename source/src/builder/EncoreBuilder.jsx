@@ -2232,8 +2232,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Its layout-2 bio, media, repertoire, gallery, pricing, calendar, map, form and testimonials heads (sections 2, 3 and 5 to 11 of plans/backline/layout-2.md) wrap in their columns and are fitted the same way, a letter TT2020 lacks counted at
   // the fallback face's width.
   if (T.name === 'Backline' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1) {
-    // The testimonials' alone lets Han, kana and Hangul wrap between any two characters, as its quote does; the others count such a run as one word.
-    vm.titleWordEms = +Math.max(0, ...(cat === 'testimonials' ? unbrokenRuns(vm.title) : vm.title.split(/\s+/)).map(bl2NameEms)).toFixed(3)
+    // Han, kana and Hangul wrap between any two characters, so they never shrink a head (user call, the sweep, 2026-12-23).
+    vm.titleWordEms = +Math.max(0, ...unbrokenRuns(vm.title).map(bl2NameEms)).toFixed(3)
+    // …and the pricing's last word whole, whose pencil ring goes when that word takes more than one line.
+    if (cat === 'pricing') vm.titleTailEms = +bl2NameEms(vm.title.match(/\S+$/)?.[0] ?? '').toFixed(3)
   }
   // Midcentury's layout-1 bio head (League Spartan Bold, upper-cased by CSS and tracked +0.005em) wraps in the card's first cell and is
   // fitted to its widest word, the header's face rule (section 2). Only the sections with an own tree: Lime's placeholder blocks read the key
@@ -3133,7 +3135,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // word in the face's ems (`FORM2_PRICE_EMS`), so the tree sets a long word smaller instead of breaking inside it.
   const priceEms2 = form2 && FORM2_PRICE_EMS[T.name]
   if (priceEms2) {
-    vm.formPriceEms = +Math.max(0, ...String(vm.formPrice ?? '').split(/\s+/).filter(Boolean).map(priceEms2)).toFixed(3)
+    // Backline's by its unbroken runs, so a Japanese price wraps between its signs at the frame's size (user call, the sweep, 2026-12-23).
+    const words = T.name === 'Backline' ? unbrokenRuns(vm.formPrice ?? '') : String(vm.formPrice ?? '').split(/\s+/).filter(Boolean)
+    vm.formPriceEms = +Math.max(0, ...words.map(priceEms2)).toFixed(3)
   }
   // A layout-2 form types the button in the frame's case (`form2`, its `COPY2.form` row, above; fieldSeed reads the same row).
   vm.formCta = cv('cta', form2 ? form2.cta : FORM_CTA) || vm.formBtn

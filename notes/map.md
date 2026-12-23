@@ -620,6 +620,7 @@ hands it Midcentury's `g`. Frames `208:12109` / `208:19486` / `208:24391`, the a
 `208:51356` / `208:50264` / `208:58381`, the dark-olive band (Scheme 6), torn in the colour of the section above. **Behaviour is Headliner's** (user call): the card rests on *Private wedding*, a row or a
 pin features its gig, the drawn map zooms, a tickets `↗` only with a link, and the foot line counts the page's own pins and radius.
 
+- **The card's heading** is fitted to its longest unbroken run (`vm.titleWordEms`). **Han, kana and Hangul wrap at full size** (`unbrokenRuns`; user call, the sweep, 2026-12-23), so a Japanese heading takes more lines and the band grows (at the cap 21: 2 lines a width). The stat tiles' values and the list's dates still shrink to fit one line.
 - **The stage** is the root (`'map'` in `BL2_STAGES`), the frame's own numbers at three widths. Seeded roots 808.0 on the canvas (986 at 1440) / 860.5 / 1292.0.
 - **The wide typewriter face** at every width: the map is off `displayNarrow`. `STAT_EMS.Backline` and `gigs[].dateEms` read `bl2NameEms`.
 - **Three rings**: `--hvRing` is cream on the root and ink on the travel card and the map card.

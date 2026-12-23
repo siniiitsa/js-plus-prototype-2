@@ -571,7 +571,7 @@ Midcentury's (above); what is Backline's own:
 - **The picker** (user call): a row of every package's name under the highlights, in their box, from two packages up: the shown one solid ink with cream type, the others dashed. Live: a
   `role="group"`, Enter, Space. The card opens on the Featured package, else the first (`vm.tierShown`).
 - **The pencil ring** (user call) stands round the heading's **last word, stop and all**, on an inline block of its own, so it follows the word onto another line and into a smaller size:
-  its overhangs are in em. Olive, 4.25 at 1440; ink, 2 at 768; none at 390. The 768 frame's ring crosses the stop; ours takes it in. It is `data-underprint`.
+  its overhangs are in em. Olive, 4.25 at 1440; ink, 2 at 768; none at 390. The 768 frame's ring crosses the stop; ours takes it in. It is `data-underprint`. **A last word that wraps takes no ring** (`vm.titleTailEms`, the word whole, against the column; the sweep, 2026-12-23): Japanese has no spaces, so its last word is the whole heading, and Han, kana and Hangul wrap at full size there (`unbrokenRuns`, user call; at the cap 31, 3 / 2 / 4 lines).
 - **`Rate card 02`**: the words are a field (`rateLabel`, `vm.rateLabel`), the number markup, the shown package's place in the list. The number goes with emptied words.
 - **The stamp** (user call) is on every package: at the card's foot right at 1440 and 768, where the plan button and the features keep clear of it, and beside the price at 390, where the price row keeps
   55 px for it and a long price wraps. Its three texts are pricing's own fields (`stampLead`, `stampTail`, `stampNote`, `vm.stamp`); all three emptied, no stamp and no room kept.

@@ -200,8 +200,8 @@ the only module that imports them.
   moment the artist edits the list (it has to be, or renaming track one would delete five
   photographs), so from then on it is theirs and survives a template switch.
 - **Imports, never fetches.** §8.6 forbids a network request in the render path.
-  `vite-plugin-singlefile` forces `assetsInlineLimit = () => true`, so all 133 files are
-  base64-inlined and the committed `index.html` still opens from `file://`. It is ~18.8 MB (18,827,848 bytes after Headliner's layout-2 pass of 2026-12-21, 822,090 on the 18,005,758 Midcentury's layout-2 pass left: six `headliner2-*` JPEGs, 525 KB raw, inlined, and the rest code; 18,005,758 bytes after Midcentury's layout-2 pass of 2026-12-18, 752,745 on the 17,253,013 Paperback's layout-2 pass left: five `midcentury2-*` JPEGs, 473 KB raw, inlined, and the rest code; 17,103,889 bytes after Midcentury's layout-1 pass of 2026-12-14, 0.72 MB on the 16,384,722 before it: fourteen `midcentury-*` JPEGs, 468 KB raw, inlined, and the rest code and the art; 16,353,802 bytes after Paperback's QA round 2 of 2026-12-04; 16,315,218 after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
+  `vite-plugin-singlefile` forces `assetsInlineLimit = () => true`, so all 142 files are
+  base64-inlined and the committed `index.html` still opens from `file://`. It is ~19.6 MB (19,598,961 bytes after Backline's layout-2 pass of 2026-12-23, 771,113 on the 18,827,848 Headliner's layout-2 pass left: nine `backline2-*` JPEGs, 450 KB raw, inlined, and the rest code; 18,827,848 bytes after Headliner's layout-2 pass of 2026-12-21, 822,090 on the 18,005,758 Midcentury's layout-2 pass left: six `headliner2-*` JPEGs, 525 KB raw, inlined, and the rest code; 18,005,758 bytes after Midcentury's layout-2 pass of 2026-12-18, 752,745 on the 17,253,013 Paperback's layout-2 pass left: five `midcentury2-*` JPEGs, 473 KB raw, inlined, and the rest code; 17,103,889 bytes after Midcentury's layout-1 pass of 2026-12-14, 0.72 MB on the 16,384,722 before it: fourteen `midcentury-*` JPEGs, 468 KB raw, inlined, and the rest code and the art; 16,353,802 bytes after Paperback's QA round 2 of 2026-12-04; 16,315,218 after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
   (The plain `npm run build` path has no such override and would emit them to `dist/assets/`
   instead; only the standalone build feeds the committed demo.)
 - **`null` is the explicit-clear sentinel.** A fresh section carries no `image` key at all, and
@@ -636,7 +636,7 @@ These are intentional limits, not oversights — see §12 for the full list. The
   is still on the page, else at the old index — *Start fresh* or not; only a category with no
   entry lands immediately before the footer, as §9.1 says. It lives only as long as the
   session, like everything else.
-- **Retro, Lime, Grunge, Editorial and Pop are designed at all four layouts, and Lattice and Backline at layout 1, Paperback, Midcentury and Headliner at layouts 1 and 2.** Retro ships six
+- **Retro, Lime, Grunge, Editorial and Pop are designed at all four layouts, and Lattice at layout 1, Paperback, Midcentury, Headliner and Backline at layouts 1 and 2.** Retro ships six
   photographic header layouts and every other template the first four, every family closed, so
   no card of any template draws Retro's checker floor under another's tokens; there is no flat
   template, and no flat header family, any more.
@@ -763,7 +763,7 @@ These are intentional limits, not oversights — see §12 for the full list. The
   card), Fraunces Regular and Light Italic beside layout 1's Light, its own bar (`HeadlinerBar2`) and the footer's second design,
   *Statement*; six `headliner2-*` photographs join layout 1's eleven. Layouts 3–4 and setup cards 3–4 render and publish in Headliner's
   tokens but are Lime's and Pop's arms until a layout pass fits them. See `notes/templates.md`.
-  **Backline is designed at layout 1 only**: the ninth template, from the same Batch 2 file (*Backline Evolved*), whose frames bind
+  **Backline is designed at layouts 1 and 2**: the ninth template, from the same Batch 2 file (*Backline Evolved*), whose frames bind
   no variables at all, so every colour is sampled from a render. Its eleven sections are `Backline*` trees of their own standing
   on `s.backline` after the shared hooks and seam. The page is a **torn-paper scrapbook**: paper and dark-olive bands, one moss
   and one mustard, every band after the first standing under a torn edge in the colour above it, one grain tile over each, and
@@ -771,7 +771,11 @@ These are intentional limits, not oversights — see §12 for the full list. The
   copy that no field holds is left undrawn (user call, 2026-11-24). Faces: **TT2020 Base**, a monospaced typewriter face under the
   SIL OFL that is not on Google Fonts, subset and inlined in `src/backline-fonts.css`; **Archivo Backline** (Archivo pinned
   condensed and bold) for the labels; Inter for body. Its hero is 914 tall at 768 and 880 at 390. It carries `schemes`, its page
-  is paper, and its caps are measured at layout 1. Layouts 2–4 and the four setup cards 2–4 render and publish in Backline's
+  is paper. **Layout 2** (setup card 2; `plans/backline/layout-2.md`, 2026-12-22 to 12-23) is twelve more trees of its own,
+  `Backline<Cat>2`, on Headliner's layout-2 field keys: khaki, olive, dark-olive, pale and cream bands, each opening under a torn edge
+  in the colour of the section that really stands above it, turned and taped white-rimmed photographs, dashed rules, mustard ring stamps, a
+  drawn map, its own bar (`BacklineBar2`) and the footer's second design, *Statement*; nine `backline2-*` photographs join layout 1's
+  sixteen. Its caps are measured at layouts 1 and 2. Layouts 3–4 and setup cards 3–4 render and publish in Backline's
   tokens but are Lime's and Pop's arms until a layout pass fits them. See `notes/templates.md`.
   **Midcentury is designed at layouts 1 and 2**: the tenth template, from the same Batch 2 file (*Layout 1 · Midcentury Clay*),
   whose frames bind variables by name but put no section in a mode, so each seat is read off the bound names and the node's fills.
@@ -830,7 +834,7 @@ These are intentional limits, not oversights — see §12 for the full list. The
   whatever was typed. The header's four identity fields (Kicker, Location, Tags, Tag chips) are
   `shared`: other sections print them, so they are listed at every header layout, marked "Not
   shown in this layout" where the header itself does not draw them. The header's `in` names all ten templates' layouts,
-  each measured over fitted cards alone since Pop's Stacked was fitted (Lattice's and Backline's cards 2–4 and Paperback's, Midcentury's and Headliner's cards 3–4 are placeholders, so their rows there are the twins').
+  each measured over fitted cards alone since Pop's Stacked was fitted (Lattice's cards 2–4 and Paperback's, Midcentury's, Headliner's and Backline's cards 3–4 are placeholders, so their rows there are the twins').
 - **Accessibility is scoped to the chrome.** Radix supplies focus management, keyboard
   navigation and ARIA there. The rendered preview is deliberately not accessible: it is a
   picture of a website, not a website. The seal badge honours `prefers-reduced-motion`.
