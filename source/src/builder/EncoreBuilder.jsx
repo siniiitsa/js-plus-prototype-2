@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, lattice2NavFit, lt2NameEms, lt2WordEms, lattice2Cross, lattice2BioCross, archivoBlEms, bl2NameEms, unbrokenRuns,
+  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, lattice2NavFit, lt2NameEms, lt2WordEms, lattice2Cross, lattice2BioCross, lattice2MediaDots, archivoBlEms, bl2NameEms, unbrokenRuns,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerSeedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -354,7 +354,7 @@ const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'p
 const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Lattice's layout 2 (plans/lattice/layout-2.md, session 0): each section adds its own as it draws its `Lattice<Cat>2`. The header joins in section 1 for its
 // bar's fit (`vm.lt2Nav`) and pads nothing here: its foot strip runs to the window's edges, so it bleeds and insets its own stage.
-const LT2_STAGES = new Set(['header', 'bio'])
+const LT2_STAGES = new Set(['header', 'bio', 'media'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -1821,7 +1821,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.tracks3 = vm.tracks.slice(0, 3)
   if (media2 && T.name === 'Headliner') vm.tracks = vm.tracks.map((t) => ({ ...t, fanPos: t.img && t.img === seedArt[1] ? HL2_FAN_POS : seedFocus(t.img) }))
   // The track the player rests on (`mediaCueOf`, data.js): the second on layout 1 of Backline, Paperback, Headliner, Lattice and
-  // Midcentury and the third on layout 2 of Paperback, Midcentury, Headliner and Backline, while the list is still the sample one. `Media` reads it while the visitor has
+  // Midcentury and the third on layout 2 of Paperback, Midcentury, Headliner, Backline and Lattice, while the list is still the sample one. `Media` reads it while the visitor has
   // chosen nothing.
   vm.mediaCue = cat === 'media' ? mediaCueOf(c, T.name, d) : 0
 
@@ -2205,9 +2205,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Its layout-2 bio head (section 2 of plans/lattice/layout-2.md) wraps in its column and is fitted at the frames' -0.042em, a letter the table lacks counted at
   // its measured width. Han, kana and Hangul wrap between any two characters, so they never shrink it (user call, 2026-12-23). The crosshair beside the label
   // stands while the label ends short of it, and so does a heading tall enough to touch it (an accent, an ideograph, or any with the label emptied).
-  if (T.name === 'Lattice' && cat === 'bio' && d === 1) {
+  // The media's head (section 3) wraps in its column and is fitted the same way, and the dot grid over its list goes where the list's own label or heading would reach it.
+  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...unbrokenRuns(vm.title).map(lt2WordEms)).toFixed(3)
-    vm.lt2Cross = lattice2BioCross({ label: vm.secEyebrow?.text, heading: vm.title })
+    if (cat === 'bio') vm.lt2Cross = lattice2BioCross({ label: vm.secEyebrow?.text, heading: vm.title })
+    else vm.lt2Dots = lattice2MediaDots({ dev: Z.dev, no: vm.secEyebrow?.no, label: vm.mediaListLabel, heading: vm.mediaListHeading })
   }
   // Paperback's layout-1 bio head wraps in the frame's 431.34 column (and one line at 768 and 390) and is
   // fitted to its widest word, in Bricolage's ems less the frames' -0.035em tracking (the header's face).

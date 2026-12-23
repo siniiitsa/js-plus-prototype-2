@@ -598,7 +598,13 @@ const SEEDS = {
   // form's two photographs are their sections' (the match table is the plan's).
   Lattice: {
     photos: LATTICE_PHOTOS, avatar: latticePortrait, photo: latticeHero, rowArt: { media: LATTICE_TRACK_ART },
-    layouts: { 1: { header: latticeBio, bio: latticeHero, form: latticePortrait } },
+    // The media (section 3): the fan's three photographs are tracks 2, 3 and 4, the seats round the resting track three (`mediaCueOf`): the hero, the portrait and
+    // the fourth, the frame's left, middle and right. Tracks 1 and 5 turn to the front as a visitor plays them, so they are the two that keep neighbours apart:
+    // with four pictures for five tracks one pair must meet, and it does round the last (the fourth on both sides).
+    layouts: { 1: {
+      header: latticeBio, bio: latticeHero, form: latticePortrait,
+      rowArt: { media: [latticeAlt, latticeHero, latticePortrait, latticeAlt, latticeBio] },
+    } },
   },
   // The header's avatar card is its own picture (43c4de), the form's layout-2 stage the hero; the
   // footer's photograph (ef42b0) is the fourth cover, read by the footer's section.

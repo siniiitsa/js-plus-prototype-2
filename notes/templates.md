@@ -804,6 +804,12 @@ The first drawn section of Lattice's own layout-2 pass; those not named below ar
 `LatticeBio2` / `LT2_BIO` on Scheme 2 (`#F2F2F2`), at the head of `Bio`; the first root padded by `LT2_STAGES`. A label with no number, `One DJ.`, three rows on 3 px rules, and the portrait with a slanted left edge at every width; at 1440 the
 header's crosshair, which goes when the copy reaches it. The darker orange `#C4542C` is `s.onScheme[5].box3`, and small type in it on this ground reads that, not `s.ac`. Everything else is in `notes/bio.md`, *Lattice layout 2*.
 
+### Lattice · layout 2 · The media (section 3, 2026-12-23; `plans/lattice/layout-2.md`)
+
+`LatticeMedia2` / `LT2_MEDIA` after `Media`'s hooks, seat `[9, 8, 8]`: one grey ground in two columns at 1440; narrow, a `#161616` head and fan (the tree's own ground, not the seat's `#111`) over a `#F2F2F2` list. The first of the pass whose
+grounds change inside it, so **the root and the list bleed through `s.surplus`**, and the first whose seat turns between widths, so **its nested colours are read off `s.onScheme[n]` and never off `s.tx`**. It is also the first numbered section: the
+`COPY2` row is what wakes `EYEBROW2_NO`'s. `latticeArt.jsx` gained `play`, `pause` and `LatticeDotGrid`. Everything else is in `notes/media.md`, *Lattice · layout 2*.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

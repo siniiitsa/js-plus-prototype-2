@@ -270,7 +270,7 @@ mutated through a single `patch()` helper.
   default state is a collision on every template: Title, Badge text, the nav brand and the seal's
   ring all hold the artist's name. So `findFieldNode` collects every minimal match and the
   field's `key` (carried in `focusF`, so the box-following layout effect and the scroll pick the
-  same node) ranks them: `title` the largest type (as the media's `listHeading`, which Midcentury's, Headliner's and Backline's layout 2 seed with their eyebrow's words, `Top tracks`), `badgeText` the match inside an svg,
+  same node) ranks them: `title` the largest type (as the media's `listHeading`, which Midcentury's, Headliner's, Backline's and Lattice's layout 2 seed with their eyebrow's words, `Top tracks`), `badgeText` the match inside an svg,
   `releaseFormat` the match that is the value alone (Backline's `LP` is also a word of the ticket's top line), as `soldLabel`,
   `kicker`, `location` (a bare `DJ` is also a word of Headliner's tagline, which stands first; JP-199) and `followCta` (Paperback's and Midcentury's layout-2 `Follow`, inside the byline's `followers`), `dateLabel` and `availLabel` the match that begins
   with the value (Paperback's and Midcentury's layout-2 `Date ↓`, whose word is inside the `Available dates` tab), any other
@@ -345,7 +345,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `EncoreSection` carries **three inert text marks** (photos carry `data-photo`, below): two `data-inline`, on the gallery's credit line and source
   label (`railLabel` and `sourceLabel`, which text cannot tell from each other or from Retro's vertical wordmark; set
   in the gallery's two layout-1 blocks, Retro's and the Lime tree's), and `data-markup`, on Backline's and Lattice's eyebrow numbers (JP-196, JP-241; Lattice's calendar and testimonials draw theirs in their own markup), the
-  numbers of the media counter (`5 / 5`: Backline's JP-198, Headliner's JP-205, Lattice's JP-242; Midcentury's, Headliner's and Backline's layout 2's `5 featured / 5 max`), Headliner's red square of initials, box and lines,
+  numbers of the media counter (`5 / 5`: Backline's JP-198, Headliner's JP-205, Lattice's JP-242; Midcentury's, Headliner's, Backline's and Lattice's layout 2's `5 featured / 5 max`), Headliner's red square of initials, box and lines,
   in the header and the footer (JP-200), the town under Lattice's map marker with its box and square (JP-249) and the artist's name over Lattice's
   gallery credit (JP-244), which are markup and can print what a field prints (the map's `05`, a gig's day;
   a track titled `5 / 5`; a tag `DJ` under the name `DJ Max`), so the click, the peer count and the focus box skip them; do not add more where text can decide.
@@ -362,7 +362,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   click through. **Copy goes first** (`targetAt`), except that a text node *wrapping* the picture is not the click's. A filled
   slot calls `editImages` as the panel's Edit does, with **Upload another** inside the dialog; an empty one opens the file
   picker, then the editor. **The crop frame is the photo's box on the canvas now** (`photoAspectOf`; the field's `aspect` is only the fallback; `notes/photography.md`). **The header background alone is not cut to that frame** (user call, 2026-11-27): Apply keeps the whole picture, and the frame sets the `object-position` every width crops it around (`keepsWhole` / `headerFocus` in `photos.js`, read by `Photo` as `s.imageFocus`; `notes/photography.md`). `photoSlots` is the universe (every image field `fieldShown` says the layout reads, each index of an
-  `images` field, each track row), `PHOTO_OFF` in `data.js` its ledger (and `PHOTO_HEAD`, `INLINE_HEAD`'s twin: the rows of a repeater the canvas draws only some pictures of, Paperback's, Midcentury's, Headliner's and Backline's layout-2 media fans, and Paperback's, Midcentury's, Headliner's and Backline's layout-2 galleries, whose canvas draws five of seven photos, read off `drawnRows`; `notes/media.md`), `photoWrite` the panel's own writes: a list index past
+  `images` field, each track row), `PHOTO_OFF` in `data.js` its ledger (and `PHOTO_HEAD`, `INLINE_HEAD`'s twin: the rows of a repeater the canvas draws only some pictures of, Paperback's, Midcentury's, Headliner's, Backline's and Lattice's layout-2 media fans, and Paperback's, Midcentury's, Headliner's and Backline's layout-2 galleries, whose canvas draws five of seven photos, read off `drawnRows`; `notes/media.md`), `photoWrite` the panel's own writes: a list index past
   the end *appends*, so the photo lands on the first free tile. Hover draws a thin box and a pointer, turned with a tilted card (`photoBox`); focusing a photo field in
   the panel boxes the picture, and a media track's art button boxes its row's. Remove, reorder and Add stay in the panel. A page is *known* to work only because
   **`scripts/photo-probe.mjs --theme T --layout N --width 1440,768 --check`** passed it (`--blank` walks the empty slots; its header lists the
@@ -620,7 +620,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Lattice is the sixth template, and the first whose layout-1 page widens no Lime block**
   (`plans/lattice/layout-1.md`, `notes/templates.md` *Lattice*; 2026-11-19 to 11-20; **only layout 1 is
   drawn** — layouts 2–4 and the four header cards are placeholders in Retro's and Lime's arms
-  in its tokens; layout 2's own pass, `plans/lattice/layout-2.md`, has laid its foundation (session 0) and drawn its header (section 1, `LatticeHero2`) and bio (section 2, `LatticeBio2`), all 2026-12-23; its other sections are the placeholder in layout 2's seats). `sectionVm` carries `lattice: T.name === 'Lattice'`, with `designed` and `limeTree`
+  in its tokens; layout 2's own pass, `plans/lattice/layout-2.md`, has laid its foundation (session 0) and drawn its header (section 1, `LatticeHero2`), bio (section 2, `LatticeBio2`) and media (section 3, `LatticeMedia2`), all 2026-12-23; its other sections are the placeholder in layout 2's seats). `sectionVm` carries `lattice: T.name === 'Lattice'`, with `designed` and `limeTree`
   widened to it (so `limeTree` named five templates, six with Paperback, seven with Headliner, eight with Backline and nine with Midcentury), but **every section has its own tree**: a
   `Lattice*` function (`LatticeHero`, `LatticeBio`, `LatticeMedia`, `LatticeGallery`,
   `LatticeRepertoire`, `LatticeMap`, `LatticePricing`, `LatticeCalendar`, `LatticeForm`,

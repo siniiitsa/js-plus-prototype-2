@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit. Next: section 3, the media.**
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next. Next: section 4, the video.**
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -57,8 +57,7 @@ Every seam is straight, with no grain and no tear; gallery to pricing, and map t
    black strip with `01 The face of the act` and `02 Manchester, UK`. No portrait, so the `avatar` slot goes. Open: the menu's look, which no frame draws.
 2. **Bio**: `Three kinds of night` (no number), `One DJ.`; three thick-ruled rows `01` to `03`; the photograph with a slanted left edge **at every width**; the header's thin crosshair, right of the label at 1440.
 3. **Media**: a fan of three rounded photographs (the outer two at 7 degrees), a square white play, a pale player card with a barcode bar (none at 390); five ruled rows,
-   `01` in orange. Open: which row rests lit, since the bar names `Slow Burn (Edit)` (Backline's answer: track 03); and the 390 frame's shorter titles (`Late Lights`, `Slow Burn`), where the
-   other passes keep the long ones at every width. QA's question about a player at rest (JP-245, [`qa-fixes.md`](./qa-fixes.md)) still waits on the BA.
+   the lit one in orange. Settled: track 03 rests lit, and the long titles stand at every width (section 3). QA's question about a player at rest (JP-245, [`qa-fixes.md`](./qa-fixes.md)) still waits on the BA.
 4. **Video**: a player with barcode progress, a bracket-cornered `Follow` (none at 390), four thumbnails with orange time tags (three at 390). Open: a video on a layout-1 page; and the
    768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does: a plain cover (recommended, the tight crop looks like the import's doing) or the frame's crop.
 5. **Repertoire**: three chips, a white search box, a full-width two-column table on 2 px rules, a seven-cell pager. Open: `--ph`.
@@ -291,39 +290,79 @@ lands. `npm run build` passes.
 - **On a card-2 page the genre tags have no box to edit them in**, because neither this bio nor the header prints them. The tags are kept and come back with a layout that does. The same is true of the last three templates' layout 2.
 - **The heading's end is 4 to 5 px short of the frame**, the stand-in display face again.
 
-## The prompt for section 3
+### Settled in section 3 — the media (2026-12-23)
+
+On `lattice-layout-2`, over `86c3a1e` (the digest's baseline). Three calls, all taken as recommended: **track 03 rests lit** (card, middle photograph and row) on the sample list, track 01 on an artist's own; **the long titles stay at
+every width**, with the 390 numeral column narrowed from 87.02 to 79.5 so `(Original Mix)` and `Manchester` hold a line each; **`#161616` is the dark ground of the whole head and fan at 768 and 390**, where the 768 frame steps to `#111111` under
+the head. Record: `notes/media.md`, *Lattice · layout 2*, and `notes/templates.md`, *Lattice · layout 2 · The media*.
+
+**Readings.** (1) A crosshair stands behind the fan at every width, and a small dot grid over the list's right; this file had neither. (2) The narrow head carries a faint teal light at the top right, sampled off the exports. (3) The card's bars are all
+ink with one orange tick as the playhead, not a two-colour fill. (4) The lit square is white at 1440 and grey (`#C6C6C6`, a literal: no scheme holds it) in a white rim narrow. (5) The rest of the nested colours are read off `s.onScheme`, since the seat turns between widths and they do not.
+
+**Measured.** Roots 804.2 / 1673.0 / 1412.3 (804.34 / 1673.24 / 1412.3). Laid beside the 1x exports by eye, the blocks, cards, rows and squares stand where the frames' do. The headings end short of the frame's (about 6 px at 1440 and 390, 10 at 768): the display face, as in the header and bio.
+
+**Fields.** `listLabel`, `listHeading` and `totalLabel` joined, and `eyebrow` and `countLabel` took design 1 beside design 0. Seeds: `MEDIA2_LATTICE` in `COPY2.media`, which also woke the number (`EYEBROW2_NO`) and the list label's (`vm.secEyebrow.no`).
+Caps: label 31, heading 23, tag over the track 30, list label 40, list heading 13, the counter's two words 18 (by hand; the probe reads 44 / 42), track title 26, its line 33, the artist's name 23
+(`limits.mjs media --themes=5 --designs=1 --upright --extra-lines=tracks.title,tracks.sub`; `--check` needs the same flags). **`tracks.title` is 26 at layouts 1, 3 and 4 too** (17 before): a first edit stores the long seeds for every layout, as on Headliner and Backline.
+
+**Photographs.** `SEEDS.Lattice.layouts[1].rowArt.media`: the fourth, the hero, the portrait, the fourth, the bio. Tracks 2, 3 and 4 are the frame's fan. With four pictures for five tracks one pair must meet, round track 05.
+
+**One fault found and fixed**: the dot grid was unmounted when long copy reached it, which moved its siblings and made `limits.mjs` read a false failure; it now hides by `visibility`, as the bio's crosshair.
+
+**Verify.** Said first: only Lattice's media at `arch=1` would move, six renders. Two-server digest: Lattice whole (147 renders on the canvas, 147 live) and the media of the other nine templates (108): **those 6 move and nothing else**. **The section numbers**: no later layout-2
+section prints one yet, so a card-2 page shows `001` alone; on a page that mixes layouts, a layout-2 media is counted, so the layout-1 sections under it read as on a pure layout-1 page (`eyebrowNo` in node). The cap, hint, reach, seed, identity-cap and ledger diff (76,155 rows, ten themes): Lattice's media rows alone.
+Nine content states at three widths (0 / 1 / 2 / 8 tracks, no photographs, labels emptied two ways, every line long or in `W`, Cyrillic, Japanese): nothing leaves its box. `reach.mjs 5` agrees with `in`; `limits.mjs` `--check` at layout 2 and `--seeds`: 0.
+`--check` at layouts 3 and 4 fails twice on the artist's name (13 and 31); the baseline fails the same two. `inline-probe` 12 slots a width, 5 ledgered; `photo-probe` 3 slots (`--check`, `--blank`, `--drop`), 2 ledgered; `focus-probe --prime` 22 controls at three widths; `photo-aspect`: all PASS.
+**The player** (`&live=1`, three widths, real clicks): the middle photograph plays track 03 and pauses it, a row plays its track and turns the fan to it, the end goes on to the next, the bars and the clock follow. On the published tab `page-check.mjs Lattice 1` starts a track and every bar and menu link lands, no errors;
+at 1920, 1440, 1200, 1000, 768 and 390 no sideways scroll, and the narrow grounds reach both window edges. `npm run build` passes.
+
+### For the user (section 3)
+
+- **The published player rests at `0:00 / 0:00` over track 03** until a visitor presses play. The canvas shows the frame's `1:38 / 4:55`. This is QA's JP-245 question, still with the BA. **A phone has no progress mark at all**, because its frame draws no barcode.
+- **The labels are 7 to 9 px at 1440**, the frame's sizes, and smaller again on the editor's canvas. The orange `Featured` is about 4 : 1 on its card, under the usual 4.5.
+- **Emptying the first label takes both numbers away**: the section then has no number, so the list's label reads `● Popular` alone.
+- **The dot grid is drawn whole**, where the frame cuts its last column, and **it disappears when a long list label or heading reaches it**. My call, by the crosshair's rule.
+- **The list's label repeats the section's number** (`001`), as you chose; the frame prints `007`.
+- **A track title may now hold 26 letters on Lattice's other layouts** (17 before). Layout 1 fits it on two lines on a phone; layouts 3 and 4, still placeholders, cut it with `…`.
+- **The artist's name is cut at 23 letters in the player card** (the page's own name is not): a phone's line holds no more beside the release.
+- **While track 05 plays, the same photograph stands on both sides of the fan**: there are four pictures for five tracks.
+- **The fan and the rows cannot be reached by keyboard**, as on the last four templates' layout 2.
+- **With fewer than five tracks, 1440 keeps the list at the foot of its column**; with six or more, the heading and the fan move down, since both columns end level. The other templates do the same.
+
+## The prompt for section 4
 
 ```text
-Lattice layout 2, section 3: the media.
+Lattice layout 2, section 4: the video.
 
-Read CLAUDE.md, then plans/lattice/layout-2.md (Decisions 5 and 6, the copy map's media row, The sections item 3,
-Per-session procedure, Settled in session 0, section 1 and section 2). Then plans/headliner/layout-2.md and
-plans/backline/layout-2.md, "Settled in section 3" and its "For the user"; plans/CONVENTIONS.md groups A, B, F, G,
-I, K, L; notes/media.md; and Lattice, Headliner layout 2 and Backline layout 2 in notes/templates.md.
+Read CLAUDE.md, then plans/lattice/layout-2.md (Decisions 2 and 6, the copy map's video row, The sections item 4,
+Per-session procedure, Settled in session 0 (the video's sizes, photographs and seat) and Settled in sections 1 to 3).
+Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 4" and its "For the user";
+plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/video.md; and Lattice, Headliner layout 2 and Backline layout 2
+in notes/templates.md.
 
-Branch lattice-layout-2. Session 0 and sections 1 and 2 are its first commit, the digest's baseline.
+Branch lattice-layout-2. The digest's baseline is section 3's commit, the branch's second.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4442 (1440); 208:9520 head, 208:9526 fan, 208:9566 list (768);
-208:13446 head, 208:13452 fan, 208:13491 list (390). Check that the Figma MCP answers first; if it does not, stop
-and tell me.
+Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4577 (1440), 208:9649 (768), 208:13574 (390). Check that the Figma
+MCP answers first; if it does not, stop and tell me.
 
-Ask me the open calls first, with the numbers in hand: which track rests lit (the bar names Slow Burn (Edit);
-Backline's answer was track 03), the 390 frame's shorter titles (the other passes keep the long ones), and any the
-nodes raise. JP-245, what a player at rest shows, still waits on the BA.
+Ask me the open calls first, with the numbers in hand: a video on a layout-1 page, which folds onto this design and
+will move; the 768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does (a plain cover is
+recommended); and any the nodes raise.
 
-Then draw LatticeMedia2 from an LT2_MEDIA table, after the section's hooks and seam, on s.v1 && s.lattice:
-1. The COPY2.media row; widen eyebrow, countLabel, listLabel, listHeading and totalLabel; measure every cap, the
-   track title, its line and the artist's name included. The label is numbered by the page (EYEBROW2_NO), and the
-   second label takes the media's own number.
-2. Join 'media' to LT2_STAGES.
-3. The fan of three rounded photographs (the outer two at 7 degrees), the square white play, the pale player card
-   with its barcode bar (none at 390), and the five ruled rows. Seats 9 at 1440 and 8 narrow, with the narrow
-   list's pale ground s.onScheme[2]. The heights are minimums. Do not move the audio's imperative src.
-4. The ledger rows: Lattice.1.media.* in INLINE_OFF, INLINE_PART and PHOTO_HEAD, as Headliner's.
-Verify with the plan's Per-session procedure, the player on the published tab included. Only Lattice's media at
-arch 1 may move in the digest, and any later section whose number counts the media: say which first.
+Then draw LatticeVideo2 from an LT2_VIDEO table, after the section's hooks and seam, on s.v1 && s.lattice:
+1. VIDEO2_LATTICE and its COPY2.video row; widen avatar, listHeading and followCta; measure every cap, the row's
+   title and lines and the artist's name included.
+2. Join 'video' to LT2_STAGES. The seat stays 8 (#111111) at every width.
+3. The player with barcode progress, the bracket-cornered Follow (none at 390), and the thumbnails with orange time
+   tags (four, three at 390). The video byline's tick is dark on black and its 390 line runs past the margin: frame
+   faults, not to copy. The heights are minimums. Do not change how the YouTube embed is mounted.
+4. The photographs: the stage, the avatar and the rows' art in SEEDS.Lattice.layouts[1], from layout 1's four files,
+   with any crop by slot and width, never a FOCUS row.
+5. The ledger rows: Lattice.1.video.*, as Headliner's.
+Verify with the plan's Per-session procedure, a playable video on the published tab included. Only Lattice's video
+at arch 1, and at the archs that fold onto it, may move in the digest: say which first.
 
-Record it in notes/media.md, notes/templates.md and the plan ("Settled in section 3", "For the user"), and set the
+Record it in notes/video.md, notes/templates.md and the plan ("Settled in section 4", "For the user"), and set the
 Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for
-section 4, the video, and stop.
+section 5, the repertoire, and stop.
 ```

@@ -31,7 +31,7 @@
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
-import { LatticeGlyph } from './latticeArt.jsx'
+import { LatticeDotGrid, LatticeGlyph } from './latticeArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, BacklineNameStamp, BacklineSeam, BacklineGlyph, BacklineStars, BacklinePencilRing, backlineNotch } from './backlineArt.jsx'
@@ -13066,6 +13066,245 @@ function BacklineMedia2({ s, m }) {
   )
 }
 
+// Lattice · layout 2 (plans/lattice/layout-2.md, section 3; 208:4442, 804 tall; 208:9520 / 9526 / 9566, 1673 together; 208:13446 / 13452 / 13491, 1412): the
+// numbered label and the heading over a fan of three rounded photographs, the outer two at 7 degrees, a pale player card, and the five ruled rows. An own tree
+// after the section's hooks, on `Media`'s seam (HeadlinerMedia2's arrangement). At 1440 the section is one grey ground in two columns; narrow, the head and the fan stand on
+// the frames' #161616 (user call, 2026-12-23: throughout, where the 768 head's strip is a shade off the fan's) and the list on a pale ground of its own.
+// The nested colours are the same three grounds' at every width while the seat turns (9 at 1440, 8 narrow), so they are read off their schemes, never off `s.tx`.
+// The label's number is the page's (`vm.secEyebrow`), and the list's label prints the same one (the frame types 007 there); with the first label emptied the
+// section takes no number, so the second prints none. A visitor's playing track shows two bars in the play squares. The canvas clock is the frame's (`vm.nowPlaying`);
+// live it is the audio's. The 390 card has no barcode, as its frame.
+//
+// Every height is a minimum. The stage: `vm.pad` carries the surplus (LT2_STAGES) and the root bleeds back through it, so the narrow grounds reach a wider window's edges.
+// Fields it reads: `eyebrow`, `heading`, `chipLabel`, `tracks`, `listLabel`, `listHeading`, `countLabel`, `totalLabel`.
+const LT2_MEDIA = {
+  desktop: {
+    fw: 1440, top: 72, foot: 72, padX: 49, colGap: 24, colW: 659,
+    head: { gap: 10, after: 28, h2: 52, measure: 518 },
+    block: { w: 648.04, pad: [26.09, 26.16, 26.32], gap: 11.72, cross: [26, 40.6, 86.91, 71.72, 28.69] },
+    fan: { h: 367.05, mid: { w: 203.19, dy: 0 }, side: { w: 181.42, dx: 144.29, dy: 18.9 }, r: 16, sq: 51.98, play: 17 },
+    bar: { pad: 13.83, r: 12, gap: 11.64, inGap: 5.06, wordW: 177.27, chip: [8, 10.13 / 8], title: [17, 1], by: [9, 10.13 / 9], clock: 9, clockW: 72.57, code: 7.59, dash: [1.7, 2.5], tick: [1.69, 12.66] },
+    list: { pad: [27.28, 27.28, 27.28], gap: 11.19, labelGap: 7.43, label: 7, labelH: 9.32, inLabel: 6.21, dash: 18.77, h3: [25, 25.26 / 25], count: 8, headGap: 10,
+      rowGap: 4.33, rowH: 98.88, inGap: 14.87, num: [80.84, 31, 1], title: [13, 14 / 13], tsGap: 4.33, sub: [8, 9.38 / 8], time: 9, sq: 29.59, play: 10,
+      dots: { x: 263.38, y: 37.9, cols: 11, rows: 4, dx: 6.4, dy: 6.33, d: 2.12 } },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 32, padX: 26, glow: [690, 57, 340],
+    head: { gap: 10, h2: 37, measure: 716 },
+    block: { pad: [77, 26, 77.67], gap: 13.14, cross: [30.81, 55.36, 103, 85, 34] },
+    fan: { h: 409, mid: { w: 324.45, dy: 0.46 }, side: { w: 289.69, dx: 230.41, dy: 30.18 }, r: 26.95, sq: 83, play: 26.94 },
+    bar: { pad: 16.5, r: 14, gap: 13.8, inGap: 6, wordW: 209.64, chip: [10, 1.2], title: [20, 1], by: [10, 1.234], clock: 11, code: 8.59, dash: [2, 3], tick: [2, 14.59] },
+    list: { pad: [70.67, 23.86, 70.67], gap: 14.23, labelGap: 9.45, label: 9, labelH: 12.23, inLabel: 7.89, dash: 23.86, h3: [32, 1], count: 10, headGap: 12.67,
+      rowGap: 5.51, rowH: 125.74, inGap: 18.91, num: [102.79, 40, 39.47 / 40], title: [16, 1.09], tsGap: 5.51, sub: [10, 1.193], time: 12, sq: 37.63, play: 12,
+      dots: { x: 657.96, y: 53.96, cols: 11, rows: 4, dx: 8.08, dy: 7.77, d: 2.68 } },
+  },
+  mobile: {
+    fw: 390, top: 44, foot: 23.09, padX: 24, glow: [336, 57, 172],
+    head: { gap: 6, h2: 26, measure: 258 },
+    block: { pad: [58, 24, 57.8], gap: 11.19, cross: [15.59, 53.27, 84, 69, 28] },
+    fan: { h: 369, mid: { w: 235.2, dy: 0.9 }, side: { w: 210, dx: 166, dy: 18.2 }, r: 16, sq: 50.4, play: 16 },
+    bar: { pad: 13.6, r: 12, gap: 11.19, inGap: 6, chip: [10, 1.2], title: [17, 1], by: [10, 1.2], clock: 10 },
+    // the numeral's column is 7.5 narrower than the frame's 87.02 (user call, 2026-12-23), so `(Original Mix)` and `Manchester` keep a line each
+    list: { pad: [55.47, 22.95, 54.72], gap: 12.05, labelGap: 8.03, label: 9, labelH: 11.94, inLabel: 6.69, dash: 20.08, h3: [27, 1], count: 10, headGap: 10.71,
+      rowGap: 5.74, rowH: 101.37, inGap: 16.07, num: [79.5, 34, 1], title: [19, 21 / 19], tsGap: 5.74, sub: [10, 1.2], time: 10, sq: 32.51, play: 10,
+      dots: { x: 192.2, y: 41.1, cols: 9, rows: 3, dx: 8.51, dy: 8.35, d: 2.85 } },
+  },
+}
+// The narrow head's teal light (208:9520 · 208:13446), sampled off the exports: the scheme's teal at 11 %, falling away over `glow`'s [x, y, half-width].
+const LT2_GLOW = [[0, 0.113], [16, 0.113], [37, 0.08], [58, 0.048], [79, 0.016], [100, 0]]
+
+function LatticeMedia2({ s, m }) {
+  const { at, count, playing, now, track, audio, onPick } = m
+  const dev = hl2Dev(s)
+  const P = LT2_MEDIA[dev]
+  const H = P.head
+  const K = P.block
+  const F = P.fan
+  const B = P.bar
+  const L = P.list
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const desk = dev === 'desktop'
+  const ink = O[2].tx          // #111111
+  const pale = O[2].bg         // #F2F2F2: the card, the narrow list's ground, the crosshair
+  const white = O[2].box1      // #FAFAFA
+  const coal = O[3].box3       // #161616: the narrow ground and the rows' rules
+  const orange = O[5].box3     // #C4542C
+  const grey = O[1].box3       // #C4C4C4
+  const ground = desk ? s.bg : coal
+  const ems = s.titleWordEms
+  const no = s.secEyebrow?.no
+  const cur = s.live ? { cursor: 'pointer' } : null
+  // a track with no audio has nothing to pause: the seam's `playing` outlives the track before it when that one is cut off mid-play
+  const on = s.live && playing && !!track?.src
+  const wide = (size, lh, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', ...extra })
+  const mono = (size, lh, extra) => lt2Mono(s, u(size), { lineHeight: lh, ...extra })
+  const line = { maxWidth: '100%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }
+  const square = (d, size, style, pause) => (
+    <span style={{ ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(d), height: u(d), borderRadius: 2, fontSize: u(size), color: ink, ...style }}>
+      <LatticeGlyph name={pause ? 'pause' : 'play'} />
+    </span>
+  )
+  // the frames' `●` and the space after it
+  const dot = <span aria-hidden style={{ flex: 'none', width: '1.3em', letterSpacing: 0 }}><LatticeGlyph name="dot" style={{ marginLeft: '0.05em', verticalAlign: '0.118em' }} /></span>
+
+  // The head: the label, its number and dashes markup, over the heading, fitted to its widest word. The measure at 1440 and 390 is where the frames' two lines break.
+  const eyebrow = !!s.secEyebrow && (
+    <div style={mono(11, 1.1, { display: 'flex', opacity: 0.85 })}>
+      <span data-markup="" style={{ flex: 'none', whiteSpace: 'pre' }}>{`[ ${no} ] —— `}</span><span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.secEyebrow.text}</span>
+    </div>
+  )
+  const h2 = !!s.title && (
+    <h2 style={wide(H.h2, 1, { maxWidth: u(H.measure), overflowWrap: 'anywhere', fontSize: ems ? `min(${u(H.h2)}, calc(${u(H.measure)} / ${ems}))` : u(H.h2) })}>{s.title}</h2>
+  )
+  const head = (eyebrow || h2) && <div style={{ ...col(u(H.gap), { alignItems: 'stretch' }), position: 'relative', color: desk ? ink : pale }}>{eyebrow}{h2}</div>
+
+  // The fan, painted left, right, middle.
+  const n = count
+  const seats = n >= 3 ? [-1, 1, 0] : n === 2 ? [1, 0] : n === 1 ? [0] : []
+  const card = (k) => {
+    const i = (at + k + n) % n
+    const t = s.tracks[i]
+    const C = k === 0 ? F.mid : F.side
+    return (
+      <div key={k} onClick={onPick(i)} style={{
+        position: 'absolute', left: `calc(50% + ${u(k * F.side.dx - C.w / 2)})`, top: `calc(50% + ${u(C.dy - C.w / 2)})`, width: u(C.w), height: u(C.w),
+        overflow: 'hidden', borderRadius: u(F.r), background: grey, transform: k ? `rotate(${7 * k}deg)` : undefined, ...cur,
+      }}>
+        <Photo s={s} slot={`tracks:${t.row}`} initialsSize={k ? 40 : 48} src={t.img} ink={ink}
+          // the middle card's initials stand over the play square, which would cut them; the box stays the card's, which the crop frame reads
+          style={t.img ? undefined : { background: 'transparent', boxSizing: 'border-box', ...(k ? null : { paddingBottom: `calc(50% + ${u(F.sq / 2)})` }) }} />
+        {k === 0 && <span style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }}>{square(F.sq, F.play, { background: white }, on)}</span>}
+      </div>
+    )
+  }
+
+  // The card names the player's track (`now.track`, `at`'s) and its byline. Beside the barcode the words take what they need up to 46 % of it, then an ellipsis.
+  const words = (
+    <div style={col(u(B.inGap), { alignItems: 'stretch', justifyContent: 'center', minWidth: B.wordW ? u(B.wordW) : 0 })}>
+      {/* nothing is featured on an empty list: the chip keeps its seat, hidden, so the card holds its height */}
+      {!!s.mediaChip && (
+        <span aria-hidden={n ? undefined : true} style={mono(B.chip[0], B.chip[1], { display: 'flex', color: orange, visibility: n ? undefined : 'hidden' })}>
+          {dot}<span style={{ ...line, minWidth: 0 }}>{s.mediaChip}</span>
+        </span>
+      )}
+      <span style={wide(B.title[0], B.title[1], line)}>{now.track}</span>
+      <span style={mono(B.by[0], B.by[1], { opacity: 0.75, ...line })}>{track?.byline ?? now.by}</span>
+    </div>
+  )
+  // the barcode is the progress line: ink bars its whole length, the orange tick where the track stands
+  const code = B.code && (
+    <span aria-hidden style={{ display: 'block', position: 'relative', height: u(B.tick[1]) }}>
+      <svg style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', opacity: 0.95 }}>
+        <line x1="0" y1="50%" x2="100%" y2="50%" stroke={ink} style={{ strokeWidth: u(B.code), strokeDasharray: `${u(B.dash[0])} ${u(B.dash[1])}` }} />
+      </svg>
+      <span style={{ position: 'absolute', left: `calc(${n ? now.pct : 0}% - ${u(((n ? now.pct : 0) / 100) * B.tick[0])})`, top: 0, width: u(B.tick[0]), height: '100%', background: O[1].activeBg }} />
+    </span>
+  )
+  const bar = (
+    <div style={{ boxSizing: 'border-box', border: `1px solid ${grey}`, borderRadius: u(B.r), padding: `calc(${u(B.pad)} - 1px)`, background: pale, color: ink }}>
+      <div style={{ display: 'grid', alignItems: 'center', columnGap: u(B.gap), gridTemplateColumns: code ? 'fit-content(46%) minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto' }}>
+        {words}{code}<span style={mono(B.clock, 1.2, { minWidth: B.clockW ? u(B.clockW) : undefined, whiteSpace: 'nowrap' })}>{`${mss(now.at)} / ${mss(now.of)}`}</span>
+      </div>
+    </div>
+  )
+  const X = K.cross
+  const block = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', ...(K.w ? { width: u(K.w), maxWidth: '100%' } : null), padding: `${u(K.pad[0])} ${u(K.pad[1])} ${u(K.pad[2])}` }}>
+      {/* the crosshair behind the fan (208:4454 · 208:9528 · 208:13454): two hairlines, a T on its side */}
+      <div aria-hidden style={{ position: 'absolute', left: u(X[0]), top: u(X[1]), width: u(X[2]), height: u(X[3]), opacity: 0.7, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: pale }} />
+        <div style={{ position: 'absolute', right: 0, top: `calc(50% - ${u(X[4] / 2)})`, width: 1, height: u(X[4]), background: pale }} />
+      </div>
+      <div style={col(u(K.gap), { alignItems: 'stretch', position: 'relative' })}>
+        <div style={{ position: 'relative', minHeight: u(F.h) }}>{seats.map(card)}</div>
+        {bar}
+      </div>
+    </div>
+  )
+
+  // The list: its head over the ruled rows. The counter's numbers are the tracks drawn, `data-markup`, each word a field beside them; a longer counter breaks
+  // between its two pairs, right-aligned, before the heading wraps.
+  const D = L.dots
+  const listHead = (
+    <div style={col(u(L.labelGap), { alignItems: 'stretch' })}>
+      {!!s.mediaListLabel && (
+        <div style={mono(L.label, 1.2, { ...row(u(L.inLabel), { alignItems: 'flex-start' }), minHeight: u(L.labelH) })}>
+          {!!no && <span data-markup="" style={{ flex: 'none', whiteSpace: 'pre' }}>{`[ ${no} ]`}</span>}
+          <span aria-hidden style={{ flex: 'none', width: u(L.dash), height: 1, marginTop: 'calc(0.6em - 0.5px)', background: ink, opacity: 0.7 }} />
+          <span style={{ display: 'flex', minWidth: 0 }}>{dot}<span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.mediaListLabel}</span></span>
+        </div>
+      )}
+      <div style={row(u(L.headGap), { alignItems: 'flex-end', justifyContent: 'space-between' })}>
+        {!!s.mediaListHeading && <h3 style={wide(L.h3[0], L.h3[1], { flex: '0 1 auto', minWidth: 0, overflowWrap: 'anywhere' })}>{s.mediaListHeading}</h3>}
+        {n > 0 && (!!s.mediaCountWord || !!s.mediaTotalWord) && (
+          <span style={mono(L.count, 1.2, { flex: '1 1 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', columnGap: '0.65em', rowGap: '0.35em', opacity: 0.8 })}>
+            <span style={{ whiteSpace: 'nowrap' }}><span data-markup="">{n}</span>{s.mediaCountWord && ` ${s.mediaCountWord}`}</span>
+            <span style={{ whiteSpace: 'nowrap' }}><span data-markup="">{`/ ${n}`}</span>{s.mediaTotalWord && ` ${s.mediaTotalWord}`}</span>
+          </span>
+        )}
+      </div>
+    </div>
+  )
+  const rows = (
+    <div style={col(u(L.rowGap), { alignItems: 'stretch' })}>
+      {s.tracks.map((t, i) => {
+        const lit = i === at
+        const dur = t.dur && t.dur !== t.rel ? t.dur : ''
+        return (
+          <div key={i} onClick={onPick(i)} style={{ ...row(u(L.inGap)), boxSizing: 'border-box', minHeight: u(L.rowH), padding: `${u(8)} 0`, borderBottom: `1px solid ${coal}`, ...cur }}>
+            <span style={wide(L.num[1], L.num[2], { flex: 'none', width: u(L.num[0]), color: lit ? orange : undefined, opacity: lit ? 1 : 0.35 })}>{t.n}</span>
+            <span style={col(u(L.tsGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+              <span style={wide(L.title[0], L.title[1], { overflowWrap: 'anywhere' })}>{t.name}</span>
+              {!!t.rel && <span style={mono(L.sub[0], L.sub[1], { opacity: 0.75, overflowWrap: 'anywhere' })}>{t.rel}</span>}
+            </span>
+            {!!dur && <span style={mono(L.time, 1.2, { flex: 'none', whiteSpace: 'nowrap' })}>{dur}</span>}
+            {/* the lit square is white at 1440 and grey in a white rim narrow, as the frames */}
+            {square(L.sq, L.play, lit ? (desk ? { background: white } : { background: '#C6C6C6', border: `1px solid ${white}` }) : { border: `1px solid ${ink}`, opacity: 0.85 }, lit && on)}
+          </div>
+        )
+      })}
+    </div>
+  )
+  const list = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', color: ink, ...col(u(L.gap), { alignItems: 'stretch' }), padding: `${u(L.pad[0])} ${u(L.pad[1])} ${u(L.pad[2])}` }}>
+      <LatticeDotGrid cols={D.cols} rows={D.rows} dx={D.dx} dy={D.dy} d={D.d} fill={ink} style={{
+        position: 'absolute', left: u(D.x - D.d / 2), top: u(D.y - D.d / 2), width: u((D.cols - 1) * D.dx + D.d), height: 'auto', opacity: 0.7, pointerEvents: 'none',
+        visibility: s.lt2Dots ? undefined : 'hidden',
+      }} />
+      {listHead}
+      {rows}
+    </div>
+  )
+  const bleed = { margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}` }
+  const G = P.glow
+
+  return (
+    // the narrow fan's side cards run past the page's edges, as the frames'
+    <div style={{ position: 'relative', containerType: 'inline-size', background: ground, color: ink, overflowX: s.narrow ? 'clip' : undefined, ...bleed }}>
+      {desk ? (
+        <div style={{ ...row(u(P.colGap), { alignItems: 'flex-end' }), padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+          <div style={{ ...col(u(H.after), { alignItems: 'stretch' }), width: u(P.colW), flex: 'none' }}>{head}{block}</div>
+          <div style={{ width: u(P.colW), flex: 'none' }}>{list}</div>
+        </div>
+      ) : (
+        <div style={col('0px', { alignItems: 'stretch' })}>
+          <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+            <div aria-hidden style={{
+              position: 'absolute', left: u(G[0] - G[2]), top: 0, width: u(2 * G[2]), height: u(2 * G[1]), pointerEvents: 'none',
+              backgroundImage: `radial-gradient(closest-side, ${LT2_GLOW.map(([p, a]) => `rgba(92, 147, 159, ${a}) ${p}%`).join(', ')})`,
+            }} />
+            {head}
+          </div>
+          {block}
+          <div style={{ background: pale, ...bleed }}>{list}</div>
+        </div>
+      )}
+      {audio}
+    </div>
+  )
+}
+
 function Media({ s }) {
   // Hooks before the layout branch — the older three-card design plays too.
   // `playing` mirrors the element's own play/pause events rather than being
@@ -13193,6 +13432,10 @@ function Media({ s }) {
   // Backline layout 2 (208:50751 · 208:49668 · 208:57862): the same seam once more (plans/backline/layout-2.md, section 3).
   if (s.v1 && s.backline) {
     return <BacklineMedia2 s={s} m={{ at, count, playing, now, track, audio, onPick }} />
+  }
+  // Lattice layout 2 (208:4442 · 208:9526 · 208:13452): the same seam (plans/lattice/layout-2.md, section 3).
+  if (s.v1 && s.lattice) {
+    return <LatticeMedia2 s={s} m={{ at, count, playing, now, track, audio, onPick }} />
   }
   if (s.v0 && s.headliner) {
     return <HeadlinerMedia s={s} m={{ at, count, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />
