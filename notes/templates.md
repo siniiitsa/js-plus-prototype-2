@@ -830,6 +830,11 @@ again. `latticeArt.jsx` gained `close`. No new photograph and no crop. Everythin
 `LatticePricing2` / `LT2_PRICING` on Scheme 5's orange, one ground with the gallery above it: the numbered label, the heading, the quote, the stars and the outlined highlights beside one near-black card turned a degree, with an orange tag on its corner.
 The names' row, the drawn signs (`LatticeStars`, `reload`, `bolt`, `long`) and the 1440 crosshair's rule are in `notes/pricing.md`, *Lattice · layout 2*. The bracket button is section 4's. No photograph.
 
+### Lattice · layout 2 · The calendar (section 8, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticeCalendar2` / `LT2_CALENDAR` on Scheme 3's near-black, straight between two orange bands (pricing and the map): `Book Kai®` and the tabs over a half-strength rule, the heading, and the dates as rounded strips, the picked one orange. The phone's arrow, the one
+height and the caps are in `notes/calendar.md`, *Lattice · layout 2*. `latticeArt.jsx` gained `thin`. No photograph and no section number.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

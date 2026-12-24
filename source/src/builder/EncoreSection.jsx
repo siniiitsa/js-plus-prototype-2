@@ -33830,6 +33830,170 @@ function BacklineCalendar2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the calendar (plans/lattice/layout-2.md, section 8; frames 208:4930 in the wrapper 208:4927 · 208:9996 · 208:13875). Near-black #262626 (Scheme 3),
+// straight against its neighbours: `Book <first name>®` and the tabs over a half-strength rule, a wide heading with the two labels at its right, and the dates, each a
+// rounded strip: the picked one orange with near-black type, the others darker than the ground with a grey edge. Each: the date in a column of a set width, the weekday
+// over the kind, `From` small over the amount, an outlined square with a thin arrow. 390 draws one tab, no labels, the short weekday, no `From` and no square.
+//
+// User calls, 2026-12-24: **the last four templates' behaviour** (`HeadlinerCalendar2`): the tabs are links, a click on an open strip picks it and the orange follows, a second
+// unpicks, the arrow is the Book link (`calBookTo`), named by `slotCta`; **at 390 the strip a visitor has tapped gains the square** (`g.picked`: their own pick, never the
+// resting cue); **a booked or past strip's words at .52**, the small labels too, not .52 of their own .8; the heading may take one line more than the frame's, so
+// **heights are minimums**: 861 / 837 / 699 are the content's own sums, and fewer dates make a shorter block.
+//
+// The stage is `vm.pad`'s (LT2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, rules and edges 1 px. The frames' picked strip has
+// no edge and so is 1.8 to 2 px shorter than the others; all are one height here, or a pick would move the list (at 1440 the list is stated for four full ones, 768 and 390 take
+// the mean). `hw` is the heading's box: the frame's at 1440 and 390, but 506 at 768 for its 520.8, where the stand-in face is narrow enough to set the sample on two lines and
+// not the frame's three. `labels[2]` is the room under the labels, which at 1440 stand beside the heading's last line and not on its foot. The tabs read 13 and 12 on the nodes
+// with boxes cut for one size, 12.6.
+// `tap` is what the 390 square brings: closer gaps and a closer edge, so the weekday keeps its place and the price alone moves. There an amount is fitted by its widest word
+// (`sl.amountEms`) to the room a tapped strip leaves it, so a tap changes no size; `midMin: null` is the kind's longest word, whole (`Anniversary`), for which the date's
+// column gives up its spare width before anything else does.
+// Fields it reads: `eyebrow` (`vm.calKicker`), `tabDates` / `tabPackages` / `tabEnquire`, `heading`, `dateLabel`, `availLabel`, `slots`, `slotCta` (a name, not printed).
+const LT2_CALENDAR = {
+  desktop: {
+    fw: 1440, top: 86.4, foot: 86.4, padX: 44.1, gap: 19.8, rule: 0.9,
+    kick: [19, 1], tab: [12.6, 1.214], tabGap: 19.8, h2: [39, 1], hw: 590.5, labels: [12, 1.17, 13.9], labelGap: 28.8, list: 5.4,
+    strip: { minH: 128.7, padX: 19.8, r: 14, gap: 25.2, mark: [47, 1, '-0.011em'], markW: 225, midMin: 160, day: [18, 1], dayGap: 5.4, kind: [12, 1.2],
+      lead: [10, 1.17], priceGap: 5.4, amount: [21, 0.986], sq: 45, thin: 14 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, gap: 18.9, rule: 1,
+    kick: [20, 1], tab: [12, 1.198], tabGap: 18.9, h2: [37, 1.0054], hw: 506, labels: [11, 1.182, 0], labelGap: 16, list: 6,
+    strip: { minH: 118.93, padX: 18.9, r: 14, gap: 24.1, mark: [33, 1.012, '-0.009em'], markW: 215, midMin: 132, day: [14, 1], dayGap: 6, kind: [11, 1.222],
+      lead: [10, 1.2], priceGap: 6, amount: [20, 1], sq: 43, thin: 14 },
+  },
+  mobile: {
+    fw: 390, top: 53.99, foot: 51.28, padX: 22.34, gap: 14.34, rule: 0.93,
+    kick: [18, 1.0556], tab: [10, 1.2], tabGap: 14.34, h2: [28, 1], hw: 345.3, labels: null, labelGap: 0, list: 5.59,
+    strip: { minH: 107.515, padX: 14.34, r: 10, gap: 18.25, mark: [25, 1, '-0.009em'], markW: 126.54, midMin: null, day: [11, 1], dayGap: 5.59, kind: [10, 1.2],
+      lead: null, priceGap: 0, amount: [19, 1], amountFit: 79, sq: 35, thin: 13, tap: { edge: 8, price: 5, sq: 8 } },
+  },
+}
+function LatticeCalendar2({ s, g }) {
+  const { cur, setSel, blocked, picked } = g
+  const dev = hl2Dev(s)
+  const P = LT2_CALENDAR[dev]
+  const R = P.strip
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const mob = dev === 'mobile'
+  const pale = s.tx                   // #F2F2F2
+  const orange = s.onScheme[5].bg     // #ED6D40
+  const ink = s.onScheme[5].tx        // #111111
+  const wide = ([size, lh, ls], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: ls ?? LT2_TRACK, textTransform: 'uppercase', ...extra,
+  })
+  const mono = ([size, lh], extra) => lt2Mono(s, u(size), { lineHeight: lh, ...extra })
+
+  // The head row: the line over the heading and the tabs, apart, the tabs wrapping under the line when they do not fit. The dot marks this section's own tab.
+  const tabs = mob ? s.calTabs.filter((t) => t.to === 'calendar') : s.calTabs
+  const headRow = (!!s.calKicker || tabs.length > 0) && (
+    <div style={row(u(P.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(P.gap / 2), minHeight: u(P.kick[0] * P.kick[1]) })}>
+      {!!s.calKicker && <p style={wide(P.kick, { minWidth: 0, overflowWrap: 'anywhere' })}>{s.calKicker}</p>}
+      {tabs.length > 0 && (
+        <div style={row(u(P.tabGap), { marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end', rowGap: u(P.tabGap / 2), minWidth: 0 })}>
+          {tabs.map((t) => {
+            const href = navHref(s, t.to)
+            const Tag = href ? 'a' : 'span'
+            return (
+              <Tag key={t.to} href={href} className={href ? 'hv-focus' : undefined} style={{
+                ...row('0px'), minWidth: 0, ...mono(P.tab), color: pale, textDecoration: 'none', cursor: href ? 'pointer' : undefined,
+              }}>
+                {t.to === 'calendar' && (
+                  <span aria-hidden style={{ flex: 'none', display: 'flex', boxSizing: 'border-box', width: '1.4em', paddingLeft: '0.09em' }}><LatticeGlyph name="dot" /></span>
+                )}
+                <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{t.label}</span>
+              </Tag>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+
+  // The heading row: the heading, fitted to its widest unbroken run (`vm.titleWordEms`), and the two labels hugging the right edge (not at 390). They keep to the
+  // room beside the heading's box; each `↓` is held to its word by a no-break space.
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={wide(P.h2, {
+      flex: '0 1 auto', minWidth: 0, maxWidth: u(P.hw), overflowWrap: 'anywhere', fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    })}>{s.title}</h2>
+  ) : null
+  const labels = !!P.labels && (!!s.calDateLabel || !!s.calAvailLabel) && (
+    <div style={mono(P.labels, {
+      flex: 'none', marginLeft: 'auto', marginBottom: h2 ? u(P.labels[2]) : undefined, maxWidth: `calc(100% - ${u(P.hw)} - ${u(P.labelGap)})`, opacity: 0.8, textAlign: 'right', overflowWrap: 'anywhere',
+    })}>
+      {!!s.calDateLabel && <span>{`${s.calDateLabel}\u00a0↓`}</span>}
+      {!!s.calDateLabel && !!s.calAvailLabel && <span aria-hidden>{' · '}</span>}
+      {!!s.calAvailLabel && <span>{`${s.calAvailLabel}\u00a0↓`}</span>}
+    </div>
+  )
+
+  // The strips. The keyboard picks through a strip's date, weekday and price, one pressable element beside the arrow (never round it: a link inside a button). The
+  // ring is pale on the dark strips and near-black on the orange one, whose arrow reads the same property.
+  const strip = (lit, right = R.padX) => ({
+    boxSizing: 'border-box', minHeight: u(R.minH), padding: `${u(R.padX / 2)} ${u(right)} ${u(R.padX / 2)} ${u(R.padX)}`, borderRadius: u(R.r),
+    ...(lit ? { background: orange, border: `1px solid ${orange}`, color: ink, ...(s.live && { '--hvRing': ink }) }
+      : { background: s.box3, border: `1px solid ${LT2_CARD_EDGE}` }),
+  })
+  const slotRow = (sl, i) => {
+    const shut = blocked(sl)
+    const lit = !!cur && sl.iso === cur
+    const pickable = s.live && !!sl.iso && !shut
+    const toggle = () => setSel((v) => (v === sl.iso ? '' : sl.iso))
+    const pick = pickable ? (e) => (e.target.closest?.('a') ? setSel(sl.iso) : toggle()) : undefined
+    const keys = pickable ? {
+      role: 'button', tabIndex: 0, className: 'hv-focus', 'aria-pressed': lit,
+      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } },
+    } : {}
+    const dim = shut ? { opacity: 0.52 } : null
+    const soft = (o) => ({ opacity: shut ? undefined : o })
+    const href = shut ? undefined : navHref(s, s.calBookTo)
+    const Square = href ? 'a' : 'span'
+    const day = mob ? sl.short : sl.day
+    const arrow = !mob || (lit && picked && !!href)
+    const tap = arrow && R.tap
+    return (
+      <div key={i} onClick={pick} style={{ ...row(u(tap ? tap.sq : R.gap)), ...strip(lit, tap ? tap.edge : undefined), cursor: pick ? 'pointer' : undefined }}>
+        <div {...keys} style={row(u(tap ? tap.price : R.gap), { flex: '1 1 0', minWidth: 0 })}>
+          <span style={wide(R.mark, { flex: mob ? `0 1000 ${u(R.markW)}` : 'none', width: mob ? undefined : u(R.markW), minWidth: mob ? 'min-content' : undefined, marginRight: tap ? u(R.gap - tap.price) : undefined, whiteSpace: 'nowrap', ...dim })}>{sl.mark}</span>
+          <div style={col(u(R.dayGap), { flex: '1 1 0', minWidth: R.midMin ? u(R.midMin) : 'min-content', alignItems: 'stretch', ...(!R.midMin && { overflowWrap: 'break-word' }), ...dim })}>
+            {!!day && <span style={wide(R.day, { whiteSpace: 'nowrap' })}>{day}</span>}
+            {!!sl.kind && <span style={mono(R.kind, soft(0.8))}>{sl.kind}</span>}
+          </div>
+          {(!!sl.priceParts.amount || (!!R.lead && !!sl.priceParts.lead)) && (
+            <div style={col(u(R.priceGap), { flex: '0 1 auto', minWidth: 0, maxWidth: R.amountFit ? u(R.amountFit) : undefined, alignItems: 'flex-end', textAlign: 'right', ...dim })}>
+              {!!R.lead && !!sl.priceParts.lead && <span style={mono(R.lead, soft(0.75))}>{sl.priceParts.lead}</span>}
+              {!!sl.priceParts.amount && (
+                <span style={wide(R.amount, R.amountFit && sl.amountEms ? { fontSize: `min(${u(R.amount[0])}, calc(${u(R.amountFit)} / ${sl.amountEms}))` } : undefined)}>{sl.priceParts.amount}</span>
+              )}
+            </div>
+          )}
+        </div>
+        {arrow && (
+          <Square {...(href ? { href, 'aria-label': s.calSlotCta || undefined, className: 'hv-focus' } : { 'aria-hidden': true })} style={{
+            ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(R.sq), height: u(R.sq), border: '1px solid currentColor', borderRadius: 2,
+            color: lit ? ink : pale, ...(lit ? null : soft(0.85)), ...dim,
+          }}><LatticeGlyph name="thin" style={{ fontSize: u(R.thin) }} /></Square>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: pale, ...WRAP_LONG, ...(s.live && { '--hvRing': pale }) }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...col(u(P.gap), { alignItems: 'stretch' }) }}>
+        {headRow}
+        <div aria-hidden style={{ flex: 'none', boxSizing: 'border-box', height: u(P.rule), borderTop: `1px solid ${pale}`, opacity: 0.5 }} />
+        {(h2 || labels) && <div style={row(u(P.labelGap), { justifyContent: 'space-between', alignItems: 'flex-end' })}>{h2}{labels}</div>}
+        <div style={col(u(P.list), { alignItems: 'stretch' })}>
+          {s.calSlots.length === 0 ? (
+            <div style={{ ...row('0px'), ...strip(false) }}><span style={mono(R.kind, { fontSize: u(R.kind[0] * 1.2), opacity: 0.8, textTransform: 'none' })}>No dates yet.</span></div>
+          ) : s.calSlots.map(slotRow)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Calendar({ s }) {
   // The month on show, as an offset into `s.calMonths`, and the day the visitor
   // has picked. Both inert on the editor canvas, where the section is a picture
@@ -34607,6 +34771,8 @@ function Calendar({ s }) {
     // Backline's (BacklineCalendar2, plans/backline/layout-2.md, section 8) takes Headliner's bundle.
     if (s.midcentury) return <MidcenturyCalendar2 s={s} g={{ cur, setSel, blocked }} />
     if (s.backline) return <BacklineCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
+    // Lattice's (LatticeCalendar2, plans/lattice/layout-2.md, section 8) takes Headliner's bundle too.
+    if (s.lattice) return <LatticeCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
     if (s.headliner) return <HeadlinerCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
     if (s.paperback) return <PaperbackCalendar2 s={s} g={{ cur, setSel, blocked }} />
 

@@ -379,7 +379,7 @@ picking and the foot are the one seam in a new picture. All date maths stays in 
   0 slots, PASS filled, `--blank`, `--drop`).
 - **Caps** (`limits.mjs calendar --themes=5 --designs=0`): `heading` **25** (65 / 27 / 25: the 390 eyebrow row), `time` **16** (104 / 30 / 16: the foot's line is three lines at 390), `prompt` **33** (137 / 63 / 33),
   `IDENTITY_CHARS.calendar.location` **19** (50 / 19 / 19), `cta` measured 29 (box) and **held to 12** so the bar stays under a third of the 390 foot and the line keeps its room: a judgement call, the user's to
-  overrule. Layouts 2-4 of those rows are Pop's, copied into explicit `Lattice` rows. `slotCta`, `availLabel` (`'*'` rows) and `slots` `kind` / `price`, `types`, `dateLabel` are layout 2's and 4's and unmeasured for Lattice.
+  overrule. Layouts 2-4 of those rows are Pop's, copied into explicit `Lattice` rows (layout 2's are its own since 2026-12-24, this file's last entry). `slotCta`, `availLabel` (`'*'` rows) and `slots` `kind` / `price`, `types`, `dateLabel` are layout 2's and 4's and unmeasured for Lattice.
   `--check`: 0 fail; `--seeds`: 0 over. `IDENTITY_READS.location.calendar` names Lattice's layout 1 (`reach.mjs 5` agrees: `who.location` reaches calendar layouts 1, 3 and 4).
 - **Inline editing**: `heading`, `time` (a part of the line) and `cta` are hit at 1440 and 768; `prompt` is ledgered as `Lattice.0.calendar.prompt`, as every template's. `inline-probe --theme Lattice --layout 1 --cat
   calendar --width 1440,768 --check`: PASS, 3 slots hit, 0 UNLEDGERED.
@@ -468,7 +468,7 @@ wedge**: the calendar meets pricing straight, so `vm.seamAbove` is not read (its
   the heading.
 - **The focus box**: `Date` is a word of the `Available dates` tab, which stands first, so `findFieldNode` takes the match that begins
   with the value for `dateLabel` and `availLabel` (`Date ↓`); elsewhere the first match already begins with it, so nothing else moves.
-- **The placeholder layout 2 elsewhere is not this layout's**: Lattice's, Headliner's, Backline's and Midcentury's (Lime's *Date table* in
+- **The placeholder layout 2 elsewhere is not this layout's** (closed: all four have their own trees, Backline's since 2026-12-22 and Lattice's since 2026-12-24): Lattice's, Headliner's, Backline's and Midcentury's (Lime's *Date table* in
   their tokens; Midcentury's and Headliner's layout 2 have their own trees since, 2026-12-17 and 12-20) fail `inline-probe --cat calendar` (`calendar.prompt`, drawn and in no ledger) and `limits.mjs --check --keys=slots.price`
   (their fallback caps, at 390), identically before this section.
 
@@ -618,3 +618,25 @@ wrapper `208:51269`) / `208:50178` / `208:58323`: a pale band (`SCHEMES_OF.Backl
 - **Caps** (`limits.mjs calendar --themes=8 --designs=1 --upright --check --extra-lines=heading,dateLabel,availLabel,slots.price`): heading 55 (57 at 390, on four lines), kind 15, tabs 24. Three are set by what the probe cannot see:
   the line 23 (alone it holds 34 at 390), the labels 14 and 24 (together at most three lines of words at 768, four of `W`s), the price 18 (two lines at 390). An 18-character price in Japanese grows its strip by 41 px at 390 once tapped, the one copy at a cap that moves the list.
 - **Ledger**: `INLINE_OFF` `Backline.1.calendar.slotCta`. `prompt` is no longer read at this design; `eyebrow` is layout 1's words too, one copy.
+
+## Lattice · layout 2 (plans/lattice/layout-2.md, section 8, 2026-12-24)
+
+`LatticeCalendar2` / `LT2_CALENDAR` (`EncoreSection.jsx`, before `Calendar`), dispatched from `Calendar`'s `s.v1` branch with Headliner's `g`. Frames `208:4930` (in the
+wrapper `208:4927`) / `208:9996` / `208:13875`: a flat near-black band (Scheme 3, `#262626`) with the dates as four rounded strips. The behaviour is Headliner's (above); what is Lattice's own:
+
+- **It joined by adding `CAL2_LATTICE` to `COPY2.calendar`**; the line over the heading is `cal2KickerOf`'s. **It prints no number and is not in `EYEBROW2_NO`**, so the map after it stays 003 on a seeded page.
+- **The strips**: the picked one is `s.onScheme[5].bg` (orange) with `.tx` (`#111`), the others `s.box3` with `LT2_CARD_EDGE` (`#3D3D3D`, in no scheme). **All are one height**, the orange one with an edge in its own colour: the
+  frames' picked strip has no border and is about 2 px shorter, and a pick would move the list.
+- **The stage** is `vm.pad`'s (`'calendar'` in `LT2_STAGES`), rules and edges 1 px. **Heights are minimums** (user call): 861 / 837 / 699 are the content's own sums, so fewer dates make a shorter block.
+- **The heading's box is 506 at 768**, not the frame's 520.8: the stand-in face is narrow enough to set `Find a date that works` (514) on one line there, and the frame breaks after *that*. It is fitted to its widest unbroken run
+  (`vm.titleWordEms`), so Han, kana and Hangul wrap at full size.
+- **The labels** (`Date ↓ · Availability ↓`) stand beside the heading's last line at 1440, a line above its foot, as that frame has them, and on its foot at 768; 390 draws none.
+- **At 390 only the strip a visitor tapped gains the arrow** (user call; `g.picked`, never the resting cue): a 35 px square, with closer gaps. The price moves left. **The kind keeps its longest word whole** (`Anniversary`), and the date's column gives up its spare
+  width for it, so the weekday moves only beside a kind or a price that needs the room. An amount is fitted by its widest word (`vm.calSlots[].amountEms`, Lattice's design 1 alone) to the tapped strip's room, so a tap changes no size.
+- **The strip's padding is written whole, four sides.** With `padding` and a `paddingRight` beside it, React clears the right side when a tap is undone and the price sticks to the edge.
+- **Booked and past strips dim to .52** (user call; 5.1:1 on the strip), the small labels dropping their own .8 and .75; they link nowhere and cannot be picked.
+- **Drawn signs**: `thin` in `latticeArt.jsx`, the frames' Inter arrow (`208:4964`), and the tab's `dot`. `↓` is in the served face.
+- **Keyboard**: 11 stops at 1440 and 768, 5 at 390 (6 after a pick). The ring (`--hvRing`) is pale on the dark ground and near-black on the orange strip and its arrow. The canvas keeps none.
+- **Caps** (`limits.mjs calendar --themes=5 --designs=1 --check --extra-lines=heading,slots.price,dateLabel,availLabel`): heading 55 (60 at 390, on four lines), line 28, kind 12, price 21 (a range, `From £2,000 – £3,500`, whole; two lines at 390),
+  labels 14 and 24 (together two or three lines at 768), tabs 24. The probe cannot see the price at 390, nor a tapped strip.
+- **Ledger**: `INLINE_OFF` `Lattice.1.calendar.slotCta`; the labels ride the `*.1.calendar` rows. `prompt` is no longer read at this design.
