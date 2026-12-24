@@ -29357,6 +29357,242 @@ function BacklineGallery2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the gallery (plans/lattice/layout-2.md, section 6; 208:4802 · 208:9877 · 208:13772: 1440 x 807, 768 x 570, 390 x 438). An own tree on
+// the seam's bundle (`g`), Backline's composition and behaviour in a new picture: one flat orange band (Scheme 5) in near-black type. At 1440 and 768 two
+// columns, the large photograph with its lighter-orange tag, and beside it `MTV`, the heading, `View list ✕` and a 2 x 2 grid of round-cornered tiles that
+// fills the column to the large photograph's foot. 390 is the one photograph with the heading and the label (`Gallery`) under it: no small line, no tiles.
+//
+// User calls, 2026-12-24: the white square play is drawn only while the gallery's YouTube link is set (all three frames draw it); a picked tile takes a
+// near-black ring inside (no frame draws one) and a second press hands the large photograph back; the sample is the frame's five seats; and the large photograph
+// is round-cornered at 1440 alone, as drawn. `View list` opens every filled slot full screen, which no frame draws.
+//
+// `vm.pad` carries the surplus (LT2_STAGES); `u(v)` is a frame px in the root's cqw, the frame's own numbers at all three widths. Every height is a minimum: the
+// row is the large photograph's, which the head and the tiles fill, so a heading of more lines takes the tiles' height only down to theirs and then grows both.
+// `h2`'s third number and the tag's `y` lower the ink alone, where Blink seats it off Figma's; `pr` keeps the narrow tags the frame's width.
+// Fields it reads: `images`, `kicker`, `heading`, `featureTag`, `viewLabel`, `youtube`.
+const LT2_GALLERY = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [772.86, 545.14], featH: 615, r: 20, ring: 4,
+    tag: { at: 10, px: 8, py: 4, h: 26, size: [11, 1.2] }, sq: 84, play: 27,
+    side: 12, head: { kicker: [13, 1.2], gap: 6, h2: [32, 0.991, 1.3], label: [13, 1.2], labelGap: 10 },
+    tiles: { gap: 12, h: 268.85, r: 20 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, colGap: 16, cols: [411, 289], featH: 416, r: 0, ring: 3,
+    tag: { at: 8.59, px: 6.9, pr: 11.4, py: 3.4, h: 24.8, size: [9, 1.267], y: 1 }, sq: 72, play: 23,
+    side: 10.3, head: { kicker: [11, 1.222], gap: 6, h2: [27, 1.007, 1], label: [11, 1.222], labelGap: 8.6 },
+    tiles: { gap: 10.3, h: 160.77, r: 20 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, gap: 16.8, featH: 285.19, r: 0,
+    tag: { at: 7, px: 5.6, pr: 9.8, py: 3, h: 24, size: [9, 1.267], y: 1 }, sq: 59, play: 19,
+    head: { h2: [20, 1], label: [10, 1.26], labelGap: 7 },
+  },
+}
+function LatticeGallery2({ s, g }) {
+  const { pick, setPick, src, setSrc } = g
+  // The full-screen viewer `View list` opens: the slot it shows, -1 shut. Live only; this block's own state.
+  const [view, setView] = useState(-1)
+  // the label that opened it, so closing hands the focus back there and not to the page's top
+  const opener = useRef(null)
+  const shut = () => { setView(-1); opener.current?.focus() }
+  const dev = hl2Dev(s)
+  const P = LT2_GALLERY[dev]
+  const T = P.tag
+  const H = P.head
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = s.tx                    // #111111
+  const pale = s.onScheme[2].bg       // #F2F2F2
+  const light = s.onScheme[2].box1    // #FAFAFA, the play square and the viewer's buttons
+  const mob = dev === 'mobile'
+  const seat = (y) => (y ? { position: 'relative', top: u(y) } : null)
+  const mono = ([size, lh], extra) => lt2Mono(s, u(size), { lineHeight: lh, ...extra })
+  // a pressable span (live alone) takes the page's keyboard ring in near-black (`.hv-focus`, `--hvRing` on the root)
+  const press = (go, label) => ({
+    role: 'button', tabIndex: 0, 'aria-label': label, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+
+  // The seam's `pick` (a tile moves into the large seat, a second press hands it back) and `src` (1: the YouTube player in the large photo's place,
+  // where the page can embed; else the square links out to it, the video's rule).
+  const active = s.live && pick >= 0 ? pick : 0
+  const reel = s.gallerySources[1]
+  const embeds = !!reel.embed && s.videoEmbeds
+  const playing = s.live && src === 1 && embeds
+  const filled = [0, 1, 2, 3, 4, 5, 6].filter((i) => s.images[i])
+  // One photograph, a centred cover as every frame's; an empty seat is near-black with pale initials, lifted (`lift`) clear of the play square.
+  const photo = (i, size, lift) => (
+    <Photo s={s} slot={`images:${i}`} src={s.images[i]} initialsSize={size} ink={pale}
+      style={s.images[i] ? { objectPosition: s.imagesPos[i] } : { background: ink, ...(lift && { boxSizing: 'border-box', paddingBottom: lift }) }} />
+  )
+
+  // The tag takes at most half the photograph's width, wrapping past it (its cap is measured there).
+  const tag = !playing && s.galTag ? (
+    <span style={mono(T.size, {
+      position: 'absolute', left: u(T.at), top: u(T.at), maxWidth: `calc(50% - ${u(T.at)})`, boxSizing: 'border-box', minHeight: u(T.h),
+      padding: `${u(T.py)} ${u(T.pr ?? T.px)} ${u(T.py)} ${u(T.px)}`, background: s.box1, color: '#FFFFFF', overflowWrap: 'anywhere',
+    })}><span style={seat(T.y)}>{s.galTag}</span></span>
+  ) : null
+  const act = !s.live || !reel.url ? null
+    : embeds ? { as: 'span', props: press(() => setSrc(1), 'Play the video') }
+    : { as: 'a', props: { ...extLink(s, reel.url), 'aria-label': reel.embed ? 'Watch the video on YouTube' : 'Open the video', className: 'hv-focus' } }
+  const SquareTag = act?.as ?? 'span'
+  // the square lies on a photograph, so its ring is pale
+  const square = !playing && reel.url ? (
+    <SquareTag {...act?.props} style={{
+      position: 'absolute', left: '50%', top: '46%', transform: 'translate(-50%, -50%)', ...row('0px', { justifyContent: 'center' }),
+      width: u(P.sq), height: u(P.sq), borderRadius: 2, background: light, color: ink, fontSize: u(P.play), textDecoration: 'none',
+      cursor: act ? 'pointer' : undefined, ...(act && { '--hvRing': pale }),
+    }}><LatticeGlyph name="play" /></SquareTag>
+  ) : null
+  const feature = (
+    <div style={{ position: 'relative', minWidth: 0, minHeight: u(P.featH), overflow: 'hidden', borderRadius: P.r ? u(P.r) : undefined }}>
+      <div style={{ position: 'absolute', inset: 0 }}>
+        {playing ? (
+          <iframe
+            key={reel.embed} src={reel.embed} title="YouTube video player"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
+          />
+        ) : photo(active, mob ? 40 : 56, square && u(P.sq * 2.4 + P.featH * 0.08))}
+      </div>
+      {tag}
+      {square}
+    </div>
+  )
+
+  // The label that opens every photo: its words, then the drawn `✕` in a span of its own, so the label's node prints the field alone. Live, it opens the
+  // viewer on the large photo's slot (else the first photo); with no photo it is a picture. It takes at most a third of its row, wrapping past it, so
+  // the heading keeps the rest.
+  const openAt = s.images[active] ? active : filled[0]
+  const opens = s.live && filled.length > 0
+  const label = (
+    <span ref={opener} {...(opens ? press(() => setView(openAt), 'View every photo') : null)} style={{
+      ...row('0.8em', { flex: 'none', alignSelf: mob ? 'center' : 'flex-start' }), ...mono(H.label), maxWidth: '33.33%', cursor: opens ? 'pointer' : undefined,
+    }}>
+      <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.galView[mob ? 1 : 0]}</span>
+      <LatticeGlyph name="close" style={{ position: 'relative', top: '0.09em' }} />
+    </span>
+  )
+  // The heading, fitted to its longest unbroken run (`vm.titleWordEms`) against the room the widest label (its third) leaves it, wrapping between words.
+  const free = (mob ? P.fw - 2 * P.padX : P.cols[1]) * 0.6666 - H.labelGap
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, fontFamily: s.display, fontWeight: 500, lineHeight: H.h2[1], letterSpacing: LT2_TRACK, textTransform: 'uppercase', minWidth: 0, overflowWrap: 'anywhere', ...seat(H.h2[2]),
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(free)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+
+  // The tiles (1440, 768): slots 1-4 in a 2 x 2 grid that fills the column to the large photo's foot. A visitor's pick wears a near-black ring inside, an
+  // overlay, so no photograph is inset.
+  const W = P.tiles
+  const tiles = W && (
+    <div style={{
+      display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gridTemplateRows: `repeat(2, minmax(${u(W.h)}, 1fr))`, gap: u(W.gap), flex: '1 0 auto',
+    }}>
+      {[1, 2, 3, 4].map((at) => {
+        const on = s.live && pick === at
+        const go = () => { setSrc(0); setPick(on ? -1 : at) }
+        // an empty tile has nothing to show large, so it takes no press
+        const can = s.live && !!s.images[at]
+        return (
+          <div key={at} {...(can ? { ...press(go, on ? 'Show the first photo again' : `Show photo ${at + 1} large`), 'aria-pressed': on } : null)} style={{
+            position: 'relative', minWidth: 0, borderRadius: u(W.r), cursor: can ? 'pointer' : undefined,
+          }}>
+            <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 'inherit' }}>{photo(at, dev === 'desktop' ? 32 : 20)}</div>
+            {on && <span aria-hidden style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: `inset 0 0 0 ${u(P.ring)} ${ink}`, pointerEvents: 'none' }} />}
+          </div>
+        )
+      })}
+    </div>
+  )
+
+  // The viewer: every photo full screen over the page (layout 3's recipe: focus and scroll lock off a callback ref, Escape, the arrow keys, a click
+  // outside closes), on near-black with the play square's pale buttons and a pale count. A sibling of the stage, never inside it: the root is a
+  // `containerType` box, no place for a fixed one.
+  const shown = view >= 0 && s.images[view] ? view : -1
+  const at = filled.indexOf(shown)
+  const step = (d) => setView(filled[(at + d + filled.length) % filled.length])
+  const ctl = (name, go, sign, pos) => (
+    <button type="button" aria-label={name} className="hv-focus" onClick={(e) => { e.stopPropagation(); go() }} style={{
+      position: 'absolute', ...pos, width: mob ? 44 : 52, height: mob ? 44 : 52, borderRadius: 2, border: 0, padding: 0, cursor: 'pointer',
+      background: light, color: ink, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: mob ? 20 : 24,
+    }}>{sign}</button>
+  )
+  const viewer = s.live && shown >= 0 && (
+    <div
+      role="dialog" aria-modal="true" aria-label={s.title || 'Gallery'} tabIndex={-1}
+      ref={(el) => {
+        if (!el) return
+        if (!el.contains(el.ownerDocument.activeElement)) el.focus()
+        const html = el.ownerDocument.documentElement
+        const bodyEl = el.ownerDocument.body
+        const was = [html.style.overflow, html.style.scrollbarGutter, bodyEl.style.overflow]
+        html.style.overflow = 'hidden'
+        html.style.scrollbarGutter = 'stable'
+        bodyEl.style.overflow = 'hidden'
+        return () => {
+          html.style.overflow = was[0]
+          html.style.scrollbarGutter = was[1]
+          bodyEl.style.overflow = was[2]
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); shut() }
+        else if (e.key === 'ArrowLeft' && filled.length > 1) step(-1)
+        else if (e.key === 'ArrowRight' && filled.length > 1) step(1)
+      }}
+      onClick={shut}
+      style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(17, 17, 17, 0.95)', outline: 'none', overscrollBehavior: 'contain', '--hvRing': pale }}
+    >
+      <div style={{ position: 'absolute', inset: mob ? '68px 12px 80px' : '76px 104px' }}>
+        <img src={s.images[shown]} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+      </div>
+      {ctl('Close', shut, <LatticeGlyph name="close" />, { top: mob ? 12 : 16, right: mob ? 12 : 16 })}
+      {filled.length > 1 && ctl('Previous photo', () => step(-1), <LatticeGlyph name="arrow" style={{ transform: 'scaleX(-1)' }} />, mob ? { left: 16, bottom: 18 } : { left: 28, top: 'calc(50% - 26px)' })}
+      {filled.length > 1 && ctl('Next photo', () => step(1), <LatticeGlyph name="arrow" />, mob ? { right: 16, bottom: 18 } : { right: 28, top: 'calc(50% - 26px)' })}
+      {filled.length > 1 && (
+        <span style={lt2Mono(s, '14px', {
+          position: 'absolute', left: '50%', bottom: mob ? 30 : 28, transform: 'translateX(-50%)', pointerEvents: 'none', whiteSpace: 'nowrap', color: pale,
+        })}>{at + 1} / {filled.length}</span>
+      )}
+    </div>
+  )
+
+  const inner = mob ? (
+    <div style={col(u(P.gap), { alignItems: 'stretch' })}>
+      {feature}
+      <div style={row(u(H.labelGap), { justifyContent: h2 ? 'space-between' : 'flex-end', alignItems: 'center' })}>{h2}{label}</div>
+    </div>
+  ) : (
+    <div style={{ display: 'grid', gridTemplateColumns: `minmax(0, ${P.cols[0]}fr) minmax(0, ${P.cols[1]}fr)`, columnGap: u(P.colGap) }}>
+      {feature}
+      <div style={col(u(P.side), { alignItems: 'stretch', minWidth: 0 })}>
+        <div style={row(u(H.labelGap), { justifyContent: s.galKicker || h2 ? 'space-between' : 'flex-end', alignItems: 'flex-start' })}>
+          {(s.galKicker || h2) && (
+            <div style={col(u(H.gap), { alignItems: 'flex-start', flex: '1 1 0', minWidth: 0 })}>
+              {s.galKicker && <span style={mono(H.kicker, { overflowWrap: 'anywhere', maxWidth: '100%' })}>{s.galKicker}</span>}
+              {h2}
+            </div>
+          )}
+          {label}
+        </div>
+        {tiles}
+      </div>
+    </div>
+  )
+
+  return (
+    <>
+      <div style={{ containerType: 'inline-size', background: s.bg, color: ink, ...(s.live && { '--hvRing': ink }) }}>
+        <div style={{ padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>{inner}</div>
+      </div>
+      {viewer}
+    </>
+  )
+}
+
 function Gallery({ s }) {
   // Hooks before the layout branch, the way Media takes them: `s.v0` is a prop
   // and not a hook's business, so the branch below cannot be the thing that
@@ -30432,10 +30668,11 @@ function Gallery({ s }) {
     // It reads its own seats (the large photo slot 0 at rest, the tiles 1-4: `home` and `railSlot` are six tiles' rule) and keeps the seam's
     // `pick` (a tile moves into the large seat, a second click hands it back, live only); `src` is its YouTube player's switch.
     // Midcentury's (MidcenturyGallery2, plans/midcentury/layout-2.md, section 6) takes the same arm and the same bundle, and so does Headliner's
-    // (HeadlinerGallery2, plans/headliner/layout-2.md, section 6) and Backline's (BacklineGallery2, plans/backline/layout-2.md, section 6).
-    if (s.paperback || s.midcentury || s.headliner || s.backline) {
+    // (HeadlinerGallery2, plans/headliner/layout-2.md, section 6), Backline's (BacklineGallery2, plans/backline/layout-2.md, section 6) and Lattice's
+    // (LatticeGallery2, plans/lattice/layout-2.md, section 6).
+    if (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice) {
       const g = { pick, setPick, src, setSrc }
-      return s.backline ? <BacklineGallery2 s={s} g={g} /> : s.headliner ? <HeadlinerGallery2 s={s} g={g} /> : s.midcentury ? <MidcenturyGallery2 s={s} g={g} /> : <PaperbackGallery2 s={s} g={g} />
+      return s.lattice ? <LatticeGallery2 s={s} g={g} /> : s.backline ? <BacklineGallery2 s={s} g={g} /> : s.headliner ? <HeadlinerGallery2 s={s} g={g} /> : s.midcentury ? <MidcenturyGallery2 s={s} g={g} /> : <PaperbackGallery2 s={s} g={g} />
     }
 
     // The masonry, column by column, in the heights the frame draws. Their

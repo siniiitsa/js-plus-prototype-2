@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth. Next: section 6, the gallery.**
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth. Next: section 7, pricing.**
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -61,7 +61,7 @@ Every seam is straight, with no grain and no tear; gallery to pricing, and map t
 4. **Video**: a player with barcode progress, a bracket-cornered `Follow` (none at 390), four thumbnails with orange time tags (three at 390). Settled: a video on a layout-1 page draws
    this tree too, and the 768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does, are a plain cover (section 4).
 5. **Repertoire**: three chips, a white search box, a full-width two-column table on 2 px rules, a seven-cell pager. The hint stays at .45 (user call).
-6. **Gallery**: a feature photograph and four rounded tiles; at 390 the one photograph.
+6. **Gallery**: a feature photograph and four rounded tiles; at 390 the one photograph. Settled: the play stands only with a link, and a picked tile takes a near-black ring inside (section 6).
 7. **Pricing**: one near-black plan card turned 1 degree, its `Most booked` tag turned 3, a bracket button. Open: how one card lets a visitor pick among the packages (the
    last four passes' answer is the default).
 8. **Calendar**: four rounded date strips, the first orange. At 390 short weekdays, no arrows, `● Available dates` alone.
@@ -389,43 +389,78 @@ photograph) and `focus-probe --prime`: all PASS. The published tab at 1920, 1440
 - **The table's lines stop at the page's column** wherever the window is wider than it (past 1440, and between 768 and 1180), and 9 px inside the page at 1440, as drawn.
 - **Small targets on a phone**, as drawn: the chips are 27 px tall and the pages 32.
 
-## The prompt for section 6
+### Settled in section 6 — the gallery (2026-12-24)
+
+On `lattice-layout-2`, over `742dd1c` (the digest's baseline). Four calls, all taken as recommended: **the play square stands only while a YouTube link is set**; **a picked tile wears a near-black ring inside** (4 px, 3 at 768); **the sample is the frame's five seats**, bio,
+bio, hero, portrait, alt; **the corners follow the frames**, the large photograph round at 1440 alone. Record: `notes/gallery.md`, *Lattice · layout 2*.
+
+**Readings.** (1) The large photograph is round 20 at 1440 and square at 768 and 390, while the tiles are round 20 at both. (2) `View list ✕` runs 3 px past its column at 1440: the import's, not copied. (3) Every crop is a centred cover, so no crop key was needed.
+(4) The placeholder's `IDENTITY_CHARS` cap at design 1 (the name, 26) is gone, since this layout prints no name.
+
+**Measured.** Roots 806.97 / 569.97 / 437.98 (807 / 570 / 437.99). Ink against the exports at three widths: within 2 px, but the heading's right end, 2 to 5 px short (the stand-in face, as in sections 1 to 5).
+
+**Fields.** `GALLERY2_LATTICE` in `COPY2.gallery`. Caps: small line 25, heading 18, tag 23, label 10. One `PHOTO_HEAD` row, no `INLINE_OFF` row. Four hints reworded for Lattice (photos, small heading, gallery caption, YouTube link), which its other layouts show too.
+
+**Verify.** Said first: only Lattice's gallery at `arch` 1 would move, three renders a side. Two-server digest, ten themes, 1,470 renders on the canvas and 1,470 live: **those 6 move and nothing else**. The cap, reach, seed, hint and ledger diff: Lattice's gallery at design 1 and the four hints.
+The section numbers, by simulation on both trees: the same on a pure layout-1 page, a pure layout-2 page and both mixes; the gallery takes none. Seventeen content states at three widths, canvas and live (0 / 1 / 5 / 7 / 12 photographs, an emptied first slot, both with and without a link, every cap filled,
+all `W`, Cyrillic, Japanese, accents, emptied fields): nothing overlaps or leaves the root. One fault found and fixed: a one-word heading dropped its last letter, because it was fitted beside the sample label and not the widest one. Live at three widths: a tile picked and given back by click, Enter and Space; the viewer opens on
+the pick, steps, wraps, answers the arrow keys, and shuts by the cross, Escape and a press outside, with focus back on the label and the page unmoved; the video mounts in the large seat, a tile takes the seat back, and with no web origin the square is a link out. **The player was seen to mount, not to play**: this machine
+blocks YouTube. `limits.mjs` `--check` and `--seeds`: 0. `inline-probe`, `photo-probe` (`--check`, `--blank`, `--drop`), `focus-probe --prime` and `photo-aspect`: all PASS. The published tab at 1920, 1440, 1180, 1024, 768, 390 and 360, between the repertoire and pricing: no sideways scroll, no gap, no page error.
+The gallery probes of `reach.mjs` agree with `in` (the whole script was not run). `page-check.mjs Lattice 1`: no errors, and the same kinds of browser warning as the old commit. `vite build` passes. The viewer
+reaches all seven photographs, skips empty slots, and holds seven of twelve; its keyboard ring lies on the near-black, 3 px off the button.
+
+### For the user (section 6)
+
+- **The picked tile's ring is quiet on the sample photographs.** It is 6.2:1 on the orange, the number you were given, but a median of 1.2 to 1.7:1 against the photographs' own dark edges, so it reads as a dark rim. A pale ring inside would stand out more on dark pictures and less on light ones.
+- **The tag's white type is 2.67:1** on its lighter orange, at 9 to 11 px, as drawn. Near-black type there would be easier to read.
+- **The first tile repeats the large photograph** in the sample, so pressing it changes nothing but the ring.
+- **`MTV` shares its box with layout 1's numbered label** (`Media`): a word typed at one layout shows at the other.
+- **The heading holds 18 characters and the label 10**, in the frames' wide faces; layout 1's heading holds 16. What is past them is cut on the page and kept in the panel.
+- **A long Japanese, Chinese or Korean heading makes the section taller** (27 px for a third line at 768), the rule Backline's layout 2 took.
+- **The gallery and pricing are one unbroken orange**, as drawn, so nothing marks where one ends.
+- **The viewer is drawn by no frame**: near-black, with the play square's pale buttons. Tab past its last button goes on to the page behind it, as in every template's viewer.
+
+## The prompt for section 7
 
 ```text
-Lattice layout 2, section 6: the gallery.
+Lattice layout 2, section 7: pricing.
 
-Read CLAUDE.md, then plans/lattice/layout-2.md (Decision 2, the copy map's gallery row, The sections item 6, Frame
-faults, Per-session procedure, Settled in session 0 (the gallery's sizes, seat, type and photograph rows) and Settled in
-sections 1 to 5). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 6" and its "For
-the user"; plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/gallery.md; the last paragraphs of
-notes/photography.md; and Lattice, Headliner layout 2 and Backline layout 2 in notes/templates.md.
+Read CLAUDE.md, then plans/lattice/layout-2.md (Decision 2, the copy map's pricing row, The sections item 7, Frame
+faults, Per-session procedure, Settled in session 0 (the pricing's sizes, seat, numbering, glyphs and type rows) and
+Settled in sections 1 to 6). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 7" and
+its "For the user"; plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/pricing.md; and Lattice, Headliner layout 2
+and Backline layout 2 in notes/templates.md.
 
-Branch lattice-layout-2. The digest's baseline is the tree with section 5 in it: its commit if I have asked for one,
+Branch lattice-layout-2. The digest's baseline is the tree with section 6 in it: its commit if I have asked for one,
 else a copy of the working tree taken before you start.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4802 (1440), 208:9877 (768), 208:13772 (390). Check that the Figma
-MCP answers first; if it does not, stop and tell me.
+Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4839 (1440 x 803), 208:9913 (768 x 860), 208:13791 (390 x 898). Check
+that the Figma MCP answers first; if it does not, stop and tell me.
 
-Ask me the open calls first, with the numbers in hand: whether the play button stands only once a YouTube link is set
-(the last four templates' answer); how a picked tile is marked, with its contrast on the orange; how many photographs
-the sample holds, since the frame's five tiles come from four files; and any the nodes raise.
+Ask me the open calls first, with the numbers in hand: how one card lets a visitor pick among the packages (a row of
+their names, the last four templates' answer); how the shown name is marked, with its contrast on the orange; whether
+the Most booked tag stands on the Featured package alone; whether the heights are minimums at 768 and 390, with the
+names' row counted in; and any the nodes raise.
 
-Then draw LatticeGallery2 from an LT2_GALLERY table, after the section's hooks and seam, on s.v1 && s.lattice:
-1. GALLERY2_LATTICE and its COPY2.gallery row (MTV, "Mood Swing", Featured reel, View list, Gallery at 390); widen
-   kicker, featureTag, viewLabel and youtube to design 1, take railLabel out, and measure every cap.
-2. Join 'gallery' to LT2_STAGES. The seat is 5 (#ED6D40) at every width; the tag is its box1. Set --hvRing.
-3. The feature photograph and four rounded tiles at 1440 and 768; the one photograph at 390. The heights are minimums.
-   The shared pick, video and full-screen viewer are the seam's: do not change them.
-4. SEEDS.Lattice.layouts[1].gallery, from layout 1's four files (no new one). A crop of its own goes by slot and
-   width, never in FOCUS, which is keyed by file and would move layout 1.
-5. The signs the served faces lack go in latticeArt.jsx. The ledger rows: Lattice.1.gallery.*, and PHOTO_HEAD for the
-   photographs the canvas does not draw, as Headliner's.
-Verify with the plan's Per-session procedure, plus photo-aspect; 0, 1, 5, 7 and 12 photographs and an emptied first
-slot; a tile picked and given back by mouse and keyboard; the viewer (opens on the pick, steps, wraps, shuts by the
-cross, Escape and a press outside); the video with a link, without one and with no web origin; and the published page
-with its two neighbours. Only Lattice's gallery at arch 1 may move in the digest: say which first.
+Then draw LatticePricing2 from an LT2_PRICING table, after the section's hooks and seam, on s.v1 && s.lattice:
+1. PRICING2_LATTICE and its COPY2.pricing row (Pricing; Personalised plans & pricing; Enquire about this set; Per event,
+   Custom brief; Most booked; the packages Headliner's layout 2 seeds). The row wakes EYEBROW2_NO's pricing number, which
+   counts the page, and later sections' numbers with it. Widen eyebrow, perks and badgeRing to design 1, take images,
+   note, featsLabel and sub out, and measure every cap (today they are silently Pop's or the placeholder's).
+2. Join 'pricing' to LT2_STAGES. The seat is 5 (#ED6D40) at every width; the card's ground and inks are read off
+   s.onScheme[n]. Set --hvRing.
+3. The near-black card turned 1 degree and its tag turned 3 (Figma's signs are CSS's reversed), the quote and stars, the
+   outlined highlights, and LatticeBracket2 (section 4) for the button. The heights are minimums.
+4. The shared picker, its keyboard and tierShownOf are the seam's: do not change them.
+5. The signs the served faces lack (the bolt, the turning arrow, the stars) go in latticeArt.jsx, drawn flat. The ledger
+   rows: Lattice.1.pricing.*, in INLINE_OFF and INLINE_HEAD, as Headliner's.
+Verify with the plan's Per-session procedure (limits.mjs with --upright); 0, 1, 2, 3 and 6 packages, each shown in turn;
+every field at its cap, emptied, in Ws, Cyrillic and Japanese; a name picked by mouse and keyboard; the button to the
+form; the section numbers on pure and mixed pages; the editor's inline box on the turned card; and the published page
+with its two neighbours. Only Lattice's pricing at arch 1 may move in the digest: say which first. The digest draws one
+section at a time, so check the page's numbers by simulation.
 
-Record it in notes/gallery.md, notes/photography.md, notes/templates.md and the plan ("Settled in section 6", "For the
-user"), and set the Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the
-prompt for section 7, pricing, and stop.
+Record it in notes/pricing.md, notes/templates.md and the plan ("Settled in section 7", "For the user"), and set the
+Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for section 8, the
+calendar, and stop.
 ```

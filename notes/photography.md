@@ -302,3 +302,5 @@ the layout's own seed list, so an upload never takes either, and a seed keeps it
 right), `-viewer` (foot, right), `-bio` (left, right), `-shot-7` (foot, right), `-avatar` (top, left). Clean: `headliner-hero` and the six `headliner2-*`.
 - **Layout 2's gallery** (2026-12-22) takes seven of the `backline2-*` files: sunset, overcast, lounge, studio and session on the page, wall and hills in the viewer alone. `-overcast` and `-lounge` carry a `FOCUS` of `50% 0%`,
   for the wider seat a pick moves them to; the digest shows no other section moved by it.
+- **Lattice layout 2's gallery** (2026-12-24) adds no file and no crop: five seats from layout 1's four (`latticeBio` twice, `latticeHero`, `latticePortrait`, `latticeAlt`), each a centred cover, as every frame's is. None of the four has a
+  `FOCUS` row, and none may take one for this layout: it would move layout 1. A crop needed later goes by slot and width.

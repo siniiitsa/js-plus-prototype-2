@@ -605,6 +605,8 @@ const SEEDS = {
     // own picture, for a stage video moved into the list, then the frame's four, whose last is the hero again. Every slot is a centred cover, so none has a crop of its own.
     layouts: { 1: {
       header: latticeBio, bio: latticeHero, form: latticePortrait, video: latticeHero,
+      // The gallery (section 6; user call, 2026-12-24) is the frame's five seats: the large photograph and the first tile are the same picture, as drawn.
+      gallery: [latticeBio, latticeBio, latticeHero, latticePortrait, latticeAlt],
       avatars: { video: latticeBio },
       rowArt: { media: [latticeAlt, latticeHero, latticePortrait, latticeAlt, latticeBio],
         video: [latticeHero, latticePortrait, latticeAlt, latticeBio, latticeHero] },

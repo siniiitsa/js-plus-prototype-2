@@ -354,7 +354,7 @@ const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'p
 const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Lattice's layout 2 (plans/lattice/layout-2.md, session 0): each section adds its own as it draws its `Lattice<Cat>2`. The header joins in section 1 for its
 // bar's fit (`vm.lt2Nav`) and pads nothing here: its foot strip runs to the window's edges, so it bleeds and insets its own stage.
-const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire'])
+const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -2206,8 +2206,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // its measured width. Han, kana and Hangul wrap between any two characters, so they never shrink it (user call, 2026-12-23). The crosshair beside the label
   // stands while the label ends short of it, and so does a heading tall enough to touch it (an accent, an ideograph, or any with the label emptied).
   // The media's head (section 3) wraps in its column and is fitted the same way, and the dot grid over its list goes where the list's own label or heading would reach it.
-  // The repertoire's (section 5) wraps across the block, fitted the same way.
-  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'repertoire') && d === 1) {
+  // The repertoire's (section 5) wraps across the block, fitted the same way, and the gallery's (section 6) in the room its label leaves.
+  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...unbrokenRuns(vm.title).map(lt2WordEms)).toFixed(3)
     if (cat === 'bio') vm.lt2Cross = lattice2BioCross({ label: vm.secEyebrow?.text, heading: vm.title })
     if (cat === 'media') vm.lt2Dots = lattice2MediaDots({ dev: Z.dev, no: vm.secEyebrow?.no, label: vm.mediaListLabel, heading: vm.mediaListHeading })
