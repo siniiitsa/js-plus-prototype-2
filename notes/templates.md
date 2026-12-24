@@ -835,6 +835,11 @@ The names' row, the drawn signs (`LatticeStars`, `reload`, `bolt`, `long`) and t
 `LatticeCalendar2` / `LT2_CALENDAR` on Scheme 3's near-black, straight between two orange bands (pricing and the map): `Book Kai®` and the tabs over a half-strength rule, the heading, and the dates as rounded strips, the picked one orange. The phone's arrow, the one
 height and the caps are in `notes/calendar.md`, *Lattice · layout 2*. `latticeArt.jsx` gained `thin`. No photograph and no section number.
 
+### Lattice · layout 2 · The map (section 9, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticeMap2` / `LT2_MAP` on Scheme 7's orange, one ground with the form below it: a near-black travel card (the numbered label, a teal chip, three rounded tiles in orange, teal and grey, a white button and a bracket one) over the other gigs, their dates in square and round
+badges by turns, beside a pale card with a drawn grey street map. The widened 768 card, the pins, the caps and the pager are in `notes/map.md`, *Lattice · layout 2*. `latticeArt.jsx` gained `ne`. No photograph and no image file.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

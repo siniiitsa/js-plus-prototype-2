@@ -354,7 +354,7 @@ const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'p
 const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Lattice's layout 2 (plans/lattice/layout-2.md, session 0): each section adds its own as it draws its `Lattice<Cat>2`. The header joins in section 1 for its
 // bar's fit (`vm.lt2Nav`) and pads nothing here: its foot strip runs to the window's edges, so it bleeds and insets its own stage.
-const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar'])
+const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -362,7 +362,7 @@ const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length
 // The layout-2 tiles' initials in their face's ems (`vm.quotes[].markEms`), by template: Paperback's Figtree Bold (the '*' row), Midcentury's Space
 // Mono at the frames' -2.9 %, Headliner's Anton at its +2 % (section 11 of plans/headliner/layout-2.md), Backline's Archivo Condensed Bold at +5 % (section 11 of its plan).
 const TESTI2_MARK_EMS = { '*': (m) => figtreeEms(m, 0), Midcentury: (m) => spaceMonoEms(m, -0.029), Headliner: (m) => antonEms(m, 0.02), Backline: (m) => archivoBlEms(m, 0.05) }
-const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w) }
+const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w), Lattice: (w) => lt2WordEms(w) }
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
 const HL2_FAN_POS = '50% 13%'
@@ -2207,8 +2207,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // stands while the label ends short of it, and so does a heading tall enough to touch it (an accent, an ideograph, or any with the label emptied).
   // The media's head (section 3) wraps in its column and is fitted the same way, and the dot grid over its list goes where the list's own label or heading would reach it.
   // The repertoire's (section 5) wraps across the block, fitted the same way, and the gallery's (section 6) in the room its label leaves.
-  // Pricing's (section 7) wraps in its column, and the calendar's (section 8) in its box beside the two labels.
-  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar') && d === 1) {
+  // Pricing's (section 7) wraps in its column, and the calendar's (section 8) in its box beside the two labels. The map's (section 9) wraps in its
+  // travel card.
+  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...unbrokenRuns(vm.title).map(lt2WordEms)).toFixed(3)
     if (cat === 'bio') vm.lt2Cross = lattice2BioCross({ label: vm.secEyebrow?.text, heading: vm.title })
     if (cat === 'media') vm.lt2Dots = lattice2MediaDots({ dev: Z.dev, no: vm.secEyebrow?.no, label: vm.mediaListLabel, heading: vm.mediaListHeading })
