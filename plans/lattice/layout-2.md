@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth. Next: section 7, pricing.**
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth; section 7 (pricing) done the same day, in the sixth. Next: section 8, the calendar.**
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -62,8 +62,8 @@ Every seam is straight, with no grain and no tear; gallery to pricing, and map t
    this tree too, and the 768 thumbnails, which the frame crops about 2.4 times tighter than 1440 does, are a plain cover (section 4).
 5. **Repertoire**: three chips, a white search box, a full-width two-column table on 2 px rules, a seven-cell pager. The hint stays at .45 (user call).
 6. **Gallery**: a feature photograph and four rounded tiles; at 390 the one photograph. Settled: the play stands only with a link, and a picked tile takes a near-black ring inside (section 6).
-7. **Pricing**: one near-black plan card turned 1 degree, its `Most booked` tag turned 3, a bracket button. Open: how one card lets a visitor pick among the packages (the
-   last four passes' answer is the default).
+7. **Pricing**: one near-black plan card turned 1 degree, its `Most booked` tag turned 3, a bracket button. Settled: a row of the packages' names picks,
+   the shown one a solid near-black box, and the tag stands on the Featured package alone (section 7).
 8. **Calendar**: four rounded date strips, the first orange. At 390 short weekdays, no arrows, `● Available dates` alone.
 9. **Map**: a near-black travel card with orange, teal and grey tiles; square and round date badges; a pale card with a drawn map.
 10. **Form**: heading, three promises, two photographs at 1440 alone, a pale card with three boxes and a bracket button. Open: `--ph`.
@@ -420,47 +420,83 @@ reaches all seven photographs, skips empty slots, and holds seven of twelve; its
 - **The gallery and pricing are one unbroken orange**, as drawn, so nothing marks where one ends.
 - **The viewer is drawn by no frame**: near-black, with the play square's pale buttons. Tab past its last button goes on to the page behind it, as in every template's viewer.
 
-## The prompt for section 7
+### Settled in section 7 — the pricing (2026-12-24)
+
+On `lattice-layout-2`, over `d1a0079` (the digest's baseline). Four calls, all taken as recommended: **a row of every package's name under the highlights, from two packages up**; **the shown name is a solid near-black box, the others outlined with no small square**;
+**the tag stands on the Featured package alone**; **the heights are minimums**. Record: `notes/pricing.md`, *Lattice · layout 2*.
+
+**Readings.** (1) The first highlight's words run into its padding at 1440, an import fault, not copied. (2) The bolt exports empty, being an emoji there. (3) The 390 card's orange glow cannot be seen on the orange ground, so it is not drawn. (4) The card's edge `#3D3D3D` is in no scheme.
+(5) The label's number has a fixed width in the frames (58.81 / 43.61 / 49), wider than its text at 1440 and 768.
+
+**Measured.** Roots 802.96 / 860 / 898 with one package (803 / 860 / 898), 916.1 at 390 with the three names. Ink against the exports with one package, on the final tree: within 2 px (the highlights' words within 1), but the display face, 2 to 13 px short on the heading, the name and the price (the stand-in, as in sections 1 to 6),
+the first highlight (above), and the 768 button's arms, 4 px wider.
+
+**Fields.** `PRICING2_LATTICE` in `COPY2.pricing`; `eyebrow`, `badgeRing` and `perks` widened, `images`, `note`, `featsLabel` and `sub` dropped. Caps and ledger in the notes. Three hints reworded for Lattice (packages, badge text, highlights); the packages' one shows at its other layouts too.
+
+**Verify.** Said first: only Lattice's pricing at `arch` 1 would move, three renders a side. Two-server digest, ten themes, 1,470 renders on the canvas and 1,470 live: **those 6 move**. The parallel run also showed one Headliner render on the canvas and 90 of Paperback's and Headliner's live, by a sub-pixel or a web font's load;
+run again one server at a time, all 441 of those two templates' renders are identical (Paperback live, Headliner canvas and live). The cap, reach, seed, hint and ledger diff: Lattice's pricing alone.
+**The section numbers**, by simulation: a pure layout-2 page reads media 001, pricing 002, and 003 is the next one's; pricing on layout 2 in a layout-1 page 005, as before; emptying a label or deleting the media moves the count back; pricing moved over the media reads 001.
+Fifteen content states at three widths, each package shown in turn (0, 1, 2, 3 and 6 packages, every cap filled, all `W`, Cyrillic, Japanese, every field emptied, no rating, no count, a price of words, a range): nothing leaves the root, meets the card or reaches the crosshair, and a pick moves no height. Fourteen more, canvas and live, compared line by line (both sets of caps again, three packages with every other word emptied, and each field emptied alone): 84 renders, no overlap.
+Live at three widths: a name picked by click, Enter and Space, focus kept, no box's width changed; near-black rings on the orange and a pale one on the card; the canvas has no control. The published tab at 1920, 1440, 1180, 1024, 768, 390 and 360: flush between the gallery and the calendar, no sideways scroll, no page error,
+and the button lands the form under the pinned bar. The editor's inline box lies on the turned name. `limits.mjs` `--seeds`: 0; `--check --extra-lines=perks#`: 0. The published calendar and form print the same prices, at the same sizes and heights, as the old commit's. `inline-probe` 21 slots a width, `focus-probe --prime` 44 controls at three widths, `photo-probe` (no photograph): all PASS.
+`reach.mjs 5` (`ONLY=pricing`) agrees with `in`. `page-check.mjs Lattice 1`: no errors. `vite build` passes.
+
+### For the user (section 7)
+
+Decided without asking; each can be reopened.
+
+- **The package list starts at £1,200 for the Wedding Set on a card-2 page**, as on the four templates before it. If the calendar there is switched to layout 4, it offers the same packages.
+- **The 390 card's orange glow is not drawn**, since it cannot be seen on the orange ground, and **the bolt is drawn flat** in the words' colour, where the frame has an emoji.
+- **The first highlight's box is about 8 px wider than the frame's at 1440**: there the words run into the box's right edge, so ours is padded evenly.
+- **The tag is the ground's own orange**, as drawn, so it reads as a notch cut from the card's corner more than as a label on it.
+- **Small type follows the frames**: the label is 8 px at 768, and the card's copy 9 to 11 px at 768 and 390.
+- **The card is mostly empty with four features**, as drawn. It holds eleven at the frame's height; a twelfth cannot be printed.
+- **With no packages** the card is a short strip saying `No packages yet.`, and the section keeps its height, so there is a wide empty orange under it.
+- **A heading holds 31 characters here** and 42 at layout 1; one typed longer there is shortened here, with the full copy kept in the panel.
+- **The 1440 crosshair keeps clear of the copy**: long copy makes the section taller, where the frame would let it run over the lines.
+- **The price unit is small and dim** (80 % of the pale), as drawn.
+
+## The prompt for section 8
 
 ```text
-Lattice layout 2, section 7: pricing.
+Lattice layout 2, section 8: the calendar.
 
-Read CLAUDE.md, then plans/lattice/layout-2.md (Decision 2, the copy map's pricing row, The sections item 7, Frame
-faults, Per-session procedure, Settled in session 0 (the pricing's sizes, seat, numbering, glyphs and type rows) and
-Settled in sections 1 to 6). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 7" and
-its "For the user"; plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/pricing.md; and Lattice, Headliner layout 2
-and Backline layout 2 in notes/templates.md.
+Read CLAUDE.md, then plans/lattice/layout-2.md (Decision 2, the copy map's calendar row, The sections item 8, Frame
+faults, Per-session procedure, Settled in session 0 (the calendar's sizes, seat, numbering, glyphs, type rows and the
+390 composition) and Settled in sections 1 to 7). Then plans/headliner/layout-2.md and plans/backline/layout-2.md,
+"Settled in section 8" and its "For the user"; plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/calendar.md; and
+Lattice, Headliner layout 2 and Backline layout 2 in notes/templates.md.
 
-Branch lattice-layout-2. The digest's baseline is the tree with section 6 in it: its commit if I have asked for one,
+Branch lattice-layout-2. The digest's baseline is the tree with section 7 in it: its commit if I have asked for one,
 else a copy of the working tree taken before you start.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4839 (1440 x 803), 208:9913 (768 x 860), 208:13791 (390 x 898). Check
-that the Figma MCP answers first; if it does not, stop and tell me.
+Figma file ORILFywSzuadscu6RzskCW, read-only: 208:4927 (1440 x 861.1; the band is 208:4930), 208:9996 (768 x 837),
+208:13875 (390 x 699.04). get_metadata shows the narrow bands empty: walk them with use_figma, read-only. Check that the
+Figma MCP answers first; if it does not, stop and tell me.
 
-Ask me the open calls first, with the numbers in hand: how one card lets a visitor pick among the packages (a row of
-their names, the last four templates' answer); how the shown name is marked, with its contrast on the orange; whether
-the Most booked tag stands on the Featured package alone; whether the heights are minimums at 768 and 390, with the
-names' row counted in; and any the nodes raise.
+Ask me the open calls first, with the numbers in hand: whether the behaviour is the last four templates' (a click picks,
+the orange follows, a second click unpicks, the arrow opens the form, the tabs are links); whether a tapped strip at 390
+gains an arrow to the form, since its frame draws none (Headliner's answer); how far a long heading may wrap; whether the
+heights are minimums; and any the nodes raise.
 
-Then draw LatticePricing2 from an LT2_PRICING table, after the section's hooks and seam, on s.v1 && s.lattice:
-1. PRICING2_LATTICE and its COPY2.pricing row (Pricing; Personalised plans & pricing; Enquire about this set; Per event,
-   Custom brief; Most booked; the packages Headliner's layout 2 seeds). The row wakes EYEBROW2_NO's pricing number, which
-   counts the page, and later sections' numbers with it. Widen eyebrow, perks and badgeRing to design 1, take images,
-   note, featsLabel and sub out, and measure every cap (today they are silently Pop's or the placeholder's).
-2. Join 'pricing' to LT2_STAGES. The seat is 5 (#ED6D40) at every width; the card's ground and inks are read off
-   s.onScheme[n]. Set --hvRing.
-3. The near-black card turned 1 degree and its tag turned 3 (Figma's signs are CSS's reversed), the quote and stars, the
-   outlined highlights, and LatticeBracket2 (section 4) for the button. The heights are minimums.
-4. The shared picker, its keyboard and tierShownOf are the seam's: do not change them.
-5. The signs the served faces lack (the bolt, the turning arrow, the stars) go in latticeArt.jsx, drawn flat. The ledger
-   rows: Lattice.1.pricing.*, in INLINE_OFF and INLINE_HEAD, as Headliner's.
-Verify with the plan's Per-session procedure (limits.mjs with --upright); 0, 1, 2, 3 and 6 packages, each shown in turn;
-every field at its cap, emptied, in Ws, Cyrillic and Japanese; a name picked by mouse and keyboard; the button to the
-form; the section numbers on pure and mixed pages; the editor's inline box on the turned card; and the published page
-with its two neighbours. Only Lattice's pricing at arch 1 may move in the digest: say which first. The digest draws one
-section at a time, so check the page's numbers by simulation.
+Then draw LatticeCalendar2 from an LT2_CALENDAR table, after the section's hooks and seam, on s.v1 && s.lattice:
+1. CAL2_LATTICE and its COPY2.calendar row, Headliner's words and slots. Lattice's calendar prints no number at layout 2,
+   so it must not join EYEBROW2_NO, and the map after it stays 003. Widen eyebrow, tabDates, tabPackages and tabEnquire
+   to design 1, take prompt out, and measure every cap (today they are silently Pop's or the placeholder's).
+2. Join 'calendar' to LT2_STAGES. The seat is 3 (#262626) at every width; the strips' grounds and inks are read off
+   s.onScheme[n]. Set --hvRing for the dark ground and for the orange strip.
+3. The four rounded date strips, the first orange, the heading, the three tabs and the two column labels; at 390 short
+   weekdays, no arrows and "Available dates" alone.
+4. The date maths, the slots, the picking and its keyboard are the seam's and data.js's: do not change them.
+5. The signs the served faces lack go in latticeArt.jsx, drawn flat (arrow, long and dot are there). The ledger rows:
+   Lattice.1.calendar.*, as Headliner's.
+Verify with the plan's Per-session procedure, with the digest one server at a time or its noise re-run; 0, 1, 4 and 9
+dates, booked and past ones, a row with no date, kind or price; every field at its cap, emptied, in Ws, Cyrillic and
+Japanese; a date picked and unpicked by mouse and keyboard; the arrow, Packages and Enquire to their sections; the
+section numbers by simulation on pure and mixed pages; and the published page with its two neighbours. Only Lattice's
+calendar at arch 1 may move in the digest: say which first.
 
-Record it in notes/pricing.md, notes/templates.md and the plan ("Settled in section 7", "For the user"), and set the
-Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for section 8, the
-calendar, and stop.
+Record it in notes/calendar.md, notes/templates.md and the plan ("Settled in section 8", "For the user"), and set the
+Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for section 9, the
+map, and stop.
 ```

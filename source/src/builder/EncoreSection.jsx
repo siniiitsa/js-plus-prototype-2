@@ -31,7 +31,7 @@
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
-import { LatticeDotGrid, LatticeGlyph } from './latticeArt.jsx'
+import { LatticeDotGrid, LatticeGlyph, LatticeStars } from './latticeArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, BacklineNameStamp, BacklineSeam, BacklineGlyph, BacklineStars, BacklinePencilRing, backlineNotch } from './backlineArt.jsx'
@@ -19972,6 +19972,220 @@ function HeadlinerPricing2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the pricing (plans/lattice/layout-2.md, section 7; 208:4839 · 208:9913 · 208:13791: 1440 x 803, 768 x 860, 390 x 898). An own tree on the seam's
+// bundle (`g`): flat orange (Scheme 5), the head (the numbered label, the heading, the quote, the stars line, the outlined highlights) beside the one near-black plan card at
+// 1440 and over it narrow. The card is turned a degree anticlockwise (Figma's `1` is CSS's `rotate(-1deg)`) and the tag on its corner three degrees the other way inside it,
+// in the ground's own orange, so it reads as a notch.
+//
+// The packages (user calls, 2026-12-24), Headliner's answers: the card opens on the one ticked Featured, else the first (`vm.tierShown`), and a row of the names under the
+// highlights, from two packages up, picks another. The shown name is a solid near-black square-cornered box with pale type, the others outlined with no small square (the
+// highlights have one), so a pick changes no box's width. The tag stands on the Featured package alone. `02` is markup, the shown package's place in the list.
+//
+// The stage is `vm.pad`'s (LT2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, hairlines in px. Heights are minimums (user call): 803 is
+// the content's own sum; 860 at 768 is imposed and its spare 54 takes the names' row; at 390 the spare is 56, and names that need two rows grow the block to about 916.
+// The 1440 crosshair (208:4871) stands under the copy: the head is centred between two equal spaces, the lower never less than `clear`, so copy never reaches it.
+// Fields it reads: `eyebrow` (`vm.secEyebrow`, numbered), `heading`, `quote`, `reviews`, `rating`, `perks`, `tiers` (`name`, `price`, `blurb`, `feats`, `length`, the
+// Featured tick), `unit`, `cta`, `badgeRing`.
+const LT2_PRICING = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, rowH: 611, hw: 659, gap: 18, headGap: 12, clear: 76, cross: [518.39, 101.73, 150, 50],
+    label: { size: [12, 1.2, 0.8], num: 58.81, gap: 10, dash: 30 }, h2: [31, 1.013], quote: [16, 1.3], stars: { size: 18, w: 104.84, gap: 12, text: [14, 1.2, 0.8] },
+    chips: { gap: 10, h: 29.88, px: 12.3, in: 6, sq: 6.13, sign: 25.3, bolt: 14, size: 13 },
+    card: {
+      pad: 28, gap: 12, r: 16, num: [25, 0.984], len: [12, 1.2], name: [20, 1], blurb: [15, 1.45], price: [47, 1], priceGap: 21.8, unit: [14, 1.2], unitFoot: 3.1, rule: 2,
+      feats: { minH: 319.25, gap: 8, rowGap: 10, box: 16, sign: 16, text: [15, 1.3] },
+      pill: { h: 46, pad: 22, size: 13, gap: 10, arrow: 8.48, mark: 9 }, tag: { top: -10, h: 31, px: 12, text: [15, 1.2] },
+    },
+  },
+  tablet: {
+    fw: 768, top: 67.16, foot: 67.16, padX: 22.68, stackGap: 42.04, minH: 860, hw: 722.64, gap: 13.52, headGap: 8.98,
+    label: { size: [8, 1.308, 0.8], num: 43.61, gap: 7.5, dash: 22.68 }, h2: [24, 0.981], quote: [16, 1.339], stars: { size: 14, w: 78.5, gap: 8.98, text: [10, 1.256, 1.6] },
+    chips: { gap: 7.5, h: 29.66, px: 12.16, in: 4.54, sq: 6.11, sign: 25.3, bolt: 14, size: 13 },
+    card: {
+      pad: 21.02, gap: 8.98, r: 12, num: [18, 1.018], len: [9, 1.198], name: [17, 1.026], blurb: [11, 1.507], price: [35, 0.997], priceGap: 17, unit: [10, 1.256], unitFoot: 2.5, rule: 1.744,
+      feats: { minH: 259.9, gap: 6.02, rowGap: 7.5, box: 12.21, sign: 12, text: [11, 1.33] },
+      pill: { h: 34.89, pad: 16.49, size: 10, gap: 7.5, arrow: 6.1, mark: 6.98 }, tag: { top: -8.78, h: 24.42, px: 8.98, text: [11, 1.227] },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, stackGap: 39.2, minH: 898, hw: 342, gap: 12.6, headGap: 8.4,
+    label: { size: [10, 1.2, 0.8], num: 49, gap: 7, dash: 21 }, h2: [22, 1], quote: [15, 1.335], stars: { size: 13, w: 73.36, gap: 8.4, text: [11, 1.2] },
+    chips: { gap: 7, h: 27.3, px: 10.1, in: 4.2, sq: 6.13, sign: 25.3, bolt: 14, size: 13 },
+    card: {
+      pad: 19.6, gap: 8.4, r: 12, num: [20, 1], len: [10, 1.2], name: [20, 1], blurb: [11, 1.516], price: [32, 1.028], priceGap: 18.1, unit: [10, 1.26], unitFoot: 2.35, rule: 2,
+      feats: { minH: 283, gap: 6, rowGap: 7, box: 11, sign: 11, text: [11, 1.359] },
+      pill: { h: 38, pad: 15.4, size: 11, gap: 7, arrow: 7, mark: 6 }, tag: { top: -9.85, h: 26, px: 8.4, text: [11, 1.2] },
+    },
+  },
+}
+const LT2_CARD_EDGE = '#3D3D3D'    // color/neutral/750: no scheme holds it
+function LatticePricing2({ s, g }) {
+  const { chip, setChip } = g
+  const dev = hl2Dev(s)
+  const P = LT2_PRICING[dev]
+  const C = P.card
+  const H = P.chips
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const desk = dev === 'desktop'
+  const ink = s.tx                    // #111111
+  const pale = s.onScheme[2].bg       // #F2F2F2
+  const coal = s.onScheme[3].box3     // #161616
+  const wide = ([size, lh], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...extra,
+  })
+  // `[size, line height, seat]`: the seat lowers the ink alone, a `top` that moves no box
+  const mono = ([size, lh, y], extra) => lt2Mono(s, u(size), { lineHeight: lh, minWidth: 0, overflowWrap: 'anywhere', ...(y && { position: 'relative', top: u(y) }), ...extra })
+  const plain = ([size, lh], extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(size), lineHeight: lh, overflowWrap: 'anywhere', ...extra })
+  const cut = { minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }
+
+  const n = s.tiers.length
+  const at = n ? Math.max(0, Math.min(chip >= 0 ? chip : s.tierShown, n - 1)) : -1
+  const t = n ? s.tiers[at] : null
+
+  // The head. The label's number and dash go with its words; the heading is fitted to its widest unbroken run (`vm.titleWordEms`), wrapping between words.
+  const e = s.secEyebrow
+  const label = !!e && (
+    <div style={row(u(P.label.gap))}>
+      <span data-markup="" style={mono(P.label.size, { flex: 'none', minWidth: u(P.label.num), whiteSpace: 'pre' })}>{`[ ${e.no} ]`}</span>
+      <span aria-hidden style={{ flex: 'none', width: u(P.label.dash), height: 1, background: ink, opacity: 0.7 }} />
+      <span style={mono(P.label.size)}>{e.text}</span>
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={wide(P.h2, s.titleWordEms ? { fontSize: `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` } : null)}>{s.title}</h2>
+  ) : null
+  const quote = !!s.pricingQuote && <p style={plain(P.quote, { whiteSpace: 'pre-line' })}>{s.pricingQuote}</p>
+  // The stars stand while there is a rating; the count and the rating are spans of their own (the panel's focus box finds elements) round the markup's `·`.
+  const St = P.stars
+  const stars = (!!s.pricingRating || !!s.pricingReviews) && (
+    <div style={row(u(St.gap), { flexWrap: 'wrap', rowGap: u(St.gap / 2), minHeight: u(St.size) })}>
+      {!!s.pricingRating && <span aria-hidden style={{ flex: 'none', width: u(St.w), fontSize: u(St.size) }}><LatticeStars style={{ marginLeft: '0.09em' }} /></span>}
+      <span style={mono(St.text)}>
+        {!!s.pricingReviews && <span>{s.pricingReviews}</span>}{!!s.pricingReviews && !!s.pricingRating && ' · '}
+        {!!s.pricingRating && <span>{s.pricingRating}</span>}
+      </span>
+    </div>
+  )
+  // The highlights (`vm.pricePerks`): the turning arrow and the bolt by place, repeating, after the small square.
+  const box = (on) => ({
+    boxSizing: 'border-box', minHeight: u(H.h), maxWidth: '100%', ...(on ? { padding: `0 ${u(H.px)}`, background: ink, color: pale }
+      : { padding: `0 calc(${u(H.px)} - 1px)`, border: `1px solid ${ink}`, borderRadius: 3 }),
+  })
+  const word = [H.size, 1.1, 1.7]
+  const chipRow = { flexWrap: 'wrap', rowGap: u(H.gap) }
+  const perks = s.pricePerks.length > 0 && (
+    <div style={row(u(H.gap), chipRow)}>
+      {s.pricePerks.map((w, i) => (
+        <span key={i} style={row('0px', box(false))}>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(H.sq + H.in), fontSize: u(H.size) }}><LatticeGlyph name="square" /></span>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', fontSize: u(H.size), width: u(i % 2 ? H.bolt + H.in : H.sign), ...(i % 2 ? { paddingLeft: '0.2em' } : { paddingLeft: '0.13em' }), boxSizing: 'border-box' }}>
+            <LatticeGlyph name={i % 2 ? 'bolt' : 'reload'} style={{ marginTop: '0.12em' }} />
+          </span>
+          <span style={mono(word)}>{w}</span>
+        </span>
+      ))}
+    </div>
+  )
+  const nameOf = (p, i) => p.name || `Package ${i + 1}`
+  const picker = n > 1 && (
+    <div role={s.live ? 'group' : undefined} aria-label={s.live ? 'Package' : undefined} style={row(u(H.gap), chipRow)}>
+      {s.tiers.map((p, i) => (
+        <span key={p.n} {...pressable(`Show ${nameOf(p, i)}`, s.live ? () => setChip(i) : undefined, { 'aria-pressed': i === at })}
+              style={{ ...row('0px', box(i === at)), cursor: s.live ? 'pointer' : undefined }}>
+          <span style={mono(word, cut)}>{nameOf(p, i)}</span>
+        </span>
+      ))}
+    </div>
+  )
+  const head = (
+    <div style={col(u(P.gap), { alignItems: 'stretch', minWidth: 0, ...(desk && { gridRow: 2 }) })}>
+      {(label || h2) && <div style={col(u(P.headGap), { alignItems: 'stretch' })}>{label}{h2}</div>}
+      {quote}
+      {stars}
+      {perks}
+      {picker}
+    </div>
+  )
+
+  // The card, pale on near-black. The tag is one line, at most half the card wide.
+  const F = C.feats
+  const G = C.tag
+  const tag = t?.featured && !!s.priceRing && (
+    <span style={{
+      position: 'absolute', top: u(G.top), right: 0, boxSizing: 'border-box', maxWidth: '50%', minHeight: u(G.h), padding: `0 ${u(G.px)}`,
+      display: 'flex', alignItems: 'center', background: s.bg, color: ink, transform: 'rotate(3deg)',
+    }}><span style={mono(G.text, cut)}>{s.priceRing}</span></span>
+  )
+  const cardBox = {
+    position: 'relative', boxSizing: 'border-box', minWidth: 0, background: coal, color: pale, border: `1px solid ${LT2_CARD_EDGE}`, borderRadius: u(C.r), transform: 'rotate(-1deg)', padding: u(C.pad),
+    ...(s.live && { '--hvRing': pale }),
+  }
+  const card = t ? (
+    <div style={{ ...cardBox, ...col(u(C.gap), { alignItems: 'stretch' }) }}>
+      <div style={row(u(C.gap), { justifyContent: 'space-between' })}>
+        <span data-markup="" style={wide(C.num, { flex: 'none' })}>{String(at + 1).padStart(2, '0')}</span>
+        {!!t.length && <span style={mono(C.len, { opacity: 0.85, textAlign: 'right' })}>{t.length}</span>}
+      </div>
+      {!!t.name && <h3 style={wide(C.name)}>{t.name}</h3>}
+      {!!t.blurb && <p style={plain(C.blurb)}>{t.blurb}</p>}
+      {/* The price is one run in the display face, a range's second half after a real space, so a long one wraps there; the unit stands after it, at the frame's
+          distance over the price's foot. A price of words alone sets smaller and wraps. */}
+      {(!!t.price || !!s.tierUnit) && (
+        <div style={row(u(C.priceGap), { alignItems: 'flex-end', flexWrap: 'wrap', rowGap: u(C.price[0] * 0.1) })}>
+          {!!t.price && (
+            <div style={wide(t.prose ? [C.price[0] * 0.6, 1.05] : C.price, { minWidth: 0, ...(!t.prose && { overflowWrap: 'normal' }) })}>
+              {!!t.lead && <span style={{ display: 'inline-block' }}>{t.lead}</span>}
+              <span style={t.prose ? undefined : { display: 'inline-block', whiteSpace: 'nowrap' }}>{t.amount}</span>
+              {!!t.tail && <>{' '}<span>{t.tail}</span></>}
+            </div>
+          )}
+          {!!s.tierUnit && <span style={mono(C.unit, { opacity: 0.8, paddingBottom: u(C.unitFoot) })}>{s.tierUnit}</span>}
+        </div>
+      )}
+      <div aria-hidden style={{ flex: 'none', height: u(C.rule), background: pale }} />
+      <div style={col(u(F.gap), { alignItems: 'stretch', minHeight: u(F.minH) })}>
+        {t.feats.map((f, j) => (
+          <div key={j} style={row(u(F.rowGap), { alignItems: 'flex-start' })}>
+            <span aria-hidden style={{ flex: 'none', display: 'flex', alignItems: 'center', width: u(F.box), height: u(F.text[0] * F.text[1]), fontSize: u(F.sign) }}>
+              <LatticeGlyph name="long" style={{ marginLeft: '0.13em' }} />
+            </span>
+            <span style={plain(F.text, { minWidth: 0 })}>{f}</span>
+          </div>
+        ))}
+      </div>
+      {!!s.pricingCta && (
+        <LatticeBracket2 s={s} label={s.pricingCta} to={s.tierBookTo} u={u} P={C.pill} ink={pale}
+          style={{ alignSelf: 'flex-start', maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+      )}
+      {tag}
+    </div>
+  ) : (
+    <div style={{ ...cardBox, ...plain([C.blurb[0] * 1.2, C.blurb[1]]) }}>No packages yet.</div>
+  )
+
+  const X = P.cross
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: ink, ...(s.live && { '--hvRing': ink }) }}>
+      {X && (
+        <div aria-hidden style={{
+          position: 'absolute', left: u(X[0]), bottom: u(X[1]), width: u(X[2]), height: u(X[3]), boxSizing: 'border-box', borderRight: `1px solid ${ink}`, opacity: 0.7, pointerEvents: 'none',
+        }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: ink }} />
+        </div>
+      )}
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(desk ? { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', columnGap: u(P.colGap) } : col(u(P.stackGap), { alignItems: 'stretch', minHeight: u(P.minH) })),
+      }}>
+        {desk ? (
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: `minmax(0, 1fr) auto minmax(${u(P.clear)}, 1fr)`, minWidth: 0, minHeight: u(P.rowH) }}>{head}</div>
+        ) : head}
+        {desk ? <div style={{ alignSelf: 'center', minWidth: 0 }}>{card}</div> : card}
+      </div>
+    </div>
+  )
+}
+
 // Backline's layout-2 pricing (plans/backline/layout-2.md, section 7; 208:51171 · 208:50078 · 208:58226): khaki paper under a torn head. The eyebrow after
 // `№ —`, a typewriter heading with a pencil ring round its last word (1440 and 768), the quote, the stars line, two highlight chips and the packages' names;
 // beside them (under them, narrow) a cream rate card in a dashed olive outline, turned a degree, with its number, its length, the plan, a price in a large
@@ -20974,9 +21188,10 @@ function Pricing({ s }) {
     // Midcentury's (MidcenturyPricing2, plans/midcentury/layout-2.md, section 7) takes the same arm and the same bundle.
     // Headliner's (HeadlinerPricing2, plans/headliner/layout-2.md, section 7) too.
     // Backline's (BacklinePricing2, plans/backline/layout-2.md, section 7) too.
-    if (s.paperback || s.midcentury || s.headliner || s.backline) {
+    // Lattice's (LatticePricing2, plans/lattice/layout-2.md, section 7) too.
+    if (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice) {
       const g = { chip, setChip }
-      const Own = s.backline ? BacklinePricing2 : s.midcentury ? MidcenturyPricing2 : s.headliner ? HeadlinerPricing2 : PaperbackPricing2
+      const Own = s.lattice ? LatticePricing2 : s.backline ? BacklinePricing2 : s.midcentury ? MidcenturyPricing2 : s.headliner ? HeadlinerPricing2 : PaperbackPricing2
       return <Own s={s} g={g} />
     }
 

@@ -825,6 +825,11 @@ the search box pale, so its focus ring comes from `FOCUS_RING`. `latticeArt.jsx`
 `LatticeGallery2` / `LT2_GALLERY` in the seam's layout-2 arm with the other four templates' trees, seat 5 (`#ED6D40`) at every width, one orange with pricing below it. The first round corners since the media's fan (20), and the video's white square play
 again. `latticeArt.jsx` gained `close`. No new photograph and no crop. Everything else is in `notes/gallery.md`, *Lattice · layout 2*.
 
+### Lattice · layout 2 · The pricing (section 7, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticePricing2` / `LT2_PRICING` on Scheme 5's orange, one ground with the gallery above it: the numbered label, the heading, the quote, the stars and the outlined highlights beside one near-black card turned a degree, with an orange tag on its corner.
+The names' row, the drawn signs (`LatticeStars`, `reload`, `bolt`, `long`) and the 1440 crosshair's rule are in `notes/pricing.md`, *Lattice · layout 2*. The bracket button is section 4's. No photograph.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

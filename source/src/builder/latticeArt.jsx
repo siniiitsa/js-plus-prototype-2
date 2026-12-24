@@ -14,6 +14,11 @@ const LT_GLYPHS = {
   square: { w: 0.507, h: 0.507, vb: '0 0 1 1', d: 'M0 0H1V1H0Z' },
   // the gallery's `✕` (section 6), off the 1440 label's own outline (208:4825)
   close: { w: 0.762, h: 0.768, vb: '0 0 9.906 9.984', d: 'M0.702 9.984L0 9.282L4.264 4.992L0 0.702L0.702 0L4.966 4.29L9.204 0L9.906 0.702L5.642 4.992L9.906 9.282L9.204 9.984L4.966 5.72Z' },
+  // the features' long thin arrow (section 7; 208:4895), turned back by the card's degree
+  long: { w: 0.694, h: 0.242, vb: '0 0 0.694 0.242', d: 'M0.514 0.242C0.5227 0.222 0.5317 0.2044 0.541 0.189C0.5503 0.173 0.5597 0.1594 0.569 0.148L0 0.148L0 0.094L0.569 0.094C0.5597 0.082 0.5503 0.0684 0.541 0.053C0.5317 0.037 0.5227 0.0194 0.514 0L0.561 0C0.603 0.0487 0.6473 0.0847 0.694 0.108L0.694 0.134C0.6473 0.1567 0.603 0.1927 0.561 0.242L0.514 0.242Z' },
+  // the highlights' two (section 7): the turning arrow off 208:4863, and the bolt, which the frames' export sets in the emoji font (208:4868), drawn flat
+  reload: { w: 0.917, h: 0.86, vb: '0 0 0.917 0.86', d: 'M0.729 0.075C0.823 0.135 0.917 0.263 0.917 0.43C0.917 0.668 0.725 0.86 0.487 0.86C0.249 0.86 0.057 0.668 0.057 0.43C0.057 0.31 0.105 0.201 0.184 0.125C0.137 0.126 0.075 0.117 0 0.096L0.037 0.051C0.145 0.051 0.238 0.033 0.316 0L0.338 0.018C0.318 0.101 0.317 0.196 0.336 0.302L0.299 0.346C0.265 0.276 0.245 0.217 0.238 0.17C0.182 0.225 0.128 0.313 0.128 0.43C0.128 0.629 0.288 0.789 0.487 0.789C0.685 0.789 0.846 0.629 0.846 0.43C0.846 0.255 0.723 0.154 0.689 0.133L0.729 0.075Z' },
+  bolt: { w: 0.58, h: 1, vb: '0 0 0.58 1', d: 'M0.36 0L0 0.56H0.24L0.16 1L0.54 0.42H0.29Z' },
   dot: { w: 0.47, h: 0.47, vb: '0 0 8 8', d: 'M4 0a4 4 0 1 0 0 8a4 4 0 1 0 0-8Z' },
 }
 
@@ -23,6 +28,17 @@ export function LatticeGlyph({ name, fill = 'currentColor', style }) {
     <svg viewBox={g.vb} width={`${g.w}em`} height={`${g.h}em`} fill="none" aria-hidden="true"
       style={{ display: 'inline-block', flex: 'none', overflow: 'visible', ...style }}>
       <path d={g.d} fill={fill} />
+    </svg>
+  )
+}
+
+// The frames' `★★★★★` (208:4856; section 7), Inter's star on its advance at 12 % tracking.
+const LT_STAR = { w: 0.8636, h: 0.8253, adv: 1.1659, d: 'M0.4318 0.6314L0.1634 0.8253L0.2692 0.5099L0 0.3153H0.3295L0.4318 0L0.5341 0.3153H0.8636L0.5945 0.5099L0.7003 0.8253L0.4318 0.6314Z' }
+export function LatticeStars({ n = 5, fill = 'currentColor', style }) {
+  const W = +(LT_STAR.adv * (n - 1) + LT_STAR.w).toFixed(4)
+  return (
+    <svg viewBox={`0 0 ${W} ${LT_STAR.h}`} width={`${W}em`} height={`${LT_STAR.h}em`} aria-hidden="true" style={{ display: 'block', flex: 'none', ...style }}>
+      {Array.from({ length: n }, (_, i) => <path key={i} d={LT_STAR.d} fill={fill} transform={`translate(${+(i * LT_STAR.adv).toFixed(4)} 0)`} />)}
     </svg>
   )
 }
