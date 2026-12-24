@@ -607,6 +607,8 @@ const SEEDS = {
       header: latticeBio, bio: latticeHero, form: latticePortrait, video: latticeHero,
       // The gallery (section 6; user call, 2026-12-24) is the frame's five seats: the large photograph and the first tile are the same picture, as drawn.
       gallery: [latticeBio, latticeBio, latticeHero, latticePortrait, latticeAlt],
+      // The form's (section 10) two photographs under the promises, the portrait left and the fourth right (`formPhotos`, read by `defaultImage`).
+      formPhotos: { photo: latticePortrait, photo2: latticeAlt },
       avatars: { video: latticeBio },
       rowArt: { media: [latticeAlt, latticeHero, latticePortrait, latticeAlt, latticeBio],
         video: [latticeHero, latticePortrait, latticeAlt, latticeBio, latticeHero] },

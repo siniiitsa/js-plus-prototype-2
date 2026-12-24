@@ -354,7 +354,7 @@ const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'p
 const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Lattice's layout 2 (plans/lattice/layout-2.md, session 0): each section adds its own as it draws its `Lattice<Cat>2`. The header joins in section 1 for its
 // bar's fit (`vm.lt2Nav`) and pads nothing here: its foot strip runs to the window's edges, so it bleeds and insets its own stage.
-const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map'])
+const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -383,8 +383,11 @@ const MC2_FORM_FOCUS = '50% 13%'
 // A price word in ems as each layout-2 card with a `COPY2.form` row sets its price, for the trees that fit it to half the head row (`vm.formPriceEms`):
 // Midcentury's League Spartan in capitals, tracked as the tree sets it, 6 % over the table (the map's stat tiles' allowance). A template with
 // no entry (Paperback) sets its price at the frame's size. Headliner's is Anton tracked -0.5 % (`hl2WordEms`, the stat tiles' and the heads').
-// Backline's is TT2020 at the heads' tracking (`bl2NameEms`).
-const FORM2_PRICE_EMS = { Midcentury: (w) => 1.06 * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length), Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w) }
+// Backline's is TT2020 at the heads' tracking (`bl2NameEms`), and Lattice's the wide Archivo at its heads' (`lt2WordEms`).
+const FORM2_PRICE_EMS = { Midcentury: (w) => 1.06 * (spartanEms(w.toUpperCase()) + 0.005 * [...w].length), Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w), Lattice: (w) => lt2WordEms(w) }
+// The layout-2 form's left photograph, seeded (section 10 of plans/lattice/layout-2.md): `lattice-portrait.jpg` in the frame's 431.36 x 260 box, the `object-position` that keeps
+// the hair and the face the frame's fill shows (208:5171). By slot and width, not a `FOCUS` row (photos.js): the same file is the card's square avatar, centred.
+const LT2_FORM_FOCUS = '50% 14%'
 // The layout-2 footer's fit (section 12): the statement and the name set in League Spartan, each to its widest word. `spartanEms` is read at 1000 px; the
 // factor held words of 17 to 27 letters on one line at the three widths (plans/midcentury/layout-2.md, *Settled in section 12*); no smaller one was tried.
 const MC2_FOOT_FIT = 1.06
@@ -2208,8 +2211,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The media's head (section 3) wraps in its column and is fitted the same way, and the dot grid over its list goes where the list's own label or heading would reach it.
   // The repertoire's (section 5) wraps across the block, fitted the same way, and the gallery's (section 6) in the room its label leaves.
   // Pricing's (section 7) wraps in its column, and the calendar's (section 8) in its box beside the two labels. The map's (section 9) wraps in its
-  // travel card.
-  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map') && d === 1) {
+  // travel card, and the form's (section 10) in the column beside its card.
+  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...unbrokenRuns(vm.title).map(lt2WordEms)).toFixed(3)
     if (cat === 'bio') vm.lt2Cross = lattice2BioCross({ label: vm.secEyebrow?.text, heading: vm.title })
     if (cat === 'media') vm.lt2Dots = lattice2MediaDots({ dev: Z.dev, no: vm.secEyebrow?.no, label: vm.mediaListLabel, heading: vm.mediaListHeading })
@@ -3147,7 +3150,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.formPhoto2 = c.photo2 !== undefined ? (c.photo2 ?? undefined) : defaultImage(cat, T.name, 'photo2', d)
   // Midcentury's layout-2 left photograph is the bio's tall armchair file in a wide box (plans/midcentury/layout-2.md, section 10): the
   // seed alone is seated on the performer's head and shoulders, the frame's crop; an upload is framed in the crop editor and stays centred.
-  vm.formPhotoPos = cat === 'form' && T.name === 'Midcentury' && d === 1 && c.photo === undefined ? MC2_FORM_FOCUS : undefined
+  // Lattice's (plans/lattice/layout-2.md, section 10) is the portrait, cut 14 % down in the same way.
+  vm.formPhotoPos = cat === 'form' && d === 1 && c.photo === undefined ? { Midcentury: MC2_FORM_FOCUS, Lattice: LT2_FORM_FOCUS }[T.name] : undefined
   // The address every enquiry is mailed to, and the whole of this section's
   // live seam. It was a field that edited nothing until the submit was made
   // real — cta's and para's state on the booking calendar before it. One
@@ -3172,8 +3176,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // word in the face's ems (`FORM2_PRICE_EMS`), so the tree sets a long word smaller instead of breaking inside it.
   const priceEms2 = form2 && FORM2_PRICE_EMS[T.name]
   if (priceEms2) {
-    // Backline's by its unbroken runs, so a Japanese price wraps between its signs at the frame's size (user call, the sweep, 2026-12-23).
-    const words = T.name === 'Backline' ? unbrokenRuns(vm.formPrice ?? '') : String(vm.formPrice ?? '').split(/\s+/).filter(Boolean)
+    // Backline's and Lattice's by their unbroken runs, so a Japanese price wraps between its signs at the frame's size (user call, the sweep, 2026-12-23).
+    const words = T.name === 'Backline' || T.name === 'Lattice' ? unbrokenRuns(vm.formPrice ?? '') : String(vm.formPrice ?? '').split(/\s+/).filter(Boolean)
     vm.formPriceEms = +Math.max(0, ...words.map(priceEms2)).toFixed(3)
   }
   // A layout-2 form types the button in the frame's case (`form2`, its `COPY2.form` row, above; fieldSeed reads the same row).

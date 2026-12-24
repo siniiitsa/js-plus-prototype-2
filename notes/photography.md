@@ -304,3 +304,5 @@ right), `-viewer` (foot, right), `-bio` (left, right), `-shot-7` (foot, right), 
   for the wider seat a pick moves them to; the digest shows no other section moved by it.
 - **Lattice layout 2's gallery** (2026-12-24) adds no file and no crop: five seats from layout 1's four (`latticeBio` twice, `latticeHero`, `latticePortrait`, `latticeAlt`), each a centred cover, as every frame's is. None of the four has a
   `FOCUS` row, and none may take one for this layout: it would move layout 1. A crop needed later goes by slot and width.
+- **Lattice layout 2's form** (2026-12-24) adds no file and one crop: `formPhotos` are `latticePortrait` (left) and `latticeAlt` (right), 1440 alone, the left at `50% 14%` (`LT2_FORM_FOCUS`, through `vm.formPhotoPos`, as Midcentury's `MC2_FORM_FOCUS`), for the seeded picture only:
+  an upload is centred. The crop editor opens the seed centred, since it reads `FOCUS` and not this key; Apply untouched keeps the seed and its 14 %.

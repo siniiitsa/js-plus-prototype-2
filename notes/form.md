@@ -644,6 +644,26 @@ submit and the sent state are the seam's.
   title 24, measured beside a 12-character price and a 27-character unit (48 alone), and kicker 31 (a second line past 18 at 390 beside that same column).
 - **Proofs**: `inline-probe` 15 slots a width, the three stamp fields ledgered (`Backline.1.form.stamp*`); `focus-probe --prime` 23 controls; `photo-probe` 3 slots at 1440 and 1 at 768, with `--blank` and `--drop`.
 
+## Lattice · layout 2 (plans/lattice/layout-2.md, section 10, 2026-12-24)
+
+`LatticeForm2` / `LT2_FORM` (`EncoreSection.jsx`, just before `EnquiryForm`), on `s.v1 && s.lattice`, dispatched after Backline's with the same `g`. Frames `208:5171` · `208:10238` · `208:14089` (888 / 716.97 / 622.09 tall; rendered 888 / 717.8 / 621.4).
+The boxes, the date mask, the refusal, the mailto and the sent state are the seam's; the block owns no hook and there is no `<form>`.
+
+- **Stage**: the root is the stage (`'form'` in `LT2_STAGES`; it pads nothing itself). Orange (Scheme 5) at every width, one ground with the map above, no seam. The card `s.onScheme[2].bg`, its edge `s.onScheme[1].box3`, a box `s.onScheme[2].box1`. The frame's card shadow is the ground's own orange at 30 %, so it is not drawn.
+- **Composition**: at 1440 a copy column (label, heading, promises, two photographs) and the card, each centred between two equal springs. **The card's upper spring never goes under `clear` (69 frame px), 24 below the crosshair's foot** (user call): centred up to four boxes, held there from five, and the band grows down from six.
+  At 768 and 390 the card stands under the copy and grows down. Every height is a minimum. **The card is not sticky.** So at 1440 a refusal lifts a centred card's top by half the added line (about 9 px on the canvas), and the sent panel, being shorter, stands about 47 px lower than the form.
+- **1440 alone**: the two photographs and the crosshair. `photo` is `latticePortrait` at **14 % down** (`vm.formPhotoPos`, `LT2_FORM_FOCUS`: `notes/photography.md`), `photo2` is `latticeAlt`, centred. The avatar is the form's `image`.
+- **Copy**: `FORM2_LATTICE` (`COPY2.form`): `Book the act`, the heading with no typed break, `Check availability`. `eyebrow` and `photo2` read design 1; `note` reads design 2 alone. The name and the act type are the page's; the frame's `DJ · Live band` is not seeded.
+  **The label carries the section's number** (`eyebrowNo`): 004 on a seeded card-2 page, and an emptied label drops the number and the section from the count.
+- **Boxes**: a label over a box in a 2 px ink border. **`--ph: 0.614`** on the live boxes and the canvas spans (`LT2_FORM_PH`; user call). **A refused box** turns its border `#C4542C` (`s.box3`) and adds a 1 px inset of it, 3 px in all, with the reason in ink under it (user call).
+- **Keyboard**: the boxes take `.hv-field` and the submit and `Write another` `.hv-focus`, all ringed ink: the root sets `--boxRing` and `--hvRing`, so there is no `FOCUS_RING` row. The hand-off is Headliner's (`[data-lt2-form]`). With no enquiry address the submit is an inert span.
+  The submit is `LatticeBracket2`, which gained `as` and `tagProps` for it; its other callers did not move.
+- **Fitted**: the heading by `titleWordEms`; the price by `vm.formPriceEms` (`FORM2_PRICE_EMS.Lattice`), with `FLOOR_AT` `form.price: { Lattice: [1] }`, both by their unbroken runs, so a Japanese one wraps at full size.
+- **Glyphs drawn**: the promises' `→` (`long`), the submit's (`arrow`), the stars (`LatticeStars`).
+- **Caps** (index 1, `limits.mjs form --themes=5 --designs=1 --check --extra-lines=who.kicker`: the act type takes a second line at 390): eyebrow 36, heading 41, promises 65 a line (9 rows), `fields.label` 43, `fields.placeholder` 50, price 10, priceUnit 18 (21 alone; lowered so the name keeps its room),
+  bookings 32, cta 33; `IDENTITY_CHARS.form` title 24 and kicker 30. A 24-character name beside the longest price is 2 / 1 / 3 lines. A run of capital `W`s with no space breaks inside itself, and a hint too wide for its box ends in `…`.
+- **Proofs**: `inline-probe` 15 slots a width, `focus-probe --prime` 20 controls at three widths, `photo-probe` 3 slots at 1440 and 1 at 768 with `--blank` and `--drop`; no ledger row.
+
 ## Focus ring (2026-12-07)
 
 Every published box takes a 2px ring, 2px outside it, on `:focus-visible` (a text box matches on a click too).

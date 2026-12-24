@@ -17440,16 +17440,17 @@ const LT2_VIDEO = {
 }
 
 // The frames' other button (208:4606 · 208:9678): the label and the drawn `→` between four corner marks, no ground. `P` is `LatticePill2`'s box with `mark`, a corner's
-// arm. A link only live: to the section `to`, or to the outside address `ext`. Layout 1's `BracketButton` types its arrow and has its own box.
-function LatticeBracket2({ s, label, to, ext, u, P, ink, style }) {
+// arm. A link only live: to the section `to`, or to the outside address `ext`; or the element `as` with `tagProps`, a control of the caller's own (the form's submit).
+// Layout 1's `BracketButton` types its arrow and has its own box.
+function LatticeBracket2({ s, label, to, ext, as, tagProps, u, P, ink, style }) {
   const c = ink ?? s.tx
   const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
-  const Tag = link ? 'a' : 'span'
+  const Tag = as ?? (link ? 'a' : 'span')
   const edge = `1px solid ${c}`
   const mark = (v, h) => ({ position: 'absolute', boxSizing: 'border-box', width: u(P.mark), height: u(P.mark), pointerEvents: 'none', [v]: 0, [h]: 0,
     ...(v === 'top' ? { borderTop: edge } : { borderBottom: edge }), ...(h === 'left' ? { borderLeft: edge } : { borderRight: edge }) })
   return (
-    <Tag {...link} className={link ? 'hv-focus' : undefined} style={{
+    <Tag {...(as ? tagProps : { ...link, className: link ? 'hv-focus' : undefined })} style={{
       ...row(u(P.gap), { justifyContent: 'center' }), position: 'relative', flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
       color: c, cursor: 'pointer', textDecoration: 'none', ...lt2Mono(s, u(P.size), { whiteSpace: 'nowrap' }), ...style,
     }}>
@@ -50049,6 +50050,266 @@ function BacklineForm2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the form (plans/lattice/layout-2.md, section 10; 208:5171 · 208:10238 · 208:14089: 1440 x 888, 768 x 717, 390 x 622). An own tree on the seam's bundle
+// (`g`): the boxes, the errors, the date mask, the mailto and the sent state are the seam's, and only the picture is Lattice's. The map's orange (Scheme 5) runs on into it
+// with no seam. The head (the numbered label, the heading, the promises behind their thin arrows, and at 1440 alone two photographs, 1.36fr and 1fr) beside a pale card at
+// 1440 and over it narrow. The card: the square avatar in a 1 px near-black ring, the name over the act type, the price over its unit on the right, five drawn stars and the
+// bookings line, a rule, three labels over boxed inputs with a 2 px near-black edge, and the submit between four corner marks.
+//
+// The stage is `vm.pad`'s (LT2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, hairlines and box edges in px. Heights are minimums
+// (user call, 2026-12-24): each narrow band is the content's own sum and grows down. At 1440 the head and the card are centred in a row of 696, each between two equal
+// springs whose upper one is never less than `clear`, so neither rises within 24 of the crosshair's foot: the card is centred up to four boxes, held there from five,
+// and the band grows from six.
+//
+// The frame's card shadow is the ground's own orange at 30 %, nothing on the orange, so it is not drawn. The frames type `DJ · Live band`; the line is the page's Kicker.
+// Fields it reads: `image`, `photo`, `photo2`, `eyebrow` (`vm.secEyebrow`, numbered), `heading`, `promises`, `price`, `priceUnit`, `bookings`, `fields`, `cta`, `email`.
+const LT2_FORM = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, right: 545.14, rowH: 696, clear: 69, cross: [801.61, 101.03, 120, 40], hw: 772.86, gap: 18, headGap: 12,
+    label: { num: [12, 1.2], size: [12, 1.2], w: 58.81, gap: 10, dash: 30 }, h2: [43, 0.941],
+    prom: { row: true, gap: 22, inner: 10, box: 15.84, sign: 16, text: [15, 1.3, 1.9] }, photos: { gap: 24, h: 260, r: 20, fr: [1.36, 1] },
+    card: {
+      pad: 28, gap: 12, r: 16, avatar: 56, ar: 10, topGap: 12, textGap: 6, name: [16, 1.2, 0.6], role: [12, 1.2, 0.6], priceW: 92, price: [20, 1, 1.9], priceEnd: 4, unitEnd: 0, unit: [11, 1.2, 1],
+      stars: { h: 15, size: 15, w: 87, gap: 8, text: [12, 1.2, 1] },
+      field: { gap: 6, label: [12, 1.2], h: 46, pad: 16, text: 15 }, pill: { h: 46, pad: 22, size: 13, gap: 10, arrow: 8.48, mark: 9 },
+    },
+  },
+  tablet: {
+    fw: 768, top: 73.09, foot: 73.09, padX: 19.5, stackGap: 39.2, hw: 728.99, gap: 14.71, headGap: 9.78,
+    label: { num: [10, 1.139, 1], size: [9, 1.266, 1], w: 47.46, gap: 8.16, dash: 24.68 }, h2: [35, 0.949],
+    prom: { row: false, gap: 6.55, inner: 8.16, box: 13.29, sign: 13, text: [12, 1.327, 1.3] }, photos: null,
+    card: {
+      pad: 22.88, gap: 9.78, r: 14, avatar: 45.56, ar: 8, topGap: 9.78, textGap: 5.7, name: [13, 1.231, 0.7], role: [10, 1.139, 1.2], priceW: 79.73, price: [19, 0.984, 1.2], priceEnd: 4, unitEnd: 4, unit: [9, 1.266, 0.9],
+      stars: { h: 12.34, size: 12, w: 71.19, gap: 6.55, text: [9, 1.266, 1.2] },
+      field: { gap: 5.7, label: [10, 1.139, 1.2], h: 37.97, pad: 13.39, text: 12 }, pill: { h: 37.97, pad: 18, size: 11, gap: 8.16, arrow: 6.64, mark: 7.59 },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 57.49, padX: 24, stackGap: 33.6, hw: 342, gap: 12.6, headGap: 8.4,
+    label: { num: [10, 1.2, 1], size: [10, 1.2, 1], w: 49, gap: 7, dash: 21 }, h2: [22, 1],
+    prom: { row: false, gap: 6, inner: 7, box: 11.06, sign: 11, text: [11, 1.359] }, photos: null,
+    card: {
+      pad: 19.6, gap: 8.4, r: 12, avatar: 39, ar: 6, topGap: 8.4, textGap: 6, name: [12, 1.2, 0.6], role: [10, 1.2, 0.7], priceW: 84, price: [20, 1, 0.7], priceEnd: 4, unitEnd: 0, unit: [10, 1.2, 1.2],
+      stars: { h: 12, size: 12, w: 70, gap: 6, text: [10, 1.2, 1.2] },
+      field: { gap: 6, label: [10, 1.2, 1], h: 34, pad: 11.8, text: 12 }, pill: { h: 38, pad: 15.4, size: 11, gap: 7, arrow: 7, mark: 6 },
+    },
+  },
+}
+// The frames' hint is `#6B6B6B` on the `#FAFAFA` box, which is the ink at 0.614 (5.11:1; user call, 2026-12-24): `index.css`'s `--ph` and the canvas span draw the same.
+const LT2_FORM_PH = 0.614
+
+function LatticeForm2({ s, g }) {
+  const { at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const dev = hl2Dev(s)
+  const P = LT2_FORM[dev]
+  const C = P.card
+  const F = C.field
+  const Pr = P.prom
+  const Ph = P.photos
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = s.tx                    // #111111
+  const pale = s.onScheme[2].bg       // #F2F2F2, the card
+  const light = s.onScheme[2].box1    // #FAFAFA, a box
+  const edge = s.onScheme[1].box3     // #C4C4C4, the card's hairline
+  const burnt = s.box3                // #C4542C, a refused box's edge (user call, 2026-12-24)
+  // `[size, line height, seat]`: the seat lowers the ink alone, a `top` that moves no box
+  const seat = (y) => (y ? { position: 'relative', top: u(y) } : null)
+  const wide = ([size, lh, y], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...seat(y), ...extra,
+  })
+  const mono = ([size, lh, y], extra) => lt2Mono(s, u(size), { lineHeight: lh, minWidth: 0, overflowWrap: 'anywhere', ...seat(y), ...extra })
+  const plain = ([size, lh, y], extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(size), lineHeight: lh, overflowWrap: 'anywhere', ...seat(y), ...extra })
+
+  // The head. The label's number and dash go with its words; the heading is fitted to its widest unbroken run (`vm.titleWordEms`) and keeps a typed line break.
+  const e = s.secEyebrow
+  const label = !!e && (
+    <div style={row(u(P.label.gap))}>
+      <span data-markup="" style={mono(P.label.num, { flex: 'none', minWidth: u(P.label.w), whiteSpace: 'pre' })}>{`[ ${e.no} ]`}</span>
+      <span aria-hidden style={{ flex: 'none', width: u(P.label.dash), height: 1, background: ink, opacity: 0.7 }} />
+      <span style={mono(P.label.size)}>{e.text}</span>
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={wide(P.h2, { whiteSpace: 'pre-line', ...(s.titleWordEms && { fontSize: `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` }) })}>{s.title}</h2>
+  ) : null
+  // The promises, each behind the frame's thin `→` (drawn: the served Archivo holds none), a wrapping row at 1440 and a column narrow.
+  const promises = s.formPromises.length > 0 && (
+    <div style={Pr.row ? row(u(Pr.gap), { flexWrap: 'wrap', rowGap: u(Pr.gap / 4), alignItems: 'flex-start' }) : col(u(Pr.gap), { alignItems: 'stretch' })}>
+      {s.formPromises.map((p, i) => (
+        <div key={i} style={row(u(Pr.inner), { minWidth: 0, alignItems: 'flex-start' })}>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', alignItems: 'center', width: u(Pr.box), height: u(Pr.text[0] * Pr.text[1]), fontSize: u(Pr.sign) }}>
+            <LatticeGlyph name="long" style={{ marginLeft: '0.13em' }} />
+          </span>
+          <span style={plain(Pr.text, { minWidth: 0 })}>{p}</span>
+        </div>
+      ))}
+    </div>
+  )
+  // The two photographs (1440 alone). The seeded left one is seated where the frame crops it (`vm.formPhotoPos`); an upload stays centred.
+  const photo = (slot, src, pos) => (
+    <div style={{ position: 'relative', minWidth: 0, height: u(Ph.h), overflow: 'hidden', borderRadius: u(Ph.r), background: ink }}>
+      <Photo s={s} slot={slot} src={src ?? null} ink={pale} initialsSize={36} style={src ? { objectPosition: pos } : { background: ink }} />
+    </div>
+  )
+  const photos = !!Ph && (
+    <div style={{ display: 'grid', gridTemplateColumns: Ph.fr.map((f) => `minmax(0, ${f}fr)`).join(' '), columnGap: u(Ph.gap) }}>
+      {photo('photo', s.formPhoto, s.formPhotoPos)}
+      {photo('photo2', s.formPhoto2)}
+    </div>
+  )
+  // Narrow, a head with nothing in it is not drawn, or the stack's gap stands over the card.
+  const head = (desk || label || h2 || promises) ? (
+    <div style={col(u(P.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {(label || h2) && <div style={col(u(P.headGap), { alignItems: 'stretch', minWidth: 0 })}>{label}{h2}</div>}
+      {promises}
+      {photos}
+    </div>
+  ) : null
+
+  // The card's head row. The name and the act type hug their words, so the panel's focus box is the line's. The price stands over its unit in a column the frame's width at
+  // least and half the row at most, fitted there to its widest unbroken run (`vm.formPriceEms`), so no word is broken.
+  const nameLine = String(s.brand || '').trim()
+  const roleLine = String(s.kicker || '').trim()
+  const priceRoom = ((desk ? P.right : P.fw - 2 * P.padX) - 2 * C.pad - 2) / 2 - C.priceEnd
+  const top = (
+    <div style={row(u(C.topGap), { minWidth: 0, alignItems: 'center' })}>
+      <span style={{ display: 'block', flex: 'none', boxSizing: 'border-box', width: u(C.avatar), height: u(C.avatar), border: `1px solid ${ink}`, borderRadius: u(C.ar), overflow: 'hidden', background: ink }}>
+        <Photo s={s} ink={pale} initialsSize={Math.round(C.avatar * 0.34 * (desk ? 0.82 : 1))} style={s.image ? undefined : { background: ink }} />
+      </span>
+      <span style={col(u(C.textGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
+        {nameLine && <span style={mono(C.name, { maxWidth: '100%' })}>{nameLine}</span>}
+        {roleLine && <span style={mono(C.role, { opacity: 0.75, maxWidth: '100%' })}>{roleLine}</span>}
+      </span>
+      {(!!s.formPrice || !!s.formPriceUnit) && (
+        <span style={col(u(C.textGap), { flex: '0 1 auto', minWidth: u(C.priceW), maxWidth: '50%', alignItems: 'flex-end', textAlign: 'right' })}>
+          {!!s.formPrice && (
+            <span style={wide(C.price, {
+              maxWidth: '100%', boxSizing: 'border-box', paddingRight: u(C.priceEnd), ...(s.formPriceEms && { fontSize: `min(${u(C.price[0])}, ${u(priceRoom / s.formPriceEms)})` }),
+            })}>{s.formPrice}</span>
+          )}
+          {!!s.formPriceUnit && <span style={mono(C.unit, { opacity: 0.75, maxWidth: '100%', boxSizing: 'border-box', paddingRight: u(C.unitEnd) })}>{s.formPriceUnit}</span>}
+        </span>
+      )}
+    </div>
+  )
+  // The stars stand while the bookings line is filled.
+  const St = C.stars
+  const stars = !!s.formBookings && (
+    <div style={row(u(St.gap), { minWidth: 0, minHeight: u(St.h) })}>
+      <span aria-hidden style={{ flex: 'none', width: u(St.w), fontSize: u(St.size) }}><LatticeStars style={{ marginLeft: '0.09em' }} /></span>
+      <span style={mono(St.text)}>{s.formBookings}</span>
+    </div>
+  )
+
+  // One box: near-white inside a 2 px near-black edge, the hint at LT2_FORM_PH. Refused (user call, 2026-12-24): the edge turns burnt orange and a 1 px inset of it joins,
+  // 3 px in all, so weight says it as well as colour; the reason stands under the box in near-black, since the burnt orange is under 4.5:1 on the card.
+  const box = (bad, extra) => ({
+    ...plain([F.text, 'normal']), boxSizing: 'border-box', width: '100%', height: u(F.h), padding: `0 calc(${u(F.pad)} - 2px)`, outline: 'none', borderRadius: 0,
+    border: `2px solid ${bad ? burnt : ink}`, boxShadow: bad ? `inset 0 0 0 1px ${burnt}` : 'none', background: light, color: ink, ...extra,
+  })
+  // The prompt line, under the box `errKey` names (layout 1's rule: the reason beside the box that takes the focus).
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={plain([F.label[0], 1.3])}>{errText}</span>
+  )
+  const field = (f, i) => {
+    const bad = !!(errs && errs.f[i])
+    return (
+      <div key={i} style={col(u(F.gap), { alignItems: 'stretch', minWidth: 0 })}>
+        {!!f.label && <span style={mono(F.label)}>{f.label}</span>}
+        {s.live ? (
+          <input
+            {...cp(i)}
+            value={at(i)} placeholder={f.placeholder} aria-label={f.label || f.placeholder}
+            onChange={(e) => setAt(i, e.target.value)}
+            type={f.kind === 'email' ? 'email' : 'text'}
+            inputMode={f.kind === 'number' || f.kind === 'date' ? 'numeric' : undefined}
+            aria-invalid={bad || undefined}
+            style={{ ...box(bad), '--ph': LT2_FORM_PH }}
+          />
+        ) : (
+          <span style={box(bad, { display: 'flex', alignItems: 'center' })}>
+            <span style={{ opacity: LT2_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.placeholder}</span>
+          </span>
+        )}
+        {errLine(i)}
+      </div>
+    )
+  }
+  // The submit is the seam's `Pill` (the mailto anchor, the refusing button, or the inert span with no address) between the four marks, across the card; a long label wraps.
+  // A sent form swaps the boxes and the submit for the confirmation, so the pressed submit unmounts: by keyboard the focus is handed to Write another, and from Write
+  // another back to the first box, or the next Tab would start from the page's top.
+  const pillBox = { alignSelf: 'stretch', padding: `${u(4)} ${u(C.pill.pad)}`, whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center' }
+  const handOn = (e, sel) => {
+    const cardEl = e.currentTarget.closest('[data-lt2-form]')
+    requestAnimationFrame(() => cardEl?.querySelector(sel)?.focus())
+  }
+  const submit = (
+    <LatticeBracket2
+      s={s} label={s.formCta} u={u} P={C.pill} ink={ink} as={Pill}
+      tagProps={{
+        ...pillLink, className: s.live && onSubmit ? 'hv-focus' : undefined,
+        onClick: onSubmit ? (e) => { const ok = !!pillLink?.href; onSubmit(e); if (ok && e.detail === 0) handOn(e, '[role="button"]') } : undefined,
+      }}
+      style={{ ...pillBox, cursor: onSubmit ? 'pointer' : undefined }}
+    />
+  )
+  // The confirmation takes the form half's place (the head row, the stars and the rule stand). No frame draws it: the title is the price's face, the lines the boxes'.
+  // `sent` is only ever set under s.live.
+  const again = pressable(s.formAgain, () => setSent(false))
+  const sentPanel = (
+    <div style={col(u(C.gap), { alignItems: 'flex-start' })}>
+      <h3 style={wide([C.price[0], 1.05])}>{s.formSentTitle}</h3>
+      <p style={plain([F.text, 1.4])}>{s.formSentBody}</p>
+      {/* Plain text, Retro's reason: the fallback for a browser that opened nothing. */}
+      <span style={plain([F.text, 1.4])}>{s.formEmail}</span>
+      <LatticeBracket2
+        s={s} label={s.formAgain} u={u} P={C.pill} ink={ink} as="span"
+        tagProps={{ ...again, className: 'hv-focus', onKeyDown: again ? (e) => { if (e.key === 'Enter' || e.key === ' ') { again.onKeyDown(e); handOn(e, 'input') } } : undefined }}
+        style={{ ...pillBox, alignSelf: 'flex-start', maxWidth: '100%' }}
+      />
+    </div>
+  )
+  const card = (
+    <div data-lt2-form="" style={col(u(C.gap), {
+      boxSizing: 'border-box', width: '100%', minWidth: 0, padding: u(C.pad), border: `1px solid ${edge}`, borderRadius: u(C.r), background: pale, alignItems: 'stretch',
+    })}>
+      {top}
+      {stars}
+      <span aria-hidden style={{ display: 'block', flex: 'none', height: 2, background: ink }} />
+      {sent ? sentPanel : <>{s.formFields.map(field)}{submit}</>}
+    </div>
+  )
+
+  const X = P.cross
+  // a 1440 column: its block between two equal springs, the upper never less than `clear`
+  const sprung = (block) => (
+    <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+      <span aria-hidden style={{ flex: '1 0 0px', minHeight: u(P.clear) }} />
+      {block}
+      <span aria-hidden style={{ flex: '1 0 0px' }} />
+    </div>
+  )
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: ink, ...WRAP_LONG, ...(s.live && { '--hvRing': ink, '--boxRing': ink }) }}>
+      {X && (
+        <div aria-hidden style={{
+          position: 'absolute', left: u(X[0]), top: u(X[1]), width: u(X[2]), height: u(X[3]), boxSizing: 'border-box', borderRight: `1px solid ${ink}`, opacity: 0.7, pointerEvents: 'none',
+        }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: ink }} />
+        </div>
+      )}
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(desk ? { display: 'grid', gridTemplateColumns: `minmax(0, 1fr) ${u(P.right)}`, columnGap: u(P.colGap), gridTemplateRows: `minmax(${u(P.rowH)}, auto)` }
+          : col(u(P.stackGap), { alignItems: 'stretch' })),
+      }}>
+        {desk ? <>{sprung(head)}{sprung(card)}</> : <>{head}{card}</>}
+      </div>
+    </div>
+  )
+}
+
 function EnquiryForm({ s }) {
   // What the visitor has typed, gated on `s.live` throughout: on the canvas
   // every box is the span it has always been (§12.7), because a live field
@@ -50217,6 +50478,10 @@ function EnquiryForm({ s }) {
   // …and Backline's (plans/backline/layout-2.md, section 10).
   if (s.v1 && s.backline) {
     return <BacklineForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+  }
+  // …and Lattice's (plans/lattice/layout-2.md, section 10).
+  if (s.v1 && s.lattice) {
+    return <LatticeForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
 
   // Lime — the split frames 964:58596 / 986:39885 / 986:39897, as a block
