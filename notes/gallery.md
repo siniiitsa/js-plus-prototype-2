@@ -482,8 +482,8 @@ Frames `208:4802` / `208:9877` / `208:13772` (1440 × 807, 768 × 570, 390 × 43
 - **The play is a white square** (84 / 72 / 59, radius 2, the video's), at 46 % of the photograph's height, **drawn only while the `youtube` link is set** (user call; all three frames draw it).
 - **The head**: `MTV`, the heading in capitals by CSS, `View list` (`Gallery` at 390) and a drawn `✕` (`close` in `latticeArt.jsx`, off the frame's own outline). The label takes at most a third of its row, and the heading is fitted
   (`vm.titleWordEms`) to what that leaves; Han, kana and Hangul wrap at full size (`unbrokenRuns`), so a long Japanese heading makes the band taller. 390 has no small line and no tiles.
-- **No tile is marked at rest; a visitor's pick wears a near-black ring inside** (user call; 4 px at 1440, 3 at 768, following the corners), and a second press puts it back. It is 6.2:1 on the orange, but **a median of 1.2 to 1.7:1 against the sample
-  photographs' own dark edges**, so on these pictures it reads as a dark rim. An empty tile takes no press.
+- **No tile is marked at rest; a visitor's pick wears a near-black ring inside with a 2 px pale line within it** (user calls, 2026-12-24 and, for the pale line, the sweep, 2026-12-28; the ring 4 px at 1440, 3 at 768, `P.ring` and `P.line`, following the corners), and a second press puts it back. It is 6.2:1 on the orange, but **a median of 1.2 to 1.7:1 against the sample
+  photographs' own dark edges**, so alone it read as a dark rim; the pale line is what tells it there. An empty tile takes no press.
 - **The keyboard ring** is near-black on the orange (`--hvRing` on the root, live alone) and pale on the play square, which lies on a photograph, and in the viewer.
 - **The viewer**: near-black at 95 %, square pale buttons with near-black marks, a pale `n / N` in the mono; focus goes back to the label on closing. It steps through every filled slot, seven at most. As in the other viewers, Tab past its last button goes on
   to the page behind.

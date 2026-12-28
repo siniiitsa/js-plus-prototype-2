@@ -488,3 +488,4 @@ sleeveSlot, audio, goTo, toggle, onPick }` as Lattice's and Paperback's are, so 
 - **Caps** (`limits.mjs media --themes=5 --designs=1 --upright --extra-lines=tracks.title,tracks.sub`): eyebrow 31, heading 23, `chipLabel` 30, `listLabel` 40, `listHeading` 13, the counter's words 18 / 18 by hand, `tracks.title` 26 (and at layouts 1, 3 and 4), `tracks.sub` 33, the name 23.
 - **Ledger**: `Lattice.1.media.tracks.sub` (`INLINE_OFF`), `.countLabel` / `.totalLabel` (`INLINE_PART`), `.tracks` (`PHOTO_HEAD`).
 - **Keyboard**: the fan and the rows take none, as on the other layout-2 trees.
+- **A card with a photograph paints no ground under it** (the sweep, 2026-12-28): the empty card's grey showed as a pale hairline round the front card's lower corners. A card with no photograph keeps it.

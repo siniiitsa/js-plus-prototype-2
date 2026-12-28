@@ -664,9 +664,8 @@ long-name render, and its cap re-measured with `limits.mjs header --keys=title -
 
 The sixth template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), an HTML-to-Figma import with no component
 sets, no `Theme=` variants and no variable modes: every layer is named `Section` / `Container` / `Text`, so a
-section's twin was settled by composition and geometry, not by a paired walk. **Only layout 1 is designed.** Layouts
-2–4 render Retro's / Lime's arms in Lattice's tokens and publish, and the four header cards do too; no Lattice frame
-exists for any of them (plan open question 2), so every cap, `in` row and probe pass for them is Pop's or the
+section's twin was settled by composition and geometry, not by a paired walk. **Layouts 1 and 2 are designed** (layout 2 by its own pass, *Lattice · layout 2* below). Layouts
+3–4 render Retro's / Lime's arms in Lattice's tokens and publish, and header cards 3–4 do too; they are not fitted, so every cap, `in` row and probe pass for them is Pop's or the
 `'*'`'s, listed in the plan's *Learned on session 12 and the sweep* (the 16 specs that read Pop's row, the 39 array rows, the 101 failing caps) and gathered in *Open calls*.
 
 **Not a widened Lime tree.** Where Editorial and Pop widened Lime's blocks (`s.limeTree`, now four templates),
@@ -684,8 +683,8 @@ read Solo / Trio / Band.
 · `#111` repertoire · `#DADADA` map · `#111` pricing · `#F2F2F2` calendar · `#111` form · `#ED6D40` testimonials ·
 `#111` footer. `THEMES[5]` carries Scheme 1 (`#DADADA` / `#111`) as its palette and Schemes 2–9 as `schemes`
 (Figma's numbering; the header, media, video, repertoire, pricing, form and footer stand on 8, the gallery and the
-calendar on 2, the testimonials on 5, the bio and the map on the theme's own 1); `SCHEMES_OF.Lattice` rows 0–3 are
-identical because layouts 2–4 are placeholders. **The page's own ground is `#111`, not Scheme 1's `#DADADA`**
+calendar on 2, the testimonials on 5, the bio and the map on the theme's own 1); `SCHEMES_OF.Lattice` rows 0, 2 and 3 are
+identical because layouts 3–4 are placeholders (row 1 is layout 2's own). **The page's own ground is `#111`, not Scheme 1's `#DADADA`**
 (user call, 2026-11-20, after the sweep measured the gutter): `THEMES[5].pageGround` is read by `pageGroundOf()`
 in `EncoreBuilder.jsx` for the published `documentElement`, the preview overlay's scroller and the arranged rows' ground, and by
 `vm.pageBg`, so an overscroll above the hero and below the footer is `#111`. A theme with no `pageGround` reads
@@ -778,6 +777,18 @@ eyebrows*, under Backline below): `EYEBROWS.Lattice`, `eyebrowNo`, `sectionVm({ 
 - **`KM bio` over the bio's heading is not part of the row**: it is the bio's `eyebrow`, the seed `bioEyebrowOf` composes
   from the name (notes/bio.md).
 
+### Lattice · layout 2 (plans/lattice/layout-2.md, 2026-12-23 to 12-28)
+
+The fifth layout-2 pass on a Batch 2 template, on Headliner's and Backline's keys. Frames `208:4346` / `208:9434` / `208:13368`, no block carrying a
+mode. The blocks below are one a section, then the proofs and the sweep; each section's own record is its `notes/<section>.md`, *Lattice · layout 2*.
+
+- **Twelve own trees** on `s.v1 && s.lattice`, `Lattice<Cat>2`, with `LT2_<CAT>` frame tables; `LT2_STAGES` arms `vm.pad = '0px <surplus>'`.
+- **Seats** (`SCHEMES_OF.Lattice[1]`): header and testimonials 4 (teal), bio 2 (pale), media `[9, 8, 8]`, video 8, repertoire and calendar 3 (`#262626`),
+  gallery, pricing and form 5 and map 7 (one orange), footer `[3, 8, 3]`. **Every seam is straight.**
+- **The section numbers** (`secNo`, `EYEBROW2_NO`) stand on the media, pricing, the map, the form and the testimonials, and count the page.
+- **The bar** is `LatticeBar2` (`vm.lt2Nav`), the pinned bar's too (`PIN_AFTER_LT2`); **the footer** is the second design, *Thin circle*.
+- **No new photograph**: layout 1's four, re-seated by `SEEDS.Lattice.layouts[1]`.
+
 ### Lattice · layout 2 · The header (section 1, 2026-12-23; `plans/lattice/layout-2.md`)
 
 The first drawn section of Lattice's own layout-2 pass. All twelve are drawn since section 12 (2026-12-28).
@@ -863,6 +874,15 @@ The whole page passed with no fault and no source edit; the record and the per-s
 - **Layout 1 again**: 159 slots, 252 controls, 16 photo slots, the counts of its QA sweep.
 - **Six specs still reach Pop's row** (`repertoire.songs.length`, `repertoire.sets.mood`, `form.sub`, the bio's, form's and footer's `who.seal`); layouts 1 and 2 draw none of them.
 - **`calendar.who.title` has no cap and wants none**: `notes/calendar.md`, *Lattice · layout 2*.
+
+### Lattice · layout 2 · The sweep (2026-12-28; `plans/lattice/layout-2.md`, *The sweep — the record*)
+
+The whole page published from setup card 2 at 1440, 768, 390 and 1920, and 28 mixed or reordered pages for the seams. What a later pass inherits:
+
+- **A ground under a rounded photograph shows as a hairline at its corners.** Paint an empty slot's ground only while the slot is empty (the media fan's cards).
+- **A seat may be a triple and the seams still need nothing**: the media and the footer change ground with the width, and every join is straight and flush on any page.
+- **The section numbers rise on every mixed page**, and skip one after a layout-1 enquiry form, which counts and prints nothing.
+- **A picked ring that is dark needs a pale line inside it** where it can lie on dark photographs (user call).
 
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 

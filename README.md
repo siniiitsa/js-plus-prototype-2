@@ -201,7 +201,7 @@ the only module that imports them.
   photographs), so from then on it is theirs and survives a template switch.
 - **Imports, never fetches.** §8.6 forbids a network request in the render path.
   `vite-plugin-singlefile` forces `assetsInlineLimit = () => true`, so all 142 files are
-  base64-inlined and the committed `index.html` still opens from `file://`. It is ~19.6 MB (19,598,961 bytes after Backline's layout-2 pass of 2026-12-23, 771,113 on the 18,827,848 Headliner's layout-2 pass left: nine `backline2-*` JPEGs, 450 KB raw, inlined, and the rest code; 18,827,848 bytes after Headliner's layout-2 pass of 2026-12-21, 822,090 on the 18,005,758 Midcentury's layout-2 pass left: six `headliner2-*` JPEGs, 525 KB raw, inlined, and the rest code; 18,005,758 bytes after Midcentury's layout-2 pass of 2026-12-18, 752,745 on the 17,253,013 Paperback's layout-2 pass left: five `midcentury2-*` JPEGs, 473 KB raw, inlined, and the rest code; 17,103,889 bytes after Midcentury's layout-1 pass of 2026-12-14, 0.72 MB on the 16,384,722 before it: fourteen `midcentury-*` JPEGs, 468 KB raw, inlined, and the rest code and the art; 16,353,802 bytes after Paperback's QA round 2 of 2026-12-04; 16,315,218 after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
+  base64-inlined and the committed `index.html` still opens from `file://`. It is ~19.7 MB (19,723,005 bytes after Lattice's layout-2 pass of 2026-12-28, 123,641 on the 19,599,364 JP-302's fix left: code alone, no new photograph; 19,598,961 bytes after Backline's layout-2 pass of 2026-12-23, 771,113 on the 18,827,848 Headliner's layout-2 pass left: nine `backline2-*` JPEGs, 450 KB raw, inlined, and the rest code; 18,827,848 bytes after Headliner's layout-2 pass of 2026-12-21, 822,090 on the 18,005,758 Midcentury's layout-2 pass left: six `headliner2-*` JPEGs, 525 KB raw, inlined, and the rest code; 18,005,758 bytes after Midcentury's layout-2 pass of 2026-12-18, 752,745 on the 17,253,013 Paperback's layout-2 pass left: five `midcentury2-*` JPEGs, 473 KB raw, inlined, and the rest code; 17,103,889 bytes after Midcentury's layout-1 pass of 2026-12-14, 0.72 MB on the 16,384,722 before it: fourteen `midcentury-*` JPEGs, 468 KB raw, inlined, and the rest code and the art; 16,353,802 bytes after Paperback's QA round 2 of 2026-12-04; 16,315,218 after Lattice's QA fixes of 2026-12-03; 16,285,160 after Headliner's of 2026-12-01, `CLAUDE.md` keeps the history; 16,244,684 after JP-173; Backline's pass grew it by 0.94 MB from 15.31: sixteen `backline-*` JPEGs, 541 KB raw, the 28 KB grain tile and the 24 KB typewriter face, all inlined, and the rest code and the art; the Headliner pass before it grew it by 0.72 MB from 14.59: twelve `headliner-*` files (eleven since its QA fixes), 485 KB raw and about 0.65 MB inlined, and the rest code and the art; the Paperback pass before it grew it by 1.56 MB from 13.03: eleven `paperback-*` files, 960 KB raw and about 1.28 MB inlined, and the rest code and the art; the Lattice pass before it grew it by 1.10 MB from 11.93).
   (The plain `npm run build` path has no such override and would emit them to `dist/assets/`
   instead; only the standalone build feeds the committed demo.)
 - **`null` is the explicit-clear sentinel.** A fresh section carries no `image` key at all, and
@@ -636,7 +636,7 @@ These are intentional limits, not oversights — see §12 for the full list. The
   is still on the page, else at the old index — *Start fresh* or not; only a category with no
   entry lands immediately before the footer, as §9.1 says. It lives only as long as the
   session, like everything else.
-- **Retro, Lime, Grunge, Editorial and Pop are designed at all four layouts, and Lattice at layout 1, Paperback, Midcentury, Headliner and Backline at layouts 1 and 2.** Retro ships six
+- **Retro, Lime, Grunge, Editorial and Pop are designed at all four layouts, and Lattice, Paperback, Midcentury, Headliner and Backline at layouts 1 and 2.** Retro ships six
   photographic header layouts and every other template the first four, every family closed, so
   no card of any template draws Retro's checker floor under another's tokens; there is no flat
   template, and no flat header family, any more.
@@ -716,7 +716,7 @@ These are intentional limits, not oversights — see §12 for the full list. The
   Hero a violet card in a lime ring, a violet capsule ringed pink and a lime portrait card ringed
   pink; Stacked a white capsule over a pink floor, a lime-ringed stadium avatar and Lime's disc
   seal in blue), so every card in the setup modal lays out a whole Pop page and the Pop family is
-  closed. **Lattice is designed at layout 1 only**: the sixth template, from an HTML-to-Figma import
+  closed. **Lattice is designed at layouts 1 and 2**: the sixth template, from an HTML-to-Figma import
   (*JustPay — Batch 2*) with no component sets or variable modes, so its eleven sections were each read by
   composition and geometry, and **none widens a Lime block** — each is a `Lattice*` tree of its own
   (hero, bio, media, gallery, repertoire, map, pricing, calendar, form, testimonials, footer) standing on
@@ -728,9 +728,12 @@ These are intentional limits, not oversights — see §12 for the full list. The
   `@font-face` alias) over Azeret Mono. The pass first left the frames' wordmark, inline links, kicker line and
   numbered eyebrows undrawn (user call, 2026-11-19); the QA fixes of 2026-12-03 (`plans/lattice/qa-fixes.md`)
   draw them at layout 1, with the frames' resting states and default copy. It carries
-  `schemes` like Editorial and Pop. Layouts 2–4 and the four setup cards 2–4 render and publish in Lattice's
+  `schemes` like Editorial and Pop. **Layout 2** (setup card 2; `plans/lattice/layout-2.md`, 2026-12-23 to 12-28) is twelve more trees of its
+  own, `Lattice<Cat>2`, on Headliner's layout-2 field keys: teal, pale, near-black and orange bands with straight seams, barcodes, crosshairs, dot
+  grids, bracket-cornered buttons, a drawn street map, its own bar (`LatticeBar2`) and the footer's second design, *Thin circle*, on layout 1's
+  four photographs. Its caps are measured at layouts 1 and 2. Layouts 3–4 and setup cards 3–4 render and publish in Lattice's
   tokens but are Retro's and Lime's arms until a layout pass fits them. See `notes/templates.md`.
-  **Paperback is designed at layout 1 only**: the seventh template, from the same Batch 2 file (*Paperback Playful*), whose
+  **Paperback is designed at layouts 1 and 2**: the seventh template, from the same Batch 2 file (*Paperback Playful*), whose
   frames, unlike Lattice's, bind the file's variable modes, so each section's scheme was read off the file. It is
   Lattice's shape again — **none widens a Lime block**; each of the eleven sections is a `Paperback*` tree of its own
   standing on `s.paperback` after the shared section's hooks and seam, so every published control is the shared one and only
@@ -742,8 +745,8 @@ These are intentional limits, not oversights — see §12 for the full list. The
   rounds (`plans/paperback/qa-fixes.md`, `qa-round-2.md`) gave every frame text a seeded, editable field. Its layout-1
   header is the frames' (a wordmark with `DJ Live`, inline link pills at desktop, the menu button on the right where
   they are not, the town and act-type pills over the name), 750 tall at 768 and 390. It carries `schemes`
-  like Editorial, Pop and Lattice, and every character cap is its own. Layouts 2–4 and the four setup cards 2–4 render and
-  publish in Paperback's tokens but are Lime's and Pop's arms until a layout pass fits them. See `notes/templates.md`.
+  like Editorial, Pop and Lattice, and every character cap is its own. Layout 2 (setup card 2; `plans/paperback/layout-2.md`) is twelve more trees of its own;
+  layouts 3–4 and setup cards 3–4 render and publish in Paperback's tokens but are Lime's and Pop's arms until a layout pass fits them. See `notes/templates.md`.
   **Headliner is designed at layouts 1 and 2**: the eighth template, from the same Batch 2 file (*Headliner Structured*), and
   Paperback's shape again — **none widens a Lime block**; each of the eleven sections is a `Headliner*` tree of its own standing
   on `s.headliner` after the shared section's hooks and seam, so every published control is the shared one and only the picture is
@@ -834,7 +837,7 @@ These are intentional limits, not oversights — see §12 for the full list. The
   whatever was typed. The header's four identity fields (Kicker, Location, Tags, Tag chips) are
   `shared`: other sections print them, so they are listed at every header layout, marked "Not
   shown in this layout" where the header itself does not draw them. The header's `in` names all ten templates' layouts,
-  each measured over fitted cards alone since Pop's Stacked was fitted (Lattice's cards 2–4 and Paperback's, Midcentury's, Headliner's and Backline's cards 3–4 are placeholders, so their rows there are the twins').
+  each measured over fitted cards alone since Pop's Stacked was fitted (Lattice's, Paperback's, Midcentury's, Headliner's and Backline's cards 3–4 are placeholders, so their rows there are the twins').
 - **Accessibility is scoped to the chrome.** Radix supplies focus management, keyboard
   navigation and ARIA there. The rendered preview is deliberately not accessible: it is a
   picture of a website, not a website. The seal badge honours `prefers-reduced-motion`.

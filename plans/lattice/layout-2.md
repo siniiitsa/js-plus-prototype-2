@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth; section 7 (pricing) done the same day, in the sixth; section 8 (the calendar) done the same day, in the seventh; section 9 (the map) done the same day, in the eighth; section 10 (the form) done the same day, in the ninth; section 11 (the testimonials) done the same day, in the tenth; section 12 (the footer) done 2026-12-28, in the eleventh. All twelve sections are drawn. Session 13 (the proofs) done 2026-12-28: every probe passed and no source file changed. Next: the sweep, whose prompt closes this file.**
+**Status: closed 2026-12-28.** All twelve sections, the proofs and the sweep are done (*The sweep — the record*).
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -645,7 +645,7 @@ Photo-probe ran alone, one run at a time; the others ran side by side.
   | repertoire | `--extra-lines=heading,songs.title` |
   | gallery | `--upright` |
   | pricing | `--upright --extra-lines=perks#` |
-  | calendar | `--extra-lines=heading,slots.price,dateLabel,availLabel` |
+  | calendar | `--extra-lines=heading,slots.price,slots.kind,dateLabel,availLabel` (`slots.kind` since the sweep's cap of 18) |
   | map | `--extra-lines=kicker,radiusLabel,travelTimeLabel,feeLabel,gigs.venue,gigs.city,gigs.time,travelTime,fee` |
   | form | `--extra-lines=who.kicker` |
   | testimonials, footer | none |
@@ -667,6 +667,112 @@ Photo-probe ran alone, one run at a time; the others ran side by side.
 
 - **Nothing failed and nothing was changed.** The page is as section 12 left it.
 - **A very long first name makes the calendar a little taller.** `Book Maximiliana-Bartholomew®` takes two lines on a phone, and on a tablet the tabs drop under it.
+
+### The sweep — the record (2026-12-28)
+
+*(On `lattice-layout-2` at session 13's `4d19094`, committed before the start. `origin/main` `8c4af39`, fetched first and again before the build, is an ancestor. Two Vite servers of the sweep's own, 5241 on the working tree and 5242 on a
+worktree at `4d19094`, and static servers on 8941 and 8942 for the two builds. The walks are scratch scripts, not committed.)*
+
+**The four decisions**, asked first: 1 **raise the cap** (built); 2 **a pale line inside the ring** (built); 3 keep the frame's white; 4 leave the header's Japanese, Chinese and Korean names.
+
+**What was built.**
+- **Decision 1.** `slots.kind` holds **18** at this layout, for 12. It measures 20 (the phone; 65 at 768, 208 at 1440); real phrases of 14 to 18 letters take one line at 1440 and 768 and two at 390, at rest and tapped, beside one price or a range, and no height moves.
+  The one exception found is 18 unbroken `W`s beside a price range on a tapped phone strip: 22.8 px taller.
+- **Decision 2.** The picked tile's near-black ring has a 2 px pale line inside it (`LT2_GALLERY`'s `line`). Looked at at 1440 and 768: clear on the orange and on the photographs.
+- **A fault the sweep found: a pale hairline round the front fan card's lower corners** in the media. The grey ground an empty card needs showed from under the photograph at the rounded corners. A card with a photograph now paints no ground; one without keeps it.
+- **Proofs.** The two-server digest for decisions 1 and 2 (1,470 renders a side on the canvas and 1,470 live, all ten templates): **0 differences**, as foretold, since the seeded kinds are short and the ring needs a pick. For the hairline (the media, 12 canvas and 12 live): the six
+  layout-2 renders alone, as foretold. `limits.mjs --check` for the calendar (with `slots.kind` in `--extra-lines` now), the gallery and the media, and `--seeds` for all twelve: 0. `inline-probe` (calendar 19, gallery 4, media 12 slots), `focus-probe --prime` (21, 5 and 22 controls a width), `photo-aspect` and
+  `photo-probe` for the gallery and the media, `--blank` and `--drop` too: PASS.
+
+**1. The published page, setup card 2**, at 1440, 768, 390 and 1920, with the video dropped and with five playable rows. No console error and no sideways scroll; the browser logs one warning about the video's frame (`allow` beside `allowfullscreen`), as on every template.
+- **Heights** at 1440: 900 · 856 · 804 · 904 · 807 · 803 · 861 · 900 · 888 · 878 · 504 (the video 902); at 768: 1024 · 1229 · 1673 · 860 · 570 · 860 · 837 · 860 · 718 · 833 · 781 (1062); at 390: 860 · 918 · 1412 · 654 · 438 · 916 · 699 · 1291 · 621 · 903 · 700 (1077). Every join is flush.
+- **Links.** The bar's nine, `Menu`'s nine, *Book now*, the in-page links (18; 12 at 390, 13 with a date tapped) and the pinned bar's all land within 0.5 px of the bar's foot. The pinned bar is 70.95 / 62.58 / 48.72 tall, and tabbing through it never moved the page.
+- **Controls.** The media's cards and rows play and pause; every video row mounts one YouTube embed; chips, search, an empty search and the pager; the gallery's video, tiles and viewer (arrows, wrap, Escape, *Close*, backdrop, focus handed back); pricing's names; the calendar's strips; the map's rows,
+  pins, zoom and Google Maps links; the review tiles. The form refuses an empty email with the focus on the box, and a filled one builds its mailto, shows the sent panel and comes back. A filtered song list is shorter than the full one (904 at 1440; `Festival` 625, no match 410), as on the other four card-2 pages of this file, measured beside it; nothing else changes a height.
+- **Keyboard: 65 stops at 1440 and 1920, 57 at 768, 47 at 390; with a playable video 70, 62 and 51. Every stop is ringed and on screen.** The bar's links, *Book now* and *Enquire about a date* take the browser's own ring.
+- **Resizes** (20 widths from 1921 to 360 and back): the same height on every return. The edges were scanned at 360, 391, 769, 1181, 1441 and 1921: no strip of the page's ground shows.
+- **Against the frames**, all twelve sections side by side at 1440, 768 and 390: no difference but those in *Open calls* and the hairline above.
+
+**2. Mixed pages**, published at the four widths: each section on layout 2 in a layout-1 page, each on layout 1 in a layout-2 page, two pages that alternate, three reordered, a video on a layout-1 page, both footers. 28 pages, 1,552 checks, 0 failing. Every join is flush and full width, no line shows across a seam,
+and the section numbers rise on every page. A layout-1 enquiry form counts and prints nothing, so the number after it is skipped, as on layout 1's own page.
+
+**3. The setup modal and the pickers.** Card 2 shows the page it opens. Every section's layout menu was opened: the layout-2 thumbnail is the fitted section, the footer offers *Dotted disc* and *Thin circle*, the video its two layouts. Some small signs are drawn large there: the menu's own svg rule, on every template.
+Cards 1, 3 and 4 publish eleven sections each with every control answering; cards 3 and 4 log the React `background` warnings known since session 0.
+
+**4. The docs.** `CLAUDE.md`, `README.md` (Paperback's *layout 1 only* line was out of date too), `plans/README.md`, `plans/CONVENTIONS.md`, `notes/templates.md` (an overview block and *The sweep*), `notes/calendar.md`, `notes/gallery.md`, `notes/media.md`, `notes/nav.md`, and `specAt`'s comment (six specs on Pop's row, twenty-nine on none).
+
+**5. The refresh.** `npm run build` and `build:standalone` pass. The standalone file is **19,723,005 bytes, 123,641 more than the 19,599,364** it replaces: code alone, no new photograph. `published.html` is unchanged. Both were copied to the root.
+- **The two-build digest** against the file it replaces, every template at Desktop, Tablet and Mobile (31 files a card): **cards 3 and 4 are byte-identical**, and card 2 differs in Lattice's three widths, the pass's own. Beyond those, a few text boxes differ by 0.1 px, on card 1 (Backline's tablet and phone) and card 2 (Headliner's
+  and Backline's phone). Cards 1 and 2 were walked three times more on each build: it is rendering noise. Those four pages, and Paperback's and Midcentury's phone on card 2, come out more than one way from the old file alone; two variants came once from the new file only (Midcentury's tablet on
+  card 1, Backline's phone on card 2), and they too are 0.1 px and nothing else. Lattice's own tablet varies the same way.
+- **The shipped file**, served from the root: `page-check.mjs Lattice 1,0,2,3` publishes every card with no error, and the link and control walks pass on it.
+
+**Not observed.** No video was seen to play. The external links were not followed. No real phone, no touch, no screen reader.
+
+### For the user (the sweep)
+
+1. **The hairline in the media was mended without being asked for** (above, *What was built*).
+2. **A date's kind of 16 to 18 letters is shortened if the page is switched to Midcentury, Headliner or Backline**, which hold 15; what was typed is kept.
+3. **A tapped date stays picked when a tablet page narrows to a phone**, and goes back to the resting one when the window crosses 1180, as every pick on the page does.
+4. **The bar's links, *Book now* and *Enquire about a date* take the browser's focus ring**, as on Midcentury, Headliner and Backline.
+5. **Filtering the songs shortens the section**, so the page below moves up (about 280 px for `Festival` at 1440, 490 when nothing matches). The four other layout 2s from this file do the same; holding the height would be one change for all of them.
+
+## Open calls — everything the pass hands the user, in one place
+
+Merged from every *For the user* list of sessions 0 to 13 (2026-12-28). Repeats are one line, and what a later session settled is left out. The numbers in brackets are the sessions. The lists themselves stay above as the record.
+
+### Needs a decision — all four answered at the sweep (2026-12-28)
+
+**1: raise the cap (built: 18). 2: a pale line inside the ring (built). 3: keep the frame's white. 4: leave it.** The questions stand below as they were asked; what the sweep adds is in *For the user (the sweep)*.
+
+1. **A date's kind holds 12 characters (8)**, so `Corporate event` is shortened, where the last four templates hold 15 to 18. Measured at the sweep: 15 letters keep one line at 1440 and 768 and take two on a phone, and no height moves. Recommended: raise the cap to what two phone lines hold.
+2. **The picked gallery tile's ring (6)** is near-black, 6.2:1 on the orange but 1.2 to 1.7:1 against the photographs' own dark edges, so it reads as a dark rim. Recommended: a thin pale line inside it. The other choices are to keep it, or a pale ring alone.
+3. **The gallery's tag (6)** is white on light orange, 2.67:1 at 9 to 11 px, as drawn. Recommended: keep the frame's. Near-black would be about 7:1.
+4. **A Japanese, Chinese or Korean name in the header (1)** counts as one word, so it shrinks to half size before it wraps; the page's headings wrap at full size. No template's header does otherwise. Recommended: leave it, and change every template's header together in a ticket of its own if it is wanted.
+
+**Not asked, because Backline's sweep answered the same question (2026-12-23):** the long sample track titles stay, with a title's cap at 26 on Lattice's other layouts too (3); *Book now* goes to the form, else the calendar, else pricing (11, 12); the act type stops at 30 characters on a page with this form, two lines on a phone when the price beside it is long (10).
+
+### To check before a real artist publishes
+
+- **Samples that are ours (4, 7, 11):** the reviews, the video's followers, views and lengths, and the package list, which starts at £1,200 for the Wedding Set as on the four templates before it. Pasting a YouTube link clears a row's sample figures; only its title and channel are filled in.
+- **Typed copy that follows nothing (1, 9):** the place note's `120 mi` does not follow the events map, and `In transit` stands on every gig.
+- **The section numbers count the page (0, 3, 11):** 001 to 005 on the sample page, and they move when a section is added, removed or reordered. An emptied label gives up its number, and every numbered section below counts one less; the media's first label takes the number off its list label too.
+- **On a card-2 page the genre tags have no box in the panel (2)**, because neither this header nor this bio prints them. They are kept, and come back with a layout that does.
+- **`MTV` shares its box with layout 1's numbered label `Media` (6)**, so a word typed at one layout shows at the other.
+
+### Where ours differs from the frames
+
+- **The display face (all)** is a stand-in, about 2 % narrower than the frames' custom one: lines end 2 to 13 px short, and the footer's and the testimonials' measures are narrowed so their lines break as drawn (11, 12).
+- **Header (1):** nine links where the 1440 frame draws five; 390 keeps *Book now* beside `Menu`.
+- **Crosshairs and dot grids (1, 2, 3, 7, 10):** the header's, the bio's and the media's go when long copy reaches them; pricing's and the form's stay and the band grows. The dot grids are drawn whole, where the frames cut them.
+- **Media and video (3, 4):** track 03 rests lit, not 01 (your call); the list's label repeats the section's own number (your call); `View all` ends on the margin on a phone, and the line under the video's title wraps there.
+- **Repertoire (5):** `All` stands first and lit (your call); twelve songs make a short pager; the lit chip loses its small square, so its neighbours shift 13 to 15 px on a pick; past 1440 the table's lines stop at the page's column.
+- **Gallery (6):** the play square needs a YouTube link (your call); the full-screen viewer is our design, and so are a picked tile's ring and the pale line in it; the first tile repeats the large photograph, as drawn.
+- **Pricing (7):** the row of package names is ours, 916 tall for the frame's 898 at 390; the tag stands on the Featured package alone; the bolt is flat; the 390 card's glow, which could not be seen, is not drawn.
+- **Calendar (8):** all strips are one height, so the last stands 2 px lower than drawn at 1440; on a phone a tapped strip gains an arrow (your call), and there is no `From`, as drawn.
+- **Map (9):** the numbers and towns are the page's own; the pager, from the sixth gig, is our design; a badge is square or round by its place in the list, so it can change on a pick; the 768 map card reaches the margin.
+- **Form (10):** the act type is the page's own Kicker; the sent panel is our design; at 1440 the card is centred, so it moves about 9 px up when a box is refused and about 47 px lower for the sent panel; the crop editor opens the left photograph centred, not 14 % down as the page draws it.
+- **Footer (12):** the credit stands flush with the margin; hiding the circle raises the statement at 768 and 390.
+- **Unbroken orange (6, 10):** the gallery and pricing are one band, and so are the map and the form, as drawn.
+
+### Limits worth knowing
+
+- **Shorter caps than at layout 1 or on other templates:** pricing's heading 31, for 42 at layout 1; the footer's name 30, for 39, and link label 17, for 19; the gallery's heading 18 and label 10; the video's list heading 19; the media card's artist name 23 and the form's 24; the map's venue 32, town 15 and time 11; the review heading 41. What is past a cap is cut on the page and kept in the panel.
+- **Longer caps than at the other layouts:** a song title 29, for 17; the calendar's heading 55, for 25. One typed long here is cut when the layout changes.
+- **At the caps some copy takes more lines (8, 9, 10, 13):** the calendar's heading, a long first name in `Book Kai®`, a long name beside a long price on the form's card.
+- **One very long unbroken word shrinks its text (2, 11):** the bio's heading has no smallest size, and a full web address in a review sets the whole quote at about 7 px on a phone. In the header a single word of about 20 letters breaks inside itself instead (1).
+- **Small type and faint colours, as drawn (1 to 12):** 7 to 9 px labels in the media at 1440, 8 to 11 px in most sections at 768 and 390; the search hint is 3.0:1 (your call), the availability line 4.4:1, the bio's label and numerals about 4:1, `From` 4.3:1.
+- **Small targets on a phone, as drawn (1, 5):** the bar's two buttons 28 px, the chips 27, the pager 32.
+- **Empty room (3, 4, 7, 8, 9):** few videos or tracks, few features, no packages, no dates and no gigs each leave the frame's room bare. At 768 with no tickets link on any gig the map's left column ends about 45 px early.
+- **The media's fan and rows cannot be reached by keyboard (3)**, as on the last four templates. The gallery's viewer lets Tab go on to the page behind it, as every template's does (6).
+- **Four pictures serve the whole page (0, 3, 4)**, as in the frames, so some meet: round track 05, and the video's stage and last row.
+- **Several panel hints reworded for Lattice** also show at its other layouts (6, 7, 8, 12).
+
+### Outside this pass
+
+- **Two of QA's questions still wait on the BA (0, 3):** *Live band* or *Live act* under the form's name (JP-228), and what a player shows before it has played (JP-245; ours rests at `0:00 / 0:00` when published, and a phone has no progress mark at all).
+- **The space bar does not send a filled form (10)** on any template tried: once filled, the button is a plain link, which only Enter and a press follow.
+- **YouTube has not been seen playing (4, 6)**: this machine's hosts file blocks it. The player was seen mounted with the right address.
 
 ## The prompt for the sweep
 

@@ -7115,8 +7115,9 @@ export const FIELDS = {
       hint: 'Printed at the foot of the stub, before the picked day’s number (0612 for 12 June), which shows only '
           + 'while a day is picked. Left empty, neither is drawn.' },
     { k: 'slots',   l: 'Available dates', type: 'slots', max: 8, in: [1],
-      // Midcentury's layout 2 measured (plans/midcentury/layout-2.md, section 8), and Lattice's (section 8 of its plan: a kind of 12 is one line at 390).
-      cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 18], Midcentury: [null, 15], Headliner: [null, 15], Backline: [null, 15], Lattice: [null, 12] },
+      // Midcentury's layout 2 measured (plans/midcentury/layout-2.md, section 8), and Lattice's (its plan's sweep, user call: a kind of 18 is two lines at 390, at rest
+      // and on a tapped strip, which `limits.mjs` cannot see; 19 can take three).
+      cols: { kind: { Retro: [null, 33], Lime: [null, 36], Grunge: [null, 40], Editorial: [null, 33], Pop: [null, 36], Paperback: [null, 18], Midcentury: [null, 15], Headliner: [null, 15], Backline: [null, 15], Lattice: [null, 18] },
         price: { Retro: [null, 36], Lime: [null, 40], Grunge: [null, 43], Editorial: [null, 36], Pop: [null, 40], Paperback: [null, 21], Midcentury: [null, 21], Headliner: [null, 18], Backline: [null, 18], Lattice: [null, 21] } },
       hint: 'The dates layout 2 lists, each with what you play and what it starts from. '
           + 'The seeded dates count from the calendar start date (on the published page, from today once that '
@@ -8999,6 +9000,9 @@ const specAt = (spec, themeName, design) => {
   if (Array.isArray(spec)) return spec[design] ?? undefined
   // Lattice and Paperback read Pop's row where a spec names neither them nor '*', until their own
   // caps are measured (plans/lattice/layout-1.md, Session 12: `limits.mjs --themes=5`;
+  // since Lattice's layout-2 pass (counted at its session 13, 2026-12-28) six specs still land on that row, none on a seat its
+  // layouts 1 or 2 draw: `repertoire.songs.length`, `repertoire.sets.mood`, `form.sub` and the bio's, form's and footer's seal
+  // rows. Twenty-nine more name no row it reaches and resolve to no cap, all on fields no Lattice layout reads;
   // plans/paperback/layout-1.md, Session 12: `--themes=6`). Paperback reaches it only for specs on seats it never
   // draws: every spec it reads has its own row (2026-11-21), its layout-2 numbers measured on its own trees
   // (plans/paperback/layout-2.md) and its layouts 3-4 on the placeholder trees, lower-only and never under the seed.

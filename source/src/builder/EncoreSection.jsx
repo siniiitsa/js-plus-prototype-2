@@ -13169,7 +13169,7 @@ function LatticeMedia2({ s, m }) {
     return (
       <div key={k} onClick={onPick(i)} style={{
         position: 'absolute', left: `calc(50% + ${u(k * F.side.dx - C.w / 2)})`, top: `calc(50% + ${u(C.dy - C.w / 2)})`, width: u(C.w), height: u(C.w),
-        overflow: 'hidden', borderRadius: u(F.r), background: grey, transform: k ? `rotate(${7 * k}deg)` : undefined, ...cur,
+        overflow: 'hidden', borderRadius: u(F.r), background: t.img ? undefined : grey /* under a picture it fringes the round corners */, transform: k ? `rotate(${7 * k}deg)` : undefined, ...cur,
       }}>
         <Photo s={s} slot={`tracks:${t.row}`} initialsSize={k ? 40 : 48} src={t.img} ink={ink}
           // the middle card's initials stand over the play square, which would cut them; the box stays the card's, which the crop frame reads
@@ -29588,13 +29588,13 @@ function BacklineGallery2({ s, g }) {
 // Fields it reads: `images`, `kicker`, `heading`, `featureTag`, `viewLabel`, `youtube`.
 const LT2_GALLERY = {
   desktop: {
-    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [772.86, 545.14], featH: 615, r: 20, ring: 4,
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [772.86, 545.14], featH: 615, r: 20, ring: 4, line: 2,
     tag: { at: 10, px: 8, py: 4, h: 26, size: [11, 1.2] }, sq: 84, play: 27,
     side: 12, head: { kicker: [13, 1.2], gap: 6, h2: [32, 0.991, 1.3], label: [13, 1.2], labelGap: 10 },
     tiles: { gap: 12, h: 268.85, r: 20 },
   },
   tablet: {
-    fw: 768, top: 77, foot: 77, padX: 26, colGap: 16, cols: [411, 289], featH: 416, r: 0, ring: 3,
+    fw: 768, top: 77, foot: 77, padX: 26, colGap: 16, cols: [411, 289], featH: 416, r: 0, ring: 3, line: 2,
     tag: { at: 8.59, px: 6.9, pr: 11.4, py: 3.4, h: 24.8, size: [9, 1.267], y: 1 }, sq: 72, play: 23,
     side: 10.3, head: { kicker: [11, 1.222], gap: 6, h2: [27, 1.007, 1], label: [11, 1.222], labelGap: 8.6 },
     tiles: { gap: 10.3, h: 160.77, r: 20 },
@@ -29700,8 +29700,8 @@ function LatticeGallery2({ s, g }) {
     }}>{s.title}</h2>
   ) : null
 
-  // The tiles (1440, 768): slots 1-4 in a 2 x 2 grid that fills the column to the large photo's foot. A visitor's pick wears a near-black ring inside, an
-  // overlay, so no photograph is inset.
+  // The tiles (1440, 768): slots 1-4 in a 2 x 2 grid that fills the column to the large photo's foot. A visitor's pick wears a near-black ring inside with a
+  // pale line within it (user call, 2026-12-28: the one shows on the orange, the other on a dark photograph), an overlay, so no photograph is inset.
   const W = P.tiles
   const tiles = W && (
     <div style={{
@@ -29717,7 +29717,7 @@ function LatticeGallery2({ s, g }) {
             position: 'relative', minWidth: 0, borderRadius: u(W.r), cursor: can ? 'pointer' : undefined,
           }}>
             <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 'inherit' }}>{photo(at, dev === 'desktop' ? 32 : 20)}</div>
-            {on && <span aria-hidden style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: `inset 0 0 0 ${u(P.ring)} ${ink}`, pointerEvents: 'none' }} />}
+            {on && <span aria-hidden style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: `inset 0 0 0 ${u(P.ring)} ${ink}, inset 0 0 0 ${u(P.ring + P.line)} ${pale}`, pointerEvents: 'none' }} />}
           </div>
         )
       })}
