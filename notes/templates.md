@@ -780,7 +780,7 @@ eyebrows*, under Backline below): `EYEBROWS.Lattice`, `eyebrowNo`, `sectionVm({ 
 
 ### Lattice · layout 2 · The header (section 1, 2026-12-23; `plans/lattice/layout-2.md`)
 
-The first drawn section of Lattice's own layout-2 pass; those not named below are still the placeholder in layout 2's seats.
+The first drawn section of Lattice's own layout-2 pass. All twelve are drawn since section 12 (2026-12-28).
 
 - **`LatticeHero2` / `LT2_HERO`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.lattice`. Frames `208:4348` / `208:9436` / `208:13370` (900 / 1024 / 860). A flat teal band (Scheme 4), the copy beside the
   photograph at 1440 and over it narrow, a near-black strip at the foot. **The root bleeds**, so the strip reaches the window's edges, and the stage is a child inset by `s.surplus`. `'header'` **is** in `LT2_STAGES`,
@@ -849,6 +849,11 @@ The growth rule, the refused box, `--ph` and the caps are in `notes/form.md`, *L
 
 `LatticeTestimonials2` / `LT2_TESTIMONIALS` on Scheme 4's teal, everything centred: the numbered label, the heading, one line, then a rail of three rounded tiles (a square of initials each) beside one near-black rounded card with the `“`, the drawn stars, the quote and the reviewer (at 390 the tiles are a row under it), and the header's solid pale Book now, not the bracket button.
 The current tile, the 390 shares, the quote's fit and the caps are in `notes/testimonials.md`, *Lattice · layout 2*. `latticeArt.jsx` gained `LatticeStar`. No photograph.
+
+### Lattice · layout 2 · The footer (section 12, 2026-12-28; `plans/lattice/layout-2.md`)
+
+`LatticeFooter2` / `LT2_FOOTER`, the footer's second design, *Thin circle*, on `#262626` (`#111111` at 768): the name and its rule, an empty thin circle (a dot grid at 768), the statement, eight links in two columns read down, Book now (solid, bracketed at 768) and the small print.
+The Seal select, the measures and the caps are in `notes/footer.md`, *Lattice · layout 2*. No new sign and no photograph.
 
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 

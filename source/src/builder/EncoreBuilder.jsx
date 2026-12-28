@@ -354,7 +354,7 @@ const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'p
 const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Lattice's layout 2 (plans/lattice/layout-2.md, session 0): each section adds its own as it draws its `Lattice<Cat>2`. The header joins in section 1 for its
 // bar's fit (`vm.lt2Nav`) and pads nothing here: its foot strip runs to the window's edges, so it bleeds and insets its own stage.
-const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials'])
+const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
@@ -406,6 +406,8 @@ const FOOT2_EMS = {
   Headliner: (w) => HL2_FOOT_FIT * hl2WordEms(w),
   // Backline's (plans/backline/layout-2.md, section 12): TT2020, monospaced, with the fallback's width for a letter it lacks; its -4.5 % tracking is the slack.
   Backline: bl2NameEms,
+  // Lattice's (plans/lattice/layout-2.md, section 12): the wide Archivo at its heads' measure.
+  Lattice: lt2WordEms,
 }
 
 // The scheme a section of `cat` at design `d` stands on (SCHEMES_OF, data.js), or undefined for the theme's own; `sectionVm`'s
@@ -3312,7 +3314,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     : undefined
   // Lattice's layout-1 footer fits its statement to its 11em measure the same way, in the alias's table with its
   // 0.004em tracking per glyph (the header's and the bio's rule).
-  if (T.name === 'Lattice') {
+  // Its design 1 (plans/lattice/layout-2.md, section 12) is measured with the other layout-2 footers, below.
+  if (T.name === 'Lattice' && !foot2) {
     vm.footerWordEms = +Math.max(0, ...vm.footerStatement.split(/\s+/).map((w) => latticeEms(w) + 0.004 * [...w].length)).toFixed(3)
   }
   // Paperback's layout-1 footer sets the artist's name (not a statement, which it does not draw) in Bricolage, fitted to its
@@ -3340,8 +3343,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // A layout-2 footer, *Statement*, sets the statement large and the name small, each wrapping between words in its own measure and fitted to its
   // widest word in its face's ems (`FOOT2_EMS`): `vm.footerWordEms` the statement's there, `vm.footerNameEms` the name's.
   if (foot2) {
-    // Backline's by its unbroken runs, so a Japanese statement or name wraps between its signs instead of setting as one long word.
-    const runs = (t) => (T.name === 'Backline' ? unbrokenRuns(t) : t.split(/\s+/).filter(Boolean))
+    // Backline's and Lattice's by their unbroken runs, so a Japanese statement or name wraps between its signs instead of setting as one long word.
+    const runs = (t) => (T.name === 'Backline' || T.name === 'Lattice' ? unbrokenRuns(t) : t.split(/\s+/).filter(Boolean))
     const fit = (t) => +Math.max(0, ...runs(String(t || '')).map(FOOT2_EMS[T.name])).toFixed(3)
     vm.footerWordEms = fit(vm.footerStatement)
     vm.footerNameEms = fit(vm.brand)

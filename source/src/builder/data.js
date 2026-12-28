@@ -4261,6 +4261,9 @@ export const FOOTER2_HEADLINER = { statement: "Let's make your night unforgettab
 export const FOOTER2_BACKLINE = {
   statement: "Let's make your night unforgettable.", cta: 'Book now', stampLead: 'Manchester', stampTail: 'DJ · Selector', stampNote: 'est. 21',
 }
+// …and Lattice's (plans/lattice/layout-2.md, section 12; 208:5305 · 208:10365 · 208:14216): the same two, in capitals by the tree, its links layout 1's eight
+// (`FOOTER_LINKS_LATTICE`, `Shows` for the frame's `Shows/coverage`), its credit the shared `FOOTER_CREDIT`.
+export const FOOTER2_LATTICE = { statement: "Let's make your night unforgettable.", cta: 'Book now' }
 // A template's own words at its layout 2, one table a category by template, for the templates whose layout 2 is an own tree
 // (plans/headliner/layout-2.md, *Settled in session 0*, the seed gates). `copy2` is the one gate: sectionVm takes its seeds from it and
 // fieldSeed its `copy2(…)[f.k]`, so a template joins a category by adding its row here. A category joins in the session that converts
@@ -4277,7 +4280,7 @@ const COPY2 = {
   map: { Paperback: MAP2_PAPERBACK, Midcentury: MAP2_MIDCENTURY, Headliner: MAP2_HEADLINER, Backline: MAP2_BACKLINE, Lattice: MAP2_LATTICE },
   form: { Paperback: FORM2_PAPERBACK, Midcentury: FORM2_MIDCENTURY, Headliner: FORM2_HEADLINER, Backline: FORM2_BACKLINE, Lattice: FORM2_LATTICE },
   testimonials: { Paperback: TESTI2_PAPERBACK, Midcentury: TESTI2_MIDCENTURY, Headliner: TESTI2_HEADLINER, Backline: TESTI2_BACKLINE, Lattice: TESTI2_LATTICE },
-  footer: { Paperback: FOOTER2_PAPERBACK, Midcentury: FOOTER2_MIDCENTURY, Headliner: FOOTER2_HEADLINER, Backline: FOOTER2_BACKLINE },
+  footer: { Paperback: FOOTER2_PAPERBACK, Midcentury: FOOTER2_MIDCENTURY, Headliner: FOOTER2_HEADLINER, Backline: FOOTER2_BACKLINE, Lattice: FOOTER2_LATTICE },
 }
 // The table at design 1, undefined at every other design, template and category.
 export const copy2 = (cat, themeName, design) => (design === 1 ? COPY2[cat]?.[themeName] : undefined)
@@ -7880,8 +7883,10 @@ export const FIELDS = {
     // --themes=7 --designs=1, the fitted floor, FLOOR_AT): 44 (46 / 48 / 44).
     // Backline's design 1, *Statement* (plans/backline/layout-2.md, section 12), sets it in TT2020 in the same seats, seeded FOOTER2_BACKLINE's, and measured
     // 2026-12-22 (limits.mjs footer --themes=8 --designs=1, the fitted floor): 41, the frame's two lines at 1440 and 768 and three at 390 (42 / 41 / 47).
-    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [1], Midcentury: [1], Headliner: [0, 1], Backline: [0, 1], '*': [0] },
-      chars: { Grunge: [45], Lattice: [37, 37], Paperback: [null, 44], Headliner: [59, 44], Backline: [74, 41], Midcentury: [36, 41], '*': [36] } },
+    // Lattice's design 1, *Thin circle* (plans/lattice/layout-2.md, section 12), sets it in the wide Archivo in the same seats, seeded FOOTER2_LATTICE's, and measured
+    // 2026-12-28 (limits.mjs footer --themes=5 --designs=1, the fitted floor): 44, the frame's three lines (44 / 46 / 45).
+    { k: 'statement', l: 'Statement', type: 'area', d: FOOTER_STATEMENT, in: { Paperback: [1], Midcentury: [1], Headliner: [0, 1], Backline: [0, 1], Lattice: [0, 1], '*': [0] },
+      chars: { Grunge: [45], Lattice: [37, 44], Paperback: [null, 44], Headliner: [59, 44], Backline: [74, 41], Midcentury: [36, 41], '*': [36] } },
     // Paperback's design-1 seal (section call 12): the words round the turned white disc by the name, the header vinyl's layout-1 words, in
     // capitals by the svg, the typed `·` set as the frame's bullet. Emptied, the disc and its vinyl stay, bare; the Seal select hides it all.
     // Its cap is the seed's 30, the frame's floor: prose of 30 capitals runs 284 on the arc the seed's 282.1 fills (29 / 29 / 33 measured).
@@ -7914,11 +7919,14 @@ export const FIELDS = {
       // (30 / 48 / 26: one line, its column an equal share of the row), and below its `cta` 53, its `copyright` 56 and the identity title's 42.
       // Backline's design 1 (layout 2's footer, plans/backline/layout-2.md, section 12) measured 2026-12-22 (limits.mjs footer --themes=8 --designs=1): the label 22
       // (24 / 40 / 22), and below its `cta` 43 (53 / 88 / 43), its `copyright` 51 (193 / 96 / 51) and the identity title's 39.
-      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19, 19], Paperback: [47, 25], Headliner: [19, 26], Backline: [17, 22], Midcentury: [16, 20] } },
+      // Lattice's design 1 (layout 2's footer, plans/lattice/layout-2.md, section 12) measured 2026-12-28 (limits.mjs footer --themes=5 --designs=1): the label 17
+      // (19 / 31 / 17), and below its `cta` 37 (47 / 73 / 37), its `copyright` 35 (141 / 76 / 35) and the identity title's 30.
+      cols: { label: { Retro: [19], Lime: [28], Grunge: [28], Editorial: [20], Pop: [14], Lattice: [19, 17], Paperback: [47, 25], Headliner: [19, 26], Backline: [17, 22], Midcentury: [16, 20] } },
       hint: {
         '*': 'The list is halved into two columns, in order. A link scrolls to a section on the page, or opens a web address in a new tab.',
-        // Lattice's frames set the links as a grid read across (plans/lattice/layout-1.md, section 11).
-        Lattice: 'The links stand two to a row, read across and then down. A link scrolls to a section on the page, or opens a web address in a new tab.',
+        // Lattice's layout-1 frames set the links as a grid read across (plans/lattice/layout-1.md, section 11); its *Thin circle* footer
+        // (layout 2's, plans/lattice/layout-2.md, section 12) as two columns read down.
+        Lattice: 'On the Dotted disc footer the links stand two to a row, read across and then down; on the Thin circle footer, two columns, the first half over the second. A link scrolls to a section on the page, or opens a web address in a new tab.',
         // Paperback's layout-1 frames set them as a row of pills that wraps (plans/paperback/layout-1.md, section 11); its *Statement* footer
         // (layout 2's, section 12) as two columns read down.
         Paperback: 'On the Guest list footer the links are pills in a row that wraps; on the Statement footer, two columns, the first half over the second. A link scrolls to a section on the page, or opens a web address in a new tab.',
@@ -7984,7 +7992,7 @@ export const FIELDS = {
     // Backline's layout 1 measured 2026-11-25 (limits.mjs footer --themes=8 --designs=0): 31 at 1440, 35 narrow, walked with the arrow beside it.
     // Paperback's design 1 (layout 2's footer) carries design 0's 36 until its section measures it.
     // Paperback's design 1 measured 2026-12-16 (section 12): 55, the pill one line up to its column's width at 390 (67 / 108 / 55), as the testimonials' 61.
-    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36, 36], Paperback: [36, 55], Headliner: [41, 53], Backline: [31, 43], Midcentury: [25, 41], '*': [16] },
+    { k: 'cta',      l: 'Button', d: 'Book Now', chars: { Editorial: [12], Pop: [11], Lattice: [36, 37], Paperback: [36, 55], Headliner: [41, 53], Backline: [31, 43], Midcentury: [25, 41], '*': [16] },
       hint: {
         '*': 'Books at the enquiry form, the calendar or the pricing section — whichever the page carries. Empty drops the button.',
         Backline: 'On the Statement footer, always shown. On the Guest list footer, shown only in the guest list’s place: when the Enquiry Form has no address, or the sign-up button is empty. Books at the enquiry form, the calendar or the pricing section. Empty drops the button.',
@@ -7998,15 +8006,16 @@ export const FIELDS = {
     // because no field here named it.
     // Backline's footer draws no seal and no disc (1:6867 · 1:18639 · 1:19969), so it does not offer the select.
     // Paperback's *Statement* footer (design 1, section 12) draws its own seal, the ring of words round a vinyl by the name.
-    { k: 'showBadge', l: 'Seal', type: 'select', opts: SHOW_HIDE, d: 'show', in: { Backline: [], Paperback: [0, 1], '*': [0] },
-      hint: { Paperback: 'The initials disc by the photo on the Guest list footer, or the ring seal by your name on the Statement footer.', Headliner: 'The red square of letters beside the name in the footer. The header’s square always shows.', Midcentury: 'The logo mark over your name in the footer. The header’s mark always shows.' } },
+    // Lattice's *Thin circle* footer (plans/lattice/layout-2.md, section 12) reads the select too (user call, 2026-12-28): one stored value for both designs.
+    { k: 'showBadge', l: 'Seal', type: 'select', opts: SHOW_HIDE, d: 'show', in: { Backline: [], Paperback: [0, 1], Lattice: [0, 1], '*': [0] },
+      hint: { Lattice: 'The dotted disc on the Dotted disc footer (computer and tablet), or the thin circle by your name on the Thin circle footer (a small grid of dots on a tablet).', Paperback: 'The initials disc by the photo on the Guest list footer, or the ring seal by your name on the Statement footer.', Headliner: 'The red square of letters beside the name in the footer. The header’s square always shows.', Midcentury: 'The logo mark over your name in the footer. The header’s mark always shows.' } },
     // Defaults to copyrightOf(name), special-cased.
     { k: 'copyright', l: 'Small print',
       // Lattice's measured: 25 at 390, a one-line copyright beside the credit (75 at 768, 157 at 1440).
       // Paperback's design 1 (layout 2's footer) carries design 0's 34 until its section measures it.
       // Paperback's design 1 measured 2026-12-16 (section 12): 57, one line beside the credit at 390 (221 / 110 / 57).
       // Headliner's design 1 measured 2026-12-21 (section 12): 56, one line beside the credit at 390 (238 / 119 / 56).
-      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25, 25], Paperback: [34, 57], Headliner: [39, 56], Backline: [36, 51], Midcentury: [40, 39] } },
+      chars: { Retro: [31], Lime: [28], Grunge: [32], Editorial: [24], Pop: [35], Lattice: [25, 35], Paperback: [34, 57], Headliner: [39, 56], Backline: [36, 51], Midcentury: [40, 39] } },
   ],
 }
 
@@ -8877,10 +8886,11 @@ export const IDENTITY_CHARS = {
   footer: {
     // Lattice's measured (limits.mjs footer --themes=5, `who.title`): the wordmark and the copyright both take
     // the name, two lines at the least width: 39 (87 at 1440, 76 at 768). Its ring is not drawn (no `seal` row).
-    // Its design 1 (layout 2's footer, plans/lattice/layout-2.md, call 3) carries design 0's numbers, here and in FIELDS.footer, until section 12 measures it.
+    // Its design 1 (layout 2's footer, plans/lattice/layout-2.md, section 12) measured 2026-12-28 (limits.mjs footer --themes=5 --designs=1): 30, the name beside its rule
+    // and the circle, two lines at 390 (85 / 75 / 30).
     // Paperback's design 1 (layout 2's footer, section 12) measured 2026-12-16 (limits.mjs footer --themes=6 --designs=1 --upright, `who.title`):
     // 37, the wordmark beside its rule and the seal, two lines at 390 (83 / 84 / 37), design 0's own number again.
-    title: { Retro: [24], Lime: [46], Grunge: [54], Editorial: [39], Pop: [10], Lattice: [39, 39], Paperback: [37, 37],
+    title: { Retro: [24], Lime: [46], Grunge: [54], Editorial: [39], Pop: [10], Lattice: [39, 30], Paperback: [37, 37],
       // Headliner's layout 1 measured 2026-11-24 (limits.mjs footer --themes=7 --designs=0, `who.title`): the name beside the monogram holds 31 (48 / 66 / 31).
       // Its design 1 (layout 2's footer, section 12) measured 2026-12-21 (--designs=1): 42, the name beside its rule and the eye, two lines at 390 (88 / 99 / 42).
       Headliner: [31, 42],

@@ -55024,6 +55024,162 @@ function BacklineFooter2({ s }) {
   )
 }
 
+// Lattice · layout 2 · the footer, *Thin circle* (plans/lattice/layout-2.md, section 12; frames 208:5305 · 208:10365 · 208:14216, 504.3 / 781.04 / 700.09
+// tall): the footer's second design, which setup card 2 alone gives. Hookless, so it stands at `Footer`'s head on `s.v1`. The dark band (Scheme 3 at 1440 and
+// 390, Scheme 8 at 768, the footer's own design's seat), flat, with every ink and rule the frames' near-white, straight under the testimonials' teal. The
+// import is Midcentury's (`MC2_FOOTER`): at 1440 two columns either side of a 1 px rule, the left the top row over the statement, pushed apart, the right the
+// links over the button at the block's top; at 768 and 390 one column, a rule between the statement and the links. Then a rule and the small print. The top
+// row: the name in the wide Archivo, its 60 % rule on the name's line, and at the row's right end the thin circle, empty (a dot grid at 768, its rows drawn
+// whole where the frame's box cuts the last): the Seal select hides it (user call, 2026-12-28), and then the name takes its room. The statement holds
+// the frames' three lines in their narrow measure and is fitted to its widest unbroken run (`vm.footerWordEms`); eight links in two columns read down;
+// `Book now →`, the solid pale box at 1440 and 390 (`LatticePill2`) and between corner marks at 768 (`LatticeBracket2`). The main block holds the frame's height as a
+// minimum (user call: the frames stand 139, 220 and 238 empty under the button).
+// A type entry is [size, line height, tracking in em, seat], the seat a top that lowers the ink alone. `hw` is the statement's measure. `rule` is the width's rules in plain px (the 390 frame's .88 is the import's
+// scale). The stage is `vm.pad`'s (LT2_STAGES).
+const LT2_FOOTER = {
+  desktop: {
+    fw: 1440, top: 56, foot: 56.3, side: 49, gap: 20, minH: 340.59, cols: { r: 491.59, gap: 56, inner: 26 }, stack: 16, rule: 1,
+    mark: { name: [20, 1.01, -0.042, 1], ruleGap: 12, ruleW: 120, rowGap: 16 }, art: { w: 100, h: 100 },
+    h2: [39, 1, -0.042, 1.3], hw: 440,
+    links: { type: [16, 19 / 16, 0.05], row: 19, colGap: 64, rowGap: 18 },
+    cta: { h: 46, pad: 22, y: 6, size: 13, gap: 10, arrow: 8.48 },
+    small: { pt: 16, gap: 12, type: [12, 1.2, 0.05] },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 56, side: 49, gap: 18, minH: 621.64, cols: null, stack: 21.6, rule: 2,
+    mark: { name: [20, 1, -0.042], ruleGap: 10.8, ruleW: 108, rowGap: 14.4 },
+    // the grid's box, its dots' outer edge 3 in and 2.8 down
+    art: { w: 108, h: 57.59, dots: { cols: 12, rows: 7, dx: 9, dy: 8.85, d: 3, x: 3, y: 2.8 } },
+    h2: [34, 1, -0.042], hw: 430,
+    links: { type: [14, 16 / 14, 0.051], row: 16, colGap: 57.6, rowGap: 16.2 },
+    cta: { h: 41.375, pad: 19.8, y: 6, size: 12, gap: 9, arrow: 6.1, mark: 8.09 },
+    small: { pt: 14.4, gap: 10.8, type: [10, 1.296, 0.054, 1] },
+  },
+  mobile: {
+    fw: 390, top: 49.31, foot: 49.31, side: 43.145, gap: 13.03, minH: 566.16, cols: null, stack: 15.67, rule: 1,
+    mark: { name: [17, 18 / 17, -0.038, 1.4], ruleGap: 7.84, ruleW: 78.36, rowGap: 10.39 }, art: { w: 66.92, h: 66.92 },
+    h2: [25, 1.0096, -0.042], hw: 291.45,
+    links: { type: [11, 13.23 / 11, 0.05], row: 13.23, colGap: 41.74, rowGap: 11.711 },
+    cta: { h: 33.459, pad: 14.35, y: 5, size: 10, gap: 6.52, arrow: 4.8 },
+    small: { pt: 10.39, gap: 7.84, type: [8, 1.321, 0.055, 0.8] },
+  },
+}
+const LT2_FOOT_RULE_MIN = 24
+function LatticeFooter2({ s }) {
+  const dev = hl2Dev(s)
+  const P = LT2_FOOTER[dev]
+  const M = P.mark
+  const A = P.art
+  const L = P.links
+  const S = P.small
+  const C = P.cols
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const pale = s.tx              // #F2F2F2: every ink and rule
+  const any = { minWidth: 0, overflowWrap: 'anywhere' }
+  const seat = (y) => (y ? { position: 'relative', top: u(y) } : null)
+  const wide = ([size, lh, ls, y], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: `${ls}em`, textTransform: 'uppercase', ...any, ...seat(y), ...extra,
+  })
+  const mono = ([size, lh, ls, y], extra) => lt2Mono(s, u(size), { lineHeight: lh, letterSpacing: `${ls}em`, ...any, ...seat(y), ...extra })
+  const fit = (size, room, ems) => (ems ? `min(${u(size)}, calc(${u(room)} / ${ems}))` : u(size))
+  const rule = (extra) => <span aria-hidden style={{ display: 'block', flex: 'none', background: pale, ...extra }} />
+
+  // The wordmark: the name, then its rule at 60 % on the name's first line. The name's measure is the row less the circle, the gaps and the rule at its least.
+  const drawn = s.showBadge === 'show'
+  const colW = P.fw - 2 * P.side - (C ? C.r + 2 * C.gap + P.rule : 0)
+  const room = colW - (drawn ? A.w + M.rowGap : 0) - M.ruleGap - LT2_FOOT_RULE_MIN
+  const wordmark = !!String(s.brand || '').trim() && (
+    <div style={row(u(M.ruleGap), { flex: '1 1 auto', alignItems: 'flex-start', minWidth: 0 })}>
+      <div style={wide(M.name, { flex: 'none', maxWidth: u(room), fontSize: fit(M.name[0], room, s.footerNameEms) })}>{s.brand}</div>
+      {rule({
+        flex: `0 1 ${u(M.ruleW)}`, minWidth: u(LT2_FOOT_RULE_MIN), height: '2px', marginTop: `calc(${u((M.name[0] * M.name[1]) / 2)} - 1px)`, opacity: 0.6,
+      })}
+    </div>
+  )
+  const D = A.dots
+  const art = drawn && (D ? (
+    <span aria-hidden style={{ flex: 'none', position: 'relative', width: u(A.w), height: u(A.h), opacity: 0.7 }}>
+      <LatticeDotGrid cols={D.cols} rows={D.rows} dx={D.dx} dy={D.dy} d={D.d} fill={pale} style={{
+        position: 'absolute', left: u(D.x), top: u(D.y), width: u((D.cols - 1) * D.dx + D.d), height: 'auto',
+      }} />
+    </span>
+  ) : (
+    <span aria-hidden style={{ flex: 'none', boxSizing: 'border-box', width: u(A.w), height: u(A.h), border: `1px solid ${pale}`, borderRadius: '50%' }} />
+  ))
+  const top = (wordmark || art) && (
+    <div style={row(u(M.rowGap), { alignItems: 'flex-start', justifyContent: 'space-between', minWidth: 0 })}>
+      {wordmark || <span />}
+      {art}
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the field is an area).
+  const statement = !!String(s.footerStatement || '').trim() && (
+    <h2 style={wide(P.h2, { maxWidth: u(P.hw), whiteSpace: 'pre-line', fontSize: fit(P.h2[0], P.hw, s.footerWordEms) })}>{s.footerStatement}</h2>
+  )
+  // The links, the halved list placed down two columns (the DOM and the Tab order read the same). An address the artist typed leaves the page in
+  // a new tab, a section id scrolls, and on the canvas both are an <a> with no href at all (`navHref`). Ringed in the pale ink while live.
+  const cols = s.footerCols
+  const links = s.footerLinks.length > 0 && (
+    <div style={{
+      // Each column is its widest label, as the frame's, up to an equal share of the row, so a label at its cap holds with every label at it.
+      display: 'grid', gridTemplateColumns: cols.map(() => `fit-content(calc((100% - ${cols.length - 1} * ${u(L.colGap)}) / ${cols.length}))`).join(' '),
+      gridAutoRows: `minmax(${u(L.row)}, auto)`,
+      // Stretched across its column, so the share has a width to read; the tracks still stand at the start.
+      justifyContent: 'start', alignSelf: 'stretch', columnGap: u(L.colGap), rowGap: u(L.rowGap), minWidth: 0, maxWidth: '100%',
+    }}>
+      {cols.map((list, ci) => list.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return (
+          <a key={`${ci}.${i}`} {...(ext || { href: navHref(s, l.to) })} className={s.live ? 'hv-focus' : undefined} style={mono(L.type, {
+            gridColumn: ci + 1, gridRow: i + 1, alignSelf: 'start', color: pale, textDecoration: 'none', cursor: 'pointer',
+          })}>{l.label}</a>
+        )
+      }))}
+    </div>
+  )
+  // The button, on the page's booking anchor; a long label wraps, with air above and below it.
+  const Button = P.cta.mark ? LatticeBracket2 : LatticePill2
+  const button = !!s.footerCta && (
+    <Button s={s} label={s.footerCta} to={s.bookTo} u={u} P={P.cta} {...(P.cta.mark ? null : { ring: true })}
+      style={{ alignSelf: 'flex-start', maxWidth: '100%', padding: `${u(P.cta.y)} ${u(P.cta.pad)}`, whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+  )
+  const main = C ? (
+    <div style={row(u(C.gap), { alignItems: 'stretch', minHeight: u(P.minH), minWidth: 0 })}>
+      <div style={col(u(P.stack), { flex: '1 1 0', minWidth: 0, justifyContent: 'space-between', alignItems: 'stretch' })}>
+        {top || <span />}{statement}
+      </div>
+      {/* The rule stands between the columns only while the right one holds something. */}
+      {rule({ width: P.rule, visibility: links || button ? undefined : 'hidden' })}
+      <div style={col(u(C.inner), { flex: `0 0 ${u(C.r)}`, minWidth: 0, alignItems: 'flex-start' })}>
+        {links}{button}
+      </div>
+    </div>
+  ) : (
+    <div style={col(u(P.stack), { minHeight: u(P.minH), minWidth: 0, alignItems: 'stretch' })}>
+      {top}{statement}
+      {/* The rule stands over the links (or the button) only while one of them is drawn. */}
+      {(links || button) && rule({ height: P.rule })}
+      {links}
+      {!!button && <div style={{ display: 'flex', minWidth: 0 }}>{button}</div>}
+    </div>
+  )
+
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: pale, ...(s.live && { '--hvRing': pale }) }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG }}>
+        {main}
+        <div style={{ marginTop: u(P.gap) }}>
+          {rule({ height: P.rule })}
+          <div style={row(u(S.gap), { alignItems: 'flex-start', justifyContent: 'space-between', paddingTop: u(S.pt) })}>
+            {!!s.copyright && <span style={mono(S.type, { flex: '1 1 0' })}>{s.copyright}</span>}
+            <span style={mono(S.type, { flex: 'none', marginLeft: 'auto', opacity: 0.8, whiteSpace: 'nowrap' })}>{s.footerCredit}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Midcentury · layout 1 · the footer (plans/midcentury/layout-1.md, section 11; frames 208:36681 · 208:40544 · 208:42651, 411.75 / 752.09 / 983.02 tall).
 // A tree of its own at `Footer`'s head (`Footer` owns no hook); the guest list's state is this block's, as Headliner's and Backline's are. The bio's stage:
 // the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 48 down and 64 / 51 / 38 over the foot.
@@ -55224,8 +55380,9 @@ function Footer({ s }) {
   // PaperbackFooter, and layout 2's, *Statement*, PaperbackFooter2 (section 12), which holds no state.
   if (s.limeTree && s.paperback && s.v1) return <PaperbackFooter2 s={s} />
   if (s.limeTree && s.paperback && s.v0) return <PaperbackFooter s={s} />
-  // Lattice's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/lattice/layout-2.md, call 3): layout 1's, *Dotted disc*, is LatticeFooter; layout 2's,
-  // *Thin circle*, draws the shared tree below until its section 12.
+  // Lattice's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/lattice/layout-2.md, call 3): layout 1's, *Dotted disc*, is LatticeFooter, and
+  // layout 2's, *Thin circle*, LatticeFooter2 (section 12), which holds no state.
+  if (s.limeTree && s.lattice && s.v1) return <LatticeFooter2 s={s} />
   if (s.limeTree && s.lattice && s.v0) return <LatticeFooter s={s} />
   const scale = s.narrow ? 1 : 0.82
   const u = (v) => `${Math.round(v * scale)}px`

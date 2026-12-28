@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth; section 7 (pricing) done the same day, in the sixth; section 8 (the calendar) done the same day, in the seventh; section 9 (the map) done the same day, in the eighth; section 10 (the form) done the same day, in the ninth; section 11 (the testimonials) done the same day, in the tenth. Next: section 12, the footer.**
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth; section 7 (pricing) done the same day, in the sixth; section 8 (the calendar) done the same day, in the seventh; section 9 (the map) done the same day, in the eighth; section 10 (the form) done the same day, in the ninth; section 11 (the testimonials) done the same day, in the tenth; section 12 (the footer) done 2026-12-28, in the eleventh. All twelve sections are drawn. Next: session 13, the proofs.**
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -588,53 +588,66 @@ Decided without asking; each can be reopened.
 - **Emptying the small line drops its number too**, and any section moved below counts one less.
 - **Small type follows the frames**: the role is 10 px and the name and button 11 px at 390.
 
-## The prompt for section 12
+### Settled in section 12 — the footer (2026-12-28)
+
+On `lattice-layout-2`, over `1f8f649` (section 11, the digest's baseline). Four calls, all taken as recommended: **the links and Book now behave as Headliner's and Backline's** (two columns read down, first half then second; an odd count gives the first column the extra; one link is one column; with none Book now stands alone; ten make five rows; no socials; Book now goes to the form, else the calendar, else pricing, else is plain text, and goes when emptied);
+**the circle stays empty, with Show / Hide** (the Seal select, one stored value for both Lattice footers, which hides the 768 dot grid too; the dots are drawn whole); **heights are minimums**; **the statement keeps its size in the frame's measure** (longer copy takes more lines, only a single word wider than the measure shrinks it, Han, kana and Hangul wrap at full size; a long name first takes its rule's room, 120 px down to 24, then wraps beside the circle).
+Record: `notes/footer.md`, *Lattice · layout 2*.
+
+**Readings.** (1) Book now is solid at 1440 and 390 (`LatticePill2`) and bracketed at 768 (`LatticeBracket2`), read off the nodes. (2) The circle holds nothing at 1440 and 390: 100 and 67 px, a 1 px outline. (3) The 768 frame's dot box is 108 x 58 and its image cuts the seventh row; seven whole rows are drawn. (4) The copy ends 139, 220 and 238 px short of the main block's foot at 1440, 768 and 390, as the frames have it. (5) The credit stops about 9 px short of the right margin at 768 and 390 in the frames, an import artefact; it is set flush at every width.
+(6) The statement's measure is 440 / 430 / 291.45 where the frames say 447 / 446 / 291: the display stand-in runs 2 to 3 % narrow, and `NIGHT` could climb to the first line.
+
+**Measured.** Roots 504.1 / 781 / 699.7 (504.3 / 781.04 / 700.09), the statement three lines at every width, ink within about 1 px of the frames'.
+
+**Fields.** `FOOTER2_LATTICE` in `COPY2.footer`; `statement` and `showBadge` widened to design 1; caps measured, in the notes. Two hints written for Lattice (links, seal). No ledger row and no new sign. `vm.footerWordEms` / `vm.footerNameEms` take a Lattice arm in `FOOT2_EMS`, over `unbrokenRuns`; layout 1's block is gated to `!foot2`.
+
+**Verify.** Said first: only Lattice's footer at `arch` 1 would move, three renders a side; the digest's `page=2` render is `arch` 0, layout 1's, and must stand. Two-server digest, one server at a time, ten themes, 1,470 renders on the canvas and 1,470 live: **those 6 move, nothing else**.
+Content states at three widths (0, 1, 3 and 10 links, everything emptied, the circle hidden, `W` and `M` runs at the caps, Cyrillic, Japanese, long names): no overflow, and heights only grow. A web address opens a new tab; a refused address, a row with no target and every row on the canvas carry no `href`.
+The published tab at 1440, 1920, 768 and 390: every link and Book now, by mouse and by Tab and Enter, lands its section within 1 px of the pinned bar's foot, each ringed in the pale ink; no sideways scroll, no page error. **Book now** goes to the form, the calendar without it, pricing without both, and is plain text with none of the three, where the links to the deleted sections go too.
+*Thin circle* picked on the pages of cards 1, 3 and 4 and *Dotted disc* on card 2's: the same heights and seats as on their own pages, at three widths.
+`limits.mjs` `--check` and `--seeds`: 0, with no flags. `inline-probe` 11 slots a width, `focus-probe --prime` 20 controls at three widths, `photo-probe` (no photograph): all PASS. `reach.mjs 5` agrees with `in` for the footer. `page-check.mjs Lattice 1,0,2,3`: cards 1 and 2 clean; cards 3 and 4 publish without a page error, but the *editor* logs React warnings that mix `background` with its longhands. **A worktree at `1f8f649` logs the same four messages**; session 0 recorded them and their cause. `vite build` passes.
+The cap, seed, hint and ledger diff over ten templates and four designs: Lattice's footer alone, its `statement` and `showBadge` reach, the five caps and two seeds at design 1, and the two hints, which are per template and so read on the *Dotted disc* panel too, the one change outside `arch` 1.
+
+### For the user (section 12)
+
+Decided without asking; each can be reopened.
+
+- **A name longer than 30 characters is shortened on this footer**, where the *Dotted disc* one holds 39: at 390 it shares its row with the rule and the circle.
+- **A link's label holds 17 characters** here, 19 on the *Dotted disc* footer.
+- **Hiding the circle closes the top row up** at 768 and 390, so the statement rises; the band's height does not change.
+- **The statement's measure is a little narrower than the frames'** at 1440 and 768, so it breaks as drawn. With the real display face the frames' own would do.
+- **The credit stands flush with the right margin**, where the 768 and 390 frames leave about 9 px.
+- **The small print is 8 px at 390**, as the frame has it.
+- **The hints under *Links* and *Seal* now name both footers**, so they changed on layout 1's panel too. The footer itself did not.
+
+## The prompt for session 13
 
 ```text
-Lattice layout 2, section 12: the footer.
+Lattice layout 2, session 13: the proofs.
 
-Read CLAUDE.md, then plans/lattice/layout-2.md (Decisions 2, 3 and 7, the copy map's footer row, The sections item 12, Frame
-faults, Per-session procedure, Settled in session 0 (the footer's sizes, seat, designs and the 390 composition) and Settled in
-sections 1 to 11). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 12" and its "For the
-user"; plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/footer.md; and Lattice, Headliner layout 2 and Backline layout 2
-in notes/templates.md.
+Read CLAUDE.md, then plans/lattice/layout-2.md (Status, Decisions, Per-session procedure, Settled in sections 1 to 12 and
+each "For the user"). Then plans/backline/layout-2.md and plans/headliner/layout-2.md, "Settled in session 13";
+plans/CONVENTIONS.md groups A, B, F, G, I, K, L; and Lattice and Backline layout 2 in notes/templates.md.
 
-Branch lattice-layout-2. The digest's baseline is the tree with section 11 in it: its commit if I have asked for one, else a
-copy of the working tree taken before you start.
+Branch lattice-layout-2. Fetch origin/main first and say whether it is an ancestor. If section 12 is not committed yet, ask me
+whether to commit it before you start.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: 208:5305 (1440 x 504.3), 208:10365 (768 x 781.04), 208:14216 (390 x 700.09).
-Walk the nodes with use_figma, read-only: get_metadata shows this band empty. Check that the Figma MCP answers first; if it
-does not, stop and tell me.
+Prove the whole page on setup card 2, theme 5, on a Vite server of your own (start photo-probe alone, one run at a time):
+1. inline-probe --theme Lattice --layout 2 --width 1440,768 --check; focus-probe --prime --check at 1440, 768 and 390;
+   photo-probe --check, --blank and --drop at 1440 and 768; photo-aspect --check at three widths.
+2. limits.mjs <cat> --themes=5 --designs=1 for all twelve sections, with each section's flags from its record: the
+   measurement, --check and --seeds. No cap may stand above its measure. Table the flags.
+3. reach.mjs 5 against every in row and IDENTITY_READS (it outlives ten minutes: run it in the background). List the specs that
+   still reach Pop's row through specAt, and say which of them layouts 1 and 2 draw.
+4. Layout 1 whole again: inline-probe, focus-probe --prime, photo-probe (--blank, --drop) and photo-aspect.
+5. page-check.mjs Lattice 1,0,2,3, and a resize replay on the published tab from 360 to 1920. Cards 3 and 4 log React
+   warnings in the editor that mix background with its longhands: known since session 0, not this pass's to fix.
+6. The hover box and the inline box on whatever is turned, if anything is.
 
-Ask me the open calls first, with the numbers in hand: whether the links, the socials and Book now behave as Headliner's and
-Backline's; what a page with fewer or more links than the frame's eight does; which width takes the solid Book now
-(LatticePill2) and which the bracketed one (LatticeBracket2: read it off the nodes at each width); what stands in the circle;
-whether the heights are minimums; and any the nodes raise.
+Fix what fails, and digest any source change against the commit before it: say first which renders may move. Every cap,
+ledger row or hint you change goes in the section's notes.
 
-Then draw LatticeFooter2 from an LT2_FOOTER table, at the head of Footer (it owns no hook), for design 1 on s.lattice, beside
-BacklineFooter2's dispatch:
-1. FOOTER2_LATTICE and its COPY2.footer row (Let's make your night unforgettable.; Book now). FOOTER_DESIGNS.Lattice is there
-   already ([0, 1, 0, 0], Dotted disc and Thin circle): design 1 draws the shared tree until now. Widen statement to design 1,
-   settle the Seal select there, and measure every cap: design 1's carry design 0's numbers. The map's link reads Shows.
-2. Join 'footer' to LT2_STAGES (or pad it as Headliner's footer does), and the titleWordEms list if the statement is fitted by
-   it. The seat is [3, 8, 3] (#262626, #111111 at 768), by the footer's own design, on any page; the teal testimonials stand
-   above it, straight. Set --hvRing.
-3. The name and its rule, the thin circle (a dot grid at 768), the statement, the links, Book now, the small print. The dot
-   grid is LatticeDotGrid or a drawn field, cut where the frame cuts it only if that is not a fault.
-4. The signs the served faces lack go in latticeArt.jsx, drawn flat. The ledger rows: Lattice.1.footer.*, as Headliner's and
-   Backline's. LatticeFooter and its glow stay on layout 1's design, untouched.
-
-Never write padding or margin and one of its sides on the same element when a click or a width changes the side: React clears
-it on the way back.
-
-Verify with the plan's Per-session procedure, with the digest one server at a time, awaited inside one script; no links, one,
-eight and the most the panel takes; every field at its cap, emptied, in Ws, Cyrillic and Japanese; every link and Book now by
-mouse and keyboard, landing under the pinned bar; Book now with the form, without it, and with no form, calendar or pricing;
-the footer on pages of layouts 1, 3 and 4 (the picker offers both designs on each); setup cards 1 to 4; and the published page
-with the testimonials above it. Only Lattice's footer at arch 1 may move in the digest (check what the page=2 render draws):
-say which first.
-
-Record it in notes/footer.md, notes/templates.md, the plan ("Settled in section 12", "For the user") and CLAUDE.md's
-cross-cutting lists (Layout folding's footer line among them), and set the Status. Do not commit or push until I ask. Do not
-refresh the root index.html. Finish with the prompt for session 13, the proofs, and stop.
+Record it in the plan ("Settled in session 13", "For the user", Status), notes/templates.md and CLAUDE.md's inline, focus and
+photo lines. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for the sweep, and
+stop.
 ```

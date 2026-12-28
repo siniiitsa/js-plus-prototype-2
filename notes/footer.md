@@ -148,7 +148,7 @@ another `notes/` file.
 - **The wordmark row is shared with the header** (JP-237, 2026-12-03): `LatticeWordmark`, drawn by this footer and the
   layout-1 header bar (`notes/templates.md`, *Lattice*, *The header*). The footer's picture did not move.
 - **It is design 0 of two** since 2026-12-23 (`FOOTER_DESIGNS`; `plans/lattice/layout-2.md`, call 3, user call): *Dotted disc*, this block, on `s.v0`, its glow with it.
-  Design 1, *Thin circle*, is setup card 2's; it draws the shared tree until that plan's section 12, on `#262626` at 1440 and 390 and `#111111` at 768 (call 7).
+  Design 1, *Thin circle*, is setup card 2's: `LatticeFooter2` since that plan's section 12 (2026-12-28; *Lattice · layout 2*, below).
 
 ## Paperback — layout 1 (2026-11-21; `plans/paperback/layout-1.md`, *Settled in section 11*)
 
@@ -525,3 +525,23 @@ its own; no guest list, no state). Frames `208:51680` · `208:50525` · `208:586
 - **Ledger**: `INLINE_OFF`'s three `Backline.1.footer.stamp*` rows; `focus-probe` boxes the three on the one disc.
 - **Proofs** (2026-12-22): the two-server digest against `ec9d718` moves only `cat=footer&arch=1&theme=8` (three widths, canvas and live; 1,470 renders a side); `inline-probe --cat footer`: PASS
   (11 slots hit a width, 3 off); `focus-probe --prime`: 22 controls, 0 failing; `photo-probe` and `photo-aspect`: PASS. Published heights 517.3 (1920) / 517.6 / 781 / 699.7.
+
+## Lattice · layout 2 · *Thin circle* (2026-12-28; `plans/lattice/layout-2.md`, *Settled in section 12*)
+
+The footer's second design, which setup card 2 alone gives; the picker offers both on every page. `LatticeFooter2` / `LT2_FOOTER`, hookless, at `Footer`'s head on `s.limeTree && s.lattice && s.v1`, ahead of layout 1's line.
+Frames `208:5305` · `208:10365` · `208:14216`, **504.3 / 781.04 / 700.09** tall. `footer` is in `LT2_STAGES`. No guest list, no socials, no state.
+
+- **The picture**: a flat dark band on the footer's own seat, `[3, 8, 3]` (`#262626`, `#111111` at 768), on any page, straight under its neighbour, every ink and rule `#F2F2F2`. Midcentury's import: at 1440 the top row over the statement, pushed apart, a 1 px rule, and the links over
+  the button at the block's top; at 768 and 390 one column with a rule between the statement and the links. Then a rule and the small print. **The main block holds the frame's height as a minimum** (340.59 / 621.64 / 566.16; user call), so 139, 220 and 238 px stand empty under the copy.
+  The vertical rule hides while the right column is empty, the narrow one while there is neither link nor button.
+- **The top row**: the name (20 / 20 / 17), a 2 px rule at 60 % (120 / 108 / 78.36), and at the row's right end **the thin circle**, empty, 100 px at 1440 and 67 at 390, **a grid of 12 x 7 dots at 768** (`LatticeDotGrid`; the frame's box cuts the seventh row, ours does not). A long name first takes the rule's room (down to
+  `LT2_FOOT_RULE_MIN`, 24), then wraps beside the circle, fitted to its longest unbroken run (`vm.footerNameEms`).
+- **Show / Hide** (user call): the Seal select, `showBadge` `in: { …, Lattice: [0, 1] }`, hides the circle and the dot grid; one stored value for both designs. Hidden, the name takes its room, and at 768 and 390 the row closes up while the band keeps its height.
+- **The statement** (`statement`, now `Lattice: [0, 1]`; seeded `FOOTER2_LATTICE`): 39 / 34 / 25 in the wide Archivo, capitals by CSS, `pre-line`, held to 440 / 430 / 291.45 (**under** the frames' 447 / 446 at the wide two, because the stand-in face runs 2 to 3 % narrow and `NIGHT` would climb a line). It wraps at its size and shrinks for one long run
+  alone (`vm.footerWordEms`, `FOOT2_EMS.Lattice`, by `unbrokenRuns`, so Japanese wraps). **Layout 1's `vm.footerWordEms` block is gated to `!foot2`.**
+- **The links** are layout 1's eight (`Shows` for the frame's `Shows/coverage`), mono 16 / 14 / 11, two columns **read down**, where the *Dotted disc* grid reads across: the panel's hint names both. Each column is `fit-content` of an equal share.
+- **The button** is the solid `LatticePill2` at 1440 and 390 and `LatticeBracket2` at 768, as the frames draw it, to `vm.bookTo` (the form, else the calendar, else pricing, else plain), dropped when emptied. **The small print** is 12 / 10 / 8, the credit flush right at every width.
+- **Live**: links and button carry `.hv-focus` and the root sets `--hvRing` to the pale ink.
+- **Caps at design 1** (`limits.mjs footer --themes=5 --designs=1`, no flags; `FLOOR_AT['footer.statement']` gains Lattice `[1]`): `statement` **44** (44 / 46 / 45), link label **17** (19 / 31 / 17), `cta` **37** (47 / 73 / 37), `copyright` **35** (141 / 76 / 35), the name **30** (85 / 75 / 30). Design 0's are unchanged.
+- **Ledger**: none; the circle holds no words.
+- **Proofs** (2026-12-28): the two-server digest against `1f8f649` moves only `cat=footer&arch=1&theme=5` (three widths, canvas and live; 1,470 renders a side); `inline-probe --cat footer`: PASS (11 slots hit a width, 0 off); `focus-probe --prime`: 20 controls, 0 failing; `photo-probe`: PASS. Published heights 504.2 (1920) / 504.5 / 781 / 699.7.
