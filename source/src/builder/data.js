@@ -1388,18 +1388,22 @@ export const SCHEMES_OF = {
   // none, so they resolve the page's own Scheme 2 (white; the page frame's mode 187:7), each
   // with its card standing on it (media cyan, repertoire yellow, calendar blush, form indigo +
   // orange: the cards' colours are the scheme's box seats, or a nested node's). `video` has no
-  // frame; it is seated beside the media it follows. Layouts 3 and 4 of Paperback are placeholders,
-  // so they take row 0's seats.
+  // frame; it is seated beside the media it follows. Layout 4 of Paperback is a placeholder,
+  // so it takes row 0's seats.
   // Layout 2 (208:63530 · 208:8360 · 208:12408, plans/paperback/layout-2.md, session 0) binds no mode
   // on any block, so each seat is the block's own fill, the same at all three widths: the header,
   // bio, video, gallery and calendar white (2), the media lilac (6), the repertoire, the map and the
   // form's band pink (5), pricing and the footer indigo (3), and the testimonials pale yellow (1, the
   // theme's own, so no entry). The video keeps 2 at every row: a video at layout 1 or 3 folds onto
   // design 1 (`videoDesign`) and reads this row.
+  // Layout 3 (208:19778 · 208:5348 · 208:7305, plans/paperback/layout-3.md, session 0) binds no mode either, so again each seat is the
+  // block's own fill, the same at all three widths: the header, bio, media and calendar lilac (6, the ground of the one wave field), the
+  // repertoire and the footer indigo (3), the gallery and pricing pale yellow (1, no entry), the map and the testimonials white (2), and
+  // the form ink (8) under its photograph. The page draws no video, and one added there folds onto design 3's row.
   Paperback: {
     0: { bio: 2, media: 2, video: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, map: 3, footer: 3 },
     1: { header: 2, bio: 2, media: 6, video: 2, repertoire: 5, gallery: 2, pricing: 3, calendar: 2, map: 5, form: 5, footer: 3 },
-    2: { bio: 2, media: 2, video: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, map: 3, footer: 3 },
+    2: { header: 6, bio: 6, media: 6, repertoire: 3, calendar: 6, map: 2, form: 8, testimonials: 2, footer: 3 },
     3: { bio: 2, media: 2, video: 2, repertoire: 2, pricing: 2, calendar: 2, form: 2, map: 3, footer: 3 },
   },
   // Headliner's layout-1 page (1:4478 · 1:15259 · 1:16314), read off each section's node through
@@ -3453,7 +3457,8 @@ export const setupHeaderCount = (themeName) => Math.min(SETUP_HEADERS, headerVar
 // link columns and the guest list, layout 2's dark olive, the statement beside two columns of links (section 12).
 // Lattice's is the fifth (plans/lattice/layout-2.md, call 3, user call, 2026-12-23). Both its designs print the statement and neither has a guest list, so
 // they are named by the ornament beside the name: layout 1's dotted disc, layout 2's thin circle (a dot grid at 768).
-const FOOTER_DESIGNS = { Lattice: [0, 1, 0, 0], Paperback: [0, 1, 0, 0], Midcentury: [0, 1, 0, 0], Headliner: [0, 1, 0, 0], Backline: [0, 1, 0, 0] }
+// Paperback's layout-3 page takes its *Statement* too (plans/paperback/layout-3.md, call 3): its footer frames are layout 2's, node for node, to 0.02 px.
+const FOOTER_DESIGNS = { Lattice: [0, 1, 0, 0], Paperback: [0, 1, 1, 0], Midcentury: [0, 1, 0, 0], Headliner: [0, 1, 0, 0], Backline: [0, 1, 0, 0] }
 const FOOTER_LAYOUT_NAMES = { Lattice: ['Dotted disc', 'Thin circle'], Paperback: ['Guest list', 'Statement'], Midcentury: ['Guest list', 'Statement'], Headliner: ['Guest list', 'Statement'], Backline: ['Guest list', 'Statement'] }
 
 // How many layout choices a category offers under a given theme.
@@ -3494,24 +3499,26 @@ export const videoDesign = (i) => ((i % 4) + 4) % 4 | 1
 // section the composer restores, a harness `&arch=2` — renders as layout 1, the
 // nearest month grid. Every reader of `arch % designCount` goes through this, or
 // the panel, caps and inline editor would believe a design the canvas does not
-// draw.
+// draw. Paperback alone keeps design 2 (`CAL_LAYOUT_3`): its layout-3 frames draw a calendar of their own
+// beside the bio and the media (plans/paperback/layout-3.md, call 1, user call, 2026-12-28).
+const CAL_LAYOUT_3 = new Set(['Paperback'])
 export const designOf = (catId, arch, themeName) => {
   // A footer with more than one design reads `arch` as the page's layout (`FOOTER_DESIGNS`, above).
   if (catId === 'footer' && FOOTER_DESIGNS[themeName]) return FOOTER_DESIGNS[themeName][((arch % 4) + 4) % 4]
   const n = designCount(catId, themeName) || 1
   const k = ((arch % n) + n) % n
   if (catId === 'video') return videoDesign(k)
-  if (catId === 'calendar' && k === 2) return 0
+  if (catId === 'calendar' && k === 2 && !CAL_LAYOUT_3.has(themeName)) return 0
   return k
 }
 export const pageLayout = (catId, i, themeName) => designOf(catId, i, themeName)
 
 // The `arch` values the layout picker offers a category: every index, except
 // that a video has a frame at layouts 2 and 4 alone and the calendar at 1, 2
-// and 4 (no layout 3, no layout-5 duplicate of layout 1).
+// and 4 (no layout 3 outside `CAL_LAYOUT_3`, no layout-5 duplicate of layout 1).
 export const layoutChoices = (catId, themeName) => (catId === 'video'
   ? [1, 3]
-  : catId === 'calendar'
+  : catId === 'calendar' && !CAL_LAYOUT_3.has(themeName)
     ? [0, 1, 3]
     : Array.from({ length: layoutCount(catId, themeName) }, (_, i) => i))
 
@@ -4284,6 +4291,11 @@ const COPY2 = {
 }
 // The table at design 1, undefined at every other design, template and category.
 export const copy2 = (cat, themeName, design) => (design === 1 ? COPY2[cat]?.[themeName] : undefined)
+// …and at its layout 3 (plans/paperback/layout-3.md, session 0), a lookup of its own: every reader of `copy2` takes a row there to mean the
+// layout-2 tree, its rows and its repeaters' seeds. Each section adds its table in its session; `fieldSeed` reads it already, and that
+// section's arm of sectionVm must read the same row.
+const COPY3 = {}
+export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
 // page, as its layout 1's does). `no` is the frame's own, for a caller with no page; `k` the field the words come from where it is not `eyebrow`. The bio's,
 // the video's, the repertoire's, the gallery's and the calendar's heads print no number in the frames, so they take none. The media's second label, over its list,
@@ -5388,6 +5400,10 @@ export const pageOrder = (i) => PAGE_ORDERS[i] ?? PAGE_ORDERS[0]
 // above in the section list. Pure and index-based, so the editor canvas and
 // the published tab group the same page the same way.
 export const COLUMN_SPLIT = { left: 858, right: 405, gap: 55 }
+// Paperback's row (208:20606, plans/paperback/layout-3.md, call 2) in px of its 1440 frame: the two columns, 24 apart, on a 48.96 side of its
+// own (`padX` is 56 × 0.82), where the other templates' row stands inside the page gutter. The row is the one place `side` is read.
+const COLUMN_SPLITS = { Paperback: { left: 886.7, right: 431.3, gap: 24, side: 48.96, fw: 1440 } }
+export const columnSplit = (themeName) => COLUMN_SPLITS[themeName] ?? COLUMN_SPLIT
 const COLUMN_LEFT = ['bio', 'media']
 
 export function pageRows(sections, themeName, wide) {
@@ -5411,6 +5427,22 @@ export function pageRows(sections, themeName, wide) {
     rows.push({ i })
   })
   return rows
+}
+
+// The index of the section drawn directly above each one, by page index, off `pageRows`' rows (-1 for the first). It is the list's
+// neighbour (`i - 1`) everywhere but round a composed row: the repertoire there follows the media, the left column's last, and the
+// section after it follows the repertoire, not the calendar it stands under in the list; the calendar, at the head of its column,
+// follows what the row follows. The seams read it (`vm.seamAbove`), so a seam is the colour of the ground it meets on the page.
+export function drawnAbove(rows) {
+  const above = []
+  let last = -1
+  for (const r of rows) {
+    if (r.left) {
+      above[r.right] = last
+      for (const i of r.left) { above[i] = last; last = i }
+    } else { above[r.i] = last; last = r.i }
+  }
+  return above
 }
 
 // "Blank" — only the two mandatory sections.
@@ -8173,6 +8205,9 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   // A template's own layout-2 words (`COPY2`), every category's: the footer's statement, button and (Paperback's) seal words among them.
   const own2 = copy2(cat, themeName, design)
   if (own2 && f.k in own2) return own2[f.k]
+  // …and its layout-3 words (`COPY3`).
+  const own3 = copy3(cat, themeName, design)
+  if (own3 && f.k in own3) return own3[f.k]
   // …and its calendar's line over the heading, `Book <first name>®`, which follows the name and so is no word of the table (`cal2KickerOf`).
   if (own2 && f.k === 'eyebrow' && cat === 'calendar') return cal2KickerOf(artistName)
   // The act type is the header's alone (`shared`: the gallery's `kicker` is another field).
@@ -8383,6 +8418,7 @@ export const INLINE_OFF = {
   'Editorial.3.pricing.unit': 'derived value: layout 4 drops the leading slash, so the page prints event, not the field’s /event',
   'Pop.3.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Pop.3.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
+  'Paperback.2.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Paperback.3.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',
   'Pop.3.testimonials.quotes.when': 'not drawn: layout 4’s wall has no seat for it',
   'Pop.3.media.tracks.sub': 'derived value: the page prints the release alone (the list tile’s Single); the running times are the player’s clock',

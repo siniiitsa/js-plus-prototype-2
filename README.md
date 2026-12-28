@@ -803,7 +803,7 @@ These are intentional limits, not oversights — see §12 for the full list. The
   **named** (`LAYOUT_NAMES` in `data.js`; the header's names are `headerLayout()`), so the picker and the
   sidebar summary read e.g. *Feature card*, never "Bio layout 2" (2026-11-16; only `video` stays numbered). A
   stored `arch` past the rows (bio 5–6, media 5–7, pricing 5–8, repertoire 5–7, testimonials 5–8, form 5 / 6)
-  is shown as the row it renders (`pageLayout`). **The booking calendar's layout 3 was removed (2026-11-13):** its picker offers layouts 1, 2 and 4, a stored layout 3 renders as layout 1 (`designOf()`), and with it the desktop composed bio / media / calendar row no longer forms. **The video
+  is shown as the row it renders (`pageLayout`). **The booking calendar's layout 3 was removed (2026-11-13), and is back for Paperback alone (2026-12-28, `plans/paperback/layout-3.md`), whose layout-3 page composes at desktop; under every other template** its picker offers layouts 1, 2 and 4, a stored layout 3 renders as layout 1 (`designOf()`), and with it the desktop composed bio / media / calendar row no longer forms. **The video
   section is the one layout-bound category** (`plans/video.md`, `notes/video.md`): the Figma frames draw it
   at layouts 2 and 4 only, so it has four design slots with two holes, its picker offers two rows, and
   the setup modal's cards 2 and 4 stand it after the media player while cards 1 and 3 leave it out.

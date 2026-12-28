@@ -3,7 +3,8 @@
 > **Layout 3 was removed 2026-11-13** (user call, every template). The picker offers layouts 1, 2 and 4
 > (`layoutChoices`; `CATS.calendar.n` 4, the layout-5 duplicate of layout 1 gone). `designOf()` in
 > `data.js` folds a stored `arch` 2 onto layout 1, so setup card 3 and any stored draft render
-> layout 1, and the picker highlights it. Everything below that describes layout 3 (the arrows, the
+> layout 1, and the picker highlights it. **Paperback alone has it back since 2026-12-28** (`CAL_LAYOUT_3`,
+> `plans/paperback/layout-3.md`: a placeholder until that pass's section 4), so what follows is live there. Under the other nine, everything below that describes layout 3 (the arrows, the
 > `mAt` / `at` rule, the composed sticky column, its inline-edit sections, `HEADING_3`, `heading` /
 > `prompt` `chars` slots) is **unreachable history**, left in the code as Video's holes are.
 

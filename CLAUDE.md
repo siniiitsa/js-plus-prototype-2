@@ -108,7 +108,7 @@ the frame's own number for the category (`notes/templates.md`, *Backline*, *The 
 Lattice's count also takes the enquiry form, which draws nothing, and hands the testimonials the number alone (`vm.secNum`).
 **A new `sectionVm` caller that has the page's array passes it.** Of the other three, `page` is the header's design (the footer's seat, below). `above` and
 `below` are the *categories* of the sections either side (`plans/video.md`, session 3): the canvas
-and `PublishedPage`, the two callers that hold the page's array, pass `arr[i - 1]?.cat` and
+and `PublishedPage`, the two callers that hold the page's array, pass the section **drawn** above (`drawnAbove(pageRows(…))`, which is `arr[i - 1]` on every page that does not compose) and
 `arr[i + 1]?.cat`, and `sectionVm` folds them into booleans, `vm.videoAbove` / `vm.videoBelow` and
 `vm.mediaAbove` (`above === 'media'`). Lime's layout-4 media and gallery draw their arcs against
 the video's band only while it stands between them, and Grunge's 390 video continues the media's
@@ -123,6 +123,7 @@ the section above, passed beside `above` by the canvas and `PublishedPage` (off 
 as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's five layout-2 wedge sections (media, video,
 repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
 section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
+**Paperback's layout 3 reads it too** (its session 0, 2026-12-28, `plans/paperback/layout-3.md`): the repertoire, calendar, gallery, map and form, `null` in the composed row.
 **Backline's layout 2 is the fourth** (its session 0, 2026-12-22, `plans/backline/layout-2.md`): every section but the header opens under a torn edge in `vm.seamAbove`,
 and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. All twelve are fitted: the header (section 1, no seam), the bio (section 2), the media (section 3), the video (section 4), the repertoire (section 5), the gallery (section 6), pricing (section 7), the calendar (section 8), the map (section 9), the form (section 10), the testimonials (section 11) and the footer (section 12), 2026-12-22. **The narrow media tells its neighbour from the olive its head stands on**, not from its dark seat, and tears a second time inside (`notes/media.md`).
 The gallery reads it twice (section 6): **`vm.blobAbove`** is true where the section above is the layout-2 repertoire (or no caller
@@ -134,11 +135,11 @@ No router, no context, no state library. One flat `useState` object `st` in `Enc
 mutated through a single `patch()` helper.
 
 - **The page is rows, and nearly every row is one section.** The exception was layout 3's
-  composed page (**dormant since 2026-11-13**: the calendar's layout 3 was removed, so no calendar
-  can stand in the column and `pageRows` never composes; the machinery is left in place): at desktop, `pageRows()` in `data.js` stands a calendar on layout 3 in a
+  composed page (**Paperback's alone since 2026-12-28**: the calendar's layout 3 was removed on 2026-11-13 and is back for that one
+  template, `CAL_LAYOUT_3` in `data.js`, so no other page composes; `plans/paperback/layout-3.md`): at desktop, `pageRows()` in `data.js` stands a calendar on layout 3 in a
   right column beside the bio / media sections on layout 3 directly above it, and
-  `arrangeRows()` in `EncoreBuilder.jsx` draws that row as a 858fr : 405fr grid inside the
-  page gutter. Both the editor canvas and `PublishedPage` go through the pair, and the
+  `arrangeRows()` in `EncoreBuilder.jsx` draws that row as a grid (`columnSplit` / `rowLook`: 858fr : 405fr inside the
+  page gutter; Paperback's 886.7 : 431.3 on its own side and ground). Both the editor canvas and `PublishedPage` go through the pair, and the
   sections in it are built with `sectionVm({ column: true })`, which drops their horizontal
   padding. **The right cell is sticky** (JP-043, user call, 2026-09-24; no Frame 300 declares
   it): `position: sticky; top: 0; alignSelf: start` on the cell div, not the calendar's root,
@@ -703,7 +704,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   is `T.script ?? T.body`; all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`
   (`published.html` loads none), and casing `'title'` with nothing upper-cased. **It carries `schemes`** (`THEMES[6]`: Scheme 1,
   pale yellow `#FAED8F` / pink `#F8158F` / ink `#0B0B0B`, as its palette, Schemes 2–9 beside it; its Scheme 1 carries
-  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0, 2 and 3 are identical (the placeholders copy row 0; row 1 is layout 2's, below), the
+  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`, its sections still placeholders), the
   header, gallery and testimonials stand on the theme's own Scheme 1, the bio, media, video, repertoire, pricing, calendar and
   form on 2 (white, each with its card), the map and the footer on 3 (indigo `#3B308F`), and nested nodes read
   `s.onScheme[n]` (4–9: orange, pink, lilac, magenta, ink, pale yellow; the footer reads its pink, yellow and ink off their own
@@ -746,7 +747,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   frame's copy is drawn from the start**, as seeded fields (per-design seeds in `sectionVm` **and** `fieldSeed`, `HERO2_PAPERBACK` …
   `FOOTER2_PAPERBACK`), and a repeater may seed, add columns and rest per design (`videoSeed` / `videoCols`, `songSeed`, `tiersSeed` /
   `tierCols` / `tierShownOf`, `slotsSeed`, `quotesSeed`, `mapCueOf`). The bar is `PaperbackBar2` (`vm.pb2Nav`, `paperback2NavFit`), shared
-  by the pinned bar; the footer is its second design, *Statement* (`PaperbackFooter2`; `FOOTER_DESIGNS`, setup card 2 alone, *Layout
+  by the pinned bar; the footer is its second design, *Statement* (`PaperbackFooter2`; `FOOTER_DESIGNS`, setup cards 2 and 3, *Layout
   folding* below). **No new photograph**: the frames' pictures are layout 1's eleven, re-seated by `SEEDS.Paperback.layouts[1]`. Setup card 2
   is a fitted page; the calls the pass made on its own are the plan's *Open calls*.
 - **Headliner is the eighth template and the third own-tree one: eleven blocks, none widening a Lime block**
@@ -1116,26 +1117,26 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
 - **Layout folding.** Every category offers exactly as many layout choices as it has distinct designs
   (user call, 2026-11-16, a QA ticket: four named layouts per section, Retro's header six). Bio, media,
   pricing and repertoire were the last to offer more (6 / 7 / 8 / 7 rows for four designs) and were cut to
-  `n: 4`, joining the header and footer (always level; Paperback's footer has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup card 2 alone giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`; Lattice's has two since its layout 2's session 0, 2026-12-23, *Dotted disc* and *Thin circle*, the second drawn by `LatticeFooter2` since its section 12, 2026-12-28; Midcentury's has the same two since its layout 2's session 0, 2026-12-16, the second drawn by `MidcenturyFooter2` since its section 12, 2026-12-18; Headliner's has them since its layout 2's session 0, 2026-12-18, the second drawn by `HeadlinerFooter2` since its section 12, 2026-12-21; Backline's has them since its layout 2's session 0, 2026-12-22, the second drawn by `BacklineFooter2` since its section 12, the same day), `gallery` and `map` (the layout-4 pass),
+  `n: 4`, joining the header and footer (always level; Paperback's footer has two designs since its layout 2's session 0, `FOOTER_DESIGNS` in `data.js`: *Guest list* and *Statement*, setup cards 2 and 3 giving the second, drawn by `PaperbackFooter2` since section 12, `notes/footer.md`; Lattice's has two since its layout 2's session 0, 2026-12-23, *Dotted disc* and *Thin circle*, the second drawn by `LatticeFooter2` since its section 12, 2026-12-28; Midcentury's has the same two since its layout 2's session 0, 2026-12-16, the second drawn by `MidcenturyFooter2` since its section 12, 2026-12-18; Headliner's has them since its layout 2's session 0, 2026-12-18, the second drawn by `HeadlinerFooter2` since its section 12, 2026-12-21; Backline's has them since its layout 2's session 0, 2026-12-22, the second drawn by `BacklineFooter2` since its section 12, the same day), `gallery` and `map` (the layout-4 pass),
   `testimonials` (2026-11-11), `video` (level with holes, below) and `calendar` since 2026-11-13: its
-  layout 3 was removed (user call; every template), so the picker offers layouts 1, 2 and 4
-  (`layoutChoices`) and the layout-5 duplicate went with it (`n: 4`). **Every picker row is named**, in the
+  layout 3 was removed (user call; every template, **Paperback's back since 2026-12-28**), so the picker offers layouts 1, 2 and 4
+  (`layoutChoices`; Paperback's all four) and the layout-5 duplicate went with it (`n: 4`). **Every picker row is named**, in the
   picker and the sidebar / canvas / drawer summary alike (`LAYOUT_NAMES`, `layoutLabel()`, `headerLayout()` in
   `data.js`; the names alone, no "Bio layout 3"): the header's Full photo, Side by side, Framed photo, Stacked
   (+ Floating card, Wide stage on Retro); bio Statement / Feature card / ID card / Story; media Playlist /
   Card fan / Track list / Simple player; gallery Photo viewer / Feature photo / Photo grid / Spotlight;
   repertoire Song list / Song cards / Curated sets / A–Z index; map Map & gig list / Travel card / Live map /
   Gig ticker; pricing Package cards / Featured plan / Filter & compare / Service list; calendar Polaroid
-  calendar / Date table / Calendar & enquiry (the ticket's *Simple calendar* is the removed layout 3);
+  calendar / Date table / Calendar & enquiry (*Simple calendar* is layout 3, Paperback's alone);
   testimonials Single quote / Review carousel / Rating summary / Review grid; form Classic form / Price & form /
   Simple form / Step by step. Only `video` stays numbered. A stored `arch` past the rows (a draft from when
   the picker offered more) is shown as, and renders, `arch % designCount` (`pageLayout`), its content kept.
-  **Design 2 stays in the code, unreachable**, like video's
+  **Design 2 stays in the code, unreachable but under Paperback**, like video's
   holes, so `in`, caps and ledgers keep their index: `designOf()` in `data.js` folds a stored `arch`
   2 onto layout 1 (the nearest month grid), and every reader of `arch % designCount` goes through it
   (`sectionVm`, `EditPanel`, `inlineDesign`, `identityCap`, `identityHint`, `pageRows`), so setup card 3
   gives the calendar layout 1 and a stored draft opens as layout 1. With no calendar on layout 3 the
-  composed row below never forms, and the bio / media on layout 3 stand full-width at desktop
+  composed row never forms (but under Paperback), and the bio / media on layout 3 stand full-width at desktop
   (accepted).
   **The categories are the sections on Retro layout 1's Figma page** (`964:58575`), **plus `video`**:
   `tags` and `audio` were removed from the project, every layout, because that page draws none of

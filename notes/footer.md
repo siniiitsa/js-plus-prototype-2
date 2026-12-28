@@ -175,7 +175,7 @@ another `notes/` file.
 ## Paperback · layout 2 · *Statement* (2026-12-16; `plans/paperback/layout-2.md`, *Settled in section 12*)
 
 Paperback's footer alone has two designs (`FOOTER_DESIGNS` / `FOOTER_LAYOUT_NAMES` in `data.js`, the plan's call 3): design 0, *Guest list*, is
-the block above, and **design 1, *Statement***, which setup card 2 alone gives, is **`PaperbackFooter2`**, dispatched at `Footer`'s head on
+the block above, and **design 1, *Statement***, which setup cards 2 and 3 give (3 since 2026-12-28, `plans/paperback/layout-3.md`), is **`PaperbackFooter2`**, dispatched at `Footer`'s head on
 `s.limeTree && s.paperback && s.v1`, ahead of `PaperbackFooter`'s `s.v0` line (hookless: no guest list). Frames `208:64642` · `208:9354` ·
 `208:13288`, **504 / 781 / 700** tall, the content's own height (412.94 on the 1180 canvas). `PAPER2_FOOTER` holds the per-width numbers;
 `footer` is in `PAPER2_STAGES`, the root is the stage (`containerType: inline-size`, `u(v)` in `cqw`) and pads nothing.

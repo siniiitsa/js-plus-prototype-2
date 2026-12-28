@@ -892,7 +892,7 @@ variants, so a section's twin was settled by composition and geometry), **but th
 section's scheme was read off `explicitVariableModes` through the SAAS library's *2 · Scheme* collection with *1 ·
 Primitives* at its Paperback mode (`187:3`; the default mode is Lattice's). **Layouts 1 and 2 are designed**, layout 2 by its own
 pass (2026-12-14 to 12-16, *Paperback · layout 2*, below). Layouts 3–4 render Lime's / Pop's trees in Paperback's tokens and header
-cards 3–4 render `HeaderV2` / `V3`; the file has since been found to hold their frames, which no pass has fitted. Every cap is
+cards 3–4 render `HeaderV2` / `V3`; the file has since been found to hold their frames. **Layout 3's pass is open** (`plans/paperback/layout-3.md`; session 0, 2026-12-28, wired its seats, its composed desktop row and its *Statement* footer; no section is drawn), and layout 4's has not begun. Every cap is
 nonetheless Paperback's own (session 12, below; layout 2's re-measured on its own trees).
 
 **Not a widened Lime tree, again.** Eleven own-tree blocks, each standing on `s.paperback` (the flag is `T.name === 'Paperback'`
@@ -1158,7 +1158,7 @@ file, so its record is below.
     alone.
   - Rows the canvas draws only some of are head ledgers (`drawnRows` → `INLINE_HEAD` / `PHOTO_HEAD`).
 - **Photography**: no new file. The frames' 19 pictures are layout 1's eleven, re-seated by `SEEDS.Paperback.layouts[1]` (`notes/photography.md`).
-- **The footer** is its second design, *Statement* (`FOOTER_DESIGNS`, setup card 2 alone; `notes/footer.md`).
+- **The footer** is its second design, *Statement* (`FOOTER_DESIGNS`, setup cards 2 and 3; `notes/footer.md`).
 - **The keyboard reaches**, live:
   - the bar and menu (the shared header rule);
   - the repertoire's chips, search and pager (every template's);

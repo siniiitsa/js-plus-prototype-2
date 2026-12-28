@@ -65,7 +65,7 @@ import {
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, PHOTO_HEAD, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
-  VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
+  VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, columnSplit, drawnAbove, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
   headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, lattice2NavFit, lt2NameEms, lt2WordEms, lt2LabelEms, lattice2Cross, lattice2BioCross, lattice2MediaDots, archivoBlEms, bl2NameEms, unbrokenRuns,
@@ -344,6 +344,9 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 
 // The categories Paperback's layout 2 draws as stages of their own (`vm.pad`, below): each section's session adds its own.
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
+// …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
+// row the surplus is 0, the row's own side holding it.
+const PAPER3_STAGES = new Set([])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
@@ -426,6 +429,14 @@ function seatScheme(theme, cat, d, page, dev) {
 // media's lilac over the video, the video's white over the repertoire, the repertoire's pink over the gallery, the gallery's white
 // over pricing). A caller that names the section above draws that one's instead (`vm.seamAbove`).
 const PAPER2_WEDGE = { media: '#FFFFFF', video: '#9982DE', repertoire: '#FFFFFF', gallery: '#F8158F', pricing: '#FFFFFF' }
+
+// …and the five its layout 3 does (208:20544's foot, 208:5898, 208:19971, 208:20277, 208:20403), the frame's colour at each width: the wave
+// field's lilac over the repertoire, the repertoire's indigo over the calendar (768 and 390; in the composed row it has none), the
+// repertoire's over the gallery at 1440 and the calendar's lilac under it, the pricing's yellow over the map, and the map's white over the form.
+const PAPER3_WEDGE = {
+  repertoire: ['#9982DE', '#9982DE', '#9982DE'], calendar: ['#3B308F', '#3B308F', '#3B308F'], gallery: ['#3B308F', '#9982DE', '#9982DE'],
+  map: ['#FAED8F', '#FAED8F', '#FAED8F'], form: ['#FFFFFF', '#FFFFFF', '#FFFFFF'],
+}
 
 // The eleven sections Backline's layout 2 opens under a torn edge (plans/backline/layout-2.md, session 0), with the ground each frame tears: the
 // section above it in the frame's order. A caller that names the section above draws that one's instead (`vm.seamAbove`). The calendar's
@@ -598,7 +609,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // padding and drops its horizontal one — and with it the surplus, which the
     // row's gutter already holds in the published tab.
     ...(column ? { padX: '0px', surplus: '0px', pad: `${Z.padY} 0px` } : null),
-    contentW: contentWidth(Z.dev, column),
+    contentW: contentWidth(Z.dev, column, T.name),
 
     // True only in the published tab. The editor canvas is a picture of a
     // website, not a website (§12.7), so every control EncoreSection draws is
@@ -757,6 +768,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       vm.blobAbove = !!vm.seamAbove && (above && aboveArch !== undefined ? above === 'repertoire' && designOf(above, aboveArch, theme.name) === 1 : true)
     }
   }
+  // …and its layout-3 seams (plans/paperback/layout-3.md, session 0), the same rule, on the neighbour the page draws (`drawnAbove`). A section
+  // in the composed row stands on the row's own ground and opens on none.
+  if (theme.name === 'Paperback' && d === 2 && PAPER3_WEDGE[cat]) {
+    const g = above && aboveArch !== undefined
+      ? (seatScheme(theme, above, designOf(above, aboveArch, theme.name), page, Z.dev) ?? theme).palette[0]
+      : PAPER3_WEDGE[cat][DEV_SEAT[Z.dev]]
+    vm.seamAbove = column || g.toUpperCase() === bg.toUpperCase() ? null : g
+  }
   // Backline's layout-2 seams (plans/backline/layout-2.md, session 0), the same rule: every section but the header opens under a torn edge in
   // the ground of the section above. `seamGround` is that ground's kind (`BL_GROUND`), for the strip, fringe and grain.
   if (theme.name === 'Backline' && d === 1 && BL2_TEAR[cat]) {
@@ -830,6 +849,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // (`Paperback<Cat>2`), layout 1's shape: the frames' insets in cqw, so the root pads only the published tab's surplus. A section
   // joins `PAPER2_STAGES` in the session that draws it; the footer's design 1 (*Statement*) joined in section 12.
   if (d === 1 && T.name === 'Paperback' && PAPER2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
+  if (d === 2 && T.name === 'Paperback' && PAPER3_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
   // Midcentury's layout-2 sections (208:22858 · 208:3419 · 208:6449; plans/midcentury/layout-2.md) are stages of their own (`Midcentury<Cat>2`),
   // layout 1's shape: the root is the stage and pads the surplus itself, so the wrapper pads nothing. A section joins `MC2_STAGES` in its session.
   if (d === 1 && T.name === 'Midcentury' && MC2_STAGES.has(cat)) vm.pad = '0px'
@@ -7539,16 +7559,17 @@ function PublishedPage({ themeIdx, sections: all, artistName, win, frameW }) {
 
   const rows = pageRows(sections, T.name, key === 'desktop')
   const inColumns = columnSides(rows)
+  const over = drawnAbove(rows)
 
   const vms = sections.map((sec, i) => sectionVm({
     themeIdx, cat: sec.cat, arch: sec.arch, c: sec.c,
     artistName, identity, tiers, email, Z, mob: key === 'mobile', live: true, embeds, navSections,
     column: inColumns.get(i), realMap: true, today, page: pageDesignOf(sections, T.name),
-    above: sections[i - 1]?.cat, aboveArch: sections[i - 1]?.arch, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
+    above: sections[over[i]]?.cat, aboveArch: sections[over[i]]?.arch, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
     // a phone narrower than the 390 frame (plans/header-fit.md)
     pageW: key !== 'desktop' && w < canvasW ? w : undefined,
   }))
-  const page = arrangeRows(rows, { gutter: Z.padX, bg: pageGroundOf(T), stickTop: 'var(--pin-top, 0px)' }, sections.map((sec, i) => (
+  const page = arrangeRows(rows, { ...rowLook(T, Z), stickTop: 'var(--pin-top, 0px)' }, sections.map((sec, i) => (
     <EncoreSection key={sec.id} s={vms[i]} />
   )))
   // The wrapper stands at every width: it is what the pinned bar sticks within. Its key remounts the page where the zoom
@@ -7781,20 +7802,36 @@ function columnSides(rows) {
 // `padX` — or one of the two columns `arrangeRows` cuts from it (709 / 335 at
 // desktop). EncoreSection cannot
 // measure, so a design whose count comes off a width reads this.
-function contentWidth(dev, column) {
+function contentWidth(dev, column, themeName) {
   const base = SIZES[dev]
   const full = parseInt(base.canvasW, 10) - 2 * parseFloat(base.padX)
   if (!column) return full
-  const { left, right, gap } = COLUMN_SPLIT
+  const { left, right, gap, side, fw } = columnSplit(themeName)
+  // A split with a side of its own (Paperback's) is cut from the whole canvas, in its frame's px.
+  if (side) return Math.round(parseInt(base.canvasW, 10) * (column === 'left' ? left : right) / fw)
   return Math.round((full - Math.round(gap * 0.82)) * (column === 'left' ? left : right) / (left + right))
 }
 
-function arrangeRows(rows, { gutter, bg, stickTop = 0 }, els) {
+// The composed row's box, by template: its side, its two columns, the space between them and its ground. A split with a side of its own
+// (Paperback's) states the side and the gap as shares of the page, less the published tab's surplus, so they keep the frame's
+// proportions on a canvas narrower than 1180 as the stages beside it do, and stands on the ground its three sections share.
+function rowLook(T, Z) {
+  const { left, right, gap, side, fw } = columnSplit(T.name)
+  const cols = `minmax(0, ${left}fr) minmax(0, ${right}fr)`
+  if (!side) return { gutter: Z.padX, bg: pageGroundOf(T), cols, gap: `${Math.round(gap * 0.82)}px` }
+  const pct = (v, of) => `${Math.round(v / of * 1e5) / 1e3}%`
+  const page = Z.surplus === '0px' ? null : Z.surplus
+  return {
+    gutter: page ? `calc(${page} + (100% - 2 * ${page}) * ${Math.round(side / fw * 1e5) / 1e5})` : pct(side, fw),
+    bg: (seatScheme(T, 'calendar', 2, 2, Z.dev) ?? T).palette[0], cols, gap: pct(gap, fw - 2 * side),
+  }
+}
+
+function arrangeRows(rows, { gutter, bg, cols, gap, stickTop = 0 }, els) {
   return rows.map((row) => (row.left ? (
     <div key={`columns-${els[row.right].key}`} style={{
       display: 'grid', alignItems: 'start', background: bg, padding: `0 ${gutter}`,
-      gridTemplateColumns: `minmax(0, ${COLUMN_SPLIT.left}fr) minmax(0, ${COLUMN_SPLIT.right}fr)`,
-      columnGap: `${Math.round(COLUMN_SPLIT.gap * 0.82)}px`,
+      gridTemplateColumns: cols, columnGap: gap,
       transition: 'background-color .45s ease',
     }}>
       <div style={{ minWidth: 0 }}>{row.left.map((i) => els[i])}</div>
@@ -9700,7 +9737,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
     const down = canMove(arr, sec.id, 1)
     const isHeader = sec.cat === 'header'
     return {
-      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[i - 1]?.cat, aboveArch: arr[i - 1]?.arch, below: arr[i + 1]?.cat, secNo: eyebrowNo(arr, i, T.name) }),
+      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[over[i]]?.cat, aboveArch: arr[over[i]]?.arch, below: arr[i + 1]?.cat, secNo: eyebrowNo(arr, i, T.name) }),
       layoutLabel: isHeader
         ? headerLayoutLabel(T.name, sec.arch)
         : layoutLabel(sec.cat, T.name, layoutChoices(sec.cat, T.name).includes(sec.arch) ? sec.arch : pageLayout(sec.cat, sec.arch, T.name)),
@@ -9725,6 +9762,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
 
   const rows = pageRows(sections, T.name, !Z.narrow)
   const inColumns = columnSides(rows)
+  const over = drawnAbove(rows)
   const vms = sections.map(makeVm)
   const selectedIdx = sections.findIndex((s) => s.id === st.selectedId)
   const selectedSec = selectedIdx >= 0 ? sections[selectedIdx] : null
@@ -10172,7 +10210,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
               // layout-2 card) sticks to this scroller, as it does published (JP-072).
               borderRadius: '10px', overflow: 'clip', transition: 'max-width .35s ease',
             }}>
-              {arrangeRows(rows, { gutter: Z.padX, bg: pageGroundOf(T) }, sections.map((sec, i) => {
+              {arrangeRows(rows, rowLook(T, Z), sections.map((sec, i) => {
                 const vm = vms[i]
                 return (
                   <div

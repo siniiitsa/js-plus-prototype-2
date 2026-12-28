@@ -218,7 +218,8 @@ if (q.get('cj')) Object.assign(c, JSON.parse(q.get('cj')))
 // &column=left | right renders the section as layout 3's composed desktop row
 // stands it (`pageRows` / `arrangeRows`): built with `sectionVm({ column })`,
 // which drops its horizontal padding, in a wrapper the column's own width
-// (684 / 323). Desktop only — the narrow frames never compose.
+// (684 / 323; Paperback's, the one template that composes now, 727 / 353).
+// Desktop only — the narrow frames never compose.
 const column = device === 'desktop' ? q.get('column') || undefined : undefined
 // &page=2 is the page's layout — the header's design, which the canvas and
 // PublishedPage pass as `pageDesignOf()` — for the one section that reads it:

@@ -1,0 +1,236 @@
+# Paperback layout 3 — section-by-section plan
+
+The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
+(`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
+
+**Status: session 0 done 2026-12-28.** It walked every node at three widths, settled the eight calls and wired what the sections share.
+No section is drawn: every one still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 1, the header.
+
+**This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
+**`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
+
+**Read first, every session:** [`CLAUDE.md`](../../CLAUDE.md), then this file, then
+- [`layout-2.md`](./layout-2.md): the section's own *Settled in section N* and its entry in *Open calls*; [`layout-1.md`](./layout-1.md) for any art a section reuses.
+- [`../retro/layout-3.md`](../retro/layout-3.md) and [`../lime/layout-3.md`](../lime/layout-3.md), the section's bullets: what the live controls of design 2 do.
+- [`../CONVENTIONS.md`](../CONVENTIONS.md), groups **A, B, F, G, K**.
+- `notes/templates.md` (*Paperback*; *Paperback · layout 2*) and the section's `notes/<section>.md`. The header session also reads
+  `plans/sticky-nav.md`, `header-nav.md` and `header-fit.md`; the calendar session `notes/calendar.md` on layout 3 (JP-043, JP-063, JP-064, JP-072).
+
+Branch: **`paperback-layout-3`**, from `origin/main` `6608019`. Commit or push only when the user asks. The root `index.html` is refreshed at the sweep alone.
+
+## Done means
+
+- Every layout-3 section matches its frame as closely as possible at 1440, 768 and 390, and works when published: menu, pinned bar, player, filters, calendar, form, keyboard.
+- At 1440 the bio and the media stand in the left column with the calendar beside them, on one wave field that starts behind the header.
+- Setup card 3 is a fitted Paperback page. Cards 1, 2 and 4 do not move, and neither do the other nine templates.
+
+## The Figma source
+
+Masters: desktop `208:19778` (1440 x 8792.05), tablet `208:5348` (768 x 10324.26), mobile `208:7305` (390 x 8591.92). No block carries a variable mode, so each
+seat is the block's own fill. Heights are the frames'.
+
+| Section | 1440 | 768 | 390 | Ground |
+|---|---|---|---|---|
+| 1 Header | `208:20549` (900) | `208:5357` (1024) | `208:8053` (843.9) | lilac `#9982DE`, the wave field |
+| 2 Bio | head `208:20611` / `20614`, cards `208:20619`–`20679`, Genres `208:20680` | head `208:5409` (173), cards `208:5416` (1046.4) | `208:8095` (126.2), `208:8102` (650.1) | the same |
+| 3 Media | head `208:20704` / `20707`, player `208:20709`, list `208:20785`–`20863` | `208:5506` (521), list `208:5584` (859.5) | `208:8197` (351.5), `208:8279` (700) | the same |
+| 4 Calendar | `208:20864` (431.3 x 777.2) | `208:5783` (860.4) | `208:7381` (572.4) | the same at 1440; its own wave at 768 and 390 |
+| 5 Repertoire | `208:19782` (733) | `208:5671` (721) | `208:7309` (403.1) | indigo `#3B308F` |
+| 6 Gallery | `208:19933` (909.1) | `208:5899` (860) | `208:7499` (648.3) | yellow `#FAED8F` |
+| 7 Pricing | `208:19999` (1126) | `208:5965` (860) | `208:7557` (1348) | yellow |
+| 8 Map | `208:20168` (916) | `208:6112` (993) | `208:7745` (700.1) | white |
+| 9 Form | `208:20314` (660) | `208:6218` (765) | `208:7825` (662) | ink `#0B0B0B` under a photograph at 85 % and a black gradient, 78 % to 25 % |
+| 10 Testimonials | `208:20404` (910) | `208:6307` (860) | `208:7910` (865) | white |
+| 11 Footer | `208:20461` (504) | `208:6369` (781) | `208:7967` (700) | indigo |
+
+The page's order at 768 and 390 is `PAGE_ORDERS[2]`'s; the frames draw no video.
+
+**The composed row** (`208:20606`, y 900 to 3121.9): the left column 886.7 wide at x 49, the right 431.3 at x 959.7, 24 apart, 48.96 from each edge; the first line 96 under
+the header. The left column is about 2,030 tall and the calendar 777.2.
+
+**The wave field** is one curve at every width, and it is art we have: `PAPERBACK_WAVES` (layout 1's hero field, layout 2's squiggle) **turned a quarter**
+anticlockwise. It is the same curve at every width, its box is 1.5004 to 1 as `SQUIGGLE_BOX` is, and its first point falls where that path's does (0.3783, 0.858 of the box). The header session overlays the two once before relying on it. Indigo `#3B308F` at **41 %** on the lilac. Its boxes, turned, from the page's top left: 1440 `208:20548` 2057.54 x 3087.16 at (−309.62, 1.72); 768 `208:5356`
+2411.03 x 3684.07 at (−822.51, 2.01); 390 `208:8052` 1937.73 x 2815.95 at (−775.68, −71.46). The narrow calendars draw it again in boxes of their own: 768
+`208:5786` 1503.75 x 2255.75 at (−320, 2.26) from the wedge's top, 390 `208:7384` 1053.12 x 1579.12 at (−224, 1.88).
+
+**The seams.** Five sections slant, `PaperbackWedge` at `PAPER2_WEDGE_H` (56 / 31 / 19, 1 px above the section), each in the ground of the section above it on the page:
+
+| Seam | 1440 | 768 | 390 | Deep on the |
+|---|---|---|---|---|
+| repertoire's head | the wave field's own mask, 3034 to 3089 (`208:20544`) | mask, 3595.8 to 3626.3 (`208:5352`) | mask, 2693.1 to 2710.1 (`208:8048`) | left, **with the wave inside it** |
+| calendar's head | none (it heads its column) | indigo `208:5898` | indigo `208:7495` | right |
+| gallery's head | **indigo** `208:19971` | **lilac** `208:5964` | lilac `208:7529` | right |
+| map's head | yellow `208:20277` | `208:6217` | `208:7824` | left |
+| form's head | white `208:20403` | `208:6306` | `208:7909` | right |
+
+Header to row, gallery to pricing, form to testimonials and testimonials to footer meet straight.
+
+## The sections
+
+Sizes read 1440 / 768 / 390, in frame px. The Caveat eyebrows are 30 / 26 / 21 with a four-point star before them unless a line says otherwise; heads are Bricolage ExtraBold at −3.5 %.
+
+1. **Header**: a rounded photo card with a 3 px ink keyline (1396 x 856, r 40; 730.2 x 986.2, r 32; 359.6 x 813.5, r 28). The bar is a white capsule inside it, 1350 x 72 (326.3 x 46.5 at 390),
+   wordmark 26 / 22 / 19, links Figtree Bold 15, a pink `Book now` on a 0/4 ink shadow. A pink ring seal, `NEW MIX • EVERY MONTH` round a note (118.4 at 1440), two sparkles, and the name card at the foot: 639.4 x 300.3 / 683 x 260.8 / 321.4 x 202.9 on a pink offset 10 / 8.6 / 6.9,
+   holding a Caveat line, the name (100 / 84 / 49), four chips, `Book now` and `Listen`.
+2. **Bio**: `km bio` and `Reads the room.` (72 / 52 / 36) in yellow; three stacked cards (blush −15°, cyan +7°, a white pass −3°, 408.4 x 475.2) with a slot, a round photograph
+   in a yellow ring, the name, three chips, `all access` and an ink pill; a small vinyl seal; then a pale-yellow *Genres* card (886.7 x 152.1) of six chips.
+3. **Media**: `top tracks`, `Five worth your ear` (56 / 52 / 36); an indigo player (886.7 x 215 / 716 x 215 / 342 x 130.4) on a hard ink offset with 40 pink bars and time marks; then `popular`, `Top tracks`,
+   the vinyl doodle and a counter over five ruled rows, the lit numeral in ink and its disc pink.
+4. **Calendar and the composed row**: `Book me` (40 / 44 / 32) in yellow over a white card on a pink offset (382.1 x 545.6 / 708 x 674.4 / 332 x 410): the day's numeral, the month, seven columns of round days, a legend, a full-width pink
+   pill. The session also draws the wave field over the header and the whole row, and proves the sticky cell.
+5. **Repertoire**: `repertoire`, `Curated sets` (52 / 45 / 36) in white and a line at the right (1440 alone); three tilted set cards (−1.5° white, +1° yellow, −1° cyan), four songs each and `View full set →`; two cards at 768 and one at 390 with two arrow discs. A purple blob at the foot of the narrow bands.
+6. **Gallery**: `media`, `Gallery` (56 / 43 / 39), `15 photos`, the note seal, and a mosaic with a 3 px keyline: seven tiles at 1440 and 768, four at 390.
+7. **Pricing**: `pricing`, `Four ways to book this act` (52 / 38 / 36), a line, a `Duo / Trio / Band` switch and a note chip; four turned rows (1342 x 165, ±0.5°) with an icon, name, line, two features, price and `Enquire`. The vinyl seal at 768 and 390.
+8. **Map**: `gigs & travel`, `Where I'm playing` (52 / 45 / 30), three chips, five ruled gigs with a date tile and `Tickets →` (three at 390), `See all gigs` at 1440, and the drawn cyan map (659 x 724 / 716 x 228.5 / 349.9 x 193).
+9. **Form**: `available 2025 / 2026`, `Book Kai for your event` (64 / 55 / 45) in white over the photograph, a line, a dimmed vinyl seal, and a white card (431 x 364 / 716 x 251.9 / 342 x 163, +1.5°) with the price, stars and three boxes.
+10. **Testimonials**: `testimonials`, `Experiences.` (48 / 41 / 34), an indigo rating card on an orange offset and five quote cards in white, yellow, white, cyan and blush.
+11. **Footer**: layout 2's *Statement*, already mapped (call 3). The session checks it on this page (the links, the pill, the seam under the testimonials) and draws nothing new.
+
+Then **12 Proofs** (`inline-probe`, `focus-probe`, `photo-probe`, `limits`, `reach` over the whole page) and **13 Sweep** (the published walk, docs, the root refresh).
+
+## Decisions
+
+1. **The layout-3 calendar is back, for Paperback alone.** *From the user's session-0 brief (step 4), as the outline recommended.* It reopens 2026-11-13's removal for this one
+   template; the other nine keep layouts 1, 2 and 4.
+2. **The desktop page is composed as drawn**, the calendar beside the bio and the media on one wave field *(the brief)*, and **the calendar stays in view** while the left column scrolls,
+   under the pinned bar, until the row ends *(user call, 2026-12-28)*.
+3. **The footer is layout 2's *Statement*.** *From the brief, on the comparison below:* the two footers are one drawing.
+4. **Every frame text is an editable field** seeded with the frame's words, uncased, not drawn when emptied, read at layout 3 alone; counts and dates come from the page's own data. *(User call, 2026-12-28.)*
+5. **The bar is the frame's capsule**: at 1440 one link a section where they fit, else `Menu`; at 768 and 390 `Book now` and `Menu`, where the 768 frame draws three links and no menu and the 390 one no `Book now`. *(User call, 2026-12-28.)*
+6. **No new photograph.** Every picture in the frames is one of the eleven files. They are 1152 wide, so at 1440 the header card enlarges its picture about 1.21 times and the form 1.25. *(User call, 2026-12-28.)*
+7. **The map is the frame's drawing**, not the live street map; the pins are the artist's gigs, and `All / Upcoming / Past` filter the list when published. *(User call, 2026-12-28.)*
+8. **The 390 form keeps the email box** its frame leaves out, so its card is one row taller. *(User call, 2026-12-28.)*
+
+## The frame's copy, mapped to fields
+
+*Now* is what Paperback's design 2 reads today. **New** is a key design 2 does not read yet, though another design or template may; a section widens that key's `in` before it adds one.
+Each seed goes in `COPY3` (below) and is read by `sectionVm` and `fieldSeed` alike.
+
+| Section | The frame prints | Field |
+|---|---|---|
+| Header | `Kai Mercer`; `Book now`; `Listen`; `performing since 2021` | `title`; `cta1`; `cta2`; `cardLine` (now, its seed the frame's lower case) |
+| | House, Soul, Disco, 80s | `tags` (the header's six; the card's row wraps) |
+| | `NEW MIX • EVERY MONTH` | **new**: `badgeText`, `badgeMode` |
+| Bio | `km bio`; `Reads the room.` | **new** `eyebrow`; `heading` |
+| | `DJ`, `Live act`, `MCR` | the header's act type and town; `MCR` is a short form nothing stores (section call) |
+| | `all access`; `Say hi`; `NOW BOOKING • WEDDINGS • CLUBS` | **new**: a line; `cta`; the seal's words |
+| | `Genres`; `What I play` and six chips | **new**: two labels; the header's `tags` |
+| Media | `top tracks`; `Five worth your ear`; `popular`; `Top tracks`; `featured` / `max` | **new** `eyebrow`, `listLabel`, `listHeading`, `countLabel`, `totalLabel`; `heading` |
+| | `Mix 028`; the rows | the lit track's release; `tracks` |
+| Calendar | `Book me`; `11`, `June 2025`, the weekday; `Enquire about June 11` | `heading` (seeded `Book Me` today); `open`; composed (`cells[].short`) |
+| | `Booked`, `Selected`, `Free` | literals, as the legend is on every template |
+| Repertoire | `repertoire`; `Curated sets`; `Three moods, one night. Mix and match.` | **new** `eyebrow`; `heading`; **new** line, 1440 alone |
+| | the sets and songs; `View full set` | `sets` / `songs`; **new** label |
+| Gallery | `media`; `Gallery`; `15 photos`; `NEW MIX • EVERY MONTH` | **new** `kicker`; `heading`; the count derived, its word a **new** field; **new** seal words |
+| Pricing | `pricing`; the head; the line; `Save 15% on bundles` | **new** `eyebrow`; `heading`; `intro`; `offer` |
+| | Duo, Trio, Band; the rows; `from`; `Enquire`; the seal | the tiers' tags (section call); `tiers` and **new** `length` column; `unit`; `rowCta`; **new** `badgeRing` |
+| Map | `gigs & travel`; `Where I'm playing`; `See all gigs` | **new** `kicker`; `heading`; `cta` |
+| | `All`, `Upcoming · 5`, `Past · 3`; the rows; `Tickets` | labels **new**, counts derived; `gigs`; **new** label |
+| | `30 mi`, `60 mi`; `UK · 8 pins · 120 mi radius`; the seal | from `miles`; pins and radius derived, `UK` **new**; **new** seal words |
+| Form | `available 2025 / 2026`; the head; the line | `available`; `heading`; `para` |
+| | `£1,200`, `from / event`, stars, `42 bookings`; the boxes; `Check availability`; the seal | `price`, `priceUnit`, `bookings`; `fields`; `cta`; **new** `ringText` |
+| Testimonials | `testimonials`; `Experiences.`; `4.9`, `/5`; `From 56+ events…`; the quotes | **new** `eyebrow`; `heading`; `rating`; `sub`; `quotes` |
+| Footer | all of it | layout 2's fields |
+
+**Photographs** (each session writes its row of `SEEDS.Paperback.layouts[2]`): the header and the bio's pass `shot-1`; the form `viewer`; the gallery `hero`, `viewer`, `shot-1`, `shot-2`, `shot-3`, `shot-4`, `shot-5`
+(at 390 `hero`, `viewer`, `shot-2`, `shot-1`).
+
+## Frame faults, not to copy
+
+- **11 June 2025 is a Wednesday**; the frames say *Tuesday* over a grid that seats it on Wednesday. Ours derives the weekday.
+- The player's `1:30 / 3:24` is not the length its own list gives *Late Lights* (`5:42`).
+- 768: track 05's release stands over its title; the form's script line breaks into the heading; the rating card's fifth star wraps; the testimonials carry typed line breaks.
+- 768: the pricing rows drop their line of hours, features and `from`, and *The Festival* is white where 1440 and 390 are lilac (section call).
+- 390: the Genres row is cut at the frame's edge (`Garage` runs to 438); the calendar's numeral is ink at 768 and 390 and pink at 1440 (drawn as each frame has it).
+- `15 photos` over seven tiles and `Past · 3`, `8 pins` over five gigs: ours count what is on the page.
+- The footer's `Shows/coverage` is our `Shows`, as at layout 2. The header's `Tracks` is our `Top Tracks`.
+
+## Per-session procedure (sections 1–10)
+
+1. `git fetch`; read the files above and the section's *Settled in session 0* lines. Read the section's nodes at three widths with `use_figma`, read-only.
+2. Put the section's open choices to the user with measured numbers, and wait.
+3. Add `Paperback<Cat>3` on `s.v2 && s.paperback`, **after** the section's hooks and seam and ahead of its shared `s.v2` arm (the hookless hero, bio and footer at the head). Frame tables `PAPER3_<CAT>`,
+   a `container-type: inline-size` stage, `u(v)` in `cqw`, the frame's numbers at all three widths; add the category to `PAPER3_STAGES`. **In the composed row the stage is the column**, so
+   the bio, media and calendar tables take `fw` 886.7 / 431.3 at desktop *in the row* and 1440 when the section stands alone (`column` tells them apart).
+4. Fields: `in` and `chars` rows at design 2, a `COPY3` row, `INLINE_OFF` / `PHOTO_OFF` rows under `Paperback.2.`. The `in`, caps and ledgers standing there now were measured on the placeholder: re-measure them.
+5. Prove it: `limits.mjs <cat> --themes=6 --designs=2` (then `--check`, `--seeds`), `inline-probe`, `focus-probe` and `photo-probe` with `--theme Paperback --layout 3 --cat <cat>`, `reach.mjs 6`, stress copy, the published tab at
+   1920, 1440, 768 and 390, and the two-server digest: only this section at `arch=2&theme=6` moves.
+6. Write *Settled in section N* and *For the user* here and the section's `notes/` file. Print the next prompt and stop.
+
+## Settled, by session
+
+### Settled in session 0 (2026-12-28)
+
+**The footers are one drawing.** `PaperbackFooter2`'s frames (`208:64646` · `208:9358` · `208:13292`) and layout 3's hold 77 / 75 / 75 content nodes each; aligned past layout 3's four extra ground and wave layers, every type, fill, string and size
+agrees and no box is more than **0.017 / 0.008 / 0.004 px** off. The heights are the same 504 / 781 / 700, and the wave is `PAPER2_FOOTER_WAVE_H`'s 64.2 / 99.5 / 89.2 at 18 %.
+
+**What is wired** (`data.js`, `EncoreBuilder.jsx`; `EncoreSection.jsx` is untouched):
+- **Seats**: `SCHEMES_OF.Paperback[2]` is `{ header: 6, bio: 6, media: 6, repertoire: 3, calendar: 6, map: 2, form: 8, testimonials: 2, footer: 3 }`; the gallery and pricing stand on the theme's own yellow. A video added to this page folds onto design 3 and reads row 3.
+- **Seeds**: `COPY3` (empty) and `copy3(cat, themeName, design)`, beside `copy2` and not a widening of it: about twenty readers take a `copy2` row to mean the layout-2 tree and its repeaters' seeds. `fieldSeed` reads it already; **each section's arm of `sectionVm` must read the same row.**
+- **Stages**: `PAPER3_STAGES` (empty) arms `vm.pad = '0px <surplus>'` at design 2.
+- **The calendar's design 2**: `CAL_LAYOUT_3` in `data.js` names Paperback; `designOf` and `layoutChoices` read it. The picker's third row is *Simple calendar* (the name was never removed).
+  **It is a change of tree:** card 3's calendar was layout 1's `PaperbackCalendar` and is now the shared `s.v2` block, the placeholder until section 4.
+- **The row**: `columnSplit(themeName)` (`data.js`) and `rowLook(T, Z)` (`EncoreBuilder.jsx`). Paperback's is 886.7 : 431.3, 24 apart, on a 48.96 side of its own (the page gutter is 45.92 on the canvas, the frame's side 40.12), the side and gap as shares of the page so they hold
+  on a canvas narrower than 1180, plus the published surplus; its ground is the calendar's seat, lilac, not the page's white. Every other template keeps 858 : 405, 55, its gutter and its page ground. `contentW` in the row is 727 / 353 (the harness's `&column=` takes it).
+- **The drawn neighbour**: `drawnAbove(rows)` (`data.js`), read by the canvas and `PublishedPage` for `above` / `aboveArch`. It differs from the list only on a composed page: there the gallery follows the repertoire and the calendar the header. `below` is still the list's (its readers are Lime's and Grunge's).
+- **The seams**: `PAPER3_WEDGE` gives the five sections `vm.seamAbove` at design 2, the drawn neighbour's ground, `null` in the row or where the two grounds are one; a caller that names no neighbour gets that width's frame colour. **Nothing draws it yet**: each section does, with `PaperbackWedge`.
+- **The footer**: `FOOTER_DESIGNS.Paperback` is `[0, 1, 1, 0]`.
+
+**For the sections:**
+- **The wave field is wider than any one section.** At 1440 it runs behind the header and the row, at 768 and 390 behind the header, bio and media, and it ends in the repertoire's slanted head. The header session draws its own part, placed from the page's top left, in a
+  way sections 2 to 4 can continue; section 4 joins them. A section is built alone in the picker and the harness, so each part must also stand alone.
+- **The repertoire's wedge holds the wave**, not a flat lilac: `vm.seamAbove` is only its ground.
+- **A calendar shown alone at desktop** (the picker's thumbnail, the bare harness) names no neighbour and no column, so it falls back to an indigo `vm.seamAbove` the 1440 frame does not draw. Section 4 decides what it shows there.
+- `↗`, `→`, `●`, `○`, `★` and `▶` are drawn (`PaperbackArrow2`, `PaperbackRightArrow`): the served faces lack them.
+
+**Proved (2026-12-28), against `origin/main` `6608019` on a second server.** All ten templates, every layout, three widths, 1,470 renders a side, canvas and live. **The same 27 move in each run and nothing else does: Paperback at `arch=2`, nine sections at three widths.**
+
+| Moves (`theme=6&arch=2`) | Why |
+|---|---|
+| header, bio, media | their seat: yellow, white, white to lilac |
+| repertoire | white to indigo |
+| calendar | **the tree** (layout 1's to the shared layout-3 block) and white to lilac |
+| pricing | white to yellow |
+| map | indigo to white |
+| form | white to ink |
+| testimonials | yellow to white |
+| footer, `arch=2` by hand (the digest renders 0 and 1 alone) | *Guest list* to *Statement*: byte-identical to `arch=1`, old and new, at three widths |
+
+The gallery does not move (yellow before and after). With `&column=left` and `&column=right` (themes 0, 1, 4, 6 and 8, the bio, media and calendar at 1440) only Paperback moves, at **every** `arch`: the harness's wrapper is `contentW`, now 727 / 353. The builder stands no section but a layout-3 one in a column.
+
+- **The page rule**: over the ten templates' four pages, composed and not, `drawnAbove` is `i − 1` everywhere but on Paperback's page 3 at desktop, where it moves the calendar's and the gallery's neighbour.
+- **The builder**: Paperback's cards 1, 2 and 4 and Lime's, Pop's and Lattice's card 3 are identical, old against new, at the three tabs. Card 3 composes at desktop alone, with the calendar on layout 3 and the footer on *Statement*. The seams the page hands down are the table's above at the three widths.
+- **Published at 1440**: the left column is 886.77 wide, the calendar 431.33 at x 959.70 (the frame: 886.7, 431.3, 959.7), with no sideways scroll. In Preview at 1440 and 1920 the calendar holds under the pinned bar and leaves with the row; at 1920 the row keeps its 1440 column in the middle of the lilac.
+- **Probes**: `limits --seeds` 0 over. `inline-probe` at 1440 and 768: 155 and 154 slots, 0 WRONG, one unledgered (`calendar.prompt`), now an `INLINE_OFF` row, and the calendar re-run passes. **`photo-probe` ends FAIL**, four *the dialog frames null* verdicts a width; the old commit fails with four a width too (the known load flake). It has one slot fewer, the *Guest list* footer's portrait. `npm run build` passes. `focus-probe`, `reach` and the caps' `--check` were not run: each section re-measures its own.
+
+### For the user (session 0)
+
+1. **Until its section is drawn, card 3 is a placeholder in new colours**: lilac, indigo, yellow, white and ink bands with Lime's shapes on them, and the simple calendar beside the bio at desktop. Some of its copy is hard to read there (the player's ink on dark green, the calendar pill's lilac on pink), so this branch should not ship between sections.
+   Its footer loses the guest list and the portrait, which *Statement* does not have.
+2. **A calendar already on layout 3 in an open draft** now shows as layout 3 under Paperback, where it folded onto layout 1.
+3. **`MCR` on the bio's pass** is stored nowhere: section 2 asks whether it is a field or the town in full.
+
+## Open calls — everything the pass hands the user, in one place
+
+*Session 0's three are above.* Known section choices, each to be asked with its session: the open menu's look (1); `MCR` (2); what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
+page knows the date (8).
+
+## The prompt for section 1
+
+```
+Paperback layout 3, section 1: the header.
+
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 is there; git fetch first). Do not commit or push until I ask.
+
+Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (session 0, section 1 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, plans/sticky-nav.md, plans/header-nav.md, plans/header-fit.md, notes/templates.md (Paperback; Paperback · layout 2) and notes/nav.md.
+
+Figma file ORILFywSzuadscu6RzskCW, read-only: desktop 208:20549, tablet 208:5357, mobile 208:8053; the wave field 208:20548, 208:5356, 208:8052.
+
+1. Read the header's nodes at three widths. Overlay PAPERBACK_WAVES, turned a quarter, on the frame's wave before relying on it.
+2. Ask me the section's open choices with measured numbers, and wait: the open menu and the pinned bar (no frame draws them), how the six tags sit on the name card, a long name, the card past 1440.
+3. Draw PaperbackHero3 and its bar on s.v2 && s.paperback by the plan's per-session procedure: the wave behind the photo card, placed from the page's top left so the bio, media and calendar can continue it; the capsule with one link a section where they fit; Book now and Menu at 768 and 390; the seal; the name card. Photo: shot-1.
+4. Fields, COPY3, caps, ledgers and the probes at layout 3; the published tab at 1920, 1440, 768 and 390; the two-server digest: only the header at arch=2, theme 6 may move.
+5. Write Settled in section 1 and For the user in the plan, and the header's notes.
+
+Then stop and print the prompt for section 2, the bio. Do not refresh the root index.html.
+```
