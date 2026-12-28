@@ -639,4 +639,5 @@ wrapper `208:4927`) / `208:9996` / `208:13875`: a flat near-black band (Scheme 3
 - **Keyboard**: 11 stops at 1440 and 768, 5 at 390 (6 after a pick). The ring (`--hvRing`) is pale on the dark ground and near-black on the orange strip and its arrow. The canvas keeps none.
 - **Caps** (`limits.mjs calendar --themes=5 --designs=1 --check --extra-lines=heading,slots.price,dateLabel,availLabel`): heading 55 (60 at 390, on four lines), line 28, kind 12, price 21 (a range, `From £2,000 – £3,500`, whole; two lines at 390),
   labels 14 and 24 (together two or three lines at 768), tabs 24. The probe cannot see the price at 390, nor a tapped strip.
+- **The name in `Book Kai®` has no cap** (`calendar.who.title`, unseen by the probe, since the line is composed). Looked at in session 13: a long first name wraps, the tabs drop under it at 768 and 390, and the band grows (up to 76 px for 40 `W`s).
 - **Ledger**: `INLINE_OFF` `Lattice.1.calendar.slotCta`; the labels ride the `*.1.calendar` rows. `prompt` is no longer read at this design.

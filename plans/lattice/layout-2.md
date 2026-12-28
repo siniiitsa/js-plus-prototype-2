@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth; section 7 (pricing) done the same day, in the sixth; section 8 (the calendar) done the same day, in the seventh; section 9 (the map) done the same day, in the eighth; section 10 (the form) done the same day, in the ninth; section 11 (the testimonials) done the same day, in the tenth; section 12 (the footer) done 2026-12-28, in the eleventh. All twelve sections are drawn. Next: session 13, the proofs.**
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth; section 7 (pricing) done the same day, in the sixth; section 8 (the calendar) done the same day, in the seventh; section 9 (the map) done the same day, in the eighth; section 10 (the form) done the same day, in the ninth; section 11 (the testimonials) done the same day, in the tenth; section 12 (the footer) done 2026-12-28, in the eleventh. All twelve sections are drawn. Session 13 (the proofs) done 2026-12-28: every probe passed and no source file changed. Next: the sweep, whose prompt closes this file.**
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -620,34 +620,85 @@ Decided without asking; each can be reopened.
 - **The small print is 8 px at 390**, as the frame has it.
 - **The hints under *Links* and *Seal* now name both footers**, so they changed on layout 1's panel too. The footer itself did not.
 
-## The prompt for session 13
+### Settled in session 13 — the proofs (2026-12-28)
+
+On `lattice-layout-2` at `9be8f05` (section 12, committed), `origin/main` `8c4af39` fetched first and an ancestor. The whole page on setup card 2 at theme 5, on a Vite server of the session's own (5213). **No fault was found and no source file was edited**, so no digest was needed.
+Photo-probe ran alone, one run at a time; the others ran side by side.
+
+| Probe | 1440 | 768 | 390 |
+|---|---|---|---|
+| `inline-probe --check` | 187 slots hit, 0 failing, 0 dead clicks, 4 paged, 81 off | the same | — |
+| `focus-probe --prime --check` | 295 controls, 0 failing, 0 shared-line | the same | the same |
+| `photo-probe` `--check`, `--blank`, `--drop` | 15 slots, 20 clicks, 0 failing; `--blank` appends 5 | 13 slots, 18 clicks, 0; 5 | — |
+| `photo-aspect --check` | 9 slots, PASS | 7, PASS | 7, PASS |
+
+- **By section**, inline slots: header 9, bio 8, media 12, video 22, repertoire 21, gallery 4, pricing 21, calendar 19, map 38, form 15, testimonials 7, footer 11, each its section's own count (the probe's own per-section lines count every node that opened a box, 197 in all; its total counts distinct slots). Focus controls: 10, 8, 22, 29, 46, 5, 44, 21, 53, 20, 17, 20.
+  The photo slots off are four, through `PHOTO_HEAD`: the fan's two resting tracks and the gallery's photos six and seven. The form's two photographs are 1440's alone.
+- **`limits.mjs <cat> --themes=5 --designs=1`, the flags**, the same for the measurement and `--check`:
+
+  | Section | Flags |
+  |---|---|
+  | header | `--upright --extra-lines=availability,location,faceTitle,heroCta` |
+  | bio | `--extra-lines=heading:2,kinds.sub` |
+  | media | `--upright --extra-lines=tracks.title,tracks.sub` |
+  | video | `--extra-lines=videos.desc` |
+  | repertoire | `--extra-lines=heading,songs.title` |
+  | gallery | `--upright` |
+  | pricing | `--upright --extra-lines=perks#` |
+  | calendar | `--extra-lines=heading,slots.price,dateLabel,availLabel` |
+  | map | `--extra-lines=kicker,radiusLabel,travelTimeLabel,feeLabel,gigs.venue,gigs.city,gigs.time,travelTime,fee` |
+  | form | `--extra-lines=who.kicker` |
+  | testimonials, footer | none |
+
+  `--check`: 0 failing in all twelve. `--seeds`: 0 over. The measurement (180 rows): 61 caps equal their measure, 51 stand below it, 67 are unseen at this layout, **none stands above it**.
+  One row has no cap, the name in the calendar (`calendar.who.title`): its `Book Kai®` is composed, and the probe cannot see it. Tried by hand with a hyphenated 23-letter first name, 40 `W`s, Cyrillic and Japanese: the line wraps and nothing overflows (pictures looked at). At 768 the 23-letter name keeps one line and the tabs drop under it, 24 px taller; at 390 it takes two, 38 px taller; the `W`s take three and four, 64 and 76 px.
+  The probe sees neither the price at 390 nor a tapped strip (section 8).
+- **`reach.mjs 5`** (12,384 renders) agrees with every `in` row and `IDENTITY_READS`, but for rows whose probe cannot see them: `badgeMode=static` in the header and the bio at layout 1 (no ring to stop), the column probes against a whole-field row (`pricing.tiers.length`, `repertoire.songs.length`, `map.gigs.year` / `.soldOut`, `video.videos.desc` / `.meta` / `.length`), and the `tiers` probe, which has no field.
+  **The 30 fields it has no probe for were checked by hand** at layouts 1 and 2, three widths, canvas and live: each moves exactly where its row says (`form.photo` and `photo2` at 1440 alone; Soundcloud, Instagram and TikTok when live). At layout 2 a gig's year and a sold-out gig draw nothing, and the panel offers no *Sold out* tick there.
+- **The `specAt` fallback**: 6 specs still reach Pop's row: `repertoire.songs.length`, `repertoire.sets.mood`, `form.sub` and the bio's, form's and footer's `who.seal`. **Layouts 1 and 2 draw none of them.** 29 more name no row and resolve to no cap (the stamps, the footer's extra columns and guest list, `bio.refNo`, `media.cta`, `pricing.rateLabel`, `repertoire.countNote` / `.mostLabel`, the calendar's and pricing's seal), and no Lattice layout reads one.
+- **Layout 1, whole again**: `inline-probe` 159 slots a width, 0 failing, 0 dead clicks, 16 paged, 39 off, the map marker's town `accepted`; `focus-probe --prime` 252 controls at each of three widths, 0 failing; `photo-probe` 16 slots and 19 clicks a width, `--blank` (7 appended) and `--drop`; `photo-aspect`: all PASS.
+- **Turned pieces** (the real editor, Desktop and Tablet): the hover box lies on the header's photograph (2 degrees) and the fan's two outer cards (7) to 0 px, with the picture's own matrix; the inline box opens with the plan card's matrix (1 degree) on all its copy, and with the tag's own on `Most booked`.
+- **`page-check.mjs Lattice 1,0,2,3`**: card 2 walked whole, every link landing, 0 px of sideways scroll at 390, 0 errors; card 1 clean; cards 3 and 4 publish, with the known React style warnings in the editor.
+- **A resize replay** on cards 2 and 1 (eight device switches on the canvas, then the published tab over 37 widths, 360 to 1920 and back): every return visit has the same styles and boxes, no sideways scroll, no console error. Card 3 was the control: its known warnings were caught, so the replay does see them.
+  At widths where the spare room is odd (769, 391 …) the sections stand up to 3.6 px shorter, which fits a stage 1 px narrower (worked out from the heights, not measured); no line breaks differently.
+- **Not observed**: touch, a screen reader, YouTube playing.
+
+### For the user (session 13)
+
+- **Nothing failed and nothing was changed.** The page is as section 12 left it.
+- **A very long first name makes the calendar a little taller.** `Book Maximiliana-Bartholomew®` takes two lines on a phone, and on a tablet the tabs drop under it.
+
+## The prompt for the sweep
 
 ```text
-Lattice layout 2, session 13: the proofs.
+Lattice layout 2, the end-of-pass sweep.
 
-Read CLAUDE.md, then plans/lattice/layout-2.md (Status, Decisions, Per-session procedure, Settled in sections 1 to 12 and
-each "For the user"). Then plans/backline/layout-2.md and plans/headliner/layout-2.md, "Settled in session 13";
-plans/CONVENTIONS.md groups A, B, F, G, I, K, L; and Lattice and Backline layout 2 in notes/templates.md.
+Read CLAUDE.md, then plans/lattice/layout-2.md (all of it: this session collects every "For the user" list). Then
+plans/backline/layout-2.md, "The sweep — the record", "For the user (the sweep)" and "Open calls", as the model;
+plans/CONVENTIONS.md; and Lattice layout 1 and layout 2 in notes/templates.md.
 
-Branch lattice-layout-2. Fetch origin/main first and say whether it is an ancestor. If section 12 is not committed yet, ask me
+Branch lattice-layout-2. Fetch origin/main first and say whether it is an ancestor. If session 13 is not committed yet, ask me
 whether to commit it before you start.
 
-Prove the whole page on setup card 2, theme 5, on a Vite server of your own (start photo-probe alone, one run at a time):
-1. inline-probe --theme Lattice --layout 2 --width 1440,768 --check; focus-probe --prime --check at 1440, 768 and 390;
-   photo-probe --check, --blank and --drop at 1440 and 768; photo-aspect --check at three widths.
-2. limits.mjs <cat> --themes=5 --designs=1 for all twelve sections, with each section's flags from its record: the
-   measurement, --check and --seeds. No cap may stand above its measure. Table the flags.
-3. reach.mjs 5 against every in row and IDENTITY_READS (it outlives ten minutes: run it in the background). List the specs that
-   still reach Pop's row through specAt, and say which of them layouts 1 and 2 draw.
-4. Layout 1 whole again: inline-probe, focus-probe --prime, photo-probe (--blank, --drop) and photo-aspect.
-5. page-check.mjs Lattice 1,0,2,3, and a resize replay on the published tab from 360 to 1920. Cards 3 and 4 log React
-   warnings in the editor that mix background with its longhands: known since session 0, not this pass's to fix.
-6. The hover box and the inline box on whatever is turned, if anything is.
+1. Merge the "For the user" lists of sessions 0 to 13 into one "Open calls" section, as Backline's: needs a decision, to check
+   before a real artist publishes, where ours differs from the frames, limits worth knowing, outside this pass. Leave out what a
+   later session settled. Then ask me the ones that need a decision, the recommended answer first, and build what I choose.
+2. The published page on card 2 at 1440, 768, 390 and 1920, with the video dropped and with playable rows: every link and its
+   landing, the pinned bar, the menu, every control (media, video, chips, search, pagers, gallery viewer, plan names, dates, map
+   rows and zoom, form refused and filled, review tiles), and a keyboard walk with every stop ringed. Compare each section with
+   its frame once more. No sideways scroll, no console error.
+3. Mixed pages, published: each section on layout 2 in a layout-1 page and the reverse, moved sections, a video on a layout-1
+   page, both footers. Every seam is straight; look for gaps. The layout pickers' thumbnails and the setup modal's card 2.
+   Cards 1, 3 and 4 publish. Their React warnings about background and its longhands (cards 3 and 4) are known since session 0.
+4. Digest any source change against the commit before it, one server at a time, and say first which renders may move. Run again
+   the probes of every section you touch, with the flags in "Settled in session 13".
+5. The docs: CLAUDE.md (a Lattice layout-2 paragraph like Backline's; the lines that call layouts 2 to 4 placeholders, that say
+   the proofs or the sweep are still to come, and the keyboard line with the walk's counts), notes/templates.md and the section
+   notes, plans/README.md, plans/CONVENTIONS.md, README.md, and specAt's comment (6 specs on Pop's row, 29 on none).
+6. Last: npm run build and build:standalone, copy index.html and published.html to the root, record the size and its growth over
+   19,599,364 bytes in CLAUDE.md, and run the two-build digest against the root file it replaces: cards 1, 3 and 4 and the
+   other nine templates must not move. Check the file served from the root.
 
-Fix what fails, and digest any source change against the commit before it: say first which renders may move. Every cap,
-ledger row or hint you change goes in the section's notes.
-
-Record it in the plan ("Settled in session 13", "For the user", Status), notes/templates.md and CLAUDE.md's inline, focus and
-photo lines. Do not commit or push until I ask. Do not refresh the root index.html. Finish with the prompt for the sweep, and
-stop.
+Record it in the plan ("The sweep — the record", "For the user (the sweep)", Status). Do not commit or push until I ask. Finish
+with what I should review and the commands to push and open the pull request, and stop.
 ```

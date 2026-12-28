@@ -855,6 +855,15 @@ The current tile, the 390 shares, the quote's fit and the caps are in `notes/tes
 `LatticeFooter2` / `LT2_FOOTER`, the footer's second design, *Thin circle*, on `#262626` (`#111111` at 768): the name and its rule, an empty thin circle (a dot grid at 768), the statement, eight links in two columns read down, Book now (solid, bracketed at 768) and the small print.
 The Seal select, the measures and the caps are in `notes/footer.md`, *Lattice · layout 2*. No new sign and no photograph.
 
+### Lattice · layout 2 · The proofs (session 13, 2026-12-28)
+
+The whole page passed with no fault and no source edit; the record and the per-section `limits.mjs` flags are in `plans/lattice/layout-2.md`, *Settled in session 13*.
+
+- **Counts**: `inline-probe` 187 slots at 1440 and 768 (4 paged, 81 off, no dead click); `focus-probe --prime` 295 controls at 1440, 768 and 390; `photo-probe` 15 slots at 1440 and 13 at 768, `--blank` and `--drop` too; `photo-aspect` at three widths; `limits.mjs` `--check` and `--seeds` 0, and no cap above its measure.
+- **Layout 1 again**: 159 slots, 252 controls, 16 photo slots, the counts of its QA sweep.
+- **Six specs still reach Pop's row** (`repertoire.songs.length`, `repertoire.sets.mood`, `form.sub`, the bio's, form's and footer's `who.seal`); layouts 1 and 2 draw none of them.
+- **`calendar.who.title` has no cap and wants none**: `notes/calendar.md`, *Lattice · layout 2*.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:
