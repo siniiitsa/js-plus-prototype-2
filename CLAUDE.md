@@ -187,7 +187,7 @@ mutated through a single `patch()` helper.
   where the links are drawn). Layouts 1 and 4: mark and name, every section link, Book Now, on the classic five's capsule (Retro none).
   Layouts 2 and 3: a Music / Gigs / About capsule, the name centred, Listen (`cta2`), Book Now. The newer five draw the same shapes in their
   own wordmarks, faces and pills (our design for their layouts 2–4, awaiting sign-off; the file has since been found to hold frames for those layouts, of which only Paperback's, Midcentury's, Headliner's, Backline's and Lattice's layout 2 have been fitted: each bar is its frame's, the wordmark and every section link, `PaperbackBar2`, `MidcenturyBar2`, `HeadlinerBar2`, `BacklineBar2` and `LatticeBar2`). **Tablet and phone are untouched: burger and
-  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Lattice's, Paperback's, Midcentury's, Headliner's and Backline's design 1, *Follow my sections* (so *Menu style* tells the truth), and **two
+  Book Now.** `navModeDefault` is *Minimal* again at designs 1 and 2 on all ten but Lattice's, Paperback's, Midcentury's, Headliner's and Backline's design 1 and Paperback's design 2, *Follow my sections* (so *Menu style* tells the truth), and **two
   lists now exist**: `vm.barLinks` (the desktop bar, follows the resolved `navMode`) and `vm.navLinks` (the burger menus,
   follow only a **stored** `navMode`, else every section). Each fit is arithmetic in `data.js` (`classicNavFit`, `centredNavFit`,
   `ownDeskFit` / `ownCentredFit` over `OWN_BAR`, the newer five's `*NavFit` for layout 1, `paperback2NavFit`, `midcentury2NavFit`, `headliner2NavFit`, `backline2NavFit` and `lattice2NavFit` for their layout 2), carried as `vm.navBar`; the burger takes
@@ -236,6 +236,7 @@ mutated through a single `patch()` helper.
   390 keeps Book now, where its frame draws none. Its pinned bar's sentinel is `PIN_AFTER_HL2`.
   **So does Backline's layout 2** (`BacklineBar2`, `vm.bl2Nav`, `backline2NavFit`, `PIN_AFTER_BL2`; its section 1): the name in the typewriter face with an ink dot, a solid ink `Book now →`, the same `Menu` box; 390 keeps Book now.
   **So does Lattice's layout 2** (`LatticeBar2`, `vm.lt2Nav`, `lattice2NavFit`, `PIN_AFTER_LT2`; its section 1): the name alone in the wide Archivo, a solid pale `Book now →`, the same `Menu` box; 390 keeps Book now.
+  **Paperback's layout 3 draws a white capsule on its photo card** (`PaperbackBar3`, `vm.pb3Nav`, `paperback3NavFit`, `PIN_AFTER_PB3`; its section 1, 2026-12-28): the same row, and the pinned bar and open menu keep the capsule (`notes/nav.md`).
   Each fit is arithmetic in `data.js` (`backlineNavFit` → `vm.blNav`, `headlinerNavFit` → `vm.hlNav`, `latticeNavFit` → `vm.ltNav`,
   `paperbackNavFit` → `vm.pbNav`, `midcenturyNavFit` → `vm.mcNav`; `notes/templates.md`, *Backline*, *Headliner*, *Lattice*, *Paperback* and *Midcentury*, *The header*). Lattice's bar stands the frame's 20 from the top (JP-240), so
   the canvas's section toolbar covers Book Now's words and the panel edits them (`INLINE_OFF` `Lattice.0.header.cta1`). **Paperback's layout 1 has one more line of its own**
@@ -440,7 +441,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   drops the ID card's column (the `since` rule). **The layout-3 card's second line is not the
   kicker** (JP-061, user call, 2026-09-28). Lime's, Grunge's, Editorial's and Pop's *Inset Hero*
   portrait card prints `FIELDS.header.cardLine` (`vm.cardLine`) under the name. It is seeded
-  `CARD_LINE_3`, "Performing since 2021", uncased, and dropped when emptied. Retro's polaroid
+  `CARD_LINE_3`, "Performing since 2021", uncased, and dropped when emptied (Paperback's own layout-3 card prints it over the name, in script, seeded in lower case). Retro's polaroid
   prints the kicker in that seat. So the kicker has one seed at every layout, `'DJ · Live Act'`
   (`'DJ · Live act'` under Paperback, as its frames spell it: `kickerSeed(themeName)`, JP-228, 2026-12-04),
   and the bio's *Current role* always prints what the Kicker field shows. At layout 3 the header's
@@ -683,7 +684,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   pass made on its own are the plan's *Open calls*.
 - **Paperback is the seventh template and Lattice's shape again: eleven own-tree blocks, none widening a Lime block**
   (`plans/paperback/layout-1.md`, `notes/templates.md` *Paperback*; 2026-11-20 to 11-22; **layouts 1 and 2 are
-  designed**, layout 2 by its own pass (below) — layouts 3–4 and the header cards 3–4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
+  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header drawn, 2026-12-28) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
   which render and publish; layout 1's frames are *JustPay — Batch 2*, "Paperback Playful — Claude Design", the same HTML-to-Figma
   file as Lattice's but **with variable modes bound**, so each section's scheme was read off `explicitVariableModes`). `sectionVm`
   carries `paperback: T.name === 'Paperback'`, with `designed` and `limeTree` widened to it (so `limeTree` now names six
@@ -704,7 +705,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   is `T.script ?? T.body`; all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`
   (`published.html` loads none), and casing `'title'` with nothing upper-cased. **It carries `schemes`** (`THEMES[6]`: Scheme 1,
   pale yellow `#FAED8F` / pink `#F8158F` / ink `#0B0B0B`, as its palette, Schemes 2–9 beside it; its Scheme 1 carries
-  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`, its sections still placeholders), the
+  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header is fitted, `PaperbackHero3`, and its other sections are still placeholders), the
   header, gallery and testimonials stand on the theme's own Scheme 1, the bio, media, video, repertoire, pricing, calendar and
   form on 2 (white, each with its card), the map and the footer on 3 (indigo `#3B308F`), and nested nodes read
   `s.onScheme[n]` (4–9: orange, pink, lilac, magenta, ink, pale yellow; the footer reads its pink, yellow and ink off their own
@@ -988,7 +989,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   list two to a row, not in two columns). `fieldShown` is unchanged, since
   the inline editor's universe and `INLINE_OFF` read it. `in` is **measured, not read off the prose**: type into the field and
   see whether the section's HTML moves, canvas and `live`, at all three widths. The header's
-  `in` names all ten templates (Lattice's, Paperback's, Headliner's, Backline's and Midcentury's are measured over their fitted Heroes alone (and each over its fitted card 2 as well): their other cards are placeholders, so those seats are Lime's twins' rows until a layout pass fits them; Grunge's row measured over its four fitted
+  `in` names all ten templates (Lattice's, Paperback's, Headliner's, Backline's and Midcentury's are measured over their fitted Heroes alone (and each over its fitted card 2 as well, and Paperback's over its fitted card 3): their other cards are placeholders, so those seats are Lime's twins' rows until a layout pass fits them; Grunge's row measured over its four fitted
   cards, 2026-09-24 — the first measurement with no placeholder card; Editorial's over its four
   fitted cards, 2026-09-30, card 2 having lost the placeholder's `showBadge` and `badgeText`
   since its frame draws no seal, and cards 3 and 4 re-measured unchanged; Pop's over its fitted
@@ -999,7 +1000,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   template gone, so every header row but Lattice's, Paperback's, Headliner's, Backline's and Midcentury's is measured over fitted cards). One header row keeps a
   `'*'`: `cardLine` (JP-061), whose `'*': []` hides it under
   Retro, as `FIELDS.media.cta`'s row does, because only the `HeaderV2`
-  block Lime, Grunge, Editorial and Pop share reads it. A field no design reads is deleted, not kept at `in: []`: `bio.statement` and
+  block Lime, Grunge, Editorial and Pop share, and Paperback's own layout-3 hero, read it. A field no design reads is deleted, not kept at `in: []`: `bio.statement` and
   `map.sub` went that way with the fallthroughs that read them (the other seven NVAR-4
   sections still end in one after `v3`, which `arch % designCount` never reaches).
 - **Every text field has a measured character cap** (`plans/char-limits.md`, user calls,
@@ -1046,7 +1047,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   `min(w, 1440) / 1180` and lays them out at `w / k` — a 1440 window is the frame at 1:1 — and
   only width past 1440 goes into the gutters (`padX`, as before). Tablet and mobile never zoom,
   and nothing in `EncoreSection` knows; it has no vw / vh unit for the zoom to disagree with.
-  **The layout-1 header photograph of Retro, Lime, Grunge, Editorial, Pop, Lattice and Backline, and the layout-3 and layout-4 header photographs of all ten (Midcentury's layout 4 since its sweep, 2026-12-14), stand on that surplus as a stage** (2026-12-09,
+  **The layout-1 header photograph of Retro, Lime, Grunge, Editorial, Pop, Lattice and Backline, and the layout-3 and layout-4 header photographs of all ten (Midcentury's layout 4 since its sweep, 2026-12-14; Paperback's layout 3 left the list on 2026-12-28: its photo card keeps 1396 px and the page's wave fills the sides), stand on that surplus as a stage** (2026-12-09,
   `plans/header-wide-photo.md`): past 1440 it keeps the frame's own width with a blurred mirror of itself each side
   (`WideBackdrop`, opted in per template in `HeaderV0`'s `wideV0`, in `HeaderV2`'s `wideV2` and `HeaderV3`'s `wideV3` and Retro's arms of both, and in `LatticeHero` and `BacklineHero` at their own call sites, `notes/templates.md`) instead of a cropped, upscaled strip; layout 3's photograph is the rounded card, so its mirrors sit inside the card and its overflow and radius clip them. The other header photographs do not strip (plan, Phase 0; Midcentury's layout 1 is a cell of its grid, so it never strips).
 - **`s.live` is false everywhere except the published tab.** It is the seam for making a control

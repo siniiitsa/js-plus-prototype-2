@@ -135,6 +135,36 @@ export function PaperbackSquiggle({ fill = '#F8158F', style, ...rest }) {
   )
 }
 
+// ---- Layout 3 (plans/paperback/layout-3.md, section 1; 208:20548 · 208:5356 · 208:8052) ----
+//
+// The same one path again, turned a quarter anticlockwise and laid behind the head of the page: indigo at 41 % on the lilac, behind the header, the
+// bio, the media and (at 1440) the calendar. Each frame vector's box, [x, y, w, h] in frame px from the PAGE's top left, so a section that stands
+// lower draws it with its own top taken off. The three boxes are not one shape scaled (h / w is 1.500 / 1.528 / 1.453), so the svg stretches to
+// each; overlaid on the three frames, under 0.04 % of the wave's pixels differ by more than an edge.
+export const PAPER3_WAVES = {
+  desktop: [-309.625, 1.7151, 2057.5374, 3087.1638], tablet: [-822.5149, 2.0105, 2411.033, 3684.0676], mobile: [-775.6765, -71.4577, 1937.7279, 2815.946],
+}
+
+/** The turned wave in `fill`, filling the caller's box (one of `PAPER3_WAVES`'s). */
+export function PaperbackTurnedWave({ fill = '#3B308F', style, ...rest }) {
+  return (
+    <svg viewBox="0 -945.9 749.4 1124.4" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', overflow: 'visible', ...style }} {...rest}>
+      <path d={PAPERBACK_WAVES} fill={fill} fillRule="evenodd" transform="rotate(-90)" />
+    </svg>
+  )
+}
+
+/** The note on the layout-3 header's seal (208:20605), in its 160 box. */
+export function PaperbackNote3({ ink = '#0B0B0B', fill = '#F8158F' }) {
+  return (
+    <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M73.6 92.8L73.6 67.2L93.6 62.4L93.6 87.2" fill="none" strokeWidth="3.5" />
+      <ellipse cx="68.8" cy="93.6" rx="6" ry="4.4" fill={fill} strokeWidth="2" />
+      <ellipse cx="88.8" cy="88" rx="6" ry="4.4" fill={fill} strokeWidth="2" />
+    </g>
+  )
+}
+
 // The slanted seam (208:63815 media, 208:63918 video, 208:64080 repertoire, 208:64118 gallery, 208:64229 pricing): an `Icon`
 // at (0, -1) inside the lower section, 56 tall at 1440, 31 at 768 and 19 at 390, painted in the colour of the section above.
 // One shape at every width and seam: the wedge is the full height at one side and 3/110 of it at the other (1.52727 of 56,

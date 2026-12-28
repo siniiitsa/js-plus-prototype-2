@@ -30,7 +30,7 @@
 
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
-import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
+import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset, PAPER3_WAVES, PaperbackTurnedWave, PaperbackNote3 } from './paperbackArt.jsx'
 import { LatticeDotGrid, LatticeGlyph, LatticeStar, LatticeStars } from './latticeArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
@@ -1128,6 +1128,8 @@ function NavMenu({ s, color, menu }) {
 // row (the X where the hamburger stood, Book Now where the pill stood) and the
 // artist's links in a column. The hero's bar is hidden while it is open.
 function MenuPanel({ s, menu }) {
+  // Paperback's layout 3 is a panel of its own: the capsule stays, over the page's wave (plans/paperback/layout-3.md, section 1).
+  if (s.pb3Nav) return <PaperbackMenu3 s={s} menu={menu} />
   const [ground, ink] = menuColours(s)
   // Backline's, Headliner's, Lattice's and Paperback's layout 1 keep their menu button on the right (JP-194, JP-201, JP-238,
   // JP-231), so their panel's row does too: Book Now and the X where the bar's pill and button stand, at the bar's own gutter,
@@ -1226,7 +1228,7 @@ function MenuLinks({ s, ink, onClick, label = 'Section links', style }) {
     // the `Menu` pill's 1 px ink keyline (no frame draws this menu: section call 1, the plan's *Open calls*).
     return (
       <nav aria-label={label} onClick={onClick} style={row('6px', { flexWrap: 'wrap', alignItems: 'flex-start', ...style })}>
-        {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} line={s.v1} />)}
+        {s.navLinks.map((l) => <PaperbackNavPill key={l.label} s={s} l={l} u={(v) => `${v}px`} ink={ink} line={s.v1 || s.v2} />)}
       </nav>
     )
   }
@@ -1305,7 +1307,7 @@ function HeaderRoot({ s }) {
   const menu = { open: s.live && open && !barIsInline(s), toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
   // Paperback's layout 2 is its own tree (section 1), picked here and not at `HeaderV1`'s head, which `PinnedCentred` renders for its pieces.
   // Midcentury's layout 2 likewise (its section 1), Headliner's (its section 1), Backline's (its section 1) and Lattice's (its section 1).
-  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : s.headliner ? HeadlinerHero2 : s.backline ? BacklineHero2 : s.lattice ? LatticeHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
+  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : s.headliner ? HeadlinerHero2 : s.backline ? BacklineHero2 : s.lattice ? LatticeHero2 : HeaderV1) : s.v2 ? (s.paperback ? PaperbackHero3 : HeaderV2) : s.v3 ? HeaderV3 : null
   // What the page-level bar watches (`PinnedNav`, EncoreBuilder): a box from the hero's top to the foot of the bar in it, so
   // the pinned bar appears once that bar has left the screen. It stands under the open panel, which is in flow, and out of the
   // root's padding, which every header but a full-bleed layout 1 stands in. It takes no room.
@@ -1313,7 +1315,7 @@ function HeaderRoot({ s }) {
     <div aria-hidden style={{ position: 'relative', height: 0 }}>
       <div data-pin-sentinel="" style={{
         position: 'absolute', left: 0, width: 1, pointerEvents: 'none',
-        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline || s.lt2Nav)) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
+        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline || s.lt2Nav)) || s.pb3Nav ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
       }} />
     </div>
   )
@@ -1334,7 +1336,7 @@ function HeaderRoot({ s }) {
   )
 }
 
-const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.mc2Nav?.inline || s.hl2Nav?.inline || s.bl2Nav?.inline || s.lt2Nav?.inline)
+const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.pb3Nav?.inline || s.mc2Nav?.inline || s.hl2Nav?.inline || s.bl2Nav?.inline || s.lt2Nav?.inline)
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
@@ -1347,7 +1349,9 @@ const PIN_AFTER_HL2 = [74, 78, 62]
 const PIN_AFTER_BL2 = [74, 78, 58]
 // …and Lattice's layout-2 bar (90 / 77.4 / 57.9 in its frames, the first x 0.82).
 const PIN_AFTER_LT2 = [74, 78, 58]
-const pinAfter = (s) => (s.midcentury && s.v1 ? PIN_AFTER_MC2 : s.headliner && s.v1 ? PIN_AFTER_HL2 : s.backline && s.v1 ? PIN_AFTER_BL2 : s.lt2Nav ? PIN_AFTER_LT2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
+// …and Paperback's layout-3 capsule (117 / 101.9 / 78.1 in its frames, the first x 0.82).
+const PIN_AFTER_PB3 = [96, 102, 79]
+const pinAfter = (s) => (s.pb3Nav ? PIN_AFTER_PB3 : s.midcentury && s.v1 ? PIN_AFTER_MC2 : s.headliner && s.v1 ? PIN_AFTER_HL2 : s.backline && s.v1 ? PIN_AFTER_BL2 : s.lt2Nav ? PIN_AFTER_LT2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
 
 function NavLinks({ s, color, pills = false, menu, label }) {
   // Below desktop the link row becomes the burger: on a tablet nine links wrapped
@@ -2871,7 +2875,7 @@ function PaperbackVinyl({ s, ring }) {
 // length set to the circumference does the same, turned `rot` back so the glyph angles meet the frame's (read back in screen space, all ancestor turns
 // counted: `plans/paperback/qa-fixes.md`, session 4). The typed separators (a middle dot) are the frame's bullets, the words are uppercase here, not in
 // the seed, and `data-fit` states the arc plus `over`, what the frame's own string overruns it by (textLength squeezes that back) for limits.mjs.
-function PaperbackRing({ cx, cy, R, size, color, face, words, rot, over }) {
+function PaperbackRing({ cx, cy, R, size, color, face, words, rot, over, weight = '700', tail = '' }) {
   const id = useId().replace(/:/g, '')
   const arc = 2 * Math.PI * R
   const name = String(words || '').toUpperCase().replace(/\s*[·•]\s*/g, ' • ').trim()
@@ -2879,9 +2883,9 @@ function PaperbackRing({ cx, cy, R, size, color, face, words, rot, over }) {
   return (
     <g>
       <defs><path id={id} d={`M${cx - R} ${cy}a${R} ${R} 0 1 1 ${2 * R} 0a${R} ${R} 0 1 1 ${-2 * R} 0`} /></defs>
-      <text data-fit={(arc + over).toFixed(1)} fill={color} fontFamily={face} fontWeight="700" fontSize={size} letterSpacing="0.3em"
+      <text data-fit={(arc + over).toFixed(1)} fill={color} fontFamily={face} fontWeight={weight} fontSize={size} letterSpacing="0.3em"
         textLength={arc - 0.5} lengthAdjust="spacing" transform={`rotate(${rot} ${cx} ${cy})`}>
-        <textPath href={`#${id}`}>{`${name} •`}</textPath>
+        <textPath href={`#${id}`}>{`${name} •${tail}`}</textPath>
       </text>
     </g>
   )
@@ -3156,12 +3160,12 @@ function PaperbackMenuPill({ s, menu, u, P, closes = false }) {
 // The bar's row (208:63575 · 208:8402 · 208:12419), apart from the hero so the pinned bar stands the same one: the name as a wordmark,
 // the links as plain type centred between it and Book now (the frame's justify-between) while they fit, else the `Menu` pill. `vm.pb2Nav`
 // is the whole fit (`paperback2NavFit`). The name's box clips, with room above and below for accents and descenders.
-function PaperbackBar2({ s, menu, u, P, style }) {
-  const nav = s.pb2Nav
+// Layout 3's capsule holds the same row (`PaperbackBar3`), with its own fit (`nav`) and pill colours; `closes` is its open menu's, whose button closes.
+function PaperbackBar2({ s, menu, u, P, nav = s.pb2Nav, bg = s.onScheme[1].bg, fg = s.onScheme[3].bg, closes = false, style }) {
   const size = u(nav.mark.size)
   return (
     <div style={{
-      ...style, minHeight: u(P.bar), ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined,
+      ...style, minHeight: u(P.bar), ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned && !closes ? 'hidden' : undefined,
     }}>
       <span style={{
         flex: '0 1 auto', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', margin: `${u(-6)} 0`, padding: `${u(6)} 0`,
@@ -3178,8 +3182,8 @@ function PaperbackBar2({ s, menu, u, P, style }) {
         </nav>
       )}
       <div style={row(u(nav.pillGap), { flex: 'none' })}>
-        {!nav.inline && <PaperbackMenuPill s={s} menu={menu} u={u} P={P.pill} />}
-        <PaperbackPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={P.pill} bg={s.onScheme[1].bg} fg={s.onScheme[3].bg} offset={P.offset} />
+        {!nav.inline && <PaperbackMenuPill s={s} menu={menu} u={u} P={P.pill} closes={closes} />}
+        <PaperbackPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={P.pill} bg={bg} fg={fg} offset={P.offset} />
       </div>
     </div>
   )
@@ -3313,6 +3317,195 @@ function PaperbackHero2({ s, menu }) {
               )}
               {!!s.location && <h3 style={cardTitle}>{s.location}</h3>}
               {!!s.placeBody && <p style={{ ...cardBody, whiteSpace: 'pre-line' }}>{s.placeBody}</p>}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Paperback · layout 3's header (plans/paperback/layout-3.md, section 1; 208:20549 · 208:5357 · 208:8053: 1440 x 900, 768 x 1024, 390 x 843.9). An own
+// tree, hookless, picked by `HeaderRoot` on `s.v2 && s.paperback` (not at `HeaderV2`'s head, which the pinned bar renders for its pieces). Lilac, under
+// the page's turned wave (`PaperbackPageWave`); on it one rounded photograph in a 3 px ink keyline, and over the photograph the bar in a white
+// capsule, the pink `NEW MIX` seal, two sparkles (one at 768 and 390) and the white name card on a pink offset: the script line, the name, the tag
+// chips, Book now and Listen.
+//
+// The stage pattern: `u(v)` is a frame px in cqw of a stage as wide as the page column; the root bleeds, so past 1440 the photograph keeps the frame's
+// 1396 and the wave fills both sides (user call, 2026-12-28). The photograph's height is a minimum: the name card stands at its foot and grows
+// upward over it, so the block keeps the frame's height, which the bio's part of the wave is placed by, until the card meets the capsule.
+//
+// `photo` is the card's gutter, height and corner; `cap` the capsule's inset in it, its box and its paddings (inside the keyline); `seal` and
+// `sparks` are [x, y, size] from the photo card's top left, a spark's fourth its white fill.
+const PAPER3_KEY = 3.02 // the 3 px keyline: a hair over, since a browser floors a border and 3 frame px in cqw comes to 2.9998
+const PAPER3_HEADER = {
+  desktop: {
+    fw: 1440, photo: { gut: 22, h: 856, r: 40 }, offset: 4, bar: 46, link: 15,
+    cap: { x: 23, y: 23, h: 72, pad: '10 12 10 26' },
+    pill: { h: 46, pad: 20, size: 15, gap: 10 }, cta: { h: 46, pad: 20, size: 15, gap: 10 },
+    card: { x: 27, foot: 28.4, w: 639.39, r: 32, pad: 30, gap: 14, shadow: 10 },
+    line: 30, lineLh: 1, name: 100, chip: { h: 26.3, pad: 12, size: 13, gap: 8 }, ctaGap: 12,
+    seal: [1215.27, 111.28, 160], sparks: [[1247.2, 727, 70], [698, 598, 46, true]],
+  },
+  tablet: {
+    fw: 768, photo: { gut: 18.89, h: 986.22, r: 32 }, offset: 4, bar: 39.59, link: 13,
+    cap: { x: 20.19, y: 20.19, h: 62.79, pad: '8.6 10.3 8.6 22.4' },
+    pill: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 }, cta: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 },
+    card: { x: 23.59, foot: 25.49, w: 683.02, r: 28, pad: 25.8, gap: 12, shadow: 8.6 },
+    line: 26, lineLh: 0.992, name: 84, chip: { h: 26.27, pad: 11.9, size: 13, gap: 8 }, ctaGap: 10.3,
+    seal: [589.59, 112.14, 128], sparks: [[42.55, 144.94, 37.8]],
+  },
+  mobile: {
+    fw: 390, photo: { gut: 15.19, h: 813.52, r: 28 }, offset: 3.92, bar: 26.76, link: 11,
+    cap: { x: 16.64, y: 16.45, h: 46.48, pad: '6.86 8.23 6.86 17.84' },
+    // Book now in the bar at 390, where the frame draws none (call 5): the `Menu` pill's size, on a shadow the capsule's padding holds
+    pill: { h: 26.76, pad: 9.8, size: 11, gap: 6.86 }, cta: { h: 37.24, pad: 13.72, size: 12, gap: 6.86 },
+    card: { x: 19.09, foot: 18.67, w: 321.44, r: 20, pad: 20.58, gap: 9.6, shadow: 6.86 },
+    line: 21, lineLh: 0.98, name: 49, chip: { h: 24.5, pad: 10.39, size: 13, gap: 7.84 }, ctaGap: 8.23,
+    seal: [241.76, 85.65, 102.4], sparks: [[16.03, 119.73, 34.48]],
+  },
+}
+
+// The head of layout 3's page stands on one turned wave (`PAPER3_WAVES`), measured from the page's top left: a section draws its own part of it by
+// saying how far down the page it stands in the frame (`top`, frame px; the header's 0), so the parts join. It fills the section's root, clipped, and its box is
+// laid out in the page column's units, so past 1440 it keeps its size and runs on into the gutters (about 308 frame px each side).
+// `up` is the open menu's, which stands over the header: the wave mirrored about the header's top edge, so the two meet with no break.
+// Over the open menu the wave is mirrored (`up`). The field's shapes start 2 px down the page with rounded heads at 1440 and 768, so it is folded
+// under those heads, 14 down, and the hero draws the mirrored copy too while the menu is open (`fold`): the shapes run through the seam unbroken.
+const PAPER3_WAVE_FOLD = { desktop: 14, tablet: 14, mobile: 0 }
+function PaperbackPageWave({ s, top = 0, up = false, fold = false }) {
+  const dev = paper2Dev(s)
+  const [x, y, w, h] = PAPER3_WAVES[dev]
+  const u = (v) => `${((v / PAPER3_HEADER[dev].fw) * 100).toFixed(4)}cqw`
+  return (
+    <div aria-hidden style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', top: 0, bottom: 0, left: s.surplus, right: s.surplus, containerType: 'inline-size' }}>
+        {/* one opacity over both copies, or their overlap would draw twice as dark */}
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.41 }}>
+          {!up && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{ position: 'absolute', left: u(x), width: u(w), height: u(h), top: u(y - top) }} />}
+          {(up || fold) && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{
+            position: 'absolute', left: u(x), width: u(w), height: u(h), transform: 'scaleY(-1)', ...(up ? { bottom: u(y - 2 * PAPER3_WAVE_FOLD[dev]) } : { top: u(2 * PAPER3_WAVE_FOLD[dev] - y - h) }),
+          }} />}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// The bar: the frame's white capsule in a 3 px ink keyline, round layout 2's row (the name, the links or the `Menu` pill, Book now in pink on ink).
+// The hero's, the open menu's (`closes`) and the pinned bar's are this one.
+function PaperbackBar3({ s, menu, u, P, closes = false, style, ...rest }) {
+  return (
+    <div {...rest} style={{
+      boxSizing: 'border-box', minHeight: u(P.cap.h), padding: P.cap.pad.split(' ').map((v) => u(+v)).join(' '), border: `${u(PAPER3_KEY)} solid ${PB2_INK}`,
+      borderRadius: '999px', background: PAPER_WHITE, visibility: menu?.open && !menu.pinned && !closes ? 'hidden' : undefined, ...style,
+    }}>
+      <PaperbackBar2 s={s} menu={menu} u={u} P={P} nav={s.pb3Nav} bg={s.onScheme[5].bg} fg={PAPER_WHITE} closes={closes} />
+    </div>
+  )
+}
+
+// The open menu (user call, 2026-12-28; no frame draws it): in flow over the hero, the capsule in its own seat with `Close` where `Menu` stood, and
+// the links as white keylined pills under it, on the lilac and its wave.
+function PaperbackMenu3({ s, menu }) {
+  const P = PAPER3_HEADER[paper2Dev(s)]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const x = P.photo.gut + P.cap.x
+  return (
+    <div id="encore-menu" className="hv-menu" ref={escapeCloses(menu)} style={{ position: 'relative', zIndex: 3, background: s.bg, color: PB2_INK, '--menuInk': PB2_INK }}>
+      <PaperbackPageWave s={s} up />
+      <div style={{ position: 'relative', margin: `0 ${s.surplus}`, containerType: 'inline-size' }}>
+        <div style={{ ...col('14px', { alignItems: 'stretch' }), padding: `${u(P.photo.gut + P.cap.y)} ${u(x)} 8px` }}>
+          {/* Book now closes the menu as the links do; Close closes by its own handler, and is no `a`. */}
+          <div onClick={(e) => { if (e.target.closest('a')) menu.toggle() }}>
+            <PaperbackBar3 s={s} menu={menu} u={u} P={P} closes />
+          </div>
+          <MenuLinks s={s} ink={PB2_INK} onClick={menu.toggle} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// The seal (208:20588 · 208:5385 · 208:8081; 160 / 128 / 102.4): a pink disc and a white one, each in a 2.5 ink ring, a note, and the words round the band
+// in Figtree ExtraBold 13.6, white, from 9 o'clock clockwise on the frame's 59.2 circle, set once round (twice while they are short). The frame's string
+// ends in a space, which takes its share of the circle (`tail`).
+function PaperbackSeal3({ s, style }) {
+  return (
+    <svg viewBox="0 0 160 160" aria-hidden style={{ display: 'block', overflow: 'visible', ...style }}>
+      <circle cx="80" cy="80" r="77.6" fill={s.onScheme[5].bg} stroke={PB2_INK} strokeWidth="2.5" />
+      <circle cx="80" cy="80" r="40" fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth="2.5" />
+      <g className={s.badgeSpin ? 'seal-spin' : undefined} style={{ transformOrigin: '80px 80px' }}>
+        <PaperbackRing cx={80} cy={80} R={59.2} size={13.6} color={PAPER_WHITE} face={s.label} words={paperRingTwice(s.badgeText)} rot={0} over={0} weight="800" tail={'\xa0'} />
+      </g>
+      <PaperbackNote3 ink={PB2_INK} fill={s.onScheme[5].bg} />
+    </svg>
+  )
+}
+
+function PaperbackHero3({ s, menu }) {
+  const P = PAPER3_HEADER[paper2Dev(s)]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const C = P.card
+  // the frame's four chip colours, in its order; a fifth tag starts them again
+  const chips = [O[2].box3, O[2].box2, O[1].bg, s.box1]
+  return (
+    <div style={{ position: 'relative', background: s.bg, color: PB2_INK }}>
+      <PaperbackPageWave s={s} fold={!!menu?.open} />
+      <div style={{ position: 'relative', margin: `0 ${s.surplus}`, containerType: 'inline-size' }}>
+        <div style={{ padding: u(P.photo.gut) }}>
+          <div style={{ position: 'relative', boxSizing: 'border-box', minHeight: u(P.photo.h), ...col('0px', { alignItems: 'stretch' }), padding: `${u(P.cap.y)} 0 ${u(C.foot)}` }}>
+            <div style={{
+              position: 'absolute', inset: 0, boxSizing: 'border-box', overflow: 'hidden', border: `${u(PAPER3_KEY)} solid ${PB2_INK}`, borderRadius: u(P.photo.r), background: O[2].box3,
+            }}>
+              {/* the seed's own crop (`HEADER_FOCUS`, photos.js, which the crop editor opens on); an upload keeps its own place (`Photo`) */}
+              <Photo s={s} initialsSize={64} style={{ objectPosition: s.imagePos }} />
+            </div>
+            {P.sparks.map(([x, y, size, plain]) => (
+              <PaperbackSparkle key={x} size={size} fill={plain ? PAPER_WHITE : O[9].box2} ink={PB2_INK} style={{
+                position: 'absolute', left: u(x), top: u(y), width: u(size), height: u(size), pointerEvents: 'none',
+              }} />
+            ))}
+            {s.showBadge === 'show' && (
+              <PaperbackSeal3 s={s} style={{ position: 'absolute', left: u(P.seal[0]), top: u(P.seal[1]), width: u(P.seal[2]), height: u(P.seal[2]) }} />
+            )}
+            <PaperbackBar3 s={s} menu={menu} u={u} P={P} style={{ position: 'relative', margin: `0 ${u(P.cap.x)}` }} />
+            <div style={{ flex: '1 0 auto', minHeight: u(16) }} />
+            <div style={{
+              position: 'relative', boxSizing: 'border-box', width: u(C.w), marginLeft: u(C.x), border: `${u(PAPER3_KEY)} solid ${PB2_INK}`, borderRadius: u(C.r),
+              background: PAPER_WHITE, boxShadow: paperOffset(u(C.shadow), u(C.shadow), O[5].bg), padding: u(C.pad), ...col(u(C.gap), { alignItems: 'flex-start' }),
+            }}>
+              {!!s.cardLine && (
+                <p style={{
+                  margin: 0, maxWidth: '100%', fontFamily: s.script, fontWeight: 700, fontSize: u(P.line), lineHeight: P.lineLh, color: O[3].bg, overflowWrap: 'anywhere',
+                }}>{s.cardLine}</p>
+              )}
+              <h1 style={{
+                margin: 0, maxWidth: '100%', fontFamily: s.display, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 0.9, color: PB2_INK,
+                fontSize: fitSz(s, u(P.name), u(P.name)), overflowWrap: s.titleK < 1 ? 'break-word' : undefined, ...paperOpsz(s, u(P.name)),
+              }}>{s.heroTitle}</h1>
+              {s.showTags === 'show' && (
+                <div style={row(u(P.chip.gap), { flexWrap: 'wrap', maxWidth: '100%' })}>
+                  {s.tagChips.map((t, i) => (
+                    <span key={i} style={{
+                      ...row('0px', { justifyContent: 'center' }), boxSizing: 'border-box', maxWidth: '100%', minHeight: u(P.chip.h), padding: `0 ${u(P.chip.pad)}`,
+                      borderRadius: '999px', background: chips[i % chips.length], color: PB2_INK, fontFamily: s.label, fontWeight: 700, fontSize: u(P.chip.size),
+                      lineHeight: 1.1, overflowWrap: 'anywhere',
+                    }}>{t.label}</span>
+                  ))}
+                </div>
+              )}
+              {!!(s.cta1 || s.cta2) && (
+                <div style={row(u(P.ctaGap), { flexWrap: 'wrap', maxWidth: '100%' })}>
+                  {!!s.cta1 && (
+                    <PaperbackPill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={P.cta} bg={O[5].bg} fg={PAPER_WHITE} offset={P.offset} />
+                  )}
+                  {!!s.cta2 && (
+                    <PaperbackPill2 s={s} label={s.cta2} to={s.listenTo} u={u} P={P.cta} bg={PB2_INK} fg={PAPER_WHITE} offset={0} style={{ boxShadow: 'none' }} />
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -56161,9 +56354,38 @@ function PinnedCentred({ s, menu }) {
   )
 }
 
+// Paperback's layout 3 (user call, 2026-12-28; no frame draws it): the hero's own capsule in its own column, 8 from the top, the page showing round
+// it; its list drops as a white card in the same keyline.
+function PinnedPaperback3({ s, menu, maxH }) {
+  const P = PAPER3_HEADER[paper2Dev(s)]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  return (
+    <div
+      onClick={(e) => { if (menu.open && e.target.closest('a')) menu.close(false) }}
+      style={{ padding: `0 ${s.surplus}`, color: PB2_INK, fontFamily: s.body, '--ac': s.ac, '--acFg': s.acFg }}
+    >
+      <div style={{ containerType: 'inline-size' }}>
+        <div style={{ position: 'relative', padding: `8px ${u(P.photo.gut + P.cap.x)} 0` }}>
+          <PaperbackBar3 data-pin-face="" s={s} menu={menu} u={u} P={P} style={{ pointerEvents: 'auto', boxShadow: PIN_SHADOW }} />
+          {menu.open && (
+            <div id={PIN_MENU} className="hv-menu" ref={pinDismisses(menu)} style={{
+              position: 'absolute', top: '100%', left: u(P.photo.gut + P.cap.x), right: u(P.photo.gut + P.cap.x), marginTop: '8px', boxSizing: 'border-box',
+              maxHeight: maxH, overflowY: 'auto', overscrollBehavior: 'contain', pointerEvents: 'auto', padding: '20px', '--menuInk': PB2_INK,
+              background: PAPER_WHITE, border: `${u(PAPER3_KEY)} solid ${PB2_INK}`, borderRadius: u(P.card.r), boxShadow: PIN_SHADOW,
+            }}>
+              <MenuLinks s={s} ink={PB2_INK} label={PIN_NAV} />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function StuckBar({ s, menu: host, maxH }) {
   const t = s.stuck
   const menu = { ...host, pinned: true, open: host.open && !barIsInline(s) }
+  if (s.pb3Nav) return <PinnedPaperback3 s={s} menu={menu} maxH={maxH} />
   const [ground, ink] = menuColours(s)
   const box = t.band ? null : pinCapsuleBox(s)
   return (
@@ -56214,7 +56436,8 @@ export default function EncoreSection({ s }) {
   // the section edges and the layout supplies its own insets.
   // Paperback's layout-2 hero bleeds as well (section 1): its squiggle runs to the window's edges, and it insets its own stage.
   // So does Headliner's (its section 1): its black foot strip runs to the window's edges. And Backline's (its section 1): its grain does. And Lattice's (its section 1): its foot strip does.
-  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && (s.paperback || s.headliner || s.backline || s.lattice)))
+  // And Paperback's layout 3 (its section 1): the page's wave does.
+  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && (s.paperback || s.headliner || s.backline || s.lattice)) || (s.v2 && s.paperback))
   // §10.2 — Retro's events map is the one section painted on a dark ground
   // rather than the page background, so its checkerboard bands and cream type
   // read. Lime's map stands on a light band instead (`limeLight`, below).

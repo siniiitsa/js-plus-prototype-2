@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, columnSplit, drawnAbove, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, lattice2NavFit, lt2NameEms, lt2WordEms, lt2LabelEms, lattice2Cross, lattice2BioCross, lattice2MediaDots, archivoBlEms, bl2NameEms, unbrokenRuns,
+  headerCta1Seed, copy2, copy3, paperback2NavFit, paperback3NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, lattice2NavFit, lt2NameEms, lt2WordEms, lt2LabelEms, lattice2Cross, lattice2BioCross, lattice2MediaDots, archivoBlEms, bl2NameEms, unbrokenRuns,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerSeedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -1186,7 +1186,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.faceBody = cv('faceBody', FACE_BODY)
   // JP-061 — the layout-3 portrait card's line under the name, the kicker's
   // seat in Retro's polaroid. Uncased, as the four above.
-  vm.cardLine = cv('cardLine', CARD_LINE_3)
+  // Paperback's frames type it lower-case, in the script face (`COPY3`).
+  const hero3 = cat === 'header' ? copy3('header', T.name, d) : undefined
+  vm.cardLine = cv('cardLine', hero3?.cardLine ?? CARD_LINE_3)
   // Backline's layout-1 next-stop line (JP-175), the header's own: uncased, '' (not drawn, pin and all) when emptied.
   vm.nextStop = cat === 'header' ? String(cv('nextStop', NEXT_STOP_BACKLINE)).trim() : ''
   // Backline's layout-1 release ticket, the header's own: uncased (the frame's casing is CSS), each line dropped
@@ -1309,6 +1311,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     : T.name === 'Paperback' && cat === 'header' && d === 0 ? BADGE_PAPERBACK
     // …and its layout-2 seal the frame's `MOST BOOKED` (section 1; fieldSeed mirrors it).
     : hero2?.badgeText !== undefined ? hero2.badgeText
+    // …and its layout-3 seal the frame's `NEW MIX • EVERY MONTH` (section 1).
+    : hero3?.badgeText !== undefined ? hero3.badgeText
     // Midcentury's layout-1 booking card sets the frame's year there (call 8; fieldSeed mirrors it).
     : T.name === 'Midcentury' && cat === 'header' && d === 0 ? HERO_YEAR_MIDCENTURY
     : clamp ? clampCapped(name, sealCap(cat, theme.name, d)) : name
@@ -1453,6 +1457,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (cat === 'header' && d === 1 && T.name === 'Paperback') {
     vm.pb2Nav = paperback2NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
   }
+  // …and its layout 3 (plans/paperback/layout-3.md, section 1, call 5): the same row in the frame's capsule (`paperback3NavFit`).
+  if (cat === 'header' && d === 2 && T.name === 'Paperback') {
+    vm.pb3Nav = paperback3NavFit({ dev: Z.dev, name: vm.brand, links: vm.barLinks.map((l) => l.label), cta: String(vm.cta1 ?? '') })
+  }
   // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, call 4 A, user call 2026-12-16): the name alone, the plain links at
   // desktop, the outlined Book now and the outlined `Menu` pill (`midcentury2NavFit`). It too takes the place of `centredNavFit`'s `navBar`.
   if (cat === 'header' && d === 1 && T.name === 'Midcentury') {
@@ -1574,7 +1582,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // So are Paperback's layout-2 hero (PaperbackHero2), Headliner's (HeadlinerHero2) and Backline's (BacklineHero2).
     // Lattice's layout 2 stands a two-word name one word to a line, and wraps any other (user call, 2026-12-23).
     if (T.name === 'Lattice' && d === 1) vm.lt2Split = words.length === 2
-    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Lattice') && d === 1) ? undefined : pageW, tagRoom,
+    ;[vm.titleK, vm.titleFloor] = titleFitK(T.name, d, Z.dev, words, face(' '), T.name === 'Midcentury' || ((T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Lattice') && d === 1) || (T.name === 'Paperback' && d === 2) ? undefined : pageW, tagRoom,
       vm.lt2Split ? false : undefined)
   }
   // Headliner's layout-2 hero draws its block arrow while the copy leaves it room (section 1, user call 2026-12-18).
@@ -1678,7 +1686,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   }
   // …and all ten at layouts 2 and 3, whose bar is the links' capsule, the centred name, Listen and Book Now (phases 2 and 3).
   // Its colours are the capsule's and the name's own tokens, read where today's menu-button bar reads them.
-  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.mc2Nav && !vm.hl2Nav && !vm.bl2Nav && !vm.lt2Nav) {
+  if (cat === 'header' && Z.dev === 'desktop' && (d === 1 || d === 2) && !vm.pb2Nav && !vm.pb3Nav && !vm.mc2Nav && !vm.hl2Nav && !vm.bl2Nav && !vm.lt2Nav) {
     vm.navBar = centredNavFit({
       theme: T.name, design: d, pageW, face: navFace ?? antonEms, name: vm.brand, links: vm.barLinks.map((l) => l.label),
       listen: String(vm.cta2 ?? ''), cta: String(vm.cta1 ?? ''), labelLg: vm.labelLg, labelMd: vm.labelMd, labelSm: vm.labelSm,
@@ -1696,7 +1704,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // clay `sem/tag/3/bg` at 768 and 390 (MC_HAIR, EncoreSection).
       if (T.name === 'Midcentury' && d === 0) vm.stuck.line = Z.dev === 'desktop' ? '#D9C4A8' : vm.onScheme[4].bg
     } else if (d === 3 && ownBar) vm.stuck = { fill: vm.bg, ink: vm.tx }
-    else if (d >= 4) vm.stuck = { fill: vm.mapBg, ink: '#FBF6EA' }
+    // Paperback's layout 3 floats its hero's own capsule, which StuckBar draws from `vm.pb3Nav`.
+    if (vm.pb3Nav) vm.stuck = { fill: '#FFFFFF', ink: vm.tx }
+    if (d >= 4) vm.stuck = { fill: vm.mapBg, ink: '#FBF6EA' }
   }
 
   // §10.2 — the Book Now pill is accent-coloured type on a second palette hue,

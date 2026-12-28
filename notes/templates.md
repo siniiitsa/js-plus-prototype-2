@@ -1211,6 +1211,20 @@ file, so its record is below.
   (`themedNavLabel` takes no design); the place line's copy; the availability pill's padding; the seal's words; the photo field's shared
   label, *Background photo*.
 
+### Paperback · layout 3 · The header (section 1, 2026-12-28; `plans/paperback/layout-3.md`)
+
+**`PaperbackHero3`** is picked in `HeaderRoot`'s `Hero` choice on `s.v2 && s.paperback`, its numbers in `PAPER3_HEADER` (208:20549 · 208:5357 · 208:8053). The root bleeds; the ground is lilac (Scheme 6) with the page's wave at all three widths.
+
+- **The page's wave** is `PaperbackPageWave({ s, top, up, fold })` over `PaperbackTurnedWave` (`paperbackArt.jsx`): layout 1's curve turned a quarter, in a box of its own at each width (`PAPER3_WAVES`; the three are not one shape scaled). `top` is the section's distance down the page in frame px, so the header, bio, media and calendar can draw one field in parts.
+  Both copies sit under **one** 0.41 opacity, or an overlap would draw twice as dark. `up` (the menu's panel) and `fold` (the hero while the menu is open) mirror it about a line 14 px down at 1440 and 768, because its shapes start 2 px down with rounded heads and a plain mirror leaves a lilac line at the seam.
+- **`PAPER3_KEY` is 3.02, not 3**: `u(3)` computes to 2.9998 px and Blink floors a border width, so a 3 px keyline drew at 2. On the 1180 canvas it is 2 px either way (2.46).
+- **The card** is anchored at the foot and grows upward: a second line of the name at full size, then smaller, to half (`TITLE_SITES.Paperback[2]`), and a second row of tags. The root's height is a minimum and does not move. The tags' four colours are the frame's, taken in turn.
+- **The photograph** is `shot-1` at `50% 20.9%` (`HEADER_FOCUS`, `photos.js`), the 1440 frame's crop; at 768 and 390 only its sides are cut. An uploaded photo's own position wins. Past 1440 the card keeps its 1396 px and the wave fills the sides (user call), so there is no `WideBackdrop`.
+- **The seal** (`PaperbackSeal3`) sets its words once round the frame's 59.2 circle in Figtree ExtraBold, twice while they are 11 characters or fewer; `tail` keeps the space the frame's string ends in. Figtree's 800 is in both `<link>`s for it.
+- **Seeds**: `HERO3_PAPERBACK` in `COPY3`, read through `copy3` by `sectionVm` and `fieldSeed`. The tags' seed is the frame's genres at this design alone, and the bio reads it.
+- **The bar, the open menu and the pinned bar**: `notes/nav.md`, *Paperback · layout 3*.
+- **`photo-probe --check` fails here on timing**: it reads the crop dialog 160 ms after the click and this photograph's image arrives at 150 to 300. The dialog is right.
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner

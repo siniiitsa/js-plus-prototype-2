@@ -1587,7 +1587,9 @@ export const minimalNav = (navSections) =>
 // third (plans/headliner/layout-2.md, call 4, user call, 2026-12-18), on the same grounds, and Backline's the fourth
 // (plans/backline/layout-2.md, call 4, user call, 2026-12-22). Lattice's is the fifth (plans/lattice/layout-2.md, call 4, user call, 2026-12-23).
 export const navModeDefault = (themeName, d) => (
-  (themeName === 'Lattice' || themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner' || themeName === 'Backline') && d === 1 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
+  (themeName === 'Lattice' || themeName === 'Paperback' || themeName === 'Midcentury' || themeName === 'Headliner' || themeName === 'Backline') && d === 1 ? 'sections'
+    // Paperback's layout-3 capsule draws one link a section too (plans/paperback/layout-3.md, call 5).
+    : themeName === 'Paperback' && d === 2 ? 'sections' : d === 1 || d === 2 ? 'minimal' : 'sections')
 
 // Bebas Neue's advance widths in em, capitals only — Lime's label face, which
 // sets every nav label in caps — read off the loaded face with canvas
@@ -2500,8 +2502,17 @@ export const PB2_MENU = 'Menu'
 // → { inline, links, gap, clear, pillGap, mark: { size, text, cut } }. `inline`: no menu button. At desktop, in order: the frame's
 // spacing; tighter gaps; a smaller name, down to its floor; then the menu button. Without the links the name keeps its size while it
 // fits, then sets smaller down to its floor, then ends in `…`.
-export function paperback2NavFit({ dev, name, links, cta }) {
-  const F = PB2_NAV[dev]
+export const paperback2NavFit = (bar) => paperbackPlainFit(PB2_NAV[bar.dev], bar)
+// …and its layout 3's capsule (plans/paperback/layout-3.md, section 1; 208:20549 · 208:5357 · 208:8053): the same row and the same steps inside the
+// capsule's own room, which is its width less its 3 px keylines and its paddings (1350 / 689.84 / 326.34 wide). The 768 frame draws three links and
+// no menu and the 390 one no Book now; the bar keeps every link or none, and Book now, at every width (call 5).
+const PB3_NAV = {
+  desktop: { W: 1350 - 6 - 26 - 12, mark: 26, floor: 18, link: 15, gap: 28, gapMin: 16, clear: 24, clearMin: 16, pillGap: 10, pill: { h: 46, pad: 20, size: 15, gap: 10 } },
+  tablet: { W: 689.84 - 6 - 22.4 - 10.3, mark: 22, floor: 16, link: 13, gap: 24.1, gapMin: 14, clear: 20.6, clearMin: 14, pillGap: 8.6, pill: { h: 39.59, pad: 17.2, size: 13, gap: 8.6 } },
+  mobile: { W: 326.34 - 6 - 17.84 - 8.23, mark: 19, floor: 14, link: 11, gap: 16, gapMin: 10, clear: 12, clearMin: 8, pillGap: 6.86, pill: { h: 26.76, pad: 9.8, size: 11, gap: 6.86 } },
+}
+export const paperback3NavFit = (bar) => paperbackPlainFit(PB3_NAV[bar.dev], bar)
+function paperbackPlainFit(F, { dev, name, links, cta }) {
   const P = F.pill
   const ems = pbNameEms
   const nameEms = ems(name)
@@ -3239,7 +3250,10 @@ export const TITLE_SITES = {
   Paperback: [
     TS([113, 86, 55], 0.8, [1, 1, 1], [524.8, 531.7, 342], [614, 750, 750]),
     TS([104.96, 96, 59], 0.9, [0, 0, 0], [401.33, 654, 293.56], [797.04, 1080, 888]),
-    TS([67, 51, 36], 0.89, [1, 1, 1], [894.7, 440, 350], [738, 1024, 647]),
+    // Layout 3 (PaperbackHero3, plans/paperback/layout-3.md section 1): one wrapping run at 100 / 84 / 49 frame px (82 at 1440 x 0.82) at lh 0.9
+    // in the name card's content box (573.39 x 0.82 = 470.18, 625.42, 274.28), in a hero of 900 x 0.82 / 1024 / 843.9. The narrow boxes are
+    // read 3 and 7 % under, what Bricolage's small optical sizes set over the table's. The card grows upward over the photograph.
+    TS([82, 84, 49], 0.9, [1, 1, 1], [470.18, 607, 256], [738, 1024, 843.9]),
     TS([103, 75, 46], 0.75, [0, 1, 1], [806.1, 561.5, 350], [738, 1024, 844]),
   ],
   // Headliner's layout-1 header (HeadlinerHero): one wrapping run in Anton at 267.84 / 156 / 58 frame px (x 0.82 at
@@ -3782,7 +3796,8 @@ export const TAG_LABELS_PAPERBACK = 'Default, Sold out, New release, Archive, Li
 // The header's tags an absent `tags` key stands for, by template and design: sectionVm (the header's own chip row and the bio's, which
 // read the header's raw key through `identity`) and fieldSeed both call it.
 // Midcentury's layout-1 hero sets the same six words the same way (208:35748).
-export const tagLabelsSeed = (themeName, d) => ((themeName === 'Paperback' || themeName === 'Midcentury') && d === 0 ? TAG_LABELS_PAPERBACK : TAG_LABELS)
+// Paperback's layout-3 name card prints the frames' genres (user call, 2026-12-28), and so does its bio, which reads the same tags.
+export const tagLabelsSeed = (themeName, d) => copy3('header', themeName, d)?.tags ?? ((themeName === 'Paperback' || themeName === 'Midcentury') && d === 0 ? TAG_LABELS_PAPERBACK : TAG_LABELS)
 // Paperback's layout-1 hero and form print the frames' `Book now` (JP-228): the header's Main button, which the menu pill reads too (one
 // field), and the form's submit. Every other seat keeps `Book Now`.
 export const BOOK_NOW_PAPERBACK = 'Book now'
@@ -3791,7 +3806,8 @@ export const cta1Seed = (themeName, d) => ((themeName === 'Paperback' || themeNa
 // The header's own Main button: Paperback's layout-2 bar draws `Book now` too (208:63580, plans/paperback/layout-2.md section 1). Not
 // `cta1Seed` itself, which seeds the form's submit as well (`formBtnSeed`, which takes Paperback's design 1 on its own: section 10).
 // Midcentury's layout-2 bar draws it too (208:22895, plans/midcentury/layout-2.md section 1).
-export const headerCta1Seed = (themeName, d) => copy2('header', themeName, d)?.cta1 ?? cta1Seed(themeName, d)
+// Paperback's layout-3 bar and name card draw `Book now` as well (`COPY3`).
+export const headerCta1Seed = (themeName, d) => copy2('header', themeName, d)?.cta1 ?? copy3('header', themeName, d)?.cta1 ?? cta1Seed(themeName, d)
 // Paperback's layout-2 header (section 1; 208:63533 · 208:8362 · 208:12410): the frame's words, each a field seeded with them, uncased and not
 // drawn when emptied (call 2 A). The availability pill's `●` is the markup's. The seal's ring sets its words in capitals, twice round.
 export const HERO2_PAPERBACK = {
@@ -4294,7 +4310,17 @@ export const copy2 = (cat, themeName, design) => (design === 1 ? COPY2[cat]?.[th
 // …and at its layout 3 (plans/paperback/layout-3.md, session 0), a lookup of its own: every reader of `copy2` takes a row there to mean the
 // layout-2 tree, its rows and its repeaters' seeds. Each section adds its table in its session; `fieldSeed` reads it already, and that
 // section's arm of sectionVm must read the same row.
-const COPY3 = {}
+// The header's (section 1; 208:20549 · 208:5357 · 208:8053): the frames' words. The card draws four tags, `House, Soul, Disco, 80s`; `Funk` and
+// `Garage` are the bio's Genres card's other two (user call, 2026-12-28), so the header's six stand.
+const HERO3_PAPERBACK = {
+  cta1: 'Book now',
+  cardLine: 'performing since 2021',
+  tags: 'House, Soul, Disco, 80s, Funk, Garage',
+  badgeText: 'NEW MIX • EVERY MONTH',
+}
+const COPY3 = {
+  header: { Paperback: HERO3_PAPERBACK },
+}
 export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
 // page, as its layout 1's does). `no` is the frame's own, for a caller with no page; `k` the field the words come from where it is not `eyebrow`. The bio's,
@@ -5538,8 +5564,9 @@ export const FIELDS = {
       hint: 'Fills the header behind the type.' },
     // Every layout reads it but Paperback's layout 2, whose frame draws no portrait (section 1; a template the object does not name reads
     // it). Backline's layout 1 draws it as the polaroid over the name (JP-176, 2026-11-27).
+    // Nor does Paperback's layout 3 (its section 1: one photograph behind the name card).
     // Nor does Midcentury's layout 2 (its section 1: the arch is the one photograph), nor Headliner's (its section 1), nor Backline's (its section 1), nor Lattice's (its section 1).
-    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1], in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Lattice: [0, 2, 3] },
+    { k: 'avatar',    l: 'Artist photo',     type: 'image', aspect: [1, 1], in: { Paperback: [0, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Lattice: [0, 2, 3] },
       hint: 'The portrait card and the small round avatar.' },
     // Kicker and Location are the artist's role and home town, so they also
     // reach the bio, the booking calendar, the enquiry form and the events map
@@ -5586,9 +5613,11 @@ export const FIELDS = {
     // is the name alone.
     { k: 'cardLine',  l: 'Line under your name', d: CARD_LINE_3,
       in: { Lime: [2], Grunge: [2], Editorial: [2], Pop: [2], Lattice: [2], Paperback: [2], Backline: [2], '*': [] },
-      chars: { Lime: [null, null, 22], Grunge: [null, null, 23], Editorial: [null, null, 23], Pop: [null, null, 28], Lattice: [null, null, 23], Paperback: [null, null, 22], Backline: [null, null, 24] },
-      hint: 'The line under your name on the portrait card. The bio’s Performing since is a separate '
-          + 'field, so change both if you name a year here. Left empty, it is not drawn.' },
+      chars: { Lime: [null, null, 22], Grunge: [null, null, 23], Editorial: [null, null, 23], Pop: [null, null, 28], Lattice: [null, null, 23], Paperback: [null, null, 37], Backline: [null, null, 24] },
+      hint: { '*': 'The line under your name on the portrait card. The bio’s Performing since is a separate '
+          + 'field, so change both if you name a year here. Left empty, it is not drawn.',
+        Paperback: 'The handwritten line over your name. The bio’s Performing since is a separate '
+          + 'field, so change both if you name a year here. Left empty, it is not drawn.' } },
     // The artist's name, page-wide and required (NameInput) — special-cased.
     // Its cap is the header's own (the h1, the nav brand, the layout-3 card),
     // which may take one line more than the frame and shrink to 75% of the
@@ -5736,6 +5765,7 @@ export const FIELDS = {
       in: { Retro: [1, 2, 4], Paperback: [2], Midcentury: [2], Headliner: [2], Backline: [2], Lattice: [2], '*': [1, 2] }, chars: 14,
       hint: {
         Retro: 'The link to your music: beside Book Now on a desktop at layouts 2 and 3, and in the top bar of layout 5.',
+        Paperback: 'The black button beside Book now under your name; it leads to your music. Left empty, it is not drawn.',
         '*': 'The link to your music beside Book Now in the top bar, on a desktop. Left empty, it is not drawn.',
       } },
     // The chips are the header's the way Kicker and Location are (JP-037,
@@ -5780,26 +5810,28 @@ export const FIELDS = {
     // Editorial's layout-1 artwork (a reticle, a star) has no ring to turn, so
     // EditPanel offers those two Show / Hide alone (`badgeOptsFor`).
     { k: 'badgeMode', l: 'Corner badge',     type: 'select', d: 'rotating', opts: BADGE_MODES,
-      in: { Retro: [0, 1, 3, 4, 5], Lime: [0, 3], Grunge: [0, 3], Editorial: [0, 3], Pop: [0, 3], Lattice: [0, 3], Paperback: [0, 1, 3], Headliner: [0, 3], Backline: [3], Midcentury: [0, 3] } },
+      in: { Retro: [0, 1, 3, 4, 5], Lime: [0, 3], Grunge: [0, 3], Editorial: [0, 3], Pop: [0, 3], Lattice: [0, 3], Paperback: [0, 1, 2, 3], Headliner: [0, 3], Backline: [3], Midcentury: [0, 3] } },
     // The seal's ring sets it twice round a circle, so its cap is the ring's
     // fit (scripts/limits.mjs's ring test). Left empty, the ring prints the
     // artist's name, clamped to the same fit (sealCap).
     { k: 'badgeText', l: 'Corner badge text',                    // defaults to the artist's name — special-cased
-      in: { Retro: [0, 1, 3, 4, 5], Lime: [3], Grunge: [0, 3], Editorial: [3], Pop: [0, 3], Lattice: [3], Paperback: [0, 1, 3], Headliner: [0, 3], Backline: [3], Midcentury: [0, 3] },
+      in: { Retro: [0, 1, 3, 4, 5], Lime: [3], Grunge: [0, 3], Editorial: [3], Pop: [0, 3], Lattice: [3], Paperback: [0, 1, 2, 3], Headliner: [0, 3], Backline: [3], Midcentury: [0, 3] },
       // Paperback's layout-1 ring is seeded with the frame's words, not the name (JP-213), and is drawn at tablet width alone (the
       // frame's 1440 vinyl is a plain disc and its 390 frame draws none), so the hint says so (`railLabel`'s precedent, JP-098).
       // `stamp: 'fit'`: where the ring's svg states a `data-fit` (that ring), limits.mjs takes the fit test alone, as for a stamp.
       stamp: 'fit',
       hint: { Paperback: 'Layout 1: the words round the vinyl, in capitals, shown at tablet width (the desktop vinyl is a plain disc and the phone draws none). '
-          + 'Layout 2: the words round the seal on the photograph, “Most booked” until you type your own, in capitals, on a desktop only: set twice while they are short enough, else once round. Left empty, the ring is bare.',
+          + 'Layout 2: the words round the seal on the photograph, “Most booked” until you type your own, in capitals, on a desktop only: set twice while they are short enough, else once round. '
+          + 'Layout 3: the words round the pink seal, “New mix • every month” until you type your own, set the same way. Left empty, the ring is bare.',
         Headliner: 'Layout 1 sets this number in the hero’s ring: “26” until you type your own, three characters at most. '
           + 'Layout 4’s badge prints your name until then.',
         Midcentury: 'Layout 1 sets this in the booking card, between its two lines: “2026” until you type your own. '
           + 'Layout 4’s badge prints your name until then.' },
       chars: { Retro: 19, Lime: [null, null, null, 13], Grunge: [14, null, null, 14], Editorial: [null, null, null, 10],
         // Paperback's layout-2 30: the seal's ring on the photograph (desktop alone) holds 30 once round its arc (`fit`, 264.5 > 260.8
-        // at 31); up to 11 it is laid twice, as the frame's `MOST BOOKED`.
-        Pop: [12, null, null, 10], Lattice: [null, null, null, 13], Paperback: [30, 30, null, 10],
+        // at 31); up to 11 it is laid twice, as the frame's `MOST BOOKED`. Layout 3's 28: the pink seal's ring, at every width (381.8 > 372 at 29;
+        // `limits.mjs header --themes=6 --designs=2`, 2026-12-28, which reads the script line over the name, `cardLine`, at 37 on one line at 390).
+        Pop: [12, null, null, 10], Lattice: [null, null, null, 13], Paperback: [30, 30, 28, 10],
         // Headliner layout 1 prints the ringed numeral (the frame's "26" until typed over, JP-212) inside a
         // 96 / 96 / 56 px hole: three characters, the third setting the numeral at 0.72 (three capital Ws are 72 px in the
         // 56 hole at full size at 390; the probe's three-letter sentinel needs the third seat too).

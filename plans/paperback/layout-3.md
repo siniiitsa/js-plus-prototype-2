@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 done 2026-12-28.** It walked every node at three widths, settled the eight calls and wired what the sections share.
-No section is drawn: every one still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 1, the header.
+**Status: session 0 and section 1 (the header) done 2026-12-28.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+The header is drawn; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 2, the bio.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -49,7 +49,7 @@ The page's order at 768 and 390 is `PAGE_ORDERS[2]`'s; the frames draw no video.
 the header. The left column is about 2,030 tall and the calendar 777.2.
 
 **The wave field** is one curve at every width, and it is art we have: `PAPERBACK_WAVES` (layout 1's hero field, layout 2's squiggle) **turned a quarter**
-anticlockwise. It is the same curve at every width, its box is 1.5004 to 1 as `SQUIGGLE_BOX` is, and its first point falls where that path's does (0.3783, 0.858 of the box). The header session overlays the two once before relying on it. Indigo `#3B308F` at **41 %** on the lilac. Its boxes, turned, from the page's top left: 1440 `208:20548` 2057.54 x 3087.16 at (−309.62, 1.72); 768 `208:5356`
+anticlockwise. It is the same curve at every width, **stretched differently at each**: the turned boxes are 1.5004, 1.528 and 1.453 to 1, so it takes its own width and height at each (`PAPER3_WAVES`). Section 1 overlaid it on the frames' wave: at most 0.031 % of the pixels differ at any width. Indigo `#3B308F` at **41 %** on the lilac. Its boxes, turned, from the page's top left: 1440 `208:20548` 2057.54 x 3087.16 at (−309.62, 1.72); 768 `208:5356`
 2411.03 x 3684.07 at (−822.51, 2.01); 390 `208:8052` 1937.73 x 2815.95 at (−775.68, −71.46). The narrow calendars draw it again in boxes of their own: 768
 `208:5786` 1503.75 x 2255.75 at (−320, 2.26) from the wedge's top, 390 `208:7384` 1053.12 x 1579.12 at (−224, 1.88).
 
@@ -210,27 +210,68 @@ The gallery does not move (yellow before and after). With `&column=left` and `&c
 2. **A calendar already on layout 3 in an open draft** now shows as layout 3 under Paperback, where it folded onto layout 1.
 3. **`MCR` on the bio's pass** is stored nowhere: section 2 asks whether it is a field or the town in full.
 
+### Settled in section 1 — the header (2026-12-28)
+
+**Six user calls (2026-12-28).**
+1. **The open menu**: the capsule stays in its seat with `Close` where `Menu` stood; the links stand under it as white pills in an ink outline, on the lilac and its wave; the photo card moves down.
+2. **The pinned bar**: the same capsule, floating 8 px from the top with the page showing round it; its menu drops as a white card in the same keyline.
+3. **A long name** takes a second line at full size and the card grows upward; past two lines it sets smaller, to half size at the least. The header keeps its height, so the wave still meets the bio.
+4. **Past 1440** the photo card keeps its 1396 px, centred, and the wave fills both sides.
+5. **Six tags** wrap to a second row at 390 (the card is 32 px taller than its frame) and stand on one row at 1440 and 768.
+6. **The sample tags are the frame's genres**, House, Soul, Disco, 80s, Funk, Garage, at this layout alone. The bio reads the same tags, so its placeholder's words change with them.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackHero3`, picked in `HeaderRoot` on `s.v2 && s.paperback`; `PaperbackBar3`, the capsule round layout 2's bar row, shared by the hero, the open menu (`PaperbackMenu3`) and the pinned bar (`PinnedPaperback3`, `PIN_AFTER_PB3`);
+`PaperbackSeal3`; the frame's numbers in `PAPER3_HEADER`. The root bleeds. The fit is `paperback3NavFit` over `PB3_NAV` → `vm.pb3Nav`; the seeds are `HERO3_PAPERBACK` through `COPY3`; the photograph is `shot-1`, cropped at 20.9 % from the top (only 1440 crops its height) by a `HEADER_FOCUS` row in `photos.js`, so the crop editor opens on it; an upload keeps the place it was given.
+
+**The wave, for sections 2 to 4**: `<PaperbackPageWave s={s} top={…} />`, `top` being how far down the page the section stands in the frame, in frame px (the bio's is 900 at 1440, 1024 at 768, 843.9 at 390). It fills the section's root, clipped, and is laid out in the page column's units, so past 1440 it runs into the gutters.
+It is indigo at 41 % under one opacity, so two copies can overlap. `up` and `fold` are the open menu's: the wave mirrored above the header, folded 14 px down at 1440 and 768, where its shapes begin with rounded heads. **In the composed row the ground belongs to the row**, not to a column, so sections 2 and 3 cannot each paint it at 1440: section 4 draws it once behind the row. It cannot drop this component in as it is: the row is drawn in `EncoreBuilder.jsx`, the component is not exported,
+and it measures `cqw` in the root it stands in, so section 4 needs it exported and given a full-width box behind the row whose units are the page column's, with `top` 900.
+
+**A 3 px keyline in `cqw` draws at 2**: `u(3)` computes to 2.9998 and a border width is floored. `PAPER3_KEY` is 3.02 for that reason; **every section of this page that rules a 3 px border uses it.**
+
+**Measured.** Root 900 / 1024 / 843.9, the frames'. Every box within about 1 px of the frame at 768 and 390, and the name card 1.2 px short on the 1180 canvas, where a 2.46 px border draws at 2. Pixels more than 40 off the master, with four tags and the badge still: 2.50 % / 2.62 % / 3.48 %, which includes the links and pills we add.
+
+**Caps** (`limits.mjs header --themes=6 --designs=2`): `badgeText` 28 (381.8 > 372 at 29), `cardLine` 37 (390, one line); `title` 80, `tags` 22 × 6, `cta1` 16 and `cta2` 14 stand. `--check` 0 failing, `--seeds` 0 over. The name's `--sweep` twice stopped short at 768 (53, then 29, the second on the old commit) and read 80 in the other four runs.
+
+**Proved.**
+- `inline-probe` PASS at 1440 and 768: 11 slots a width, 0 failing, no dead click, 2 off (`kicker`, `location`, rows that stood). `focus-probe --prime` PASS over the whole page at the three widths, 259 controls each. `photo-aspect` PASS. `reach` agrees with every `in` row at design 2.
+- `photo-probe`: `--blank` and `--drop` PASS. **The plain `--check` ends FAIL, three runs in three**, *the dialog frames null*. The dialog does show the right picture, but its image arrives between 150 and 300 ms after the click here and the probe reads it at 160. A copy of the probe that waits 700 passes at both widths. The probe fails the same way on the old commit's layout-3 header, with another photograph. The committed probe is unchanged.
+- Published at 1920, 1440, 768 and 390: no console error and no sideways scroll. The menu opens, closes on Escape with focus back on its button, and its links land; the pinned bar and its drop-down work at 768 and 390; every Tab stop walked is ringed.
+- With a 69-character name, published at 1440 and 1920: the bar falls back to `Menu`, Enter opens the menu, the wave runs through the seam, and the pinned drop-down stands. An uploaded photograph keeps the crop set in the editor.
+- The two-server digest against `7e001e9`, 1,470 renders a side, canvas and live: only the header at `arch=2&theme=6` moves, and the bio's there by the tag words (call 6). The ten-template run came before the open menu's fold; Paperback alone was run again after it (147 a side, canvas and live), with the same result. One old-side live run in that repeat came back with 0.1 px text widths in 87 files, against its own first run, and was clean when repeated. With the pinned bar shown, shut and open (`&live=1&stuck=1` and `=open`), the ten templates again differ in those two sections alone, and layout 2's open menu is byte-identical at 768 and 390. `npm run build` passes.
+
+### For the user (section 1)
+
+1. **390 has `Book now`** and **768 has `Menu` instead of its frame's three links** (call 5 of session 0), so neither bar is quite its frame.
+2. **The fifth and sixth tags start the four colours again**: the frame draws four tags.
+3. **On a window wider than about 2056 px the wave stops** and plain lilac shows at the two edges: the frame's wave is that wide.
+4. **With its words emptied, the seal stays** as a pink disc with the note. *Corner badge* → Hidden removes it.
+5. **The panel still labels the handwritten line *Line under your name***, the label every template shares, though here it stands over the name; its hint says so.
+6. **Layout 2's 3 px outlines draw at 2 px**, by the rounding above. Not touched: it is another page's look.
+7. **If the window is resized and jumps to the top in the same instant, the pinned bar can stay over the header's own** until the next scroll. It was there before and is recorded in `notes/nav.md`.
+8. **`photo-probe --check` ends FAIL on this header, and did before**: it looks at the crop dialog too soon. Waiting longer in the script would fix it; that is yours to call, as the script serves every template.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three are above.* Known section choices, each to be asked with its session: the open menu's look (1); `MCR` (2); what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
+*Session 0's three and section 1's eight are above.* Known section choices, each to be asked with its session: `MCR` (2); what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
 page knows the date (8).
 
-## The prompt for section 1
+## The prompt for section 2
 
 ```
-Paperback layout 3, section 1: the header.
+Paperback layout 3, section 2: the bio.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 is there; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 is committed; section 1, the header, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (session 0, section 1 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, plans/sticky-nav.md, plans/header-nav.md, plans/header-fit.md, notes/templates.md (Paperback; Paperback · layout 2) and notes/nav.md.
+Read CLAUDE.md, the plan (all of it, Settled in section 1 above all), plans/paperback/layout-2.md (section 2 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/bio.md.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: desktop 208:20549, tablet 208:5357, mobile 208:8053; the wave field 208:20548, 208:5356, 208:8052.
+Figma file ORILFywSzuadscu6RzskCW, read-only: desktop head 208:20611 / 208:20614, cards 208:20619 to 208:20679, Genres 208:20680 (all in the row 208:20606); tablet head 208:5409, cards 208:5416; mobile 208:8095, 208:8102.
 
-1. Read the header's nodes at three widths. Overlay PAPERBACK_WAVES, turned a quarter, on the frame's wave before relying on it.
-2. Ask me the section's open choices with measured numbers, and wait: the open menu and the pinned bar (no frame draws them), how the six tags sit on the name card, a long name, the card past 1440.
-3. Draw PaperbackHero3 and its bar on s.v2 && s.paperback by the plan's per-session procedure: the wave behind the photo card, placed from the page's top left so the bio, media and calendar can continue it; the capsule with one link a section where they fit; Book now and Menu at 768 and 390; the seal; the name card. Photo: shot-1.
-4. Fields, COPY3, caps, ledgers and the probes at layout 3; the published tab at 1920, 1440, 768 and 390; the two-server digest: only the header at arch=2, theme 6 may move.
-5. Write Settled in section 1 and For the user in the plan, and the header's notes.
+1. Read the bio's nodes at three widths.
+2. Ask me the section's open choices with measured numbers, and wait: MCR on the pass (a field, or the town in full), a long name and long tags on the turned cards, a long bio text if the frame has no seat for it, and how the bio looks when it stands alone at 1440 with no calendar beside it.
+3. Draw PaperbackBio3 on s.v2 && s.paperback by the plan's per-session procedure: the head, the three stacked cards with the round photograph, the vinyl seal, the Genres card. The stage is the column in the composed row and the page when alone. The wave: PaperbackPageWave with top 1024 / 843.9 at 768 and 390; at 1440 the row's ground is section 4's, so say what shows until then. 3 px borders use PAPER3_KEY. Photo: shot-1.
+4. Fields, COPY3, caps, ledgers and the probes at layout 3; the published tab at 1920, 1440, 768 and 390; the two-server digest: only the bio at arch=2, theme 6 may move.
+5. Write Settled in section 2 and For the user in the plan, and the bio's notes.
 
-Then stop and print the prompt for section 2, the bio. Do not refresh the root index.html.
+Then stop and print the prompt for section 3, the media. Do not refresh the root index.html.
 ```
