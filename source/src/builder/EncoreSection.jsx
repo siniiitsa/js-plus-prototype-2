@@ -31,6 +31,7 @@
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
 import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset } from './paperbackArt.jsx'
+import { LatticeDotGrid, LatticeGlyph, LatticeStar, LatticeStars } from './latticeArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
 import { BacklineTear, BacklineGrain, BacklineTape, BacklineStamp, BacklineBarcode, BacklinePin, BacklineStrike, BacklineRings, BacklineRadiusStamp, BacklinePriceBars, BacklineScoreRings, BacklineNameStamp, BacklineSeam, BacklineGlyph, BacklineStars, BacklinePencilRing, backlineNotch } from './backlineArt.jsx'
@@ -1144,7 +1145,9 @@ function MenuPanel({ s, menu }) {
   const hl2 = s.headliner && s.v1 ? s.hl2Nav : null
   // …and Backline's layout 2 (its section 1), likewise, on the khaki band's own grain (user call, 2026-12-22: no frame draws this menu).
   const bl2 = s.backline && s.v1 ? s.bl2Nav : null
-  const right = bl || hl || lt || pb || mc || pb2 || mc2 || hl2 || bl2
+  // …and Lattice's layout 2 (its section 1), likewise, on the header's teal (user call, 2026-12-23: no frame draws this menu).
+  const lt2 = s.lattice && s.v1 ? s.lt2Nav : null
+  const right = bl || hl || lt || pb || mc || pb2 || mc2 || hl2 || bl2 || lt2
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
   const gutter = (P) => `calc(${s.surplus} + ${(P.gut * (s.narrow ? 1 : 0.82)).toFixed(2)}px)`
   return (
@@ -1188,6 +1191,10 @@ function MenuPanel({ s, menu }) {
           : bl2 ? <RightMenuRow s={s} menu={menu} P={BL2_HERO[dev]} top={BL2_HERO[dev].top} pillGap={bl2.pillGap}
                                 closer={(u) => <BacklineMenuBox s={s} menu={menu} u={u} P={BL2_HERO[dev].pill} closes />}
                                 pill={(u) => <BacklinePill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={BL2_HERO[dev].pill} />} />
+          // Lattice's layout 2: the `Close` box where the `Menu` box stands.
+          : lt2 ? <RightMenuRow s={s} menu={menu} P={LT2_HERO[dev]} top={LT2_HERO[dev].gut} pillGap={lt2.pillGap}
+                                closer={(u) => <LatticeMenuBox s={s} menu={menu} u={u} P={LT2_HERO[dev].pill} closes />}
+                                pill={(u) => <LatticePill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={LT2_HERO[dev].pill} />} />
           : (
           <div style={row('16px', { justifyContent: 'space-between', width: '100%' })}>
             <span {...menuCloser(menu)} style={{ display: 'flex', cursor: 'pointer' }}>
@@ -1204,7 +1211,7 @@ function MenuPanel({ s, menu }) {
       <MenuLinks s={s} ink={ink} onClick={menu.toggle} style={
         pb ? { padding: `0 ${gutter(PAPER_HERO[dev])}` } : pb2 ? { padding: `0 ${gutter(PAPER2_HEADER[dev])}` } : bl ? { paddingLeft: gutter(BACKLINE_HERO[dev]) }
           : mc ? { paddingLeft: gutter(MIDCENTURY_HERO[dev]) } : mc2 ? { paddingLeft: gutter(MC2_HERO[dev]) } : hl2 ? { paddingLeft: gutter(HL2_HERO[dev]) }
-          : bl2 ? { paddingLeft: gutter(BL2_HERO[dev]) }
+          : bl2 ? { paddingLeft: gutter(BL2_HERO[dev]) } : lt2 ? { paddingLeft: gutter(LT2_HERO[dev]) }
           : hl ? { paddingLeft: gutter(HEADLINER_HERO[dev]) } : lt ? { paddingLeft: gutter(LATTICE_BAR[dev]) } : undefined
       } />
     </div>
@@ -1262,6 +1269,16 @@ function MenuLinks({ s, ink, onClick, label = 'Section links', style }) {
       </nav>
     )
   }
+  if (s.lattice && s.v1) {
+    // Layout 2's menu (its section 1, user call 2026-12-23: no frame draws it): the bar's own mono capitals, near-black on the teal.
+    return (
+      <nav aria-label={label} onClick={onClick} style={col('18px', { alignItems: 'flex-start', ...style })}>
+        {s.navLinks.map((l) => (
+          <a key={l.label} href={navHref(s, l.to)} style={lt2Mono(s, s.labelLg, { color: ink, cursor: 'pointer', textDecoration: 'none' })}>{l.label}</a>
+        ))}
+      </nav>
+    )
+  }
   return (
     <nav aria-label={label} onClick={onClick} style={col('18px', { alignItems: 'flex-start', ...style })}>
       {s.navLinks.map((l) => (
@@ -1287,8 +1304,8 @@ function HeaderRoot({ s }) {
   // A bar that draws its links has no button, so no panel either: a menu opened at a narrower width stays shut here.
   const menu = { open: s.live && open && !barIsInline(s), toggle: s.live ? () => setOpen((o) => !o) : undefined, close: s.live ? close : undefined, triggerRef }
   // Paperback's layout 2 is its own tree (section 1), picked here and not at `HeaderV1`'s head, which `PinnedCentred` renders for its pieces.
-  // Midcentury's layout 2 likewise (its section 1), Headliner's (its section 1) and Backline's (its section 1).
-  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : s.headliner ? HeadlinerHero2 : s.backline ? BacklineHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
+  // Midcentury's layout 2 likewise (its section 1), Headliner's (its section 1), Backline's (its section 1) and Lattice's (its section 1).
+  const Hero = s.v0 ? HeaderV0 : s.v1 ? (s.paperback ? PaperbackHero2 : s.midcentury ? MidcenturyHero2 : s.headliner ? HeadlinerHero2 : s.backline ? BacklineHero2 : s.lattice ? LatticeHero2 : HeaderV1) : s.v2 ? HeaderV2 : s.v3 ? HeaderV3 : null
   // What the page-level bar watches (`PinnedNav`, EncoreBuilder): a box from the hero's top to the foot of the bar in it, so
   // the pinned bar appears once that bar has left the screen. It stands under the open panel, which is in flow, and out of the
   // root's padding, which every header but a full-bleed layout 1 stands in. It takes no room.
@@ -1296,7 +1313,7 @@ function HeaderRoot({ s }) {
     <div aria-hidden style={{ position: 'relative', height: 0 }}>
       <div data-pin-sentinel="" style={{
         position: 'absolute', left: 0, width: 1, pointerEvents: 'none',
-        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline)) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
+        top: (s.v0 && s.designed) || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline || s.lt2Nav)) ? 0 : `calc(-1 * ${s.padY})`, height: pinAfter(s),
       }} />
     </div>
   )
@@ -1317,7 +1334,7 @@ function HeaderRoot({ s }) {
   )
 }
 
-const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.mc2Nav?.inline || s.hl2Nav?.inline || s.bl2Nav?.inline)
+const barIsInline = (s) => !!(s.navBar?.inline || s.blNav?.inline || s.hlNav?.inline || s.ltNav?.inline || s.pbNav?.inline || s.mcNav?.inline || s.pb2Nav?.inline || s.mc2Nav?.inline || s.hl2Nav?.inline || s.bl2Nav?.inline || s.lt2Nav?.inline)
 
 // Where the hero bar's foot is, from the header's top, by design then desktop / tablet / mobile: the lowest of the nine
 // templates' (measured, plans/sticky-nav.md phase 4) and a little over, so a shorter bar is only left that much later.
@@ -1328,7 +1345,9 @@ const PIN_AFTER_MC2 = [76, 80, 62]
 const PIN_AFTER_HL2 = [74, 78, 62]
 // …and Backline's layout-2 bar (90 / 77.4 / 57.6 in its frames, the first x 0.82).
 const PIN_AFTER_BL2 = [74, 78, 58]
-const pinAfter = (s) => (s.midcentury && s.v1 ? PIN_AFTER_MC2 : s.headliner && s.v1 ? PIN_AFTER_HL2 : s.backline && s.v1 ? PIN_AFTER_BL2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
+// …and Lattice's layout-2 bar (90 / 77.4 / 57.9 in its frames, the first x 0.82).
+const PIN_AFTER_LT2 = [74, 78, 58]
+const pinAfter = (s) => (s.midcentury && s.v1 ? PIN_AFTER_MC2 : s.headliner && s.v1 ? PIN_AFTER_HL2 : s.backline && s.v1 ? PIN_AFTER_BL2 : s.lt2Nav ? PIN_AFTER_LT2 : PIN_AFTER[[s.v0, s.v1, s.v2, s.v3, s.v4, s.v5].findIndex(Boolean)])?.[s.mob ? 2 : s.narrow ? 1 : 0] ?? 80
 
 function NavLinks({ s, color, pills = false, menu, label }) {
   // Below desktop the link row becomes the burger: on a tablet nine links wrapped
@@ -4840,6 +4859,205 @@ function BacklineHero2({ s, menu }) {
           }}>{copy}{shots}</div>
         </div>
       </div>
+    </div>
+  )
+}
+
+// Lattice · layout 2 (plans/lattice/layout-2.md, section 1; 208:4348 · 208:9436 · 208:13370, 900 / 1024 / 860 tall): an own tree, hookless, chosen in
+// `HeaderRoot` beside Headliner's. A flat teal band (Scheme 4): the bar, then the copy (the availability line, the name in the wide Archivo, a line,
+// the pale solid button) beside the photograph at 1440 and over it narrow, the photograph in a near-black frame turned 2 degrees; at 1440 a thin
+// crosshair (`vm.lt2Cross`); and at the foot a near-black strip with two numbered cells, as wide as the window.
+// The root bleeds for that strip and the stage is a child inset by `s.surplus`, `u(v)` a frame px in its cqw, the frame's own numbers at all three
+// widths. The heights are minimums (`rowH` at 1440, `copyH`, `photoH` and the strip's `h` narrow), so longer copy grows the hero; no `heroH`.
+const LT2_HERO = {
+  desktop: {
+    fw: 1440, gut: 44, bar: 46, gap: 16, link: 15, pinY: 12,
+    pill: { h: 46, pad: 22, size: 13, gap: 10, arrow: 8.48 }, cta: { h: 46, pad: 22, y: 6, size: 13, gap: 10, arrow: 8.48 },
+    cols: 'minmax(0, 778.69fr) minmax(0, 549.31fr)', colGap: 24, rowH: 649,
+    copy: { gap: 16, line: 17, lineLh: 1.2, name: 132, nameLh: 0.961, sub: 18, subLh: 1.5, subW: 468 },
+    photo: [521, 629, 8], cross: [633.59, 144.49, 110, 37],
+    strip: { h: 101, top: 26, foot: 26, gap: 40, num: 30, numLh: 0.906, side: 18, title: 20, titleLh: 1, body: 14, bodyLh: 1.5, in: 8 },
+  },
+  tablet: {
+    fw: 768, gut: 37.8, bar: 39.59, gap: 13.8, link: 13, pinY: 11,
+    // the Menu box, which the frame does not draw here, takes Book now's measures
+    pill: { h: 39.59, pad: 18.9, size: 11, gap: 8.6, arrow: 8.3 }, cta: { h: 39.59, pad: 18.9, y: 6, size: 11, gap: 8.6, arrow: 9.9 },
+    rowGap: 34.4, copyH: 327.77,
+    copy: { gap: 13.8, line: 15, lineLh: 1.168, name: 95, nameLh: 0.962, sub: 15, subLh: 1.55, subW: 403 },
+    photo: [668, 407, 6], photoH: 424.06,
+    strip: { h: 108.8, top: 22.4, foot: 22.4, gap: 34.4, num: 26, numLh: 0.9, side: 15.5, title: 20, titleLh: 1, body: 12, bodyLh: 1.5, in: 8 },
+  },
+  mobile: {
+    fw: 390, gut: 30.18, bar: 27.76, gap: 10.98, link: 12, pinY: 10,
+    // Book now at 390, where the frame draws none: the `Menu` box's measures, so the bar keeps the frame's height
+    pill: { h: 27.76, pad: 9.8, size: 12, gap: 6.86, arrow: 7.8 }, cta: { h: 37.24, pad: 15.09, y: 6, size: 11, gap: 6.86, arrow: 4.1 },
+    rowGap: 27.44, copyH: 242.06,
+    copy: { gap: 10.98, line: 12, lineLh: 1.176, name: 55, nameLh: 0.958, sub: 13, subLh: 1.47, subW: 330.26 },
+    photo: [310.66, 301.06, 5], photoH: 314.58,
+    strip: { h: 176.86, top: 17.84, foot: 17.84, gap: 27.44, num: 21, numLh: 0.89, over: 12.35, title: 17, titleLh: 0.98, body: 12, bodyLh: 1.409, in: 7.84 },
+  },
+}
+const LT2_TRACK = '-0.042em'    // the display face at every size but the wordmark's 390 (-3.8 %), where the difference is a quarter of a px a letter
+// A label: Azeret Mono capitals at the frames' 5 % tracking, where layout 1's is 4 (`latticeMono`).
+const lt2Mono = (s, size, extra) => latticeMono(s, size, { lineHeight: 'normal', letterSpacing: '0.05em', ...extra })
+
+// The frames' button (208:4369 · 208:4380): a solid pale box, the label and the `→` its face lacks (`LatticeGlyph`). `P` is the width's box
+// (`LT2_HERO[dev].pill` or `.cta`); its `arrow` narrow is what brings the button to the frame's width, not a node's size (at 390 the sign runs past it), and `y` is the air of a
+// label that wraps. A link only live: to the section `to`, or to the outside address `ext`. `ring` gives it the
+// page's own keyboard ring (`.hv-focus`) in place of the browser's.
+function LatticePill2({ s, label, to, ext, u, P, ring, style }) {
+  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
+  const Tag = link ? 'a' : 'span'
+  return (
+    <Tag {...link} className={ring && link ? 'hv-focus' : undefined} style={{
+      ...row(u(P.gap), { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `${u(P.y ?? 0)} ${u(P.pad)}`,
+      background: s.onScheme[2].box1, color: s.onScheme[2].tx, cursor: 'pointer', textDecoration: 'none', ...lt2Mono(s, u(P.size), { whiteSpace: 'nowrap' }), ...style,
+    }}>
+      {!!label && <span style={{ minWidth: 0 }}>{label}</span>}
+      <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(P.arrow) }}><LatticeGlyph name="arrow" /></span>
+    </Tag>
+  )
+}
+
+// The menu button's word, which `lattice2NavFit` measures as data.js's `LT2_MENU`: change one, change both.
+const LT2_MENU = 'Menu'
+// The menu button (208:13377, the 390 frame's): `Menu` in a 1 px outline on the right, after Book now (ahead of the pill in the markup, so Tab
+// reaches it first, and `order: 1` draws it after). While its list is open the pinned bar's, and the open panel's closer (`closes`, `MenuPanel`),
+// say `Close` in the same seat, so Book now does not move.
+function LatticeMenuBox({ s, menu, u, P, closes = false }) {
+  const shut = closes || pinnedOpen(menu)
+  return (
+    <span {...(closes ? menuCloser(menu) : menuOpener(menu))} style={{
+      ...row('0px', { justifyContent: 'center' }), order: 1, flex: 'none', boxSizing: 'border-box', minHeight: u(P.h),
+      // `Close` is one 0.7em cell wider than `Menu`: half of it comes off each side, so the box keeps its width
+      padding: shut ? `0 calc(${u(P.pad)} - 0.35em)` : `0 ${u(P.pad)}`, border: `1px solid ${s.tx}`, color: s.tx, cursor: 'pointer',
+      ...lt2Mono(s, u(P.size), { whiteSpace: 'nowrap' }),
+    }}>{shut ? 'Close' : LT2_MENU}</span>
+  )
+}
+
+// The bar's row (208:4355 · 208:9440 · 208:13374), apart from the hero so the pinned bar stands the same one: the name alone as the wordmark, the links
+// between it and Book now while they fit, else the `Menu` box. `vm.lt2Nav` is the whole fit (`lattice2NavFit`). The name's box clips, with room
+// above and below for accents.
+function LatticeBar2({ s, menu, u, P }) {
+  const nav = s.lt2Nav
+  return (
+    <div style={{ minHeight: u(P.bar), ...row('0px', { justifyContent: 'space-between' }), visibility: menu?.open && !menu.pinned ? 'hidden' : undefined }}>
+      <span style={{
+        flex: '0 1 auto', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', margin: `${u(-6)} 0`, padding: `${u(6)} 0`,
+        fontFamily: s.display, fontWeight: 500, fontSize: u(nav.mark.size), lineHeight: 1, letterSpacing: LT2_TRACK, textTransform: 'uppercase', color: s.tx,
+      }}>{nav.mark.cut ? nav.mark.text : s.brand}</span>
+      {nav.links && (
+        <nav aria-label={menu?.pinned ? PIN_NAV : undefined} style={row(u(nav.gap), { flex: '1 0 auto', padding: `0 ${u(nav.clear)}`, justifyContent: 'center' })}>
+          {s.barLinks.map((l) => (
+            <a key={l.label} href={navHref(s, l.to)} style={lt2Mono(s, u(P.link), {
+              flex: 'none', color: s.tx, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap',
+            })}>{l.label}</a>
+          ))}
+        </nav>
+      )}
+      <div style={row(u(nav.pillGap), { flex: 'none' })}>
+        {!nav.inline && <LatticeMenuBox s={s} menu={menu} u={u} P={P.pill} />}
+        <LatticePill2 s={s} label={s.cta1} to={s.bookTo} u={u} P={P.pill} />
+      </div>
+    </div>
+  )
+}
+
+function LatticeHero2({ s, menu }) {
+  const dev = hl2Dev(s)
+  const P = LT2_HERO[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = s.tx
+  const pale = s.onScheme[2].bg
+  const desk = dev === 'desktop'
+  const C = P.copy
+  const K = P.strip
+  const [pw, ph, rim] = P.photo
+  const wide = { margin: 0, fontFamily: s.display, fontWeight: 500, letterSpacing: LT2_TRACK, textTransform: 'uppercase' }
+  // two words stand one to a line at every width, as the frames type them; any other name wraps (`vm.lt2Split`, user call, 2026-12-23)
+  const name = (s.heroTitle || '').trim()
+  const parts = s.lt2Split ? name.split(/\s+/) : [name]
+  const copy = (
+    <div style={{ ...col(u(C.gap), { alignItems: 'flex-start', justifyContent: 'center' }), position: 'relative', minWidth: 0, minHeight: P.copyH ? u(P.copyH) : undefined }}>
+      {/* the availability line: the two fields in spans of their own, the disc and the dash the markup's; an emptied half drops with the dash */}
+      {(!!s.availability || !!s.location) && (
+        <div style={lt2Mono(s, u(C.line), { maxWidth: '100%', lineHeight: C.lineLh, color: s.stroke2, overflowWrap: 'anywhere' })}>
+          <span aria-hidden style={{ display: 'inline-block', width: '1.38em', letterSpacing: 0 }}><LatticeGlyph name="dot" style={{ marginLeft: '0.05em', verticalAlign: '0.118em' }} /></span>
+          {!!s.availability && <span>{s.availability}</span>}
+          {!!s.availability && !!s.location && ' — '}
+          {!!s.location && <span>{s.location}</span>}
+        </div>
+      )}
+      <h1 style={{
+        ...wide, maxWidth: '100%', fontSize: u(C.name * Math.max(s.titleK, s.titleFloor)), lineHeight: C.nameLh, color: ink,
+        overflowWrap: s.titleK < 1 ? 'break-word' : undefined,
+      }}>{parts.length === 2 ? parts.map((w, i) => <span key={i} style={{ display: 'block' }}>{w}</span>) : name}</h1>
+      {!!s.subtitle && (
+        <p style={{
+          margin: 0, maxWidth: `min(100%, ${u(C.subW)})`, fontFamily: s.body, fontWeight: 400, fontSize: u(C.sub), lineHeight: C.subLh, color: ink,
+          overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+        }}>{s.subtitle}</p>
+      )}
+      {!!s.heroCta && (
+        <LatticePill2 s={s} label={s.heroCta} to={s.bookTo} u={u} P={P.cta} style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+      )}
+    </div>
+  )
+  // the photograph (208:4385): the frame is padding on the ink, since Chrome floors a cqw border, and it turns with the picture
+  const photo = (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0, minHeight: P.photoH ? u(P.photoH) : undefined }}>
+      <div style={{ flex: 'none', boxSizing: 'border-box', width: u(pw), height: u(ph), padding: u(rim), background: ink, transform: 'rotate(-2deg)' }}>
+        <div style={{ width: '100%', height: '100%', overflow: 'hidden', background: s.stroke2 }}>
+          {/* the seed's own crop (`headerSeedFocus`, photos.js, so the crop editor opens on it); an upload keeps its own place (`Photo`) */}
+          <Photo s={s} initialsSize={64} ink={pale} style={s.image ? { objectPosition: s.imagePos } : { background: 'transparent' }} />
+        </div>
+      </div>
+    </div>
+  )
+  // a cell with neither a title nor a line is not drawn, and the strip counts what it draws
+  const cells = [[s.faceTitle, s.faceBody], [s.location, s.placeBody]].filter(([t, b]) => !!t || !!b)
+  return (
+    <div style={{ position: 'relative', color: ink, background: s.bg }}>
+      <div style={{ position: 'relative', margin: `0 ${s.surplus}`, containerType: 'inline-size' }}>
+        {/* the crosshair (208:4350): two hairlines, a T on its side */}
+        {s.lt2Cross && P.cross && (
+          <div aria-hidden style={{
+            position: 'absolute', left: u(P.cross[0]), top: u(P.cross[1]), width: u(P.cross[2]), height: u(P.cross[3]), boxSizing: 'border-box',
+            borderRight: `1px solid ${ink}`, opacity: 0.7, pointerEvents: 'none',
+          }}>
+            <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: ink }} />
+          </div>
+        )}
+        <div style={{ ...col(u(P.gap), { alignItems: 'stretch' }), position: 'relative', padding: u(P.gut) }}>
+          <LatticeBar2 s={s} menu={menu} u={u} P={P} />
+          {desk ? (
+            <div style={{ display: 'grid', gridTemplateColumns: P.cols, columnGap: u(P.colGap), alignItems: 'center', minHeight: u(P.rowH) }}>{copy}{photo}</div>
+          ) : <div style={col(u(P.rowGap), { alignItems: 'stretch' })}>{copy}{photo}</div>}
+        </div>
+      </div>
+      {/* the foot strip (208:4387 · 208:9468 · 208:13394) */}
+      {cells.length > 0 && (
+        <div style={{ background: ink, color: pale, padding: `0 ${s.surplus}` }}>
+          <div style={{ containerType: 'inline-size' }}>
+            <div style={{
+              display: 'grid', boxSizing: 'border-box', minHeight: u(K.h), alignContent: 'start', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: u(K.gap), padding: `${u(K.top)} ${u(P.gut)} ${u(K.foot)}`,
+            }}>
+              {cells.map(([t, b], i) => (
+                <div key={i} style={{ ...(K.over ? col(u(K.over), { alignItems: 'stretch' }) : { display: 'flex', alignItems: 'flex-start', gap: u(K.side) }), minWidth: 0 }}>
+                  <div aria-hidden style={{ ...wide, flex: 'none', fontSize: u(K.num), lineHeight: K.numLh }}>{`0${i + 1}`}</div>
+                  <div style={{ ...col(u(K.in), { alignItems: 'stretch' }), flex: K.over ? 'none' : '1 1 0', minWidth: 0 }}>
+                    {!!t && <h3 style={{ ...wide, fontSize: u(K.title), lineHeight: K.titleLh, overflowWrap: 'anywhere' }}>{t}</h3>}
+                    {!!b && (
+                      <p style={{ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(K.body), lineHeight: K.bodyLh, overflowWrap: 'anywhere', whiteSpace: 'pre-line' }}>{b}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -8520,7 +8738,112 @@ function BacklineBio2({ s }) {
   )
 }
 
+// Lattice · layout 2 · the bio (plans/lattice/layout-2.md, section 2; 208:4403 · 208:9483 · 208:13409, 856 / 1229 / 918 tall): an own tree at the head of
+// `Bio`, no hook. The pale band (Scheme 2) with straight seams: a mono label and the head, three rows on 3 px rules, and a photograph whose left edge
+// slants in by 12 % of its width toward the foot, at every width. At 1440 the copy stands beside it, the rows at the foot, under a thin crosshair right of
+// the label (`vm.lt2Cross`); narrow the photograph is on top and there is no crosshair.
+//
+// The rows are `kinds` (`vm.bioKinds`), each a numeral, a title and a line; the numeral is its place. With fewer than three, the 1440 rows stay at the
+// foot (user call, 2026-12-23). The label and the numerals are the darker orange `#C4542C` (Scheme 5's box 3), not the scheme's `#ED6D40`; the lines are
+// `#161616` (Scheme 3's box 3). The rules are 3 px unscaled (a cqw border is floored).
+// Heights are minimums: the photograph's at 1440 grows with longer copy. `clip-path` cuts the photograph and its dark ground together, so a removed photo
+// keeps the shape. Layout 1's stage: `vm.pad` carries the surplus (LT2_STAGES), `u(v)` a frame px in the root's cqw, the frame's numbers at all three widths.
+// Fields it reads: `image`, `eyebrow` (`vm.secEyebrow`, no number), `heading`, `kinds`. No prose, chips, pill, badge or identity line.
+const LT2_BIO = {
+  desktop: {
+    fw: 1440, pad: [96, 49], cols: 'minmax(0, 759.81fr) minmax(0, 538.19fr)', gap: 44, photoH: 664, measure: 759.81, cross: [432, 87.4, 110, 37],
+    eb: 15, ebLh: 1.2, headGap: 8, h2: 67, h2Lh: 0.963, copyGap: 8,
+    row: { gap: 8, pad: 16, in: 24, numW: 60.44, num: 40, numLh: 0.907, wordGap: 8, title: 20, titleLh: 1, sub: 15, subLh: 1.5 },
+  },
+  tablet: {
+    fw: 768, pad: [77, 26], gap: 37.8, photoH: 700.38, measure: 716,
+    eb: 13, ebLh: 1.191, headGap: 8, h2: 58, h2Lh: 0.957, copyGap: 8,
+    row: { gap: 8, pad: 13.8, in: 20.6, numW: 52.05, num: 35, numLh: 0.892, wordGap: 8, title: 20, titleLh: 1, sub: 13, subLh: 1.488 },
+  },
+  mobile: {
+    fw: 390, pad: [58, 24], gap: 30.8, photoH: 469.63, measure: 342,
+    eb: 10, ebLh: 1.26, headGap: 8, h2: 47, h2Lh: 0.96, copyGap: 8,
+    row: { gap: 8, pad: 11.2, in: 16.8, numW: 42.3, num: 28, numLh: 0.906, wordGap: 8, title: 20, titleLh: 1, sub: 11, subLh: 1.568 },
+  },
+}
+
+function LatticeBio2({ s }) {
+  const dev = hl2Dev(s)
+  const P = LT2_BIO[dev]
+  const R = P.row
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const desk = dev === 'desktop'
+  const ems = s.titleWordEms
+  const e = s.secEyebrow
+  const kinds = s.bioKinds ?? []
+  const orange = s.onScheme[5].box3   // #C4542C
+  const body = s.onScheme[3].box3     // #161616
+  const wide = { margin: 0, fontFamily: s.display, fontWeight: 500, letterSpacing: LT2_TRACK, textTransform: 'uppercase' }
+  const photo = (
+    <div style={{
+      position: 'relative', minWidth: 0, overflow: 'hidden', background: s.stroke2, clipPath: 'polygon(0 0, 100% 0, 100% 100%, 12% 100%)',
+      ...(desk ? { minHeight: u(P.photoH) } : { height: u(P.photoH) }),
+    }}>
+      {/* absolute, so the picture's own size never sizes the row */}
+      <div style={{ position: 'absolute', inset: 0 }}>
+        <Photo s={s} initialsSize={96} ink={s.bg} style={s.image ? { objectPosition: s.imagePos } : { background: 'transparent' }} />
+      </div>
+    </div>
+  )
+  const copy = (
+    <div style={{ ...col(u(P.copyGap), { alignItems: 'stretch' }), minWidth: 0 }}>
+      {(!!e || !!s.title) && (
+        <div style={col(u(P.headGap), { alignItems: 'stretch' })}>
+          {!!e && <div style={lt2Mono(s, u(P.eb), { lineHeight: P.ebLh, color: orange, overflowWrap: 'anywhere' })}>{e.text}</div>}
+          {!!s.title && (
+            <h2 style={{
+              ...wide, color: s.tx, overflowWrap: 'anywhere', lineHeight: P.h2Lh, fontSize: ems ? `min(${u(P.h2)}, calc(${u(P.measure)} / ${ems}))` : u(P.h2),
+            }}>{s.title}</h2>
+          )}
+        </div>
+      )}
+      {kinds.length > 0 && (
+        <div style={{ ...col(u(R.gap), { alignItems: 'stretch' }), marginTop: 'auto' }}>
+          {kinds.map((k, i) => (
+            <div key={i} style={{ ...row(u(R.in)), padding: `${u(R.pad)} 0`, borderTop: `3px solid ${s.tx}` }}>
+              <div aria-hidden style={{ ...wide, flex: 'none', width: u(R.numW), fontSize: u(R.num), lineHeight: R.numLh, color: orange }}>{`0${i + 1}`}</div>
+              <div style={{ ...col(u(R.wordGap), { alignItems: 'stretch' }), flex: '1 1 0', minWidth: 0 }}>
+                {!!k.title && <h3 style={{ ...wide, color: s.tx, fontSize: u(R.title), lineHeight: R.titleLh, overflowWrap: 'anywhere' }}>{k.title}</h3>}
+                {!!k.sub && (
+                  <p style={{
+                    margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(R.sub), lineHeight: R.subLh, color: body, overflowWrap: 'anywhere', whiteSpace: 'pre-line',
+                  }}>{k.sub}</p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: s.tx }}>
+      {/* the crosshair (208:4405), the header's: two hairlines, a T on its side */}
+      {P.cross && (
+        <div aria-hidden style={{
+          position: 'absolute', left: u(P.cross[0]), top: u(P.cross[1]), width: u(P.cross[2]), height: u(P.cross[3]), boxSizing: 'border-box',
+          borderRight: `1px solid ${s.tx}`, opacity: 0.7, pointerEvents: 'none', visibility: s.lt2Cross ? undefined : 'hidden',
+        }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: s.tx }} />
+        </div>
+      )}
+      <div style={{
+        boxSizing: 'border-box', padding: P.pad.map(u).join(' '),
+        ...(desk ? { display: 'grid', gridTemplateColumns: P.cols, columnGap: u(P.gap) } : col(u(P.gap), { alignItems: 'stretch' })),
+      }}>
+        {desk ? <>{copy}{photo}</> : <>{photo}{copy}</>}
+      </div>
+    </div>
+  )
+}
+
 function Bio({ s }) {
+  if (s.v1 && s.lattice) return <LatticeBio2 s={s} />
   if (s.v1 && s.backline) return <BacklineBio2 s={s} />
   if (s.v1 && s.headliner) return <HeadlinerBio2 s={s} />
   if (s.v1 && s.midcentury) return <MidcenturyBio2 s={s} />
@@ -12743,6 +13066,245 @@ function BacklineMedia2({ s, m }) {
   )
 }
 
+// Lattice · layout 2 (plans/lattice/layout-2.md, section 3; 208:4442, 804 tall; 208:9520 / 9526 / 9566, 1673 together; 208:13446 / 13452 / 13491, 1412): the
+// numbered label and the heading over a fan of three rounded photographs, the outer two at 7 degrees, a pale player card, and the five ruled rows. An own tree
+// after the section's hooks, on `Media`'s seam (HeadlinerMedia2's arrangement). At 1440 the section is one grey ground in two columns; narrow, the head and the fan stand on
+// the frames' #161616 (user call, 2026-12-23: throughout, where the 768 head's strip is a shade off the fan's) and the list on a pale ground of its own.
+// The nested colours are the same three grounds' at every width while the seat turns (9 at 1440, 8 narrow), so they are read off their schemes, never off `s.tx`.
+// The label's number is the page's (`vm.secEyebrow`), and the list's label prints the same one (the frame types 007 there); with the first label emptied the
+// section takes no number, so the second prints none. A visitor's playing track shows two bars in the play squares. The canvas clock is the frame's (`vm.nowPlaying`);
+// live it is the audio's. The 390 card has no barcode, as its frame.
+//
+// Every height is a minimum. The stage: `vm.pad` carries the surplus (LT2_STAGES) and the root bleeds back through it, so the narrow grounds reach a wider window's edges.
+// Fields it reads: `eyebrow`, `heading`, `chipLabel`, `tracks`, `listLabel`, `listHeading`, `countLabel`, `totalLabel`.
+const LT2_MEDIA = {
+  desktop: {
+    fw: 1440, top: 72, foot: 72, padX: 49, colGap: 24, colW: 659,
+    head: { gap: 10, after: 28, h2: 52, measure: 518 },
+    block: { w: 648.04, pad: [26.09, 26.16, 26.32], gap: 11.72, cross: [26, 40.6, 86.91, 71.72, 28.69] },
+    fan: { h: 367.05, mid: { w: 203.19, dy: 0 }, side: { w: 181.42, dx: 144.29, dy: 18.9 }, r: 16, sq: 51.98, play: 17 },
+    bar: { pad: 13.83, r: 12, gap: 11.64, inGap: 5.06, wordW: 177.27, chip: [8, 10.13 / 8], title: [17, 1], by: [9, 10.13 / 9], clock: 9, clockW: 72.57, code: 7.59, dash: [1.7, 2.5], tick: [1.69, 12.66] },
+    list: { pad: [27.28, 27.28, 27.28], gap: 11.19, labelGap: 7.43, label: 7, labelH: 9.32, inLabel: 6.21, dash: 18.77, h3: [25, 25.26 / 25], count: 8, headGap: 10,
+      rowGap: 4.33, rowH: 98.88, inGap: 14.87, num: [80.84, 31, 1], title: [13, 14 / 13], tsGap: 4.33, sub: [8, 9.38 / 8], time: 9, sq: 29.59, play: 10,
+      dots: { x: 263.38, y: 37.9, cols: 11, rows: 4, dx: 6.4, dy: 6.33, d: 2.12 } },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 32, padX: 26, glow: [690, 57, 340],
+    head: { gap: 10, h2: 37, measure: 716 },
+    block: { pad: [77, 26, 77.67], gap: 13.14, cross: [30.81, 55.36, 103, 85, 34] },
+    fan: { h: 409, mid: { w: 324.45, dy: 0.46 }, side: { w: 289.69, dx: 230.41, dy: 30.18 }, r: 26.95, sq: 83, play: 26.94 },
+    bar: { pad: 16.5, r: 14, gap: 13.8, inGap: 6, wordW: 209.64, chip: [10, 1.2], title: [20, 1], by: [10, 1.234], clock: 11, code: 8.59, dash: [2, 3], tick: [2, 14.59] },
+    list: { pad: [70.67, 23.86, 70.67], gap: 14.23, labelGap: 9.45, label: 9, labelH: 12.23, inLabel: 7.89, dash: 23.86, h3: [32, 1], count: 10, headGap: 12.67,
+      rowGap: 5.51, rowH: 125.74, inGap: 18.91, num: [102.79, 40, 39.47 / 40], title: [16, 1.09], tsGap: 5.51, sub: [10, 1.193], time: 12, sq: 37.63, play: 12,
+      dots: { x: 657.96, y: 53.96, cols: 11, rows: 4, dx: 8.08, dy: 7.77, d: 2.68 } },
+  },
+  mobile: {
+    fw: 390, top: 44, foot: 23.09, padX: 24, glow: [336, 57, 172],
+    head: { gap: 6, h2: 26, measure: 258 },
+    block: { pad: [58, 24, 57.8], gap: 11.19, cross: [15.59, 53.27, 84, 69, 28] },
+    fan: { h: 369, mid: { w: 235.2, dy: 0.9 }, side: { w: 210, dx: 166, dy: 18.2 }, r: 16, sq: 50.4, play: 16 },
+    bar: { pad: 13.6, r: 12, gap: 11.19, inGap: 6, chip: [10, 1.2], title: [17, 1], by: [10, 1.2], clock: 10 },
+    // the numeral's column is 7.5 narrower than the frame's 87.02 (user call, 2026-12-23), so `(Original Mix)` and `Manchester` keep a line each
+    list: { pad: [55.47, 22.95, 54.72], gap: 12.05, labelGap: 8.03, label: 9, labelH: 11.94, inLabel: 6.69, dash: 20.08, h3: [27, 1], count: 10, headGap: 10.71,
+      rowGap: 5.74, rowH: 101.37, inGap: 16.07, num: [79.5, 34, 1], title: [19, 21 / 19], tsGap: 5.74, sub: [10, 1.2], time: 10, sq: 32.51, play: 10,
+      dots: { x: 192.2, y: 41.1, cols: 9, rows: 3, dx: 8.51, dy: 8.35, d: 2.85 } },
+  },
+}
+// The narrow head's teal light (208:9520 · 208:13446), sampled off the exports: the scheme's teal at 11 %, falling away over `glow`'s [x, y, half-width].
+const LT2_GLOW = [[0, 0.113], [16, 0.113], [37, 0.08], [58, 0.048], [79, 0.016], [100, 0]]
+
+function LatticeMedia2({ s, m }) {
+  const { at, count, playing, now, track, audio, onPick } = m
+  const dev = hl2Dev(s)
+  const P = LT2_MEDIA[dev]
+  const H = P.head
+  const K = P.block
+  const F = P.fan
+  const B = P.bar
+  const L = P.list
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const desk = dev === 'desktop'
+  const ink = O[2].tx          // #111111
+  const pale = O[2].bg         // #F2F2F2: the card, the narrow list's ground, the crosshair
+  const white = O[2].box1      // #FAFAFA
+  const coal = O[3].box3       // #161616: the narrow ground and the rows' rules
+  const orange = O[5].box3     // #C4542C
+  const grey = O[1].box3       // #C4C4C4
+  const ground = desk ? s.bg : coal
+  const ems = s.titleWordEms
+  const no = s.secEyebrow?.no
+  const cur = s.live ? { cursor: 'pointer' } : null
+  // a track with no audio has nothing to pause: the seam's `playing` outlives the track before it when that one is cut off mid-play
+  const on = s.live && playing && !!track?.src
+  const wide = (size, lh, extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', ...extra })
+  const mono = (size, lh, extra) => lt2Mono(s, u(size), { lineHeight: lh, ...extra })
+  const line = { maxWidth: '100%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }
+  const square = (d, size, style, pause) => (
+    <span style={{ ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(d), height: u(d), borderRadius: 2, fontSize: u(size), color: ink, ...style }}>
+      <LatticeGlyph name={pause ? 'pause' : 'play'} />
+    </span>
+  )
+  // the frames' `●` and the space after it
+  const dot = <span aria-hidden style={{ flex: 'none', width: '1.3em', letterSpacing: 0 }}><LatticeGlyph name="dot" style={{ marginLeft: '0.05em', verticalAlign: '0.118em' }} /></span>
+
+  // The head: the label, its number and dashes markup, over the heading, fitted to its widest word. The measure at 1440 and 390 is where the frames' two lines break.
+  const eyebrow = !!s.secEyebrow && (
+    <div style={mono(11, 1.1, { display: 'flex', opacity: 0.85 })}>
+      <span data-markup="" style={{ flex: 'none', whiteSpace: 'pre' }}>{`[ ${no} ] —— `}</span><span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.secEyebrow.text}</span>
+    </div>
+  )
+  const h2 = !!s.title && (
+    <h2 style={wide(H.h2, 1, { maxWidth: u(H.measure), overflowWrap: 'anywhere', fontSize: ems ? `min(${u(H.h2)}, calc(${u(H.measure)} / ${ems}))` : u(H.h2) })}>{s.title}</h2>
+  )
+  const head = (eyebrow || h2) && <div style={{ ...col(u(H.gap), { alignItems: 'stretch' }), position: 'relative', color: desk ? ink : pale }}>{eyebrow}{h2}</div>
+
+  // The fan, painted left, right, middle.
+  const n = count
+  const seats = n >= 3 ? [-1, 1, 0] : n === 2 ? [1, 0] : n === 1 ? [0] : []
+  const card = (k) => {
+    const i = (at + k + n) % n
+    const t = s.tracks[i]
+    const C = k === 0 ? F.mid : F.side
+    return (
+      <div key={k} onClick={onPick(i)} style={{
+        position: 'absolute', left: `calc(50% + ${u(k * F.side.dx - C.w / 2)})`, top: `calc(50% + ${u(C.dy - C.w / 2)})`, width: u(C.w), height: u(C.w),
+        overflow: 'hidden', borderRadius: u(F.r), background: t.img ? undefined : grey /* under a picture it fringes the round corners */, transform: k ? `rotate(${7 * k}deg)` : undefined, ...cur,
+      }}>
+        <Photo s={s} slot={`tracks:${t.row}`} initialsSize={k ? 40 : 48} src={t.img} ink={ink}
+          // the middle card's initials stand over the play square, which would cut them; the box stays the card's, which the crop frame reads
+          style={t.img ? undefined : { background: 'transparent', boxSizing: 'border-box', ...(k ? null : { paddingBottom: `calc(50% + ${u(F.sq / 2)})` }) }} />
+        {k === 0 && <span style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }}>{square(F.sq, F.play, { background: white }, on)}</span>}
+      </div>
+    )
+  }
+
+  // The card names the player's track (`now.track`, `at`'s) and its byline. Beside the barcode the words take what they need up to 46 % of it, then an ellipsis.
+  const words = (
+    <div style={col(u(B.inGap), { alignItems: 'stretch', justifyContent: 'center', minWidth: B.wordW ? u(B.wordW) : 0 })}>
+      {/* nothing is featured on an empty list: the chip keeps its seat, hidden, so the card holds its height */}
+      {!!s.mediaChip && (
+        <span aria-hidden={n ? undefined : true} style={mono(B.chip[0], B.chip[1], { display: 'flex', color: orange, visibility: n ? undefined : 'hidden' })}>
+          {dot}<span style={{ ...line, minWidth: 0 }}>{s.mediaChip}</span>
+        </span>
+      )}
+      <span style={wide(B.title[0], B.title[1], line)}>{now.track}</span>
+      <span style={mono(B.by[0], B.by[1], { opacity: 0.75, ...line })}>{track?.byline ?? now.by}</span>
+    </div>
+  )
+  // the barcode is the progress line: ink bars its whole length, the orange tick where the track stands
+  const code = B.code && (
+    <span aria-hidden style={{ display: 'block', position: 'relative', height: u(B.tick[1]) }}>
+      <svg style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', opacity: 0.95 }}>
+        <line x1="0" y1="50%" x2="100%" y2="50%" stroke={ink} style={{ strokeWidth: u(B.code), strokeDasharray: `${u(B.dash[0])} ${u(B.dash[1])}` }} />
+      </svg>
+      <span style={{ position: 'absolute', left: `calc(${n ? now.pct : 0}% - ${u(((n ? now.pct : 0) / 100) * B.tick[0])})`, top: 0, width: u(B.tick[0]), height: '100%', background: O[1].activeBg }} />
+    </span>
+  )
+  const bar = (
+    <div style={{ boxSizing: 'border-box', border: `1px solid ${grey}`, borderRadius: u(B.r), padding: `calc(${u(B.pad)} - 1px)`, background: pale, color: ink }}>
+      <div style={{ display: 'grid', alignItems: 'center', columnGap: u(B.gap), gridTemplateColumns: code ? 'fit-content(46%) minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto' }}>
+        {words}{code}<span style={mono(B.clock, 1.2, { minWidth: B.clockW ? u(B.clockW) : undefined, whiteSpace: 'nowrap' })}>{`${mss(now.at)} / ${mss(now.of)}`}</span>
+      </div>
+    </div>
+  )
+  const X = K.cross
+  const block = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', ...(K.w ? { width: u(K.w), maxWidth: '100%' } : null), padding: `${u(K.pad[0])} ${u(K.pad[1])} ${u(K.pad[2])}` }}>
+      {/* the crosshair behind the fan (208:4454 · 208:9528 · 208:13454): two hairlines, a T on its side */}
+      <div aria-hidden style={{ position: 'absolute', left: u(X[0]), top: u(X[1]), width: u(X[2]), height: u(X[3]), opacity: 0.7, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: pale }} />
+        <div style={{ position: 'absolute', right: 0, top: `calc(50% - ${u(X[4] / 2)})`, width: 1, height: u(X[4]), background: pale }} />
+      </div>
+      <div style={col(u(K.gap), { alignItems: 'stretch', position: 'relative' })}>
+        <div style={{ position: 'relative', minHeight: u(F.h) }}>{seats.map(card)}</div>
+        {bar}
+      </div>
+    </div>
+  )
+
+  // The list: its head over the ruled rows. The counter's numbers are the tracks drawn, `data-markup`, each word a field beside them; a longer counter breaks
+  // between its two pairs, right-aligned, before the heading wraps.
+  const D = L.dots
+  const listHead = (
+    <div style={col(u(L.labelGap), { alignItems: 'stretch' })}>
+      {!!s.mediaListLabel && (
+        <div style={mono(L.label, 1.2, { ...row(u(L.inLabel), { alignItems: 'flex-start' }), minHeight: u(L.labelH) })}>
+          {!!no && <span data-markup="" style={{ flex: 'none', whiteSpace: 'pre' }}>{`[ ${no} ]`}</span>}
+          <span aria-hidden style={{ flex: 'none', width: u(L.dash), height: 1, marginTop: 'calc(0.6em - 0.5px)', background: ink, opacity: 0.7 }} />
+          <span style={{ display: 'flex', minWidth: 0 }}>{dot}<span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.mediaListLabel}</span></span>
+        </div>
+      )}
+      <div style={row(u(L.headGap), { alignItems: 'flex-end', justifyContent: 'space-between' })}>
+        {!!s.mediaListHeading && <h3 style={wide(L.h3[0], L.h3[1], { flex: '0 1 auto', minWidth: 0, overflowWrap: 'anywhere' })}>{s.mediaListHeading}</h3>}
+        {n > 0 && (!!s.mediaCountWord || !!s.mediaTotalWord) && (
+          <span style={mono(L.count, 1.2, { flex: '1 1 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', columnGap: '0.65em', rowGap: '0.35em', opacity: 0.8 })}>
+            <span style={{ whiteSpace: 'nowrap' }}><span data-markup="">{n}</span>{s.mediaCountWord && ` ${s.mediaCountWord}`}</span>
+            <span style={{ whiteSpace: 'nowrap' }}><span data-markup="">{`/ ${n}`}</span>{s.mediaTotalWord && ` ${s.mediaTotalWord}`}</span>
+          </span>
+        )}
+      </div>
+    </div>
+  )
+  const rows = (
+    <div style={col(u(L.rowGap), { alignItems: 'stretch' })}>
+      {s.tracks.map((t, i) => {
+        const lit = i === at
+        const dur = t.dur && t.dur !== t.rel ? t.dur : ''
+        return (
+          <div key={i} onClick={onPick(i)} style={{ ...row(u(L.inGap)), boxSizing: 'border-box', minHeight: u(L.rowH), padding: `${u(8)} 0`, borderBottom: `1px solid ${coal}`, ...cur }}>
+            <span style={wide(L.num[1], L.num[2], { flex: 'none', width: u(L.num[0]), color: lit ? orange : undefined, opacity: lit ? 1 : 0.35 })}>{t.n}</span>
+            <span style={col(u(L.tsGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+              <span style={wide(L.title[0], L.title[1], { overflowWrap: 'anywhere' })}>{t.name}</span>
+              {!!t.rel && <span style={mono(L.sub[0], L.sub[1], { opacity: 0.75, overflowWrap: 'anywhere' })}>{t.rel}</span>}
+            </span>
+            {!!dur && <span style={mono(L.time, 1.2, { flex: 'none', whiteSpace: 'nowrap' })}>{dur}</span>}
+            {/* the lit square is white at 1440 and grey in a white rim narrow, as the frames */}
+            {square(L.sq, L.play, lit ? (desk ? { background: white } : { background: '#C6C6C6', border: `1px solid ${white}` }) : { border: `1px solid ${ink}`, opacity: 0.85 }, lit && on)}
+          </div>
+        )
+      })}
+    </div>
+  )
+  const list = (
+    <div style={{ position: 'relative', boxSizing: 'border-box', color: ink, ...col(u(L.gap), { alignItems: 'stretch' }), padding: `${u(L.pad[0])} ${u(L.pad[1])} ${u(L.pad[2])}` }}>
+      <LatticeDotGrid cols={D.cols} rows={D.rows} dx={D.dx} dy={D.dy} d={D.d} fill={ink} style={{
+        position: 'absolute', left: u(D.x - D.d / 2), top: u(D.y - D.d / 2), width: u((D.cols - 1) * D.dx + D.d), height: 'auto', opacity: 0.7, pointerEvents: 'none',
+        visibility: s.lt2Dots ? undefined : 'hidden',
+      }} />
+      {listHead}
+      {rows}
+    </div>
+  )
+  const bleed = { margin: `0 calc(-1 * ${s.surplus})`, padding: `0 ${s.surplus}` }
+  const G = P.glow
+
+  return (
+    // the narrow fan's side cards run past the page's edges, as the frames'
+    <div style={{ position: 'relative', containerType: 'inline-size', background: ground, color: ink, overflowX: s.narrow ? 'clip' : undefined, ...bleed }}>
+      {desk ? (
+        <div style={{ ...row(u(P.colGap), { alignItems: 'flex-end' }), padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+          <div style={{ ...col(u(H.after), { alignItems: 'stretch' }), width: u(P.colW), flex: 'none' }}>{head}{block}</div>
+          <div style={{ width: u(P.colW), flex: 'none' }}>{list}</div>
+        </div>
+      ) : (
+        <div style={col('0px', { alignItems: 'stretch' })}>
+          <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+            <div aria-hidden style={{
+              position: 'absolute', left: u(G[0] - G[2]), top: 0, width: u(2 * G[2]), height: u(2 * G[1]), pointerEvents: 'none',
+              backgroundImage: `radial-gradient(closest-side, ${LT2_GLOW.map(([p, a]) => `rgba(92, 147, 159, ${a}) ${p}%`).join(', ')})`,
+            }} />
+            {head}
+          </div>
+          {block}
+          <div style={{ background: pale, ...bleed }}>{list}</div>
+        </div>
+      )}
+      {audio}
+    </div>
+  )
+}
+
 function Media({ s }) {
   // Hooks before the layout branch — the older three-card design plays too.
   // `playing` mirrors the element's own play/pause events rather than being
@@ -12870,6 +13432,10 @@ function Media({ s }) {
   // Backline layout 2 (208:50751 · 208:49668 · 208:57862): the same seam once more (plans/backline/layout-2.md, section 3).
   if (s.v1 && s.backline) {
     return <BacklineMedia2 s={s} m={{ at, count, playing, now, track, audio, onPick }} />
+  }
+  // Lattice layout 2 (208:4442 · 208:9526 · 208:13452): the same seam (plans/lattice/layout-2.md, section 3).
+  if (s.v1 && s.lattice) {
+    return <LatticeMedia2 s={s} m={{ at, count, playing, now, track, audio, onPick }} />
   }
   if (s.v0 && s.headliner) {
     return <HeadlinerMedia s={s} m={{ at, count, playing, now, sleeve, sleeveSlot, audio, goTo, toggle, onPick }} />
@@ -16838,6 +17404,230 @@ function BacklineVideo2({ s, g }) {
   )
 }
 
+// Lattice's layout 2 (plans/lattice/layout-2.md, section 4; 208:4577 · 208:9649 · 208:13574, 1440 x 902, 768 x 1061.9, 390 x 1108.05): one near-black band, the
+// player with a white square play and a barcode time bar, the artist row with a bracket-cornered Follow, and the list on a 2 px rule. The numbers are the frame's
+// at all three widths; every height is a minimum. `p` is the frame's keyline round each picture, which is the ground's own near-black, so it is an inset here.
+// `code` is the barcode: its box's height, the bars' thickness and their middle. `rows.inset` keeps a long line off the next cell at 768, where the two cells touch.
+const LT2_VIDEO = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [886.69, 431.31],
+    player: { h: 642, p: 4, ratio: 1.386, sq: 84, play: 27 },
+    bar: { pt: 40, pb: 16, px: 22, gap: 14, time: [12, 1.2], code: [10, 9.1, 4.5] },
+    artist: { gap: 14, avatar: 54, r: 10, textGap: 6, title: [20, 1], by: [12, 1.2], pill: { h: 46, pad: 22, size: 13, gap: 10, arrow: 8.48, mark: 9 } },
+    list: { gap: 12, headH: 20.59, head: [20, 1], all: [13, 1.2, 5], colGap: 12 },
+    rows: { gap: 12, cols: [163.89, 253.42], colGap: 14, h: 156.84, p: 4, ratio: 1.047, badge: { at: 10, px: 8, py: 4, mh: 26, size: 11, lh: 1.2 },
+      textGap: 6, title: [11, 1.148], rel: [12, 1.2], meta: [12, 14 / 12] },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, blockGap: 25.8,
+    player: { h: 584.39, p: 3, ratio: 1.228, sq: 72, play: 23 },
+    bar: { pt: 34.4, pb: 13.8, px: 18.9, gap: 12, time: [10, 1.236], code: [8.59, 6.9, 4.3] },
+    artist: { gap: 12, avatar: 46.38, r: 8, textGap: 6, title: [20, 1], by: [10, 1.236], pill: { h: 39.59, pad: 18.9, size: 11, gap: 8.6, arrow: 8.3, mark: 7.69 } },
+    list: { gap: 10.3, headH: 20.44, head: [20, 1], all: [11, 1.222, 7], colGap: 12 },
+    // the frame's first cell is 158 x 90 where the other three are 156 x 93: all four take the three's
+    rows: { gap: 10.3, two: true, inset: 10, cols: [156, 190], colGap: 12, h: 93, p: 3, ratio: 1.67, badge: { at: 8.59, px: 6.9, py: 3.4, mh: 24.8, size: 9, lh: 1.267 },
+      textGap: 6, title: [11, 1.148], rel: [10, 1.236], meta: [10, 1.1] },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, blockGap: 21, max: 3,
+    player: { h: 568.36, p: 3, ratio: 0.597, sq: 59, play: 19 },
+    bar: { pt: 28, pb: 11.2, px: 15.4, gap: 9.8, time: [10, 1.2], code: [7, 6.1, 3.05] },
+    artist: { gap: 9.8, avatar: 37.8, r: 6, textGap: 6, title: [20, 0.98], by: [10, 1.2], pill: null },
+    list: { gap: 8.4, headH: 20, head: [20, 1], all: [10, 1.26, 7], colGap: 10 },
+    rows: { gap: 8.4, cols: [129.94, 202.26], colGap: 9.8, h: 89.37, p: 3, ratio: 1.487, badge: { at: 7, px: 5.6, py: 3, mh: 24, size: 9, lh: 1.267 },
+      textGap: 6, title: [11, 1.182], rel: [10, 1.2], meta: [10, 1.1] },
+  },
+}
+
+// The frames' other button (208:4606 · 208:9678): the label and the drawn `→` between four corner marks, no ground. `P` is `LatticePill2`'s box with `mark`, a corner's
+// arm. A link only live: to the section `to`, or to the outside address `ext`; or the element `as` with `tagProps`, a control of the caller's own (the form's submit).
+// Layout 1's `BracketButton` types its arrow and has its own box.
+function LatticeBracket2({ s, label, to, ext, as, tagProps, u, P, ink, style }) {
+  const c = ink ?? s.tx
+  const link = ext !== undefined ? extLink(s, ext) : s.live && to ? { href: `#${to}` } : null
+  const Tag = as ?? (link ? 'a' : 'span')
+  const edge = `1px solid ${c}`
+  const mark = (v, h) => ({ position: 'absolute', boxSizing: 'border-box', width: u(P.mark), height: u(P.mark), pointerEvents: 'none', [v]: 0, [h]: 0,
+    ...(v === 'top' ? { borderTop: edge } : { borderBottom: edge }), ...(h === 'left' ? { borderLeft: edge } : { borderRight: edge }) })
+  return (
+    <Tag {...(as ? tagProps : { ...link, className: link ? 'hv-focus' : undefined })} style={{
+      ...row(u(P.gap), { justifyContent: 'center' }), position: 'relative', flex: 'none', boxSizing: 'border-box', minHeight: u(P.h), padding: `0 ${u(P.pad)}`,
+      color: c, cursor: 'pointer', textDecoration: 'none', ...lt2Mono(s, u(P.size), { whiteSpace: 'nowrap' }), ...style,
+    }}>
+      <span aria-hidden style={mark('top', 'left')} /><span aria-hidden style={mark('top', 'right')} />
+      <span aria-hidden style={mark('bottom', 'left')} /><span aria-hidden style={mark('bottom', 'right')} />
+      <span style={{ minWidth: 0 }}>{label}</span>
+      <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(P.arrow) }}><LatticeGlyph name="arrow" /></span>
+    </Tag>
+  )
+}
+
+function LatticeVideo2({ s, g }) {
+  const { at, now, playing, out, startable, playsHere, frame, setCur, setPlay } = g
+  const dev = hl2Dev(s)
+  const P = LT2_VIDEO[dev]
+  const Y = P.player
+  const B = P.bar
+  const A = P.artist
+  const L = P.list
+  const R = P.rows
+  const K = R.badge
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const desk = dev === 'desktop'
+  const pale = s.tx            // #F2F2F2
+  const orange = O[5].bg       // #ED6D40
+  const ink = O[2].tx          // #111111
+  const light = O[2].box1      // #FAFAFA, the play square
+  const white = '#FFFFFF'      // the time bar's
+  const wide = ([size, lh], extra) => ({ margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...extra })
+  const mono = ([size, lh], extra) => lt2Mono(s, u(size), { lineHeight: lh, ...extra })
+  // a pressable box (live alone) takes the page's keyboard ring in the pale ink (.hv-focus, --hvRing on the root)
+  const press = (go) => ({
+    role: 'button', tabIndex: 0, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+  // a seat with no picture: pale initials on the scheme's own box
+  const blank = { background: s.box1 }
+
+  // The player. Live, it is the seam's: a press mounts the player in the picture's place, or, where the page cannot embed, the whole box is a link to the
+  // video on YouTube. At 1440 it takes the list's height (the frame's 642 with the seeds).
+  const time = mono(B.time, { color: white, flex: 'none', whiteSpace: 'nowrap' })
+  const bar = !s.live && (
+    <span aria-hidden style={{
+      position: 'absolute', left: 0, right: 0, bottom: 0, ...row(u(B.gap)), padding: `${u(B.pt)} ${u(B.px)} ${u(B.pb)}`,
+      background: 'linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0))',
+    }}>
+      <span style={time}>02:05</span>
+      <span style={{ position: 'relative', flex: 1, minWidth: 0, height: u(B.code[0]), opacity: 0.95 }}>
+        <svg style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }}>
+          <line x1="0" y1={`${(B.code[2] / B.code[0]) * 100}%`} x2="100%" y2={`${(B.code[2] / B.code[0]) * 100}%`} stroke={white} style={{ strokeWidth: u(B.code[1]), strokeDasharray: `${u(2)} ${u(3)}` }} />
+        </svg>
+        <span style={{ position: 'absolute', left: '52%', top: u(-3), bottom: u(-3), width: u(2), background: orange }} />
+      </span>
+      {/* the total is the stage video's length */}
+      {!!now?.length && <span style={time}>{now.length}</span>}
+      <span style={time}>HD <LatticeGlyph name="full" style={{ verticalAlign: '-0.03em' }} /></span>
+    </span>
+  )
+  const stageOut = out(now)
+  const StageTag = stageOut ? 'a' : 'div'
+  const player = (
+    <StageTag
+      {...(stageOut ? { ...stageOut, 'aria-label': `Watch ${now.title || 'the video'} on YouTube` } : null)}
+      {...(startable ? { ...press(() => setPlay(true)), 'aria-label': `Play ${now.title || 'video'}` } : null)}
+      style={{
+        display: 'flex', boxSizing: 'border-box', flex: desk ? '1 0 auto' : 'none', minHeight: u(Y.h), padding: u(Y.p), color: pale, textDecoration: 'none',
+        ...(startable || stageOut ? { cursor: 'pointer' } : null),
+      }}>
+      <span style={{ position: 'relative', display: 'block', flex: 1, minWidth: 0, overflow: 'hidden' }}>
+        {playing ? frame : (
+          <>
+            <span style={{ position: 'absolute', inset: 0 }}>
+              {/* a sixth video makes the 1440 player narrower than 4:3, so its YouTube picture is scaled for that shape always; with no picture the
+                  initials stand over the play square, which would cut them */}
+              {now?.thumb
+                ? <Photo s={s} initialsSize={44} src={now.thumb} style={ytCover(desk ? 1 : Y.ratio)} />
+                : <Photo s={s} initialsSize={44} ink={pale} style={s.image ? undefined : { ...blank, boxSizing: 'border-box', paddingBottom: u(Y.sq * 2.4 + Y.h * 0.08) }} />}
+            </span>
+            {bar}
+            {playsHere(now) && (
+              <span style={{
+                position: 'absolute', left: '50%', top: '46%', transform: 'translate(-50%, -50%)', ...row('0px', { justifyContent: 'center' }),
+                width: u(Y.sq), height: u(Y.sq), borderRadius: 2, background: light, color: ink, fontSize: u(Y.play),
+              }}><LatticeGlyph name="play" /></span>
+            )}
+          </>
+        )}
+      </span>
+    </StageTag>
+  )
+
+  // The artist row: the avatar, the stage video's title over its byline (the channel oEmbed named for its link, else the artist, a drawn tick,
+  // then its views line), and Follow at the row's top, a link to the channel live (videoAllHref), not drawn at 390.
+  const artist = !!now && (
+    <div style={row(u(A.gap), { alignItems: 'center' })}>
+      <span style={{ flex: 'none', boxSizing: 'border-box', width: u(A.avatar), height: u(A.avatar), overflow: 'hidden', border: `1px solid ${pale}`, borderRadius: u(A.r) }}>
+        <Photo s={s} avatar initialsSize={14} ink={pale} style={s.avatar ? undefined : blank} />
+      </span>
+      <div style={col(u(A.textGap), { flex: 1, minWidth: 0, alignItems: 'stretch' })}>
+        {!!now.title && <span style={wide(A.title)}>{now.title}</span>}
+        <span style={mono(A.by, { opacity: 0.8, overflowWrap: 'anywhere' })}>
+          <span>{now.by || s.brand}</span><LatticeGlyph name="tick" style={{ width: '0.85em', height: '0.7em', margin: '0 0.35em 0 0.6em' }} />{!!now.meta && <>{' · '}<span>{now.meta}</span></>}
+        </span>
+      </div>
+      {A.pill && !!s.videoFollow && <LatticeBracket2 s={s} label={s.videoFollow} ext={s.videoAllHref} u={u} P={A.pill} style={{ alignSelf: 'flex-start' }} />}
+    </div>
+  )
+
+  // The list: the heading and View all (a link to the channel live), the rule, and a row a video but the stage's.
+  const allLink = extLink(s, s.videoAllHref)
+  const allStyle = mono(L.all, { flex: 'none', marginLeft: 'auto', paddingTop: u(L.all[2]), color: 'inherit', textDecoration: 'none', whiteSpace: 'nowrap' })
+  const head = (!!s.videoListHeading || !!s.videoAll) && (
+    <div style={row(u(L.colGap), { alignItems: 'flex-start', justifyContent: 'space-between', minHeight: u(L.headH) })}>
+      {!!s.videoListHeading && <h3 style={wide(L.head, { minWidth: 0 })}>{s.videoListHeading}</h3>}
+      {!!s.videoAll && (allLink ? <a {...allLink} className="hv-focus" style={allStyle}>{s.videoAll}</a> : <span style={allStyle}>{s.videoAll}</span>)}
+    </div>
+  )
+  const rest = s.videos.map((v, i) => [v, i]).filter(([, i]) => i !== at).slice(0, P.max ?? Infinity)
+  const rowOf = ([v, i]) => {
+    // Live, a row that plays puts itself on the stage, playing; where the page cannot embed, it opens on YouTube.
+    const pick = s.live && s.videoEmbeds && v.embed ? () => { setCur(i); setPlay(true) } : null
+    const link = out(v)
+    const RowTag = link ? 'a' : 'div'
+    return (
+      <RowTag key={i}
+        {...(link ? { ...link, 'aria-label': `Watch ${v.title || 'the video'} on YouTube` } : null)}
+        {...(pick ? { ...press(pick), 'aria-label': `Play ${v.title || 'video'}` } : null)}
+        style={{
+          display: 'grid', gridTemplateColumns: `minmax(0, ${R.cols[0]}fr) minmax(0, ${R.cols[1]}fr)`, columnGap: u(R.colGap),
+          minWidth: 0, minHeight: u(R.h), color: 'inherit', textDecoration: 'none', ...(pick || link ? { cursor: 'pointer' } : null),
+        }}>
+        <span style={{ alignSelf: 'start', boxSizing: 'border-box', height: u(R.h), padding: u(R.p) }}>
+          <span style={{ position: 'relative', display: 'block', height: '100%', overflow: 'hidden' }}>
+            <Photo s={s} initialsSize={16} src={v.img} ink={pale} style={!v.img ? blank : v.thumb ? ytCover(R.ratio) : undefined} />
+            {!!v.length && (
+              <span style={mono([K.size, K.lh], {
+                position: 'absolute', left: u(K.at), top: u(K.at), boxSizing: 'border-box', minHeight: u(K.mh), padding: `${u(K.py)} ${u(K.px)}`,
+                background: orange, color: ink, whiteSpace: 'nowrap',
+              })}>{v.length}</span>
+            )}
+          </span>
+        </span>
+        <span style={col(u(R.textGap), { justifyContent: 'center', alignItems: 'stretch', minWidth: 0, ...(R.inset && { paddingRight: u(R.inset) }) })}>
+          {!!v.title && <span style={wide(R.title)}>{v.title}</span>}
+          {!!v.desc && <span style={mono(R.rel, { opacity: 0.8, overflowWrap: 'anywhere' })}>{v.desc}</span>}
+          {!!v.meta && <span style={{ fontFamily: s.body, fontWeight: 400, fontSize: u(R.meta[0]), lineHeight: R.meta[1], opacity: 0.7, overflowWrap: 'anywhere' }}>{v.meta}</span>}
+        </span>
+      </RowTag>
+    )
+  }
+  const list = (
+    <div style={col(u(L.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {head}
+      <span aria-hidden style={{ display: 'block', flex: 'none', height: '2px', background: pale }} />
+      {/* an emptied list keeps its head and rule and says so on the canvas (the seam's message) */}
+      {!s.videos.length && !s.live && <span style={mono(R.rel)}>No videos yet.</span>}
+      {!!rest.length && (
+        <div style={R.two ? { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', rowGap: u(R.gap), alignItems: 'start' } : col(u(R.gap), { alignItems: 'stretch' })}>
+          {rest.map(rowOf)}
+        </div>
+      )}
+    </div>
+  )
+
+  const block = <div style={col(u(A.gap), { alignItems: 'stretch', minWidth: 0 })}>{player}{artist}</div>
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: pale, ...(s.live && { '--hvRing': pale }) }}>
+      <div style={{ padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+        {desk ? (
+          <div style={{ display: 'grid', gridTemplateColumns: `minmax(0, ${P.cols[0]}fr) minmax(0, ${P.cols[1]}fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }}>{block}{list}</div>
+        ) : <div style={col(u(P.blockGap), { alignItems: 'stretch' })}>{block}{list}</div>}
+      </div>
+    </div>
+  )
+}
+
 // The video section (plans/video.md, restored from d734992^ onto today's idioms).
 // It exists at layouts 2 and 4 alone — the only Figma pages that draw one — so
 // `sectionVm` folds its design onto 1 (v1, Dashboard player) or 3 (v3, Cinematic
@@ -16892,6 +17682,8 @@ function Video({ s }) {
   if (s.v1 && s.headliner) return <HeadlinerVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // Backline's (plans/backline/layout-2.md, section 4): the same again.
   if (s.v1 && s.backline) return <BacklineVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
+  // Lattice's (plans/lattice/layout-2.md, section 4): the same again.
+  if (s.v1 && s.lattice) return <LatticeVideo2 s={s} g={{ at, now, playing, out, startable, playsHere, frame, setCur, setPlay }} />
   // v1 — Video layout 2 · Dashboard player (Figma 964:64645)
   //
   // A stage on the left — the playing video's picture in a deep-rounded card
@@ -19181,6 +19973,220 @@ function HeadlinerPricing2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the pricing (plans/lattice/layout-2.md, section 7; 208:4839 · 208:9913 · 208:13791: 1440 x 803, 768 x 860, 390 x 898). An own tree on the seam's
+// bundle (`g`): flat orange (Scheme 5), the head (the numbered label, the heading, the quote, the stars line, the outlined highlights) beside the one near-black plan card at
+// 1440 and over it narrow. The card is turned a degree anticlockwise (Figma's `1` is CSS's `rotate(-1deg)`) and the tag on its corner three degrees the other way inside it,
+// in the ground's own orange, so it reads as a notch.
+//
+// The packages (user calls, 2026-12-24), Headliner's answers: the card opens on the one ticked Featured, else the first (`vm.tierShown`), and a row of the names under the
+// highlights, from two packages up, picks another. The shown name is a solid near-black square-cornered box with pale type, the others outlined with no small square (the
+// highlights have one), so a pick changes no box's width. The tag stands on the Featured package alone. `02` is markup, the shown package's place in the list.
+//
+// The stage is `vm.pad`'s (LT2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, hairlines in px. Heights are minimums (user call): 803 is
+// the content's own sum; 860 at 768 is imposed and its spare 54 takes the names' row; at 390 the spare is 56, and names that need two rows grow the block to about 916.
+// The 1440 crosshair (208:4871) stands under the copy: the head is centred between two equal spaces, the lower never less than `clear`, so copy never reaches it.
+// Fields it reads: `eyebrow` (`vm.secEyebrow`, numbered), `heading`, `quote`, `reviews`, `rating`, `perks`, `tiers` (`name`, `price`, `blurb`, `feats`, `length`, the
+// Featured tick), `unit`, `cta`, `badgeRing`.
+const LT2_PRICING = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, rowH: 611, hw: 659, gap: 18, headGap: 12, clear: 76, cross: [518.39, 101.73, 150, 50],
+    label: { size: [12, 1.2, 0.8], num: 58.81, gap: 10, dash: 30 }, h2: [31, 1.013], quote: [16, 1.3], stars: { size: 18, w: 104.84, gap: 12, text: [14, 1.2, 0.8] },
+    chips: { gap: 10, h: 29.88, px: 12.3, in: 6, sq: 6.13, sign: 25.3, bolt: 14, size: 13 },
+    card: {
+      pad: 28, gap: 12, r: 16, num: [25, 0.984], len: [12, 1.2], name: [20, 1], blurb: [15, 1.45], price: [47, 1], priceGap: 21.8, unit: [14, 1.2], unitFoot: 3.1, rule: 2,
+      feats: { minH: 319.25, gap: 8, rowGap: 10, box: 16, sign: 16, text: [15, 1.3] },
+      pill: { h: 46, pad: 22, size: 13, gap: 10, arrow: 8.48, mark: 9 }, tag: { top: -10, h: 31, px: 12, text: [15, 1.2] },
+    },
+  },
+  tablet: {
+    fw: 768, top: 67.16, foot: 67.16, padX: 22.68, stackGap: 42.04, minH: 860, hw: 722.64, gap: 13.52, headGap: 8.98,
+    label: { size: [8, 1.308, 0.8], num: 43.61, gap: 7.5, dash: 22.68 }, h2: [24, 0.981], quote: [16, 1.339], stars: { size: 14, w: 78.5, gap: 8.98, text: [10, 1.256, 1.6] },
+    chips: { gap: 7.5, h: 29.66, px: 12.16, in: 4.54, sq: 6.11, sign: 25.3, bolt: 14, size: 13 },
+    card: {
+      pad: 21.02, gap: 8.98, r: 12, num: [18, 1.018], len: [9, 1.198], name: [17, 1.026], blurb: [11, 1.507], price: [35, 0.997], priceGap: 17, unit: [10, 1.256], unitFoot: 2.5, rule: 1.744,
+      feats: { minH: 259.9, gap: 6.02, rowGap: 7.5, box: 12.21, sign: 12, text: [11, 1.33] },
+      pill: { h: 34.89, pad: 16.49, size: 10, gap: 7.5, arrow: 6.1, mark: 6.98 }, tag: { top: -8.78, h: 24.42, px: 8.98, text: [11, 1.227] },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, stackGap: 39.2, minH: 898, hw: 342, gap: 12.6, headGap: 8.4,
+    label: { size: [10, 1.2, 0.8], num: 49, gap: 7, dash: 21 }, h2: [22, 1], quote: [15, 1.335], stars: { size: 13, w: 73.36, gap: 8.4, text: [11, 1.2] },
+    chips: { gap: 7, h: 27.3, px: 10.1, in: 4.2, sq: 6.13, sign: 25.3, bolt: 14, size: 13 },
+    card: {
+      pad: 19.6, gap: 8.4, r: 12, num: [20, 1], len: [10, 1.2], name: [20, 1], blurb: [11, 1.516], price: [32, 1.028], priceGap: 18.1, unit: [10, 1.26], unitFoot: 2.35, rule: 2,
+      feats: { minH: 283, gap: 6, rowGap: 7, box: 11, sign: 11, text: [11, 1.359] },
+      pill: { h: 38, pad: 15.4, size: 11, gap: 7, arrow: 7, mark: 6 }, tag: { top: -9.85, h: 26, px: 8.4, text: [11, 1.2] },
+    },
+  },
+}
+const LT2_CARD_EDGE = '#3D3D3D'    // color/neutral/750: no scheme holds it
+function LatticePricing2({ s, g }) {
+  const { chip, setChip } = g
+  const dev = hl2Dev(s)
+  const P = LT2_PRICING[dev]
+  const C = P.card
+  const H = P.chips
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const desk = dev === 'desktop'
+  const ink = s.tx                    // #111111
+  const pale = s.onScheme[2].bg       // #F2F2F2
+  const coal = s.onScheme[3].box3     // #161616
+  const wide = ([size, lh], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...extra,
+  })
+  // `[size, line height, seat]`: the seat lowers the ink alone, a `top` that moves no box
+  const mono = ([size, lh, y], extra) => lt2Mono(s, u(size), { lineHeight: lh, minWidth: 0, overflowWrap: 'anywhere', ...(y && { position: 'relative', top: u(y) }), ...extra })
+  const plain = ([size, lh], extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(size), lineHeight: lh, overflowWrap: 'anywhere', ...extra })
+  const cut = { minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }
+
+  const n = s.tiers.length
+  const at = n ? Math.max(0, Math.min(chip >= 0 ? chip : s.tierShown, n - 1)) : -1
+  const t = n ? s.tiers[at] : null
+
+  // The head. The label's number and dash go with its words; the heading is fitted to its widest unbroken run (`vm.titleWordEms`), wrapping between words.
+  const e = s.secEyebrow
+  const label = !!e && (
+    <div style={row(u(P.label.gap))}>
+      <span data-markup="" style={mono(P.label.size, { flex: 'none', minWidth: u(P.label.num), whiteSpace: 'pre' })}>{`[ ${e.no} ]`}</span>
+      <span aria-hidden style={{ flex: 'none', width: u(P.label.dash), height: 1, background: ink, opacity: 0.7 }} />
+      <span style={mono(P.label.size)}>{e.text}</span>
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={wide(P.h2, s.titleWordEms ? { fontSize: `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` } : null)}>{s.title}</h2>
+  ) : null
+  const quote = !!s.pricingQuote && <p style={plain(P.quote, { whiteSpace: 'pre-line' })}>{s.pricingQuote}</p>
+  // The stars stand while there is a rating; the count and the rating are spans of their own (the panel's focus box finds elements) round the markup's `·`.
+  const St = P.stars
+  const stars = (!!s.pricingRating || !!s.pricingReviews) && (
+    <div style={row(u(St.gap), { flexWrap: 'wrap', rowGap: u(St.gap / 2), minHeight: u(St.size) })}>
+      {!!s.pricingRating && <span aria-hidden style={{ flex: 'none', width: u(St.w), fontSize: u(St.size) }}><LatticeStars style={{ marginLeft: '0.09em' }} /></span>}
+      <span style={mono(St.text)}>
+        {!!s.pricingReviews && <span>{s.pricingReviews}</span>}{!!s.pricingReviews && !!s.pricingRating && ' · '}
+        {!!s.pricingRating && <span>{s.pricingRating}</span>}
+      </span>
+    </div>
+  )
+  // The highlights (`vm.pricePerks`): the turning arrow and the bolt by place, repeating, after the small square.
+  const box = (on) => ({
+    boxSizing: 'border-box', minHeight: u(H.h), maxWidth: '100%', ...(on ? { padding: `0 ${u(H.px)}`, background: ink, color: pale }
+      : { padding: `0 calc(${u(H.px)} - 1px)`, border: `1px solid ${ink}`, borderRadius: 3 }),
+  })
+  const word = [H.size, 1.1, 1.7]
+  const chipRow = { flexWrap: 'wrap', rowGap: u(H.gap) }
+  const perks = s.pricePerks.length > 0 && (
+    <div style={row(u(H.gap), chipRow)}>
+      {s.pricePerks.map((w, i) => (
+        <span key={i} style={row('0px', box(false))}>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(H.sq + H.in), fontSize: u(H.size) }}><LatticeGlyph name="square" /></span>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', fontSize: u(H.size), width: u(i % 2 ? H.bolt + H.in : H.sign), ...(i % 2 ? { paddingLeft: '0.2em' } : { paddingLeft: '0.13em' }), boxSizing: 'border-box' }}>
+            <LatticeGlyph name={i % 2 ? 'bolt' : 'reload'} style={{ marginTop: '0.12em' }} />
+          </span>
+          <span style={mono(word)}>{w}</span>
+        </span>
+      ))}
+    </div>
+  )
+  const nameOf = (p, i) => p.name || `Package ${i + 1}`
+  const picker = n > 1 && (
+    <div role={s.live ? 'group' : undefined} aria-label={s.live ? 'Package' : undefined} style={row(u(H.gap), chipRow)}>
+      {s.tiers.map((p, i) => (
+        <span key={p.n} {...pressable(`Show ${nameOf(p, i)}`, s.live ? () => setChip(i) : undefined, { 'aria-pressed': i === at })}
+              style={{ ...row('0px', box(i === at)), cursor: s.live ? 'pointer' : undefined }}>
+          <span style={mono(word, cut)}>{nameOf(p, i)}</span>
+        </span>
+      ))}
+    </div>
+  )
+  const head = (
+    <div style={col(u(P.gap), { alignItems: 'stretch', minWidth: 0, ...(desk && { gridRow: 2 }) })}>
+      {(label || h2) && <div style={col(u(P.headGap), { alignItems: 'stretch' })}>{label}{h2}</div>}
+      {quote}
+      {stars}
+      {perks}
+      {picker}
+    </div>
+  )
+
+  // The card, pale on near-black. The tag is one line, at most half the card wide.
+  const F = C.feats
+  const G = C.tag
+  const tag = t?.featured && !!s.priceRing && (
+    <span style={{
+      position: 'absolute', top: u(G.top), right: 0, boxSizing: 'border-box', maxWidth: '50%', minHeight: u(G.h), padding: `0 ${u(G.px)}`,
+      display: 'flex', alignItems: 'center', background: s.bg, color: ink, transform: 'rotate(3deg)',
+    }}><span style={mono(G.text, cut)}>{s.priceRing}</span></span>
+  )
+  const cardBox = {
+    position: 'relative', boxSizing: 'border-box', minWidth: 0, background: coal, color: pale, border: `1px solid ${LT2_CARD_EDGE}`, borderRadius: u(C.r), transform: 'rotate(-1deg)', padding: u(C.pad),
+    ...(s.live && { '--hvRing': pale }),
+  }
+  const card = t ? (
+    <div style={{ ...cardBox, ...col(u(C.gap), { alignItems: 'stretch' }) }}>
+      <div style={row(u(C.gap), { justifyContent: 'space-between' })}>
+        <span data-markup="" style={wide(C.num, { flex: 'none' })}>{String(at + 1).padStart(2, '0')}</span>
+        {!!t.length && <span style={mono(C.len, { opacity: 0.85, textAlign: 'right' })}>{t.length}</span>}
+      </div>
+      {!!t.name && <h3 style={wide(C.name)}>{t.name}</h3>}
+      {!!t.blurb && <p style={plain(C.blurb)}>{t.blurb}</p>}
+      {/* The price is one run in the display face, a range's second half after a real space, so a long one wraps there; the unit stands after it, at the frame's
+          distance over the price's foot. A price of words alone sets smaller and wraps. */}
+      {(!!t.price || !!s.tierUnit) && (
+        <div style={row(u(C.priceGap), { alignItems: 'flex-end', flexWrap: 'wrap', rowGap: u(C.price[0] * 0.1) })}>
+          {!!t.price && (
+            <div style={wide(t.prose ? [C.price[0] * 0.6, 1.05] : C.price, { minWidth: 0, ...(!t.prose && { overflowWrap: 'normal' }) })}>
+              {!!t.lead && <span style={{ display: 'inline-block' }}>{t.lead}</span>}
+              <span style={t.prose ? undefined : { display: 'inline-block', whiteSpace: 'nowrap' }}>{t.amount}</span>
+              {!!t.tail && <>{' '}<span>{t.tail}</span></>}
+            </div>
+          )}
+          {!!s.tierUnit && <span style={mono(C.unit, { opacity: 0.8, paddingBottom: u(C.unitFoot) })}>{s.tierUnit}</span>}
+        </div>
+      )}
+      <div aria-hidden style={{ flex: 'none', height: u(C.rule), background: pale }} />
+      <div style={col(u(F.gap), { alignItems: 'stretch', minHeight: u(F.minH) })}>
+        {t.feats.map((f, j) => (
+          <div key={j} style={row(u(F.rowGap), { alignItems: 'flex-start' })}>
+            <span aria-hidden style={{ flex: 'none', display: 'flex', alignItems: 'center', width: u(F.box), height: u(F.text[0] * F.text[1]), fontSize: u(F.sign) }}>
+              <LatticeGlyph name="long" style={{ marginLeft: '0.13em' }} />
+            </span>
+            <span style={plain(F.text, { minWidth: 0 })}>{f}</span>
+          </div>
+        ))}
+      </div>
+      {!!s.pricingCta && (
+        <LatticeBracket2 s={s} label={s.pricingCta} to={s.tierBookTo} u={u} P={C.pill} ink={pale}
+          style={{ alignSelf: 'flex-start', maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+      )}
+      {tag}
+    </div>
+  ) : (
+    <div style={{ ...cardBox, ...plain([C.blurb[0] * 1.2, C.blurb[1]]) }}>No packages yet.</div>
+  )
+
+  const X = P.cross
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: ink, ...(s.live && { '--hvRing': ink }) }}>
+      {X && (
+        <div aria-hidden style={{
+          position: 'absolute', left: u(X[0]), bottom: u(X[1]), width: u(X[2]), height: u(X[3]), boxSizing: 'border-box', borderRight: `1px solid ${ink}`, opacity: 0.7, pointerEvents: 'none',
+        }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: ink }} />
+        </div>
+      )}
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(desk ? { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', columnGap: u(P.colGap) } : col(u(P.stackGap), { alignItems: 'stretch', minHeight: u(P.minH) })),
+      }}>
+        {desk ? (
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: `minmax(0, 1fr) auto minmax(${u(P.clear)}, 1fr)`, minWidth: 0, minHeight: u(P.rowH) }}>{head}</div>
+        ) : head}
+        {desk ? <div style={{ alignSelf: 'center', minWidth: 0 }}>{card}</div> : card}
+      </div>
+    </div>
+  )
+}
+
 // Backline's layout-2 pricing (plans/backline/layout-2.md, section 7; 208:51171 · 208:50078 · 208:58226): khaki paper under a torn head. The eyebrow after
 // `№ —`, a typewriter heading with a pencil ring round its last word (1440 and 768), the quote, the stars line, two highlight chips and the packages' names;
 // beside them (under them, narrow) a cream rate card in a dashed olive outline, turned a degree, with its number, its length, the plan, a price in a large
@@ -20183,9 +21189,10 @@ function Pricing({ s }) {
     // Midcentury's (MidcenturyPricing2, plans/midcentury/layout-2.md, section 7) takes the same arm and the same bundle.
     // Headliner's (HeadlinerPricing2, plans/headliner/layout-2.md, section 7) too.
     // Backline's (BacklinePricing2, plans/backline/layout-2.md, section 7) too.
-    if (s.paperback || s.midcentury || s.headliner || s.backline) {
+    // Lattice's (LatticePricing2, plans/lattice/layout-2.md, section 7) too.
+    if (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice) {
       const g = { chip, setChip }
-      const Own = s.backline ? BacklinePricing2 : s.midcentury ? MidcenturyPricing2 : s.headliner ? HeadlinerPricing2 : PaperbackPricing2
+      const Own = s.lattice ? LatticePricing2 : s.backline ? BacklinePricing2 : s.midcentury ? MidcenturyPricing2 : s.headliner ? HeadlinerPricing2 : PaperbackPricing2
       return <Own s={s} g={g} />
     }
 
@@ -23454,6 +24461,172 @@ function BacklineRepertoire2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the repertoire (plans/lattice/layout-2.md, section 5; 208:4682 · 208:9756 · 208:13651: 1440 x 904, 768 x 860, 390 x 654). An own tree on
+// the seam's bundle (`g`): one charcoal band, the heading, the chips beside the pale search box (over it at 390), a two-column table on 2 px pale rules that runs
+// `bleed` past the text column a side (off the page at 768 and 390, which the root clips), and the pager. The numbers are the frame's at all three widths; every height
+// is a minimum. `rowPad` is ours: the air a cell grown by wrapped copy keeps over and under it. `title` is [size, line-height, tracking].
+const LT2_REPERTOIRE = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, gap: 18, h2: [27, 1],
+    chips: { h: 30, px: 11.3, gap: 8, size: 13, mark: 6 }, filterGap: 14,
+    search: { w: 429.44, h: 46, px: 14, gap: 10, size: 15, lens: 8.41 },
+    bleed: 40, rowH: 107.42, rowPad: 12,
+    row: { gap: 16, num: [12, 20], title: [20, 1.1, -0.042], textGap: 6, artist: [13, 14 / 13] },
+    pager: { h: 46, gap: 10, size: 15 },
+  },
+  tablet: {
+    fw: 768, top: 75.51, foot: 75.02, padX: 25.5, gap: 15.2, h2: [23, 22.55 / 23],
+    chips: { h: 29.42, px: 10.98, gap: 6.77, size: 13, mark: 5.1 }, filterGap: 11.77,
+    search: { w: 229.46, h: 39.22, px: 11.77, gap: 8.43, size: 13, lens: 6.86 },
+    bleed: 33.74, rowH: 112.17, rowPad: 10,
+    row: { gap: 13.53, num: [10, 16.67], title: [11, 1.128, -0.039], textGap: 5.88, artist: [11, 12 / 11] },
+    pager: { h: 39.22, gap: 8.43, size: 13 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, gap: 12.6, h2: [20, 1],
+    chips: { h: 27.3, px: 9.1, gap: 6, size: 13, mark: 4.2, under: 7 },
+    search: { w: null, h: 34, px: 9.8, gap: 7, size: 12, lens: 6.73 },
+    bleed: 28, rowH: 75.54, rowPad: 8,
+    row: { gap: 11.2, num: [10, 14], title: [11, 1.15, -0.037], textGap: 6, artist: [10, 1.1] },
+    pager: { h: 32.19, gap: 7, size: 11 },
+  },
+}
+
+function LatticeRepertoire2({ s, g }) {
+  const { title, q, onQuery, active, chipRow, chipKeys, status, columns, shown, labels, at, onPage, onStep, noSongs, pg, sheets } = g
+  const dev = hl2Dev(s)
+  const P = LT2_REPERTOIRE[dev]
+  const C = P.chips
+  const S = P.search
+  const R = P.row
+  const G = P.pager
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const pale = s.tx                   // #F2F2F2
+  const orange = s.onScheme[5].bg     // #ED6D40
+  const ink = s.onScheme[2].tx        // #111111
+  const rule = `2px solid ${pale}`
+  const wide = ([size, lh, ls], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: ls ? `${ls}em` : LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...extra,
+  })
+  const plain = ([size, lh], extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(size), lineHeight: lh, ...extra })
+
+  // The heading, fitted to its widest word across the block (`vm.titleWordEms`), wrapping between words.
+  const h2 = String(title || '').trim() ? (
+    <h2 style={wide(P.h2, { fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.fw - 2 * P.padX)} / ${s.titleWordEms}))` : u(P.h2[0]) })}>{title}</h2>
+  ) : null
+
+  // The chips (the seam's filter: `All`, then the songs' tags): the lit one a solid orange square-cornered box, the others outlined, a small square before the word.
+  const chips = (
+    <div {...chipRow} style={row(u(C.gap), { flex: '0 1 auto', minWidth: 0, flexWrap: 'wrap', rowGap: u(C.gap) })}>
+      {s.repChips.map((f, i) => {
+        const on = i === active
+        return (
+          <span
+            key={i}
+            {...chipKeys(f, i)}
+            style={{
+              ...lt2Mono(s, u(C.size), { lineHeight: 1.1, whiteSpace: 'nowrap' }), ...row(u(C.mark)), boxSizing: 'border-box', minHeight: u(C.h), padding: `0 ${u(C.px)}`,
+              ...(on ? { background: orange, color: ink } : { border: `1px solid ${pale}`, borderRadius: 3, color: pale }),
+              cursor: s.live ? 'pointer' : undefined,
+            }}
+          >{!on && <LatticeGlyph name="square" />}{f.label}</span>
+        )
+      })}
+    </div>
+  )
+
+  // The search: a pale box in the frames' 2 px near-black, painted as a black box with the pale laid inside, so no light hairline shows round it on the scaled canvas.
+  // The hint is the placeholder at the global .45 (index.css) and the canvas's span the same. Its ring is pale (`FOCUS_RING`): the box's own ink would not show.
+  const hint = 'Search songs or artists…'
+  const hintType = plain([S.size, 'normal'])
+  const search = (
+    <div className="hv-search" style={{ boxSizing: 'border-box', display: 'flex', flex: 'none', width: S.w ? u(S.w) : '100%', maxWidth: '100%', minHeight: u(S.h), padding: 2, background: ink }}>
+      <div style={row(u(S.gap), { boxSizing: 'border-box', flex: 1, minWidth: 0, padding: `0 ${u(S.px)}`, background: s.onScheme[2].box1, color: ink, overflow: 'hidden' })}>
+        <span aria-hidden style={{ flex: 'none', display: 'flex', width: u(S.lens), fontSize: u(S.size) }}><LatticeGlyph name="search" fill="#6B6B6B" style={{ position: 'relative', left: '0.05em' }} /></span>
+        {s.live ? (
+          <input
+            value={q} placeholder={hint} aria-label="Search songs or artists"
+            onChange={(e) => onQuery(e.target.value)}
+            style={{ ...hintType, color: ink, flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', padding: 0 }}
+          />
+        ) : (
+          <span style={{ ...hintType, opacity: 0.45, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hint}</span>
+        )}
+      </div>
+    </div>
+  )
+  const filters = dev === 'mobile' ? (
+    <div style={col(u(C.under), { alignItems: 'stretch' })}>{chips}{search}</div>
+  ) : (
+    <div style={row(u(P.filterGap), { justifyContent: 'space-between' })}>{chips}{search}</div>
+  )
+
+  // A cell: the number at 70 %, the title over the artist at 75 %, both wrapping; `left` cells carry the centre rule.
+  const cell = (left) => ({
+    boxSizing: 'border-box', minWidth: 0, padding: `${u(P.rowPad)} ${u(P.bleed)}`, borderTop: rule, ...(left ? { borderRight: rule } : null),
+  })
+  const song = (t, left) => (
+    <div key={t.n} style={row(u(R.gap), cell(left))}>
+      <span style={lt2Mono(s, u(R.num[0]), { lineHeight: 1.2, flex: 'none', width: u(R.num[1]), opacity: 0.7, whiteSpace: 'nowrap' })}>{t.n}</span>
+      <span style={col(u(R.textGap), { flex: '1 1 0', minWidth: 0, alignItems: 'stretch' })}>
+        {t.title && <span style={wide(R.title)}>{t.title}</span>}
+        {t.artist && <span style={plain(R.artist, { opacity: 0.75, overflowWrap: 'anywhere' })}>{t.artist}</span>}
+      </span>
+    </div>
+  )
+  // One page: the two columns down the grid, the shorter one closed with empty ruled cells, over the table's foot rule.
+  const table = (cols) => {
+    const n = cols[0].length
+    return (
+      <div style={{
+        display: 'grid', gridAutoFlow: 'column', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gridTemplateRows: `repeat(${n}, minmax(${u(P.rowH)}, auto))`,
+        margin: `0 ${u(-P.bleed)}`, borderBottom: rule,
+      }}>
+        {cols.flatMap((c, ci) => [
+          ...c.map((t) => song(t, ci === 0)),
+          ...Array.from({ length: n - c.length }, (_, k) => <div key={`f${ci}.${k}`} aria-hidden style={cell(ci === 0)} />),
+        ])}
+      </div>
+    )
+  }
+  const list = shown.length === 0 ? (
+    <div style={{ margin: `0 ${u(-P.bleed)}`, borderBottom: rule }}>
+      <div style={{ ...row(0, cell(false)), minHeight: u(P.rowH), ...plain(R.artist) }}>{noSongs ? 'No songs yet.' : 'No songs match that.'}</div>
+    </div>
+  ) : sheets ? heldPages(sheets.length, pg, (p) => table(sheets[p])) : table(columns)
+
+  // The pager: the held window (`1 2 3 … 20`, never more than five labels), every cell a seventh of the row less its gaps (the frame's seven equal ones; a shorter
+  // window stands from the left at the same size): the arrows near-black on pale, the current page near-black on orange, the rest a 2 px pale outline.
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: labels, active: at, onPage, onStep, label: 'Song pages' })
+  const box = (key, child, bg, keys) => (
+    <span key={key} {...keys} style={{
+      ...lt2Mono(s, u(G.size), { lineHeight: 1, whiteSpace: 'nowrap' }), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`, minWidth: 0,
+      boxSizing: 'border-box', height: u(G.h), border: `2px solid ${bg ?? pale}`, background: bg, color: bg ? ink : pale, cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const arrow = (back) => <LatticeGlyph name="arrow" style={{ position: 'relative', top: '0.06em', transform: back ? 'scaleX(-1)' : undefined }} />
+  const pager = labels.length > 0 ? (
+    <div {...group} style={row(u(G.gap))}>
+      {box('prev', arrow(true), pale, stepKeys(-1))}
+      {labels.map((p, i) => box(keyOf(p, i), p, i === at ? orange : undefined, pageKeys(p, i === at)))}
+      {box('next', arrow(false), pale, stepKeys(1))}
+    </div>
+  ) : null
+
+  return (
+    // the narrow table runs past the page's edges, as the frames'
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: pale, overflowX: s.narrow ? 'clip' : undefined, ...(s.live && { '--hvRing': pale }) }}>
+      <div style={col(u(P.gap), { alignItems: 'stretch', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` })}>
+        {h2}
+        {filters}
+        {list}
+        {pager}
+        {status}
+      </div>
+    </div>
+  )
+}
+
 // v0 — Repertoire layout 1 · Two-column dense (§10.2 reference design)
 //
 // The reference frames stand the section on cream under a torn beige edge: a
@@ -24316,8 +25489,9 @@ function Repertoire({ s }) {
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 5; 208:23207 · 208:3739 · 208:6745) takes the same bundle: ten a page in
     // two columns down each column at every width and the same held window; it reads no `top` and no `count`. Headliner's layout 2
     // (plans/headliner/layout-2.md, section 5; 208:11798 · 208:19177 · 208:24131) takes it as Midcentury's does, and so does Backline's
-    // (plans/backline/layout-2.md, section 5; 208:51010 · 208:49915 · 208:58089).
-    if (s.paperback || s.midcentury || s.headliner || s.backline) {
+    // (plans/backline/layout-2.md, section 5; 208:51010 · 208:49915 · 208:58089) and Lattice's (plans/lattice/layout-2.md, section 5; 208:4682 ·
+    // 208:9756 · 208:13651).
+    if (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice) {
       const columnsOf = (p) => {
         const list = filtered.slice(p * perPage, (p + 1) * perPage)
         const split = Math.ceil(list.length / 2)
@@ -24335,7 +25509,7 @@ function Repertoire({ s }) {
         onPage: s.live ? (label) => setPage(Number(label) - 1) : undefined,
         onStep: s.live ? (dir) => setPage(Math.max(0, Math.min(pages - 1, pg + dir))) : undefined,
       }
-      return s.backline ? <BacklineRepertoire2 s={s} g={g} /> : s.headliner ? <HeadlinerRepertoire2 s={s} g={g} /> : s.midcentury ? <MidcenturyRepertoire2 s={s} g={g} /> : <PaperbackRepertoire2 s={s} g={g} />
+      return s.lattice ? <LatticeRepertoire2 s={s} g={g} /> : s.backline ? <BacklineRepertoire2 s={s} g={g} /> : s.headliner ? <HeadlinerRepertoire2 s={s} g={g} /> : s.midcentury ? <MidcenturyRepertoire2 s={s} g={g} /> : <PaperbackRepertoire2 s={s} g={g} />
     }
 
     // Lime — the same component in Lime's mode (964:64589 at 1440, 986:11857 at
@@ -28399,6 +29573,242 @@ function BacklineGallery2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the gallery (plans/lattice/layout-2.md, section 6; 208:4802 · 208:9877 · 208:13772: 1440 x 807, 768 x 570, 390 x 438). An own tree on
+// the seam's bundle (`g`), Backline's composition and behaviour in a new picture: one flat orange band (Scheme 5) in near-black type. At 1440 and 768 two
+// columns, the large photograph with its lighter-orange tag, and beside it `MTV`, the heading, `View list ✕` and a 2 x 2 grid of round-cornered tiles that
+// fills the column to the large photograph's foot. 390 is the one photograph with the heading and the label (`Gallery`) under it: no small line, no tiles.
+//
+// User calls, 2026-12-24: the white square play is drawn only while the gallery's YouTube link is set (all three frames draw it); a picked tile takes a
+// near-black ring inside (no frame draws one) and a second press hands the large photograph back; the sample is the frame's five seats; and the large photograph
+// is round-cornered at 1440 alone, as drawn. `View list` opens every filled slot full screen, which no frame draws.
+//
+// `vm.pad` carries the surplus (LT2_STAGES); `u(v)` is a frame px in the root's cqw, the frame's own numbers at all three widths. Every height is a minimum: the
+// row is the large photograph's, which the head and the tiles fill, so a heading of more lines takes the tiles' height only down to theirs and then grows both.
+// `h2`'s third number and the tag's `y` lower the ink alone, where Blink seats it off Figma's; `pr` keeps the narrow tags the frame's width.
+// Fields it reads: `images`, `kicker`, `heading`, `featureTag`, `viewLabel`, `youtube`.
+const LT2_GALLERY = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, cols: [772.86, 545.14], featH: 615, r: 20, ring: 4, line: 2,
+    tag: { at: 10, px: 8, py: 4, h: 26, size: [11, 1.2] }, sq: 84, play: 27,
+    side: 12, head: { kicker: [13, 1.2], gap: 6, h2: [32, 0.991, 1.3], label: [13, 1.2], labelGap: 10 },
+    tiles: { gap: 12, h: 268.85, r: 20 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, colGap: 16, cols: [411, 289], featH: 416, r: 0, ring: 3, line: 2,
+    tag: { at: 8.59, px: 6.9, pr: 11.4, py: 3.4, h: 24.8, size: [9, 1.267], y: 1 }, sq: 72, play: 23,
+    side: 10.3, head: { kicker: [11, 1.222], gap: 6, h2: [27, 1.007, 1], label: [11, 1.222], labelGap: 8.6 },
+    tiles: { gap: 10.3, h: 160.77, r: 20 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, gap: 16.8, featH: 285.19, r: 0,
+    tag: { at: 7, px: 5.6, pr: 9.8, py: 3, h: 24, size: [9, 1.267], y: 1 }, sq: 59, play: 19,
+    head: { h2: [20, 1], label: [10, 1.26], labelGap: 7 },
+  },
+}
+function LatticeGallery2({ s, g }) {
+  const { pick, setPick, src, setSrc } = g
+  // The full-screen viewer `View list` opens: the slot it shows, -1 shut. Live only; this block's own state.
+  const [view, setView] = useState(-1)
+  // the label that opened it, so closing hands the focus back there and not to the page's top
+  const opener = useRef(null)
+  const shut = () => { setView(-1); opener.current?.focus() }
+  const dev = hl2Dev(s)
+  const P = LT2_GALLERY[dev]
+  const T = P.tag
+  const H = P.head
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = s.tx                    // #111111
+  const pale = s.onScheme[2].bg       // #F2F2F2
+  const light = s.onScheme[2].box1    // #FAFAFA, the play square and the viewer's buttons
+  const mob = dev === 'mobile'
+  const seat = (y) => (y ? { position: 'relative', top: u(y) } : null)
+  const mono = ([size, lh], extra) => lt2Mono(s, u(size), { lineHeight: lh, ...extra })
+  // a pressable span (live alone) takes the page's keyboard ring in near-black (`.hv-focus`, `--hvRing` on the root)
+  const press = (go, label) => ({
+    role: 'button', tabIndex: 0, 'aria-label': label, className: 'hv-focus', onClick: go,
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } },
+  })
+
+  // The seam's `pick` (a tile moves into the large seat, a second press hands it back) and `src` (1: the YouTube player in the large photo's place,
+  // where the page can embed; else the square links out to it, the video's rule).
+  const active = s.live && pick >= 0 ? pick : 0
+  const reel = s.gallerySources[1]
+  const embeds = !!reel.embed && s.videoEmbeds
+  const playing = s.live && src === 1 && embeds
+  const filled = [0, 1, 2, 3, 4, 5, 6].filter((i) => s.images[i])
+  // One photograph, a centred cover as every frame's; an empty seat is near-black with pale initials, lifted (`lift`) clear of the play square.
+  const photo = (i, size, lift) => (
+    <Photo s={s} slot={`images:${i}`} src={s.images[i]} initialsSize={size} ink={pale}
+      style={s.images[i] ? { objectPosition: s.imagesPos[i] } : { background: ink, ...(lift && { boxSizing: 'border-box', paddingBottom: lift }) }} />
+  )
+
+  // The tag takes at most half the photograph's width, wrapping past it (its cap is measured there).
+  const tag = !playing && s.galTag ? (
+    <span style={mono(T.size, {
+      position: 'absolute', left: u(T.at), top: u(T.at), maxWidth: `calc(50% - ${u(T.at)})`, boxSizing: 'border-box', minHeight: u(T.h),
+      padding: `${u(T.py)} ${u(T.pr ?? T.px)} ${u(T.py)} ${u(T.px)}`, background: s.box1, color: '#FFFFFF', overflowWrap: 'anywhere',
+    })}><span style={seat(T.y)}>{s.galTag}</span></span>
+  ) : null
+  const act = !s.live || !reel.url ? null
+    : embeds ? { as: 'span', props: press(() => setSrc(1), 'Play the video') }
+    : { as: 'a', props: { ...extLink(s, reel.url), 'aria-label': reel.embed ? 'Watch the video on YouTube' : 'Open the video', className: 'hv-focus' } }
+  const SquareTag = act?.as ?? 'span'
+  // the square lies on a photograph, so its ring is pale
+  const square = !playing && reel.url ? (
+    <SquareTag {...act?.props} style={{
+      position: 'absolute', left: '50%', top: '46%', transform: 'translate(-50%, -50%)', ...row('0px', { justifyContent: 'center' }),
+      width: u(P.sq), height: u(P.sq), borderRadius: 2, background: light, color: ink, fontSize: u(P.play), textDecoration: 'none',
+      cursor: act ? 'pointer' : undefined, ...(act && { '--hvRing': pale }),
+    }}><LatticeGlyph name="play" /></SquareTag>
+  ) : null
+  const feature = (
+    <div style={{ position: 'relative', minWidth: 0, minHeight: u(P.featH), overflow: 'hidden', borderRadius: P.r ? u(P.r) : undefined }}>
+      <div style={{ position: 'absolute', inset: 0 }}>
+        {playing ? (
+          <iframe
+            key={reel.embed} src={reel.embed} title="YouTube video player"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
+          />
+        ) : photo(active, mob ? 40 : 56, square && u(P.sq * 2.4 + P.featH * 0.08))}
+      </div>
+      {tag}
+      {square}
+    </div>
+  )
+
+  // The label that opens every photo: its words, then the drawn `✕` in a span of its own, so the label's node prints the field alone. Live, it opens the
+  // viewer on the large photo's slot (else the first photo); with no photo it is a picture. It takes at most a third of its row, wrapping past it, so
+  // the heading keeps the rest.
+  const openAt = s.images[active] ? active : filled[0]
+  const opens = s.live && filled.length > 0
+  const label = (
+    <span ref={opener} {...(opens ? press(() => setView(openAt), 'View every photo') : null)} style={{
+      ...row('0.8em', { flex: 'none', alignSelf: mob ? 'center' : 'flex-start' }), ...mono(H.label), maxWidth: '33.33%', cursor: opens ? 'pointer' : undefined,
+    }}>
+      <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.galView[mob ? 1 : 0]}</span>
+      <LatticeGlyph name="close" style={{ position: 'relative', top: '0.09em' }} />
+    </span>
+  )
+  // The heading, fitted to its longest unbroken run (`vm.titleWordEms`) against the room the widest label (its third) leaves it, wrapping between words.
+  const free = (mob ? P.fw - 2 * P.padX : P.cols[1]) * 0.6666 - H.labelGap
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={{
+      margin: 0, fontFamily: s.display, fontWeight: 500, lineHeight: H.h2[1], letterSpacing: LT2_TRACK, textTransform: 'uppercase', minWidth: 0, overflowWrap: 'anywhere', ...seat(H.h2[2]),
+      fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(free)} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{s.title}</h2>
+  ) : null
+
+  // The tiles (1440, 768): slots 1-4 in a 2 x 2 grid that fills the column to the large photo's foot. A visitor's pick wears a near-black ring inside with a
+  // pale line within it (user call, 2026-12-28: the one shows on the orange, the other on a dark photograph), an overlay, so no photograph is inset.
+  const W = P.tiles
+  const tiles = W && (
+    <div style={{
+      display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gridTemplateRows: `repeat(2, minmax(${u(W.h)}, 1fr))`, gap: u(W.gap), flex: '1 0 auto',
+    }}>
+      {[1, 2, 3, 4].map((at) => {
+        const on = s.live && pick === at
+        const go = () => { setSrc(0); setPick(on ? -1 : at) }
+        // an empty tile has nothing to show large, so it takes no press
+        const can = s.live && !!s.images[at]
+        return (
+          <div key={at} {...(can ? { ...press(go, on ? 'Show the first photo again' : `Show photo ${at + 1} large`), 'aria-pressed': on } : null)} style={{
+            position: 'relative', minWidth: 0, borderRadius: u(W.r), cursor: can ? 'pointer' : undefined,
+          }}>
+            <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 'inherit' }}>{photo(at, dev === 'desktop' ? 32 : 20)}</div>
+            {on && <span aria-hidden style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: `inset 0 0 0 ${u(P.ring)} ${ink}, inset 0 0 0 ${u(P.ring + P.line)} ${pale}`, pointerEvents: 'none' }} />}
+          </div>
+        )
+      })}
+    </div>
+  )
+
+  // The viewer: every photo full screen over the page (layout 3's recipe: focus and scroll lock off a callback ref, Escape, the arrow keys, a click
+  // outside closes), on near-black with the play square's pale buttons and a pale count. A sibling of the stage, never inside it: the root is a
+  // `containerType` box, no place for a fixed one.
+  const shown = view >= 0 && s.images[view] ? view : -1
+  const at = filled.indexOf(shown)
+  const step = (d) => setView(filled[(at + d + filled.length) % filled.length])
+  const ctl = (name, go, sign, pos) => (
+    <button type="button" aria-label={name} className="hv-focus" onClick={(e) => { e.stopPropagation(); go() }} style={{
+      position: 'absolute', ...pos, width: mob ? 44 : 52, height: mob ? 44 : 52, borderRadius: 2, border: 0, padding: 0, cursor: 'pointer',
+      background: light, color: ink, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: mob ? 20 : 24,
+    }}>{sign}</button>
+  )
+  const viewer = s.live && shown >= 0 && (
+    <div
+      role="dialog" aria-modal="true" aria-label={s.title || 'Gallery'} tabIndex={-1}
+      ref={(el) => {
+        if (!el) return
+        if (!el.contains(el.ownerDocument.activeElement)) el.focus()
+        const html = el.ownerDocument.documentElement
+        const bodyEl = el.ownerDocument.body
+        const was = [html.style.overflow, html.style.scrollbarGutter, bodyEl.style.overflow]
+        html.style.overflow = 'hidden'
+        html.style.scrollbarGutter = 'stable'
+        bodyEl.style.overflow = 'hidden'
+        return () => {
+          html.style.overflow = was[0]
+          html.style.scrollbarGutter = was[1]
+          bodyEl.style.overflow = was[2]
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); shut() }
+        else if (e.key === 'ArrowLeft' && filled.length > 1) step(-1)
+        else if (e.key === 'ArrowRight' && filled.length > 1) step(1)
+      }}
+      onClick={shut}
+      style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(17, 17, 17, 0.95)', outline: 'none', overscrollBehavior: 'contain', '--hvRing': pale }}
+    >
+      <div style={{ position: 'absolute', inset: mob ? '68px 12px 80px' : '76px 104px' }}>
+        <img src={s.images[shown]} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+      </div>
+      {ctl('Close', shut, <LatticeGlyph name="close" />, { top: mob ? 12 : 16, right: mob ? 12 : 16 })}
+      {filled.length > 1 && ctl('Previous photo', () => step(-1), <LatticeGlyph name="arrow" style={{ transform: 'scaleX(-1)' }} />, mob ? { left: 16, bottom: 18 } : { left: 28, top: 'calc(50% - 26px)' })}
+      {filled.length > 1 && ctl('Next photo', () => step(1), <LatticeGlyph name="arrow" />, mob ? { right: 16, bottom: 18 } : { right: 28, top: 'calc(50% - 26px)' })}
+      {filled.length > 1 && (
+        <span style={lt2Mono(s, '14px', {
+          position: 'absolute', left: '50%', bottom: mob ? 30 : 28, transform: 'translateX(-50%)', pointerEvents: 'none', whiteSpace: 'nowrap', color: pale,
+        })}>{at + 1} / {filled.length}</span>
+      )}
+    </div>
+  )
+
+  const inner = mob ? (
+    <div style={col(u(P.gap), { alignItems: 'stretch' })}>
+      {feature}
+      <div style={row(u(H.labelGap), { justifyContent: h2 ? 'space-between' : 'flex-end', alignItems: 'center' })}>{h2}{label}</div>
+    </div>
+  ) : (
+    <div style={{ display: 'grid', gridTemplateColumns: `minmax(0, ${P.cols[0]}fr) minmax(0, ${P.cols[1]}fr)`, columnGap: u(P.colGap) }}>
+      {feature}
+      <div style={col(u(P.side), { alignItems: 'stretch', minWidth: 0 })}>
+        <div style={row(u(H.labelGap), { justifyContent: s.galKicker || h2 ? 'space-between' : 'flex-end', alignItems: 'flex-start' })}>
+          {(s.galKicker || h2) && (
+            <div style={col(u(H.gap), { alignItems: 'flex-start', flex: '1 1 0', minWidth: 0 })}>
+              {s.galKicker && <span style={mono(H.kicker, { overflowWrap: 'anywhere', maxWidth: '100%' })}>{s.galKicker}</span>}
+              {h2}
+            </div>
+          )}
+          {label}
+        </div>
+        {tiles}
+      </div>
+    </div>
+  )
+
+  return (
+    <>
+      <div style={{ containerType: 'inline-size', background: s.bg, color: ink, ...(s.live && { '--hvRing': ink }) }}>
+        <div style={{ padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>{inner}</div>
+      </div>
+      {viewer}
+    </>
+  )
+}
+
 function Gallery({ s }) {
   // Hooks before the layout branch, the way Media takes them: `s.v0` is a prop
   // and not a hook's business, so the branch below cannot be the thing that
@@ -29474,10 +30884,11 @@ function Gallery({ s }) {
     // It reads its own seats (the large photo slot 0 at rest, the tiles 1-4: `home` and `railSlot` are six tiles' rule) and keeps the seam's
     // `pick` (a tile moves into the large seat, a second click hands it back, live only); `src` is its YouTube player's switch.
     // Midcentury's (MidcenturyGallery2, plans/midcentury/layout-2.md, section 6) takes the same arm and the same bundle, and so does Headliner's
-    // (HeadlinerGallery2, plans/headliner/layout-2.md, section 6) and Backline's (BacklineGallery2, plans/backline/layout-2.md, section 6).
-    if (s.paperback || s.midcentury || s.headliner || s.backline) {
+    // (HeadlinerGallery2, plans/headliner/layout-2.md, section 6), Backline's (BacklineGallery2, plans/backline/layout-2.md, section 6) and Lattice's
+    // (LatticeGallery2, plans/lattice/layout-2.md, section 6).
+    if (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice) {
       const g = { pick, setPick, src, setSrc }
-      return s.backline ? <BacklineGallery2 s={s} g={g} /> : s.headliner ? <HeadlinerGallery2 s={s} g={g} /> : s.midcentury ? <MidcenturyGallery2 s={s} g={g} /> : <PaperbackGallery2 s={s} g={g} />
+      return s.lattice ? <LatticeGallery2 s={s} g={g} /> : s.backline ? <BacklineGallery2 s={s} g={g} /> : s.headliner ? <HeadlinerGallery2 s={s} g={g} /> : s.midcentury ? <MidcenturyGallery2 s={s} g={g} /> : <PaperbackGallery2 s={s} g={g} />
     }
 
     // The masonry, column by column, in the heights the frame draws. Their
@@ -32420,6 +33831,170 @@ function BacklineCalendar2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the calendar (plans/lattice/layout-2.md, section 8; frames 208:4930 in the wrapper 208:4927 · 208:9996 · 208:13875). Near-black #262626 (Scheme 3),
+// straight against its neighbours: `Book <first name>®` and the tabs over a half-strength rule, a wide heading with the two labels at its right, and the dates, each a
+// rounded strip: the picked one orange with near-black type, the others darker than the ground with a grey edge. Each: the date in a column of a set width, the weekday
+// over the kind, `From` small over the amount, an outlined square with a thin arrow. 390 draws one tab, no labels, the short weekday, no `From` and no square.
+//
+// User calls, 2026-12-24: **the last four templates' behaviour** (`HeadlinerCalendar2`): the tabs are links, a click on an open strip picks it and the orange follows, a second
+// unpicks, the arrow is the Book link (`calBookTo`), named by `slotCta`; **at 390 the strip a visitor has tapped gains the square** (`g.picked`: their own pick, never the
+// resting cue); **a booked or past strip's words at .52**, the small labels too, not .52 of their own .8; the heading may take one line more than the frame's, so
+// **heights are minimums**: 861 / 837 / 699 are the content's own sums, and fewer dates make a shorter block.
+//
+// The stage is `vm.pad`'s (LT2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, rules and edges 1 px. The frames' picked strip has
+// no edge and so is 1.8 to 2 px shorter than the others; all are one height here, or a pick would move the list (at 1440 the list is stated for four full ones, 768 and 390 take
+// the mean). `hw` is the heading's box: the frame's at 1440 and 390, but 506 at 768 for its 520.8, where the stand-in face is narrow enough to set the sample on two lines and
+// not the frame's three. `labels[2]` is the room under the labels, which at 1440 stand beside the heading's last line and not on its foot. The tabs read 13 and 12 on the nodes
+// with boxes cut for one size, 12.6.
+// `tap` is what the 390 square brings: closer gaps and a closer edge, so the weekday keeps its place and the price alone moves. There an amount is fitted by its widest word
+// (`sl.amountEms`) to the room a tapped strip leaves it, so a tap changes no size; `midMin: null` is the kind's longest word, whole (`Anniversary`), for which the date's
+// column gives up its spare width before anything else does.
+// Fields it reads: `eyebrow` (`vm.calKicker`), `tabDates` / `tabPackages` / `tabEnquire`, `heading`, `dateLabel`, `availLabel`, `slots`, `slotCta` (a name, not printed).
+const LT2_CALENDAR = {
+  desktop: {
+    fw: 1440, top: 86.4, foot: 86.4, padX: 44.1, gap: 19.8, rule: 0.9,
+    kick: [19, 1], tab: [12.6, 1.214], tabGap: 19.8, h2: [39, 1], hw: 590.5, labels: [12, 1.17, 13.9], labelGap: 28.8, list: 5.4,
+    strip: { minH: 128.7, padX: 19.8, r: 14, gap: 25.2, mark: [47, 1, '-0.011em'], markW: 225, midMin: 160, day: [18, 1], dayGap: 5.4, kind: [12, 1.2],
+      lead: [10, 1.17], priceGap: 5.4, amount: [21, 0.986], sq: 45, thin: 14 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, gap: 18.9, rule: 1,
+    kick: [20, 1], tab: [12, 1.198], tabGap: 18.9, h2: [37, 1.0054], hw: 506, labels: [11, 1.182, 0], labelGap: 16, list: 6,
+    strip: { minH: 118.93, padX: 18.9, r: 14, gap: 24.1, mark: [33, 1.012, '-0.009em'], markW: 215, midMin: 132, day: [14, 1], dayGap: 6, kind: [11, 1.222],
+      lead: [10, 1.2], priceGap: 6, amount: [20, 1], sq: 43, thin: 14 },
+  },
+  mobile: {
+    fw: 390, top: 53.99, foot: 51.28, padX: 22.34, gap: 14.34, rule: 0.93,
+    kick: [18, 1.0556], tab: [10, 1.2], tabGap: 14.34, h2: [28, 1], hw: 345.3, labels: null, labelGap: 0, list: 5.59,
+    strip: { minH: 107.515, padX: 14.34, r: 10, gap: 18.25, mark: [25, 1, '-0.009em'], markW: 126.54, midMin: null, day: [11, 1], dayGap: 5.59, kind: [10, 1.2],
+      lead: null, priceGap: 0, amount: [19, 1], amountFit: 79, sq: 35, thin: 13, tap: { edge: 8, price: 5, sq: 8 } },
+  },
+}
+function LatticeCalendar2({ s, g }) {
+  const { cur, setSel, blocked, picked } = g
+  const dev = hl2Dev(s)
+  const P = LT2_CALENDAR[dev]
+  const R = P.strip
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const mob = dev === 'mobile'
+  const pale = s.tx                   // #F2F2F2
+  const orange = s.onScheme[5].bg     // #ED6D40
+  const ink = s.onScheme[5].tx        // #111111
+  const wide = ([size, lh, ls], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: ls ?? LT2_TRACK, textTransform: 'uppercase', ...extra,
+  })
+  const mono = ([size, lh], extra) => lt2Mono(s, u(size), { lineHeight: lh, ...extra })
+
+  // The head row: the line over the heading and the tabs, apart, the tabs wrapping under the line when they do not fit. The dot marks this section's own tab.
+  const tabs = mob ? s.calTabs.filter((t) => t.to === 'calendar') : s.calTabs
+  const headRow = (!!s.calKicker || tabs.length > 0) && (
+    <div style={row(u(P.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(P.gap / 2), minHeight: u(P.kick[0] * P.kick[1]) })}>
+      {!!s.calKicker && <p style={wide(P.kick, { minWidth: 0, overflowWrap: 'anywhere' })}>{s.calKicker}</p>}
+      {tabs.length > 0 && (
+        <div style={row(u(P.tabGap), { marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end', rowGap: u(P.tabGap / 2), minWidth: 0 })}>
+          {tabs.map((t) => {
+            const href = navHref(s, t.to)
+            const Tag = href ? 'a' : 'span'
+            return (
+              <Tag key={t.to} href={href} className={href ? 'hv-focus' : undefined} style={{
+                ...row('0px'), minWidth: 0, ...mono(P.tab), color: pale, textDecoration: 'none', cursor: href ? 'pointer' : undefined,
+              }}>
+                {t.to === 'calendar' && (
+                  <span aria-hidden style={{ flex: 'none', display: 'flex', boxSizing: 'border-box', width: '1.4em', paddingLeft: '0.09em' }}><LatticeGlyph name="dot" /></span>
+                )}
+                <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{t.label}</span>
+              </Tag>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+
+  // The heading row: the heading, fitted to its widest unbroken run (`vm.titleWordEms`), and the two labels hugging the right edge (not at 390). They keep to the
+  // room beside the heading's box; each `↓` is held to its word by a no-break space.
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={wide(P.h2, {
+      flex: '0 1 auto', minWidth: 0, maxWidth: u(P.hw), overflowWrap: 'anywhere', fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    })}>{s.title}</h2>
+  ) : null
+  const labels = !!P.labels && (!!s.calDateLabel || !!s.calAvailLabel) && (
+    <div style={mono(P.labels, {
+      flex: 'none', marginLeft: 'auto', marginBottom: h2 ? u(P.labels[2]) : undefined, maxWidth: `calc(100% - ${u(P.hw)} - ${u(P.labelGap)})`, opacity: 0.8, textAlign: 'right', overflowWrap: 'anywhere',
+    })}>
+      {!!s.calDateLabel && <span>{`${s.calDateLabel}\u00a0↓`}</span>}
+      {!!s.calDateLabel && !!s.calAvailLabel && <span aria-hidden>{' · '}</span>}
+      {!!s.calAvailLabel && <span>{`${s.calAvailLabel}\u00a0↓`}</span>}
+    </div>
+  )
+
+  // The strips. The keyboard picks through a strip's date, weekday and price, one pressable element beside the arrow (never round it: a link inside a button). The
+  // ring is pale on the dark strips and near-black on the orange one, whose arrow reads the same property.
+  const strip = (lit, right = R.padX) => ({
+    boxSizing: 'border-box', minHeight: u(R.minH), padding: `${u(R.padX / 2)} ${u(right)} ${u(R.padX / 2)} ${u(R.padX)}`, borderRadius: u(R.r),
+    ...(lit ? { background: orange, border: `1px solid ${orange}`, color: ink, ...(s.live && { '--hvRing': ink }) }
+      : { background: s.box3, border: `1px solid ${LT2_CARD_EDGE}` }),
+  })
+  const slotRow = (sl, i) => {
+    const shut = blocked(sl)
+    const lit = !!cur && sl.iso === cur
+    const pickable = s.live && !!sl.iso && !shut
+    const toggle = () => setSel((v) => (v === sl.iso ? '' : sl.iso))
+    const pick = pickable ? (e) => (e.target.closest?.('a') ? setSel(sl.iso) : toggle()) : undefined
+    const keys = pickable ? {
+      role: 'button', tabIndex: 0, className: 'hv-focus', 'aria-pressed': lit,
+      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } },
+    } : {}
+    const dim = shut ? { opacity: 0.52 } : null
+    const soft = (o) => ({ opacity: shut ? undefined : o })
+    const href = shut ? undefined : navHref(s, s.calBookTo)
+    const Square = href ? 'a' : 'span'
+    const day = mob ? sl.short : sl.day
+    const arrow = !mob || (lit && picked && !!href)
+    const tap = arrow && R.tap
+    return (
+      <div key={i} onClick={pick} style={{ ...row(u(tap ? tap.sq : R.gap)), ...strip(lit, tap ? tap.edge : undefined), cursor: pick ? 'pointer' : undefined }}>
+        <div {...keys} style={row(u(tap ? tap.price : R.gap), { flex: '1 1 0', minWidth: 0 })}>
+          <span style={wide(R.mark, { flex: mob ? `0 1000 ${u(R.markW)}` : 'none', width: mob ? undefined : u(R.markW), minWidth: mob ? 'min-content' : undefined, marginRight: tap ? u(R.gap - tap.price) : undefined, whiteSpace: 'nowrap', ...dim })}>{sl.mark}</span>
+          <div style={col(u(R.dayGap), { flex: '1 1 0', minWidth: R.midMin ? u(R.midMin) : 'min-content', alignItems: 'stretch', ...(!R.midMin && { overflowWrap: 'break-word' }), ...dim })}>
+            {!!day && <span style={wide(R.day, { whiteSpace: 'nowrap' })}>{day}</span>}
+            {!!sl.kind && <span style={mono(R.kind, soft(0.8))}>{sl.kind}</span>}
+          </div>
+          {(!!sl.priceParts.amount || (!!R.lead && !!sl.priceParts.lead)) && (
+            <div style={col(u(R.priceGap), { flex: '0 1 auto', minWidth: 0, maxWidth: R.amountFit ? u(R.amountFit) : undefined, alignItems: 'flex-end', textAlign: 'right', ...dim })}>
+              {!!R.lead && !!sl.priceParts.lead && <span style={mono(R.lead, soft(0.75))}>{sl.priceParts.lead}</span>}
+              {!!sl.priceParts.amount && (
+                <span style={wide(R.amount, R.amountFit && sl.amountEms ? { fontSize: `min(${u(R.amount[0])}, calc(${u(R.amountFit)} / ${sl.amountEms}))` } : undefined)}>{sl.priceParts.amount}</span>
+              )}
+            </div>
+          )}
+        </div>
+        {arrow && (
+          <Square {...(href ? { href, 'aria-label': s.calSlotCta || undefined, className: 'hv-focus' } : { 'aria-hidden': true })} style={{
+            ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(R.sq), height: u(R.sq), border: '1px solid currentColor', borderRadius: 2,
+            color: lit ? ink : pale, ...(lit ? null : soft(0.85)), ...dim,
+          }}><LatticeGlyph name="thin" style={{ fontSize: u(R.thin) }} /></Square>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: pale, ...WRAP_LONG, ...(s.live && { '--hvRing': pale }) }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...col(u(P.gap), { alignItems: 'stretch' }) }}>
+        {headRow}
+        <div aria-hidden style={{ flex: 'none', boxSizing: 'border-box', height: u(P.rule), borderTop: `1px solid ${pale}`, opacity: 0.5 }} />
+        {(h2 || labels) && <div style={row(u(P.labelGap), { justifyContent: 'space-between', alignItems: 'flex-end' })}>{h2}{labels}</div>}
+        <div style={col(u(P.list), { alignItems: 'stretch' })}>
+          {s.calSlots.length === 0 ? (
+            <div style={{ ...row('0px'), ...strip(false) }}><span style={mono(R.kind, { fontSize: u(R.kind[0] * 1.2), opacity: 0.8, textTransform: 'none' })}>No dates yet.</span></div>
+          ) : s.calSlots.map(slotRow)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Calendar({ s }) {
   // The month on show, as an offset into `s.calMonths`, and the day the visitor
   // has picked. Both inert on the editor canvas, where the section is a picture
@@ -33197,6 +34772,8 @@ function Calendar({ s }) {
     // Backline's (BacklineCalendar2, plans/backline/layout-2.md, section 8) takes Headliner's bundle.
     if (s.midcentury) return <MidcenturyCalendar2 s={s} g={{ cur, setSel, blocked }} />
     if (s.backline) return <BacklineCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
+    // Lattice's (LatticeCalendar2, plans/lattice/layout-2.md, section 8) takes Headliner's bundle too.
+    if (s.lattice) return <LatticeCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
     if (s.headliner) return <HeadlinerCalendar2 s={s} g={{ cur, setSel, blocked, picked: !!sel && cur === sel }} />
     if (s.paperback) return <PaperbackCalendar2 s={s} g={{ cur, setSel, blocked }} />
 
@@ -37424,6 +39001,406 @@ function HeadlinerMap2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the map (208:5010 1440 x 900 · 208:10076 768 x 860.02 · 208:13928 390 x 1291.12; plans/lattice/layout-2.md, section 9): the orange band the
+// form goes on in, two columns at 1440 (659 each) and 768 (328.96 and the rest: the frame's right card ends 45 short of the margin, ours reaches it, user call),
+// one at 390. Left, the near-black travel card (the numbered label and the teal chip, the heading, the two places either side of a dashed rule, three rounded
+// tiles, the two buttons) over the page's other gigs, their dates in square and round badges by turns. Right, the pale map card and its drawn grey map.
+// Headliner's mechanics (`HeadlinerMap2`; user call, 2026-12-24). The colours are the frame's, the low contrasts too (the orange route 2.19:1 off the disc, the
+// outer ring 2.14:1, the rows' grey rule 1.29:1: user call).
+//
+// `[size, line height, seat]`: the seat lowers the ink alone. Every height is a minimum. A row's slack takes a long venue's second line (user call). The map card's
+// is `cardMin`, and the art gives up one title line before the card grows, so a two-line venue does not move the page.
+const LT2_MAP = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, left: 659, colGap: 24, stack: 16, cardMin: 708, r: 16,
+    card: {
+      pad: 26, gap: 14, label: { size: [12, 1.2], num: 58.81, gap: 10, dash: 30 }, chip: { h: 26.63, size: [11, 1.15], pl: 11, pr: 14.2, sq: 5.86, in: 6 },
+      h2: [24, 1.0208, 1.5], hw: 605,
+      loc: { label: [11, 1.2], vgap: 6, value: [20, 1], gap: 10, cols: [200, 0, 164], dash: [2, 4, 2], end: true },
+      stat: { pad: 12, gap: 10, label: [11, 1.2], vgap: 4, value: [20, 1, 1.2], over: 0 },
+      pills: { h: 46, pad: 22, gap: 10, size: 13, arrow: 8.48, mark: 9, between: 10 },
+    },
+    list: {
+      gap: 6, label: [12, 1.2, -0.5], labelPad: 4, minH: 85.5, pad: 2, badge: 64, month: [11, 1.2, 0.6], badgeGap: 6, day: [20, 1, 1], rowGap: 16,
+      venue: [24, 0.875], track: '-0.027em', textGap: 6, meta: [12, 1.2, -0.7],
+    },
+    pager: { h: 46, gap: 10, size: 15 },
+    map: {
+      pad: 22, gap: 12, head: [12, 1.2, -0.5], note: [12, 1.2, -0.5], title: [22, 0.982, 1], titleGap: 6, place: [12, 1.2], w: 613, h: 555.22, line: [12, 1.2, 0.3],
+      zoom: { d: 34, gap: 6, right: 14, bottom: 14, sign: 11, y: 0.6 },
+    },
+    // the drawing, in frame px from the box's centre: `grid` [phase x, phase y, step x, step y, line], `roads` the two strokes; `c` seats a pin under its share of
+    // the box and `home` over the rings' centre (Midcentury's `MC2_MAP_PINS` and `MC2_MAP_AT`, the same seats)
+    art: { grid: [-7.5, -40.6, 100, 79.75, 2], roads: [8.5, 9.9], rings: [670, 437, 226], dash: [4, 2], blob: [245.19, -49.03, -66.63, [113, 132, 98, 147]], pin: 18, pinR: 8, c: 7.64, home: 9, route: [3, 135, 6, 3] },
+  },
+  tablet: {
+    fw: 768, top: 72.37, foot: 72.37, padX: 24.44, left: 328.96, colGap: 15.04, stack: 12.97, cardMin: 715.26, r: 12,
+    card: {
+      pad: 21.05, gap: 11.28, label: { size: [9, 1.253, 0.6], num: 46.99, gap: 8.08, dash: 24.44 }, chip: { h: 21.62, size: [9, 1.149], pl: 9.08, pr: 11.2, sq: 5.13, in: 4.89 },
+      h2: [20, 1, 0.4], hw: 284.86,
+      // the places take the frame's shares here, where its longer label stands on two lines
+      loc: { label: [9, 1.2, 0.9], vgap: 5.64, value: [13, 1, 1], gap: 8.08, cols: [133.4, 11.28, 124.01], share: true, dash: [1.88, 3.76, 1.88] },
+      stat: { pad: 9.68, gap: 8.08, label: [9, 1.149, 0.8], vgap: 3.76, value: [19, 1], over: 6 },
+      pills: { h: 37.6, pad: 17.76, gap: 8.08, size: 11, arrow: 3, mark: 7.52, between: 7.69, stacked: true },
+    },
+    list: {
+      gap: 5.64, label: [10, 1.128, 0.7], labelPad: 3.92, minH: 89.5, pad: 2, badge: 51.69, month: [9, 1.149, 1.2], badgeGap: 5.64, day: [18, 1, 0.5], rowGap: 12.97,
+      venue: [11, 1.09], track: '-0.008em', textGap: 5.64, meta: [10, 1.128, 1.2],
+    },
+    pager: { h: 39.22, gap: 8.43, size: 13 },
+    map: {
+      pad: 17.76, gap: 9.68, head: [10, 1.128, 1], note: [9, 1.253, 0.9], title: [19, 1], titleGap: 5.64, place: [10, 1.128, 0.7], w: 337.6, h: 589.32, line: [9, 1.253, 0.9],
+      zoom: { d: 27.26, gap: 4.89, right: 11.45, bottom: 11.69, sign: 9, y: 0.7 },
+    },
+    art: { grid: [15.2, -27, 80.15, 64.5, 1.7], roads: [6.2, 6.5], rings: [710.5, 462.37, 238.86], dash: [3.76, 1.88], blob: [116.55, -22.33, -70.84, [54, 60, 48, 70]], pin: 15.04, pinR: 8, c: 10.31, home: 7.28, route: [2.82, 63.91, 5.64, 2.82] },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, padX: 24, left: 0, colGap: 19.6, stack: 11.2, cardMin: 620.84, r: 12,
+    card: {
+      pad: 18.2, gap: 9.8, label: { size: [10, 1.2, 0.9], num: 49, gap: 7, dash: 21 }, chip: { h: 21.4, size: [10, 1.1], pl: 8, pr: 7.7, sq: 5.13, in: 4.2 },
+      h2: [20, 1, 0.4], hw: 303.6,
+      loc: { label: [9, 1.222, 1.2], vgap: 6, value: [12, 1, 0.3], gap: 7, cols: [0, 21, 0], dash: [2, 4, 2] },
+      stat: { pad: 8.4, gap: 7, label: [9, 1.222, 1.7], vgap: 4, value: [17, 1, 0.8], over: 4 },
+      pills: { h: 38, pad: 15.4, gap: 7, size: 11, arrow: 7.19, mark: 6.3, between: 7 },
+    },
+    list: {
+      gap: 6, label: [10, 1.2, 0.5], labelPad: 2.8, minH: 62.59, pad: 2, badge: 44.8, month: [9, 1.222, 0.7], badgeGap: 6, day: [15, 1, 1], rowGap: 11.2,
+      venue: [11, 1.09], track: '-0.005em', textGap: 6, meta: [10, 1.2, 0.7],
+    },
+    pager: { h: 32.19, gap: 7, size: 11 },
+    map: {
+      pad: 15.4, gap: 8.4, head: [10, 1.2, 0.7], note: [10, 1.2, 0.7], title: [20, 1], titleGap: 6, place: [10, 1.2, 1.1], w: 309.2, h: 500.84, line: [10, 1.2, 0.75],
+      zoom: { d: 28, gap: 4.2, right: 9.78, bottom: 9.78, sign: 10, y: 1.1 },
+    },
+    art: { grid: [-15.4, -27.6, 69.9, 55.8, 1.7], roads: [5.7, 6.7], rings: [605, 395, 204], dash: [4, 2], blob: [123.69, -24.76, -60.09, [60, 67, 48, 74]], pin: 13, pinR: 6, c: 8.72, home: 6.29, route: [3, 68, 6, 3] },
+  },
+}
+
+function LatticeMap2({ s, g }) {
+  const { pages, pg, feat, gig, rowsOf, onPick, zoom, setZoom, setPage, stats, dir, win, first, shown } = g
+  const dev = hl2Dev(s)
+  const P = LT2_MAP[dev]
+  const C = P.card
+  const L = P.list
+  const M = P.map
+  const A = P.art
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = s.tx            // #111111
+  const orange = s.bg         // #ED6D40
+  const pale = O[2].bg        // #F2F2F2
+  const coal = O[3].box3      // #161616
+  const teal = O[4].bg        // #5C939F
+  const grey = O[1].bg        // #DADADA
+  const line = O[1].box3      // #C4C4C4: the map card's edge, the street grid and the roads
+  const mob = dev === 'mobile'
+  const wide = ([size, lh, y], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...(y && { position: 'relative', top: u(y) }), ...extra,
+  })
+  const mono = ([size, lh, y], extra) => lt2Mono(s, u(size), { lineHeight: lh, minWidth: 0, overflowWrap: 'anywhere', ...(y && { position: 'relative', top: u(y) }), ...extra })
+  // The frames type a `●` the served face lacks: drawn on the letter's own seat, a mono advance and its space.
+  const dotted = (words) => (
+    <>
+      <span aria-hidden style={{ flex: 'none', display: 'flex', justifyContent: 'center', width: '0.7em', marginRight: '0.7em' }}><LatticeGlyph name="dot" /></span>
+      <span style={{ minWidth: 0 }}>{words}</span>
+    </>
+  )
+  // The small square and its words in a 3 px corner box: the travel card's teal chip and the rows' outlined one.
+  const H = C.chip
+  const tag = (words, extra) => (
+    <span style={{
+      ...mono(H.size), ...row('0px'), flex: 'none', boxSizing: 'border-box', minHeight: u(H.h), padding: `0 ${u(H.pr)} 0 ${u(H.pl)}`, borderRadius: 3, color: ink, ...extra,
+    }}>
+      <span aria-hidden style={{ flex: 'none', display: 'flex', fontSize: u(H.sq / 0.507), marginRight: u(H.in) }}><LatticeGlyph name="square" /></span>
+      {words}
+    </span>
+  )
+
+  // The travel card. The number and the dash go with the label's words, which wrap beside the chip. `Max travel` is the radius the page's other layouts print.
+  const e = s.secEyebrow
+  const head = (!!e || !!s.mapChip) && (
+    <div style={row(u(C.label.gap), { justifyContent: 'space-between', minHeight: u(H.h) })}>
+      {!!e && (
+        <div style={row(u(C.label.gap), { flex: '1 1 0', minWidth: 0 })}>
+          <span data-markup="" style={mono(C.label.size, { flex: 'none', minWidth: u(C.label.num), whiteSpace: 'pre' })}>{`[ ${e.no} ]`}</span>
+          <span aria-hidden style={{ flex: 'none', width: u(C.label.dash), height: 1, background: pale, opacity: 0.7 }} />
+          <span style={mono(C.label.size, { color: teal })}>{e.text}</span>
+        </div>
+      )}
+      {!!s.mapChip && tag(dotted(s.mapChip), { background: teal, marginLeft: 'auto', maxWidth: e ? '50%' : '100%' })}
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={wide(C.h2, s.titleWordEms ? { fontSize: `min(${u(C.h2[0])}, calc(${u(C.hw)} / ${s.titleWordEms}))` } : null)}>{s.title}</h2>
+  ) : null
+  const Lc = C.loc
+  const place = (lab, value, end) => (
+    <div style={col(u(Lc.vgap), { minWidth: 0, alignItems: end ? 'flex-end' : 'flex-start', textAlign: end ? 'right' : 'left' })}>
+      {!!lab && <span style={mono(Lc.label, { maxWidth: '100%', opacity: 0.75 })}>{lab}</span>}
+      {!!value && <span style={wide(Lc.value, { maxWidth: '100%' })}>{value}</span>}
+    </div>
+  )
+  // At 1440 and 390 a place takes the frame's column at least, its words' width at most, and the rule the rest; at 768 the frame's shares.
+  const [cl, cd, cr] = Lc.cols
+  const [dk, dOn, dOff] = Lc.dash
+  const places = (
+    <div style={{
+      display: 'grid', columnGap: u(Lc.gap), alignItems: Lc.end ? 'end' : 'center',
+      gridTemplateColumns: Lc.share ? `minmax(0, ${cl}fr) ${u(cd)} minmax(0, ${cr}fr)` : `minmax(${u(cl)}, auto) minmax(${u(cd || 40)}, 1fr) minmax(${u(cr)}, auto)`,
+    }}>
+      {place(s.mapHomeLabel, s.mapHome, false)}
+      <span aria-hidden style={{
+        height: u(dk), opacity: 0.6, background: `repeating-linear-gradient(90deg, ${pale} 0 ${u(dOn)}, transparent ${u(dOn)} ${u(dOn + dOff)})`,
+      }} />
+      {gig ? place(s.mapVenueLabel, gig.city, true) : <span aria-hidden />}
+    </div>
+  )
+  // The tiles. A value is fitted to its tile by its widest word (`vm.mapStatEms`); narrow, it may run `over` into the tile's own padding, as the frame's `~2 hrs` does.
+  const St = C.stat
+  const TILE = { radius: orange, travelTime: teal, fee: grey }
+  const tileW = ((P.left || P.fw - 2 * P.padX) - 2 * C.pad - 2 - (stats.length - 1) * St.gap) / (stats.length || 1) - 2 * St.pad + St.over
+  const statFit = (k) => { const w = s.mapStatEms?.[k]; return w ? { fontSize: `min(${u(St.value[0])}, ${u(tileW / (w * 1.03))})` } : null }
+  const statRow = stats.length > 0 && (
+    <div style={row(u(St.gap), { alignItems: 'stretch' })}>
+      {stats.map((x) => (
+        <div key={x.k} style={col(u(St.vgap), { flex: '1 1 0', boxSizing: 'border-box', minWidth: 0, alignItems: 'stretch', justifyContent: 'space-between', padding: u(St.pad), background: TILE[x.k], color: ink, borderRadius: u(P.r) })}>
+          {!!x.l && <span style={mono(St.label, { opacity: 0.8 })}>{x.l}</span>}
+          <span style={wide(St.value, { marginRight: u(-St.over), ...statFit(x.k) })}>{x.v}</span>
+        </div>
+      ))}
+    </div>
+  )
+  // The buttons, one under the other at 768, as the frame's stand. There the row keeps both buttons' height while any gig has a link, so a pick moves nothing under it.
+  const Pl = C.pills
+  const pillWrap = { maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere' }
+  const pills = !!gig && (
+    <div style={{
+      ...(Pl.stacked ? col(u(Pl.between), { alignItems: 'flex-start' }) : row(u(Pl.between), { alignItems: 'flex-start', flexWrap: 'wrap', rowGap: u(Pl.between) })),
+      ...(Pl.stacked && s.gigs.some((x) => venueLinkShown(s, x)) && { minHeight: u(2 * Pl.h + Pl.between) }),
+    }}>
+      {venueLinkShown(s, gig) && <LatticePill2 s={s} label={s.mapVenueCta} ext={gig.url} u={u} P={Pl} ring style={pillWrap} />}
+      <LatticeBracket2 s={s} label={s.mapRouteCta} ext={gig.directions} u={u} P={Pl} ink={pale} style={pillWrap} />
+    </div>
+  )
+  const travel = (
+    <div style={col(u(C.gap), {
+      alignItems: 'stretch', boxSizing: 'border-box', padding: u(C.pad), background: coal, color: pale, border: `1px solid ${LT2_CARD_EDGE}`, borderRadius: u(P.r), ...(s.live && { '--hvRing': pale }),
+    })}>
+      {head}{h2}{places}{statRow}{pills}
+    </div>
+  )
+
+  // The list: a row features its gig (the seam's `onPick`, live); the venue is the keyboard's way to it, a sheet over the venue's own box beside the tickets
+  // arrow (a link, drawn only for a gig with one). The badges turn square and round by the row's place in the list.
+  const row1 = ({ gg, i }, at) => {
+    const tix = extLink(s, gg.url)
+    const Tix = tix ? 'a' : 'span'
+    // A picked gig leaves the list for the map card and the one it replaces takes a row, so the pressed venue unmounts: by keyboard, the
+    // focus is handed to the venue now at that place in the list (Midcentury's hand-on).
+    const pick = s.live ? {
+      ...pressable(`Show ${gg.venue || 'this gig'} on the map`, onPick(i)),
+      onKeyDown: (ev) => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return
+        ev.preventDefault()
+        const rowEl = ev.currentTarget.parentElement.parentElement.parentElement, box = rowEl.parentElement, n = [...box.children].indexOf(rowEl)
+        onPick(i)()
+        requestAnimationFrame(() => box.children[Math.min(n, box.children.length - 1)]?.querySelector('[role="button"]')?.focus())
+      },
+    } : null
+    const round = at % 2 === 1
+    return (
+      <div key={i} onClick={onPick(i)} style={row(u(L.rowGap), {
+        boxSizing: 'border-box', minHeight: u(L.minH), padding: `${u(L.pad)} 0`, borderBottom: `1px solid ${MC2_MAP_RULE}`, cursor: s.live ? 'pointer' : undefined,
+      })}>
+        <span style={col(u(L.badgeGap), {
+          flex: 'none', alignItems: 'center', justifyContent: 'center', width: u(L.badge), height: u(L.badge), textAlign: 'center', whiteSpace: 'nowrap',
+          background: round ? coal : s.box1, color: round ? pale : ink, borderRadius: round ? '50%' : 0,
+        })}>
+          {!!gg.month && <span style={mono(L.month)}>{gg.month}</span>}
+          {!!gg.day && <span style={wide(L.day)}>{gg.day}</span>}
+        </span>
+        <span style={col(u(L.textGap), { flex: '1 1 0', minWidth: 0, justifyContent: 'center', alignItems: 'stretch' })}>
+          <span style={wide(L.venue, { display: 'block', position: 'relative', alignSelf: 'flex-start', maxWidth: '100%', letterSpacing: L.track })}>
+            <span>{gg.venue}</span>
+            {pick && <span {...pick} style={{ position: 'absolute', inset: 0, cursor: 'pointer' }} />}
+            {/* The arrow stands on no-break spaces, so it stays with the venue's last word: an inline svg alone may break onto a line of its own. */}
+            {!!gg.url && (
+              <Tix {...tix} className={tix ? 'hv-focus' : undefined} aria-label={tix ? `Tickets: ${gg.venue}` : undefined} aria-hidden={tix ? undefined : true}
+                   style={{ position: 'relative', zIndex: 1, color: ink, textDecoration: 'none' }}>
+                {'\u00a0\u00a0\u00a0\u00a0'}<LatticeGlyph name="ne" style={{ position: 'absolute', right: 0, bottom: '0.4em' }} />
+              </Tix>
+            )}
+          </span>
+          {!!gg.line && <span style={mono(L.meta, { opacity: 0.8 })}>{gg.line}</span>}
+        </span>
+        {!!s.mapStatus && tag(<span style={{ minWidth: 0 }}>{s.mapStatus}</span>, { border: `1px solid ${ink}`, padding: `0 calc(${u(H.pr)} - 1px) 0 calc(${u(H.pl)} - 1px)`, maxWidth: '40%' })}
+      </div>
+    )
+  }
+  const listOf = (p) => {
+    const rows = rowsOf(p)
+    return rows.length > 0 && (
+      <div style={col(u(L.gap), { alignItems: 'stretch' })}>
+        {!!s.mapListLabel && <span style={mono(L.label, { alignSelf: 'flex-start', maxWidth: '100%', opacity: 0.8, paddingBottom: u(L.labelPad) })}>{`${s.mapListLabel} · ${rows.length}`}</span>}
+        {rows.map(row1)}
+      </div>
+    )
+  }
+  // Live and past one page, the published pager holds the tallest page (JP-172, `heldPages`).
+  const list = s.live && pages > 1 ? heldPages(pages, pg, listOf) : listOf(pg)
+
+  // The pager, the repertoire's cells (section 5) on the orange: pale arrows on near-black, the current page near-black on pale, the rest in a near-black outline.
+  // The frames draw none (their five gigs are one page).
+  const G = P.pager
+  const onPage = s.live ? (n) => setPage(Number(n) - 1) : undefined
+  const onStep = s.live ? (d) => setPage(Math.max(0, Math.min(pages - 1, pg + d))) : undefined
+  const { group, stepKeys, pageKeys, keyOf } = pagerKeyboard({ pages: win.labels, active: win.at, onPage, onStep, label: 'Gig pages' })
+  const cell = (key, child, bg, fg, keys) => (
+    <span key={key} {...keys} style={{
+      ...mono([G.size, 1]), ...row('0px', { justifyContent: 'center' }), flex: 'none', width: `calc((100% - 6 * ${u(G.gap)}) / 7)`, minWidth: 0,
+      boxSizing: 'border-box', height: u(G.h), border: `2px solid ${coal}`, background: bg, color: fg, whiteSpace: 'nowrap', cursor: keys ? 'pointer' : undefined,
+    }}>{child}</span>
+  )
+  const turn = (d) => <LatticeGlyph name="arrow" style={d < 0 ? { transform: 'scaleX(-1)' } : undefined} />
+  const pager = win.labels.length > 0 && (
+    <div {...group} style={row(u(G.gap))}>
+      {cell('prev', turn(-1), coal, pale, stepKeys(-1))}
+      {win.labels.map((p, i) => cell(keyOf(p, i), p, i === win.at ? pale : 'transparent', coal, pageKeys(p, i === win.at)))}
+      {cell('next', turn(1), coal, pale, stepKeys(1))}
+    </div>
+  )
+
+  // The map: what the raster holds (the ground, the street grid, two roads crossing at the box's centre) as vectors, the pale blob over the top-right corner, then
+  // the two dashed rings and the disc centred under the home pin, the dashed route from the featured gig's pin toward home, and the pins. Live, `+` / `–` scale
+  // the drawing a quarter a step (the seam's `zoom`, -2 … 3) and a pin features its gig. At 768 the box is the widened card's: the rings keep the frame's sizes, the pins its shares.
+  const W = M.w
+  const BH = M.h
+  const E = 1.6
+  const [ox, oy, cw, ch, lw] = A.grid
+  const lines = []
+  for (let n = Math.floor((-E * W - ox) / cw); ox + n * cw <= E * W; n++) lines.push(`M${(ox + n * cw).toFixed(2)} ${(-E * BH).toFixed(2)}V${(E * BH).toFixed(2)}`)
+  for (let n = Math.floor((-E * BH - oy) / ch); oy + n * ch <= E * BH; n++) lines.push(`M${(-E * W).toFixed(2)} ${(oy + n * ch).toFixed(2)}H${(E * W).toFixed(2)}`)
+  const reach = 2 * E * Math.max(W, BH)
+  const roads = PB2_ROADS.map((deg) => {
+    const a = (deg * Math.PI) / 180
+    const [x, y] = [Math.cos(a) * reach, Math.sin(a) * reach]
+    return `M${(-x).toFixed(2)} ${(-y).toFixed(2)}L${x.toFixed(2)} ${y.toFixed(2)}`
+  })
+  const layer = { position: 'absolute', inset: 0, transform: `scale(${s.live ? 1.25 ** zoom : 1})`, transformOrigin: '50% 50%', transition: 'transform .25s ease' }
+  // A pin's centre, in frame px from the rings' centre.
+  const pinAt = (i) => [(MC2_MAP_PINS[i][0] - MC2_MAP_AT[0]) * W, (MC2_MAP_PINS[i][1] - MC2_MAP_AT[1]) * BH + A.c]
+  const fi = feat - first
+  const from = gig && fi >= 0 && fi < Math.min(shown.length, MC2_MAP_PINS.length) ? pinAt(fi) : null
+  const RR = E * Math.max(W, BH)
+  const [rOut, rMid, rDisc] = A.rings
+  const [rw, rlen, rOn, rOff] = A.route
+  const route = from && (() => {
+    const [px, py] = [from[0], from[1] + 0.58 * A.pin]
+    const [vx, vy] = [-px, -A.home - py]
+    const t = Math.min(rlen / Math.max(1e-6, Math.hypot(vx, vy)), 0.9)
+    return `M${px.toFixed(2)} ${py.toFixed(2)}L${(px + t * vx).toFixed(2)} ${(py + t * vy).toFixed(2)}`
+  })()
+  const pin = (key, [x, y], bg, onClick) => (
+    <span key={key} aria-hidden onClick={onClick} style={{
+      position: 'absolute', left: u(x), top: u(y), width: u(A.pin), height: u(A.pin), boxSizing: 'border-box',
+      transform: 'translate(-50%, -50%) rotate(45deg)', borderRadius: `${u(A.pinR)} ${u(A.pinR)} 0 ${u(A.pinR)}`,
+      background: bg, boxShadow: `inset 0 0 0 ${u(2)} ${grey}`, cursor: onClick ? 'pointer' : undefined,
+    }} />
+  )
+  const [bs, br, bt, bR] = A.blob
+  const Z = M.zoom
+  const zoomBtn = (key, d, step) => (
+    <span key={key} {...(s.live ? pressable(step > 0 ? 'Zoom in' : 'Zoom out', () => setZoom((v) => Math.max(-2, Math.min(3, v + step)))) : null)} style={{
+      ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(Z.d), height: u(Z.d), border: `1px solid ${ink}`, borderRadius: 2, cursor: s.live ? 'pointer' : undefined, userSelect: 'none',
+    }}>
+      <svg aria-hidden viewBox="0 0 11 11" fill="none" style={{ display: 'block', position: 'relative', top: u(Z.y), width: u(Z.sign), height: u(Z.sign) }}><path d={d} stroke={ink} strokeWidth="0.875" /></svg>
+    </span>
+  )
+  const ring = (D, opacity) => <circle r={(D - 2) / 2} fill="none" stroke={coal} strokeWidth={2} strokeDasharray={A.dash.join(' ')} opacity={opacity} />
+  const art = (
+    <div style={{ position: 'relative', flex: '1 0 auto', minHeight: u(BH - M.title[0] * M.title[1]), overflow: 'hidden', background: grey, isolation: 'isolate' }}>
+      <div aria-hidden style={layer}>
+        <svg viewBox={`${-E * W} ${-E * BH} ${2 * E * W} ${2 * E * BH}`} style={{
+          position: 'absolute', left: '50%', top: '50%', width: u(2 * E * W), height: u(2 * E * BH), transform: 'translate(-50%, -50%)',
+        }}>
+          <path d={lines.join('')} stroke={line} strokeWidth={lw} />
+          {roads.map((d, i) => <path key={i} d={d} stroke={line} strokeWidth={A.roads[i]} />)}
+        </svg>
+      </div>
+      <span aria-hidden style={{
+        position: 'absolute', right: u(br), top: u(bt), width: u(bs), height: u(bs), background: O[1].box2, opacity: 0.45, borderRadius: bR.map((v) => u(v)).join(' '),
+      }} />
+      <div style={layer}>
+        <div style={{ position: 'absolute', left: `${MC2_MAP_AT[0] * 100}%`, top: `${MC2_MAP_AT[1] * 100}%`, width: 0, height: 0 }}>
+          <svg aria-hidden viewBox={`${-RR} ${-RR} ${2 * RR} ${2 * RR}`} style={{
+            position: 'absolute', left: u(-RR), top: u(-RR), width: u(2 * RR), height: u(2 * RR), overflow: 'visible', pointerEvents: 'none',
+          }}>
+            {ring(rOut, 0.35)}{ring(rMid, 0.6)}
+            <circle r={rDisc / 2} fill={coal} opacity="0.9" />
+            {route && <path d={route} stroke={orange} strokeWidth={rw} strokeDasharray={`${rOn} ${rOff}`} fill="none" />}
+          </svg>
+          {pin('home', [0, -A.home], coal)}
+          {shown.slice(0, MC2_MAP_PINS.length).map((gg, i) => pin(i, pinAt(i), orange, onPick(first + i)))}
+        </div>
+      </div>
+      <div style={col(u(Z.gap), { position: 'absolute', right: u(Z.right), bottom: u(Z.bottom) })}>
+        {zoomBtn('in', 'M2.92 5.5H8.08M5.5 2.92V8.08', 1)}{zoomBtn('out', 'M2.75 5.5H8.25', -1)}
+      </div>
+    </div>
+  )
+  const Dir = dir ? 'a' : 'span'
+  const mapCard = (
+    <div style={col(u(M.gap), {
+      alignItems: 'stretch', boxSizing: 'border-box', minWidth: 0, minHeight: u(P.cardMin), padding: u(M.pad), background: pale, color: ink, border: `1px solid ${line}`, borderRadius: u(P.r),
+    })}>
+      {(!!s.mapStatus || !!s.mapUpdated) && (
+        <div style={row(u(M.gap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(4) })}>
+          {!!s.mapStatus && <span style={{ ...mono(M.head), ...row('0px'), minWidth: 0 }}>{dotted(s.mapStatus)}</span>}
+          {!!s.mapUpdated && <span style={mono(M.note, { opacity: 0.7, marginLeft: 'auto', textAlign: 'right' })}>{s.mapUpdated}</span>}
+        </div>
+      )}
+      <div style={col(u(M.titleGap), { minWidth: 0, alignItems: 'stretch' })}>
+        {gig ? (
+          <>
+            {!!gig.venue && <h3 style={wide(M.title)}>{gig.venue}</h3>}
+            {!!gig.city && <span style={mono(M.place, { opacity: 0.8 })}>{gig.city}</span>}
+          </>
+        ) : <span style={wide(M.title)}>No dates yet.</span>}
+      </div>
+      {art}
+      {(!!s.mapFoot || !!s.mapExpand) && (
+        <div style={row(u(M.gap), { justifyContent: 'space-between' })}>
+          <span style={mono(M.line)}>{s.mapFoot}</span>
+          {!!s.mapExpand && (
+            <Dir {...dir} className={dir ? 'hv-focus' : undefined} style={{
+              ...mono(M.line), ...row('0.75em'), flex: 'none', maxWidth: '60%', color: ink, textDecoration: 'none', cursor: dir ? 'pointer' : undefined,
+            }}>
+              <span style={{ minWidth: 0 }}>{s.mapExpand}</span>
+              <LatticeGlyph name="ne" style={{ position: 'relative', top: '-0.18em' }} />
+            </Dir>
+          )}
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <div style={{ containerType: 'inline-size', background: orange, color: ink, ...WRAP_LONG, ...(s.live && { '--hvRing': ink }) }}>
+      <div style={{
+        boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(mob
+          ? col(u(P.colGap), { alignItems: 'stretch' })
+          : { display: 'grid', gridTemplateColumns: `${u(P.left)} minmax(0, 1fr)`, columnGap: u(P.colGap), alignItems: 'stretch' }),
+      }}>
+        <div style={col(u(P.stack), { alignItems: 'stretch', minWidth: 0 })}>
+          {travel}{list}{pager}
+        </div>
+        {mapCard}
+      </div>
+    </div>
+  )
+}
+
 // Backline · layout 2 · the map (208:51356 1440 x 986 · 208:50264 768 x 859.83 · 208:58381 390 x 1291.86; plans/backline/layout-2.md, section 9): the travel
 // card over the gig list on the left, the map card on the right (under them at 390), on dark olive under a torn head. Headliner's mechanics (`HeadlinerMap2`,
 // the seam's `g`): the card rests on the sample's third gig, a row or a pin features its gig, the drawn map zooms, `↗` stands only on a gig with a link (user
@@ -38728,8 +40705,9 @@ function EventsMap({ s }) {
     // is untouched. `rowsOf(p)` is page p's list less its featured gig, for the held pager.
     // Midcentury's layout-2 map (208:23513 · 208:4042 · 208:7003; plans/midcentury/layout-2.md, section 9) takes the same seam and the
     // same resting cue, in a block of its own (MidcenturyMap2), and so does Headliner's (208:12109 · 208:19486 · 208:24391; plans/headliner/layout-2.md,
-    // section 9; HeadlinerMap2), and Backline's (208:51356 · 208:50264 · 208:58381; plans/backline/layout-2.md, section 9; BacklineMap2).
-    if (s.paperback || s.midcentury || s.headliner || s.backline) {
+    // section 9; HeadlinerMap2), Backline's (208:51356 · 208:50264 · 208:58381; plans/backline/layout-2.md, section 9; BacklineMap2) and
+    // Lattice's (208:5010 · 208:10076 · 208:13928; plans/lattice/layout-2.md, section 9; LatticeMap2).
+    if (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice) {
       const featOf = (p) => {
         const lo = p * perPage
         const hi = Math.min(s.gigs.length, lo + perPage)
@@ -38745,7 +40723,7 @@ function EventsMap({ s }) {
         pages, pg, first, shown, feat: pf, gig, rowsOf, onPick, zoom, setZoom, setPage, stats,
         dir: gig ? extLink(s, gig.directions) : null, win: pageWindow(pages, pg, true),
       }
-      return s.backline ? <BacklineMap2 s={s} g={g2} /> : s.headliner ? <HeadlinerMap2 s={s} g={g2} /> : s.midcentury ? <MidcenturyMap2 s={s} g={g2} /> : <PaperbackMap2 s={s} g={g2} />
+      return s.lattice ? <LatticeMap2 s={s} g={g2} /> : s.backline ? <BacklineMap2 s={s} g={g2} /> : s.headliner ? <HeadlinerMap2 s={s} g={g2} /> : s.midcentury ? <MidcenturyMap2 s={s} g={g2} /> : <PaperbackMap2 s={s} g={g2} />
     }
 
     // Lime (964:64594 1440 × 867, 986:11862 768 × 823, 986:11881 390 × 1286)
@@ -43309,6 +45287,198 @@ function BacklineTestimonials2({ s, g }) {
   )
 }
 
+// Lattice's layout-2 testimonials (plans/lattice/layout-2.md, section 11; frames 208:5259 · 208:10318 · 208:14169, 877.98 / 833.03 / 903.01 tall): an own tree of
+// `Testimonials`, after its hook and seam, handed Headliner's bundle. The teal band (Scheme 4), straight between the form's orange and the footer, everything
+// centred: the numbered label, the heading fitted to its widest unbroken run in a centred measure, the line under it. The review row: at 1440 (1154.11 wide)
+// and 768 (the column) a rail of rounded tiles beside the near-black card, sharing its height; at 390 the card, then the rail as a row, the current tile
+// taking the larger share (user call, 2026-12-24). A tile holds the reviewer's initials (`&` kept, `vm.quotes[].mark`) in a 2 px square: near-white in a near-black edge,
+// the current one near-black round a pale square, as the card is. The card: the `“` and the drawn stars (`stars`), the quote holding the frame's height, and the
+// square of initials beside the name over the role. No seat for the review's `when` (ledgered). Book now is the header's solid pale box (`LatticePill2`; user call,
+// 2026-12-24: the frames draw no corner marks here).
+//
+// The stage is `vm.pad`'s (LT2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, borders in px. Every height is a minimum (user
+// call, 2026-12-24): the rail sets the row's from six reviews at 1440 and seven at 768, and wraps at 390. `[size, line height, seat]`: the seat lowers the ink alone.
+// At 390 `grow` / `onGrow` are a tile's share of the row's free room over its `floor`: three tiles are the frame's 95.44 / 137.13 / 95.44.
+// `hw` is 20 and 36 under the frame's measure at 1440 and 768 (860 and 716): the stand-in display face runs about 2 % narrow, and the seed's `booked` would come up onto the
+// first line. `over` comes off the card's right padding for the quote alone (its frame's text box stands that far past the room), so its first line ends on the frame's word.
+const LT2_TESTIMONIALS = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, side: 49, gap: 22,
+    label: { size: [12, 1.198], w: 58.81, gap: 10, dash: 30 }, inner: 12, h2: [32, 1.016, 1.3], hw: 840, sub: [16, 1.449, 1.3],
+    row: { w: 1154.11, gap: 16 }, r: 16,
+    rail: { w: 92, gap: 12, padY: 12, sq: 46, mark: 16 },
+    card: {
+      pad: 26, gap: 14, top: 46, qmark: [54, 0.697], qmarkW: 24.06, stars: 14, quote: [30, 1.3], over: 2, quoteMin: 295.42, qw: 992.11,
+      foot: { gap: 12, sq: 46, mark: 16, nameGap: 6, name: [15, 1.2], role: [13, 1.077] },
+    },
+    cta: { h: 46, pad: 22, y: 6, size: 13, gap: 10, arrow: 8.48 },
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, side: 26, gap: 18.9,
+    label: { size: [10, 1.234, 1], w: 50.47, gap: 8.6, dash: 25.8 }, inner: 10.3, h2: [26, 1.073], hw: 680, sub: [13, 1.539],
+    row: { w: null, gap: 13.8 }, r: 14,
+    rail: { w: 79.09, gap: 10.3, padY: 12, sq: 39.59, mark: 13 },
+    card: {
+      pad: 22.4, gap: 12, top: 39.59, qmark: [46, 0.705], qmarkW: 20.69, stars: 12, quote: [16, 1.3125], over: 0, quoteMin: 342.89, qw: 576.31,
+      foot: { gap: 10.3, sq: 39.59, mark: 13, nameGap: 6, name: [12, 1.29, 1], role: [11, 1.091] },
+    },
+    cta: { h: 39.59, pad: 18.9, y: 6, size: 11, gap: 8.6, arrow: 8.3 },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58, side: 24, gap: 15.4, stack: 9.8,
+    label: { size: [10, 1.2, 1], w: 49, gap: 7, dash: 21 }, inner: 8.4, h2: [22, 1], hw: 342, sub: [12, 1.51],
+    row: null, r: 12,
+    rail: { gap: 7, h: 64.38, sq: 32.19, mark: 11, floor: 58.19, grow: 37.25, onGrow: 78.94 },
+    card: {
+      pad: 18.2, gap: 9.8, top: 32.19, qmark: [38, 0.693], qmarkW: 16.81, stars: 12, quote: [15, 4 / 3], over: 0, quoteMin: 412.64, qw: 303.6,
+      foot: { gap: 8.4, sq: 32.19, mark: 11, nameGap: 6, name: [11, 1.255], role: [10, 1.1] },
+    },
+    cta: { h: 38, pad: 15.4, y: 6, size: 11, gap: 7, arrow: 7.19 },
+  },
+}
+
+function LatticeTestimonials2({ s, g }) {
+  const { n, rail, picked, setCur } = g
+  const dev = hl2Dev(s)
+  const P = LT2_TESTIMONIALS[dev]
+  const R = P.rail
+  const C = P.card
+  const F = C.foot
+  const mob = dev === 'mobile'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = s.tx                    // #111111
+  const coal = s.onScheme[3].box3     // #161616, the card and the current tile
+  const pale = s.onScheme[2].bg       // #F2F2F2, their type
+  const light = s.onScheme[2].box1    // #FAFAFA, the other tiles
+  const any = { minWidth: 0, overflowWrap: 'anywhere' }
+  const seat = (y) => (y ? { position: 'relative', top: u(y) } : null)
+  const wide = ([size, lh, y], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', ...seat(y), ...extra,
+  })
+  const mono = ([size, lh, y], extra) => lt2Mono(s, u(size), { lineHeight: lh, ...any, ...seat(y), ...extra })
+  const plain = ([size, lh, y], extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(size), lineHeight: lh, ...any, ...seat(y), ...extra })
+  // Clamped as the seam clamps it (a review deleted under the visitor); the canvas pins the rest.
+  const at = n ? Math.min(Math.max((s.live ? picked : null) ?? s.testiRest, 0), n - 1) : 0
+  const q = n ? s.quotes[at] : null
+
+  // The head. The label's number and dash go with its words; the heading keeps a typed line break.
+  const e = s.secEyebrow
+  const label = !!e && (
+    <div style={row(u(P.label.gap), { justifyContent: 'center', minWidth: 0, maxWidth: '100%' })}>
+      <span data-markup="" style={mono(P.label.size, { flex: 'none', minWidth: u(P.label.w), whiteSpace: 'pre' })}>{`[ ${e.no} ]`}</span>
+      <span aria-hidden style={{ flex: 'none', width: u(P.label.dash), height: 1, background: ink, opacity: 0.7 }} />
+      <span style={mono(P.label.size)}>{e.text}</span>
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={wide(P.h2, {
+      textAlign: 'center', overflowWrap: 'anywhere', whiteSpace: 'pre-line', maxWidth: `min(100%, ${u(P.hw)})`,
+      fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` : u(P.h2[0]),
+    })}>{s.title}</h2>
+  ) : null
+  const sub = !!s.testiSub && <p style={plain(P.sub, { maxWidth: '100%', textAlign: 'center' })}>{s.testiSub}</p>
+  const head = (label || h2 || sub) && (
+    <div style={col(u(P.inner), { alignItems: 'center', width: '100%', minWidth: 0 })}>{label}{h2}{sub}</div>
+  )
+
+  // The initials in their outlined square (2 px, plain px), fitted to its room when they are wide (`markEms`: `W&M`).
+  const square = (size, mark, r, c) => (
+    <span style={{
+      flex: 'none', boxSizing: 'border-box', width: u(size), height: u(size), border: `2px solid ${c}`, color: c, display: 'flex', alignItems: 'center', justifyContent: 'center',
+      ...lt2Mono(s, r.markEms ? `min(${u(mark)}, calc(${u(size - 9)} / ${r.markEms}))` : u(mark), { lineHeight: 1, whiteSpace: 'nowrap' }),
+    }}><span>{r.mark}</span></span>
+  )
+  // The stars: each `★` (and `☆`, hollow) drawn in a cell one tracked advance wide, anything else typed set as type beside them. The run is named by its text while live.
+  const starRun = (text) => (
+    <span {...(s.live ? { role: 'img', 'aria-label': text } : null)} style={row('0px', {
+      flex: '0 1 auto', flexWrap: 'wrap', justifyContent: 'flex-end', minWidth: 0, fontSize: u(C.stars), lineHeight: 1,
+    })}>
+      {String(text).split(/([★☆])/).filter(Boolean).map((p, i) => (p === '★' || p === '☆' ? (
+        <span key={i} aria-hidden style={{ display: 'block', flex: 'none', boxSizing: 'border-box', width: '1.165em', height: '1em', padding: '0.06em 0 0 0.09em' }}>
+          <LatticeStar hollow={p === '☆'} />
+        </span>
+      ) : (
+        <span key={i} aria-hidden style={{ fontFamily: s.body, whiteSpace: 'pre-wrap', ...any }}>{p}</span>
+      )))}
+    </span>
+  )
+  // One review: the top row (it holds its height with the stars gone, so the quote does not move), the quote (holding the frame's height, growing into a
+  // stretched card, and fitted to its widest unbroken run, `vm.quotes[].wordEms`), then the foot.
+  const review = (r) => (
+    <div style={col(u(C.gap), { flex: '1 1 auto', alignItems: 'stretch', minWidth: 0 })}>
+      <div style={row(u(10), { alignItems: 'flex-start', justifyContent: 'space-between', minHeight: u(C.top), minWidth: 0, padding: `0 ${u(C.over)} 0 0` })}>
+        <span aria-hidden style={wide(C.qmark, { flex: 'none', width: u(C.qmarkW), whiteSpace: 'nowrap' })}>“</span>
+        {!!s.testiStars && starRun(s.testiStars)}
+      </div>
+      <p style={plain(C.quote, {
+        flex: '1 0 auto', minHeight: u(C.quoteMin), fontSize: r.wordEms ? `min(${u(C.quote[0])}, calc(${u(C.qw)} / ${r.wordEms}))` : u(C.quote[0]),
+      })}>{r.quote}</p>
+      {(!!r.who || !!r.role) && (
+        <div style={row(u(F.gap), { minWidth: 0 })}>
+          {square(F.sq, F.mark, r, pale)}
+          {/* Set left and hugging their words, so the panel's focus box is the line's, not the column's. */}
+          <span style={col(u(F.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
+            {!!r.who && <span style={mono(F.name, { maxWidth: '100%' })}>{r.who}</span>}
+            {!!r.role && <span style={plain(F.role, { maxWidth: '100%', opacity: 0.75 })}>{r.role}</span>}
+          </span>
+        </div>
+      )}
+    </div>
+  )
+  // Published with a rail, every review in one grid cell (the tallest sets the card; the rest hidden and not read aloud).
+  const body = s.live && rail ? (
+    <div style={{ flex: '1 1 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
+      {s.quotes.map((r, i) => (
+        <div key={i} aria-hidden={i !== at || undefined} style={{ gridArea: '1 / 1', minWidth: 0, display: 'flex', visibility: i === at ? 'visible' : 'hidden' }}>{review(r)}</div>
+      ))}
+    </div>
+  ) : q && review(q)
+  const card = !!q && (
+    <div style={{
+      boxSizing: 'border-box', minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'stretch', ...(mob ? { width: '100%' } : { flex: '1 1 0' }),
+      border: `1px solid ${LT2_CARD_EDGE}`, borderRadius: u(P.r), padding: `${u(C.pad)} ${u(C.pad - C.over)} ${u(C.pad)} ${u(C.pad)}`, background: coal, color: pale,
+    }}>{body}</div>
+  )
+  // A tab stop while live, named by its reviewer. A pick changes a tile's colours, and at 390 its share of the row; never its height.
+  const tile = (r, i) => {
+    const on = i === at
+    const press = pressable(r.who ? `Review by ${r.who}` : `Review ${i + 1}`, s.live ? () => setCur(i) : undefined, { 'aria-pressed': on })
+    return (
+      <span key={i} {...press} style={{
+        boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: u(P.r), border: `1px solid ${on ? LT2_CARD_EDGE : ink}`,
+        ...(mob
+          ? { flex: `${on ? R.onGrow : R.grow} 1 ${u(R.floor)}`, minWidth: u(R.floor), minHeight: u(R.h) }
+          : { flex: '1 1 0', minWidth: 0, minHeight: `calc(${u(R.sq + 2 * R.padY)} + 2px)` }),
+        background: on ? coal : light, cursor: press ? 'pointer' : undefined,
+      }}>{square(R.sq, R.mark, r, on ? pale : ink)}</span>
+    )
+  }
+  const tiles = rail && (
+    <div {...(s.live ? { role: 'group', 'aria-label': 'Reviews' } : null)} style={mob
+      ? row(u(R.gap), { flexWrap: 'wrap', alignItems: 'stretch', width: '100%' })
+      : col(u(R.gap), { flex: 'none', width: u(R.w), alignItems: 'stretch' })}>
+      {s.quotes.map(tile)}
+    </div>
+  )
+  // At 390 the card comes first, in the DOM as on the page, so the Tab order reads as the page does.
+  const reviews = !!q && (mob
+    ? <div style={col(u(P.stack), { alignItems: 'stretch', width: '100%' })}>{card}{tiles}</div>
+    : <div style={row(u(P.row.gap), { alignItems: 'stretch', width: P.row.w ? u(P.row.w) : '100%', maxWidth: '100%' })}>{tiles}{card}</div>)
+
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: ink, ...(s.live && { '--hvRing': ink }) }}>
+      <div style={col(u(P.gap), { boxSizing: 'border-box', alignItems: 'center', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG })}>
+        {head}
+        {reviews}
+        {/* The button, on the page's booking anchor; a long label wraps. */}
+        {!!s.testiCta && (
+          <LatticePill2 s={s} label={s.testiCta} to={s.bookTo} u={u} P={P.cta} ring style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center' }} />
+        )}
+      </div>
+    </div>
+  )
+}
+
 // v0 — Testimonials layout 1 · Stacked tag card (§10.2 reference design): one
 // cream quote card standing on two rotated, ink-outlined coloured cards, with
 // the pager arrows thrown out to the page's own gutters.
@@ -43937,6 +46107,8 @@ function Testimonials({ s }) {
     if (s.headliner) return <HeadlinerTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
     // Backline's too (BacklineTestimonials2, plans/backline/layout-2.md, section 11), with the same bundle.
     if (s.backline) return <BacklineTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
+    // Lattice's too (LatticeTestimonials2, plans/lattice/layout-2.md, section 11), with the same bundle.
+    if (s.lattice) return <LatticeTestimonials2 s={s} g={{ n, rail, picked, setCur }} />
 
     // Lime (964:64596 · 986:11864 · 986:11883) — the ninth layout-2 block, after
     // the seam: `n`, `at`, `q`, `rail`, `desk` / `tab` / `wide` / `u` and `gap`
@@ -48072,6 +50244,266 @@ function BacklineForm2({ s, g }) {
   )
 }
 
+// Lattice · layout 2 · the form (plans/lattice/layout-2.md, section 10; 208:5171 · 208:10238 · 208:14089: 1440 x 888, 768 x 717, 390 x 622). An own tree on the seam's bundle
+// (`g`): the boxes, the errors, the date mask, the mailto and the sent state are the seam's, and only the picture is Lattice's. The map's orange (Scheme 5) runs on into it
+// with no seam. The head (the numbered label, the heading, the promises behind their thin arrows, and at 1440 alone two photographs, 1.36fr and 1fr) beside a pale card at
+// 1440 and over it narrow. The card: the square avatar in a 1 px near-black ring, the name over the act type, the price over its unit on the right, five drawn stars and the
+// bookings line, a rule, three labels over boxed inputs with a 2 px near-black edge, and the submit between four corner marks.
+//
+// The stage is `vm.pad`'s (LT2_STAGES): `u(v)` a frame px in the root's cqw, the frame's own numbers at all three widths, hairlines and box edges in px. Heights are minimums
+// (user call, 2026-12-24): each narrow band is the content's own sum and grows down. At 1440 the head and the card are centred in a row of 696, each between two equal
+// springs whose upper one is never less than `clear`, so neither rises within 24 of the crosshair's foot: the card is centred up to four boxes, held there from five,
+// and the band grows from six.
+//
+// The frame's card shadow is the ground's own orange at 30 %, nothing on the orange, so it is not drawn. The frames type `DJ · Live band`; the line is the page's Kicker.
+// Fields it reads: `image`, `photo`, `photo2`, `eyebrow` (`vm.secEyebrow`, numbered), `heading`, `promises`, `price`, `priceUnit`, `bookings`, `fields`, `cta`, `email`.
+const LT2_FORM = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, colGap: 24, right: 545.14, rowH: 696, clear: 69, cross: [801.61, 101.03, 120, 40], hw: 772.86, gap: 18, headGap: 12,
+    label: { num: [12, 1.2], size: [12, 1.2], w: 58.81, gap: 10, dash: 30 }, h2: [43, 0.941],
+    prom: { row: true, gap: 22, inner: 10, box: 15.84, sign: 16, text: [15, 1.3, 1.9] }, photos: { gap: 24, h: 260, r: 20, fr: [1.36, 1] },
+    card: {
+      pad: 28, gap: 12, r: 16, avatar: 56, ar: 10, topGap: 12, textGap: 6, name: [16, 1.2, 0.6], role: [12, 1.2, 0.6], priceW: 92, price: [20, 1, 1.9], priceEnd: 4, unitEnd: 0, unit: [11, 1.2, 1],
+      stars: { h: 15, size: 15, w: 87, gap: 8, text: [12, 1.2, 1] },
+      field: { gap: 6, label: [12, 1.2], h: 46, pad: 16, text: 15 }, pill: { h: 46, pad: 22, size: 13, gap: 10, arrow: 8.48, mark: 9 },
+    },
+  },
+  tablet: {
+    fw: 768, top: 73.09, foot: 73.09, padX: 19.5, stackGap: 39.2, hw: 728.99, gap: 14.71, headGap: 9.78,
+    label: { num: [10, 1.139, 1], size: [9, 1.266, 1], w: 47.46, gap: 8.16, dash: 24.68 }, h2: [35, 0.949],
+    prom: { row: false, gap: 6.55, inner: 8.16, box: 13.29, sign: 13, text: [12, 1.327, 1.3] }, photos: null,
+    card: {
+      pad: 22.88, gap: 9.78, r: 14, avatar: 45.56, ar: 8, topGap: 9.78, textGap: 5.7, name: [13, 1.231, 0.7], role: [10, 1.139, 1.2], priceW: 79.73, price: [19, 0.984, 1.2], priceEnd: 4, unitEnd: 4, unit: [9, 1.266, 0.9],
+      stars: { h: 12.34, size: 12, w: 71.19, gap: 6.55, text: [9, 1.266, 1.2] },
+      field: { gap: 5.7, label: [10, 1.139, 1.2], h: 37.97, pad: 13.39, text: 12 }, pill: { h: 37.97, pad: 18, size: 11, gap: 8.16, arrow: 6.64, mark: 7.59 },
+    },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 57.49, padX: 24, stackGap: 33.6, hw: 342, gap: 12.6, headGap: 8.4,
+    label: { num: [10, 1.2, 1], size: [10, 1.2, 1], w: 49, gap: 7, dash: 21 }, h2: [22, 1],
+    prom: { row: false, gap: 6, inner: 7, box: 11.06, sign: 11, text: [11, 1.359] }, photos: null,
+    card: {
+      pad: 19.6, gap: 8.4, r: 12, avatar: 39, ar: 6, topGap: 8.4, textGap: 6, name: [12, 1.2, 0.6], role: [10, 1.2, 0.7], priceW: 84, price: [20, 1, 0.7], priceEnd: 4, unitEnd: 0, unit: [10, 1.2, 1.2],
+      stars: { h: 12, size: 12, w: 70, gap: 6, text: [10, 1.2, 1.2] },
+      field: { gap: 6, label: [10, 1.2, 1], h: 34, pad: 11.8, text: 12 }, pill: { h: 38, pad: 15.4, size: 11, gap: 7, arrow: 7, mark: 6 },
+    },
+  },
+}
+// The frames' hint is `#6B6B6B` on the `#FAFAFA` box, which is the ink at 0.614 (5.11:1; user call, 2026-12-24): `index.css`'s `--ph` and the canvas span draw the same.
+const LT2_FORM_PH = 0.614
+
+function LatticeForm2({ s, g }) {
+  const { at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const dev = hl2Dev(s)
+  const P = LT2_FORM[dev]
+  const C = P.card
+  const F = C.field
+  const Pr = P.prom
+  const Ph = P.photos
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = s.tx                    // #111111
+  const pale = s.onScheme[2].bg       // #F2F2F2, the card
+  const light = s.onScheme[2].box1    // #FAFAFA, a box
+  const edge = s.onScheme[1].box3     // #C4C4C4, the card's hairline
+  const burnt = s.box3                // #C4542C, a refused box's edge (user call, 2026-12-24)
+  // `[size, line height, seat]`: the seat lowers the ink alone, a `top` that moves no box
+  const seat = (y) => (y ? { position: 'relative', top: u(y) } : null)
+  const wide = ([size, lh, y], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: LT2_TRACK, textTransform: 'uppercase', overflowWrap: 'anywhere', ...seat(y), ...extra,
+  })
+  const mono = ([size, lh, y], extra) => lt2Mono(s, u(size), { lineHeight: lh, minWidth: 0, overflowWrap: 'anywhere', ...seat(y), ...extra })
+  const plain = ([size, lh, y], extra) => ({ margin: 0, fontFamily: s.body, fontWeight: 400, fontSize: u(size), lineHeight: lh, overflowWrap: 'anywhere', ...seat(y), ...extra })
+
+  // The head. The label's number and dash go with its words; the heading is fitted to its widest unbroken run (`vm.titleWordEms`) and keeps a typed line break.
+  const e = s.secEyebrow
+  const label = !!e && (
+    <div style={row(u(P.label.gap))}>
+      <span data-markup="" style={mono(P.label.num, { flex: 'none', minWidth: u(P.label.w), whiteSpace: 'pre' })}>{`[ ${e.no} ]`}</span>
+      <span aria-hidden style={{ flex: 'none', width: u(P.label.dash), height: 1, background: ink, opacity: 0.7 }} />
+      <span style={mono(P.label.size)}>{e.text}</span>
+    </div>
+  )
+  const h2 = String(s.title || '').trim() ? (
+    <h2 style={wide(P.h2, { whiteSpace: 'pre-line', ...(s.titleWordEms && { fontSize: `min(${u(P.h2[0])}, calc(${u(P.hw)} / ${s.titleWordEms}))` }) })}>{s.title}</h2>
+  ) : null
+  // The promises, each behind the frame's thin `→` (drawn: the served Archivo holds none), a wrapping row at 1440 and a column narrow.
+  const promises = s.formPromises.length > 0 && (
+    <div style={Pr.row ? row(u(Pr.gap), { flexWrap: 'wrap', rowGap: u(Pr.gap / 4), alignItems: 'flex-start' }) : col(u(Pr.gap), { alignItems: 'stretch' })}>
+      {s.formPromises.map((p, i) => (
+        <div key={i} style={row(u(Pr.inner), { minWidth: 0, alignItems: 'flex-start' })}>
+          <span aria-hidden style={{ flex: 'none', display: 'flex', alignItems: 'center', width: u(Pr.box), height: u(Pr.text[0] * Pr.text[1]), fontSize: u(Pr.sign) }}>
+            <LatticeGlyph name="long" style={{ marginLeft: '0.13em' }} />
+          </span>
+          <span style={plain(Pr.text, { minWidth: 0 })}>{p}</span>
+        </div>
+      ))}
+    </div>
+  )
+  // The two photographs (1440 alone). The seeded left one is seated where the frame crops it (`vm.formPhotoPos`); an upload stays centred.
+  const photo = (slot, src, pos) => (
+    <div style={{ position: 'relative', minWidth: 0, height: u(Ph.h), overflow: 'hidden', borderRadius: u(Ph.r), background: ink }}>
+      <Photo s={s} slot={slot} src={src ?? null} ink={pale} initialsSize={36} style={src ? { objectPosition: pos } : { background: ink }} />
+    </div>
+  )
+  const photos = !!Ph && (
+    <div style={{ display: 'grid', gridTemplateColumns: Ph.fr.map((f) => `minmax(0, ${f}fr)`).join(' '), columnGap: u(Ph.gap) }}>
+      {photo('photo', s.formPhoto, s.formPhotoPos)}
+      {photo('photo2', s.formPhoto2)}
+    </div>
+  )
+  // Narrow, a head with nothing in it is not drawn, or the stack's gap stands over the card.
+  const head = (desk || label || h2 || promises) ? (
+    <div style={col(u(P.gap), { alignItems: 'stretch', minWidth: 0 })}>
+      {(label || h2) && <div style={col(u(P.headGap), { alignItems: 'stretch', minWidth: 0 })}>{label}{h2}</div>}
+      {promises}
+      {photos}
+    </div>
+  ) : null
+
+  // The card's head row. The name and the act type hug their words, so the panel's focus box is the line's. The price stands over its unit in a column the frame's width at
+  // least and half the row at most, fitted there to its widest unbroken run (`vm.formPriceEms`), so no word is broken.
+  const nameLine = String(s.brand || '').trim()
+  const roleLine = String(s.kicker || '').trim()
+  const priceRoom = ((desk ? P.right : P.fw - 2 * P.padX) - 2 * C.pad - 2) / 2 - C.priceEnd
+  const top = (
+    <div style={row(u(C.topGap), { minWidth: 0, alignItems: 'center' })}>
+      <span style={{ display: 'block', flex: 'none', boxSizing: 'border-box', width: u(C.avatar), height: u(C.avatar), border: `1px solid ${ink}`, borderRadius: u(C.ar), overflow: 'hidden', background: ink }}>
+        <Photo s={s} ink={pale} initialsSize={Math.round(C.avatar * 0.34 * (desk ? 0.82 : 1))} style={s.image ? undefined : { background: ink }} />
+      </span>
+      <span style={col(u(C.textGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
+        {nameLine && <span style={mono(C.name, { maxWidth: '100%' })}>{nameLine}</span>}
+        {roleLine && <span style={mono(C.role, { opacity: 0.75, maxWidth: '100%' })}>{roleLine}</span>}
+      </span>
+      {(!!s.formPrice || !!s.formPriceUnit) && (
+        <span style={col(u(C.textGap), { flex: '0 1 auto', minWidth: u(C.priceW), maxWidth: '50%', alignItems: 'flex-end', textAlign: 'right' })}>
+          {!!s.formPrice && (
+            <span style={wide(C.price, {
+              maxWidth: '100%', boxSizing: 'border-box', paddingRight: u(C.priceEnd), ...(s.formPriceEms && { fontSize: `min(${u(C.price[0])}, ${u(priceRoom / s.formPriceEms)})` }),
+            })}>{s.formPrice}</span>
+          )}
+          {!!s.formPriceUnit && <span style={mono(C.unit, { opacity: 0.75, maxWidth: '100%', boxSizing: 'border-box', paddingRight: u(C.unitEnd) })}>{s.formPriceUnit}</span>}
+        </span>
+      )}
+    </div>
+  )
+  // The stars stand while the bookings line is filled.
+  const St = C.stars
+  const stars = !!s.formBookings && (
+    <div style={row(u(St.gap), { minWidth: 0, minHeight: u(St.h) })}>
+      <span aria-hidden style={{ flex: 'none', width: u(St.w), fontSize: u(St.size) }}><LatticeStars style={{ marginLeft: '0.09em' }} /></span>
+      <span style={mono(St.text)}>{s.formBookings}</span>
+    </div>
+  )
+
+  // One box: near-white inside a 2 px near-black edge, the hint at LT2_FORM_PH. Refused (user call, 2026-12-24): the edge turns burnt orange and a 1 px inset of it joins,
+  // 3 px in all, so weight says it as well as colour; the reason stands under the box in near-black, since the burnt orange is under 4.5:1 on the card.
+  const box = (bad, extra) => ({
+    ...plain([F.text, 'normal']), boxSizing: 'border-box', width: '100%', height: u(F.h), padding: `0 calc(${u(F.pad)} - 2px)`, outline: 'none', borderRadius: 0,
+    border: `2px solid ${bad ? burnt : ink}`, boxShadow: bad ? `inset 0 0 0 1px ${burnt}` : 'none', background: light, color: ink, ...extra,
+  })
+  // The prompt line, under the box `errKey` names (layout 1's rule: the reason beside the box that takes the focus).
+  const errLine = (key) => errs && errKey === key && (
+    <span id={pid} role="alert" style={plain([F.label[0], 1.3])}>{errText}</span>
+  )
+  const field = (f, i) => {
+    const bad = !!(errs && errs.f[i])
+    return (
+      <div key={i} style={col(u(F.gap), { alignItems: 'stretch', minWidth: 0 })}>
+        {!!f.label && <span style={mono(F.label)}>{f.label}</span>}
+        {s.live ? (
+          <input
+            {...cp(i)}
+            value={at(i)} placeholder={f.placeholder} aria-label={f.label || f.placeholder}
+            onChange={(e) => setAt(i, e.target.value)}
+            type={f.kind === 'email' ? 'email' : 'text'}
+            inputMode={f.kind === 'number' || f.kind === 'date' ? 'numeric' : undefined}
+            aria-invalid={bad || undefined}
+            style={{ ...box(bad), '--ph': LT2_FORM_PH }}
+          />
+        ) : (
+          <span style={box(bad, { display: 'flex', alignItems: 'center' })}>
+            <span style={{ opacity: LT2_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.placeholder}</span>
+          </span>
+        )}
+        {errLine(i)}
+      </div>
+    )
+  }
+  // The submit is the seam's `Pill` (the mailto anchor, the refusing button, or the inert span with no address) between the four marks, across the card; a long label wraps.
+  // A sent form swaps the boxes and the submit for the confirmation, so the pressed submit unmounts: by keyboard the focus is handed to Write another, and from Write
+  // another back to the first box, or the next Tab would start from the page's top.
+  const pillBox = { alignSelf: 'stretch', padding: `${u(4)} ${u(C.pill.pad)}`, whiteSpace: 'normal', overflowWrap: 'anywhere', textAlign: 'center' }
+  const handOn = (e, sel) => {
+    const cardEl = e.currentTarget.closest('[data-lt2-form]')
+    requestAnimationFrame(() => cardEl?.querySelector(sel)?.focus())
+  }
+  const submit = (
+    <LatticeBracket2
+      s={s} label={s.formCta} u={u} P={C.pill} ink={ink} as={Pill}
+      tagProps={{
+        ...pillLink, className: s.live && onSubmit ? 'hv-focus' : undefined,
+        onClick: onSubmit ? (e) => { const ok = !!pillLink?.href; onSubmit(e); if (ok && e.detail === 0) handOn(e, '[role="button"]') } : undefined,
+      }}
+      style={{ ...pillBox, cursor: onSubmit ? 'pointer' : undefined }}
+    />
+  )
+  // The confirmation takes the form half's place (the head row, the stars and the rule stand). No frame draws it: the title is the price's face, the lines the boxes'.
+  // `sent` is only ever set under s.live.
+  const again = pressable(s.formAgain, () => setSent(false))
+  const sentPanel = (
+    <div style={col(u(C.gap), { alignItems: 'flex-start' })}>
+      <h3 style={wide([C.price[0], 1.05])}>{s.formSentTitle}</h3>
+      <p style={plain([F.text, 1.4])}>{s.formSentBody}</p>
+      {/* Plain text, Retro's reason: the fallback for a browser that opened nothing. */}
+      <span style={plain([F.text, 1.4])}>{s.formEmail}</span>
+      <LatticeBracket2
+        s={s} label={s.formAgain} u={u} P={C.pill} ink={ink} as="span"
+        tagProps={{ ...again, className: 'hv-focus', onKeyDown: again ? (e) => { if (e.key === 'Enter' || e.key === ' ') { again.onKeyDown(e); handOn(e, 'input') } } : undefined }}
+        style={{ ...pillBox, alignSelf: 'flex-start', maxWidth: '100%' }}
+      />
+    </div>
+  )
+  const card = (
+    <div data-lt2-form="" style={col(u(C.gap), {
+      boxSizing: 'border-box', width: '100%', minWidth: 0, padding: u(C.pad), border: `1px solid ${edge}`, borderRadius: u(C.r), background: pale, alignItems: 'stretch',
+    })}>
+      {top}
+      {stars}
+      <span aria-hidden style={{ display: 'block', flex: 'none', height: 2, background: ink }} />
+      {sent ? sentPanel : <>{s.formFields.map(field)}{submit}</>}
+    </div>
+  )
+
+  const X = P.cross
+  // a 1440 column: its block between two equal springs, the upper never less than `clear`
+  const sprung = (block) => (
+    <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+      <span aria-hidden style={{ flex: '1 0 0px', minHeight: u(P.clear) }} />
+      {block}
+      <span aria-hidden style={{ flex: '1 0 0px' }} />
+    </div>
+  )
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', background: s.bg, color: ink, ...WRAP_LONG, ...(s.live && { '--hvRing': ink, '--boxRing': ink }) }}>
+      {X && (
+        <div aria-hidden style={{
+          position: 'absolute', left: u(X[0]), top: u(X[1]), width: u(X[2]), height: u(X[3]), boxSizing: 'border-box', borderRight: `1px solid ${ink}`, opacity: 0.7, pointerEvents: 'none',
+        }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: '50%', height: 1, marginTop: -0.5, background: ink }} />
+        </div>
+      )}
+      <div style={{
+        position: 'relative', boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`,
+        ...(desk ? { display: 'grid', gridTemplateColumns: `minmax(0, 1fr) ${u(P.right)}`, columnGap: u(P.colGap), gridTemplateRows: `minmax(${u(P.rowH)}, auto)` }
+          : col(u(P.stackGap), { alignItems: 'stretch' })),
+      }}>
+        {desk ? <>{sprung(head)}{sprung(card)}</> : <>{head}{card}</>}
+      </div>
+    </div>
+  )
+}
+
 function EnquiryForm({ s }) {
   // What the visitor has typed, gated on `s.live` throughout: on the canvas
   // every box is the span it has always been (§12.7), because a live field
@@ -48240,6 +50672,10 @@ function EnquiryForm({ s }) {
   // …and Backline's (plans/backline/layout-2.md, section 10).
   if (s.v1 && s.backline) {
     return <BacklineForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+  }
+  // …and Lattice's (plans/lattice/layout-2.md, section 10).
+  if (s.v1 && s.lattice) {
+    return <LatticeForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
 
   // Lime — the split frames 964:58596 / 986:39885 / 986:39897, as a block
@@ -52588,6 +55024,162 @@ function BacklineFooter2({ s }) {
   )
 }
 
+// Lattice · layout 2 · the footer, *Thin circle* (plans/lattice/layout-2.md, section 12; frames 208:5305 · 208:10365 · 208:14216, 504.3 / 781.04 / 700.09
+// tall): the footer's second design, which setup card 2 alone gives. Hookless, so it stands at `Footer`'s head on `s.v1`. The dark band (Scheme 3 at 1440 and
+// 390, Scheme 8 at 768, the footer's own design's seat), flat, with every ink and rule the frames' near-white, straight under the testimonials' teal. The
+// import is Midcentury's (`MC2_FOOTER`): at 1440 two columns either side of a 1 px rule, the left the top row over the statement, pushed apart, the right the
+// links over the button at the block's top; at 768 and 390 one column, a rule between the statement and the links. Then a rule and the small print. The top
+// row: the name in the wide Archivo, its 60 % rule on the name's line, and at the row's right end the thin circle, empty (a dot grid at 768, its rows drawn
+// whole where the frame's box cuts the last): the Seal select hides it (user call, 2026-12-28), and then the name takes its room. The statement holds
+// the frames' three lines in their narrow measure and is fitted to its widest unbroken run (`vm.footerWordEms`); eight links in two columns read down;
+// `Book now →`, the solid pale box at 1440 and 390 (`LatticePill2`) and between corner marks at 768 (`LatticeBracket2`). The main block holds the frame's height as a
+// minimum (user call: the frames stand 139, 220 and 238 empty under the button).
+// A type entry is [size, line height, tracking in em, seat], the seat a top that lowers the ink alone. `hw` is the statement's measure. `rule` is the width's rules in plain px (the 390 frame's .88 is the import's
+// scale). The stage is `vm.pad`'s (LT2_STAGES).
+const LT2_FOOTER = {
+  desktop: {
+    fw: 1440, top: 56, foot: 56.3, side: 49, gap: 20, minH: 340.59, cols: { r: 491.59, gap: 56, inner: 26 }, stack: 16, rule: 1,
+    mark: { name: [20, 1.01, -0.042, 1], ruleGap: 12, ruleW: 120, rowGap: 16 }, art: { w: 100, h: 100 },
+    h2: [39, 1, -0.042, 1.3], hw: 440,
+    links: { type: [16, 19 / 16, 0.05], row: 19, colGap: 64, rowGap: 18 },
+    cta: { h: 46, pad: 22, y: 6, size: 13, gap: 10, arrow: 8.48 },
+    small: { pt: 16, gap: 12, type: [12, 1.2, 0.05] },
+  },
+  tablet: {
+    fw: 768, top: 56, foot: 56, side: 49, gap: 18, minH: 621.64, cols: null, stack: 21.6, rule: 2,
+    mark: { name: [20, 1, -0.042], ruleGap: 10.8, ruleW: 108, rowGap: 14.4 },
+    // the grid's box, its dots' outer edge 3 in and 2.8 down
+    art: { w: 108, h: 57.59, dots: { cols: 12, rows: 7, dx: 9, dy: 8.85, d: 3, x: 3, y: 2.8 } },
+    h2: [34, 1, -0.042], hw: 430,
+    links: { type: [14, 16 / 14, 0.051], row: 16, colGap: 57.6, rowGap: 16.2 },
+    cta: { h: 41.375, pad: 19.8, y: 6, size: 12, gap: 9, arrow: 6.1, mark: 8.09 },
+    small: { pt: 14.4, gap: 10.8, type: [10, 1.296, 0.054, 1] },
+  },
+  mobile: {
+    fw: 390, top: 49.31, foot: 49.31, side: 43.145, gap: 13.03, minH: 566.16, cols: null, stack: 15.67, rule: 1,
+    mark: { name: [17, 18 / 17, -0.038, 1.4], ruleGap: 7.84, ruleW: 78.36, rowGap: 10.39 }, art: { w: 66.92, h: 66.92 },
+    h2: [25, 1.0096, -0.042], hw: 291.45,
+    links: { type: [11, 13.23 / 11, 0.05], row: 13.23, colGap: 41.74, rowGap: 11.711 },
+    cta: { h: 33.459, pad: 14.35, y: 5, size: 10, gap: 6.52, arrow: 4.8 },
+    small: { pt: 10.39, gap: 7.84, type: [8, 1.321, 0.055, 0.8] },
+  },
+}
+const LT2_FOOT_RULE_MIN = 24
+function LatticeFooter2({ s }) {
+  const dev = hl2Dev(s)
+  const P = LT2_FOOTER[dev]
+  const M = P.mark
+  const A = P.art
+  const L = P.links
+  const S = P.small
+  const C = P.cols
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const pale = s.tx              // #F2F2F2: every ink and rule
+  const any = { minWidth: 0, overflowWrap: 'anywhere' }
+  const seat = (y) => (y ? { position: 'relative', top: u(y) } : null)
+  const wide = ([size, lh, ls, y], extra) => ({
+    margin: 0, fontFamily: s.display, fontWeight: 500, fontSize: u(size), lineHeight: lh, letterSpacing: `${ls}em`, textTransform: 'uppercase', ...any, ...seat(y), ...extra,
+  })
+  const mono = ([size, lh, ls, y], extra) => lt2Mono(s, u(size), { lineHeight: lh, letterSpacing: `${ls}em`, ...any, ...seat(y), ...extra })
+  const fit = (size, room, ems) => (ems ? `min(${u(size)}, calc(${u(room)} / ${ems}))` : u(size))
+  const rule = (extra) => <span aria-hidden style={{ display: 'block', flex: 'none', background: pale, ...extra }} />
+
+  // The wordmark: the name, then its rule at 60 % on the name's first line. The name's measure is the row less the circle, the gaps and the rule at its least.
+  const drawn = s.showBadge === 'show'
+  const colW = P.fw - 2 * P.side - (C ? C.r + 2 * C.gap + P.rule : 0)
+  const room = colW - (drawn ? A.w + M.rowGap : 0) - M.ruleGap - LT2_FOOT_RULE_MIN
+  const wordmark = !!String(s.brand || '').trim() && (
+    <div style={row(u(M.ruleGap), { flex: '1 1 auto', alignItems: 'flex-start', minWidth: 0 })}>
+      <div style={wide(M.name, { flex: 'none', maxWidth: u(room), fontSize: fit(M.name[0], room, s.footerNameEms) })}>{s.brand}</div>
+      {rule({
+        flex: `0 1 ${u(M.ruleW)}`, minWidth: u(LT2_FOOT_RULE_MIN), height: '2px', marginTop: `calc(${u((M.name[0] * M.name[1]) / 2)} - 1px)`, opacity: 0.6,
+      })}
+    </div>
+  )
+  const D = A.dots
+  const art = drawn && (D ? (
+    <span aria-hidden style={{ flex: 'none', position: 'relative', width: u(A.w), height: u(A.h), opacity: 0.7 }}>
+      <LatticeDotGrid cols={D.cols} rows={D.rows} dx={D.dx} dy={D.dy} d={D.d} fill={pale} style={{
+        position: 'absolute', left: u(D.x), top: u(D.y), width: u((D.cols - 1) * D.dx + D.d), height: 'auto',
+      }} />
+    </span>
+  ) : (
+    <span aria-hidden style={{ flex: 'none', boxSizing: 'border-box', width: u(A.w), height: u(A.h), border: `1px solid ${pale}`, borderRadius: '50%' }} />
+  ))
+  const top = (wordmark || art) && (
+    <div style={row(u(M.rowGap), { alignItems: 'flex-start', justifyContent: 'space-between', minWidth: 0 })}>
+      {wordmark || <span />}
+      {art}
+    </div>
+  )
+  // `pre-line`: a line break the artist types is kept (the field is an area).
+  const statement = !!String(s.footerStatement || '').trim() && (
+    <h2 style={wide(P.h2, { maxWidth: u(P.hw), whiteSpace: 'pre-line', fontSize: fit(P.h2[0], P.hw, s.footerWordEms) })}>{s.footerStatement}</h2>
+  )
+  // The links, the halved list placed down two columns (the DOM and the Tab order read the same). An address the artist typed leaves the page in
+  // a new tab, a section id scrolls, and on the canvas both are an <a> with no href at all (`navHref`). Ringed in the pale ink while live.
+  const cols = s.footerCols
+  const links = s.footerLinks.length > 0 && (
+    <div style={{
+      // Each column is its widest label, as the frame's, up to an equal share of the row, so a label at its cap holds with every label at it.
+      display: 'grid', gridTemplateColumns: cols.map(() => `fit-content(calc((100% - ${cols.length - 1} * ${u(L.colGap)}) / ${cols.length}))`).join(' '),
+      gridAutoRows: `minmax(${u(L.row)}, auto)`,
+      // Stretched across its column, so the share has a width to read; the tracks still stand at the start.
+      justifyContent: 'start', alignSelf: 'stretch', columnGap: u(L.colGap), rowGap: u(L.rowGap), minWidth: 0, maxWidth: '100%',
+    }}>
+      {cols.map((list, ci) => list.map((l, i) => {
+        const ext = extLink(s, l.url)
+        return (
+          <a key={`${ci}.${i}`} {...(ext || { href: navHref(s, l.to) })} className={s.live ? 'hv-focus' : undefined} style={mono(L.type, {
+            gridColumn: ci + 1, gridRow: i + 1, alignSelf: 'start', color: pale, textDecoration: 'none', cursor: 'pointer',
+          })}>{l.label}</a>
+        )
+      }))}
+    </div>
+  )
+  // The button, on the page's booking anchor; a long label wraps, with air above and below it.
+  const Button = P.cta.mark ? LatticeBracket2 : LatticePill2
+  const button = !!s.footerCta && (
+    <Button s={s} label={s.footerCta} to={s.bookTo} u={u} P={P.cta} {...(P.cta.mark ? null : { ring: true })}
+      style={{ alignSelf: 'flex-start', maxWidth: '100%', padding: `${u(P.cta.y)} ${u(P.cta.pad)}`, whiteSpace: 'normal', overflowWrap: 'anywhere' }} />
+  )
+  const main = C ? (
+    <div style={row(u(C.gap), { alignItems: 'stretch', minHeight: u(P.minH), minWidth: 0 })}>
+      <div style={col(u(P.stack), { flex: '1 1 0', minWidth: 0, justifyContent: 'space-between', alignItems: 'stretch' })}>
+        {top || <span />}{statement}
+      </div>
+      {/* The rule stands between the columns only while the right one holds something. */}
+      {rule({ width: P.rule, visibility: links || button ? undefined : 'hidden' })}
+      <div style={col(u(C.inner), { flex: `0 0 ${u(C.r)}`, minWidth: 0, alignItems: 'flex-start' })}>
+        {links}{button}
+      </div>
+    </div>
+  ) : (
+    <div style={col(u(P.stack), { minHeight: u(P.minH), minWidth: 0, alignItems: 'stretch' })}>
+      {top}{statement}
+      {/* The rule stands over the links (or the button) only while one of them is drawn. */}
+      {(links || button) && rule({ height: P.rule })}
+      {links}
+      {!!button && <div style={{ display: 'flex', minWidth: 0 }}>{button}</div>}
+    </div>
+  )
+
+  return (
+    <div style={{ containerType: 'inline-size', background: s.bg, color: pale, ...(s.live && { '--hvRing': pale }) }}>
+      <div style={{ boxSizing: 'border-box', padding: `${u(P.top)} ${u(P.side)} ${u(P.foot)}`, ...WRAP_LONG }}>
+        {main}
+        <div style={{ marginTop: u(P.gap) }}>
+          {rule({ height: P.rule })}
+          <div style={row(u(S.gap), { alignItems: 'flex-start', justifyContent: 'space-between', paddingTop: u(S.pt) })}>
+            {!!s.copyright && <span style={mono(S.type, { flex: '1 1 0' })}>{s.copyright}</span>}
+            <span style={mono(S.type, { flex: 'none', marginLeft: 'auto', opacity: 0.8, whiteSpace: 'nowrap' })}>{s.footerCredit}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Midcentury · layout 1 · the footer (plans/midcentury/layout-1.md, section 11; frames 208:36681 · 208:40544 · 208:42651, 411.75 / 752.09 / 983.02 tall).
 // A tree of its own at `Footer`'s head (`Footer` owns no hook); the guest list's state is this block's, as Headliner's and Backline's are. The bio's stage:
 // the root is the stage (`content-box`, padded by the published surplus, `vm.pad` 0), cream (Scheme 2), the card 48 down and 64 / 51 / 38 over the foot.
@@ -52788,7 +55380,10 @@ function Footer({ s }) {
   // PaperbackFooter, and layout 2's, *Statement*, PaperbackFooter2 (section 12), which holds no state.
   if (s.limeTree && s.paperback && s.v1) return <PaperbackFooter2 s={s} />
   if (s.limeTree && s.paperback && s.v0) return <PaperbackFooter s={s} />
-  if (s.limeTree && s.lattice) return <LatticeFooter s={s} />
+  // Lattice's footer has two designs (`FOOTER_DESIGNS`, data.js; plans/lattice/layout-2.md, call 3): layout 1's, *Dotted disc*, is LatticeFooter, and
+  // layout 2's, *Thin circle*, LatticeFooter2 (section 12), which holds no state.
+  if (s.limeTree && s.lattice && s.v1) return <LatticeFooter2 s={s} />
+  if (s.limeTree && s.lattice && s.v0) return <LatticeFooter s={s} />
   const scale = s.narrow ? 1 : 0.82
   const u = (v) => `${Math.round(v * scale)}px`
 
@@ -53438,6 +56033,20 @@ function pinCapsuleBox(s) {
 // wide, inset by the published tab's surplus as the stage is. Lattice's bar brings its own and takes the frame's gutter.
 function PinnedOwnRow({ s, menu }) {
   const dev = s.mob ? 'mobile' : s.narrow ? 'tablet' : 'desktop'
+  // Lattice's layout 2 (its section 1): its hero's bar on the teal band, the frame's gutter, a little air above and below, ahead of layout 1's row.
+  if (s.lattice && s.v1) {
+    const P = LT2_HERO[dev]
+    const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+    return (
+      <div style={{ padding: `0 ${s.surplus}` }}>
+        <div style={{ containerType: 'inline-size' }}>
+          <div style={{ padding: `${u(P.pinY)} ${u(P.gut)}` }}>
+            <LatticeBar2 s={s} menu={menu} u={u} P={P} />
+          </div>
+        </div>
+      </div>
+    )
+  }
   if (s.lattice) {
     const F = LATTICE_BAR[dev]
     const k = s.narrow ? 1 : 0.82
@@ -53567,7 +56176,7 @@ export function StuckBar({ s, menu: host, maxH }) {
         <div data-pin-face="" style={{
           pointerEvents: 'auto', background: t.fill, borderBottom: `1px solid ${t.line}`, boxShadow: PIN_SHADOW,
         }}>
-          {s.v0 || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline)) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
+          {s.v0 || (s.v1 && (s.paperback || s.midcentury || s.headliner || s.backline || s.lattice)) ? <PinnedOwnRow s={s} menu={menu} /> : <PinnedCentred s={s} menu={menu} />}
         </div>
       ) : (
         <div style={{ padding: `8px ${box.right} 0 ${box.left}` }}>
@@ -53590,8 +56199,8 @@ export function StuckBar({ s, menu: host, maxH }) {
           marginTop: box ? '8px' : 0, boxSizing: 'border-box', maxHeight: maxH, overflowY: 'auto', overscrollBehavior: 'contain',
           pointerEvents: 'auto', background: ground, color: ink, '--menuInk': ink, boxShadow: PIN_SHADOW,
           borderRadius: box ? (s.btnR === '999px' || s.retro ? '24px' : s.btnR) : 0,
-          // Headliner's layout 2, and Backline's, stand the links under the wordmark: the bar's own gutter, as a share of the width (the page's is 10 at 390).
-          padding: box ? '24px' : `22px ${s.headliner && s.v1 ? `${((HL2_HERO[hl2Dev(s)].gut / HL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.backline && s.v1 ? `${((BL2_HERO[hl2Dev(s)].gut / BL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.padX} 28px`,
+          // Headliner's layout 2, Backline's and Lattice's stand the links under the wordmark: the bar's own gutter, as a share of the width (the page's is 10 at 390).
+          padding: box ? '24px' : `22px ${s.headliner && s.v1 ? `${((HL2_HERO[hl2Dev(s)].gut / HL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.backline && s.v1 ? `${((BL2_HERO[hl2Dev(s)].gut / BL2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.lattice && s.v1 ? `${((LT2_HERO[hl2Dev(s)].gut / LT2_HERO[hl2Dev(s)].fw) * 100).toFixed(4)}%` : s.padX} 28px`,
         }}>
           <MenuLinks s={s} ink={ink} label={PIN_NAV} />
         </div>
@@ -53604,8 +56213,8 @@ export default function EncoreSection({ s }) {
   // §10.2 — the hero is the one full-bleed composition: the photograph runs to
   // the section edges and the layout supplies its own insets.
   // Paperback's layout-2 hero bleeds as well (section 1): its squiggle runs to the window's edges, and it insets its own stage.
-  // So does Headliner's (its section 1): its black foot strip runs to the window's edges. And Backline's (its section 1): its grain does.
-  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && (s.paperback || s.headliner || s.backline)))
+  // So does Headliner's (its section 1): its black foot strip runs to the window's edges. And Backline's (its section 1): its grain does. And Lattice's (its section 1): its foot strip does.
+  const bleed = s.hd && ((s.v0 && s.designed) || (s.v1 && (s.paperback || s.headliner || s.backline || s.lattice)))
   // §10.2 — Retro's events map is the one section painted on a dark ground
   // rather than the page background, so its checkerboard bands and cream type
   // read. Lime's map stands on a light band instead (`limeLight`, below).
@@ -53732,7 +56341,7 @@ export default function EncoreSection({ s }) {
       }),
       // …and the footer's teal glow: the frames' one radial gradient, 60% x 55% of the section at 85% / 40%,
       // teal at 14% to nothing at 70%, the same at all three widths (the root's own; the footer draws no dot field).
-      ...(s.ft && s.lattice && {
+      ...(s.ft && s.v0 && s.lattice && {
         backgroundImage: `radial-gradient(ellipse 60% 55% at 85% 40%, ${s.glow}24, ${s.glow}00 70%)`,
       }),
       // …and the form's warm glow: the frames' one radial gradient, 60% x 55% of the section at 20% / 50%,

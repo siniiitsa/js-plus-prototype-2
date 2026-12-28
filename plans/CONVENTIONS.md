@@ -115,6 +115,11 @@ torn in the real neighbour's colour**: Paperback's wedge mechanism (`vm.seamAbov
 picks the strip, the fringe and the grain. It inherits groups **F**, **I**, **K** and **L** as they stand; **K** and **L** carry no Backline column (the
 sweep did not search its records row by row). One rule for a later pass: **fit a wrapping line by `unbrokenRuns`, not by `split(/\s+/)`**, or Japanese,
 which has no spaces, sets as one long word. Its tears, tape, stamps, pencil ring and drawn map stay in its plan and in `notes/templates.md`.
+Lattice's layout-2 pass leaned on it a nineteenth time and is the fifth **layout-2** pass on a Batch 2 template, built on Headliner's and Backline's
+layout-2 keys (group **L**'s first row again). No block carries a mode and every seam is straight; two sections change ground with the width, so their
+seats are triples. It inherits groups **F**, **K** and **L** as they stand; **K** and **L** carry no Lattice column (the sweep did not search its records
+row by row). One rule for a later pass: **a rounded picture takes no ground of its own under it**, or the ground shows as a hairline round the corners.
+Its barcodes, crosshairs, dot grids, brackets and drawn map stay in its plan and in `notes/templates.md`.
 The video section's passes (`plans/video.md`, sessions 1 to 9: one restored section fitted at layouts 2 and 4 of
 all five templates) are not a layout pass and leaned on groups A, B and C as they stood; the nine rows they added,
 each met three times or more, are group E.

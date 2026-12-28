@@ -584,3 +584,27 @@ Midcentury's (above); what is Backline's own:
   unit 45, rate label 37, reviews 58, rating 46, a highlight 42 (three), plan button 39, stamp 10 / 12 / 5. `blurb`, `quote` and the price numeral keep their rows.
 - **Ledger**: `INLINE_OFF` `Backline.1.pricing.tiers.tags`, `.tiers.length: null`, `.stampLead` / `.stampTail` / `.stampNote`; `INLINE_HEAD` `Backline.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length`.
   `focus-probe.mjs`'s own ledger names the three stamp fields, which share one disc, as the media's do.
+
+## Lattice · layout 2 (plans/lattice/layout-2.md, section 7, 2026-12-24)
+
+`LatticePricing2` / `LT2_PRICING` (`EncoreSection.jsx`, before Backline's), from the arm of `Pricing`'s `s.v1` branch the other four layout-2 trees stand on, with the same `g` (`chip`, `setChip`).
+Frames `208:4839` / `208:9913` / `208:13791`, flat orange (Scheme 5). The behaviour is Headliner's (above); what is Lattice's own:
+
+- **The stage** is `vm.pad`'s (`'pricing'` in `LT2_STAGES`). Hairlines are a plain 1 px.
+- **Heights are minimums** (user call). 803 at 1440 is the content's own sum. 860 at 768 is imposed, and its spare 54 takes the names' row. At 390 the spare is 56: 898 with one package, **916** with the
+  three seeded names, which need two rows there.
+- **The picker** (user call): a row of every package's name under the highlights, from two packages up. The shown one is a **solid near-black box**, square-cornered, pale type (16.9:1); the others are outlined, **without the
+  highlights' small square**, so a pick changes no box's width. Live: a `role="group"`, Enter, Space. The card opens on the Featured package, else the first (`vm.tierShown`).
+- **The card** is `rotate(-1deg)`, `s.onScheme[3].box3` (`#161616`) with pale type (`s.onScheme[2].bg`); its 1 px edge `#3D3D3D` is a named literal (`LT2_CARD_EDGE`), since no scheme holds it.
+- **The tag** (`badgeRing`, `vm.priceRing`) stands on the Featured package alone (user call), inside the card at `rotate(3deg)`, in the ground's own orange, so it reads as a notch in the corner. One line, at most half the card.
+- **`02`** is markup, the shown package's place in the list.
+- **The label is numbered** (`vm.secEyebrow`): `[ 002 ] —— Pricing` on a seeded card-2 page, the page's count. The `COPY2.pricing` row is what wakes `EYEBROW2_NO`'s number, and it moves the later sections' numbers on.
+- **The 1440 crosshair** stands under the copy. The head is centred between two spaces, the lower never under 76 px (`clear`), so copy grows the section before it reaches the lines.
+- **Drawn signs** (`latticeArt.jsx`): `reload`, `bolt`, `long` (the features' thin arrow) and `LatticeStars`. The frames' bolt falls to the emoji font, so ours is flat, in the run's ink. The button is `LatticeBracket2`.
+- **The highlights' boxes are padded evenly.** The first one's words run into its right padding in the frame at 1440, an import fault, so ours is about 8 px wider.
+- **It draws no** reviewer photos, line beside the button, features heading or small print, so `images`, `note`, `featsLabel` and `sub` leave the panel here.
+- **The focus ring** (`--hvRing`) is near-black on the orange (6.2:1) and pale on the card.
+- **Seeds**: `PRICING2_LATTICE`, a `COPY2.pricing` row, which also gates `tiersSeed`, `tierCols` and the `limits.mjs` row. The page's one other reader of the list is the calendar's layout 4 (`pageTiers`), which offers these packages if put on a card-2 page; the layout-2 calendar and form print prices of their own.
+- **Caps** (`limits.mjs pricing --themes=5 --designs=1 --upright`; `--check` needs `--extra-lines=perks#`, the third highlight's second row at 390, a user call since Paperback): heading 31, eyebrow 36, tag 19, name 22, price 15, feature 57 x 11, length 38, unit 43, reviews 44, rating 31, a highlight 31 (three), plan button 33. `blurb`, `quote` and the
+  price numeral keep their rows.
+- **Ledger**: `INLINE_OFF` `Lattice.1.pricing.tiers.tags`, `.tiers.length: null`; `INLINE_HEAD` `Lattice.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length`.

@@ -593,7 +593,27 @@ const SEEDS = {
   // The header's avatar card is the portrait (40a976f3, a FILL), the form's
   // layout-2 stage the hero. `rowArt` is the track covers, which are Lattice's
   // own pictures (defaultTrackArt).
-  Lattice: { photos: LATTICE_PHOTOS, avatar: latticePortrait, photo: latticeHero, rowArt: { media: LATTICE_TRACK_ART } },
+  // Layout 2 (plans/lattice/layout-2.md, call 6, user call, 2026-12-23) adds no file: every photograph its three frames draw is a crop of one of these four.
+  // Session 0 seats the single slots: the header's is layout 1's bio, the bio's its hero, the form card's avatar the portrait. The lists, the video's and the
+  // form's two photographs are their sections' (the match table is the plan's).
+  Lattice: {
+    photos: LATTICE_PHOTOS, avatar: latticePortrait, photo: latticeHero, rowArt: { media: LATTICE_TRACK_ART },
+    // The media (section 3): the fan's three photographs are tracks 2, 3 and 4, the seats round the resting track three (`mediaCueOf`): the hero, the portrait and
+    // the fourth, the frame's left, middle and right. Tracks 1 and 5 turn to the front as a visitor plays them, so they are the two that keep neighbours apart:
+    // with four pictures for five tracks one pair must meet, and it does round the last (the fourth on both sides).
+    // The video (section 4; a video at layout 1 folds onto design 1 and reads these too): the hero on the stage, layout 1's bio as the avatar, and the rows: the stage's
+    // own picture, for a stage video moved into the list, then the frame's four, whose last is the hero again. Every slot is a centred cover, so none has a crop of its own.
+    layouts: { 1: {
+      header: latticeBio, bio: latticeHero, form: latticePortrait, video: latticeHero,
+      // The gallery (section 6; user call, 2026-12-24) is the frame's five seats: the large photograph and the first tile are the same picture, as drawn.
+      gallery: [latticeBio, latticeBio, latticeHero, latticePortrait, latticeAlt],
+      // The form's (section 10) two photographs under the promises, the portrait left and the fourth right (`formPhotos`, read by `defaultImage`).
+      formPhotos: { photo: latticePortrait, photo2: latticeAlt },
+      avatars: { video: latticeBio },
+      rowArt: { media: [latticeAlt, latticeHero, latticePortrait, latticeAlt, latticeBio],
+        video: [latticeHero, latticePortrait, latticeAlt, latticeBio, latticeHero] },
+    } },
+  },
   // The header's avatar card is its own picture (43c4de), the form's layout-2 stage the hero; the
   // footer's photograph (ef42b0) is the fourth cover, read by the footer's section.
   // Layout 2 (plans/paperback/layout-2.md, call 5, user call, 2026-12-14) re-seats layout 1's photographs: every picture its
@@ -788,6 +808,11 @@ const FOCUS = new Map([
 ])
 
 export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)
+// A header seed's own crop, where the file also stands in other sections under another one, so it can have no FOCUS row: Lattice layout 2's
+// (section 1), whose 768 slot shows the file from its top; the 1440 and 390 slots are narrower than the file, where the y does nothing.
+// The header's view-model and the crop editor, which opens a seed where it is drawn, both read it.
+const HEADER_FOCUS = new Map([[latticeBio, '50% 0%']])
+export const headerSeedFocus = (url) => HEADER_FOCUS.get(url) ?? seedFocus(url)
 
 // The header's background is the one photo that is not cropped to the box it was
 // framed in (user call, 2026-11-27): that box is a 1.9:1 band on desktop and a

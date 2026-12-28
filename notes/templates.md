@@ -664,9 +664,8 @@ long-name render, and its cap re-measured with `limits.mjs header --keys=title -
 
 The sixth template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), an HTML-to-Figma import with no component
 sets, no `Theme=` variants and no variable modes: every layer is named `Section` / `Container` / `Text`, so a
-section's twin was settled by composition and geometry, not by a paired walk. **Only layout 1 is designed.** Layouts
-2–4 render Retro's / Lime's arms in Lattice's tokens and publish, and the four header cards do too; no Lattice frame
-exists for any of them (plan open question 2), so every cap, `in` row and probe pass for them is Pop's or the
+section's twin was settled by composition and geometry, not by a paired walk. **Layouts 1 and 2 are designed** (layout 2 by its own pass, *Lattice · layout 2* below). Layouts
+3–4 render Retro's / Lime's arms in Lattice's tokens and publish, and header cards 3–4 do too; they are not fitted, so every cap, `in` row and probe pass for them is Pop's or the
 `'*'`'s, listed in the plan's *Learned on session 12 and the sweep* (the 16 specs that read Pop's row, the 39 array rows, the 101 failing caps) and gathered in *Open calls*.
 
 **Not a widened Lime tree.** Where Editorial and Pop widened Lime's blocks (`s.limeTree`, now four templates),
@@ -684,8 +683,8 @@ read Solo / Trio / Band.
 · `#111` repertoire · `#DADADA` map · `#111` pricing · `#F2F2F2` calendar · `#111` form · `#ED6D40` testimonials ·
 `#111` footer. `THEMES[5]` carries Scheme 1 (`#DADADA` / `#111`) as its palette and Schemes 2–9 as `schemes`
 (Figma's numbering; the header, media, video, repertoire, pricing, form and footer stand on 8, the gallery and the
-calendar on 2, the testimonials on 5, the bio and the map on the theme's own 1); `SCHEMES_OF.Lattice` rows 0–3 are
-identical because layouts 2–4 are placeholders. **The page's own ground is `#111`, not Scheme 1's `#DADADA`**
+calendar on 2, the testimonials on 5, the bio and the map on the theme's own 1); `SCHEMES_OF.Lattice` rows 0, 2 and 3 are
+identical because layouts 3–4 are placeholders (row 1 is layout 2's own). **The page's own ground is `#111`, not Scheme 1's `#DADADA`**
 (user call, 2026-11-20, after the sweep measured the gutter): `THEMES[5].pageGround` is read by `pageGroundOf()`
 in `EncoreBuilder.jsx` for the published `documentElement`, the preview overlay's scroller and the arranged rows' ground, and by
 `vm.pageBg`, so an overscroll above the hero and below the footer is `#111`. A theme with no `pageGround` reads
@@ -777,6 +776,113 @@ eyebrows*, under Backline below): `EYEBROWS.Lattice`, `eyebrowNo`, `sectionVm({ 
   (the section is the height it was before the row), except the gallery's desktop seat and the calendar's.
 - **`KM bio` over the bio's heading is not part of the row**: it is the bio's `eyebrow`, the seed `bioEyebrowOf` composes
   from the name (notes/bio.md).
+
+### Lattice · layout 2 (plans/lattice/layout-2.md, 2026-12-23 to 12-28)
+
+The fifth layout-2 pass on a Batch 2 template, on Headliner's and Backline's keys. Frames `208:4346` / `208:9434` / `208:13368`, no block carrying a
+mode. The blocks below are one a section, then the proofs and the sweep; each section's own record is its `notes/<section>.md`, *Lattice · layout 2*.
+
+- **Twelve own trees** on `s.v1 && s.lattice`, `Lattice<Cat>2`, with `LT2_<CAT>` frame tables; `LT2_STAGES` arms `vm.pad = '0px <surplus>'`.
+- **Seats** (`SCHEMES_OF.Lattice[1]`): header and testimonials 4 (teal), bio 2 (pale), media `[9, 8, 8]`, video 8, repertoire and calendar 3 (`#262626`),
+  gallery, pricing and form 5 and map 7 (one orange), footer `[3, 8, 3]`. **Every seam is straight.**
+- **The section numbers** (`secNo`, `EYEBROW2_NO`) stand on the media, pricing, the map, the form and the testimonials, and count the page.
+- **The bar** is `LatticeBar2` (`vm.lt2Nav`), the pinned bar's too (`PIN_AFTER_LT2`); **the footer** is the second design, *Thin circle*.
+- **No new photograph**: layout 1's four, re-seated by `SEEDS.Lattice.layouts[1]`.
+
+### Lattice · layout 2 · The header (section 1, 2026-12-23; `plans/lattice/layout-2.md`)
+
+The first drawn section of Lattice's own layout-2 pass. All twelve are drawn since section 12 (2026-12-28).
+
+- **`LatticeHero2` / `LT2_HERO`, an own tree**, hookless, picked by `HeaderRoot` on `s.v1 && s.lattice`. Frames `208:4348` / `208:9436` / `208:13370` (900 / 1024 / 860). A flat teal band (Scheme 4), the copy beside the
+  photograph at 1440 and over it narrow, a near-black strip at the foot. **The root bleeds**, so the strip reaches the window's edges, and the stage is a child inset by `s.surplus`. `'header'` **is** in `LT2_STAGES`,
+  for the bar's fit alone: it takes no `vm.pad`.
+- **The heights are minimums** (no `vm.heroH` at design 1): `rowH` at 1440, `copyH` / `photoH` narrow, and the strip's.
+- **How the name breaks** (user call, 2026-12-23): two words stand one to a line at every width, as the frames type them even at 768, where both fit on one; one word takes one line; three or more wrap as they fit. The rule is
+  `vm.lt2Split`, and `titleFitK` takes its answer as a last argument, `inline`, over the site's `il` (no other caller passes it). The shared half-size floor holds: a single word too long at half size (about 20 letters) still breaks inside itself.
+- **`TITLE_SITES.Lattice[1]`**: 132 / 95 / 55 frame px at 0.961, measured by `lt2NameEms` (-4.2 %). Our `Archivo Lattice` sets the name 2 % narrower than the frame's custom face, as session 0 found.
+- **The photograph** is a near-black box turned **-2° in CSS** (its right end up). The frame is padding, not a border, since Chrome floors a `cqw` border. The 768 slot shows the file from its top: **`headerSeedFocus`** (`photos.js`,
+  `HEADER_FOCUS`), a crop of the header's own, because the file also stands in layout 1's bio and a `FOCUS` row would move that. The view-model and the crop editor both read it.
+- **The crosshair** (1440 alone) goes when the copy would reach it: `vm.lt2Cross`, `lattice2Cross` in `data.js`, which reads the availability line's width and, where long copy lifts the name beside it, the name's first line.
+- **The arrow and the disc are drawn** (`latticeArt.jsx`, `LatticeGlyph`, traced off the 1440 frame), the served Azeret Mono holding neither. The later sections add their signs there. `LatticePill2` is the solid pale button.
+- **The strip's cells** print `faceTitle` / `faceBody` and the Location / `placeBody`. A cell with neither line is not drawn, the numbers count the drawn ones, and with none the strip goes.
+- **Fields at design 1**: `availability`, `subtitle`, `location`, `placeBody` joined; `avatar` and `cta2` left. `kicker` and `tags` are `Lattice.1.header.*` rows of `INLINE_OFF`. Seeds: `HERO2_LATTICE` in `COPY2.header`.
+- **Caps**: title 80, availability 48 (75 measured, which stands four lines deep at 390 beside a full Location), subtitle 160, Location 31, `faceTitle` 31, `heroCta` 53 (73 measured), `faceBody` 180, `placeBody` 150, `cta1` 16
+  (`limits.mjs header --themes=5 --designs=1 --upright --extra-lines=availability,location,faceTitle,heroCta`). `--check` needs the same flags.
+- **The bar**, the open menu and the pinned bar are in `notes/nav.md`, *Lattice · layout 2*.
+
+### Lattice · layout 2 · The bio (section 2, 2026-12-23; `plans/lattice/layout-2.md`)
+
+`LatticeBio2` / `LT2_BIO` on Scheme 2 (`#F2F2F2`), at the head of `Bio`; the first root padded by `LT2_STAGES`. A label with no number, `One DJ.`, three rows on 3 px rules, and the portrait with a slanted left edge at every width; at 1440 the
+header's crosshair, which goes when the copy reaches it. The darker orange `#C4542C` is `s.onScheme[5].box3`, and small type in it on this ground reads that, not `s.ac`. Everything else is in `notes/bio.md`, *Lattice layout 2*.
+
+### Lattice · layout 2 · The media (section 3, 2026-12-23; `plans/lattice/layout-2.md`)
+
+`LatticeMedia2` / `LT2_MEDIA` after `Media`'s hooks, seat `[9, 8, 8]`: one grey ground in two columns at 1440; narrow, a `#161616` head and fan (the tree's own ground, not the seat's `#111`) over a `#F2F2F2` list. The first of the pass whose
+grounds change inside it, so **the root and the list bleed through `s.surplus`**, and the first whose seat turns between widths, so **its nested colours are read off `s.onScheme[n]` and never off `s.tx`**. It is also the first numbered section: the
+`COPY2` row is what wakes `EYEBROW2_NO`'s. `latticeArt.jsx` gained `play`, `pause` and `LatticeDotGrid`. Everything else is in `notes/media.md`, *Lattice · layout 2*.
+
+### Lattice · layout 2 · The video (section 4, 2026-12-23; `plans/lattice/layout-2.md`)
+
+`LatticeVideo2` / `LT2_VIDEO` after `Video`'s hooks, seat 8 (`#111111`) at every width, so also under a video on a layout-1 page. The barcode is now a second section's sign (the media's card, this time bar), and the bracket-cornered button
+is `LatticeBracket2`, for the later sections to reuse. No new photograph and no crop. Everything else is in `notes/video.md`, *Lattice · layout 2*.
+
+### Lattice · layout 2 · The repertoire (section 5, 2026-12-23; `plans/lattice/layout-2.md`)
+
+`LatticeRepertoire2` / `LT2_REPERTOIRE` in the seam's layout-2 arm with the other four templates' trees, seat 3 (`#262626`) at every width. Orange marks what is picked (the lit chip, the current page) and pale what can be pressed. The ground is dark and
+the search box pale, so its focus ring comes from `FOCUS_RING`. `latticeArt.jsx` gained `search` and `square`. Everything else is in `notes/repertoire.md`, *Lattice · layout 2*.
+
+### Lattice · layout 2 · The gallery (section 6, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticeGallery2` / `LT2_GALLERY` in the seam's layout-2 arm with the other four templates' trees, seat 5 (`#ED6D40`) at every width, one orange with pricing below it. The first round corners since the media's fan (20), and the video's white square play
+again. `latticeArt.jsx` gained `close`. No new photograph and no crop. Everything else is in `notes/gallery.md`, *Lattice · layout 2*.
+
+### Lattice · layout 2 · The pricing (section 7, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticePricing2` / `LT2_PRICING` on Scheme 5's orange, one ground with the gallery above it: the numbered label, the heading, the quote, the stars and the outlined highlights beside one near-black card turned a degree, with an orange tag on its corner.
+The names' row, the drawn signs (`LatticeStars`, `reload`, `bolt`, `long`) and the 1440 crosshair's rule are in `notes/pricing.md`, *Lattice · layout 2*. The bracket button is section 4's. No photograph.
+
+### Lattice · layout 2 · The calendar (section 8, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticeCalendar2` / `LT2_CALENDAR` on Scheme 3's near-black, straight between two orange bands (pricing and the map): `Book Kai®` and the tabs over a half-strength rule, the heading, and the dates as rounded strips, the picked one orange. The phone's arrow, the one
+height and the caps are in `notes/calendar.md`, *Lattice · layout 2*. `latticeArt.jsx` gained `thin`. No photograph and no section number.
+
+### Lattice · layout 2 · The map (section 9, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticeMap2` / `LT2_MAP` on Scheme 7's orange, one ground with the form below it: a near-black travel card (the numbered label, a teal chip, three rounded tiles in orange, teal and grey, a white button and a bracket one) over the other gigs, their dates in square and round
+badges by turns, beside a pale card with a drawn grey street map. The widened 768 card, the pins, the caps and the pager are in `notes/map.md`, *Lattice · layout 2*. `latticeArt.jsx` gained `ne`. No photograph and no image file.
+
+### Lattice · layout 2 · The form (section 10, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticeForm2` / `LT2_FORM` on Scheme 5's orange, straight on from the map: the numbered label, the heading and three promises over two rounded photographs (1440 alone, with a thin crosshair), beside a pale rounded card: a square portrait, the price, the stars, near-black outlined boxes and the bracket button, which is the mailto link.
+The growth rule, the refused box, `--ph` and the caps are in `notes/form.md`, *Lattice · layout 2*. No new sign and no image file.
+
+### Lattice · layout 2 · The testimonials (section 11, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticeTestimonials2` / `LT2_TESTIMONIALS` on Scheme 4's teal, everything centred: the numbered label, the heading, one line, then a rail of three rounded tiles (a square of initials each) beside one near-black rounded card with the `“`, the drawn stars, the quote and the reviewer (at 390 the tiles are a row under it), and the header's solid pale Book now, not the bracket button.
+The current tile, the 390 shares, the quote's fit and the caps are in `notes/testimonials.md`, *Lattice · layout 2*. `latticeArt.jsx` gained `LatticeStar`. No photograph.
+
+### Lattice · layout 2 · The footer (section 12, 2026-12-28; `plans/lattice/layout-2.md`)
+
+`LatticeFooter2` / `LT2_FOOTER`, the footer's second design, *Thin circle*, on `#262626` (`#111111` at 768): the name and its rule, an empty thin circle (a dot grid at 768), the statement, eight links in two columns read down, Book now (solid, bracketed at 768) and the small print.
+The Seal select, the measures and the caps are in `notes/footer.md`, *Lattice · layout 2*. No new sign and no photograph.
+
+### Lattice · layout 2 · The proofs (session 13, 2026-12-28)
+
+The whole page passed with no fault and no source edit; the record and the per-section `limits.mjs` flags are in `plans/lattice/layout-2.md`, *Settled in session 13*.
+
+- **Counts**: `inline-probe` 187 slots at 1440 and 768 (4 paged, 81 off, no dead click); `focus-probe --prime` 295 controls at 1440, 768 and 390; `photo-probe` 15 slots at 1440 and 13 at 768, `--blank` and `--drop` too; `photo-aspect` at three widths; `limits.mjs` `--check` and `--seeds` 0, and no cap above its measure.
+- **Layout 1 again**: 159 slots, 252 controls, 16 photo slots, the counts of its QA sweep.
+- **Six specs still reach Pop's row** (`repertoire.songs.length`, `repertoire.sets.mood`, `form.sub`, the bio's, form's and footer's `who.seal`); layouts 1 and 2 draw none of them.
+- **`calendar.who.title` has no cap and wants none**: `notes/calendar.md`, *Lattice · layout 2*.
+
+### Lattice · layout 2 · The sweep (2026-12-28; `plans/lattice/layout-2.md`, *The sweep — the record*)
+
+The whole page published from setup card 2 at 1440, 768, 390 and 1920, and 28 mixed or reordered pages for the seams. What a later pass inherits:
+
+- **A ground under a rounded photograph shows as a hairline at its corners.** Paint an empty slot's ground only while the slot is empty (the media fan's cards).
+- **A seat may be a triple and the seams still need nothing**: the media and the footer change ground with the width, and every join is straight and flush on any page.
+- **The section numbers rise on every mixed page**, and skip one after a layout-1 enquiry form, which counts and prints nothing.
+- **A picked ring that is dark needs a pale line inside it** where it can lie on dark photographs (user call).
 
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 

@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { readImage, vetImages } from './imageFiles.js'
-import { headerFocus, seedFocus, setUploadFocus, UPLOAD_HOME } from './photos.js'
+import { headerFocus, headerSeedFocus, seedFocus, setUploadFocus, UPLOAD_HOME } from './photos.js'
 
 /* ------------------------------------------------------------------ *
  * The image editor — move, zoom, rotate and crop an upload before it is
@@ -217,7 +217,7 @@ function Editor({ item, onToast }) {
     el.onload = () => {
       const w = el.naturalWidth
       const h = el.naturalHeight
-      const focus = item.whole ? headerFocus(original) ?? seedFocus(original)
+      const focus = item.whole ? headerFocus(original) ?? headerSeedFocus(original)
         : swapped ? undefined : seedFocus(original)
       home.current = focus ? focusTf(focus, w, h, frameRatio(item.aspect, startTf(), w, h)) : startTf()
       start.current = !saved ? home.current
@@ -313,7 +313,7 @@ function Editor({ item, onToast }) {
         // that no longer holds: a zoomed-in picture is kept centred on the frame.
         const turned = tf.quarter !== start.current.quarter || tf.fine !== start.current.fine
         const same = !turned && tf.zoom === start.current.zoom
-        const opened = swapped ? UPLOAD_HOME : headerFocus(src) ?? seedFocus(src) ?? '50% 50%'
+        const opened = swapped ? UPLOAD_HOME : headerFocus(src) ?? headerSeedFocus(src) ?? '50% 50%'
         const carry = parseFocus(same ? opened : tf.zoom > 1 ? '50% 50%' : UPLOAD_HOME)
         const { keep, pos } = wholeCrop(framed, iw, ih, R, carry)
         url = bake(dim.img, iw, ih, keep, original, [frameRatio(null, tf, iw, ih), 1], WHOLE_MAX_EDGE)

@@ -469,3 +469,28 @@ same `g` (`pick`, `setPick`, `src`, `setSrc`); the viewer's `view` is the block'
   A centred cover is the frames' crop at every width. `-lounge` and `-overcast` carry a `FOCUS` of `50% 0%`, which acts only in the large seat a pick moves them to. Slots 5 and 6 are ledgered by `PHOTO_HEAD`.
 - **Caps** (`limits.mjs gallery --themes=8 --designs=1 --upright`): `kicker` 36, `heading` 19 (two lines at 768), `featureTag` 26 (390 binds), `viewLabel` 13 (768 binds);
   `IDENTITY_CHARS.gallery.title` is `null` at design 1. `railLabel` reaches layout 1 alone.
+
+## Lattice · layout 2 (plans/lattice/layout-2.md, section 6, 2026-12-24)
+
+`LatticeGallery2` / `LT2_GALLERY` (`EncoreSection.jsx`, between `BacklineGallery2` and `Gallery`), dispatched from the same arm as the other four with the same `g`; the viewer's `view` is the block's own state.
+Frames `208:4802` / `208:9877` / `208:13772` (1440 × 807, 768 × 570, 390 × 438). It is Backline's composition and behaviour; what follows is where it differs.
+
+- **The ground** is one flat orange band (Scheme 5, `#ED6D40`) at every width, straight at both ends, all in its near-black. `'gallery'` joins `LT2_STAGES`. Padded 96 / 49, 77 / 26, 58 / 24; the row is the large photograph's 615 / 416 and the
+  390 photograph 285.19, all minimums. No card, tape, tilt or shadow.
+- **Corners** follow the frames (user call): the large photograph is round 20 at 1440 and square at 768 and 390; the tiles are round 20 at both widths they are drawn at.
+- **The tag** is the lighter orange (`box1`, `#F07F57`) with white type, as drawn: 2.67:1. It takes at most half the photograph's width, wrapping past it.
+- **The play is a white square** (84 / 72 / 59, radius 2, the video's), at 46 % of the photograph's height, **drawn only while the `youtube` link is set** (user call; all three frames draw it).
+- **The head**: `MTV`, the heading in capitals by CSS, `View list` (`Gallery` at 390) and a drawn `✕` (`close` in `latticeArt.jsx`, off the frame's own outline). The label takes at most a third of its row, and the heading is fitted
+  (`vm.titleWordEms`) to what that leaves; Han, kana and Hangul wrap at full size (`unbrokenRuns`), so a long Japanese heading makes the band taller. 390 has no small line and no tiles.
+- **No tile is marked at rest; a visitor's pick wears a near-black ring inside with a 2 px pale line within it** (user calls, 2026-12-24 and, for the pale line, the sweep, 2026-12-28; the ring 4 px at 1440, 3 at 768, `P.ring` and `P.line`, following the corners), and a second press puts it back. It is 6.2:1 on the orange, but **a median of 1.2 to 1.7:1 against the sample
+  photographs' own dark edges**, so alone it read as a dark rim; the pale line is what tells it there. An empty tile takes no press.
+- **The keyboard ring** is near-black on the orange (`--hvRing` on the root, live alone) and pale on the play square, which lies on a photograph, and in the viewer.
+- **The viewer**: near-black at 95 %, square pale buttons with near-black marks, a pale `n / N` in the mono; focus goes back to the label on closing. It steps through every filled slot, seven at most. As in the other viewers, Tab past its last button goes on
+  to the page behind.
+- **An empty seat** is near-black with pale initials, lifted clear of the play square while that stands.
+- **An address that is not YouTube's** opens in a new tab from the same square, named `Open the video` for a screen reader.
+- **Photos**: `SEEDS.Lattice.layouts[1].gallery`, the frame's five seats from layout 1's four files (user call): bio, bio, hero, portrait, alt, so the large photograph and the first tile are one picture. A centred cover is the frames' crop at every
+  width; no crop key. Slots 5 and 6 are ledgered by `PHOTO_HEAD`.
+- **Caps** (`limits.mjs gallery --themes=5 --designs=1 --upright`): `kicker` 25 (768 binds), `heading` 18 (two lines at 768; one line at 1440 and 390 holds 19), `featureTag` 23 (390 binds), `viewLabel` 10 (768 binds);
+  `IDENTITY_CHARS.gallery.title` is `null` at design 1. `railLabel` reaches layout 1 alone. `kicker` is one key with layout 1's numbered label.
+- **Proofs**: `inline-probe` 4 slots, `photo-probe` 5 slots (`--check`, `--blank` with 5 appended, `--drop`), `focus-probe --prime` 5 controls, a width each; all PASS.
