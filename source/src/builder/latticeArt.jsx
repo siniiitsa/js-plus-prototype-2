@@ -38,6 +38,14 @@ export function LatticeGlyph({ name, fill = 'currentColor', style }) {
 
 // The frames' `★★★★★` (208:4856; section 7), Inter's star on its advance at 12 % tracking.
 const LT_STAR = { w: 0.8636, h: 0.8253, adv: 1.1659, d: 'M0.4318 0.6314L0.1634 0.8253L0.2692 0.5099L0 0.3153H0.3295L0.4318 0L0.5341 0.3153H0.8636L0.5945 0.5099L0.7003 0.8253L0.4318 0.6314Z' }
+// One star of a typed run (the testimonials' `stars`, section 11), hollow for a `☆`, on the same outline; the caller's cell gives it its advance.
+export function LatticeStar({ hollow, style }) {
+  return (
+    <svg viewBox={`0 0 ${LT_STAR.w} ${LT_STAR.h}`} width={`${LT_STAR.w}em`} height={`${LT_STAR.h}em`} aria-hidden="true" style={{ display: 'block', flex: 'none', overflow: 'visible', ...style }}>
+      <path d={LT_STAR.d} fill={hollow ? 'none' : 'currentColor'} {...(hollow && { stroke: 'currentColor', strokeWidth: 0.05, strokeLinejoin: 'round' })} />
+    </svg>
+  )
+}
 export function LatticeStars({ n = 5, fill = 'currentColor', style }) {
   const W = +(LT_STAR.adv * (n - 1) + LT_STAR.w).toFixed(4)
   return (

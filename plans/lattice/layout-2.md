@@ -3,7 +3,7 @@
 The working checklist for fitting **layout 2 of the Lattice template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth; section 7 (pricing) done the same day, in the sixth; section 8 (the calendar) done the same day, in the seventh; section 9 (the map) done the same day, in the eighth; section 10 (the form) done the same day, in the ninth. Next: section 11, the testimonials.**
+**Status: session 0 (the foundation), section 1 (the header) and section 2 (the bio) done 2026-12-23, in one commit; section 3 (the media) done the same day, in the next; section 4 (the video) done the same day, in the third; section 5 (the repertoire) done the same day, in the fourth; section 6 (the gallery) done 2026-12-24, in the fifth; section 7 (pricing) done the same day, in the sixth; section 8 (the calendar) done the same day, in the seventh; section 9 (the map) done the same day, in the eighth; section 10 (the form) done the same day, in the ninth; section 11 (the testimonials) done the same day, in the tenth. Next: section 12, the footer.**
 
 Approved 2026-12-23; **session 0 (the same day) walked every node at three widths** and corrected this file from them.
 *Settled in session 0* holds what every section starts from.
@@ -67,7 +67,7 @@ Every seam is straight, with no grain and no tear; gallery to pricing, and map t
 8. **Calendar**: four rounded date strips, the first orange. At 390 short weekdays, no arrows, `● Available dates` alone. Settled: Headliner's behaviour, and at 390 the strip a visitor taps gains an arrow (section 8).
 9. **Map**: a near-black travel card with orange, teal and grey tiles; square and round date badges; a pale card with a drawn map. Settled: Headliner's behaviour, a venue on up to two lines, and the 768 map card widened to the margin (section 9).
 10. **Form**: heading, three promises, two photographs at 1440 alone, a pale card with three boxes and a bracket button. Settled: the hints at 61 %, a refused box in burnt orange, and growth downward from the crosshair (section 10).
-11. **Testimonials**: a rail of three initial tiles beside one dark quote card; at 390 the rail is a row under it.
+11. **Testimonials**: a rail of three initial tiles beside one dark quote card; at 390 the rail is a row under it. Settled: Headliner's behaviour, the current tile near-black (the wider one at 390), and a solid Book now (section 11).
 12. **Footer**: name and rule, a thin circle (a dot grid at 768), the statement, eight links, Book now, small print.
 13. **Proofs**: the whole page through `limits`, `reach`, `inline`, `focus`, `photo` and `photo-aspect` probes.
 14. **Sweep**: the published walk at 1440, 768, 390 and 1920, the docs, then the root `index.html` refresh (now 19,599,364 bytes).
@@ -554,51 +554,87 @@ Decided without asking; each can be reopened.
 - **Small type follows the frames**: 9 and 10 px labels at 768 and 390.
 - **The map and the form are one unbroken orange**, as drawn, so nothing marks where one ends.
 
-## The prompt for section 11
+### Settled in section 11 — the testimonials (2026-12-24)
+
+On `lattice-layout-2`, over `ea1d0a8` (section 10, the digest's baseline). Four calls, all taken as recommended: **the rail and Book now behave as Headliner's and Backline's** (the tiles are the only control, the card opens on Sarah & Tom while the reviews are samples, one review draws no rail);
+**the current tile is as drawn** (near-black round a pale square, and at 390 the wider one, so widths change on a tap and no height does); **the quote keeps its size and heights are minimums** (it shrinks only for one word wider than the card);
+**Book now is the solid pale box, `LatticePill2`**: this section's prompt named `LatticeBracket2`, but all three frames draw a solid box. Record: `notes/testimonials.md`, *Lattice · layout 2*.
+
+**Readings.** (1) The frame's `[ 002 ]` is the page's own count here, 005. (2) The 1440 quote paragraph alone carries an explicit variable mode, which changes nothing it paints. (3) The 1440 quote's text box runs about 2 px past the card's room, so its first line ends on `made`: the card's right padding gives those 2 px up.
+(4) The heading's measure is 840 and 680, not the frame's 860 and 716: the display stand-in runs about 2 % narrow, and at the frame's measure `booked` came up onto the first line. The 390 measure is the frame's.
+
+**Measured.** Roots 878.24 / 832.84 / 902.92 (877.98 / 833.03 / 903.01). Ink against the exports within about 1 px at the three widths (the most is the 1440 tiles' initials, about 1 high); the heading ends some 8 px short of each side at 1440, the stand-in, as in sections 1 to 10.
+
+**Fields.** `TESTI2_LATTICE` in `COPY2.testimonials`; `eyebrow` widened to design 1. Every cap measured, in the notes. Two `INLINE_OFF` rows, three `INLINE_HEAD`. Three hints written for Lattice (the line over the heading, reviews, stars). `latticeArt.jsx` gained `LatticeStar`, one star of a typed run.
+`vm.quotes[].wordEms` has a design-1 arm for Lattice, in Figtree Bold's ems over `unbrokenRuns` (Archivo Regular sets 0.74 to 1.02 of it); the layout-1 arm now says `d !== 1`.
+
+**Verify.** Said first: only Lattice's testimonials at `arch` 1 would move, three renders a side. Two-server digest, one server at a time, ten themes, 1,470 renders on the canvas and 1,470 live: **those 6 move, nothing else**. The cap, seed, hint and ledger diff: Lattice's testimonials at design 1 and the hints.
+**The section numbers**, by simulation: 005 on a pure layout-2 page, with the form on layout 1, and with the testimonials themselves on layout 1; 009 for the testimonials alone on layout 2 in a layout-1 page; 004 with no form. A typed label counts as the seed does, and with the reviews moved above the form an emptied one takes the form from 003 to 002. The published page prints `[ 005 ]`, 004 without the form.
+Thirty-two content states at three widths, canvas and live (0, 1, 2, 3, 5, 6, 7, 8 and 12 reviews, no name, no role, no quote, every cap filled, all `W`, Cyrillic, Japanese, a long address, every field emptied): no text meets other text, no sideways scroll. Unbroken runs of `W` break inside themselves.
+Live at three widths: every tile by mouse, Enter and Space, uneven reviews among them, with **no height moved and every tile's inline style back as it stood**; four stops, each ringed; the canvas has no control.
+The published tab at 1920, 1440, 1180, 1024, 768, 390 and 360: flush under the form and over the footer, no sideways scroll, no page error. **Book now** lands on the form, the calendar without it, pricing without either, and is plain text with none of the three.
+`limits.mjs` `--check` and `--seeds`: 0, with no flags. `inline-probe` 7 slots a width, `focus-probe --prime` 17 controls at three widths, `photo-probe` (no photograph): all PASS. `reach.mjs 5` (`ONLY=testimonials.`) agrees with `in`, and `ONLY=who.` finds no identity copy here. `page-check.mjs Lattice 1` and `vite build` pass.
+
+### For the user (section 11)
+
+Decided without asking; each can be reopened.
+
+- **Book now falls back to pricing** when the page has neither a form nor a calendar. That is the shared rule on every template; the question I asked named only the first two.
+- **The heading's measure is a little narrower than the frame's** at 1440 and 768, so it breaks before *booked* as drawn. With the real display face the frame's own measure would do.
+- **The heading holds 41 characters**, two lines at 390. Forty-one of the widest letters take a third.
+- **One very long unbroken word shrinks the whole quote**, as the call says: a full web address sets it at about 7 px on a phone, and a review of nothing but `W` is unreadable.
+- **From six reviews the 390 tiles take a second row**, where the last ones are wider than the first.
+- **Fifty stars fit, but wrap to three rows at 390.**
+- **Emptying the small line drops its number too**, and any section moved below counts one less.
+- **Small type follows the frames**: the role is 10 px and the name and button 11 px at 390.
+
+## The prompt for section 12
 
 ```text
-Lattice layout 2, section 11: the testimonials.
+Lattice layout 2, section 12: the footer.
 
-Read CLAUDE.md, then plans/lattice/layout-2.md (Decisions 2, 5 and 6, the copy map's testimonials row, The sections item 11,
-Frame faults, Per-session procedure, Settled in session 0 (the testimonials' sizes, seat, numbering and the 390 composition)
-and Settled in sections 1 to 10). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 11" and
-its "For the user"; plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/testimonials.md; and Lattice, Headliner layout 2
-and Backline layout 2 in notes/templates.md.
+Read CLAUDE.md, then plans/lattice/layout-2.md (Decisions 2, 3 and 7, the copy map's footer row, The sections item 12, Frame
+faults, Per-session procedure, Settled in session 0 (the footer's sizes, seat, designs and the 390 composition) and Settled in
+sections 1 to 11). Then plans/headliner/layout-2.md and plans/backline/layout-2.md, "Settled in section 12" and its "For the
+user"; plans/CONVENTIONS.md groups A, B, F, G, I, K, L; notes/footer.md; and Lattice, Headliner layout 2 and Backline layout 2
+in notes/templates.md.
 
-Branch lattice-layout-2. The digest's baseline is the tree with section 10 in it: its commit if I have asked for one, else a
+Branch lattice-layout-2. The digest's baseline is the tree with section 11 in it: its commit if I have asked for one, else a
 copy of the working tree taken before you start.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: 208:5259 (1440 x 877.98), 208:10318 (768 x 833.03), 208:14169 (390 x 903.01).
-Walk the nodes with use_figma, read-only. Check that the Figma MCP answers first; if it does not, stop and tell me.
+Figma file ORILFywSzuadscu6RzskCW, read-only: 208:5305 (1440 x 504.3), 208:10365 (768 x 781.04), 208:14216 (390 x 700.09).
+Walk the nodes with use_figma, read-only: get_metadata shows this band empty. Check that the Figma MCP answers first; if it
+does not, stop and tell me.
 
-Ask me the open calls first, with the numbers in hand: whether the rail and the button behave as Headliner's and Backline's;
-how the current tile is marked; what a long quote does; whether the heights are minimums; and any the nodes raise.
+Ask me the open calls first, with the numbers in hand: whether the links, the socials and Book now behave as Headliner's and
+Backline's; what a page with fewer or more links than the frame's eight does; which width takes the solid Book now
+(LatticePill2) and which the bracketed one (LatticeBracket2: read it off the nodes at each width); what stands in the circle;
+whether the heights are minimums; and any the nodes raise.
 
-Then draw LatticeTestimonials2 from an LT2_TESTIMONIALS table, after the section's hooks and seam, on s.v1 && s.lattice,
-beside BacklineTestimonials2's dispatch and with the same g:
-1. TESTI2_LATTICE and its COPY2.testimonials row (What clients say; the heading with no typed break; Book now; reviews
-   QUOTES2_PAPERBACK). The row wakes EYEBROW2_NO's testimonials number: it must read 005 on a seeded card-2 page. Widen
-   eyebrow to design 1, keep stars, and measure every cap (eyebrow among them: today it is silently Pop's).
-2. Join 'testimonials' to LT2_STAGES, the titleWordEms list if the tree fits a heading by it, and TESTI2_MARK_EMS. The seat
-   is 4 (teal) at every width, straight between the form's orange and the footer. The dark card and the tiles read
-   s.onScheme[n]. Set --hvRing for each ground.
-3. The numbered label, the heading, the line under it, the rail of three initial tiles beside one dark quote card (at 390 a
-   row under it), the quote mark, the stars, the quote, the name and role, and the button (LatticeBracket2, which takes as
-   and tagProps since section 10).
-4. The paging is the seam's (cur): do not change it. No photograph stands in this section.
-5. The signs the served faces lack go in latticeArt.jsx, drawn flat (arrow, thin, long, ne and dot are there; LatticeStars
-   too). The ledger rows: Lattice.1.testimonials.*, as Headliner's and Backline's.
+Then draw LatticeFooter2 from an LT2_FOOTER table, at the head of Footer (it owns no hook), for design 1 on s.lattice, beside
+BacklineFooter2's dispatch:
+1. FOOTER2_LATTICE and its COPY2.footer row (Let's make your night unforgettable.; Book now). FOOTER_DESIGNS.Lattice is there
+   already ([0, 1, 0, 0], Dotted disc and Thin circle): design 1 draws the shared tree until now. Widen statement to design 1,
+   settle the Seal select there, and measure every cap: design 1's carry design 0's numbers. The map's link reads Shows.
+2. Join 'footer' to LT2_STAGES (or pad it as Headliner's footer does), and the titleWordEms list if the statement is fitted by
+   it. The seat is [3, 8, 3] (#262626, #111111 at 768), by the footer's own design, on any page; the teal testimonials stand
+   above it, straight. Set --hvRing.
+3. The name and its rule, the thin circle (a dot grid at 768), the statement, the links, Book now, the small print. The dot
+   grid is LatticeDotGrid or a drawn field, cut where the frame cuts it only if that is not a fault.
+4. The signs the served faces lack go in latticeArt.jsx, drawn flat. The ledger rows: Lattice.1.footer.*, as Headliner's and
+   Backline's. LatticeFooter and its glow stay on layout 1's design, untouched.
 
-Never write padding or margin and one of its sides on the same element when a click changes the side: React clears it on the
-way back.
+Never write padding or margin and one of its sides on the same element when a click or a width changes the side: React clears
+it on the way back.
 
-Verify with the plan's Per-session procedure, with the digest one server at a time, awaited inside one script; 0, 1, 3, 5, 8
-and 12 reviews; a review with no name; every field at its cap, emptied, in Ws, Cyrillic and Japanese; every tile by mouse,
-Enter and Space, with no height moved; Book now with the form, without it, and with no form, calendar or pricing; the section
-numbers by simulation on pure and mixed pages; and the published page with its two neighbours. Only Lattice's testimonials at
-arch 1 may move in the digest: say which first.
+Verify with the plan's Per-session procedure, with the digest one server at a time, awaited inside one script; no links, one,
+eight and the most the panel takes; every field at its cap, emptied, in Ws, Cyrillic and Japanese; every link and Book now by
+mouse and keyboard, landing under the pinned bar; Book now with the form, without it, and with no form, calendar or pricing;
+the footer on pages of layouts 1, 3 and 4 (the picker offers both designs on each); setup cards 1 to 4; and the published page
+with the testimonials above it. Only Lattice's footer at arch 1 may move in the digest (check what the page=2 render draws):
+say which first.
 
-Record it in notes/testimonials.md, notes/templates.md, the plan ("Settled in section 11", "For the user") and CLAUDE.md's
-cross-cutting lists, and set the Status. Do not commit or push until I ask. Do not refresh the root index.html. Finish with
-the prompt for section 12, the footer, and stop.
+Record it in notes/footer.md, notes/templates.md, the plan ("Settled in section 12", "For the user") and CLAUDE.md's
+cross-cutting lists (Layout folding's footer line among them), and set the Status. Do not commit or push until I ask. Do not
+refresh the root index.html. Finish with the prompt for session 13, the proofs, and stop.
 ```

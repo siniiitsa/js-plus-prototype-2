@@ -845,6 +845,11 @@ badges by turns, beside a pale card with a drawn grey street map. The widened 76
 `LatticeForm2` / `LT2_FORM` on Scheme 5's orange, straight on from the map: the numbered label, the heading and three promises over two rounded photographs (1440 alone, with a thin crosshair), beside a pale rounded card: a square portrait, the price, the stars, near-black outlined boxes and the bracket button, which is the mailto link.
 The growth rule, the refused box, `--ph` and the caps are in `notes/form.md`, *Lattice · layout 2*. No new sign and no image file.
 
+### Lattice · layout 2 · The testimonials (section 11, 2026-12-24; `plans/lattice/layout-2.md`)
+
+`LatticeTestimonials2` / `LT2_TESTIMONIALS` on Scheme 4's teal, everything centred: the numbered label, the heading, one line, then a rail of three rounded tiles (a square of initials each) beside one near-black rounded card with the `“`, the drawn stars, the quote and the reviewer (at 390 the tiles are a row under it), and the header's solid pale Book now, not the bracket button.
+The current tile, the 390 shares, the quote's fit and the caps are in `notes/testimonials.md`, *Lattice · layout 2*. `latticeArt.jsx` gained `LatticeStar`. No photograph.
+
 ## Paperback (plans/paperback/layout-1.md, 2026-11-20 to 11-22)
 
 The seventh template, from *JustPay — Batch 2* (`ORILFywSzuadscu6RzskCW`), frames **"Paperback Playful — Claude Design"**:

@@ -68,7 +68,7 @@ import {
   VIDEO_KEYS, videoPlayable, VIDEO_ALL, videoSeed, videoSeedRow, videoCols, COLUMN_SPLIT, bebasEms, antonEms, ttEms, classicNavFit, centredNavFit, backlineNavFit, paperbackNavFit, headlinerNavFit, latticeNavFit, headlinerFootEms, HEADLINER_TAG_ROOM, gloockEms, titanEms, latticeEms, frauncesEms, titleFitK, bricolageEms, latticeDotField, latticeBioDots, latticeTestiDots,
   headerLayout, headerLayoutLabel, layoutLabel, setupHeaderCount,
   midcenturyNavFit, spartanEms, MIDCENTURY_NAME_ROOM, HERO_YEAR_MIDCENTURY, CARD_MIDCENTURY,
-  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, lattice2NavFit, lt2NameEms, lt2WordEms, lattice2Cross, lattice2BioCross, lattice2MediaDots, archivoBlEms, bl2NameEms, unbrokenRuns,
+  headerCta1Seed, copy2, paperback2NavFit, midcentury2NavFit, headliner2NavFit, headliner2Arrow, backline2NavFit, lattice2NavFit, lt2NameEms, lt2WordEms, lt2LabelEms, lattice2Cross, lattice2BioCross, lattice2MediaDots, archivoBlEms, bl2NameEms, unbrokenRuns,
 } from './data.js'
 import { defaultImage, defaultImages, defaultTrackArt, seedFocus, headerSeedFocus, headerFocus, keepsWhole, RETRO_TEXTURE, LATTICE_ART, BACKLINE_ART } from './photos.js'
 
@@ -354,14 +354,14 @@ const HL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'p
 const BL2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Lattice's layout 2 (plans/lattice/layout-2.md, session 0): each section adds its own as it draws its `Lattice<Cat>2`. The header joins in section 1 for its
 // bar's fit (`vm.lt2Nav`) and pads nothing here: its foot strip runs to the window's edges, so it bleeds and insets its own stage.
-const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form'])
+const LT2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials'])
 // A word in ems as Headliner's layout 2 sets its heads: Anton tracked -0.5 %, with the clamp's `…` and the Greek and Cyrillic letters another face draws at
 // their measured widths (`vm.titleWordEms`, and the map's stat values).
 const hl2WordEms = (w) => antonEms(w, -0.005) + 0.215 * (w.match(/…/g)?.length ?? 0) + 0.25 * (w.match(/[\u0370-\u052F]/g)?.length ?? 0)
 // A stat value's word in ems as the layout-2 travel card of each template sets it, for the trees that fit it to its tile (`vm.mapStatEms`): League Spartan tracked 0.5 %.
 // The layout-2 tiles' initials in their face's ems (`vm.quotes[].markEms`), by template: Paperback's Figtree Bold (the '*' row), Midcentury's Space
-// Mono at the frames' -2.9 %, Headliner's Anton at its +2 % (section 11 of plans/headliner/layout-2.md), Backline's Archivo Condensed Bold at +5 % (section 11 of its plan).
-const TESTI2_MARK_EMS = { '*': (m) => figtreeEms(m, 0), Midcentury: (m) => spaceMonoEms(m, -0.029), Headliner: (m) => antonEms(m, 0.02), Backline: (m) => archivoBlEms(m, 0.05) }
+// Mono at the frames' -2.9 %, Headliner's Anton at its +2 % (section 11 of plans/headliner/layout-2.md), Backline's Archivo Condensed Bold at +5 % (section 11 of its plan), Lattice's Azeret Mono at +5 % (section 11 of its plan).
+const TESTI2_MARK_EMS = { '*': (m) => figtreeEms(m, 0), Midcentury: (m) => spaceMonoEms(m, -0.029), Headliner: (m) => antonEms(m, 0.02), Backline: (m) => archivoBlEms(m, 0.05), Lattice: (m) => lt2LabelEms(m) }
 const STAT_EMS = { Midcentury: (w) => spartanEms(w) + 0.005 * [...w].length, Headliner: (w) => hl2WordEms(w), Backline: (w) => bl2NameEms(w), Lattice: (w) => lt2WordEms(w) }
 // The layout-2 media's left card (section 3): `headliner-bio.jpg`, 428 x 640, in a square, the `object-position` that keeps the hair the frame's
 // wider crop starts at. Not a `FOCUS` row (photos.js): layout 3's bio draws the same file and would move with it.
@@ -2211,8 +2211,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The media's head (section 3) wraps in its column and is fitted the same way, and the dot grid over its list goes where the list's own label or heading would reach it.
   // The repertoire's (section 5) wraps across the block, fitted the same way, and the gallery's (section 6) in the room its label leaves.
   // Pricing's (section 7) wraps in its column, and the calendar's (section 8) in its box beside the two labels. The map's (section 9) wraps in its
-  // travel card, and the form's (section 10) in the column beside its card.
-  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form') && d === 1) {
+  // travel card, the form's (section 10) in the column beside its card, and the testimonials' (section 11) in its centred measure.
+  if (T.name === 'Lattice' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1) {
     vm.titleWordEms = +Math.max(0, ...unbrokenRuns(vm.title).map(lt2WordEms)).toFixed(3)
     if (cat === 'bio') vm.lt2Cross = lattice2BioCross({ label: vm.secEyebrow?.text, heading: vm.title })
     if (cat === 'media') vm.lt2Dots = lattice2MediaDots({ dev: Z.dev, no: vm.secEyebrow?.no, label: vm.mediaListLabel, heading: vm.mediaListHeading })
@@ -3077,8 +3077,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
         ? +Math.max(0, ...quote.split(/\s+/).map(navFace)).toFixed(3)
         // Lattice's layout-1 quote is fitted to its widest word too (a long one would outrun the
         // 304 box at 390); its alias sets the face 0.004em open (the header's tracking).
-        : T.name === 'Lattice'
+        : T.name === 'Lattice' && d !== 1
         ? +Math.max(0, ...quote.split(/\s+/).map((w) => latticeEms(w) + 0.004 * [...w].length)).toFixed(3)
+        // Its layout-2 quote is Archivo Regular, fitted to its widest unbroken run against the card's measure (user call, 2026-12-24), in Figtree Bold's ems: the
+        // Regular sets 0.74 to 1.02 of that table (measured 2026-12-24 over Latin words, digits, an address, Cyrillic and Greek; ordinary words 0.92 to 0.97), so only
+        // a run of `@`, `…` or `Æ` outruns it, and that breaks inside itself. Han, kana and Hangul wrap between any two characters, so they never shrink it.
+        : T.name === 'Lattice'
+        ? +Math.max(0, ...unbrokenRuns(quote).map((w) => figtreeEms(w, 0))).toFixed(3)
         // Paperback's layout-1 quote is fitted to its widest word as the form's head is: Bricolage's table less the
         // frames' -0.035em tracking, times 1.12 (the table is read at 1000px; 32-48px type sets 7-12% wider).
         : T.name === 'Paperback' && d === 0

@@ -4239,6 +4239,9 @@ export const TESTI2_HEADLINER = { eyebrow: 'What clients say', heading: 'Honest 
 export const TESTI2_BACKLINE = {
   eyebrow: 'What clients say', heading: 'Honest feedback from people who booked.', cta: 'Book now', rating: '5', reviews: QUOTES2_MIDCENTURY,
 }
+// …and Lattice's (plans/lattice/layout-2.md, section 11; 208:5259 · 208:10318 · 208:14169): Headliner's words and reviews, set in capitals by the tree, the line
+// the numbered label's (`EYEBROW2_NO`): the section joins the page's count with this row. Its card has no seat for `when`.
+export const TESTI2_LATTICE = { eyebrow: 'What clients say', heading: 'Honest feedback from people who booked', cta: 'Book now', reviews: QUOTES2_PAPERBACK }
 // Paperback's layout-2 footer, *Statement* (footer design 1; plans/paperback/layout-2.md, section 12): the statement as the frame types it,
 // with no break (its measure breaks it) and a full stop, and the pill in the frame's case. Its credit is the shared `FOOTER_CREDIT`, as the
 // frame types it (section call 12), and its seal's words are `ringText`'s own default, `BADGE_PAPERBACK`: a key only this row carries, so it
@@ -4273,7 +4276,7 @@ const COPY2 = {
   calendar: { Paperback: CAL2_PAPERBACK, Midcentury: CAL2_MIDCENTURY, Headliner: CAL2_HEADLINER, Backline: CAL2_BACKLINE, Lattice: CAL2_LATTICE },
   map: { Paperback: MAP2_PAPERBACK, Midcentury: MAP2_MIDCENTURY, Headliner: MAP2_HEADLINER, Backline: MAP2_BACKLINE, Lattice: MAP2_LATTICE },
   form: { Paperback: FORM2_PAPERBACK, Midcentury: FORM2_MIDCENTURY, Headliner: FORM2_HEADLINER, Backline: FORM2_BACKLINE, Lattice: FORM2_LATTICE },
-  testimonials: { Paperback: TESTI2_PAPERBACK, Midcentury: TESTI2_MIDCENTURY, Headliner: TESTI2_HEADLINER, Backline: TESTI2_BACKLINE },
+  testimonials: { Paperback: TESTI2_PAPERBACK, Midcentury: TESTI2_MIDCENTURY, Headliner: TESTI2_HEADLINER, Backline: TESTI2_BACKLINE, Lattice: TESTI2_LATTICE },
   footer: { Paperback: FOOTER2_PAPERBACK, Midcentury: FOOTER2_MIDCENTURY, Headliner: FOOTER2_HEADLINER, Backline: FOOTER2_BACKLINE },
 }
 // The table at design 1, undefined at every other design, template and category.
@@ -7433,22 +7436,25 @@ export const FIELDS = {
     // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 11) sets the line in Space Mono beside the three shapes, seeded `What clients say`:
     // 50, one line at 390 (limits.mjs testimonials --themes=9 --designs=1, 2026-12-18: 156 / 94 / 50).
     // Headliner's layout 2 (plans/headliner/layout-2.md, section 11) sets it in Anton after the orange block arrow, seeded `What clients say`.
-    { k: 'eyebrow', l: 'Line over the heading', d: TESTI2_PAPERBACK.eyebrow, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], '*': [] },
+    { k: 'eyebrow', l: 'Line over the heading', d: TESTI2_PAPERBACK.eyebrow, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] },
       // Headliner's layout 2 measured 2026-12-21: 165 / 104 / 54, the 390 row's one line after the arrow.
-      chars: { Paperback: [null, 43], Midcentury: [null, 50], Headliner: [null, 54], Backline: [null, 60] },
+      // Lattice's (plans/lattice/layout-2.md, section 11) measured 2026-12-24 (limits.mjs testimonials --themes=5 --designs=1): 146 / 88 / 36, one line after the number and dash.
+      chars: { Paperback: [null, 43], Midcentury: [null, 50], Headliner: [null, 54], Backline: [null, 60], Lattice: [null, 36] },
       hint: { '*': 'The handwritten line over the heading. Left empty, it is not drawn.',
         Midcentury: 'The small line over the heading, beside the three shapes. Left empty, it is not drawn.',
         Headliner: 'The small line over the heading, after the orange arrow. Left empty, it is not drawn.',
-        Backline: 'The small line over the heading, after its Nº. Left empty, neither is drawn.' } },
+        Backline: 'The small line over the heading, after its Nº. Left empty, neither is drawn.',
+        Lattice: 'The small line over the heading, after its number. Left empty, neither is drawn, and the sections after it count one less.' } },
     // A textarea, because layout 2's default breaks onto a second line.
     // Session 9 of the character-limits pass: a display head, held to its
     // frame's lines (not a block), though a textarea for layout 2's typed break.
     { k: 'heading', l: 'Heading', type: 'area', d: 'Word of Mouth', in: [1, 2, 3],
       chars: { Retro: [null, 38, 26, 24], Lime: [null, 43, 26, 23], Grunge: [null, 38, 30, 30],
         Editorial: [null, 38, 17, 22], Pop: [null, 45, 22, 22],
-        // Lattice's layout 1 draws no heading; layouts 2-4 are placeholders on Pop's numbers.
+        // Lattice's layout 1 draws no heading; layouts 3-4 are placeholders on Pop's numbers. Its layout 2 measured 2026-12-24 (limits.mjs testimonials --themes=5
+        // --designs=1): 76 / 76 / 41, two lines at every width, as the frames set the seed.
         // Paperback's layout 2 measured 2026-12-16 (--designs=1 --upright): 61 / 60 / 46, the seed's two lines at 1440 and 768 and three at 390.
-        Lattice: [null, 45, 22, 22], Paperback: [null, 46, 19, 22],
+        Lattice: [null, 41, 22, 22], Paperback: [null, 46, 19, 22],
         // Headliner's layout 1 draws no heading; layouts 3-4 are Grunge's rows, written out. Its layout 2 measured 2026-12-21 (limits.mjs
         // testimonials --themes=7 --designs=1): 64 / 63 / 59, the head fitted to its widest word in the frame's centred measure, two lines at
         // 1440 and 768 and three at 390 on the seed.
@@ -7470,7 +7476,8 @@ export const FIELDS = {
       // Paperback's layout 2 measured 2026-12-16: 185 / 111 / 123, the 768 line's one line (the frame sets it on one; the others wrap).
       // Midcentury's layout 2 measured 2026-12-18: 144 / 94 / 91, one line at 1440 and 768 and the frame's two at 390; layout 3 is the '*' row's.
       // Headliner's layout 2 measured 2026-12-21: 204 / 131 / 133, two lines at 768 where the seed's one and the frame's two at 390.
-      chars: { Retro: [null, 114, 86], Lime: [null, 114, 87], Paperback: [null, 111, 67], Midcentury: [null, 91, 67], Headliner: [null, 131, 67], Backline: [null, 105, 67], '*': [null, 114, 67] },
+      // Lattice's layout 2 measured 2026-12-24: 192 / 124 / 127.
+      chars: { Retro: [null, 114, 86], Lime: [null, 114, 87], Paperback: [null, 111, 67], Midcentury: [null, 91, 67], Headliner: [null, 131, 67], Backline: [null, 105, 67], Lattice: [null, 124, 67], '*': [null, 114, 67] },
       hint: 'The line under the heading in layout 2, and the sentence on the stat '
           + 'card in layout 3.' },
     // The seventh structured editor and the sixth repeater. Replaces a flattened
@@ -7508,13 +7515,15 @@ export const FIELDS = {
         // one-line limit; `quote` held to the shared 190 (measured open at 400: the card grows, and the tiles with it).
         // Backline layout 2 measured 2026-12-22 (limits.mjs testimonials --themes=8 --designs=1 --upright): `who` 44 (117 / 75 / 44) and `role` 50
         // (138 / 92 / 50), once each in the card's foot; `when` 37 (139 / 90 / 37), after `re:` and beside the stars; `quote` the shared 190 (open).
+        // Lattice layout 2 measured 2026-12-24 (limits.mjs testimonials --themes=5 --designs=1): `who` 34 (89 / 62 / 34) and `role` 58 (164 / 109 / 58), once each in the
+        // card's foot, the 390 line each; `quote` the shared 190 (open at 400: the card grows, and the tiles with it). `when` has no seat there (ledgered).
         who: { Midcentury: [42, 41, 25, 27], Backline: [40, 44, 15, 27], Retro: [28, 48, 25, 27], Lime: [39, 45, 20, 27], Grunge: [28, 50, 25, 27],
-          Editorial: [17, 27, 13, 27], Pop: [18, 32, 15, 27], Lattice: [35, 32, 15, 27],
+          Editorial: [17, 27, 13, 27], Pop: [18, 32, 15, 27], Lattice: [35, 34, 15, 27],
           // Headliner's layout 2 measured 2026-12-21: `who` 54 (142 / 100 / 54) and `role` 63 (174 / 115 / 63), the 390 foot's one line each.
           Paperback: [45, 48, 13, 23], Headliner: [54, 54, 25, 27] },
         quote: { Lime: [66, 190, 190, 190], Grunge: [68, 190, 190, 190], Editorial: [66, 190, 190, 190],
           Lattice: [190, 190, 190, 190], Paperback: [170, 190, 190, 190], Headliner: [190, 190, 190, 190], Midcentury: [190, 190, 190, 190], '*': [190, 190, 190, 190] },
-        role: { Backline: [40, 50, 26, 29], Retro: [28, 48, 26, 29], Lime: [45, 48, 26, 27], Grunge: [28, 48, 26, 29], Lattice: [35, 48, 26, 29],
+        role: { Backline: [40, 50, 26, 29], Retro: [28, 48, 26, 29], Lime: [45, 48, 26, 27], Grunge: [28, 48, 26, 29], Lattice: [35, 58, 26, 29],
           Paperback: [45, 54, 26, 28], Headliner: [54, 63, 26, 29], Midcentury: [42, 45, 26, 29], '*': [26, 48, 26, 29] },
         when: { Backline: [40, 37], Retro: [30], Pop: [30], Lattice: [21], Paperback: [31], Headliner: [47], Midcentury: [36, 47], '*': [46] },
       },
@@ -7549,7 +7558,13 @@ export const FIELDS = {
           + 'becomes a plain quote card there. The date line is the small line over the quote in layouts 1 and 2 '
           + '(layout 2 starts it as the kind of event and puts “re:” before it). '
           + "Layout 2's tiles take the name's initials, a couple's & kept (Sarah & Tom reads S&T) — layout 4 "
-          + 'marks its card with initials too; layouts 3 and 4 have no seat for the date.' } },
+          + 'marks its card with initials too; layouts 3 and 4 have no seat for the date.',
+        // Section 11 of plans/lattice/layout-2.md: the tiles keep the `&`, and the card has no seat for the date.
+        Lattice: 'Each row is one review. Layouts 1, 2 and 4 page through them; layout 3 '
+          + 'gives each one a card on its wall, and a row with no name or role '
+          + 'becomes a plain quote card there. The date line is the small type above the quote in layout 1. '
+          + "Layout 2's tiles take the name's initials, a couple's & kept (Sarah & Tom reads S&T) — layout 4 "
+          + 'marks its card with initials too; layouts 2, 3 and 4 have no seat for the date.' } },
     // Backline's layouts 1 and 2 draw it too, in the round stamp (user calls, 2026-11-25 and 2026-12-22): seeded 5 there (`TESTI_RATING_BACKLINE`),
     // and an emptied one leaves the two rings bare. 4 is what the 38px inside the inner ring holds beside the `/5`.
     { k: 'rating',  l: 'Rating', d: TESTI_RATING, in: { Backline: [0, 1, 2], '*': [2] },
@@ -7573,18 +7588,23 @@ export const FIELDS = {
     { k: 'stars',   l: 'Star rating', d: TESTI_STARS, in: { Midcentury: [2], '*': [1, 2] },
       // Paperback's layout 2 measured 2026-12-16: 115 / 76 / 42, the 390 row's one line beside the sparkle (each star a drawn cell).
       // Headliner's layout 2 measured 2026-12-21: 157 / 103 / 49, the run's one line in the card's top corner at 390, beside the quote mark.
-      chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 42, 33], Headliner: [null, 49, 36], Backline: [null, 35, 36], '*': [null, 44, 36] },
+      // Lattice's (section 11 of its plan) measured 2026-12-24: 156 / 104 / 50, the same corner, where the run wraps (50 is three rows at 390).
+      chars: { Retro: [null, 44, 35], Lime: [null, 44, 32], Paperback: [null, 42, 33], Headliner: [null, 49, 36], Backline: [null, 35, 36], Lattice: [null, 50, 36], '*': [null, 44, 36] },
       hint: { '*': 'Layout 2 prints them in the corner of the card, beside the reviewer; layout 3 beside '
           + 'the faces on its stat card. Empty it to drop them.',
         // Headliner's layout 2 (section 11 of its plan) sets them in the card's top corner, opposite the big quote mark.
         Headliner: 'Layout 2 prints them in the top corner of the card, opposite the big quote mark; layout 3 beside '
+          + 'the faces on its stat card. Empty it to drop them.',
+        // Lattice's too (section 11 of its plan).
+        Lattice: 'Layout 2 prints them in the top corner of the card, opposite the big quote mark; layout 3 beside '
           + 'the faces on its stat card. Empty it to drop them.' } },
     // Paperback's layout 2 (section 11) seeds `Book now`, the frame's, through `fieldSeed`; its pill stands alone under the card, so its
     // cap is the 390 pill's one line (200 / 119 / 61, measured 2026-12-16).
     // Midcentury's layout 2 (section 11 of its plan) seeds the same `Book now`, a square rust button under the card: 43, its one line at
     // 390 (147 / 88 / 43, measured 2026-12-18).
     // Headliner's (section 11 of its plan) the same words, a black box with the drawn `↗`: 55, its one line at 390 (196 / 116 / 55, measured 2026-12-21).
-    { k: 'cta',     l: 'Button', d: 'Book Now', in: [1], chars: { Paperback: [null, 61], Midcentury: [null, 43], Headliner: [null, 55], Backline: [null, 45], '*': [null, 16] },
+    // Lattice's (section 11 of its plan) the same words in the header's solid pale box: 38, its one line at 390 (140 / 85 / 38, measured 2026-12-24).
+    { k: 'cta',     l: 'Button', d: 'Book Now', in: [1], chars: { Paperback: [null, 61], Midcentury: [null, 43], Headliner: [null, 55], Backline: [null, 45], Lattice: [null, 38], '*': [null, 16] },
       hint: 'The pill under the card, which scrolls to wherever the page takes a '
           + 'booking. Emptying it drops the pill. Layout 2 only.' },
   ],
@@ -8465,6 +8485,9 @@ export const INLINE_OFF = {
   // Headliner's layout 2 (plans/headliner/layout-2.md, section 11): the same drawn run, and no seat for the date (user call, 2026-12-21).
   'Headliner.1.testimonials.stars': 'drawn: each ★ is a shape, not type (no loaded face holds it); the panel edits the run',
   'Headliner.1.testimonials.quotes.when': 'not drawn: layout 2’s card has no seat for it',
+  // …and Lattice's (plans/lattice/layout-2.md, section 11), the same two.
+  'Lattice.1.testimonials.stars': 'drawn: each ★ is a shape, not type (no loaded face holds it); the panel edits the run',
+  'Lattice.1.testimonials.quotes.when': 'not drawn: layout 2’s card has no seat for it',
   'Paperback.1.form.ringText': 'text on the form card’s seal (an svg textPath, drawn at desktop width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampLead': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
   'Backline.0.bio.stampTail': 'text on the stamp’s ring (an svg textPath): the stamp takes no click; the panel edits it, and its focus box lands on the disc',
@@ -8609,6 +8632,10 @@ export const INLINE_HEAD = {
   'Backline.1.testimonials.quotes.who': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
   'Backline.1.testimonials.quotes.role': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
   'Backline.1.testimonials.quotes.when': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  // …and Lattice's (plans/lattice/layout-2.md, section 11).
+  'Lattice.1.testimonials.quotes.quote': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  'Lattice.1.testimonials.quotes.who': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
+  'Lattice.1.testimonials.quotes.role': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
 }
 // The two marks stand in layout 1's gallery blocks alone; layout 2 draws its
 // `railLabel` once (at 768) and text can tell it from the heading.

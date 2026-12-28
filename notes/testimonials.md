@@ -515,3 +515,24 @@ published squares wrap at both ends and are not drawn at one review, as before. 
   `who` **44** (117 / 75 / 44), `role` **50** (138 / 92 / 50), `when` **37** (139 / 90 / 37), stars **35** (101 / 69 / 36), cta **45** (161 / 96 / 45), `ringLead` 10, `ringTail` 12, `rating` 4 (layout 1's; the probe reads it open, since the art squeezes it, and `4.95/5` clears the inner ring), `quote` the shared **190**
   (open at 400). `--check` and `--seeds`: 0. Layout 1's `who` and `role` fail `--check` at 390 by themselves, before this section as after it (the plan's *For the user*).
 - **Ledgers**: `INLINE_OFF` `Backline.1.testimonials.ringLead` / `.ringTail` / `.rating` / `.stars`; `INLINE_HEAD` `Backline.1.testimonials.quotes.quote` / `.who` / `.role` / `.when`.
+
+## Lattice · layout 2 (plans/lattice/layout-2.md, section 11, 2026-12-24)
+
+`LatticeTestimonials2` / `LT2_TESTIMONIALS`, dispatched from `Testimonials` after Backline's line with the seam's bundle (`{ n, rail, picked, setCur }`). Frames `208:5259` · `208:10318` · `208:14169`
+(877.98 / 833.03 / 903.01 tall; ours 878.24 / 832.84 / 902.92). Teal (Scheme 4), straight between the form's orange and the footer.
+
+- **The rail is the only control** (user call, 2026-12-24, Headliner's behaviour): a tile shows its review by click, Enter or Space; one review draws no rail. The canvas and the first load rest on `vm.testiRest` (the sample's second).
+  Live, every review lies in one grid cell, so a pick moves no height. At 390 the card comes first in the DOM.
+- **The current tile is as drawn** (user call, 2026-12-24): near-black `#161616` round a pale square, the others `#FAFAFA` round a near-black one; `aria-pressed` says it, the ring is ink (`--hvRing`). At 390 it also takes the larger share: each tile is
+  `flex: grow 1 floor` (`grow` 37.25, `onGrow` 78.94 over a `floor` of 58.19), three tiles the frame's 95.44 / 137.13 / 95.44, so widths change on a tap. From six the row wraps.
+- **The quote keeps the frame's size** (user call, 2026-12-24; 30 / 16 / 15) and every height is a minimum: the rail sets the row's from six reviews at 1440 and seven at 768. It shrinks only for one unbroken run wider than the card:
+  `vm.quotes[].wordEms` at design 1 is `figtreeEms(run, 0)` over `unbrokenRuns`, since no Archivo Regular table exists and the Regular sets 0.74 to 1.02 of Figtree Bold's (ordinary words 0.92 to 0.97). Layout 1's arm is the display face's, for `d !== 1`.
+- **`over`**: the 1440 quote's text box stands 2 px past the card's room, so the card's right padding is 2 less and the star row pads them back. Not a negative margin: `limits.mjs` reads that as copy past its box, and capped the quote at 73.
+- **The heading's measure** (`hw`) is 840 / 680 / 342 where the frames' is 860 / 716 / 342: the display stand-in runs narrow, and the seed must break before `booked`.
+- **The stars are drawn** (`LatticeStar`, `latticeArt.jsx`): each `★` / `☆` of the typed run in a cell one tracked advance wide, anything else as type; the run is named by its text while live. The `“` is type, and art to a screen reader.
+- **Book now is the header's solid box** (`LatticePill2`, `ring`; user call, 2026-12-24, over the prompt's bracket button), on `vm.bookTo`: the form, else the calendar, else pricing, else plain text.
+- **The number** is `vm.secEyebrow`'s: `TESTI2_LATTICE` in `COPY2.testimonials` wakes `EYEBROW2_NO`'s row, 005 on the seeded card-2 page. It goes with the line's words.
+- **No seat for the date** (`INLINE_OFF` `Lattice.1.testimonials.quotes.when`, beside `.stars`); `INLINE_HEAD` `Lattice.1.testimonials.quotes.quote` / `.who` / `.role`.
+- **Caps** (index 1, `limits.mjs testimonials --themes=5 --designs=1`, desktop / tablet / mobile): heading **41** (76 / 76 / 41), sub **124** (192 / 124 / 127), eyebrow **36** (146 / 88 / 36), `who` **34** (89 / 62 / 34), `role` **58** (164 / 109 / 58),
+  stars **50** (156 / 104 / 50, three rows at 390), cta **38** (140 / 85 / 38), `quote` the shared **190** (open at 400). `--check` and `--seeds`: 0. No identity copy is printed.
+- **Probes**: inline 7 slots a width with 10 off, focus 17 controls a width (`--prime`), photo 0 slots.
