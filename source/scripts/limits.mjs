@@ -155,7 +155,7 @@ for (const k of (opt('no-floor', '') || '').split(',').filter(Boolean)) FLOOR[k]
 // The bio heading is fitted to its widest word at the four designs that stack it
 // one word to a line at 1440 (session 12): it takes the name's floor there.
 // --no-floor=heading still lets it shrink without bound.
-const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Lattice: [0], Paperback: [0], Headliner: [0], Midcentury: [0] },
+const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Lattice: [0], Paperback: [0, 2], Headliner: [0], Midcentury: [0] },
   // Headliner's calendar head is fitted to the room left of the up arrow at 768 and 390 (plans/headliner/layout-1.md, section 8): it sets down to 75 % before it wraps.
   'calendar.heading': { Headliner: [0] },
   // Backline's testimonials score steps from 12 to 10 px past three characters, so `4.95/5` clears the stamp's inner ring
@@ -377,7 +377,7 @@ function twinsOf(p, themeName, design) {
 // A seat that prints the part before the first comma: Backline's calendar ticket and its town (JP-187), Paperback's
 // bio line (JP-228) and Lattice's bio foot (JP-249). Its samples are read without commas, or the text past one would be
 // missing from the seat.
-const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0], Lattice: [0] } }
+const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0, 2], Lattice: [0] } }
 const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
 // A slot price that sets its leading words small over the amount, and drops them at 390 (the layout 2s with a `COPY2.calendar` row: Paperback's,
 // Midcentury's and Headliner's, section 8 of each plan), is read with prices, digits early, so the cut falls where a real price's does (`From` | `£1,250 for…`). Every other slot price

@@ -3865,6 +3865,8 @@ export const BIO_CTA_PAPERBACK = 'Full bio'
 // The pill links to the pricing section, else the form, else the calendar (`BIO2_CTA_TARGETS`, section call 2).
 export const BIO2_PAPERBACK = { heading: 'One DJ, three kinds of night.', cta: 'See pricing' }
 export const BIO2_CTA_TARGETS = ['pricing', 'form', 'calendar']
+// …and its layout 3's `Say hi` (plans/paperback/layout-3.md, section 2).
+export const BIO3_CTA_TARGETS = ['form', 'calendar']
 // Paperback's layout-2 media (section 3; 208:63670): the frame's words, each through a key of its own, seeded at design 1 alone through
 // `copy2`: the script over the heading (`eyebrow`), the heading with no full stop, and the list's head (section call 3 (3)): the script
 // `popular` (`listLabel`), `Top tracks` (`listHeading`) and the counter's two words (`countLabel`, `totalLabel`; the numbers are the tracks drawn).
@@ -3949,6 +3951,8 @@ export const BRAND_TAG_PAPERBACK = 'DJ Live'
 export const ME_NOTE_PAPERBACK = "that's me!"
 export const REF_PAPERBACK = { refNo: '001', refLabel: 'Structure · Bio_01' }
 export const bioEyebrowOf = (name) => `${initialsOf(name)} bio`
+// …and its layout 3's, which the frame types in lower case, `km bio` (plans/paperback/layout-3.md, section 2).
+export const bioEyebrow3Of = (name) => bioEyebrowOf(name).toLowerCase()
 // Paperback's layout-1 media and repertoire words that the frames set as script and ring text (QA round 1, session 4, JP-217 / 218 / 219 /
 // 233 / 235). Each is seeded with the frame's words, uncased, and not drawn when emptied. The ring words (1:11187's disc, 1:11325's) are drawn
 // at tablet and phone width alone (the 1440 frames' discs are plain), uppercase in the svg, the typed middle dot set as the frame's bullet; `240+
@@ -4318,8 +4322,14 @@ const HERO3_PAPERBACK = {
   tags: 'House, Soul, Disco, 80s, Funk, Garage',
   badgeText: 'NEW MIX • EVERY MONTH',
 }
+// The bio's (section 2; 208:20611 · 208:5409 · 208:8095): the pass's script line and pill, the seal's words and the Genres card's two labels. Its eyebrow is
+// composed from the name (`bioEyebrow3Of`), so it is no word of the table; the heading is the field's own default.
+const BIO3_PAPERBACK = {
+  cta: 'Say hi', passNote: 'all access', ringText: BADGE_PAPERBACK, genresHeading: 'Genres', genresNote: 'What I play',
+}
 const COPY3 = {
   header: { Paperback: HERO3_PAPERBACK },
+  bio: { Paperback: BIO3_PAPERBACK },
 }
 export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
@@ -5889,8 +5899,8 @@ export const FIELDS = {
     // number counting the tickets (BIO2_BACKLINE). 56 (limits.mjs bio --themes=8 --designs=1, 2026-12-22): one line at 390 (1440 104, 768 115).
     // Lattice's layout 2 (section 2 of plans/lattice/layout-2.md) draws it too, in dark orange over the heading, with no number (BIO2_LATTICE). 48 (limits.mjs
     // bio --themes=5 --designs=1, 2026-12-23): one line at 390 (1440 72, 768 78); past 34 the crosshair beside it goes at 1440 (`lattice2BioCross`).
-    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0, 1], Paperback: [0], Midcentury: [0, 1], '*': [] },
-      chars: { Backline: [19, 56], Headliner: [28, 49], Lattice: [39, 48], Paperback: [14], Midcentury: [18, 55] },
+    { k: 'eyebrow',   l: 'Section label', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0, 1], Paperback: [0, 2], Midcentury: [0, 1], '*': [] },
+      chars: { Backline: [19, 56], Headliner: [28, 49], Lattice: [39, 48], Paperback: [14, null, 45], Midcentury: [18, 55] },
       hint: { '*': 'The words beside the section number (your initials and “bio” until you type your own). The number follows the '
           + 'section’s place on the page. Left empty, neither is drawn.',
         Backline: 'The words beside the number (on layout 1, your initials and “bio” until you type your own). The number is the section’s '
@@ -5917,7 +5927,8 @@ export const FIELDS = {
         // Paperback layout 1 measured 2026-11-20 (limits.mjs bio --themes=6 --designs=0): the head is one line at 768 and 390
         // in the frame, so 390 binds at the seed's own 15 (the probe's floor); 3 and 4 are Pop's until their passes.
         // Paperback's layout 2 (section 2): the seed's 29, though 390 measured 22 (its 273.74 box holds two lines of about 13; 1440 30, 768 32).
-        Paperback: [15, 29, 17, 19],
+        // Its layout 3 (section 2 of plans/paperback/layout-3.md; limits.mjs --themes=6 --designs=2 --upright): 20, one line at 390 (1440 41, its column 27, 768 30).
+        Paperback: [15, 29, 20, 19],
         // Headliner layout 1 measured 2026-11-23 (limits.mjs bio --themes=7 --designs=0: 17 at 1440, 19 at 768 and 390; the statement is
         // two lines in a 5em measure and a third reaches into the portrait); 3 and 4 are Grunge's until their passes.
         // Layout 2 (section 2 of plans/headliner/layout-2.md; limits.mjs bio --themes=7 --designs=1 --extra-lines=heading:2,kinds.sub): 23, three
@@ -5943,10 +5954,11 @@ export const FIELDS = {
       hint: 'The small pill over the first paragraph. Left empty, it is not drawn.' },
     // Read at every layout but Paperback's layout 2, whose bio is a heading, three cards and a pill (section 2). An `in` object that does not
     // name a template reads the field, so every other template still reads it at all four.
-    { k: 'para1',     l: 'Paragraph 1', type: 'area', def: 'bioP1', in: { Paperback: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Midcentury: [0, 2, 3], Lattice: [0, 2, 3] }, chars: 390,
-      hint: { Paperback: 'Not drawn on layout 2, where the bio is a heading, three cards and a button. It stays saved for the other layouts.' } },
+    { k: 'para1',     l: 'Paragraph 1', type: 'area', def: 'bioP1', in: { Paperback: [0, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Midcentury: [0, 2, 3], Lattice: [0, 2, 3] }, chars: 390,
+      // Nor at Paperback's layout 3, whose frame prints no prose (plans/paperback/layout-3.md, section 2; user call, 2026-12-28).
+      hint: { Paperback: 'Drawn on layouts 1 and 4. It stays saved for them while the bio is on another layout.' } },
     // Headliner's layout 1 prints it too, as the paragraph under `About` (the lead above the rule is `para1`).
-    { k: 'para2',     l: 'Paragraph 2', type: 'area', def: 'bioP2', in: { Headliner: [0, 2, 3], Backline: [0, 2, 3], '*': [2, 3] },
+    { k: 'para2',     l: 'Paragraph 2', type: 'area', def: 'bioP2', in: { Paperback: [3], Headliner: [0, 2, 3], Backline: [0, 2, 3], '*': [2, 3] },
       chars: { Headliner: [340, null, 340, 340], Backline: [340, null, 340, 340], '*': [null, null, 340, 340] } },
     // Layout 2's foot row (JP-037): the frame's two-tone line, whose first
     // three words take the accent (`vm.bioCredit`), and the pill beside it.
@@ -5956,11 +5968,23 @@ export const FIELDS = {
     // Paperback's layout 1 draws it too: the black `Full bio` pill under the About copy (seeded by
     // sectionVm and `fieldSeed`, as the calendar's Lattice `Continue`).
     // Paperback's layout-2 `See pricing` (section 2) is 22, the pill rule (max(2 x 11, 11 + 8); measured 52 at 390).
-    { k: 'cta',       l: 'Button', d: BIO_CTA, in: { Paperback: [0, 1], Headliner: [], Backline: [0], Midcentury: [], Lattice: [], '*': [1] }, chars: { Paperback: [16, 22], Backline: [16, null], Lattice: [null, null], '*': [null, 16] },
+    { k: 'cta',       l: 'Button', d: BIO_CTA, in: { Paperback: [0, 1, 2], Headliner: [], Backline: [0], Midcentury: [], Lattice: [], '*': [1] }, chars: { Paperback: [16, 22, 14], Backline: [16, null], Lattice: [null, null], '*': [null, 16] },
       hint: { '*': 'The button beside the footer line. Left empty, it is not drawn.',
         Paperback: 'The black pill under the About copy (layout 1, a link to the booking section) and the pink pill under the three cards '
-          + '(layout 2, a link to the pricing section, else the booking form or calendar). Left empty, it is not drawn.',
+          + '(layout 2, a link to the pricing section, else the booking form or calendar), and the black pill on the pass (layout 3, a link to the '
+          + 'booking form, else the calendar). Left empty, it is not drawn.',
         Backline: 'The ink button under the About copy. Left empty, it is not drawn.' } },
+    // Paperback's layout-3 pass and Genres card (plans/paperback/layout-3.md, section 2, BIO3_PAPERBACK): the script line under the chips, the words round the
+    // vinyl seal, and the card's heading and the line beside it. Measured (limits.mjs bio --themes=6 --designs=2 --upright, 2026-12-28), 390 binding: one line
+    // each. The ring holds the frame's own 30 (the 1440 arc binds). The section label above is 45, the heading 20, and `Say hi` 14, the pill rule (39 measured).
+    { k: 'passNote',  l: 'Pass note', d: BIO3_PAPERBACK.passNote, in: { Paperback: [2], '*': [] }, chars: 37,
+      hint: 'The handwritten line on the white card, before the star. Left empty, neither is drawn.' },
+    { k: 'ringText',  l: 'Badge ring text', d: BADGE_PAPERBACK, in: { Paperback: [2], '*': [] }, chars: 30, stamp: 'fit',
+      hint: 'The words round the vinyl badge, in capitals. Shown at desktop and tablet width. Left empty, the ring is bare.' },
+    { k: 'genresHeading', l: 'Genres heading', d: BIO3_PAPERBACK.genresHeading, in: { Paperback: [2], '*': [] }, chars: 21,
+      hint: 'The heading of the card that lists the tags. Left empty, it is not drawn.' },
+    { k: 'genresNote', l: 'Genres note', d: BIO3_PAPERBACK.genresNote, in: { Paperback: [2], '*': [] }, chars: 50,
+      hint: 'The small line after the ring beside the Genres heading. Left empty, neither is drawn.' },
     // Paperback's layout-1 script beside the portrait with its arrow (JP-215, ME_NOTE_PAPERBACK), at 1440 alone, and the two chips
     // under the head / at the foot of its column (JP-234, REF_PAPERBACK; the number is the artist's own text and does not follow the page).
     // Measured (JP-215): 10, the frame's one line before the arrow (17 with a second line). The chips (JP-234): 5 and 18 are held together, so
@@ -6005,7 +6029,7 @@ export const FIELDS = {
     // 2026-09-15 — layout 2's price row and bookings line were the precedent),
     // so the seeded card draws the frame's three columns; emptied, the column
     // is not drawn.
-    { k: 'since',     l: 'Performing since', def: 'since', in: [2, 3],
+    { k: 'since',     l: 'Performing since', def: 'since', in: { Paperback: [3], '*': [2, 3] },
       chars: { Retro: [null, null, 9, 31], Lime: [null, null, 22, 31], Paperback: [null, null, 12, 31], '*': [null, null, 20, 31] },
       hint: 'The ID card’s first stat (layout 3) and the overlay card’s middle line (layout 4), where it reads “Performing since …”. Just the date, then. Left empty, neither is drawn.' },
     // JP-071 (user call, 2026-09-29, reversing the fit's "a frame label stays
@@ -6014,18 +6038,18 @@ export const FIELDS = {
     // A stat's label goes with its value as well: Current role and Based in
     // print the header's Kicker and Location. The line break before the last
     // word is sectionVm's, so each is one line here.
-    { k: 'sinceLabel', l: 'Performing since heading', d: BIO_SINCE_LABEL, in: [2], chars: [null, null, 17],
+    { k: 'sinceLabel', l: 'Performing since heading', d: BIO_SINCE_LABEL, in: { Paperback: [], '*': [2] }, chars: [null, null, 17],
       hint: 'The label over the date on the ID card. It breaks before its last word. '
           + 'Left empty, the date stands alone.' },
-    { k: 'roleLabel',  l: 'Current role heading', d: BIO_ROLE_LABEL, in: [2], chars: [null, null, 14],
+    { k: 'roleLabel',  l: 'Current role heading', d: BIO_ROLE_LABEL, in: { Paperback: [], '*': [2] }, chars: [null, null, 14],
       hint: 'The label over the Header’s Small heading on the ID card. Left empty, the kicker stands alone.' },
-    { k: 'baseLabel',  l: 'Based in heading', d: BIO_BASE_LABEL, in: [2],
+    { k: 'baseLabel',  l: 'Based in heading', d: BIO_BASE_LABEL, in: { Paperback: [], '*': [2] },
       chars: { Retro: [null, null, 16], Lime: [null, null, 16], Pop: [null, null, 14], Paperback: [null, null, 16], '*': [null, null, 19] },
       hint: 'The label over the Header’s Location on the ID card. Left empty, the location stands alone.' },
     // Midcentury's layout 1 prints it too: the italic `About` over the paragraph in the card's third cell (section 2, user call
     // 2026-12-12: a field, not the literal Headliner's, Lattice's and Paperback's layout 1 draw). 19 (limits.mjs bio --themes=9
     // --designs=0): 768 binds, one line in its 183 column (1440 40, 390 32). Its layout-3 number is the '*' one it read until now.
-    { k: 'aboutLabel', l: 'About heading', d: BIO_ABOUT_LABEL, in: { Midcentury: [0, 2], '*': [2] },
+    { k: 'aboutLabel', l: 'About heading', d: BIO_ABOUT_LABEL, in: { Paperback: [], Midcentury: [0, 2], '*': [2] },
       chars: { Editorial: [null, null, 59], Pop: [null, null, 48], Paperback: [null, null, 48], Midcentury: [19, null, 56], '*': [null, null, 56] },
       hint: { '*': 'The bracketed label over the paragraphs on the ID card. Left empty, it is not drawn.',
         Midcentury: 'The small italic label over the paragraph (layout 1) and the bracketed label on the ID card (layout 3). Left empty, it is not drawn.' } },
@@ -8245,6 +8269,7 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   // The act type is the header's alone (`shared`: the gallery's `kicker` is another field).
   if (f.k === 'kicker' && f.shared) return kickerSeed(themeName)
   if (f.k === 'eyebrow' && cat === 'bio' && (themeName === 'Paperback' || themeName === 'Lattice') && design === 0) return bioEyebrowOf(artistName)
+  if (f.k === 'eyebrow' && cat === 'bio' && themeName === 'Paperback' && design === 2) return bioEyebrow3Of(artistName)
   // The counter's word is per template: one `countLabel` entry in FIELDS, Backline's and Headliner's `d` its default; Paperback's and
   // Midcentury's frames type it lower-case (`vm.mediaCountWord`).
   if (f.k === 'countLabel' && cat === 'media' && (themeName === 'Paperback' || themeName === 'Midcentury') && design === 0) return MEDIA_COUNT_PAPERBACK
@@ -8548,6 +8573,7 @@ export const INLINE_OFF = {
   // The bio's stamp (JP-178): its three texts are the stamp's svg art, which takes no click and holds no caret.
   // Paperback's vinyl ring (JP-213): the words are an svg textPath at tablet width alone, set in the frame's bullets where the field holds middle dots, so a click on
   // the sticker finds no text that holds the field's copy. The panel edits it, and its focus box lands on the disc.
+  'Paperback.2.bio.ringText': 'text on the vinyl badge’s ring (an svg textPath, its separators set as bullets): the badge takes no click; the panel edits it, and its focus box lands on the disc',
   'Paperback.0.header.badgeText': 'text on the vinyl’s ring (an svg textPath, drawn at tablet width alone, its separators set as bullets): the sticker takes no click; the panel edits it, and its focus box lands on the disc',
   // The discs' rings (JP-217, JP-219): svg textPaths at tablet and phone width alone, their separators set as bullets: the disc takes no click; the panel edits them, and the focus box lands on the disc.
   'Paperback.0.media.ringText': 'text on the music-note disc’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the disc takes no click; the panel edits it, and its focus box lands on the disc',
@@ -8915,7 +8941,9 @@ export const IDENTITY_CHARS = {
   // the line stops at its first comma.
   bio: {
     title: { Retro: [null, 55, 19, 48], Lime: [null, 49, 20, 49], Grunge: [null, 65, 18, 60],
-      Editorial: [null, 37, 14, 31], Pop: [null, 37, 17, 39], Paperback: [null, null, 17, 38],
+      Editorial: [null, 37, 14, 31], Pop: [null, 37, 17, 39], Paperback: [null, null, 42, 38],
+      // (Paperback's 42 is its layout-3 pass, two lines and then smaller, to half size: section 2 of plans/paperback/layout-3.md; its act type and town, a chip each,
+      // hold 27 there.)
       // Midcentury's layout-2 bio prints no name (section 2 of plans/midcentury/layout-2.md); 3 and 4 are Grunge's, what `specAt` resolved until now.
       Midcentury: [null, null, 18, 60],
       // Headliner's layout-2 bio prints no name and none of the header's keys (section 2 of plans/headliner/layout-2.md): its index 1 is null
@@ -8931,13 +8959,14 @@ export const IDENTITY_CHARS = {
     // section 2 (the '*' row's act type; Grunge's town, through `specAt`'s fallback); without it the bio clamped the header's 61 and 55.
     // Paperback's layout-2 bio prints none of the header's keys nor the name (section 2), so its index 1 is null in these rows and `title`'s.
     // Midcentury's layout-2 bio prints none either (section 2 of plans/midcentury/layout-2.md): its index 1 is null in the four rows.
-    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, null, 13, 47], Midcentury: [null, null, 13, 47], Headliner: [20, null, 13, 47], Backline: [20, null, 13, 47], Lattice: [20, null, 13, 47], '*': [20, 20, 13, 47] },
+    kicker: { Retro: [19, 20, 13, 47], Lime: [20, 23, 21, 47], Pop: [26, 22, 13, 47], Paperback: [18, null, 27, 47], Midcentury: [null, null, 13, 47], Headliner: [20, null, 13, 47], Backline: [20, null, 13, 47], Lattice: [20, null, 13, 47], '*': [20, 20, 13, 47] },
     location: { Retro: [18, 23, 15], Lime: [24, 26, 25], Grunge: [24, 23, 15], Editorial: [24, 33, 15],
-      Pop: [27, 34, 15], Lattice: [19, null, 15], Paperback: [18, null, 14], Midcentury: [null, null, 15], Headliner: [24, null, 15], Backline: [27, null, 15] },
+      Pop: [27, 34, 15], Lattice: [19, null, 15], Paperback: [18, null, 27], Midcentury: [null, null, 15], Headliner: [24, null, 15], Backline: [27, null, 15] },
     tags: { chars: { Retro: [null, 22, null, 22], Paperback: [null, null, 22, 22], Midcentury: [null, null, 22, 22], Headliner: [null, null, 22, 22], Backline: [null, null, 22, 22], Lattice: [null, null, 22, 22], '*': [null, 22, 22, 22] },
       count: { Retro: [null, 7, null, 7], Paperback: [null, null, 8, 8], Midcentury: [null, null, 8, 8], Headliner: [null, null, 8, 8], Backline: [null, null, 8, 8], Lattice: [null, null, 8, 8], '*': [null, 6, 8, 8] } },
     seal: { Retro: [19, null, 19], Lime: [13, null, 22], Grunge: [14, null, 14], Editorial: [16],
-      Pop: [null, null, 12], Paperback: [null, null, 12],
+      // Paperback's layout-3 seal rings words of its own (`ringText`), not the name (plans/paperback/layout-3.md, section 2).
+      Pop: [null, null, 12], Paperback: [],
       // Backline's layout-1 stamp prints three fields of its own, not the name (JP-178; FIELDS.bio `stampLead`); layouts 3 and 4 are Pop's, written out.
       Backline: [null, null, 12],
       // Midcentury's layout-1 bio draws no seal (section 2, user call: no badge); layout 3 keeps Grunge's, which it read until now.

@@ -116,10 +116,25 @@ QA ticket, all five templates. User calls in the session that built it.
   lines of about 13 characters, and the seed already fills them; the cap holds at the seed, the plan's *Open calls*); `kinds.title` **16** (one line
   at 1440), `kinds.sub` **59** (two lines at 1440, row 0's seed); `cta` **22**, the pill rule (measured 52).
 
+## Paperback layout 3 (2026-12-28, plans/paperback/layout-3.md, section 2)
+
+- **An own-tree block, `PaperbackBio3`**, hookless, at `Bio`'s head on `s.v2 && s.paperback`, a `PAPER3_STAGES` stage (`PAPER3_BIO`, frame px verbatim at the three widths). On lilac: a script eyebrow turned −2 and the heading in yellow; cyan (+7) and blush (−15)
+  cards under a white pass (−3, a hard ink shadow); two sparkles, the vinyl seal and the pale-yellow Genres card.
+- **In the composed row its stage is the 886.7 column** (`vm.inColumn`, `PAPER3_COLUMN`), its insets are `vm.columnTop` / `vm.columnFoot`, and its root is `transparent`, so the row's own ground shows. Alone at 1440 it is the tablet frame's shape, wide (user call), and draws `PaperbackPageWave` itself, as it does at 768 and 390.
+- **The pass grows.** Its height is a minimum, and what stands by the stack's foot (the seal, the white sparkle) is placed from the foot. The name holds two lines at full size, then sets smaller, to half (`vm.passK`, `fitTitleSize` over the pass's own content widths; user call).
+- **The chips are derived** (`vm.passChips`): the header's act type split at each `·`, then the town (`townOf`; the frame's `MCR` in full, user call). They take three colours in turn: the Genres card's fourth, white, would not show on the pass.
+- **The Genres card** prints the header's tags in four colours, on `#FFF2B3` in a 4 px `#000` keyline, both literals. At 390 the row wraps and the card grows (the frame cuts it).
+- **The photo's yellow ring is padding on a yellow disc**, not a border, which Chrome floors to a whole pixel. The photograph is `shot-1`.
+- **The seal** (`PaperbackSeal3Bio`) rings words of its own, `ringText`, not the name, so `IDENTITY_CHARS.bio.seal` has no Paperback row. Its box is turned +12 and only the words spin. Not drawn at 390, where the frame clips it away. `badgeMode` has the three states.
+- **Copy**: `eyebrow` (seeded `km bio`, `bioEyebrow3Of`), `heading`, `cta` (`Say hi`, to the enquiry form, else the calendar: `BIO3_CTA_TARGETS`), and four new fields read here alone, `passNote`, `ringText`, `genresHeading`, `genresNote` (`BIO3_PAPERBACK` through `copy3`); each uncased and not drawn when emptied. The `✦` and `○` are drawn, and go with their words.
+- **Not drawn**: `para1`, `para2` (user call: the frame has no seat), `since` and the ID card's four labels. Their `in` rows drop Paperback's design 2; what was typed is kept.
+- **Caps** (`limits.mjs bio --themes=6 --designs=2 --upright`): `eyebrow` 45, `heading` 20, `passNote` 37, `genresHeading` 21, `genresNote` 50, `ringText` 30, `cta` 14 (the pill rule); name 42, act type and town 27 each, tags 22 × 8.
+- **Proofs**: `inline-probe` 6 slots a width, `ringText` ledgered; `focus-probe --prime` 17 controls; `photo-probe` `--blank` and `--drop` pass, the plain `--check` fails on the crop dialog's timing, as the old commit does.
+
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16), and layout 3's by* Paperback layout 3*, above; layout 4's stand.*
 
 - Layouts 2–4 were Lime's / Pop's tree in Paperback's tokens (layout 2 is its own since 2026-12-14, above, and its index of the numbers below is the placeholder card's history). Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs bio --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `credit` [43,–,–] → [39,–,–]; `since` [–,20,31] → [–,12,31]; `baseLabel` [–,19,–] → [–,16,–]; `aboutLabel` [–,56,–] → [–,48,–]; `location` [34,15,–] → [25,14,–]; `title` [37,17,39] → [30,17,38].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `credit` L2 (seed 39, measured 37), `sinceLabel` L3 (17, 14). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.

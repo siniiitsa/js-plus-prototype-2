@@ -58,7 +58,7 @@ import {
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
   CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
-  BADGE_PAPERBACK, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
+  fitTitleSize, BADGE_PAPERBACK, BIO3_CTA_TARGETS, bioEyebrow3Of, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
   CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
@@ -346,7 +346,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
 // row the surplus is 0, the row's own side holding it.
-const PAPER3_STAGES = new Set([])
+const PAPER3_STAGES = new Set(['bio'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
@@ -850,6 +850,16 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // joins `PAPER2_STAGES` in the session that draws it; the footer's design 1 (*Statement*) joined in section 12.
   if (d === 1 && T.name === 'Paperback' && PAPER2_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
   if (d === 2 && T.name === 'Paperback' && PAPER3_STAGES.has(cat)) vm.pad = `0px ${vm.surplus}`
+  // One of them standing in the composed row's columns, which its tree draws at the column's width and on the row's ground. The left column's
+  // insets are the frame's, 96 over its first section, 36 between two and 96 under the last: `above` is the section drawn above, so another bio or
+  // media on layout 3 there is this column's too.
+  vm.inColumn = !!column && d === 2 && T.name === 'Paperback' && PAPER3_STAGES.has(cat)
+  if (vm.inColumn) {
+    vm.columnTop = (above === 'bio' || above === 'media') && designOf(above, aboveArch ?? -1, T.name) === 2 ? 36 : 96
+    // The left column is an unbroken run of these two, and the list may hold the repertoire between its last and the calendar (`pageRows`),
+    // so the last is the one no bio or media follows, not the one the calendar does. No `below` (the harness, a thumbnail) is the frame's bio.
+    vm.columnFoot = below && below !== 'bio' && below !== 'media' ? 96 : 0
+  }
   // Midcentury's layout-2 sections (208:22858 · 208:3419 · 208:6449; plans/midcentury/layout-2.md) are stages of their own (`Midcentury<Cat>2`),
   // layout 1's shape: the root is the stage and pads the surplus itself, so the wrapper pads nothing. A section joins `MC2_STAGES` in its session.
   if (d === 1 && T.name === 'Midcentury' && MC2_STAGES.has(cat)) vm.pad = '0px'
@@ -1234,6 +1244,21 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const town = townOf(vm.location)
     vm.paperRole = act || town ? { act, town } : null
   }
+  // …and its layout-3 pass (plans/paperback/layout-3.md, section 2): the act type split at its `·` and the town, a chip each; the script line under them, the
+  // Genres card's two labels and the seal's words, each uncased and '' (not drawn) when emptied.
+  const bio3 = cat === 'bio' ? copy3('bio', T.name, d) : undefined
+  if (bio3) {
+    vm.passChips = [...String(vm.kicker ?? '').split('·'), townOf(vm.location)].map((t) => String(t).trim()).filter(Boolean)
+    for (const k of ['passNote', 'genresHeading', 'genresNote']) vm[k] = String(cv(k, bio3[k])).trim()
+    vm.bioRing = String(cv('ringText', bio3.ringText)).trim()
+    // The name on the pass stands on two lines at full size and sets smaller past them, to half size at the least (user call, 2026-12-28): the card's
+    // content box, in frame px, over Bricolage's ems, times the 1.13 a small optical size sets wider (`titleWordEms`, below).
+    const [size, width] = { desktop: [32, 366.2], tablet: [37, 384.5], mobile: [26, 226.8] }[Z.dev]
+    const em = (w) => 1.13 * (bricolageEms(w) - 0.035 * [...w].length)
+    vm.passK = fitTitleSize({
+      words: String(vm.brand ?? '').split(/\s+/).filter(Boolean).map(em), space: em(' '), inline: true, W: width, H: 2 * 0.91 * size, lh: 0.91, base: size,
+    }) / size
+  }
   // Lattice's layout-1 bio foot too (JP-249, QA retest, user call, 2026-12-08): `DJ · Live Act · Manchester`, its frames'
   // line, where the vertical rail beside the portrait keeps the whole Location.
   if (cat === 'bio' && d === 0 && T.name === 'Lattice') {
@@ -1252,7 +1277,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's layout-1 booking card (call 8): the lines over and under the year, the same shape.
   vm.bookCard = cat === 'header' ? frameWords(CARD_MIDCENTURY) : null
   // Lattice's `KM bio` (JP-241) composes from the name as typed, as `fieldSeed` does.
-  vm.bioEyebrow = cat === 'bio' ? String(cv('eyebrow', bioEyebrowOf(T.name === 'Lattice' ? typedName : artistName))).trim() : ''
+  vm.bioEyebrow = cat === 'bio' ? String(cv('eyebrow', bio3 ? bioEyebrow3Of(artistName) : bioEyebrowOf(T.name === 'Lattice' ? typedName : artistName))).trim() : ''
   // Lattice's frames stand its last word on a line of its own at 1440 and 768, and set it all on one line at 390: the words
   // before the break and after it, one part where there is no break.
   const bioWords = vm.bioEyebrow.split(/\s+/)
@@ -1735,7 +1760,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.bioCredit = { lead: credit.slice(0, 3).join(' '), rest: credit.slice(3).join(' ') }
   // A layout-2 bio with a tree of its own (`copy2`): its words, undefined everywhere else.
   const bio2 = cat === 'bio' ? copy2('bio', T.name, d) : undefined
-  vm.bioCta = cv('cta', d === 0 && (T.name === 'Paperback' || T.name === 'Backline') ? BIO_CTA_PAPERBACK : bio2?.cta ?? BIO_CTA)
+  vm.bioCta = cv('cta', d === 0 && (T.name === 'Paperback' || T.name === 'Backline') ? BIO_CTA_PAPERBACK : bio2?.cta ?? bio3?.cta ?? BIO_CTA)
   // Paperback's layout-2 bio (plans/paperback/layout-2.md, section 2): its three cards, `c.kinds` or the frame's three (KINDS_PAPERBACK; the
   // `songs` rule, blank rows dropped before anything numbers or colours them; repeaterRows reads the same seed), and its pill's target, the
   // pricing section, else the form, else the calendar (section call 2).
@@ -1745,6 +1770,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       .map((r) => ({ title: String(r.title ?? '').trim(), sub: String(r.sub ?? '').trim() }))
     if (bio2.cta) vm.bioCtaTo = firstPresent(BIO2_CTA_TARGETS, navSections)
   }
+  // …and its layout-3 pass's `Say hi`, a link to the enquiry form, else the calendar.
+  if (bio3) vm.bioCtaTo = firstPresent(BIO3_CTA_TARGETS, navSections)
   // JP-059 — layout 2's pill over the paragraph; `labelStyle` cases it.
   vm.bioTag = cv('tag', BIO_TAG)
   vm.bioP2 = cv('para2', defSeed('bioP2', T.name, d))
@@ -2261,7 +2288,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
   // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }

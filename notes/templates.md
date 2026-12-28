@@ -1225,6 +1225,11 @@ file, so its record is below.
 - **The bar, the open menu and the pinned bar**: `notes/nav.md`, *Paperback · layout 3*.
 - **`photo-probe --check` fails here on timing**: it reads the crop dialog 160 ms after the click and this photograph's image arrives at 150 to 300. The dialog is right.
 
+### Paperback · layout 3 · The bio and the column (section 2, 2026-12-28)
+
+**`PaperbackBio3`** (`notes/bio.md`, *Paperback layout 3*). What the media and the calendar take from it: a `PAPER3_STAGES` section in the composed row has `vm.inColumn`, its stage is the column (886.7 frame px at the left), its insets are `vm.columnTop` (96 first, 36 after another) and `vm.columnFoot` (96 last, else 0),
+and its root paints no ground, so the row's own shows. `paperOpsz` reads a share of the 1440 page: inside a column hand it `px / 14.4` cqw. The row is plain lilac until section 4 draws the wave behind it.
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner

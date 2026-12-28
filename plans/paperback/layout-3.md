@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and section 1 (the header) done 2026-12-28.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-The header is drawn; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 2, the bio.
+**Status: session 0 and sections 1 (the header) and 2 (the bio) done 2026-12-28.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+The header and the bio are drawn; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 3, the media.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -72,7 +72,7 @@ Sizes read 1440 / 768 / 390, in frame px. The Caveat eyebrows are 30 / 26 / 21 w
 1. **Header**: a rounded photo card with a 3 px ink keyline (1396 x 856, r 40; 730.2 x 986.2, r 32; 359.6 x 813.5, r 28). The bar is a white capsule inside it, 1350 x 72 (326.3 x 46.5 at 390),
    wordmark 26 / 22 / 19, links Figtree Bold 15, a pink `Book now` on a 0/4 ink shadow. A pink ring seal, `NEW MIX • EVERY MONTH` round a note (118.4 at 1440), two sparkles, and the name card at the foot: 639.4 x 300.3 / 683 x 260.8 / 321.4 x 202.9 on a pink offset 10 / 8.6 / 6.9,
    holding a Caveat line, the name (100 / 84 / 49), four chips, `Book now` and `Listen`.
-2. **Bio**: `km bio` and `Reads the room.` (72 / 52 / 36) in yellow; three stacked cards (blush −15°, cyan +7°, a white pass −3°, 408.4 x 475.2) with a slot, a round photograph
+2. **Bio**: `km bio` (26 / 26 / 20) and `Reads the room.` (72 / 52 / 36) in yellow; three stacked cards (blush −15°, cyan +7°, a white pass −3°, 408.4 x 475.2) with a slot, a round photograph
    in a yellow ring, the name, three chips, `all access` and an ink pill; a small vinyl seal; then a pale-yellow *Genres* card (886.7 x 152.1) of six chips.
 3. **Media**: `top tracks`, `Five worth your ear` (56 / 52 / 36); an indigo player (886.7 x 215 / 716 x 215 / 342 x 130.4) on a hard ink offset with 40 pink bars and time marks; then `popular`, `Top tracks`,
    the vinyl doodle and a counter over five ruled rows, the lit numeral in ink and its disc pink.
@@ -251,27 +251,69 @@ and it measures `cqw` in the root it stands in, so section 4 needs it exported a
 7. **If the window is resized and jumps to the top in the same instant, the pinned bar can stay over the header's own** until the next scroll. It was there before and is recorded in `notes/nav.md`.
 8. **`photo-probe --check` ends FAIL on this header, and did before**: it looks at the crop dialog too soon. Waiting longer in the script would fix it; that is yours to call, as the script serves every template.
 
+### Settled in section 2 — the bio (2026-12-28)
+
+**Four user calls (2026-12-28).**
+1. **`MCR` is the town in full**: the third chip is the header's Location up to its first comma (`townOf`), `Manchester`. No new field.
+2. **A long name** takes two lines at full size (32 / 37 / 26) and the pass grows; past two lines it sets smaller, to half size at the least.
+3. **The bio text is not drawn**: the frame has no seat for it, so *Paragraph 1* and *2* leave the panel at this layout and keep what was typed for the layouts that print them.
+4. **Alone at 1440** (no calendar beside it) it is the tablet frame's shape, wide: the head at the page's left edge, the stack centred, the Genres card the page's 1342.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackBio3`, hookless, at `Bio`'s head on `s.v2 && s.paperback`; `PaperbackSeal3Bio`; the frame's numbers in `PAPER3_BIO`. `'bio'` is in `PAPER3_STAGES`. The photograph is `shot-1` (`SEEDS.Paperback.layouts[2].bio`), a centred cover.
+The keys are resolved in `sectionVm`'s `bio3` arm: `vm.passChips` (the act type split at its `·`, then the town), `vm.passK` (the name's fit), `vm.passNote`, `vm.genresHeading`, `vm.genresNote`, `vm.bioRing`; the seeds are `BIO3_PAPERBACK` through `COPY3`, and `km bio` is `bioEyebrow3Of`, composed from the name.
+
+**For sections 3 and 4, the column's three rules:**
+- **`vm.inColumn`** is true for a `PAPER3_STAGES` section standing in the composed row. Its stage is then the column, so its `u()` divides by `PAPER3_COLUMN` (886.7) and not 1440. `paperOpsz` reads a share of the 1440 page, so inside a column it takes the size as `px / 14.4` cqw (`opsz` in `PaperbackBio3`).
+- **The insets**: `vm.columnTop` is 96 for the row's first section and 36 for one that follows another bio or media on layout 3; `vm.columnFoot` is 96 for the last, the one no bio or media follows in the list (on the sample page the repertoire stands between the media and the calendar, so *the calendar is next* is not the test), and 0 otherwise. The media reads the same pair, so the gap is not counted twice whichever comes first.
+- **The ground**: a section with `inColumn` paints nothing at its root (`transparent`), so what `arrangeRows` draws behind the row shows through. **Until section 4 draws the wave there, the row is plain lilac at 1440**; the header above it already has its wave, which stops at the row. Alone at 1440, and at 768 and 390, the bio draws its own part of the wave.
+
+**The frame against this plan's inventory**: the eyebrow is 26 / 26 / 20, turned −2 at 85 % (not 30 / 26 / 21); the Genres card's keyline is **4 px of `#000`** on `#FFF2B3`, a colour no scheme holds (both literals), not 3 px of ink; no 3 px border stands in this section; the seal is not drawn at 390, where the frame clips it out of view.
+
+**Measured.** Published, the section is 1,055.1 / 1,219.3 tall at 1440 and 768 (the frame: 1,055.1 and 1,219.4) and 809.3 at 390, the frame's 776.3 and the Genres card's second row of chips.
+
+**Caps** (`limits.mjs bio --themes=6 --designs=2 --upright`): `eyebrow` 45, `heading` 20, `passNote` 37, `genresHeading` 21, `genresNote` 50, `ringText` 30 (the frame's own string, whose overrun of the 1440 arc is allowed for in `data-fit`), `cta` 14 (the pill rule; 39 measured); the name 42, the act type and the town 27 each, tags 22 × 8. `--check` 0 failing, `--seeds` 0 over. `TOWN_SEATS` and `FLOOR_AT` in `limits.mjs` name the design.
+
+**Proved.**
+- `inline-probe` PASS at 1440 and 768: 6 slots a width, 0 failing, no dead click, 1 off (`ringText`, words on an svg ring). `focus-probe --prime` PASS at the three widths, 17 controls each. `photo-aspect` PASS. `reach` agrees with every `in` row of the bio's at design 2.
+- `photo-probe`: `--blank` and `--drop` PASS. **The plain `--check` ends FAIL**, *the dialog frames null*, the known early read of the crop dialog (section 1); the old commit fails with the same words, and a copy of the probe that waits 700 ms passes at both widths, 1 slot each.
+- Published at 1920, 1440, 768 and 390, and alone at 1920 and 1440 with the calendar deleted: no console error, no sideways scroll. With the media deleted the bio is the column's last section and stands on its 96 px foot. `Say hi` has no `href` on the canvas; published it goes to the enquiry form and takes the browser's focus ring.
+- Stress copy at the caps, every field emptied, the badge hidden, no photograph: nothing leaves a card. One fault found and fixed: a fourth chip on the pass was white on white, so the pass cycles three colours.
+- The two-server digest against `d2c5a8f`, ten templates, 1,470 renders a side on the canvas and 1,470 live, and 120 a side for the bio, media and calendar in the row's left column (`&column=left`): only the bio at `arch=2&theme=6` moves. `npm run build` passes.
+
+### For the user (section 2)
+
+1. **The pass's chips are not edited on the canvas**: the act type, the town and the tags are the header's, and the bio's panel edits them, as on the other layouts.
+2. **The act type becomes one chip for each part between its `·`**, so `DJ · Live act` is two. One with no `·` is one chip.
+3. **The Genres card lists the header's tags in the header's order** (House, Soul, Disco, 80s, Funk, Garage); the frame has them as House, Disco, Soul, Funk, 80s, Garage. It holds eight.
+4. **At 390 the six genres take two rows**, where the frame cuts the row at the card's edge, and the card is 33 px taller. The media's part of the wave at 390 therefore starts 33 px lower than in the frame.
+5. **With its words emptied, the seal stays**, a white disc with the record. *Badge* → Hidden removes it.
+6. **`Say hi` goes to the calendar when the page has no enquiry form**, and is a plain pill with neither.
+7. **A name with a long hyphenated word sets smaller than it needs to**: the fit counts `Mercer-Featherstonehaugh` as one word, though the browser breaks it at the hyphen.
+8. **`photo-probe --check` still ends FAIL**, as section 1 reported: the script is unchanged.
+9. **At 1440 the row behind the bio and the calendar is plain lilac until section 4** draws the wave there, so the header's wave stops at a straight line above it.
+10. **The pass shortens a name past 42 characters with `…`**, where the header prints up to 80; and on a page whose bio is on this layout the act type and the town each stop at 27 in the panel.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three and section 1's eight are above.* Known section choices, each to be asked with its session: `MCR` (2); what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
+*Session 0's three, section 1's eight and section 2's eight are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
 page knows the date (8).
 
-## The prompt for section 2
+## The prompt for section 3
 
 ```
-Paperback layout 3, section 2: the bio.
+Paperback layout 3, section 3: the media.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 is committed; section 1, the header, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and section 1 are committed; section 2, the bio, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it, Settled in section 1 above all), plans/paperback/layout-2.md (section 2 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/bio.md.
+Read CLAUDE.md, the plan (all of it, Settled in section 2 above all: the column's three rules), plans/paperback/layout-2.md (section 3 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/media.md.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: desktop head 208:20611 / 208:20614, cards 208:20619 to 208:20679, Genres 208:20680 (all in the row 208:20606); tablet head 208:5409, cards 208:5416; mobile 208:8095, 208:8102.
+Figma file ORILFywSzuadscu6RzskCW, read-only: the media's nodes are in the desktop row 208:20606, under the bio's Genres card 208:20680 (its head starts at page y 1991.1); the tablet's from page y 2243.3 in 208:5348 and the mobile's from page y 1620.2 in 208:7305.
 
-1. Read the bio's nodes at three widths.
-2. Ask me the section's open choices with measured numbers, and wait: MCR on the pass (a field, or the town in full), a long name and long tags on the turned cards, a long bio text if the frame has no seat for it, and how the bio looks when it stands alone at 1440 with no calendar beside it.
-3. Draw PaperbackBio3 on s.v2 && s.paperback by the plan's per-session procedure: the head, the three stacked cards with the round photograph, the vinyl seal, the Genres card. The stage is the column in the composed row and the page when alone. The wave: PaperbackPageWave with top 1024 / 843.9 at 768 and 390; at 1440 the row's ground is section 4's, so say what shows until then. 3 px borders use PAPER3_KEY. Photo: shot-1.
-4. Fields, COPY3, caps, ledgers and the probes at layout 3; the published tab at 1920, 1440, 768 and 390; the two-server digest: only the bio at arch=2, theme 6 may move.
-5. Write Settled in section 2 and For the user in the plan, and the bio's notes.
+1. Read the media's nodes at three widths.
+2. Ask me the section's open choices with measured numbers, and wait: what a long track title, a long list and an emptied list do, what the counter counts, and how the media looks when it stands alone at 1440.
+3. Draw PaperbackMedia3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam. In the composed row the stage is the 886.7 column (s.inColumn), its insets are s.columnTop and s.columnFoot, and it paints no ground; anywhere else it draws PaperbackPageWave with its own top (1955.1 at 1440, 2243.3 at 768; at 390 the bio above is 33 px taller than its frame, and alone at 1440 the bio is 1151 tall and not 1055.1, so say which top joins). 3 px borders use PAPER3_KEY.
+4. Fields, COPY3, caps, ledgers and the probes at layout 3; the published tab at 1920, 1440, 768 and 390, with the player worked by a real click; the two-server digest: only the media at arch=2, theme 6 may move.
+5. Write Settled in section 3 and For the user in the plan, and the media's notes.
 
-Then stop and print the prompt for section 3, the media. Do not refresh the root index.html.
+Then stop and print the prompt for section 4, the calendar and the composed row. Do not refresh the root index.html.
 ```

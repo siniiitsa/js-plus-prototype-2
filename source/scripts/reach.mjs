@@ -245,6 +245,8 @@ const PROBES = [
   { name: 'footer.socials', cats: ['footer'], param: 'cj', value: { socials: [{ label: 'ZZ', url: '' }] } },
   // Paperback's layout-2 bio (plans/paperback/layout-2.md, section 2): its heading, its cards, and the prose it does not draw.
   { name: 'bio.heading', cats: ['bio'], param: 'cj', value: { heading: Z } },
+  // Paperback's layout-3 bio (plans/paperback/layout-3.md, section 2): the pass's script line, the seal's words and the Genres card's labels, and the ID card's rows it does not draw.
+  ...['passNote', 'ringText', 'genresHeading', 'genresNote', 'para2', 'since'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'bio.para1', cats: ['bio'], param: 'cj', value: { para1: Z } },
   { name: 'bio.kinds', cats: ['bio'], param: 'cj', value: { kinds: [{ title: 'ZZ', sub: 'ZZ' }] } },
   // Paperback's layout-1 footer guest list (JP-227): the same seat, so `footer.cta` is probed with Backline's sign-up button and Paperback's both emptied.
