@@ -3691,6 +3691,13 @@ export function splitTrackSub(sub) {
   const m = /^(?:(.*?)\s*·\s*)?(\d{1,2}:\d{2}(?::\d{2})?)$/.exec(String(sub ?? '').trim())
   return m ? [m[1] ?? '', m[2]] : [String(sub ?? '').trim(), '']
 }
+// A listed running time (`5:42`, `1:02:30`) in seconds; 0 for anything else.
+export function clockSecs(time) {
+  const t = String(time ?? '').trim()
+  return /^\d{1,2}:\d{2}(:\d{2})?$/.test(t) ? t.split(':').reduce((sum, part) => sum * 60 + +part, 0) : 0
+}
+// Where the canvas's clock stands in that player: the frame's 1:30, or the end of a shorter track.
+export const NOW_AT_PAPERBACK3 = 90
 
 
 // The videos the video section's layout 2 is seeded with (plans/video.md,
@@ -4327,9 +4334,15 @@ const HERO3_PAPERBACK = {
 const BIO3_PAPERBACK = {
   cta: 'Say hi', passNote: 'all access', ringText: BADGE_PAPERBACK, genresHeading: 'Genres', genresNote: 'What I play',
 }
+// The media's (section 3; 208:20704 · 208:5506 · 208:8197): the script and the heading, then the list's own script and heading and the counter's two words. The
+// words are layout 2's, in a table of their own so a later change to one layout's is its own.
+const MEDIA3_PAPERBACK = {
+  eyebrow: 'top tracks', heading: 'Five worth your ear', listLabel: 'popular', listHeading: 'Top tracks', countLabel: 'featured', totalLabel: 'max',
+}
 const COPY3 = {
   header: { Paperback: HERO3_PAPERBACK },
   bio: { Paperback: BIO3_PAPERBACK },
+  media: { Paperback: MEDIA3_PAPERBACK },
 }
 export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
@@ -6125,7 +6138,7 @@ export const FIELDS = {
     // Lattice's layout-1 `[ 002 ] —— Top tracks` (JP-242): 25 (--themes=5 --designs=0, 2026-12-03), one line at 390.
     // …and its layout 2 (plans/lattice/layout-2.md, section 3) the same line, numbered by the page: 31 (--themes=5 --designs=1 --upright), one line at 390.
     // Paperback's layout 2 (section 3) sets it the same way, a script over the heading, seeded `top tracks` (MEDIA2_PAPERBACK, fieldSeed).
-    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0, 1], Paperback: [0, 1], Midcentury: [0, 1], '*': [] }, chars: { Backline: [26, 54], Headliner: [23, 69], Lattice: [25, 31], Paperback: [39, 45], Midcentury: [25, 53] },
+    { k: 'eyebrow', l: 'Section label', d: 'Top tracks', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0, 1], Paperback: [0, 1, 2], Midcentury: [0, 1], '*': [] }, chars: { Backline: [26, 54], Headliner: [23, 69], Lattice: [25, 31], Paperback: [39, 45, 45], Midcentury: [25, 53] },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Backline: 'The words over the heading, after the section number at layout 1 and after “№ —” at layout 2. Left empty, neither is drawn.',
@@ -6163,8 +6176,10 @@ export const FIELDS = {
         // Paperback's layout 2 (limits.mjs media --themes=6 --designs=1 --extra-lines=tracks.title, section 3): the 390 frame wraps two titles,
         // so a row allows two lines there (20; 81 / 67 at 1440 / 768). Its release holds one line: 40 as prose, 38 with a stored time
         // beside it at 390 (a hand probe; the samples cannot end in a time), so 38.
-        Paperback: [17, 20, 17, 17], '*': [17, 17, 17, 17] },
-        sub: { Midcentury: [40, 33, 33, 33], Paperback: [33, 38, 33, 33], Headliner: [33, 37, 33, 33], Backline: [33, 33, 33, 33], '*': 33 } },
+        // Its layout 3 (--designs=2, section 3 of plans/paperback/layout-3.md) has the same 390 row and holds the same 20 on two lines (59 / 41 on one in the
+        // column and at 768); its release 40 there, 38 beside a stored time.
+        Paperback: [17, 20, 20, 17], '*': [17, 17, 17, 17] },
+        sub: { Midcentury: [40, 33, 33, 33], Paperback: [33, 38, 38, 33], Headliner: [33, 37, 33, 33], Backline: [33, 33, 33, 33], '*': 33 } },
       hint: 'Each row is one card in the stack, with its own artwork and audio: upload a recording or paste a link. '
           + "The player shows the track it is on, so track one's artwork is the sleeve." },
     // (The kicker "Top tracks", the "● Popular" list label and the "5 Featured /
@@ -6233,12 +6248,12 @@ export const FIELDS = {
     // --extra-lines=countLabel, 2026-12-03; 390 binds, in the counter's 80 column).
     // Paperback's layout 2 (section call 3 (3)): the first word of the counter over the track list, `5 featured / 5 max`, its second
     // word `totalLabel` (below); seeded `featured` too.
-    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0, 1], Paperback: [0, 1], Midcentury: [0, 1], '*': [] },
-      chars: { Backline: [18, 18], Headliner: [18, 18], Lattice: [17, 18], Paperback: [9, 36], Midcentury: [23, 19] },
+    { k: 'countLabel', l: 'Counter label', d: MEDIA_COUNT_BACKLINE, in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0, 1], Paperback: [0, 1, 2], Midcentury: [0, 1], '*': [] },
+      chars: { Backline: [18, 18], Headliner: [18, 18], Lattice: [17, 18], Paperback: [9, 36, 36], Midcentury: [23, 19] },
       hint: { '*': 'The word after the track count beside the heading, as in “5 / 5 Featured”. The numbers follow your track list. '
           + 'Left empty, or with no tracks, nothing is drawn.',
         Paperback: 'The word after the track count: “5 / 5 featured” beside the heading at layout 1, “5 featured / 5 max” over the track '
-          + 'list at layout 2. The numbers follow your track list. Left empty, the word is not drawn; with no tracks, nothing is.',
+          + 'list at layouts 2 and 3. The numbers follow your track list. Left empty, the word is not drawn; with no tracks, nothing is.',
         Midcentury: 'The word after the track count: “5 / 5 featured” beside the heading at layout 1, “5 featured / 5 max” over the track '
           + 'list at layout 2. The numbers follow your track list. Left empty, the word is not drawn; with no tracks, nothing is.',
         Headliner: 'The word after the track count: “5 / 5 featured” beside the heading at layout 1, “5 featured / 5 max” over the track '
@@ -6257,15 +6272,15 @@ export const FIELDS = {
     // to 18: by hand, the 390 row holds 22 / 21 of prose beside the seeded heading (14 `W`s; the probe reads 59 / 58, since the heading gives way first).
     // Lattice's layout 2 (its section 3) prints them after the section's number and a rule: label 40 and heading 13 measured (390 binds), the counter's two words
     // held to Backline's 18: by hand, the wider pair at 18 is 143 of the 145 the seeded heading leaves at 390 (the probe reads 44 / 42).
-    { k: 'listLabel', l: 'List label', d: MEDIA2_PAPERBACK.listLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] }, chars: { Lattice: [null, 40], Paperback: [null, 29], Midcentury: [null, 36], Headliner: [null, 41], Backline: [null, 58] },
+    { k: 'listLabel', l: 'List label', d: MEDIA2_PAPERBACK.listLabel, in: { Paperback: [1, 2], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] }, chars: { Lattice: [null, 40], Paperback: [null, 29, 29], Midcentury: [null, 36], Headliner: [null, 41], Backline: [null, 58] },
       hint: { '*': 'The handwritten word over the track list’s heading, after a dot. Left empty, it is not drawn.',
         Midcentury: 'The small word over the track list’s heading, after the three shapes and a dot. Left empty, it is not drawn.',
         Headliner: 'The small word over the track list’s heading, after the arrow and a dot. Left empty, it is not drawn.',
         Backline: 'The small word over the track list’s heading, after “№ —” and a dot. Left empty, the line is not drawn.',
         Lattice: 'The small word over the track list’s heading, after the section number and a dot. Left empty, the line is not drawn.' } },
-    { k: 'listHeading', l: 'List heading', d: MEDIA2_PAPERBACK.listHeading, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] }, chars: { Lattice: [null, 13], Paperback: [null, 13], Midcentury: [null, 13], Headliner: [null, 17], Backline: [null, 15] },
+    { k: 'listHeading', l: 'List heading', d: MEDIA2_PAPERBACK.listHeading, in: { Paperback: [1, 2], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] }, chars: { Lattice: [null, 13], Paperback: [null, 13, 13], Midcentury: [null, 13], Headliner: [null, 17], Backline: [null, 15] },
       hint: 'The heading over the track list. Left empty, it is not drawn.' },
-    { k: 'totalLabel', l: 'Counter total label', d: MEDIA2_PAPERBACK.totalLabel, in: { Paperback: [1], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] }, chars: { Lattice: [null, 18], Paperback: [null, 19], Midcentury: [null, 17], Headliner: [null, 18], Backline: [null, 18] },
+    { k: 'totalLabel', l: 'Counter total label', d: MEDIA2_PAPERBACK.totalLabel, in: { Paperback: [1, 2], Midcentury: [1], Headliner: [1], Backline: [1], Lattice: [1], '*': [] }, chars: { Lattice: [null, 18], Paperback: [null, 19, 19], Midcentury: [null, 17], Headliner: [null, 18], Backline: [null, 18] },
       hint: 'The word after the second number of the counter over the track list, as in “5 featured / 5 max”. The numbers follow your '
           + 'track list. Left empty, it is not drawn.' },
     // Lime's and Grunge's layout 1 alone: their frames' Book Now pill, on the
@@ -8529,7 +8544,7 @@ export const INLINE_OFF = {
   // Layout 2 (section 3) prints the release under the title and the time at the row's right, and splits a stored line the same way
   // (`splitTrackSub`), so the whole line is never drawn. Layouts 3 and 4 are Pop's placeholder cards until their passes: Pop's rows.
   'Paperback.1.media.tracks.sub': 'derived value: the page prints the release under the title and the running time at the row’s right, a stored line split at its last “ · ” before a time',
-  'Paperback.2.media.tracks.sub': 'derived value: the seeded page prints the release and the running time as two nodes, and the whole line only once the list is stored',
+  'Paperback.2.media.tracks.sub': 'derived value: the page prints the release under the title and the running time at the row’s right, a stored line split at its last “ · ” before a time',
   'Paperback.3.media.tracks.sub': 'derived value: the page prints the release alone (the list tile’s Single); the running times are the player’s clock',
   // The video's two row columns past { url, title, desc } (section 4, `videoCols`): only Paperback's layout 2 prints them, so every
   // other design ledgers them (a list kept from Paperback's layout 2 carries them), and Paperback's layout 2 takes them back with a
@@ -8763,6 +8778,9 @@ export const INLINE_PART = {
   // Paperback's layout-2 counter is two such pairs, `5 featured / 5 max`, each word its field (plans/paperback/layout-2.md, section 3).
   'Paperback.1.media.countLabel': true,
   'Paperback.1.media.totalLabel': true,
+  // …and its layout 3's, the same two pairs (plans/paperback/layout-3.md, section 3).
+  'Paperback.2.media.countLabel': true,
+  'Paperback.2.media.totalLabel': true,
   // …and Midcentury's layout-2 counter, the same two pairs (plans/midcentury/layout-2.md, section 3).
   'Midcentury.1.media.countLabel': true,
   'Midcentury.1.media.totalLabel': true,
@@ -8870,7 +8888,10 @@ export const INLINE_LINES = {
 // The canvas photo editor's ledger (plans/photo-edit.md): the photo groups a click does not open, keyed
 // `Template.design.cat.key` like INLINE_OFF (`inlineRule` resolves both), the value the reason. A photo
 // field is clickable when `fieldShown` says the layout reads it, less these. Empty until a pass measures one.
-export const PHOTO_OFF = {}
+export const PHOTO_OFF = {
+  // Paperback's layout-3 player and rows hold no picture (plans/paperback/layout-3.md, section 3); the artwork stays with the list for the layouts that draw it.
+  'Paperback.2.media.tracks': 'not drawn: layout 3 prints no track artwork',
+}
 // PHOTO_HEAD is INLINE_HEAD's twin for pictures: a repeater whose pictures the canvas draws only some of. Paperback's layout-2 media fans
 // three covers, the playing track's and its two neighbours' (plans/paperback/layout-2.md, section 3); the others are a pick away, live only.
 // A row `drawnRows` (EncoreBuilder.jsx) does not list is in the ledger with this reason; the rows it lists stay clickable.
@@ -9057,8 +9078,8 @@ export const IDENTITY_CHARS = {
       Lattice: [40, 23, 13, 31],
       // Paperback's layout 1 measured 2026-11-20 (limits.mjs media --themes=6 --designs=0): the player's artist line,
       // one ellipsised line, holds 48 / 50 / 41; layout 2's bar holds it beside the release in one ellipsised line, 22 / 24 / 18 (section 3,
-      // plans/paperback/layout-2.md); layouts 3 and 4 are Pop's until their passes.
-      Paperback: [41, 18, 12, 30],
+      // plans/paperback/layout-2.md); layout 3's player the same way, 96 / 67 / 45 (its section 3; the column binds at 1440); layout 4 is Pop's until its pass.
+      Paperback: [41, 18, 45, 30],
       // Headliner's layout 1 (limits.mjs media --themes=7 --designs=0): the player's artist line, one ellipsised line,
       // holds 65 / 65 / 50; layout 2's bar (limits.mjs media --themes=7 --designs=1, section 3 of plans/headliner/layout-2.md) sets it before
       // the release in one ellipsised line, 58 / 63 / 61; layouts 3 and 4 are Grunge's until their passes.

@@ -328,6 +328,19 @@ imperatively, `cur` starts at -1, the card names the cued track).
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs media --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `chipLabel` [10,–,–] → [9,–,–]; `title` [11,13,31] → [10,12,30].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `heading` L3 and L4 (20, 19), `tracks.title` L2-4 (17 against 11 / 12 / 10), `tracks.sub` L2-4 (33 against 14 / 20 / 12). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
 
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 3, 2026-12-28)
+
+`PaperbackMedia3` (`EncoreSection.jsx`), dispatched from `Media` after its hooks on `s.v2 && s.paperback`; numbers in `PAPER3_MEDIA` (208:20704 · 208:5506 and 208:5584 · 208:8197 and 208:8279). The player over the list on the page's lilac; no photograph, so `PHOTO_OFF` ledgers the artworks. It supersedes the placeholder's layout-3 numbers above.
+
+- **It writes its own clock.** The seam hands it raw `pos` and `len`, not only `now`: the length is `len` when it is finite and over 0, else the track's listed time (`track.secs`, `clockSecs` in `data.js`), else 0. A stream's `Infinity` falls to the listed time. `hms` prints `5:42` or `1:02:30`.
+- **The marks** (`timeMarks`) are round steps from 5 s to an hour, chosen so that at most six fit, each placed at its share of the length. No length, no marks. They and the clock are `data-markup`: a track can print the same digits.
+- **The bars**: `PAPER3_BARS` is the frame's forty heights, run again when the player is wider; how many is arithmetic from the player's width (40 in the column, at 768 and at 390; 61 alone at 1440). All pink until the visitor has chosen a track **that has a sound file**, then the played ones; with no tracks, all at 35 %.
+- **Discs**: the ink keyline is padding round the coloured disc. As an inset shadow over a drop shadow, a line of the pink showed between the two.
+- **Keyboard**: the play disc and the rows are `pressable`s when live, ringed in the yellow. A row and the disc both name the action (`Play Late Lights`, `Pause Late Lights`).
+- **`popular` turns about a fixed point** (`transformOrigin: 1.9em`, the seed's middle), or a longer label sinks its dot into the heading.
+- **The wave** starts at the sample page's published top (2051.1 / 2243.3 / 1653.2) and is drawn with its `tail`. In the composed row the section paints nothing.
+- **`playing` is taken with `track.src`**: `goTo`'s no-address branch calls `a.load()` straight after `a.pause()`, which drops the pause event and leaves the seam's `playing` true. Every other tree still reads the raw flag.
+
 ## Headliner · layout 1 (plans/headliner/layout-1.md, section 3, 2026-11-23)
 
 `HeadlinerMedia` (`EncoreSection.jsx`, ahead of `Media`) is a tree of its own, dispatched from `Media` **after** its hooks and seam (`if (s.v0 && s.headliner)`, behind Paperback's line), handed `{ at, count, playing, now, sleeve,

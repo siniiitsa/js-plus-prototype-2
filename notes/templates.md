@@ -1230,6 +1230,10 @@ file, so its record is below.
 **`PaperbackBio3`** (`notes/bio.md`, *Paperback layout 3*). What the media and the calendar take from it: a `PAPER3_STAGES` section in the composed row has `vm.inColumn`, its stage is the column (886.7 frame px at the left), its insets are `vm.columnTop` (96 first, 36 after another) and `vm.columnFoot` (96 last, else 0),
 and its root paints no ground, so the row's own shows. `paperOpsz` reads a share of the 1440 page: inside a column hand it `px / 14.4` cqw. The row is plain lilac until section 4 draws the wave behind it.
 
+### Paperback · layout 3 · The media (section 3, 2026-12-28)
+
+**`PaperbackMedia3`** (`notes/media.md`, *Paperback · layout 3*). It takes the column's three rules as the bio does. `PaperbackPageWave` has a **`tail`**: the wave ends 3089 / 3686 / 2744 px down the page, and a section that runs past that draws the field mirrored about a line 30 px above its feet, each copy cut a pixel past the line so no hairline shows. `PaperbackArt` takes `ink`, which recolours a piece's ink lines.
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner

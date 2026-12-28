@@ -63,14 +63,14 @@ const ART = {
   play: { vb: '0 0 12 14', w: 12, h: 14, body: `<path d="M1 1L11 7L1 13V1Z" fill="white"/>` },
 }
 
-/** A piece of the set by name, at its own size unless told another. */
-export function PaperbackArt({ name, width, height, style, ...rest }) {
+/** A piece of the set by name, at its own size unless told another; `ink` recolours its ink lines (layout 3's record is drawn in yellow). */
+export function PaperbackArt({ name, width, height, ink, style, ...rest }) {
   const a = ART[name]
   return (
     <svg
       viewBox={a.vb} width={width ?? a.w} height={height ?? a.h} fill="none" aria-hidden="true"
       style={{ display: 'block', overflow: 'visible', ...style }} {...rest}
-      dangerouslySetInnerHTML={{ __html: a.body }}
+      dangerouslySetInnerHTML={{ __html: ink ? a.body.replaceAll('#0B0B0B', ink) : a.body }}
     />
   )
 }

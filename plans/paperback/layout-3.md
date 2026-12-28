@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header) and 2 (the bio) done 2026-12-28.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-The header and the bio are drawn; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 3, the media.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+The header, the bio and the media are drawn; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 4, the calendar and the composed row.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -293,27 +293,85 @@ The keys are resolved in `sectionVm`'s `bio3` arm: `vm.passChips` (the act type 
 9. **At 1440 the row behind the bio and the calendar is plain lilac until section 4** draws the wave there, so the header's wave stops at a straight line above it.
 10. **The pass shortens a name past 42 characters with `…`**, where the header prints up to 80; and on a page whose bio is on this layout the act type and the town each stop at 27 in the panel.
 
+### Settled in section 3 — the media (2026-12-28)
+
+**Seven user calls (2026-12-28).**
+1. **A long title** wraps to two lines at 390 and keeps one at 1440 and 768; the player's title is always one line, cut with `…`.
+2. **A long list** shows every track (eight at most); the section grows 99.6 / 126.7 / 103.3 frame px a track.
+3. **An emptied list** leaves the player alone, with `No tracks yet.`, `0:00 / 0:00` and every bar dimmed; the list's heading, record and counter go with it and return with the first track.
+4. **The counter's two numbers** are both the tracks on the page (`3 featured / 3 max`); both words are fields.
+5. **Alone at 1440** it is the same stack 1342 wide; the bars keep their size, so there are 61 and not 40.
+6. **The bars** are all pink until a visitor starts a track; then the played ones stay pink and the rest stand at 35 %.
+7. **The time marks** are round times of the track's own length, each over the point where it falls. The sample reads 1:00 to 5:00, with `1:30 / 5:42` on the canvas; the published player takes the audio's length once it is known.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackMedia3`, on `s.v2 && s.paperback` after `Media`'s hooks, handed the raw `pos`, `len` and `chosen`; the frame's numbers in `PAPER3_MEDIA`, the bars' heights in `PAPER3_BARS`, the marks from `timeMarks`. `'media'` is in `PAPER3_STAGES`.
+`sectionVm`'s `media3` resolves the keys beside `media2` (`mediaOwn` is either), never as a `copy2` row, which about twenty readers take to mean the layout-2 tree. The seeds are `MEDIA3_PAPERBACK` through `COPY3`. A track's listed time in seconds is `track.secs` (`clockSecs`), and the canvas's clock stops at `NOW_AT_PAPERBACK3` (1:30) or the track's end.
+
+**Which top the wave joins at** (`PAPER3_MEDIA[dev].top`): the sample page's as published, not the frame's.
+
+| | the section starts at | why |
+|---|---|---|
+| 1440, in the row | not drawn | the row owns the ground (section 4) |
+| 1440, alone | 2051.1 | header 900 + the bio alone, 1151.1; the frame's 1955.1 is true inside the row only |
+| 768 | 2243.3 | the frame's |
+| 390 | 1653.2 | the frame's 1620.2 and the bio's second row of genres (33) |
+
+A page whose header or bio is taller than the sample's breaks the join, as the bio's own part does under a taller header.
+
+**The wave runs out**: it ends 3089 / 3686 / 2744 px down the page, on flat feet the frames hide under the next section. The section alone at 1440, a longer list at 768 and 390 and, at 390, a wrapped list heading go past that, so `PaperbackPageWave` took `tail`: the field and its mirror are cut 30 px above the feet and meet there. The section always draws it outside the row; on the sample at 768 and 390 the cut stands below the section's foot and does not show. **Section 4 needs the same in the row** once a list is long.
+
+**The frame against this plan's inventory**: the four-point star before `popular` is a different piece from the script's `✦` (orange, an ink line at 1440 and 768, a yellow one at 390); the record is layout 1's in yellow line (`PaperbackArt` took `ink`) and is not drawn at 390; nothing here is a photograph.
+
+**Measured.** Published, the section is 1,167.4 tall in the row (the frame's 1,070.8 and the row's 96 foot), 1,380.7 at 768 (1,380.5) and 1,049.9 at 390 (1,051.5).
+
+**Caps** (`limits.mjs media --themes=6 --designs=2 --upright --extra-lines=tracks.title`): `eyebrow` 45, `heading` 20, `listLabel` 29, `listHeading` 13, `countLabel` 36, `totalLabel` 19, a track's title 20 and its line 38 (40 measured without a time beside it; layout 2's row is the same at 390), the name 45. `--check` 0 failing, `--seeds` 0 over.
+
+**Proved.**
+- `inline-probe` PASS at 1440 and 768: 11 slots a width, 0 failing, no dead click, the five track lines off. `focus-probe --prime` PASS at the three widths, 21 controls each. `photo-probe --check` PASS with the five artworks off, and `photo-aspect` PASS. `reach` moves the section for each of its five label fields at design 2; the panel shows those, the heading and the tracks, and all seven are drawn.
+- Published at 1920, 1440, 768 and 390 by a real mouse, the sample sound files answered by a 100-second test tone: play, pause, another row, the clock, the marks changing to 0:15 … 1:30 and the bars dimming; Tab, Enter and Space on the rows, each with a ring. No page error, no sideways scroll.
+- The same four widths alone (the calendar deleted), with eight tracks and with none. A track with no sound file is lit, plays nothing and leaves every bar pink; one with no time shows no marks and `0:00`. One fault found and fixed here: picked while another track played, a silent track kept the pause icon (*For the user* 10).
+- Stress copy at the caps and every label emptied: nothing leaves its box.
+- The two-server digest against `7540958`: 1,470 canvas renders a side over ten templates, 147 live for Paperback and 120 for the bio, media and calendar in the row's left column. Only the media at `arch=2&theme=6` moves. `npm run build` passes.
+
+### For the user (section 3)
+
+1. **The sample list keeps the short titles** (`Late Lights`, `Slow Burn`), as layout 2 does. The 1440 and 768 frames print `Late Lights (Original Mix)` and `Slow Burn (Edit)`; the first is 26 characters and the cap is 20.
+2. **The line under the player's title is the artist and the track's release** (`Kai Mercer · Single`). The frame's `Mix 028` matches no track in the list.
+3. **Track artwork is not shown at this layout**: the frames draw none. The pictures stay with the list for the layouts that do.
+4. **The play disc and the rows work from the keyboard** on the published page, each with a yellow ring. Layout 2's media is mouse-only.
+5. **Clicking the bars does nothing**: they show progress and do not seek.
+6. **Before anything plays**, the clock's end is the time typed beside the track, and the audio's own length replaces it. If the two differ, the marks and the clock change when the track starts.
+7. **Alone at 1440, and with a longer list at 768 and 390, the wave is mirrored** past the point where the frame's ends, so its bands meet in points there. No frame draws a page that tall.
+8. **In the row at 1440 the ground is still plain lilac** until section 4 draws the wave.
+9. **A track line longer than 38 characters is cut from its end, and the time goes first.** The panel stops typing there; only a list saved from elsewhere can reach it.
+10. **The shared player has a small fault this section works around**: pick a track with no sound file while another plays, and `Media`'s `goTo` reloads the element before its pause event fires, so `playing` stays true and a pause icon shows on the silent track. The other layouts read the same flag. The fix is one line (`setPlaying(false)` in `goTo`'s no-address branch), left for you to call because it touches every template.
+11. **A long Japanese or Chinese title takes three lines at 390**, not two: the cap counts characters, and theirs are twice as wide.
+12. **The Tracks hint in the panel still speaks of artwork and a sleeve**, which this layout does not draw.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight and section 2's eight are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
+*Session 0's three, section 1's eight, section 2's ten and section 3's twelve are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
 page knows the date (8).
 
-## The prompt for section 3
+## The prompt for section 4
 
 ```
-Paperback layout 3, section 3: the media.
+Paperback layout 3, section 4: the calendar and the composed row.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and section 1 are committed; section 2, the bio, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 and 2 are committed; section 3, the media, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it, Settled in section 2 above all: the column's three rules), plans/paperback/layout-2.md (section 3 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/media.md.
+Read CLAUDE.md, the plan (all of it, Settled in sections 2 and 3 above all: the column's three rules, the wave's tops and its tail), plans/paperback/layout-2.md (section 8 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/calendar.md (layout 3: JP-043, JP-063, JP-064, JP-072).
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: the media's nodes are in the desktop row 208:20606, under the bio's Genres card 208:20680 (its head starts at page y 1991.1); the tablet's from page y 2243.3 in 208:5348 and the mobile's from page y 1620.2 in 208:7305.
+Figma file ORILFywSzuadscu6RzskCW, read-only: the calendar is 208:20864 at 1440 (431.3 x 777.2, the right cell of the row 208:20606), 208:5783 at 768 (860.4) and 208:7381 at 390 (572.4).
 
-1. Read the media's nodes at three widths.
-2. Ask me the section's open choices with measured numbers, and wait: what a long track title, a long list and an emptied list do, what the counter counts, and how the media looks when it stands alone at 1440.
-3. Draw PaperbackMedia3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam. In the composed row the stage is the 886.7 column (s.inColumn), its insets are s.columnTop and s.columnFoot, and it paints no ground; anywhere else it draws PaperbackPageWave with its own top (1955.1 at 1440, 2243.3 at 768; at 390 the bio above is 33 px taller than its frame, and alone at 1440 the bio is 1151 tall and not 1055.1, so say which top joins). 3 px borders use PAPER3_KEY.
-4. Fields, COPY3, caps, ledgers and the probes at layout 3; the published tab at 1920, 1440, 768 and 390, with the player worked by a real click; the two-server digest: only the media at arch=2, theme 6 may move.
-5. Write Settled in section 3 and For the user in the plan, and the media's notes.
+1. Read the calendar's nodes at three widths, and the row's own ground and wave at 1440.
+2. Ask me the section's open choices with measured numbers, and wait: what a month of six weeks does, what a day shows when it is booked, past or picked, what the foot says before and after a pick, and how the calendar looks when it stands alone at 1440.
+3. Draw PaperbackCalendar3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'calendar' to PAPER3_STAGES. All date maths stays in data.js and sectionVm, through Date.UTC. The right cell is 431.3 wide, not PAPER3_COLUMN, so its stage needs a width of its own. At 768 and 390 it draws its own wave.
+4. Draw the wave behind the composed row in arrangeRows: export PaperbackPageWave, top 900 (the header's height), and give it the tail when the row runs past 3089. Check the join at the header's foot by pixel, at 1440 and 1920, and that the sticky cell still sticks on the canvas, in Preview and on the published tab, under the pinned bar.
+5. Fields, COPY3, caps, ledgers and the probes at layout 3; the published tab at 1920, 1440, 768 and 390, with the month arrows, a day and the foot worked by a real click and by keyboard; the row with the media deleted, the bio deleted, an eight-track list and an empty one; the two-server digest: only the calendar at arch=2, theme 6 and the composed row's ground may move.
+6. Write Settled in section 4 and For the user in the plan, and the calendar's notes.
 
-Then stop and print the prompt for section 4, the calendar and the composed row. Do not refresh the root index.html.
+Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
+
+Then stop and print the prompt for section 5, the repertoire. Do not refresh the root index.html.
 ```
