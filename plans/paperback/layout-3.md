@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-The header, the bio and the media are drawn; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 4, the calendar and the composed row.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, section 4 (the calendar and the composed row) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+The header, the bio, the media and the calendar are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 5, the repertoire.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -348,30 +348,85 @@ A page whose header or bio is taller than the sample's breaks the join, as the b
 11. **A long Japanese or Chinese title takes three lines at 390**, not two: the cap counts characters, and theirs are twice as wide.
 12. **The Tracks hint in the panel still speaks of artwork and a sleeve**, which this layout does not draw.
 
+### Settled in section 4 — the calendar and the composed row (2026-12-29)
+
+**Seven user calls (2026-12-28).**
+1. **A month of six weeks** takes the card's spare room first: at 1440 the card keeps its 545.6 (the gaps close from 44 to 30), at 390 it grows 13 (410 to 423), at 768, which has no room, 80 (674 to 754).
+2. **Days**: booked is solid ink, picked is pink in an ink ring, free is the ring. A past day is the ring and its numeral at 38 %, booked or not, and takes no click (JP-064's rule).
+3. **Before a pick** the head is the month alone, with no numeral or weekday, and the pill reads `Pick a date to enquire`. The pill links to the form (pricing without one) picked or not.
+4. **Alone at 1440** it is the tablet's card, 708 x 674, in the middle of the page, with the heading at the page's left edge.
+5. **The month arrows**, which no frame draws, are two ringed discs at the end of the legend's row, at the days' own size (40 at 768 and alone).
+6. **When stuck**, `Book me` stops 24 px under the pinned bar and the empty space over it scrolls away first. At 1440 the card then ends 723 px down the window, so all of it shows on a 13-inch laptop.
+7. **Six sample bookings** (6, 7, 14, 20, 21, 27 June), at this layout alone, until the artist types a start date or blocks a day.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackCalendar3` on `s.v2` after the section's hooks and seam and before Lime's block, handed `{ month, hit, line, step, blocked, pickDay }`; its numbers in `PAPER3_CALENDAR`, whose `column` row is the right cell (431.3 wide). `'calendar'` is in `PAPER3_STAGES`.
+`sectionVm`'s `cal3` seeds the heading (`CAL3_PAPERBACK`: `Book me`), words the pill (`Enquire about June 12`) and gives each day its weekday and its full name, the name being the day's label for a screen reader. The sample bookings are `bookedOf` (`data.js`).
+
+**The right cell's 169 over its heading** (the row's 96 and the frame's own 73) is split in `COLUMN_SPLITS.Paperback`: `lead` 97 is the cell's margin, `inset` 72 the section's own, and `lift` 60 is how much higher the cell sticks on the published page. The section keeps 72 because the editor's label and toolbar stand on its top edge and would cover the heading. The canvas has no bar and does not lift.
+
+**The row's wave**: `rowLook` hands `arrangeRows` a `PaperbackPageWave` at `top={900}` with `tail`. It clips itself: `overflow` on the row would take the sticky cell from the page's scroller. The left cell is `position: relative` with it, or the wave would paint over that column. The other templates' rows are untouched.
+
+- **The join at the header's foot is unbroken** at 1440 and 1920: every edge of the wave moves 0 to 2 px between the rows of pixels either side of it, as it does above and below.
+- **The sample's own row runs past the wave's end** (3122 against 3089), so its mirror line, 3059 down, shows in the last 63 px as points in the bands. The frame hides that strip: its repertoire starts at 3033.9 and covers the row's last 88 px. **Section 5 decides that overlap.**
+
+**The narrow calendars** draw the wave in boxes of their own (`wave` in the table), under the seam's wedge. Alone at 1440 under this page's header the wave runs on from the header (`vm.waveTop` 900); under anything else it starts at its own head. Measured under the header at 1440 and 1920: the join is as unbroken as the row's.
+
+**The frame against ours.** Its 11 June is a Wednesday and it says *Tuesday*; ours is derived, and the sample day stays the 12th, which every layout shares. The 768 frame clips the card's shadow at its foot, the other two do not, so ours is drawn whole. The 390 frame draws its wedge twice; ours once. The purple blob that hangs into the 390 calendar (`208:7497`, `208:7498`) is the repertoire's.
+
+**Measured.** 860.2 tall at 768 (860.4) and 572.4 at 390 (572.4); overlaid on the frames, every shared edge is within a pixel. The row is 2,222 (2,221.9). Alone at 1440, 940 frame px.
+
+**Caps** (`limits.mjs calendar --themes=6 --designs=2`): `heading` 20, the frame's one line in the cell (it was 24, the placeholder's); `prompt` 36 (it was 24). `--check` 0 failing, `--seeds` 0 over.
+
+**Proved.**
+- `inline-probe` PASS at 1440 and 768 (the heading; the prompt was already ledgered off). `focus-probe --prime` PASS at the three widths, 3 controls each. The section draws no photograph, so `photo-probe` has nothing to click; the bio's photograph, which now stands over the row's wave, still opens (PASS at 1440). `reach` (`ONLY=calendar.`): design 2 reads the heading, the start date and the prompt, which are the panel's boxes beside *Booked dates*.
+- Published at 1920, 1440, 768 and 390 with a real mouse: a day picked, the month turned, a day picked in January (six weeks), the pick undone. By keyboard at the same four: Tab walks the open days, the arrows and the pill, each ringed (the pill in the browser's own ring); Enter picks; Space turns the month to the last and back to the first and stops at each without moving the page; the pill lands on the form.
+- The cell sticks on the canvas, in Preview and on the published tab at 1440 x 900, 1440 x 789, 1920 and 1200, and lets go at the row's end.
+- The row with the media deleted, the bio deleted, both deleted, eight tracks and none; a heading over its cap and an emptied one. No page error, no sideways scroll.
+- In the panel, blocking one day clears the six samples, and unblocking it leaves none.
+- The two-server digest against `d4871e9`: 1,470 canvas renders a side over ten templates, 147 live for Paperback and 36 in the row's left column. Only the calendar at `arch=2&theme=6` moves. Run again for the bio, the media and the calendar after the last edit, the `inset` / `lift` split: the same one mover. (Beside another probe the digest shows Figtree widths 0.1 px off; run it alone.) `npm run build` passes.
+
+Two faults found and fixed on the way: at 390 a six-week month closed the gaps until the arrows touched the pill (they rise 6 px there), and an arrow that reached the end of the 24 months dropped the keyboard's focus, so the next Space scrolled the page (it now stays a disabled stop).
+
+### For the user (section 4)
+
+1. **The six sample bookings are only ever seen in the editor**: on a published page that June has passed. The panel's own calendar does not show them either, since it starts at today, and says *0 blocked*.
+2. **A published sample page opens with a nearly empty head**: the month, no big numeral, and most of the month faded. That follows from calls 2 and 3; typing a start date in the future brings the numeral back.
+3. **`Enquire about`, `Booked`, `Selected` and `Free` are fixed words**, as on every other template.
+4. **The weekday letters start on Sunday**, as the frame's do.
+5. **The heading is cut at 20 characters**, so that it stays on one line in the 1440 column. Two lines would hold 36.
+6. **At 768 and 390 the calendar's wave does not join the section above it**: the frames give it a wave of its own.
+7. **In a six-week month at 390 the arrows stand 6 px higher** than in the others.
+8. **The last 63 px of the 1440 row show the wave's mirror line** until section 5 settles how far the repertoire covers it.
+9. **The pinned bar's *Availability* link lands with the heading 72 px under the bar**, not 24: the calendar settles to 24 as the page scrolls on.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten and section 3's twelve are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
+*Session 0's three, section 1's eight, section 2's ten, section 3's twelve and section 4's nine are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
 page knows the date (8).
 
-## The prompt for section 4
+## The prompt for section 5
 
 ```
-Paperback layout 3, section 4: the calendar and the composed row.
+Paperback layout 3, section 5: the repertoire.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 and 2 are committed; section 3, the media, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 3 are committed; section 4, the calendar and the composed row, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it, Settled in sections 2 and 3 above all: the column's three rules, the wave's tops and its tail), plans/paperback/layout-2.md (section 8 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/calendar.md (layout 3: JP-043, JP-063, JP-064, JP-072).
+Read CLAUDE.md, the plan (all of it, Settled in sections 3 and 4 above all: the wave's tail and the row's foot), plans/paperback/layout-2.md (section 5 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/repertoire.md (everything on layout 3: the set cards, the tag as a set's key, View full set).
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: the calendar is 208:20864 at 1440 (431.3 x 777.2, the right cell of the row 208:20606), 208:5783 at 768 (860.4) and 208:7381 at 390 (572.4).
+Figma file ORILFywSzuadscu6RzskCW, read-only: the repertoire is 208:19782 at 1440 (733 tall), 208:5671 at 768 (721) and 208:7309 at 390 (403.1). Its head's masks are 208:20544, 208:5352 and 208:8048; the purple blob at 390 is 208:7497 and 208:7498, inside the calendar's frame, and hangs into the calendar.
 
-1. Read the calendar's nodes at three widths, and the row's own ground and wave at 1440.
-2. Ask me the section's open choices with measured numbers, and wait: what a month of six weeks does, what a day shows when it is booked, past or picked, what the foot says before and after a pick, and how the calendar looks when it stands alone at 1440.
-3. Draw PaperbackCalendar3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'calendar' to PAPER3_STAGES. All date maths stays in data.js and sectionVm, through Date.UTC. The right cell is 431.3 wide, not PAPER3_COLUMN, so its stage needs a width of its own. At 768 and 390 it draws its own wave.
-4. Draw the wave behind the composed row in arrangeRows: export PaperbackPageWave, top 900 (the header's height), and give it the tail when the row runs past 3089. Check the join at the header's foot by pixel, at 1440 and 1920, and that the sticky cell still sticks on the canvas, in Preview and on the published tab, under the pinned bar.
-5. Fields, COPY3, caps, ledgers and the probes at layout 3; the published tab at 1920, 1440, 768 and 390, with the month arrows, a day and the foot worked by a real click and by keyboard; the row with the media deleted, the bio deleted, an eight-track list and an empty one; the two-server digest: only the calendar at arch=2, theme 6 and the composed row's ground may move.
-6. Write Settled in section 4 and For the user in the plan, and the calendar's notes.
+1. Read the repertoire's nodes at three widths, its head's slant and the blob.
+2. Ask me the section's open choices with measured numbers, and wait:
+   - the foot of the composed row: the frame's repertoire starts at 3033.9 and covers the row's last 88 px, with the wave showing through its slanted head down to 3089; ours starts at 3122, after a 96 foot, and the wave's mirror line shows at 3059. What the page does with a longer or shorter left column is part of the question;
+   - a set with more or fewer than four songs, and what View full set opens;
+   - more or fewer than three sets, and what the two arrow discs do at 768 and 390;
+   - whether the blob crosses into the section below when that is not the calendar.
+3. Draw PaperbackRepertoire3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'repertoire' to PAPER3_STAGES. Its ground is indigo (Scheme 3); its head slants the other way from the calendar's (deep on the left) with the wave inside the slant, so a plain PaperbackWedge in the neighbour's colour is not enough under the row or the media. Under any other section it is the plain wedge in vm.seamAbove.
+4. Fields: eyebrow, heading and the line at the right (1440 alone), and the View full set label; COPY3, caps, ledgers (INLINE_HEAD for the songs a card does not draw) and the probes at layout 3.
+5. The published tab at 1920, 1440, 768 and 390, with View full set and the arrow discs worked by a real click and by keyboard; the section under the composed row, under the media alone (768 and 390), under the header and moved to another place; the calendar below it with and without the blob; the two-server digest: only the repertoire at arch=2, theme 6 may move, and the row's foot and the narrow calendar's head if the answers say so.
+6. Write Settled in section 5 and For the user in the plan, and the repertoire's notes.
 
 Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
 
-Then stop and print the prompt for section 5, the repertoire. Do not refresh the root index.html.
+Then stop and print the prompt for section 6, the gallery. Do not refresh the root index.html.
 ```

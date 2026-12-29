@@ -405,7 +405,7 @@ Frames `1:3131` · `1:11793` · `1:12975` (835 / 676 / 910 tall). **A block of i
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16), and layout 3's by* Paperback · layout 3 *(2026-12-29); layout 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs calendar --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `heading` [20,24,15] → [14,24,15]; `time` [–,–,33] → [–,–,26]; `prompt` [32,24,50] → [22,24,44]; `slots.kind` [36,–,–] → [31,–,–]; `slots.price` [40,–,–] → [37,–,–]; `types` [–,–,13] → [–,–,11]; `slotCta` [26,–,–] → [25,–,–]; `location` [–,–,67] → [–,–,29].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `prompt` L2 (22, 19). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
@@ -472,6 +472,21 @@ wedge**: the calendar meets pricing straight, so `vm.seamAbove` is not read (its
 - **The placeholder layout 2 elsewhere is not this layout's** (closed: all four have their own trees, Backline's since 2026-12-22 and Lattice's since 2026-12-24): Lattice's, Headliner's, Backline's and Midcentury's (Lime's *Date table* in
   their tokens; Midcentury's and Headliner's layout 2 have their own trees since, 2026-12-17 and 12-20) fail `inline-probe --cat calendar` (`calendar.prompt`, drawn and in no ledger) and `limits.mjs --check --keys=slots.price`
   (their fallback caps, at 390), identically before this section.
+
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 4, 2026-12-29)
+
+Frames `208:20864` · `208:5783` · `208:7381`. **`PaperbackCalendar3`** (`EncoreSection.jsx`, with `PAPER3_CALENDAR`), dispatched in `Calendar`'s `if (s.v2)` after `step` and before Lime's block, handed
+`{ month, hit, line, step, blocked, pickDay }`: the month and the pick are the seam's, so JP-063's and JP-064's rules hold and only the picture is Paperback's. The only template that offers this layout (`CAL_LAYOUT_3`).
+
+- **Three stages**: the composed row's right cell (`s.inColumn`, 431.3 wide), the page at 768 and 390, and alone at 1440 the tablet's card centred, the heading at the page's left edge (user call).
+- **The card's height is a minimum** and its four parts are spread down it, never closer than `gap`, so a six-week month takes the spare room before the card grows (user call): 0 at 1440, 13 at 390, 80 at 768.
+- **Days**: a ring; booked ink; picked pink in the ring; past the ring at 38 %, booked or not. Rings and keylines are inset shadows, since a border floors to whole pixels. `cells[].day` and `.name` (this design alone) are the head's weekday and the label a screen reader says.
+- **The month arrows** stand at the legend's end and overhang its row, so they move nothing (user call). The end's one is dimmed and **stays a disabled tab stop**: without that it drops the focus of the visitor who paged to it. In a six-week month at 390 the pair rises 6 px, or it touches the pill.
+- **The pill** is `cells[].short` (`Enquire about June 12`) or the prompt, and links to `calBookTo` picked or not (user call).
+- **Sample bookings** (`bookedOf`, `data.js`): the frame's six June days, while `booked` is not an array and `open` is absent. `EditPanel`'s `bookedVal` stays empty **on purpose**, the one seed the panel does not mirror: its calendar starts at today and could not show them, and the first day the artist blocks must replace the sample, not join it.
+- **When stuck** (user call): the 169 over the heading is `lead` (the cell's margin, scrolled away first) and `inset` (the section's own, which keeps the editor's label and toolbar off the heading); the published cell sticks `lift` higher, so the heading stops 24 under the pinned bar. All three are in `COLUMN_SPLITS.Paperback`; `rowLook` and `arrangeRows` read them.
+- **The wave**: the row draws it at 1440; at 768 and 390 the section draws the frames' own box; alone at 1440 it runs on from this page's header (`vm.waveTop`).
+- **Caps**: `heading` 20 (one line in the cell; two lines hold 36), `prompt` 36.
 
 ## Headliner · layout 1 (plans/headliner/layout-1.md, section 8, 2026-11-24)
 

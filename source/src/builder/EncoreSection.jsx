@@ -3378,7 +3378,7 @@ const PAPER3_WAVE_FOOT = 30
 // `tail` is the media's (section 3): the wave ends 3089 / 3686 / 2744 down the page, on flat feet the frames hide under the next section, and a page taller
 // than theirs shows them; so both the field and its mirror are cut 30 above those feet (`PAPER3_WAVE_FOOT`) and meet there,
 // each a pixel past the line, or a hairline shows between them.
-function PaperbackPageWave({ s, top = 0, up = false, fold = false, tail = false }) {
+export function PaperbackPageWave({ s, top = 0, up = false, fold = false, tail = false }) {
   const dev = paper2Dev(s)
   const [x, y, w, h] = PAPER3_WAVES[dev]
   const u = (v) => `${((v / PAPER3_HEADER[dev].fw) * 100).toFixed(4)}cqw`
@@ -33926,6 +33926,165 @@ function PaperbackCalendar2({ s, g }) {
   )
 }
 
+// Paperback's layout-3 calendar (208:20864 · 208:5783 · 208:7381; plans/paperback/layout-3.md, section 4): `Book me` in pale yellow over one
+// white card, a keyline on a hard pink shadow. In it the picked day set large beside its month and weekday, a yellow sparkle, the month's grid of
+// ringed days, a legend and one pink pill. At 1440 it is the right cell of the composed row (`s.inColumn`), on the row's ground and wave; at 768
+// and 390 it is a lilac band with a wave of its own under the seam's wedge. Every number is the frame's own, in cqw of the stage (`u`): the
+// cell's 431.3 in the row, the page elsewhere. No frame draws it alone at 1440: there it is the tablet's card in the middle of the page (user call).
+//
+// The card's height is the frame's and a minimum: its four parts are spread down it, never closer than `gap`, so a month of six weeks first takes
+// up the spare room (1440: the same height; 390: 16 more; 768, which has none: a row more; user call). A day is a ring; a booked one is ink, the
+// picked one pink, and a past one the ring at 38 %, booked or not (JP-064). The two month discs, which no frame draws, stand at the legend's end
+// (user call) and overhang its row, so nothing in the frame moves for them; the end's one dims live (JP-152).
+//
+// `head` is the numeral's size and line, the month's and the weekday's; `cell` a day's share of its column; `wave` the narrow frames' own box.
+const PAPER3_CALENDAR = {
+  column: {
+    fw: 431.3, x: 40, h2: 40, h2Gap: 33.81, card: { w: 382.13, h: 545.57, k: 3.5, r: 32, pad: 20.72, gap: 11.51, drop: 9.21 },
+    head: { h: 71.36, num: [87, 0.824], gap: 11.51, month: [16, 1.209], mGap: 6.91, day: [14, 1.184], spark: 41.44 },
+    letter: [14, 16.11], cellGap: 2.3, day: 17, ring: 2.25, key: { dot: 13.81, k: 1.4, gap: 6.91, between: 16.11, size: 14 },
+    pill: { h: 52.95, pad: 20, size: 17, gap: 11.51 }, drop: 4.6, nav: 39.13, navGap: 8,
+  },
+  tablet: {
+    fw: 768, x: 26, top: 56, foot: 56, h2: 44, h2Gap: 32, card: { w: 708, h: 674.41, k: 3, r: 28, pad: 18, gap: 28, drop: 8 },
+    head: { h: 62, num: [76, 0.82], gap: 10, month: [14, 1.209], mGap: 6, day: [12, 1.184], spark: 36 },
+    letter: [12, 14], cellGap: 2, day: 15, ring: 2, key: { dot: 12, k: 1.2, gap: 6, between: 14, size: 12 },
+    pill: { h: 46, pad: 20, size: 15, gap: 10 }, drop: 4, nav: 40, navGap: 8, wave: [-320, 1.25, 1503.75, 2255.75],
+  },
+  mobile: {
+    fw: 390, x: 25, top: 44, foot: 56, h2: 32, h2Gap: 32, card: { w: 332, h: 410, k: 3, r: 28, pad: 18, gap: 10, drop: 8 },
+    head: { h: 62, num: [76, 0.82], gap: 10, month: [14, 1.209], mGap: 6, day: [12, 1.184], spark: 36 },
+    letter: [12, 14], cellGap: 2, day: 15, ring: 2, key: { dot: 12, k: 1.2, gap: 6, between: 14, size: 12 },
+    pill: { h: 46, pad: 20, size: 15, gap: 10 }, drop: 4, nav: 34.13, navGap: 8, wave: [-224, 0.88, 1053.12, 1579.12],
+  },
+}
+function PaperbackCalendar3({ s, g }) {
+  const { month, hit, line, step, blocked, pickDay } = g
+  const dev = paper2Dev(s)
+  const alone = dev === 'desktop' && !s.inColumn
+  const P = s.inColumn ? PAPER3_CALENDAR.column
+    : alone ? { ...PAPER3_CALENDAR.tablet, fw: 1440, x: 49, top: 96, foot: 96 } : PAPER3_CALENDAR[dev]
+  const C = P.card
+  const H = P.head
+  const K = P.key
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const pink = O[5].bg
+  const yellow = O[1].bg
+  // Bricolage's optical size at the frame's own px, whichever box the stage is (`paperOpsz` reads a share of the 1440 page)
+  const disp = (size, lh) => ({
+    fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, `${(size / 14.4).toFixed(4)}cqw`),
+  })
+  const label = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh, ...extra })
+  // An ink ring is an inset shadow: a border floors to whole pixels
+  const ringed = (k) => `inset 0 0 0 ${u(k)} ${ink}`
+  // The heading's measure: the page's inside its two sides, or the card's
+  const room = alone ? P.fw - 2 * P.x : C.w
+
+  const head = (
+    <div style={row(u(H.gap), { alignItems: 'flex-start', minHeight: u(H.h) })}>
+      {hit && <span style={{ flex: 'none', ...disp(...H.num), color: s.inColumn ? pink : ink }}>{hit.d}</span>}
+      <div style={{ ...col(u(H.mGap)), flex: '1 1 0', minWidth: 0 }}>
+        <span style={label(...H.month)}>{month.label}</span>
+        {hit && <span style={label(...H.day, { opacity: 0.75 })}>{hit.day}</span>}
+      </div>
+      <PaperbackSparkle size={16} fill={O[9].box2} ink={ink} style={{ flex: 'none', alignSelf: 'flex-end', width: u(H.spark), height: u(H.spark) }} />
+    </div>
+  )
+
+  const dayCell = (c, i) => {
+    if (!c.d) return <span key={i} />
+    const on = c === hit
+    const took = c.booked && !c.dead
+    const press = pressable(c.name, s.live && !blocked(c) ? () => pickDay(c.iso) : undefined, { 'aria-pressed': on })
+    return (
+      <span key={i} {...press} style={{
+        ...row('0px', { justifyContent: 'center' }), width: '86%', aspectRatio: '1', justifySelf: 'center', borderRadius: '50%',
+        background: on ? pink : took ? ink : PAPER_WHITE, color: on || took ? PAPER_WHITE : ink, boxShadow: took ? undefined : ringed(P.ring),
+        opacity: c.dead ? 0.38 : undefined, ...label(P.day, 1), fontWeight: 600, ...(press ? { cursor: 'pointer', '--hvRing': ink } : null),
+      }}>{c.d}</span>
+    )
+  }
+  const grid = (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: u(P.cellGap) }}>
+      {s.calDays.map((d) => (
+        <span key={d} style={label(P.letter[0], 1, { ...row('0px', { justifyContent: 'center' }), height: u(P.letter[1]), opacity: 0.7 })}>{d[0]}</span>
+      ))}
+      {month.cells.map(dayCell)}
+    </div>
+  )
+
+  const key = (word, dot) => (
+    <span key={word} style={row(u(K.gap), { ...label(K.size, 1), whiteSpace: 'nowrap' })}>
+      <span aria-hidden style={{ flex: 'none', width: u(K.dot), height: u(K.dot), borderRadius: '50%', ...dot }} />{word}
+    </span>
+  )
+  const disc = (dir) => {
+    const act = step(dir)
+    // The end's disc stays a stop, disabled: it would drop the focus of the visitor who has just paged to it, and the next Space would scroll the page
+    const press = pressable(dir < 0 ? 'Previous month' : 'Next month', s.live ? act ?? (() => {}) : undefined, { 'aria-disabled': act ? undefined : true })
+    return (
+      <span {...press} style={{
+        ...row('0px', { justifyContent: 'center' }), flex: 'none', width: u(P.nav), height: u(P.nav), borderRadius: '50%', background: PAPER_WHITE,
+        boxShadow: ringed(P.ring), fontSize: u(P.day), transform: dir < 0 ? 'scaleX(-1)' : undefined, opacity: s.live && !act ? 0.38 : undefined,
+        ...(press ? { cursor: act ? 'pointer' : 'default', '--hvRing': ink } : null),
+      }}><PaperbackRightArrow color={ink} /></span>
+    )
+  }
+  const legend = (
+    <div style={row(u(K.gap), { justifyContent: 'space-between', height: u(K.dot) })}>
+      <div style={row(u(K.between))}>
+        {key('Booked', { background: ink })}
+        {key('Selected', { background: pink })}
+        {key('Free', { background: PAPER_WHITE, boxShadow: ringed(K.k) })}
+      </div>
+      {/* in a six-week month the 390 gaps close to 10, less than the discs hang under the legend: they rise into the last week's row, whose right end is always empty */}
+      <div style={row(u(P.navGap), month.cells.length > 35 && dev === 'mobile' ? { position: 'relative', top: u(-6) } : null)}>{disc(-1)}{disc(1)}</div>
+    </div>
+  )
+
+  return (
+    <>
+      {/* alone at 1440 under this page's header the section draws the page's wave on from the header's foot; anywhere else, the wave's own head */}
+      {alone && <PaperbackPageWave s={s} top={s.waveTop} />}
+      {!!P.wave && !alone && (
+        <div aria-hidden style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', top: 0, bottom: 0, left: s.surplus, right: s.surplus, containerType: 'inline-size' }}>
+            <PaperbackTurnedWave fill={O[3].bg} style={{ position: 'absolute', left: u(P.wave[0]), top: u(P.wave[1]), width: u(P.wave[2]), height: u(P.wave[3]), opacity: 0.41 }} />
+          </div>
+        </div>
+      )}
+      <div style={{ position: 'relative', containerType: 'inline-size', color: ink }}>
+        {!!s.seamAbove && (
+          <PaperbackWedge fill={s.seamAbove} deep="right" style={{
+            position: 'absolute', left: `calc(-1 * ${s.surplus})`, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
+          }} />
+        )}
+        <div style={{ position: 'relative', padding: `${u(s.inColumn ? s.columnTop : P.top)} 0 ${u(s.inColumn ? s.columnFoot : P.foot)} ${u(P.x)}` }}>
+          {!!s.title && (
+            <h2 style={{
+              margin: `0 0 ${u(P.h2Gap)}`, width: u(room), ...disp(P.h2, 0.95), color: yellow, overflowWrap: 'anywhere',
+              fontSize: s.titleWordEms ? `min(${u(P.h2)}, calc(${u(room)} / ${s.titleWordEms}))` : u(P.h2),
+            }}>{s.title}</h2>
+          )}
+          <div style={{
+            ...col(u(C.gap), { alignItems: 'stretch', justifyContent: 'space-between' }), boxSizing: 'border-box', width: u(C.w), minHeight: u(C.h),
+            marginLeft: alone ? u((P.fw - C.w) / 2 - P.x) : undefined, padding: u(C.k + C.pad), borderRadius: u(C.r), background: PAPER_WHITE,
+            boxShadow: `${ringed(C.k)}, ${paperOffset(u(C.drop), u(C.drop), pink)}`,
+          }}>
+            {head}
+            {grid}
+            {legend}
+            {/* a link to the form, or pricing without one, picked or not (user call) */}
+            <PaperbackPill2 s={s} label={line} to={s.calBookTo} u={u} P={P.pill} bg={pink} fg={PAPER_WHITE} offset={P.drop} />
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
 // Midcentury's layout-2 calendar (plans/midcentury/layout-2.md, section 8; 208:23433 · 208:3963 · 208:6950): a brown band (Scheme 6),
 // straight against pricing above and the map below. A head row (`Book Kai®` in League Spartan, the tabs in Space Mono, the first behind
 // a drawn dot), a cream rule at 50 %, the heading in the frame's box beside the two column labels on its foot (not at 390), and the
@@ -35995,6 +36154,11 @@ function Calendar({ s }) {
         ? () => setMi((v) => clampMo(v + dir))
         : undefined
     )
+
+    // Paperback — its own tree on the same seam (plans/paperback/layout-3.md, section 4).
+    if (s.paperback) {
+      return <PaperbackCalendar3 s={s} g={{ month, hit, line, step, blocked, pickDay: (iso) => setSel((v) => (v === iso ? '' : iso)) }} />
+    }
 
     // Lime — the frames 964:68677 / 984:10763 / 984:10794, as a block after
     // the seam: `month`, `at`, `hit`, `line` and `step` are shared whole, so

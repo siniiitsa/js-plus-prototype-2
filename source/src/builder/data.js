@@ -4339,10 +4339,13 @@ const BIO3_PAPERBACK = {
 const MEDIA3_PAPERBACK = {
   eyebrow: 'top tracks', heading: 'Five worth your ear', listLabel: 'popular', listHeading: 'Top tracks', countLabel: 'featured', totalLabel: 'max',
 }
+// The calendar's (section 4; 208:20864 · 208:5783 · 208:7381): the heading alone, in the frame's case.
+const CAL3_PAPERBACK = { heading: 'Book me' }
 const COPY3 = {
   header: { Paperback: HERO3_PAPERBACK },
   bio: { Paperback: BIO3_PAPERBACK },
   media: { Paperback: MEDIA3_PAPERBACK },
+  calendar: { Paperback: CAL3_PAPERBACK },
 }
 export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
@@ -5094,6 +5097,12 @@ export const CAL_DAYS   = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 // gallery's three social addresses rather than GIGS and TIERS — absent and
 // emptied both mean none, because there is nothing here to seed.
 export const CAL_BOOKED = []
+// Paperback's layout 3 seeds the six its frame blocks (208:20864; user call, 2026-12-28), while the artist has neither typed a start date nor
+// blocked a day: the sample June's, so on the published page, where that June has passed, they shut nothing. BookedField does not show them (its
+// window starts at today), so its own value stays `CAL_BOOKED` and the first day the artist blocks replaces the sample whole.
+const CAL_BOOKED_PAPERBACK3 = [6, 7, 14, 20, 21, 27].map((d) => `2025-06-${String(d).padStart(2, '0')}`)
+export const bookedOf = (themeName, design, c) => (Array.isArray(c.booked) ? c.booked
+  : themeName === 'Paperback' && design === 2 && c.open === undefined ? CAL_BOOKED_PAPERBACK3 : CAL_BOOKED)
 // How far ahead the calendar reaches, in months from the opening month — the
 // `open` field's, or on the published page and in the editor's BookedField
 // today's when that is later (calStart). The
@@ -5451,7 +5460,10 @@ export const pageOrder = (i) => PAGE_ORDERS[i] ?? PAGE_ORDERS[0]
 export const COLUMN_SPLIT = { left: 858, right: 405, gap: 55 }
 // Paperback's row (208:20606, plans/paperback/layout-3.md, call 2) in px of its 1440 frame: the two columns, 24 apart, on a 48.96 side of its
 // own (`padX` is 56 × 0.82), where the other templates' row stands inside the page gutter. The row is the one place `side` is read.
-const COLUMN_SPLITS = { Paperback: { left: 886.7, right: 431.3, gap: 24, side: 48.96, fw: 1440 } }
+// `lead` and `inset` are the right cell's 169 over its heading (the row's 96 and the frame's own 73): the cell's margin, which scrolls away before it
+// sticks, and the calendar's own, which holds the editor's label and toolbar clear of the heading. On the published page the cell sticks `lift`
+// higher, so the heading stops 24 under the pinned bar, whose own air is 12 (user call, 2026-12-28); the canvas, with no bar, does not lift.
+const COLUMN_SPLITS = { Paperback: { left: 886.7, right: 431.3, gap: 24, side: 48.96, fw: 1440, lead: 97, inset: 72, lift: 60 } }
 export const columnSplit = (themeName) => COLUMN_SPLITS[themeName] ?? COLUMN_SPLIT
 const COLUMN_LEFT = ['bio', 'media']
 
@@ -7127,7 +7139,8 @@ export const FIELDS = {
       // Paperback's layout 1 draws the month as its head, so it reads no heading. Headliner's layout 1 heads the maroon panel with it (`Pick a date.`). Lattice's layout 1 measured (limits.mjs calendar --themes=5 --designs=0); the others are Pop's, provisional.
       chars: { Retro: [null, 25, 36, 18], Lime: [25, 22, 32, 18], Grunge: [28, 24, 35, 23], Editorial: [14, 14, 21, 11], Pop: [13, 20, 24, 15],
         // Lattice's layout 2 measured (plans/lattice/layout-2.md, section 8; --designs=1 --extra-lines=heading): 60 at 390, on four lines, held to 55.
-        Lattice: [25, 55, 24, 15], Paperback: [13, 42, 24, 15], Headliner: [14, 50, 35, 23],
+        // Paperback's layout 3 measured (plans/paperback/layout-3.md, section 4; --designs=2): 20 in the composed row's cell, the frame's one line.
+        Lattice: [25, 55, 24, 15], Paperback: [13, 42, 20, 15], Headliner: [14, 50, 35, 23],
         // Backline's layout 1 measured (limits.mjs calendar --themes=8 --designs=0 --upright): 32 binds at 1440, where a longer head makes a third line; layouts 2-4 are Pop's, provisional.
         // Layout 2 measured (plans/backline/layout-2.md, section 8; --designs=1 --upright --extra-lines=heading): 57 at 390, on four lines, held to 55.
         Backline: [32, 55, 24, 15],
@@ -7172,7 +7185,8 @@ export const FIELDS = {
     // Midcentury's layout 2 draws none either (plans/midcentury/layout-2.md, section 8), nor do Headliner's, Backline's and Lattice's (section 8 of each plan).
     { k: 'prompt',  l: 'Calendar instruction text', d: CAL_PROMPT, in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Lattice: [0, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [33, 24, 39, 50], Lime: [44, 23, 33, 47], Grunge: [44, 24, 36, 50], Editorial: [44, 29, 24, 50], Pop: [31, 32, 24, 50],
-        Lattice: [33, 32, 24, 50], Paperback: [36, 22, 24, 44],
+        Lattice: [33, 32, 24, 50], // Paperback's layout 3 measured: 36 on the pill at 390, 37 in the composed row's cell.
+        Paperback: [36, 22, 36, 44],
         // Headliner's layout 1 measured: 29 at 390, where the foot's line is three lines and a fourth would grow it; layouts 2-4 are Grunge's, written out.
         Headliner: [29, 24, 36, 50],
         // Backline's layout 1 measured (… --extra-lines=prompt): 47 binds at 390, where the foot's line is the frame's three lines.

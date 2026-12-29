@@ -1228,11 +1228,16 @@ file, so its record is below.
 ### Paperback · layout 3 · The bio and the column (section 2, 2026-12-28)
 
 **`PaperbackBio3`** (`notes/bio.md`, *Paperback layout 3*). What the media and the calendar take from it: a `PAPER3_STAGES` section in the composed row has `vm.inColumn`, its stage is the column (886.7 frame px at the left), its insets are `vm.columnTop` (96 first, 36 after another) and `vm.columnFoot` (96 last, else 0),
-and its root paints no ground, so the row's own shows. `paperOpsz` reads a share of the 1440 page: inside a column hand it `px / 14.4` cqw. The row is plain lilac until section 4 draws the wave behind it.
+and its root paints no ground, so the row's own shows. `paperOpsz` reads a share of the 1440 page: inside a column hand it `px / 14.4` cqw. The row draws the wave behind it (section 4, below).
 
 ### Paperback · layout 3 · The media (section 3, 2026-12-28)
 
 **`PaperbackMedia3`** (`notes/media.md`, *Paperback · layout 3*). It takes the column's three rules as the bio does. `PaperbackPageWave` has a **`tail`**: the wave ends 3089 / 3686 / 2744 px down the page, and a section that runs past that draws the field mirrored about a line 30 px above its feet, each copy cut a pixel past the line so no hairline shows. `PaperbackArt` takes `ink`, which recolours a piece's ink lines.
+
+### Paperback · layout 3 · The calendar and the composed row (section 4, 2026-12-29)
+
+**`PaperbackCalendar3`** (`notes/calendar.md`, *Paperback · layout 3*). **The row's wave** is `PaperbackPageWave` (exported for it) at `top={900}` with `tail`, handed by `rowLook` to `arrangeRows` as `wave`: the row's first child, absolute, clipping itself.
+Never put `overflow` on the row, or the sticky cell loses the page's scroller; the left cell is `position: relative` only so that the wave does not paint over it. `COLUMN_SPLITS.Paperback`'s `lead`, `inset` and `lift` place the right cell. The other templates' split has none of these, and their row is unchanged.
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 

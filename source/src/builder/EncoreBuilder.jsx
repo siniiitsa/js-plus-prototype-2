@@ -33,7 +33,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
-import EncoreSection, { StuckBar } from './EncoreSection.jsx'
+import EncoreSection, { StuckBar, PaperbackPageWave } from './EncoreSection.jsx'
 import { ImageEditorHost, editImages, editorBusy } from './ImageEditor.jsx'
 import { imageProblem, readImage, vetImages } from './imageFiles.js'
 import {
@@ -56,7 +56,7 @@ import {
   PRICING_REVIEWS, PRICING_RATING, PRICING_CTA, PRICING_NOTE, PRICING_OFFER,
   FORM_PROMISES, FORM_STEPS, STEP_KEYS, formFieldsSeed, FORM_FIELD_KEYS, FORM_EMAIL_LABEL, FORM_KINDS, enquiryErrors, FORM_TYPES, FORM_MESSAGE, FORM_MSG_LABEL,
   footerLinksSeed, FOOTER_TARGETS, FOOTER_HEADS_BACKLINE, footHeadsSeed, REGION_MIDCENTURY, footerCtaSeed, FOOTER_SOCIALS, SOCIAL_KEYS, guestSeed, FOOTER_CREDIT, FOOTER_STATEMENT, FOOTER_STATEMENT_HEADLINER, FOOTER_STATEMENT_BACKLINE,
-  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, NOW_AT_PAPERBACK3, clockSecs, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
+  CAL_OPEN, CAL_TIME, CAL_DAYS, CAL_BOOKED, bookedOf, CAL_SPAN, CAL_SLOTS, slotsSeed, slotPriceParts, slotPriceCut, cal2KickerOf, SLOT_KEYS, slotDate, parseDayFirst, pageTiers, CAL_SLOT_CTA, CAL_SEND_4, CAL_CTA_LATTICE, BIO_CTA_PAPERBACK, tierShownOf, tierCols, NOW_PLAYING_PAPERBACK2, NOW_AT_PAPERBACK3, clockSecs, mediaCueOf, splitTrackSub, BIO2_CTA_TARGETS, KINDS_PAPERBACK, KIND_KEYS, FORM_EMAIL, pageEmail, MONTHS, DAY_FULL,
   TESTI_HEADING_2, TESTI2_PAPERBACK, spaceMonoEms, figtreeEms, CARD_LINE_3, NEXT_STOP_BACKLINE, RELEASE_BACKLINE, STAMP_BACKLINE, STAMP_KEYS, CAL_TICKET_BACKLINE, RING_BACKLINE, PLAYER_BACKLINE, REF_BACKLINE, MEDIA_COUNT_BACKLINE, SETLIST_BACKLINE, setlistHeadOf, TICKET_BACKLINE, TESTI_STARS, TESTI_RATING, TESTI_RATING_BACKLINE,
   fitTitleSize, BADGE_PAPERBACK, BIO3_CTA_TARGETS, bioEyebrow3Of, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
@@ -346,7 +346,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
 // row the surplus is 0, the row's own side holding it.
-const PAPER3_STAGES = new Set(['bio', 'media'])
+const PAPER3_STAGES = new Set(['bio', 'media', 'calendar'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
@@ -854,7 +854,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // insets are the frame's, 96 over its first section, 36 between two and 96 under the last: `above` is the section drawn above, so another bio or
   // media on layout 3 there is this column's too.
   vm.inColumn = !!column && d === 2 && T.name === 'Paperback' && PAPER3_STAGES.has(cat)
-  if (vm.inColumn) {
+  if (vm.inColumn && cat === 'calendar') {
+    // The right cell: the row's cell owns the rest of its 169 (`columnSplit`'s `lead`, `arrangeRows`), and the foot is the row's 96.
+    vm.columnTop = columnSplit(T.name).inset
+    vm.columnFoot = 96
+  } else if (cat === 'calendar' && d === 2 && T.name === 'Paperback') {
+    // Alone at desktop its wave runs on from this page's header where that stands above it (900 tall), else from the wave's own head.
+    vm.waveTop = above === 'header' && page === 2 ? 900 : 0
+  } else if (vm.inColumn) {
     vm.columnTop = (above === 'bio' || above === 'media') && designOf(above, aboveArch ?? -1, T.name) === 2 ? 36 : 96
     // The left column is an unbroken run of these two, and the list may hold the repertoire between its last and the calendar (`pageRows`),
     // so the last is the one no bio or media follows, not the one the calendar does. No `below` (the harness, a thumbnail) is the frame's bio.
@@ -2235,6 +2242,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // …and a layout-2 calendar's, the frames' `Find a date that works for your event`, the same way.
   const cal2 = cat === 'calendar' ? copy2('calendar', T.name, d) : undefined
   if (cal2 && c.heading === undefined) vm.title = cased(cal2.heading)
+  // …and Paperback's layout-3 calendar's, the frame's `Book me` (plans/paperback/layout-3.md, section 4), the same way.
+  const cal3 = cat === 'calendar' ? copy3('calendar', T.name, d) : undefined
+  if (cal3 && c.heading === undefined) vm.title = cased(cal3.heading)
   // …and a layout-2 form's, the frames' `Let's make your night unforgettable`, no break typed and no full stop, the same way (section 10 of each plan).
   const form2 = cat === 'form' ? copy2('form', T.name, d) : undefined
   if (form2 && c.heading === undefined) vm.title = cased(form2.heading)
@@ -2295,7 +2305,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
   // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -2586,7 +2596,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const open = parseDate(cv('open', CAL_OPEN)) ?? parseDate(CAL_OPEN)
     // Absent and emptied both mean none: there is no seeded booking to lose, so
     // this follows the gallery's social addresses rather than the songs' rule.
-    const booked = new Set(Array.isArray(c.booked) ? c.booked : CAL_BOOKED)
+    // (Paperback's layout 3 is the exception, a sample month's own: `bookedOf`.)
+    const booked = new Set(bookedOf(T.name, d, c))
     const time = cv('time', CAL_TIME)
     const now = live ? parseDate(today) : null
     // ISO dates compare as strings, so "before today" needs no Date.
@@ -2619,7 +2630,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
           line: gone ? '' : enquiryLine(y, mo, d, time),
           // Layout 3's pill, which its frame labels with the date alone
           // ("Enquiry About June 11") where the other layouts print the line.
-          short: gone ? '' : `Enquiry About ${MONTHS[mo]} ${d}`,
+          // Paperback's frame words it its own way, and names the day in full beside the month and in each day's label.
+          short: gone ? '' : `${cal3 ? 'Enquire about' : 'Enquiry About'} ${MONTHS[mo]} ${d}`,
+          ...(cal3 ? { day: DAY_FULL[weekdayOf(y, mo, d)], name: `${DAY_FULL[weekdayOf(y, mo, d)]}, ${MONTHS[mo]} ${d}` } : null),
           // Backline's layout-1 ticket prints the day in its own form, the frame's `thu 12 june 9:00pm` (the block lower-cases it), composed here like the line.
           stub: gone || !ticketDay ? '' : cased([`${CAL_DAYS[weekdayOf(y, mo, d)]} ${d} ${MONTHS[mo]}`, String(time ?? '').trim()].filter(Boolean).join(' ')),
           // …and the ticket's number, the day as month then day (`0612` for 12 June; JP-187).
@@ -7613,7 +7626,8 @@ function PublishedPage({ themeIdx, sections: all, artistName, win, frameW }) {
     // a phone narrower than the 390 frame (plans/header-fit.md)
     pageW: key !== 'desktop' && w < canvasW ? w : undefined,
   }))
-  const page = arrangeRows(rows, { ...rowLook(T, Z), stickTop: 'var(--pin-top, 0px)' }, sections.map((sec, i) => (
+  const look = rowLook(T, Z)
+  const page = arrangeRows(rows, { ...look, stickTop: look.lift ? `calc(var(--pin-top, 0px) - ${look.lift})` : 'var(--pin-top, 0px)' }, sections.map((sec, i) => (
     <EncoreSection key={sec.id} s={vms[i]} />
   )))
   // The wrapper stands at every width: it is what the pinned bar sticks within. Its key remounts the page where the zoom
@@ -7860,7 +7874,7 @@ function contentWidth(dev, column, themeName) {
 // (Paperback's) states the side and the gap as shares of the page, less the published tab's surplus, so they keep the frame's
 // proportions on a canvas narrower than 1180 as the stages beside it do, and stands on the ground its three sections share.
 function rowLook(T, Z) {
-  const { left, right, gap, side, fw } = columnSplit(T.name)
+  const { left, right, gap, side, fw, lead, lift } = columnSplit(T.name)
   const cols = `minmax(0, ${left}fr) minmax(0, ${right}fr)`
   if (!side) return { gutter: Z.padX, bg: pageGroundOf(T), cols, gap: `${Math.round(gap * 0.82)}px` }
   const pct = (v, of) => `${Math.round(v / of * 1e5) / 1e3}%`
@@ -7868,18 +7882,25 @@ function rowLook(T, Z) {
   return {
     gutter: page ? `calc(${page} + (100% - 2 * ${page}) * ${Math.round(side / fw * 1e5) / 1e5})` : pct(side, fw),
     bg: (seatScheme(T, 'calendar', 2, 2, Z.dev) ?? T).palette[0], cols, gap: pct(gap, fw - 2 * side),
+    // The right cell's air over it, a margin so that it scrolls away before the cell sticks (a share of the cell's width, as margins are), and
+    // the page's wave behind the row (section 4), which stands under the header, 900 down the page.
+    lead: pct(lead, right), lift: `${Math.round(lift * 0.82)}px`,
+    wave: <PaperbackPageWave s={{ surplus: Z.surplus, onScheme: { 3: { bg: T.schemes[3].palette[0] } } }} top={900} tail />,
   }
 }
 
-function arrangeRows(rows, { gutter, bg, cols, gap, stickTop = 0 }, els) {
+// `wave` is art behind both columns (Paperback's): it clips itself, since `overflow` on the row would take the sticky cell from the page's
+// scroller, and the left cell is positioned with it, or the art would paint over that column's flow content.
+function arrangeRows(rows, { gutter, bg, cols, gap, lead, wave, stickTop = 0 }, els) {
   return rows.map((row) => (row.left ? (
     <div key={`columns-${els[row.right].key}`} style={{
       display: 'grid', alignItems: 'start', background: bg, padding: `0 ${gutter}`,
       gridTemplateColumns: cols, columnGap: gap,
-      transition: 'background-color .45s ease',
+      transition: 'background-color .45s ease', ...(wave ? { position: 'relative' } : null),
     }}>
-      <div style={{ minWidth: 0 }}>{row.left.map((i) => els[i])}</div>
-      <div style={{ minWidth: 0, position: 'sticky', top: stickTop, alignSelf: 'start' }}>{els[row.right]}</div>
+      {wave}
+      <div style={{ minWidth: 0, ...(wave ? { position: 'relative' } : null) }}>{row.left.map((i) => els[i])}</div>
+      <div style={{ minWidth: 0, position: 'sticky', top: stickTop, alignSelf: 'start', marginTop: lead }}>{els[row.right]}</div>
     </div>
   ) : els[row.i]))
 }
