@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, section 4 (the calendar and the composed row) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-The header, the bio, the media and the calendar are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 5, the repertoire.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row) and 5 (the repertoire) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+The header, the bio, the media, the calendar and the repertoire are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 6, the gallery.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -367,7 +367,7 @@ A page whose header or bio is taller than the sample's breaks the join, as the b
 **The row's wave**: `rowLook` hands `arrangeRows` a `PaperbackPageWave` at `top={900}` with `tail`. It clips itself: `overflow` on the row would take the sticky cell from the page's scroller. The left cell is `position: relative` with it, or the wave would paint over that column. The other templates' rows are untouched.
 
 - **The join at the header's foot is unbroken** at 1440 and 1920: every edge of the wave moves 0 to 2 px between the rows of pixels either side of it, as it does above and below.
-- **The sample's own row runs past the wave's end** (3122 against 3089), so its mirror line, 3059 down, shows in the last 63 px as points in the bands. The frame hides that strip: its repertoire starts at 3033.9 and covers the row's last 88 px. **Section 5 decides that overlap.**
+- **The sample's own row runs past the wave's end** (3122 against 3089), so its mirror line, 3059 down, shows in the last 63 px as points in the bands. The frame hides that strip: its repertoire starts at 3033.9 and covers the row's last 88 px. **Section 5 settled it:** the repertoire covers the row's last 88 px and the line moved to 15 above the feet.
 
 **The narrow calendars** draw the wave in boxes of their own (`wave` in the table), under the seam's wedge. Alone at 1440 under this page's header the wave runs on from the header (`vm.waveTop` 900); under anything else it starts at its own head. Measured under the header at 1440 and 1920: the join is as unbroken as the row's.
 
@@ -396,37 +396,83 @@ Two faults found and fixed on the way: at 390 a six-week month closed the gaps u
 5. **The heading is cut at 20 characters**, so that it stays on one line in the 1440 column. Two lines would hold 36.
 6. **At 768 and 390 the calendar's wave does not join the section above it**: the frames give it a wave of its own.
 7. **In a six-week month at 390 the arrows stand 6 px higher** than in the others.
-8. **The last 63 px of the 1440 row show the wave's mirror line** until section 5 settles how far the repertoire covers it.
+8. *Settled by section 5:* the repertoire covers the end of the 1440 row, where the wave's mirror line showed.
 9. **The pinned bar's *Availability* link lands with the heading 72 px under the bar**, not 24: the calendar settles to 24 as the page scrolls on.
+
+### Settled in section 5 — the repertoire (2026-12-29)
+
+**Five user calls (2026-12-29).**
+1. **The row's foot.** The repertoire covers the row's last 88 px at any length of the left column, with the wave showing in its slant. The calendar lets go of the window 40 px earlier for it.
+2. **View full set** opens in place: a card shows its first four songs, and the link grows that card to all of them and becomes *Show less*, the focus staying on it. The other cards keep their height. A set of four songs or fewer has no link and keeps the rows' spacing.
+3. **The arrow discs step one set at a time**: 768 goes from sets 1–2 to 2–3. The disc at an end dims. 1440 has the same discs only with more than three sets, and no width has them when every set fits. One or two cards keep their width, from the left.
+4. **The purple blob** at 768 and 390 runs on through the slant of whichever section stands below, and ends at the repertoire's foot where that section starts straight. The 768 frame cuts it flat; ours does not. None at 1440.
+5. **The sample sets** are the frame's three (*Cocktail hour*, *Dinner*, *Dancefloor*) with a fifth song each, at this layout alone, so that the link has something to open.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackRepertoire3` on `s.v2 && s.paperback`, after the section's hooks and seam, handed `{ page, setPage, open, setOpen }`; its numbers in `PAPER3_REPERTOIRE`. `'repertoire'` is in `PAPER3_STAGES`.
+A card's ground, mark, shadow and turn go by the set's place in the list (cycled by three), its height and drop by its seat, so a set keeps its look as the discs step. The three line marks are `PaperbackSetMark` (`paperbackArt.jsx`).
+
+**The head rises over the section above** (`vm.seamRise`, `PAPER3_RISE`: 88.1 / 28.1 / 16.9 frame px, a negative margin on the section's root) where that is the layout-3 media, or at 1440 the bio. The root paints no ground there and the slant is a clip on the indigo, so whatever wave stands behind shows in it. Under any other section `vm.seamAbove` draws the plain `PaperbackWedge`.
+- The composed calendar's `vm.columnFoot` is **136** (it was 96): that is the 40 px.
+- **The wave's mirror line** (`PAPER3_WAVE_FOOT`) is 15 above the feet at 1440, where it was 30: the slant hides it on the sample page. At 2 a longer page showed notches where the feet round off; at 30 the sample page showed points in the slant.
+- At 768 the slant's left end falls 2.4 px below the media's foot, where the frame is cut flat, so the indigo is whole from the media's foot down.
+
+**The blob** is `PaperbackBlobFoot({ s, u })`, drawn by the section *below* on `vm.blobAbove` (narrow widths, the layout-3 repertoire directly above, and a slant to draw it in). The calendar draws it. **`sectionVm` already sets the key for the gallery, the map and the form: each has to draw `PaperbackBlobFoot` after its wedge when its session fits it.** Until then the blob ends at the repertoire's foot over those three.
+
+**The frame against ours.** Its discs are both lit; ours dims the end (call 3). The 768 frame draws *Dinner*'s mark in white and the 1440 one in ink; ours is ink at both.
+
+**Measured**, published on the sample page: 733.1 tall at 1440 (733), 749.0 at 768 (721 and the 28 it rises) and 420.4 at 390 (403.1 and 16.9). It starts at 3034.3 at 1440 (3033.9), 3595.9 at 768 (3595.8) and 2686.2 at 390 (2693.1: the 7 px are the sections above it).
+
+**Fields**: `eyebrow` at design 2, and new `setsNote` (1440 alone), `setMore` and `setLess`, seeded from `REP3_PAPERBACK` in `COPY3`. The first two are not drawn when emptied; the link's two words read their seed again. The sets' moods and lengths are `REP_SETS_PAPERBACK3`, through `repSetsOf(c, themeName, design)`.
+
+**Caps** (`limits.mjs repertoire --themes=6 --designs=2 --upright`): `eyebrow` 29, `heading` 15 (390, beside the discs; a longer word sets smaller), `setsNote` 60 (81 measured without the discs), `setMore` and `setLess` 30 (35 measured), a song's title 28 (36 beside a short time) and length 10, a set's name 18, its mood 28 and length 10. `--check` 0 failing, `--seeds` 0 over.
+`setLess` stands only in an open card, which the probe does not open: seen by eye at 30 characters at the three widths, with every other field at its cap and four sets.
+
+**Proved.**
+- `inline-probe` PASS at 1440 (34 slots) and 768 (23), no dead click; `setLess` is ledgered off, since the canvas opens no set. `focus-probe --prime` PASS at the three widths, 71 controls each. `photo-probe` PASS with nothing to click. `reach`: `setsNote`, `setMore` and `eyebrow` move design 2.
+- Published at 1440, 768 and 390, by a real mouse and by keyboard: a set opened and closed with Enter and Space, the focus kept; the discs stepped to the end, held there and back, ringed (white 2 px; the links in ink); a hidden line says which sets are shown. The same at 1920, and the discs at 1920 and 1440 with five sets. The bar's *Repertoire* link lands the heading clear of the bar.
+- The section under the row, the row with the calendar and no media, the media alone, the header, and after the gallery; four sets, one, none; every head field emptied; a row of seven tracks. No page error, no sideways scroll.
+- On the canvas at Desktop, Tablet and Mobile the outline, the label and the toolbar follow the raised section.
+- The two-server digest against `ca031a0`: all of Paperback, and the repertoire and calendar of the other nine templates. Only the repertoire at `arch=2&theme=6` moves, with the narrow calendar (the blob) and the 1440 media (the mirror line); Paperback live moves the same. With `&column=left` and `&column=right` at 1440 the calendar moves (its foot, 136) and the repertoire, which the builder never stands in a column. `npm run build` passes.
+- A visitor on the last set at 390 who widens to 768 sees sets 2 and 3, and at 1440 all three. The calendar directly under the media draws no blob, and at 1440 under the repertoire the wedge alone.
+- In the panel the *Set lists* boxes show the seeded moods, and typing one leaves the others.
+
+### For the user (section 5)
+
+1. **A long left column still shows the wave's mirror line**: with seven tracks the bands turn back in points about 200 px above the row's foot. The sample page hides it.
+2. **At 768 an opened card ends about 80 px below its neighbour**, since only that card grows.
+3. **A set with one or two songs leaves the lower half of its card empty** (call 2 keeps the spacing).
+4. **An artist's own tags lose the sample moods**: a set whose name is not one of the frame's three reads *6 songs* until its mood and length are typed.
+5. **A song's artist is not printed on this layout**, as on every template's layout 3; the Songs box keeps it.
+6. **The heading is cut at 15 characters**, for the discs beside it at 390. *Curated sets* is 12.
 
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten, section 3's twelve and section 4's nine are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
+*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine and section 5's six are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
 page knows the date (8).
 
-## The prompt for section 5
+## The prompt for section 6
 
 ```
-Paperback layout 3, section 5: the repertoire.
+Paperback layout 3, section 6: the gallery.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 3 are committed; section 4, the calendar and the composed row, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 4 are committed; section 5, the repertoire, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it, Settled in sections 3 and 4 above all: the wave's tail and the row's foot), plans/paperback/layout-2.md (section 5 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/repertoire.md (everything on layout 3: the set cards, the tag as a set's key, View full set).
+Read CLAUDE.md, the plan (all of it, Settled in section 5 above all: the blob and the raised head), plans/paperback/layout-2.md (section 6 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3), notes/gallery.md (everything on layout 3: the mosaic, the fullscreen viewer) and notes/photography.md.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: the repertoire is 208:19782 at 1440 (733 tall), 208:5671 at 768 (721) and 208:7309 at 390 (403.1). Its head's masks are 208:20544, 208:5352 and 208:8048; the purple blob at 390 is 208:7497 and 208:7498, inside the calendar's frame, and hangs into the calendar.
+Figma file ORILFywSzuadscu6RzskCW, read-only: the gallery is 208:19933 at 1440 (909.1 tall), 208:5899 at 768 (860) and 208:7499 at 390 (648.3). Its head's wedges are 208:19971, 208:5964 and 208:7529.
 
-1. Read the repertoire's nodes at three widths, its head's slant and the blob.
+1. Read the gallery's nodes at three widths, its head's slant, the mosaic and the note seal.
 2. Ask me the section's open choices with measured numbers, and wait:
-   - the foot of the composed row: the frame's repertoire starts at 3033.9 and covers the row's last 88 px, with the wave showing through its slanted head down to 3089; ours starts at 3122, after a 96 foot, and the wave's mirror line shows at 3059. What the page does with a longer or shorter left column is part of the question;
-   - a set with more or fewer than four songs, and what View full set opens;
-   - more or fewer than three sets, and what the two arrow discs do at 768 and 390;
-   - whether the blob crosses into the section below when that is not the calendar.
-3. Draw PaperbackRepertoire3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'repertoire' to PAPER3_STAGES. Its ground is indigo (Scheme 3); its head slants the other way from the calendar's (deep on the left) with the wave inside the slant, so a plain PaperbackWedge in the neighbour's colour is not enough under the row or the media. Under any other section it is the plain wedge in vm.seamAbove.
-4. Fields: eyebrow, heading and the line at the right (1440 alone), and the View full set label; COPY3, caps, ledgers (INLINE_HEAD for the songs a card does not draw) and the probes at layout 3.
-5. The published tab at 1920, 1440, 768 and 390, with View full set and the arrow discs worked by a real click and by keyboard; the section under the composed row, under the media alone (768 and 390), under the header and moved to another place; the calendar below it with and without the blob; the two-server digest: only the repertoire at arch=2, theme 6 may move, and the row's foot and the narrow calendar's head if the answers say so.
-6. Write Settled in section 5 and For the user in the plan, and the repertoire's notes.
+   - more or fewer than seven photos at 1440 and 768, and than four at 390: which tiles grow or drop, and whether the rest are reached in the viewer alone;
+   - the count: the frame says 15 photos and draws seven; ours counts the photos on the page;
+   - what a click on a tile opens, and whether the shared layout-3 viewer is dressed in Paperback's look as layout 2's is;
+   - the note seal: Visible / Hidden, or the header's three states.
+3. Draw PaperbackGallery3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'gallery' to PAPER3_STAGES. Its ground is the theme's yellow; its head is a PaperbackWedge in vm.seamAbove, deep on the right (indigo under the repertoire at 1440, lilac under the calendar at 768 and 390). After the wedge it draws PaperbackBlobFoot on vm.blobAbove, as PaperbackCalendar3 does. It meets pricing straight.
+4. Fields: kicker, heading, the word after the count and the seal's words; COPY3, caps, INLINE_OFF, PHOTO_OFF and PHOTO_HEAD, the gallery's row of SEEDS.Paperback.layouts[2] (no new photograph), and the probes at layout 3, photo-probe with --blank and --drop and photo-aspect among them.
+5. The published tab at 1920, 1440, 768 and 390, with the tiles and the viewer worked by a real click and by keyboard (Escape closes it, in Preview too); the section under the repertoire at 1440 and under the calendar at 768 and 390, directly under the repertoire at the narrow widths (the blob), under the header and moved to another place; the two-server digest: only the gallery at arch=2, theme 6 may move.
+6. Write Settled in section 6 and For the user in the plan, and the gallery's notes.
 
 Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
 
-Then stop and print the prompt for section 6, the gallery. Do not refresh the root index.html.
+Then stop and print the prompt for section 7, pricing. Do not refresh the root index.html.
 ```

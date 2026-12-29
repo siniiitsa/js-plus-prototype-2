@@ -346,7 +346,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
 // row the surplus is 0, the row's own side holding it.
-const PAPER3_STAGES = new Set(['bio', 'media', 'calendar'])
+const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire'])
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
@@ -437,6 +437,10 @@ const PAPER3_WEDGE = {
   repertoire: ['#9982DE', '#9982DE', '#9982DE'], calendar: ['#3B308F', '#3B308F', '#3B308F'], gallery: ['#3B308F', '#9982DE', '#9982DE'],
   map: ['#FAED8F', '#FAED8F', '#FAED8F'], form: ['#FFFFFF', '#FFFFFF', '#FFFFFF'],
 }
+
+// How far that repertoire rises over the media's foot, as a share of the page: the frame's 88.1 of 1440 (all of it over the composed row's 96), 28.1 of 768 and
+// 16.9 of 390, where only the slant does.
+const PAPER3_RISE = { desktop: 0.06118, tablet: 0.03659, mobile: 0.04333 }
 
 // The eleven sections Backline's layout 2 opens under a torn edge (plans/backline/layout-2.md, session 0), with the ground each frame tears: the
 // section above it in the frame's order. A caller that names the section above draws that one's instead (`vm.seamAbove`). The calendar's
@@ -775,6 +779,17 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       ? (seatScheme(theme, above, designOf(above, aboveArch, theme.name), page, Z.dev) ?? theme).palette[0]
       : PAPER3_WEDGE[cat][DEV_SEAT[Z.dev]]
     vm.seamAbove = column || g.toUpperCase() === bg.toUpperCase() ? null : g
+    // The repertoire (section 5) does not redraw the page's wave in its slant: it rises over the foot of the section that draws it (`PAPER3_RISE`), its
+    // ground cut to the slant, so the neighbour's own wave shows through. Over the media at every width, and over the bio at desktop, which can be the
+    // composed row's last; the bio's narrow foot is too short to cover. Anything else is met with the plain wedge.
+    if (cat === 'repertoire' && !column && above && designOf(above, aboveArch ?? -1, theme.name) === 2
+      && (above === 'media' || (above === 'bio' && Z.dev === 'desktop'))) {
+      vm.seamAbove = null
+      vm.seamRise = `calc((100% - 2 * ${Z.surplus ?? '0px'}) * ${-PAPER3_RISE[Z.dev]})`
+    }
+    // …and at 768 and 390 its blob runs on through the slant of the section below, whichever that is (user call, 2026-12-29), so that section draws the piece.
+    vm.blobAbove = !!vm.seamAbove && Z.dev !== 'desktop'
+      && (above && aboveArch !== undefined ? above === 'repertoire' && designOf(above, aboveArch, theme.name) === 2 : cat === 'calendar')
   }
   // Backline's layout-2 seams (plans/backline/layout-2.md, session 0), the same rule: every section but the header opens under a torn edge in
   // the ground of the section above. `seamGround` is that ground's kind (`BL_GROUND`), for the strip, fringe and grain.
@@ -855,9 +870,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // media on layout 3 there is this column's too.
   vm.inColumn = !!column && d === 2 && T.name === 'Paperback' && PAPER3_STAGES.has(cat)
   if (vm.inColumn && cat === 'calendar') {
-    // The right cell: the row's cell owns the rest of its 169 (`columnSplit`'s `lead`, `arrangeRows`), and the foot is the row's 96.
+    // The right cell: the row's cell owns the rest of its 169 (`columnSplit`'s `lead`, `arrangeRows`), and the foot is the row's 96 and 40 more
+    // (section 5), so the stuck card lets go before the repertoire's slant, which stands 88 over the row's end, reaches its shadow.
     vm.columnTop = columnSplit(T.name).inset
-    vm.columnFoot = 96
+    vm.columnFoot = 136
   } else if (cat === 'calendar' && d === 2 && T.name === 'Paperback') {
     // Alone at desktop its wave runs on from this page's header where that stands above it (900 tall), else from the wave's own head.
     vm.waveTop = above === 'header' && page === 2 ? 900 : 0
@@ -1305,7 +1321,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mediaListHeading = mediaOwn ? String(cv('listHeading', mediaOwn.listHeading)).trim() : ''
   vm.mediaTotalWord = mediaOwn ? String(cv('totalLabel', mediaOwn.totalLabel)).trim() : ''
   vm.mediaRing = cat === 'media' ? String(cv('ringText', MEDIA_RING_PAPERBACK)).trim() : ''
-  vm.repEyebrow = cat === 'repertoire' ? String(cv('eyebrow', REP_EYEBROW_PAPERBACK)).trim() : ''
+  // Paperback's layout 3 (plans/paperback/layout-3.md, section 5) reads the same script and three words of its own, seeded from `COPY3`.
+  const rep3 = cat === 'repertoire' ? copy3('repertoire', T.name, d) : undefined
+  vm.repEyebrow = cat === 'repertoire' ? String(cv('eyebrow', rep3 ? rep3.eyebrow : REP_EYEBROW_PAPERBACK)).trim() : ''
+  if (rep3) {
+    vm.setsNote = String(cv('setsNote', rep3.setsNote)).trim()
+    vm.setMore = String(cv('setMore', rep3.setMore)).trim() || rep3.setMore
+    vm.setLess = String(cv('setLess', rep3.setLess)).trim() || rep3.setLess
+  }
   vm.repRing = cat === 'repertoire' ? String(cv('ringText', REP_RING_PAPERBACK)).trim() : ''
   // Paperback's layout-1 map scripts (JP-233 `Shows / coverage`, JP-221 `home turf`) and pricing's (JP-233 `Pricing`) and its badge's ring (JP-224;
   // session 5): the same shape, uncased and '' (not drawn) when emptied. The sold-out pill's word is `vm.mapWords.soldLabel`, Backline's key.
@@ -2305,7 +2328,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
   // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -2429,7 +2452,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     return pool[((pool.length - 1 - i) % pool.length + pool.length) % pool.length]
   }
   // The set details SetsField keeps, keyed by the case-folded tag (JP-066).
-  const setDetails = repSetsOf(c)
+  const setDetails = repSetsOf(c, T.name, d)
   const repSet = (tag, songs, i) => {
     // `tierHues` is the pricing deck's, and it is exactly this card's pairing:
     // `cardFg` is the cream the frame sets on all three, and `acc` is the
@@ -6626,7 +6649,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
   // Layout 3's set details (JP-066), through sectionVm's own resolver. The one
   // repeater that is an object, so `repeaterRows` keeps its own list of drawn sets
   // for the canvas and the panel keeps the object SetsField writes.
-  const setsVal = () => repSetsOf(sec.c)
+  const setsVal = () => repSetsOf(sec.c, themeName, design)
   // And the same again for the media player's tracks, whose seed is TRACKS
   // dressed in the Retro artwork and the demo audio. The first keystroke
   // materialises this whole array into `c.tracks`, photographs and sound files
@@ -8170,7 +8193,7 @@ function repeaterRows(sec, k, themeName) {
   // the sets the resolved songs make, in page order, each with the mood and length
   // `repSetsOf` holds for it (SetsField's own reading).
   if (k === 'sets') {
-    const map = repSetsOf(sec.c)
+    const map = repSetsOf(sec.c, themeName, inlineDesign(sec, themeName))
     return repChips(repeaterRows(sec, 'songs', themeName).filter((t) => !blankRow(t, SONG_KEYS))).slice(1).map((ch) => {
       const key = ch.tag.toLowerCase()
       const d = Object.hasOwn(map, key) ? map[key] || {} : {}
@@ -8587,7 +8610,7 @@ function slotWrite(sec, ed, text, themeName, artistName) {
   if (ed.row != null && ed.k === 'sets') {
     // The whole resolved object goes back, as SetsField writes it, so the first
     // edit keeps the other seeded lines.
-    const map = repSetsOf(sec.c)
+    const map = repSetsOf(sec.c, themeName, inlineDesign(sec, themeName))
     const key = repeaterRows(sec, 'sets', themeName)[ed.row]?.key
     return [ed.k, { ...map, [key]: { ...(Object.hasOwn(map, key) ? map[key] || {} : {}), [ed.col]: text } }]
   }

@@ -177,7 +177,7 @@ artist 22 (the chip ellipsises past it; 1440 holds 48), tags per song 4 at 18 ch
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16); layout 3's by* Paperback · layout 3 *(2026-12-29); layout 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs repertoire --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `songs.length` [–,14,–] → [–,10,–]; `heading` [25,17,10] → [22,17,10].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `songs.title` L3 and L4 (17 against 9 / 11). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
@@ -500,3 +500,15 @@ The letter jump scrolls the song's heading to the scroll port's `scroll-padding-
 not under the bar. Measured (production build, headless shell): the rail stands 12px under the bar (95.75 against 95.77) and the
 heading lands at the bar's foot (|d| ≤ 0.4) at Lime and Editorial 1440 and Lime in Preview. A page with no header has no `--pin-top`
 and the rail sticks at 0. Cause for a custom property rather than a vm key: `notes/nav.md`, *Offsets*.
+
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 5, 2026-12-29)
+
+Frames `208:19782` · `208:5671` · `208:7309`. An own tree, `PaperbackRepertoire3` (`EncoreSection.jsx`), numbers in `PAPER3_REPERTOIRE`: up to three turned set cards at 1440, two at 768, one at 390, on indigo.
+
+- **Four songs and a link.** Unlike the other templates' layout 3, *View full set* is a **toggle**: it opens that card in place and reads *Show less* (`setMore`, `setLess`; each reads its seed again when emptied). A set of four songs or fewer has no link. The link carries `aria-expanded` and keeps the focus.
+- **The discs step one set**, not a page, and are drawn only where sets are out of view, so at 1440 only past three. An end disc stays a dimmed tab stop (`aria-disabled`), or the keyboard would lose its place. A hidden `role="status"` line names the sets shown.
+- **A card's colour, mark, shadow and turn belong to the set** (its place in the list, cycled by three); its height and drop belong to the seat.
+- **The seeds are this layout's own**: `SONGS_PAPERBACK3` (five songs a set) through `songSeed`, and `REP_SETS_PAPERBACK3` through `repSetsOf(c, themeName, design)`. A new caller of `repSetsOf` passes all three, or it reads the shared moods.
+- **The head rises over the section above** (`vm.seamRise`, a negative margin on the root, which then paints no ground) under the layout-3 media, or the bio at 1440, so the wave shows in the slant. Under anything else it is `PaperbackWedge` in `vm.seamAbove`. Never give the root a ground back there: it would cover the wave.
+- **The purple blob is half the next section's**: `PaperbackBlobFoot`, drawn below on `vm.blobAbove` at 768 and 390.
+- **Caps** are in the plan. `setLess` is in `INLINE_OFF` (the canvas opens no set), and `INLINE_HEAD`'s shared layout-3 row covers the songs a card does not draw.

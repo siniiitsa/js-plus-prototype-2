@@ -30,7 +30,7 @@
 
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
-import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset, PAPER3_WAVES, PaperbackTurnedWave, PaperbackNote3 } from './paperbackArt.jsx'
+import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset, PAPER3_WAVES, PaperbackTurnedWave, PaperbackNote3, PaperbackSetMark } from './paperbackArt.jsx'
 import { LatticeDotGrid, LatticeGlyph, LatticeStar, LatticeStars } from './latticeArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
@@ -3374,15 +3374,16 @@ const PAPER3_HEADER = {
 // Over the open menu the wave is mirrored (`up`). The field's shapes start 2 px down the page with rounded heads at 1440 and 768, so it is folded
 // under those heads, 14 down, and the hero draws the mirrored copy too while the menu is open (`fold`): the shapes run through the seam unbroken.
 const PAPER3_WAVE_FOLD = { desktop: 14, tablet: 14, mobile: 0 }
-const PAPER3_WAVE_FOOT = 30
+const PAPER3_WAVE_FOOT = { desktop: 15, tablet: 30, mobile: 30 }
 // `tail` is the media's (section 3): the wave ends 3089 / 3686 / 2744 down the page, on flat feet the frames hide under the next section, and a page taller
-// than theirs shows them; so both the field and its mirror are cut 30 above those feet (`PAPER3_WAVE_FOOT`) and meet there,
+// than theirs shows them; so both the field and its mirror are cut above those feet (`PAPER3_WAVE_FOOT`: 30, and 15 at 1440, where the
+// repertoire's slant then hides the line on the sample page) and meet there,
 // each a pixel past the line, or a hairline shows between them.
 export function PaperbackPageWave({ s, top = 0, up = false, fold = false, tail = false }) {
   const dev = paper2Dev(s)
   const [x, y, w, h] = PAPER3_WAVES[dev]
   const u = (v) => `${((v / PAPER3_HEADER[dev].fw) * 100).toFixed(4)}cqw`
-  const cut = tail ? { clipPath: `inset(0 0 ${(((PAPER3_WAVE_FOOT - 1) / h) * 100).toFixed(4)}% 0)` } : null
+  const cut = tail ? { clipPath: `inset(0 0 ${(((PAPER3_WAVE_FOOT[dev] - 1) / h) * 100).toFixed(4)}% 0)` } : null
   return (
     <div aria-hidden style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
       <div style={{ position: 'absolute', top: 0, bottom: 0, left: s.surplus, right: s.surplus, containerType: 'inline-size' }}>
@@ -3392,7 +3393,7 @@ export function PaperbackPageWave({ s, top = 0, up = false, fold = false, tail =
           {(up || fold) && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{
             position: 'absolute', left: u(x), width: u(w), height: u(h), transform: 'scaleY(-1)', ...(up ? { bottom: u(y - 2 * PAPER3_WAVE_FOLD[dev]) } : { top: u(2 * PAPER3_WAVE_FOLD[dev] - y - h) }),
           }} />}
-          {tail && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{ position: 'absolute', left: u(x), width: u(w), height: u(h), top: u(y + h - 2 * PAPER3_WAVE_FOOT - top), transform: 'scaleY(-1)', ...cut }} />}
+          {tail && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{ position: 'absolute', left: u(x), width: u(w), height: u(h), top: u(y + h - 2 * PAPER3_WAVE_FOOT[dev] - top), transform: 'scaleY(-1)', ...cut }} />}
         </div>
       </div>
     </div>
@@ -25272,6 +25273,211 @@ function LatticeRepertoire2({ s, g }) {
   )
 }
 
+// Paperback · layout 3 · the repertoire (plans/paperback/layout-3.md, section 5; 208:19782 · 208:5671 · 208:7309: 1440 x 733, 768 x 721, 390 x 403). An own
+// tree on `s.v2 && s.paperback`, dispatched after the section's hooks and beside the shared layout 3, whose sets (`vm.repSets`, a set a tag) and state
+// (`page`, `open`) it reads; the numbers of cards and how they step are its own. Indigo (Scheme 3): the script and its star, the heading in white, a line at
+// the right at 1440, a big yellow star, and the sets on turned cards in white, yellow and cyan: the name, the mood and length, a mark in a disc, a rule, four
+// songs with their times and the link that opens the rest in place (user call, 2026-12-29: the card grows and the link turns to `setLess`, so focus stays).
+// Three cards at 1440, two at 768, one at 390. More sets than that bring the two discs, which step one set at a time and dim at their end (user call); the 1440
+// frame draws none, so there they are the 768 ones at 1440's scale. A card's ground, mark, shadow and turn are its set's, by the set's place in the list; its
+// height and drop, which bring the three 1440 cards to one foot, are its seat's.
+//
+// Its head slants the other way from the page's other seams, deep on the left, and shows the page's wave: over the media (and the composed row) the root rises
+// (`vm.seamRise`) and the ground is cut to the slant; under anything else it is the wedge. `slant` is the cut's height and `rise` what the rise costs the top
+// inset. The blob (768 and 390) is cut at the foot, and the section below draws the rest in its wedge (`PaperbackBlobFoot`).
+// `seats` are [min height, drop, list padding, gap between rows].
+const PAPER3_REPERTOIRE = {
+  desktop: {
+    fw: 1440, per: 3, padX: 49, top: 96, foot: 96, slant: 55, rise: 0, gap: 24, colGap: 12, headGap: 24, star: 19.97, starGap: 8, script: [30, 1], h2: [52, 0.98], note: [16, 1.45],
+    big: [948, 36.64, 60], discs: { d: 44, gap: 10, arrow: 16.3, drop: 4.65 },
+    card: { w: 431, r: 28, pad: 26, gap: 12, drop: 8, name: [34, 0.98], meta: [12, 1.2], disc: 54, headH: 54, headGap: 10, rowH: 20, rowGap: 10, song: 17, time: 13, link: [15, 18] },
+    seats: [[424, 0, 19.73, 45.51], [402, 22, 16.98, 40.01], [418, 6, 18.97, 44.02]],
+  },
+  tablet: {
+    fw: 768, per: 2, padX: 26, top: 77, foot: 75.82, slant: 30.5, rise: 28.1, gap: 16, colGap: 10.3, headGap: 20.6, star: 18.02, starGap: 6.9, script: [26, 0.992], h2: [45, 0.973], note: null,
+    big: [486.02, 36.05, 51.59], discs: { d: 37.8, gap: 8.6, arrow: 14, drop: 4 }, blob: [519.84, 216.29, 309.59],
+    card: { w: 350, r: 24, pad: 22.4, gap: 10.3, drop: 6.9, name: [29, 0.987], meta: [10, 1.236], disc: 46.39, headH: 47, headGap: 8.6, rowH: 18, rowGap: 8.9, song: 15, time: 11, link: [13, 16] },
+    seats: [[467.7, 0, 28.91, 63.72]],
+  },
+  mobile: {
+    fw: 390, per: 1, padX: 24, top: 58, foot: 58.23, slant: 16.9, rise: 16.9, gap: 0, colGap: 8.4, headGap: 16.8, star: 16.02, starGap: 6, script: [21, 1], h2: [36, 0.991], note: null,
+    big: [245, 20.14, 42], discs: { d: 30.8, gap: 7, arrow: 11, drop: 4 }, blob: [169, 120.85, 252],
+    card: { w: 342, r: 20, pad: 18.2, gap: 8.4, drop: 5.6, name: [24, 0.972], meta: [10, 1.2], disc: 37.8, headH: 41, headGap: 7, rowH: 15.8, rowGap: 6.8, song: 12, time: 10, link: [12, 14] },
+    seats: [[205, 0, 0, 5.8]],
+  },
+}
+const PAPER3_TILT = [-1.5, 1, -1]
+// The rest of the repertoire's blob, in the wedge over the section below (`vm.blobAbove`), under that wedge's own left edge and slant.
+function PaperbackBlobFoot({ s, u }) {
+  const dev = paper2Dev(s)
+  const [x, below, size] = PAPER3_REPERTOIRE[dev].blob
+  return (
+    <div aria-hidden style={{
+      position: 'absolute', left: `calc(-1 * ${s.surplus})`, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), overflow: 'hidden',
+      clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 2.727%)', pointerEvents: 'none',
+    }}>
+      <PaperbackArt name="blobMagenta" style={{ position: 'absolute', left: `calc(${s.surplus} + ${u(x)})`, top: u(1 + below - size), width: u(size), height: u(size), opacity: 0.5 }} />
+    </div>
+  )
+}
+function PaperbackRepertoire3({ s, g }) {
+  const { page, setPage, open, setOpen } = g
+  const dev = paper2Dev(s)
+  const P = PAPER3_REPERTOIRE[dev]
+  const C = P.card
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const pink = O[5].bg
+  const yellow = O[1].bg
+  const disp = (size, lh) => ({
+    fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, `${(size / 14.4).toFixed(4)}cqw`),
+  })
+  const label = (size, lh, extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh, ...extra })
+  const grounds = [
+    { bg: PAPER_WHITE, shade: pink, disc: O[3].bg, mark: PAPER_WHITE },
+    { bg: yellow, shade: ink, disc: O[4].bg, mark: ink },
+    { bg: O[2].box3, shade: null, disc: pink, mark: ink },
+  ]
+
+  const sets = s.repSets
+  const last = Math.max(0, sets.length - P.per)
+  // Clamped on read: a set can go under the visitor, and the widths show different numbers of them
+  const at = Math.min(Math.max(0, page), last)
+  const shown = sets.slice(at, at + P.per)
+
+  // The ink keyline is padding (a border floors to whole pixels), as the media's discs
+  const disc = (dir, bg, fg) => {
+    const to = at + dir
+    const off = to < 0 || to > last
+    // The end's disc stays a stop, disabled, as the calendar's: it would drop the focus of the visitor who has just stepped to it
+    const press = pressable(dir < 0 ? 'Previous set' : 'Next set', s.live ? () => { if (!off) setPage(to) } : undefined, { 'aria-disabled': off || undefined })
+    return (
+      <span {...press} style={{
+        display: 'block', flex: 'none', boxSizing: 'border-box', width: u(P.discs.d), height: u(P.discs.d), padding: u(3), borderRadius: '50%', background: ink,
+        boxShadow: dir > 0 ? paperOffset(0, u(P.discs.drop), ink) : undefined, opacity: s.live && off ? 0.38 : undefined,
+        ...(press ? { cursor: off ? 'default' : 'pointer', '--hvRing': PAPER_WHITE } : null),
+      }}>
+        <span style={{ ...row('0px', { justifyContent: 'center' }), width: '100%', height: '100%', borderRadius: '50%', background: bg, fontSize: u(P.discs.arrow), transform: dir < 0 ? 'scaleX(-1)' : undefined }}>
+          <PaperbackRightArrow color={fg} />
+        </span>
+      </span>
+    )
+  }
+  const discs = last > 0 && <div style={{ ...row(u(P.discs.gap)), flex: 'none' }}>{disc(-1, yellow, ink)}{disc(1, pink, PAPER_WHITE)}</div>
+  const note = !!P.note && !!s.setsNote && (
+    <p style={{ margin: 0, ...label(...P.note), fontWeight: 600, minWidth: 0, textAlign: 'right', overflowWrap: 'anywhere' }}>{s.setsNote}</p>
+  )
+
+  // What the heading's widest word is fitted to: the head less the line at its right (at its widest) or the discs
+  const inner = P.fw - 2 * P.padX
+  const room = inner - 16 - (note ? 0.45 * inner : discs ? 2 * P.discs.d + P.discs.gap : 0)
+  const head = (!!s.repEyebrow || !!s.title || discs || note) && (
+    <div style={{ ...row(u(16), { alignItems: 'flex-end', justifyContent: 'space-between' }), marginBottom: u(P.headGap) }}>
+      <div style={{ ...col(u(P.colGap), { alignItems: 'stretch' }), flex: '1 1 0', minWidth: 0 }}>
+        {!!s.repEyebrow && (
+          <div style={row(u(P.starGap))}>
+            <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(P.star), height: u(P.star) }} />
+            <span style={{ minWidth: 0, fontFamily: s.script, fontWeight: 700, fontSize: u(P.script[0]), lineHeight: P.script[1], color: yellow, transform: 'rotate(-2deg)', overflowWrap: 'anywhere' }}>{s.repEyebrow}</span>
+          </div>
+        )}
+        {!!s.title && (
+          <h2 style={{ margin: 0, ...disp(...P.h2), overflowWrap: 'anywhere', fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(room)} / ${s.titleWordEms}))` : u(P.h2[0]) }}>{s.title}</h2>
+        )}
+      </div>
+      {(note || discs) && <div style={{ ...row(u(24), { justifyContent: 'flex-end' }), flex: '0 1 auto', maxWidth: '45%' }}>{note}{discs}</div>}
+    </div>
+  )
+
+  const card = (st, seat) => {
+    const nth = at + seat
+    const G = grounds[nth % 3]
+    const [h, drop, padY, gap] = P.seats[seat % P.seats.length]
+    const more = st.songs.length > 4
+    const opened = s.live && more && !!open[st.label]
+    const songs = opened ? st.songs : st.songs.slice(0, 4)
+    const word = opened ? s.setLess : s.setMore
+    const press = pressable(`${word}: ${st.label}`, s.live ? () => setOpen((o) => ({ ...o, [st.label]: !o[st.label] })) : undefined, { 'aria-expanded': opened })
+    return (
+      <div key={st.label} style={{
+        ...col(u(C.gap), { alignItems: 'stretch' }), boxSizing: 'border-box', flex: 'none', width: u(C.w), minHeight: u(h), marginTop: u(drop), padding: u(C.pad),
+        border: `${u(PAPER3_KEY)} solid ${ink}`, borderRadius: u(C.r), background: G.bg, color: ink, transform: `rotate(${PAPER3_TILT[nth % 3]}deg)`,
+        boxShadow: G.shade ? paperOffset(u(C.drop), u(C.drop), G.shade) : undefined,
+      }}>
+        <div style={row(u(C.headGap), { justifyContent: 'space-between', minHeight: u(C.headH) })}>
+          <div style={col(u(6), { alignItems: 'stretch', flex: '1 1 0', minWidth: 0 })}>
+            <h3 style={{ margin: 0, ...disp(...C.name), overflowWrap: 'anywhere' }}>{st.label}</h3>
+            <span style={label(...C.meta, { opacity: 0.8, overflowWrap: 'anywhere' })}>{st.meta}</span>
+          </div>
+          <span style={{ flex: 'none', width: u(C.disc), height: u(C.disc), borderRadius: '50%', background: G.disc, boxShadow: `inset 0 0 0 ${u(1)} ${ink}` }}>
+            <PaperbackSetMark n={nth} ink={G.mark} />
+          </span>
+        </div>
+        <div aria-hidden style={{ flex: 'none', height: u(2), background: ink }} />
+        <div style={col(u(gap), { alignItems: 'stretch', padding: `${u(padY)} 0` })}>
+          {songs.map((sg) => (
+            <div key={sg.n} style={row(u(C.rowGap), { alignItems: 'baseline', justifyContent: 'space-between', minHeight: u(C.rowH) })}>
+              <span style={{ ...label(C.song, 1.18), fontWeight: 600, flex: '1 1 0', minWidth: 0, overflowWrap: 'anywhere' }}>{sg.title}</span>
+              {!!sg.length && <span style={label(C.time, 1, { flex: 'none', opacity: 0.75, whiteSpace: 'nowrap' })}>{sg.length}</span>}
+            </div>
+          ))}
+        </div>
+        {more && (
+          <div style={{ marginTop: 'auto', display: 'flex' }}>
+            <span {...press} style={{
+              ...row('0.27em'), ...label(C.link[0], C.link[1] / C.link[0]), minWidth: 0, background: `linear-gradient(${ink}, ${ink}) 0 calc(100% - 1px) / 100% 1px no-repeat`, ...(press ? { cursor: 'pointer', '--hvRing': ink } : null),
+            }}>
+              <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{word}</span>
+              <span style={{ flex: 'none', fontSize: '0.88em', transform: opened ? 'rotate(-90deg)' : undefined }}><PaperbackRightArrow color={ink} weight={2.1} /></span>
+            </span>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // The ground: cut to the slant where the section has risen over its neighbour's foot. The layer is the whole page's width, so its slant is measured in the
+  // page's column, as every height here is.
+  const cut = `calc((100cqw - 2 * ${s.surplus}) * ${(P.slant / P.fw).toFixed(5)})`
+  const bleed = `calc(-1 * ${s.surplus})`
+  return (
+    <>
+      {!!s.seamRise && (
+        <div aria-hidden style={{ position: 'absolute', inset: 0, containerType: 'inline-size', pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', inset: 0, background: s.bg, clipPath: `polygon(0 ${cut}, 100% 0, 100% 100%, 0 100%)` }} />
+          {/* under the neighbour's foot the ground is whole: at 768 the slant runs 2.4 past it at the left, where the frame cuts it flat */}
+          {P.rise > 0 && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, top: `calc((100cqw - 2 * ${s.surplus}) * ${((P.rise - 0.5) / P.fw).toFixed(5)})`, background: s.bg }} />}
+        </div>
+      )}
+      <div style={{ position: 'relative', containerType: 'inline-size', color: PAPER_WHITE }}>
+        {!!P.blob && (
+          <div aria-hidden style={{ position: 'absolute', top: 0, bottom: 0, left: bleed, right: bleed, overflow: 'hidden', pointerEvents: 'none' }}>
+            <PaperbackArt name="blobMagenta" style={{
+              position: 'absolute', left: `calc(${s.surplus} + ${u(P.blob[0])})`, bottom: u(-P.blob[1]), width: u(P.blob[2]), height: u(P.blob[2]), opacity: 0.5,
+            }} />
+          </div>
+        )}
+        {!!s.seamAbove && (
+          <PaperbackWedge fill={s.seamAbove} deep="left" style={{
+            position: 'absolute', left: bleed, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
+          }} />
+        )}
+        <div style={{ position: 'relative', padding: `${u(P.top + (s.seamRise ? P.rise : 0))} ${u(P.padX)} ${u(P.foot)}` }}>
+          <PaperbackSparkle size={16} fill={O[9].box2} ink={ink} style={{
+            position: 'absolute', left: u(P.big[0]), top: u(P.big[1] + (s.seamRise ? P.rise : 0)), width: u(P.big[2]), height: u(P.big[2]), pointerEvents: 'none',
+          }} />
+          {head}
+          {shown.length > 0 ? <div style={row(u(P.gap), { alignItems: 'flex-start' })}>{shown.map(card)}</div>
+            : <p style={{ margin: 0, ...label(C.song, 1.4) }}>{emptySongs(s)}</p>}
+          {s.live && last > 0 && (
+            <span role="status" style={SR_ONLY}>{`Set ${at + 1}${P.per > 1 ? ` to ${at + shown.length}` : ''} of ${sets.length}: ${shown.map((st) => st.label).join(', ')}`}</span>
+          )}
+        </div>
+      </div>
+    </>
+  )
+}
+
 // v0 — Repertoire layout 1 · Two-column dense (§10.2 reference design)
 //
 // The reference frames stand the section on cream under a torn beige edge: a
@@ -26699,6 +26905,7 @@ function Repertoire({ s }) {
   // A fourth set is a second page rather than a second row: it bounds the
   // section's height at any tag count, where wrapping does not, and the lone
   // card then stands in column one of the three (the pricing deck's rule).
+  if (s.v2 && s.paperback) return <PaperbackRepertoire3 s={s} g={{ page, setPage, open, setOpen }} />
   if (s.v2) {
     const desk = !s.narrow
     const tab = isTablet(s)
@@ -33772,12 +33979,12 @@ const PAPER2_CALENDAR = {
 }
 // The frames' `→` (Inter Regular, which no loaded face holds), drawn: a stem and an open head, its ink 0.72em by 0.64em off the 1440 render,
 // its middle 0.07em under the disc's.
-function PaperbackRightArrow({ color }) {
+function PaperbackRightArrow({ color, weight = 1.25 }) {
   return (
     <svg viewBox="0 0 12 10.67" aria-hidden fill="none" style={{
       display: 'block', flex: 'none', width: '0.72em', height: '0.64em', overflow: 'visible', position: 'relative', top: '0.07em',
     }}>
-      <path d="M0.65 5.33H11.35M6.6 0.65L11.35 5.33L6.6 10.02" stroke={color} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M0.65 5.33H11.35M6.6 0.65L11.35 5.33L6.6 10.02" stroke={color} strokeWidth={weight} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -34061,6 +34268,7 @@ function PaperbackCalendar3({ s, g }) {
             position: 'absolute', left: `calc(-1 * ${s.surplus})`, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
           }} />
         )}
+        {!!s.blobAbove && <PaperbackBlobFoot s={s} u={u} />}
         <div style={{ position: 'relative', padding: `${u(s.inColumn ? s.columnTop : P.top)} 0 ${u(s.inColumn ? s.columnFoot : P.foot)} ${u(P.x)}` }}>
           {!!s.title && (
             <h2 style={{
@@ -57144,9 +57352,10 @@ export default function EncoreSection({ s }) {
     // and HeaderChoices, which would all claim id="header".
     <div id={s.live ? s.anchor : undefined} style={{
       // A section of Paperback's composed row lets the row's own ground, and its wave, show through (plans/paperback/layout-3.md, section 2).
-      background: s.inColumn ? 'transparent' : darkMap ? s.mapBg : cream ? '#FBF6EA' : limeBand ? s.box1 : limeLight ? s.tx : grungeBand ? '#171716' : cardOnPage ? s.pageBg : s.footerBand || s.bg,
+      background: s.inColumn || s.seamRise ? 'transparent' : darkMap ? s.mapBg : cream ? '#FBF6EA' : limeBand ? s.box1 : limeLight ? s.tx : grungeBand ? '#171716' : cardOnPage ? s.pageBg : s.footerBand || s.bg,
       color: darkMap ? s.mapFg : limeLight ? s.bg : s.tx,
       fontFamily: s.body, padding: bleed ? 0 : s.pad,
+      marginTop: s.seamRise, // Paperback's layout-3 repertoire, over the foot of the section above
       position: 'relative', overflowX: popClip || popFootClip ? 'clip' : undefined, overflowY: popFootClip ? 'clip' : undefined,
       // Lattice's layout-1 bio hangs its dot field off the root's foot as the root's own
       // background, under everything and in no node of its own (LatticeBio).

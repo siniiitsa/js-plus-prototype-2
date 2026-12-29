@@ -124,6 +124,7 @@ as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's 
 repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
 section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
 **Paperback's layout 3 reads it too** (its session 0, 2026-12-28, `plans/paperback/layout-3.md`): the repertoire, calendar, gallery, map and form, `null` in the composed row.
+**Its repertoire rises over the layout-3 media or bio above it** (`vm.seamRise`, a negative margin, its section 5), and **`vm.blobAbove`** there tells the section below to draw the repertoire's blob at 768 and 390 (the calendar does; the gallery, map and form are to).
 Its sections standing in that row (`vm.inColumn`) read `above` / `aboveArch` / `below` for their insets (`vm.columnTop`, `vm.columnFoot`) and paint no ground, so the row's own shows (its section 2), with the page's wave behind both columns (`arrangeRows`' `wave`, its section 4).
 **Backline's layout 2 is the fourth** (its session 0, 2026-12-22, `plans/backline/layout-2.md`): every section but the header opens under a torn edge in `vm.seamAbove`,
 and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. All twelve are fitted: the header (section 1, no seam), the bio (section 2), the media (section 3), the video (section 4), the repertoire (section 5), the gallery (section 6), pricing (section 7), the calendar (section 8), the map (section 9), the form (section 10), the testimonials (section 11) and the footer (section 12), 2026-12-22. **The narrow media tells its neighbour from the olive its head stands on**, not from its dark seat, and tears a second time inside (`notes/media.md`).
@@ -685,7 +686,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   pass made on its own are the plan's *Open calls*.
 - **Paperback is the seventh template and Lattice's shape again: eleven own-tree blocks, none widening a Lime block**
   (`plans/paperback/layout-1.md`, `notes/templates.md` *Paperback*; 2026-11-20 to 11-22; **layouts 1 and 2 are
-  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header, bio, media and calendar drawn, 2026-12-29) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
+  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header, bio, media, calendar and repertoire drawn, 2026-12-29) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
   which render and publish; layout 1's frames are *JustPay — Batch 2*, "Paperback Playful — Claude Design", the same HTML-to-Figma
   file as Lattice's but **with variable modes bound**, so each section's scheme was read off `explicitVariableModes`). `sectionVm`
   carries `paperback: T.name === 'Paperback'`, with `designed` and `limeTree` widened to it (so `limeTree` now names six
@@ -706,7 +707,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   is `T.script ?? T.body`; all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`
   (`published.html` loads none), and casing `'title'` with nothing upper-cased. **It carries `schemes`** (`THEMES[6]`: Scheme 1,
   pale yellow `#FAED8F` / pink `#F8158F` / ink `#0B0B0B`, as its palette, Schemes 2–9 beside it; its Scheme 1 carries
-  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header, bio, media and calendar are fitted, `PaperbackHero3`, `PaperbackBio3`, `PaperbackMedia3` and `PaperbackCalendar3`, and its other sections are still placeholders), the
+  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header, bio, media, calendar and repertoire are fitted, `PaperbackHero3`, `PaperbackBio3`, `PaperbackMedia3`, `PaperbackCalendar3` and `PaperbackRepertoire3`, and its other sections are still placeholders), the
   header, gallery and testimonials stand on the theme's own Scheme 1, the bio, media, video, repertoire, pricing, calendar and
   form on 2 (white, each with its card), the map and the footer on 3 (indigo `#3B308F`), and nested nodes read
   `s.onScheme[n]` (4–9: orange, pink, lilac, magenta, ink, pale yellow; the footer reads its pink, yellow and ink off their own
@@ -1055,7 +1056,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   real, and **twenty things read it**: `Repertoire` — its search field, its filter chips and
   its pager, and in layout 3 the set cards' *View full set* reveal, which is the one control
   in the file that is a **reveal rather than a toggle**: the frame draws four song rows and a
-  link, so the link is what reaches the fifth song and there is no way back, and in layout 4
+  link, so the link is what reaches the fifth song and there is no way back (Paperback's own tree opens and closes, and steps its cards by two discs), and in layout 4
   the **A–Z index rail**, which is the one control in the file that **scrolls from inside
   `EncoreSection`** — a `scrollIntoView` off a callback ref, on a letter some song actually
   starts with (a title whose first letter or digit is not A–Z files under `#`, and
@@ -1160,7 +1161,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   **And Midcentury's layout-1 pricing tabs** (user call, 2026-12-14; `notes/pricing.md`, *Midcentury · layout 1*), **and its form's event-type chips**
   (user call, 2026-12-14; `notes/form.md`, *Midcentury — layout 1*). **And Paperback's layout 2**: its gallery's disc, label and tiles, its plan
   pills, its calendar's open rows, its map's venue rows and its review tiles (2026-12-15 to 12-16, each section's own decision, not asked: the plan's *Open calls*; each section's notes, *Paperback · layout 2*;
-  the sweep's keyboard walk, 78 tab stops at 1440, each ringed), and its layout 3's media (the play disc and the rows, 2026-12-28) and calendar (the open days, the month arrows and the pill, 2026-12-29). **And Midcentury's layout 2**: its `Menu` box, its video player and rows, its gallery's label and tiles, its plan
+  the sweep's keyboard walk, 78 tab stops at 1440, each ringed), and its layout 3's media (the play disc and the rows, 2026-12-28), calendar (the open days, the month arrows and the pill, 2026-12-29) and repertoire (*View full set* and the arrow discs, the same day). **And Midcentury's layout 2**: its `Menu` box, its video player and rows, its gallery's label and tiles, its plan
   pills, its calendar's tabs, rows and arrows, its map's venue rows, zoom discs and links, its form's submit, its review tiles and its footer's links (2026-12-17 to 12-18, each
   section's own decision unless its *For the user* list says asked: the plan's *Open calls*; the sweep's published keyboard walk, 65 tab stops at 1440, 70 with a playable video,
   57 at 768 and 47 at 390, each ringed; the bar's links and Book now, the hero's pill and pricing's take the browser's default ring). Its media fan and list take no keyboard.

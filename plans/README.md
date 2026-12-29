@@ -89,7 +89,7 @@ plans/
     layout-1.md   ← a seventh template, "Paperback Playful", from the same Batch 2 file (closed 2026-11-23)
     qa-fixes.md   ← QA round 1: JP-213 … JP-236 (the call-1 texts reopened as fields, rest states, the heads' width; planned 2026-12-02)
     layout-2.md   ← its own layout-2 frames, the first layout-2 pass on a Batch 2 template (closed 2026-12-16)
-    layout-3.md   ← its own layout-3 frames, the first layout-3 pass on a Batch 2 template (open; session 0 and sections 1 and 2 done 2026-12-28)
+    layout-3.md   ← its own layout-3 frames, the first layout-3 pass on a Batch 2 template (open; session 0 and sections 1 to 5 done 2026-12-29)
   pop/
     layout-1.md
     layout-2.md

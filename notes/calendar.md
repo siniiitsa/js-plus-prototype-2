@@ -485,6 +485,7 @@ Frames `208:20864` · `208:5783` · `208:7381`. **`PaperbackCalendar3`** (`Encor
 - **The pill** is `cells[].short` (`Enquire about June 12`) or the prompt, and links to `calBookTo` picked or not (user call).
 - **Sample bookings** (`bookedOf`, `data.js`): the frame's six June days, while `booked` is not an array and `open` is absent. `EditPanel`'s `bookedVal` stays empty **on purpose**, the one seed the panel does not mirror: its calendar starts at today and could not show them, and the first day the artist blocks must replace the sample, not join it.
 - **When stuck** (user call): the 169 over the heading is `lead` (the cell's margin, scrolled away first) and `inset` (the section's own, which keeps the editor's label and toolbar off the heading); the published cell sticks `lift` higher, so the heading stops 24 under the pinned bar. All three are in `COLUMN_SPLITS.Paperback`; `rowLook` and `arrangeRows` read them.
+- **The foot of the cell is 136** at 1440 (`vm.columnFoot`), 40 more than the row's 96, so the cell lets go before the repertoire's slant, which covers the row's last 88 (section 5). At 768 and 390 the section draws the repertoire's blob in its wedge on `vm.blobAbove` (`PaperbackBlobFoot`).
 - **The wave**: the row draws it at 1440; at 768 and 390 the section draws the frames' own box; alone at 1440 it runs on from this page's header (`vm.waveTop`).
 - **Caps**: `heading` 20 (one line in the cell; two lines hold 36), `prompt` 36.
 

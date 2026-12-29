@@ -1232,12 +1232,17 @@ and its root paints no ground, so the row's own shows. `paperOpsz` reads a share
 
 ### Paperback · layout 3 · The media (section 3, 2026-12-28)
 
-**`PaperbackMedia3`** (`notes/media.md`, *Paperback · layout 3*). It takes the column's three rules as the bio does. `PaperbackPageWave` has a **`tail`**: the wave ends 3089 / 3686 / 2744 px down the page, and a section that runs past that draws the field mirrored about a line 30 px above its feet, each copy cut a pixel past the line so no hairline shows. `PaperbackArt` takes `ink`, which recolours a piece's ink lines.
+**`PaperbackMedia3`** (`notes/media.md`, *Paperback · layout 3*). It takes the column's three rules as the bio does. `PaperbackPageWave` has a **`tail`**: the wave ends 3089 / 3686 / 2744 px down the page, and a section that runs past that draws the field mirrored about a line 30 px above its feet (15 at 1440 since section 5), each copy cut a pixel past the line so no hairline shows. `PaperbackArt` takes `ink`, which recolours a piece's ink lines.
 
 ### Paperback · layout 3 · The calendar and the composed row (section 4, 2026-12-29)
 
 **`PaperbackCalendar3`** (`notes/calendar.md`, *Paperback · layout 3*). **The row's wave** is `PaperbackPageWave` (exported for it) at `top={900}` with `tail`, handed by `rowLook` to `arrangeRows` as `wave`: the row's first child, absolute, clipping itself.
 Never put `overflow` on the row, or the sticky cell loses the page's scroller; the left cell is `position: relative` only so that the wave does not paint over it. `COLUMN_SPLITS.Paperback`'s `lead`, `inset` and `lift` place the right cell. The other templates' split has none of these, and their row is unchanged.
+
+### Paperback · layout 3 · The repertoire and the row's foot (section 5, 2026-12-29)
+
+**`PaperbackRepertoire3`** (`notes/repertoire.md`, *Paperback · layout 3*). It rises 88 frame px over the composed row (28 and 17 over the narrow media) by `vm.seamRise`, and its slanted head is a clip on its own indigo, so the wave behind shows through.
+The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror line stands 15 above the feet at 1440 (`PAPER3_WAVE_FOOT`), under the slant. **`PaperbackBlobFoot`** on `vm.blobAbove` is the repertoire's blob running on into the next section's slant at 768 and 390: the calendar draws it, and the gallery, map and form must when they are fitted.
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 

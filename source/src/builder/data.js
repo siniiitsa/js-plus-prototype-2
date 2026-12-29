@@ -4341,11 +4341,15 @@ const MEDIA3_PAPERBACK = {
 }
 // The calendar's (section 4; 208:20864 · 208:5783 · 208:7381): the heading alone, in the frame's case.
 const CAL3_PAPERBACK = { heading: 'Book me' }
+// The repertoire's (section 5; 208:19782 · 208:5671 · 208:7309): the script over the heading, the line at the right (1440 alone) and a set's link, with
+// the word it turns to once the set is open (ours: the frames draw no open set).
+const REP3_PAPERBACK = { eyebrow: 'repertoire', heading: 'Curated sets', setsNote: 'Three moods, one night. Mix and match.', setMore: 'View full set', setLess: 'Show less' }
 const COPY3 = {
   header: { Paperback: HERO3_PAPERBACK },
   bio: { Paperback: BIO3_PAPERBACK },
   media: { Paperback: MEDIA3_PAPERBACK },
   calendar: { Paperback: CAL3_PAPERBACK },
+  repertoire: { Paperback: REP3_PAPERBACK },
 }
 export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
@@ -4595,7 +4599,27 @@ export const SONGS_PAPERBACK2 = [
 ]
 // Midcentury's layout-2 frames (208:23207) list Paperback's ten word for word, under the same three chips, so it reads the same list.
 // The templates are the ones with a `COPY2.repertoire` row.
-export const songSeed = (themeName, design) => (copy2('repertoire', themeName, design) ? SONGS_PAPERBACK2 : SONGS)
+// Paperback's layout-3 list (plans/paperback/layout-3.md, section 5; user call, 2026-12-29): the frame's three sets of four (208:19782), and a fifth song
+// each, so that View full set opens something on the sample.
+export const SONGS_PAPERBACK3 = [
+  { title: 'Valerie',           artist: 'Amy Winehouse',      tags: 'Cocktail hour', length: '3:54' },
+  { title: 'Superstition',      artist: 'Stevie Wonder',      tags: 'Cocktail hour', length: '4:26' },
+  { title: 'Uptown Funk',       artist: 'Bruno Mars',         tags: 'Cocktail hour', length: '4:30' },
+  { title: 'Dancing Queen',     artist: 'ABBA',               tags: 'Cocktail hour', length: '3:51' },
+  { title: 'Lovely Day',        artist: 'Bill Withers',       tags: 'Cocktail hour', length: '4:15' },
+  { title: 'Sex on Fire',       artist: 'Kings of Leon',      tags: 'Dinner',        length: '3:23' },
+  { title: 'Crazy in Love',     artist: 'Beyoncé',            tags: 'Dinner',        length: '3:56' },
+  { title: 'Mr. Brightside',    artist: 'The Killers',        tags: 'Dinner',        length: '3:42' },
+  { title: 'I Wanna Dance',     artist: 'Whitney Houston',    tags: 'Dinner',        length: '4:51' },
+  { title: 'Dreams',            artist: 'Fleetwood Mac',      tags: 'Dinner',        length: '4:17' },
+  { title: "Don't Stop Me Now", artist: 'Queen',              tags: 'Dancefloor',    length: '3:29' },
+  { title: 'Get Lucky',         artist: 'Daft Punk',          tags: 'Dancefloor',    length: '4:08' },
+  { title: 'September',         artist: 'Earth, Wind & Fire', tags: 'Dancefloor',    length: '3:35' },
+  { title: 'Billie Jean',       artist: 'Michael Jackson',    tags: 'Dancefloor',    length: '4:54' },
+  { title: 'I Gotta Feeling',   artist: 'Black Eyed Peas',    tags: 'Dancefloor',    length: '4:49' },
+]
+export const songSeed = (themeName, design) => (copy2('repertoire', themeName, design) ? SONGS_PAPERBACK2
+  : copy3('repertoire', themeName, design) ? SONGS_PAPERBACK3 : SONGS)
 // What `blankRow()` asks of a SongsField row (the JP-051 sweep). A row holding
 // only a length is a song the artist has started, so it is not blank.
 export const SONG_KEYS = ['title', 'artist', 'tags', 'length']
@@ -4614,14 +4638,23 @@ export const REP_SETS = {
   pubs:      { mood: 'Easy listening', length: '60 min' },
   birthdays: { mood: 'High energy',    length: '90 min' },
 }
+// …and Paperback's layout 3, whose sample songs carry the frame's own set names (SONGS_PAPERBACK3).
+const REP_SETS_PAPERBACK3 = {
+  'cocktail hour': REP_SETS.weddings,
+  dinner:          REP_SETS.pubs,
+  dancefloor:      REP_SETS.birthdays,
+}
 // The section's `sets`, else the seed — only an absent key (or anything that
 // is not a plain object) falls back, so an artist who empties every box keeps
 // the song counts rather than getting the seed back. SetsField writes the whole
 // object on its first keystroke, so the canvas never loses a seeded set's line
 // the moment another is edited. sectionVm and EditPanel both resolve it here.
-export function repSetsOf(c) {
+// Paperback's layout 3 lays a stored object over its own seed: one written on another template holds that sample's three sets and none of these.
+export function repSetsOf(c, themeName, design) {
   const v = c && c.sets
-  return v && typeof v === 'object' && !Array.isArray(v) ? v : REP_SETS
+  const own = v && typeof v === 'object' && !Array.isArray(v) ? v : null
+  if (copy3('repertoire', themeName, design)) return { ...REP_SETS_PAPERBACK3, ...own }
+  return own ?? REP_SETS
 }
 // One set's line: its mood and length joined, each dropped when empty. `''`
 // when both are, which the card reads as "print the song count instead".
@@ -6825,7 +6858,7 @@ export const FIELDS = {
     // Lattice's layout-1 `[ 004 ] —— Repertoire` (JP-243): 25.
     // Midcentury's layout-1 `■ Repertoire` over the count (section 5, EYEBROWS): 26, one line at 390 (limits.mjs repertoire --themes=9 --designs=0:
     // 83 / 64 / 26).
-    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0], Midcentury: [0], '*': [] }, chars: { Backline: [36], Headliner: [45], Lattice: [25], Paperback: [12], Midcentury: [26] },
+    { k: 'eyebrow', l: 'Section label', d: 'Repertoire', in: { Backline: [0], Headliner: [0], Lattice: [0], Paperback: [0, 2], Midcentury: [0], '*': [] }, chars: { Backline: [36], Headliner: [45], Lattice: [25], Paperback: [12, null, 29], Midcentury: [26] },
       hint: { '*': 'The words beside the section number over the heading. The number follows the section’s place on the page. Left empty, '
           + 'neither is drawn.',
         Headliner: 'The small words after the orange dash over the heading. Left empty, the dash and the words are not drawn.',
@@ -6851,7 +6884,8 @@ export const FIELDS = {
         // Paperback layout 1 measured 2026-11-20 (limits.mjs repertoire --themes=6 --designs=0): 13 at 1440 and 768, 14 at 390,
         // the count and the disc beside it. Layout 2 (its section 5, --designs=1): 18, one line at 390 (53 at 1440, 32 at 768), its seed the frame's
         // `Repertoire` with the sparkle and, at 1440 and 768, the count line beside it. Layouts 3-4 are Pop's until their passes.
-        Paperback: [13, 18, 17, 10],
+        // Layout 3 (plans/paperback/layout-3.md, section 5, --designs=2): 15, 390 binding beside the discs, where a longer word sets smaller (42 at 1440, 29 at 768).
+        Paperback: [13, 18, 15, 10],
         // Headliner layout 1 measured 2026-11-23 (limits.mjs repertoire --themes=7 --designs=0): 10 at 1440, 14 at 768, 6 at 390 (a seventh letter
         // shrinks the count there, which the word fit allows); the seed's 8 is the floor. Layout 2 (plans/headliner/layout-2.md, section 5,
         // --extra-lines=heading: it wraps between words, as Midcentury's): 42, two lines at 390 (130 at 1440, 80 at 768; one line holds 23).
@@ -6890,7 +6924,8 @@ export const FIELDS = {
         title: { Retro: [17, 25, 25, 25], Lime: [44, 24, 17, 22], Grunge: [33, 26, 23, 26], Editorial: 17, Pop: 17,
           // Paperback layout 2 (section 5, --extra-lines=songs.title: the rows hold two lines at 1440 and 768, and 390 wraps by design): 19, a third
           // line at 768 in the first row, beside its tag (64 at 1440, 19 at 390).
-          Paperback: [17, 19, 17, 17],
+          // Layout 3 (section 5): 36 at 768 beside a four-character time; 28 leaves room for a length at its own cap of 10.
+          Paperback: [17, 19, 28, 17],
           // Headliner layout 1: the probe reads 37 / 13 / 17 (overlap), under the seed's 17 at 768, so the seed is the floor and a longer title
           // ellipsises in its row. Layout 2 (plans/headliner/layout-2.md, section 5, --extra-lines=songs.title: a long title wraps to a second line
           // by the user's call): 33, 390 binding (139 at 1440, 79 at 768; one line holds 19 at 390). Layouts 3-4 are Grunge's, written out.
@@ -6945,12 +6980,22 @@ export const FIELDS = {
       hint: 'The boxed words at the top right of the setlist card. Left empty, the box is not drawn.' },
     { k: 'encore', l: 'Encore line', d: SETLIST_BACKLINE.encore, in: { Backline: [0], '*': [] }, chars: 48,
       hint: 'The line under the songs. Left empty, it is not drawn.' },
+    // Paperback's layout 3 (plans/paperback/layout-3.md, section 5), REP3_PAPERBACK. The two words of the link read their seed again when emptied, since
+    // a set of more than four songs always stands one. Caps (limits.mjs repertoire --themes=6 --designs=2 --upright, 2026-12-29): the line reads 81 alone on
+    // its line and is held to 60, which leaves room for the discs a fourth set brings; the link reads 35 (390) and is held to 30, and its open word, which
+    // only a click draws, takes the same seat.
+    { k: 'setsNote', l: 'Line beside the heading', d: REP3_PAPERBACK.setsNote, in: { Paperback: [2], '*': [] }, chars: 60,
+      hint: 'The line at the right of the heading. Shown at desktop width only. Left empty, it is not drawn.' },
+    { k: 'setMore', l: 'Full set link', d: REP3_PAPERBACK.setMore, in: { Paperback: [2], '*': [] }, chars: 30,
+      hint: 'The link on a set of more than four songs, which opens the rest. Left empty, it reads “View full set”.' },
+    { k: 'setLess', l: 'Full set link, once open', d: REP3_PAPERBACK.setLess, in: { Paperback: [2], '*': [] }, chars: 30,
+      hint: 'What the same link says while the set is open, on the published page. Left empty, it reads “Show less”.' },
     // The mood and length share one clipped line (`repSetLine()`), so they split
     // its budget, measured together: the length takes up to 10 ("90 minutes"),
     // the mood the rest, never under its seed's 14 (session 5).
     { k: 'sets',    l: 'Set lists', type: 'sets', in: [2],
       cols: { mood: { Retro: [null, null, 17], Lime: [null, null, 14], Grunge: [null, null, 17], Editorial: [null, null, 17],
-        Pop: [null, null, 14], Paperback: [null, null, 14], Headliner: [null, null, 17], Midcentury: [null, null, 17] }, length: { Lime: [null, null, 7], '*': [null, null, 10] } },
+        Pop: [null, null, 14], Paperback: [null, null, 28], Headliner: [null, null, 17], Midcentury: [null, null, 17] }, length: { Lime: [null, null, 7], '*': [null, null, 10] } },
       hint: 'One per tag on your songs. The mood and length show under the set’s name in layout 3; with both empty, it shows the song count.' },
   ],
   // The three social addresses follow the photos, and follow `media.soundcloud`
@@ -8402,6 +8447,7 @@ export const INLINE_OFF = {
   'Headliner.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Backline.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Lattice.1.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
+  'Paperback.2.repertoire.setLess': 'live-only copy: the link reads it only while a set is open, and the canvas opens none',
   'Paperback.2.repertoire.songs.artist': 'not drawn: layout 3 prints a song’s length in the seat the artist holds elsewhere',
   'Paperback.3.repertoire.songs.length': 'not drawn: only layout 3 prints a song’s length',
   'Pop.0.calendar.prompt': 'not drawn: it shows only while no day is cued, and the canvas opens with one cued',

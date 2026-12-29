@@ -255,7 +255,7 @@ function seedRows(cat, f, themeName, design) {
     case 'kinds': return D.KINDS_PAPERBACK
     case 'videos': return D.videoSeed(themeName, design)
     case 'formFields': return D.formFieldsSeed(themeName, design)
-    case 'sets': return D.repSetsOf({})
+    case 'sets': return D.repSetsOf({}, themeName, design)
     case 'tracks': return D.tracksSeed(themeName, design).map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
     default: return null
   }
