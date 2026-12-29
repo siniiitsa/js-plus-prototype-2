@@ -494,3 +494,15 @@ Frames `208:4802` / `208:9877` / `208:13772` (1440 × 807, 768 × 570, 390 × 43
 - **Caps** (`limits.mjs gallery --themes=5 --designs=1 --upright`): `kicker` 25 (768 binds), `heading` 18 (two lines at 768; one line at 1440 and 390 holds 19), `featureTag` 23 (390 binds), `viewLabel` 10 (768 binds);
   `IDENTITY_CHARS.gallery.title` is `null` at design 1. `railLabel` reaches layout 1 alone. `kicker` is one key with layout 1's numbered label.
 - **Proofs**: `inline-probe` 4 slots, `photo-probe` 5 slots (`--check`, `--blank` with 5 appended, `--drop`), `focus-probe --prime` 5 controls, a width each; all PASS.
+
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 6, 2026-12-29)
+
+`PaperbackGallery3` (`EncoreSection.jsx`, after `PaperbackGallery2`) is an own-tree block, dispatched in `Gallery` just ahead of the shared `if (s.v2)`, handed `{ pick, setPick }`; its numbers are `PAPER3_GALLERY`. The theme's yellow, a wedge head deep on the right, seven tiles at 1440 and 768 and four at 390.
+
+- **`seats[n - 1]` is the mosaic for `n` photos** (user call). Live, the filled slots close every gap and the section shortens; the canvas always draws the frame's seats, so an empty one can be clicked. Each row of `seats` must cover its grid exactly: check a changed one for holes and overlaps at that width.
+- **A tile is a button when live** and opens `PaperbackViewer` on its photo (shared with layout 2; a sibling of the stage, never inside it). `pick` is the open slot, -1 shut. The tile that opened it takes the focus back, whichever photo the visitor ended on, since a phone has no tile for photos 5 to 7.
+- **The count** is the photos the gallery holds, `data-markup`, and `countLabel` the word after it. Its seed follows the count (`galleryCountOf`, read by `sectionVm` and `fieldSeed`), so it is not in `COPY3`.
+- **The seal** is `PaperbackSeal3` in Bold with its own words (`vm.galRing`). `badgeMode` is folded for this gallery as for the header and the bio, and no other gallery reads it.
+- **`P3_GALLERY_POS` (`50% 22%`, `EncoreBuilder.jsx`)** crops the sample photos, through `vm.imagesPos`; an artist's own stays centred. Do not add `FOCUS` rows for these files: they stand in other layouts.
+- No `PHOTO_OFF` or `PHOTO_HEAD` row. `photo-probe` can fail a slot on "the dialog frames null", a timing fault: a copy that waits 700 ms after the click passes.
+- **The crop frame on the Mobile tab is the tall tile's**, larger than the wide one by under 1 % (`photoAspectOf` takes the largest).

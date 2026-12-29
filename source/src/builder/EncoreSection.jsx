@@ -3437,14 +3437,14 @@ function PaperbackMenu3({ s, menu }) {
 
 // The seal (208:20588 · 208:5385 · 208:8081; 160 / 128 / 102.4): a pink disc and a white one, each in a 2.5 ink ring, a note, and the words round the band
 // in Figtree ExtraBold 13.6, white, from 9 o'clock clockwise on the frame's 59.2 circle, set once round (twice while they are short). The frame's string
-// ends in a space, which takes its share of the circle (`tail`).
-function PaperbackSeal3({ s, style }) {
+// ends in a space, which takes its share of the circle (`tail`). The gallery's (section 6) is the same seal at three quarters, in Bold, its string with no space.
+function PaperbackSeal3({ s, words = s.badgeText, weight = '800', tail = '\xa0', style }) {
   return (
     <svg viewBox="0 0 160 160" aria-hidden style={{ display: 'block', overflow: 'visible', ...style }}>
       <circle cx="80" cy="80" r="77.6" fill={s.onScheme[5].bg} stroke={PB2_INK} strokeWidth="2.5" />
       <circle cx="80" cy="80" r="40" fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth="2.5" />
       <g className={s.badgeSpin ? 'seal-spin' : undefined} style={{ transformOrigin: '80px 80px' }}>
-        <PaperbackRing cx={80} cy={80} R={59.2} size={13.6} color={PAPER_WHITE} face={s.label} words={paperRingTwice(s.badgeText)} rot={0} over={0} weight="800" tail={'\xa0'} />
+        <PaperbackRing cx={80} cy={80} R={59.2} size={13.6} color={PAPER_WHITE} face={s.label} words={paperRingTwice(words)} rot={0} over={0} weight={weight} tail={tail} />
       </g>
       <PaperbackNote3 ink={PB2_INK} fill={s.onScheme[5].bg} />
     </svg>
@@ -29421,6 +29421,64 @@ function MidcenturyRepertoire({ s, g }) {
   )
 }
 
+// Paperback's full-screen viewer: every photo over the page (the shared layout 3's recipe: focus and scroll lock off a callback ref, Escape, the arrows, a
+// click outside), in Paperback's ink, pink and white. Layout 2's gallery opens it from its label and layout 3's from a tile. `view` is the slot it shows, -1
+// shut, and it walks the filled slots alone. A sibling of the stage, never inside it: a `containerType` box is no place for a fixed one.
+function PaperbackViewer({ s, filled, view, setView, onClose }) {
+  const pink = s.onScheme[5].bg
+  const shown = view >= 0 && s.images[view] ? view : -1
+  const at = filled.indexOf(shown)
+  const step = (d) => setView(filled[(at + d + filled.length) % filled.length])
+  const mob = paper2Dev(s) === 'mobile'
+  const ctl = (name, act, Icon, pos) => (
+    <button type="button" aria-label={name} onClick={(e) => { e.stopPropagation(); act() }} style={{
+      position: 'absolute', ...pos, width: mob ? 44 : 52, height: mob ? 44 : 52, borderRadius: '999px', border: 0, padding: 0, cursor: 'pointer',
+      background: pink, color: PAPER_WHITE, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    }}><Icon size={mob ? 20 : 24} strokeWidth={2.5} /></button>
+  )
+  if (!s.live || shown < 0) return null
+  return (
+    <div
+      role="dialog" aria-modal="true" aria-label={s.title || 'Gallery'} tabIndex={-1}
+      ref={(el) => {
+        if (!el) return
+        if (!el.contains(el.ownerDocument.activeElement)) el.focus()
+        const html = el.ownerDocument.documentElement
+        const bodyEl = el.ownerDocument.body
+        const was = [html.style.overflow, html.style.scrollbarGutter, bodyEl.style.overflow]
+        html.style.overflow = 'hidden'
+        html.style.scrollbarGutter = 'stable'
+        bodyEl.style.overflow = 'hidden'
+        return () => {
+          html.style.overflow = was[0]
+          html.style.scrollbarGutter = was[1]
+          bodyEl.style.overflow = was[2]
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); onClose() }
+        else if (e.key === 'ArrowLeft' && filled.length > 1) step(-1)
+        else if (e.key === 'ArrowRight' && filled.length > 1) step(1)
+      }}
+      onClick={onClose}
+      style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(11, 11, 11, 0.94)', outline: 'none', overscrollBehavior: 'contain' }}
+    >
+      <div style={{ position: 'absolute', inset: mob ? '68px 12px 80px' : '76px 104px' }}>
+        <img src={s.images[shown]} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+      </div>
+      {ctl('Close', onClose, X, { top: mob ? 12 : 16, right: mob ? 12 : 16 })}
+      {filled.length > 1 && ctl('Previous photo', () => step(-1), ArrowLeft, mob ? { left: 16, bottom: 18 } : { left: 28, top: 'calc(50% - 26px)' })}
+      {filled.length > 1 && ctl('Next photo', () => step(1), ArrowRight, mob ? { right: 16, bottom: 18 } : { right: 28, top: 'calc(50% - 26px)' })}
+      {filled.length > 1 && (
+        <span style={{
+          position: 'absolute', left: '50%', bottom: mob ? 30 : 28, transform: 'translateX(-50%)', pointerEvents: 'none',
+          fontFamily: s.label, fontSize: '14px', fontWeight: 700, color: PAPER_WHITE,
+        }}>{at + 1} / {filled.length}</span>
+      )}
+    </div>
+  )
+}
+
 // Paperback's layout-2 gallery (plans/paperback/layout-2.md, section 6; 208:64082 · 208:8856 · 208:12838): white, under the section above's
 // wedge (`vm.seamAbove`, deep on the left) with the foot of the repertoire's blob in it (`vm.blobAbove`), then at 1440 and 768 two columns,
 // the frame's own widths: the large photo (an ink keyline, the indigo tag, the play disc while a YouTube link is set), stretched to the
@@ -29571,58 +29629,9 @@ function PaperbackGallery2({ s, g }) {
     </div>
   )
 
-  // The viewer: every photo full screen over the page (layout 3's recipe: focus and scroll lock off a callback ref, Escape, the arrows),
-  // in Paperback's ink, pink and white. A sibling of the stage, never inside it: a `containerType` box is no place for a fixed one.
-  const shown = view >= 0 && s.images[view] ? view : -1
-  const at = filled.indexOf(shown)
-  const step = (d) => setView(filled[(at + d + filled.length) % filled.length])
+  // The viewer (`PaperbackViewer`), a sibling of the stage.
   const mob = dev === 'mobile'
-  const ctl = (name, act, Icon, pos) => (
-    <button type="button" aria-label={name} onClick={(e) => { e.stopPropagation(); act() }} style={{
-      position: 'absolute', ...pos, width: mob ? 44 : 52, height: mob ? 44 : 52, borderRadius: '999px', border: 0, padding: 0, cursor: 'pointer',
-      background: pink, color: PAPER_WHITE, display: 'flex', alignItems: 'center', justifyContent: 'center',
-    }}><Icon size={mob ? 20 : 24} strokeWidth={2.5} /></button>
-  )
-  const viewer = s.live && shown >= 0 && (
-    <div
-      role="dialog" aria-modal="true" aria-label={s.title || 'Gallery'} tabIndex={-1}
-      ref={(el) => {
-        if (!el) return
-        if (!el.contains(el.ownerDocument.activeElement)) el.focus()
-        const html = el.ownerDocument.documentElement
-        const bodyEl = el.ownerDocument.body
-        const was = [html.style.overflow, html.style.scrollbarGutter, bodyEl.style.overflow]
-        html.style.overflow = 'hidden'
-        html.style.scrollbarGutter = 'stable'
-        bodyEl.style.overflow = 'hidden'
-        return () => {
-          html.style.overflow = was[0]
-          html.style.scrollbarGutter = was[1]
-          bodyEl.style.overflow = was[2]
-        }
-      }}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') { e.stopPropagation(); setView(-1) }
-        else if (e.key === 'ArrowLeft' && filled.length > 1) step(-1)
-        else if (e.key === 'ArrowRight' && filled.length > 1) step(1)
-      }}
-      onClick={() => setView(-1)}
-      style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(11, 11, 11, 0.94)', outline: 'none', overscrollBehavior: 'contain' }}
-    >
-      <div style={{ position: 'absolute', inset: mob ? '68px 12px 80px' : '76px 104px' }}>
-        <img src={s.images[shown]} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
-      </div>
-      {ctl('Close', () => setView(-1), X, { top: mob ? 12 : 16, right: mob ? 12 : 16 })}
-      {filled.length > 1 && ctl('Previous photo', () => step(-1), ArrowLeft, mob ? { left: 16, bottom: 18 } : { left: 28, top: 'calc(50% - 26px)' })}
-      {filled.length > 1 && ctl('Next photo', () => step(1), ArrowRight, mob ? { right: 16, bottom: 18 } : { right: 28, top: 'calc(50% - 26px)' })}
-      {filled.length > 1 && (
-        <span style={{
-          position: 'absolute', left: '50%', bottom: mob ? 30 : 28, transform: 'translateX(-50%)', pointerEvents: 'none',
-          fontFamily: s.label, fontSize: '14px', fontWeight: 700, color: PAPER_WHITE,
-        }}>{at + 1} / {filled.length}</span>
-      )}
-    </div>
-  )
+  const viewer = <PaperbackViewer s={s} filled={filled} view={view} setView={setView} onClose={() => setView(-1)} />
 
   // The wedge in the section above's colour, and in it the foot of the repertoire's blob: section 5's own box, measured from this
   // section's top (one blob across the seam). With the blob, the wedge is one layer as wide as the window, its ground the wedge's colour
@@ -29675,6 +29684,137 @@ function PaperbackGallery2({ s, g }) {
         <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>{inner}</div>
       </div>
       {viewer}
+    </>
+  )
+}
+
+// Paperback · layout 3 · the gallery (plans/paperback/layout-3.md, section 6; 208:19933 · 208:5899 · 208:7499: 1440 x 909.1, 768 x 860, 390 x 648.3). An own
+// tree on `s.v2 && s.paperback`, dispatched after the section's hooks, whose `pick` it reads as the shared layout 3 does: the slot the viewer is open on, -1
+// shut. On the theme's yellow: a pink star and the script, the heading, the count of photos at the right, the pink note seal over the band's top right corner,
+// and a mosaic of photographs in an ink keyline: seven at 1440 and 768, four at 390. It meets pricing straight; its head is the wedge, deep on the right.
+//
+// `rows` are [height, gap]; `seats` a mosaic for each number of photos, a seat being [column, columns, row, rows], the last row the frame's. The canvas always
+// draws the frame's, an empty seat with the initials, so a click can fill it; published, the photos close the gaps (user call, 2026-12-29).
+// `room` is what the eyebrow and the heading may take of the head, and `count`'s third number what the count may, both short of the seal, and its fourth drops it to the frame's baseline; `clear` is what the
+// 768 head keeps free at its right for the seal. The seal is [x, y, size] of its box, unturned.
+const PAPER3_GALLERY = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, headGap: 18, colGap: 12, star: 20, starGap: 8, script: [30, 1], h2: [56, 0.98], count: [13, 1.2, 112, 2], room: 1216, clear: 0,
+    seal: [1276.8, 9.08, 120], tile: { k: 3, r: 28 }, cols: 4, gap: 14, rows: [191.38, 14],
+    seats: [
+      [[1, 4, 1, 2]],
+      [[1, 2, 1, 2], [3, 2, 1, 2]],
+      [[1, 2, 1, 2], [3, 1, 1, 2], [4, 1, 1, 2]],
+      [[1, 2, 1, 2], [3, 1, 1, 1], [4, 1, 1, 2], [3, 1, 2, 1]],
+      [[1, 2, 1, 2], [3, 1, 1, 1], [4, 1, 1, 1], [3, 1, 2, 1], [4, 1, 2, 1]],
+      [[1, 2, 1, 3], [3, 1, 1, 1], [4, 1, 1, 2], [3, 1, 2, 1], [3, 1, 3, 1], [4, 1, 3, 1]],
+      [[1, 2, 1, 2], [3, 1, 1, 1], [4, 1, 1, 2], [3, 1, 2, 2], [1, 1, 3, 1], [2, 1, 3, 1], [4, 1, 3, 1]],
+    ],
+  },
+  tablet: {
+    fw: 768, top: 69.19, foot: 69.52, padX: 49.36, headGap: 13.93, colGap: 9.26, star: 18.04, starGap: 6.2, script: [23, 1.016], h2: [43, 0.982], count: [10, 1.168, 100, 2], room: 442, clear: 115.92,
+    seal: [610.69, 40.74, 92.72], tile: { k: 2.75, r: 20 }, cols: 3, gap: 10.78, rows: [150.17, 10.7],
+    seats: [
+      [[1, 3, 1, 2]],
+      [[1, 2, 1, 2], [3, 1, 1, 2]],
+      [[1, 2, 1, 2], [3, 1, 1, 1], [3, 1, 2, 1]],
+      [[1, 3, 1, 2], [1, 1, 3, 1], [2, 1, 3, 1], [3, 1, 3, 1]],
+      [[1, 2, 1, 2], [3, 1, 1, 1], [3, 1, 2, 2], [1, 1, 3, 1], [2, 1, 3, 1]],
+      [[1, 2, 1, 2], [3, 1, 1, 1], [3, 1, 2, 1], [1, 1, 3, 1], [2, 1, 3, 1], [3, 1, 3, 1]],
+      [[1, 2, 1, 2], [3, 1, 1, 1], [3, 1, 2, 2], [1, 1, 3, 2], [2, 1, 3, 1], [2, 1, 4, 1], [3, 1, 4, 1]],
+    ],
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 58.31, padX: 24, headGap: 12.6, colGap: 8.4, star: 15.98, starGap: 6, script: [21, 1], h2: [39, 0.985], count: [10, 1.26, 82, 1], room: 250, clear: 0,
+    seal: [288.65, 25.82, 84], tile: { k: 3, r: 20 }, cols: 2, gap: 9.8, rows: [144, 9.8],
+    seats: [
+      [[1, 2, 1, 2]],
+      [[1, 2, 1, 1], [1, 2, 2, 1]],
+      [[1, 2, 1, 1], [1, 1, 2, 1], [2, 1, 2, 1]],
+      [[1, 2, 1, 1], [1, 1, 2, 1], [2, 1, 2, 2], [1, 1, 3, 1]],
+    ],
+  },
+}
+function PaperbackGallery3({ s, g }) {
+  const { pick, setPick } = g
+  // The tile the viewer was opened from, which takes the focus back when it closes
+  const opener = useRef(null)
+  const dev = paper2Dev(s)
+  const P = PAPER3_GALLERY[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = PB2_INK
+  const pink = s.onScheme[5].bg
+
+  const filled = [0, 1, 2, 3, 4, 5, 6].filter((i) => s.images[i])
+  const most = P.seats.length
+  const slots = s.live ? filled.slice(0, most) : [0, 1, 2, 3, 4, 5, 6].slice(0, most)
+  const seats = P.seats[slots.length - 1]
+  const seal = s.showBadge === 'show'
+
+  const count = !!s.galCountWord && filled.length > 0 && (
+    <span style={{
+      flex: 'none', position: 'relative', top: u(P.count[3]), maxWidth: u(P.count[2]), fontFamily: s.label, fontWeight: 700, fontSize: u(P.count[0]), lineHeight: P.count[1], textAlign: 'right', opacity: 0.8, overflowWrap: 'anywhere',
+    }}><span data-markup="">{filled.length}</span>{` ${s.galCountWord}`}</span>
+  )
+  const head = (!!s.galKicker || !!s.title || count) && (
+    <div style={{ ...row(u(10), { alignItems: 'flex-end', justifyContent: 'space-between' }), marginBottom: u(P.headGap), paddingRight: P.clear && seal ? u(P.clear) : undefined }}>
+      <div style={{ ...col(u(P.colGap), { alignItems: 'stretch' }), flex: '0 1 auto', minWidth: 0, maxWidth: u(P.room) }}>
+        {!!s.galKicker && (
+          <div style={row(u(P.starGap))}>
+            <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(P.star), height: u(P.star) }} />
+            <span style={{ minWidth: 0, fontFamily: s.script, fontWeight: 700, fontSize: u(P.script[0]), lineHeight: P.script[1], transform: 'rotate(-2deg)', overflowWrap: 'anywhere' }}>{s.galKicker}</span>
+          </div>
+        )}
+        {!!s.title && (
+          <h2 style={{
+            margin: 0, fontFamily: s.display, fontWeight: 800, lineHeight: P.h2[1], letterSpacing: '-0.035em', overflowWrap: 'anywhere', ...paperOpsz(s, `${(P.h2[0] / 14.4).toFixed(4)}cqw`),
+            fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.room)} / ${s.titleWordEms}))` : u(P.h2[0]),
+          }}>{s.title}</h2>
+        )}
+      </div>
+      {count ? <div style={{ ...row('0px', { justifyContent: 'flex-end' }), flex: '1 0 auto' }}>{count}</div> : null}
+    </div>
+  )
+
+  // A photograph in its keyline, which is padding on the ink (a border floors to whole pixels), the picture clipped at the inner radius
+  const tile = (i, n) => {
+    const [c, cs, r, rs] = seats[n]
+    const press = s.live ? pressable(`Open photo ${n + 1} full screen`, () => setPick(i)) : null
+    return (
+      <div key={i} {...press} onClickCapture={press ? (e) => { opener.current = e.currentTarget } : undefined} onKeyDownCapture={press ? (e) => { opener.current = e.currentTarget } : undefined} style={{
+        gridColumn: `${c} / span ${cs}`, gridRow: `${r} / span ${rs}`, position: 'relative', minWidth: 0, borderRadius: u(P.tile.r), background: ink,
+        ...(press ? { cursor: 'zoom-in', '--hvRing': ink } : null),
+      }}>
+        <div style={{ position: 'absolute', inset: u(P.tile.k), borderRadius: u(P.tile.r - P.tile.k), overflow: 'hidden', background: PAPER_WHITE }}>
+          <Photo s={s} slot={`images:${i}`} src={s.images[i]} initialsSize={dev === 'desktop' ? 32 : dev === 'tablet' ? 28 : 20} ink={ink} style={{ objectPosition: s.imagesPos[i] }} />
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <>
+      <div style={{ position: 'relative', containerType: 'inline-size', color: ink }}>
+        {!!s.seamAbove && (
+          <PaperbackWedge fill={s.seamAbove} deep="right" style={{
+            position: 'absolute', left: `calc(-1 * ${s.surplus})`, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
+          }} />
+        )}
+        {!!s.blobAbove && <PaperbackBlobFoot s={s} u={u} />}
+        {/* the header's seal at three quarters, in Bold, turned 12 */}
+        {seal && (
+          <PaperbackSeal3 s={s} words={s.galRing} weight="700" tail="" style={{
+            position: 'absolute', left: u(P.seal[0]), top: u(P.seal[1]), width: u(P.seal[2]), height: u(P.seal[2]), transform: 'rotate(12deg)', pointerEvents: 'none',
+          }} />
+        )}
+        <div style={{ position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+          {head}
+          {slots.length > 0 && (
+            <div style={{ display: 'grid', gridTemplateColumns: `repeat(${P.cols}, minmax(0, 1fr))`, columnGap: u(P.gap), rowGap: u(P.rows[1]), gridAutoRows: u(P.rows[0]) }}>{slots.map(tile)}</div>
+          )}
+        </div>
+      </div>
+      <PaperbackViewer s={s} filled={filled} view={pick} setView={setPick} onClose={() => { setPick(-1); opener.current?.focus({ preventScroll: true }) }} />
     </>
   )
 }
@@ -32103,6 +32243,8 @@ function Gallery({ s }) {
   // tile is **326 / 185.333**, the residue over this page's 73 head
   // ((789 − 112 − 73 − 32 − 16) / 3), and the 390 one **111.333 / 83.75**
   // ((579 − 120 − 32 − 32 − 60) / 4); 768 states the same 660 grid.
+  // Paperback's layout-3 gallery is a block of its own (PaperbackGallery3, plans/paperback/layout-3.md, section 6), on this layout's `pick`.
+  if (s.v2 && s.paperback) return <PaperbackGallery3 s={s} g={{ pick, setPick }} />
   if (s.v2) {
     const desk = !s.narrow
     const tab = isTablet(s)

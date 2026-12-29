@@ -61,7 +61,7 @@ import {
   fitTitleSize, BADGE_PAPERBACK, BIO3_CTA_TARGETS, bioEyebrow3Of, BOOKING_NOTE_PAPERBACK, BRAND_TAG_PAPERBACK, galleryCreditMidcenturyOf, CAL_FOOT_NOTE_PAPERBACK, CAL_TILE_NOTE_PAPERBACK, FOOTER_CREDIT_PAPERBACK, GALLERY_KICKER_PAPERBACK, galleryOpenSeed, GALLERY_SOURCE_LABELS_PAPERBACK, GUEST_PAPERBACK, MAP_EYEBROW_PAPERBACK, MAP_TURF_PAPERBACK, MEDIA_COUNT_PAPERBACK, MEDIA_EYEBROW_PAPERBACK, MEDIA_RING_PAPERBACK, ME_NOTE_PAPERBACK, PRICING_EYEBROW_PAPERBACK, PRICING_RING_PAPERBACK, REF_PAPERBACK, REP_EYEBROW_PAPERBACK, REP_RING_PAPERBACK, TESTI_RING_PAPERBACK, bioEyebrowOf, cta1Seed, galleryCreditOf, tagLabelsSeed, tracksSeed,
   PRICING_INTRO_3, FORM_SUB_4, CAL_HEADING_1, formBtnSeed, CAL_TYPES, PRICING_ROW_CTA, PRICING_ROW_CTA_3, PRICING_ROW_CTA_PAPERBACK, PRICING_HEADING_HEADLINER, PRICING_HEADING_BACKLINE, CAL_HEADING_HEADLINER, CAL_HEADING_BACKLINE, GALLERY_HEADING_BACKLINE, repCountWord, GALLERY_RAIL_LABEL_BACKLINE, MAP_SPAN, MAP_STATS_4, STAT_KEYS,FORM_PRICE, FORM_PRICE_UNIT, FORM_BOOKINGS, FORM_CTA, FORM_NOTE, FORM_AVAILABLE,
   parseDate, isoDate, calStart, headerIdentity, monthSpan, monthLabel, enquiryLine, weekdayOf,
-  CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor,
+  CTA_TARGETS, firstPresent, minimalNav, navModeDefault, badgeOptsFor, galleryCountOf,
   catById, catName, navSectionsOf, themedNavLabel, FOCUS_RING, townOf, kickerSeed, initialsOf, contrast, lum, mix, rgba, caseText, fieldSeed, HEADING_3, HEADING_4, fieldReach, fieldShown, identityFieldsFor, identityHint, INLINE_OFF, PHOTO_OFF, PHOTO_HEAD, INLINE_HEAD, INLINE_MARKED, INLINE_PART, INLINE_LINES, inlineRule, fieldCap, colCaps, identityCap, sealCap, capExcess, numeralLen, clampCapped, clampContent, legacyContent, clampIdentity, copyrightOf, formHeading3, extUrl, youtubeEmbed, youtubeThumb, youtubeParts, youtubeWatch, youtubeChannel, urlProblem, emailProblem, emailAddr, songTags, repChips,
   tierFeats, priceParts, priceCuts, blankRow, SONG_KEYS, repSetsOf, repSetLine, TRACK_KEYS, uploadedAudio, GIG_KEYS, gigDayOk, gigWeekday, gigStatus, gigStamp, MIN_YEAR, gigPart, QUOTE_KEYS, LINK_KEYS, enquiryMailto, formErrors,
   layoutChoices, designCount, designOf, pageLayout, pageOrder, pageRows, videoDesign, videoStartArch,
@@ -346,7 +346,10 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
 // row the surplus is 0, the row's own side holding it.
-const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire'])
+const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery'])
+// Where the layout-3 gallery's frames stand each sample photograph in its tile (section 6), fitted by scanning the seven against the 1440 and 390 renders: a tile
+// narrower than the file crops only its sides. No `FOCUS` row, since the files stand in other layouts; an artist's own photo stays centred, as it was framed.
+const P3_GALLERY_POS = '50% 22%'
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
@@ -1351,7 +1354,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
   // circular badge takes the same three states (2026-11-11); every other
   // section keeps its own `showBadge` field (the footer's) or none, and spins.
-  if (cat === 'header' || cat === 'bio') {
+  // Paperback's layout-3 gallery seal takes the three as well (plans/paperback/layout-3.md, section 6; user call, 2026-12-29).
+  const gal3 = cat === 'gallery' ? copy3('gallery', T.name, d) : undefined
+  if (cat === 'header' || cat === 'bio' || gal3) {
     const mode = c.badgeMode ?? 'rotating'
     vm.showBadge = mode === 'hidden' ? 'hide' : 'show'
     vm.badgeSpin = mode !== 'static'
@@ -2260,6 +2265,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // …and a layout-2 gallery's, the frame's `“Mood Swing”` with its quotes, which are the copy's, the same way.
   const gal2 = cat === 'gallery' ? copy2('gallery', T.name, d) : undefined
   if (gal2 && c.heading === undefined) vm.title = cased(gal2.heading)
+  // …and Paperback's layout-3 gallery's, the frame's `Gallery` (`gal3`, above; section 6), the same way.
+  if (gal3 && c.heading === undefined) vm.title = cased(gal3.heading)
   // …and a layout-2 pricing's, the frames' `Personalised plans & pricing` (`price2`, above), the same way.
   if (price2 && c.heading === undefined) vm.title = cased(price2.heading)
   // …and a layout-2 calendar's, the frames' `Find a date that works for your event`, the same way.
@@ -2328,7 +2335,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
   // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -2552,7 +2559,15 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // emptied, it reads its seed again (venueCta's rule), as the open source
   // row's label below does.
   // A layout 2 with a tree of its own seeds the frame's `MTV`, off its own table (`gal2`, above).
-  vm.galKicker = cv('kicker', d === 0 && T.name === 'Paperback' ? GALLERY_KICKER_PAPERBACK : gal2 ? gal2.kicker : GALLERY_KICKER)
+  vm.galKicker = cv('kicker', d === 0 && T.name === 'Paperback' ? GALLERY_KICKER_PAPERBACK : gal2 ? gal2.kicker : gal3 ? gal3.kicker : GALLERY_KICKER)
+  // Paperback's layout 3 (section 6): the word after the count of photos, which an untouched field sets by the count itself (`galleryCountOf`), and the seal's
+  // words. Uncased, '' (not drawn) when emptied.
+  if (gal3) {
+    vm.galCountWord = String(cv('countLabel', galleryCountOf(vm.images))).trim()
+    vm.galRing = String(cv('ringText', gal3.ringText)).trim()
+    const sample = defaultImages('gallery', T.name, d) ?? []
+    vm.imagesPos = vm.images.map((url, i) => vm.imagesPos[i] ?? (url && sample.includes(url) ? P3_GALLERY_POS : undefined))
+  }
   // That layout 2's alone: the large photo's tag, uncased, '' when emptied; and the label that opens every photo, a control,
   // so an emptied one reads its seed again, and an untouched one prints its width's word (`Gallery` at 390, the frame's).
   if (gal2) {

@@ -642,7 +642,9 @@ const SEEDS = {
     // Layout 3 (plans/paperback/layout-3.md, call 6: no new photograph): each section seats its own as its session draws it. The header (section 1)
     // is the close-up at the microphone, about 1.21 times enlarged at 1440.
     // The bio's pass (section 2) is the same close-up, in the round.
-    2: { header: paperbackShot1, bio: paperbackShot1 } },
+    // The gallery's (section 6) are the frames' seven in their order at every width; a phone draws the first four.
+    2: { header: paperbackShot1, bio: paperbackShot1,
+      gallery: [paperbackHero, paperbackViewer, paperbackShot1, paperbackShot2, paperbackShot3, paperbackShot4, paperbackShot5] } },
   },
   // The header's avatar card is its own picture, the form's layout-2 stage the hero.
   // Layout 2 (plans/headliner/layout-2.md, call 5, user call, 2026-12-18: reuse a file where it is the same photograph and large enough,

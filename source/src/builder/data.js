@@ -4079,6 +4079,9 @@ export const GALLERY_KICKER_PAPERBACK = 'Media'
 // and the label that opens every photo (`viewLabel`, section call 6), which the 390 frame words `Gallery` where 1440 and 768 say `View list`:
 // an untouched label prints each width's word, a typed one the same words at every width, and an emptied one its seed again (it is a control).
 export const GALLERY2_PAPERBACK = { kicker: 'MTV', heading: '“Mood Swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
+// Paperback's layout-3 gallery (plans/paperback/layout-3.md, section 6; user call, 2026-12-29) prints how many photos the gallery holds and a word after it, `7 photos`:
+// untouched, the word is `photo` for a single one. sectionVm and fieldSeed both call it, on the resolved list.
+export const galleryCountOf = (images) => ((images ?? []).filter(Boolean).length === 1 ? 'photo' : 'photos')
 // Midcentury's layout-2 gallery (plans/midcentury/layout-2.md, section 6; 208:23321): its frame's words are Paperback's, letter for letter, in a
 // table of its own (call 2 A), read through `copy2` the same way.
 export const GALLERY2_MIDCENTURY = { kicker: 'MTV', heading: '“Mood Swing”', featureTag: 'Featured reel', viewLabel: 'View list', viewLabelMobile: 'Gallery' }
@@ -4344,12 +4347,15 @@ const CAL3_PAPERBACK = { heading: 'Book me' }
 // The repertoire's (section 5; 208:19782 · 208:5671 · 208:7309): the script over the heading, the line at the right (1440 alone) and a set's link, with
 // the word it turns to once the set is open (ours: the frames draw no open set).
 const REP3_PAPERBACK = { eyebrow: 'repertoire', heading: 'Curated sets', setsNote: 'Three moods, one night. Mix and match.', setMore: 'View full set', setLess: 'Show less' }
+// The gallery's (section 6; 208:19933 · 208:5899 · 208:7499). The word after the count is no row here: an untouched one follows the count (`galleryCountOf`).
+const GALLERY3_PAPERBACK = { kicker: 'media', heading: 'Gallery', ringText: 'NEW MIX • EVERY MONTH' }
 const COPY3 = {
   header: { Paperback: HERO3_PAPERBACK },
   bio: { Paperback: BIO3_PAPERBACK },
   media: { Paperback: MEDIA3_PAPERBACK },
   calendar: { Paperback: CAL3_PAPERBACK },
   repertoire: { Paperback: REP3_PAPERBACK },
+  gallery: { Paperback: GALLERY3_PAPERBACK },
 }
 export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
@@ -7012,9 +7018,11 @@ export const FIELDS = {
     { k: 'images',  l: 'Photos', type: 'images', max: 7, aspect: [3, 2],
       hint: { '*': 'One per tile. Layout 1 shows the highlighted one in its viewer; layouts 2 and 4 show it as the large photo beside the others.',
         // Paperback's layout 2 (section 6) draws the first five: the large photo and four tiles, the large one alone on a phone.
+        // Its layout 3 (section 6) is a wall of all seven, four on a phone; the published page closes the gaps a missing photo would leave.
         Paperback: 'One per tile. Layout 1 shows the highlighted one in its viewer, and layout 4 as the large photo beside the others. '
           + 'Layout 2 shows the first as the large photo and the next four as tiles (on a phone, the large one alone); on the published '
-          + 'page its View list label opens every photo.',
+          + 'page its View list label opens every photo. Layout 3 shows them all (on a phone, the first four), and a click on the published '
+          + 'page opens a photo full screen, where the arrows reach the rest. With fewer photos, the published page closes the gaps.',
         Lattice: 'One per tile. Layout 1 shows the highlighted one in its viewer, and layout 4 as the large photo beside the others. '
           + 'Layout 2 shows the first as the large photo and the next four as tiles (on a phone, the large one alone); on the published '
           + 'page its View list label opens every photo.',
@@ -7035,11 +7043,12 @@ export const FIELDS = {
     // Headliner's layout 2 prints it too, in maroon (plans/headliner/layout-2.md, section 6).
     // Backline's layout 2 prints it too, in mustard (plans/backline/layout-2.md, section 6).
     // Lattice's layout 2 prints it too, in near-black (plans/lattice/layout-2.md, section 6).
-    { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: { Paperback: [0, 1, 3], Midcentury: [0, 1, 3], Headliner: [0, 1, 3], Backline: [0, 1, 3], Lattice: [0, 1, 3], '*': [0, 3] },
+    { k: 'kicker',  l: 'Small heading', d: GALLERY_KICKER, in: { Paperback: [0, 1, 2, 3], Midcentury: [0, 1, 3], Headliner: [0, 1, 3], Backline: [0, 1, 3], Lattice: [0, 1, 3], '*': [0, 3] },
       // Backline's layout 1 re-measured beside the section number (JP-196, 2026-11-30): 39, 390 binding (41 with the rule alone).
       // Lattice's layout 1 re-measured as the numbered row's words (JP-243): 25, one line at 390.
-      // Paperback's layout 2 (section 6, limits.mjs gallery --themes=6 --designs=1): 41, one line over the heading at 768.
-      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, 25, null, 51], Paperback: [25, 41, null, 39], Headliner: [45, 45, null, 51], Backline: [39, 36, null, 51],
+      // Paperback's layout 2 (section 6, limits.mjs gallery --themes=6 --designs=1): 41, one line over the heading at 768. Its layout 3's script
+      // (plans/paperback/layout-3.md, section 6, --designs=2 --upright): 31, one line short of the seal at 390.
+      chars: { Retro: [44, null, null, 49], Pop: [44, null, null, 39], Lattice: [25, 25, null, 51], Paperback: [25, 41, 31, 39], Headliner: [45, 45, null, 51], Backline: [39, 36, null, 51],
         // Backline's layout 2 (plans/backline/layout-2.md, section 6, limits.mjs gallery --themes=8 --designs=1 --upright): 36, one line of its column at 768.
         // Lattice's layout 2 (plans/lattice/layout-2.md, section 6, limits.mjs gallery --themes=5 --designs=1 --upright): 25, one line of its column at 768.
         // Headliner's layout 2 (plans/headliner/layout-2.md, section 6, limits.mjs gallery --themes=7 --designs=1): 45, one line of its column at 768.
@@ -7055,14 +7064,15 @@ export const FIELDS = {
         Lattice: 'The words beside the section number over the heading in layout 1 (“Media”; the number follows the section’s '
           + 'place on the page), and the small line over the heading in layout 2 (“MTV”; not on a phone). The layouts share what you type. '
           + 'Left empty, they are not drawn. In layout 4 the line is empty by default.',
-        Paperback: 'The handwritten line over the heading in layout 1, and the small line over it in layout 2 (“MTV”; not on a phone). '
+        Paperback: 'The handwritten line over the heading in layouts 1 and 3, and the small line over it in layout 2 (“MTV”; not on a phone). '
           + 'Left empty, it is not drawn.',
         Headliner: 'The small words after the orange dash over the heading in layout 1 (“Media”), and the small line over the heading '
           + 'in layout 2 (“MTV”; not on a phone). Left empty, they are not drawn. In layout 4 the line is empty by default.' } },
     { k: 'heading', l: 'Heading', d: 'See us in action',
       chars: { Retro: [20, 27, 18, 24], Lime: [19, 26, 18, 23], Grunge: [29, 26, 23, 24], Editorial: [16, 26, 11, 20],
         // Paperback's layout 2 (section 6): 19, the seed's two lines at 768 in the room the label leaves (one line at 1440 and 390).
-        Pop: [16, 27, 15, 20], Lattice: [16, 18, 15, 20], Paperback: [16, 19, 15, 20],
+        Pop: [16, 27, 15, 20], Lattice: [16, 18, 15, 20], Paperback: [16, 19, 13, 20],
+        // Its layout 3 (plans/paperback/layout-3.md, section 6, --designs=2 --upright): 13, one line short of the seal at 390 (22 at 768, 47 at 1440).
         // Lattice's layout 2 (plans/lattice/layout-2.md, section 6): 18, the frame's two lines at 768 beside the label; one line at 1440 and 390 holds 19.
         // Headliner's layout 1 measured (limits.mjs gallery --themes=7 --designs=0: 14 at 1440, where a sample's long word shrinks the two-line head); the seed's 16 is the floor. Layouts 3 and 4 are Grunge's.
         // Its layout 2 (plans/headliner/layout-2.md, section 6, limits.mjs gallery --themes=7 --designs=1 --extra-lines=heading): 22, two lines at 768 beside the label (user call, 2026-12-20); one line at 1440 holds 25.
@@ -7074,6 +7084,15 @@ export const FIELDS = {
         // the samples sets a second line); layouts 2-4 are Headliner's, as specAt read them before.
         // Its layout 2 (plans/midcentury/layout-2.md, section 6): 17, two lines at 768 beside the label (the frame's own two); one line at 1440 holds 18.
         Midcentury: [16, 17, 23, 24] } },
+    // Paperback's layout 3 (plans/paperback/layout-3.md, section 6): the word after the count of photos, and the note seal's words and its three states.
+    // Measured (limits.mjs gallery --themes=6 --designs=2 --upright, 2026-12-29): the word 15, one line under the seal at 390 (16 at 1440, 19 at 768); the ring 28.
+    { k: 'countLabel', l: 'Photo count label', d: 'photos', in: { Paperback: [2], '*': [] }, chars: 15,
+      hint: 'The word after the number of photos beside the heading (“7 photos”). The number follows your photos, and so does the word until you type one '
+        + '(“1 photo”). Left empty, neither is drawn.' },
+    { k: 'ringText', l: 'Badge ring text', d: GALLERY3_PAPERBACK.ringText, in: { Paperback: [2], '*': [] }, chars: 28, stamp: 'fit',
+      hint: 'The words round the pink note badge, in capitals. Left empty, the ring is bare.' },
+    { k: 'badgeMode', l: 'Badge', type: 'select', d: 'rotating', opts: BADGE_MODES, in: { Paperback: [2], '*': [] },
+      hint: 'Show the round badge turning, show it still, or hide it. Hidden leaves no gap.' },
     // JP-098: the 768 head row's word, the frame's, uncased. `in` cannot name a
     // width, so the hint does. JP-120 (gallery): layout 1's credit line too.
     // Paperback's layout 1 (JP-236, session 5): the seed is `{name} gallery` (`galleryCreditOf`), at most 22 characters (the header's title cap is 14); the cap is the credit's
@@ -8325,6 +8344,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   const songs = Array.isArray(c.songs) ? c.songs : songSeed(themeName, design)
   // The gallery's opening caption goes with the sample photograph (JP-246); `seedImages` is the template's sample list.
   if (f.k === 'openCaption' && cat === 'gallery') return galleryOpenSeed(c.images, seedImages)
+  // Paperback's layout-3 gallery counts its photos in a word of its own.
+  if (f.k === 'countLabel' && cat === 'gallery') return galleryCountOf(Array.isArray(c.images) ? c.images : seedImages)
   // Headliner's layout-1 hero rings a numeral where the others ring the name (plans/headliner/layout-1.md, section 1).
   if (f.k === 'badgeText' && cat === 'header' && themeName === 'Headliner' && design === 0) return HERO_NUMERAL_HEADLINER
   // Paperback's layout-1 vinyl rings the frame's words (JP-213), and the bio's script eyebrow is the initials and `bio` (JP-233), as
@@ -8649,6 +8670,7 @@ export const INLINE_OFF = {
   // Paperback's vinyl ring (JP-213): the words are an svg textPath at tablet width alone, set in the frame's bullets where the field holds middle dots, so a click on
   // the sticker finds no text that holds the field's copy. The panel edits it, and its focus box lands on the disc.
   'Paperback.2.bio.ringText': 'text on the vinyl badge’s ring (an svg textPath, its separators set as bullets): the badge takes no click; the panel edits it, and its focus box lands on the disc',
+  'Paperback.2.gallery.ringText': 'text on the note seal’s ring (an svg textPath, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
   'Paperback.0.header.badgeText': 'text on the vinyl’s ring (an svg textPath, drawn at tablet width alone, its separators set as bullets): the sticker takes no click; the panel edits it, and its focus box lands on the disc',
   // The discs' rings (JP-217, JP-219): svg textPaths at tablet and phone width alone, their separators set as bullets: the disc takes no click; the panel edits them, and the focus box lands on the disc.
   'Paperback.0.media.ringText': 'text on the music-note disc’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the disc takes no click; the panel edits it, and its focus box lands on the disc',
@@ -8841,6 +8863,8 @@ export const INLINE_PART = {
   // …and its layout 3's, the same two pairs (plans/paperback/layout-3.md, section 3).
   'Paperback.2.media.countLabel': true,
   'Paperback.2.media.totalLabel': true,
+  // …and its layout-3 gallery's `7 photos` (section 6).
+  'Paperback.2.gallery.countLabel': true,
   // …and Midcentury's layout-2 counter, the same two pairs (plans/midcentury/layout-2.md, section 3).
   'Midcentury.1.media.countLabel': true,
   'Midcentury.1.media.totalLabel': true,

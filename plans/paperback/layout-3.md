@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row) and 5 (the repertoire) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-The header, the bio, the media, the calendar and the repertoire are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 6, the gallery.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire) and 6 (the gallery) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+The header, the bio, the media, the calendar, the repertoire and the gallery are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 7, pricing.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -133,7 +133,7 @@ Each seed goes in `COPY3` (below) and is read by `sectionVm` and `fieldSeed` ali
 | Footer | all of it | layout 2's fields |
 
 **Photographs** (each session writes its row of `SEEDS.Paperback.layouts[2]`): the header and the bio's pass `shot-1`; the form `viewer`; the gallery `hero`, `viewer`, `shot-1`, `shot-2`, `shot-3`, `shot-4`, `shot-5`
-(at 390 `hero`, `viewer`, `shot-2`, `shot-1`).
+(the first four at 390, in the same order: section 6).
 
 ## Frame faults, not to copy
 
@@ -445,34 +445,77 @@ A card's ground, mark, shadow and turn go by the set's place in the list (cycled
 5. **A song's artist is not printed on this layout**, as on every template's layout 3; the Songs box keeps it.
 6. **The heading is cut at 15 characters**, for the discs beside it at 390. *Curated sets* is 12.
 
+### Settled in section 6 — the gallery (2026-12-29)
+
+**Four user calls (2026-12-29).**
+1. **Fewer photos close the gaps.** On the published page and in Preview the tiles re-arrange to leave no hole and the section gets shorter: 205 px at 1440 with five photos or fewer, 161 at 768 with four to six and 322 with three or fewer, 154 at 390 with three or fewer. The canvas keeps every seat, an empty one showing the initials, so a click can fill it.
+2. **A click on a photo opens Paperback's viewer** (layout 2's: ink, pink discs, a white count) on that photo, and it walks them all. The phone draws the frame's four tiles and reaches the rest there; no "+3" mark.
+3. **The count is real, its word a field**: `7 photos` at every width. Untouched, the word is `photo` for a single one; emptied, or with no photo, the line is not drawn.
+4. **The seal has the three states**, starting on Rotating, and its words are a field.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackGallery3` on `s.v2 && s.paperback`, after the section's hooks and seam, handed `{ pick, setPick }`; its numbers in `PAPER3_GALLERY`. `pick` is the slot the viewer is open on, as on the shared layout 3. `'gallery'` is in `PAPER3_STAGES`.
+- **`seats` is a mosaic for each number of photos**, the last row the frame's. The live page takes `seats[n - 1]` for the filled slots, the canvas always the last. A hole in the list closes too. With no photo the head stands alone.
+- **The viewer is `PaperbackViewer`**, lifted out of `PaperbackGallery2`, which draws it as before. Closing it here hands the focus back to the tile it was opened from; layout 2's still leaves it on the page.
+- **The seal is the header's `PaperbackSeal3`** at three quarters, which now takes `words`, `weight` and `tail`; the header's is unchanged.
+- The keyline is padding on the ink, not a border: the 768 frame's is 2.75 and a border floors to 2.
+- **The wedge and the blob**: `PaperbackWedge` in `vm.seamAbove`, deep on the right, then `PaperbackBlobFoot` on `vm.blobAbove`. The map and the form are still to draw it.
+
+**The photographs** are `hero`, `viewer`, `shot-1` … `shot-5` at every width. (The plan had `shot-2` before `shot-1` at 390; the frame has the same order as the others.)
+Each is cropped at `50% 22%` (`P3_GALLERY_POS`, `EncoreBuilder.jsx`), found by scanning the seven against the 1440 and 390 renders (21 to 24 where the height is cropped). `sectionVm` binds it to the sample files alone, with no `FOCUS` row, since they stand in other layouts; an artist's own photo stays centred.
+
+**Measured**: 908.9 tall at 1440 (909.1), 860.1 at 768 (860.0) and 648.3 at 390 (648.3); every tile, the heading and the seal within 0.3 px. The count's box is dropped 2 / 2 / 1 px to the frame's baseline.
+
+**Fields**: `kicker` at design 2, and new `countLabel`, `ringText` and `badgeMode`, read there alone. `GALLERY3_PAPERBACK` in `COPY3` seeds them, but for the count's word, which `galleryCountOf(images)` gives `sectionVm` and `fieldSeed` both.
+
+**Caps** (`limits.mjs gallery --themes=6 --designs=2 --upright`): `kicker` 31, `heading` 13 (390, beside the seal; 22 at 768, 47 at 1440), `countLabel` 15, `ringText` 28. `--check` 0 failing, `--seeds` 0 over.
+
+**Proved.**
+- `inline-probe` PASS at 1440 and 768, 3 slots each, no dead click; `ringText` is ledgered off (words on an svg ring) and `countLabel` is a part slot. `focus-probe --prime` PASS at the three widths, 5 controls each. No `PHOTO_OFF` or `PHOTO_HEAD` row: the canvas draws all seven where it takes a click.
+- `photo-probe`: 7 slots a width, PASS with `--blank` (7 appended) and `--drop`. The plain `--check` failed twice on the known timing fault ("the dialog frames null", on other slots each time); a copy that waits 700 ms instead of 160 passed at both widths. `photo-aspect` PASS.
+- `reach`: `countLabel`, `ringText` and `badgeMode` move design 2 alone, `kicker` all four (three probes added to `reach.mjs`).
+- Zero to seven photos at the three widths, live and on the canvas: no hole and no overlap.
+- Published at 1920, 1440, 768 and 390, by a real mouse and by keyboard: a tile opened by click, Enter and Space; the arrows by key and by click; closed by Escape, the X and a click outside, the focus back on its tile with an ink ring and the page where it was. In Preview the first Escape closes the viewer and the second leaves.
+- Under the repertoire at 1440 and the calendar at 768 and 390, directly under the repertoire (the blob), under the header, after the form. No page error, no sideways scroll.
+- The two-server digest against `4a76c7b`: all ten templates on the canvas (1,470 renders) and Paperback live (147). Only the gallery at `arch=2&theme=6` moves. Layout 2's viewer opened, stepped and closed at the three widths. `npm run build` passes.
+
+### For the user (section 6)
+
+1. **The heading is cut at 13 characters**, for the seal beside it at 390. The placeholder allowed 15; the seed is 7.
+2. **The count says 7 where the frame says 15**, since the gallery holds seven photos at most.
+3. **With six photos at 1440 the large one grows to three rows** (664 x 602) and the section keeps its height.
+4. **A photo added while the editor shows Mobile is framed tall** (about 1:2): the editor crops to the largest tile, and on a phone that is the tall one by a hair. On a computer such a photo in a wide seat shows only a band. Adding photos on Desktop avoids it.
+5. **The empty tiles show on the canvas and not on the published page** (call 1), so with fewer than seven photos the two differ in height.
+6. **With no photos the published section is its heading alone**, about 307 px tall at 1440.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine and section 5's six are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
+*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six and section 6's six are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
 page knows the date (8).
 
-## The prompt for section 6
+## The prompt for section 7
 
 ```
-Paperback layout 3, section 6: the gallery.
+Paperback layout 3, section 7: pricing.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 4 are committed; section 5, the repertoire, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 5 are committed; section 6, the gallery, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it, Settled in section 5 above all: the blob and the raised head), plans/paperback/layout-2.md (section 6 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3), notes/gallery.md (everything on layout 3: the mosaic, the fullscreen viewer) and notes/photography.md.
+Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 7 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/pricing.md (everything on layout 3: the chip row that filters the stack, and which row is featured).
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: the gallery is 208:19933 at 1440 (909.1 tall), 208:5899 at 768 (860) and 208:7499 at 390 (648.3). Its head's wedges are 208:19971, 208:5964 and 208:7529.
+Figma file ORILFywSzuadscu6RzskCW, read-only: pricing is 208:19999 at 1440 (1126 tall), 208:5965 at 768 (860) and 208:7557 at 390 (1348).
 
-1. Read the gallery's nodes at three widths, its head's slant, the mosaic and the note seal.
+1. Read pricing's nodes at three widths: the head, the switch and its note chip, the four turned rows, and the vinyl seal at 768 and 390.
 2. Ask me the section's open choices with measured numbers, and wait:
-   - more or fewer than seven photos at 1440 and 768, and than four at 390: which tiles grow or drop, and whether the rest are reached in the viewer alone;
-   - the count: the frame says 15 photos and draws seven; ours counts the photos on the page;
-   - what a click on a tile opens, and whether the shared layout-3 viewer is dressed in Paperback's look as layout 2's is;
-   - the note seal: Visible / Hidden, or the header's three states.
-3. Draw PaperbackGallery3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'gallery' to PAPER3_STAGES. Its ground is the theme's yellow; its head is a PaperbackWedge in vm.seamAbove, deep on the right (indigo under the repertoire at 1440, lilac under the calendar at 768 and 390). After the wedge it draws PaperbackBlobFoot on vm.blobAbove, as PaperbackCalendar3 does. It meets pricing straight.
-4. Fields: kicker, heading, the word after the count and the seal's words; COPY3, caps, INLINE_OFF, PHOTO_OFF and PHOTO_HEAD, the gallery's row of SEEDS.Paperback.layouts[2] (no new photograph), and the probes at layout 3, photo-probe with --blank and --drop and photo-aspect among them.
-5. The published tab at 1920, 1440, 768 and 390, with the tiles and the viewer worked by a real click and by keyboard (Escape closes it, in Preview too); the section under the repertoire at 1440 and under the calendar at 768 and 390, directly under the repertoire at the narrow widths (the blob), under the header and moved to another place; the two-server digest: only the gallery at arch=2, theme 6 may move.
-6. Write Settled in section 6 and For the user in the plan, and the gallery's notes.
+   - what the Duo / Trio / Band switch does: filter the rows, or change their prices;
+   - the 768 rows, which drop their line of hours, their features and the word from: follow the frame, or print them;
+   - The Festival's row, white at 768 where 1440 and 390 are lilac;
+   - more or fewer than four packages, and which row is lit;
+   - the vinyl seal: the three states of the header's, and nothing at 1440, as drawn.
+3. Draw PaperbackPricing3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'pricing' to PAPER3_STAGES. Its ground is the theme's yellow. It meets the gallery above it straight, and the map below draws its own slant.
+4. Fields: a new eyebrow, heading, intro, offer and the seal's words; COPY3, caps, INLINE_OFF, the packages' own seed if the frame's differ (tiersSeed), and the probes at layout 3.
+5. The published tab at 1920, 1440, 768 and 390, with the switch and each Enquire worked by a real click and by keyboard; the section under the gallery, under the header and moved to another place; the two-server digest: only pricing at arch=2, theme 6 may move.
+6. Write Settled in section 7 and For the user in the plan, and pricing's notes.
 
 Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
 
-Then stop and print the prompt for section 7, pricing. Do not refresh the root index.html.
+Then stop and print the prompt for section 8, the map. Do not refresh the root index.html.
 ```

@@ -1242,7 +1242,12 @@ Never put `overflow` on the row, or the sticky cell loses the page's scroller; t
 ### Paperback · layout 3 · The repertoire and the row's foot (section 5, 2026-12-29)
 
 **`PaperbackRepertoire3`** (`notes/repertoire.md`, *Paperback · layout 3*). It rises 88 frame px over the composed row (28 and 17 over the narrow media) by `vm.seamRise`, and its slanted head is a clip on its own indigo, so the wave behind shows through.
-The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror line stands 15 above the feet at 1440 (`PAPER3_WAVE_FOOT`), under the slant. **`PaperbackBlobFoot`** on `vm.blobAbove` is the repertoire's blob running on into the next section's slant at 768 and 390: the calendar draws it, and the gallery, map and form must when they are fitted.
+The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror line stands 15 above the feet at 1440 (`PAPER3_WAVE_FOOT`), under the slant. **`PaperbackBlobFoot`** on `vm.blobAbove` is the repertoire's blob running on into the next section's slant at 768 and 390: the calendar and the gallery draw it, and the map and form must when they are fitted.
+
+### Paperback · layout 3 · The gallery (section 6, 2026-12-29)
+
+**`PaperbackGallery3`** (`notes/gallery.md`, *Paperback · layout 3*). **`PaperbackViewer`** is the full-screen viewer both of Paperback's own galleries open. **`PaperbackSeal3`** takes `words`, `weight` and `tail`, so a later section's note seal is the same piece at its own size and turn.
+A keyline that is not a whole number of pixels is padding on the ink, never a border, which floors.
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
