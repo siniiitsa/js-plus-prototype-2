@@ -238,7 +238,7 @@ const HEADS = new Set(['heading', 'statement'])
 function seedRows(cat, f, themeName, design) {
   switch (f.type) {
     case 'songs': return D.songSeed(themeName, design)
-    // A design that draws Sold out (`sellsOut`: layout 1 of Backline, Paperback, Headliner and Lattice) is probed with row 0 ticked: its
+    // A design that draws Sold out (`sellsOut`: layout 1 of Backline, Paperback, Headliner and Lattice, and Paperback's layout 3) is probed with row 0 ticked: its
     // stamp or pill, wider than a Tickets button, leaves the narrowest venue column. The tick is stored, since the sample's own default
     // drops once the probe rewrites its venue.
     case 'gigs': {
@@ -366,6 +366,8 @@ const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.ki
 function twinsOf(p, themeName, design) {
   const seed = alnum(seedOf(p, themeName, design))
   const out = {}
+  // Paperback's layout-3 sample sells nothing out (`gigSoldOut`), so its pill is probed with row 0 ticked.
+  if (p.key === 'soldLabel' && D.copy3('map', themeName, design)) out.gigs = D.gigsSeed(themeName, design).map((r, i) => (i === 0 ? { ...r, soldOut: true } : r))
   if (!seed) return out
   for (const f of D.FIELDS[p.cat] ?? []) {
     if (f === p.f || SKIP.has(f.type) || COLS[f.type] || !D.fieldReach(f, themeName, design)) continue

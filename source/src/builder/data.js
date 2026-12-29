@@ -4353,6 +4353,13 @@ const GALLERY3_PAPERBACK = { kicker: 'media', heading: 'Gallery', ringText: 'NEW
 const PRICING3_PAPERBACK = {
   eyebrow: 'pricing', heading: 'Four ways to book this act', unit: 'from', rowCta: 'Enquire', ringText: 'NOW BOOKING • WEDDINGS • CLUBS',
 }
+// The map's (section 8; 208:20168 · 208:6112 · 208:7745): the script, the heading (no full stop), the three tabs' words, a row's link and the button's two words
+// (`ctaLess` ours: the frames draw no open list), and the seal's. The tabs' counts, the pins and the radius are worked out; the foot line's first word follows
+// the picked town (`mapCountryOf`), so it is no row here.
+const MAP3_PAPERBACK = {
+  kicker: 'gigs & travel', heading: "Where I'm playing", chipAll: 'All', chipUpcoming: 'Upcoming', chipPast: 'Past', ticketsLabel: 'Tickets',
+  cta: 'See all gigs', ctaLess: 'Show less', ringText: 'NOW BOOKING • WEDDINGS • CLUBS',
+}
 const COPY3 = {
   header: { Paperback: HERO3_PAPERBACK },
   bio: { Paperback: BIO3_PAPERBACK },
@@ -4361,6 +4368,7 @@ const COPY3 = {
   repertoire: { Paperback: REP3_PAPERBACK },
   gallery: { Paperback: GALLERY3_PAPERBACK },
   pricing: { Paperback: PRICING3_PAPERBACK },
+  map: { Paperback: MAP3_PAPERBACK },
 }
 export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
@@ -4724,13 +4732,14 @@ export const gigsSeed = (themeName, d) => (themeName === 'Backline' && d === 0 ?
 // frame's own sold-out gig is: the first sample, while it is still in its own row (JP-180's rule). A seed flag would be
 // stored with the first edit of any gig, and an artist typing their gig over the first sample would publish it sold out.
 // Only the designs `sellsOut` names draw it (Backline's JP-184, Paperback's JP-222, Headliner's JP-208, Lattice's JP-247 and Midcentury's section 6, each in its own arm).
-export const gigSoldOut = (g, i) => (typeof g?.soldOut === 'boolean' ? g.soldOut
-  : i === 0 && String(g?.venue ?? '').trim() === GIGS[0].venue)
+// Paperback's layout 3 marks the ticked gigs alone (plans/paperback/layout-3.md, section 8; user call, 2026-12-29): its frame sells nothing out, so the sample does not.
+export const gigSoldOut = (g, i, themeName, d) => (typeof g?.soldOut === 'boolean' ? g.soldOut
+  : i === 0 && String(g?.venue ?? '').trim() === GIGS[0].venue && !copy3('map', themeName, d))
 // The designs whose map draws Sold out: Backline's stamp (JP-184) and the pills of Paperback (JP-222), Headliner (JP-208) and Lattice
-// (JP-247), and Midcentury's rust tag (plans/midcentury/layout-1.md, section 6), layout 1 of each. GigsField shows its tick there alone, and
+// (JP-247), and Midcentury's rust tag (plans/midcentury/layout-1.md, section 6), layout 1 of each, and the pill of Paperback's layout 3. GigsField shows its tick there alone, and
 // limits.mjs measures the gig columns beside it.
 const SELLS_OUT = ['Backline', 'Paperback', 'Headliner', 'Lattice', 'Midcentury']
-export const sellsOut = (themeName, d) => d === 0 && SELLS_OUT.includes(themeName)
+export const sellsOut = (themeName, d) => (d === 0 && SELLS_OUT.includes(themeName)) || !!copy3('map', themeName, d)
 // The events map's real place and reach (user call, 2026-11-09). `c.place` is
 // `{ name, region, country, lat, lon }`, picked from the panel's lookup and
 // stored whole; `c.miles` is the radius in miles. Both are seeded here, and
@@ -4788,10 +4797,13 @@ export const mapBaseStat = (c, n = 14) => {
 export const mapPlaceLabel = (c, n = 14) => placeWord(mapPlaceOf(c).name, n)
 // Paperback's layout-2 map card foot, the frame's `UK · 8 pins · 120 mi radius` (section 9): the town's country code (GB reads UK), the
 // number of gigs (Lime's `N pins`) and the radius, each dropped when it has nothing to say.
-export const mapFootOf = (c, n) => {
+// Paperback's layout 3 hands its first word over (`lead`), which the artist can type.
+export const mapCountryOf = (c) => {
   const p = mapPlaceOf(c)
-  const cc = p.cc === 'GB' ? 'UK' : p.cc
-  return [cc, n ? `${n} ${n === 1 ? 'pin' : 'pins'}` : '', `${mapMilesOf(c)} mi radius`].filter(Boolean).join(' · ')
+  return p.cc === 'GB' ? 'UK' : p.cc
+}
+export const mapFootOf = (c, n, lead = mapCountryOf(c)) => {
+  return [lead, n ? `${n} ${n === 1 ? 'pin' : 'pins'}` : '', `${mapMilesOf(c)} mi radius`].filter(Boolean).join(' · ')
 }
 // The stat wall's seed: the frame's four, its Radius and Base cells following
 // the picked radius and town.
@@ -7409,7 +7421,7 @@ export const FIELDS = {
           // Paperback layout 1 measured 2026-11-21 (limits.mjs map --themes=6 --designs=0): the other
           // designs keep the row they read before (Pop's venue, `'*'` for the rest). Layout 2 re-measured 2026-12-15 (its own tree, section 9 of
           // plans/paperback/layout-2.md): 18, the list row's one line at 768 beside a ticket `↗` (seeded rows draw none), the featured card's 29.
-          Paperback: [25, 18, 26, 32],
+          Paperback: [25, 18, 24, 32],
           // Headliner layout 1 measured 2026-12-01 beside the Sold out pill (JP-208; limits.mjs map --themes=7 --designs=0, which ticks row 0). At 390 the pill leaves the
           // venue about 178 px, so it is allowed a second line (--extra-lines=gigs.venue), as the frame's own sold-out row takes, inside the same 106 px row: it holds 31
           // there, and stays at 24, the one line an unsold row holds (measured alone, 2026-11-23). City and time came down under the pill (72 → 46, 27 → 14); month and day each alone
@@ -7439,8 +7451,8 @@ export const FIELDS = {
         // where a shorter cap drew `Door…` and lost the hour. Layout 2's was 5, its seed's length; limits.mjs reads 11 or more there on all nine (2026-11-29), and 11 at Pop's
         // layout 1 and 25 at Retro's layout 4, which were 8 and 10.
         time: { Retro: [13, 11, 13, 11], Pop: [11, 11, 13, 13], Lattice: [14, 11, 13, 13], Paperback: [11, 27, 13, 13], Headliner: [14, 11, 13, 13], Backline: [13, 11, 13, 13], Midcentury: [18, 11, 13, 13], '*': [13, 11, 13, 13] },
-        month: { Retro: [7, 4, 11, 9], Lime: [5, 3, 12, 9], Pop: [9, 5, 12, 9], Lattice: [8, 5, 12, 9], Paperback: [8, 7, 12, 9], Headliner: [11, 5, 12, 9], Backline: [4, 5, 12, 9], Midcentury: [9, 8, 12, 9], '*': [5, 5, 12, 9] },
-        day: { Retro: [5, 5, 5, 5], Lattice: [3, 3, 5, 5], Paperback: [4, 4, 5, 5], Headliner: [5, 3, 5, 5], Backline: [2, 3, 5, 5], Midcentury: [4, 5, 5, 5], '*': [6, 3, 5, 5] },
+        month: { Retro: [7, 4, 11, 9], Lime: [5, 3, 12, 9], Pop: [9, 5, 12, 9], Lattice: [8, 5, 12, 9], Paperback: [8, 7, 6, 9], Headliner: [11, 5, 12, 9], Backline: [4, 5, 12, 9], Midcentury: [9, 8, 12, 9], '*': [5, 5, 12, 9] },
+        day: { Retro: [5, 5, 5, 5], Lattice: [3, 3, 5, 5], Paperback: [4, 4, 4, 5], Headliner: [5, 3, 5, 5], Backline: [2, 3, 5, 5], Midcentury: [4, 5, 5, 5], '*': [6, 3, 5, 5] },
       },
       // The page size is vm.gigPage (five) except in layout 4, whose whole
       // list is a one-gig ticker. The cities are read
@@ -7451,7 +7463,7 @@ export const FIELDS = {
       hint: {
         '*': GIGS_HINT,
         Backline: `${GIGS_HINT} In layout 1, a show ticked Sold out is stamped in place of its Tickets button. Layout 2 prints the weekday over each date, worked out the same way.`,
-        Paperback: `${GIGS_HINT} In layout 1, a show ticked Sold out gets a pink pill in place of its Tickets button.`,
+        Paperback: `Each row is one show. A row with a tickets link becomes a real link on the published page. Layouts 1 and 2 page the list five at a time; layout 3 lists five (three on a phone) and its button opens the rest; layout 4’s ticker shows one at a time. On the published page layout 3 sorts the shows into its Upcoming and Past tabs by the date, against the day of the visit; a show without a real date and a four-digit year stands under the first tab alone. In layouts 1 and 3, a show ticked Sold out gets a pink pill in place of its Tickets link.`,
         Headliner: `${GIGS_HINT} In layout 1, a show ticked Sold out has a pill in place of its Tickets button.`,
         Lattice: `${GIGS_HINT} In layout 1, a show ticked Sold out gets an orange pill in place of its Tickets button.`,
         Midcentury: `${GIGS_HINT} In layout 1, a show ticked Sold out gets a rust tag in place of its Tickets tag.`,
@@ -7468,7 +7480,7 @@ export const FIELDS = {
       hint: 'A short name for your town beside the dot on the rings. It starts as “mcr” while the town is Manchester. Left empty, it is not drawn.' },
     // Midcentury's 9 is the venue's: alone the tag holds 29, but at 390 a tenth letter leaves a 22-letter venue beside it a third line, and 29 left it one
     // letter a line (plans/midcentury/layout-1.md, section 6).
-    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], Paperback: [0], Headliner: [0], Lattice: [0], Midcentury: [0], '*': [] }, chars: { Backline: [10], Paperback: [12], Headliner: [11], Lattice: [10], Midcentury: [9] },
+    { k: 'soldLabel', l: 'Sold-out stamp', d: MAP_BACKLINE.soldLabel, in: { Backline: [0], Paperback: [0, 2], Headliner: [0], Lattice: [0], Midcentury: [0], '*': [] }, chars: { Backline: [10], Paperback: [12, null, 10], Headliner: [11], Lattice: [10], Midcentury: [9] },
       hint: { '*': 'Stamped on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
         Paperback: 'The pink pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
         Headliner: 'The words in the orange pill on each gig ticked Sold out in the list above, where its Tickets button would be. Left empty, that place stays bare.',
@@ -7480,6 +7492,24 @@ export const FIELDS = {
     // sold-out pill 37 at phone (91 at desktop), held to 12: a pill is a word or two, and a longer one takes the venue's room.
     { k: 'turfLabel', l: 'Arrow caption', d: MAP_TURF_PAPERBACK, in: { Paperback: [0], '*': [] }, chars: 33,
       hint: 'The handwritten words by the black arrow on the lilac card. Shown on desktop only. Left empty, it is not drawn.' },
+    // Paperback's layout 3 (plans/paperback/layout-3.md, section 8): the three tabs' words and a row's link, each reading its first words again when emptied, since the
+    // control stands; the foot line's first word, which follows the picked town until it is typed over; and the seal's words.
+    // Caps (limits.mjs map --themes=6 --designs=2 --upright, 2026-12-29): the probe reads 50 and more a tab, 34 the link, 74 the foot word, each alone at 390; a tab is
+    // held to 10, what keeps the three on one row there, the link to 12 and the sold-out pill to 10 (it reads 31), what leaves a venue its one line at 24 (33 beside the seeded pill). The ring holds 31.
+    { k: 'chipAll', l: 'Tab: every gig', d: MAP3_PAPERBACK.chipAll, in: { Paperback: [2], '*': [] }, chars: 10,
+      hint: 'The first tab over the list. Left empty, it reads “All” again.' },
+    { k: 'chipUpcoming', l: 'Tab: upcoming gigs', d: MAP3_PAPERBACK.chipUpcoming, in: { Paperback: [2], '*': [] }, chars: 10,
+      hint: 'Before its count, which the published page works out from each gig’s date on the day of the visit; here every gig counts as upcoming. Left empty, it reads “Upcoming” again.' },
+    { k: 'chipPast', l: 'Tab: past gigs', d: MAP3_PAPERBACK.chipPast, in: { Paperback: [2], '*': [] }, chars: 10,
+      hint: 'Before its count, worked out the same way. A tab with no gigs is faded. Left empty, it reads “Past” again.' },
+    { k: 'ticketsLabel', l: 'Tickets link', d: MAP3_PAPERBACK.ticketsLabel, in: { Paperback: [2], '*': [] }, chars: 12,
+      hint: 'On every gig here; on the published page, on each gig that has a tickets link. Left empty, it reads “Tickets” again.' },
+    { k: 'footLabel', l: 'Map line, first word', d: 'UK', in: { Paperback: [2], '*': [] }, chars: 20,
+      hint: 'Starts the line at the foot of the map, before the number of pins and the radius. It follows the town you pick until you type over it. Left empty, the line starts with the pins.' },
+    { k: 'ringText', l: 'Badge ring text', d: MAP3_PAPERBACK.ringText, in: { Paperback: [2], '*': [] }, chars: 30, stamp: 'fit',
+      hint: 'The words round the vinyl badge, in capitals. The badge shows on a desktop only. Left empty, the ring is bare.' },
+    { k: 'badgeMode', l: 'Badge', type: 'select', d: 'rotating', opts: BADGE_MODES, in: { Paperback: [2], '*': [] },
+      hint: 'Show the round badge turning, show it still, or hide it. On a desktop only: the tablet and phone pages have no badge.' },
     // JP-071: layout 3's eyebrow, JP-090: layout 1's, JP-095 (b): layout 2's
     // "Travel radius". Layouts 1 and 3 stopped drawing it 2026-11-12, so the
     // field is layout 2's alone and its seed is its `d`.
@@ -7488,16 +7518,16 @@ export const FIELDS = {
     // line, so they are set together and not by `limits.mjs`, which types into one box at a time: `kicker` 21 beside `chipLabel` 12, `venueCta` 12
     // beside `routeCta` 16 (one row of pills at 390), `homeLabel` beside `venueLabel` at 24 each. `travelTime` and `fee` take a second line in their tile by
     // design, as does a gig's `venue` (33): its `--check` needs `--extra-lines=gigs.venue,travelTime,fee`.
-    { k: 'kicker',  l: 'Small heading', d: MAP_KICKER_2, in: [1],
+    { k: 'kicker',  l: 'Small heading', d: MAP_KICKER_2, in: { Paperback: [1, 2], '*': [1] },
       // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 9; limits.mjs map --themes=9 --designs=1, 2026-12-17): 19, what keeps the clay tag on the
       // eyebrow's row at 768 beside the tag's seed (51 at 1440, 28 at 390).
       // Backline's (plans/backline/layout-2.md, section 9; limits.mjs map --themes=8 --designs=1 --extra-lines=gigs.venue,travelTime,fee, 2026-12-22) are set by the
       // same three pairs, at 768: `kicker` 21 beside `chipLabel` 13, `venueCta` 11 beside `routeCta` 14, `homeLabel` beside `venueLabel` at 22 each.
       // Lattice's (plans/lattice/layout-2.md, section 9, 2026-12-24) by the pairs too: `kicker` 22 on two lines at 768 beside `chipLabel` 12, `venueCta` 12 beside `routeCta` 14
       // (one row at 390; they stack at 768), `homeLabel` beside `venueLabel` at 21 each (390; at 768 the venue's takes the frame's two lines).
-      chars: { Retro: [null, 30], Lime: [null, 26], Pop: [null, 30], Paperback: [null, 18], Midcentury: [null, 19], Headliner: [null, 21], Backline: [null, 21], Lattice: [null, 22], '*': [null, 30] },
+      chars: { Retro: [null, 30], Lime: [null, 26], Pop: [null, 30], Paperback: [null, 18, 45], Midcentury: [null, 19], Headliner: [null, 21], Backline: [null, 21], Lattice: [null, 22], '*': [null, 30] },
       hint: { '*': 'The small line over the travel card’s heading. Left empty, it is not drawn.',
-        Paperback: 'The handwritten line by the sparkle over the travel card’s heading. Left empty, it is not drawn.',
+        Paperback: 'The handwritten line by the sparkle over the heading. Left empty, it is not drawn.',
         Headliner: 'The line beside the orange arrow over the travel card’s heading. Left empty, neither is drawn.',
         Lattice: 'The words after the section number on the travel card. The number follows the section’s place on the page. Left empty, neither is drawn.' } },
     // JP-090: layout 1's label over the gig list; the "· 5" count is the page's.
@@ -7523,7 +7553,7 @@ export const FIELDS = {
     { k: 'heading', l: 'Heading', d: 'Manchester',
       // Layouts 1 and 2 start from the picked town (mapHeadingSeed).
       chars: { Retro: [20, 20, 39, 25], Lime: [19, 17, 34, 24], Grunge: [16, 20, 37, 25], Editorial: [11, 19, 22, 22],
-        Pop: [17, 21, 25, 23], Lattice: [12, 20, 25, 23], Paperback: [11, 22, 23, 23],
+        Pop: [17, 21, 25, 23], Lattice: [12, 20, 25, 23], Paperback: [11, 22, 21, 23],
         // Headliner layout 1 measured (limits.mjs map --themes=7 --designs=0): 15 at 1440, 12 at 768, 11 at 390 (a twelfth letter wraps the town); layouts 2-4 are Grunge's.
         Headliner: [11, 25, 37, 25],
         // Backline layout 1 measured (limits.mjs map --themes=8 --designs=0): 16 at 1440, 12 at 768, 11 at 390 (a twelfth letter wraps the town; the seed's `manchester.` is exactly 11);
@@ -7536,7 +7566,7 @@ export const FIELDS = {
     // Layout 2's travel card prints the header's Location instead, under its
     // own "Based in" label (JP-096, user call, 2026-10-01): the frame's value is
     // the town alone, and this field's copy says "Based in" itself.
-    { k: 'base',    l: 'Based in',       d: MAP_BASE, in: [0, 2],
+    { k: 'base',    l: 'Based in',       d: MAP_BASE, in: { Paperback: [0], '*': [0, 2] },
       chars: { Retro: [29, null, 33], Lime: [35, null, 27], Grunge: [39, null, 33], Lattice: [19, null, 33], Paperback: [25, null, 28], Headliner: [31, null, 33], Backline: [28, null, 33], Midcentury: [23, null, 33], '*': [24, null, 33] },
       hint: 'Layout 1 prints it beside the map and layout 3 under it. Layout 2’s travel card '
           + 'shows the Location you typed on the header instead.' },
@@ -7604,9 +7634,13 @@ export const FIELDS = {
     // draws one. Live it lifts the pager and lists every gig under the current
     // filter; where the list is already one page it stays a picture (the
     // Soundcloud rule). An emptied label drops the pill.
+    // Paperback's opens the rest in place and turns to `ctaLess` (section 8 of plans/paperback/layout-3.md; user call, 2026-12-29); each reads its first words again when emptied.
+    { k: 'ctaLess', l: 'Button, list open', d: MAP3_PAPERBACK.ctaLess, in: { Paperback: [2], '*': [] }, chars: 20,
+      hint: 'What the button reads on the published page once it has opened the list. Left empty, it reads “Show less” again.' },
     { k: 'cta',     l: 'Button (layout 3)', d: 'See all gigs', in: [2],
       chars: { Paperback: [null, null, 20], '*': [null, null, 24] },
-      hint: 'Lists every gig at once on the published page, when there is more than one page of them.' },
+      hint: { '*': 'Lists every gig at once on the published page, when there is more than one page of them.',
+        Paperback: 'Opens the rest of the list on the published page. It stands there only while gigs are hidden: past five, or past three on a phone. Left empty, it reads “See all gigs” again.' } },
     // Layout 3's QA fields, which layout 2 reads as well since JP-040 (its fit
     // had dropped all four as claims) — all but `status`, which layout 2 does
     // not draw (user call, 2026-10-14). None names a layout in its label: the
@@ -7614,19 +7648,19 @@ export const FIELDS = {
     // Paperback's layout 2 draws it at both its seats (section call 9 (4), reversing 2026-10-14 there alone): the map card's `● In transit`
     // and every row's cyan pill, one field.
     // Midcentury's layout 2 draws it at the same two seats (its section 9): the map card's `● In transit` and every row's navy tag.
-    { k: 'status',  l: 'Map label', d: MAP_STATUS, in: { Paperback: [1, 2], Midcentury: [1, 2], Headliner: [1, 2], Backline: [1, 2], Lattice: [1, 2], '*': [2] },
+    { k: 'status',  l: 'Map label', d: MAP_STATUS, in: { Paperback: [1], Midcentury: [1, 2], Headliner: [1, 2], Backline: [1, 2], Lattice: [1, 2], '*': [2] },
       // Midcentury's layout 2 (its section 9, measured 2026-12-17): 11, the row's tag beside the venue at 768 (31 at 1440, 20 at 390).
       chars: { Paperback: [null, 13, 20], Midcentury: [null, 11, 20], Headliner: [null, 11, 20], Backline: [null, 12, 20], Lattice: [null, 12, 20], '*': [null, null, 20] },
       hint: { '*': 'The tag above the featured gig.',
-        Paperback: 'The tag over the featured gig on the map card; layout 2 also prints it on every gig in the list. Left empty, it is not drawn.',
+        Paperback: 'The tag over the featured gig on the map card, and on every gig in the list. Left empty, it is not drawn.',
         Midcentury: 'The tag over the featured gig on the map card; layout 2 also prints it on every gig in the list. Left empty, it is not drawn.',
         Headliner: 'The words over the featured gig on the map card; layout 2 also prints them at the end of every gig in the list. Left empty, they are not drawn.',
         Backline: 'The words over the featured gig on the map card; layout 2 also prints them in a dotted box on every gig in the list. Left empty, neither is drawn.',
         Lattice: 'The words over the featured gig on the map card; layout 2 also prints them in an outlined tag on every gig in the list. Left empty, neither is drawn.' } },
-    { k: 'updated', l: 'Map caption', d: MAP_UPDATED, in: [1, 2],
+    { k: 'updated', l: 'Map caption', d: MAP_UPDATED, in: { Paperback: [1], '*': [1, 2] },
       // Midcentury's layout 2 (its section 9): 38, arithmetic, what keeps it on the Map label's row at 390 with that label at its cap (the probe reads 53, alone).
       chars: { Lime: [null, 31, 31], Paperback: [null, 53, 32], Midcentury: [null, 38, 34], Headliner: [null, 42, 34], Backline: [null, 38, 34], Lattice: [null, 28, 34], '*': [null, 35, 34] } },
-    { k: 'expand',  l: 'Map link text', d: MAP_EXPAND, in: [1, 2],
+    { k: 'expand',  l: 'Map link text', d: MAP_EXPAND, in: { Paperback: [1], '*': [1, 2] },
       chars: { Paperback: [null, 35, 22], Headliner: [null, 28, 22], Backline: [null, 28, 22], '*': [null, 22, 22] },
       hint: 'Opens directions to the gig the panel is showing, on the published page. Leave empty to hide it.' },
     { k: 'span',    l: 'Map side note', d: MAP_SPAN, in: [3],
@@ -8384,6 +8418,8 @@ export function fieldSeed({ cat, f, themeName, design, c = {}, artistName, email
   // …and its layout-3 words (`COPY3`).
   const own3 = copy3(cat, themeName, design)
   if (own3 && f.k in own3) return own3[f.k]
+  // …and its map's foot line, whose first word follows the picked town.
+  if (f.k === 'footLabel' && cat === 'map') return mapCountryOf(c)
   // …and its calendar's line over the heading, `Book <first name>®`, which follows the name and so is no word of the table (`cal2KickerOf`).
   if (own2 && f.k === 'eyebrow' && cat === 'calendar') return cal2KickerOf(artistName)
   // The act type is the header's alone (`shared`: the gallery's `kicker` is another field).
@@ -8696,6 +8732,9 @@ export const INLINE_OFF = {
   // the sticker finds no text that holds the field's copy. The panel edits it, and its focus box lands on the disc.
   'Paperback.2.bio.ringText': 'text on the vinyl badge’s ring (an svg textPath, its separators set as bullets): the badge takes no click; the panel edits it, and its focus box lands on the disc',
   'Paperback.2.gallery.ringText': 'text on the note seal’s ring (an svg textPath, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
+  'Paperback.2.map.ringText': 'text on the vinyl seal’s ring (an svg textPath, drawn at desktop width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
+  'Paperback.2.map.ctaLess': 'live-only copy: the button reads it only while the list is open, and the canvas opens none',
+  'Paperback.2.map.soldLabel': 'drawn on ticked gigs alone, and the sample ticks none; the panel edits it',
   'Paperback.2.pricing.ringText': 'text on the vinyl seal’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
   'Paperback.0.header.badgeText': 'text on the vinyl’s ring (an svg textPath, drawn at tablet width alone, its separators set as bullets): the sticker takes no click; the panel edits it, and its focus box lands on the disc',
   // The discs' rings (JP-217, JP-219): svg textPaths at tablet and phone width alone, their separators set as bullets: the disc takes no click; the panel edits them, and the focus box lands on the disc.
@@ -8842,6 +8881,8 @@ export const INLINE_HEAD = {
   'Lattice.1.map.gigs.month': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
   'Lattice.1.map.gigs.day': 'not drawn: the featured gig’s date is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
   'Lattice.1.map.gigs.time': 'not drawn: the featured gig’s time is printed nowhere (its card’s tag is the Travel card tag); the list prints the others’',
+  // Paperback's layout-3 map (plans/paperback/layout-3.md, section 8) lists the first five gigs at 1440 and 768 (`drawnRows`).
+  'Paperback.2.map.gigs': 'live-only copy: this gig is past the fifth, behind the list’s button',
   // Paperback's layout-2 testimonials (section 11) print one review on the card, the resting one (`testiRestOf`: the sample's second, else
   // the first); the tiles print every review's initials, which are no slot.
   'Paperback.1.testimonials.quotes.quote': 'live-only copy: the card shows one review; a visitor picks the others by their tiles',
@@ -8892,6 +8933,10 @@ export const INLINE_PART = {
   'Paperback.2.media.totalLabel': true,
   // …and its layout-3 gallery's `7 photos` (section 6).
   'Paperback.2.gallery.countLabel': true,
+  // …and its layout-3 map's `Upcoming · 5` and `UK · 5 pins · 120 mi radius` (section 8).
+  'Paperback.2.map.chipUpcoming': true,
+  'Paperback.2.map.chipPast': true,
+  'Paperback.2.map.footLabel': true,
   // …and Midcentury's layout-2 counter, the same two pairs (plans/midcentury/layout-2.md, section 3).
   'Midcentury.1.media.countLabel': true,
   'Midcentury.1.media.totalLabel': true,
@@ -8962,6 +9007,11 @@ export const INLINE_LINES = {
   'Paperback.1.map.gigs.time': ['{city} · {time}', '{}'],
   'Paperback.1.map.gigs.month': ['{}'],
   'Paperback.1.map.gigs.day': ['{}'],
+  // …and its layout 3 the same rows, every one of them (plans/paperback/layout-3.md, section 8).
+  'Paperback.2.map.gigs.city': ['{city} · {time}', '{}'],
+  'Paperback.2.map.gigs.time': ['{city} · {time}', '{}'],
+  'Paperback.2.map.gigs.month': ['{}'],
+  'Paperback.2.map.gigs.day': ['{}'],
   // Midcentury's layout-2 map prints the same lines (its section 9).
   'Midcentury.1.map.gigs.city': ['{city} · {time}', '{}'],
   'Midcentury.1.map.gigs.time': ['{city} · {time}', '{}'],

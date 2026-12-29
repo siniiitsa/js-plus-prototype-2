@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery) and 7 (pricing) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-The header, the bio, the media, the calendar, the repertoire, the gallery and pricing are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 8, the map.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing) and 8 (the map) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+The header, the bio, the media, the calendar, the repertoire, the gallery, pricing and the map are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 9, the form.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -528,35 +528,74 @@ Each is cropped at `50% 22%` (`P3_GALLERY_POS`, `EncoreBuilder.jsx`), found by s
 6. **With no package on the list the page prints *No packages yet.***, published too, as layout 1 does.
 7. **The Featured label, the features heading and the small print are not drawn here**, so their boxes leave the panel at this layout. What was typed is kept and comes back on a layout that prints it.
 
+### Settled in section 8 — the map (2026-12-29)
+
+**Eight user calls (2026-12-29), all as recommended.**
+1. **The counts.** The canvas has no date, so it counts every gig as upcoming (`Upcoming · 5`, `Past · 0`). Published, each gig is counted by its date on the day of the visit; one with no real date stands under *All* alone. A tab at 0 is faded and does nothing.
+2. **`See all gigs` is a button at every width.** It opens the rest in place and reads `Show less` while open. Five rows rest at 1440 and 768, three at 390. It stands where rows are hidden; the 1440 canvas draws it always, as the frame does.
+3. **A pin for every gig**, all twelve: the first five in the frame's seats, seven in ours. The pins under the lit tab all show, listed row or not, and the foot line counts them.
+4. **A press lights the pair**: the date tile pink with white type, the pin yellow and half as big again. A second press clears it. A pin whose row is hidden opens the list first. The keyboard presses the venue; the pins are for the mouse.
+5. **Nothing is lit at rest.** The tiles go cyan, blush, yellow by the gig's place in the whole list, so a tab recolours none.
+6. **Sold out marks the ticked gigs alone**, a pink pill where *Tickets* stands. The sample sells nothing out here.
+7. **`Tickets` opens the gig's address**: on every row of the canvas, published only where there is one (JP-302). The `↗` opens directions.
+8. **The seal is at 1440 alone**, with the three states, starting on Rotating, its words a field.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackMap3` on `s.v2 && s.paperback`, after the section's hooks and seam, handed `{ chip, setChip, sel, setSel, allGigs, setAllGigs }`: no new hook. Its numbers are in `PAPER3_MAP`, `'map'` is in `PAPER3_STAGES`. White, under `PaperbackWedge` in `vm.seamAbove` (deep on the left) and `PaperbackBlobFoot` on `vm.blobAbove`.
+- **The map is the frame's drawing** (call 7 of session 0), drawn from its own top left at the frame's scale. A longer list lengthens the card at 1440 and moves no pin. The streets are lines; the two roads take each frame's own crossing, angle and weight.
+- **The head stands as tall as the seal's foot** while the seal is drawn, so an emptied heading leaves the first row's link clear of it.
+
+**Measured**: 916.05 tall at 1440 (916) and 992.7 at 768 (993). At 390 it is **743.3 against 700.1**: call 2's button is 43.2 of it, and with three gigs, so no button, it is 699.1.
+
+**Fields**: `kicker` at design 2 too; new `chipAll`, `chipUpcoming`, `chipPast`, `ticketsLabel`, `footLabel`, `ctaLess`, `ringText` and `badgeMode`, read there alone; `soldLabel` there too. `MAP3_PAPERBACK` in `COPY3` seeds them, but `footLabel` follows the picked town's country until it is typed over (`mapCountryOf`). A control's word reads its seed again when emptied. `base`, `status`, `updated` and `expand` leave Paperback's design 2, which has no seat for them. The gigs are the shared sample's: the frame lists the same five.
+
+**Caps** (`limits.mjs map --themes=6 --designs=2 --upright`): `heading` 21, `kicker` 45, `ringText` 30, venue 24, month 6, day 4; city 20 and time 13 stand. The tabs are held to 10 each, `ticketsLabel` to 12 and `soldLabel` to 10, under what each holds alone, so three tabs stay on a line and a venue keeps one beside a pill at 390. `footLabel`, `cta` and `ctaLess` are 20, ours. `--check` 0 failing, `--seeds` 0 over.
+
+**Proved.**
+- `inline-probe` PASS at 1440 and 768, 33 and 32 slots, no dead click; `ringText`, `ctaLess` and `soldLabel` are ledgered off, and `INLINE_HEAD` names the rows past the fifth. `focus-probe --prime` PASS at the three widths, 54 controls each. No photo slot.
+- `reach`: the eight new keys move design 2 alone, but `ctaLess`, which only a click draws (eleven probes added).
+- No gigs, one and twelve; past, undated and sold-out gigs; a month past its cap (*September*), which still sorts its gig by its real date; every field at its cap; every field emptied, which is what showed the seal over the first link.
+- Published at 1920, 1440, 768 and 390, with the sample and with twelve gigs: every tab, row, pin, `Tickets` and `↗` by a real click, the tabs, venues and button by Enter or Space too, and the first of each link by Enter, the pairs lit and cleared, a pin opening the list, the links lighting nothing, every pin clear of the others. Under pricing, the repertoire, the header and the gallery, and before the footer. No page error, no sideways scroll.
+- The two-server digest against `892b3cb`: all ten templates on the canvas (1,470 renders), and seven templates' map, pricing, gallery and repertoire live (336). Only the map at `arch=2&theme=6` moves. The seal fix came after; it is inside `PaperbackMap3`, and the maps of four templates were digested again. `npm run build` passes.
+
+### For the user (section 8)
+
+1. **The phone page is 43 px taller than its frame**, for the button (call 2).
+2. **The pins do not stand where the venues are.** They are the frame's drawing (session 0's call 7), a seat each in the list's order. The town, though, changes the foot line's first word, and the radius its last.
+3. **The published sample shows no `Tickets`**, since no sample gig has an address, and no `See all gigs` at 1440 or 768, since all five show.
+4. **The rings read `30 mi` and `60 mi`**, a quarter and a half of the radius, as the frame has them, and follow it.
+5. **A long venue is cut at 24 letters** (26 before), a month at 6: *September* is printed short. The three-letter months the sample uses are safe.
+6. **A tab at 0 still takes the keyboard's focus**, and is announced as unavailable.
+7. **With no gigs the page prints *No dates yet.***, published too, and the map stays.
+8. **The `↗` and `Tickets` take the browser's own focus ring**; the tabs, venues and button take an ink one.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six and section 7's seven are above.* Known section choices, each to be asked with its session: what the canvas counts as *Upcoming* and *Past*, since only the published
-page knows the date (8).
+*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six, section 7's seven and section 8's eight are above.*
 
-## The prompt for section 8
+## The prompt for section 9
 
 ```
-Paperback layout 3, section 8: the map.
+Paperback layout 3, section 9: the form.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 6 are committed; section 7, pricing, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 7 are committed; section 8, the map, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 9 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/map.md (everything on layout 3: the chip row, See all gigs, the pin and row pairing, the Upcoming / Past pill and the zoom).
+Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 10 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/form.md (the mailto submit, formRows, the errors, everything on layout 3, Paperback · layout 2).
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: the map is 208:20168 at 1440 (916 tall), 208:6112 at 768 (993) and 208:7745 at 390 (700.1). Its slanted heads are 208:20277, 208:6217 and 208:7824, yellow, deep on the left.
+Figma file ORILFywSzuadscu6RzskCW, read-only: the form is 208:20314 at 1440 (660 tall), 208:6218 at 768 (765) and 208:7825 at 390 (662). Its slanted heads are 208:20403, 208:6306 and 208:7909, white, deep on the right.
 
-1. Read the map's nodes at three widths: the slanted head, the script and heading, the chips, the ruled gigs with their date tiles and Tickets, See all gigs, and the drawn cyan map with its rings, pins, footer line and seal.
+1. Read the form's nodes at three widths: the slanted head, the photograph with its ink ground and gradient, the script line, the heading and the line under it, the dimmed vinyl seal, and the turned white card with its price, stars, bookings, boxes and button.
 2. Ask me the section's open choices with measured numbers, and wait:
-   - what the canvas counts as Upcoming and Past, since only the published page knows the date;
-   - which gigs show at rest (five at 1440 and 768, three at 390) and how a visitor reaches the rest where the frame draws no See all gigs;
-   - where the pins stand on a drawn map, and what pressing a pin or a row does;
-   - which gig is lit at rest, if any, and whether a sold-out gig is marked;
-   - the seal, if the frames draw one: the three states of the others, and at which widths.
-3. Draw PaperbackMap3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'map' to PAPER3_STAGES. Its ground is white. The map is the frame's drawing, not the live street map (call 7). Its head is PaperbackWedge in vm.seamAbove, then PaperbackBlobFoot on vm.blobAbove.
-4. Fields: a new kicker, the chips' labels, Tickets, UK and the seal's words; heading and cta; the counts, the pins and the radius derived; COPY3, caps, INLINE_OFF, the gigs' own seed if the frame's differ (gigsSeed), and the probes at layout 3.
-5. The published tab at 1920, 1440, 768 and 390, with every chip, row, pin, Tickets and See all gigs worked by a real click and by keyboard; the section under pricing, directly under the repertoire (the blob), under the header and moved to another place; the two-server digest: only the map at arch=2, theme 6 may move.
-6. Write Settled in section 8 and For the user in the plan, and the map's notes.
+   - where the seal stands and at which widths, and whether it takes the three states of the others;
+   - what the card prints where a price has no figure, or the price, the stars or the bookings are emptied;
+   - how the errors, the sent state and extra boxes fit a card the frame draws short, and how tall that makes each width (the 390 card keeps the email box: call 8);
+   - how strong the placeholders are drawn (--ph), with the contrast of each choice;
+   - anything the frames print that no field holds.
+3. Draw PaperbackForm3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'form' to PAPER3_STAGES. Its photograph is the viewer file, seeded in SEEDS.Paperback.layouts[2] (call 6: no new photograph). Its head is PaperbackWedge in vm.seamAbove, then PaperbackBlobFoot on vm.blobAbove. The submit stays an <a href="mailto:">, never a <form>.
+4. Fields: available, heading, para, price, priceUnit, bookings, fields and cta, a new ringText (and badgeMode if I choose it); COPY3, caps, INLINE_OFF, PHOTO_OFF, and the probes at layout 3, photo-probe with --blank and --drop too.
+5. The published tab at 1920, 1440, 768 and 390: every box filled by real typing, each error raised and cleared, the submit and Write another by a real click and by keyboard, and the mail's address, subject and body read; the section under the map, directly under the repertoire (the blob), under the header and moved to another place; long copy at its cap; the two-server digest: only the form at arch=2, theme 6 may move.
+6. Write Settled in section 9 and For the user in the plan, and the form's notes.
 
 Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
 
-Then stop and print the prompt for section 9, the form. Do not refresh the root index.html.
+Then stop and print the prompt for section 10, the testimonials. Do not refresh the root index.html.
 ```

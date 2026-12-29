@@ -44,7 +44,7 @@ import {
   THEMES, SCHEMES_OF, CATS, NVAR, FLAG, FIELDS, TITLES, DEFS, TAGS, HERO_CTA, BIO_CREDIT, BIO_CTA,
   FACE_TITLE, FACE_BODY, BIO_TAG,
   BIO_SINCE_LABEL, BIO_ROLE_LABEL, BIO_BASE_LABEL, BIO_ABOUT_LABEL,
-  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel, mapCueOf, testiRestOf, mapFootOf,
+  FORM_TYPE_LABEL, MAP_KICKER_2, MAP_LIST_LABEL, mapPlaceOf, mapMilesOf, MAP_MILES_MIN, MAP_MILES_MAX, mapRadiusText, mapRingLabels, mapHeadingSeed, mapBaseSeed, mapTermsSeed, mapStatsSeed, mapBaseStat, mapPlaceLabel, mapCueOf, testiRestOf, mapFootOf, mapCountryOf,
   MAP_HOME_LABEL, MAP_HOME_CAPTION, MAP_VENUE_LABEL, MAP_VENUE_CAPTION, MAP_RADIUS_LABEL, MAP_TIME_LABEL,
   MAP_FEE_LABEL, MAP_VENUE_CTA, MAP_ROUTE_CTA,
   PRICING_FEATS_LABEL, PRICING_BADGE, CAL_DATE_LABEL, CAL_AVAIL_LABEL, CAL_PROMPT,
@@ -346,7 +346,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
 // row the surplus is 0, the row's own side holding it.
-const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery', 'pricing'])
+const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery', 'pricing', 'map'])
 // Where the layout-3 gallery's frames stand each sample photograph in its tile (section 6), fitted by scanning the seven against the 1440 and 390 renders: a tile
 // narrower than the file crops only its sides. No `FOCUS` row, since the files stand in other layouts; an artist's own photo stays centred, as it was framed.
 const P3_GALLERY_POS = '50% 22%'
@@ -1357,9 +1357,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
   // circular badge takes the same three states (2026-11-11); every other
   // section keeps its own `showBadge` field (the footer's) or none, and spins.
-  // Paperback's layout-3 gallery seal takes the three as well (plans/paperback/layout-3.md, section 6; user call, 2026-12-29), and its pricing seal (section 7).
+  // Paperback's layout-3 gallery seal takes the three as well (plans/paperback/layout-3.md, section 6; user call, 2026-12-29), and its pricing seal (section 7) and map seal (section 8).
   const gal3 = cat === 'gallery' ? copy3('gallery', T.name, d) : undefined
-  if (cat === 'header' || cat === 'bio' || gal3 || price3) {
+  const map3 = cat === 'map' ? copy3('map', T.name, d) : undefined
+  if (cat === 'header' || cat === 'bio' || gal3 || price3 || map3) {
     const mode = c.badgeMode ?? 'rotating'
     vm.showBadge = mode === 'hidden' ? 'hide' : 'show'
     vm.badgeSpin = mode !== 'static'
@@ -2272,6 +2273,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // …and Paperback's layout-3 gallery's, the frame's `Gallery` (`gal3`, above; section 6), the same way.
   if (gal3 && c.heading === undefined) vm.title = cased(gal3.heading)
   if (price3 && c.heading === undefined) vm.title = cased(price3.heading)
+  // …and its layout-3 map's, the frame's `Where I'm playing` with no full stop (section 8).
+  if (map3 && c.heading === undefined) vm.title = cased(map3.heading)
   // …and a layout-2 pricing's, the frames' `Personalised plans & pricing` (`price2`, above), the same way.
   if (price2 && c.heading === undefined) vm.title = cased(price2.heading)
   // …and a layout-2 calendar's, the frames' `Find a date that works for your event`, the same way.
@@ -2340,7 +2343,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
   // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3 || price3) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3 || price3 || map3) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -2994,7 +2997,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       venue: g?.venue ?? '', city: g?.city ?? '', time: g?.time ?? '',
       month: g?.month ?? '', day: g?.day ?? '',
       // Sold out, in the Tickets button's place (JP-184's stamp, JP-208's pill), by the row's place in the list as stored.
-      soldOut: gigSoldOut(g, gigRows.indexOf(g)),
+      soldOut: gigSoldOut(g, gigRows.indexOf(g), T.name, d),
       // Paperback's row prints the city and the time on one line, and a missing half takes the separator with it.
       line: [String(g?.city ?? '').trim(), String(g?.time ?? '').trim()].filter(Boolean).join(' · '),
       // Layout 3's disc prints it under the day, the frames' JUL / 12 / SAT
@@ -3092,7 +3095,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // A layout 2 with a tree of its own (`copy2`; fieldSeed reads the same table) seeds both in its frame's words (`Travel radius`, `Other
   // upcoming`), and prints the list label again, over the rows under its travel card.
   const map2 = cat === 'map' ? copy2('map', T.name, d) : undefined
-  vm.mapKicker = cv('kicker', map2?.kicker ?? MAP_KICKER_2)
+  vm.mapKicker = cv('kicker', (map2 ?? map3)?.kicker ?? MAP_KICKER_2)
   vm.mapListLabel = cv('listLabel', map2?.listLabel ?? MAP_LIST_LABEL)
   // …and its travel card's tag, `Confirmed`: uncased, '' (not drawn) when emptied.
   vm.mapChip = map2 ? cv('chipLabel', map2.chipLabel) : ''
@@ -3101,6 +3104,20 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.mapCue = cat === 'map' ? Math.max(0, Math.min(mapCueOf(c, T.name, d), vm.gigs.length - 1)) : 0
   // …and its foot line, `UK · 5 pins · 120 mi radius` (`mapFootOf`).
   vm.mapFoot = map2 ? mapFootOf(c, vm.gigs.length) : ''
+  // Paperback's layout 3 (plans/paperback/layout-3.md, section 8): its tabs, each with its count, its rows' places in `vm.gigs` and the map's foot line, which counts
+  // the pins under it. Live a gig is counted by its date (`status`), one with no real date under the first tab alone; the canvas has no date and counts every
+  // gig as upcoming (user call, 2026-12-29). The controls' words read their seed again when emptied.
+  if (map3) {
+    const word = (k) => String(cv(k, map3[k])).trim() || map3[k]
+    const lead = String(cv('footLabel', mapCountryOf(c))).trim()
+    const all = vm.gigs.map((_, i) => i)
+    const rowsOf = { chipAll: all, chipUpcoming: live ? all.filter((i) => vm.gigs[i].status === 'upcoming') : all, chipPast: live ? all.filter((i) => vm.gigs[i].status === 'past') : [] }
+    vm.gigTabs = Object.entries(rowsOf).map(([key, rows]) => ({ key, label: word(key), count: key !== 'chipAll', n: rows.length, rows, foot: mapFootOf(c, rows.length, lead) }))
+    vm.mapTickets = word('ticketsLabel')
+    vm.mapMore = word('cta')
+    vm.mapLess = word('ctaLess')
+    vm.mapSeal = String(cv('ringText', map3.ringText)).trim()
+  }
   // JP-095 (b) · JP-096 — the rest of layout 2's travel card, uncased: the two
   // locations' labels and captions and the stat row's labels, each dropped
   // when emptied, and the two pills, which read their seed again
@@ -5013,17 +5030,19 @@ const BLANK_GIG_HINT = 'Empty gigs aren’t shown.'
 // row's Upcoming / Past pill (JP-106), and a date that names no day gets
 // neither, so the line names both.
 const NO_WEEKDAY_HINT = 'No weekday and no Upcoming / Past: the date needs a real day and a four-digit year.'
+// …and Paperback's layout 3, which prints no weekday and sorts the gigs into tabs (section 8 of plans/paperback/layout-3.md).
+const NO_TAB_HINT = 'In neither Upcoming nor Past: the date needs a real day and a four-digit year.'
 // Every layout prints the month and day on the disc, so a date that is not a day is said at every layout
 // (QA 1amvuf5xxq2, pass 2: `201` typed into the year said nothing outside layout 3). The year is read by
 // layout 3 alone, so its consequence is named there only.
 const gigYearOk = (y) => /^\d{4}$/.test(String(y ?? '').trim()) && +String(y).trim() >= MIN_YEAR
 // Backline's layout 2 prints the weekday over each date in its list (section 9 of plans/backline/layout-2.md) and no Upcoming / Past.
-function gigDateNote(g, design, weekday) {
+function gigDateNote(g, design, weekday, themeName) {
   const filled = [g.month, g.day, g.year].some((v) => String(v ?? '').trim())
   if (!filled || gigStamp(g.year, g.month, g.day) != null) return ''
   const y = String(g.year ?? '').trim()
   if (y && (!/^\d{4}$/.test(y) || +y < MIN_YEAR)) return `The year needs four digits, ${MIN_YEAR} or later.`
-  return design === 2 ? NO_WEEKDAY_HINT : weekday ? 'No weekday: the date needs a real day and a four-digit year.' : 'That date is not a real day: check the month and day.'
+  return copy3('map', themeName, design) ? NO_TAB_HINT : design === 2 ? NO_WEEKDAY_HINT : weekday ? 'No weekday: the date needs a real day and a four-digit year.' : 'That date is not a real day: check the month and day.'
 }
 
 // The events map's town (user call, 2026-11-09): a type-ahead over real places.
@@ -5140,7 +5159,7 @@ function MilesField({ value, onChange }) {
   )
 }
 
-function GigsField({ caps, value, max, design, weekday, sellOut, onChange }) {
+function GigsField({ caps, value, max, design, themeName, weekday, sellOut, onChange }) {
   const list = Array.isArray(value) ? value : []
 
   // Month, day and year take what a date reads (gigPart); a refused key leaves the box as it was.
@@ -5252,7 +5271,7 @@ function GigsField({ caps, value, max, design, weekday, sellOut, onChange }) {
         {sellOut && (
           <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: '#1B1A17', cursor: 'pointer' }}>
             <input
-              type="checkbox" checked={gigSoldOut(g, i)} onClick={stopE}
+              type="checkbox" checked={gigSoldOut(g, i, themeName, design)} onClick={stopE}
               onChange={(e) => setSold(i, e.target.checked)}
               style={{ width: '13px', height: '13px', margin: 0, accentColor: '#1B1A17', cursor: 'pointer' }}
             />
@@ -5261,10 +5280,10 @@ function GigsField({ caps, value, max, design, weekday, sellOut, onChange }) {
         )}
         {blankRow(g, GIG_KEYS) ? (
           <p style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{BLANK_GIG_HINT}</p>
-        ) : gigDateNote(g, design, weekday) && (
+        ) : gigDateNote(g, design, weekday, themeName) && (
           // Only once a date box is filled, so a new row holding a venue alone is not scolded
           // mid-edit. The row still shows, without a weekday or a pill where those are read.
-          <p role="status" style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{gigDateNote(g, design, weekday)}</p>
+          <p role="status" style={{ margin: 0, fontSize: '10px', color: '#98958A', lineHeight: 1.45 }}>{gigDateNote(g, design, weekday, themeName)}</p>
         )}
       </div>
     </div>
@@ -5288,8 +5307,8 @@ function GigsField({ caps, value, max, design, weekday, sellOut, onChange }) {
         </button>
       )}
       <p style={{ margin: 0, fontSize: '10px', color: '#98958A' }}>
-        {list.length} of {max} · {design === 3 ? 'one at a time'
-          : `${PINS.length} to a page`} on the published site{design === 2 ? ', one on a phone' : ''}
+        {list.length} of {max} · {copy3('map', themeName, design) ? 'five listed until the button is pressed, three on a phone'
+          : `${design === 3 ? 'one at a time' : `${PINS.length} to a page`} on the published site${design === 2 ? ', one on a phone' : ''}`}
       </p>
     </div>
   )
@@ -6831,7 +6850,7 @@ function EditPanel({ sec, vm, api, artistName, identity, tiers, email, themeIdx,
                       ) : f.type === 'miles' ? (
                         <MilesField value={mapMilesOf(sec.c)} onChange={(v) => set(v)} />
                       ) : f.type === 'gigs' ? (
-                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} weekday={themeName === 'Backline' && design === 1} sellOut={sellsOut(themeName, design)} onChange={(v) => set(v)} />
+                        <GigsField caps={caps} value={gigsVal(f.k)} max={f.max} design={design} weekday={themeName === 'Backline' && design === 1} sellOut={sellsOut(themeName, design)} themeName={themeName} onChange={(v) => set(v)} />
                       ) : f.type === 'tiers' ? (
                         <TiersField caps={caps} value={tiersVal(f.k)} max={f.max} onChange={(v) => set(v)} cols={tierCols(themeName, design)} />
                       ) : f.type === 'formFields' ? (
@@ -8277,8 +8296,10 @@ function drawnRows(sec, k, themeName) {
   // A layout-2 map with a `COPY2.map` row prints every gig of the page in its list but the featured one, whose date and time it
   // prints nowhere: on the canvas that is the resting cue (`mapCueOf`, the sample's third, else the first). Read through INLINE_HEAD's
   // rows alone; the venue and the city are drawn for every gig.
+  // Paperback's layout 3 lists the first five (section 8 of plans/paperback/layout-3.md; a phone's three take no click).
   if (sec.cat === 'map' && k === 'gigs') {
     const live = repeaterRows(sec, 'gigs', themeName).map((t, i) => [t, i]).filter(([t]) => !blankRow(t, GIG_KEYS))
+    if (copy3('map', themeName, inlineDesign(sec, themeName))) return new Set(live.slice(0, 5).map(([, i]) => i))
     if (!live.length) return new Set()
     const at = Math.min(mapCueOf(sec.c, themeName, inlineDesign(sec, themeName)), live.length - 1)
     return new Set(live.filter((_, j) => j !== at).map(([, i]) => i))

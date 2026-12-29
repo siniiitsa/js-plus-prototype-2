@@ -41170,6 +41170,279 @@ function BacklineMap2({ s, g }) {
   )
 }
 
+// Paperback's layout-3 map (plans/paperback/layout-3.md, section 8; 208:20168 · 208:6112 · 208:7745): the script head with the vinyl seal at its right (1440 alone),
+// the three tabs, a ruled row a gig and the button that opens the rest, beside the drawn map at 1440 and over it at 768 and 390. No live street map (the plan's
+// call 7), so `s.mapGeo` is not read. The tabs, their counts, the rows under each and the map's foot line are `vm.gigTabs`.
+//
+// `row` is [height, foot pad, rule, gap across, gap between rows]; `tile` [size, corner, keyline, gap, month, its line, day, its line]; `tix` [size, line, the frame's own
+// inset from the column's edge]; `map` [width, height, corner, keyline]; `grid` the first line's x and y and the cell; `roads` where the two cross, then each one's
+// angle and weight; `rings` the diameters
+// and the stroke; `pin` [size, corner, keyline, the size a press lands on]; `dy` what the narrow drawings stand higher by, a share of the height; `ringLabel` [size, pad, height, how far
+// under the ring's top its middle stands]; `sink` the venue's drop in its line; `note` the map's foot line, [left, bottom, height,
+// pad top, pad side, size, line]; `seal` [x, y in the column, then PaperbackSeal3Bio's P from its box on].
+const PAPER3_MAP = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, left: 659, colGap: 24, stack: 14, headGap: 12, star: 20, starGap: 8, script: [30, 1, 30], h2: [52, 0.98],
+    chip: [13, 6, 12, 8], rest: 5, row: [98.55, 0, 2, 16, 6], tile: [64, 16, 2, 6, 11, 1.2, 24, 1], venue: [24, 1.05], sink: 1, arrow: 30, textGap: 6, line: [12, 1.2], tix: [14, 1.1, 3.5],
+    cta: { h: 46, pad: 20, gap: 10, size: 15 }, map: [659, 724.05, 28, 3], grid: [102, 82.95, 100, 79.93, 2], roads: [329.5, 362, [27.96, 9.9], [-64.97, 11]], blob: [447.05, -83.16, 261.19, [120, 141, 104, 157]],
+    rings: [866, 564, 291, 2], ringLabel: [11, 4, 13, 1.5], pin: [18, 8, 2, 32], dy: 0, note: [17, 18, 30, 6, 10, 11, 1.2],
+    seal: [525, 0.5, 110, 106.7, 55, 28.6, 41.4, 8],
+  },
+  tablet: {
+    fw: 768, top: 77, foot: 77, padX: 26, left: null, colGap: 31, stack: 12, headGap: 10.3, star: 18, starGap: 6.9, script: [26, 0.992, 26], h2: [45, 0.973],
+    chip: [13, 6, 12, 6.9], rest: 5, row: [77, 20, 2, 13.8, 16], tile: [55, 14, 2, 6, 9, 1.267, 21, 0.981], venue: [20, 1.081], sink: 0.5, arrow: 20.6, textGap: 6, line: [10, 1.236], tix: [12, 1.1, 3],
+    cta: { h: 40, pad: 17, gap: 8.6, size: 13 }, map: [716, 228.47, 24, 3], grid: [88.2, 20.35, 86, 68.3, 1.6], roads: [358, 114.2, [27.88, 5.3], [-64.85, 9]], blob: [485.8, -23.69, 284, [131, 153, 114, 170]],
+    rings: [271, 178, 93, 2], ringLabel: [9, 4, 11, 5.5], pin: [16, 8, 2, 30], dy: 0.021, note: [15, 15.02, 28.39, 5.2, 8.6, 9, 1.267],
+  },
+  mobile: {
+    fw: 390, top: 48.45, foot: 48.45, padX: 20.05, left: null, colGap: 21.05, stack: 8.19, headGap: 7.02, star: 16, starGap: 5.01, script: [18, 0.975, 17.54], h2: [30, 0.993],
+    chip: [13, 5.03, 10.44, 5.01], rest: 3, row: [94.39, 0, 1.67, 9.36, 5.01], tile: [37.59, 10, 1.75, 5.01, 8, 1.19, 14, 1.002], venue: [14, 1.052], sink: 0.5, arrow: 14.03, textGap: 5.01, line: [8, 1.253], tix: [9, 1.1, 3],
+    cta: { h: 36, pad: 14, gap: 7, size: 12 }, map: [349.91, 193, 16, 2.5], grid: [64.75, 50.8, 62.75, 46.8, 1.45], roads: [187.55, 96.3, [26.3, 3.9], [-63.5, 5]], blob: [237.14, -20, 137.82, [60, 74, 60, 83]],
+    rings: [228.87, 150.35, 78.52, 1.75], ringLabel: [8, 3.34, 9.19, 4.6], pin: [10.86, 6, 1.75, 28], dy: 0.014, note: [10.61, 10.89, 21.72, 3.51, 5.85, 7, 1.36],
+  },
+}
+// The rings' centre, the home pin and a seat a gig, as shares of the map (the 1440 heights; `dy` is the narrow maps' shift). The first five seats are the frame's, the other
+// seven ours, for the list's most of twelve: clear of one another, the ring labels and the foot line at all three sizes.
+const PB3_MAP_AT = [0.4604, 0.539]
+const PB3_MAP_HOME = [0.46, 0.527]
+const PB3_MAP_PINS = [
+  [0.401, 0.458], [0.52, 0.488], [0.302, 0.21], [0.579, 0.607], [0.6585, 0.388],
+  [0.72, 0.68], [0.215, 0.44], [0.37, 0.74], [0.82, 0.3], [0.13, 0.65], [0.62, 0.84], [0.7, 0.18],
+]
+function PaperbackMap3({ s, g }) {
+  const { chip, setChip, sel, setSel, allGigs, setAllGigs } = g
+  const dev = paper2Dev(s)
+  const P = PAPER3_MAP[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const white = PAPER_WHITE
+  const yellow = O[1].bg
+  const pink = O[5].bg
+  const cyan = O[2].box3
+  const TILES = [cyan, O[2].box2, yellow]
+  const disp = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, `${(size / 14.4).toFixed(4)}cqw`) })
+  const label = (size, lh) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh })
+
+  // The lit tab, the visitor's while it still holds a gig; the rows it leaves, by their place in the whole list
+  const at = s.live && s.gigTabs[chip]?.n > 0 ? chip : 0
+  const rows = s.gigTabs[at]?.rows ?? []
+  const more = rows.length > P.rest
+  const open = s.live && more && allGigs
+  const shown = open ? rows : rows.slice(0, P.rest)
+  const lit = s.live && rows.includes(sel) ? sel : -1
+  // A press lights the gig's row and its pin, a second clears them; a pin whose row the list is holding back opens it
+  const press = (i) => {
+    if (!open && !shown.includes(i)) setAllGigs(true)
+    setSel(i === lit ? -1 : i)
+  }
+  const toggle = () => {
+    if (open && rows.indexOf(lit) >= P.rest) setSel(-1)
+    setAllGigs(!open)
+  }
+
+  const seal = !!P.seal && s.showBadge === 'show'
+  const room = P.fw - 2 * P.padX
+  const words = seal ? P.seal[0] - 16 : P.left ?? room
+  const head = (!!s.mapKicker || !!String(s.title || '').trim()) && (
+    <div style={{ ...col(u(P.headGap), { alignItems: 'stretch' }), maxWidth: u(words) }}>
+      {!!s.mapKicker && (
+        <div style={row(u(P.starGap), { minHeight: u(P.script[2]) })}>
+          <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(P.star), height: u(P.star) }} />
+          <span style={{
+            minWidth: 0, fontFamily: s.script, fontWeight: 700, fontSize: u(P.script[0]), lineHeight: P.script[1], transform: 'rotate(-2deg)', overflowWrap: 'anywhere',
+          }}>{s.mapKicker}</span>
+        </div>
+      )}
+      {!!String(s.title || '').trim() && (
+        <h2 style={{
+          margin: 0, ...disp(...P.h2), overflowWrap: 'anywhere',
+          fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(words)} / ${s.titleWordEms}))` : u(P.h2[0]),
+        }}>{s.title}</h2>
+      )}
+    </div>
+  )
+
+  const [cs, cpy, cpx, cgap] = P.chip
+  const tabs = s.gigs.length > 0 && (
+    <div {...(s.live ? { role: 'group', 'aria-label': 'Filter gigs' } : null)} style={row(u(cgap), { flexWrap: 'wrap', maxWidth: u(words) })}>
+      {s.gigTabs.map((t, i) => {
+        const none = t.n === 0
+        const go = () => { if (!none) { setChip(i); setSel(-1); setAllGigs(false) } }
+        return (
+          <span key={t.key} {...pressable(t.count ? `${t.label}: ${t.n}` : t.label, s.live ? go : undefined, { 'aria-pressed': i === at, 'aria-disabled': none || undefined })} style={{
+            ...label(cs, 1.1), boxSizing: 'border-box', maxWidth: '100%', padding: `${u(cpy)} ${u(cpx)}`, borderRadius: u(cs * 1.05), background: i === at ? yellow : '#D9D9D9',
+            opacity: none ? 0.45 : undefined, overflowWrap: 'anywhere', cursor: s.live ? (none ? 'default' : 'pointer') : undefined,
+          }}>{t.count ? `${t.label} · ${t.n}` : t.label}</span>
+        )
+      })}
+    </div>
+  )
+
+  const [rh, rpb, rule, rgap, between] = P.row
+  const [td, tr, tk, tgap, ms, mlh, ds, dlh] = P.tile
+  const stay = s.live ? (e) => e.stopPropagation() : undefined
+  const gigRow = (i) => {
+    const gg = s.gigs[i]
+    const on = i === lit
+    const tix = extLink(s, gg.url)
+    const Tix = tix ? 'a' : 'span'
+    const dir = extLink(s, gg.directions)
+    const Dir = dir ? 'a' : 'span'
+    // The keyboard's way to the pair is the venue; a mouse's click on it is the whole row's, so it carries none of its own (two would undo each other)
+    const venue = s.live ? { ...pressable(`Show ${gg.venue || 'this gig'} on the map`, () => press(i), { 'aria-pressed': on }), onClick: undefined } : null
+    return (
+      <div key={i} onClick={s.live ? () => press(i) : undefined} style={row(u(rgap), {
+        boxSizing: 'border-box', minHeight: u(rh), padding: `0 0 ${u(rpb + rule)}`, background: `linear-gradient(${ink}, ${ink}) 0 100% / 100% ${u(rule)} no-repeat`, cursor: s.live ? 'pointer' : undefined,
+      })}>
+        <span style={col(u(tgap), {
+          flex: 'none', boxSizing: 'border-box', width: u(td), minHeight: u(td), justifyContent: 'center', alignItems: 'center', textAlign: 'center', borderRadius: u(tr),
+          background: on ? pink : TILES[i % 3], color: on ? white : ink, boxShadow: `inset 0 0 0 ${u(tk)} ${ink}`,
+        })}>
+          {!!gg.month && <span style={{ ...label(ms, mlh), textTransform: 'uppercase' }}>{gg.month}</span>}
+          {!!gg.day && <span style={disp(ds, dlh)}>{gg.day}</span>}
+        </span>
+        <span style={col(u(P.textGap), { flex: '1 1 0', minWidth: 0, justifyContent: 'center' })}>
+          <span style={row('0px', { maxWidth: '100%', minWidth: 0, position: 'relative', top: u(P.sink) })}>
+            {!!gg.venue && <span {...venue} style={{ ...disp(...P.venue), minWidth: 0, overflowWrap: 'anywhere', ...(venue && { '--hvRing': ink }) }}>{gg.venue}</span>}
+            {!!gg.directions && (
+              <Dir {...dir} onClick={stay} aria-label={dir ? `Directions to ${gg.venue || gg.city}` : undefined} aria-hidden={dir ? undefined : true} style={{
+                ...row('0px'), flex: 'none', height: u(P.venue[0] * P.venue[1]), paddingLeft: '0.1em', fontSize: u(P.arrow), color: ink, textDecoration: 'none',
+              }}><PaperbackArrow2 color={ink} /></Dir>
+            )}
+          </span>
+          {!!gg.line && <span style={{ ...label(...P.line), opacity: 0.8, overflowWrap: 'anywhere' }}>{gg.line}</span>}
+        </span>
+        {gg.soldOut ? !!s.mapWords.soldLabel && (
+          <span style={{
+            ...label(P.tix[0], 1.1), flex: '0 1 auto', maxWidth: '45%', padding: `${u(cpy)} ${u(cpx)}`, borderRadius: u(P.tix[0] * 1.05), background: pink, color: white, textAlign: 'center', overflowWrap: 'anywhere',
+          }}>{s.mapWords.soldLabel}</span>
+        ) : venueLinkShown(s, gg) && (
+          <Tix {...tix} onClick={stay} aria-label={tix ? `${s.mapTickets}: ${gg.venue}` : undefined} style={{
+            ...label(P.tix[0], P.tix[1]), ...row('0.22em'), flex: '0 1 auto', maxWidth: '45%', marginRight: u(P.tix[2]), color: ink, textDecoration: 'none',
+            background: `linear-gradient(${ink}, ${ink}) 0 100% / 100% max(1px, 0.07em) no-repeat`,
+          }}>
+            <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{s.mapTickets}</span><PaperbackRightArrow color={ink} weight={1.7} />
+          </Tix>
+        )}
+      </div>
+    )
+  }
+  const list = s.gigs.length > 0
+    ? <div style={col(u(between), { alignItems: 'stretch' })}>{shown.map(gigRow)}</div>
+    : <p style={{ margin: 0, ...label(P.cta.size, 1.4) }}>No dates yet.</p>
+  // The canvas draws the button at 1440 whatever the list holds, as the frame does; elsewhere it stands while it has something to open
+  const word = open ? s.mapLess : s.mapMore
+  const cta = s.gigs.length > 0 && (more || (dev === 'desktop' && !s.live)) && (
+    <span {...pressable(word, s.live ? toggle : undefined, { 'aria-expanded': open })} style={{
+      ...label(P.cta.size, 1), ...row(u(P.cta.gap)), alignSelf: 'flex-start', boxSizing: 'border-box', maxWidth: '100%', minHeight: u(P.cta.h), padding: `0 ${u(P.cta.pad)}`,
+      borderRadius: '999px', background: ink, color: white, '--hvRing': ink, cursor: s.live ? 'pointer' : undefined,
+    }}>
+      <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{word}</span>
+      <span aria-hidden style={{ display: 'flex', flex: 'none', transform: open ? 'rotate(-45deg)' : undefined }}><PaperbackArrow2 color={white} /></span>
+    </span>
+  )
+
+  // The map: the streets, the lilac blob, the rings and their two labels, the pins. It is drawn from its own top-left corner at the frame's scale, so a taller
+  // list lengthens the card and moves no pin.
+  const [W, H, mr, mk] = P.map
+  const [gx, gy, cw, ch, gk] = P.grid
+  const lines = []
+  for (let x = gx - cw; x < W; x += cw) lines.push(`M${x.toFixed(2)} 0V${4 * H}`)
+  for (let y = gy - ch; y < 4 * H; y += ch) lines.push(`M0 ${y.toFixed(2)}H${W}`)
+  const [cx, cy, ...ways] = P.roads
+  const roads = ways.map(([deg]) => {
+    const a = (deg * Math.PI) / 180
+    const [x, y] = [Math.cos(a) * 5 * Math.max(W, H), Math.sin(a) * 5 * Math.max(W, H)]
+    return `M${(cx - x).toFixed(2)} ${(cy - y).toFixed(2)}L${(cx + x).toFixed(2)} ${(cy + y).toFixed(2)}`
+  })
+  const [ox, oy] = [PB3_MAP_AT[0] * W, PB3_MAP_AT[1] * H]
+  const [rOut, rMid, rDisc, rk] = P.rings
+  const [bx, by, bs, bR] = P.blob
+  const [ps, pr, pk, ph] = P.pin
+  const pin = (key, [x, y], bg, onClick, on) => (
+    <span key={key} aria-hidden onClick={onClick} style={{
+      ...row('0px', { justifyContent: 'center' }), position: 'absolute', left: u(x * W - ph / 2), top: u((y - P.dy) * H - ph / 2), width: u(ph), height: u(ph), borderRadius: '50%',
+      zIndex: on ? 1 : undefined, pointerEvents: onClick ? undefined : 'none', cursor: onClick ? 'pointer' : undefined,
+    }}>
+      <span style={{
+        flex: 'none', boxSizing: 'border-box', width: u(ps), height: u(ps), transform: `rotate(45deg)${on ? ' scale(1.5)' : ''}`, transition: 'transform .15s ease',
+        borderRadius: `${u(pr)} ${u(pr)} 0 ${u(pr)}`, background: bg, boxShadow: `inset 0 0 0 ${u(pk)} ${on ? ink : cyan}`,
+      }} />
+    </span>
+  )
+  const [ls, lpx, lh, ldy] = P.ringLabel
+  const [fl, fb, fh, fpt, fpx, fs, flh] = P.note
+  const foot = s.gigTabs[at]?.foot ?? ''
+  const map = (
+    <div style={{
+      position: 'relative', boxSizing: 'border-box', minWidth: 0, minHeight: u(H), overflow: 'hidden', borderRadius: u(mr), background: cyan, isolation: 'isolate', ...(P.left ? { flex: '1 1 0' } : null),
+    }}>
+      <svg aria-hidden viewBox={`0 0 ${W} ${H}`} fill="none" style={{ position: 'absolute', left: 0, top: 0, width: u(W), height: u(H), overflow: 'visible', pointerEvents: 'none' }}>
+        <path d={lines.join('')} stroke={white} strokeWidth={gk} />
+        <path d={roads[0]} stroke={white} strokeWidth={ways[0][1]} />
+        <path d={roads[1]} stroke={white} strokeWidth={ways[1][1]} />
+      </svg>
+      <span aria-hidden style={{
+        position: 'absolute', left: u(bx), top: u(by), width: u(bs), height: u(bs), background: O[6].bg, opacity: 0.45, borderRadius: bR.map((r) => u(r)).join(' '), pointerEvents: 'none',
+      }} />
+      <svg aria-hidden viewBox={`0 0 ${W} ${H}`} fill="none" style={{ position: 'absolute', left: 0, top: 0, width: u(W), height: u(H), overflow: 'visible', pointerEvents: 'none' }}>
+        <circle cx={ox} cy={oy} r={(rOut - rk) / 2} stroke={pink} strokeWidth={rk} opacity="0.35" />
+        <circle cx={ox} cy={oy} r={(rMid - rk) / 2} stroke={pink} strokeWidth={rk} opacity="0.6" />
+        <circle cx={ox} cy={oy} r={rDisc / 2} fill={pink} opacity="0.9" />
+      </svg>
+      {[rDisc, rMid].map((d, i) => (
+        <span key={i} style={{
+          ...label(ls, 1), ...row('0px', { justifyContent: 'center' }), position: 'absolute', left: u(ox), top: u(oy - d / 2 + ldy), height: u(lh), padding: `0 ${u(lpx)}`, transform: 'translate(-50%, -50%)',
+          background: cyan, whiteSpace: 'nowrap', pointerEvents: 'none',
+        }}>{s.mapRings[i].replace('mi', ' mi')}</span>
+      ))}
+      {pin('home', PB3_MAP_HOME, ink)}
+      {rows.filter((i) => i < PB3_MAP_PINS.length).map((i) => pin(i, PB3_MAP_PINS[i], i === lit ? yellow : pink, s.live ? () => press(i) : undefined, i === lit))}
+      {!!foot && (
+        <span style={{
+          ...label(fs, flh), position: 'absolute', left: u(fl), bottom: u(fb), boxSizing: 'border-box', minHeight: u(fh), maxWidth: `calc(100% - 2 * ${u(fl)})`, padding: `${u(fpt)} ${u(fpx)}`,
+          background: ink, color: cyan, overflowWrap: 'anywhere',
+        }}>{foot}</span>
+      )}
+      <span aria-hidden style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', boxShadow: `inset 0 0 0 ${u(mk)} ${ink}`, zIndex: 2, pointerEvents: 'none' }} />
+    </div>
+  )
+
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink, ...(s.live && { '--hvRing': ink }) }}>
+      {!!s.seamAbove && (
+        <PaperbackWedge fill={s.seamAbove} deep="left" style={{
+          position: 'absolute', left: `calc(-1 * ${s.surplus})`, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
+        }} />
+      )}
+      {!!s.blobAbove && <PaperbackBlobFoot s={s} u={u} />}
+      <div style={{
+        position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...(P.left ? row(u(P.colGap), { alignItems: 'stretch' }) : col(u(P.colGap), { alignItems: 'stretch' })),
+      }}>
+        <div style={{ ...col(u(P.stack), { alignItems: 'stretch' }), position: 'relative', minWidth: 0, ...(P.left && { flex: 'none', width: u(P.left) }) }}>
+          {seal && (
+            <PaperbackSeal3Bio s={s} P={P.seal} words={s.mapSeal} size={9} stroke={1.75} style={{
+              position: 'absolute', left: u(P.seal[0]), top: u(P.seal[1]), width: u(P.seal[2]), height: u(P.seal[2]), transform: 'rotate(10deg)', pointerEvents: 'none',
+            }} />
+          )}
+          {(head || tabs) && (
+            // With the seal beside it, the head stands as tall as the seal's foot, so an emptied one leaves the first row's link clear of it
+            <div style={col(u(P.stack), { alignItems: 'stretch', minHeight: seal && tabs ? u(P.seal[1] + P.seal[2]) : undefined })}>{head}{tabs}</div>
+          )}
+          {list}{cta}
+          {s.live && s.gigs.length > 0 && (
+            <span role="status" style={SR_ONLY}>
+              {`${s.gigTabs[at].label}: ${rows.length} ${rows.length === 1 ? 'gig' : 'gigs'}, ${shown.length} listed.${lit >= 0 ? ` On the map: ${[s.gigs[lit].venue, s.gigs[lit].line].filter(Boolean).join(', ')}.` : ''}`}
+            </span>
+          )}
+        </div>
+        {map}
+      </div>
+    </div>
+  )
+}
+
 function EventsMap({ s }) {
   // The page of gigs, and the gig the visitor has picked out on the map. Both
   // are inert on the editor canvas, where the section is a picture of a website
@@ -43140,6 +43413,9 @@ function EventsMap({ s }) {
   // is the footer's dead `href="#"` again; `FIELDS.map.cta` and `vm.bookTo`
   // give the seat something real, and `map` is not in `CTA_TARGETS.book` so it
   // needs no self-exclusion (the testimonials' layout-2 case).
+  // Paperback's own tree (plans/paperback/layout-3.md, section 8): its tabs are All / Upcoming / Past, it rests with nothing lit and its button is a toggle, so it takes
+  // the raw state and none of what the arm below derives from it.
+  if (s.v2 && s.paperback) return <PaperbackMap3 s={s} g={{ chip, setChip, sel, setSel, allGigs, setAllGigs }} />
   if (s.v2) {
     const desk = !s.narrow
     const tab = isTablet(s)

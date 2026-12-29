@@ -62,6 +62,11 @@ const PROBES = [
   // …and its pricing's seal (section 7), and the package columns and words its rows print.
   { name: 'pricing.ringText', cats: ['pricing'], param: 'cj', value: { ringText: 'ZZ' } },
   ...['hidden', 'static'].map((m) => ({ name: `pricing.badgeMode=${m}`, cats: ['pricing'], param: 'cj', value: { badgeMode: m } })),
+  // …and its map's tabs, link, button, foot word and seal (section 8). `ctaLess` moves nothing here: only a click draws it. Its sample sells nothing out, so the pill's
+  // word is typed over a ticked gig.
+  ...['chipAll', 'chipUpcoming', 'chipPast', 'ticketsLabel', 'footLabel', 'cta', 'ctaLess', 'ringText'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['hidden', 'static'].map((m) => ({ name: `map.badgeMode=${m}`, cats: ['map'], param: 'cj', value: { badgeMode: m } })),
+  { name: 'map.soldLabel (ticked)', cats: ['map'], param: 'cj', base: { gigs: [{ venue: 'Venue', soldOut: true }] }, value: { gigs: [{ venue: 'Venue', soldOut: true }], soldLabel: 'ZZ' } },
   // Paperback's layout-1 gallery kicker and credit, the map's two scripts and the sold-out word, pricing's script and the badge's ring (QA round 1, session 5: JP-221 / 222 / 224 / 233 / 236).
   ...['kicker', 'railLabel'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Lattice's layout-1 caption on the photo its gallery opens on (QA session 2: JP-246).
