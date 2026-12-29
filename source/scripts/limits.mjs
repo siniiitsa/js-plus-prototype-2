@@ -342,7 +342,9 @@ function queryOf(p, themeName, design, v) {
 // A video goes into every row on the layout 2s with a `COPY2.video` row (Paperback's, Midcentury's, Headliner's, Backline's, Lattice's; section 4 of each plan): row 0 stands on the stage and the
 // others in the list, whose title, release line, views line and length are other seats than the stage's.
 // A package goes into the row the card shows on the layout 2s with a `COPY2.pricing` row (Paperback's, Midcentury's, Headliner's, Backline's, Lattice's; section 7 of each plan): the Featured one (`tierShownOf`), the Wedding Set.
-const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
+// Paperback's layout 3 draws every package in a row of its own, the text columns taking what its price leaves (section 7): every row.
+const rowsAt = (p, design, themeName) => (p.f?.type === 'tiers' && D.copy3('pricing', themeName, design) ? D.tiersSeed(themeName, design).map((_, i) => i)
+  : p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
   : p.f?.type === 'videos' && D.copy2('video', themeName, design) ? D.VIDEO_SEED_PAPERBACK2.map((_, i) => i)
   : p.f?.type === 'tiers' && D.copy2('pricing', themeName, design) ? [D.tierShownOf(D.tiersSeed(themeName, design))]
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)

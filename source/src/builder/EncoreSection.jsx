@@ -30,7 +30,7 @@
 
 import { useId, useRef, useState } from 'react'
 import RealMap from './RealMap.jsx'
-import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset, PAPER3_WAVES, PaperbackTurnedWave, PaperbackNote3, PaperbackSetMark } from './paperbackArt.jsx'
+import { PaperbackArt, PaperbackSparkle, PaperbackWaves, PaperbackSquiggle, PAPER2_SQUIGGLE, PaperbackWedge, PAPER2_WEDGE_H, PaperbackFooterWave, PAPER2_FOOTER_WAVE_H, paperOffset, PAPER3_WAVES, PaperbackTurnedWave, PaperbackNote3, PaperbackSetMark, PaperbackPriceMark } from './paperbackArt.jsx'
 import { LatticeDotGrid, LatticeGlyph, LatticeStar, LatticeStars } from './latticeArt.jsx'
 import { HeadlinerWaves, HeadlinerWaveField, HeadlinerBlockArrow, HeadlinerRings, HeadlinerGlyph, HeadlinerStars, HeadlinerEye, HeadlinerPlay, HeadlinerPageArrow } from './headlinerArt.jsx'
 import { McMark, McQuarter, McCircle, McDots, McDome, McArrow, McArch, McDiamonds, McPlay, McTarget, McTriangle, McStripe, McMarkNarrow, McTrio, McTick, McStars, McBolt, McArrowNE, McPlus, McMinus } from './midcenturyArt.jsx'
@@ -8165,15 +8165,16 @@ const PAPER3_BIO = {
 
 // The seal (208:20638 · 208:5442): a white disc and a smaller one, each in a 1.25 ink ring, layout 1's small vinyl, and the words in Figtree Bold 7, once round
 // from 9 o'clock clockwise (twice while they are short). The box is turned +12; only the words spin.
-function PaperbackSeal3Bio({ s, P, style }) {
+// The pricing's seal (section 7) is the same one, in its own words and a larger size.
+function PaperbackSeal3Bio({ s, P, words = s.bioRing, size = 7, stroke = 1.25, style }) {
   const [, , box, disc, inner, vinyl, R, over] = P
   const c = disc / 2
   return (
     <svg viewBox={`${c - box / 2} ${c - box / 2} ${box} ${box}`} aria-hidden style={{ display: 'block', overflow: 'visible', ...style }}>
-      <circle cx={c} cy={c} r={c - 0.625} fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth="1.25" />
-      <circle cx={c} cy={c} r={inner / 2 - 0.625} fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth="1.25" />
+      <circle cx={c} cy={c} r={c - stroke / 2} fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth={stroke} />
+      <circle cx={c} cy={c} r={inner / 2 - stroke / 2} fill={PAPER_WHITE} stroke={PB2_INK} strokeWidth={stroke} />
       <g className={s.badgeSpin ? 'seal-spin' : undefined} style={{ transformOrigin: `${c}px ${c}px` }}>
-        <PaperbackRing cx={c} cy={c} R={R} size={7} color={PB2_INK} face={s.label} words={paperRingTwice(s.bioRing)} rot={0} over={over} />
+        <PaperbackRing cx={c} cy={c} R={R} size={size} color={PB2_INK} face={s.label} words={paperRingTwice(words)} rot={0} over={over} />
       </g>
       <svg x={c - vinyl / 2} y={c - vinyl / 2} width={vinyl} height={vinyl} viewBox="0 0 39 39" overflow="visible">
         <PaperbackArt name="vinylMini" width={39} height={39} />
@@ -19694,6 +19695,220 @@ function PaperbackPricing2({ s, g }) {
   )
 }
 
+// Paperback's layout-3 pricing (plans/paperback/layout-3.md, section 7; 208:19999 · 208:5965 · 208:7557): the page's yellow, the script head and its line,
+// the packages' tags in a white switch beside the offer, and a turned row a package on a hard offset. The row of the package ticked Featured is yellow on ink with
+// the trophy; the others take `LOOKS` by their place in the whole list, so the switch recolours none. A row is one line at 1440 (mark, name and hours,
+// blurb, features, price, pill), two columns and the features between them at 768, and two columns at 390. Its height is the frame's at the least.
+//
+// `rows` is [least height, gap, corner, offset, keyline, pad y, pad x, gap across]; `price` [size, line height, the column's most, the unit's size]; `seal` [x, y, then
+// PaperbackSeal3Bio's P from its box on]; `head` the gaps over the heading, the line and the switch.
+const PAPER3_PRICE_TURN = [-0.5, 0.5, -0.4, 0.4]
+const PAPER3_PRICING = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, gap: 26, head: [12, 10, 0], star: 20, starGap: 8, script: [30, 1], h2: [52, 0.98, 413.79], intro: [16, 1.45, 359.63],
+    sw: { k: 2, pad: 4, gap: 4, h: 31, px: 18, size: 15, off: 12 }, offer: [13, 1.1, 6, 12],
+    rows: [165, 16, 28, 8, PAPER3_KEY, 24, 30, 28], disc: 56, name: [32, 0.98], hours: [12, 1.2], nameGap: 6, blurb: [15, 1.45],
+    feat: { size: 15, lh: 1.3, gap: 6, disc: 22, ring: 2, off: 10 }, price: [46, 1, 230, 14], pill: { h: 46, pad: 20, size: 15, gap: 10, drop: 4 },
+  },
+  tablet: {
+    fw: 768, top: 64.99, foot: 65.99, padX: 21.94, gap: 18.91, head: [8.73, 7.28, 12.03], star: 18, starGap: 5.82, script: [22, 0.995], h2: [38, 0.973, 600], intro: [12, 1.407, 396.68],
+    sw: { k: 1.75, pad: 2.87, gap: 2.87, h: 21.99, px: 13.08, size: 11, off: 8.69 }, offer: [9, 1.155, 4.39, 8.69],
+    rows: [130.82, 11.65, 20, 5.82, 2.5, 17.39, 21.78, 13.5], disc: 40.67, name: [22, 0.97], hours: [10, 1.2], nameGap: 3, blurb: [11, 1.435], leftGap: 5.82, markGap: 8.69,
+    feat: { size: 11, lh: 1.359, gap: 5, disc: 15, ring: 1.5, off: 7 }, price: [32, 0.997, 150, 10], rightGap: 7.26, pill: { h: 33.76, pad: 14.52, size: 11, gap: 7.26, drop: 3.376 },
+    seal: [650.64, 17.21, 94.36, 91.53, 47.18, 24.53, 35.5, 8], sealInk: 1.5,
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 59.8, padX: 24, gap: 18.2, head: [8.4, 6.98, 11.2], star: 16, starGap: 6, script: [21, 1], h2: [36, 0.991, 255], intro: [12, 1.45, 278],
+    sw: { k: 2, pad: 3, gap: 2.8, h: 22.69, px: 12.6, size: 11, off: 8.4 }, offer: [10, 1.155, 4.2, 8.4],
+    rows: [248, 11.2, 20, 5.6, PAPER3_KEY, 16.8, 21, 19.6], disc: 56, name: [21, 0.98], hours: [10, 1.2], nameGap: 3, blurb: [11, 1.516], leftGap: 6,
+    feat: { size: 11, lh: 1.359, gap: 6, disc: 15, ring: 2, off: 7 }, price: [31, 0.994, 134, 10], rightGap: 7, pill: { h: 38, pad: 14, size: 12, gap: 7, drop: 4 },
+    seal: [287.31, 26.95, 91, 88.27, 45.5, 23.66, 34.3, 16], sealInk: 1.25,
+  },
+}
+function PaperbackPricing3({ s, g }) {
+  const { chip, pressChip } = g
+  const dev = paper2Dev(s)
+  const P = PAPER3_PRICING[dev]
+  const [minH, rowGap, radius, drop, key, padY, padX, across] = P.rows
+  const F = P.feat
+  const W = P.sw
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const opsz = (px) => paperOpsz(s, `${(px / 14.4).toFixed(4)}cqw`)
+  const O = s.onScheme
+  const ink = PB2_INK
+  const yellow = O[1].bg
+  const pink = O[5].bg
+  const LOOKS = [
+    { bg: PAPER_WHITE, fg: ink, disc: yellow, mark: 0, line: ink },
+    { bg: PAPER_WHITE, fg: ink, disc: O[4].bg, mark: 2, line: ink },
+    { bg: O[6].bg, fg: yellow, disc: pink, mark: 3, line: PAPER_WHITE },
+  ]
+  const LIT = { bg: yellow, fg: ink, disc: pink, mark: 1, line: PAPER_WHITE, off: ink }
+  const disp = (size, lh) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...opsz(size) })
+  const label = (size, lh) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh })
+  const body = (size, lh) => ({ fontFamily: s.body, fontWeight: 600, fontSize: u(size), lineHeight: lh, overflowWrap: 'anywhere' })
+
+  // Layout 1's filter: the lit tab is the visitor's, or at rest the first where it hides nothing (`vm.tierRest`)
+  const active = s.tierChips.length > 1 ? Math.min(s.live ? chip : s.tierRest, s.tierChips.length - 1) : -1
+  const eq = (a, b) => a.toLowerCase() === b.toLowerCase()
+  const shown = s.live ? s.tiers.filter((t) => active < 0 || t.tags.some((t2) => eq(t2, s.tierChips[active].tag))) : s.tiers
+  const plain = s.tiers.filter((t) => !t.featured).map((t) => t.n)
+  const lookOf = (t) => (t.featured ? LIT : LOOKS[plain.indexOf(t.n) % LOOKS.length])
+
+  const seal = !!P.seal && s.showBadge === 'show'
+  const lines = [
+    !!s.priceEyebrow && [P.head[0], (
+      <div key="e" style={row(u(P.starGap), { alignItems: 'center' })}>
+        <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(P.star), height: u(P.star) }} />
+        <span style={{ minWidth: 0, fontFamily: s.script, fontWeight: 700, fontSize: u(P.script[0]), lineHeight: P.script[1], transform: 'rotate(-2deg)', overflowWrap: 'anywhere' }}>{s.priceEyebrow}</span>
+      </div>
+    )],
+    !!String(s.title || '').trim() && [P.head[1], (
+      <h2 key="h" style={{
+        margin: 0, ...disp(P.h2[0], P.h2[1]), maxWidth: u(P.h2[2]), overflowWrap: 'anywhere',
+        fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.h2[2])} / ${s.titleWordEms}))` : u(P.h2[0]),
+      }}>{s.title}</h2>
+    )],
+    !!s.pricingIntro && [0, <p key="i" style={{ margin: 0, ...body(P.intro[0], P.intro[1]), maxWidth: u(P.intro[2]) }}>{s.pricingIntro}</p>],
+  ].filter(Boolean)
+  const words = lines.length > 0 && (
+    <div style={{ flex: '0 1 auto', minWidth: 0, maxWidth: dev === 'desktop' ? u(P.h2[2]) : undefined }}>
+      {lines.map(([after, node], i) => <div key={i} style={{ marginBottom: i < lines.length - 1 ? u(after) : undefined, maxWidth: seal && i === 0 ? u(P.h2[2]) : undefined }}>{node}</div>)}
+    </div>
+  )
+  // The switch's corner is half its one-row height, so tabs that wrap to a second row keep the shape
+  const tabs = s.tierChips.length > 1 && (
+    <div style={{
+      ...row(u(W.gap), { flexWrap: 'wrap' }), boxSizing: 'border-box', minWidth: 0, maxWidth: '100%', padding: u(W.k + W.pad), borderRadius: u(W.h / 2 + W.pad + W.k),
+      background: PAPER_WHITE, boxShadow: `inset 0 0 0 ${u(W.k)} ${ink}`, '--hvRing': ink,
+    }}>
+      {s.tierChips.map((f, i) => (
+        <span key={i} {...pressable(f.label, s.live ? () => pressChip(i, active) : undefined, { 'aria-pressed': i === active })} style={{
+          ...label(W.size, 1), ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', minHeight: u(W.h), padding: `0 ${u(W.px)}`, borderRadius: '999px', whiteSpace: 'nowrap',
+          background: i === active ? ink : undefined, color: i === active ? PAPER_WHITE : ink, cursor: s.live ? 'pointer' : undefined,
+        }}>{f.label}</span>
+      ))}
+    </div>
+  )
+  const offer = !!s.pricingOffer && (
+    <span style={{
+      ...label(P.offer[0], P.offer[1]), minWidth: 0, padding: `${u(P.offer[2])} ${u(P.offer[3])}`, borderRadius: u(P.offer[0] * 1.05), background: `color-mix(in srgb, ${ink} 19%, ${yellow})`, overflowWrap: 'anywhere',
+    }}>{s.pricingOffer}</span>
+  )
+  const bar = (tabs || offer) && (
+    <div style={row(u(W.off), { flexWrap: 'wrap', justifyContent: dev === 'desktop' ? 'flex-end' : 'flex-start', minWidth: 0, ...(dev === 'desktop' ? { flex: '0 1 auto', marginLeft: 'auto' } : null) })}>{tabs}{offer}</div>
+  )
+  // The head keeps out of the seal: with no heading the lines under it would run into it, and with none at all the rows would
+  const head = (words || bar || seal) && (
+    <div style={dev === 'desktop' ? row(u(24), { alignItems: 'flex-end' }) : col(u(P.head[2]), {
+      alignItems: 'stretch', ...(seal && { minHeight: u(P.seal[1] + P.seal[2] + 8 - P.top - P.gap), maxWidth: String(s.title || '').trim() ? undefined : u(P.h2[2]) }),
+    })}>{words}{bar}</div>
+  )
+
+  const tick = (
+    <svg aria-hidden viewBox="0 0 12 12" fill="none" style={{ display: 'block', width: '55%', height: '55%', overflow: 'visible' }}>
+      <path d="M2.4 6.3L5 8.8L9.7 3.3" stroke={ink} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+  const card = (t) => {
+    const L = lookOf(t)
+    const bare = dev === 'tablet'
+    const mark = (
+      <span aria-hidden style={{
+        flex: 'none', display: 'block', boxSizing: 'border-box', width: u(P.disc), height: u(P.disc), ...(bare ? null : { borderRadius: '50%', background: L.disc, boxShadow: `inset 0 0 0 ${u(1)} ${ink}` }),
+      }}><PaperbackPriceMark n={L.mark} ink={bare ? ink : L.line} bare={bare} /></span>
+    )
+    const name = (!!t.name || !!t.length) && (
+      <div style={col(u(P.nameGap), { alignItems: 'stretch', minWidth: 0 })}>
+        {!!t.name && <h3 style={{ margin: 0, ...disp(P.name[0], P.name[1]), overflowWrap: 'anywhere' }}>{t.name}</h3>}
+        {!!t.length && <span style={{ ...label(P.hours[0], P.hours[1]), opacity: 0.8, overflowWrap: 'anywhere' }}>{t.length}</span>}
+      </div>
+    )
+    const blurb = !!t.blurb && <p style={{ margin: 0, ...body(P.blurb[0], P.blurb[1]) }}>{t.blurb}</p>
+    const feats = t.feats.length > 0 && (
+      <div style={col(u(F.gap), { alignItems: 'stretch', minWidth: 0 })}>
+        {t.feats.map((f, j) => (
+          <div key={j} style={row(u(F.off), { alignItems: 'flex-start' })}>
+            <span aria-hidden style={{
+              ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(F.disc), height: u(F.disc), borderRadius: '50%', background: O[2].box3, boxShadow: `inset 0 0 0 ${u(F.ring)} ${ink}`,
+            }}>{tick}</span>
+            <span style={{ ...body(F.size, F.lh), minWidth: 0, paddingTop: u(Math.max(0, (F.disc - F.size * F.lh) / 2)) }}>{f}</span>
+          </div>
+        ))}
+      </div>
+    )
+    // Layout 2's price run: the lead, the numeral and a range's second half in the one face, the tail wrapping at its spaces; a price with no digit sets smaller.
+    // The parts are plain inline here, since an inline-block lets `From £500` break after its £
+    const price = !!t.price && (
+      <div style={{ minWidth: 0, maxWidth: u(P.price[2]), textAlign: 'right', ...disp(t.prose ? P.price[0] * 0.5 : P.price[0], t.prose ? 1.05 : P.price[1]), ...(t.prose && { overflowWrap: 'anywhere' }) }}>
+        {!!t.lead && <span>{t.lead}</span>}
+        <span style={t.prose ? undefined : { whiteSpace: 'nowrap' }}>{t.amount}</span>
+        {!!t.tail && <span style={{ marginLeft: '0.25em' }}>{t.tail}</span>}
+      </div>
+    )
+    // `from` stands before a figure alone: `from POA` says nothing
+    const unit = /\d/.test(t.price) && !!s.tierUnit && (
+      <span style={{ ...label(P.price[3], 1.2), opacity: 0.8, minWidth: 0, maxWidth: u(P.price[2] / 2), textAlign: dev === 'desktop' ? undefined : 'right', overflowWrap: 'anywhere' }}>{s.tierUnit}</span>
+    )
+    const pill = !!s.tierRowCta && (
+      <PaperbackPill2 s={s} label={s.tierRowCta} to={s.tierBookTo} u={u} P={P.pill} bg={pink} fg={PAPER_WHITE} offset={P.pill.drop} />
+    )
+    const grow = (n) => ({ flex: `${n} 1 0`, minWidth: 0 })
+    return (
+      // The keyline is padding on the ink: an inset one leaves a hair of the ground between it and an ink offset
+      <div key={t.n} style={{
+        display: 'flex', boxSizing: 'border-box', minHeight: u(minH), padding: u(key), borderRadius: u(radius), background: ink, boxShadow: paperOffset(u(drop), u(drop), L.off ?? pink),
+        transform: `rotate(${PAPER3_PRICE_TURN[t.n % 4]}deg)`,
+      }}>
+        <div style={{ ...row(u(across), { alignItems: 'center' }), flex: '1 1 auto', boxSizing: 'border-box', minWidth: 0, padding: `${u(padY)} ${u(padX)}`, borderRadius: u(radius - key), background: L.bg, color: L.fg }}>
+        {dev === 'desktop' ? (
+          <>
+            {mark}
+            <div style={grow(1.1)}>{name}</div>
+            <div style={grow(1.2)}>{blurb}</div>
+            <div style={grow(1)}>{feats}</div>
+            {(price || unit) && <div style={row(u(9), { flex: 'none', alignItems: 'baseline' })}>{price}{unit}</div>}
+            {pill}
+          </>
+        ) : (
+          <>
+            <div style={{ ...col(u(P.leftGap), { alignItems: 'stretch' }), ...grow(1.45) }}>
+              {bare ? <div style={row(u(P.markGap), { alignItems: 'center' })}>{mark}{name}</div> : <>{mark}{name}</>}
+              {blurb}
+              {!bare && feats}
+            </div>
+            {bare && <div style={grow(1)}>{feats}</div>}
+            {(price || unit || pill) && (
+              <div style={col(u(P.rightGap), { flex: 'none', alignItems: 'flex-end' })}>
+                {(price || unit) && <div style={col(u(2), { alignItems: 'flex-end' })}>{unit}{price}</div>}
+                {pill}
+              </div>
+            )}
+          </>
+        )}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink }}>
+      {seal && (
+        <PaperbackSeal3Bio s={s} P={P.seal} words={s.priceSeal} size={8} stroke={P.sealInk} style={{
+          position: 'absolute', left: u(P.seal[0]), top: u(P.seal[1]), width: u(P.seal[2]), height: u(P.seal[2]), transform: 'rotate(10deg)', pointerEvents: 'none',
+        }} />
+      )}
+      <div style={{ ...col(u(P.gap), { alignItems: 'stretch' }), position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` }}>
+        {head}
+        {shown.length > 0 && <div style={col(u(rowGap), { alignItems: 'stretch' })}>{shown.map(card)}</div>}
+        {s.tiers.length === 0 && (
+          <div style={{ ...label(P.blurb[0], 1.2), padding: `${u(padY)} ${u(padX)}`, borderRadius: u(radius), background: PAPER_WHITE, boxShadow: `inset 0 0 0 ${u(key)} ${ink}` }}>No packages yet.</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 // Midcentury's layout-2 pricing (plans/midcentury/layout-2.md, section 7; 208:23355 · 208:3889 · 208:6878): a navy band (Scheme 8). The
 // head: the three shapes (the arch brown here) and `Pricing` in clay, the cream heading, the quote, five clay stars and `32 reviews ·
 // 4.9`, the highlights as two square chips (brown with a turning arrow, clay with a bolt) and, with two packages or more, a row of
@@ -22502,6 +22717,8 @@ function Pricing({ s }) {
   // one pay for it out of their own padding (`calc(… - 1px)`), because Figma
   // strokes an auto-layout frame without growing it: the desktop row's stated
   // 28 padding leaves 1272 of content inside a 1328 box, not 1270.
+  // Paperback's own tree (plans/paperback/layout-3.md, section 7), after the hooks
+  if (s.v2 && s.paperback) return <PaperbackPricing3 s={s} g={{ chip, pressChip }} />
   if (s.v2) {
     const desk = !s.narrow
     const tab = isTablet(s)

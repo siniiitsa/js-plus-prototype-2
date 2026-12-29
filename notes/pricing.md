@@ -20,7 +20,7 @@ another `notes/` file.
   a lit chip that filters nothing would mislead on the published page. **Backline's layout 1 is the amendment** (JP-186, user
   call, 2026-11-27): it rests on its first tab, lit on the canvas and in the published tab, **only while every package carries
   that tag** (`vm.tierRest`: 0, else -1; declared on Backline's layout 1 and, since JP-209, JP-223 and JP-248, on Headliner's,
-  Paperback's and Lattice's; every other template and layout rests unlit), so a lit tab never hides anything. Its
+  Paperback's and Lattice's, and on Paperback's layout 3 since 2026-12-29; every other template and layout rests unlit), so a lit tab never hides anything. Its
   seed makes that true: `TIERS_BACKLINE` through `tiersSeed` tags the Festival Set `Solo, Trio, Band`. An artist's own list
   rests lit only if every package carries the first tab's tag. The state is `null` until the first press and resolves to
   `vm.tierRest` where it is declared (`Math.min(null, n)` is 0, which would light a tab on every template). A press on the
@@ -28,7 +28,7 @@ another `notes/` file.
   2026-09-29, reversing the "one tag list for every layout" reply): its frames' capsule reads Duo /
   Trio / Band where Retro's layout 1 reads Solo / Trio / Band, so with `tiers` absent, `sectionVm`
   and `tiersVal` both read `TIERS_3` at `d === 2`. That is `TIERS` with *Solo* → *Duo* and nothing
-  else, so `pageTiers()` (name and price alone) keeps `TIERS` (Paperback's layout 2 alone seeds another name and price, which `pageTiers(sections, themeName)` reads off the section's design: *Paperback · layout 2*, below). **Lime's, Grunge's and Editorial's
+  else, so `pageTiers()` (name and price alone) keeps `TIERS` (Paperback's layouts 2 and 3 alone seed other names and prices, which `pageTiers(sections, themeName)` reads off the section's design: *Paperback · layout 2*, below). **Lime's, Grunge's and Editorial's
   layout 1 seeds its own tags too** (JP-089, user call, 2026-09-30, reversing Lime layout 1's inherited seed):
   their frames' row reads *Private Event / Club Night / Festival* and their cards print no tags, so
   at `d === 0` under those three templates an absent key is `TIERS_1`, one occasion per package in
@@ -378,7 +378,7 @@ Frames `1:2968` · `1:11610` · `1:12793`. An **own tree**, `PaperbackPricing` (
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16), and layout 3's by* Paperback · layout 3 *(2026-12-29); layout 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs pricing --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `tiers.price` [34,25,23] → [25,21,17]; `tiers.name` [16,30,18] → [16,26,18]; `tiers.feats` [24,24,62] → [24,24,57]; `unit` [39,27,51] → [31,23,39]; `reviews` [55,–,–] → [53,–,–]; `rating` [47,–,–] → [44,–,–]; `cta` [27,–,–] → [23,–,–]; `note` [55,–,–] → [54,–,–]; `featsLabel` [68,55,–] → [61,51,–]; `sub` [67,63,67] → [53,53,53].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `sub` L2-4 (53, 51), `tiers.feats` L2 and L3 (24 against 22 / 19), `tiers.tags` L2 (the card draws one chip). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
@@ -608,3 +608,15 @@ Frames `208:4839` / `208:9913` / `208:13791`, flat orange (Scheme 5). The behavi
 - **Caps** (`limits.mjs pricing --themes=5 --designs=1 --upright`; `--check` needs `--extra-lines=perks#`, the third highlight's second row at 390, a user call since Paperback): heading 31, eyebrow 36, tag 19, name 22, price 15, feature 57 x 11, length 38, unit 43, reviews 44, rating 31, a highlight 31 (three), plan button 33. `blurb`, `quote` and the
   price numeral keep their rows.
 - **Ledger**: `INLINE_OFF` `Lattice.1.pricing.tiers.tags`, `.tiers.length: null`; `INLINE_HEAD` `Lattice.1.pricing.tiers.price` / `.blurb` / `.feats` / `.length`.
+
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 7, 2026-12-29)
+
+`PaperbackPricing3` (`EncoreSection.jsx`, after `PaperbackPricing2`) is an own-tree block, dispatched in `Pricing` just ahead of the shared `if (s.v2)`, handed `{ chip, pressChip }`; its numbers are `PAPER3_PRICING`. Frames `208:19999` · `208:5965` · `208:7557` (1126 / 860 / 1348 tall). The theme's yellow, no slant, one turned row a package.
+
+- **The switch is layout 1's filter** (user call), a button per tag when live. `vm.tierRest` lights the first tab at rest only while every package carries its tag, which `TIERS3_PAPERBACK` makes true with Duo. This is the one layout 3 that rests lit.
+- **The lit row is `t.featured`** (user call), not the shared layout 3's moving seat: nothing ticked, nothing yellow. Do not read `vm.tierShown` here, since it falls back to the first package. The other looks (`LOOKS`) go by place among the unticked packages of the **whole** list, and the turn by `t.n`, so a filter changes neither.
+- **`length`** prints under the name. `tierCols` names layouts 2 and 3 for Paperback; `Paperback.2.pricing.tiers.length: null` lifts the ledger's `*.*` row.
+- **`unit`** is seeded `from` and drawn beside a price with a digit in it alone.
+- **The seal** (`ringText`, `badgeMode`) stands at 768 and 390 alone. `badgeRing` is layouts 1 and 2's star badge, another field.
+- **No seat** for `featsLabel`, `badgeLabel` or `sub`.
+- **Caps are measured with the value in all four rows** (`rowsAt` in `limits.mjs`): the text columns get what the row's price leaves, so the £2,200 row is the narrowest. A price holds 17, a five-figure range; its lead and numeral are plain inline spans, since an `inline-block` lets `From £500` break after its £.

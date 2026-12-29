@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire) and 6 (the gallery) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-The header, the bio, the media, the calendar, the repertoire and the gallery are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 7, pricing.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery) and 7 (pricing) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+The header, the bio, the media, the calendar, the repertoire, the gallery and pricing are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 8, the map.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -123,7 +123,7 @@ Each seed goes in `COPY3` (below) and is read by `sectionVm` and `fieldSeed` ali
 | | the sets and songs; `View full set` | `sets` / `songs`; **new** label |
 | Gallery | `media`; `Gallery`; `15 photos`; `NEW MIX • EVERY MONTH` | **new** `kicker`; `heading`; the count derived, its word a **new** field; **new** seal words |
 | Pricing | `pricing`; the head; the line; `Save 15% on bundles` | **new** `eyebrow`; `heading`; `intro`; `offer` |
-| | Duo, Trio, Band; the rows; `from`; `Enquire`; the seal | the tiers' tags (section call); `tiers` and **new** `length` column; `unit`; `rowCta`; **new** `badgeRing` |
+| | Duo, Trio, Band; the rows; `from`; `Enquire`; the seal | the tiers' tags (section call); `tiers` and **new** `length` column; `unit`; `rowCta`; **new** `ringText`, `badgeMode` |
 | Map | `gigs & travel`; `Where I'm playing`; `See all gigs` | **new** `kicker`; `heading`; `cta` |
 | | `All`, `Upcoming · 5`, `Past · 3`; the rows; `Tickets` | labels **new**, counts derived; `gigs`; **new** label |
 | | `30 mi`, `60 mi`; `UK · 8 pins · 120 mi radius`; the seal | from `miles`; pins and radius derived, `UK` **new**; **new** seal words |
@@ -487,35 +487,76 @@ Each is cropped at `50% 22%` (`P3_GALLERY_POS`, `EncoreBuilder.jsx`), found by s
 5. **The empty tiles show on the canvas and not on the published page** (call 1), so with fewer than seven photos the two differ in height.
 6. **With no photos the published section is its heading alone**, about 307 px tall at 1440.
 
+### Settled in section 7 — pricing (2026-12-29)
+
+**Five user calls (2026-12-29), all as recommended.**
+1. **The switch filters the rows**, and rests with Duo lit. Its tabs are the packages' tags; the four samples all carry Duo, so the lit tab hides nothing. Trio keeps three and Band two. An artist's own list rests lit only if every package carries the first tag.
+2. **The narrow rows print everything**: the hours line, the features and `from`, which the 768 frame drops and the 390 one drops in part.
+3. **The Festival is lilac with yellow words at every width**, about 2.7:1. The 768 frame has it white.
+4. **The yellow row is the package ticked Featured**, with the ink offset and the trophy. The others take white and the speaker, white and the headphones, lilac and the record, by their place in the whole list, so the switch recolours none. With nothing ticked no row is yellow.
+5. **The seal has the three states**, starting on Rotating, its words a field, at 768 and 390 alone.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackPricing3` on `s.v2 && s.paperback`, after the section's hooks and seam, handed `{ chip, pressChip }`; its numbers in `PAPER3_PRICING`. `'pricing'` is in `PAPER3_STAGES`. It paints no slant: the gallery above is the same yellow.
+- **A row is its frame's height at the least** and grows with its copy. At 1440 the price and the pill keep their size and the name, the blurb and the features share the rest at 1.1 : 1.2 : 1. At 768 the features stand between the two columns the frame draws.
+- **`from` stands over the price at 768 and 390** and after it at 1440, where the frame has it. It is drawn beside a figure alone: *from POA* says nothing.
+- **The keyline is padding on the ink**, not an inset shadow: with the ink offset under it, an inset one left a hair of yellow between the two.
+- **The marks** are `PaperbackPriceMark` (`paperbackArt.jsx`), the frames' own paths. At 768 they stand bare, as drawn, in ink on the lilac row too.
+- **The seal is the bio's `PaperbackSeal3Bio`**, which now takes `words`, `size` and `stroke`; the bio's is unchanged. The head keeps clear of it when its heading or everything in it is emptied.
+
+**The sample packages** are `TIERS3_PAPERBACK` through `tiersSeed`, each with a `length` and two features. `tierCols` offers the Length box at layout 3 as at layout 2.
+
+**Measured**: 1126.1 tall at 1440 (1126), 859.8 at 768 (860) and 1347.8 at 390 (1348), so call 2's extra lines made no row taller.
+
+**Fields**: `eyebrow` at design 2, and new `ringText` and `badgeMode`, read there alone. `PRICING3_PAPERBACK` in `COPY3` seeds the eyebrow, heading, unit, pill and ring. `featsLabel`, `badgeLabel` and `sub` leave Paperback's design 2, which has no seat for them.
+
+**Caps** (`limits.mjs pricing --themes=6 --designs=2 --upright`, the package columns typed into all four rows): `heading` 29, `eyebrow` 31, `unit` 11, `ringText` 30, name 32 in two lines (one holds 17), price 17 (a five-figure range in two lines; words of 16 and 17 take a third at 768 and 390), feature 28, `length` 35. Six features a package is our limit, not a measured one; the intro, the offer, the blurb and the pill keep the caps they had. `--check --extra-lines=tiers.name,tiers.price:2 --no-floor=tiers.price` 0 failing, `--seeds` 0 over.
+
+**Proved.**
+- `inline-probe` PASS at 1440 and 768, 34 slots each, no dead click; `ringText` and the tags are ledgered off. `focus-probe --prime` PASS at the three widths, 45 controls each.
+- `reach`: `ringText` and `badgeMode` move design 2 alone, at 768 and 390 (three probes added).
+- No packages, three and six; a price that is a sentence, *POA* and a range; no tags in common; every field at its cap; an empty head.
+- Published at 1920, 1440, 768 and 390: each tab by a real click, Enter or Space, a second press clearing it, with an ink ring; every *Enquire* by a click and by Enter, landing on the form. Under the gallery, under the header, before the form and between the bio and the media. No page error, no sideways scroll.
+- The two-server digest against `bc5f84d`: all ten templates on the canvas (1,470 renders) and Paperback live (147). Only pricing at `arch=2&theme=6` moves. The first canvas run also showed 0.1 px text widths in 69 untouched renders of Paperback and Headliner; the *before* side re-run on a fresh server took them to none. `npm run build` passes.
+
+### For the user (section 7)
+
+1. **A price holds 17 characters**: `£12,500 – £18,000` fits. The placeholder allowed 21. A wordy one, such as *From £500 a night*, takes three lines at 768 and 390.
+2. **A package shows six features at most** at this layout (15 before). Each past the second makes the 390 row taller.
+3. **`from` is not printed beside a price with no figure**, such as *POA*. Every other layout prints its unit there.
+4. **At 768 the lilac row's record is drawn in ink**, not yellow like its words: the lines are under 1 px and yellow would barely show.
+5. **The calendar's package step reads these four packages** while pricing is on layout 3 with its samples, since it reads the page's own list.
+6. **With no package on the list the page prints *No packages yet.***, published too, as layout 1 does.
+7. **The Featured label, the features heading and the small print are not drawn here**, so their boxes leave the panel at this layout. What was typed is kept and comes back on a layout that prints it.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six and section 6's six are above.* Known section choices, each to be asked with its session: what `Duo / Trio / Band` switches and the 768 rows' missing lines (7); what the canvas counts as *Upcoming* and *Past*, since only the published
+*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six and section 7's seven are above.* Known section choices, each to be asked with its session: what the canvas counts as *Upcoming* and *Past*, since only the published
 page knows the date (8).
 
-## The prompt for section 7
+## The prompt for section 8
 
 ```
-Paperback layout 3, section 7: pricing.
+Paperback layout 3, section 8: the map.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 5 are committed; section 6, the gallery, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 6 are committed; section 7, pricing, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 7 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/pricing.md (everything on layout 3: the chip row that filters the stack, and which row is featured).
+Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 9 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/map.md (everything on layout 3: the chip row, See all gigs, the pin and row pairing, the Upcoming / Past pill and the zoom).
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: pricing is 208:19999 at 1440 (1126 tall), 208:5965 at 768 (860) and 208:7557 at 390 (1348).
+Figma file ORILFywSzuadscu6RzskCW, read-only: the map is 208:20168 at 1440 (916 tall), 208:6112 at 768 (993) and 208:7745 at 390 (700.1). Its slanted heads are 208:20277, 208:6217 and 208:7824, yellow, deep on the left.
 
-1. Read pricing's nodes at three widths: the head, the switch and its note chip, the four turned rows, and the vinyl seal at 768 and 390.
+1. Read the map's nodes at three widths: the slanted head, the script and heading, the chips, the ruled gigs with their date tiles and Tickets, See all gigs, and the drawn cyan map with its rings, pins, footer line and seal.
 2. Ask me the section's open choices with measured numbers, and wait:
-   - what the Duo / Trio / Band switch does: filter the rows, or change their prices;
-   - the 768 rows, which drop their line of hours, their features and the word from: follow the frame, or print them;
-   - The Festival's row, white at 768 where 1440 and 390 are lilac;
-   - more or fewer than four packages, and which row is lit;
-   - the vinyl seal: the three states of the header's, and nothing at 1440, as drawn.
-3. Draw PaperbackPricing3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'pricing' to PAPER3_STAGES. Its ground is the theme's yellow. It meets the gallery above it straight, and the map below draws its own slant.
-4. Fields: a new eyebrow, heading, intro, offer and the seal's words; COPY3, caps, INLINE_OFF, the packages' own seed if the frame's differ (tiersSeed), and the probes at layout 3.
-5. The published tab at 1920, 1440, 768 and 390, with the switch and each Enquire worked by a real click and by keyboard; the section under the gallery, under the header and moved to another place; the two-server digest: only pricing at arch=2, theme 6 may move.
-6. Write Settled in section 7 and For the user in the plan, and pricing's notes.
+   - what the canvas counts as Upcoming and Past, since only the published page knows the date;
+   - which gigs show at rest (five at 1440 and 768, three at 390) and how a visitor reaches the rest where the frame draws no See all gigs;
+   - where the pins stand on a drawn map, and what pressing a pin or a row does;
+   - which gig is lit at rest, if any, and whether a sold-out gig is marked;
+   - the seal, if the frames draw one: the three states of the others, and at which widths.
+3. Draw PaperbackMap3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'map' to PAPER3_STAGES. Its ground is white. The map is the frame's drawing, not the live street map (call 7). Its head is PaperbackWedge in vm.seamAbove, then PaperbackBlobFoot on vm.blobAbove.
+4. Fields: a new kicker, the chips' labels, Tickets, UK and the seal's words; heading and cta; the counts, the pins and the radius derived; COPY3, caps, INLINE_OFF, the gigs' own seed if the frame's differ (gigsSeed), and the probes at layout 3.
+5. The published tab at 1920, 1440, 768 and 390, with every chip, row, pin, Tickets and See all gigs worked by a real click and by keyboard; the section under pricing, directly under the repertoire (the blob), under the header and moved to another place; the two-server digest: only the map at arch=2, theme 6 may move.
+6. Write Settled in section 8 and For the user in the plan, and the map's notes.
 
 Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
 
-Then stop and print the prompt for section 8, the map. Do not refresh the root index.html.
+Then stop and print the prompt for section 9, the form. Do not refresh the root index.html.
 ```

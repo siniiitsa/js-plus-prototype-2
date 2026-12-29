@@ -1249,6 +1249,11 @@ The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror lin
 **`PaperbackGallery3`** (`notes/gallery.md`, *Paperback · layout 3*). **`PaperbackViewer`** is the full-screen viewer both of Paperback's own galleries open. **`PaperbackSeal3`** takes `words`, `weight` and `tail`, so a later section's note seal is the same piece at its own size and turn.
 A keyline that is not a whole number of pixels is padding on the ink, never a border, which floors.
 
+### Paperback · layout 3 · The pricing (section 7, 2026-12-29)
+
+**`PaperbackPricing3`** (`notes/pricing.md`, *Paperback · layout 3*). **`PaperbackSeal3Bio`** is the vinyl seal the bio and pricing share: `words`, `size` and `stroke` are the caller's, the bio's the defaults. **`PaperbackPriceMark`** is the four row doodles, in their disc or bare.
+An inset-shadow keyline over an offset of its own colour shows a hair of the ground between them: use padding on the ink there too.
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner

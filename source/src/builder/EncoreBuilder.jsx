@@ -346,7 +346,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
 // row the surplus is 0, the row's own side holding it.
-const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery'])
+const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery', 'pricing'])
 // Where the layout-3 gallery's frames stand each sample photograph in its tile (section 6), fitted by scanning the seven against the 1440 and 390 renders: a tile
 // narrower than the file crops only its sides. No `FOCUS` row, since the files stand in other layouts; an artist's own photo stays centred, as it was framed.
 const P3_GALLERY_POS = '50% 22%'
@@ -1341,7 +1341,10 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // (plans/midcentury/layout-2.md, section 7) reads the same keys from its own table, `price2`: the eyebrow after the three shapes, the
   // corner tag's words (`badgeRing`, flat text there), the card's pill and the chips under the stars line.
   const price2 = cat === 'pricing' ? copy2('pricing', T.name, d) : undefined
-  vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', price2 ? price2.eyebrow : PRICING_EYEBROW_PAPERBACK)).trim() : ''
+  // Paperback's layout 3 (plans/paperback/layout-3.md, section 7) reads its own table: the script, the unit, the pill and the seal's words.
+  const price3 = cat === 'pricing' ? copy3('pricing', T.name, d) : undefined
+  vm.priceSeal = price3 ? String(cv('ringText', price3.ringText)).trim() : ''
+  vm.priceEyebrow = cat === 'pricing' ? String(cv('eyebrow', (price2 ?? price3)?.eyebrow ?? PRICING_EYEBROW_PAPERBACK)).trim() : ''
   // Backline's layout 2 prints words before the card's number instead of the tag (`rateLabel`, plans/backline/layout-2.md, section 7).
   vm.rateLabel = price2?.rateLabel ? String(cv('rateLabel', price2.rateLabel)).trim() : ''
   vm.priceRing = cat === 'pricing' ? String(cv('badgeRing', price2?.badgeRing ?? PRICING_RING_PAPERBACK)).trim() : ''
@@ -1354,9 +1357,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
   // circular badge takes the same three states (2026-11-11); every other
   // section keeps its own `showBadge` field (the footer's) or none, and spins.
-  // Paperback's layout-3 gallery seal takes the three as well (plans/paperback/layout-3.md, section 6; user call, 2026-12-29).
+  // Paperback's layout-3 gallery seal takes the three as well (plans/paperback/layout-3.md, section 6; user call, 2026-12-29), and its pricing seal (section 7).
   const gal3 = cat === 'gallery' ? copy3('gallery', T.name, d) : undefined
-  if (cat === 'header' || cat === 'bio' || gal3) {
+  if (cat === 'header' || cat === 'bio' || gal3 || price3) {
     const mode = c.badgeMode ?? 'rotating'
     vm.showBadge = mode === 'hidden' ? 'hide' : 'show'
     vm.badgeSpin = mode !== 'static'
@@ -1677,7 +1680,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // emptied one drops the pill. Uncased, the footer's rule: the pill sets it
   // in the display face with no text transform, and casing it would shout on
   // Pop. Layout 2's plan card reads its own `cta`.
-  vm.tierRowCta = cv('rowCta', d === 2 ? PRICING_ROW_CTA_3 : d === 3 ? PRICING_ROW_CTA : d === 0 && (T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Midcentury') ? PRICING_ROW_CTA_PAPERBACK : 'Book Now')
+  vm.tierRowCta = cv('rowCta', price3 ? price3.rowCta : d === 2 ? PRICING_ROW_CTA_3 : d === 3 ? PRICING_ROW_CTA : d === 0 && (T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Backline' || T.name === 'Midcentury') ? PRICING_ROW_CTA_PAPERBACK : 'Book Now')
   // The label's width in the display face's ems (`navFace`, undefined where a
   // template has no advance table). Editorial's layout-1 deck fits its pill's
   // label to the card (plans/editorial/display-face.md, step 4): Gloock sets
@@ -2006,7 +2009,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.pricingSub = cv('sub', defSeed('pricingSub', T.name, d))
   // §10.2 sets the small print in a warm grey well above `muted`'s 64%.
   vm.pricingSubFg = rgba(tx, 0.46)
-  vm.tierUnit = cv('unit', priceUnitSeed(T.name, d))
+  vm.tierUnit = cv('unit', price3?.unit ?? priceUnitSeed(T.name, d))
   // §10.2 layout 4 is the one design that prints no unit *after* its price: its
   // frame heads the price column with the kind of thing being sold instead
   // (SET / PROJECT), which is what the unit already names. So the same field is
@@ -2182,8 +2185,9 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Lattice's layout 1 rest on the first chip, as their frames do, but only while every
   // package carries that tag, so a lit tab never hides one (JP-186, user call, 2026-11-27,
   // amending JP-089 for Backline; JP-209, JP-223, JP-248 for the others; Midcentury's section 7, its frames' lit Solo).
+  // Paperback's layout 3 rests on it too (plans/paperback/layout-3.md, section 7; user call, 2026-12-29).
   const restTag = vm.tierChips[0]?.tag.toLowerCase()
-  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice' || T.name === 'Midcentury') && d === 0 && vm.tierChips.length > 1
+  vm.tierRest = cat === 'pricing' && (T.name === 'Backline' || T.name === 'Paperback' || T.name === 'Headliner' || T.name === 'Lattice' || T.name === 'Midcentury') && (d === 0 || price3) && vm.tierChips.length > 1
     && tierList.every((t) => songTags(t?.tags).some((g) => g.toLowerCase() === restTag)) ? 0 : -1
 
   // repertoire — the artist's own list, else the seeded one. The semantics are
@@ -2267,6 +2271,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (gal2 && c.heading === undefined) vm.title = cased(gal2.heading)
   // …and Paperback's layout-3 gallery's, the frame's `Gallery` (`gal3`, above; section 6), the same way.
   if (gal3 && c.heading === undefined) vm.title = cased(gal3.heading)
+  if (price3 && c.heading === undefined) vm.title = cased(price3.heading)
   // …and a layout-2 pricing's, the frames' `Personalised plans & pricing` (`price2`, above), the same way.
   if (price2 && c.heading === undefined) vm.title = cased(price2.heading)
   // …and a layout-2 calendar's, the frames' `Find a date that works for your event`, the same way.
@@ -2335,7 +2340,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
   // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3 || price3) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }

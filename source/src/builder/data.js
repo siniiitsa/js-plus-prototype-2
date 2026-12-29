@@ -4349,6 +4349,10 @@ const CAL3_PAPERBACK = { heading: 'Book me' }
 const REP3_PAPERBACK = { eyebrow: 'repertoire', heading: 'Curated sets', setsNote: 'Three moods, one night. Mix and match.', setMore: 'View full set', setLess: 'Show less' }
 // The gallery's (section 6; 208:19933 · 208:5899 · 208:7499). The word after the count is no row here: an untouched one follows the count (`galleryCountOf`).
 const GALLERY3_PAPERBACK = { kicker: 'media', heading: 'Gallery', ringText: 'NEW MIX • EVERY MONTH' }
+// The pricing's (section 7; 208:19999 · 208:5965 · 208:7557). The intro and the offer are the fields' own defaults, word for word.
+const PRICING3_PAPERBACK = {
+  eyebrow: 'pricing', heading: 'Four ways to book this act', unit: 'from', rowCta: 'Enquire', ringText: 'NOW BOOKING • WEDDINGS • CLUBS',
+}
 const COPY3 = {
   header: { Paperback: HERO3_PAPERBACK },
   bio: { Paperback: BIO3_PAPERBACK },
@@ -4356,6 +4360,7 @@ const COPY3 = {
   calendar: { Paperback: CAL3_PAPERBACK },
   repertoire: { Paperback: REP3_PAPERBACK },
   gallery: { Paperback: GALLERY3_PAPERBACK },
+  pricing: { Paperback: PRICING3_PAPERBACK },
 }
 export const copy3 = (cat, themeName, design) => (design === 2 ? COPY3[cat]?.[themeName] : undefined)
 // The layout-2 eyebrows that take a number: Lattice's `[ 00N ] —— WORDS` (plans/lattice/layout-2.md, call 5, user call, 2026-12-23: the number counts the
@@ -4454,6 +4459,15 @@ export const TIERS2_PAPERBACK = TIERS.map((t, i) => (i === 1 ? {
   feats: ['Ceremony underscoring', 'Drinks + dinner sets', 'Full evening party', 'MC + first dance edit'].join('\n'),
   length: 'All-day · 8 — 12 hrs', featured: true,
 } : t))
+// Paperback's layout 3 (plans/paperback/layout-3.md, section 7, user calls, 2026-12-29): its frames' four packages, each with its hours line (`length`)
+// and two features. Every one is tagged Duo, so the lit first tab hides nothing at rest (`vm.tierRest`); Trio keeps three of them and Band two. The
+// Wedding Set is ticked Featured, which gives its row the yellow ground and the trophy.
+export const TIERS3_PAPERBACK = [
+  { name: 'The House Party', price: '£450', tags: 'Duo', length: 'Intimate · 3 — 5 hrs', blurb: 'Birthdays, anniversaries, intimate gatherings.', feats: 'Solo DJ setup\nVinyl-only option' },
+  { name: 'The Wedding Set', price: '£1,200', tags: 'Duo, Trio, Band', length: 'All-day · 8 — 12 hrs', blurb: 'Ceremony underscoring through to the last dance.', feats: 'Ceremony underscoring\nDrinks + dinner sets', featured: true },
+  { name: 'The Club Night', price: '£650', tags: 'Duo, Trio', length: 'Late · 2 hrs', blurb: 'Peak-time sets for venues and promoters.', feats: '90 – 120 min set\nVinyl or CDJ' },
+  { name: 'The Festival', price: '£2,200', tags: 'Duo, Trio, Band', length: 'Headline · 90 min', blurb: 'Big stages, big rooms, full production.', feats: 'Stage-ready show\nLive vocalist option' },
+]
 // The packages an absent `tiers` key stands for, by template and design (`d`,
 // `arch % designCount`): layout 3's frames' Duo on every template (JP-070),
 // layout 1's frames' three occasions under Lime, Grunge, Editorial and Pop
@@ -4462,7 +4476,7 @@ export const TIERS2_PAPERBACK = TIERS.map((t, i) => (i === 1 ? {
 // Paperback's, TIERS2_PAPERBACK at Paperback's layout 2 and at Midcentury's (plans/midcentury/layout-2.md, section 7: its frame's plan is
 // the same Wedding Set, word for word), and TIERS everywhere else.
 export const tiersSeed = (themeName, d) =>
-  d === 2 ? TIERS_3
+  copy3('pricing', themeName, d) ? TIERS3_PAPERBACK : d === 2 ? TIERS_3
     : d === 0 && limeTreeTheme(themeName) ? TIERS_1
       : d === 0 && (themeName === 'Backline' || themeName === 'Headliner' || themeName === 'Lattice' || themeName === 'Midcentury') ? TIERS_BACKLINE
         : d === 0 && themeName === 'Paperback' ? TIERS_PAPERBACK
@@ -4471,8 +4485,8 @@ export const tiersSeed = (themeName, d) =>
 // the first. `list` is the packages with the blank rows dropped, as sectionVm indexes them.
 export const tierShownOf = (list) => Math.max(0, (list || []).findIndex((t) => !!t?.featured))
 // A package's columns past the five every layout has, by design: Paperback's layout 2 prints a length line over the plan (section call 7 (4)),
-// and so does Midcentury's (plans/midcentury/layout-2.md, section 7).
-export const tierCols = (themeName, design) => (copy2('pricing', themeName, design) ? ['length'] : [])
+// and so does Midcentury's (plans/midcentury/layout-2.md, section 7). Paperback's layout 3 prints it under each name (plans/paperback/layout-3.md, section 7).
+export const tierCols = (themeName, design) => (copy2('pricing', themeName, design) || copy3('pricing', themeName, design) ? ['length'] : [])
 
 // Every key a package row carries — what `blankRow()` asks of it. A row is
 // blank only when all of them are, whichever of them a layout prints. The
@@ -6508,7 +6522,7 @@ export const FIELDS = {
     // Headliner's layout 2 (plans/headliner/layout-2.md, section 7) draws it after the block arrow over the heading, seeded `Pricing`.
     // Backline's layout 2 (plans/backline/layout-2.md, section 7) draws it after `№ —` over the heading, seeded `Pricing`: 60, one line at 390 (desktop 91, tablet 133).
     // Lattice's layout 2 (plans/lattice/layout-2.md, section 7) draws it as `[ 002 ] —— Pricing` over the heading, the number the page's (`EYEBROW2_NO`): 36, one line at 390 (desktop 65, tablet 114).
-    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0, 1], Paperback: [0, 1], Midcentury: [0, 1], '*': [] }, chars: { Backline: [34, 60], Headliner: [45, 59], Lattice: [25, 36], Paperback: [17, 43],
+    { k: 'eyebrow', l: 'Section label', d: 'Pricing', in: { Backline: [0, 1], Headliner: [0, 1], Lattice: [0, 1], Paperback: [0, 1, 2], Midcentury: [0, 1], '*': [] }, chars: { Backline: [34, 60], Headliner: [45, 59], Lattice: [25, 36], Paperback: [17, 43, 31],
         // Midcentury layout 1 measured 2026-12-14 (limits.mjs pricing --themes=9 --designs=0): 36, one line at 390.
         // Layout 2 measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1): 50, one line beside the three shapes at 390 (desktop 72, tablet 114).
         Midcentury: [36, 50] },
@@ -6539,7 +6553,8 @@ export const FIELDS = {
         Lattice: [42, 31, 28],
         // Paperback layout 1 measured 2026-11-21 (limits.mjs pricing --themes=6 --designs=0 --upright): 46 (the seed's 42 fits); layouts 2-4 Pop's.
         // Paperback layout 2 measured 2026-12-15 (limits.mjs pricing --themes=6 --designs=1 --upright, the Featured row): 33 (desktop 48, tablet 36, mobile 33).
-        Paperback: [46, 33, 28],
+        // Paperback layout 3 measured 2026-12-29 (limits.mjs pricing --themes=6 --designs=2 --upright): 29, two lines beside the seal at 390 (desktop 32, tablet 33).
+        Paperback: [46, 33, 29],
         // Headliner layout 1 measured 2026-11-23 (limits.mjs pricing --themes=7 --designs=0): 24 (42 / 36 / 24 at 1440 / 768 / 390; the seed's 21 fits); layouts 2-3 Grunge's, written out.
         // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 38, two lines at 390 and at 1440 (user call; desktop 54 in two lines, 28 in one), one at 768 (40).
         Headliner: [24, 38, 41],
@@ -6564,7 +6579,8 @@ export const FIELDS = {
           Lattice: [16, 22, 30, 18],
           // Paperback layout 1 measured 29 (desktop 37, tablet 29, mobile 30); the rest Pop's.
           // Paperback layout 2 measured 26 (desktop 32, tablet 58, mobile 26), the shown package's name, one line.
-          Paperback: [29, 26, 26, 18],
+          // Paperback layout 3 measured 2026-12-29 (limits.mjs pricing --themes=6 --designs=2 --upright) with --extra-lines=tiers.name: 32, two lines at 1440 and 390 (tablet 48); one line holds 17.
+          Paperback: [29, 26, 32, 18],
           // Headliner layout 1 measured 31 (desktop 40, tablet 31, mobile 32: a second line of the name beside the `/ event`
           // unit, JP-212, whose space cost one character); layouts 2-4 Grunge's.
           // Layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 30, one line at 390 (desktop 41, tablet 65).
@@ -6590,7 +6606,10 @@ export const FIELDS = {
           Lattice: [9, 15, 25, 23],
           // Paperback layout 1 measured 10 (desktop 10, tablet 12, mobile 17: one run in the display face, a tail wrapping at its spaces).
           // Paperback layout 2: 17, a range in two lines (`--extra-lines=tiers.price`: desktop 21, tablet 43; one line holds 8 at 390).
-          Paperback: [10, 17, 21, 17],
+          // Paperback layout 3 measured 2026-12-29 (limits.mjs pricing --themes=6 --designs=2 --upright), over two lines (`--extra-lines=tiers.price --no-floor=tiers.price`): 15 (desktop 17, tablet 16, mobile 15),
+          // held to 17, a range of two five-figure sums (`£12,500 – £18,000`), which sets in two lines at every width; wordier prices of 16 and 17 take a third
+          // at 768 and 390, so `--check` takes `--extra-lines=tiers.price:2`.
+          Paperback: [10, 17, 17, 17],
           // Headliner layout 1 measured 6 (desktop 6, tablet 10, mobile 16: one run in the display face, a tail wrapping at its spaces); layouts 2-4 Grunge's.
           // Layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 10, one line at 390 (desktop 16, tablet 25).
           Headliner: [6, 10, 30, 34],
@@ -6624,7 +6643,7 @@ export const FIELDS = {
         feats: { list: '\n', chars: { Retro: [24, 24, 24, 59], Grunge: [25, 24, 24, 62], Editorial: [25, 24, 24, 60],
           // Paperback layout 1 measured 35 (desktop 45, tablet 35, mobile 36); layout 2 53 (desktop 81, tablet 128, mobile 53).
           // Lattice layout 2 measured 2026-12-24 (limits.mjs pricing --themes=5 --designs=1 --upright): 57, one line at 390 (desktop 86, tablet 135).
-          Pop: [26, 24, 24, 62], Lattice: [24, 57, 24, 62], Paperback: [35, 53, 24, 57],
+          Pop: [26, 24, 24, 62], Lattice: [24, 57, 24, 62], Paperback: [35, 53, 28, 57],
           // Headliner layout 1 measured 40 (desktop 51, tablet 40, mobile 41: the row's text beside its numeral); the rest the shared row.
           // Backline layout 1 measured 34 (desktop 45, tablet 34, mobile 34: a feature beside its drawn cross, one line); the rest Pop's.
           // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 62, one line at 390 (desktop 94, tablet 146).
@@ -6639,14 +6658,14 @@ export const FIELDS = {
           // Headliner layout 2: eight, the rows the 1440 and 768 cards hold in the frames' heights (nine at 390).
           // Backline layout 2: nine, the rows the 768 card holds in the frame's height (ten at 1440 and 390).
           // Lattice layout 2: eleven, the rows the 1440 card holds in the frame's height (twelve at 768, thirteen at 390).
-          count: { Paperback: [15, 8, 15, 5], Midcentury: [15, 9, 15, 5], Headliner: [15, 8, 15, 5], Backline: [15, 9, 15, 5], Lattice: [15, 11, 15, 5], '*': [15, 15, 15, 5] } },
+          count: { Paperback: [15, 8, 6, 5], Midcentury: [15, 9, 15, 5], Headliner: [15, 8, 15, 5], Backline: [15, 9, 15, 5], Lattice: [15, 11, 15, 5], '*': [15, 15, 15, 5] } },
         // Paperback's layout-2 length line over the plan (`tierCols`, section call 7 (4)); no other design prints it.
         // Measured 54 (desktop 88, tablet 152, mobile 54), one line beside the trophy.
         // Midcentury's layout 2 prints it too, beside the small arch at the card's head: 47, measured 2026-12-17 (limits.mjs pricing --themes=9 --designs=1), one line at 390 (desktop 81, tablet 124).
         // And Headliner's, beside the package's number: 59, measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright), one line at 390 (desktop 104, tablet 162).
         // Backline layout 2: measured 2026-12-22 (limits.mjs pricing --themes=8 --designs=1 --upright): 42, one line beside the seeded `Rate card 02` at 390 (desktop 79, tablet 129).
         // And Lattice's, beside the package's number. Lattice layout 2 measured 2026-12-24 (limits.mjs pricing --themes=5 --designs=1 --upright): 38, one line at 390 (desktop 66, tablet 102).
-        length: { Lattice: [null, 38, null, null], Paperback: [null, 54, null, null], Midcentury: [null, 47, null, null], Headliner: [null, 59, null, null], Backline: [null, 42, null, null] },
+        length: { Lattice: [null, 38, null, null], Paperback: [null, 54, 35, null], Midcentury: [null, 47, null, null], Headliner: [null, 59, null, null], Backline: [null, 42, null, null] },
       },
       hint: { Headliner: 'Tags become the filter tabs above the packages in layouts 1 and 3. Layout 2 shows one package at a time: it '
           + 'opens on the package ticked Featured (else the first), which alone carries the corner tag, numbers it by its place in this '
@@ -6685,12 +6704,12 @@ export const FIELDS = {
           + 'ticked, it goes to the last package on show.',
         Paperback: 'Tags become the filter chips above the packages in layouts 1 and 3. Layout 2 shows one package at a time: it '
           + 'opens on the package ticked Featured (else the first), which alone carries the star badge, and names the others in a row '
-          + 'of pills a visitor picks from; it prints no tags, and only it prints a package’s Length, over the name. Layout 3 starts '
-          + 'the packages tagged Duo, and layout 2 starts the Wedding Set at £1,200 with its own features; once you edit the list, it is '
+          + 'of pills a visitor picks from; it prints no tags. Layouts 2 and 3 print a package’s Length. Layout 3 '
+          + 'starts four packages of its own, and layout 2 starts the Wedding Set at £1,200 with its own features; once you edit the list, it is '
           + 'the same at every layout. Layout 4 prints the tags and the features on the package itself. In layouts 1, 2 and 3, whatever '
-          + 'comes before the price’s first digit — a £, or a word like From — prints small beside it, and so does whatever follows its '
-          + 'first number, such as the second half of a range. Tick Featured to give a package layout 3’s Featured badge; with none '
-          + 'ticked, it goes to the last package on show.',
+          + 'comes before the price’s first digit — a £, or a word like From — prints beside it, and so does whatever follows its '
+          + 'first number, such as the second half of a range. Tick Featured to give a package layout 3’s yellow row and its trophy; with none '
+          + 'ticked, no row is yellow.',
         '*': 'Tags become the filter chips above the packages in layouts 1 and 3. '
           + 'Layout 3 starts the packages tagged Duo where the other layouts '
           + 'have Solo, and layout 1 in Lime, Grunge, Editorial and Pop starts them on Private Event, '
@@ -6715,7 +6734,8 @@ export const FIELDS = {
         Lattice: [29, 43, 27, 51],
         // Paperback layout 1 measured 11 (desktop 11, tablet 17, mobile 17): the unit stands in the card's top row, right-aligned.
         // Paperback layout 2 measured 25 (desktop 78, tablet 146, mobile 25): beside the price, at its foot.
-        Paperback: [11, 25, 23, 39],
+        // Paperback layout 3 measured 2026-12-29 (limits.mjs pricing --themes=6 --designs=2 --upright): 11, one line over the price at 768 and 390 (17 beside it at 1440).
+        Paperback: [11, 25, 11, 39],
         // Headliner layout 1 measured 16 (desktop 16, tablet and mobile 50): the unit stands in the card's top row beside the name; layouts 2-4 Grunge's.
         // Headliner layout 2 measured 2026-12-20 (limits.mjs pricing --themes=7 --designs=1 --upright): 33, beside the price or on a line under it at 390 (desktop 61, tablet 118).
         Headliner: [16, 33, 33, 98],
@@ -6743,6 +6763,11 @@ export const FIELDS = {
       hint: 'The second words round the stamp, in capitals. Left empty, they are not drawn.' },
     { k: 'stampNote', l: 'Stamp, middle', d: PRICING2_BACKLINE.stampNote, in: { Backline: [1], '*': [] }, chars: { Backline: [null, 5] }, stamp: true,
       hint: 'The words in the middle of the stamp, as typed. Left empty, they are not drawn.' },
+    // Paperback's layout-3 seal (plans/paperback/layout-3.md, section 7; user call, 2026-12-29), at 768 and 390 alone, as its frames draw it.
+    { k: 'ringText', l: 'Badge ring text', d: PRICING3_PAPERBACK.ringText, in: { Paperback: [2], '*': [] }, chars: 30, stamp: 'fit',
+      hint: 'The words round the vinyl badge, in capitals. The badge shows on a tablet and a phone only. Left empty, the ring is bare.' },
+    { k: 'badgeMode', l: 'Badge', type: 'select', d: 'rotating', opts: BADGE_MODES, in: { Paperback: [2], '*': [] },
+      hint: 'Show the round badge turning, show it still, or hide it. On a tablet and a phone only: the desktop page has no badge.' },
     { k: 'intro',   l: 'Intro line', type: 'area', d: PRICING_INTRO_3, in: [2],
       chars: [null, null, 240],
       hint: 'A line under the heading. Layout 3 only.' },
@@ -6815,13 +6840,13 @@ export const FIELDS = {
     // JP-095 (a): the label over the plan card's features, in the frame's
     // capitals. Drawn while the package has features, as the list is. Layout
     // 3 prints it over every package's features too (JP-125, 2026-10-09).
-    { k: 'featsLabel', l: 'Package features heading', d: PRICING_FEATS_LABEL, in: { Paperback: [2], Midcentury: [2], Headliner: [2], Backline: [2], Lattice: [2], '*': [1, 2] },
+    { k: 'featsLabel', l: 'Package features heading', d: PRICING_FEATS_LABEL, in: { Paperback: [], Midcentury: [2], Headliner: [2], Backline: [2], Lattice: [2], '*': [1, 2] },
       chars: { Retro: [null, 48, 57], Lime: [null, 68, 51], Pop: [null, 35, 57], Paperback: [null, 61, 51], '*': [null, 68, 55] },
       hint: 'The label over the features, on layout 2’s plan card and on each of layout 3’s '
           + 'packages. Left empty, it is not drawn.' },
     // JP-125 (user call, 2026-10-09): layout 3's FEATURED badge. Emptied, the
     // badge goes and the featured package keeps its fill.
-    { k: 'badgeLabel', l: 'Featured badge', d: PRICING_BADGE, in: [2],
+    { k: 'badgeLabel', l: 'Featured badge', d: PRICING_BADGE, in: { Paperback: [], '*': [2] },
       chars: [null, null, 16],
       hint: 'The badge on layout 3’s featured package. Left empty, it is not drawn; the package '
           + 'stays highlighted.' },
@@ -6843,7 +6868,7 @@ export const FIELDS = {
         Midcentury: [25, null, 12, 26] },
       hint: 'The pill on every package. Layout 3 starts from “Book” and layout 4 from '
           + '“Start Enquiry”. Layout 2 has its own plan button. Empty it to drop the pill.' },
-    { k: 'sub',     l: 'Small print', def: 'pricingSub', in: { Paperback: [0, 2, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Lattice: [0, 2, 3], '*': [0, 1, 2, 3] },
+    { k: 'sub',     l: 'Small print', def: 'pricingSub', in: { Paperback: [0, 3], Midcentury: [0, 2, 3], Headliner: [0, 2, 3], Backline: [0, 2, 3], Lattice: [0, 2, 3], '*': [0, 1, 2, 3] },
       chars: { Retro: [133, 67, 67, 67], Grunge: [53, 67, 63, 67], Pop: [80, 67, 63, 67], Lattice: [85, 67, 63, 67], Paperback: [80, 53, 53, 53],
         // Backline layout 1 measured 81 (desktop 167, tablet 88, mobile 81); the rest Pop's.
         Backline: [81, 67, 63, 67],
@@ -8280,7 +8305,7 @@ export const headerIdentity = (sections) => {
 // tags alone, and the card reads no tags, so TIERS serves here whatever the
 // pricing section's layout.
 // An absent key is the pricing section's own seed (`tiersSeed`, its design's), so the calendar's package card names the price the
-// pricing section prints: the seeds differ in name and price only at Paperback's layout 2 (TIERS2_PAPERBACK's £1,200), the rest in tags.
+// pricing section prints: the seeds differ in name and price only at Paperback's layouts 2 (TIERS2_PAPERBACK's £1,200) and 3 (TIERS3_PAPERBACK), the rest in tags.
 export const pageTiers = (sections, themeName) => {
   const p = sections.find((s) => s.cat === 'pricing')
   if (!p) return []
@@ -8671,6 +8696,7 @@ export const INLINE_OFF = {
   // the sticker finds no text that holds the field's copy. The panel edits it, and its focus box lands on the disc.
   'Paperback.2.bio.ringText': 'text on the vinyl badge’s ring (an svg textPath, its separators set as bullets): the badge takes no click; the panel edits it, and its focus box lands on the disc',
   'Paperback.2.gallery.ringText': 'text on the note seal’s ring (an svg textPath, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
+  'Paperback.2.pricing.ringText': 'text on the vinyl seal’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the seal takes no click; the panel edits it, and its focus box lands on the disc',
   'Paperback.0.header.badgeText': 'text on the vinyl’s ring (an svg textPath, drawn at tablet width alone, its separators set as bullets): the sticker takes no click; the panel edits it, and its focus box lands on the disc',
   // The discs' rings (JP-217, JP-219): svg textPaths at tablet and phone width alone, their separators set as bullets: the disc takes no click; the panel edits them, and the focus box lands on the disc.
   'Paperback.0.media.ringText': 'text on the music-note disc’s ring (an svg textPath, drawn at tablet and phone width alone, its separators set as bullets): the disc takes no click; the panel edits it, and its focus box lands on the disc',
@@ -8730,6 +8756,7 @@ export const INLINE_OFF = {
   'Paperback.1.pricing.tiers.tags': 'not drawn: layout 2 prints no package tags (they are layout 1’s and 3’s filter chips)',
   '*.*.pricing.tiers.length': 'not drawn: only Paperback’s layout 2 prints a package’s length',
   'Paperback.1.pricing.tiers.length': null,
+  'Paperback.2.pricing.tiers.length': null,
   // Midcentury's layout 2 (plans/midcentury/layout-2.md, section 7): the same two, on its own tree.
   'Midcentury.1.pricing.tiers.tags': 'not drawn: layout 2 prints no package tags (they are layout 1’s and 3’s filter tabs)',
   'Midcentury.1.pricing.tiers.length': null,

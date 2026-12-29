@@ -250,7 +250,7 @@ mutated through a single `patch()` helper.
   the `seal-spin` class from its ring (static = same artwork, text and placement). `legacyContent` turns a
   stored header `showBadge: 'hide'` into `'hidden'`; the footer keeps its own `showBadge`. **The bio's circular badge takes the same three states** (2026-11-11): `FIELDS.bio.badgeMode`, read at layouts 1 and 3
   (layout 5 folds onto 1; Editorial's layout 3 draws a sparkle, so it reads layout 1 alone), folded by `sectionVm` the way the header's is;
-  Pop's layout-1 sun (`PopSun`) turns too. Paperback's layout-3 gallery seal takes the three as well (`FIELDS.gallery.badgeMode`, 2026-12-29). Hidden frees the seal's seat (layout 3's left column and floor). Lime's and
+  Pop's layout-1 sun (`PopSun`) turns too. Paperback's layout-3 gallery and pricing seals take the three as well (`FIELDS.gallery.badgeMode`, `FIELDS.pricing.badgeMode`, 2026-12-29). Hidden frees the seal's seat (layout 3's left column and floor). Lime's and
   Editorial's layout-1 badge (a reticle, a star) has no ring to turn, so `badgeOptsFor()` offers those two
   Visible / Hidden only.
 - **A focused panel field walks the canvas to what it prints** (user call, 2026-10-14). `EditPanel`'s
@@ -686,7 +686,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   pass made on its own are the plan's *Open calls*.
 - **Paperback is the seventh template and Lattice's shape again: eleven own-tree blocks, none widening a Lime block**
   (`plans/paperback/layout-1.md`, `notes/templates.md` *Paperback*; 2026-11-20 to 11-22; **layouts 1 and 2 are
-  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header, bio, media, calendar, repertoire and gallery drawn, 2026-12-29) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
+  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header, bio, media, calendar, repertoire, gallery and pricing drawn, 2026-12-29) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
   which render and publish; layout 1's frames are *JustPay — Batch 2*, "Paperback Playful — Claude Design", the same HTML-to-Figma
   file as Lattice's but **with variable modes bound**, so each section's scheme was read off `explicitVariableModes`). `sectionVm`
   carries `paperback: T.name === 'Paperback'`, with `designed` and `limeTree` widened to it (so `limeTree` now names six
@@ -707,7 +707,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   is `T.script ?? T.body`; all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`
   (`published.html` loads none), and casing `'title'` with nothing upper-cased. **It carries `schemes`** (`THEMES[6]`: Scheme 1,
   pale yellow `#FAED8F` / pink `#F8158F` / ink `#0B0B0B`, as its palette, Schemes 2–9 beside it; its Scheme 1 carries
-  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header, bio, media, calendar, repertoire and gallery are fitted, `PaperbackHero3`, `PaperbackBio3`, `PaperbackMedia3`, `PaperbackCalendar3`, `PaperbackRepertoire3` and `PaperbackGallery3`, and its other sections are still placeholders), the
+  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header, bio, media, calendar, repertoire, gallery and pricing are fitted, `PaperbackHero3`, `PaperbackBio3`, `PaperbackMedia3`, `PaperbackCalendar3`, `PaperbackRepertoire3`, `PaperbackGallery3` and `PaperbackPricing3`, and its other sections are still placeholders), the
   header, gallery and testimonials stand on the theme's own Scheme 1, the bio, media, video, repertoire, pricing, calendar and
   form on 2 (white, each with its card), the map and the footer on 3 (indigo `#3B308F`), and nested nodes read
   `s.onScheme[n]` (4–9: orange, pink, lilac, magenta, ink, pale yellow; the footer reads its pink, yellow and ink off their own
@@ -1161,7 +1161,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   **And Midcentury's layout-1 pricing tabs** (user call, 2026-12-14; `notes/pricing.md`, *Midcentury · layout 1*), **and its form's event-type chips**
   (user call, 2026-12-14; `notes/form.md`, *Midcentury — layout 1*). **And Paperback's layout 2**: its gallery's disc, label and tiles, its plan
   pills, its calendar's open rows, its map's venue rows and its review tiles (2026-12-15 to 12-16, each section's own decision, not asked: the plan's *Open calls*; each section's notes, *Paperback · layout 2*;
-  the sweep's keyboard walk, 78 tab stops at 1440, each ringed), and its layout 3's media (the play disc and the rows, 2026-12-28), calendar (the open days, the month arrows and the pill, 2026-12-29) repertoire (*View full set* and the arrow discs, the same day) and gallery (its tiles, which open the viewer, the same day). **And Midcentury's layout 2**: its `Menu` box, its video player and rows, its gallery's label and tiles, its plan
+  the sweep's keyboard walk, 78 tab stops at 1440, each ringed), and its layout 3's media (the play disc and the rows, 2026-12-28), calendar (the open days, the month arrows and the pill, 2026-12-29) repertoire (*View full set* and the arrow discs, the same day), gallery (its tiles, which open the viewer, the same day) and pricing (the switch's tabs, the same day). **And Midcentury's layout 2**: its `Menu` box, its video player and rows, its gallery's label and tiles, its plan
   pills, its calendar's tabs, rows and arrows, its map's venue rows, zoom discs and links, its form's submit, its review tiles and its footer's links (2026-12-17 to 12-18, each
   section's own decision unless its *For the user* list says asked: the plan's *Open calls*; the sweep's published keyboard walk, 65 tab stops at 1440, 70 with a playable video,
   57 at 768 and 47 at 390, each ringed; the bar's links and Book now, the hero's pill and pricing's take the browser's default ring). Its media fan and list take no keyboard.
