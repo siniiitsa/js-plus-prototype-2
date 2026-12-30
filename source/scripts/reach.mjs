@@ -218,6 +218,8 @@ const PROBES = [
   // Paperback's layout-2 testimonials (plans/paperback/layout-2.md, section 11): its script line (new) and the pill under the card.
   { name: 'testimonials.eyebrow', cats: ['testimonials'], param: 'cj', value: { eyebrow: Z } },
   { name: 'testimonials.cta', cats: ['testimonials'], param: 'cj', value: { cta: Z } },
+  // Paperback's layout-3 rating card (plans/paperback/layout-3.md, section 10): the line under the score.
+  { name: 'testimonials.sub', cats: ['testimonials'], param: 'cj', value: { sub: Z } },
   // JP-098: the gallery's 768 head row, read at tablet alone — so layout 2
   // moves in 2 of its 6 renders (tablet, canvas and live), by design. JP-120
   // (gallery) widened it to layout 1's credit line, at every width.

@@ -686,7 +686,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   pass made on its own are the plan's *Open calls*.
 - **Paperback is the seventh template and Lattice's shape again: eleven own-tree blocks, none widening a Lime block**
   (`plans/paperback/layout-1.md`, `notes/templates.md` *Paperback*; 2026-11-20 to 11-22; **layouts 1 and 2 are
-  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header, bio, media, calendar, repertoire, gallery, pricing, map and form drawn, 2026-12-29) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
+  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header, bio, media, calendar, repertoire, gallery, pricing, map, form and testimonials drawn, 2026-12-30) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
   which render and publish; layout 1's frames are *JustPay — Batch 2*, "Paperback Playful — Claude Design", the same HTML-to-Figma
   file as Lattice's but **with variable modes bound**, so each section's scheme was read off `explicitVariableModes`). `sectionVm`
   carries `paperback: T.name === 'Paperback'`, with `designed` and `limeTree` widened to it (so `limeTree` now names six
@@ -707,7 +707,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   is `T.script ?? T.body`; all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`
   (`published.html` loads none), and casing `'title'` with nothing upper-cased. **It carries `schemes`** (`THEMES[6]`: Scheme 1,
   pale yellow `#FAED8F` / pink `#F8158F` / ink `#0B0B0B`, as its palette, Schemes 2–9 beside it; its Scheme 1 carries
-  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header, bio, media, calendar, repertoire, gallery, pricing, map and form are fitted, `PaperbackHero3`, `PaperbackBio3`, `PaperbackMedia3`, `PaperbackCalendar3`, `PaperbackRepertoire3`, `PaperbackGallery3`, `PaperbackPricing3`, `PaperbackMap3` and `PaperbackForm3`; its testimonials are still the placeholder), the
+  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header, bio, media, calendar, repertoire, gallery, pricing, map, form and testimonials are fitted, `PaperbackHero3`, `PaperbackBio3`, `PaperbackMedia3`, `PaperbackCalendar3`, `PaperbackRepertoire3`, `PaperbackGallery3`, `PaperbackPricing3`, `PaperbackMap3`, `PaperbackForm3` and `PaperbackTestimonials3`; its footer is layout 2's), the
   header, gallery and testimonials stand on the theme's own Scheme 1, the bio, media, video, repertoire, pricing, calendar and
   form on 2 (white, each with its card), the map and the footer on 3 (indigo `#3B308F`), and nested nodes read
   `s.onScheme[n]` (4–9: orange, pink, lilac, magenta, ink, pale yellow; the footer reads its pink, yellow and ink off their own

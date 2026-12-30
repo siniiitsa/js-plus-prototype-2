@@ -1262,6 +1262,10 @@ An inset-shadow keyline over an offset of its own colour shows a hair of the gro
 
 **`PaperbackForm3`** (`notes/form.md`, *Paperback · layout 3*). The one Paperback section that stands on a photograph. The fourth use of **`PaperbackSeal3Bio`**, here under the gradient. Decoration over a `[data-photo]` node must take the pointer, or a click on it opens the photo editor.
 
+### Paperback · layout 3 · The testimonials (section 10, 2026-12-30)
+
+**`PaperbackTestimonials3`** (`notes/testimonials.md`, *Paperback · layout 3*). The page's one wall, and the one section of it with no control. A keyline beside an ink offset is padding on an ink box, not an inset shadow.
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner

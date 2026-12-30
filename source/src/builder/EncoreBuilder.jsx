@@ -346,7 +346,7 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
 // row the surplus is 0, the row's own side holding it.
-const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery', 'pricing', 'map', 'form'])
+const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery', 'pricing', 'map', 'form', 'testimonials'])
 // Where the layout-3 gallery's frames stand each sample photograph in its tile (section 6), fitted by scanning the seven against the 1440 and 390 renders: a tile
 // narrower than the file crops only its sides. No `FOCUS` row, since the files stand in other layouts; an artist's own photo stays centred, as it was framed.
 const P3_GALLERY_POS = '50% 22%'
@@ -2346,7 +2346,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
   // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3 || price3 || map3 || form3) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3 || price3 || map3 || form3 || (cat === 'testimonials' && copy3(cat, T.name, d))) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -3194,6 +3194,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // …and Midcentury's (plans/midcentury/layout-2.md, section 11): the same tiles, its own seed tables.
   // The templates with a `COPY2.testimonials` row (data.js), one table a template: its words and its reviews.
   const testi2 = cat === 'testimonials' ? copy2('testimonials', T.name, d) : undefined
+  // Paperback's layout 3 (plans/paperback/layout-3.md, section 10) reads its own table, its discs' marks fitted as layout 2's are.
+  const testi3 = cat === 'testimonials' ? copy3('testimonials', T.name, d) : undefined
   // A name of two halves joined by `&` keeps it (`Sarah & Tom` → `S&T`): each half's first initial, upper-cased; '' when either half is empty.
   const amped = (who) => {
     const halves = who.split('&').map((h) => initialsOf(h.replace(/[^\p{L}\p{N}\s]/gu, ' ')).slice(0, 1))
@@ -3262,13 +3264,13 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       // since a rail of blank tiles cannot be picked from. Punctuation is
       // spaced out first — `initialsOf` splits on whitespace alone, and the
       // frame's own "Sarah & Tom" would otherwise mark the tile "S&".
-      mark: (testi2 && amped(who)) || initialsOf(who.replace(/[^\p{L}\p{N}\s]/gu, ' ')) || String(i + 1),
+      mark: ((testi2 || testi3) && amped(who)) || initialsOf(who.replace(/[^\p{L}\p{N}\s]/gu, ' ')) || String(i + 1),
     }
   })
   // Paperback's layout-2 tiles keep the frame's `&` (`S&T`, section call 11), and are fitted to their disc by the mark's width in Figtree
   // Bold's ems (`markEms`).
   // Midcentury's are Space Mono at the frames' -2.9 %.
-  if (testi2) vm.quotes.forEach((r) => { r.markEms = +(TESTI2_MARK_EMS[T.name] ?? TESTI2_MARK_EMS['*'])(r.mark).toFixed(3) })
+  if (testi2 || testi3) vm.quotes.forEach((r) => { r.markEms = +(TESTI2_MARK_EMS[T.name] ?? TESTI2_MARK_EMS['*'])(r.mark).toFixed(3) })
   // The review the card rests on (`testiRestOf`, data.js): the frame's lit tile, the second, while the reviews are the sample ones (section
   // call 11), else the first. Read by Paperback's layout 2 alone, which clamps it to the list; every other layout rests on 0 as before.
   vm.testiRest = cat === 'testimonials' ? testiRestOf(c, T.name, d) : 0
@@ -3276,10 +3278,20 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // alone — so both of these reach it and nothing else, the way FIELDS.form's
   // stage photo reaches one layout. The line is prose and stays uncased; the pill
   // keeps the uncased label every other Book Now on the page draws.
-  vm.testiSub = cv('sub', DEFS.testiSub)
+  vm.testiSub = cv('sub', testi3?.sub ?? DEFS.testiSub)
   vm.testiCta = cv('cta', testi2 ? testi2.cta : 'Book Now')
   // Paperback's layout-2 script over the heading (section 11), uncased and dropped when emptied.
-  vm.testiEyebrow = testi2 ? String(cv('eyebrow', testi2.eyebrow)).trim() : ''
+  vm.testiEyebrow = testi2 || testi3 ? String(cv('eyebrow', (testi2 ?? testi3).eyebrow)).trim() : ''
+  // Its rating card (user calls, 2026-12-30): the five stars follow the score to the nearest half, each 0, 0.5 or 1; a score that is no number from 0 to 5 has none, and
+  // no `/5` either. An emptied score and line leave no card.
+  if (testi3) {
+    const score = String(vm.testiRating ?? '').trim()
+    const n = /^\d+(?:[.,]\d+)?$/.test(score) ? Number(score.replace(',', '.')) : NaN
+    const half = n >= 0 && n <= 5 ? Math.round(n * 2) / 2 : null
+    vm.testiScore = {
+      score, line: String(vm.testiSub ?? '').trim(), stars: half === null ? null : Array.from({ length: 5 }, (_, i) => Math.min(1, Math.max(0, half - i))),
+    }
+  }
 
   // form
   vm.formPara = cv('para', form3 ? form3.para : DEFS.formPara)

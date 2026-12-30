@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing), 8 (the map) and 9 (the form) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-Every section but the testimonials is drawn, with the composed row's wave (the footer is layout 2's *Statement*, still to be checked on this page); the testimonials still draw the placeholder (Lime's and Pop's layout-3 tree in Paperback's tokens). Next: section 10, the testimonials.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing), 8 (the map) and 9 (the form) 2026-12-29, section 10 (the testimonials) 2026-12-30.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+Every section is drawn, with the composed row's wave. The footer is layout 2's *Statement*, still to be checked on this page. Next: section 11, the footer.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -610,34 +610,80 @@ Each is cropped at `50% 22%` (`P3_GALLERY_POS`, `EncoreBuilder.jsx`), found by s
 11. **A slanted section moved to stand under the form opens with a black wedge**, the form's ink, under the photograph's straight foot. The testimonials, its neighbour in the frames, have no slant.
 12. **At 768 and 390 an error lifts the copy 9 to 11 px** while it shows, since the card grows inside a section that keeps its height.
 
+### Settled in section 10 — the testimonials (2026-12-30)
+
+**Seven user calls (2026-12-30), all as recommended.**
+1. **Every review is on the wall.** Six to eight take a third row at the same height, with no card alone on a row and nothing to press.
+2. **A short list widens its cards** to fill the row, the rating card first. With no review the rating card takes the whole row.
+3. **A quote is capped at 190 characters and its card grows**, the type staying the frame's size.
+4. **A card's colour is its place in the list**: white, yellow, white, cyan, blush, then round again. A name prints on any of them.
+5. **The rating card's parts go one by one.** An emptied score takes the `/5` and the stars; an emptied line leaves the score; with both emptied the card is not drawn and the reviews close up. No review count takes a seat.
+6. **The stars are drawn from the score**, to the nearest half: 4.9 is five, 4.5 four and a half. A score that is not a number from 0 to 5 has no stars and no `/5`. The *Star rating* box leaves this layout's panel, its text kept.
+7. **The sample reviews are the frame's five**, at this layout alone, two of them named.
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackTestimonials3` on `s.v2 && s.paperback`, after the section's hook and seam, of which it reads nothing. Its numbers are in `PAPER3_TESTIMONIALS`, `'testimonials'` is in `PAPER3_STAGES`.
+- **No card is turned** in the frames, at any width; only the script line leans. **No wedge and no blob**: the section is not in `PAPER3_WEDGE`, so the repertoire's purple blob ends at that section's own foot.
+- **The rows** are `PB3_WALL` and `pb3Rows`: twelve columns, 3 : 5 : 4 then 5 : 4 : 3, a last four in twos. At 768 the rows are 708.54 wide in a 716.53 column, as drawn, which keeps the offsets inside the column.
+- **A review with a name or a role** has a sparkle, and a name brings the disc of its initials; one with neither is a centred quote. A row with nothing in it draws no card.
+- **The keyline is padding on an ink box**, not an inset shadow, which would show a hair of the ground against an ink offset.
+- `sectionVm` resolves `vm.testiScore` (`score`, `line`, and `stars` as five of 0, 0.5 or 1), so the block does no arithmetic on copy.
+
+**Measured**: 910 / 859.6 / 864.7, against 910 / 860 / 865. Every quote breaks into the frame's number of lines at 1440 and 390, and at 768 without the typed breaks (a frame fault).
+
+| Reviews | 1440 | 768 | 390 |
+|---|---|---|---|
+| none to two | 595.5 | 543.5 | 309.8 to 448.1, unnamed |
+| three to five | 910 | 859.6 | 517.3 to 586.5 for three and four unnamed, 864.7 for the sample |
+| six to eight | 1224.4 | 1175.8 | 718.8 to 857.2, unnamed |
+| eight, everything at its cap | 1225.8 | 1421.8 | 1854 |
+
+**Fields**: `eyebrow` at design 2 too; `stars` left it (`Paperback: [1]`); `rating` has a Paperback hint. `TESTI3_PAPERBACK` in `COPY3` seeds the script, the line and the reviews. Caps: script 43, heading 21, line 85, score 4, quote 190, name 26, role 41.
+
+**Checks**
+- `limits --check` with `--upright --extra-lines=quotes.who:2,quotes.role:2,sub`: 0 failing. `--seeds`: 0 over.
+- `inline-probe` PASS (13 slots at 1440 and 768, no dead click), `focus-probe --prime` PASS (24 controls a width, three widths), `photo-probe` PASS with no slot, since no photograph is drawn, so `--blank` and `--drop` were not run. `reach` for this section's keys agrees with every `in` row it measures and with `IDENTITY_READS` (`testimonials.sub` is a new probe). The rest of `reach` was not run to its end.
+- Canvas and live renders of 26 states at three widths: none to eight reviews, each part of the rating card emptied, 4.5, `4,0`, `A+`, no head, a role with no name, a blank row, unbroken words and Japanese. Nothing leaves its card.
+- Published at 1920, 1440, 768 and 390: under the form, directly under the repertoire, under the header and between pricing and the map, then with one review, eight, and every field at its cap. No page error, no sideways scroll. The section draws no control: a click on every node changes nothing, and Tab goes from the form to the footer. Under it the calendar's wedge turns white, and the map, white itself, draws none.
+- The two-server digest against `19387b0`: all of Paperback on the canvas (147 renders) and live, and the testimonials of the other nine templates (108). Only the testimonials at `arch=2&theme=6` move. A first run, with both servers read at once and `reach` running, showed some 70 renders 0.1 px apart; run one after the other, they agree and the old server repeats itself. **Take the two digests one after the other.** A production build passes.
+
+### For the user (section 10)
+
+1. **The colours of the disc and the sparkle are ours on three of the five cards**, since the frames name only the two white ones: cyan disc and pink sparkle on yellow, blush and amber on cyan, yellow and pink on blush.
+2. **A white card with no name is a plain centred quote**, without the sparkle. No frame draws one.
+3. **A long surname breaks inside the word in the narrowest card at 768** (165 wide): `Montgomery-Clark` does, and the longest name the box takes stands on three lines there.
+4. **A list of three, four, six or seven makes rows of two**, 5 : 7 then 7 : 5. The frames have only rows of three.
+5. **With one or two reviews the section is about 315 shorter** than the frame at 1440 and 768: one row, not two.
+6. **A couple keeps its `&` in the disc** (`Sarah & Tom` reads `S&T`), as at layout 2.
+7. **A score takes a comma as well as a point** (`4,5`).
+8. **The stars are not announced to a screen reader**, as the score beside them says the same.
+9. **The repertoire's purple blob is cut straight** where the testimonials stand directly under it at 768 and 390, as it is above any section with no slant.
+10. **The review's date is not printed**, as before at this layout; what was typed is kept.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six, section 7's seven, section 8's eight and section 9's twelve are above.*
+*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six, section 7's seven, section 8's eight, section 9's twelve and section 10's ten are above.*
 
-## The prompt for section 10
+## The prompt for section 11
 
 ```
-Paperback layout 3, section 10: the testimonials.
+Paperback layout 3, section 11: the footer.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 9 are committed; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 9 are committed; section 10, the testimonials, is in the working tree unless I have committed it since; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 11 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/testimonials.md (the bento wall, everything on layout 3, Paperback · layout 2).
+Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 12 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/footer.md (Paperback · layout 2 · Statement).
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: the testimonials are 208:20404 at 1440 (910 tall), 208:6307 at 768 (860) and 208:7910 at 390 (865). White, straight at the head and the foot.
+Figma file ORILFywSzuadscu6RzskCW, read-only: the footer is 208:20461 at 1440 (504 tall), 208:6369 at 768 (781) and 208:7967 at 390 (700). Indigo, straight under the white testimonials.
 
-1. Read the section's nodes at three widths: the script line, the heading, the indigo rating card on its orange offset (the score, /5, the stars, the line under it), and the five quote cards in white, yellow, white, cyan and blush, with their turns, offsets, names and roles.
-2. Ask me the section's open choices with measured numbers, and wait:
-   - what six or more reviews, and one or none, do to a wall the frames draw with five, and how tall that makes each width;
-   - how a long quote stands: the card grows, the type shrinks or the cap holds it;
-   - which colour and turn each card takes when the list is longer, shorter or reordered;
-   - what the rating card prints when the score or the line is emptied, and how the stars follow the score (the 768 frame wraps the fifth star, a fault);
-   - anything the frames print that no field holds.
-3. Draw PaperbackTestimonials3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'testimonials' to PAPER3_STAGES. The frames meet the form and the footer straight, so no wedge; check what it should do directly under the repertoire (vm.blobAbove).
-4. Fields: a new eyebrow, heading, rating, sub and quotes; COPY3, caps, INLINE_OFF, PHOTO_OFF, and the probes at layout 3, photo-probe with --blank and --drop too if a photograph is drawn.
-5. The published tab at 1920, 1440, 768 and 390: the section under the form, directly under the repertoire, under the header and moved to another place; every control it draws by a real click and by keyboard; one review, five and the most the list takes; long copy at its cap; the two-server digest: only the testimonials at arch=2, theme 6 may move (warm the old server first).
-6. Write Settled in section 10 and For the user in the plan, and the testimonials' notes.
+This footer is layout 2's Statement (decision 3 of the plan: the two drawings agree to 0.017 px), so PaperbackFooter2 already draws it on setup card 3 and nothing new should be drawn.
+
+1. Compare PaperbackFooter2 on this page with the layout-3 frames at three widths: the wordmark, the seal, the statement, the links, the pill, the small print and the wave. Confirm that arch=1 and arch=2 render the same. If something differs, tell me with measured numbers before changing anything.
+2. Ask me any open choice that turns up, with measured numbers, and wait. If there is none, say so and go on.
+3. The published tab at 1920, 1440, 768 and 390: the footer under the testimonials, and under each section that can stand last (the form, the map, the repertoire with its blob, the gallery, pricing, and the calendar alone); its links listing this page's sections and each scrolling to its own under the pinned bar; the pill; every control by a real click and by keyboard, with a visible ring.
+4. The page with the enquiry form removed, with the calendar removed and with both removed: where the pill and the links go.
+5. The probes on the footer at layout 3 (inline-probe, focus-probe, limits --check and --seeds, reach with ONLY=footer.). If any code changes, the two-server digest, one server after the other: only what you meant to change may move.
+6. Write Settled in section 11 and For the user in the plan, and the footer's notes.
 
 Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
 
-Then stop and print the prompt for section 11, the footer. Do not refresh the root index.html.
+Then stop and print the prompt for section 12, the proofs. Do not refresh the root index.html.
 ```

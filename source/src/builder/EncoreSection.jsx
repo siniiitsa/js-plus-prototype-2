@@ -45918,6 +45918,157 @@ function PaperbackTestimonials2({ s, g }) {
   )
 }
 
+// Paperback's layout-3 testimonials (plans/paperback/layout-3.md, section 10; frames 208:20404 · 208:6307 · 208:7910, 910 / 860 / 865 tall): white, straight at the head and the foot,
+// the script and the heading over a wall: the indigo rating card on its orange offset, then a card a review. No card is turned and nothing here is a control.
+// A review takes its card's dress by its place in the list, round by five (white, yellow, white, cyan, blush), and its make-up by its own words: one with a name or a role
+// has a sparkle over the quote and a disc, name and role under it; one with neither is the quote alone, centred.
+// The rows are the frame's twelve columns (3 : 5 : 4, then 5 : 4 : 3), at 768 in a row 8 px short of the column, as drawn. A list of another length closes up with no card
+// alone on a row (PB3_WALL). A row is its frame's height at the least and grows with its copy; at 390 the cards stand one to a row, at their own height.
+const PAPER3_TESTIMONIALS = {
+  desktop: {
+    fw: 1440, top: 96, foot: 96, padX: 49, stack: 18, headGap: 12, star: 20, starGap: 8, script: [30, 1, 30], h2: [48, 0.98], wall: 1342, colGap: 24, h: 296.47, r: 28, drop: 8,
+    rate: { pad: 22, gap: 12, score: [64, 1], of: [16, 1.2, 6], line: [14, 1.45], stars: [16, 18.4] },
+    card: { named: 26, bare: 24, gap: 14, spark: 30, quote: [16, 1.32, 1.319], disc: 46, mark: 16, footGap: 12, nameGap: 6, name: [15, 1.2], role: [13, 1.2] },
+  },
+  tablet: {
+    fw: 768, top: 76.2, foot: 75.2, padX: 25.73, stack: 15.34, headGap: 10.19, star: 17.81, starGap: 6.83, script: [26, 0.982, 25.73], h2: [41, 0.977], wall: 708.54, colGap: 15.83, h: 300.84, r: 24, drop: 6.83,
+    rate: { pad: 18.7, gap: 10.19, score: [54, 1.008], of: [13, 1.261, 7], line: [12, 1.435], stars: [14, 15.6] },
+    card: { named: 22.17, bare: 20.39, gap: 11.88, spark: 25.53, quote: [14, 1.288, 1.362], disc: 39.58, mark: 13, footGap: 10.19, nameGap: 5.18, name: [13, 1.2], role: [11, 1.259] },
+  },
+  mobile: {
+    fw: 390, top: 58, foot: 55.87, padX: 24, stack: 12.6, headGap: 8.4, star: 16, starGap: 6, script: [21, 1, 21], h2: [34, 0.968], wall: 342, colGap: 0, h: 0, r: 20, drop: 5.6,
+    rate: { pad: 15.4, gap: 8.4, score: [44, 1.018], of: [12, 1.2, 3.6], line: [11, 1.516], stars: [12, 13.8] },
+    card: { named: 18.2, bare: 16.8, gap: 9.8, spark: 21, quote: [12, 1.333, 1.415], disc: 32.19, mark: 11, footGap: 8.4, nameGap: 6, name: [11, 1.255], role: [10, 1.2] },
+  },
+}
+// The columns a row of three, two or one takes, turn by turn, and the rows a wall of n cards stands in: threes, the last four in twos.
+const PB3_WALL = { 3: [[3, 5, 4], [5, 4, 3], [4, 3, 5]], 2: [[5, 7], [7, 5]], 1: [[12]] }
+const pb3Rows = (n) => (n <= 3 ? (n ? [n] : []) : n % 3 === 0 ? Array(n / 3).fill(3) : n % 3 === 2 ? [...Array((n - 2) / 3).fill(3), 2] : [...Array((n - 4) / 3).fill(3), 2, 2])
+function PaperbackTestimonials3({ s }) {
+  const dev = paper2Dev(s)
+  const P = PAPER3_TESTIMONIALS[dev]
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const O = s.onScheme
+  const ink = PB2_INK
+  const white = PAPER_WHITE
+  const pink = O[5].bg
+  const blush = O[2].box2
+  const cyan = O[2].box3
+  const yellow = O[1].bg
+  const amber = O[9].box2
+  // The five dresses: the ground, whether it has the 3 px keyline, its offset's colour, and the sparkle and the disc a named review sets on it. The frames name only the two
+  // white cards' reviews (a pink sparkle over a blush disc, an amber one over a cyan); the other three pairs are ours, clear of their grounds.
+  const DRESS = [[white, true, pink, pink, blush], [yellow, true, ink, pink, cyan], [white, true, pink, amber, cyan], [cyan, true, null, amber, blush], [blush, false, null, pink, yellow]]
+  const disp = (size, lh, ls = '-0.035em') => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: ls, ...paperOpsz(s, u(size)) })
+  const text = (size, lh, weight = 600) => ({ fontFamily: weight === 700 ? s.label : s.body, fontWeight: weight, fontSize: u(size), lineHeight: lh, overflowWrap: 'anywhere' })
+
+  const h2 = !!String(s.title || '').trim()
+  const head = (!!s.testiEyebrow || h2) && (
+    <div style={col(u(P.headGap), { alignItems: 'stretch' })}>
+      {!!s.testiEyebrow && (
+        <div style={row(u(P.starGap), { minHeight: u(P.script[2]) })}>
+          <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(P.star), height: u(P.star) }} />
+          <span style={{
+            minWidth: 0, fontFamily: s.script, fontWeight: 700, fontSize: u(P.script[0]), lineHeight: P.script[1], transform: 'rotate(-2deg)', overflowWrap: 'anywhere',
+          }}>{s.testiEyebrow}</span>
+        </div>
+      )}
+      {h2 && (
+        <h2 style={{
+          margin: 0, ...disp(...P.h2), overflowWrap: 'anywhere',
+          fontSize: s.titleWordEms ? `min(${u(P.h2[0])}, calc(${u(P.fw - 2 * P.padX)} / ${s.titleWordEms}))` : u(P.h2[0]),
+        }}>{s.title}</h2>
+      )}
+    </div>
+  )
+
+  // The rating card: the score with its /5 at the far end, the line, and the stars at the foot, drawn from the score
+  const V = P.rate
+  const { score, line, stars } = s.testiScore
+  const star = 'M12.00 1.90L14.40 9.29L22.18 9.29L15.89 13.86L18.29 21.26L12.00 16.69L5.71 21.26L8.11 13.86L1.82 9.29L9.60 9.29z'
+  const rating = (!!score || !!line) && ((span) => (
+    <div key="rating" style={{
+      ...col(u(V.gap), { alignItems: 'stretch' }), ...span, boxSizing: 'border-box', minWidth: 0, minHeight: u(P.h), padding: u(V.pad), borderRadius: u(P.r), background: O[3].bg, color: white,
+      boxShadow: paperOffset(u(P.drop), u(P.drop), O[4].bg),
+    }}>
+      {!!score && (
+        <div style={row(u(8), { justifyContent: 'space-between', alignItems: 'flex-end' })}>
+          <span style={{ ...disp(...V.score), minWidth: 0, color: yellow, overflowWrap: 'anywhere' }}>{score}</span>
+          {!!stars && <span style={{ ...text(V.of[0], V.of[1], 700), flex: 'none', marginBottom: u(V.of[2]) }}>/5</span>}
+        </div>
+      )}
+      {!!line && <p style={{ margin: 0, ...text(...V.line) }}>{line}</p>}
+      {!!stars && (
+        <span aria-hidden style={row('0px', { flex: 'none', height: u(V.stars[0]), marginTop: 'auto' })}>
+          {stars.map((full, i) => (
+            <svg key={i} viewBox="0 0 24 24" fill="none" style={{ display: 'block', flex: 'none', width: u(V.stars[0]), height: u(V.stars[0]), marginRight: u(V.stars[1] - V.stars[0]), overflow: 'visible' }}>
+              {full < 1 && <path d={star} stroke={yellow} strokeWidth={1.6} strokeLinejoin="round" />}
+              {full > 0 && <svg width={24 * full} height="24" viewBox={`0 0 ${24 * full} 24`}><path d={star} fill={yellow} /></svg>}
+            </svg>
+          ))}
+        </span>
+      )}
+    </div>
+  ))
+
+  // A review's card. The keyline is padding on the ink, not an inset shadow, which would show a hair of the ground over an ink offset.
+  const K = P.card
+  const card = (r, i) => (span) => {
+    const [bg, keyed, drop, spark, disc] = DRESS[i % DRESS.length]
+    const named = !!r.who || !!r.role
+    const k = keyed ? PAPER3_KEY : 0
+    return (
+      <div key={i} style={{
+        ...span, boxSizing: 'border-box', minWidth: 0, minHeight: u(P.h), display: 'flex', padding: k ? u(k) : 0, borderRadius: u(P.r), background: k ? ink : bg,
+        boxShadow: drop ? paperOffset(u(P.drop), u(P.drop), drop) : undefined,
+      }}>
+        <div style={{
+          ...col(u(K.gap), { alignItems: 'stretch' }), flex: '1 1 0', minWidth: 0, boxSizing: 'border-box', justifyContent: named ? undefined : 'center',
+          padding: u(named ? K.named : K.bare), borderRadius: u(P.r - k), background: bg,
+        }}>
+          {named && <PaperbackSparkle size={16} fill={spark} ink={ink} style={{ flex: 'none', width: u(K.spark), height: u(K.spark) }} />}
+          {!!r.quote && <p style={{ margin: 0, ...disp(K.quote[0], K.quote[named ? 1 : 2], '-0.02em'), overflowWrap: 'anywhere' }}>{r.quote}</p>}
+          {named && (
+            <div style={row(u(K.footGap), { marginTop: 'auto', minWidth: 0 })}>
+              {!!r.who && (
+                <span aria-hidden={s.live || undefined} style={{
+                  ...row('0px', { justifyContent: 'center' }), flex: 'none', boxSizing: 'border-box', width: u(K.disc), height: u(K.disc), borderRadius: '50%', background: disc, boxShadow: `inset 0 0 0 ${u(2)} ${ink}`,
+                  fontFamily: s.label, fontWeight: 700, lineHeight: 1, whiteSpace: 'nowrap', fontSize: r.markEms ? `min(${u(K.mark)}, calc(${u(K.disc - 10)} / ${r.markEms}))` : u(K.mark),
+                }}>{r.mark}</span>
+              )}
+              <span style={col(u(K.nameGap), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
+                {!!r.who && <span style={{ ...text(...K.name, 700), maxWidth: '100%' }}>{r.who}</span>}
+                {!!r.role && <span style={{ ...text(...K.role), maxWidth: '100%', opacity: 0.75 }}>{r.role}</span>}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  const cells = [rating, ...s.quotes.map(card)].filter(Boolean)
+  let next = 0
+  const rows = s.mob ? cells.map((c) => c(null)) : pb3Rows(cells.length).map((n, r) => {
+    const spans = PB3_WALL[n][r % PB3_WALL[n].length]
+    const from = next
+    next += n
+    return (
+      <div key={r} style={{ display: 'grid', gridTemplateColumns: 'repeat(12, minmax(0, 1fr))', columnGap: u(P.colGap), width: u(P.wall) }}>
+        {cells.slice(from, from + n).map((c, i) => c({ gridColumn: `span ${spans[i]}` }))}
+      </div>
+    )
+  })
+
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: ink }}>
+      <div style={col(u(P.stack), { alignItems: 'stretch', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}` })}>
+        {head}{rows}
+      </div>
+    </div>
+  )
+}
+
 // Headliner's layout-1 testimonials (plans/headliner/layout-1.md, section 10; frames 1:5460 · 1:16233 · 1:17282, 730 tall at every width): a bare orange band (Scheme 5, the section's own
 // ground: no card, no art but a glyph) holding one centred figure, in a 730 box that CENTRES its content at every width (171.93 + 386.14 + 171.93; 177.24 + 375.52 + 177.24; 167.75 + 394.5 +
 // 167.75), so `minHeight` plus centring and a longer review grows the section. The figure is a column on a 24 gap: a maroon Anton `“` in a 100-tall seat (220 / 136 / 88, lh .5 em), `quotes.when`
@@ -48298,6 +48449,8 @@ function Testimonials({ s }) {
   // lines and a third would be invented, so the date reaches layouts 1 and 2
   // alone (the enquiry form's `placeholder` column). `cta` reaches neither —
   // the wall carries no pill.
+  // Paperback's wall is a tree of its own (PaperbackTestimonials3, plans/paperback/layout-3.md, section 10), after the seam, of which it reads nothing: it shows every review.
+  if (s.v2 && s.paperback) return <PaperbackTestimonials3 s={s} />
   if (s.v2) {
     const desk = !s.narrow
     const tab = isTablet(s)
