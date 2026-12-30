@@ -50394,6 +50394,219 @@ function PaperbackForm2({ s, g }) {
   )
 }
 
+// Paperback · layout 3 · the form (plans/paperback/layout-3.md, section 9; 208:20314 · 208:6218 · 208:7825: 1440 x 660, 768 x 765, 390 x 662). An own tree on
+// `s.v2 && s.paperback`, dispatched after `EnquiryForm`'s hooks and seam, which hands its live half over in `g`; there is no <form>, ever (notes/form.md).
+// The photograph fills the band (the window, past 1440) at 85 % over the ink, the vinyl seal stands on it, and a black gradient lies over both; on that the
+// script, the heading and the line, and the white card turned 1.5 degrees on a hard pink offset: the price and its unit, the stars and the bookings line, the
+// boxes, the pink submit. Every number is the frame's own, in `cqw` of the stage (`u`).
+//
+// `minH` is the frame's height and a minimum: what the frames do not draw (390's email row, a reason, more boxes) takes the photograph's room first (user call,
+// 2026-12-29). `clear` is where the copy may start under the seal. `unitUp` lifts the unit off the price's foot. The card's keyline is padding on the ink, or a
+// hair of the white shows between it and the offset.
+const PAPER3_FORM = {
+  desktop: {
+    fw: 1440, minH: 660, padY: 96, padX: 49, gap: 24, shade: 90, clear: 204,
+    head: { gap: 12, spark: 20, sparkGap: 8, script: [30, 1], h2: [64, 0.98, 887], para: [16, 1.45, 512] },
+    seal: [691.2, 66, 120, 116.4, 60, 31.2, 45.1, 0], sealType: [10, 1.75],
+    card: {
+      w: 431, r: 28, drop: 8, pad: 22, gap: 9, topGap: 12, price: [34, 1], unit: [11, 1.2], unitGap: 7.2, unitUp: 1.7, star: 14, book: [12, 1.2],
+      field: { pair: 0, gap: 6, label: [12, 1.2], h: 46, r: 16, px: 14, ph: 15 }, cta: { h: 46, pad: 20, gap: 10, size: 15 },
+    },
+  },
+  tablet: {
+    fw: 768, minH: 765, padY: 77, padX: 26, gap: 34.4, shade: 180, clear: 157,
+    head: { gap: 10.3, spark: 18.02, sparkGap: 6.9, script: [26, 0.992], h2: [55, 0.98, 716], para: [14, 1.429, 442] },
+    seal: [328.3, 37.9, 103.19, 100.09, 51.6, 26.83, 38.8, 0], sealType: [9, 1.5],
+    card: {
+      r: 24, drop: 6.9, pad: 18.9, gap: 7.7, topGap: 10.3, price: [29, 1.007], unit: [10, 1.2], unitGap: 7.8, unitUp: 2.5, star: 12, book: [10, 1.2],
+      field: { pair: 8.6, gap: 6, label: [10, 1.236], h: 39.6, r: 14, px: 12, ph: 13 }, cta: { h: 39.6, pad: 17.2, gap: 8.6, size: 13 },
+    },
+  },
+  mobile: {
+    fw: 390, minH: 662, padY: 58, padX: 24, gap: 28, shade: 180, clear: 115,
+    head: { gap: 8.4, spark: 16.02, sparkGap: 6, script: [21, 1], h2: [45, 0.976, 342], para: [12, 1.45, 342] },
+    seal: [236.4, 16.9, 84, 81.48, 42, 21.84, 31.6, 0], sealType: [7, 1.25],
+    card: {
+      r: 20, drop: 5.6, pad: 15.4, gap: 6.3, topGap: 8.4, price: [23, 1.035], unit: [10, 1.2], unitGap: 8, unitUp: 0.7, star: 12, book: [10, 1.2],
+      field: { pair: 7, gap: 6, label: [10, 1.2], h: 34, r: 12, px: 9.8, ph: 12 }, cta: { h: 38, pad: 14, gap: 7, size: 12 },
+    },
+  },
+}
+function PaperbackForm3({ s, g }) {
+  const { at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid } = g
+  const dev = paper2Dev(s)
+  const P = PAPER3_FORM[dev]
+  const H = P.head
+  const C = P.card
+  const F = C.field
+  const Ct = C.cta
+  const desk = dev === 'desktop'
+  const u = (v) => `${((v / P.fw) * 100).toFixed(4)}cqw`
+  const ink = PB2_INK
+  const white = PAPER_WHITE
+  const pink = s.onScheme[5].bg
+  const disp = ([size, lh]) => ({ fontFamily: s.display, fontWeight: 800, fontSize: u(size), lineHeight: lh, letterSpacing: '-0.035em', ...paperOpsz(s, u(size)) })
+  const label = ([size, lh], extra) => ({ fontFamily: s.label, fontWeight: 700, fontSize: u(size), lineHeight: lh, overflowWrap: 'anywhere', ...extra })
+  const body = (size, lh, extra) => ({ fontFamily: s.body, fontWeight: 600, fontSize: u(size), lineHeight: lh, ...extra })
+  const said = (t) => String(t || '').trim()
+  // Past 1440 the photograph and its gradient fill the window (user call, 2026-12-29); everything else keeps the stage
+  const band = { position: 'absolute', top: 0, bottom: 0, left: `calc(-1 * ${s.surplus})`, width: `calc(100% + 2 * ${s.surplus})` }
+
+  const seal = s.showBadge === 'show'
+  const eyebrow = said(s.formAvailable) && (
+    <div style={row(u(H.sparkGap), { minWidth: 0 })}>
+      <PaperbackSparkle size={16} fill={pink} ink={ink} style={{ flex: 'none', width: u(H.spark), height: u(H.spark) }} />
+      <span style={{
+        minWidth: 0, transform: 'rotate(-2deg)', fontFamily: s.script, fontWeight: 700, fontSize: u(H.script[0]), lineHeight: H.script[1], color: s.onScheme[1].bg, overflowWrap: 'anywhere',
+      }}>{s.formAvailable}</span>
+    </div>
+  )
+  const h2 = said(s.title) && (
+    <h2 style={{
+      margin: 0, ...disp(H.h2), maxWidth: u(H.h2[2]), overflowWrap: 'anywhere', fontSize: s.titleWordEms ? `min(${u(H.h2[0])}, calc(${u(H.h2[2])} / ${s.titleWordEms}))` : u(H.h2[0]),
+    }}>{s.title}</h2>
+  )
+  const para = said(s.formPara) && <p style={{ margin: 0, ...body(H.para[0], H.para[1]), maxWidth: u(H.para[2]), overflowWrap: 'anywhere' }}>{s.formPara}</p>
+  // The copy is centred in what the card leaves it, and never above the seal's foot: the room over it has a floor, so copy that needs more grows the band
+  const head = (
+    <div style={{ ...col('0px', { alignItems: 'stretch' }), flex: desk ? '1 1 0' : '1 0 auto', minWidth: 0 }}>
+      <span aria-hidden style={{ display: 'block', flex: '1 1 0px', minHeight: seal ? u(P.clear - P.padY) : 0 }} />
+      <div style={{ ...col(u(H.gap), { alignItems: 'stretch' }), flex: 'none', minWidth: 0 }}>{eyebrow}{h2}{para}</div>
+      <span aria-hidden style={{ display: 'block', flex: '1 1 0px' }} />
+    </div>
+  )
+
+  // The card's first line. Each part leaves with its own: the unit stands beside a figure alone, the stars beside the bookings line (user call, 2026-12-29).
+  // Where the two halves do not fit one line, the second goes under the first.
+  const price = said(s.formPrice)
+  const unit = /\d/.test(price) && said(s.formPriceUnit)
+  const bookings = said(s.formBookings)
+  const top = (price || bookings) && (
+    <div style={row(u(C.topGap), { justifyContent: 'space-between', flexWrap: 'wrap', rowGap: u(4), minHeight: u(C.price[0] * C.price[1]) })}>
+      {price && (
+        <div style={row(u(C.unitGap), { alignItems: 'flex-end', flexWrap: 'wrap', minWidth: 0 })}>
+          <span style={{ ...disp(C.price), minWidth: 0, overflowWrap: 'anywhere' }}>{s.formPrice}</span>
+          {unit && <span style={label(C.unit, { minWidth: 0, paddingBottom: u(C.unitUp), opacity: 0.75 })}>{s.formPriceUnit}</span>}
+        </div>
+      )}
+      {bookings && (
+        <div style={row(u(6), { minWidth: 0, marginLeft: 'auto' })}>
+          {/* drawn, the frame's Inter star: no loaded face holds it */}
+          <span aria-hidden style={row('0px', { flex: 'none', fontSize: u(C.star), height: '1em' })}>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <span key={i} style={{ display: 'block', flex: 'none', width: '1.165em', height: '1em' }}>
+                <svg viewBox="0 0 24 24" style={{ display: 'block', width: '0.92em', height: '0.92em', marginTop: '0.04em', overflow: 'visible' }}>
+                  <path d="M12.00 0.60L14.70 8.88L23.41 8.89L16.37 14.02L19.05 22.31L12.00 17.20L4.95 22.31L7.63 14.02L0.59 8.89L9.30 8.88Z" fill={ink} />
+                </svg>
+              </span>
+            ))}
+          </span>
+          <span style={label(C.book, { minWidth: 0 })}>{s.formBookings}</span>
+        </div>
+      )}
+    </div>
+  )
+
+  // A refused box takes 4 px of the pink (layout 2's rule) and its reason stands under it, one at a time
+  const box = (bad, extra) => ({
+    boxSizing: 'border-box', width: '100%', margin: 0, height: u(F.h), padding: `0 ${u(2 + F.px)}`, border: 'none', outline: 'none', borderRadius: u(F.r), background: white,
+    color: ink, boxShadow: `inset 0 0 0 ${u(bad ? 4 : 2)} ${bad ? pink : ink}`, ...body(F.ph, 'normal'), ...extra,
+  })
+  const field = (f, i) => {
+    const bad = !!(errs && errs.f[i])
+    return (
+      <div key={i} style={{ ...col(u(F.gap), { alignItems: 'stretch' }), flex: '1 1 0', minWidth: 0 }}>
+        {!!f.label && <span style={label(F.label)}>{f.label}</span>}
+        {s.live ? (
+          <input
+            {...cp(i)}
+            value={at(i)} placeholder={f.placeholder} aria-label={f.label || f.placeholder}
+            onChange={(e) => setAt(i, e.target.value)}
+            type={f.kind === 'email' ? 'email' : 'text'}
+            inputMode={f.kind === 'number' || f.kind === 'date' ? 'numeric' : undefined}
+            aria-invalid={bad || undefined}
+            style={{ ...box(bad), '--ph': PAPER2_FORM_PH }}
+          />
+        ) : (
+          <span style={box(bad, { display: 'flex', alignItems: 'center' })}>
+            <span style={{ opacity: PAPER2_FORM_PH, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.placeholder}</span>
+          </span>
+        )}
+        {errs && errKey === i && <span id={pid} role="alert" style={label(F.label, { padding: `0 ${u(2 + F.px)}` })}>{errText}</span>}
+      </div>
+    )
+  }
+  // One box a line at 1440, two at 768 and 390, where an odd last one takes the line (the 768 frame's email)
+  const lines = desk ? s.formFields.map((f, i) => field(f, i))
+    : s.formRows.map((r, n) => <div key={n} style={row(u(F.pair), { alignItems: 'flex-start' })}>{r.map((f, j) => field(f, n * 2 + j))}</div>)
+  const pill = (extra) => ({
+    ...row(u(Ct.gap), { justifyContent: 'center' }), boxSizing: 'border-box', width: '100%', minHeight: u(Ct.h), padding: `${u(4)} ${u(Ct.pad)}`, borderRadius: '999px',
+    background: pink, color: white, boxShadow: paperOffset(0, u(4), ink), textDecoration: 'none', textAlign: 'center', ...label([Ct.size, 1.2]), ...extra,
+  })
+  // The sent message stands in the boxes' own cell, over them, so the card keeps its height
+  const cell = { ...col(u(C.gap), { alignItems: 'stretch' }), gridArea: '1 / 1', minWidth: 0 }
+  const card = (
+    <div style={{
+      flex: 'none', boxSizing: 'border-box', width: desk ? u(C.w) : '100%', alignSelf: desk ? 'center' : undefined, padding: u(PAPER3_KEY), borderRadius: u(C.r), background: ink, color: ink,
+      boxShadow: paperOffset(u(C.drop), u(C.drop), pink), transform: 'rotate(1.5deg)', ...(s.live && { '--hvRing': ink }),
+    }}>
+      <div style={{ ...col(u(C.gap), { alignItems: 'stretch' }), padding: u(C.pad), borderRadius: u(C.r - PAPER3_KEY), background: white }}>
+        {top}
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
+          <div aria-hidden={sent || undefined} style={{ ...cell, visibility: sent ? 'hidden' : undefined }}>
+            {lines}
+            <Pill {...pillLink} onClick={onSubmit} className={s.live ? 'hv-focus' : undefined} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
+              <span style={{ minWidth: 0 }}>{s.formCta}</span>
+              <PaperbackArrow2 color={white} />
+            </Pill>
+          </div>
+          {sent && (
+            <div style={cell}>
+              <h3 style={{ margin: 0, ...disp(C.price), overflowWrap: 'anywhere' }}>{s.formSentTitle}</h3>
+              <p style={{ margin: 0, ...body(F.ph, 1.4) }}>{s.formSentBody}</p>
+              {/* plain text: the fallback for a browser that opened nothing */}
+              <span style={label([F.ph, 1.4])}>{s.formEmail}</span>
+              <span {...pressable(s.formAgain, () => setSent(false))} style={pill({ cursor: 'pointer', marginTop: 'auto' })}>
+                <span style={{ minWidth: 0 }}>{s.formAgain}</span>
+                <PaperbackArrow2 color={white} />
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+
+  return (
+    <div style={{ position: 'relative', containerType: 'inline-size', color: white }}>
+      <div style={{ ...band, background: ink }}>
+        <div style={{ width: '100%', height: '100%', opacity: 0.85 }}>
+          {/* with no picture the band is plain: its initials would stand behind the heading */}
+          <Photo s={s} slot="photo" src={s.formPhoto ?? null} ink="transparent" style={{ objectPosition: s.formPhotoPos }} />
+        </div>
+      </div>
+      {/* it takes the pointer, as the header's does, so a click on it does not open the photograph under it */}
+      {seal && (
+        <PaperbackSeal3Bio s={s} P={P.seal} words={s.formRingWords} size={P.sealType[0]} stroke={P.sealType[1]} style={{
+          position: 'absolute', left: u(P.seal[0]), top: u(P.seal[1]), width: u(P.seal[2]), height: u(P.seal[2]), transform: 'rotate(-10deg)',
+        }} />
+      )}
+      <div aria-hidden style={{ ...band, background: `linear-gradient(${P.shade}deg, rgba(0,0,0,.78), rgba(0,0,0,.25))`, pointerEvents: 'none' }} />
+      {!!s.seamAbove && (
+        <PaperbackWedge fill={s.seamAbove} deep="right" style={{
+          position: 'absolute', left: `calc(-1 * ${s.surplus})`, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
+        }} />
+      )}
+      {!!s.blobAbove && <PaperbackBlobFoot s={s} u={u} />}
+      <div style={{
+        ...(desk ? row(u(P.gap), { alignItems: 'stretch' }) : col(u(P.gap), { alignItems: 'stretch' })), position: 'relative', boxSizing: 'border-box', minHeight: u(P.minH), padding: `${u(P.padY)} ${u(P.padX)}`,
+      }}>
+        {head}{card}
+      </div>
+    </div>
+  )
+}
+
 // Midcentury's layout-2 form (plans/midcentury/layout-2.md, section 10; frames 208:23656 · 208:4186 · 208:7147, 823 / 860 / 695.59
 // tall): a navy band. At 1440 a copy column (the three shapes and the line, the heading in three lines, the promises in a row behind rust
 // discs, two square photographs, 1.36fr and 1fr) beside a 545.14 cream card on the row's foot, a 4 x 4 clay dot grid over the card;
@@ -52312,6 +52525,10 @@ function EnquiryForm({ s }) {
   // Paperback's layout 2 (plans/paperback/layout-2.md, section 10), the same seam in its own picture; no chip row and no message box.
   if (s.v1 && s.paperback) {
     return <PaperbackForm2 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
+  }
+  // …and its layout 3 (plans/paperback/layout-3.md, section 9).
+  if (s.v2 && s.paperback) {
+    return <PaperbackForm3 s={s} g={{ at, setAt, errs, errKey, errText, sent, setSent, Pill, pillLink, onSubmit, cp, pid }} />
   }
   // …and Midcentury's (plans/midcentury/layout-2.md, section 10).
   if (s.v1 && s.midcentury) {

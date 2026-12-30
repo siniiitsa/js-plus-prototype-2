@@ -65,6 +65,10 @@ const PROBES = [
   // …and its map's tabs, link, button, foot word and seal (section 8). `ctaLess` moves nothing here: only a click draws it. Its sample sells nothing out, so the pill's
   // word is typed over a ticked gig.
   ...['chipAll', 'chipUpcoming', 'chipPast', 'ticketsLabel', 'footLabel', 'cta', 'ctaLess', 'ringText'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // The form's words and picture (plans/paperback/layout-3.md, section 9). `note` moves nothing under Paperback: neither of its own cards draws it.
+  ...['available', 'para', 'note', 'price', 'bookings'].map((k) => ({ name: `form.${k}`, cats: ['form'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'form.photo', cats: ['form'], param: 'cj', value: { photo: null } },
+  ...['hidden', 'static'].map((m) => ({ name: `form.badgeMode=${m}`, cats: ['form'], param: 'cj', value: { badgeMode: m } })),
   ...['hidden', 'static'].map((m) => ({ name: `map.badgeMode=${m}`, cats: ['map'], param: 'cj', value: { badgeMode: m } })),
   { name: 'map.soldLabel (ticked)', cats: ['map'], param: 'cj', base: { gigs: [{ venue: 'Venue', soldOut: true }] }, value: { gigs: [{ venue: 'Venue', soldOut: true }], soldLabel: 'ZZ' } },
   // Paperback's layout-1 gallery kicker and credit, the map's two scripts and the sold-out word, pricing's script and the badge's ring (QA round 1, session 5: JP-221 / 222 / 224 / 233 / 236).

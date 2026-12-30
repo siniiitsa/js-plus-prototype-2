@@ -1258,6 +1258,10 @@ An inset-shadow keyline over an offset of its own colour shows a hair of the gro
 
 **`PaperbackMap3`** (`notes/map.md`, *Paperback · layout 3*). A drawn cyan map, no live tiles, with a seat for each of twelve gigs. The third use of **`PaperbackSeal3Bio`**, at 1440 alone; whatever stands beside an absolute seal needs its own floor for when the copy over it is emptied.
 
+### Paperback · layout 3 · The form (section 9, 2026-12-29)
+
+**`PaperbackForm3`** (`notes/form.md`, *Paperback · layout 3*). The one Paperback section that stands on a photograph. The fourth use of **`PaperbackSeal3Bio`**, here under the gradient. Decoration over a `[data-photo]` node must take the pointer, or a click on it opens the photo editor.
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner

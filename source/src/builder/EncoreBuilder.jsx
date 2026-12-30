@@ -346,10 +346,12 @@ const DEV_SEAT = { desktop: 0, tablet: 1, mobile: 2 }
 const PAPER2_STAGES = new Set(['bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and its layout 3 (plans/paperback/layout-3.md, session 0): each section adds its own as it draws its `Paperback<Cat>3`. In the composed
 // row the surplus is 0, the row's own side holding it.
-const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery', 'pricing', 'map'])
+const PAPER3_STAGES = new Set(['bio', 'media', 'calendar', 'repertoire', 'gallery', 'pricing', 'map', 'form'])
 // Where the layout-3 gallery's frames stand each sample photograph in its tile (section 6), fitted by scanning the seven against the 1440 and 390 renders: a tile
 // narrower than the file crops only its sides. No `FOCUS` row, since the files stand in other layouts; an artist's own photo stays centred, as it was framed.
 const P3_GALLERY_POS = '50% 22%'
+// …and its form's photograph in the band (section 9), scanned the same way against the 1440 render.
+const P3_FORM_POS = '50% 22%'
 // …and Midcentury's layout 2 (plans/midcentury/layout-2.md, session 0): each section adds its own as it draws its `Midcentury<Cat>2` (the header, section 1).
 const MC2_STAGES = new Set(['header', 'bio', 'media', 'video', 'repertoire', 'gallery', 'pricing', 'calendar', 'map', 'form', 'testimonials', 'footer'])
 // …and Headliner's layout 2 (plans/headliner/layout-2.md, session 0): each section adds its own as it draws its `Headliner<Cat>2`. The header
@@ -1357,10 +1359,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // `showBadge` (drawn or not) and `badgeSpin` (the ring turns). The bio's
   // circular badge takes the same three states (2026-11-11); every other
   // section keeps its own `showBadge` field (the footer's) or none, and spins.
-  // Paperback's layout-3 gallery seal takes the three as well (plans/paperback/layout-3.md, section 6; user call, 2026-12-29), and its pricing seal (section 7) and map seal (section 8).
+  // Paperback's layout-3 gallery seal takes the three as well (plans/paperback/layout-3.md, section 6; user call, 2026-12-29), and its pricing seal (section 7), map seal (section 8) and form seal (section 9).
   const gal3 = cat === 'gallery' ? copy3('gallery', T.name, d) : undefined
   const map3 = cat === 'map' ? copy3('map', T.name, d) : undefined
-  if (cat === 'header' || cat === 'bio' || gal3 || price3 || map3) {
+  const form3 = cat === 'form' ? copy3('form', T.name, d) : undefined
+  if (cat === 'header' || cat === 'bio' || gal3 || price3 || map3 || form3) {
     const mode = c.badgeMode ?? 'rotating'
     vm.showBadge = mode === 'hidden' ? 'hide' : 'show'
     vm.badgeSpin = mode !== 'static'
@@ -2298,7 +2301,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   if (d === 0 && cat === 'calendar' && c.heading === undefined && T.name === 'Headliner') vm.title = cased(CAL_HEADING_HEADLINER)
   // The form's layout-3 head is the frame's "Book Kai for / your event" off
   // the artist's own name (JP-070), copyrightOf()'s rule; EditPanel mirrors it.
-  if (d === 2 && cat === 'form' && c.heading === undefined) vm.title = cased(formHeading3(artistName))
+  if (d === 2 && cat === 'form' && c.heading === undefined) vm.title = cased(formHeading3(artistName, T.name))
   // The widest word of the heading, in the display face's ems, after every
   // fallback above. Lime's layout-3 form sets Display/LG in a half column its
   // longest word can outrun at desktop, so it shrinks the head until that word
@@ -2343,7 +2346,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // The repertoire's `Repertoire` (section 5) is fitted the same way, a long word shrinking into the room the sparkle leaves it, and so is
   // the pricing head (section 7), in its column, and the calendar's (section 8), in its box beside the column labels, and the map's (section 9),
   // in its travel card, and the form's (section 10), in its column of the yellow card, and the testimonials' (section 11), in its centred measure.
-  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3 || price3 || map3) {
+  if (T.name === 'Paperback' && (cat === 'bio' || cat === 'media' || cat === 'repertoire' || cat === 'gallery' || cat === 'pricing' || cat === 'calendar' || cat === 'map' || cat === 'form' || cat === 'testimonials') && d === 1 || bio3 || media3 || cal3 || rep3 || gal3 || price3 || map3 || form3) {
     vm.titleWordEms = +(1.13 * Math.max(0, ...vm.title.split(/\s+/)
       .map((w) => bricolageEms(w) - 0.035 * [...w].length + 0.157 * (w.match(/…/g)?.length ?? 0)))).toFixed(3)
   }
@@ -3279,7 +3282,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   vm.testiEyebrow = testi2 ? String(cv('eyebrow', testi2.eyebrow)).trim() : ''
 
   // form
-  vm.formPara = cv('para', DEFS.formPara)
+  vm.formPara = cv('para', form3 ? form3.para : DEFS.formPara)
   // Layout 2's stage photograph, and the third single-photo slot in the file
   // after `image` and `avatar`. It is a slot of its own for the reason the
   // header's two are: this section's `image` is
@@ -3295,7 +3298,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // Midcentury's layout-2 left photograph is the bio's tall armchair file in a wide box (plans/midcentury/layout-2.md, section 10): the
   // seed alone is seated on the performer's head and shoulders, the frame's crop; an upload is framed in the crop editor and stays centred.
   // Lattice's (plans/lattice/layout-2.md, section 10) is the portrait, cut 14 % down in the same way.
-  vm.formPhotoPos = cat === 'form' && d === 1 && c.photo === undefined ? { Midcentury: MC2_FORM_FOCUS, Lattice: LT2_FORM_FOCUS }[T.name] : undefined
+  // Paperback's layout 3 (plans/paperback/layout-3.md, section 9) seats its band's picture on the singer, which the wide 1440 crop would cut at the chin.
+  vm.formPhotoPos = c.photo !== undefined ? undefined : form3 ? P3_FORM_POS : cat === 'form' && d === 1 ? { Midcentury: MC2_FORM_FOCUS, Lattice: LT2_FORM_FOCUS }[T.name] : undefined
   // The address every enquiry is mailed to, and the whole of this section's
   // live seam. It was a field that edited nothing until the submit was made
   // real — cta's and para's state on the booking calendar before it. One
@@ -3325,13 +3329,15 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     vm.formPriceEms = +Math.max(0, ...words.map(priceEms2)).toFixed(3)
   }
   // A layout-2 form types the button in the frame's case (`form2`, its `COPY2.form` row, above; fieldSeed reads the same row).
-  vm.formCta = cv('cta', form2 ? form2.cta : FORM_CTA) || vm.formBtn
+  vm.formCta = cv('cta', (form2 ?? form3)?.cta ?? FORM_CTA) || vm.formBtn
   // …and its line over the heading, and Paperback's seal words (section 10; the only row with a `ringText`), uncased and dropped when emptied (the seal stays, bare).
   vm.formEyebrow = form2 ? String(cv('eyebrow', form2.eyebrow)).trim() : ''
-  vm.formRingWords = form2?.ringText !== undefined ? String(cv('ringText', form2.ringText)).trim() : ''
+  // Paperback's layout 3 has seal words of its own too (plans/paperback/layout-3.md, section 9).
+  const formRing = (form2 ?? form3)?.ringText
+  vm.formRingWords = formRing !== undefined ? String(cv('ringText', formRing)).trim() : ''
   vm.formNote = cv('note', FORM_NOTE)
   // Layout 3's eyebrow, the frame's own copy, seeded and emptiable (QA, 2026-09-15).
-  vm.formAvailable = cv('available', FORM_AVAILABLE)
+  vm.formAvailable = cv('available', form3 ? form3.available : FORM_AVAILABLE)
   vm.formPromises = tierFeats(cv('promises', FORM_PROMISES.join('\n')))
   // §10.2 layout 4's right-hand column: 01 / 02 / 03 squares beside the
   // artist's steps, each a title over a second line, as all nine frames draw

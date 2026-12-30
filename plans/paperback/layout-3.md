@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing) and 8 (the map) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-The header, the bio, the media, the calendar, the repertoire, the gallery, pricing and the map are drawn, with the composed row's wave; every other section still draws the placeholder (Lime's and Pop's layout-3 trees in Paperback's tokens). Next: section 9, the form.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing), 8 (the map) and 9 (the form) 2026-12-29.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+Every section but the testimonials is drawn, with the composed row's wave (the footer is layout 2's *Statement*, still to be checked on this page); the testimonials still draw the placeholder (Lime's and Pop's layout-3 tree in Paperback's tokens). Next: section 10, the testimonials.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -568,34 +568,76 @@ Each is cropped at `50% 22%` (`P3_GALLERY_POS`, `EncoreBuilder.jsx`), found by s
 7. **With no gigs the page prints *No dates yet.***, published too, and the map stays.
 8. **The `↗` and `Tickets` take the browser's own focus ring**; the tabs, venues and button take an ink one.
 
+### Settled in section 9 — the form (2026-12-29)
+
+**Seven user calls (2026-12-29), all as recommended.**
+1. **The seal is the frames'**, at all three widths and under the gradient, so it reads dimmed. Rotating / Static / Hidden, starting on Rotating; its words are a field.
+2. **The price line: each part leaves with its own.** `from / event` stands beside a figure alone, the stars go with the bookings line, and with both emptied the line is not drawn.
+3. **The height is the photograph's**: 660 / 765 / 662 are minimums. The section grows only when its copy and card fill it, or when the copy would reach the seal. The sent message keeps the card's height.
+4. **The heading takes the first name**, as the frame does (`Book Kai for your event`). A name starting with *The* stays whole.
+5. **The hints are the frame's grey**, `--ph: 0.607` (`PAPER2_FORM_PH`, layout 2's).
+6. **Errors as at layout 2**: a 4 px pink keyline inside the box's own, and the reason in black Figtree Bold directly under the first refused box, one at a time.
+7. **On a wide window the photograph fills it.**
+
+**What is drawn** (`EncoreSection.jsx`): `PaperbackForm3` on `s.v2 && s.paperback`, after the section's hooks and seam, handed layout 2's bundle (`g`). Its numbers are in `PAPER3_FORM`, `'form'` is in `PAPER3_STAGES`. From the back: ink, the photograph at 85 %, the seal, the gradient (left to right at 1440, top to bottom at 768 and 390), `PaperbackWedge` in `vm.seamAbove` (deep on the right), `PaperbackBlobFoot` on `vm.blobAbove`, the copy and the card.
+- **The photograph is layout 1's viewer file** (call 6 of session 0), seated at `50% 22%` (`P3_FORM_POS`), read off the 1440 frame. An upload is centred.
+- **The card's boxes** stand one a line at 1440 and in pairs at 768 and 390, an odd last one full width, so the 390 card's third row is the email box (call 8 of session 0).
+
+**Measured**: 660 / 765 / 662, the frames' heights. The card is 299 at 1440 before its turn and keyline, 252 at 768, and 221 at 390, where the frame's has no email row.
+
+**Fields**: `photo` at design 2 too; new to design 2 `ringText` and `badgeMode`; `available`, `para`, `cta` and `ringText` seeded by `COPY3.form`, the boxes by layout 2's list (`Wedding…`). `note` left design 2, since the frames print none. Caps: heading 28, `para` 210, price 23, unit 52, bookings 47, button 43, script line 43, labels 30, hints 22, `ringText` 30, the name 40.
+
+**Checks**
+- `limits --check`: every field passes; the run still exits 1 on `who.title`, since a name kept whole wraps by design. `--seeds`: 0 over.
+- `inline-probe` PASS (13 slots at 1440 and 768), `photo-probe` PASS with `--blank` and `--drop`, `photo-aspect` PASS at three widths, `focus-probe --prime` PASS (19 controls a width). `reach` (eight probes added: the two seal states, `available`, `para`, `note`, `price`, `bookings`, `photo`) agrees with every `in` row it measures and with `IDENTITY_READS`; `note` moves nothing.
+- Canvas states: five and eight boxes (707.7 and 933.8 at 1440; eight are 791.5 and 699.4 at 768 and 390), the price line's parts emptied, no photograph, a 40-letter name.
+- Published at 1920, 1440, 768 and 390: every box typed into; the email, the unreal date and the past date each refused and each cleared by typing; the mail's address, subject and body read (its link was stopped, so no mail app opened). The submit went by a real click at 1920 and 768 and by Tab and Enter at 1440 and 390; *Write another* by Enter at 1440 and by a click at the other three. Every field at its cap at once, the price with a figure so its note prints too: nothing clipped, nothing on the seal; the section grows at 390 alone, to 716.2 with an error up.
+- Published at 1440 and 390 under the map, pricing, the gallery, the calendar, the repertoire (the blob), the media, the bio, the header and the testimonials: the wedge takes each neighbour's ground, and the height never moves; under the repertoire at 768 too, with its blob. No page error, no sideways scroll.
+- The two-server digest against `89cc33a`: the form on all ten templates, canvas and live (240 renders), and every section of Retro, Editorial and Paperback on the canvas (441). Only the form at `arch=2&theme=6` moves. The first whole-page run showed some 70 Paperback renders 0.1 px apart; the old server's own two runs disagreed the same way, and two later comparisons were clean. **Warm the old server before taking its digest.** A production build passes.
+
+### For the user (section 9)
+
+1. **DJ and MC are treated as *The* is**: *DJ Marlow* stays whole, where the first word alone would print *Book DJ for your event*. That goes past call 4 as you answered it.
+2. **The phone card is one row taller than its frame's**, for the email box, so the copy stands higher over the photograph. The section is still 662.
+3. **The bookings line drops under a long price** (`Price on request` at 1440 and 390), kept to the right.
+4. **With the photograph removed the band is plain ink** under the gradient, with no initials.
+5. **A click on the seal does nothing on the canvas**, where the photograph lies behind it; its words are edited in the panel.
+6. **A long name or extra boxes make the section taller than its frame.** A 40-letter name is 768 at 768 and 714.6 at 390.
+7. **The seal crosses the singer's face at 1440 and 768**, as the frames have it.
+8. **The photograph is enlarged about 1.25 times at 1440, and about 1.67 at 1920** (the file is 1152 wide), so it is softer on a wide window.
+9. **The line under the button is not printed here**, since the frames have none, so no Paperback layout prints it now; what was typed is kept.
+10. **After the submit or *Write another* is pressed by keyboard, the focus returns to the page**, because the button that held it is gone.
+11. **A slanted section moved to stand under the form opens with a black wedge**, the form's ink, under the photograph's straight foot. The testimonials, its neighbour in the frames, have no slant.
+12. **At 768 and 390 an error lifts the copy 9 to 11 px** while it shows, since the card grows inside a section that keeps its height.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six, section 7's seven and section 8's eight are above.*
+*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six, section 7's seven, section 8's eight and section 9's twelve are above.*
 
-## The prompt for section 9
+## The prompt for section 10
 
 ```
-Paperback layout 3, section 9: the form.
+Paperback layout 3, section 10: the testimonials.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 7 are committed; section 8, the map, is in the working tree unless I have committed it; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 9 are committed; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 10 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/form.md (the mailto submit, formRows, the errors, everything on layout 3, Paperback · layout 2).
+Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 11 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/testimonials.md (the bento wall, everything on layout 3, Paperback · layout 2).
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: the form is 208:20314 at 1440 (660 tall), 208:6218 at 768 (765) and 208:7825 at 390 (662). Its slanted heads are 208:20403, 208:6306 and 208:7909, white, deep on the right.
+Figma file ORILFywSzuadscu6RzskCW, read-only: the testimonials are 208:20404 at 1440 (910 tall), 208:6307 at 768 (860) and 208:7910 at 390 (865). White, straight at the head and the foot.
 
-1. Read the form's nodes at three widths: the slanted head, the photograph with its ink ground and gradient, the script line, the heading and the line under it, the dimmed vinyl seal, and the turned white card with its price, stars, bookings, boxes and button.
+1. Read the section's nodes at three widths: the script line, the heading, the indigo rating card on its orange offset (the score, /5, the stars, the line under it), and the five quote cards in white, yellow, white, cyan and blush, with their turns, offsets, names and roles.
 2. Ask me the section's open choices with measured numbers, and wait:
-   - where the seal stands and at which widths, and whether it takes the three states of the others;
-   - what the card prints where a price has no figure, or the price, the stars or the bookings are emptied;
-   - how the errors, the sent state and extra boxes fit a card the frame draws short, and how tall that makes each width (the 390 card keeps the email box: call 8);
-   - how strong the placeholders are drawn (--ph), with the contrast of each choice;
+   - what six or more reviews, and one or none, do to a wall the frames draw with five, and how tall that makes each width;
+   - how a long quote stands: the card grows, the type shrinks or the cap holds it;
+   - which colour and turn each card takes when the list is longer, shorter or reordered;
+   - what the rating card prints when the score or the line is emptied, and how the stars follow the score (the 768 frame wraps the fifth star, a fault);
    - anything the frames print that no field holds.
-3. Draw PaperbackForm3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'form' to PAPER3_STAGES. Its photograph is the viewer file, seeded in SEEDS.Paperback.layouts[2] (call 6: no new photograph). Its head is PaperbackWedge in vm.seamAbove, then PaperbackBlobFoot on vm.blobAbove. The submit stays an <a href="mailto:">, never a <form>.
-4. Fields: available, heading, para, price, priceUnit, bookings, fields and cta, a new ringText (and badgeMode if I choose it); COPY3, caps, INLINE_OFF, PHOTO_OFF, and the probes at layout 3, photo-probe with --blank and --drop too.
-5. The published tab at 1920, 1440, 768 and 390: every box filled by real typing, each error raised and cleared, the submit and Write another by a real click and by keyboard, and the mail's address, subject and body read; the section under the map, directly under the repertoire (the blob), under the header and moved to another place; long copy at its cap; the two-server digest: only the form at arch=2, theme 6 may move.
-6. Write Settled in section 9 and For the user in the plan, and the form's notes.
+3. Draw PaperbackTestimonials3 on s.v2 && s.paperback by the plan's per-session procedure, after the section's hooks and seam; add 'testimonials' to PAPER3_STAGES. The frames meet the form and the footer straight, so no wedge; check what it should do directly under the repertoire (vm.blobAbove).
+4. Fields: a new eyebrow, heading, rating, sub and quotes; COPY3, caps, INLINE_OFF, PHOTO_OFF, and the probes at layout 3, photo-probe with --blank and --drop too if a photograph is drawn.
+5. The published tab at 1920, 1440, 768 and 390: the section under the form, directly under the repertoire, under the header and moved to another place; every control it draws by a real click and by keyboard; one review, five and the most the list takes; long copy at its cap; the two-server digest: only the testimonials at arch=2, theme 6 may move (warm the old server first).
+6. Write Settled in section 10 and For the user in the plan, and the testimonials' notes.
 
 Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
 
-Then stop and print the prompt for section 10, the testimonials. Do not refresh the root index.html.
+Then stop and print the prompt for section 11, the footer. Do not refresh the root index.html.
 ```

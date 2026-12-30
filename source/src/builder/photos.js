@@ -644,7 +644,9 @@ const SEEDS = {
     // The bio's pass (section 2) is the same close-up, in the round.
     // The gallery's (section 6) are the frames' seven in their order at every width; a phone draws the first four.
     2: { header: paperbackShot1, bio: paperbackShot1,
-      gallery: [paperbackHero, paperbackViewer, paperbackShot1, paperbackShot2, paperbackShot3, paperbackShot4, paperbackShot5] } },
+      gallery: [paperbackHero, paperbackViewer, paperbackShot1, paperbackShot2, paperbackShot3, paperbackShot4, paperbackShot5],
+      // The form's (section 9) fills its band: the viewer's picture, 1.25 times enlarged at 1440.
+      formPhotos: { photo: paperbackViewer } } },
   },
   // The header's avatar card is its own picture, the form's layout-2 stage the hero.
   // Layout 2 (plans/headliner/layout-2.md, call 5, user call, 2026-12-18: reuse a file where it is the same photograph and large enough,

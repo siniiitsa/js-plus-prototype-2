@@ -74,14 +74,14 @@ Do not try to unify them. Only `.hv-indent`, `.hv-acbord` and `.hv-acfill` cross
 because each reads the per-section `--ac` / `--acFg` custom properties (`.hv-focus`, the focus ring of a pressable span (the header menu's, the repertoire's chips, `Pager`, Midcentury's pricing tabs and form chips, Paperback's layout-2 and layout-3 gallery tiles, plan pills, calendar rows, venue rows and review tiles, Midcentury's layout-2 `Menu` box, video player and rows, gallery label and tiles, plan pills, calendar tabs, rows and arrows, venue rows, zoom discs and map links, form submit, review tiles and footer links, Backline's layout-2 video player and rows, its gallery's play, label and tiles, its pricing's package names and plan button, its calendar's tabs, strips and arrows, its map's venue rows, zoom discs and map links, its form's submit, its review tiles and button and its footer's links and button, Lattice's layout-2 video player, rows, `Follow` and `View all`, its gallery's play, label and tiles, its pricing's package names and plan button, its calendar's tabs, strips and arrows, its map's venue rows, tickets, pills, pager, zoom squares and Expand view, its form's submit, its review tiles and Book now and its footer's links and Book now, and Headliner's layout-2 video player and rows, gallery label and tiles, plan pills, calendar tabs, rows and arrows, venue rows, zoom discs and map links, form submit, review tiles, pricing's and the testimonials' pills and footer links), crosses too, reading `--hvRing` or else `currentColor`, and `.hv-menu`, the same ring on the open menu's links, reading its `--menuInk`; and `.hv-field` / `.hv-search`, the ring on the published enquiry and repertoire-search boxes, reading `--boxRing`; not `--ring`, which is the chrome's own token). One rule reads a custom
 property the same way (JP-093, user call, 2026-10-01): `index.css`'s `::placeholder` is
 `opacity: var(--ph, .45)`, and a box whose frame states its placeholder's strength sets `--ph`
-inline. Nine sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
+inline. Ten sets do. The enquiry form's four label-in-box inputs (layouts 2 and 3, both bodies)
 set `--ph: 1`, because their placeholder is the box's only label. Pop's layout-1 form sets
 `--ph: 0.8` on each live box, its frame's white at 80% (JP-119, user call, 2026-10-08). Pop's
 layout-1 repertoire search sets `--ph: 0.8` too, and its canvas span draws the same, though its
 frame states 50% (JP-119's retest, user call, 2026-10-12: 3.07:1 where 50% is 2.07:1). Paperback's
 layout-1 form and its footer guest-list box (JP-227) set `--ph: 0.565` on their boxes, the frame's ink at that tint on white (`PAPER_FORM_PH`;
 the label sits above the box, so the placeholder is a hint). Paperback's layout-2 form sets `--ph: 0.607` on its boxes and canvas spans, the frame's `#6B6B6B`
-on white (`PAPER2_FORM_PH`; user call, 2026-12-16, `plans/paperback/layout-2.md` section 10). Midcentury's layout-2 form sets `--ph: 0.675` on its boxes and canvas spans, the frame's navy at 75 % inside a box at 90 %
+on white (`PAPER2_FORM_PH`; user call, 2026-12-16, `plans/paperback/layout-2.md` section 10), and its layout-3 form the same (user call, 2026-12-29). Midcentury's layout-2 form sets `--ph: 0.675` on its boxes and canvas spans, the frame's navy at 75 % inside a box at 90 %
 (`MC2_FORM_PH`; user call, 2026-12-18, `plans/midcentury/layout-2.md` section 10); its layout-2 repertoire search stays at .45 (user call). Headliner's layout-2 form sets `--ph: 0.66` on its boxes and canvas spans, the frame's `#5A5348` on the cream box
 (`HL2_FORM_PH`; user call, 2026-12-21, `plans/headliner/layout-2.md` section 10); its layout-2 repertoire search stays at .45 (user call, section 5). Backline's layout-2 form sets `--ph: 0.75` on its boxes and canvas spans, the frame's ink at 75 % on the cream card
 (`BL2_FORM_PH`; user call, 2026-12-22, `plans/backline/layout-2.md` section 10). Lattice's layout-2 form sets `--ph: 0.614` on its boxes and canvas spans, the frame's grey on the pale box
@@ -124,7 +124,7 @@ as `&above=<cat>:<arch>` by the harness. With it, `sectionVm` gives Paperback's 
 repertoire, gallery, pricing) **`vm.seamAbove`**: the neighbour's ground through `seatScheme`, `null` where it equals the
 section's own, and the frame's colour when no caller names the neighbour's layout. It is the third reader of the neighbour.
 **Paperback's layout 3 reads it too** (its session 0, 2026-12-28, `plans/paperback/layout-3.md`): the repertoire, calendar, gallery, map and form, `null` in the composed row.
-**Its repertoire rises over the layout-3 media or bio above it** (`vm.seamRise`, a negative margin, its section 5), and **`vm.blobAbove`** there tells the section below to draw the repertoire's blob at 768 and 390 (the calendar, the gallery and the map do; the form is to).
+**Its repertoire rises over the layout-3 media or bio above it** (`vm.seamRise`, a negative margin, its section 5), and **`vm.blobAbove`** there tells the section below to draw the repertoire's blob at 768 and 390 (the calendar, the gallery, the map and the form do).
 Its sections standing in that row (`vm.inColumn`) read `above` / `aboveArch` / `below` for their insets (`vm.columnTop`, `vm.columnFoot`) and paint no ground, so the row's own shows (its section 2), with the page's wave behind both columns (`arrangeRows`' `wave`, its section 4).
 **Backline's layout 2 is the fourth** (its session 0, 2026-12-22, `plans/backline/layout-2.md`): every section but the header opens under a torn edge in `vm.seamAbove`,
 and **`vm.seamGround`** names that ground's paper (`BL_GROUND`), which picks the torn strip, fringe and grain; `BacklineSeam` (`backlineArt.jsx`) draws it. All twelve are fitted: the header (section 1, no seam), the bio (section 2), the media (section 3), the video (section 4), the repertoire (section 5), the gallery (section 6), pricing (section 7), the calendar (section 8), the map (section 9), the form (section 10), the testimonials (section 11) and the footer (section 12), 2026-12-22. **The narrow media tells its neighbour from the olive its head stands on**, not from its dark seat, and tears a second time inside (`notes/media.md`).
@@ -250,7 +250,7 @@ mutated through a single `patch()` helper.
   the `seal-spin` class from its ring (static = same artwork, text and placement). `legacyContent` turns a
   stored header `showBadge: 'hide'` into `'hidden'`; the footer keeps its own `showBadge`. **The bio's circular badge takes the same three states** (2026-11-11): `FIELDS.bio.badgeMode`, read at layouts 1 and 3
   (layout 5 folds onto 1; Editorial's layout 3 draws a sparkle, so it reads layout 1 alone), folded by `sectionVm` the way the header's is;
-  Pop's layout-1 sun (`PopSun`) turns too. Paperback's layout-3 gallery, pricing and map seals take the three as well (`FIELDS.gallery.badgeMode`, `FIELDS.pricing.badgeMode`, `FIELDS.map.badgeMode`, 2026-12-29). Hidden frees the seal's seat (layout 3's left column and floor). Lime's and
+  Pop's layout-1 sun (`PopSun`) turns too. Paperback's layout-3 gallery, pricing, map and form seals take the three as well (`FIELDS.gallery.badgeMode`, `FIELDS.pricing.badgeMode`, `FIELDS.map.badgeMode`, `FIELDS.form.badgeMode`, 2026-12-29). Hidden frees the seal's seat (layout 3's left column and floor). Lime's and
   Editorial's layout-1 badge (a reticle, a star) has no ring to turn, so `badgeOptsFor()` offers those two
   Visible / Hidden only.
 - **A focused panel field walks the canvas to what it prints** (user call, 2026-10-14). `EditPanel`'s
@@ -425,7 +425,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   passes *that* everywhere — the h1 included (`vm.heroTitle` is `vm.brand`; the header resolves
   its own `c.title` the same way, so a header preview or a harness `&cj=` cannot split them),
   nav brand, initials placeholders, bylines, badge,
-  `copyrightOf()`, the enquiry form's layout-3 head (`formHeading3()`, JP-070), the published
+  `copyrightOf()`, the enquiry form's layout-3 head (`formHeading3()`, JP-070; Paperback's takes the first name, `notes/form.md`), the published
   tab's `<title>` (reset on every republish, not only when the tab
   is first opened) and the dialog's site address. `NameInput` never commits a Title that trims
   to empty: the box may sit empty (with a "Your name is required" line) while the page keeps the
@@ -686,7 +686,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   pass made on its own are the plan's *Open calls*.
 - **Paperback is the seventh template and Lattice's shape again: eleven own-tree blocks, none widening a Lime block**
   (`plans/paperback/layout-1.md`, `notes/templates.md` *Paperback*; 2026-11-20 to 11-22; **layouts 1 and 2 are
-  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header, bio, media, calendar, repertoire, gallery, pricing and map drawn, 2026-12-29) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
+  designed**, layout 2 by its own pass (below), and layout 3 in progress (its header, bio, media, calendar, repertoire, gallery, pricing, map and form drawn, 2026-12-29) — the rest of layout 3, layout 4 and header card 4 are Lime's / Pop's trees in Paperback's tokens, the placeholders,
   which render and publish; layout 1's frames are *JustPay — Batch 2*, "Paperback Playful — Claude Design", the same HTML-to-Figma
   file as Lattice's but **with variable modes bound**, so each section's scheme was read off `explicitVariableModes`). `sectionVm`
   carries `paperback: T.name === 'Paperback'`, with `designed` and `limeTree` widened to it (so `limeTree` now names six
@@ -707,7 +707,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   is `T.script ?? T.body`; all free Google Fonts, one combined `family=` entry each in `index.html` and `preview.html`
   (`published.html` loads none), and casing `'title'` with nothing upper-cased. **It carries `schemes`** (`THEMES[6]`: Scheme 1,
   pale yellow `#FAED8F` / pink `#F8158F` / ink `#0B0B0B`, as its palette, Schemes 2–9 beside it; its Scheme 1 carries
-  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header, bio, media, calendar, repertoire, gallery, pricing and map are fitted, `PaperbackHero3`, `PaperbackBio3`, `PaperbackMedia3`, `PaperbackCalendar3`, `PaperbackRepertoire3`, `PaperbackGallery3`, `PaperbackPricing3` and `PaperbackMap3`, and its other sections are still placeholders), the
+  `text3` `#3B308F`, the script notes' indigo): `SCHEMES_OF.Paperback` rows 0 and 3 are identical (layout 4's placeholder copies row 0; row 1 is layout 2's, below, and row 2 layout 3's own seats, `plans/paperback/layout-3.md`: its header, bio, media, calendar, repertoire, gallery, pricing, map and form are fitted, `PaperbackHero3`, `PaperbackBio3`, `PaperbackMedia3`, `PaperbackCalendar3`, `PaperbackRepertoire3`, `PaperbackGallery3`, `PaperbackPricing3`, `PaperbackMap3` and `PaperbackForm3`; its testimonials are still the placeholder), the
   header, gallery and testimonials stand on the theme's own Scheme 1, the bio, media, video, repertoire, pricing, calendar and
   form on 2 (white, each with its card), the map and the footer on 3 (indigo `#3B308F`), and nested nodes read
   `s.onScheme[n]` (4–9: orange, pink, lilac, magenta, ink, pale yellow; the footer reads its pink, yellow and ink off their own
@@ -1161,7 +1161,7 @@ reversing 2026-10-20's "an already-selected section": the `text` cursor shows on
   **And Midcentury's layout-1 pricing tabs** (user call, 2026-12-14; `notes/pricing.md`, *Midcentury · layout 1*), **and its form's event-type chips**
   (user call, 2026-12-14; `notes/form.md`, *Midcentury — layout 1*). **And Paperback's layout 2**: its gallery's disc, label and tiles, its plan
   pills, its calendar's open rows, its map's venue rows and its review tiles (2026-12-15 to 12-16, each section's own decision, not asked: the plan's *Open calls*; each section's notes, *Paperback · layout 2*;
-  the sweep's keyboard walk, 78 tab stops at 1440, each ringed), and its layout 3's media (the play disc and the rows, 2026-12-28), calendar (the open days, the month arrows and the pill, 2026-12-29) repertoire (*View full set* and the arrow discs, the same day), gallery (its tiles, which open the viewer, the same day), pricing (the switch's tabs, the same day) and map (its tabs, venues, links and *See all gigs*, the same day). **And Midcentury's layout 2**: its `Menu` box, its video player and rows, its gallery's label and tiles, its plan
+  the sweep's keyboard walk, 78 tab stops at 1440, each ringed), and its layout 3's media (the play disc and the rows, 2026-12-28), calendar (the open days, the month arrows and the pill, 2026-12-29) repertoire (*View full set* and the arrow discs, the same day), gallery (its tiles, which open the viewer, the same day), pricing (the switch's tabs, the same day) and map (its tabs, venues, links and *See all gigs*, the same day) and form (its boxes, submit and *Write another*, the same day). **And Midcentury's layout 2**: its `Menu` box, its video player and rows, its gallery's label and tiles, its plan
   pills, its calendar's tabs, rows and arrows, its map's venue rows, zoom discs and links, its form's submit, its review tiles and its footer's links (2026-12-17 to 12-18, each
   section's own decision unless its *For the user* list says asked: the plan's *Open calls*; the sweep's published keyboard walk, 65 tab stops at 1440, 70 with a playable video,
   57 at 768 and 47 at 390, each ringed; the bar's links and Book now, the hero's pill and pricing's take the browser's default ring). Its media fan and list take no keyboard.
