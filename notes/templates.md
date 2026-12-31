@@ -603,8 +603,8 @@ near-white upload roughly halves the step on Retro, Editorial, Lattice and Grung
 (no ghost `<img>` at 1440 and the header's `outerHTML` byte-identical to before there; 3 ghost `<img>` at 1920 and up; the band's height as before); a seed, a near-white landscape and a portrait upload at 2560; `photo-probe` `--check`, `--blank`, `--drop`
 and `inline-probe --cat header --check`. **The real published tab agrees with Preview** (12 pages, 24 renders at 1440 and 2560: ghosts, hero and photograph boxes within the scrollbar, visible share to the third decimal), and **a tablet-width window in
 the real tab (800 to 1179, which does carry a surplus) never strips or ghosts** (81 renders): `!s.narrow` holds. Two traps. **`photo-probe --check` alone ends FAIL at layouts 3 and 4** (`the dialog frames null but the panel shows <the seed>`): `clickAt` reads
-the crop dialog 160 ms after the click and its `<img>` has not mounted on this machine; **the unmodified HEAD fails the same way**, and a scratchpad copy with 700 ms ends PASS on all nine (`photo-probe.mjs` itself was not edited: lengthen that wait the next time
-it is touched). **`INLINE_OFF`**: `data.js` gained eight rows over the work, the only code outside `EncoreSection.jsx`: `Headliner.3.` and `Backline.3.header.kicker` / `.location` (layout 4) and `Headliner.2.` / `Backline.2.` the same (layout 3), Lattice's reasons, each
+the crop dialog 160 ms after the click and its `<img>` has not mounted on this machine; **the unmodified HEAD fails the same way**, and a scratchpad copy with 700 ms ends PASS on all nine (`photo-probe.mjs` has waited for the picture,
+up to 1.5 s, since 2026-12-31). **`INLINE_OFF`**: `data.js` gained eight rows over the work, the only code outside `EncoreSection.jsx`: `Headliner.3.` and `Backline.3.header.kicker` / `.location` (layout 4) and `Headliner.2.` / `Backline.2.` the same (layout 3), Lattice's reasons, each
 the one failure of that layout's inline probe. The `*.1.` rows (layout 2) are **not written**: layout 2 is out of scope and nothing has measured it.
 
 ## The header's portrait sizes (user calls, 2026-12-10; `plans/retro/layout-2.md`, `plans/<template>/layout-1.md` … `layout-4.md`)
@@ -1223,7 +1223,7 @@ file, so its record is below.
 - **The seal** (`PaperbackSeal3`) sets its words once round the frame's 59.2 circle in Figtree ExtraBold, twice while they are 11 characters or fewer; `tail` keeps the space the frame's string ends in. Figtree's 800 is in both `<link>`s for it.
 - **Seeds**: `HERO3_PAPERBACK` in `COPY3`, read through `copy3` by `sectionVm` and `fieldSeed`. The tags' seed is the frame's genres at this design alone, and the bio reads it.
 - **The bar, the open menu and the pinned bar**: `notes/nav.md`, *Paperback · layout 3*.
-- **`photo-probe --check` fails here on timing**: it reads the crop dialog 160 ms after the click and this photograph's image arrives at 150 to 300. The dialog is right.
+- **`photo-probe --check` failed here on timing until 2026-12-31**: it read the crop dialog 160 ms after the click, and the picture arrives at 230 to 341. The script now waits for it, up to 1.5 s (user call, the plan's section 12).
 
 ### Paperback · layout 3 · The bio and the column (section 2, 2026-12-28)
 
@@ -1242,7 +1242,7 @@ Never put `overflow` on the row, or the sticky cell loses the page's scroller; t
 ### Paperback · layout 3 · The repertoire and the row's foot (section 5, 2026-12-29)
 
 **`PaperbackRepertoire3`** (`notes/repertoire.md`, *Paperback · layout 3*). It rises 88 frame px over the composed row (28 and 17 over the narrow media) by `vm.seamRise`, and its slanted head is a clip on its own indigo, so the wave behind shows through.
-The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror line stands 15 above the feet at 1440 (`PAPER3_WAVE_FOOT`), under the slant. **`PaperbackBlobFoot`** on `vm.blobAbove` is the repertoire's blob running on into the next section's slant at 768 and 390: the calendar and the gallery draw it, and the map and form must when they are fitted.
+The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror line stands 15 above the feet at 1440 (`PAPER3_WAVE_FOOT`), under the slant. **`PaperbackBlobFoot`** on `vm.blobAbove` is the repertoire's blob running on into the next section's slant at 768 and 390: the calendar, the gallery, the map and the form draw it.
 
 ### Paperback · layout 3 · The gallery (section 6, 2026-12-29)
 

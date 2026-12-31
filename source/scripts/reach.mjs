@@ -245,7 +245,7 @@ const PROBES = [
   { name: 'repertoire.songs.length', cats: ['repertoire'], param: 'cj',
     base: { songs: [{ title: 'Song', artist: 'Artist', tags: 'Weddings', length: '' }] },
     value: { songs: [{ title: 'Song', artist: 'Artist', tags: 'Weddings', length: Z }] } },
-  { name: 'repertoire.sets', cats: ['repertoire'], param: 'cj', value: { sets: { weddings: { mood: Z, length: Z } } } },
+  { name: 'repertoire.sets', cats: ['repertoire'], param: 'cj', value: { sets: { weddings: { mood: Z, length: Z }, 'cocktail hour': { mood: Z, length: Z } } } },
   // JP-070 (rest): layout 3's intro line, seeded with the frame's second sentence.
   { name: 'pricing.intro', cats: ['pricing'], param: 'cj', value: { intro: Z } },
   // JP-069: a gig's year, printed nowhere and read only as layout 3's weekday,

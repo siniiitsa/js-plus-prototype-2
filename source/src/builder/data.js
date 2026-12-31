@@ -9323,10 +9323,10 @@ const specAt = (spec, themeName, design) => {
   // layouts 1 or 2 draw: `repertoire.songs.length`, `repertoire.sets.mood`, `form.sub` and the bio's, form's and footer's seal
   // rows. Twenty-nine more name no row it reaches and resolve to no cap, all on fields no Lattice layout reads;
   // plans/paperback/layout-1.md, Session 12: `--themes=6`). Paperback reaches it only for specs on seats it never
-  // draws: every spec it reads has its own row (2026-11-21), its layout-2 numbers measured on its own trees
-  // (plans/paperback/layout-2.md) and its layouts 3-4 on the placeholder trees, lower-only and never under the seed.
-  // Fifteen specs added for other templates since name neither it nor '*' (counted at its layout-2 session 13,
-  // 2026-12-16): fields whose `in` is `'*': []` and two seal rows no Paperback tree prints. A new spec on a field
+  // draws: every spec it reads has a number of its own or the '*' row's, its layout-2 and layout-3 numbers measured on its own
+  // trees (plans/paperback/layout-2.md, layout-3.md) and its layout 4's on the placeholder trees, lower-only and never under the seed.
+  // Twenty-eight specs name neither it nor '*' (counted at its layout-3 session 12, 2026-12-31): twenty-six on fields no
+  // Paperback layout reads and two seal rows no Paperback tree prints. None has a Pop row, so all resolve to no cap. A new spec on a field
   // Paperback reads needs a Paperback row, or it falls through to Pop's silently.
   // Headliner reads GRUNGE's row (and Pop's where Grunge has none): its display is Anton, the face Grunge sets,
   // and its brutalist frames are nearer Grunge's than Pop's (plans/headliner/layout-1.md, *Settled in session 0*).

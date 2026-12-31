@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing), 8 (the map) and 9 (the form) 2026-12-29, section 10 (the testimonials) 2026-12-30, section 11 (the footer) 2026-12-31.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-Every section is drawn, with the composed row's wave. The footer is layout 2's *Statement*, checked on this page and corrected on both. Next: section 12, the proofs.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing), 8 (the map) and 9 (the form) 2026-12-29, section 10 (the testimonials) 2026-12-30, section 11 (the footer) and section 12 (the proofs) 2026-12-31.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+Every section is drawn, with the composed row's wave. The footer is layout 2's *Statement*, checked on this page and corrected on both. Section 12 proved the page whole. Next: section 13, the sweep.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -701,32 +701,181 @@ published on setup cards 2 and 3 at four widths, every box and word alike (only 
 3. **With no form, calendar or pricing on the page `Book now` still looks like a button** and does nothing, as on every template.
 4. **The blob is still cut straight above the testimonials** (section 10's ninth), where the ground changes from indigo to white.
 
+### Settled in section 12 — the proofs (2026-12-31)
+
+*(On `9f33172`; `origin/main` fetched first, still `6608019` and an ancestor. The whole layout-3 page, setup card 3, at theme 6, one probe at a time, on a Vite server of the session's own (port 5210).)*
+
+**The page passes whole. No section's drawing, field or cap changed.** What they corrected is two scripts, a comment, some notes and, on the user's call, one line of the shared player (below).
+
+- **`inline-probe`, 1440 and 768: PASS.** 170 and 158 slots hit, which is each section's own Settled count and their sum: header 11, bio 6, media 11, calendar 1, gallery 3, pricing 34, form 13, testimonials 13 and footer 11 at both widths, repertoire 34 and 23, map 33 and 32.
+  0 WRONG, NOT-RESTORED, MISSING, UNREACHED, COVERED or dead click, 62 slots ledgered off a width. 10 are paged at 768 (the third set), and two are not drawn there (`setsNote`, and `See all gigs` with five gigs). Three nodes a width are the seals' rings under other pieces, each ledgered, and two are the map's `30 mi` and `60 mi`, which no field prints.
+- **`focus-probe --prime`, 1440, 768 and 390: PASS**, 294 controls a width, 0 failing, 0 shared-line, no section unprimed.
+- **`photo-probe`, 1440 and 768: PASS** as `--check`, `--blank` (7 appended) and `--drop`: 10 slots a width (header, bio, form, and the gallery's seven), 13 and 11 clicks, the media's five artworks off. **`photo-aspect`: PASS** at the three widths.
+  - **The plain `--check` passed three runs in three**, where sections 1, 2 and 6 saw it fail. The fault was still there, until the call below: over 40 timed clicks the dialog's picture was first seen 230 to 341 ms after the click, and the script looks at 160. It passes when the page is busy enough to answer late. A copy that waits 700 passes too.
+- **`limits`**, each section with its own flags: `--check` 0 failing in ten of the eleven, and in the form `who.title` alone, by design (section 9). `--seeds` 0 over in all eleven.
+  - **Specs with no Paperback number.** 28 name neither Paperback nor `'*'`: 26 on fields no Paperback layout reads and two seal rows (the calendar's and pricing's) no Paperback tree prints. None has a Pop row to fall to, so none caps anything. Read here through the shared or `'*'` number: `header.cta1` 16, `cta2` 14 and `tags` 22, `media.heading` 20, pricing's `intro` 240, `offer` 59, `blurb` 160 and `tags` 26, the repertoire's song `tags` 18 (3 a song) and set `length` 10, and the form's `para` 210.
+  - **Caps the placeholder had and this page keeps**, measured now on its own trees, so none is too long: `rowCta` 12 (48 measured), `offer` 59 (68), `intro` 240, `blurb` 160, `para` 210 and the quote's 190 (all open at 400), `cta1` 16 (31), `cta2` 14 (44), `tags` 22 (40) and six of them (8), `media.heading` 20 (20), a set's `length` 10 (41), a gig's `city` 20 (55) and `time` 13 (48), `map.cta` 20 (53), `rating` 4 (4), `fields.label` 30 (31), `priceUnit` 52 (65). `pricing.tiers.tags` was not measured again.
+- **`reach.mjs 6`, to its end** (14,112 renders): every `in` row it measures at design 2 (the footer's at 1) and `IDENTITY_READS` agree. Two rows look like misses and are not: `map.soldLabel` moves only with a gig ticked, and a gig's year only with a date for *today*, which the script does not pass (with one, 2025 counts as past and 2027 as upcoming).
+  - **One probe was blind and is fixed**: `repertoire.sets` typed into a *Weddings* set, which Paperback's layout-3 sample does not have. It now types into *Cocktail hour* too, and moves layout 3 on Retro, Lime, Grunge, Editorial, Pop, Lattice and Paperback, the seven it was run on.
+- **The ledgers**: each `Paperback.2.` row was taken out in turn and the page's slots compared, with the sample and with fuller content. All act but one, `INLINE_LINES`' `Paperback.2.map.gigs.city`, which says what the shared `*.2.` row says; it stays, as one of the four that describe that list. None was removed.
+- **The two-server digest against `6608019`**, the old server first, each warmed by a whole throwaway run: ten templates, 1,500 renders a side on the canvas and 1,500 live, the footer at `arch=2` included. **Outside Paperback nothing moves. In Paperback, the eleven sections at `arch=2` at three widths, and the footer at `arch=1` on the desktop** (section 11). Each server repeated its own Paperback renders exactly.
+  In the row's left column (120 a side) Paperback's bio, media and calendar move at every `arch`, as in session 0: the harness's wrapper is Paperback's own width there.
+- **The two calls it asked** (user, 2026-12-31: yes to both).
+  - **`photo-probe.mjs` waits for the crop dialog's picture** (1.8): an open dialog with no picture yet is read again until it has one, for up to 1.5 s, after a click and after a drop. Layout 3 passes at both widths as `--check`, `--blank` and `--drop` with the counts above, its header and bio three more times, and Retro's and Editorial's layout 1 too (Editorial's at 1440 alone).
+    A copy that never sees the picture still ends FAIL.
+  - **The shared player's stuck pause icon is fixed** (3.10): `goTo`'s no-address branch calls `setPlaying(false)` itself, since `load()` drops the queued pause event. In all 40 layouts (ten templates, layouts 1 to 4) a silent track now stops the player's *playing*, also when picked straight after the first, and the first track plays again after it.
+    Section 3's workaround in `PaperbackMedia3` went with it. The media's digest against the tree before the fix (120 renders on the canvas, 120 live): 0 on the canvas; live, one run differed by 0.1 px in 13 files (ten of Paperback's, three of Headliner's layout 4), and three repeats of all 120 were identical.
+- `npm run build` passes. **Corrected in the docs**: CLAUDE.md's *in progress* and its line on where the caps were measured, the `specAt` counts there and in `data.js`, the notes of the gallery, media and testimonials that still said layout 3's old caps stand, and the blob's list in `notes/templates.md`.
+
+### For the user (section 12)
+
+1. **The root `index.html` is still the old one**, for the sweep to refresh.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six, section 7's seven, section 8's eight, section 9's twelve, section 10's ten and section 11's four are above.*
+*One line each; the number is the section and its place in that section's* For the user*, where the full text is. A line struck out is settled.*
 
-## The prompt for section 12
+**Session 0 — the foundation**
+- 0.1 ~~Until its section is drawn, card 3 is a placeholder in new colours: lilac, indigo, yellow, white and ink bands with Lime's shapes on them, and the simple calendar beside the bio at desktop~~ (settled by sections 1 to 11: every section is drawn)
+- 0.2 A calendar already on layout 3 in an open draft now shows as layout 3 under Paperback, where it folded onto layout 1.
+- 0.3 ~~`MCR` on the bio's pass is stored nowhere: section 2 asks whether it is a field or the town in full~~ (settled by section 2, call 1: the town in full)
+
+**Section 1 — the header**
+- 1.1 390 has `Book now` and 768 has `Menu` instead of its frame's three links (call 5 of session 0), so neither bar is quite its frame.
+- 1.2 The fifth and sixth tags start the four colours again: the frame draws four tags.
+- 1.3 On a window wider than about 2056 px the wave stops and plain lilac shows at the two edges: the frame's wave is that wide.
+- 1.4 With its words emptied, the seal stays as a pink disc with the note.
+- 1.5 The panel still labels the handwritten line *Line under your name*, the label every template shares, though here it stands over the name; its hint says so.
+- 1.6 Layout 2's 3 px outlines draw at 2 px, by the rounding above.
+- 1.7 If the window is resized and jumps to the top in the same instant, the pinned bar can stay over the header's own until the next scroll.
+- 1.8 ~~`photo-probe --check` ends FAIL on this header, and did before: it looks at the crop dialog too soon~~ (settled in section 12: the script waits for the picture)
+
+**Section 2 — the bio**
+- 2.1 The pass's chips are not edited on the canvas: the act type, the town and the tags are the header's, and the bio's panel edits them, as on the other layouts.
+- 2.2 The act type becomes one chip for each part between its `·`, so `DJ · Live act` is two.
+- 2.3 The Genres card lists the header's tags in the header's order (House, Soul, Disco, 80s, Funk, Garage); the frame has them as House, Disco, Soul, Funk, 80s, Garage.
+- 2.4 At 390 the six genres take two rows, where the frame cuts the row at the card's edge, and the card is 33 px taller.
+- 2.5 With its words emptied, the seal stays, a white disc with the record.
+- 2.6 `Say hi` goes to the calendar when the page has no enquiry form, and is a plain pill with neither.
+- 2.7 A name with a long hyphenated word sets smaller than it needs to: the fit counts `Mercer-Featherstonehaugh` as one word, though the browser breaks it at the hyphen.
+- 2.8 ~~`photo-probe --check` still ends FAIL, as section 1 reported: the script is unchanged~~ (the same as 1.8)
+- 2.9 ~~At 1440 the row behind the bio and the calendar is plain lilac until section 4 draws the wave there, so the header's wave stops at a straight line above it~~ (settled by section 4)
+- 2.10 The pass shortens a name past 42 characters with `…`, where the header prints up to 80; and on a page whose bio is on this layout the act type and the town each stop at 27 in the panel.
+
+**Section 3 — the media**
+- 3.1 The sample list keeps the short titles (`Late Lights`, `Slow Burn`), as layout 2 does.
+- 3.2 The line under the player's title is the artist and the track's release (`Kai Mercer · Single`).
+- 3.3 Track artwork is not shown at this layout: the frames draw none.
+- 3.4 The play disc and the rows work from the keyboard on the published page, each with a yellow ring.
+- 3.5 Clicking the bars does nothing: they show progress and do not seek.
+- 3.6 Before anything plays, the clock's end is the time typed beside the track, and the audio's own length replaces it.
+- 3.7 Alone at 1440, and with a longer list at 768 and 390, the wave is mirrored past the point where the frame's ends, so its bands meet in points there.
+- 3.8 ~~In the row at 1440 the ground is still plain lilac until section 4 draws the wave~~ (settled by section 4)
+- 3.9 A track line longer than 38 characters is cut from its end, and the time goes first.
+- 3.10 ~~The shared player has a small fault this section works around: pick a track with no sound file while another plays, and a pause icon stays on the silent track~~ (settled in section 12: fixed on every template)
+- 3.11 A long Japanese or Chinese title takes three lines at 390, not two: the cap counts characters, and theirs are twice as wide.
+- 3.12 The Tracks hint in the panel still speaks of artwork and a sleeve, which this layout does not draw.
+
+**Section 4 — the calendar and the row**
+- 4.1 The six sample bookings are only ever seen in the editor: on a published page that June has passed.
+- 4.2 A published sample page opens with a nearly empty head: the month, no big numeral, and most of the month faded.
+- 4.3 `Enquire about`, `Booked`, `Selected` and `Free` are fixed words, as on every other template.
+- 4.4 The weekday letters start on Sunday, as the frame's do.
+- 4.5 The heading is cut at 20 characters, so that it stays on one line in the 1440 column.
+- 4.6 At 768 and 390 the calendar's wave does not join the section above it: the frames give it a wave of its own.
+- 4.7 In a six-week month at 390 the arrows stand 6 px higher than in the others.
+- 4.8 ~~the repertoire covers the end of the 1440 row, where the wave's mirror line showed~~ (settled by section 5)
+- 4.9 The pinned bar's *Availability* link lands with the heading 72 px under the bar, not 24: the calendar settles to 24 as the page scrolls on.
+
+**Section 5 — the repertoire**
+- 5.1 A long left column still shows the wave's mirror line: with seven tracks the bands turn back in points about 200 px above the row's foot.
+- 5.2 At 768 an opened card ends about 80 px below its neighbour, since only that card grows.
+- 5.3 A set with one or two songs leaves the lower half of its card empty (call 2 keeps the spacing).
+- 5.4 An artist's own tags lose the sample moods: a set whose name is not one of the frame's three reads *6 songs* until its mood and length are typed.
+- 5.5 A song's artist is not printed on this layout, as on every template's layout 3; the Songs box keeps it.
+- 5.6 The heading is cut at 15 characters, for the discs beside it at 390.
+
+**Section 6 — the gallery**
+- 6.1 The heading is cut at 13 characters, for the seal beside it at 390.
+- 6.2 The count says 7 where the frame says 15, since the gallery holds seven photos at most.
+- 6.3 With six photos at 1440 the large one grows to three rows (664 x 602) and the section keeps its height.
+- 6.4 A photo added while the editor shows Mobile is framed tall (about 1:2): the editor crops to the largest tile, and on a phone that is the tall one by a hair.
+- 6.5 The empty tiles show on the canvas and not on the published page (call 1), so with fewer than seven photos the two differ in height.
+- 6.6 With no photos the published section is its heading alone, about 307 px tall at 1440.
+
+**Section 7 — pricing**
+- 7.1 A price holds 17 characters: `£12,500 – £18,000` fits.
+- 7.2 A package shows six features at most at this layout (15 before).
+- 7.3 `from` is not printed beside a price with no figure, such as *POA*.
+- 7.4 At 768 the lilac row's record is drawn in ink, not yellow like its words: the lines are under 1 px and yellow would barely show.
+- 7.5 The calendar's package step reads these four packages while pricing is on layout 3 with its samples, since it reads the page's own list.
+- 7.6 With no package on the list the page prints *No packages yet.*, published too, as layout 1 does.
+- 7.7 The Featured label, the features heading and the small print are not drawn here, so their boxes leave the panel at this layout.
+
+**Section 8 — the map**
+- 8.1 The phone page is 43 px taller than its frame, for the button (call 2).
+- 8.2 The pins do not stand where the venues are.
+- 8.3 The published sample shows no `Tickets`, since no sample gig has an address, and no `See all gigs` at 1440 or 768, since all five show.
+- 8.4 The rings read `30 mi` and `60 mi`, a quarter and a half of the radius, as the frame has them, and follow it.
+- 8.5 A long venue is cut at 24 letters (26 before), a month at 6: *September* is printed short.
+- 8.6 A tab at 0 still takes the keyboard's focus, and is announced as unavailable.
+- 8.7 With no gigs the page prints *No dates yet.*, published too, and the map stays.
+- 8.8 The `↗` and `Tickets` take the browser's own focus ring; the tabs, venues and button take an ink one.
+
+**Section 9 — the form**
+- 9.1 DJ and MC are treated as *The* is: *DJ Marlow* stays whole, where the first word alone would print *Book DJ for your event*.
+- 9.2 The phone card is one row taller than its frame's, for the email box, so the copy stands higher over the photograph.
+- 9.3 The bookings line drops under a long price (`Price on request` at 1440 and 390), kept to the right.
+- 9.4 With the photograph removed the band is plain ink under the gradient, with no initials.
+- 9.5 A click on the seal does nothing on the canvas, where the photograph lies behind it; its words are edited in the panel.
+- 9.6 A long name or extra boxes make the section taller than its frame.
+- 9.7 The seal crosses the singer's face at 1440 and 768, as the frames have it.
+- 9.8 The photograph is enlarged about 1.25 times at 1440, and about 1.67 at 1920 (the file is 1152 wide), so it is softer on a wide window.
+- 9.9 The line under the button is not printed here, since the frames have none, so no Paperback layout prints it now; what was typed is kept.
+- 9.10 After the submit or *Write another* is pressed by keyboard, the focus returns to the page, because the button that held it is gone.
+- 9.11 A slanted section moved to stand under the form opens with a black wedge, the form's ink, under the photograph's straight foot.
+- 9.12 At 768 and 390 an error lifts the copy 9 to 11 px while it shows, since the card grows inside a section that keeps its height.
+
+**Section 10 — the testimonials**
+- 10.1 The colours of the disc and the sparkle are ours on three of the five cards, since the frames name only the two white ones: cyan disc and pink sparkle on yellow, blush and amber on cyan, yellow and pink on blush.
+- 10.2 A white card with no name is a plain centred quote, without the sparkle.
+- 10.3 A long surname breaks inside the word in the narrowest card at 768 (165 wide): `Montgomery-Clark` does, and the longest name the box takes stands on three lines there.
+- 10.4 A list of three, four, six or seven makes rows of two, 5 : 7 then 7 : 5.
+- 10.5 With one or two reviews the section is about 315 shorter than the frame at 1440 and 768: one row, not two.
+- 10.6 A couple keeps its `&` in the disc (`Sarah & Tom` reads `S&T`), as at layout 2.
+- 10.7 A score takes a comma as well as a point (`4,5`).
+- 10.8 The stars are not announced to a screen reader, as the score beside them says the same.
+- 10.9 ~~The repertoire's purple blob is cut straight where the testimonials stand directly under it at 768 and 390, as it is above any section with no slant~~ (the same as 11.4)
+- 10.10 The review's date is not printed, as before at this layout; what was typed is kept.
+
+**Section 11 — the footer**
+- 11.1 Setup card 2's footer changed with this one: its links and pill stand 68.8 px higher at 1440.
+- 11.2 The calendar has no link in the footer, on any page, as in the frames.
+- 11.3 With no form, calendar or pricing on the page `Book now` still looks like a button and does nothing, as on every template.
+- 11.4 The blob is still cut straight above the testimonials (section 10's ninth), where the ground changes from indigo to white.
+
+**Section 12 — the proofs**
+- 12.1 The root `index.html` waits for the sweep.
+
+## The prompt for section 13
 
 ```
-Paperback layout 3, section 12: the proofs.
+Paperback layout 3, section 13: the end-of-pass sweep.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 10 are committed; section 11, the footer, is in the working tree unless I have committed it since; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 11 are committed, last 9f33172; section 12, the proofs, is in the working tree unless I have committed it since). git fetch first and say whether origin/main (6608019 on 2026-12-31) is still an ancestor. If section 12 is not committed, ask me whether to commit it before you start. Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (Session 13, the proofs, and its record), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 3) and the header of each script before running it.
+Read CLAUDE.md, the plan (all of it), plans/lattice/layout-2.md ("The sweep — the record", "For the user (the sweep)" and "Open calls") as the model, plans/CONVENTIONS.md, and notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3).
 
-Every section of layout 3 is drawn and proved on its own. This session proves the page whole, on setup card 3, and fixes what the proofs find. It draws nothing new.
+1. Sort the plan's Open calls into: needs a decision, to check before a real artist publishes, where ours differs from the frames, limits worth knowing, outside this pass. Keep the numbers and leave out what is struck. Ask me the ones that need a decision, the recommended answer first, with measured numbers, and wait. Build what I choose.
+2. The published page on card 3 at 1440, 768, 390 and 1920: every link and its landing, the pinned bar, the menu, every control (media, calendar days and arrows, the repertoire's View full set and discs, gallery tiles and viewer, pricing's switch, the map's tabs, venues, links and See all gigs, the form refused and filled), and a keyboard walk with every stop counted and ringed. At 1440 also the composed row: the sticky calendar beside the bio and media, its release, and where the bar's Availability link lands. Resize across 1180 and 820 and back. No sideways scroll, no console error. Compare each section with its frame once more.
+3. Mixed pages, published: each section on layout 3 in a layout-1 and a layout-2 page and the reverse, moved sections (the row undone, the repertoire's blob over each neighbour, a slanted section under the form), the calendar deleted, a video on the page, both footers. Look for gaps and wrong seam colours. Then the setup modal's card 3 and every layout picker's thumbnail. Cards 1, 2 and 4 publish.
+4. The player, published: section 12 fixed the stuck pause icon in the shared Media (setPlaying(false) in goTo). Check it by eye on Paperback and two other templates: play a track with a sound file, then pick one without.
+5. Digest any source change against the commit before it, one server after the other, each warmed first, and say first which renders may move. A single live run can differ by 0.1 px (seen on Paperback and Headliner): repeat it before reading anything into it. Run again the probes of every section you touch, with the flags in its Settled block (photo-probe now waits for the dialog's picture, so no scratch copy is needed).
+6. The docs: CLAUDE.md (Paperback's layout-3 paragraph like its layout-2 one; every line that says the sweep and root build are still to come; the keyboard line with the walk's counts), notes/templates.md and the section notes, plans/README.md, plans/CONVENTIONS.md and README.md.
+7. Last: npm run build and build:standalone, copy dist-standalone/index.html and public/published.html to the root, record the size and its growth over 19,723,005 bytes in CLAUDE.md, and run the two-build digest against the root file it replaces: cards 1 and 4 and the other nine templates must not move; on Paperback's card 2 only the desktop footer may (11.1). Check the file as served from the root.
+8. Write "The sweep — the record" and "For the user (the sweep)" in the plan and close its status line.
 
-1. inline-probe over the whole page at 1440 and 768, --check. Every failing verdict is a fix or an INLINE_OFF row with its reason. Compare each section's count with its own Settled block.
-2. focus-probe --prime over the whole page at 1440, 768 and 390, --check.
-3. photo-probe over the whole page at 1440 and 768: --check, --blank and --drop. The plain --check is known to fail on timing ("the dialog frames null"): it reads the crop dialog after 160 ms. Prove those slots with a copy in the scratchpad that waits 700, and ask me whether to change the script. Then photo-aspect at the three widths.
-4. limits --check and --seeds for every section, with each section's own flags from its Settled block (--designs=2, but --designs=1 for the footer). List every spec with no Paperback number at design 2, and every cap still the placeholder's.
-5. reach.mjs 6 to its end (section 10 did not finish it), against every in row at design 2 and IDENTITY_READS.
-6. The INLINE_OFF, INLINE_HEAD, INLINE_PART, PHOTO_OFF and PHOTO_HEAD rows under Paperback.2.: any that no longer names something the page draws or leaves out goes.
-7. The two-server digest against origin/main, one server after the other, the old one warmed first: all ten templates, canvas and live. Outside Paperback nothing may move; in Paperback only arch=2 and the footer at arch=1 on the desktop (section 11 moved its links up).
-8. Collect the open calls of sections 0 to 11 into the plan's Open calls: one list, what is settled since struck out. Ask me only what needs an answer before the sweep, with measured numbers, and wait.
-9. Write Settled in section 12 and For the user in the plan, and correct any note or CLAUDE.md line the proofs show to be wrong.
+Run the probes one at a time. Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts. Do not edit source/ while a run is going.
 
-Run the probes one at a time. Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
-
-Then stop and print the prompt for section 13, the sweep. Do not refresh the root index.html.
+Then stop and tell me what is left for me to do.
 ```

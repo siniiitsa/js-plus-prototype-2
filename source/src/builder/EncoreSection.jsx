@@ -12075,9 +12075,7 @@ const hms = (secs) => {
   return v >= 3600 ? `${Math.floor(v / 3600)}:${two(Math.floor(v / 60) % 60)}:${two(v % 60)}` : `${Math.floor(v / 60)}:${two(v % 60)}`
 }
 function PaperbackMedia3({ s, m }) {
-  const { at, count, pos, len, now, track, chosen, audio, toggle, onPick } = m
-  // `Media`'s `goTo` pauses and reloads the element for a track with no sound file, and the reload drops the pause event, so its `playing` can stay true.
-  const playing = m.playing && !!track?.src
+  const { at, count, playing, pos, len, now, track, chosen, audio, toggle, onPick } = m
   const dev = paper2Dev(s)
   const P = PAPER3_MEDIA[dev]
   const W = P.player
@@ -13997,7 +13995,8 @@ function Media({ s }) {
     const j = ((i % count) + count) % count
     setCur(j); setPos(0); setLen(0)
     const url = list[j].src
-    if (!url) { a.pause(); a.removeAttribute('src'); a.load(); return }
+    // `load()` drops the pause event `pause()` has just queued, so `onPause` never runs: say it here.
+    if (!url) { a.pause(); a.removeAttribute('src'); a.load(); setPlaying(false); return }
     a.src = url
     a.play().catch(() => {})   // an autoplay refusal is not an error here
   }

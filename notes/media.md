@@ -323,7 +323,7 @@ imperatively, `cur` starts at -1, the card names the cued track).
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16), and layout 3's by* Paperback · layout 3 *(2026-12-28); layout 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs media --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `chipLabel` [10,–,–] → [9,–,–]; `title` [11,13,31] → [10,12,30].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `heading` L3 and L4 (20, 19), `tracks.title` L2-4 (17 against 11 / 12 / 10), `tracks.sub` L2-4 (33 against 14 / 20 / 12). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
@@ -339,7 +339,7 @@ imperatively, `cur` starts at -1, the card names the cued track).
 - **Keyboard**: the play disc and the rows are `pressable`s when live, ringed in the yellow. A row and the disc both name the action (`Play Late Lights`, `Pause Late Lights`).
 - **`popular` turns about a fixed point** (`transformOrigin: 1.9em`, the seed's middle), or a longer label sinks its dot into the heading.
 - **The wave** starts at the sample page's published top (2051.1 / 2243.3 / 1653.2) and is drawn with its `tail`. In the composed row the section paints nothing.
-- **`playing` is taken with `track.src`**: `goTo`'s no-address branch calls `a.load()` straight after `a.pause()`, which drops the pause event and leaves the seam's `playing` true. Every other tree still reads the raw flag.
+- **A track with no sound file stops the player's `playing` by hand** (every template; user call, 2026-12-31): `goTo`'s no-address branch calls `a.load()` straight after `a.pause()`, which drops the pause event, so it calls `setPlaying(false)` itself. Before that a pause icon stayed on the silent track.
 
 ## Headliner · layout 1 (plans/headliner/layout-1.md, section 3, 2026-11-23)
 
