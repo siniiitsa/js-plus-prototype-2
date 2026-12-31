@@ -510,5 +510,5 @@ Frames `208:19782` · `208:5671` · `208:7309`. An own tree, `PaperbackRepertoir
 - **A card's colour, mark, shadow and turn belong to the set** (its place in the list, cycled by three); its height and drop belong to the seat.
 - **The seeds are this layout's own**: `SONGS_PAPERBACK3` (five songs a set) through `songSeed`, and `REP_SETS_PAPERBACK3` through `repSetsOf(c, themeName, design)`. A new caller of `repSetsOf` passes all three, or it reads the shared moods.
 - **The head rises over the section above** (`vm.seamRise`, a negative margin on the root, which then paints no ground) under the layout-3 media, or the bio at 1440, so the wave shows in the slant. Under anything else it is `PaperbackWedge` in `vm.seamAbove`. Never give the root a ground back there: it would cover the wave.
-- **The purple blob is half the next section's**: `PaperbackBlobFoot`, drawn below on `vm.blobAbove` at 768 and 390.
+- **The purple blob is half the next section's**: `PaperbackBlobFoot`, drawn below on `vm.blobAbove` at 768 and 390. **Directly over the footer it is not drawn** (`vm.blobOff`, off `below`; user call, 2026-12-31): the footer is the same indigo, so the cut showed.
 - **Caps** are in the plan. `setLess` is in `INLINE_OFF` (the canvas opens no set), and `INLINE_HEAD`'s shared layout-3 row covers the songs a card does not draw.

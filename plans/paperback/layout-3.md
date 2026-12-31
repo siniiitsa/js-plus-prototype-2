@@ -3,8 +3,8 @@
 The working checklist for fitting **layout 3 of the Paperback template** to its own Figma frames, from *JustPay — Batch 2*
 (`ORILFywSzuadscu6RzskCW`). One unit per session, clearing context between units; git and this file are the memory.
 
-**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing), 8 (the map) and 9 (the form) 2026-12-29, section 10 (the testimonials) 2026-12-30.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
-Every section is drawn, with the composed row's wave. The footer is layout 2's *Statement*, still to be checked on this page. Next: section 11, the footer.
+**Status: session 0 and sections 1 (the header), 2 (the bio) and 3 (the media) done 2026-12-28, sections 4 (the calendar and the composed row), 5 (the repertoire), 6 (the gallery), 7 (pricing), 8 (the map) and 9 (the form) 2026-12-29, section 10 (the testimonials) 2026-12-30, section 11 (the footer) 2026-12-31.** Session 0 walked every node at three widths, settled the eight calls and wired what the sections share.
+Every section is drawn, with the composed row's wave. The footer is layout 2's *Statement*, checked on this page and corrected on both. Next: section 12, the proofs.
 
 **This is the first layout-3 pass on a Batch 2 template**, and the first page since 2026-11-13 to stand its calendar beside the bio and the media at desktop.
 **`Paperback<Cat>2` is the nearest precedent for the look and the mechanics; Retro's and Lime's layout 3 for the two-column page.**
@@ -22,7 +22,7 @@ Branch: **`paperback-layout-3`**, from `origin/main` `6608019`. Commit or push o
 
 - Every layout-3 section matches its frame as closely as possible at 1440, 768 and 390, and works when published: menu, pinned bar, player, filters, calendar, form, keyboard.
 - At 1440 the bio and the media stand in the left column with the calendar beside them, on one wave field that starts behind the header.
-- Setup card 3 is a fitted Paperback page. Cards 1, 2 and 4 do not move, and neither do the other nine templates.
+- Setup card 3 is a fitted Paperback page. Cards 1, 2 and 4 do not move, and neither do the other nine templates. One exception, by user call: card 2's footer at 1440 (section 11).
 
 ## The Figma source
 
@@ -659,31 +659,74 @@ Each is cropped at `50% 22%` (`P3_GALLERY_POS`, `EncoreBuilder.jsx`), found by s
 9. **The repertoire's purple blob is cut straight** where the testimonials stand directly under it at 768 and 390, as it is above any section with no slant.
 10. **The review's date is not printed**, as before at this layout; what was typed is kept.
 
+### Settled in section 11 — the footer (2026-12-31)
+
+**The footer is layout 2's *Statement*, as decision 3 says, and the check found one fault in it.** The two pages' frames were read again: 47 leaves each, the same type, fills and words, at most
+0.016 / 0.008 / 0.004 px apart. `FOOTER_DESIGNS` folds `arch` 1 and 2 onto the one design, and the two render the same: in the harness at three widths, canvas, live and with this page named, and
+published on setup cards 2 and 3 at four widths, every box and word alike (only the seal ring's generated ids differ).
+
+**Two user calls (2026-12-31), both as recommended.**
+1. **At 1440 the links and the pill start at the head of their column**, at 56 and 212, as both frames draw them. Ours were centred down it, 68.8 px lower (124.8 and 280.8). The frame's column does centre its
+   rows, but it is as tall as they are, so nothing moves; section 12 of layout 2 read that as centring in the block. **Setup card 2 moves too**, as it is the same block. 768 and 390 do not change.
+2. **The repertoire draws no blob where the footer stands directly under it** (`vm.blobOff`, off `below`; 768 and 390). Both are the same indigo, so the blob ended in a flat cut, 178 and 174 px wide.
+
+**Ours against the frames** (published): 503.97 / 780.91 / 699.92 tall, against 504 / 781 / 700, and every line of type starts within about 2 px of the frame's. What differs is the words' own width: *Shows* for
+*Shows/coverage* (a recorded frame fault), and the pill, 129.0 / 113.4 / 90.4 wide against 129.3 / 116.4 / 88.1, whose arrow is a drawing and not a glyph. The rest is how two renderers set the type.
+
+**Checks**
+- Published at 1920, 1440, 768 and 390, under the testimonials, the form, the map, the repertoire, the gallery, pricing, the calendar alone, the media, the bio and the header: it meets each straight, its
+  height never moves, the wave reaches both edges at 1920, no page error, no sideways scroll.
+- **Every link and the pill, by a real click and by Enter, at the four widths** (72 landings): each section's top lands within 1 px of the pinned bar's foot and its first line at least 44 px below it. Tab takes the
+  eight links, then the pill, then leaves the page. Each shows the browser's own ring, whose white line is 10.5 to 1 on the indigo. On the canvas no link has an `href`.
+- **Sections removed**, at the four widths:
+
+| Removed | `Book now` goes to | The links |
+|---|---|---|
+| nothing | the form | eight, four and four |
+| the form | the calendar | *Enquiries* goes: four and three |
+| the calendar | the form | all eight; the calendar has no link of its own |
+| both | pricing | *Enquiries* goes: four and three |
+| all but the header, the map and the footer | nowhere: a plain pill, no tab stop | *Shows* alone |
+
+- Every field at its cap with a 37-letter name, canvas and live: nothing leaves the page or meets other copy, and the height holds. Live too with sixteen links (the section grows 10 px at 1440), one link, none, no pill, and neither.
+- `inline-probe` PASS at 1440 and 768 (11 slots, no dead click, `ringText` off), `focus-probe --prime` PASS (21 controls a width, three widths), `photo-probe` PASS with no slot: layout 2's counts. `limits footer --themes=6
+  --designs=1 --upright --check` 0 failing, `--seeds` 0 over, `reach` with `ONLY=footer.` as every `in` row says. **The footer's design here is 1, not 2**, so `limits` and `reach` measure the same renders as at layout 2.
+- The two-server digest against `4718cdf`, one server after the other: all of Paperback on the canvas and live (147 renders each), the footer and repertoire of the other nine templates (189), and both with
+  `&below=footer`. Only the footer at `arch=1&theme=6` on the desktop moves, and the repertoire at `arch=2` above a footer at 768 and 390. A production build passes.
+
+### For the user (section 11)
+
+1. **Setup card 2's footer changed with this one**: its links and pill stand 68.8 px higher at 1440. The root `index.html` keeps the old one until the sweep refreshes it.
+2. **The calendar has no link in the footer**, on any page, as in the frames. The Links box can add one.
+3. **With no form, calendar or pricing on the page `Book now` still looks like a button** and does nothing, as on every template.
+4. **The blob is still cut straight above the testimonials** (section 10's ninth), where the ground changes from indigo to white.
+
 ## Open calls — everything the pass hands the user, in one place
 
-*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six, section 7's seven, section 8's eight, section 9's twelve and section 10's ten are above.*
+*Session 0's three, section 1's eight, section 2's ten, section 3's twelve, section 4's nine, section 5's six, section 6's six, section 7's seven, section 8's eight, section 9's twelve, section 10's ten and section 11's four are above.*
 
-## The prompt for section 11
+## The prompt for section 12
 
 ```
-Paperback layout 3, section 11: the footer.
+Paperback layout 3, section 12: the proofs.
 
-Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 9 are committed; section 10, the testimonials, is in the working tree unless I have committed it since; git fetch first). Do not commit or push until I ask.
+Plan: plans/paperback/layout-3.md. Branch: paperback-layout-3 (session 0 and sections 1 to 10 are committed; section 11, the footer, is in the working tree unless I have committed it since; git fetch first). Do not commit or push until I ask.
 
-Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (section 12 and its open calls), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 2; Paperback · layout 3) and notes/footer.md (Paperback · layout 2 · Statement).
+Read CLAUDE.md, the plan (all of it), plans/paperback/layout-2.md (Session 13, the proofs, and its record), plans/CONVENTIONS.md groups A, B, F, G and K, notes/templates.md (Paperback; Paperback · layout 3) and the header of each script before running it.
 
-Figma file ORILFywSzuadscu6RzskCW, read-only: the footer is 208:20461 at 1440 (504 tall), 208:6369 at 768 (781) and 208:7967 at 390 (700). Indigo, straight under the white testimonials.
+Every section of layout 3 is drawn and proved on its own. This session proves the page whole, on setup card 3, and fixes what the proofs find. It draws nothing new.
 
-This footer is layout 2's Statement (decision 3 of the plan: the two drawings agree to 0.017 px), so PaperbackFooter2 already draws it on setup card 3 and nothing new should be drawn.
+1. inline-probe over the whole page at 1440 and 768, --check. Every failing verdict is a fix or an INLINE_OFF row with its reason. Compare each section's count with its own Settled block.
+2. focus-probe --prime over the whole page at 1440, 768 and 390, --check.
+3. photo-probe over the whole page at 1440 and 768: --check, --blank and --drop. The plain --check is known to fail on timing ("the dialog frames null"): it reads the crop dialog after 160 ms. Prove those slots with a copy in the scratchpad that waits 700, and ask me whether to change the script. Then photo-aspect at the three widths.
+4. limits --check and --seeds for every section, with each section's own flags from its Settled block (--designs=2, but --designs=1 for the footer). List every spec with no Paperback number at design 2, and every cap still the placeholder's.
+5. reach.mjs 6 to its end (section 10 did not finish it), against every in row at design 2 and IDENTITY_READS.
+6. The INLINE_OFF, INLINE_HEAD, INLINE_PART, PHOTO_OFF and PHOTO_HEAD rows under Paperback.2.: any that no longer names something the page draws or leaves out goes.
+7. The two-server digest against origin/main, one server after the other, the old one warmed first: all ten templates, canvas and live. Outside Paperback nothing may move; in Paperback only arch=2 and the footer at arch=1 on the desktop (section 11 moved its links up).
+8. Collect the open calls of sections 0 to 11 into the plan's Open calls: one list, what is settled since struck out. Ask me only what needs an answer before the sweep, with measured numbers, and wait.
+9. Write Settled in section 12 and For the user in the plan, and correct any note or CLAUDE.md line the proofs show to be wrong.
 
-1. Compare PaperbackFooter2 on this page with the layout-3 frames at three widths: the wordmark, the seal, the statement, the links, the pill, the small print and the wave. Confirm that arch=1 and arch=2 render the same. If something differs, tell me with measured numbers before changing anything.
-2. Ask me any open choice that turns up, with measured numbers, and wait. If there is none, say so and go on.
-3. The published tab at 1920, 1440, 768 and 390: the footer under the testimonials, and under each section that can stand last (the form, the map, the repertoire with its blob, the gallery, pricing, and the calendar alone); its links listing this page's sections and each scrolling to its own under the pinned bar; the pill; every control by a real click and by keyboard, with a visible ring.
-4. The page with the enquiry form removed, with the calendar removed and with both removed: where the pill and the links go.
-5. The probes on the footer at layout 3 (inline-probe, focus-probe, limits --check and --seeds, reach with ONLY=footer.). If any code changes, the two-server digest, one server after the other: only what you meant to change may move.
-6. Write Settled in section 11 and For the user in the plan, and the footer's notes.
+Run the probes one at a time. Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
 
-Port 5173 may be serving another project: start this one's Vite on a free port and pass BASE= to the scripts.
-
-Then stop and print the prompt for section 12, the proofs. Do not refresh the root index.html.
+Then stop and print the prompt for section 13, the sweep. Do not refresh the root index.html.
 ```

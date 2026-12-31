@@ -25501,7 +25501,8 @@ function LatticeRepertoire2({ s, g }) {
 //
 // Its head slants the other way from the page's other seams, deep on the left, and shows the page's wave: over the media (and the composed row) the root rises
 // (`vm.seamRise`) and the ground is cut to the slant; under anything else it is the wedge. `slant` is the cut's height and `rise` what the rise costs the top
-// inset. The blob (768 and 390) is cut at the foot, and the section below draws the rest in its wedge (`PaperbackBlobFoot`).
+// inset. The blob (768 and 390) is cut at the foot, and the section below draws the rest in its wedge (`PaperbackBlobFoot`);
+// it is not drawn over the footer (`vm.blobOff`), whose ground is the same indigo and would show the cut.
 // `seats` are [min height, drop, list padding, gap between rows].
 const PAPER3_REPERTOIRE = {
   desktop: {
@@ -25667,7 +25668,7 @@ function PaperbackRepertoire3({ s, g }) {
         </div>
       )}
       <div style={{ position: 'relative', containerType: 'inline-size', color: PAPER_WHITE }}>
-        {!!P.blob && (
+        {!!P.blob && !s.blobOff && (
           <div aria-hidden style={{ position: 'absolute', top: 0, bottom: 0, left: bleed, right: bleed, overflow: 'hidden', pointerEvents: 'none' }}>
             <PaperbackArt name="blobMagenta" style={{
               position: 'absolute', left: `calc(${s.surplus} + ${u(P.blob[0])})`, bottom: u(-P.blob[1]), width: u(P.blob[2]), height: u(P.blob[2]), opacity: 0.5,
@@ -56382,12 +56383,12 @@ function PaperbackFooter({ s }) {
   )
 }
 
-// Paperback · layout 2 · the footer, *Statement* (footer design 1, which setup card 2 alone gives: plans/paperback/layout-2.md, call 3 and
-// section 12; frames 208:64642 · 208:9354 · 208:13288, 504 / 781 / 700 tall). Indigo (Scheme 3 on every row of the page), with the frame's
+// Paperback · layout 2 · the footer, *Statement* (footer design 1, which setup cards 2 and 3 give: plans/paperback/layout-2.md, call 3 and
+// section 12, and layout-3.md, section 11; frames 208:64642 · 208:9354 · 208:13288, layout 3's the same drawing, 504 / 781 / 700 tall). Indigo (Scheme 3 on every row of the page), with the frame's
 // lilac wave (`PaperbackFooterWave`, #FFD24A at 18 %) at its foot, bled into the published surplus and stretched with the band (section call
 // 12, the wedges' rule), painted first so the small print stands on it. The main block holds the frame's height (the narrow frames stand
 // mostly empty under the pill, where the wave rises): at 1440 two columns either side of a 2 px white rule, the left the wordmark and the
-// seal over the statement (space-between), the right the links over the pill (centred down the block); at 768 and 390 one column, a white
+// seal over the statement (space-between), the right the links over the pill, from its head (the frame's column centres its rows but hugs them, so nothing moves); at 768 and 390 one column, a white
 // rule between the statement and the links. Then a white rule and the small print, the credit at 80 %. The wordmark is the name and a rule
 // at 60 %; a long name wraps between words in the room the seal leaves, fitted to its widest word (`vm.footerNameEms`), as the statement is
 // in its measure (`vm.footerWordEms`). The links are `vm.footerCols` placed in two columns read down (the DOM, and so the Tab order, reads
@@ -56518,7 +56519,7 @@ function PaperbackFooter2({ s }) {
       </div>
       {/* The rule stands between the columns only while the right one holds something. */}
       <span aria-hidden style={{ flex: 'none', width: u(C.rule), background: white, visibility: links || pill ? undefined : 'hidden' }} />
-      <div style={col(u(C.inner), { flex: '1 1 0', minWidth: 0, justifyContent: 'center', alignItems: 'flex-start' })}>
+      <div style={col(u(C.inner), { flex: '1 1 0', minWidth: 0, alignItems: 'flex-start' })}>
         {links}{pill}
       </div>
     </div>

@@ -792,6 +792,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       vm.seamAbove = null
       vm.seamRise = `calc((100% - 2 * ${Z.surplus ?? '0px'}) * ${-PAPER3_RISE[Z.dev]})`
     }
+    // Over the footer, the same indigo with no slant to run on into, its blob would end in a flat cut, so it is left out (user call, 2026-12-31).
+    if (cat === 'repertoire') vm.blobOff = below === 'footer'
     // …and at 768 and 390 its blob runs on through the slant of the section below, whichever that is (user call, 2026-12-29), so that section draws the piece.
     vm.blobAbove = !!vm.seamAbove && Z.dev !== 'desktop'
       && (above && aboveArch !== undefined ? above === 'repertoire' && designOf(above, aboveArch, theme.name) === 2 : cat === 'calendar')

@@ -182,7 +182,7 @@ the block above, and **design 1, *Statement***, which setup cards 2 and 3 give (
 
 - **The picture**: the indigo band (Scheme 3, every row of `SCHEMES_OF.Paperback`, so `&page=` moves nothing), no wedge and no neighbour
   read (`&above=` moves nothing). At 1440 two columns either side of a 2 px white rule (the left 736.81, the top row at its head and the
-  statement at its foot; the right the links and the pill, centred down the block); at 768 and 390 one column, a white rule between the
+  statement at its foot; the right the links and the pill, from the column's head: they were centred down it until 2026-12-31, below); at 768 and 390 one column, a white rule between the
   statement and the links. A 2 px white rule over the small print (`© 2026 Kai Mercer`, `copyrightOf`; `A JustPay Product` at 80 %), and
   **the wave** (`PaperbackFooterWave`, `#FFD24A` at 18 %) at the foot under the small print, stretched past 1440 to the page's edges
   (the wedges' rule: `left: calc(-1 * surplus)`). It carries `data-underprint`, so `limits.mjs` does not fail the small print for standing
@@ -218,6 +218,10 @@ the block above, and **design 1, *Statement***, which setup cards 2 and 3 give (
 - **Proofs** (2026-12-16): `inline-probe --cat footer` at 1440 and 768: PASS (11 slots hit, `ringText` off; the name, the credit and the ring
   unhit, as layout 1's name and credit); `photo-probe` filled, `--blank` and `--drop`: PASS, no slot; `focus-probe --prime`: 21 controls, 0
   failing. Heights 504 / 780.9 / 699.9 in the published tab, the wave edge to edge at 1920.
+- **On layout 3's page** (setup card 3; 2026-12-31, `plans/paperback/layout-3.md`, *Settled in section 11*): the same block and the same frames (208:20461 · 208:6369 · 208:7967), so `arch` 1 and 2 render alike
+  and a change here moves both cards. The check moved the 1440 links and pill up 68.8 px, to 56 and 212 (user call): the frame's right column has centred rows but is only as tall as they are. **An
+  auto-layout's CENTER moves nothing in a box that hugs: read the children's own `y`.** It meets any section straight. With the form removed the pill goes to the calendar, with both removed to pricing, and with none
+  of the three it is a plain pill; `Enquiries` goes with the form, and the calendar has no link. Its links and pill take the browser's own focus ring (its white line 10.5 to 1 on the indigo).
 
 ## Headliner — layout 1 (2026-11-24; `plans/headliner/layout-1.md`, *Settled in section 11*)
 

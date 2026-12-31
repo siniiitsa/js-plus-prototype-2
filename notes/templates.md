@@ -1266,6 +1266,10 @@ An inset-shadow keyline over an offset of its own colour shows a hair of the gro
 
 **`PaperbackTestimonials3`** (`notes/testimonials.md`, *Paperback · layout 3*). The page's one wall, and the one section of it with no control. A keyline beside an ink offset is padding on an ink box, not an inset shadow.
 
+### Paperback · layout 3 · The footer (section 11, 2026-12-31)
+
+**`PaperbackFooter2`**, layout 2's *Statement*, on both pages (`notes/footer.md`, *Paperback · layout 2 · Statement*). Its 1440 links and pill start at the head of their column since this check, on setup card 2 as well.
+
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 
 The eighth template (`THEMES[7]`, flag `s.headliner`; frames from the *Batch 2* file, Anton display, Inter Tight body, Fraunces Headliner
