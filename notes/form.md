@@ -460,6 +460,8 @@ mailto `Pill` and sent state go over in `g`; the tree is only the picture. Secti
 - **The price line** wraps: the stars and bookings go under a long price, right-aligned. The unit needs a figure in the price, the stars need the bookings line.
 - **The boxes** go one a line at 1440 and by `s.formRows` narrow, an odd last one full width. `--ph` is `PAPER2_FORM_PH` (0.607).
 - **The sent message** lies in the boxes' own grid cell over the hidden form, so the card keeps its height.
+- **By keyboard the focus is handed on** (user call, the sweep, 2026-12-31; this layout alone): the submit hands it to *Write another*, and that to the first box, by `handOn` from the handler, on the next frame. `data-pb3-form` marks the card it looks in. A pointer's click moves nothing. Layout 2 still drops it.
+- **A slanted section under this one meets it straight** (`underForm3`, the same day): its wedge was the form's ink under a photograph.
 - **The heading**: `formHeading3(name, themeName)` gives Paperback the first name, or the whole name where the first word is *The*, *DJ* or *MC*. `fieldSeed` passes the template too.
 - **Rings**: `.hv-field` on the boxes, `.hv-focus` in ink on the submit and *Write another*.
 - **Caps**: `limits.mjs form --themes=6 --designs=2 --upright --check` exits 1 on `who.title` (40) alone: a name kept whole wraps by design.

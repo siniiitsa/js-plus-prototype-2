@@ -482,7 +482,7 @@ export const pageDesignOf = (sections, themeName) => {
   return ((h.arch % n) + n) % n
 }
 
-export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = {}, tiers = [], email = '', Z, mob, live = false, embeds = true, navSections = [], column = false, realMap = false, today, page = -1, above = '', aboveArch, below = '', clamp = true, pageW, secNo }) {
+export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = {}, tiers = [], email = '', Z, mob, live = false, embeds = true, navSections = [], column = false, realMap = false, today, page = -1, above = '', aboveArch, below = '', belowArch, clamp = true, pageW, secNo }) {
   const theme = THEMES[themeIdx]
   // A video has a frame at layouts 2 and 4 alone (plans/video.md, call 1) and
   // the calendar none at layout 3: `designOf` folds a hole onto a design that
@@ -766,11 +766,14 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
   // ground is its own seat's (`seatScheme`), so a moved section, or a neighbour on another layout, draws its real neighbour's colour,
   // and a wedge in the section's own ground, which would not show, is not drawn (null). A caller that names no neighbour (the layout
   // picker, the modal's cards, the harness without `&above=<cat>:<arch>`) gets the frame's colour (`PAPER2_WEDGE`).
+  // Under its layout-3 form neither slants: the form ends in a photograph, straight, and a wedge of the ink behind it would stand as a black band
+  // (user call, the layout-3 sweep, 2026-12-31).
+  const underForm3 = above === 'form' && aboveArch !== undefined && designOf(above, aboveArch, theme.name) === 2
   if (theme.name === 'Paperback' && d === 1 && PAPER2_WEDGE[cat]) {
     const g = above && aboveArch !== undefined
       ? (seatScheme(theme, above, designOf(above, aboveArch, theme.name), page, Z.dev) ?? theme).palette[0]
       : PAPER2_WEDGE[cat]
-    vm.seamAbove = g.toUpperCase() === bg.toUpperCase() ? null : g
+    vm.seamAbove = g.toUpperCase() === bg.toUpperCase() || underForm3 ? null : g
     // The gallery's wedge carries the foot of the repertoire's blob (section 6), which is the repertoire's: drawn under the layout-2
     // repertoire, or where no caller names the neighbour (the frame's), never under another section's wedge.
     if (cat === 'gallery') {
@@ -783,7 +786,7 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     const g = above && aboveArch !== undefined
       ? (seatScheme(theme, above, designOf(above, aboveArch, theme.name), page, Z.dev) ?? theme).palette[0]
       : PAPER3_WEDGE[cat][DEV_SEAT[Z.dev]]
-    vm.seamAbove = column || g.toUpperCase() === bg.toUpperCase() ? null : g
+    vm.seamAbove = column || g.toUpperCase() === bg.toUpperCase() || underForm3 ? null : g
     // The repertoire (section 5) does not redraw the page's wave in its slant: it rises over the foot of the section that draws it (`PAPER3_RISE`), its
     // ground cut to the slant, so the neighbour's own wave shows through. Over the media at every width, and over the bio at desktop, which can be the
     // composed row's last; the bio's narrow foot is too short to cover. Anything else is met with the plain wedge.
@@ -793,7 +796,11 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
       vm.seamRise = `calc((100% - 2 * ${Z.surplus ?? '0px'}) * ${-PAPER3_RISE[Z.dev]})`
     }
     // Over the footer, the same indigo with no slant to run on into, its blob would end in a flat cut, so it is left out (user call, 2026-12-31).
-    if (cat === 'repertoire') vm.blobOff = below === 'footer'
+    // Another section of that indigo (layout 1's map, layout 2's pricing) is the same, where the caller names its layout (`belowArch`).
+    if (cat === 'repertoire') {
+      vm.blobOff = below === 'footer' || (!!below && belowArch !== undefined
+        && (seatScheme(theme, below, designOf(below, belowArch, theme.name), page, Z.dev) ?? theme).palette[0].toUpperCase() === bg.toUpperCase())
+    }
     // …and at 768 and 390 its blob runs on through the slant of the section below, whichever that is (user call, 2026-12-29), so that section draws the piece.
     vm.blobAbove = !!vm.seamAbove && Z.dev !== 'desktop'
       && (above && aboveArch !== undefined ? above === 'repertoire' && designOf(above, aboveArch, theme.name) === 2 : cat === 'calendar')
@@ -881,6 +888,8 @@ export function sectionVm({ themeIdx, cat, arch, c = {}, artistName, identity = 
     // (section 5), so the stuck card lets go before the repertoire's slant, which stands 88 over the row's end, reaches its shadow.
     vm.columnTop = columnSplit(T.name).inset
     vm.columnFoot = 136
+    // A link lands the cell where it sticks (`arrangeRows`' `stickTop`), its heading 24 under the pinned bar at once and not 72 (user call, the sweep, 2026-12-31).
+    if (live) vm.landTop = `calc(var(--pin-top, 0px) - var(--pin-h, 0px) - ${columnLift(T.name)})`
   } else if (cat === 'calendar' && d === 2 && T.name === 'Paperback') {
     // Alone at desktop its wave runs on from this page's header where that stands above it (900 tall), else from the wave's own head.
     vm.waveTop = above === 'header' && page === 2 ? 900 : 0
@@ -7704,11 +7713,11 @@ function PublishedPage({ themeIdx, sections: all, artistName, win, frameW }) {
     themeIdx, cat: sec.cat, arch: sec.arch, c: sec.c,
     artistName, identity, tiers, email, Z, mob: key === 'mobile', live: true, embeds, navSections,
     column: inColumns.get(i), realMap: true, today, page: pageDesignOf(sections, T.name),
-    above: sections[over[i]]?.cat, aboveArch: sections[over[i]]?.arch, below: sections[i + 1]?.cat, secNo: eyebrowNo(sections, i, T.name),
+    above: sections[over[i]]?.cat, aboveArch: sections[over[i]]?.arch, below: sections[i + 1]?.cat, belowArch: sections[i + 1]?.arch, secNo: eyebrowNo(sections, i, T.name),
     // a phone narrower than the 390 frame (plans/header-fit.md)
     pageW: key !== 'desktop' && w < canvasW ? w : undefined,
   }))
-  const look = rowLook(T, Z)
+  const look = rowLook(T, Z, rowRisen(rows, vms))
   const page = arrangeRows(rows, { ...look, stickTop: look.lift ? `calc(var(--pin-top, 0px) - ${look.lift})` : 'var(--pin-top, 0px)' }, sections.map((sec, i) => (
     <EncoreSection key={sec.id} s={vms[i]} />
   )))
@@ -7955,8 +7964,11 @@ function contentWidth(dev, column, themeName) {
 // The composed row's box, by template: its side, its two columns, the space between them and its ground. A split with a side of its own
 // (Paperback's) states the side and the gap as shares of the page, less the published tab's surplus, so they keep the frame's
 // proportions on a canvas narrower than 1180 as the stages beside it do, and stands on the ground its three sections share.
-function rowLook(T, Z) {
-  const { left, right, gap, side, fw, lead, lift } = columnSplit(T.name)
+const columnLift = (themeName) => `${Math.round(columnSplit(themeName).lift * 0.82)}px`
+// `risen`: the section under the row rises over its foot (Paperback's layout-3 repertoire, `vm.seamRise`), which hides the wave's last 49.
+const rowRisen = (rows, vms) => rows.some((r, i) => r.left && !!vms[rows[i + 1]?.i]?.seamRise)
+function rowLook(T, Z, risen) {
+  const { left, right, gap, side, fw, lead } = columnSplit(T.name)
   const cols = `minmax(0, ${left}fr) minmax(0, ${right}fr)`
   if (!side) return { gutter: Z.padX, bg: pageGroundOf(T), cols, gap: `${Math.round(gap * 0.82)}px` }
   const pct = (v, of) => `${Math.round(v / of * 1e5) / 1e3}%`
@@ -7966,8 +7978,8 @@ function rowLook(T, Z) {
     bg: (seatScheme(T, 'calendar', 2, 2, Z.dev) ?? T).palette[0], cols, gap: pct(gap, fw - 2 * side),
     // The right cell's air over it, a margin so that it scrolls away before the cell sticks (a share of the cell's width, as margins are), and
     // the page's wave behind the row (section 4), which stands under the header, 900 down the page.
-    lead: pct(lead, right), lift: `${Math.round(lift * 0.82)}px`,
-    wave: <PaperbackPageWave s={{ surplus: Z.surplus, onScheme: { 3: { bg: T.schemes[3].palette[0] } } }} top={900} tail />,
+    lead: pct(lead, right), lift: columnLift(T.name),
+    wave: <PaperbackPageWave s={{ surplus: Z.surplus, onScheme: { 3: { bg: T.schemes[3].palette[0] } } }} top={900} tail={risen ? 49 : 0} />,
   }
 }
 
@@ -9886,7 +9898,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
     const down = canMove(arr, sec.id, 1)
     const isHeader = sec.cat === 'header'
     return {
-      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[over[i]]?.cat, aboveArch: arr[over[i]]?.arch, below: arr[i + 1]?.cat, secNo: eyebrowNo(arr, i, T.name) }),
+      ...sectionVm({ pageW: device === 'desktop' && !isMobile ? deskW ?? undefined : undefined, themeIdx: st.theme, cat: sec.cat, arch: sec.arch, c: sec.c, artistName, identity, tiers, email, Z, mob: Z === SIZES.mobile || isMobile || device === 'mobile', navSections, column: inColumns.get(i), realMap: true, page: pageDesignOf(arr, T.name), above: arr[over[i]]?.cat, aboveArch: arr[over[i]]?.arch, below: arr[i + 1]?.cat, belowArch: arr[i + 1]?.arch, secNo: eyebrowNo(arr, i, T.name) }),
       layoutLabel: isHeader
         ? headerLayoutLabel(T.name, sec.arch)
         : layoutLabel(sec.cat, T.name, layoutChoices(sec.cat, T.name).includes(sec.arch) ? sec.arch : pageLayout(sec.cat, sec.arch, T.name)),
@@ -10359,7 +10371,7 @@ export default function EncoreBuilder({ artistName: profileName = 'Kai Mercer', 
               // layout-2 card) sticks to this scroller, as it does published (JP-072).
               borderRadius: '10px', overflow: 'clip', transition: 'max-width .35s ease',
             }}>
-              {arrangeRows(rows, rowLook(T, Z), sections.map((sec, i) => {
+              {arrangeRows(rows, rowLook(T, Z, rowRisen(rows, vms)), sections.map((sec, i) => {
                 const vm = vms[i]
                 return (
                   <div

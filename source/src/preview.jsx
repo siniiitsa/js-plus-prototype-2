@@ -260,7 +260,8 @@ const s = sectionVm({
   // (`vm.seamAbove`) paint that section's ground, and without it the frame's colour.
   ...(q.get('above') ? { above: q.get('above').split(':')[0] } : null),
   ...(q.get('above')?.includes(':') ? { aboveArch: Number(q.get('above').split(':')[1]) } : null),
-  ...(q.get('below') ? { below: q.get('below') } : null),
+  ...(q.get('below') ? { below: q.get('below').split(':')[0] } : null),
+  ...(q.get('below')?.includes(':') ? { belowArch: Number(q.get('below').split(':')[1]) } : null),
   // &no=5 is the section's number among the page's eyebrows (`eyebrowNo`), as the canvas and PublishedPage count it; absent, the
   // frame's own number for the category.
   ...(q.get('no') ? { secNo: Number(q.get('no')) } : null),

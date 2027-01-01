@@ -6277,8 +6277,13 @@ export const FIELDS = {
         // column and at 768); its release 40 there, 38 beside a stored time.
         Paperback: [17, 20, 20, 17], '*': [17, 17, 17, 17] },
         sub: { Midcentury: [40, 33, 33, 33], Paperback: [33, 38, 38, 33], Headliner: [33, 37, 33, 33], Backline: [33, 33, 33, 33], '*': 33 } },
-      hint: 'Each row is one card in the stack, with its own artwork and audio: upload a recording or paste a link. '
-          + "The player shows the track it is on, so track one's artwork is the sleeve." },
+      // Paperback's layout 3 draws no picture (its frames have none), so its hint says so (user call, the layout-3 sweep, 2026-12-31).
+      hint: {
+        '*': 'Each row is one card in the stack, with its own artwork and audio: upload a recording or paste a link. '
+          + "The player shows the track it is on, so track one's artwork is the sleeve.",
+        Paperback: 'Each row is one track, with its own artwork and audio: upload a recording or paste a link. '
+          + 'The player shows the track it is on. The Track list layout shows no artwork.',
+      } },
     // (The kicker "Top tracks", the "● Popular" list label and the "5 Featured /
     // 5 Max" counter's two words were removed 2026-11-12, user call: notes/media.md.)
     // Paperback's layout 1 (QA round 1, session 4): the words round the disc's ring (JP-217), uncased, not drawn when emptied; its script over the

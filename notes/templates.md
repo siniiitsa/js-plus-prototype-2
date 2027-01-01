@@ -1232,7 +1232,7 @@ and its root paints no ground, so the row's own shows. `paperOpsz` reads a share
 
 ### Paperback · layout 3 · The media (section 3, 2026-12-28)
 
-**`PaperbackMedia3`** (`notes/media.md`, *Paperback · layout 3*). It takes the column's three rules as the bio does. `PaperbackPageWave` has a **`tail`**: the wave ends 3089 / 3686 / 2744 px down the page, and a section that runs past that draws the field mirrored about a line 30 px above its feet (15 at 1440 since section 5), each copy cut a pixel past the line so no hairline shows. `PaperbackArt` takes `ink`, which recolours a piece's ink lines.
+**`PaperbackMedia3`** (`notes/media.md`, *Paperback · layout 3*). It takes the column's three rules as the bio does. `PaperbackPageWave` has a **`tail`**: the wave ends 3089 / 3686 / 2744 px down the page, and a section that runs past that **stretches it to its own height** (user call, the sweep, 2026-12-31; until then the field turned back in points partway up). `tail` is a number, the frame px of the foot the next section covers: 0 for the media, 49 for the row under a risen repertoire. A mirrored copy still closes the last 30 px at 768 and 390 (15 at 1440), each copy cut a pixel past the line so no hairline shows. `PaperbackArt` takes `ink`, which recolours a piece's ink lines.
 
 ### Paperback · layout 3 · The calendar and the composed row (section 4, 2026-12-29)
 
@@ -1242,7 +1242,7 @@ Never put `overflow` on the row, or the sticky cell loses the page's scroller; t
 ### Paperback · layout 3 · The repertoire and the row's foot (section 5, 2026-12-29)
 
 **`PaperbackRepertoire3`** (`notes/repertoire.md`, *Paperback · layout 3*). It rises 88 frame px over the composed row (28 and 17 over the narrow media) by `vm.seamRise`, and its slanted head is a clip on its own indigo, so the wave behind shows through.
-The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror line stands 15 above the feet at 1440 (`PAPER3_WAVE_FOOT`), under the slant. **`PaperbackBlobFoot`** on `vm.blobAbove` is the repertoire's blob running on into the next section's slant at 768 and 390: the calendar, the gallery, the map and the form draw it.
+The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror line stands 15 above the feet at 1440 (`PAPER3_WAVE_FOOT`), under the slant; `rowLook` takes `risen` (`rowRisen`, `EncoreBuilder.jsx`), and with no risen repertoire under the row the wave runs to the row's own foot. **`PaperbackBlobFoot`** on `vm.blobAbove` is the repertoire's blob running on into the next section's slant at 768 and 390: the calendar, the gallery, the map and the form draw it. Its `deep` is that slant's deep end (the map's is the left one).
 
 ### Paperback · layout 3 · The gallery (section 6, 2026-12-29)
 
@@ -1269,6 +1269,16 @@ An inset-shadow keyline over an offset of its own colour shows a hair of the gro
 ### Paperback · layout 3 · The footer (section 11, 2026-12-31)
 
 **`PaperbackFooter2`**, layout 2's *Statement*, on both pages (`notes/footer.md`, *Paperback · layout 2 · Statement*). Its 1440 links and pill start at the head of their column since this check, on setup card 2 as well.
+
+### Paperback · layout 3 · The sweep (section 13, 2026-12-31)
+
+The page as a whole was walked published, its sections mixed into the other layouts' pages, and nine things changed (the plan's *The sweep — the record*). What a later session needs:
+
+- **The wave fits the page it is on**: it stretches down to a longer column and, past a window of about 2025, across to it (`PaperbackPageWave`'s `tail` and `across`). Up to that width the sample page's header, bio and row draw the frame's own field.
+- **A slanted section under the layout-3 form meets it straight** (`underForm3` in `sectionVm`): the form ends on a photograph, which no wedge colour matches. The rule reads `above` / `aboveArch`, and covers layout 2's wedges and layout 3's alike.
+- **`belowArch`** is the layout of the section below, beside `below`: only `vm.blobOff` reads it, to leave the repertoire's blob out over a section of the same indigo.
+- **`vm.landTop`** is the composed calendar's `scroll-margin-top` on the published page, so a link to it lands where the cell comes to rest.
+- **Small limits left in mixed pages**: the wave stops at a plain wedge under any section but the layout-3 repertoire, and a layout-2 band's own disc or blob ends flat over a section of another layout's slant.
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 

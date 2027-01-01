@@ -338,7 +338,8 @@ imperatively, `cur` starts at -1, the card names the cued track).
 - **Discs**: the ink keyline is padding round the coloured disc. As an inset shadow over a drop shadow, a line of the pink showed between the two.
 - **Keyboard**: the play disc and the rows are `pressable`s when live, ringed in the yellow. A row and the disc both name the action (`Play Late Lights`, `Pause Late Lights`).
 - **`popular` turns about a fixed point** (`transformOrigin: 1.9em`, the seed's middle), or a longer label sinks its dot into the heading.
-- **The wave** starts at the sample page's published top (2051.1 / 2243.3 / 1653.2) and is drawn with its `tail`. In the composed row the section paints nothing.
+- **The wave** starts at the sample page's published top (2051.1 / 2243.3 / 1653.2) and is drawn with its `tail`, so alone at 1440, or with a longer list at 768 and 390, it stretches to the section's foot (the sweep, 2026-12-31). In the composed row the section paints nothing.
+- **The Tracks hint** has a Paperback wording (user call, the sweep): it no longer speaks of a sleeve and says that the Track list layout shows no artwork. It shows at Paperback's other layouts too.
 - **A track with no sound file stops the player's `playing` by hand** (every template; user call, 2026-12-31): `goTo`'s no-address branch calls `a.load()` straight after `a.pause()`, which drops the pause event, so it calls `setPlaying(false)` itself. Before that a pause icon stayed on the silent track.
 
 ## Headliner · layout 1 (plans/headliner/layout-1.md, section 3, 2026-11-23)

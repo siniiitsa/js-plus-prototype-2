@@ -3375,25 +3375,33 @@ const PAPER3_HEADER = {
 // under those heads, 14 down, and the hero draws the mirrored copy too while the menu is open (`fold`): the shapes run through the seam unbroken.
 const PAPER3_WAVE_FOLD = { desktop: 14, tablet: 14, mobile: 0 }
 const PAPER3_WAVE_FOOT = { desktop: 15, tablet: 30, mobile: 30 }
-// `tail` is the media's (section 3): the wave ends 3089 / 3686 / 2744 down the page, on flat feet the frames hide under the next section, and a page taller
-// than theirs shows them; so both the field and its mirror are cut above those feet (`PAPER3_WAVE_FOOT`: 30, and 15 at 1440, where the
-// repertoire's slant then hides the line on the sample page) and meet there,
-// each a pixel past the line, or a hairline shows between them.
-export function PaperbackPageWave({ s, top = 0, up = false, fold = false, tail = false }) {
+// `tail` is the row's (section 4) and the media's (section 3): the wave ends 3089 / 3686 / 2744 down the page, on flat feet the frames hide under the next
+// section, so the field is cut above them (`PAPER3_WAVE_FOOT`: 30, and 15 at 1440, where the repertoire's slant hides the line on the sample page). A box taller
+// than the frame's stretches the wave down to its foot, from `top`, so the join above does not move (user call, the sweep, 2026-12-31); `tail` is how much
+// of that foot the next section covers, in frame px, and only there does the field meet its mirror, each a pixel past the line, or a hairline shows between them.
+// A window wider than the wave (about 2025) stretches it sideways, about the page's centre, its rounded ends (`PAPER3_WAVE_END`) kept out of sight (the same).
+const PAPER3_WAVE_END = 16
+export function PaperbackPageWave({ s, top = 0, up = false, fold = false, tail }) {
   const dev = paper2Dev(s)
   const [x, y, w, h] = PAPER3_WAVES[dev]
-  const u = (v) => `${((v / PAPER3_HEADER[dev].fw) * 100).toFixed(4)}cqw`
-  const cut = tail ? { clipPath: `inset(0 0 ${(((PAPER3_WAVE_FOOT[dev] - 1) / h) * 100).toFixed(4)}% 0)` } : null
+  const pc = (v) => `${((v / PAPER3_HEADER[dev].fw) * 100).toFixed(4)}cqw`
+  const tailed = tail != null
+  // A length down the wave from `top`: the frame's, or its share of a taller box (the column's own height, `cqh`) less what the next section covers.
+  const run = y + h - PAPER3_WAVE_FOOT[dev] - top
+  const u = (v) => (tailed ? `${v < 0 ? 'min' : 'max'}(${pc(v)}, (100cqh - ${pc(tail)}) * ${(v / run).toFixed(6)})` : pc(v))
+  const full = `(100cqw + 2 * ${s.surplus ?? '0px'}) * ${(w / (w - 2 * PAPER3_WAVE_END)).toFixed(5)}`
+  const across = { left: `min(${pc(x)}, ${pc(x + w / 2)} - ${full} / 2)`, width: `max(${pc(w)}, ${full})` }
+  const cut = tailed ? { clipPath: `inset(0 0 ${(((PAPER3_WAVE_FOOT[dev] - 1) / h) * 100).toFixed(4)}% 0)` } : null
   return (
     <div aria-hidden style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: s.surplus, right: s.surplus, containerType: 'inline-size' }}>
+      <div style={{ position: 'absolute', top: 0, bottom: 0, left: s.surplus, right: s.surplus, containerType: tailed ? 'size' : 'inline-size' }}>
         {/* one opacity over both copies, or their overlap would draw twice as dark */}
         <div style={{ position: 'absolute', inset: 0, opacity: 0.41 }}>
-          {!up && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{ position: 'absolute', left: u(x), width: u(w), height: u(h), top: u(y - top), ...cut }} />}
+          {!up && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{ position: 'absolute', ...across, height: u(h), top: u(y - top), ...cut }} />}
           {(up || fold) && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{
-            position: 'absolute', left: u(x), width: u(w), height: u(h), transform: 'scaleY(-1)', ...(up ? { bottom: u(y - 2 * PAPER3_WAVE_FOLD[dev]) } : { top: u(2 * PAPER3_WAVE_FOLD[dev] - y - h) }),
+            position: 'absolute', ...across, height: u(h), transform: 'scaleY(-1)', ...(up ? { bottom: u(y - 2 * PAPER3_WAVE_FOLD[dev]) } : { top: u(2 * PAPER3_WAVE_FOLD[dev] - y - h) }),
           }} />}
-          {tail && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{ position: 'absolute', left: u(x), width: u(w), height: u(h), top: u(y + h - 2 * PAPER3_WAVE_FOOT[dev] - top), transform: 'scaleY(-1)', ...cut }} />}
+          {tailed && <PaperbackTurnedWave fill={s.onScheme[3].bg} style={{ position: 'absolute', ...across, height: u(h), top: u(y + h - 2 * PAPER3_WAVE_FOOT[dev] - top), transform: 'scaleY(-1)', ...cut }} />}
         </div>
       </div>
     </div>
@@ -12225,8 +12233,8 @@ function PaperbackMedia3({ s, m }) {
   const foot = s.inColumn ? s.columnFoot + (count ? 27.28 : 14) : count ? P.foot : P.bare
   return (
     <>
-      {/* the sample list ends just above the wave's foot at 768 and 390; a longer list, a wrapped head and the section alone at 1440 run past it */}
-      {!s.inColumn && <PaperbackPageWave s={s} top={P.top} tail />}
+      {/* the sample list ends just above the wave's foot at 768 and 390; a longer list, a wrapped head and the section alone at 1440 stretch it */}
+      {!s.inColumn && <PaperbackPageWave s={s} top={P.top} tail={0} />}
       <div style={{ position: 'relative', containerType: 'inline-size', color: yellow, overflow: s.inColumn ? undefined : 'hidden' }}>
         <div style={{ padding: `${u(top)} 0 ${u(foot)}` }}>
           {head}
@@ -25501,7 +25509,7 @@ function LatticeRepertoire2({ s, g }) {
 // Its head slants the other way from the page's other seams, deep on the left, and shows the page's wave: over the media (and the composed row) the root rises
 // (`vm.seamRise`) and the ground is cut to the slant; under anything else it is the wedge. `slant` is the cut's height and `rise` what the rise costs the top
 // inset. The blob (768 and 390) is cut at the foot, and the section below draws the rest in its wedge (`PaperbackBlobFoot`);
-// it is not drawn over the footer (`vm.blobOff`), whose ground is the same indigo and would show the cut.
+// it is not drawn over the footer or another section of the same indigo (`vm.blobOff`), which opens on no slant and would show the cut.
 // `seats` are [min height, drop, list padding, gap between rows].
 const PAPER3_REPERTOIRE = {
   desktop: {
@@ -25525,13 +25533,14 @@ const PAPER3_REPERTOIRE = {
 }
 const PAPER3_TILT = [-1.5, 1, -1]
 // The rest of the repertoire's blob, in the wedge over the section below (`vm.blobAbove`), under that wedge's own left edge and slant.
-function PaperbackBlobFoot({ s, u }) {
+// `deep` is that wedge's deep end, as `PaperbackWedge`'s: the map's is the left one.
+function PaperbackBlobFoot({ s, u, deep = 'right' }) {
   const dev = paper2Dev(s)
   const [x, below, size] = PAPER3_REPERTOIRE[dev].blob
   return (
     <div aria-hidden style={{
       position: 'absolute', left: `calc(-1 * ${s.surplus})`, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), overflow: 'hidden',
-      clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 2.727%)', pointerEvents: 'none',
+      clipPath: deep === 'right' ? 'polygon(0 0, 100% 0, 100% 100%, 0 2.727%)' : 'polygon(0 0, 100% 0, 100% 2.727%, 0 100%)', pointerEvents: 'none',
     }}>
       <PaperbackArt name="blobMagenta" style={{ position: 'absolute', left: `calc(${s.surplus} + ${u(x)})`, top: u(1 + below - size), width: u(size), height: u(size), opacity: 0.5 }} />
     </div>
@@ -41416,7 +41425,7 @@ function PaperbackMap3({ s, g }) {
           position: 'absolute', left: `calc(-1 * ${s.surplus})`, top: u(-1), width: `calc(100% + 2 * ${s.surplus})`, height: u(PAPER2_WEDGE_H[dev]), pointerEvents: 'none',
         }} />
       )}
-      {!!s.blobAbove && <PaperbackBlobFoot s={s} u={u} />}
+      {!!s.blobAbove && <PaperbackBlobFoot s={s} u={u} deep="left" />}
       <div style={{
         position: 'relative', padding: `${u(P.top)} ${u(P.padX)} ${u(P.foot)}`, ...(P.left ? row(u(P.colGap), { alignItems: 'stretch' }) : col(u(P.colGap), { alignItems: 'stretch' })),
       }}>
@@ -50698,8 +50707,16 @@ function PaperbackForm3({ s, g }) {
   })
   // The sent message stands in the boxes' own cell, over them, so the card keeps its height
   const cell = { ...col(u(C.gap), { alignItems: 'stretch' }), gridArea: '1 / 1', minWidth: 0 }
+  // By keyboard the pressed control goes (hidden, then unmounted), so the focus is handed to Write another, and from it to the first box, or the next Tab
+  // can start from the bar and take the page with it (user call, the sweep, 2026-12-31; Midcentury's rule). A pointer's click leaves the mail app in front.
+  const handOn = (e, sel) => {
+    const cardEl = e.currentTarget.closest('[data-pb3-form]')
+    requestAnimationFrame(() => cardEl?.querySelector(sel)?.focus())
+  }
+  const submit = onSubmit ? (e) => { const ok = !!pillLink?.href; onSubmit(e); if (ok && e.detail === 0) handOn(e, '[role="button"]') } : undefined
+  const again = pressable(s.formAgain, () => setSent(false))
   const card = (
-    <div style={{
+    <div data-pb3-form="" style={{
       flex: 'none', boxSizing: 'border-box', width: desk ? u(C.w) : '100%', alignSelf: desk ? 'center' : undefined, padding: u(PAPER3_KEY), borderRadius: u(C.r), background: ink, color: ink,
       boxShadow: paperOffset(u(C.drop), u(C.drop), pink), transform: 'rotate(1.5deg)', ...(s.live && { '--hvRing': ink }),
     }}>
@@ -50708,7 +50725,7 @@ function PaperbackForm3({ s, g }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
           <div aria-hidden={sent || undefined} style={{ ...cell, visibility: sent ? 'hidden' : undefined }}>
             {lines}
-            <Pill {...pillLink} onClick={onSubmit} className={s.live ? 'hv-focus' : undefined} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
+            <Pill {...pillLink} onClick={submit} className={s.live ? 'hv-focus' : undefined} style={pill({ cursor: onSubmit ? 'pointer' : undefined })}>
               <span style={{ minWidth: 0 }}>{s.formCta}</span>
               <PaperbackArrow2 color={white} />
             </Pill>
@@ -50719,7 +50736,7 @@ function PaperbackForm3({ s, g }) {
               <p style={{ margin: 0, ...body(F.ph, 1.4) }}>{s.formSentBody}</p>
               {/* plain text: the fallback for a browser that opened nothing */}
               <span style={label([F.ph, 1.4])}>{s.formEmail}</span>
-              <span {...pressable(s.formAgain, () => setSent(false))} style={pill({ cursor: 'pointer', marginTop: 'auto' })}>
+              <span {...again} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { again.onKeyDown(e); handOn(e, 'input') } }} style={pill({ cursor: 'pointer', marginTop: 'auto' })}>
                 <span style={{ minWidth: 0 }}>{s.formAgain}</span>
                 <PaperbackArrow2 color={white} />
               </span>
@@ -58361,6 +58378,7 @@ export default function EncoreSection({ s }) {
       color: darkMap ? s.mapFg : limeLight ? s.bg : s.tx,
       fontFamily: s.body, padding: bleed ? 0 : s.pad,
       marginTop: s.seamRise, // Paperback's layout-3 repertoire, over the foot of the section above
+      scrollMarginTop: s.landTop, // …and its calendar in the composed row, where a link lands it
       position: 'relative', overflowX: popClip || popFootClip ? 'clip' : undefined, overflowY: popFootClip ? 'clip' : undefined,
       // Lattice's layout-1 bio hangs its dot field off the root's foot as the root's own
       // background, under everything and in no node of its own (LatticeBio).
