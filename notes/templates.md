@@ -603,8 +603,8 @@ near-white upload roughly halves the step on Retro, Editorial, Lattice and Grung
 (no ghost `<img>` at 1440 and the header's `outerHTML` byte-identical to before there; 3 ghost `<img>` at 1920 and up; the band's height as before); a seed, a near-white landscape and a portrait upload at 2560; `photo-probe` `--check`, `--blank`, `--drop`
 and `inline-probe --cat header --check`. **The real published tab agrees with Preview** (12 pages, 24 renders at 1440 and 2560: ghosts, hero and photograph boxes within the scrollbar, visible share to the third decimal), and **a tablet-width window in
 the real tab (800 to 1179, which does carry a surplus) never strips or ghosts** (81 renders): `!s.narrow` holds. Two traps. **`photo-probe --check` alone ends FAIL at layouts 3 and 4** (`the dialog frames null but the panel shows <the seed>`): `clickAt` reads
-the crop dialog 160 ms after the click and its `<img>` has not mounted on this machine; **the unmodified HEAD fails the same way**, and a scratchpad copy with 700 ms ends PASS on all nine (`photo-probe.mjs` itself was not edited: lengthen that wait the next time
-it is touched). **`INLINE_OFF`**: `data.js` gained eight rows over the work, the only code outside `EncoreSection.jsx`: `Headliner.3.` and `Backline.3.header.kicker` / `.location` (layout 4) and `Headliner.2.` / `Backline.2.` the same (layout 3), Lattice's reasons, each
+the crop dialog 160 ms after the click and its `<img>` has not mounted on this machine; **the unmodified HEAD fails the same way**, and a scratchpad copy with 700 ms ends PASS on all nine (`photo-probe.mjs` has waited for the picture,
+up to 1.5 s, since 2026-12-31). **`INLINE_OFF`**: `data.js` gained eight rows over the work, the only code outside `EncoreSection.jsx`: `Headliner.3.` and `Backline.3.header.kicker` / `.location` (layout 4) and `Headliner.2.` / `Backline.2.` the same (layout 3), Lattice's reasons, each
 the one failure of that layout's inline probe. The `*.1.` rows (layout 2) are **not written**: layout 2 is out of scope and nothing has measured it.
 
 ## The header's portrait sizes (user calls, 2026-12-10; `plans/retro/layout-2.md`, `plans/<template>/layout-1.md` … `layout-4.md`)
@@ -892,7 +892,7 @@ variants, so a section's twin was settled by composition and geometry), **but th
 section's scheme was read off `explicitVariableModes` through the SAAS library's *2 · Scheme* collection with *1 ·
 Primitives* at its Paperback mode (`187:3`; the default mode is Lattice's). **Layouts 1 and 2 are designed**, layout 2 by its own
 pass (2026-12-14 to 12-16, *Paperback · layout 2*, below). Layouts 3–4 render Lime's / Pop's trees in Paperback's tokens and header
-cards 3–4 render `HeaderV2` / `V3`; the file has since been found to hold their frames, which no pass has fitted. Every cap is
+cards 3–4 render `HeaderV2` / `V3`; the file has since been found to hold their frames. **Layout 3's pass is open** (`plans/paperback/layout-3.md`; session 0, 2026-12-28, wired its seats, its composed desktop row and its *Statement* footer; no section is drawn), and layout 4's has not begun. Every cap is
 nonetheless Paperback's own (session 12, below; layout 2's re-measured on its own trees).
 
 **Not a widened Lime tree, again.** Eleven own-tree blocks, each standing on `s.paperback` (the flag is `T.name === 'Paperback'`
@@ -1158,7 +1158,7 @@ file, so its record is below.
     alone.
   - Rows the canvas draws only some of are head ledgers (`drawnRows` → `INLINE_HEAD` / `PHOTO_HEAD`).
 - **Photography**: no new file. The frames' 19 pictures are layout 1's eleven, re-seated by `SEEDS.Paperback.layouts[1]` (`notes/photography.md`).
-- **The footer** is its second design, *Statement* (`FOOTER_DESIGNS`, setup card 2 alone; `notes/footer.md`).
+- **The footer** is its second design, *Statement* (`FOOTER_DESIGNS`, setup cards 2 and 3; `notes/footer.md`).
 - **The keyboard reaches**, live:
   - the bar and menu (the shared header rule);
   - the repertoire's chips, search and pager (every template's);
@@ -1210,6 +1210,75 @@ file, so its record is below.
 - **Open calls** (the plan's section 1 list): the open menu's look; Book now at 390; `Top Tracks` kept where the frame says `Tracks`
   (`themedNavLabel` takes no design); the place line's copy; the availability pill's padding; the seal's words; the photo field's shared
   label, *Background photo*.
+
+### Paperback · layout 3 · The header (section 1, 2026-12-28; `plans/paperback/layout-3.md`)
+
+**`PaperbackHero3`** is picked in `HeaderRoot`'s `Hero` choice on `s.v2 && s.paperback`, its numbers in `PAPER3_HEADER` (208:20549 · 208:5357 · 208:8053). The root bleeds; the ground is lilac (Scheme 6) with the page's wave at all three widths.
+
+- **The page's wave** is `PaperbackPageWave({ s, top, up, fold })` over `PaperbackTurnedWave` (`paperbackArt.jsx`): layout 1's curve turned a quarter, in a box of its own at each width (`PAPER3_WAVES`; the three are not one shape scaled). `top` is the section's distance down the page in frame px, so the header, bio, media and calendar can draw one field in parts.
+  Both copies sit under **one** 0.41 opacity, or an overlap would draw twice as dark. `up` (the menu's panel) and `fold` (the hero while the menu is open) mirror it about a line 14 px down at 1440 and 768, because its shapes start 2 px down with rounded heads and a plain mirror leaves a lilac line at the seam.
+- **`PAPER3_KEY` is 3.02, not 3**: `u(3)` computes to 2.9998 px and Blink floors a border width, so a 3 px keyline drew at 2. On the 1180 canvas it is 2 px either way (2.46).
+- **The card** is anchored at the foot and grows upward: a second line of the name at full size, then smaller, to half (`TITLE_SITES.Paperback[2]`), and a second row of tags. The root's height is a minimum and does not move. The tags' four colours are the frame's, taken in turn.
+- **The photograph** is `shot-1` at `50% 20.9%` (`HEADER_FOCUS`, `photos.js`), the 1440 frame's crop; at 768 and 390 only its sides are cut. An uploaded photo's own position wins. Past 1440 the card keeps its 1396 px and the wave fills the sides (user call), so there is no `WideBackdrop`.
+- **The seal** (`PaperbackSeal3`) sets its words once round the frame's 59.2 circle in Figtree ExtraBold, twice while they are 11 characters or fewer; `tail` keeps the space the frame's string ends in. Figtree's 800 is in both `<link>`s for it.
+- **Seeds**: `HERO3_PAPERBACK` in `COPY3`, read through `copy3` by `sectionVm` and `fieldSeed`. The tags' seed is the frame's genres at this design alone, and the bio reads it.
+- **The bar, the open menu and the pinned bar**: `notes/nav.md`, *Paperback · layout 3*.
+- **`photo-probe --check` failed here on timing until 2026-12-31**: it read the crop dialog 160 ms after the click, and the picture arrives at 230 to 341. The script now waits for it, up to 1.5 s (user call, the plan's section 12).
+
+### Paperback · layout 3 · The bio and the column (section 2, 2026-12-28)
+
+**`PaperbackBio3`** (`notes/bio.md`, *Paperback layout 3*). What the media and the calendar take from it: a `PAPER3_STAGES` section in the composed row has `vm.inColumn`, its stage is the column (886.7 frame px at the left), its insets are `vm.columnTop` (96 first, 36 after another) and `vm.columnFoot` (96 last, else 0),
+and its root paints no ground, so the row's own shows. `paperOpsz` reads a share of the 1440 page: inside a column hand it `px / 14.4` cqw. The row draws the wave behind it (section 4, below).
+
+### Paperback · layout 3 · The media (section 3, 2026-12-28)
+
+**`PaperbackMedia3`** (`notes/media.md`, *Paperback · layout 3*). It takes the column's three rules as the bio does. `PaperbackPageWave` has a **`tail`**: the wave ends 3089 / 3686 / 2744 px down the page, and a section that runs past that **stretches it to its own height** (user call, the sweep, 2026-12-31; until then the field turned back in points partway up). `tail` is a number, the frame px of the foot the next section covers: 0 for the media, 49 for the row under a risen repertoire. A mirrored copy still closes the last 30 px at 768 and 390 (15 at 1440), each copy cut a pixel past the line so no hairline shows. `PaperbackArt` takes `ink`, which recolours a piece's ink lines.
+
+### Paperback · layout 3 · The calendar and the composed row (section 4, 2026-12-29)
+
+**`PaperbackCalendar3`** (`notes/calendar.md`, *Paperback · layout 3*). **The row's wave** is `PaperbackPageWave` (exported for it) at `top={900}` with `tail`, handed by `rowLook` to `arrangeRows` as `wave`: the row's first child, absolute, clipping itself.
+Never put `overflow` on the row, or the sticky cell loses the page's scroller; the left cell is `position: relative` only so that the wave does not paint over it. `COLUMN_SPLITS.Paperback`'s `lead`, `inset` and `lift` place the right cell. The other templates' split has none of these, and their row is unchanged.
+
+### Paperback · layout 3 · The repertoire and the row's foot (section 5, 2026-12-29)
+
+**`PaperbackRepertoire3`** (`notes/repertoire.md`, *Paperback · layout 3*). It rises 88 frame px over the composed row (28 and 17 over the narrow media) by `vm.seamRise`, and its slanted head is a clip on its own indigo, so the wave behind shows through.
+The composed calendar's `vm.columnFoot` is 136 for it, and the wave's mirror line stands 15 above the feet at 1440 (`PAPER3_WAVE_FOOT`), under the slant; `rowLook` takes `risen` (`rowRisen`, `EncoreBuilder.jsx`), and with no risen repertoire under the row the wave runs to the row's own foot. **`PaperbackBlobFoot`** on `vm.blobAbove` is the repertoire's blob running on into the next section's slant at 768 and 390: the calendar, the gallery, the map and the form draw it. Its `deep` is that slant's deep end (the map's is the left one).
+
+### Paperback · layout 3 · The gallery (section 6, 2026-12-29)
+
+**`PaperbackGallery3`** (`notes/gallery.md`, *Paperback · layout 3*). **`PaperbackViewer`** is the full-screen viewer both of Paperback's own galleries open. **`PaperbackSeal3`** takes `words`, `weight` and `tail`, so a later section's note seal is the same piece at its own size and turn.
+A keyline that is not a whole number of pixels is padding on the ink, never a border, which floors.
+
+### Paperback · layout 3 · The pricing (section 7, 2026-12-29)
+
+**`PaperbackPricing3`** (`notes/pricing.md`, *Paperback · layout 3*). **`PaperbackSeal3Bio`** is the vinyl seal the bio and pricing share: `words`, `size` and `stroke` are the caller's, the bio's the defaults. **`PaperbackPriceMark`** is the four row doodles, in their disc or bare.
+An inset-shadow keyline over an offset of its own colour shows a hair of the ground between them: use padding on the ink there too.
+
+### Paperback · layout 3 · The map (section 8, 2026-12-29)
+
+**`PaperbackMap3`** (`notes/map.md`, *Paperback · layout 3*). A drawn cyan map, no live tiles, with a seat for each of twelve gigs. The third use of **`PaperbackSeal3Bio`**, at 1440 alone; whatever stands beside an absolute seal needs its own floor for when the copy over it is emptied.
+
+### Paperback · layout 3 · The form (section 9, 2026-12-29)
+
+**`PaperbackForm3`** (`notes/form.md`, *Paperback · layout 3*). The one Paperback section that stands on a photograph. The fourth use of **`PaperbackSeal3Bio`**, here under the gradient. Decoration over a `[data-photo]` node must take the pointer, or a click on it opens the photo editor.
+
+### Paperback · layout 3 · The testimonials (section 10, 2026-12-30)
+
+**`PaperbackTestimonials3`** (`notes/testimonials.md`, *Paperback · layout 3*). The page's one wall, and the one section of it with no control. A keyline beside an ink offset is padding on an ink box, not an inset shadow.
+
+### Paperback · layout 3 · The footer (section 11, 2026-12-31)
+
+**`PaperbackFooter2`**, layout 2's *Statement*, on both pages (`notes/footer.md`, *Paperback · layout 2 · Statement*). Its 1440 links and pill start at the head of their column since this check, on setup card 2 as well.
+
+### Paperback · layout 3 · The sweep (section 13, 2026-12-31)
+
+The page as a whole was walked published, its sections mixed into the other layouts' pages, and nine things changed (the plan's *The sweep — the record*). What a later session needs:
+
+- **The wave fits the page it is on**: it stretches down to a longer column and, past a window of about 2025, across to it (`PaperbackPageWave`'s `tail` and `across`). Up to that width the sample page's header, bio and row draw the frame's own field.
+- **A slanted section under the layout-3 form meets it straight** (`underForm3` in `sectionVm`): the form ends on a photograph, which no wedge colour matches. The rule reads `above` / `aboveArch`, and covers layout 2's wedges and layout 3's alike.
+- **`belowArch`** is the layout of the section below, beside `below`: only `vm.blobOff` reads it, to leave the repertoire's blob out over a section of the same indigo.
+- **`vm.landTop`** is the composed calendar's `scroll-margin-top` on the published page, so a link to it lands where the cell comes to rest.
+- **Small limits left in mixed pages**: the wave stops at a plain wedge under any section but the layout-3 repertoire, and a layout-2 band's own disc or blob ends flat over a section of another layout's slant.
 
 ## Headliner (plans/headliner/layout-1.md, 2026-11-23 on)
 

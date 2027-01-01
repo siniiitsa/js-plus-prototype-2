@@ -1587,7 +1587,7 @@ seal's disc, its inner disc and its vinyl). Corrections and additions to the pla
   small print, which stands on it. Past 1440 it stretches with the band (the wedges' rule: the full width, `preserveAspectRatio="none"`).
 - **The main block**, **at least 339.59 / 621.64 / 565.28** tall (the narrow frames stand mostly empty under the pill, where the wave rises):
   - **1440: two columns, 56 apart, either side of a 2 px white vertical rule** (the block's height): the left **736.81** (space-between: the
-    top row at its head, the statement at its foot), the right **491.19** (the links and the pill, **26** apart, centred down the block).
+    top row at its head, the statement at its foot), the right **491.19** (the links and the pill, **26** apart, at the column's head; drawn centred down the block until 2026-12-31, `layout-3.md`, section 11).
   - **768 and 390: one column, 21.6 / 15.67 apart**: the top row, the statement, **a 2 / 1.761 white rule** across the column, the links,
     the pill.
 - **The top row**, space-between, top-aligned:

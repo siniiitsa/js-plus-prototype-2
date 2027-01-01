@@ -63,14 +63,14 @@ const ART = {
   play: { vb: '0 0 12 14', w: 12, h: 14, body: `<path d="M1 1L11 7L1 13V1Z" fill="white"/>` },
 }
 
-/** A piece of the set by name, at its own size unless told another. */
-export function PaperbackArt({ name, width, height, style, ...rest }) {
+/** A piece of the set by name, at its own size unless told another; `ink` recolours its ink lines (layout 3's record is drawn in yellow). */
+export function PaperbackArt({ name, width, height, ink, style, ...rest }) {
   const a = ART[name]
   return (
     <svg
       viewBox={a.vb} width={width ?? a.w} height={height ?? a.h} fill="none" aria-hidden="true"
       style={{ display: 'block', overflow: 'visible', ...style }} {...rest}
-      dangerouslySetInnerHTML={{ __html: a.body }}
+      dangerouslySetInnerHTML={{ __html: ink ? a.body.replaceAll('#0B0B0B', ink) : a.body }}
     />
   )
 }
@@ -131,6 +131,95 @@ export function PaperbackSquiggle({ fill = '#F8158F', style, ...rest }) {
   return (
     <svg viewBox={SQUIGGLE_BOX} preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', overflow: 'visible', ...style }} {...rest}>
       <path d={PAPERBACK_WAVES} fill={fill} fillRule="evenodd" />
+    </svg>
+  )
+}
+
+// ---- Layout 3 (plans/paperback/layout-3.md, section 1; 208:20548 · 208:5356 · 208:8052) ----
+//
+// The same one path again, turned a quarter anticlockwise and laid behind the head of the page: indigo at 41 % on the lilac, behind the header, the
+// bio, the media and (at 1440) the calendar. Each frame vector's box, [x, y, w, h] in frame px from the PAGE's top left, so a section that stands
+// lower draws it with its own top taken off. The three boxes are not one shape scaled (h / w is 1.500 / 1.528 / 1.453), so the svg stretches to
+// each; overlaid on the three frames, under 0.04 % of the wave's pixels differ by more than an edge.
+export const PAPER3_WAVES = {
+  desktop: [-309.625, 1.7151, 2057.5374, 3087.1638], tablet: [-822.5149, 2.0105, 2411.033, 3684.0676], mobile: [-775.6765, -71.4577, 1937.7279, 2815.946],
+}
+
+/** The turned wave in `fill`, filling the caller's box (one of `PAPER3_WAVES`'s). */
+export function PaperbackTurnedWave({ fill = '#3B308F', style, ...rest }) {
+  return (
+    <svg viewBox="0 -945.9 749.4 1124.4" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block', overflow: 'visible', ...style }} {...rest}>
+      <path d={PAPERBACK_WAVES} fill={fill} fillRule="evenodd" transform="rotate(-90)" />
+    </svg>
+  )
+}
+
+/** The note on the layout-3 header's seal (208:20605), in its 160 box. */
+export function PaperbackNote3({ ink = '#0B0B0B', fill = '#F8158F' }) {
+  return (
+    <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M73.6 92.8L73.6 67.2L93.6 62.4L93.6 87.2" fill="none" strokeWidth="3.5" />
+      <ellipse cx="68.8" cy="93.6" rx="6" ry="4.4" fill={fill} strokeWidth="2" />
+      <ellipse cx="88.8" cy="88" rx="6" ry="4.4" fill={fill} strokeWidth="2" />
+    </g>
+  )
+}
+
+// The three marks on layout 3's set cards (208:19810 chat, 208:19854 record, 208:19898 speaker), in the frame's 54 disc: [x, y, filled, path] a shape, the
+// lines 0.5 of it.
+const SET_MARKS = [
+  [[14, 18, 0, 'M2.5 0L18 0C18.66 0 19.3 0.26 19.77 0.73C20.24 1.2 20.5 1.84 20.5 2.5L20.5 9.5C20.5 10.16 20.24 10.8 19.77 11.27C19.3 11.74 18.66 12 18 12L9.5 12L5.5 15.5L5.5 12L2.5 12C1.84 12 1.2 11.74 0.73 11.27C0.26 10.8 0 10.16 0 9.5L0 2.5C0 1.84 0.26 1.2 0.73 0.73C1.2 0.26 1.84 0 2.5 0Z'],
+    [19.76, 23.25, 1, 'M1.5 0.75C1.5 1.16 1.16 1.5 0.75 1.5C0.34 1.5 0 1.16 0 0.75C0 0.34 0.34 0 0.75 0C1.16 0 1.5 0.34 1.5 0.75Z'],
+    [23.24, 23.25, 1, 'M1.5 0.75C1.5 1.16 1.16 1.5 0.75 1.5C0.34 1.5 0 1.16 0 0.75C0 0.34 0.34 0 0.75 0C1.16 0 1.5 0.34 1.5 0.75Z'],
+    [26.74, 23.25, 1, 'M1.5 0.75C1.5 1.16 1.16 1.5 0.75 1.5C0.34 1.5 0 1.16 0 0.75C0 0.34 0.34 0 0.75 0C1.16 0 1.5 0.34 1.5 0.75Z'],
+    [32.01, 23.5, 0, 'M4 0L6.5 0C7.03 0 7.54 0.21 7.91 0.59C8.29 0.96 8.5 1.47 8.5 2L8.5 7.5C8.5 8.03 8.29 8.54 7.91 8.91C7.54 9.29 7.03 9.5 6.5 9.5L5.5 9.5L5.5 12L2.5 9.5L0 9.5']],
+  [[16, 16, 0, 'M22 11C22 17.08 17.08 22 11 22C4.92 22 0 17.08 0 11C0 4.92 4.92 0 11 0C17.08 0 22 4.92 22 11Z'],
+    [23.51, 23.5, 0, 'M7 3.5C7 5.43 5.43 7 3.5 7C1.57 7 0 5.43 0 3.5C0 1.57 1.57 0 3.5 0C5.43 0 7 1.57 7 3.5Z'],
+    [26.24, 26.25, 1, 'M1.5 0.75C1.5 1.16 1.16 1.5 0.75 1.5C0.34 1.5 0 1.16 0 0.75C0 0.34 0.34 0 0.75 0C1.16 0 1.5 0.34 1.5 0.75Z'],
+    [19.5, 18.49, 0, 'M0 4.5C1.67 1.83 4.17 0.33 7.5 0M13.5 13C12.17 15 10.33 16.33 8 17'],
+    [36, 12.49, 0, 'M0.5 4.5L3 3M1.5 7L4.5 7M0 2.5L0.5 0']],
+  [[19.5, 15.5, 0, 'M3 0L12 0C13.66 0 15 1.34 15 3L15 20C15 21.66 13.66 23 12 23L3 23C1.34 23 0 21.66 0 20L0 3C0 1.34 1.34 0 3 0Z'],
+    [22.5, 26, 0, 'M9 4.5C9 6.99 6.99 9 4.5 9C2.01 9 0 6.99 0 4.5C0 2.01 2.01 0 4.5 0C6.99 0 9 2.01 9 4.5Z'],
+    [25.74, 29.25, 1, 'M2.5 1.25C2.5 1.94 1.94 2.5 1.25 2.5C0.56 2.5 0 1.94 0 1.25C0 0.56 0.56 0 1.25 0C1.94 0 2.5 0.56 2.5 1.25Z'],
+    [25, 19, 0, 'M4 2C4 3.1 3.1 4 2 4C0.9 4 0 3.1 0 2C0 0.9 0.9 0 2 0C3.1 0 4 0.9 4 2Z'],
+    [37, 22.5, 0, 'M0 2C1.67 3.67 1.67 5.33 0 7M2 0C5 3 5 6 2 9']],
+]
+export function PaperbackSetMark({ n = 0, ink = '#0B0B0B' }) {
+  return (
+    <svg viewBox="0 0 54 54" aria-hidden="true" fill="none" style={{ display: 'block', width: '100%', height: '100%' }}>
+      {SET_MARKS[n % SET_MARKS.length].map(([x, y, solid, d], i) => (
+        <path key={i} d={d} transform={`translate(${x} ${y})`} {...(solid ? { fill: ink } : { stroke: ink, strokeWidth: 0.5, strokeLinecap: 'round' })} />
+      ))}
+    </svg>
+  )
+}
+
+// The four marks on layout 3's package rows (208:20027 speaker, 208:20064 trophy, 208:20098 headphones, 208:20134 record), in the frame's 56 disc: `SET_MARKS`'
+// shape, the lines 0.75. The 768 frame draws them bare, in the 32 box at the disc's middle (`bare`).
+const PRICE_MARKS = [
+  [[20, 15.73, 0, 'M3.2 0L12.8 0C14.56 0 16 1.43 16 3.2L16 21.33C16 23.1 14.56 24.53 12.8 24.53L3.2 24.53C1.43 24.53 0 23.1 0 21.33L0 3.2C0 1.43 1.43 0 3.2 0Z'],
+    [23.2, 26.93, 0, 'M9.6 4.8C9.6 7.45 7.45 9.6 4.8 9.6C2.14 9.6 0 7.45 0 4.8C0 2.14 2.14 0 4.8 0C7.45 0 9.6 2.14 9.6 4.8Z'],
+    [26.67, 30.4, 1, 'M2.66 1.33C2.66 2.06 2.06 2.66 1.33 2.66C0.59 2.66 0 2.06 0 1.33C0 0.59 0.59 0 1.33 0C2.06 0 2.66 0.59 2.66 1.33Z'],
+    [25.86, 19.46, 0, 'M4.26 2.13C4.26 3.31 3.31 4.26 2.13 4.26C0.95 4.26 0 3.31 0 2.13C0 0.95 0.95 0 2.13 0C3.31 0 4.26 0.95 4.26 2.13Z'],
+    [38.67, 23.2, 0, 'M0 2.13C1.77 3.91 1.77 5.68 0 7.46M2.13 0C5.33 3.2 5.33 6.4 2.13 9.6']],
+  [[22.67, 16.26, 0, 'M0 0L10.66 0L10.66 6.93C10.66 8.34 10.1 9.7 9.1 10.7C8.1 11.7 6.74 12.26 5.33 12.26C3.91 12.26 2.56 11.7 1.56 10.7C0.56 9.7 0 8.34 0 6.93L0 0Z'],
+    [17.32, 18.4, 0, 'M5.34 0L1.61 0C0.83 0.49 0.28 1.27 0.08 2.17C-0.11 3.07 0.04 4.02 0.54 4.8C1.03 5.57 1.82 6.12 2.72 6.32C3.62 6.52 4.56 6.36 5.34 5.86M16.01 0L19.74 0C20.52 0.49 21.07 1.27 21.27 2.17C21.47 3.07 21.3 4.02 20.81 4.8C20.31 5.57 19.53 6.12 18.63 6.32C17.73 6.52 16.78 6.36 16.01 5.86M10.67 10.13L10.67 14.93M6.41 19.2L14.94 19.2M7.47 14.93L13.87 14.93L13.87 19.2L7.47 19.2L7.47 14.93Z']],
+  [[18.4, 18.41, 0, 'M0 13.33L0 9.6C0 7.05 1.01 4.61 2.81 2.81C4.61 1.01 7.05 0 9.6 0C12.14 0 14.58 1.01 16.38 2.81C18.18 4.61 19.2 7.05 19.2 9.6L19.2 13.33'],
+    [16.27, 30.67, 0, 'M2.13 0L2.66 0C3.84 0 4.8 0.95 4.8 2.13L4.8 5.86C4.8 7.04 3.84 8 2.66 8L2.13 8C0.95 8 0 7.04 0 5.86L0 2.13C0 0.95 0.95 0 2.13 0Z'],
+    [34.93, 30.67, 0, 'M2.13 0L2.66 0C3.84 0 4.8 0.95 4.8 2.13L4.8 5.86C4.8 7.04 3.84 8 2.66 8L2.13 8C0.95 8 0 7.04 0 5.86L0 2.13C0 0.95 0.95 0 2.13 0Z'],
+    [22.66, 12.81, 0, 'M2.13 4C4.26 2.57 6.4 2.57 8.53 4M0 1.86C3.55 -0.62 7.11 -0.62 10.66 1.86']],
+  [[16.27, 16.27, 0, 'M23.46 11.73C23.46 18.21 18.21 23.46 11.73 23.46C5.25 23.46 0 18.21 0 11.73C0 5.25 5.25 0 11.73 0C18.21 0 23.46 5.25 23.46 11.73Z'],
+    [24.26, 24.26, 0, 'M7.46 3.73C7.46 5.79 5.79 7.46 3.73 7.46C1.67 7.46 0 5.79 0 3.73C0 1.67 1.67 0 3.73 0C5.79 0 7.46 1.67 7.46 3.73Z'],
+    [27.21, 27.2, 1, 'M1.6 0.8C1.6 1.24 1.24 1.6 0.8 1.6C0.35 1.6 0 1.24 0 0.8C0 0.35 0.35 0 0.8 0C1.24 0 1.6 0.35 1.6 0.8Z'],
+    [20.01, 18.93, 0, 'M0 4.8C1.77 1.95 4.44 0.35 8 0M14.4 13.86C12.97 16 11.02 17.42 8.53 18.13'],
+    [37.6, 12.53, 0, 'M0.53 4.8L3.2 3.2M1.6 7.46L4.8 7.46M0 2.66L0.53 0']],
+]
+export function PaperbackPriceMark({ n = 0, ink = '#0B0B0B', bare = false }) {
+  return (
+    <svg viewBox={bare ? '12 12 32 32' : '0 0 56 56'} aria-hidden="true" fill="none" style={{ display: 'block', width: '100%', height: '100%', overflow: 'visible' }}>
+      {PRICE_MARKS[n].map(([x, y, solid, d], i) => (
+        <path key={i} d={d} transform={`translate(${x} ${y})`} {...(solid ? { fill: ink } : { stroke: ink, strokeWidth: 0.75, strokeLinecap: 'round', strokeLinejoin: 'round' })} />
+      ))}
     </svg>
   )
 }

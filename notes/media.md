@@ -323,10 +323,24 @@ imperatively, `cur` starts at -1, the card names the cued track).
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16), and layout 3's by* Paperback · layout 3 *(2026-12-28); layout 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs media --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `chipLabel` [10,–,–] → [9,–,–]; `title` [11,13,31] → [10,12,30].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `heading` L3 and L4 (20, 19), `tracks.title` L2-4 (17 against 11 / 12 / 10), `tracks.sub` L2-4 (33 against 14 / 20 / 12). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
+
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 3, 2026-12-28)
+
+`PaperbackMedia3` (`EncoreSection.jsx`), dispatched from `Media` after its hooks on `s.v2 && s.paperback`; numbers in `PAPER3_MEDIA` (208:20704 · 208:5506 and 208:5584 · 208:8197 and 208:8279). The player over the list on the page's lilac; no photograph, so `PHOTO_OFF` ledgers the artworks. It supersedes the placeholder's layout-3 numbers above.
+
+- **It writes its own clock.** The seam hands it raw `pos` and `len`, not only `now`: the length is `len` when it is finite and over 0, else the track's listed time (`track.secs`, `clockSecs` in `data.js`), else 0. A stream's `Infinity` falls to the listed time. `hms` prints `5:42` or `1:02:30`.
+- **The marks** (`timeMarks`) are round steps from 5 s to an hour, chosen so that at most six fit, each placed at its share of the length. No length, no marks. They and the clock are `data-markup`: a track can print the same digits.
+- **The bars**: `PAPER3_BARS` is the frame's forty heights, run again when the player is wider; how many is arithmetic from the player's width (40 in the column, at 768 and at 390; 61 alone at 1440). All pink until the visitor has chosen a track **that has a sound file**, then the played ones; with no tracks, all at 35 %.
+- **Discs**: the ink keyline is padding round the coloured disc. As an inset shadow over a drop shadow, a line of the pink showed between the two.
+- **Keyboard**: the play disc and the rows are `pressable`s when live, ringed in the yellow. A row and the disc both name the action (`Play Late Lights`, `Pause Late Lights`).
+- **`popular` turns about a fixed point** (`transformOrigin: 1.9em`, the seed's middle), or a longer label sinks its dot into the heading.
+- **The wave** starts at the sample page's published top (2051.1 / 2243.3 / 1653.2) and is drawn with its `tail`, so alone at 1440, or with a longer list at 768 and 390, it stretches to the section's foot (the sweep, 2026-12-31). In the composed row the section paints nothing.
+- **The Tracks hint** has a Paperback wording (user call, the sweep): it no longer speaks of a sleeve and says that the Track list layout shows no artwork. It shows at Paperback's other layouts too.
+- **A track with no sound file stops the player's `playing` by hand** (every template; user call, 2026-12-31): `goTo`'s no-address branch calls `a.load()` straight after `a.pause()`, which drops the pause event, so it calls `setPlaying(false)` itself. Before that a pause icon stayed on the silent track.
 
 ## Headliner · layout 1 (plans/headliner/layout-1.md, section 3, 2026-11-23)
 

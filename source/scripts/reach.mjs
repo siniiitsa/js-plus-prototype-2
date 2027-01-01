@@ -54,6 +54,23 @@ const PROBES = [
   ...['eyebrow', 'ringText'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Paperback's layout-2 repertoire: the words after the count beside its heading and the first song's tag (plans/paperback/layout-2.md, section 5).
   ...['countNote', 'mostLabel'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Its layout 3: the line beside the heading and the link's two words (plans/paperback/layout-3.md, section 5). `setLess` moves nothing here: only a click draws it.
+  ...['setsNote', 'setMore', 'setLess'].map((k) => ({ name: `repertoire.${k}`, cats: ['repertoire'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // Paperback's layout-3 gallery: the word after the count of photos, the seal's words and its three states (plans/paperback/layout-3.md, section 6).
+  ...['countLabel', 'ringText'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
+  ...['hidden', 'static'].map((m) => ({ name: `gallery.badgeMode=${m}`, cats: ['gallery'], param: 'cj', value: { badgeMode: m } })),
+  // …and its pricing's seal (section 7), and the package columns and words its rows print.
+  { name: 'pricing.ringText', cats: ['pricing'], param: 'cj', value: { ringText: 'ZZ' } },
+  ...['hidden', 'static'].map((m) => ({ name: `pricing.badgeMode=${m}`, cats: ['pricing'], param: 'cj', value: { badgeMode: m } })),
+  // …and its map's tabs, link, button, foot word and seal (section 8). `ctaLess` moves nothing here: only a click draws it. Its sample sells nothing out, so the pill's
+  // word is typed over a ticked gig.
+  ...['chipAll', 'chipUpcoming', 'chipPast', 'ticketsLabel', 'footLabel', 'cta', 'ctaLess', 'ringText'].map((k) => ({ name: `map.${k}`, cats: ['map'], param: 'cj', value: { [k]: 'ZZ' } })),
+  // The form's words and picture (plans/paperback/layout-3.md, section 9). `note` moves nothing under Paperback: neither of its own cards draws it.
+  ...['available', 'para', 'note', 'price', 'bookings'].map((k) => ({ name: `form.${k}`, cats: ['form'], param: 'cj', value: { [k]: 'ZZ' } })),
+  { name: 'form.photo', cats: ['form'], param: 'cj', value: { photo: null } },
+  ...['hidden', 'static'].map((m) => ({ name: `form.badgeMode=${m}`, cats: ['form'], param: 'cj', value: { badgeMode: m } })),
+  ...['hidden', 'static'].map((m) => ({ name: `map.badgeMode=${m}`, cats: ['map'], param: 'cj', value: { badgeMode: m } })),
+  { name: 'map.soldLabel (ticked)', cats: ['map'], param: 'cj', base: { gigs: [{ venue: 'Venue', soldOut: true }] }, value: { gigs: [{ venue: 'Venue', soldOut: true }], soldLabel: 'ZZ' } },
   // Paperback's layout-1 gallery kicker and credit, the map's two scripts and the sold-out word, pricing's script and the badge's ring (QA round 1, session 5: JP-221 / 222 / 224 / 233 / 236).
   ...['kicker', 'railLabel'].map((k) => ({ name: `gallery.${k}`, cats: ['gallery'], param: 'cj', value: { [k]: 'ZZ' } })),
   // Lattice's layout-1 caption on the photo its gallery opens on (QA session 2: JP-246).
@@ -201,6 +218,8 @@ const PROBES = [
   // Paperback's layout-2 testimonials (plans/paperback/layout-2.md, section 11): its script line (new) and the pill under the card.
   { name: 'testimonials.eyebrow', cats: ['testimonials'], param: 'cj', value: { eyebrow: Z } },
   { name: 'testimonials.cta', cats: ['testimonials'], param: 'cj', value: { cta: Z } },
+  // Paperback's layout-3 rating card (plans/paperback/layout-3.md, section 10): the line under the score.
+  { name: 'testimonials.sub', cats: ['testimonials'], param: 'cj', value: { sub: Z } },
   // JP-098: the gallery's 768 head row, read at tablet alone — so layout 2
   // moves in 2 of its 6 renders (tablet, canvas and live), by design. JP-120
   // (gallery) widened it to layout 1's credit line, at every width.
@@ -226,7 +245,7 @@ const PROBES = [
   { name: 'repertoire.songs.length', cats: ['repertoire'], param: 'cj',
     base: { songs: [{ title: 'Song', artist: 'Artist', tags: 'Weddings', length: '' }] },
     value: { songs: [{ title: 'Song', artist: 'Artist', tags: 'Weddings', length: Z }] } },
-  { name: 'repertoire.sets', cats: ['repertoire'], param: 'cj', value: { sets: { weddings: { mood: Z, length: Z } } } },
+  { name: 'repertoire.sets', cats: ['repertoire'], param: 'cj', value: { sets: { weddings: { mood: Z, length: Z }, 'cocktail hour': { mood: Z, length: Z } } } },
   // JP-070 (rest): layout 3's intro line, seeded with the frame's second sentence.
   { name: 'pricing.intro', cats: ['pricing'], param: 'cj', value: { intro: Z } },
   // JP-069: a gig's year, printed nowhere and read only as layout 3's weekday,
@@ -245,6 +264,8 @@ const PROBES = [
   { name: 'footer.socials', cats: ['footer'], param: 'cj', value: { socials: [{ label: 'ZZ', url: '' }] } },
   // Paperback's layout-2 bio (plans/paperback/layout-2.md, section 2): its heading, its cards, and the prose it does not draw.
   { name: 'bio.heading', cats: ['bio'], param: 'cj', value: { heading: Z } },
+  // Paperback's layout-3 bio (plans/paperback/layout-3.md, section 2): the pass's script line, the seal's words and the Genres card's labels, and the ID card's rows it does not draw.
+  ...['passNote', 'ringText', 'genresHeading', 'genresNote', 'para2', 'since'].map((k) => ({ name: `bio.${k}`, cats: ['bio'], param: 'cj', value: { [k]: 'ZZ' } })),
   { name: 'bio.para1', cats: ['bio'], param: 'cj', value: { para1: Z } },
   { name: 'bio.kinds', cats: ['bio'], param: 'cj', value: { kinds: [{ title: 'ZZ', sub: 'ZZ' }] } },
   // Paperback's layout-1 footer guest list (JP-227): the same seat, so `footer.cta` is probed with Backline's sign-up button and Paperback's both emptied.

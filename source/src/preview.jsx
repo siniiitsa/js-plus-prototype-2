@@ -218,7 +218,8 @@ if (q.get('cj')) Object.assign(c, JSON.parse(q.get('cj')))
 // &column=left | right renders the section as layout 3's composed desktop row
 // stands it (`pageRows` / `arrangeRows`): built with `sectionVm({ column })`,
 // which drops its horizontal padding, in a wrapper the column's own width
-// (684 / 323). Desktop only — the narrow frames never compose.
+// (684 / 323; Paperback's, the one template that composes now, 727 / 353).
+// Desktop only — the narrow frames never compose.
 const column = device === 'desktop' ? q.get('column') || undefined : undefined
 // &page=2 is the page's layout — the header's design, which the canvas and
 // PublishedPage pass as `pageDesignOf()` — for the one section that reads it:
@@ -259,7 +260,8 @@ const s = sectionVm({
   // (`vm.seamAbove`) paint that section's ground, and without it the frame's colour.
   ...(q.get('above') ? { above: q.get('above').split(':')[0] } : null),
   ...(q.get('above')?.includes(':') ? { aboveArch: Number(q.get('above').split(':')[1]) } : null),
-  ...(q.get('below') ? { below: q.get('below') } : null),
+  ...(q.get('below') ? { below: q.get('below').split(':')[0] } : null),
+  ...(q.get('below')?.includes(':') ? { belowArch: Number(q.get('below').split(':')[1]) } : null),
   // &no=5 is the section's number among the page's eyebrows (`eyebrowNo`), as the canvas and PublishedPage count it; absent, the
   // frame's own number for the category.
   ...(q.get('no') ? { secNo: Number(q.get('no')) } : null),

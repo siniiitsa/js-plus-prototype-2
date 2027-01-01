@@ -355,7 +355,7 @@ Under Lime the head arc is the media's olive `s.box1` (user call, 2026-09-18), u
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16), and layout 3's by* Paperback · layout 3 *(2026-12-29); layout 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs gallery --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `railLabel` [70,–,–] → [64,–,–]; `heading` [27,15,20] → [23,15,20]; `title` [26,–,–] → [23,–,–].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** none. The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.
@@ -494,3 +494,15 @@ Frames `208:4802` / `208:9877` / `208:13772` (1440 × 807, 768 × 570, 390 × 43
 - **Caps** (`limits.mjs gallery --themes=5 --designs=1 --upright`): `kicker` 25 (768 binds), `heading` 18 (two lines at 768; one line at 1440 and 390 holds 19), `featureTag` 23 (390 binds), `viewLabel` 10 (768 binds);
   `IDENTITY_CHARS.gallery.title` is `null` at design 1. `railLabel` reaches layout 1 alone. `kicker` is one key with layout 1's numbered label.
 - **Proofs**: `inline-probe` 4 slots, `photo-probe` 5 slots (`--check`, `--blank` with 5 appended, `--drop`), `focus-probe --prime` 5 controls, a width each; all PASS.
+
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 6, 2026-12-29)
+
+`PaperbackGallery3` (`EncoreSection.jsx`, after `PaperbackGallery2`) is an own-tree block, dispatched in `Gallery` just ahead of the shared `if (s.v2)`, handed `{ pick, setPick }`; its numbers are `PAPER3_GALLERY`. The theme's yellow, a wedge head deep on the right, seven tiles at 1440 and 768 and four at 390.
+
+- **`seats[n - 1]` is the mosaic for `n` photos** (user call). Live, the filled slots close every gap and the section shortens; the canvas always draws the frame's seats, so an empty one can be clicked. Each row of `seats` must cover its grid exactly: check a changed one for holes and overlaps at that width.
+- **A tile is a button when live** and opens `PaperbackViewer` on its photo (shared with layout 2; a sibling of the stage, never inside it). `pick` is the open slot, -1 shut. The tile that opened it takes the focus back, whichever photo the visitor ended on, since a phone has no tile for photos 5 to 7.
+- **The count** is the photos the gallery holds, `data-markup`, and `countLabel` the word after it. Its seed follows the count (`galleryCountOf`, read by `sectionVm` and `fieldSeed`), so it is not in `COPY3`.
+- **The seal** is `PaperbackSeal3` in Bold with its own words (`vm.galRing`). `badgeMode` is folded for this gallery as for the header and the bio, and no other gallery reads it.
+- **`P3_GALLERY_POS` (`50% 22%`, `EncoreBuilder.jsx`)** crops the sample photos, through `vm.imagesPos`; an artist's own stays centred. Do not add `FOCUS` rows for these files: they stand in other layouts.
+- No `PHOTO_OFF` or `PHOTO_HEAD` row.
+- **The crop frame on the Mobile tab is the tall tile's**, larger than the wide one by under 1 % (`photoAspectOf` takes the largest).

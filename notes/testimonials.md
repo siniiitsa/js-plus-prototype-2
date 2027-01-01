@@ -329,10 +329,26 @@ are the plan's.
   testimonials` 7 slots a width, 0 failing; `photo-probe` filled, `--blank` and `--drop`; `focus-probe --prime` 18 controls; `reach.mjs` as
   `in` reads; the digest against section 10 moves this layout alone.
 
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 10, 2026-12-30)
+
+`PaperbackTestimonials3` (`EncoreSection.jsx`, after `PaperbackTestimonials2`), an own tree dispatched in `Testimonials` on `s.v2 && s.paperback`, after the hook and the seam, ahead of the shared bento wall. Its numbers are `PAPER3_TESTIMONIALS`. Frames `208:20404` · `208:6307` · `208:7910` (910 / 860 / 865; drawn 910 / 859.6 / 864.7).
+
+- **A wall of every review: no control, and none is to be added.** It reads neither `cur` nor the arrows, is the same live and on the canvas, and holds no tab stop.
+- **The cards** are the rating card, then a card a review. `pb3Rows(n)` breaks them into rows with none alone (threes; a last four in twos) and `PB3_WALL` gives a row its twelfths, taken in turn. At 390 they stand one to a row at their own height. A 1440 or 768 row is 296.47 / 300.84 at the least and grows with its copy.
+- **Dress and make-up are separate.** The dress (`DRESS`: ground, keyline, offset, sparkle, disc) follows the place in the list, round by five. The make-up follows the review: a name or a role brings the sparkle and the foot row, a name the disc of its initials (a role alone has none, or it would print the row's number); neither leaves the quote alone, centred.
+- **The rating card** reads `vm.testiScore` (`sectionVm`, this layout alone): `score`, `line` and `stars`, five of 0, 0.5 or 1, or `null` for a score that is no number from 0 to 5 (a comma is read as the point), which drops the `/5` too. Both emptied, no card. The half star is a nested `<svg>` that clips, so there is no gradient id to clash. The `stars` field is not read here (`in` `Paperback: [1]`), and the shared stat card's review count takes no seat.
+- **The keyline is padding on an ink box** with the ground inside at radius r − 3.02. An inset shadow left a hair of yellow outside the ink beside the ink offset.
+- **No wedge and no `vm.blobAbove`**: white, straight at the head and the foot. A slanted section moved under it takes a white wedge.
+- **Seeds**: `TESTI3_PAPERBACK` in `COPY3` (`eyebrow`, `sub`, and `reviews` through `quotesSeed`), the frame's five reviews, three with no name. The heading is `TESTI_HEADING_3`, the score `TESTI_RATING`.
+- **Marks** keep a couple's `&` and are fitted to the disc (`markEms`), as layout 2's.
+- **Caps** (2026-12-30, `limits.mjs testimonials --themes=6 --designs=2 --upright --extra-lines=quotes.who:2,quotes.role:2,sub`; the same flags with `--check`): `eyebrow` 43 (127 / 76 / 43), heading 21 (61 / 36 / 21), `sub` 85 (124 / 85 / 119, a line past the frame's), `rating` 4 (9 / 4 / 15), `quotes.who` 26 (56 / 26 / 147), `quotes.role` 41 (63 / 41 / 163), `quote` the shared 190 (open at 400). The 165 px card at 768, with some 70 px beside the disc, binds the two; a line-height under the face's own there reads as a `box` failure at the second line, so the 768 name is set at 1.2.
+- **Ledgers**: `INLINE_OFF` `Paperback.2.testimonials.quotes.when`, there before. No `INLINE_HEAD` row (every review is drawn) and no `PHOTO_OFF` row (no photograph).
+
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
+*Layout 3's rows below are superseded by this file's* Paperback · layout 3 *entry (2026-12-30).*
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16); layout 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs testimonials --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `heading` [45,22,22] → [45,19,22]; `sub` [114,67,–] → [97,67,–]; `quotes.who` [32,15,27] → [31,13,23]; `rating` [–,7,–] → [–,4,–]; `quotes.role` [48,26,29] → [46,26,28]; `stars` [44,36,–] → [37,33,–]; `title` [–,67,–] → [–,63,–].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `quotes.role` L3 (26, 23), `quotes.who` L3 (13, 10). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these.

@@ -638,7 +638,15 @@ const SEEDS = {
       avatars: { video: paperbackAvatar },
       rowArt: { media: [paperbackShot1, paperbackBio, paperbackHero, paperbackViewer, paperbackShot5],
         video: [paperbackBio, paperbackHero, paperbackViewer, paperbackShot1, paperbackShot2] },
-    } },
+    },
+    // Layout 3 (plans/paperback/layout-3.md, call 6: no new photograph): each section seats its own as its session draws it. The header (section 1)
+    // is the close-up at the microphone, about 1.21 times enlarged at 1440.
+    // The bio's pass (section 2) is the same close-up, in the round.
+    // The gallery's (section 6) are the frames' seven in their order at every width; a phone draws the first four.
+    2: { header: paperbackShot1, bio: paperbackShot1,
+      gallery: [paperbackHero, paperbackViewer, paperbackShot1, paperbackShot2, paperbackShot3, paperbackShot4, paperbackShot5],
+      // The form's (section 9) fills its band: the viewer's picture, 1.25 times enlarged at 1440.
+      formPhotos: { photo: paperbackViewer } } },
   },
   // The header's avatar card is its own picture, the form's layout-2 stage the hero.
   // Layout 2 (plans/headliner/layout-2.md, call 5, user call, 2026-12-18: reuse a file where it is the same photograph and large enough,
@@ -811,7 +819,8 @@ export const seedFocus = (url) => (url ? FOCUS.get(url) : undefined)
 // A header seed's own crop, where the file also stands in other sections under another one, so it can have no FOCUS row: Lattice layout 2's
 // (section 1), whose 768 slot shows the file from its top; the 1440 and 390 slots are narrower than the file, where the y does nothing.
 // The header's view-model and the crop editor, which opens a seed where it is drawn, both read it.
-const HEADER_FOCUS = new Map([[latticeBio, '50% 0%']])
+// Paperback layout 3's (section 1): its 1440 frame shows shot-1 about a fifth of the way down; at 768 and 390 only the sides are cut.
+const HEADER_FOCUS = new Map([[latticeBio, '50% 0%'], [paperbackShot1, '50% 20.9%']])
 export const headerSeedFocus = (url) => HEADER_FOCUS.get(url) ?? seedFocus(url)
 
 // The header's background is the one photo that is not cropped to the box it was

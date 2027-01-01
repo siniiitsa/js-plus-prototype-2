@@ -6,7 +6,7 @@
 > default is *Minimal* at designs 1 and 2 again (Paperback's design 1 excepted since its layout-2 pass, 2026-12-14: *Follow my sections*, its
 > own bar `PaperbackBar2`, `notes/templates.md` *Paperback · layout 2 · The header*; Midcentury's design 1 since its section 1, 2026-12-17:
 > `MidcenturyBar2`, *Midcentury · layout 2 · The header*; Headliner's design 1 since its section 1, 2026-12-18: `HeadlinerBar2`, *Headliner ·
-> layout 2*). **That reverses the superseding note below** wherever it says the bar is the
+> layout 2*; and Paperback's design 2 since its layout 3's section 1, 2026-12-28, *Paperback · layout 3* below). **That reverses the superseding note below** wherever it says the bar is the
 > hamburger and Book Now "at every width", and reverses its "no wordmark, no globe, no inline links, no centred name, no Listen,
 > no links capsule" and the *no capsule ground* of 2026-11-13 (where the links are drawn). Tablet and phone keep the burger
 > bar. The fits named below as **history** (`navFits`, `navNameFit`, JP-091, JP-101, JP-121) stay history: the new fits are new
@@ -367,6 +367,13 @@ not tested.
 outside `#header` in `[data-pin]`. Preview's harness page takes `&stuck=1` (the pinned bar, shown) and `&stuck=open` (its drop-down open).
 Probe traps: observer callbacks can take over a second after a big jump; wait about 1.5 s, or poll. At a scaled Preview frame scroll
 offsets and rects differ by the scale. Not tested: Safari, Firefox, a real touch device, a screen reader.
+
+## Paperback · layout 3 (section 1, 2026-12-28; `plans/paperback/layout-3.md` call 5 and section 1's calls 1 and 2)
+
+- **The bar is the frame's white capsule** in a 3 px ink keyline, standing on the photo card: `PaperbackBar3` round `PaperbackBar2`'s row, so the name, every section link inline at desktop, Book now, and the `Menu` pill at 768 and 390 or where the links do not fit. 390 keeps Book now; 768 draws `Menu` where its frame draws three links.
+- **The fit is `paperback3NavFit`** (`data.js`, over `PB3_NAV`; the steps are `paperbackPlainFit`'s, which layout 2's fit uses too) → **`vm.pb3Nav`**, which also turns `centredNavFit` off. Nine links stand at the frame's gap at 1440. `navModeDefault` is *Follow my sections* at Paperback's design 2.
+- **The open menu** is `PaperbackMenu3`, returned at the head of `MenuPanel`: in flow, the capsule in the seat it has in the hero with `Close` for `Menu`, the links as white keylined pills, on the lilac and the mirrored wave. Escape closes it and returns the focus.
+- **The pinned bar** is `PinnedPaperback3`: the same capsule 8 px from the top, no band behind it, its drop-down a white card in the same keyline (`vm.stuck` white and ink). It appears past `PIN_AFTER_PB3` (96 / 102 / 79), the sentinel standing at the root's top.
 
 ## Midcentury · layout 2 (section 1, 2026-12-17; `plans/midcentury/layout-2.md` call 4 A)
 

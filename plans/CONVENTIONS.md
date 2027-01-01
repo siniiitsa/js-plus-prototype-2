@@ -120,6 +120,11 @@ layout-2 keys (group **L**'s first row again). No block carries a mode and every
 seats are triples. It inherits groups **F**, **K** and **L** as they stand; **K** and **L** carry no Lattice column (the sweep did not search its records
 row by row). One rule for a later pass: **a rounded picture takes no ground of its own under it**, or the ground shows as a hairline round the corners.
 Its barcodes, crosshairs, dot grids, brackets and drawn map stay in its plan and in `notes/templates.md`.
+Paperback's layout-3 pass leaned on it a twentieth time and is the first **layout-3** pass on a Batch 2 template: ten own trees on layout 2's field keys and its
+footer, with a page that composes at desktop. No block carries a mode. It inherits groups **F**, **G** and **K** as they stand; **K** carries no layout-3 column (the
+sweep did not search its records row by row). Three rules for a later pass: **a background that runs through several sections takes its height from what it stands
+behind** (`cqh`), not from the sample's; **art that crosses a seam reads the slant and the ground of the section it crosses into**, which a mixed page changes; and **a keyline
+beside an offset of its own colour is padding on the ink**, never an inset shadow. Its wave, wedges, blob, pass and drawn map stay in its plan and in `notes/templates.md`.
 The video section's passes (`plans/video.md`, sessions 1 to 9: one restored section fitted at layouts 2 and 4 of
 all five templates) are not a layout pass and leaned on groups A, B and C as they stood; the nine rows they added,
 each met three times or more, are group E.
@@ -513,7 +518,7 @@ column); these are the rows this pass added, each met by three sections or more.
 
 - **A template's decorative language** — Retro's grain, torn edges, checkerboard and offset
   shadows; Lime's arcs and glows; Grunge's tears, lighten grain and seals; Editorial's dashed
-  rule and tape; Pop's stickers, scribbles, dot grids and 10px rules; Lattice's dot field, bracket corners, dotted art and square chips; Paperback's tilted keylined cards, tape, sparkles, confetti, doodle discs and hand-drawn marks; Headliner's square bands, hairlines, wavy-line field, rings and ringed numeral; Backline's torn seams, grain, tape, ticket notches, stamps, barcodes and hand marks. Midcentury's quarter-circles, arches, domes, dot grids, diamonds, target rings and four-colour stripe; Paperback layout 2's slanted wedges, hard offset shadows, squiggle fields, ring seals and footer wave. Each plan's
+  rule and tape; Pop's stickers, scribbles, dot grids and 10px rules; Lattice's dot field, bracket corners, dotted art and square chips; Paperback's tilted keylined cards, tape, sparkles, confetti, doodle discs and hand-drawn marks; Headliner's square bands, hairlines, wavy-line field, rings and ringed numeral; Backline's torn seams, grain, tape, ticket notches, stamps, barcodes and hand marks. Midcentury's quarter-circles, arches, domes, dot grids, diamonds, target rings and four-colour stripe; Paperback layout 2's slanted wedges, hard offset shadows, squiggle fields, ring seals and footer wave; Paperback layout 3's page-long wave, stacked passes, waveform and turned set cards. Each plan's
   *decorative language* section owns its own.
 - **The `sectionVm` and live-seam rules.** They are CLAUDE.md's, and every plan reads that first.
 - **The per-session procedure and the sweep list.** Lime layout 1's are the canonical ones; a new

@@ -42,6 +42,8 @@ another `notes/` file.
   photo arm, which takes `photo2` and falls back to the template's own `photo` seed for `photo` alone; `sectionVm` passes the design for
   both (`vm.formPhoto`, `vm.formPhoto2`). `photo2` is a Paperback-only field (`in: { Paperback: [1], '*': [] }`); no `PHOTO_OFF` row, since
   `photo-probe` counts a slot drawn at one width.
+  **Paperback's layout 3 reads `photo` alone** (plans/paperback/layout-3.md, section 9, 2026-12-29), the picture behind the whole band: seeded by
+  `SEEDS.Paperback.layouts[2].formPhotos` with the viewer's file and seated by `P3_FORM_POS` (`50% 22%`), the seed alone; an upload stays centred.
   Midcentury's layout 2 (2026-12-18) and Headliner's (2026-12-21, section 10 of `plans/headliner/layout-2.md`) join `photo2`'s `in` and seed
   both keys the same way: Headliner's `formPhotos` are the gallery's `headliner2-portrait` (left) and `headliner2-dressing` (right), the frame's own
   crops, so no position; its card's avatar is the form's `image`, the street (`headliner-hero`).

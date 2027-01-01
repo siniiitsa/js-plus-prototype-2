@@ -449,10 +449,27 @@ mailto `Pill` and sent state go over in `g`; the tree is only the picture. Secti
 - **Proofs** (the plan's *Settled in section 10*): `inline-probe --cat form` 15 slots a width, 0 failing; `photo-probe` filled, `--blank`
   and `--drop`; `focus-probe --prime` 21 controls; the digest against section 9 moves this layout alone.
 
+## Paperback · layout 3 (plans/paperback/layout-3.md, section 9, 2026-12-29)
+
+`PaperbackForm3` (`EncoreSection.jsx`, after Paperback's layout-2 branch in `EnquiryForm`) is an own-tree block handed layout 2's bundle (`g`): the boxes' state, the refusals, the mailto `Pill` and the sent state are the seam's. Its numbers are `PAPER3_FORM`. Frames `208:20314` · `208:6218` · `208:7825` (660 / 765 / 662, minimums).
+
+- **The layers, back to front**: ink, the photograph at .85, the seal, the gradient (78 % to 25 %; 90° at 1440, 180° narrow, `pointer-events: none`), the wedge in `vm.seamAbove`, the blob on `vm.blobAbove`, the content. The photograph and the gradient run into `s.surplus`, so a wide window is filled.
+- **The seal takes the pointer on purpose.** Let clicks through and one on it reaches the photograph and opens the photo editor. `INLINE_OFF` holds `Paperback.2.form.ringText`.
+- **The photograph** is `photo` (`vm.formPhoto`), seeded in `SEEDS.Paperback.layouts[2].formPhotos`; `vm.formPhotoPos` is `P3_FORM_POS` for the seed alone. Emptied, `ink="transparent"` keeps the initials off the band.
+- **The head clears the seal**: the spacer over it is at least `clear − padY` while the seal is drawn, so long copy grows the section and never reaches it.
+- **The price line** wraps: the stars and bookings go under a long price, right-aligned. The unit needs a figure in the price, the stars need the bookings line.
+- **The boxes** go one a line at 1440 and by `s.formRows` narrow, an odd last one full width. `--ph` is `PAPER2_FORM_PH` (0.607).
+- **The sent message** lies in the boxes' own grid cell over the hidden form, so the card keeps its height.
+- **By keyboard the focus is handed on** (user call, the sweep, 2026-12-31; this layout alone): the submit hands it to *Write another*, and that to the first box, by `handOn` from the handler, on the next frame. `data-pb3-form` marks the card it looks in. A pointer's click moves nothing. Layout 2 still drops it.
+- **A slanted section under this one meets it straight** (`underForm3`, the same day): its wedge was the form's ink under a photograph.
+- **The heading**: `formHeading3(name, themeName)` gives Paperback the first name, or the whole name where the first word is *The*, *DJ* or *MC*. `fieldSeed` passes the template too.
+- **Rings**: `.hv-field` on the boxes, `.hv-focus` in ink on the submit and *Write another*.
+- **Caps**: `limits.mjs form --themes=6 --designs=2 --upright --check` exits 1 on `who.title` (40) alone: a name kept whole wraps by design.
+
 ## Paperback layouts 2–4: the caps (session 12, 2026-11-21, plans/paperback/layout-1.md)
 
 *Layout 2's rows below are superseded by this file's* Paperback · layout 2 *entry (its own trees, `plans/paperback/layout-2.md`,
-2026-12-14 to 12-16); layouts 3 and 4's stand.*
+2026-12-14 to 12-16), and layout 3's by* Paperback · layout 3 *(2026-12-29); layout 4's stand.*
 
 - Layouts 2–4 are still Lime's / Pop's tree in Paperback's tokens. Every cap now has a `Paperback` row (none reads Pop's through `specAt`), measured by `limits.mjs form --themes=6 --designs=1,2,3 --upright`, then `--check` (0 failing) and `--seeds` (0 over). **The rule is lower-only and never under the seed:** a number the placeholder card cannot bear came down to what it bears, and one that bore more was left, so no cap rose. Lowered (layouts 2, 3, 4, an index per layout; `–` not read): `heading` [40,30,17] → [36,30,17]; `promises` [34,–,–] → [29,–,–]; `sub` [–,–,30] → [–,–,23]; `steps.title` [–,–,41] → [–,–,34]; `fields.placeholder` [–,–,24] → [–,–,20]; `steps.sub` [–,–,44] → [–,–,41]; `fields.label` [33,40,19] → [27,30,15]; `messageLabel` [–,–,41] → [–,–,33]; `message` [–,–,54] → [–,–,44]; `button` [–,–,36] → [–,–,31]; `price` [22,26,–] → [20,24,–]; `priceUnit` [47,54,–] → [45,52,–]; `bookings` [36,42,–] → [34,40,–]; `note` [47,54,–] → [45,52,–]; `available` [–,61,–] → [–,54,–]; `title` [54,11,–] → [32,11,–].
 - **Rough edges (the seed is wider than the card holds a prose line of its length):** `heading` L2 (36, 31), `promises` L2 (29, 28). The cap holds at the seed, `--check` reads it as `(floor)`, and the card draws the seed as it does at the other templates. A layout-2–4 pass with frames replaces all of these. **Layout 2's were replaced by its own card's** (section 10 of `plans/paperback/layout-2.md`, above).

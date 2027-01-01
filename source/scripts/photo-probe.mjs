@@ -355,13 +355,21 @@ async function runCombo(theme, layout, width) {
       return !(await page.evaluate(() => !!window.__dialog() || window.__textBox()))
     }
 
+    // What stands open now. The dialog mounts before its picture does (seen 230 to 341 ms after the click), so an open
+    // dialog with no picture yet is read again until it has one, for up to 1.5 s; one that never gets it is returned as it is, and fails.
+    async function readOpen(read) {
+      let o = await read()
+      for (let t = 0; t < 1500 && o.dialog && !o.dialog.hasImg; t += 50) { await wait(50); o = await read() }
+      return o
+    }
+
     // What a click at `pt` opens: the crop dialog (filled slot), the file picker (empty), a text box, or nothing.
     async function clickAt(pt) {
       const picks0 = await page.evaluate(() => window.__picks)
       if (cur) { await selectOther(cur); await wait(60) }
       await page.mouse.click(pt.x, pt.y)
       await wait(160)
-      return page.evaluate((p0) => ({ dialog: window.__dialog(), picked: window.__picks > p0, text: window.__textBox() }), picks0)
+      return readOpen(() => page.evaluate((p0) => ({ dialog: window.__dialog(), picked: window.__picks > p0, text: window.__textBox() }), picks0))
     }
 
     // What a file dropped at `pt` does: the events a browser sends for a file dragged over the page, the drop
@@ -387,7 +395,7 @@ async function runCombo(theme, layout, width) {
         return { cancelled: over.defaultPrevented, effect: dt.dropEffect, allowed }
       }, pt, FIXTURE_B64, kind)
       await wait(300)
-      const o = await page.evaluate(() => ({ dialog: window.__dialog(), text: window.__textBox() }))
+      const o = await readOpen(() => page.evaluate(() => ({ dialog: window.__dialog(), text: window.__textBox() })))
       return { ...r, ...o, picked: false }
     }
 

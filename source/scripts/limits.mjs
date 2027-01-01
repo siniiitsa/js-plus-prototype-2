@@ -155,7 +155,7 @@ for (const k of (opt('no-floor', '') || '').split(',').filter(Boolean)) FLOOR[k]
 // The bio heading is fitted to its widest word at the four designs that stack it
 // one word to a line at 1440 (session 12): it takes the name's floor there.
 // --no-floor=heading still lets it shrink without bound.
-const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Lattice: [0], Paperback: [0], Headliner: [0], Midcentury: [0] },
+const FLOOR_AT = { 'bio.heading': { Lime: [0], Editorial: [0], Pop: [0, 3], Lattice: [0], Paperback: [0, 2], Headliner: [0], Midcentury: [0] },
   // Headliner's calendar head is fitted to the room left of the up arrow at 768 and 390 (plans/headliner/layout-1.md, section 8): it sets down to 75 % before it wraps.
   'calendar.heading': { Headliner: [0] },
   // Backline's testimonials score steps from 12 to 10 px past three characters, so `4.95/5` clears the stamp's inner ring
@@ -238,7 +238,7 @@ const HEADS = new Set(['heading', 'statement'])
 function seedRows(cat, f, themeName, design) {
   switch (f.type) {
     case 'songs': return D.songSeed(themeName, design)
-    // A design that draws Sold out (`sellsOut`: layout 1 of Backline, Paperback, Headliner and Lattice) is probed with row 0 ticked: its
+    // A design that draws Sold out (`sellsOut`: layout 1 of Backline, Paperback, Headliner and Lattice, and Paperback's layout 3) is probed with row 0 ticked: its
     // stamp or pill, wider than a Tickets button, leaves the narrowest venue column. The tick is stored, since the sample's own default
     // drops once the probe rewrites its venue.
     case 'gigs': {
@@ -255,7 +255,7 @@ function seedRows(cat, f, themeName, design) {
     case 'kinds': return D.KINDS_PAPERBACK
     case 'videos': return D.videoSeed(themeName, design)
     case 'formFields': return D.formFieldsSeed(themeName, design)
-    case 'sets': return D.repSetsOf({})
+    case 'sets': return D.repSetsOf({}, themeName, design)
     case 'tracks': return D.tracksSeed(themeName, design).map(([name, dur, rel], i) => ({ title: name, sub: `${rel} · ${dur}`, image: `@art${i}`, audio: D.TRACK_AUDIO[i] ?? '' }))
     default: return null
   }
@@ -342,7 +342,9 @@ function queryOf(p, themeName, design, v) {
 // A video goes into every row on the layout 2s with a `COPY2.video` row (Paperback's, Midcentury's, Headliner's, Backline's, Lattice's; section 4 of each plan): row 0 stands on the stage and the
 // others in the list, whose title, release line, views line and length are other seats than the stage's.
 // A package goes into the row the card shows on the layout 2s with a `COPY2.pricing` row (Paperback's, Midcentury's, Headliner's, Backline's, Lattice's; section 7 of each plan): the Featured one (`tierShownOf`), the Wedding Set.
-const rowsAt = (p, design, themeName) => (p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
+// Paperback's layout 3 draws every package in a row of its own, the text columns taking what its price leaves (section 7): every row.
+const rowsAt = (p, design, themeName) => (p.f?.type === 'tiers' && D.copy3('pricing', themeName, design) ? D.tiersSeed(themeName, design).map((_, i) => i)
+  : p.f?.type === 'quotes' ? Array.from({ length: p.f.max ?? 8 }, (_, i) => i)
   : p.f?.type === 'videos' && D.copy2('video', themeName, design) ? D.VIDEO_SEED_PAPERBACK2.map((_, i) => i)
   : p.f?.type === 'tiers' && D.copy2('pricing', themeName, design) ? [D.tierShownOf(D.tiersSeed(themeName, design))]
   : p.f?.type === 'links' ? D.FOOTER_LINKS.map((_, i) => i)
@@ -364,6 +366,8 @@ const KEY_CJ = { 'calendar.prompt': { booked: [D.CAL_OPEN] }, 'calendar.slots.ki
 function twinsOf(p, themeName, design) {
   const seed = alnum(seedOf(p, themeName, design))
   const out = {}
+  // Paperback's layout-3 sample sells nothing out (`gigSoldOut`), so its pill is probed with row 0 ticked.
+  if (p.key === 'soldLabel' && D.copy3('map', themeName, design)) out.gigs = D.gigsSeed(themeName, design).map((r, i) => (i === 0 ? { ...r, soldOut: true } : r))
   if (!seed) return out
   for (const f of D.FIELDS[p.cat] ?? []) {
     if (f === p.f || SKIP.has(f.type) || COLS[f.type] || !D.fieldReach(f, themeName, design)) continue
@@ -377,7 +381,7 @@ function twinsOf(p, themeName, design) {
 // A seat that prints the part before the first comma: Backline's calendar ticket and its town (JP-187), Paperback's
 // bio line (JP-228) and Lattice's bio foot (JP-249). Its samples are read without commas, or the text past one would be
 // missing from the seat.
-const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0], Lattice: [0] } }
+const TOWN_SEATS = { 'calendar.who.location': { Backline: [0] }, 'bio.who.location': { Paperback: [0, 2], Lattice: [0] } }
 const townSeat = (p, themeName, design) => !!TOWN_SEATS[`${p.cat}.${p.key}`]?.[themeName]?.includes(design)
 // A slot price that sets its leading words small over the amount, and drops them at 390 (the layout 2s with a `COPY2.calendar` row: Paperback's,
 // Midcentury's and Headliner's, section 8 of each plan), is read with prices, digits early, so the cut falls where a real price's does (`From` | `£1,250 for…`). Every other slot price
